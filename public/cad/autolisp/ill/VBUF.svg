@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 302" role="img" font-family="'Albert Sans',Arial,Helvetica,sans-serif">
+  <title>VBUF: Separator blocks placed at verified spacing along a guideline</title>
+  <style>
+    .before{animation:before 9s infinite}.after{animation:after 9s infinite}.step{animation:step 9s infinite}
+    @keyframes before{0%,42%{opacity:1}52%,92%{opacity:0}100%{opacity:1}}
+    @keyframes after{0%,46%{opacity:0}56%,92%{opacity:1}100%{opacity:0}}
+    @keyframes step{0%,18%{opacity:0}26%,46%{opacity:1}52%,100%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){.before,.step{animation:none;opacity:0}.after{animation:none;opacity:1}}
+  </style>
+  <path d="M0 24V10A10 10 0 0 1 10 0h380a10 10 0 0 1 10 10v14Z" fill="#00242E"/>
+  <rect x="8" y="6" width="12" height="12" rx="2" fill="#2A8C9C"/>
+  <path d="M14 8.5v7M10.5 12H17.5" stroke="#fff" stroke-width="1.3"/>
+  <text x="28" y="15.5" font-size="8" fill="#fff" font-weight="700">Home</text>
+  <rect x="28" y="19" width="22" height="2" fill="#2A8C9C"/>
+  <text x="60" y="15.5" font-size="8" fill="#9FB3B8">Insert</text>
+  <text x="90" y="15.5" font-size="8" fill="#9FB3B8">Annotate</text>
+  <text x="132" y="15.5" font-size="8" fill="#9FB3B8">View</text>
+  <path d="M298 24V8a3 3 0 0 1 3-3h88a3 3 0 0 1 3 3v16Z" fill="#F7F6F2"/>
+  <text x="306" y="17" font-size="8.5" fill="#00242E" font-weight="600">BUFFER-PLAN.dwg</text>
+  <g transform="translate(0 24)">
+    <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E9E8E2"/></pattern></defs>
+    <rect width="400" height="260" fill="#F7F6F2"/>
+    <rect width="400" height="226" fill="url(#grid)"/>
+    <text x="5" y="9" font-size="7" fill="#7C8A8E">[-][Top][2D Wireframe]</text>
+    <path d="M45 165C105 107 171 103 226 129s93 17 132-31" fill="none" stroke="#C8463D" stroke-width="2" stroke-dasharray="7 5"/>
+    <path d="M45 180C108 122 172 119 226 145s96 17 132-31" fill="none" stroke="#00242E" stroke-width="2.2"/>
+    <path d="M45 204C112 146 174 143 226 169s98 17 132-31" fill="none" stroke="#00242E" stroke-width="2.2"/>
+    <text x="48" y="219" font-size="8" fill="#4A5A60" font-weight="600">BIKEWAY BUFFER</text>
+    <g class="before">
+      <rect x="52" y="42" width="133" height="35" rx="5" fill="#fff" stroke="#C9CDCE"/>
+      <text x="63" y="56" font-size="8" fill="#6E7B80">GUIDELINE ONLY</text>
+      <text x="63" y="69" font-size="10" fill="#C8463D" font-weight="700">spacing not drafted</text>
+      <rect x="340" y="9" width="50" height="18" rx="9" fill="#6E7B80"/>
+      <text x="365" y="21.5" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">BEFORE</text>
+    </g>
+    <g class="step" fill="none" stroke="#2F7BC0" stroke-width="1.1">
+      <circle cx="84" cy="147" r="7"/><circle cx="142" cy="128" r="7"/><circle cx="201" cy="137" r="7"/><circle cx="260" cy="151" r="7"/><circle cx="318" cy="133" r="7"/>
+    </g>
+    <g class="after">
+      <g fill="#F6A800" stroke="#00242E" stroke-width="1.2">
+        <rect x="79" y="140" width="10" height="14" rx="2" transform="rotate(-30 84 147)"/>
+        <rect x="137" y="121" width="10" height="14" rx="2" transform="rotate(-6 142 128)"/>
+        <rect x="196" y="130" width="10" height="14" rx="2" transform="rotate(18 201 137)"/>
+        <rect x="255" y="144" width="10" height="14" rx="2" transform="rotate(10 260 151)"/>
+        <rect x="313" y="126" width="10" height="14" rx="2" transform="rotate(-31 318 133)"/>
+      </g>
+      <path d="M84 113v-9M142 113v-9M84 108h58" stroke="#1B795A" stroke-width="1"/>
+      <path d="m84 108 5-2v4Zm58 0-5-2v4Z" fill="#1B795A"/>
+      <text x="113" y="102" font-size="8.5" fill="#1B795A" text-anchor="middle" font-weight="700">7'-0" O.C.</text>
+      <path d="M45 181v-13M84 148v20M45 164h39" stroke="#6E7B80" stroke-width="1"/>
+      <path d="m45 164 5-2v4Zm39 0-5-2v4Z" fill="#6E7B80"/>
+      <text x="64.5" y="159" font-size="8" fill="#6E7B80" text-anchor="middle">2' min</text>
+      <rect x="347" y="9" width="43" height="18" rx="9" fill="#2A8C9C"/>
+      <text x="368.5" y="21.5" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">AFTER</text>
+      <rect x="52" y="42" width="171" height="35" rx="5" fill="#fff" stroke="#A8D4C0"/>
+      <text x="63" y="56" font-size="8" fill="#6E7B80">ZICLA MODE</text>
+      <text x="63" y="69" font-size="10" fill="#1B795A" font-weight="700">5 placed · tangent rotation</text>
+    </g>
+    <rect y="226" width="400" height="34" fill="#00242E"/>
+    <rect y="226" width="5" height="34" fill="#2A8C9C"/>
+    <text x="14" y="248" font-size="12" fill="#9FB3B8">Command:</text>
+    <text x="82" y="248" font-size="12.5" fill="#fff" font-weight="700">VBUF</text>
+    <text x="124" y="248" font-size="11.5" fill="#6BD688">Select sample block + independent guidelines</text>
+  </g>
+  <path d="M0 284h400v8a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10Z" fill="#E4E6E6"/>
+  <line x1="0" y1="284" x2="400" y2="284" stroke="#C9CDCE"/>
+  <rect x="6" y="287" width="32" height="12" rx="2" fill="#fff" stroke="#C9CDCE"/>
+  <text x="11" y="296" font-size="7.5" fill="#00242E" font-weight="700">Model</text>
+  <text x="45" y="296" font-size="7.5" fill="#6E7B80">Layout1</text>
+  <text x="258" y="296" font-size="7.5" fill="#00242E" font-weight="700">MODEL</text>
+</svg>

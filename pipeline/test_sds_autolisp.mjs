@@ -33,8 +33,8 @@ try {
   }
   const box=page.locator('[data-lisp-filter]'), cat=page.locator('.lisp-find select');
   await cat.waitFor();
-  assert.equal(await page.locator('[data-lisp-row]').count(),129);
-  assert.equal(await page.locator('.lisp-card a[download]').count(),129);
+  assert.equal(await page.locator('[data-lisp-row]').count(),130);
+  assert.equal(await page.locator('.lisp-card a[download]').count(),130);
   assert.equal(await page.locator('.lisp-featured a.withheld').count(),0);
   await box.fill('BQSELA');
   await page.locator('#cmd-bqsela').waitFor();

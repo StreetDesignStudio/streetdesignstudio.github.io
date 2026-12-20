@@ -11,7 +11,7 @@ SUITES = dict(TEXTFLIP="EASYTEXT", LAYCB="EASYSELECT",
 
 def test_packages():
     sources = {p.name: p.read_bytes() for p in ROOT.rglob("*.lsp")}
-    assert len(sources) == 137
+    assert len(sources) == 138
     archives = list(ROOT.glob("*.zip"))
     assert len(archives) == 9
     for path in archives:
@@ -59,7 +59,7 @@ def test_direct_downloads(site_root=None):
     page = (ROOT.parents[2] / "data/cad/autolisp/release/page.html").read_text()
     linked = set(re.findall(r'/downloads/autolisp/commands/([^"?]+\.lsp)', page))
     sources = {path.name for path in (ROOT / "commands").glob("*.lsp")}
-    assert len(sources) == 129
+    assert len(sources) == 130
     assert linked == sources
     if site_root:
         # Downloads ship either inside this site or from the separate
@@ -94,6 +94,6 @@ if __name__ == "__main__":
     test_command_guards()
     test_packages()
     test_direct_downloads(site_root)
-    published = ", 129 artifact bytes matched" if site_root else ""
-    print(f"PASS static guards for 4 commands, 137 source files matched across 9 ZIPs, "
-          f"129 direct links matched sources{published}")
+    published = ", 130 artifact bytes matched" if site_root else ""
+    print(f"PASS static guards for 4 commands, 138 source files matched across 9 ZIPs, "
+          f"130 direct links matched sources{published}")

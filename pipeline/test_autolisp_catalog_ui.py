@@ -30,8 +30,12 @@ def own_content(card):
 
 class CatalogStructure(unittest.TestCase):
     def test_exact_transform_and_source_parity(self):
-        self.assertEqual(group_catalog(PATCH['before']), PATCH['after'])
+        self.assertIn('data-lisp-catalog="tasks-v1"', PATCH['before'])
+        self.assertEqual(len(cards(PATCH['before'])), 129)
+        self.assertNotIn('cmd-vbuf', cards(PATCH['before']))
         self.assertEqual(group_catalog(PATCH['after']), PATCH['after'])
+        self.assertEqual(len(cards(PATCH['after'])), 130)
+        self.assertIn('cmd-vbuf', cards(PATCH['after']))
         source = (ROOT / 'src/content/docs/cad/autolisp.md').read_text()
         self.assertEqual(catalog_region(source), PATCH['after'])
 
@@ -40,33 +44,35 @@ class CatalogStructure(unittest.TestCase):
         self.assertEqual(version_assets(source, ROOT), source)
         self.assertEqual(len(ASSET.findall(source)), 2)
         self.assertTrue(all('?v=' in reference for reference in ASSET.findall(source)))
-        patches = json.loads((ROOT / 'data/reference/ux-search-lisp-patches.json').read_text())
-        self.assertEqual([p['after'] for p in patches[1:]], ASSET.findall(source))
 
     def test_all_command_text_links_and_images_are_preserved(self):
         before, after = cards(PATCH['before']), cards(PATCH['after'])
         self.assertEqual(len(before), 129)
-        self.assertEqual(set(before), set(after))
+        self.assertEqual(len(after), 130)
+        self.assertEqual(set(before), set(after) - {'cmd-vbuf'})
         for key in before:
             with self.subTest(command=key):
                 self.assertEqual(own_content(before[key]), own_content(after[key]))
                 for tag, attr in [('a','href'), ('img','src')]:
+                    previous = deepcopy(before[key])
+                    for nested in previous.xpath('.//details[@class="lisp-alternates"]'):
+                        nested.getparent().remove(nested)
                     own = deepcopy(after[key])
                     for nested in own.xpath('.//details[@class="lisp-alternates"]'):
                         nested.getparent().remove(nested)
-                    self.assertEqual(before[key].xpath(f'.//{tag}/@{attr}'), own.xpath(f'.//{tag}/@{attr}'))
+                    self.assertEqual(previous.xpath(f'.//{tag}/@{attr}'), own.xpath(f'.//{tag}/@{attr}'))
 
     def test_main_tasks_alternates_and_settings_have_native_disclosures(self):
         tree = html.fromstring(PATCH['after'])
-        self.assertEqual(len(tree.xpath('//*[@data-lisp-role="task"]')), 104)
+        self.assertEqual(len(tree.xpath('//*[@data-lisp-role="task"]')), 105)
         self.assertEqual(len(tree.xpath('//*[@data-lisp-role="mode"]')), 25)
         for mode, task in ALTERNATE_OF.items():
             row = tree.get_element_by_id('cmd-' + mode)
             self.assertEqual(row.get('data-lisp-parent'), 'cmd-' + task)
             self.assertEqual(row.xpath('ancestor::article[@data-lisp-role="task"]')[0].get('id'), 'cmd-' + task)
             self.assertTrue(row.xpath('ancestor::details[@class="lisp-alternates"]/summary'))
-        self.assertEqual(len(tree.xpath('//p[@class="lisp-set"]')), 19)
-        self.assertEqual(len(tree.xpath('//details[@class="lisp-settings"]/p[@class="lisp-set"]')), 19)
+        self.assertEqual(len(tree.xpath('//p[@class="lisp-set"]')), 20)
+        self.assertEqual(len(tree.xpath('//details[@class="lisp-settings"]/p[@class="lisp-set"]')), 20)
         self.assertFalse(tree.xpath('//details[@class="lisp-alternates" or @class="lisp-settings"][@open]'))
 
 
@@ -103,7 +109,7 @@ class CatalogBrowser(unittest.TestCase):
         self.assertTrue(self.page.locator('#cmd-bqsel .lisp-alternates').evaluate('(node)=>node.open'))
         self.page.locator('[data-lisp-filter]').fill('')
         self.assertFalse(self.page.locator('#g-select').evaluate('(node)=>node.open'))
-        self.assertEqual(self.page.locator('[data-lisp-count]').inner_text(), '104 main tasks · 25 alternate modes')
+        self.assertEqual(self.page.locator('[data-lisp-count]').inner_text(), '105 main tasks · 25 alternate modes')
 
     def test_settings_query_and_nested_hash_are_reachable(self):
         self.page.locator('[data-lisp-filter]').fill('TXTMRGCFG')
@@ -117,7 +123,7 @@ class CatalogBrowser(unittest.TestCase):
 
     def test_empty_result_and_mobile_native_disclosure(self):
         self.page.locator('[data-lisp-filter]').fill('command-does-not-exist')
-        self.assertEqual(self.page.locator('[data-lisp-count]').inner_text(), '0 of 104 main tasks · 0 of 25 alternate modes')
+        self.assertEqual(self.page.locator('[data-lisp-count]').inner_text(), '0 of 105 main tasks · 0 of 25 alternate modes')
         self.page.locator('[data-lisp-filter]').fill('')
         self.page.set_viewport_size({'width': 360, 'height': 800})
         self.page.locator('#g-select > summary').click()

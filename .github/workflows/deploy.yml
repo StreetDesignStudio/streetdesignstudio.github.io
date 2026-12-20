@@ -37,6 +37,8 @@ jobs:
           python -m unittest pipeline.test_blocklab_legacy_assets
           python pipeline/test_cmdecho_hardening.py
           python pipeline/test_blkmrg_hardening.py
+          python pipeline/test_vbuf.py
+          PYTHONPATH=pipeline python -m unittest pipeline.test_autolisp_catalog_ui.CatalogStructure
           python pipeline/test_sds_autolisp_runtime.py
       - uses: actions/setup-node@v4
         with:
@@ -57,6 +59,7 @@ jobs:
           python pipeline/test_ladot_type_b.py
           node pipeline/test_ladot_type_b.mjs
           npm install --prefix "$RUNNER_TEMP/sds-playwright" --no-audit --no-fund --ignore-scripts playwright-core@1.62.1
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_lisp_kits.mjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_sign_editor.mjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_west.mjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_library_shell.mjs
