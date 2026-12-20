@@ -16,6 +16,19 @@ assert(editorSource.includes('/js/sign-official.json?v='+shortHash(root+'/sign-o
 assert(!/Arial bold|Arial regular|Unverified concept/.test(editorSource),'non-FHWA lettering or concept wording remains');
 const official=JSON.parse(readFileSync(root+'/sign-official.json'));
 const alphabet=JSON.parse(readFileSync(root+'/sign-alphabets.json')).series;
+const d13=official.templates.find(t=>t.code==='D1-3');
+assert(d13,'D1-3 three-line destination template is present');
+assert.equal(createHash('sha256').update(readFileSync('data/reference/shs-2024-faces/D01-03.svg')).digest('hex'),
+  '7bdc18445c14b7caf9f5a7f0cbdfb9b11d120112c4bb66b81656ead47f9ceb0d','D1-3 is the byte-exact pinned face');
+assert.deepEqual(d13.slots.map(s=>[s.id,s.series,s.cap,s.baseline]),[
+  ['line1','D',8,1026],['line2','D',8,2448],['line3','D',8,3870]
+],'D1-3 keeps the three official 8-inch Series D baselines');
+assert.deepEqual(d13.slots[2].fixedAfter,{span:[4105.19,4969.19],gap:891.36},'D1-3 derives the lower-arrow clearance from the official face');
+assert.equal(d13.slots[2].limits[1],d13.slots[2].right,'D1-3 bottom text grows before the fixed lower arrow');
+assert.deepEqual(d13.shapes.filter(s=>s.d.includes('1413.0')||s.d.includes('2835.0')).map(s=>s.d),[
+  'M18.0 1413.0L5598.0 1413.0L5598.0 1485.0L18.0 1485.0Z',
+  'M18.0 2835.0L5598.0 2835.0L5598.0 2907.0L18.0 2907.0Z'
+],'D1-3 keeps both official divider bands');
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
 try{
   const page=await browser.newPage({viewport:{width:1120,height:870}});
@@ -43,6 +56,42 @@ try{
   const legends=()=>d.locator('.se-stage svg g[data-slot]').evaluateAll(gs=>gs.map(g=>g.getAttribute('aria-label')));
   const box=id=>d.locator('.se-stage svg g[data-slot="'+id+'"]').evaluate(g=>{const b=g.getBBox(),m=g.getCTM(),s=g.ownerSVGElement.getCTM().inverse().multiply(m);
     const p=[new DOMPoint(b.x,b.y),new DOMPoint(b.x+b.width,b.y+b.height)].map(q=>q.matrixTransform(s));return [p[0].x,p[0].y,p[1].x,p[1].y];});
+  const download=async format=>{
+    const [file]=await Promise.all([page.waitForEvent('download'),d.locator('[data-export='+format+']').click()]);
+    return readFileSync(await file.path());
+  };
+  const polylines=data=>{
+    const lines=data.replaceAll('\r','').split('\n').map(s=>s.trim()),result=[];
+    let entity=[];
+    const flush=()=>{
+      if(entity[0]?.[1]!=='LWPOLYLINE')return;
+      const points=[];let x=null;
+      for(const [key,value] of entity){
+        if(key==='10')x=+value;
+        else if(key==='20'&&x!==null){points.push([x,+value]);x=null;}
+      }
+      result.push({layer:entity.find(([key])=>key==='8')?.[1],points});
+    };
+    for(let i=0;i<lines.length-1;i+=2){if(lines[i]==='0'){flush();entity=[];}entity.push([lines[i],lines[i+1]]);}
+    flush();return result;
+  };
+  const layers=data=>polylines(data).reduce((count,e)=>(count[e.layer]=(count[e.layer]||0)+1,count),{});
+  const bounds=items=>{
+    const points=items.flatMap(item=>item.points);
+    return [Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))];
+  };
+  const assertD13Cad=(data,width,label)=>{
+    const sign=polylines(data).filter(e=>e.layer==='P-SIGN');
+    const boxes=sign.map(e=>bounds([e]));
+    const dividers=boxes.filter(b=>Math.abs(b[0]-.25)<.02&&Math.abs(b[2]-(width-.25))<.02&&Math.abs((b[3]-b[1])-1)<.02);
+    assert.equal(dividers.length,2,label+' keeps two full-width divider bands');
+    assert(dividers.some(b=>Math.abs(b[1]-39.375)<.02&&Math.abs(b[3]-40.375)<.02),label+' upper divider');
+    assert(dividers.some(b=>Math.abs(b[1]-19.625)<.02&&Math.abs(b[3]-20.625)<.02),label+' lower divider');
+    const top=bounds(sign.filter((e,i)=>boxes[i][0]>10&&boxes[i][2]<20&&boxes[i][1]>43&&boxes[i][3]<56));
+    assert(top.every((v,i)=>Math.abs(v-[10.954,43.75,18.954,55.75][i])<.03),label+' fixed up arrow');
+    const bottom=bounds(sign.filter((e,i)=>boxes[i][0]>width/2&&boxes[i][1]>6&&boxes[i][3]<15));
+    assert(bottom.every((v,i)=>Math.abs(v-[width-20.983,6.25,width-8.983,14.25][i])<.03),label+' shifted fixed right arrow');
+  };
   // Official types first, custom panel last and labeled.
   const options=await field('type').locator('option').evaluateAll(os=>os.map(o=>o.value));
   assert.deepEqual(options.slice(0,-1),official.templates.map(t=>t.code));
@@ -121,6 +170,71 @@ try{
   assert.equal(await d.locator('[data-arrow=arrow] option').count(),3);
   await field('type').selectOption('R7-2a');
   assert.equal(await d.locator('[data-arrow=arrow] option').count(),2);
+  // Three-line guide: exact Series D line spacing and fixed vertical/bottom
+  // arrows, with only the horizontal middle arrow offered as a simple choice.
+  await field('type').selectOption('D1-3');
+  assert.equal(await field('size').textContent(),'78 × 60 in');
+  assert.equal(await d.locator('input[data-slot]').count(),3);
+  assert.equal(await d.locator('[data-arrow]').count(),1);
+  const d13Boxes={
+    line1:[2084.72,441,4330.92,1034.92],
+    line2:[2086.81,1872,4969.19,2456.92],
+    line3:[802.92,3285.08,3213.83,4032]
+  };
+  for(const [id,expected] of Object.entries(d13Boxes)){
+    const actual=await box(id);
+    assert(actual.every((value,i)=>Math.abs(value-expected[i])<1.5),'D1-3 '+id+' official placement '+actual);
+  }
+  const d13Left=await arrowX();
+  await d.locator('[data-arrow=arrow2]').selectOption('right');
+  assert(Math.abs(await arrowX()+d13Left)<1,'D1-3 middle arrow mirrored');
+  await d.locator('input[data-slot=line2]').fill('San Francisco');
+  const d13Size=await field('size').textContent();
+  assert.match(d13Size,/^\d+ × 60 in$/);
+  assert(+d13Size.split(' ')[0]>78,'D1-3 long middle destination lengthens panel');
+  for(const id of ['line1','line3']){
+    const actual=await box(id);
+    assert(Math.abs(actual[1]-d13Boxes[id][1])<1.5&&Math.abs(actual[3]-d13Boxes[id][3])<1.5,'D1-3 other line spacing stays fixed');
+  }
+  await d.locator('input[data-slot=line2]').fill('Hanover');
+  const fixedLowerArrow=()=>svg().evaluate(s=>{
+    const paths=[...s.querySelector(':scope > g:first-of-type').querySelectorAll('path,rect,polygon,polyline,circle,ellipse,line')].map(path=>path.getBBox())
+      .filter(b=>b.x>s.viewBox.baseVal.width/2&&b.y>3000&&b.width<1000&&b.height<1000);
+    return [Math.min(...paths.map(b=>b.x)),Math.min(...paths.map(b=>b.y)),Math.max(...paths.map(b=>b.x+b.width)),Math.max(...paths.map(b=>b.y+b.height))];
+  });
+  const lowerOfficial=await fixedLowerArrow();
+  let d13BottomWidth=0;
+  for(const [value,expectedWidth] of [['Beaverton',93],['Sacramento',102]]){
+    await d.locator('input[data-slot=line3]').fill(value);
+    const size=await field('size').textContent();
+    assert.match(size,/^\d+ × 60 in$/);
+    d13BottomWidth=+size.split(' ')[0];
+    assert.equal(d13BottomWidth,expectedWidth,'D1-3 '+value+' widens to the next whole-inch panel');
+    const delta=(d13BottomWidth-78)*72,arrow=await fixedLowerArrow(),legend=await box('line3');
+    assert(Math.abs(arrow[0]-lowerOfficial[0]-delta)<1&&Math.abs(arrow[2]-lowerOfficial[2]-delta)<1,'D1-3 '+value+' shifts lower arrow with panel '+JSON.stringify({lowerOfficial,arrow,delta}));
+    assert(arrow[0]-legend[2]>=d13.slots[2].fixedAfter.gap-1,'D1-3 '+value+' preserves official lower-arrow gap');
+  }
+  // Export D1-3 itself, not only the one-line guide template. Check its fixed
+  // arrows and both dividers in SVG, DXF and the decoded DWG round trip.
+  const d13Delta=(d13BottomWidth-78)*72;
+  const d13Svg=(await download('svg')).toString();
+  assert(d13Svg.includes('<title>D1-3 · FHWA 2024 SHS layout</title>')&&d13Svg.includes('width="'+d13BottomWidth+'in"'));
+  assert(d13Svg.includes('M18.0 1413.0L'+(5598+d13Delta)+' 1413.0L'+(5598+d13Delta)+' 1485.0L18.0 1485.0Z'));
+  assert(d13Svg.includes('M18.0 2835.0L'+(5598+d13Delta)+' 2835.0L'+(5598+d13Delta)+' 2907.0L18.0 2907.0Z'));
+  assert(d13Svg.includes('M968.75 688.5L1184.75 688.5L1184.75 1170.0L968.75 1170.0Z'),'D1-3 SVG fixed up arrow');
+  assert(d13Svg.includes('M1318.64 772.55C1322.0 773.53'),'D1-3 SVG fixed up arrowhead');
+  assert(d13Svg.includes('M'+(4105.19+d13Delta)+' 3474.03L'+(4586.7+d13Delta)+' 3474.03L'+(4586.7+d13Delta)+' 3690.03L'+(4105.19+d13Delta)+' 3690.03Z'),'D1-3 SVG shifted fixed right arrow');
+  assert(d13Svg.includes('M'+(4502.64+d13Delta)+' 3823.92C'+(4501.66+d13Delta)+' 3827.28'),'D1-3 SVG shifted fixed right arrowhead');
+  const d13Dxf=(await download('dxf')).toString();
+  assertD13Cad(d13Dxf,d13BottomWidth,'D1-3 DXF');
+  const d13Dwg=await download('dwg');
+  assert.equal(d13Dwg.subarray(0,6).toString(),'AC1015');
+  const d13Decoded=await page.evaluate(async bytes=>{
+    const {decodeDwg}=await import('/cad-codec/codec.js');
+    return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
+  },[...d13Dwg]);
+  assertD13Cad(d13Decoded,d13BottomWidth,'D1-3 decoded DWG');
+  assert.deepEqual(layers(d13Decoded),layers(d13Dxf));
   // Speed limit: numerals stay 12 in Series E(M).
   await field('type').selectOption('R2-1');
   await d.locator('input[data-slot=speed]').fill('25');
@@ -144,17 +258,6 @@ try{
   assert(arrowLeft-textRight>=officialGap-1,'legend keeps the official arrow gap');
   assert.equal(await svg().getAttribute('width'),width+'in');
   // Exports: SVG, DXF and DWG keep the official outlines and FHWA letter loops.
-  const download=async format=>{
-    const [file]=await Promise.all([page.waitForEvent('download'),d.locator('[data-export='+format+']').click()]);
-    return readFileSync(await file.path());
-  };
-  const layers=data=>{
-    const lines=data.replaceAll('\r','').split('\n').map(s=>s.trim()),count={};
-    let entity=[];
-    const flush=()=>{if(entity[0]?.[1]==='LWPOLYLINE'){const l=entity.find(([k])=>k==='8')?.[1];count[l]=(count[l]||0)+1;}};
-    for(let i=0;i<lines.length-1;i+=2){if(lines[i]==='0'){flush();entity=[];}entity.push([lines[i],lines[i+1]]);}
-    flush();return count;
-  };
   const svgFile=(await download('svg')).toString();
   assert(svgFile.includes('FHWA 2024 SHS layout')&&svgFile.includes('width="'+width+'in"'));
   const dxf=(await download('dxf')).toString();

@@ -1,61 +1,61 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "b914924b03793fd912b1de48ad71e827f2c22334",
-  "purpose": "Add bounded source, sheet, geometry and embedded-preview evidence to the existing City of Beaverton 2085 Speed Table with Crosswalk PDF/DWG pair while explicitly recording blocked browser and unrun native AutoCAD gates",
+  "baseline_commit": "40bfeb4fde38eeb4aecef687eb9605c4c2fa5fe3",
+  "purpose": "Publish the exact FHWA D1-3 three-line destination editor with measured Series D lettering, fixed-arrow clearance, whole-inch panel stretch and browser-verified SVG/DXF/DWG geometry while leaving native AutoCAD insertion, plot and re-save explicitly unrun",
   "changes": {
-    "data/reference/library-nav-versions.json": {
-      "before": "2fd3b53e3bf27befb46996d9917bc13a7c45aff39ad83c633f4e7b54dc513ce3",
-      "after": "f5f80b2f3c0cbad05b648d6793fce310a9f7a7b71f9135afd296f24e2b07da4e"
+    "data/reference/shs-2024-faces/D01-03.svg": {
+      "before": null,
+      "after": "7bdc18445c14b7caf9f5a7f0cbdfb9b11d120112c4bb66b81656ead47f9ceb0d"
     },
     "data/reference/targeted-release.json": {
-      "before": "a651ecd18f3cdf004c16e3ab19c892b52e03869944a3c9504ebfd93ab66c387a",
+      "before": "15a5ce1974cd18a7822e939cd83e19288c3edbca1ffd8d3326a03874d795169e",
       "after": "$manifest"
     },
-    "pipeline/test_west.mjs": {
-      "before": "940dfecbc0bd45637ad32c0d2aca022195a2032f61fcd517419fc0c0d26cd86b",
-      "after": "e9cbbc63249d128793faa603f5c6448ddf90a6f4c7e18789650433f914cd9502"
+    "pipeline/CAD-BLOCKS.md": {
+      "before": "e847ddc52ed115b0029a96723f1170261808559137e92b5ae0a3e7986d1edbc6",
+      "after": "65827db31ccc1dfecaa8d5471fed4ce8d49f5ab7081442645f6feeb1b89f6ab3"
+    },
+    "pipeline/build_official_sign_templates.py": {
+      "before": "480faf33984e9ff9a32ff9b138d6e647e5060fbd7a5fea8b75f79a9cc5d5a47d",
+      "after": "163d62e6866f3c5517a02df21a5aaa8809c4c8ea7cfc272ccecfd975751d7e04"
+    },
+    "pipeline/test_sign_editor.mjs": {
+      "before": "ef404f6b192fc54d4d3af8dbb1a2b74a1303170e8a5d91fe5b8b1aa20102a550",
+      "after": "bb82fb1c4b3fa6bcbac33d73a8916e6b9632b8e5ad042e6b97b17e8c552f3762"
     },
     "public/js/library.js": {
-      "before": "e7351b7a7ccfae17f303c0c75840825d6f8a54f25b6d990008767fb3cae3e5ec",
-      "after": "3ccbeb33ef5412ac550629854883e17f2d4d328b8a977c53de83dddc3497b94f"
+      "before": "3ccbeb33ef5412ac550629854883e17f2d4d328b8a977c53de83dddc3497b94f",
+      "after": "3faa81945dfdf247e5ed4d31a02aad92fba4933b01adf5bbeac4cc0716afabf7"
     },
-    "public/js/west-index.json": {
-      "before": "46a9bb67b5808ee7666e6a71d1ba0396e1bd079e3e18178d5c86544a35cfc468",
-      "after": "6c9ee79e980fdd58e0d3105dca1d2f7249871cae3d998d2129aedd4f1b8ce9ab"
+    "public/js/sign-editor.js": {
+      "before": "836f0a3c97b73ec2ac28bdec7759f898d20ab3fcfd18ccaacc92df408f214b4c",
+      "after": "b241e2d5bf2f2f1a9bcfd01d08450df58f4cec336cd13eb090677862f6635741"
     },
-    "public/js/west.js": {
-      "before": "4875ffafbf3ac36a0308155eaa514e1a85fd77efa27581c84c912a67274e952c",
-      "after": "9bcc1ada698d8a657974009672bd41c136ba11afabe5f7d19467261881178798"
+    "public/js/sign-official.json": {
+      "before": "2b51deec0c7ddc2d58b722e0a46315abbff7a4e94fa68606b3fadb752a03f2b2",
+      "after": "d512378a1cb5c7d5f9a0981df3ada6d7ffa9d07fab805156ec7fc61a9e972717"
     }
   },
   "source_inputs": {
-    "pipeline/build_state_pages.py": "9836d03bc9aba5a1a6fa448d54cf9e8a8c84dfa34773d23ee8626f2f9b4ae461",
-    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
-    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
-    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
-    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
-    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
+    "public/cad-codec/codec.js": "3138e6bf03d4a9bb63f3150f0366a656c109be4213a5c7c35db0718fc616436c",
+    "public/cad-legend/template.dxf.in": "0852b9291fc8abf5c1c51ddee329db941d9178e49470734a394a7068677687cc",
+    "public/js/sign-alphabets.json": "7dce3fd44a239ec1e14b4ad92f1d6ce18a796f4b425ee0b14c0059d8eca3fabd",
+    "public/js/sign-editor.css": "d2f49c5a7e7a9f8fcfb43e071f377f436bcdc907df2a9f1611f9ef1bbda5daa4"
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-index.json",
-        "public/js/west.js"
+        "public/js/sign-editor.js",
+        "public/js/sign-official.json"
       ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/library-nav-versions.json"
-    },
-    {
-      "type": "state_pages",
-      "expected_pages": 83,
-      "expected_records": 7500,
-      "minimum_sidebar_pages": 0
     }
   ],
-  "checksum": "d1ff8f85f4c4c21d4326da50779d7d15ae6bda6fab7e2d28e9788a81a14c8073"
+  "verification": {
+    "browser": "D1-3 preview, exact line placement, Beaverton and Sacramento lower-arrow clearance, SVG/DXF/DWG exports, decoded DWG geometry and four viewports passed",
+    "native_autocad": "NOT RUN: insertion, plot and re-save remain release gates"
+  },
+  "checksum": "9cf23df0ac6bb330ea1b3b50409810d61091bf1c5efbf425571d9fc6ee7b14f6"
 }

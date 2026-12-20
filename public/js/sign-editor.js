@@ -45,7 +45,7 @@
   let officialSet={},officialFailed=false,officialLoad=null;
   const officialBox=field('official');
   function fetchOfficial(){
-    officialLoad??=fetch('/js/sign-official.json?v=2b51deec0c7d').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
+    officialLoad??=fetch('/js/sign-official.json?v=d512378a1cb5').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
       if(!Array.isArray(data.templates)||!data.templates.length)throw Error();
       const groups=new Map();
       for(const t of data.templates){
