@@ -1285,6 +1285,20 @@ class PagefindReleaseTests(unittest.TestCase):
             release.apply_operations(self.repo, self.output, manifest)
 
 
+    def test_production_baseline_entry_is_exactly_pinned(self):
+        observed = ('{"version":"1.6.0","languages":{"en":{"hash":"en_ec15f5c228",'
+                    '"wasm":"en","page_count":2851}},"include_characters":["_","‿","⁀",'
+                    '"⁔","︳","︴","﹍","﹎","﹏","＿"]}').encode()
+        self.assertEqual(len(observed), 174)
+        self.assertEqual(release.digest(observed),
+                         '73f5bfac9bbf814022f9fcd5335b4d270830e85d09fef54df13390f3857cc526')
+        self.assertEqual(json.loads(observed)['languages']['en'],
+                         {'hash': 'en_ec15f5c228', 'wasm': 'en', 'page_count': 2851})
+        config = json.loads((Path(__file__).resolve().parents[1] /
+                             'data/reference/pagefind-release.json').read_text())
+        self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
+
+
 class StatePagesReleaseTests(unittest.TestCase):
     def test_state_pages_operation_runs_before_pagefind_reindex(self):
         with tempfile.TemporaryDirectory(prefix='sds-targeted-states-') as tmp:

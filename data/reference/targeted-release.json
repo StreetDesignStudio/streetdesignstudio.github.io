@@ -75,10 +75,15 @@
     "pipeline/test_sign_editor.mjs": {
       "before": "2db36295d37abbdd88db01bb60fc172b0ecb1194defa2d1e937c3b60680df1d1",
       "after": "030c363532c20b793b47901e9eab13477c0543003177f2695d0a816e0149e607"
+    },
+    "data/reference/pagefind-release.json": {
+      "before": "9e2bc4702b717cdba4de18f8a42ec216dd3364c024e2b4d0222ddc8c5eda331d",
+      "after": "1074a9336c89ae0a93f16a498c22f68f27561589894dd6effd7ac915754e9073"
+    },
+    "pipeline/test_targeted_publish.py": {
+      "before": "b4cdc0e450cc5a7a0c666dc82e963d2dc549467220b1aa3c4788017b2bfee36f",
+      "after": "a4dbf0c43790f6fdc9ec77209367d0452ee364104efbe70c8f97745fc42845c8"
     }
-  },
-  "source_inputs": {
-    "data/reference/pagefind-release.json": "9e2bc4702b717cdba4de18f8a42ec216dd3364c024e2b4d0222ddc8c5eda331d"
   },
   "operations": [
     {
@@ -110,5 +115,5 @@
     "catalog_and_packages": "PASS: one new catalog task, EASYCREATE six-main-task and 12-command card/menu parity, SVG art, standalone/suite byte parity, EASYCREATE and all-suite ZIP parity, direct link, local catalog interactions and kit-builder browser checks",
     "native_autocad": "NOT RUN: feet and inches hosts, static and dynamic sample blocks, all preselection paths, straight and curved guides, duplicate-safe rerun, no-plot behavior, cancel/error restoration, one-step UNDO, save/reopen and restart rerun"
   },
-  "checksum": "e5a31e67c01622ad606c97bd73f22efb71bdf41052943419fedd9fd77584a9b7"
+  "checksum": "4d6466cbc1a5850542d46e1e9c834d109729007edf106a6633f760a56fb25ad5"
 }
