@@ -224,7 +224,9 @@ assert.deepEqual(wsdotK801002QA.nativeAutoCAD,{
 });
 assert.deepEqual(wsdotK801002QA.nativeMicroStation,{open:'NOT RUN',display:'NOT RUN',edit:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN'});
 assert.ok(wsdotK801002Dwg.exportHold.startsWith('Working DXF withheld.')&&
-  wsdotK801002.contextNote.includes('far')&&wsdotK801002.contextNote.includes('no regional or native-completion credit'));
+  wsdotK801002.contextNote.includes('full model-space sheet far from the origin near X 99,829')&&
+  wsdotK801002.contextNote.includes('Y 99,953–102,076 feet')&&
+  wsdotK801002.contextNote.includes('no regional or native-completion credit'));
 
 const zipArchives=rows.filter(r=>r.cad?.format==='ZIP');
 const archiveClass=r=>[...archiveNativeFormats(r)].sort().join('+')||'unknown';
