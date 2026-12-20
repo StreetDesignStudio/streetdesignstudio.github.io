@@ -1,32 +1,40 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "b914924b03793fd912b1de48ad71e827f2c22334",
-  "purpose": "Add bounded source, sheet, geometry and embedded-preview evidence to the existing City of Beaverton 2085 Speed Table with Crosswalk PDF/DWG pair while explicitly recording blocked browser and unrun native AutoCAD gates",
+  "baseline_commit": "40bfeb4fde38eeb4aecef687eb9605c4c2fa5fe3",
+  "purpose": "Publish verified Dublin GSI-2D PDF/DWG source-pair evidence, including the signed-PDF versus editable-template distinction, decoder disagreement and explicit browser/native AutoCAD gates",
   "changes": {
+    "data/reference/dublin-gsi2d-evidence.json": {
+      "before": null,
+      "after": "365699b36d9f52782c81fd82bf675c9a61961bb84446495b9438c5fb32ef9f14"
+    },
     "data/reference/library-nav-versions.json": {
-      "before": "2fd3b53e3bf27befb46996d9917bc13a7c45aff39ad83c633f4e7b54dc513ce3",
-      "after": "f5f80b2f3c0cbad05b648d6793fce310a9f7a7b71f9135afd296f24e2b07da4e"
+      "before": "f5f80b2f3c0cbad05b648d6793fce310a9f7a7b71f9135afd296f24e2b07da4e",
+      "after": "df632bcdb7571ec4d4938b7a358cb16e4e7fa432da31582ad912c5659d28f68e"
     },
     "data/reference/targeted-release.json": {
-      "before": "a651ecd18f3cdf004c16e3ab19c892b52e03869944a3c9504ebfd93ab66c387a",
+      "before": "15a5ce1974cd18a7822e939cd83e19288c3edbca1ffd8d3326a03874d795169e",
       "after": "$manifest"
     },
+    "pipeline/test_state_pages.py": {
+      "before": "22182426624549c803536613ca14dfc0266c10fa76ddd900e9ecf7e0da8c0580",
+      "after": "2dc5f223970c2d8d2ee3765812c9cc9c93d5ae2bd6afbc9da0542e490c9b7860"
+    },
     "pipeline/test_west.mjs": {
-      "before": "940dfecbc0bd45637ad32c0d2aca022195a2032f61fcd517419fc0c0d26cd86b",
-      "after": "e9cbbc63249d128793faa603f5c6448ddf90a6f4c7e18789650433f914cd9502"
+      "before": "e9cbbc63249d128793faa603f5c6448ddf90a6f4c7e18789650433f914cd9502",
+      "after": "c6c86e7fcb95252c36f21a735636857837a797c07d80d117150bc4a3a2c74657"
     },
     "public/js/library.js": {
-      "before": "e7351b7a7ccfae17f303c0c75840825d6f8a54f25b6d990008767fb3cae3e5ec",
-      "after": "3ccbeb33ef5412ac550629854883e17f2d4d328b8a977c53de83dddc3497b94f"
+      "before": "3ccbeb33ef5412ac550629854883e17f2d4d328b8a977c53de83dddc3497b94f",
+      "after": "c802f85267912331f29db0870bb9d8219b917309c527d3c1a17bec9008f6c2ab"
     },
     "public/js/west-index.json": {
-      "before": "46a9bb67b5808ee7666e6a71d1ba0396e1bd079e3e18178d5c86544a35cfc468",
-      "after": "6c9ee79e980fdd58e0d3105dca1d2f7249871cae3d998d2129aedd4f1b8ce9ab"
+      "before": "6c9ee79e980fdd58e0d3105dca1d2f7249871cae3d998d2129aedd4f1b8ce9ab",
+      "after": "24d15b31586215aa823077bd756496e4d6e66cc5e12a8f23fafd7aa1fcc3e351"
     },
     "public/js/west.js": {
-      "before": "4875ffafbf3ac36a0308155eaa514e1a85fd77efa27581c84c912a67274e952c",
-      "after": "9bcc1ada698d8a657974009672bd41c136ba11afabe5f7d19467261881178798"
+      "before": "9bcc1ada698d8a657974009672bd41c136ba11afabe5f7d19467261881178798",
+      "after": "1da1b2c9ad904c2c764c56f8ce87430788ec02195811de19237ea3879f292149"
     }
   },
   "source_inputs": {
@@ -57,5 +65,5 @@
       "minimum_sidebar_pages": 0
     }
   ],
-  "checksum": "d1ff8f85f4c4c21d4326da50779d7d15ae6bda6fab7e2d28e9788a81a14c8073"
+  "checksum": "1be5975b1f6fa327ae1de2e24199b74a5597c5873dd8e669af62c2ca5df34ff5"
 }

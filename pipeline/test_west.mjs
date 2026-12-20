@@ -10,6 +10,8 @@ const dir=existsSync('public/js/west.js')?resolve('public/js'):resolve('sds/publ
 const read=name=>readFileSync(resolve(dir,name),'utf8');
 const data=read('west-index.json'),oakData=read('west-oak-lodge.json'),sfpucData=read('west-sfpuc-rwh.json');
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
+const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
+  'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
 const baseRows=JSON.parse(data),rows=[...baseRows,...JSON.parse(oakData),...JSON.parse(sfpucData)];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -149,6 +151,37 @@ assert.ok(stanford.contextNote.includes('unitless INSUNITS')&&stanford.contextNo
   stanford.contextNote.includes('SDS browser preview/export')&&stanford.contextNote.includes('NOT RUN'));
 assert.ok(stanford.cad.exportHold.startsWith('Working DXF withheld.')&&stanford.cad.exportHold.includes('322 import fixes'));
 assert.equal(stanford.sourceUrl,'https://mapsandrecords.stanford.edu/facilities-design-guidelines/available-drawings');
+const dublinGsi2d=rows.find(r=>r.agency==='City of Dublin'&&r.code==='GSI-2D');
+assert.ok(dublinGsi2d,'Dublin GSI-2D missing');
+assert.deepEqual([
+  dublinGsi2d.pdf,dublinGsi2d.sheetHash,dublinGsi2d.sheetBytes,dublinGsi2d.cad.format,
+  dublinGsi2d.cad.url,dublinGsi2d.cad.sha256,dublinGsi2d.cad.bytes,dublinGsi2d.cad.version,
+  dublinGsi2d.cad.insunits,dublinGsi2d.cad.insbase
+],[
+  dublinEvidence.official_pdf.url,dublinEvidence.official_pdf.sha256,dublinEvidence.official_pdf.bytes,'DWG',
+  dublinEvidence.official_dwg.url,dublinEvidence.official_dwg.sha256,dublinEvidence.official_dwg.bytes,
+  dublinEvidence.official_dwg.version,dublinEvidence.official_dwg.insunits,dublinEvidence.official_dwg.insbase
+]);
+const dublinQA=dublinGsi2d.cad.qa;
+assert.deepEqual([
+  dublinQA.profile,dublinQA.modelRecords,dublinQA.expandedQuickViewEntities,dublinQA.layerCount,
+  dublinQA.embeddedPreviewStatus,dublinQA.headlessInspection.status,dublinQA.independentReader.status,
+  dublinQA.conversion.status
+],[
+  'dublin-gsi2d-v1',913,1083,26,'NOT OBSERVED','PASS_NON_NATIVE_WITH_LIMITS','FAIL','WITHHELD'
+]);
+assert.deepEqual(dublinQA.textAgreement,{
+  title:'BIORETENTION AREA: WITH BIKE LANE PLAN VIEW',code:'GSI-2D',scale:'NOT TO SCALE',
+  date:'DECEMBER 22, 2025',notes:7,matchesPdfGeometry:true,plotIdentical:false
+});
+assert.deepEqual(dublinQA.browser,{preview:'NOT RUN',export:'NOT RUN',downloadMatch:'NOT RUN'});
+assert.deepEqual(dublinQA.nativeAutoCAD,{insertion:'NOT RUN',scaleCheck:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN'});
+assert.equal(Object.values(dublinQA.entityTypes).reduce((a,b)=>a+b,0),1074);
+assert.equal(Object.values(dublinQA.paperLayouts['GSI-2D Bioretention Area with Bike Lane Plan View']).reduce((a,b)=>a+b,0),161);
+assert.ok(dublinGsi2d.contextNote.includes('metadata incorrectly names GSI-9')&&
+  dublinGsi2d.contextNote.includes('NOT FOR CONSTRUCTION')&&dublinGsi2d.contextNote.includes('NOT RUN'));
+assert.ok(dublinGsi2d.cad.exportHold.startsWith('Working DXF withheld.')&&
+  dublinGsi2d.cad.exportHold.includes('17 multileaders')&&dublinGsi2d.cad.exportHold.includes('1,056 records versus 1,072'));
 const beaverton4070=rows.find(r=>r.agency==='City of Beaverton'&&r.code==='4070');
 assert.ok(beaverton4070,'Beaverton 4070 missing');
 assert.deepEqual([
@@ -743,8 +776,21 @@ try{
   await fit(320);await fit(1440);await click('Reset');
   console.log('PASS Bellevue pairs and exclusions, archived drawing paths, page links, search and CSV');
   await search.fill('Dublin GSI-2D');await count(1);
-  assert.equal(await card.first().getByText('Design guide',{exact:true}).getAttribute('href'),'https://www.dublin.ca.gov/DocumentCenter/View/43756/City-of-Dublin-GSI-pg-1-5#page=3');
-  assert.equal(await card.first().locator('a.wc-download').getAttribute('href'),rows.find(x=>x.agency==='City of Dublin'&&x.code==='GSI-2D').cad.url);
+  const dublinCard=card.first(),dublinPanel=dublinCard.locator('.wc-cad-qa');
+  assert.equal(await dublinCard.getByText('Design guide',{exact:true}).getAttribute('href'),'https://www.dublin.ca.gov/DocumentCenter/View/43756/City-of-Dublin-GSI-pg-1-5#page=3');
+  assert.equal(await dublinCard.locator('a.wc-download').getAttribute('href'),dublinGsi2d.cad.url);
+  assert.equal(await dublinPanel.count(),1);
+  assert.equal(await dublinPanel.locator(':scope > summary').innerText(),'Stored DWG inspection · 913 model records');
+  await dublinPanel.locator(':scope > summary').click();
+  const dublinText=await dublinCard.innerText();
+  assert.ok(dublinText.includes('metadata incorrectly names GSI-9'));
+  assert.ok(dublinText.includes('Working DXF withheld.')&&dublinText.includes('17 multileaders'));
+  assert.ok(dublinText.includes('Embedded preview · NOT OBSERVED'));
+  assert.ok(dublinText.includes('Headless inspection · PASS_NON_NATIVE_WITH_LIMITS · LibreDWG through fp-cad-convert'));
+  assert.ok(dublinText.includes('SDS browser · preview NOT RUN · export NOT RUN · download match NOT RUN'));
+  assert.ok(dublinText.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · scale NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
+  assert.ok(dublinText.includes('Entity inventory · 12 types'));
+  await fit(320);await fit(1440);await click('Reset');
   for(const r of desMoines){
     await search.fill(r.code);await count(1);
     const dm=card.first(),qa=dm.locator('.wc-cad-qa');

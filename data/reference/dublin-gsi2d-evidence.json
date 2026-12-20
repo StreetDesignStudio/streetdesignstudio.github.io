@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-12-19",
+  "agency": "City of Dublin",
+  "code": "GSI-2D",
+  "source_page": "https://www.dublin.ca.gov/341/Standard-Plans",
+  "official_pdf": {
+    "url": "https://www.dublin.ca.gov/DocumentCenter/View/43779/GSI-2D-BIORETENTION-AREA-WITH-BIKE-LANE-PLAN-VIEW",
+    "content_type": "application/pdf",
+    "content_disposition": "GSI-2D BIORETENTION AREA WITH BIKE LANE PLAN VIEW.pdf",
+    "bytes": 327188,
+    "sha256": "ef4da95b7454ed943479a953f759d41f6ae5130f0278dfb692da49c89d69b879",
+    "pages": 1,
+    "visible_title": "BIORETENTION AREA: WITH BIKE LANE PLAN VIEW",
+    "visible_code": "GSI-2D",
+    "visible_scale": "NOT TO SCALE",
+    "visible_date": "DECEMBER 22, 2025",
+    "metadata_title": "GSI-9 Bioretention Components Cleanout Detail",
+    "metadata_title_status": "MISMATCH — visible GSI-2D title block governs this record",
+    "sheet_context": "Note 7 identifies BASMAA Urban Greening Bay Area Typical GI Details Figure C-1.4 as the source. The sheet also requires GSI-1.1 and GSI-1.2, identifies a 1:5 maximum bike-lane shift, and labels the plan not to scale."
+  },
+  "official_dwg": {
+    "url": "https://www.dublin.ca.gov/DocumentCenter/View/43792/GSI_2D_Plan_View_Bike_Lane",
+    "content_type": "application/octet-stream",
+    "content_disposition": "GSI_2.D_Plan_View_Bike_Lane.dwg",
+    "bytes": 248124,
+    "sha256": "998e63a969a53244fcd0dc2661137b380d8f505f286fd26cf6f2a140804c4b75",
+    "version": "AC1024",
+    "insunits": 2,
+    "units": "feet",
+    "insbase": [0, 0, 0],
+    "layouts": {
+      "Model": 913,
+      "GSI-2D Bioretention Area with Bike Lane Plan View": 161
+    },
+    "layer_count": 26,
+    "xrefs": [],
+    "preservation_flags": {
+      "MULTILEADER": 17
+    },
+    "libredwg": {
+      "status": "PASS_NON_NATIVE",
+      "diagnostics": 8,
+      "audit_errors": 0,
+      "audit_fixes": 3
+    },
+    "libdxfrw": {
+      "status": "FAIL",
+      "model_and_paper_records": "1072 -> 1056",
+      "missing_multileaders": 17,
+      "detail": "Decoder disagreement; the working DXF is withheld."
+    },
+    "embedded_preview_status": "NOT OBSERVED",
+    "working_dxf_status": "WITHHELD"
+  },
+  "pair_review": {
+    "status": "PARTIAL",
+    "agreement": "The PDF and DWG agree on the visible sheet code, title, December 22, 2025 date, NTS scale, plan geometry and seven governing notes.",
+    "difference": "The official PDF is a signed issued sheet. The editable DWG is marked NOT FOR CONSTRUCTION and has an unsigned approval block. They are a companion source pair, not plot-identical files.",
+    "diagnostic_preview": {
+      "status": "PASS_NON_NATIVE_WITH_LIMITS",
+      "pages": 1,
+      "expanded_entities": 1083,
+      "limits": "The LibreDWG diagnostic plot preserves the plan and title block but has visible text collisions and substitutes Albert Sans. It is not a plot of record."
+    }
+  },
+  "delivery_gates": {
+    "browser_preview": "NOT RUN",
+    "browser_export": "NOT RUN",
+    "browser_download_match": "NOT RUN",
+    "native_autocad_insertion": "NOT RUN",
+    "native_autocad_scale": "NOT RUN",
+    "native_autocad_plot": "NOT RUN",
+    "native_autocad_save_reopen": "NOT RUN",
+    "native_autocad_round_trip": "NOT RUN"
+  }
+}

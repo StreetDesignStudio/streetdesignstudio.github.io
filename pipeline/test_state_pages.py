@@ -156,6 +156,11 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn('>PDF<', oakland)
             sacramento = (docs_root / 'states/california/city-of-sacramento/index.md').read_text(encoding='utf-8')
             self.assertIn('March 2025', sacramento)
+            dublin = (docs_root / 'states/california/city-of-dublin/index.md').read_text(encoding='utf-8')
+            self.assertIn('GSI-2D', dublin)
+            self.assertIn('metadata incorrectly names GSI-9', dublin)
+            self.assertIn('Working DXF withheld.', dublin)
+            self.assertIn('native AutoCAD insertion, scale, plot, save/reopen and round-trip are NOT RUN', dublin)
 
             # Verify zero invented external URLs and zero declutter banned strings.
             for md in md_files:
