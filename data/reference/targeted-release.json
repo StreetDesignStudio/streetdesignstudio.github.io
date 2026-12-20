@@ -1,40 +1,65 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "c177f42759e6dabd1e5c096656ea7126fc5d7164",
-  "purpose": "Replace the existing City of Beaverton 2086 row through one bounded shard with exact one-page PDF and AC1032 feet DWG identities, model-sheet context, cited 2085 and 2308 dependencies, navigation-only embedded preview, one-reader failure and withheld diagnostic DXF evidence; preserve counts and keep browser and native AutoCAD checks explicitly NOT RUN",
+  "baseline_commit": "9fb772db062280f7512ee7150ec3e6343e499aa5",
+  "baseline_evidence": {
+    "workflow_run": 50579917139,
+    "pages_artifact": {
+      "id": 17346613607,
+      "size_in_bytes": 270501547,
+      "digest": "sha256:57488ba11e53bcc7fc08cdcc0fca90b31d7cfd87b5b9446e46ee43073a98f31b"
+    },
+    "receipt_artifact": {
+      "id": 17347013625,
+      "size_in_bytes": 6913,
+      "digest": "sha256:d2f4a956d5c216e3a2203b5c529efd0d73641c67994f51d08b3592f5f9ec0ee3"
+    }
+  },
+  "purpose": "Publish the optional UCS-aware BLKMRG base-point control, matching EASYEDIT source, two rebuilt archives and the exact regression from the successfully deployed Beaverton 2086 baseline; preserve all regional records and keep native AutoCAD acceptance explicitly NOT RUN",
   "changes": {
-    "data/reference/library-nav-versions.json": {"before": "bb688152df498a932d9ef17e1b11b457d1abb750006734d2dd2fd8e3b4aff839", "after": "b8cab530804551bad8a7c68147a805464c6ed12714d8394126f0a20136a01b96"},
-    "data/reference/targeted-release.json": {"before": "4dab87479640581866574a0ff0c8c5365ceaa3633341e35aa00e66340bf6afd5", "after": "$manifest"},
-    "pipeline/build_state_pages.py": {"before": "2e047aecd96e110c296419a5cb9d7f538e1280fe6755737b0956f979787231e7", "after": "def9efb48db3d6a2057947b86a68cee609d80c62a491541b98c013e8a68c8f09"},
-    "pipeline/test_state_pages.py": {"before": "a0667e474460642688054139e985357bdfbe8e154617348259070fd3539bf06d", "after": "ef5e64dab06e75f824564436c76ff81de1f0222e8578253bc98a0b3755eb1b1d"},
-    "pipeline/test_targeted_publish.py": {"before": "a4dbf0c43790f6fdc9ec77209367d0452ee364104efbe70c8f97745fc42845c8", "after": "8e90909cdd7a6c4947b08830eec2ab3464eface5784349c588b384f92db7b6ba"},
-    "pipeline/test_west.mjs": {"before": "a56e59a7cce63a39b87f596b9a2e8a8416ad674b59406d81a01ce5dc27837559", "after": "c7ba7aedd5fa0289cadf7dccceac9fc8d93c1b14236971b5149fbc8ea2537e9f"},
-    "public/js/library.js": {"before": "b6e2a6385710358e6b7b23ac576455b530a16944b39e03d82790efd70a890d1b", "after": "e2a5cd612b7b567a2c2cbc058aaee2c1f9f0366a96b0104e4694fcb0ad8ea611"},
-    "public/js/west-beaverton-2086.json": {"before": null, "after": "f789991020b79b7b8938c11002bd45a90412618ef7718941f88696b88762dfc1"},
-    "public/js/west.js": {"before": "15544ca59ddbb91ed72a845e7fb4b01a7c74013afd80aa7d96224eda96adf9e0", "after": "cfcb6797bd63de5ef46aa53f0a3506c1729d9b8696626d7669dcbd8f9f5d7f91"}
+    "data/reference/targeted-release.json": {
+      "before": "c1ff1b17982dc0b240bb3fd4044ce0caee192558caa5b0fe7d111a12be6f0237",
+      "after": "$manifest"
+    },
+    "pipeline/test_blkmrg_hardening.py": {
+      "before": "68576e8b4036360cdad166b9f2e1408935870535e4786a934a5f22b15beb7d48",
+      "after": "c7a1d0af81ff27f9c14b3146f3cd713900ef101a02869104094b6d28680af375"
+    },
+    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
+      "before": "ae7f2e2e81463377b09d5474012341eb5c2ebb482db3394d7cb2b2dc61b7012b",
+      "after": "99e0aec9c04efbc8e35dbe015a30b3408a9f969c071077b61e1b1f7e7ba3ecdf"
+    },
+    "public/downloads/autolisp/EASYEDIT.lsp": {
+      "before": "769b134f51a2bf4860778c9987e710f8b1588cf549e8b852097e8710fbccf702",
+      "after": "e05fd70f5404153f4c0768962a8d2f5b4b14f26e1be37ab509c27237186d92d3"
+    },
+    "public/downloads/autolisp/EASYEDIT.zip": {
+      "before": "6f2dcf62470a907bbe85b702dab29246e93ec3e1204716ce8045dcad0defbc15",
+      "after": "c0ab6c77ce68f0be4a8b65716ccc7dfa01ab8fde3c69408aa5febe3af34831ce"
+    },
+    "public/downloads/autolisp/commands/BLKMRG.lsp": {
+      "before": "76db5f4ecc4391abe6d6952eb999a5e1bba6985dd6d649033d3c83be8762aab1",
+      "after": "82410df3e1f81add43cdbed0528c686ce4fbcdb2f5161c41bc50e41013485cd1"
+    }
   },
-  "source_inputs": {
-    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
-    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
-    "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
-    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
-    "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
-    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
-    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
-    "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
-  },
+  "source_inputs": {},
   "operations": [
-    {"type": "copy_public", "paths": ["public/js/library.js", "public/js/west-beaverton-2086.json", "public/js/west.js"]},
-    {"type": "text_replacements", "source": "data/reference/library-nav-versions.json"},
-    {"type": "state_pages", "expected_pages": 83, "expected_records": 7500, "minimum_sidebar_pages": 0}
+    {
+      "type": "copy_public",
+      "paths": [
+        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
+        "public/downloads/autolisp/EASYEDIT.lsp",
+        "public/downloads/autolisp/EASYEDIT.zip",
+        "public/downloads/autolisp/commands/BLKMRG.lsp"
+      ]
+    }
   ],
   "verification": {
-    "source": "PASS: official one-page PDF and original AC1032 feet DWG byte counts, SHA-256 identities, code, title, JAN 2025 date and SCALE: NONE agree",
-    "dependencies": "PASS: cited same-agency drawings 2085 and 2308 each resolve exactly once and expose SDS, official PDF and official DWG links; they remain separate records rather than a sheet set",
-    "non_native_readers": "PARTIAL: GNU LibreDWG exposes 527 model records, 8 layers and 10 entity types with 564 import fixes; libdxfrw failed; the diagnostic DXF is unpublished and withheld",
-    "browser": "NOT RUN: production preview, export and exact download matching; CI Chromium covers replacement identity, warnings, dependencies, responsive layout and upload-match behavior",
-    "native_autocad": "NOT RUN: open, insertion into a feet host, known-dimension scale, layer visibility/editability, plot comparison, save/reopen, round-trip and repeat insertion after restart"
+    "behavior": "PASS: optional GETPOINT occurs before UNDO Begin; Enter preserves the deterministic leftmost-reference base; a picked point is transformed exactly once from current UCS to WCS",
+    "packages": "PASS: standalone and EASYEDIT functions match; exact source bytes match their members; 138 AutoLISP sources match nine ZIPs and 130 direct links",
+    "archive_isolation": "PASS: EASYEDIT retains 38 ordered members with only its suite source changed; all-suite retains 278 ordered members with only BLKMRG and EASYEDIT payloads changed; metadata is unchanged",
+    "production_downloads": "NOT RUN: exact deployed standalone, suite and archive bytes require the focused main deployment",
+    "native_autocad": "NOT RUN: World and rotated UCS, picked and default base, Copy and Replace, model and paper space, cancel, one-step UNDO, save/reopen and repeat after restart"
   },
-  "checksum": "7c604471c546c54b1d62167ddb044fd23b4a936467710278c61d058c5ecb66f2"
+  "checksum": "7ef25f604f62dbbddeae0a558c476f669119c2b1db9043d53c67a266aa273431"
 }
