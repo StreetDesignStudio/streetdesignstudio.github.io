@@ -20,7 +20,7 @@ from urllib.parse import quote, urlencode
 BASE = ''
 ORIGIN = 'https://streetdesignstudio.github.io'
 INDEX_PATH = Path('public/js/west-index.json')
-SUPPLEMENT_NAMES = ('west-wsdot-m201004.json', 'west-beaverton-2086.json')
+SUPPLEMENT_NAMES = ('west-wsdot-m201004.json', 'west-wsdot-k801002.json', 'west-beaverton-2086.json')
 ADDITIVE_NAMES = ('west-washington-county-6111.json',)
 CSS_PATH = Path('public/css/state-pages.css')
 JS_PATH = Path('public/js/state-pages.js')
