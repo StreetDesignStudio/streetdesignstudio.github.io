@@ -302,6 +302,43 @@ assert.equal(Object.values(beaverton2085QA.entityTypes).reduce((a,b)=>a+b,0),419
 assert.ok(beaverton2085.contextNote.includes('8.502 by 11.001 drawing feet')&&
   beaverton2085.contextNote.includes('access-code gate')&&
   beaverton2085.contextNote.includes('Native AutoCAD')&&beaverton2085.contextNote.includes('NOT RUN'));
+const portlandSW305=rows.find(r=>r.agency==='Portland Bureau of Environmental Services'&&r.code==='SW-305');
+assert.ok(portlandSW305,'Portland BES SW-305 missing');
+assert.deepEqual([
+  portlandSW305.title,portlandSW305.url,portlandSW305.pdf,portlandSW305.sheetHash,portlandSW305.sheetBytes,
+  portlandSW305.cad.format,portlandSW305.cad.url,portlandSW305.cad.sha256,portlandSW305.cad.bytes,
+  portlandSW305.cad.version,portlandSW305.cad.insunits,portlandSW305.cad.insbase
+],[
+  'Curb Extension With Planting Strip',
+  'https://www.portland.gov/bes/stormwater/documents/sw-305-curb-extension-planting-strip-0/download',
+  'https://www.portland.gov/bes/stormwater/documents/sw-305-curb-extension-planting-strip-0/download',
+  'c8b35d3b0ca43543e7f16b06e86fe564dc4dcc15b75cb1097efbdeaec969534a',567901,'DWG',
+  'https://www.portland.gov/bes/stormwater/documents/sw-305-curb-extension-planting-strip-dwg/download',
+  '41f69f7da459e85870e5ae7cf1b51bb1e885fef14556d663a96671dc5fc91eda',1445811,'AC1032',2,[0,0,0]
+]);
+const portlandSW305QA=portlandSW305.cad.qa;
+assert.deepEqual([
+  portlandSW305QA.profile,portlandSW305QA.modelRecords,portlandSW305QA.paperRecords,
+  portlandSW305QA.layerCount,portlandSW305QA.nonemptyLayerCount,portlandSW305QA.blockDefinitions,
+  portlandSW305QA.headlessInspection.status,portlandSW305QA.independentReader.status
+],['portland-sw-305-v1',215,10,214,36,109,'PASS_NON_NATIVE','FAIL']);
+assert.deepEqual(portlandSW305QA.paperLayouts,{'SW-305':{VIEWPORT:3}});
+assert.deepEqual(portlandSW305QA.textAgreement,{
+  title:'CURB EXTENSION WITH PLANTING STRIP',code:'SW-305',effectiveDate:'03-01-2025',matchesPdf:true
+});
+assert.deepEqual(portlandSW305QA.inspectionDxf,{
+  outputDxfVersion:'AC1032',outputBytes:2672049,
+  sha256:'efa6a88089ea4d3444e151d26b5aaf33e1181d9a8e3deb6bdeab828e8acd651c',
+  auditErrors:0,auditFixes:606
+});
+assert.deepEqual(portlandSW305QA.browser,{preview:'NOT RUN',export:'NOT RUN',downloadMatch:'NOT RUN'});
+assert.equal(Object.values(portlandSW305QA.entityTypes).reduce((a,b)=>a+b,0),215);
+assert.ok(portlandSW305.cad.exportHold.startsWith('Working DXF withheld.')&&
+  portlandSW305.cad.exportHold.includes('MULTILEADER')&&portlandSW305.cad.exportHold.includes('3DSOLID'));
+for(const phrase of ['plan, section A-A and SW-305 title block','4 ft minimum','30 ft minimum','9 in maximum typical ponding',
+  '12 in blended soil','P-300','SW-309 through SW-313','Browser preview, export and exact-download matching']){
+  assert.ok(portlandSW305.contextNote.includes(phrase),`Portland SW-305 context missing ${phrase}`);
+}
 const desMoinesExpected={
   'DM.E2.2':{
     title:'Regulatory and Warning Sign Installations',pdf:'cc16ae3020356384f046515fe32d3943b421ade7f206c681b73578d0291fedb7',pdfBytes:260763,
@@ -725,6 +762,21 @@ try{
   assert.ok(beaverton2085Text.includes('Layers · 0 · DET-DIM · DET-HATCH · DEFPOINTS · DET-TEXT · DET-OBJECT · DET-TBLOCK · DET-OBJ'));
   assert.ok((await beaverton2085Card.locator('code').allTextContents()).includes(beaverton2085.sheetHash));
   assert.ok((await beaverton2085Card.locator('code').allTextContents()).includes(beaverton2085.cad.sha256));
+  await agency.selectOption('Portland Bureau of Environmental Services');await search.fill('SW-305');await count(1);
+  const portlandSW305Card=card.first(),portlandSW305Panel=portlandSW305Card.locator('.wc-cad-qa');
+  assert.equal(await portlandSW305Panel.locator(':scope > summary').innerText(),'Stored DWG inspection · 215 model records');
+  await portlandSW305Panel.locator(':scope > summary').click();
+  const portlandSW305Text=await portlandSW305Card.innerText();
+  assert.ok(portlandSW305Text.includes('Working DXF withheld.'));
+  assert.ok(portlandSW305Text.includes('Embedded preview · OBSERVED · nonblank 256 × 124 PNG'));
+  assert.ok(portlandSW305Text.includes('Paper layouts · SW-305 · VIEWPORT 3'));
+  assert.ok(portlandSW305Text.includes('Headless inspection · PASS_NON_NATIVE · LibreDWG through fp-cad-convert · 214 worker layers'));
+  assert.ok(portlandSW305Text.includes('Independent reader · libdxfrw · FAIL'));
+  assert.ok(portlandSW305Text.includes('SDS browser · preview NOT RUN · export NOT RUN · download match NOT RUN'));
+  assert.ok(portlandSW305Text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
+  assert.ok(portlandSW305Text.includes('plan, section A-A and SW-305 title block'));
+  assert.ok((await portlandSW305Card.locator('code').allTextContents()).includes(portlandSW305.sheetHash));
+  assert.ok((await portlandSW305Card.locator('code').allTextContents()).includes(portlandSW305.cad.sha256));
   await fit(320);await fit(390);await fit(1440);await click('Reset');
   await click('Washington');await click('CAD archives');await agency.selectOption('WSDOT');await count(371);
   assert.equal(params().get('files'),'zip');

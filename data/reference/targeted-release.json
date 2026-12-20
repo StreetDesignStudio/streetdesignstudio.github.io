@@ -1,53 +1,61 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "ab8edb29bd0aa918402a1bb09170f89a6910dadf",
-  "purpose": "Publish a transaction-safe BLKMRG command that works on temporary copies, verifies rollback and inserted-reference read-back before destructive replacement, preserves locked-layer state, and rejects xrefs, multiple inserts, and attributed references before editing",
+  "baseline_commit": "95d16a6979ef595c5bb896615239c44496007570",
+  "purpose": "Add bounded source, sheet, geometry, preservation-risk and explicit browser/native holds to the existing Portland BES SW-305 Curb Extension With Planting Strip PDF/DWG pair without publishing the one-reader working DXF",
   "changes": {
-    ".gitattributes": {
-      "before": null,
-      "after": "cc4789abcc5e8cbd098d68694e35e0a854eaaa1432a00affae8fa51e943e71b3"
-    },
-    ".github/workflows/deploy.yml": {
-      "before": "073720c274bd47542ae44f7fe6b0bbd9a6f1113ebcdbdb142ca4b9b75198659d",
-      "after": "c144b924083c60d3da420d85734bc432891ff463d2d3dd8e3f55a4d2987a7192"
+    "data/reference/library-nav-versions.json": {
+      "before": "9eb8a61dc8fa19741656979f9390f0a8e23b44e1f9e8e2f70b7b6000f596fbc5",
+      "after": "6ff3c3b0443da860d11802724d76c784618e3bbf10405e09fb946bbb7b3d25c4"
     },
     "data/reference/targeted-release.json": {
-      "before": "86b6cef4cb03446fa5187696bed1b5f931c06c0c832a847f90213b2e190d7989",
+      "before": "144d6546f4362d0055bb31ee4bc1f36f800528726dbd97bd338f2d2a3ef5358d",
       "after": "$manifest"
     },
-    "pipeline/test_blkmrg_hardening.py": {
+    "pipeline/test_west.mjs": {
+      "before": "ad07622a80ba90e0741fccd1aa280fd8d50e7c5101b091e9b9d0373eb377c661",
+      "after": "d3dc45ddebfb1107f565e394ce272e0266ba89754dacb4942d56e2430d6b673f"
+    },
+    "public/js/library.js": {
+      "before": "0cd850eb3a0f2921cc8de5795ece5a2cbb44a3c251eb3b2708295d7322cfef10",
+      "after": "63bed5d11b6ef96f667c0e1d4efb1176ed8bb241a0084d553cc620fde9aae9b5"
+    },
+    "public/js/west-portland-sw305.json": {
       "before": null,
-      "after": "68576e8b4036360cdad166b9f2e1408935870535e4786a934a5f22b15beb7d48"
+      "after": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a"
     },
-    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
-      "before": "2edd7870bf82b2526486c806ce34e3e4a4052b990ea2d6fafa77debe32eacb02",
-      "after": "489ea8c836c45071cdf2afb421506b80beb2db05a55e91053127194b8de891d8"
-    },
-    "public/downloads/autolisp/EASYEDIT.lsp": {
-      "before": "0807c3c4bebfb1ca62bcd9ec11ea177c9c5920121948f8f0b9cf576616fb837e",
-      "after": "769b134f51a2bf4860778c9987e710f8b1588cf549e8b852097e8710fbccf702"
-    },
-    "public/downloads/autolisp/EASYEDIT.zip": {
-      "before": "1cacd2a3ee519ddd2501006ea435d9c70a527bc830fa8737f6459ebc198faefd",
-      "after": "6f2dcf62470a907bbe85b702dab29246e93ec3e1204716ce8045dcad0defbc15"
-    },
-    "public/downloads/autolisp/commands/BLKMRG.lsp": {
-      "before": "ca6982446796c16340db1c9a01b55221cad9ed36a7afbad73cdd9b4eee102042",
-      "after": "76db5f4ecc4391abe6d6952eb999a5e1bba6985dd6d649033d3c83be8762aab1"
+    "public/js/west.js": {
+      "before": "43ad6a6eaaca292f27e132ae99f56f62a1b1d98dbec5b795a9f6518b5ee120ba",
+      "after": "7e510d86ab0fce89f02d9994dd955377150072ddf97a921624a0bb6a25fcb6ee"
     }
   },
-  "source_inputs": {},
+  "source_inputs": {
+    "pipeline/build_state_pages.py": "a8d2cad8968198b62f3fdcca33d29c9111a6be80f404968816559e7a7dd896c1",
+    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
+    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
+    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
+    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
+  },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
-        "public/downloads/autolisp/EASYEDIT.lsp",
-        "public/downloads/autolisp/EASYEDIT.zip",
-        "public/downloads/autolisp/commands/BLKMRG.lsp"
+        "public/js/library.js",
+        "public/js/west-portland-sw305.json",
+        "public/js/west.js"
       ]
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/library-nav-versions.json"
+    },
+    {
+      "type": "state_pages",
+      "expected_pages": 83,
+      "expected_records": 7500,
+      "minimum_sidebar_pages": 0
     }
   ],
-  "checksum": "6af3f5daea72fd1883c9d8acb6712aa358098dad4ee33740ceab81b05ecf937f"
+  "checksum": "07a7199455d62afac925a58ed3a10f8690f1520e98438760def32c02263cc2fc"
 }
