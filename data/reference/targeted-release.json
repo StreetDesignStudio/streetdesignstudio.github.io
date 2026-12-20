@@ -14,7 +14,7 @@
     },
     "data/cad/autolisp/release/text-replacements.json": {
       "before": "3383930e88a06d0ccbf854202446cbbb37cd3b313acf0f35aec171206cb8dc6c",
-      "after": "5d65c56a4d28f5868954076762dbd46d73fe9bf4eef3f190cfb69d790cedcc7e"
+      "after": "cd090272fc5b589e277c498e93af464c0dac6afd578586b489053d959eb9972d"
     },
     "data/reference/targeted-release.json": {
       "before": "e8a555d1b92a671a61ebe4d366eb54c4eb9bf7202508c4b6de48b09b28e9e610",
@@ -46,7 +46,7 @@
     },
     "pipeline/test_vbuf.py": {
       "before": null,
-      "after": "8f947a179e31d2c40ab5212df971b05137de00fd862dd25b461c84e45b1572a0"
+      "after": "dd31d8c50dfbefb3d49b8f8e2b5e9946b7b9e86fa7738825a50cd3624e8b6282"
     },
     "public/cad/autolisp/ill/VBUF.svg": {
       "before": null,
@@ -106,5 +106,5 @@
     "catalog_and_packages": "PASS: one new catalog task, EASYCREATE six-main-task and 12-command card/menu parity, SVG art, standalone/suite byte parity, EASYCREATE and all-suite ZIP parity, direct link, local catalog interactions and kit-builder browser checks",
     "native_autocad": "NOT RUN: feet and inches hosts, static and dynamic sample blocks, all preselection paths, straight and curved guides, duplicate-safe rerun, no-plot behavior, cancel/error restoration, one-step UNDO, save/reopen and restart rerun"
   },
-  "checksum": "7fae98db199411b79d99beb52ebf3271a414797d8885462a66406c0aad985739"
+  "checksum": "06fa388b4a0162382960404db540d7ab626ef69d8e869c90c7322c2936d2f1e6"
 }
