@@ -1313,6 +1313,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-index.json',
                 'public/js/west-wsdot-m201004.json',
                 'public/js/west-beaverton-2086.json',
+                'public/js/west-washington-county-6111.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
                 'package-lock.json',
@@ -1337,7 +1338,7 @@ class StatePagesReleaseTests(unittest.TestCase):
             IllustrationReleaseTests.put(repo, 'data/reference/pagefind-release.json', json.dumps(pf_cfg).encode())
 
             pf_bin = root / 'pagefind'
-            after_entry = {'version': '1.6.0', 'languages': {'en': {'hash': 'en_new', 'wasm': 'en', 'page_count': 83}}}
+            after_entry = {'version': '1.6.0', 'languages': {'en': {'hash': 'en_new', 'wasm': 'en', 'page_count': 84}}}
             pf_bin.write_text(
                 '#!/usr/bin/env python3\nimport json,sys\nfrom pathlib import Path\n'
                 'if "--version" in sys.argv:\n print("pagefind 1.6.0");sys.exit(0)\n'
@@ -1363,9 +1364,10 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-index.json': release.digest((repo / 'public/js/west-index.json').read_bytes()),
                     'public/js/west-wsdot-m201004.json': release.digest((repo / 'public/js/west-wsdot-m201004.json').read_bytes()),
                     'public/js/west-beaverton-2086.json': release.digest((repo / 'public/js/west-beaverton-2086.json').read_bytes()),
+                    'public/js/west-washington-county-6111.json': release.digest((repo / 'public/js/west-washington-county-6111.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 83, 'expected_records': 7500, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 84, 'expected_records': 7501, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
@@ -1374,13 +1376,14 @@ class StatePagesReleaseTests(unittest.TestCase):
             self.assertIn('states/index.html', changed)
             self.assertIn('states/washington/city-of-seattle/index.html', changed)
             self.assertIn('states/oregon/pbot/index.html', changed)
+            self.assertIn('states/oregon/washington-county/index.html', changed)
             self.assertIn('states/california/oakland/index.html', changed)
             self.assertIn('states/california/city-of-sacramento/index.html', changed)
             self.assertIn('regions/index.html', changed)
             self.assertIn('data/pagefind-release-coverage.json', changed)
             receipt = json.loads((output / 'data/pagefind-release-coverage.json').read_text())
             self.assertEqual(receipt['pages_before'], 2)
-            self.assertEqual(receipt['pages_after'], 83)
+            self.assertEqual(receipt['pages_after'], 84)
 
     def test_state_pages_suite_passes(self):
         from pipeline import test_state_pages as tsp

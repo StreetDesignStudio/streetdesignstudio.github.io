@@ -96,10 +96,20 @@
   }
   function showContext(el,r){
     const message=r?.contextNote||r?.cad?.contextNote;
-    if(!message)return;
-    const note=make('small',message);
-    note.className='wc-units wc-caution wc-context';
-    el.append(note);
+    if(message){
+      const note=make('small',message);
+      note.className='wc-units wc-caution wc-context';
+      el.append(note);
+    }
+    const hold=r?.referenceHold;
+    if(!hold)return;
+    const links=Array.isArray(hold.links)?hold.links:[];
+    if(hold.status!=='COORDINATION REQUIRED'||!hold.title||!hold.text||!links.length)return;
+    const box=make('details','');
+    box.className='wc-archive wc-reference-hold';
+    box.append(make('summary',hold.status+' · '+hold.title),make('p',hold.text));
+    for(const item of links)if(item?.label&&item?.url)box.append(link(item.label,item.url));
+    el.append(box);
   }
   function showDependencies(el,r){
     const d=r?.dependencyEvidence;
@@ -749,23 +759,25 @@
   }
   async function load(){
     try{
-      const [res,oak,sfpuc,seattle,portlandSW305,wsdotM201004,beaverton2086]=await Promise.all([
+      const [res,oak,sfpuc,seattle,portlandSW305,wsdotM201004,beaverton2086,washingtonCounty6111]=await Promise.all([
         fetch('/js/west-index.json?v=1d35c27c3f9e'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c'),
         fetch('/js/west-portland-sw305.json?v=3bea9bbed3c9'),
         fetch('/js/west-wsdot-m201004.json?v=dd9bf125b923'),
-        fetch('/js/west-beaverton-2086.json?v=f789991020b7')
+        fetch('/js/west-beaverton-2086.json?v=f789991020b7'),
+        fetch('/js/west-washington-county-6111.json?v=63bb5babe507')
       ]);
-      if(!res.ok||!oak.ok||!sfpuc.ok||!seattle.ok||!portlandSW305.ok||!wsdotM201004.ok||!beaverton2086.ok)throw Error();
-      const [baseRows,oakRows,sfpucRows,evidence,portlandEvidence,wsdotM201004Evidence,beaverton2086Evidence]=await Promise.all([
-        res.json(),oak.json(),sfpuc.json(),seattle.json(),portlandSW305.json(),wsdotM201004.json(),beaverton2086.json()
+      if(!res.ok||!oak.ok||!sfpuc.ok||!seattle.ok||!portlandSW305.ok||!wsdotM201004.ok||!beaverton2086.ok||!washingtonCounty6111.ok)throw Error();
+      const [baseRows,oakRows,sfpucRows,evidence,portlandEvidence,wsdotM201004Evidence,beaverton2086Evidence,washingtonCounty6111Evidence]=await Promise.all([
+        res.json(),oak.json(),sfpuc.json(),seattle.json(),portlandSW305.json(),wsdotM201004.json(),beaverton2086.json(),washingtonCounty6111.json()
       ]);
       const replacements=new Map([portlandEvidence,wsdotM201004Evidence,beaverton2086Evidence].map(row=>[[row.agency,row.code].join('\u0000'),row]));
       for(const key of replacements.keys())if(baseRows.filter(r=>[r.agency,r.code].join('\u0000')===key).length!==1)throw Error();
       const boundedRows=baseRows.map(r=>replacements.get([r.agency,r.code].join('\u0000'))||r);
-      const raw=applySeattleUnderlays([...boundedRows,...oakRows,...sfpucRows],evidence);
+      if(baseRows.some(r=>r.agency===washingtonCounty6111Evidence.agency&&r.code===washingtonCounty6111Evidence.code))throw Error();
+      const raw=applySeattleUnderlays([...boundedRows,...oakRows,...sfpucRows,washingtonCounty6111Evidence],evidence);
       for(const r of raw.filter(r=>Array.isArray(r.sheetDependencies))){
         r.resolvedSheetDependencies=r.sheetDependencies.map(dep=>{
           const hits=raw.filter(candidate=>candidate.agency===dep.agency&&candidate.code===dep.code);
