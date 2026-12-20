@@ -6,7 +6,7 @@
   "changes": {
     ".github/workflows/deploy.yml": {
       "before": "c144b924083c60d3da420d85734bc432891ff463d2d3dd8e3f55a4d2987a7192",
-      "after": "75daacc2e7acf1dfae8ea2de02677c87e5ca925d94485fba678a96da8ed8f567"
+      "after": "6adf50d7b77bbad370c8c1af4507413f4da8a65db5ae517e34c1168301d65168"
     },
     "data/reference/targeted-release.json": {
       "before": "0ce5841f0b1fd6d8d31fd1f50a417a8fe73833e0b7c6d785ed7964d78d5aa3c7",
@@ -71,5 +71,5 @@
     "static_exports": "PASS: six SVG controls, DXF exports, AC1015 signatures and decoded DWG geometry; source 8-inch flat, R5/R3.5 endpoint curvature and tangent continuity checked",
     "native_autocad": "NOT RUN: insertion, plot and re-save remain release gates"
   },
-  "checksum": "c70f735ed7ce6d640a33e4a0965b60944793d8b132d8bfa3a5d13d0a2d85267e"
+  "checksum": "7c395ddc191be21570e464c574f879b0adeb60e48070d0e5594f035aeeb6ef77"
 }
