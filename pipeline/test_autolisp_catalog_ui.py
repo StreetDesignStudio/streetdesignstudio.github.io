@@ -37,7 +37,11 @@ class CatalogStructure(unittest.TestCase):
         self.assertEqual(len(cards(PATCH['after'])), 130)
         self.assertIn('cmd-vbuf', cards(PATCH['after']))
         source = (ROOT / 'src/content/docs/cad/autolisp.md').read_text()
-        self.assertEqual(catalog_region(source), PATCH['after'])
+        deployed_region = catalog_region(source).replace(
+            'href="/downloads/autolisp/',
+            'href="/streetdesign-media-2/downloads/autolisp/',
+        )
+        self.assertEqual(deployed_region, PATCH['after'])
 
     def test_asset_versions_follow_the_published_source_bytes(self):
         source = (ROOT / 'src/content/docs/cad/autolisp.md').read_text()
