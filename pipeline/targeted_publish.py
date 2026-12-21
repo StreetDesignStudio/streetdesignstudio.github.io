@@ -43,7 +43,13 @@ BACKEND_PATHS = {
     'pipeline/test_catalog_vector_previews_browser.py',
     'pipeline/test_sds_autolisp_runtime.py',
     'integrations/deployment/DEPLOYMENT_BACKEND.md',
+    'AGENTS.md', '.github/workflows/agent-evidence.yml', '.github/pull_request_template.md',
+    'pipeline/pr_checks.py', 'pipeline/check_pr_body.py', 'pipeline/test_pr_checks.py',
 }
+
+
+NOT_PUBLISHED = ('Merging this change does not publish it: it carries no new focused release. '
+                 'The live site changes with the next release that covers it, or with a manual full build.')
 
 
 class FocusedReleaseBlocked(Exception):
@@ -1200,10 +1206,21 @@ def apply_operations(repo, destination, manifest):
     return changes
 
 
-def prepare(repo, manifest_path, api, head, run_id, dist):
+def manifest_changed(repo, before, after):
+    """True or False when Git can compare the two commits, None when it cannot."""
+    code = git(repo, 'diff', '--quiet', before, after, '--', MANIFEST, check=False).returncode
+    return {0: False, 1: True}.get(code)
+
+
+def prepare(repo, manifest_path, api, head, run_id, dist, preview=False):
+    """Build the release. A preview does the same for a pull request's merge commit and never publishes."""
+    expected = git(repo, 'rev-parse', head + '^1').stdout.decode().strip() if preview else head
+
     def require_current_main():
-        if api.get('/git/ref/heads/main')['object']['sha'] != head:
-            raise SupersededReleaseError('A newer main commit exists; this run must not build or publish.')
+        if api.get('/git/ref/heads/main')['object']['sha'] != expected:
+            raise SupersededReleaseError(
+                'main moved after this check started; update the branch from main so the check runs again.' if preview else
+                'A newer main commit exists; this run must not build or publish.')
 
     require_current_main()
     manifest = json.loads(manifest_path.read_text())
@@ -1243,6 +1260,21 @@ def main():
         if (event == 'pull_request' or os.environ.get('GITHUB_REF') != 'refs/heads/main' or
                 event not in {'push', 'workflow_dispatch'}):
             mode, reason = 'check', 'Verification only; this event/reference cannot publish.'
+            if event == 'pull_request':
+                head = os.environ['GITHUB_SHA']
+                changed = manifest_changed(repo, head + '^1', head)
+                if changed:
+                    mode = 'blocked'  # until the release is proven below
+                    api = GitHub(os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_TOKEN'])
+                    receipt = prepare(repo, repo / args.manifest, api, head,
+                                      int(os.environ['GITHUB_RUN_ID']), repo / 'dist', preview=True)
+                    mode, reason = 'preview', (f"This release applies cleanly to the live site ({receipt['baseline_commit'][:9]}). "
+                                               'Merge before anything else merges, or run this check again first.')
+                elif changed is False:
+                    reason = NOT_PUBLISHED
+        elif event == 'push' and manifest_changed(repo, os.environ.get('GITHUB_EVENT_BEFORE') or 'unknown',
+                                                  os.environ.get('GITHUB_SHA') or 'unknown') is False:
+            mode, reason = 'pending', NOT_PUBLISHED
         elif force_full:
             require(event == 'workflow_dispatch', 'A full build requires an explicit manual workflow request.')
             mode, reason = 'full', 'Full build explicitly requested through the manual workflow input.'
@@ -1265,7 +1297,12 @@ def main():
         # Network/API/data failures cannot publish a partial candidate. Do not
         # echo exception URLs: signed download URLs may contain credentials.
         reason = f'Focused release unavailable ({type(error).__name__})'
+    if mode == 'blocked' and os.environ.get('GITHUB_EVENT_NAME') == 'pull_request':
+        reason += ('. Merging now would fail to publish. Update the branch from main, set baseline_commit to the commit '
+                   'that is live, correct the operations, run `python3 pipeline/targeted_publish.py --seal-manifest`, and push.')
     print(f'{mode}: {reason}')
+    if os.environ.get('GITHUB_ACTIONS') == 'true' and mode not in {'fast', 'full', 'preview'}:
+        print(f"::{'notice' if mode == 'check' else 'warning' if mode == 'pending' else 'error'}::{reason}")
     if output := os.environ.get('GITHUB_OUTPUT'):
         with open(output, 'a') as stream:
             stream.write(f'mode={mode}\n')

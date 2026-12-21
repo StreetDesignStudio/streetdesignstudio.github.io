@@ -30,45 +30,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Verify focused publication safeguards
-        run: |
-          python -m pip install Pillow lxml svgelements==1.9.6
-          python -m unittest pipeline/test_targeted_publish.py pipeline/test_pages_snapshot.py pipeline/test_mutcd_arrows.py pipeline/test_illustration_layout.py pipeline/test_lane_placement_qa.py pipeline/test_search_embeddings.py pipeline/test_tool_palettes.py pipeline/test_block_catalog.py
-          python -m unittest pipeline.test_blocklab_legacy_assets
-          python pipeline/test_cmdecho_hardening.py
-          python pipeline/test_blkmrg_hardening.py
-          python pipeline/test_vbuf.py
-          PYTHONPATH=pipeline python -m unittest pipeline.test_autolisp_catalog_ui.CatalogStructure
-          python pipeline/test_sds_autolisp_runtime.py
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check pull-request script syntax without building the site
+      - name: Install the pinned check tools
+        run: python pipeline/pr_checks.py --setup
+      - name: Verify focused publication safeguards
+        if: github.event_name != 'pull_request'
+        run: python pipeline/pr_checks.py safeguards
+      - name: Run every pull request check and list all failures
         if: github.event_name == 'pull_request'
-        run: |
-          for f in public/js/*.js public/js/atlas/*.js public/js/map/*.js; do
-            node --check "$f"
-          done
-          node pipeline/test_palette_pack.mjs
-          node pipeline/test_blocklab_dwg_units.mjs
-          node --check public/blocklab/catalog-runtime.js
-          node --check public/blocklab/catalog-vectors.js
-          node --check public/blocklab/catalog-workspace.js
-          node pipeline/test_search_tasks.mjs
-          node pipeline/test_search_semantic.mjs
-          python pipeline/test_ladot_type_b.py
-          node pipeline/test_ladot_type_b.mjs
-          npm install --prefix "$RUNNER_TEMP/sds-playwright" --no-audit --no-fund --ignore-scripts playwright-core@1.62.1
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_lisp_kits.mjs
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_sign_editor.mjs
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_west.mjs
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_library_shell.mjs
-          python pipeline/test_family_plots_exact.py
-          python pipeline/test_svg_sign_faces.py
-          python pipeline/test_caltrans_sign_faces.py
-          python -m py_compile pipeline/search_embeddings.py pipeline/test_search_embeddings.py pipeline/blocklab_design_vectors.py pipeline/blocklab_catalog.py pipeline/blocklab_legacy_assets.py pipeline/test_blocklab_catalog_parity.py pipeline/test_blocklab_catalog_parity_browser.py pipeline/test_catalog_vector_previews_browser.py
+        run: python pipeline/pr_checks.py
       - name: Install focused HTML and pinned search dependencies
-        if: github.event_name != 'pull_request' && inputs.full_build != true
+        if: ${{ !cancelled() && inputs.full_build != true }}
         run: |
           python -m pip install lxml
           if python -c 'import json,sys; from pathlib import Path; p=Path("data/reference/targeted-release.json"); sys.exit(0 if p.exists() and any(o.get("type")=="reindex_pagefind" for o in json.loads(p.read_text()).get("operations",[])) else 1)'; then
@@ -77,17 +51,20 @@ jobs:
           fi
       - name: Verify and prepare the requested publication path
         id: prepare
+        # A pull request applies its release to the live site here without publishing it.
+        if: ${{ !cancelled() && (github.event_name == 'pull_request' || success()) }}
         env:
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FORCE_FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full_build == true }}
         run: python pipeline/targeted_publish.py
       - name: Verify public download artifacts
-        if: steps.prepare.outputs.mode == 'fast'
+        if: ${{ !cancelled() && contains(fromJSON('["fast", "preview"]'), steps.prepare.outputs.mode) }}
         run: |
           node pipeline/test_sign_cart_worker.mjs
           python pipeline/test_sds_autolisp_runtime.py --site-root dist
       - name: Verify published BlockLab records match the CAD catalogs
-        if: steps.prepare.outputs.mode == 'fast'
+        if: ${{ !cancelled() && contains(fromJSON('["fast", "preview"]'), steps.prepare.outputs.mode) }}
         run: |
           python pipeline/test_blocklab_catalog_parity.py --site-root dist --published
           python pipeline/blocklab_design_vectors.py --check --site-root dist --output dist/blocklab/design-vectors.json.gz

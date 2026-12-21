@@ -10,8 +10,9 @@ generation, media publication, and the full site build do not run on this path.
 Only `workflow_dispatch` on `main` with `full_build: true` can select the full
 build job. Both the Python publisher and the workflow enforce that rule. A push
 or manual run with the checkbox clear can only use verified incremental
-publication. Pull requests run Python safeguards and JavaScript syntax checks
-without building or publishing the site.
+publication. A pull request that carries a new focused release applies it to the
+live site's files and runs the same verification as a publication, without
+publishing. A stale baseline therefore fails before merge, not after it.
 
 Missing or invalid manifests, unavailable baselines, integrity failures,
 unexpected errors, and superseded commits stop publication. They never start a
@@ -21,6 +22,8 @@ full build. The existing live site continues serving while a release is blocked.
 | --- | --- |
 | `fast` | Complete source delta and bounded output operations are verified. |
 | `check` | Verification only; the event or reference cannot publish. |
+| `preview` | Pull request only: the release applies cleanly to the live site. Never published. |
+| `pending` | The merged change carries no new release, so nothing is published; exits 0 with a warning. |
 | `full` | Explicit manual full-build request on main. |
 | `blocked` | Source, baseline, or output integrity cannot be established; exits 1. |
 | `retry` | Temporary service failure exceeded the bounded retry budget; exits 1. |
