@@ -809,6 +809,92 @@ class ReleaseModeTests(unittest.TestCase):
                 self.assertEqual(self.run_mode(error=error), ('mode=' + mode, 1, 1))
 
 
+class PullRequestPreviewTests(unittest.TestCase):
+    """A pull request proves its release against the live site before it can be merged."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.repo = Path(temporary.name)
+        self.git('init', '-q', '-b', 'main')
+        self.git('config', 'user.name', 'Preview test')
+        self.git('config', 'user.email', 'test@example.invalid')
+        self.main = self.commit({release.MANIFEST: '{}', 'public/a.js': 'let a = 1;'})
+
+    def git(self, *args):
+        return subprocess.check_output(['git', '-C', str(self.repo), *args], stderr=subprocess.DEVNULL).decode().strip()
+
+    def commit(self, files):
+        for path, text in files.items():
+            target = self.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text)
+        self.git('add', '.')
+        self.git('commit', '-qm', 'change')
+        return self.git('rev-parse', 'HEAD')
+
+    def pull(self, files):
+        """The merge commit GitHub checks out for a pull request: first parent is main."""
+        self.git('checkout', '-qb', 'topic')
+        self.commit(files)
+        self.git('checkout', '-q', 'main')
+        self.git('merge', '-q', '--no-ff', 'topic', '-m', 'merge')
+        return self.git('rev-parse', 'HEAD')
+
+    def run_main(self, event, head, before='', **prepare):
+        output = self.repo / 'output'
+        output.unlink(missing_ok=True)
+        env = {'GITHUB_OUTPUT': str(output), 'GITHUB_EVENT_NAME': event, 'GITHUB_REPOSITORY': 'owner/site',
+               'GITHUB_REF': 'refs/heads/main' if event == 'push' else 'refs/pull/4/merge', 'GITHUB_TOKEN': 'test',
+               'GITHUB_SHA': head, 'GITHUB_RUN_ID': '2', 'GITHUB_EVENT_BEFORE': before,
+               'PATH': os.environ['PATH']}
+        with patch.object(Path, 'cwd', return_value=self.repo), patch('sys.argv', ['targeted_publish.py']), \
+                patch.dict(os.environ, env, clear=True), patch.object(release, 'prepare', **prepare) as mocked:
+            code = 0
+            try:
+                release.main()
+            except SystemExit as stopped:
+                code = stopped.code
+        return output.read_text().strip(), code, mocked
+
+    def test_release_in_a_pull_request_is_applied_but_never_publishable(self):
+        head = self.pull({release.MANIFEST: '{"version": 1}'})
+        receipt = {'outputs': {}, 'baseline_commit': 'b' * 40}
+        mode, code, prepare = self.run_main('pull_request', head, return_value=receipt)
+        self.assertEqual((mode, code), ('mode=preview', 0))
+        self.assertTrue(prepare.call_args.kwargs['preview'])
+
+    def test_stale_release_fails_in_the_pull_request(self):
+        head = self.pull({release.MANIFEST: '{"version": 1}'})
+        mode, code, _ = self.run_main('pull_request', head, side_effect=release.FocusedReleaseBlocked('Deployed baseline changed'))
+        self.assertEqual((mode, code), ('mode=blocked', 1))
+
+    def test_change_without_a_release_is_pending_and_never_prepared(self):
+        head = self.pull({'public/a.js': 'let a = 2;'})
+        for event, before, expected in (('pull_request', '', 'mode=check'), ('push', self.main, 'mode=pending')):
+            mode, code, prepare = self.run_main(event, head, before)
+            self.assertEqual((mode, code, prepare.call_count), (expected, 0, 0))
+
+    def test_push_with_a_release_or_unknown_history_still_publishes_or_blocks(self):
+        head = self.commit({release.MANIFEST: '{"version": 1}'})
+        for before in (self.main, '', '0' * 40):
+            mode, code, _ = self.run_main('push', head, before, side_effect=release.FocusedReleaseBlocked('stale'))
+            self.assertEqual((mode, code), ('mode=blocked', 1))
+
+    def test_preview_needs_the_merge_commit_to_sit_on_current_main(self):
+        head = self.pull({release.MANIFEST: '{"version": 1}'})
+        api = Mock()
+        run, artifact = {'id': 1, 'run_attempt': 1, 'head_sha': self.main}, {'id': 9}
+        api.get.return_value = {'object': {'sha': self.main}}
+        with patch.object(release, 'deployed_baseline', return_value=(run, artifact)), \
+                patch.object(release, 'validate_manifest'), patch.object(release, 'unpack_artifact'), \
+                patch.object(release, 'apply_operations', return_value={}):
+            release.prepare(self.repo, self.repo / release.MANIFEST, api, head, 2, self.repo / 'dist', preview=True)
+            api.get.return_value = {'object': {'sha': 'c' * 40}}
+            with self.assertRaisesRegex(release.SupersededReleaseError, 'update the branch'):
+                release.prepare(self.repo, self.repo / release.MANIFEST, api, head, 2, self.repo / 'dist2', preview=True)
+
+
 class RetryTests(unittest.TestCase):
     def setUp(self):
         self.api = release.GitHub('owner/site', 'private-token')

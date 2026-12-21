@@ -62,6 +62,14 @@ Canonical policy: https://github.com/StreetDesignStudio/streetdesignstudio.githu
 5. **Safety and anti-loop:** max two identical failed retries without new evidence, then record exact blocker and recovery. No guesswork for source standards, engineering geometry, map coordinates, numerical answers or screenshots. No destructive reset/force push, suppressed test, fake build artifact, leaking secret, unauthorized proprietary/public code transfer.
 6. **Handoff:** update an existing GitHub issue/PR for multi-step work: user job, acceptance, baseline SHA, file owners, commit/PR, tests and their results, exact release state, open risks and first executable next step. Resume it before planning another round. Instruction files are soft rules; CI/rulesets protect branches only when actually configured.
 
+## Before you open or merge a pull request
+
+1. Run `python3 pipeline/pr_checks.py` (first `--setup` on a new machine). It lists every failure in one run. Fix them all before pushing.
+2. Write the description to a file from `.github/pull_request_template.md` and run `python3 pipeline/check_pr_body.py body.md`. GitHub does not apply the template to pull requests opened through the API or `gh`.
+3. If the pull request publishes, set `baseline_commit` to the commit that is live now, then seal the manifest. The `targeted` check applies the release to the live site and fails if it is stale.
+4. Merge publishing pull requests one at a time. If main moved after the check ran, update the branch and let it run again.
+5. A change without a new focused release merges without publishing. It goes live with the next release that covers it, or with a manual full build.
+
 ## Repository-specific controls
 
 Canonical SDS and BlockLab. Preserve all existing requirements about authentic MUTCD traffic arrows, engineering dimension readability, and orphaned sheets / blind-man text. Before UI changes, prioritize failing build/CI and existing PRs. Test journey: jurisdiction/source → exact edition/figure/sheet → usable CAD/DWG, sign legend, map data or download. Respect 1 GB Pages/storage shards and immutable asset paths. Current eight-round ledger is issue #60; never infer a successful deploy from a main push.
