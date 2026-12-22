@@ -32,6 +32,7 @@ SAFEGUARDS = [
     [PY, 'pipeline/test_vbuf.py'],
     [PY, '-m', 'unittest', 'pipeline.test_autolisp_catalog_ui.CatalogStructure'],
     [PY, 'pipeline/test_sds_autolisp_runtime.py'],
+    [PY, 'pipeline/dwg_paths.py', 'check'],
 ]
 STATIC = [
     *(['node', '--check', path] for pattern in ('public/js/*.js', 'public/js/atlas/*.js', 'public/js/map/*.js')
