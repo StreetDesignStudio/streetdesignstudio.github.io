@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "built_at": "2026-12-07T22:59:07Z",
+  "built_at": "2026-12-22T21:00:18Z",
   "canonical_base_url": "https://streetdesignstudio.github.io",
   "templates": [
     {
@@ -24,11 +24,11 @@
         "manifest": "/downloads/cad-tools/templates/ladot/manifest.json"
       },
       "sha256": {
-        "dwt": "ed2cef0e644c0cd804f088e8676be9c5c1741f55f204bcc7a579b036ebbedcde",
-        "dwg": "ed2cef0e644c0cd804f088e8676be9c5c1741f55f204bcc7a579b036ebbedcde",
+        "dwt": "25603428d74576b2e1290b4165a16dd9a2ca40c2bfa81f13423314ddc1a19426",
+        "dwg": "25603428d74576b2e1290b4165a16dd9a2ca40c2bfa81f13423314ddc1a19426",
         "dxf": "ff4f20aeb357c64b3daf4bb32454d898ac09461d7c0216adc80398a457b16239",
-        "source_sheet_md": "0492bdb722615cd807aaae21ff0d3cc303a235e75318d9f2db750351219fec22",
-        "source_sheet_pdf": "0bd7a8306b27eb3217c63286bda45387a892bf5b28277917843831016668614f"
+        "source_sheet_md": "99b7fe8d6faf3d8202917ce4b8d867a01ec7b14ffca35c6d43633efdadcc8f38",
+        "source_sheet_pdf": "b44e7b2c4d91d3120528e7a6e31917868995fd22a6b8d8344ec10836ea55604b"
       },
       "verified_readers": [
         "LibreDWG dwg2dxf",
@@ -56,11 +56,11 @@
         "manifest": "/downloads/cad-tools/templates/burbank/manifest.json"
       },
       "sha256": {
-        "dwt": "533c9fd61b17e81e791201f1ff8eee0f5f3d90aa0c3fbe3133cc470f58f9a4ff",
-        "dwg": "533c9fd61b17e81e791201f1ff8eee0f5f3d90aa0c3fbe3133cc470f58f9a4ff",
+        "dwt": "1a94ac8736cfac3a260309e5cd586245b5241d3ca95fcef5abf9ff5e8d09c134",
+        "dwg": "1a94ac8736cfac3a260309e5cd586245b5241d3ca95fcef5abf9ff5e8d09c134",
         "dxf": "3eb5144aa732f9848a245a6841c5f1066101657585f5ae475a6b6eeb02d495bb",
-        "source_sheet_md": "40e2f883bd8f3ef77467258ab82147c47323de8fdd80ced5f3b3e268d2846bd0",
-        "source_sheet_pdf": "f2aaeffaae583ec6d4e39cb48e2a2377c135da0efcf92964d763444427d5db09"
+        "source_sheet_md": "14e798cee0963f429b101b37e89a05abc5eb746ee60babafeefc071fcaa620a2",
+        "source_sheet_pdf": "9df17965a783aff43816ec21d3591b3dfcee2a3bffc9905ed438dda38ab07ede"
       },
       "verified_readers": [
         "LibreDWG dwg2dxf",
@@ -88,11 +88,11 @@
         "manifest": "/downloads/cad-tools/templates/pasadena/manifest.json"
       },
       "sha256": {
-        "dwt": "c212848728daa147622c4a43c7ec98b10bc01c6c863fc8aa74b50c1107023e15",
-        "dwg": "c212848728daa147622c4a43c7ec98b10bc01c6c863fc8aa74b50c1107023e15",
+        "dwt": "82c69c0472302e3e63899da41cd8e1e3f992e895b2b00dcbe45fb5bbeb0cbe8b",
+        "dwg": "82c69c0472302e3e63899da41cd8e1e3f992e895b2b00dcbe45fb5bbeb0cbe8b",
         "dxf": "1438a6670f8eac94f02a6b029bd4fa39436bbf3960b1b5426db7dad0845b04cf",
-        "source_sheet_md": "761814c45d630e497620ad0d419d995c985546e9a98aaf8cab7d84a7017c01f5",
-        "source_sheet_pdf": "06c2e514fdae5b1525bb1a722081b73dc4bd3277c728374afc3622eae13df423"
+        "source_sheet_md": "9c85854ff0579c07f1cabfdd889c3affdc1678c32a82197e73b2605a15f7311d",
+        "source_sheet_pdf": "fc34f47bb55352dfe5de1776e6deb99052aa3c50090f96c0391115cd1260219d"
       },
       "verified_readers": [
         "LibreDWG dwg2dxf",

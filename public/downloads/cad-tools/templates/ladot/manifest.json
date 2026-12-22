@@ -5,13 +5,13 @@
   "files": {
     "dwt": {
       "name": "LADOT-STRIPING-TEMPLATE.dwt",
-      "bytes": 432256,
-      "sha256": "ed2cef0e644c0cd804f088e8676be9c5c1741f55f204bcc7a579b036ebbedcde"
+      "bytes": 332121,
+      "sha256": "25603428d74576b2e1290b4165a16dd9a2ca40c2bfa81f13423314ddc1a19426"
     },
     "dwg": {
       "name": "LADOT-STRIPING-TEMPLATE.dwg",
-      "bytes": 432256,
-      "sha256": "ed2cef0e644c0cd804f088e8676be9c5c1741f55f204bcc7a579b036ebbedcde"
+      "bytes": 332121,
+      "sha256": "25603428d74576b2e1290b4165a16dd9a2ca40c2bfa81f13423314ddc1a19426"
     },
     "dxf": {
       "name": "LADOT-STRIPING-TEMPLATE.dxf",
@@ -20,13 +20,13 @@
     },
     "source_sheet_md": {
       "name": "SOURCE-SHEET.md",
-      "bytes": 10214,
-      "sha256": "0492bdb722615cd807aaae21ff0d3cc303a235e75318d9f2db750351219fec22"
+      "bytes": 10062,
+      "sha256": "99b7fe8d6faf3d8202917ce4b8d867a01ec7b14ffca35c6d43633efdadcc8f38"
     },
     "source_sheet_pdf": {
       "name": "SOURCE-SHEET.pdf",
-      "bytes": 54352,
-      "sha256": "0bd7a8306b27eb3217c63286bda45387a892bf5b28277917843831016668614f"
+      "bytes": 54344,
+      "sha256": "b44e7b2c4d91d3120528e7a6e31917868995fd22a6b8d8344ec10836ea55604b"
     }
   },
   "units": {
@@ -395,7 +395,7 @@
       "status": "PASS",
       "reader": "libredwg",
       "file": "LADOT-STRIPING-TEMPLATE.dwg",
-      "dxf_version": "AC1015",
+      "dxf_version": "AC1027",
       "insunits": 2,
       "textsize": 3.25,
       "romans_font": "romans.shx",
@@ -407,13 +407,20 @@
       "missing_layers": [],
       "missing_blocks": [],
       "empty_blocks": [],
-      "missing_dimstyles": []
+      "missing_dimstyles": [],
+      "no_plot_layers": [
+        "Defpoints",
+        "NOPLOT",
+        "VIEWPORTS"
+      ],
+      "lost_texts": [],
+      "sheet_viewports": "PASS"
     },
     "dwg_libdxfrw": {
       "status": "PASS",
       "reader": "libdxfrw",
       "file": "LADOT-STRIPING-TEMPLATE.dwg",
-      "dxf_version": "AC1015",
+      "dxf_version": "AC1021",
       "insunits": 2,
       "textsize": 3.25,
       "romans_font": "romans.shx",
@@ -425,13 +432,20 @@
       "missing_layers": [],
       "missing_blocks": [],
       "empty_blocks": [],
-      "missing_dimstyles": []
+      "missing_dimstyles": [],
+      "no_plot_layers": [
+        "Defpoints",
+        "NOPLOT",
+        "VIEWPORTS"
+      ],
+      "lost_texts": [],
+      "sheet_viewports": "not read by libdxfrw"
     },
     "dwt_libredwg": {
       "status": "PASS",
       "reader": "libredwg",
       "file": "LADOT-STRIPING-TEMPLATE.dwt",
-      "dxf_version": "AC1015",
+      "dxf_version": "AC1027",
       "insunits": 2,
       "textsize": 3.25,
       "romans_font": "romans.shx",
@@ -443,13 +457,20 @@
       "missing_layers": [],
       "missing_blocks": [],
       "empty_blocks": [],
-      "missing_dimstyles": []
+      "missing_dimstyles": [],
+      "no_plot_layers": [
+        "Defpoints",
+        "NOPLOT",
+        "VIEWPORTS"
+      ],
+      "lost_texts": [],
+      "sheet_viewports": "PASS"
     },
     "dwt_libdxfrw": {
       "status": "PASS",
       "reader": "libdxfrw",
       "file": "LADOT-STRIPING-TEMPLATE.dwt",
-      "dxf_version": "AC1015",
+      "dxf_version": "AC1021",
       "insunits": 2,
       "textsize": 3.25,
       "romans_font": "romans.shx",
@@ -461,9 +482,16 @@
       "missing_layers": [],
       "missing_blocks": [],
       "empty_blocks": [],
-      "missing_dimstyles": []
+      "missing_dimstyles": [],
+      "no_plot_layers": [
+        "Defpoints",
+        "NOPLOT",
+        "VIEWPORTS"
+      ],
+      "lost_texts": [],
+      "sheet_viewports": "not read by libdxfrw"
     }
   },
-  "built_at": "2026-12-07T22:59:07Z",
+  "built_at": "2026-12-22T21:00:18Z",
   "base_url": "https://streetdesignstudio.github.io/downloads/cad-tools/templates/ladot/"
 }

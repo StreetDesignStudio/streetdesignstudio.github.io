@@ -39,6 +39,10 @@ class AgencyCadTemplatesTest(unittest.TestCase):
         ("pasadena", "PASADENA-STRIPING-TEMPLATE", "PASADENA", 47, ["E-CURB", "E-GUTTER", "P-STRP-TWLTL", "P-PMARK-XWLK", "P-PMARK-RPM", "R-STRP", "G-SHEET", "NOPLOT"]),
     ]
 
+    @staticmethod
+    def no_plot(doc) -> set[str]:
+        return {l.dxf.name for l in doc.layers if l.dxf.get("plot", 1) == 0}
+
     def test_index_and_manifests_complete(self) -> None:
         idx_path = TPL_ROOT / "index.json"
         self.assertTrue(idx_path.is_file(), "Missing templates/index.json")
@@ -58,14 +62,14 @@ class AgencyCadTemplatesTest(unittest.TestCase):
             self.assertGreaterEqual(manifest["layer_count"], min_layers)
             self.assertEqual(len(manifest["imported_catalog_blocks"]), 38)
 
-            # Verify every file hash and native AC1015 DWG/DWT magic header
+            # Verify every file hash and native AC1027 DWG/DWT magic header
             for key, fmeta in manifest["files"].items():
                 fp = adir / fmeta["name"]
                 self.assertTrue(fp.is_file(), f"Missing {fp}")
                 self.assertEqual(fp.stat().st_size, fmeta["bytes"])
                 self.assertEqual(sha256(fp), fmeta["sha256"])
                 if key in ("dwg", "dwt"):
-                    self.assertEqual(fp.read_bytes()[:6], b"AC1015", f"{fp.name} is not AC1015 DWG")
+                    self.assertEqual(fp.read_bytes()[:6], b"AC1027", f"{fp.name} is not AC1027 DWG")
 
             # Verify DXF directly via ezdxf
             doc = ezdxf.readfile(adir / f"{prefix}.dxf")
@@ -77,6 +81,10 @@ class AgencyCadTemplatesTest(unittest.TestCase):
             self.assertAlmostEqual(float(st.dxf.height), 3.25)
             for lyr in req_layers:
                 self.assertIn(lyr, doc.layers, f"{slug} missing layer {lyr}")
+            self.assertEqual(self.no_plot(doc), {"NOPLOT", "VIEWPORTS", "Defpoints"})
+            for reader in manifest["verification"].values():
+                self.assertEqual(reader["status"], "PASS")
+                self.assertEqual(reader["no_plot_layers"], ["Defpoints", "NOPLOT", "VIEWPORTS"])
             for lt in ("LANELN", "2WLTL", "BIKELN", "CATTRK", "ELETRK", "R-SOLID", "CL"):
                 self.assertIn(lt, doc.linetypes, f"{slug} missing linetype {lt}")
             for ds in (f"{code}-40", f"{code}-20", "ARCH-D-PS"):
@@ -105,7 +113,7 @@ class AgencyCadTemplatesTest(unittest.TestCase):
                 dwg = TPL_ROOT / slug / f"{prefix}.dwg"
                 for rname, cmd in [
                     ("libredwg", [str(libredwg), "-y", str(dwg), "-o", str(tmp / f"{slug}_lr.dxf")]),
-                    ("libdxfrw", [str(libdxfrw), str(dwg), "-o", str(tmp / f"{slug}_dr.dxf"), "-v2000", "-y"]),
+                    ("libdxfrw", [str(libdxfrw), str(dwg), "-o", str(tmp / f"{slug}_dr.dxf"), "-v2007", "-y"]),
                 ]:
                     res = subprocess.run(cmd, capture_output=True, text=True)
                     self.assertEqual(res.returncode, 0, f"{rname} failed on {dwg.name}: {res.stderr or res.stdout}")
@@ -117,6 +125,11 @@ class AgencyCadTemplatesTest(unittest.TestCase):
                     self.assertAlmostEqual(float(st.dxf.height), 3.25)
                     for lyr in req_layers:
                         self.assertIn(lyr, rb.layers, f"{rname} lost layer {lyr} on {slug}")
+                    self.assertEqual(self.no_plot(rb), {"NOPLOT", "VIEWPORTS", "Defpoints"}, f"{rname} on {slug}")
+                    if rname == "libredwg":      # libdxfrw does not read sheet viewports
+                        views = {v.dxf.id: v for v in rb.layouts.get("SHEET 1").query("VIEWPORT")}
+                        self.assertEqual(views[1].dxf.center.vec2, (18, 12))
+                        self.assertEqual(len(views), 2)
                     for blk in ("CT-A24A-TYPE-I-10FT", "CT-A24C-BIKE-SYMBOL", "CT-A24E-BUS", "SIGN-R1-1", "SIGN-R3-17", f"TITLEBLOCK-{code}"):
                         self.assertIn(blk, rb.blocks, f"{rname} lost block {blk} on {slug}")
                         self.assertGreater(len(list(rb.blocks.get(blk))), 0)

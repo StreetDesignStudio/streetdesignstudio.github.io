@@ -1,7 +1,7 @@
 # City of Los Angeles Department of Transportation (LADOT) — CAD Template Source Sheet
 
 **Template Files:** `LADOT-STRIPING-TEMPLATE.dwt`, `LADOT-STRIPING-TEMPLATE.dwg`, `LADOT-STRIPING-TEMPLATE.dxf`
-**Published:** 2026-12-07T22:59:07Z | **Units & CRS:** `EPSG:2229` (NAD83 / CA Zone 5, US Survey Feet, `$INSUNITS = 2`, 1 unit = 1 ft) | **Sheet:** Arch-D (36" x 24") (`1" = 40'` primary / `1" = 20'` detail)
+**Published:** 2026-12-22T21:00:18Z | **Units & CRS:** `EPSG:2229` (NAD83 / CA Zone 5, US Survey Feet, `$INSUNITS = 2`, 1 unit = 1 ft) | **Sheet:** Arch-D (36" x 24") (`1" = 40'` primary / `1" = 20'` detail)
 
 ## 1. Official Agency Standards vs. Independently Developed Compatible Elements
 
@@ -34,7 +34,7 @@ Default plan text style is ROMANS (romans.shx) at height 3.25 drawing units (plo
 - **Default Active Style:** `ROMANS` (`romans.shx`, fixed height `3.25` drawing units; `$TEXTSIZE = 3.25`).
 - **Dimension Styles:** `LADOT-40` (`1"=40'`, `dimtxt=3.25`), `LADOT-20` (`1"=20'`, `dimtxt=1.625`), `ARCH-D-PS` (paperspace inches).
 - **Linetype Scaling:** `$LTSCALE = 1.0`, `$PSLTSCALE = 0` so true-foot patterns (`STRIPING-PLAN.lin` & `SIGNAL-PLAN.lin`) read true in model space.
-- **No-Plot Layer Note:** `NOPLOT` and `VIEWPORTS` carry `plot=0` in DXF (`Defpoints` carries `plot=0` in both DXF & DWG); verify `NOPLOT`/`VIEWPORTS` no-plot flag on first AutoCAD open because LibreDWG R2000 binary encoding resets custom layer plot flags.
+- **No-Plot Layer Note:** `NOPLOT`, `VIEWPORTS` and `Defpoints` are set to no-plot in the DWG, DWT and DXF.
 
 ## 4. Imported SDS Catalog Blocks (38 Verbatim Blocks — Never Redrawn)
 
@@ -98,6 +98,6 @@ All **38** traffic sign and pavement marking blocks (24 Caltrans A24A–F / PM p
 
 ## 6. Independent Reader Verification Receipt
 
-Both `LADOT-STRIPING-TEMPLATE.dwg` and `LADOT-STRIPING-TEMPLATE.dwt` (`AC1015` AutoCAD 2000 native binary) were opened and read back through **two independent real DWG readers**:
+Both `LADOT-STRIPING-TEMPLATE.dwg` and `LADOT-STRIPING-TEMPLATE.dwt` (`AC1027`, AutoCAD 2013 and later) were opened and read back through **two independent real DWG readers**:
 - **LibreDWG (`dwg2dxf`):** PASS — `$INSUNITS=2`, `ROMANS` (`romans.shx`, `3.25`), all `51` layers, all `4` dimstyles, and all `41` blocks verified non-empty.
 - **LibreCAD `libdxfrw` (`dwg2dxf`):** PASS — `$INSUNITS=2`, `ROMANS` (`romans.shx`, `3.25`), all `51` layers, all `4` dimstyles, and all `41` blocks verified non-empty.

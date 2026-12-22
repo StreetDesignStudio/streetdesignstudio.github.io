@@ -5,13 +5,13 @@
   "files": {
     "dwt": {
       "name": "BURBANK-STRIPING-TEMPLATE.dwt",
-      "bytes": 430139,
-      "sha256": "533c9fd61b17e81e791201f1ff8eee0f5f3d90aa0c3fbe3133cc470f58f9a4ff"
+      "bytes": 331353,
+      "sha256": "1a94ac8736cfac3a260309e5cd586245b5241d3ca95fcef5abf9ff5e8d09c134"
     },
     "dwg": {
       "name": "BURBANK-STRIPING-TEMPLATE.dwg",
-      "bytes": 430139,
-      "sha256": "533c9fd61b17e81e791201f1ff8eee0f5f3d90aa0c3fbe3133cc470f58f9a4ff"
+      "bytes": 331353,
+      "sha256": "1a94ac8736cfac3a260309e5cd586245b5241d3ca95fcef5abf9ff5e8d09c134"
     },
     "dxf": {
       "name": "BURBANK-STRIPING-TEMPLATE.dxf",
@@ -20,13 +20,13 @@
     },
     "source_sheet_md": {
       "name": "SOURCE-SHEET.md",
-      "bytes": 9718,
-      "sha256": "40e2f883bd8f3ef77467258ab82147c47323de8fdd80ced5f3b3e268d2846bd0"
+      "bytes": 9566,
+      "sha256": "14e798cee0963f429b101b37e89a05abc5eb746ee60babafeefc071fcaa620a2"
     },
     "source_sheet_pdf": {
       "name": "SOURCE-SHEET.pdf",
-      "bytes": 52661,
-      "sha256": "f2aaeffaae583ec6d4e39cb48e2a2377c135da0efcf92964d763444427d5db09"
+      "bytes": 52667,
+      "sha256": "9df17965a783aff43816ec21d3591b3dfcee2a3bffc9905ed438dda38ab07ede"
     }
   },
   "units": {
@@ -395,7 +395,7 @@
       "status": "PASS",
       "reader": "libredwg",
       "file": "BURBANK-STRIPING-TEMPLATE.dwg",
-      "dxf_version": "AC1015",
+      "dxf_version": "AC1027",
       "insunits": 2,
       "textsize": 3.25,
       "romans_font": "romans.shx",
@@ -407,13 +407,20 @@
       "missing_layers": [],
       "missing_blocks": [],
       "empty_blocks": [],
-      "missing_dimstyles": []
+      "missing_dimstyles": [],
+      "no_plot_layers": [
+        "Defpoints",
+        "NOPLOT",
+        "VIEWPORTS"
+      ],
+      "lost_texts": [],
+      "sheet_viewports": "PASS"
     },
     "dwg_libdxfrw": {
       "status": "PASS",
       "reader": "libdxfrw",
       "file": "BURBANK-STRIPING-TEMPLATE.dwg",
-      "dxf_version": "AC1015",
+      "dxf_version": "AC1021",
       "insunits": 2,
       "textsize": 3.25,
       "romans_font": "romans.shx",
@@ -425,13 +432,20 @@
       "missing_layers": [],
       "missing_blocks": [],
       "empty_blocks": [],
-      "missing_dimstyles": []
+      "missing_dimstyles": [],
+      "no_plot_layers": [
+        "Defpoints",
+        "NOPLOT",
+        "VIEWPORTS"
+      ],
+      "lost_texts": [],
+      "sheet_viewports": "not read by libdxfrw"
     },
     "dwt_libredwg": {
       "status": "PASS",
       "reader": "libredwg",
       "file": "BURBANK-STRIPING-TEMPLATE.dwt",
-      "dxf_version": "AC1015",
+      "dxf_version": "AC1027",
       "insunits": 2,
       "textsize": 3.25,
       "romans_font": "romans.shx",
@@ -443,13 +457,20 @@
       "missing_layers": [],
       "missing_blocks": [],
       "empty_blocks": [],
-      "missing_dimstyles": []
+      "missing_dimstyles": [],
+      "no_plot_layers": [
+        "Defpoints",
+        "NOPLOT",
+        "VIEWPORTS"
+      ],
+      "lost_texts": [],
+      "sheet_viewports": "PASS"
     },
     "dwt_libdxfrw": {
       "status": "PASS",
       "reader": "libdxfrw",
       "file": "BURBANK-STRIPING-TEMPLATE.dwt",
-      "dxf_version": "AC1015",
+      "dxf_version": "AC1021",
       "insunits": 2,
       "textsize": 3.25,
       "romans_font": "romans.shx",
@@ -461,9 +482,16 @@
       "missing_layers": [],
       "missing_blocks": [],
       "empty_blocks": [],
-      "missing_dimstyles": []
+      "missing_dimstyles": [],
+      "no_plot_layers": [
+        "Defpoints",
+        "NOPLOT",
+        "VIEWPORTS"
+      ],
+      "lost_texts": [],
+      "sheet_viewports": "not read by libdxfrw"
     }
   },
-  "built_at": "2026-12-07T22:59:07Z",
+  "built_at": "2026-12-22T21:00:18Z",
   "base_url": "https://streetdesignstudio.github.io/downloads/cad-tools/templates/burbank/"
 }
