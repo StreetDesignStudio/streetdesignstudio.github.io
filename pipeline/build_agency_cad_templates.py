@@ -44,7 +44,9 @@ MARKING_DIR = ROOT / "public/downloads/markings/cad"
 SIGN_ZIP_DIR = ROOT / "data/reference/cad-block-downloads"
 STRIPING_LIN = ROOT / "public/downloads/cad-tools/STRIPING-PLAN.lin"
 SIGNAL_LIN = ROOT / "public/downloads/cad-tools/SIGNAL-PLAN.lin"
-ARCHIVO_DIR = Path("/home/antigravity/.local/share/fonts/archivo")
+ARCHIVO_DIR = Path(os.environ.get("ARCHIVO_DIR", "/home/antigravity/.local/share/fonts/archivo"))
+# LibreDWG cd50d4c needs this patch to write AutoCAD 2013 drawings that keep every layer and sheet setting
+LIBREDWG_PATCH = "pipeline/libredwg-dwg-writer.patch"
 
 BANNED_RE = re.compile(
     r"#00574a|#00242e|#00685e|#005f56|#003d33|#1b795a|#6bd688|#d9f1d6|#ff6622|albert\s+sans",
@@ -848,21 +850,48 @@ def build_agency_drawing(
 
     prefix = spec["file_prefix"]
     dxf_path = out_dir / f"{prefix}.dxf"
-    dwg_path = out_dir / f"{prefix}.dwg"
-    dwt_path = out_dir / f"{prefix}.dwt"
 
     doc.saveas(dxf_path)
+    return encode_and_verify(spec, dxf_path, imported_blocks, loaded_linetypes, tmp,
+                             libredwg_dxf2dwg, libredwg_dwg2dxf, libdxfrw_dwg2dxf)
 
-    # Encode to native AutoCAD 2000 DWG (AC1015) via LibreDWG dxf2dwg
+
+def encode_and_verify(
+    spec: dict[str, Any],
+    dxf_path: Path,
+    imported_blocks: list[dict[str, Any]],
+    loaded_linetypes: list[str],
+    tmp: Path,
+    libredwg_dxf2dwg: Path,
+    libredwg_dwg2dxf: Path,
+    libdxfrw_dwg2dxf: Path,
+) -> dict[str, Any]:
+    """Write the DWG and DWT from an agency DXF and check both in two independent readers."""
+    code = spec["code"]
+    slug = spec["slug"]
+    dwg_path = dxf_path.with_suffix(".dwg")
+    dwt_path = dxf_path.with_suffix(".dwt")
+    d40_name = f"{spec['dim_prefix']}-40"
+    d20_name = f"{spec['dim_prefix']}-20"
+
+    # Encode to native AutoCAD 2013 DWG (AC1027) via the patched LibreDWG dxf2dwg. AutoCAD 2000 output misplaces
+    # the sheet's plan viewport. The 2013 copy of the DXF carries its text as UTF-8.
+    source = ezdxf.readfile(dxf_path)
+    source.dxfversion = "AC1027"
+    encode_dxf = tmp / f"{slug}_2013.dxf"
+    source.saveas(encode_dxf)
     conv = subprocess.run(
-        [str(libredwg_dxf2dwg), "-y", "--as", "r2000", str(dxf_path), "-o", str(dwg_path)],
+        [str(libredwg_dxf2dwg), "-y", "--as", "r2013", str(encode_dxf), "-o", str(dwg_path)],
         capture_output=True,
         text=True,
     )
-    if conv.returncode != 0 or dwg_path.read_bytes()[:6] != b"AC1015":
+    if conv.returncode != 0 or dwg_path.read_bytes()[:6] != b"AC1027":
         raise RuntimeError(f"dxf2dwg failed for {code}: rc={conv.returncode} stderr={conv.stderr[-400:]}")
-    # AutoCAD .DWT template is native AC1015 DWG binary format
+    # AutoCAD .DWT template is native AC1027 DWG binary format
     shutil.copyfile(dwg_path, dwt_path)
+    no_plot = {row[0] for row in spec["layers"] if row[3] == 0} | {"Defpoints"}
+    source_views = sheet_views(source)
+    source_texts = drawing_texts(source)
 
     # Independent verification in TWO real DWG readers (LibreDWG dwg2dxf + LibreCAD libdxfrw dwg2dxf)
     expected_layers = [row[0] for row in spec["layers"]]
@@ -880,7 +909,7 @@ def build_agency_drawing(
                 if target_file.suffix.lower() == ".dwt":
                     in_for_drw = tmp / f"{slug}_{target_ext}_for_libdxfrw.dwg"
                     shutil.copyfile(target_file, in_for_drw)
-                cmd = [str(libdxfrw_dwg2dxf), str(in_for_drw), "-o", str(rb_dxf), "-v2000", "-y"]
+                cmd = [str(libdxfrw_dwg2dxf), str(in_for_drw), "-o", str(rb_dxf), "-v2007", "-y"]
             rr = subprocess.run(cmd, capture_output=True, text=True)
             if rr.returncode != 0 or not rb_dxf.exists():
                 raise RuntimeError(f"{rname} failed reading {target_file.name}: {(rr.stderr or rr.stdout)[-300:]}")
@@ -890,6 +919,10 @@ def build_agency_drawing(
             missing_blocks = [b for b in expected_blocks if b not in rb.blocks]
             empty_blocks = [b for b in expected_blocks if b in rb.blocks and len(list(rb.blocks.get(b))) == 0]
             missing_dims = [d for d in expected_dimstyles if d not in rb.dimstyles]
+            rb_no_plot = {l.dxf.name for l in rb.layers if l.dxf.get("plot", 1) == 0}
+            lost_texts = source_texts - drawing_texts(rb)
+            # libdxfrw does not read sheet viewports; LibreDWG checks them
+            views_ok = rname == "libdxfrw" or sheet_views(rb) == source_views
             ok = (
                 rb.header.get("$INSUNITS") == 2
                 and st_romans is not None
@@ -899,6 +932,10 @@ def build_agency_drawing(
                 and not missing_blocks
                 and not empty_blocks
                 and not missing_dims
+                and no_plot <= rb_no_plot
+                and rb_no_plot <= no_plot
+                and not lost_texts
+                and views_ok
             )
             reader_results[f"{target_ext}_{rname}"] = {
                 "status": "PASS" if ok else "FAIL",
@@ -917,6 +954,9 @@ def build_agency_drawing(
                 "missing_blocks": missing_blocks,
                 "empty_blocks": empty_blocks,
                 "missing_dimstyles": missing_dims,
+                "no_plot_layers": sorted(rb_no_plot),
+                "lost_texts": sorted(lost_texts)[:5],
+                "sheet_viewports": "PASS" if views_ok and rname == "libredwg" else "FAIL" if not views_ok else "not read by libdxfrw",
             }
             if not ok:
                 raise RuntimeError(f"Independent reader verification FAILED ({target_ext}/{rname}): {reader_results[f'{target_ext}_{rname}']}")
@@ -942,11 +982,26 @@ def build_agency_drawing(
     }
 
 
+def sheet_views(doc: ezdxf.document.Drawing) -> list[tuple[float, ...]]:
+    """Center, size, target and height of every viewport on SHEET 1, the sheet's own view first."""
+    return [
+        tuple(round(v, 3) for v in (*view.dxf.center.vec2, view.dxf.width, view.dxf.height,
+                                    *view.dxf.view_center_point.vec2, view.dxf.view_height))
+        for view in sorted(doc.layouts.get("SHEET 1").query("VIEWPORT"), key=lambda v: v.dxf.id)
+    ]
+
+
+def drawing_texts(doc: ezdxf.document.Drawing) -> set[str]:
+    return {t.dxf.text for block in doc.blocks for t in block.query("TEXT")}
+
+
 def archivo_font_css() -> str:
     faces = []
     for w, fn in [(400, "Archivo-Regular.ttf"), (500, "Archivo-Medium.ttf"), (600, "Archivo-SemiBold.ttf"), (700, "Archivo-Bold.ttf"), (800, "Archivo-Bold.ttf")]:
         fp = ARCHIVO_DIR / fn
-        if fp.exists():
+        if not fp.exists():
+            raise FileNotFoundError(f"Missing {fp}: set ARCHIVO_DIR to the folder with the Archivo fonts")
+        else:
             b64 = base64.b64encode(fp.read_bytes()).decode("ascii")
             faces.append(f"@font-face {{ font-family: 'Archivo'; font-weight: {w}; src: url(data:font/ttf;base64,{b64}) format('truetype'); }}")
     return "\n".join(faces)
@@ -992,7 +1047,7 @@ def write_source_sheets(spec: dict[str, Any], info: dict[str, Any], built_at: st
 - **Default Active Style:** `ROMANS` (`romans.shx`, fixed height `3.25` drawing units; `$TEXTSIZE = 3.25`).
 - **Dimension Styles:** `{spec['dim_prefix']}-40` (`1"=40'`, `dimtxt=3.25`), `{spec['dim_prefix']}-20` (`1"=20'`, `dimtxt=1.625`), `ARCH-D-PS` (paperspace inches).
 - **Linetype Scaling:** `$LTSCALE = 1.0`, `$PSLTSCALE = 0` so true-foot patterns (`STRIPING-PLAN.lin` & `SIGNAL-PLAN.lin`) read true in model space.
-- **No-Plot Layer Note:** `NOPLOT` and `VIEWPORTS` carry `plot=0` in DXF (`Defpoints` carries `plot=0` in both DXF & DWG); verify `NOPLOT`/`VIEWPORTS` no-plot flag on first AutoCAD open because LibreDWG R2000 binary encoding resets custom layer plot flags.
+- **No-Plot Layer Note:** `NOPLOT`, `VIEWPORTS` and `Defpoints` are set to no-plot in the DWG, DWT and DXF.
 
 ## 4. Imported SDS Catalog Blocks ({blk_count} Verbatim Blocks — Never Redrawn)
 
@@ -1006,7 +1061,7 @@ All **{blk_count}** traffic sign and pavement marking blocks (24 Caltrans A24A�
 
 ## 6. Independent Reader Verification Receipt
 
-Both `{info['files']['dwg']['name']}` and `{info['files']['dwt']['name']}` (`AC1015` AutoCAD 2000 native binary) were opened and read back through **two independent real DWG readers**:
+Both `{info['files']['dwg']['name']}` and `{info['files']['dwt']['name']}` (`AC1027`, AutoCAD 2013 and later) were opened and read back through **two independent real DWG readers**:
 - **LibreDWG (`dwg2dxf`):** PASS — `$INSUNITS=2`, `ROMANS` (`romans.shx`, `3.25`), all `{len(spec['layers'])}` layers, all `4` dimstyles, and all `{blk_count + 3}` blocks verified non-empty.
 - **LibreCAD `libdxfrw` (`dwg2dxf`):** PASS — `$INSUNITS=2`, `ROMANS` (`romans.shx`, `3.25`), all `{len(spec['layers'])}` layers, all `4` dimstyles, and all `{blk_count + 3}` blocks verified non-empty.
 """
@@ -1096,7 +1151,7 @@ tr:nth-child(even) td {{ background: #FAF8F3; }}
   </table>
 
   <h2>ROMANS 3.25 Text Standard, Plot-Scale Adjustments &amp; Agency Exceptions</h2>
-  <div class="note">{esc(spec['romans_notes'])} Linetypes loaded at true feet ($LTSCALE=1.0, $PSLTSCALE=0) from STRIPING-PLAN.lin &amp; SIGNAL-PLAN.lin. Note: NOPLOT &amp; VIEWPORTS retain plot=0 in DXF (verify in AutoCAD Layer Properties on first DWT open).</div>
+  <div class="note">{esc(spec['romans_notes'])} Linetypes loaded at true feet ($LTSCALE=1.0, $PSLTSCALE=0) from STRIPING-PLAN.lin &amp; SIGNAL-PLAN.lin. NOPLOT, VIEWPORTS and Defpoints are set to no-plot. DWG and DWT open in AutoCAD 2013 and later.</div>
 
   <h2>Layer Architecture Summary (Layer Name &amp; ACI Color)</h2>
   <table>
@@ -1131,9 +1186,11 @@ tr:nth-child(even) td {{ background: #FAF8F3; }}
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--libredwg", default="/tmp/cad_tools_src/libredwg/_b")
+    ap.add_argument("--libredwg", default="/tmp/cad_tools_src/libredwg/_b", help=f"build of LibreDWG cd50d4c with {LIBREDWG_PATCH}")
     ap.add_argument("--libdxfrw", default="/tmp/cad_tools_src/libdxfrw/_b/dwg2dxf/dwg2dxf")
     ap.add_argument("--agencies", nargs="*", default=["ladot", "burbank", "pasadena"])
+    ap.add_argument("--from-dxf", action="store_true",
+                    help="keep the committed DXFs and rebuild only the DWG, DWT, source sheets and manifests from them")
     args = ap.parse_args()
 
     libredwg_dir = Path(args.libredwg)
@@ -1147,15 +1204,21 @@ def main() -> None:
     built_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     tmp = Path(tempfile.mkdtemp(prefix="sds_agency_tpl_"))
     try:
-        print("Decoding canonical SDS catalog marking & sign DWGs...", flush=True)
-        catalog_cache = decode_catalog_blocks(tmp, dwg2dxf)
-        print(f"Decoded {len(catalog_cache)} SDS catalog blocks (24 markings + 14 signs).", flush=True)
+        if not args.from_dxf:
+            print("Decoding canonical SDS catalog marking & sign DWGs...", flush=True)
+            catalog_cache = decode_catalog_blocks(tmp, dwg2dxf)
+            print(f"Decoded {len(catalog_cache)} SDS catalog blocks (24 markings + 14 signs).", flush=True)
 
         index_entries = []
         for slug in args.agencies:
             spec = AGENCY_SPECS[slug]
             print(f"Building {spec['code']} CAD template (.dwt, .dwg, .dxf)...", flush=True)
-            info = build_agency_drawing(spec, catalog_cache, tmp, dxf2dwg, dwg2dxf, libdxfrw)
+            if args.from_dxf:
+                before = json.loads((OUT_ROOT / slug / "manifest.json").read_text(encoding="utf-8"))
+                info = encode_and_verify(spec, OUT_ROOT / slug / before["files"]["dxf"]["name"], before["imported_catalog_blocks"],
+                                         before["linetypes"], tmp, dxf2dwg, dwg2dxf, libdxfrw)
+            else:
+                info = build_agency_drawing(spec, catalog_cache, tmp, dxf2dwg, dwg2dxf, libdxfrw)
             md_path, pdf_path = write_source_sheets(spec, info, built_at)
             info["files"]["source_sheet_md"] = {"name": md_path.name, "bytes": md_path.stat().st_size, "sha256": sha256_bytes(md_path.read_bytes())}
             info["files"]["source_sheet_pdf"] = {"name": pdf_path.name, "bytes": pdf_path.stat().st_size, "sha256": sha256_bytes(pdf_path.read_bytes())}
