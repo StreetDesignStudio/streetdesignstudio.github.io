@@ -1400,6 +1400,8 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-wsdot-m201004.json',
                 'public/js/west-wsdot-k801002.json',
                 'public/js/west-beaverton-2086.json',
+                'public/js/west-oak-lodge.json',
+                'public/js/west-sfpuc-rwh.json',
                 'public/js/west-washington-county-6111.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
@@ -1452,10 +1454,12 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-wsdot-m201004.json': release.digest((repo / 'public/js/west-wsdot-m201004.json').read_bytes()),
                     'public/js/west-wsdot-k801002.json': release.digest((repo / 'public/js/west-wsdot-k801002.json').read_bytes()),
                     'public/js/west-beaverton-2086.json': release.digest((repo / 'public/js/west-beaverton-2086.json').read_bytes()),
+                    'public/js/west-oak-lodge.json': release.digest((repo / 'public/js/west-oak-lodge.json').read_bytes()),
+                    'public/js/west-sfpuc-rwh.json': release.digest((repo / 'public/js/west-sfpuc-rwh.json').read_bytes()),
                     'public/js/west-washington-county-6111.json': release.digest((repo / 'public/js/west-washington-county-6111.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 84, 'expected_records': 7501, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 85, 'expected_records': 7510, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
@@ -1464,6 +1468,7 @@ class StatePagesReleaseTests(unittest.TestCase):
             self.assertIn('states/index.html', changed)
             self.assertIn('states/washington/city-of-seattle/index.html', changed)
             self.assertIn('states/oregon/pbot/index.html', changed)
+            self.assertIn('states/oregon/oak-lodge-water-services/index.html', changed)
             self.assertIn('states/oregon/washington-county/index.html', changed)
             self.assertIn('states/california/oakland/index.html', changed)
             self.assertIn('states/california/city-of-sacramento/index.html', changed)
