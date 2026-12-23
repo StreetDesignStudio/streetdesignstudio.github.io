@@ -14,7 +14,9 @@ sidebar:
   <a class="vis-card" href="/topics/bikeways/"><img loading="lazy" src="/thumbs/figs/bulletins/dib-89-02/photo-2-redondo-two-way.webp" alt="Part 9 · Bikeways" /><span><b>Part 9 · Bikeways</b>Class I–IV signs &amp; markings</span></a>
 </div>
 
-<div class="srcbar">Caltrans, California MUTCD 2026 Edition (FHWA's MUTCD 2023 Edition, as amended for use in California). Effective January 18, 2026. Replaces CA MUTCD 2014 Revision 9.</div>
+<div class="srcbar">Caltrans, California MUTCD 2026 Edition (FHWA's MUTCD 2023 Edition, as amended for use in California). Effective January 18, 2026. Replaces CA MUTCD 2014 Revision 9.</div><!--STATE-MUTCD:MANUALS-NAV:START-->
+
+<nav class="mutcd-manuals-nav" aria-label="Other state manuals" data-pagefind-ignore><span class="mmn-label">Other state manuals</span><div class="mmn-links"><a class="mmn-link" href="/mutcd/">Federal MUTCD</a><a class="mmn-link is-current" href="/ca-mutcd/" aria-current="page">California MUTCD</a><a class="mmn-link" href="/wa-mutcd/">Washington MUTCD</a><a class="mmn-link" href="/or-mutcd/">Oregon MUTCD Supplement</a></div></nav><!--STATE-MUTCD:MANUALS-NAV:END-->
 
 Each chapter page holds every section of that chapter with its own anchor, followed by the chapter's figures and tables. Use the sidebar, search, or a short link like `/s/ca/3C.05/`.
 
