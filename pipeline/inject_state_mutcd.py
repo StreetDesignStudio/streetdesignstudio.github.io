@@ -1,5 +1,5 @@
 """Idempotently inject California, Washington, and Oregon MUTCD views, change notices,
-and state blocks into Federal MUTCD chapters, wire the shared 'Other state manuals'
+and state blocks into Federal MUTCD chapters, wire the shared 'State and federal manuals'
 row on all four manual overviews, and generate /wa-mutcd/ and /or-mutcd/ reader pages
 from data/state-mutcd/*.json.
 
@@ -115,7 +115,7 @@ def join_human(items: list[str]) -> str:
 
 
 def render_other_manuals_nav(current: str, base: str = '') -> str:
-    """Shared 'Other state manuals' row for /mutcd/, /ca-mutcd/, /wa-mutcd/, and /or-mutcd/."""
+    """Shared 'State and federal manuals' row for /mutcd/, /ca-mutcd/, /wa-mutcd/, and /or-mutcd/."""
     items = []
     for slug, label, href in MANUAL_LINKS:
         full_href = f'{base}{href}'
@@ -126,8 +126,8 @@ def render_other_manuals_nav(current: str, base: str = '') -> str:
         else:
             items.append(f'<a class="mmn-link" href="{esc_attr(full_href)}">{esc(label)}</a>')
     return (
-        '<nav class="mutcd-manuals-nav" aria-label="Other state manuals" data-pagefind-ignore>'
-        '<span class="mmn-label">Other state manuals</span>'
+        '<nav class="mutcd-manuals-nav" aria-label="State and federal manuals" data-pagefind-ignore>'
+        '<span class="mmn-label">State and federal manuals</span>'
         '<div class="mmn-links">' + ''.join(items) + '</div>'
         '</nav>'
     )
@@ -845,7 +845,7 @@ def render_state_bar(
 
 
 def inject_overview_manuals_nav(path: Path, current: str) -> None:
-    """Idempotently place the shared 'Other state manuals' row on a manual overview page."""
+    """Idempotently place the shared 'State and federal manuals' row on a manual overview page."""
     original = strip_injected_markers(path.read_text(encoding='utf-8'))
     srcbar_m = re.search(r'<div class="srcbar">.*?</div>', original)
     if not srcbar_m:

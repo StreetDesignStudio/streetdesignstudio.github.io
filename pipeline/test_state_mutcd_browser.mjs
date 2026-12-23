@@ -12,7 +12,7 @@
 // - Quiet WA Rule history disclosure (closed by default, opens on click) and WAC Table 6B-1
 //   real caption + zero zebra striping
 // - Grouped reader contents + Back to contents on /wa-mutcd/ and /or-mutcd/, and shared
-//   'Other state manuals' row on all 4 overviews (/mutcd/, /ca-mutcd/, /wa-mutcd/, /or-mutcd/)
+//   'State and federal manuals' row on all 4 overviews (/mutcd/, /ca-mutcd/, /wa-mutcd/, /or-mutcd/)
 // - Zero horizontal overflow and >=40px phone tap targets at 390, 768, and 1280 px (light & dark),
 //   waiting for fonts, image decode, and double rAF paint before every screenshot.
 //
@@ -533,7 +533,7 @@ try {
     'Focus returns to triggering link after Escape',
   );
 
-  // 5. WAC Rule history disclosure, WAC Table 6B-1 no zebra striping + caption, and 4-overview 'Other state manuals' row
+  // 5. WAC Rule history disclosure, WAC Table 6B-1 no zebra striping + caption, and 4-overview 'State and federal manuals' row
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${base}/wa-mutcd/`, { waitUntil: 'networkidle' });
   await waitForPaint(page);
@@ -557,10 +557,10 @@ try {
   await page.locator('details.state-history-details > summary').first().click();
   assert.equal(await page.locator('details.state-history-details').first().evaluate((d) => d.open), true, 'Rule history opens on click');
 
-  // Verify shared 'Other state manuals' row on all 4 overview pages
+  // Verify shared 'State and federal manuals' row on all 4 overview pages
   for (const ovPath of ['/mutcd/', '/ca-mutcd/', '/wa-mutcd/', '/or-mutcd/']) {
     await page.goto(`${base}${ovPath}`, { waitUntil: 'networkidle' });
-    const navHrefs = await page.locator('nav.mutcd-manuals-nav[aria-label="Other state manuals"] a').evaluateAll(
+    const navHrefs = await page.locator('nav.mutcd-manuals-nav[aria-label="State and federal manuals"] a').evaluateAll(
       (els) => els.map((a) => ({ href: a.getAttribute('href'), cur: a.getAttribute('aria-current') })),
     );
     assert.deepEqual(

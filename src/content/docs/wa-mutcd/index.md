@@ -7,7 +7,7 @@ sidebar:
 
 <div class="srcbar">Washington State Department of Transportation &middot; Chapter 468-95 WAC (WSR 25-20-055, effective October 27, 2025) &middot; <a href="https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95&amp;full=true" rel="noopener">Official Chapter 468-95 WAC</a> &middot; <a href="https://lawfilesext.leg.wa.gov/law/wsrpdf/2025/20/25-20-055.pdf" rel="noopener">WSR 25-20-055 filing</a></div>
 
-<nav class="mutcd-manuals-nav" aria-label="Other state manuals" data-pagefind-ignore><span class="mmn-label">Other state manuals</span><div class="mmn-links"><a class="mmn-link" href="/mutcd/">Federal MUTCD</a><a class="mmn-link" href="/ca-mutcd/">California MUTCD</a><a class="mmn-link is-current" href="/wa-mutcd/" aria-current="page">Washington MUTCD</a><a class="mmn-link" href="/or-mutcd/">Oregon MUTCD Supplement</a></div></nav>
+<nav class="mutcd-manuals-nav" aria-label="State and federal manuals" data-pagefind-ignore><span class="mmn-label">State and federal manuals</span><div class="mmn-links"><a class="mmn-link" href="/mutcd/">Federal MUTCD</a><a class="mmn-link" href="/ca-mutcd/">California MUTCD</a><a class="mmn-link is-current" href="/wa-mutcd/" aria-current="page">Washington MUTCD</a><a class="mmn-link" href="/or-mutcd/">Oregon MUTCD Supplement</a></div></nav>
 
 <div class="state-reader-intro"><p>Chapter 468-95 WAC adopts the 11th Edition of the FHWA MUTCD with Washington modifications. Open the <a href="/mutcd/?state=wa">Federal MUTCD in Washington view</a> to read each section-level modification directly under its federal section.</p></div>
 

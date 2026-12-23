@@ -529,7 +529,7 @@ class StateMutcdPagesAndIntegrityTests(unittest.TestCase):
         self.assertEqual(seen_or, 39)
 
     def test_layout_refinements_structure_and_dash_hygiene(self):
-        # 1. All 4 manual overviews carry the shared 'Other state manuals' row in canonical order
+        # 1. All 4 manual overviews carry the shared 'State and federal manuals' row in canonical order
         for slug, path in (
             ('mutcd', MUTCD_DIR / 'index.md'),
             ('ca-mutcd', CA_MUTCD_INDEX),
@@ -537,8 +537,8 @@ class StateMutcdPagesAndIntegrityTests(unittest.TestCase):
             ('or-mutcd', OR_DOC),
         ):
             doc = lxml_html.fromstring(f'<div>{strip_frontmatter(path.read_text(encoding="utf-8"))}</div>')
-            navs = doc.xpath('.//nav[@class="mutcd-manuals-nav" and @aria-label="Other state manuals"]')
-            self.assertEqual(len(navs), 1, f'Missing shared Other state manuals row on {path}')
+            navs = doc.xpath('.//nav[@class="mutcd-manuals-nav" and @aria-label="State and federal manuals"]')
+            self.assertEqual(len(navs), 1, f'Missing shared State and federal manuals row on {path}')
             hrefs = [a.get('href') for a in navs[0].xpath('.//a[@href]')]
             self.assertEqual(hrefs, ['/mutcd/', '/ca-mutcd/', '/wa-mutcd/', '/or-mutcd/'])
             cur = navs[0].xpath('.//a[@aria-current="page"]')

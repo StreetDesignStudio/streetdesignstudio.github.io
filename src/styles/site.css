@@ -1462,7 +1462,7 @@ table.cad-downloads td{vertical-align:middle;padding:.35rem .6rem .35rem 0}
 .sl-markdown-content .sheet-card b{color:var(--sl-color-text);font-weight:600}
 
 /* ---------- State MUTCD supplements (California, Washington, Oregon) ---------- */
-/* Shared 'Other state manuals' row on /mutcd/, /ca-mutcd/, /wa-mutcd/, /or-mutcd/ */
+/* Shared 'State and federal manuals' row on /mutcd/, /ca-mutcd/, /wa-mutcd/, /or-mutcd/ */
 .mutcd-manuals-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .65rem;margin:.6rem 0 .9rem;padding:.5rem .75rem;border:1px solid var(--sl-color-gray-5);border-radius:8px;background:var(--sss-tan-2)}
 :root[data-theme='dark'] .mutcd-manuals-nav{background:var(--sl-color-gray-6);border-color:var(--sl-color-gray-5)}
 .sl-markdown-content .mutcd-manuals-nav > *,.sl-markdown-content .mmn-links > *{margin-top:0!important;margin-bottom:0}

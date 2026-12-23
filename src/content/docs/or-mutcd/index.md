@@ -7,7 +7,7 @@ sidebar:
 
 <div class="srcbar">Oregon Department of Transportation &middot; Oregon Supplement to the MUTCD 11th Edition including Revision 1 (June 2026, OAR 734-020-0005, effective June 1, 2026) &middot; <a href="https://www.oregon.gov/odot/Get-Involved/OTCDC/MUTCD11R1-OR-Supplement.pdf" rel="noopener">Official Oregon Supplement PDF</a> &middot; <a href="https://www.oregon.gov/odot/Engineering/Pages/MUTCD.aspx" rel="noopener">ODOT MUTCD page</a></div>
 
-<nav class="mutcd-manuals-nav" aria-label="Other state manuals" data-pagefind-ignore><span class="mmn-label">Other state manuals</span><div class="mmn-links"><a class="mmn-link" href="/mutcd/">Federal MUTCD</a><a class="mmn-link" href="/ca-mutcd/">California MUTCD</a><a class="mmn-link" href="/wa-mutcd/">Washington MUTCD</a><a class="mmn-link is-current" href="/or-mutcd/" aria-current="page">Oregon MUTCD Supplement</a></div></nav>
+<nav class="mutcd-manuals-nav" aria-label="State and federal manuals" data-pagefind-ignore><span class="mmn-label">State and federal manuals</span><div class="mmn-links"><a class="mmn-link" href="/mutcd/">Federal MUTCD</a><a class="mmn-link" href="/ca-mutcd/">California MUTCD</a><a class="mmn-link" href="/wa-mutcd/">Washington MUTCD</a><a class="mmn-link is-current" href="/or-mutcd/" aria-current="page">Oregon MUTCD Supplement</a></div></nav>
 
 <div class="state-reader-intro"><p>Under OAR 734-020-0005 (ORS 810.200&ndash;810.210), Oregon adopts the 11th Edition of the FHWA MUTCD including Revision 1 together with this June 2026 Oregon Supplement, effective June 1, 2026. Open the <a href="/mutcd/?state=or">Federal MUTCD in Oregon view</a> to read each Oregon modification directly under its federal section.</p></div>
 

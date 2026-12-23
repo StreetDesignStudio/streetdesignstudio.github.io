@@ -7,7 +7,7 @@ sidebar:
 
 <div class="srcbar">FHWA, Manual on Uniform Traffic Control Devices for Streets and Highways, 11th Edition with Revision 1, December 2025. Final rule effective March 5, 2026.</div><!--STATE-MUTCD:MANUALS-NAV:START-->
 
-<nav class="mutcd-manuals-nav" aria-label="Other state manuals" data-pagefind-ignore><span class="mmn-label">Other state manuals</span><div class="mmn-links"><a class="mmn-link is-current" href="/mutcd/" aria-current="page">Federal MUTCD</a><a class="mmn-link" href="/ca-mutcd/">California MUTCD</a><a class="mmn-link" href="/wa-mutcd/">Washington MUTCD</a><a class="mmn-link" href="/or-mutcd/">Oregon MUTCD Supplement</a></div></nav><!--STATE-MUTCD:MANUALS-NAV:END-->
+<nav class="mutcd-manuals-nav" aria-label="State and federal manuals" data-pagefind-ignore><span class="mmn-label">State and federal manuals</span><div class="mmn-links"><a class="mmn-link is-current" href="/mutcd/" aria-current="page">Federal MUTCD</a><a class="mmn-link" href="/ca-mutcd/">California MUTCD</a><a class="mmn-link" href="/wa-mutcd/">Washington MUTCD</a><a class="mmn-link" href="/or-mutcd/">Oregon MUTCD Supplement</a></div></nav><!--STATE-MUTCD:MANUALS-NAV:END-->
 
 This is the current national standard. In California, the legal standard is the [CA MUTCD 2026](/ca-mutcd/), which adopted the original 11th Edition with California amendments. Caltrans has until March 2028 to adopt Revision 1.
 
