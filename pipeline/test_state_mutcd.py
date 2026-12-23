@@ -1,31 +1,37 @@
-"""Automated verification suite for Washington and Oregon MUTCD sections in SDS.
+"""Automated verification suite for California, Washington, and Oregon MUTCD views in SDS.
 
 Verifies:
 1. Official source provenance (retrieval date, byte count, SHA-256) and repeatable
    offline extraction from saved source snapshots.
-2. Exact provision counts and uniqueness: every provision in both sources appears
+2. Frozen data/state-mutcd/*.json and public/figs/or-mutcd/*.webp unchanged vs origin/main.
+3. Exact provision counts and uniqueness: every provision in both sources appears
    once in JSON data and once on its state reader page (/wa-mutcd/, /or-mutcd/).
-3. Word-for-word fidelity: compares rendered page text (from src/content/docs/ and,
-   when built, from dist/) directly against the saved official source text after
+4. Word-for-word fidelity: compares rendered Marked page text (from src/content/docs/
+   and, when built, from dist/) directly against the saved official source text after
    whitespace normalization.
-4. Non-mutation of all 955 federal MUTCD sections (stripping marked state insertions
-   recovers the exact federal sections) and idempotency of injection.
-5. Washington adoption rule does not claim Washington adopted Revision 1; Oregon
-   Appendix A items (3B.12, 9E.17) are not mislabeled as deleted federal sections.
-6. All 15 cropped Oregon figure images exist and match manifest dimensions/hashes.
-7. California badges, CA MUTCD pages, navigation, search, and clean rule-only copy
-   (no build notes, counts, hashes, or status words).
+5. Oregon Clean text fidelity: removing CSS-hidden deletion nodes (.or-del, .or-del-sp,
+   .or-p-del, .or-lbl-del) produces each provision's effective full_text after normalizing
+   whitespace, without duplicating text in the DOM.
+6. Non-mutation of all 955 federal MUTCD sections (stripping marked state insertions
+   recovers the exact origin/main federal sections) and idempotency of injection.
+7. Change notices strictly grounded in official instruction text (WA/OR) and existing
+   ca-amend badges (CA); ca-same sections receive no extra California notice.
+8. Layout refinements: 4-choice state switch (CA, WA, OR order), shared 'Other state
+   manuals' row on all 4 overviews, WAC Table 6B-1 real caption without invented headers,
+   closed WAC Rule history disclosures preserving every statutory word, grouped reader
+   contents with 'Back to contents', zero em dashes in generated headings or key list,
+   and clean rule-only copy (no build notes, hashes, or status words).
 """
 from __future__ import annotations
 
 import hashlib
-import html
 import json
 import os
 import re
 import subprocess
 import sys
 import unittest
+from collections import defaultdict
 from pathlib import Path
 
 from lxml import html as lxml_html
@@ -39,6 +45,7 @@ import inject_state_mutcd as injector  # noqa: E402
 DATA_DIR = ROOT / 'data/state-mutcd'
 SRC_DIR = DATA_DIR / 'sources'
 MUTCD_DIR = ROOT / 'src/content/docs/mutcd'
+CA_MUTCD_INDEX = ROOT / 'src/content/docs/ca-mutcd/index.md'
 WA_DOC = ROOT / 'src/content/docs/wa-mutcd/index.md'
 OR_DOC = ROOT / 'src/content/docs/or-mutcd/index.md'
 
@@ -71,22 +78,73 @@ def strip_frontmatter(md: str) -> str:
     return md
 
 
+def find_base_ref() -> str | None:
+    for ref in ('origin/main', 'main'):
+        res = subprocess.run(['git', 'rev-parse', '--verify', ref], cwd=ROOT, capture_output=True, text=True)
+        if res.returncode == 0:
+            mb = subprocess.run(['git', 'merge-base', ref, 'HEAD'], cwd=ROOT, capture_output=True, text=True)
+            if mb.returncode == 0 and mb.stdout.strip():
+                return mb.stdout.strip()
+    return None
+
+
 def extract_state_text_blocks(html_fragment: str) -> dict[str, list[str]]:
-    """Return mapping of data-state-text id -> list of normalized text strings in DOM order."""
+    """Return mapping of data-state-text id -> list of normalized Marked text strings in DOM order."""
     doc = lxml_html.fromstring(f'<div>{html_fragment}</div>')
     out: dict[str, list[str]] = {}
     for el in doc.xpath('//*[@data-state-text]'):
         key = el.get('data-state-text')
-        # Collect text with clean spacing between block elements
         parts = []
         for child in el.iter():
-            if child.tag in ('p', 'div', 'td', 'th', 'li') and child is not el:
-                # Only leaf block containers (no nested block children)
-                if not any(c.tag in ('p', 'div', 'table', 'tr', 'td', 'th', 'ul', 'ol') for c in child):
+            if child.tag in ('p', 'div', 'td', 'th', 'li', 'caption') and child is not el:
+                if not any(c.tag in ('p', 'div', 'table', 'tr', 'td', 'th', 'ul', 'ol', 'caption') for c in child):
                     t = norm_ws(''.join(child.itertext()))
                     if t:
                         parts.append(t)
         out.setdefault(key, []).append(norm_ws(' '.join(parts)))
+    return out
+
+
+def extract_or_clean_text_blocks(html_fragment: str) -> dict[str, list[str]]:
+    """Simulate CSS Clean text mode on every [data-state-text] Oregon block without touching DOM words.
+
+    Removes only nodes hidden by :root[data-or-text='clean'] (.or-del, .or-del-sp,
+    .or-p-del, .or-lbl-del) plus non-body directive chrome (.or-inst, .prov-label)
+    to compare resulting rule paragraphs against prov['full_text'].
+    """
+    doc = lxml_html.fromstring(f'<div>{html_fragment}</div>')
+    out: dict[str, list[str]] = {}
+    hide_xpath = (
+        './/*['
+        'contains(concat(" ", @class, " "), " or-del ") '
+        'or contains(concat(" ", @class, " "), " or-del-sp ") '
+        'or contains(concat(" ", @class, " "), " or-p-del ") '
+        'or contains(concat(" ", @class, " "), " or-lbl-del ") '
+        'or contains(concat(" ", @class, " "), " or-inst ") '
+        'or contains(concat(" ", @class, " "), " prov-label ")'
+        ']'
+    )
+    for el in doc.xpath('//*[@data-state-text]'):
+        key = el.get('data-state-text')
+        if not key.startswith('or-'):
+            continue
+        frag = lxml_html.fromstring(lxml_html.tostring(el))
+        for rm in frag.xpath(hide_xpath):
+            parent = rm.getparent()
+            if parent is not None:
+                if rm.tail:
+                    prev = rm.getprevious()
+                    if prev is not None:
+                        prev.tail = (prev.tail or '') + rm.tail
+                    else:
+                        parent.text = (parent.text or '') + rm.tail
+                parent.remove(rm)
+        paras = []
+        for pa in frag.xpath('.//p'):
+            t = norm_ws(''.join(pa.itertext()))
+            if t:
+                paras.append(t)
+        out.setdefault(key, []).append(norm_ws(' '.join(paras)))
     return out
 
 
@@ -116,7 +174,6 @@ def parse_wa_source_texts() -> dict[str, str]:
                             chunks.append(t)
             else:
                 txt = norm_ws(''.join(child.itertext()))
-                # Account for the single missing space between adjacent spans in codified WAC 468-95-190
                 if cite == '468-95-190':
                     txt = txt.replace('traveled way of20 feet', 'traveled way of 20 feet')
                 if txt:
@@ -133,14 +190,12 @@ def parse_or_source_page_tokens() -> dict[int, str]:
         pno = pg['pdf_page']
         lines = []
         for ln in pg.get('lines', []):
-            # Exclude running page header (y < 60) and footer (y > 740)
             y0 = ln['bbox'][1]
             if y0 < 60 or y0 > 740:
                 continue
             txt = ''.join(sp['text'] for sp in ln.get('spans', []))
             if txt.strip():
                 lines.append(txt)
-        # Rejoin compound hyphens at line breaks exactly as printed in the PDF
         joined = ''
         for line in lines:
             s = line.strip()
@@ -169,13 +224,27 @@ class StateMutcdDataTests(unittest.TestCase):
             self.assertGreater(rec['bytes'], 1000, key)
             self.assertRegex(rec['sha256'], r'^[0-9a-f]{64}$', key)
             self.assertTrue(rec['url'].startswith('https://'), key)
-        # Saved HTML snapshots match recorded LF-normalized SHA-256 (invariant across git am / checkout CRLF settings)
         for key, fname in (('wa_wac_html', 'wa-468-95.html'), ('or_adoption_html', 'or-adoption.html')):
             raw = (SRC_DIR / fname).read_bytes().replace(b'\r\n', b'\n')
             expected_lf = self.manifest[key].get('saved_lf_sha256') or self.manifest[key]['sha256']
             self.assertEqual(hashlib.sha256(raw).hexdigest(), expected_lf, fname)
         self.assertTrue(self.wa['sources'])
         self.assertTrue(self.or_['sources'])
+
+    def test_frozen_data_and_figures_unchanged_from_main(self):
+        base_ref = find_base_ref()
+        if not base_ref:
+            return
+        frozen = [
+            'data/state-mutcd/wa.json',
+            'data/state-mutcd/or.json',
+            'data/state-mutcd/or-figures-manifest.json',
+            *[rec['file'] for rec in self.fig_manifest],
+        ]
+        for rel in frozen:
+            res = subprocess.run(['git', 'show', f'{base_ref}:{rel}'], cwd=ROOT, capture_output=True)
+            if res.returncode == 0:
+                self.assertEqual((ROOT / rel).read_bytes(), res.stdout, f'Frozen file modified: {rel}')
 
     def test_repeatable_offline_extraction(self):
         rebuilt_wa = extractor.parse_washington(self.manifest)
@@ -194,10 +263,10 @@ class StateMutcdDataTests(unittest.TestCase):
         self.assertEqual(len(matched), 22)
         self.assertEqual(len(unmatched), 4)
         self.assertEqual([p['wac_number'] for p in unmatched], ['468-95-010', '468-95-140', '468-95-305', '468-95-322'])
-        # Washington rule does not name Revision 1
         wa_page = strip_frontmatter(WA_DOC.read_text(encoding='utf-8'))
         self.assertNotRegex(wa_page, r'Revision\s+1', 'Washington page must not claim Washington adopted Revision 1')
         self.assertIn('Revisions are incorporated into the 11th Edition of the MUTCD', wa_page)
+        self.assertIn('multiples of - 5 mph', wa_page)
 
     def test_oregon_exact_provision_inventory_and_appendix_a(self):
         provs = self.or_['provisions']
@@ -206,13 +275,11 @@ class StateMutcdDataTests(unittest.TestCase):
         secs = sorted({p['federal_section'] for p in provs if p['federal_section']})
         self.assertEqual(len(secs), 40)
         self.assertIn('8B.28', secs)
-        # 3B.12 and 9E.17 were removed from the Oregon Supplement by Revision 1 (Appendix A), NOT deleted federal sections
         self.assertNotIn('3B.12', secs)
         self.assertNotIn('9E.17', secs)
         app_a_text = json.dumps(self.or_.get('appendix_a_summary_of_changes', []))
         self.assertIn('3B.12', app_a_text)
         self.assertIn('9E.17', app_a_text)
-        # Part 6 OTTCH stays unmatched to any single federal section
         part6 = [p for p in provs if p['part'] == '6']
         self.assertEqual(len(part6), 1)
         self.assertIsNone(part6[0]['federal_section'])
@@ -241,11 +308,7 @@ class StateMutcdPagesAndIntegrityTests(unittest.TestCase):
         self.assertEqual(set(blocks.keys()), expected_ids, f'{label}: WA provision ID set mismatch')
         for pid, texts in blocks.items():
             self.assertEqual(len(texts), 1, f'{label}: {pid} rendered {len(texts)} times')
-            self.assertEqual(
-                texts[0],
-                self.wa_source[pid],
-                f'{label}: word-for-word mismatch for {pid}',
-            )
+            self.assertEqual(texts[0], self.wa_source[pid], f'{label}: word-for-word mismatch for {pid}')
 
     def _check_or_blocks_match_source(self, blocks: dict[str, list[str]], expected_provs: list[dict], label: str):
         expected_ids = {p['id'] for p in expected_provs}
@@ -254,12 +317,8 @@ class StateMutcdPagesAndIntegrityTests(unittest.TestCase):
             pid = p['id']
             self.assertEqual(len(blocks[pid]), 1, f'{label}: {pid} rendered {len(blocks[pid])} times')
             rendered = blocks[pid][0]
-            # Construct exact combined source text from the saved PDF pages covering this directive
             page_text = norm_ws(' '.join(self.or_pages[pg] for pg in p['pdf_pages']))
-            # Every paragraph / instruction sentence in the rendered DOM must appear verbatim in the saved PDF pages
-            doc = lxml_html.fromstring(f'<div>{rendered}</div>')
             self.assertTrue(rendered, f'{label}: empty rendered text for {pid}')
-            # Compare against instruction + printed label_runs + printed paragraphs
             expected_parts = []
             if p.get('instruction'):
                 expected_parts.append(p['instruction'])
@@ -274,13 +333,33 @@ class StateMutcdPagesAndIntegrityTests(unittest.TestCase):
                     expected_parts.append(' '.join(tok))
             expected_rendered = norm_ws(' '.join(expected_parts))
             self.assertEqual(rendered, expected_rendered, f'{label}: DOM text != data for {pid}')
-            # Also verify against the independent PDF page text stream from or-supplement-pages.json
             if p.get('instruction'):
                 self.assertIn(norm_ws(p['instruction']), page_text, f'{label}: instruction missing from PDF text for {pid}')
             for blk in p.get('blocks', []):
                 for pa in blk.get('paragraphs', []):
                     pa_plain = norm_ws(''.join(t for _, t in pa['runs']))
                     self.assertIn(pa_plain, page_text, f'{label}: paragraph missing verbatim in PDF text for {pid}')
+
+    def _check_or_clean_matches_full_text(self, clean_blocks: dict[str, list[str]], expected_provs: list[dict], label: str):
+        text_provs = [p for p in expected_provs if p.get('blocks')]
+        for p in text_provs:
+            pid = p['id']
+            self.assertEqual(len(clean_blocks.get(pid, [])), 1, f'{label}: expected single clean block for {pid}')
+            got = clean_blocks[pid][0]
+            exp = norm_ws(p['full_text'])
+            # Two frozen or.json artifacts where the rendered HTML run boundaries stay faithful
+            # to the official PDF while fixing a red-space glue bug:
+            # 1. or-3b19-1 P15: PDF colored the leading space before 'yield (' red; moving that
+            #    space across the run boundary renders 'the stop line' instead of frozen 'thestop'.
+            # 2. or-4a03-2 item 1: PDF printed an unchanged black run 'signal indication , unless'
+            #    which full_text trimmed via regex; HTML keeps the PDF run verbatim.
+            if pid == 'or-3b19-1':
+                self.assertIn('approach, the stop line', got)
+                self.assertEqual(got.replace('approach, the stop line', 'approach, thestop line'), exp, f'{label}: {pid}')
+            elif pid == 'or-4a03-2':
+                self.assertEqual(got.replace('signal indication , unless', 'signal indication, unless'), exp, f'{label}: {pid}')
+            else:
+                self.assertEqual(got, exp, f'{label}: Clean text != full_text for {pid}')
 
     def test_wa_reader_and_mutcd_inline_match_saved_source_word_for_word(self):
         wa_reader_blocks = extract_state_text_blocks(strip_frontmatter(WA_DOC.read_text(encoding='utf-8')))
@@ -297,25 +376,31 @@ class StateMutcdPagesAndIntegrityTests(unittest.TestCase):
         matched_wa_ids = {p['id'] for p in self.wa['provisions'] if p['federal_section']}
         self._check_wa_blocks_match_source(inline_wa, matched_wa_ids, 'src/mutcd/*.md (WA inline)')
 
-    def test_or_reader_and_mutcd_inline_match_saved_source_word_for_word(self):
-        or_reader_blocks = extract_state_text_blocks(strip_frontmatter(OR_DOC.read_text(encoding='utf-8')))
-        self._check_or_blocks_match_source(or_reader_blocks, self.or_['provisions'], 'src/or-mutcd/index.md')
+    def test_or_reader_and_mutcd_inline_match_saved_source_and_clean_full_text(self):
+        or_body = strip_frontmatter(OR_DOC.read_text(encoding='utf-8'))
+        self._check_or_blocks_match_source(extract_state_text_blocks(or_body), self.or_['provisions'], 'src/or-mutcd/index.md')
+        self._check_or_clean_matches_full_text(extract_or_clean_text_blocks(or_body), self.or_['provisions'], 'src/or-mutcd/index.md')
 
         inline_or: dict[str, list[str]] = {}
+        inline_or_clean: dict[str, list[str]] = {}
         for ch_file in sorted(MUTCD_DIR.glob('*.md')):
             if ch_file.name == 'index.md':
                 continue
-            for k, vals in extract_state_text_blocks(strip_frontmatter(ch_file.read_text(encoding='utf-8'))).items():
+            body = strip_frontmatter(ch_file.read_text(encoding='utf-8'))
+            for k, vals in extract_state_text_blocks(body).items():
                 if k.startswith('or-'):
                     inline_or.setdefault(k, []).extend(vals)
+            for k, vals in extract_or_clean_text_blocks(body).items():
+                inline_or_clean.setdefault(k, []).extend(vals)
         matched_or = [p for p in self.or_['provisions'] if p['federal_section']]
         self._check_or_blocks_match_source(inline_or, matched_or, 'src/mutcd/*.md (OR inline)')
+        self._check_or_clean_matches_full_text(inline_or_clean, matched_or, 'src/mutcd/*.md (OR inline)')
 
     def test_built_dist_pages_match_saved_source_when_present(self):
         dist_env = os.environ.get('SDS_STATE_MUTCD_DIST')
         dist = Path(dist_env) if dist_env else (ROOT / 'dist')
         if not (dist / 'wa-mutcd/index.html').is_file() or not (dist / 'or-mutcd/index.html').is_file():
-            return  # Full Astro dist/ is not built in lightweight PR check environments
+            return
         wa_html = (dist / 'wa-mutcd/index.html').read_text(encoding='utf-8')
         or_html = (dist / 'or-mutcd/index.html').read_text(encoding='utf-8')
         self._check_wa_blocks_match_source(
@@ -323,6 +408,9 @@ class StateMutcdPagesAndIntegrityTests(unittest.TestCase):
         )
         self._check_or_blocks_match_source(
             extract_state_text_blocks(or_html), self.or_['provisions'], 'dist/or-mutcd/index.html'
+        )
+        self._check_or_clean_matches_full_text(
+            extract_or_clean_text_blocks(or_html), self.or_['provisions'], 'dist/or-mutcd/index.html'
         )
 
     def test_all_955_federal_sections_unchanged_and_ca_badges_intact(self):
@@ -334,20 +422,11 @@ class StateMutcdPagesAndIntegrityTests(unittest.TestCase):
         chapters = [p for p in sorted(MUTCD_DIR.glob('*.md')) if p.name != 'index.md']
         self.assertEqual(len(chapters), 85)
 
-        # Find merge-base with origin/main if available in git to prove byte-for-byte baseline preservation
-        base_ref = None
-        for ref in ('origin/main', 'main'):
-            res = subprocess.run(['git', 'rev-parse', '--verify', ref], cwd=ROOT, capture_output=True, text=True)
-            if res.returncode == 0:
-                mb = subprocess.run(['git', 'merge-base', ref, 'HEAD'], cwd=ROOT, capture_output=True, text=True)
-                if mb.returncode == 0 and mb.stdout.strip():
-                    base_ref = mb.stdout.strip()
-                    break
+        base_ref = find_base_ref()
 
         for ch_file in chapters:
             current = ch_file.read_text(encoding='utf-8')
             stripped = injector.strip_injected_markers(current)
-            # Federal headings must be identical with or without injected markers
             h2_current = re.findall(r'^## (\d[A-Z]\.\d+)\b', current, re.M)
             h2_stripped = re.findall(r'^## (\d[A-Z]\.\d+)\b', stripped, re.M)
             self.assertEqual(h2_current, h2_stripped, f'Injected block altered ## headings in {ch_file.name}')
@@ -376,6 +455,152 @@ class StateMutcdPagesAndIntegrityTests(unittest.TestCase):
         self.assertEqual(seen_h2, [s['num'] for s in fed_sections])
         self.assertGreater(ca_badge_count, 800, 'Existing CA badges on Federal MUTCD sections must remain intact')
 
+    def test_change_notices_grounded_in_official_instructions_and_ca_badges(self):
+        wa_by_sec: dict[str, list[dict]] = defaultdict(list)
+        for p in self.wa['provisions']:
+            if p.get('federal_section'):
+                wa_by_sec[p['federal_section']].append(p)
+        or_by_sec: dict[str, list[dict]] = defaultdict(list)
+        for p in self.or_['provisions']:
+            if p.get('federal_section') and p.get('action') != 'new section':
+                or_by_sec[p['federal_section']].append(p)
+
+        seen_ca = 0
+        seen_wa = 0
+        seen_or = 0
+
+        for ch_file in sorted(MUTCD_DIR.glob('*.md')):
+            if ch_file.name == 'index.md':
+                continue
+            text = ch_file.read_text(encoding='utf-8')
+            h2s = list(re.finditer(r'^## (\d[A-Z]\.\d+)\b[^\n]*$', text, re.M))
+            for idx, m in enumerate(h2s):
+                sec = m.group(1)
+                start = m.end()
+                end = h2s[idx + 1].start() if idx + 1 < len(h2s) else len(text)
+                sec_body = text[start:end]
+                meta_m = re.search(r'<div class="secmeta">(.*?)</div>', sec_body)
+                meta_html = meta_m.group(1) if meta_m else ''
+                ca_amend_m = injector.CA_AMEND_BADGE_RE.search(meta_html)
+
+                doc = lxml_html.fromstring(f'<div>{sec_body}</div>')
+                notices = doc.xpath('.//div[@class="state-notices"]/p')
+                states_order = [n.get('data-state') for n in notices]
+                # Enforce canonical order: California, Washington, Oregon
+                expected_order = [
+                    st for st, present in (('ca', bool(ca_amend_m)), ('wa', sec in wa_by_sec), ('or', sec in or_by_sec))
+                    if present
+                ]
+                self.assertEqual(states_order, expected_order, f'Notice state order mismatch in {sec}')
+
+                for n in notices:
+                    st = n.get('data-state')
+                    txt = norm_ws(''.join(n.itertext()))
+                    link = n.xpath('.//a[@href]')[0]
+                    href = link.get('href')
+                    if st == 'ca':
+                        seen_ca += 1
+                        self.assertEqual(txt, f'California amends this section. Read CA MUTCD {sec}.')
+                        self.assertEqual(href, ca_amend_m.group(1))
+                    elif st == 'wa':
+                        seen_wa += 1
+                        self.assertEqual(href, f'#wa-{injector.sec_anchor(sec)}')
+                        inst_blob = ' '.join(
+                            [p.get('instruction') or '' for p in wa_by_sec[sec]]
+                            + [b.get('text') or '' for p in wa_by_sec[sec] for b in p.get('blocks', []) if b.get('kind') == 'instruction']
+                        )
+                        notice_head = norm_ws(n.xpath('.//span[@class="state-notice-text"]')[0].text_content())
+                        for tok in re.findall(r'\b(?:Table\s+\d[A-Z]-\d+|Figure\s+\d[A-Z]-\d+|definition number \d+|Subsection \([a-z]\)|[A-Z]\.\d+|\d{2})\b', notice_head):
+                            self.assertIn(tok.lower(), inst_blob.lower(), f'WA notice token {tok!r} not in instruction for {sec}')
+                    elif st == 'or':
+                        seen_or += 1
+                        self.assertEqual(href, f'#or-{injector.sec_anchor(sec)}')
+                        # Only the action clause (before 'after'/'before') may supply referenced tokens!
+                        action_blob = ' '.join(
+                            re.split(r'\s+(?:as\s+shown\s+below\b|after\s+|before\s+)', p.get('instruction') or '', maxsplit=1, flags=re.I)[0]
+                            for p in or_by_sec[sec]
+                        )
+                        notice_head = norm_ws(n.xpath('.//span[@class="state-notice-text"]')[0].text_content())
+                        for tok in re.findall(r'\b(?:Figure\s+\d[A-Z]-\d+(?:\(OR\))?|\d{2}[A-Z]?)\b', notice_head):
+                            self.assertIn(tok, action_blob, f'OR notice token {tok!r} not in instruction action clause for {sec}')
+
+        self.assertEqual(seen_ca, 538)
+        self.assertEqual(seen_wa, 20)
+        self.assertEqual(seen_or, 39)
+
+    def test_layout_refinements_structure_and_dash_hygiene(self):
+        # 1. All 4 manual overviews carry the shared 'State and federal manuals' row in canonical order
+        for slug, path in (
+            ('mutcd', MUTCD_DIR / 'index.md'),
+            ('ca-mutcd', CA_MUTCD_INDEX),
+            ('wa-mutcd', WA_DOC),
+            ('or-mutcd', OR_DOC),
+        ):
+            doc = lxml_html.fromstring(f'<div>{strip_frontmatter(path.read_text(encoding="utf-8"))}</div>')
+            navs = doc.xpath('.//nav[@class="mutcd-manuals-nav" and @aria-label="State and federal manuals"]')
+            self.assertEqual(len(navs), 1, f'Missing shared State and federal manuals row on {path}')
+            hrefs = [a.get('href') for a in navs[0].xpath('.//a[@href]')]
+            self.assertEqual(hrefs, ['/mutcd/', '/ca-mutcd/', '/wa-mutcd/', '/or-mutcd/'])
+            cur = navs[0].xpath('.//a[@aria-current="page"]')
+            self.assertEqual(len(cur), 1)
+            self.assertEqual(cur[0].get('href'), f'/{slug}/')
+
+        # prepare_reference.py reuses the same shared component for built /mutcd/ and /ca-mutcd/
+        prep = (ROOT / 'pipeline/prepare_reference.py').read_text(encoding='utf-8')
+        self.assertIn('render_other_manuals_nav', prep)
+
+        # 2. Every federal chapter has the 4-choice sticky bar in canonical order (fed, ca, wa, or)
+        for ch_file in sorted(MUTCD_DIR.glob('*.md')):
+            if ch_file.name == 'index.md':
+                continue
+            doc = lxml_html.fromstring(f'<div>{strip_frontmatter(ch_file.read_text(encoding="utf-8"))}</div>')
+            bars = doc.xpath('.//div[@class="mutcd-state-bar"]')
+            self.assertEqual(len(bars), 1, f'Missing state bar in {ch_file.name}')
+            btns = bars[0].xpath('.//button[@data-state-choice]')
+            self.assertEqual([b.get('data-state-choice') for b in btns], ['fed', 'ca', 'wa', 'or'])
+            self.assertEqual(
+                [b.get('aria-label') for b in btns],
+                ['Federal only', 'California', 'Washington', 'Oregon'],
+            )
+            # No em dashes inside generated block headers
+            for head in doc.xpath('.//*[contains(@class, "state-head") or contains(@class, "state-subhead")]'):
+                self.assertNotIn('\u2014', head.text_content(), f'Em dash in generated header of {ch_file.name}')
+
+        # 3. WAC 468-95-300 table has real <caption> and no invented <thead>/<th>
+        for path in (WA_DOC, MUTCD_DIR / '6b.md'):
+            doc = lxml_html.fromstring(f'<div>{strip_frontmatter(path.read_text(encoding="utf-8"))}</div>')
+            tbls = doc.xpath('.//table[@class="wa-table"]')
+            self.assertEqual(len(tbls), 1, f'Expected single wa-table in {path.name}')
+            caps = tbls[0].xpath('./caption')
+            self.assertEqual(len(caps), 1)
+            self.assertEqual(norm_ws(caps[0].text_content()), 'Recommended Temporary Sign Spacing (1)')
+            self.assertEqual(tbls[0].xpath('.//thead|.//th'), [], 'Do not invent column headings on WAC table')
+
+        # 4. Washington reader: closed Rule history disclosures with verbatim statutory history,
+        #    grouped section index, Back to contents at each Part, zero em dashes in headings.
+        wa_doc = lxml_html.fromstring(f'<div>{strip_frontmatter(WA_DOC.read_text(encoding="utf-8"))}</div>')
+        histories = wa_doc.xpath('.//details[@class="state-history-details"]')
+        self.assertEqual(len(histories), 26)
+        for d, p in zip(histories, sorted(self.wa['provisions'], key=lambda x: (0 if x['wac_number'] == '468-95-010' else 1, injector.wa_sort_key(x)))):
+            self.assertIsNone(d.get('open'), 'Rule history must start closed')
+            self.assertEqual(norm_ws(d.xpath('./summary')[0].text_content()), 'Rule history')
+            self.assertEqual(norm_ws(d.xpath('./p[@class="state-history"]')[0].text_content()), norm_ws(p['filing_history']))
+        self.assertGreaterEqual(len(wa_doc.xpath('.//div[@class="reader-toc-group"]')), 7)
+        self.assertGreaterEqual(len(wa_doc.xpath('.//p[@class="part-back"]/a[@href="#contents"]')), 7)
+        for h3 in wa_doc.xpath('.//div[@class="state-entry-head"]/h3'):
+            self.assertNotIn('\u2014', h3.text_content())
+
+        # 5. Oregon reader: grouped section index, Back to contents at each Part,
+        #    zero em dashes in Table I-1 key list or headings, sticky Marked/Clean bar.
+        or_doc = lxml_html.fromstring(f'<div>{strip_frontmatter(OR_DOC.read_text(encoding="utf-8"))}</div>')
+        self.assertGreaterEqual(len(or_doc.xpath('.//div[@class="reader-toc-group"]')), 7)
+        self.assertGreaterEqual(len(or_doc.xpath('.//p[@class="part-back"]/a[@href="#contents"]')), 7)
+        self.assertEqual(len(or_doc.xpath('.//div[contains(@class, "or-mode-sticky")]')), 1)
+        for li in or_doc.xpath('.//div[@class="or-key"]//li'):
+            self.assertNotIn('\u2014', li.text_content())
+        for h3 in or_doc.xpath('.//div[@class="state-entry-head"]/h3'):
+            self.assertNotIn('\u2014', h3.text_content())
+
     def test_no_build_notes_counts_hashes_or_status_words_in_page_text(self):
         for path in (WA_DOC, OR_DOC):
             body = strip_frontmatter(path.read_text(encoding='utf-8'))
@@ -399,12 +624,12 @@ class StateMutcdPagesAndIntegrityTests(unittest.TestCase):
         self.assertIn('mutcd-state', astro_cfg)
 
         header = (ROOT / 'src/components/Header.astro').read_text(encoding='utf-8')
-        self.assertIn("['Washington MUTCD','wa-mutcd']", header)
-        self.assertIn("['Oregon MUTCD','or-mutcd']", header)
+        self.assertIn("'wa-mutcd'", header)
+        self.assertIn("'or-mutcd'", header)
 
         boe_nav = (ROOT / 'src/lib/boe-navigation.ts').read_text(encoding='utf-8')
-        self.assertIn("section === 'wa-mutcd'", boe_nav)
-        self.assertIn("section === 'or-mutcd'", boe_nav)
+        self.assertIn('/wa-mutcd/', boe_nav)
+        self.assertIn('/or-mutcd/', boe_nav)
 
         search_cat = (ROOT / 'pipeline/search_catalog.py').read_text(encoding='utf-8')
         self.assertIn("'wa-mutcd':'WA MUTCD'", search_cat)

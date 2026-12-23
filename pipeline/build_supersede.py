@@ -121,6 +121,19 @@ for f in glob.glob("src/content/docs/mutcd/*.md"):
     add(page_path(f), "warn", "In California, the CA MUTCD 2026 governs",
         "This is the federal MUTCD 11th Edition Revision 1 (effective March 5, 2026). California has two years to adopt the revision, so on California streets the CA MUTCD 2026 (effective January 18, 2026) is the standard until Caltrans issues a revision.",
         links)
+STATE_CHECKS = (
+    ("Washington", "wa", "In Washington, Chapter 468-95 WAC changes this manual",
+     "Washington adopts the MUTCD 11th Edition with the state changes in Chapter 468-95 WAC, effective October 27, 2025. Read the Washington changes with the federal text."),
+    ("Oregon", "or", "In Oregon, the Oregon Supplement changes this manual",
+     "Oregon adopts the MUTCD 11th Edition with Revision 1 and the Oregon Supplement, effective June 1, 2026. Read the Oregon changes with the federal text."),
+)
+for f in glob.glob("src/content/docs/mutcd/*.md"):
+    ch = os.path.basename(f)[:-3]
+    view = f"{BASE}/mutcd/" + ("" if ch == "index" else f"{ch}/")
+    for name, slug, title, text in STATE_CHECKS:
+        add(page_path(f), "warn", title, text,
+            [(f"{name} MUTCD changes", f"{BASE}/{slug}-mutcd/"), (f"This page, {name} view", f"{view}?state={slug}"),
+             ("Standards status", f"{B}/standards-status/")])
 for f in glob.glob("src/content/docs/ca-mutcd/*.md"):
     add(page_path(f), "info", "Federal MUTCD Revision 1 is pending adoption in California",
         "FHWA issued MUTCD 11th Edition Revision 1 (effective March 5, 2026). Caltrans has a CA MUTCD revision in process through the CTCDC. This edition governs until that revision takes effect.",

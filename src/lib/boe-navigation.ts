@@ -104,7 +104,13 @@ function collection(current: string, route: StarlightRouteData): Group | undefin
   }
   if (section === 'mutcd' || section === 'ca-mutcd') {
     const edition = findGroup(route.sidebar, section === 'mutcd' ? 'Federal MUTCD 11th Ed. R1' : 'CA MUTCD 2026');
-    if (edition) return manualNavigation(edition, current, index);
+    if (edition) {
+      const manualGroup = manualNavigation(edition, current, index);
+      const siblings: [string, string][] = section === 'mutcd'
+        ? [['California MUTCD 2026', '/ca-mutcd/'], ['Washington MUTCD (WAC 468-95)', '/wa-mutcd/'], ['Oregon MUTCD Supplement', '/or-mutcd/']]
+        : [['Washington MUTCD (WAC 468-95)', '/wa-mutcd/'], ['Oregon MUTCD Supplement', '/or-mutcd/'], ['Federal MUTCD', '/mutcd/']];
+      return group(manualGroup.label, [...manualGroup.entries, ...siblings.map(([label, href]) => sectionLink(label, BASE + href, current))]);
+    }
   }
   if (section === 'wa-mutcd') {
     return group('Washington MUTCD (WAC 468-95)', [

@@ -172,7 +172,7 @@
         </div>
         <div class="sds-sign-results" id="sds-sign-results" aria-live="polite"></div>
         <div class="sds-desk-foot">
-          <span>Source: CA MUTCD / Federal MUTCD sign index</span>
+          <span>Source: federal and California MUTCD sign index · <a href="/wa-mutcd/">Washington</a> · <a href="/or-mutcd/">Oregon</a></span>
           <a href="/signs/cad/">Sign CAD Store ↗</a>
         </div>
       </div>
@@ -381,7 +381,7 @@
 
   function scrubLegacyTagline() {
     if (/less\s+hunting/i.test(document.title || '')) {
-      document.title = 'Street Design Studio | Southern California Transportation Engineering';
+      document.title = 'Street Design Studio | West Coast Transportation Engineering';
     }
     const h1 = document.querySelector('main h1');
     if (h1 && /less\s+hunting/i.test(h1.textContent || '')) {
