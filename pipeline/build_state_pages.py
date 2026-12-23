@@ -21,7 +21,7 @@ BASE = ''
 ORIGIN = 'https://streetdesignstudio.github.io'
 INDEX_PATH = Path('public/js/west-index.json')
 SUPPLEMENT_NAMES = ('west-wsdot-m201004.json', 'west-wsdot-k801002.json', 'west-beaverton-2086.json')
-ADDITIVE_NAMES = ('west-washington-county-6111.json',)
+ADDITIVE_NAMES = ('west-oak-lodge.json', 'west-sfpuc-rwh.json', 'west-washington-county-6111.json')
 CSS_PATH = Path('public/css/state-pages.css')
 JS_PATH = Path('public/js/state-pages.js')
 
@@ -47,7 +47,7 @@ STATE_DEFS = (
         'slug': 'oregon',
         'name': 'Oregon',
         'dot': 'ODOT',
-        'summary': 'ODOT, Portland (PBOT and Bureau of Environmental Services), Washington County, Beaverton, Bend, and Eugene standard plans, sign drawings, manuals, and CAD files across Oregon.',
+        'summary': 'ODOT, Portland (PBOT and Bureau of Environmental Services), Washington County, Beaverton, Bend, Eugene, Oak Lodge, and Rogue Valley standard plans, sign drawings, manuals, and CAD files across Oregon.',
         'featured': ('ODOT', 'Washington County', 'PBOT', 'Portland Bureau of Environmental Services', 'City of Beaverton', 'City of Bend', 'City of Eugene'),
     },
 )
@@ -205,14 +205,16 @@ def load_index(index_path: Path = INDEX_PATH) -> dict:
         additive_path = Path(index_path).with_name(name)
         if not additive_path.is_file():
             continue
-        addition = json.loads(additive_path.read_text(encoding='utf-8'))
-        if not isinstance(addition, dict):
-            raise ValueError(f'Expected one JSON object in {additive_path}')
-        key = addition.get('agency'), addition.get('code')
-        matches = [rec for rec in raw if (rec.get('agency'), rec.get('code')) == key]
-        if matches:
-            raise ValueError(f'Additive record {key!r} already matched {len(matches)} rows in {index_path}')
-        raw.append(addition)
+        payload = json.loads(additive_path.read_text(encoding='utf-8'))
+        additions = payload if isinstance(payload, list) else [payload]
+        if not additions or not all(isinstance(rec, dict) for rec in additions):
+            raise ValueError(f'Expected one JSON object or a list of objects in {additive_path}')
+        for addition in additions:
+            key = addition.get('agency'), addition.get('code')
+            matches = [rec for rec in raw if (rec.get('agency'), rec.get('code')) == key]
+            if matches:
+                raise ValueError(f'Additive record {key!r} already matched {len(matches)} rows in {index_path}')
+            raw.append(addition)
 
     record_index: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for rec in raw:
