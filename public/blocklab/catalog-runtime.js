@@ -4,7 +4,7 @@
 
   const manifestURL = '/data/blocklab-catalog.json';
   const fingerprint = /^[a-f0-9]{64}$/;
-  const designPlotsSha256 = 'cd8852f6a1ea75092606e2cde75048e46fb772e6596be4cbd8950eccf00792ff';
+  const designPlotsSha256 = 'ad994953898521619dba0c9c7932e4f80746b19b2479a4df304a133ee5adf4dd';
   const drawingCache = new Map();
   let catalog, byId, designPlots, renderer, rendererReady;
 

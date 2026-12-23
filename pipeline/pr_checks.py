@@ -25,7 +25,7 @@ SETUP = [
 SAFEGUARDS = [
     [PY, '-m', 'unittest', *(f'pipeline/test_{name}.py' for name in (
         'targeted_publish', 'pages_snapshot', 'mutcd_arrows', 'illustration_layout', 'lane_placement_qa',
-        'search_embeddings', 'tool_palettes', 'block_catalog', 'pr_checks'))],
+        'search_embeddings', 'tool_palettes', 'block_catalog', 'pr_checks', 'drawing_fingerprints'))],
     [PY, '-m', 'unittest', 'pipeline.test_blocklab_legacy_assets'],
     [PY, 'pipeline/test_cmdecho_hardening.py'],
     [PY, 'pipeline/test_blkmrg_hardening.py'],
