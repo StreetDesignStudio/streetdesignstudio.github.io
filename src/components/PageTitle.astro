@@ -86,6 +86,10 @@ if (id && id !== '404') {
     if (segs.length > 1) crumbs.push({ label: 'Bulletins & Policy Memos', href: `${BASE}/bulletins/` });
   } else if (top === 'ca-mutcd') {
     if (segs.length > 1) crumbs.push({ label: 'CA MUTCD 2026', href: `${BASE}/ca-mutcd/` });
+  } else if (top === 'wa-mutcd') {
+    crumbs.push({ label: 'States', href: `${BASE}/states/` }, { label: 'Washington', href: `${BASE}/states/washington/` });
+  } else if (top === 'or-mutcd') {
+    crumbs.push({ label: 'States', href: `${BASE}/states/` }, { label: 'Oregon', href: `${BASE}/states/oregon/` });
   } else if (top === 'mutcd') {
     if (segs.length > 1) crumbs.push({ label: 'Federal MUTCD 11th Ed. R1', href: `${BASE}/mutcd/` });
   } else if (top === 'ladot') {

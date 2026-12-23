@@ -961,7 +961,7 @@ def apply_operations(repo, destination, manifest):
                     'Required manual labels must be explicit')
             changed_pages = set()
             all_readers = operation.get('scope') == 'all_readers'
-            require(all_readers or set(operation['roots']) <= {'ca-mutcd', 'mutcd'},
+            require(all_readers or set(operation['roots']) <= {'ca-mutcd', 'mutcd', 'wa-mutcd', 'or-mutcd'},
                     'Unexpected manual root')
             grouping = release_module(repo, manifest, 'pipeline/sign_catalog_groups.py',
                                       'targeted_reader_bounds') if all_readers else None

@@ -1460,3 +1460,127 @@ table.cad-downloads td{vertical-align:middle;padding:.35rem .6rem .35rem 0}
 .sl-markdown-content .sheet-card img{width:5.5rem;height:4.25rem;object-fit:contain;background:#fff;border-radius:.25rem;margin:0}
 .sl-markdown-content .sheet-card span{display:flex;flex-direction:column;font-size:.9rem;line-height:1.3;color:var(--sl-color-accent-high)}
 .sl-markdown-content .sheet-card b{color:var(--sl-color-text);font-weight:600}
+
+/* ---------- Washington & Oregon MUTCD supplements ---------- */
+.mutcd-state-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .85rem;margin:.75rem 0 1rem;padding:.55rem .8rem;border:1px solid var(--sl-color-gray-5);border-radius:8px;background:var(--sss-tan-2)}
+:root[data-theme='dark'] .mutcd-state-bar{background:var(--sl-color-gray-6);border-color:var(--sl-color-gray-5)}
+.mutcd-state-bar .msb-label{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sl-color-gray-2)}
+.mutcd-state-bar .msb-group{display:inline-flex;flex-wrap:wrap;gap:.3rem}
+.mutcd-state-bar .msb-btn{font:inherit;font-size:.82rem;font-weight:600;padding:.28rem .75rem;border:1px solid var(--sl-color-gray-4);border-radius:999px;background:var(--sl-color-bg);color:var(--sl-color-text);cursor:pointer;line-height:1.3;margin:0}
+.mutcd-state-bar .msb-btn:hover{border-color:var(--sl-color-accent);color:var(--sl-color-accent)}
+.mutcd-state-bar .msb-btn[aria-pressed='true'],.mutcd-state-bar .msb-btn.on{background:var(--fp-emerald);border-color:var(--fp-emerald);color:#fff}
+:root[data-theme='dark'] .mutcd-state-bar .msb-btn[aria-pressed='true'],:root[data-theme='dark'] .mutcd-state-bar .msb-btn.on{background:var(--fp-light-green);border-color:var(--fp-light-green);color:#00242E}
+.mutcd-state-bar .msb-links{margin-left:auto;font-size:.82rem;color:var(--sl-color-gray-3)}
+.mutcd-state-bar .msb-links a{color:var(--sl-color-accent);text-decoration:none;font-weight:600}
+.mutcd-state-bar .msb-links a:hover{text-decoration:underline}
+
+.state-ch-note{display:none;margin:.25rem 0 .85rem;padding:.45rem .75rem;border-left:3px solid var(--sl-color-gray-4);background:var(--sss-tan-2);font-size:.86rem;color:var(--sl-color-text);border-radius:0 6px 6px 0}
+:root[data-theme='dark'] .state-ch-note{background:var(--sl-color-gray-6)}
+:root[data-mutcd-state='wa'] .state-ch-note[data-ch-note='wa']{display:block;border-left-color:#1B795A}
+:root[data-mutcd-state='or'] .state-ch-note[data-ch-note='or']{display:block;border-left-color:#0070C0}
+:root[data-theme='dark'][data-mutcd-state='wa'] .state-ch-note[data-ch-note='wa']{border-left-color:#6BD688}
+:root[data-theme='dark'][data-mutcd-state='or'] .state-ch-note[data-ch-note='or']{border-left-color:#7CC4FF}
+
+/* Visibility rules controlled by mutcd-state.js; without JS all blocks show */
+:root[data-mutcd-state='fed'] .state-mutcd,:root[data-mutcd-state='fed'] .state-toc-item{display:none}
+:root[data-mutcd-state='wa'] .state-mutcd[data-state='or'],:root[data-mutcd-state='wa'] .state-toc-item[data-state='or']{display:none}
+:root[data-mutcd-state='or'] .state-mutcd[data-state='wa'],:root[data-mutcd-state='or'] .state-toc-item[data-state='wa']{display:none}
+
+/* State badges beside existing CA badges */
+.secmeta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.badge.wa-amend{background:#D9F1D6;color:#004B3E;border:1px solid #8CC99C}
+.badge.or-amend{background:#DCEBF7;color:#0B4B78;border:1px solid #96C0E0}
+.badge.state-fed-link{background:#EEEDE8;color:#00242E;border:1px solid #C8C6BE}
+:root[data-theme='dark'] .badge.wa-amend{background:#0E3B31;color:#9BF0B4;border-color:#2A7A5D}
+:root[data-theme='dark'] .badge.or-amend{background:#0E304A;color:#9AD0FF;border-color:#2F6E9E}
+:root[data-theme='dark'] .badge.state-fed-link{background:#0E2F3B;color:#E5E7EB;border-color:#2B5361}
+
+/* Inline WA / OR modification blocks on /mutcd/ pages and entries on /wa-mutcd/ & /or-mutcd/ */
+.state-mutcd,.state-reader-entry{margin:1rem 0 1.25rem;padding:.75rem 1rem;border:1px solid var(--sl-color-gray-5);border-left:4px solid var(--fp-emerald);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--fp-pale-green) 18%,var(--sl-color-bg));min-width:0;overflow-wrap:break-word}
+.state-mutcd.state-wa,.state-reader-entry.state-wa{border-left-color:#1B795A;background:color-mix(in srgb,#D9F1D6 22%,var(--sl-color-bg))}
+.state-mutcd.state-or,.state-reader-entry.state-or{border-left-color:#0070C0;background:color-mix(in srgb,#DCEBF7 24%,var(--sl-color-bg))}
+:root[data-theme='dark'] .state-mutcd.state-wa,:root[data-theme='dark'] .state-reader-entry.state-wa{border-left-color:#6BD688;background:color-mix(in srgb,#0E3B31 38%,var(--sl-color-bg))}
+:root[data-theme='dark'] .state-mutcd.state-or,:root[data-theme='dark'] .state-reader-entry.state-or{border-left-color:#7CC4FF;background:color-mix(in srgb,#0E304A 42%,var(--sl-color-bg))}
+
+.state-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .65rem;padding-bottom:.45rem;margin-bottom:.5rem;border-bottom:1px solid var(--sl-color-gray-5);font-size:.86rem}
+.state-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.1rem .5rem;border-radius:999px}
+.state-tag-wa{background:#00574A;color:#fff}
+.state-tag-or{background:#005A9C;color:#fff}
+:root[data-theme='dark'] .state-tag-wa{background:#6BD688;color:#00242E}
+:root[data-theme='dark'] .state-tag-or{background:#7CC4FF;color:#00242E}
+.state-cite{font-weight:600;color:var(--sl-color-text)}
+.state-cite a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.state-src{margin-left:auto;font-size:.78rem;font-weight:600;white-space:nowrap}
+.state-new-heading{margin:.2rem 0 .5rem;font-size:1.15rem;color:var(--sl-color-text)}
+
+.state-entry-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem .75rem;padding-bottom:.45rem;margin-bottom:.5rem;border-bottom:1px solid var(--sl-color-gray-5)}
+.state-entry-head h3{margin:0;font-size:1.05rem;line-height:1.3;color:var(--sl-color-text)}
+.state-entry-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;font-size:.82rem}
+.state-subhead{font-size:.86rem;padding:.35rem 0 .2rem;margin-top:.5rem;border-top:1px dashed var(--sl-color-gray-5);display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:baseline}
+.state-entry:first-child .state-subhead{margin-top:0;border-top:0;padding-top:0}
+.state-sublinks{margin-left:auto;font-size:.78rem}
+.state-entry + .state-entry{margin-top:.75rem;padding-top:.65rem;border-top:1px dashed var(--sl-color-gray-5)}
+
+/* Provision formatting inside state blocks */
+.prov-label.state-colon::after{content:none}
+.prov p.no-pn{padding-left:0;text-indent:0}
+.prov p.or-ind1{padding-left:2.25rem;text-indent:0}
+.prov p.or-ind2{padding-left:3.6rem;text-indent:0}
+.state-plain p{margin:.4rem 0;line-height:1.58;font-size:.95rem}
+.state-inst{margin:.25rem 0 .45rem;font-size:.88rem;font-style:italic;color:var(--sl-color-gray-2)}
+.state-history{margin:.6rem 0 0;font-size:.76rem;color:var(--sl-color-gray-3);line-height:1.45}
+.sc{font-variant:small-caps}
+
+/* Oregon Table I-1 markup: red strikethrough deletions, blue underlined additions, grey instructions */
+.or-inst{margin:.25rem 0 .45rem;font-size:.88rem;font-style:italic;color:#4B5961}
+:root[data-theme='dark'] .or-inst{color:#B2C2CB}
+del.or-del{color:#C00000;text-decoration:line-through;text-decoration-thickness:1.5px;background:transparent}
+:root[data-theme='dark'] del.or-del{color:#FF8E8E}
+ins.or-ins{color:#0070C0;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1.5px;background:transparent}
+:root[data-theme='dark'] ins.or-ins{color:#7CC4FF}
+.pn.or-pn-ins{color:#0070C0;text-decoration:underline;text-underline-offset:2px}
+:root[data-theme='dark'] .pn.or-pn-ins{color:#7CC4FF}
+
+.or-key{margin:.75rem 0 1.25rem;padding:.7rem .95rem;border:1px solid var(--sl-color-gray-5);border-left:4px solid #0070C0;border-radius:0 8px 8px 0;background:var(--sss-tan-2);font-size:.9rem}
+:root[data-theme='dark'] .or-key{background:var(--sl-color-gray-6);border-left-color:#7CC4FF}
+.or-key-title{margin:0 0 .35rem;font-weight:700;color:var(--sl-color-text)}
+.or-key ul{margin:0;padding-left:1.25rem}
+.or-key li{margin:.22rem 0;line-height:1.45}
+
+/* Washington WAC 468-95-300 table */
+.wa-table-wrap{overflow-x:auto;max-width:100%;margin:.55rem 0}
+table.wa-table{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--sl-color-bg)}
+table.wa-table td{border:1px solid var(--sl-color-gray-4);padding:.4rem .6rem;vertical-align:middle}
+:root[data-theme='dark'] table.wa-table{background:#001E26}
+
+/* Dark-mode readability fixes for source bar, paragraph numbers, and state blocks */
+:root[data-theme='dark'] .srcbar{color:var(--sl-color-gray-2);background:var(--sl-color-gray-6)}
+:root[data-theme='dark'] .pn{color:#9CB2BC}
+:root[data-theme='dark'] .state-mutcd .prov,:root[data-theme='dark'] .state-reader-entry .prov{border-left-color:#5C7D8C}
+:root[data-theme='dark'] .state-mutcd .prov.std,:root[data-theme='dark'] .state-reader-entry .prov.std{border-left-color:#9BB8C7}
+:root[data-theme='dark'] .state-mutcd a:not(.badge),:root[data-theme='dark'] .state-reader-entry a:not(.badge),:root[data-theme='dark'] .srcbar a{color:var(--fp-light-green)}
+
+/* Cropped official Oregon figures */
+.state-fig-single,.state-fig-stack{display:flex;flex-direction:column;gap:.85rem;margin:.7rem 0 .25rem}
+.state-fig{margin:0;max-width:52rem;border:1px solid var(--sl-color-gray-5);border-radius:8px;padding:.55rem;background:#fff}
+.state-fig a{display:block}
+.state-fig img{width:100%;height:auto;display:block}
+.state-fig figcaption{font-size:.82rem;color:#00242E;margin-top:.45rem;line-height:1.4}
+
+.state-reader-intro{margin:.6rem 0 1rem;font-size:.95rem;line-height:1.55}
+
+@media (max-width:48rem){
+ .sec-toc ul{columns:1}
+ .mutcd-state-bar{padding:.5rem .65rem;gap:.45rem}
+ .mutcd-state-bar .msb-links{margin-left:0;flex-basis:100%}
+ .state-mutcd,.state-reader-entry{padding:.65rem .75rem}
+ .state-src{margin-left:0}
+ .prov{padding-left:.75rem}
+ .prov p{padding-left:1.9rem;text-indent:-1.9rem}
+ .prov p.no-pn{padding-left:0;text-indent:0}
+ .prov p.or-ind1{padding-left:1.25rem;text-indent:0}
+ .prov p.or-ind2{padding-left:2.1rem;text-indent:0}
+ .pn{min-width:1.9rem}
+ .state-fig{padding:.35rem}
+}
+

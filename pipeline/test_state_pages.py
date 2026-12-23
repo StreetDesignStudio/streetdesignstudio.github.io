@@ -160,6 +160,20 @@ class StatePagesTests(unittest.TestCase):
         self.assertEqual(drawing_6111['cad']['qa']['dependencies']['images'][0]['status'], 'MISSING_EXTERNAL')
         self.assertEqual(drawing_6111['referenceHold']['status'], 'COORDINATION REQUIRED')
 
+    def test_state_pages_link_their_own_mutcd_reader(self):
+        states = {state['code']: state for state in self.model['states']}
+        wa = bsp.render_state_body(states['WA'])
+        oregon = bsp.render_state_body(states['OR'])
+        california = bsp.render_state_body(states['CA'])
+        self.assertIn('href="/wa-mutcd/"', wa)
+        self.assertIn('href="/mutcd/?state=wa"', wa)
+        self.assertNotIn('/or-mutcd/', wa)
+        self.assertIn('href="/or-mutcd/"', oregon)
+        self.assertIn('href="/mutcd/?state=or"', oregon)
+        self.assertNotIn('/wa-mutcd/', oregon)
+        self.assertNotIn('/wa-mutcd/', california)
+        self.assertNotIn('/or-mutcd/', california)
+
     def test_markdown_generation_preserves_provenance_and_invents_no_urls(self):
         allowed_external = set()
         for r in self.raw:

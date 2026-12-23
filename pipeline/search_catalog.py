@@ -9,6 +9,7 @@ from municipal_scope import is_active_url
 
 CITIES = {'burbank','pasadena','long-beach','palmdale','torrance','gardena','glendora','santa-monica','west-hollywood','culver-city'}
 SCOPES = {'boe':'LA BOE','ladot':'LADOT','ca-mutcd':'CA MUTCD','mutcd':'Federal MUTCD',
+          'wa-mutcd':'WA MUTCD','or-mutcd':'OR MUTCD',
           'caltrans':'Caltrans','signs':'Signs','markings':'Markings','topics':'Topics and tools','tools':'Topics and tools'}
 
 # Task language belongs to the applicable page, so scoped collections keep their boundaries.
@@ -195,13 +196,59 @@ def build(root,lookup,details):
     if options.is_file():
         index_sign_blocks(rows, json.loads(options.read_text()))
     from build_state_pages import INDEX_PATH as WEST_INDEX_PATH, load_index as load_west_states, state_search_catalog_rows
+    existing_by_url = {row[0]: row for row in rows}
     if WEST_INDEX_PATH.is_file():
-        existing_by_url = {row[0]: row for row in rows}
         for state_row in state_search_catalog_rows(load_west_states(WEST_INDEX_PATH)):
             if state_row[0] in existing_by_url:
                 existing_by_url[state_row[0]][3] = list(dict.fromkeys([*existing_by_url[state_row[0]][3], *state_row[3]]))
             else:
+                existing_by_url[state_row[0]] = state_row
                 rows.append(state_row)
+    def upsert_row(url, label, scope, keys):
+        if url in existing_by_url:
+            existing_by_url[url][3] = list(dict.fromkeys([*existing_by_url[url][3], *keys]))
+        else:
+            rec = [url, label, scope, list(dict.fromkeys(keys))]
+            existing_by_url[url] = rec
+            rows.append(rec)
+    state_mutcd_dir = Path('data/state-mutcd')
+    if (state_mutcd_dir / 'wa.json').is_file():
+        wa_data = json.loads((state_mutcd_dir / 'wa.json').read_text(encoding='utf-8'))
+        upsert_row('/wa-mutcd/', 'Washington MUTCD (Chapter 468-95 WAC)', 'WA MUTCD',
+                   ['WAC 468-95', 'Chapter 468-95 WAC', 'WSR 25-20-055', 'Washington MUTCD', 'WA MUTCD'])
+        for p in wa_data.get('provisions', []):
+            keys = [p['state_citation'], p['wac_number'], f'WA {p["wac_number"]}']
+            if p.get('federal_section'):
+                keys.extend([p['federal_section'], f'WA {p["federal_section"]}', f'Washington {p["federal_section"]}'])
+            for code in re.findall(r'\b(?:I7-701|W21-1701|W21-801|S3-201)\b', p.get('full_text', '')):
+                keys.append(code)
+            upsert_row(
+                f'/wa-mutcd/#{p["id"]}',
+                f'WA MUTCD {p["state_citation"]} · {p["title"].rstrip(".")}',
+                'WA MUTCD',
+                keys,
+            )
+    if (state_mutcd_dir / 'or.json').is_file():
+        or_data = json.loads((state_mutcd_dir / 'or.json').read_text(encoding='utf-8'))
+        upsert_row('/or-mutcd/', 'Oregon MUTCD Supplement (11th Edition with Revision 1)', 'OR MUTCD',
+                   ['OAR 734-020-0005', 'Oregon MUTCD', 'OR MUTCD', 'Oregon Supplement', 'Oregon MUTCD Supplement'])
+        for p in or_data.get('provisions', []):
+            sec = p.get('federal_section')
+            if sec:
+                anc = re.sub(r'[^a-z0-9]', '', sec.lower())
+                dest = f'/or-mutcd/#or-sec-{anc}'
+                label = f'OR MUTCD Section {sec} · {p["section_title"]}'
+                keys = [sec, f'OR {sec}', f'Oregon {sec}', f'Section {sec}']
+            else:
+                dest = f'/or-mutcd/#{p["id"]}'
+                label = f'OR MUTCD · {p["section_title"]}'
+                keys = ['OTTCH', 'Oregon Temporary Traffic Control Handbook', 'Oregon Part 6']
+            for fid in p.get('figure_ids', []):
+                if '(OR)' in fid or p.get('figures'):
+                    keys.append(fid)
+            for code in re.findall(r'\b(?:OBR1-1|OBR1-2|OBR4-19|OR4-19|OBD1-1c|OBD1-2c|OBD1-3c)\b', p.get('full_text', '')):
+                keys.append(code)
+            upsert_row(dest, label, 'OR MUTCD', keys)
     save(PUBLIC/'search-catalog.json', rows)
     folder=PUBLIC/'collections'
     folder.mkdir(exist_ok=True)
