@@ -11,7 +11,7 @@ pagefind: false
 </label>
 <label class="search-facet" for="standards-source">Source
 <select id="standards-source" name="source">
-<option value="">All sources</option><option>CA MUTCD</option><option>Federal MUTCD</option><option>Caltrans</option><option>LADOT</option><option>LA BOE</option><option>Local cities</option><option>Regional standards</option><option>Transit operators</option><option>Signs</option><option>Markings</option><option>Topics and tools</option><option>Guides and references</option>
+<option value="">All sources</option><option>CA MUTCD</option><option>WA MUTCD</option><option>OR MUTCD</option><option>Federal MUTCD</option><option>Caltrans</option><option>LADOT</option><option>LA BOE</option><option>Local cities</option><option>Regional standards</option><option>Transit operators</option><option>Signs</option><option>Markings</option><option>Topics and tools</option><option>Guides and references</option>
 </select></label>
 <label class="search-facet" for="issuer-filter">Issuer<select id="issuer-filter" name="issuer"><option value="">All issuers</option></select></label>
 <label class="search-facet" for="match-style">Match<select id="match-style" name="match"><option value="all">Titles and full text</option><option value="titles">Codes and titles</option><option value="exact">Exact identifier</option></select></label><datalist id="query-guesses"></datalist>

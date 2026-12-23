@@ -1,0 +1,1763 @@
+{
+  "state": "WA",
+  "state_name": "Washington",
+  "title": "Washington MUTCD Modifications (Chapter 468-95 WAC)",
+  "adoption": {
+    "rule_citation": "Chapter 468-95 WAC (WSR 25-20-055, filed September 26, 2025)",
+    "effective_date": "October 27, 2025",
+    "adopted_edition": "11th Edition of the MUTCD (incorporating FHWA revisions when published, per WAC 468-95-010)",
+    "rule_quote": "The 11th Edition of the Manual on Uniform Traffic Control Devices for Streets and Highways (MUTCD), published by the Federal Highway Administration and approved by the Federal Highway Administrator as the national standard for all highways open to public travel, was duly adopted by the Washington state secretary of transportation. Revisions are incorporated into the 11th Edition of the MUTCD, except as may be modified herein, when published by the Federal Highway Administration. The manual includes in part many illustrations, some of which depend on color for proper interpretation. The code reviser has deemed it inexpedient to convert these regulations and illustrations to the prescribed form and style of WAC and therefore excludes them from publication. The document is available for public inspection at the headquarters office and all region offices of the Washington state department of transportation. Further, each city, town, and county engineering office in the state will have either a hard copy or an electronic copy of the MUTCD, with revisions and modifications for Washington, in its possession.",
+    "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95&full=true",
+    "filing_url": "https://lawfilesext.leg.wa.gov/law/wsrpdf/2025/20/25-20-055.pdf"
+  },
+  "sources": [
+    {
+      "url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95&full=true",
+      "role": "Official codified Chapter 468-95 WAC (HTML)",
+      "retrieved_date": "2026-12-23",
+      "bytes": 217680,
+      "sha256": "36b9caf29ac3eff9389ad66d81928125df2627584e306512320b082e2531e4fe",
+      "saved_source": "data/state-mutcd/sources/wa-468-95.html",
+      "saved_lf_sha256": "7ca3d4219053480ad3bccd1bf099f740ac412e7276a032d0ac1eae62fd5d9651"
+    },
+    {
+      "url": "https://lawfilesext.leg.wa.gov/law/wsrpdf/2025/20/25-20-055.pdf",
+      "role": "Official WSR 25-20-055 rule filing (PDF, extracted text saved for verification)",
+      "retrieved_date": "2026-12-23",
+      "bytes": 263442,
+      "sha256": "62ce365bf5ccae0fa4d9c43dff815ec0d8c337733f97b4a0fb788512367d7c2f",
+      "saved_source": "data/state-mutcd/sources/wa-wsr-25-20-055.txt"
+    }
+  ],
+  "summary": {
+    "provision_count": 26,
+    "matched_provisions": 22,
+    "unmatched_provisions": 4,
+    "unique_federal_sections": 20
+  },
+  "provisions": [
+    {
+      "id": "wa-468-95-010",
+      "state": "WA",
+      "state_citation": "WAC 468-95-010",
+      "wac_number": "468-95-010",
+      "title": "General.",
+      "part": "0",
+      "chapter": null,
+      "federal_section": null,
+      "printed_citation": "11th Edition of the MUTCD",
+      "mapping_note": "Statewide MUTCD adoption rule; does not map to a single federal section.",
+      "provision_type": null,
+      "provision_types": [],
+      "action": "revised",
+      "instruction": null,
+      "instruction_runs": null,
+      "full_text": "The 11th Edition of the Manual on Uniform Traffic Control Devices for Streets and Highways (MUTCD), published by the Federal Highway Administration and approved by the Federal Highway Administrator as the national standard for all highways open to public travel, was duly adopted by the Washington state secretary of transportation. Revisions are incorporated into the 11th Edition of the MUTCD, except as may be modified herein, when published by the Federal Highway Administration. The manual includes in part many illustrations, some of which depend on color for proper interpretation. The code reviser has deemed it inexpedient to convert these regulations and illustrations to the prescribed form and style of WAC and therefore excludes them from publication. The document is available for public inspection at the headquarters office and all region offices of the Washington state department of transportation. Further, each city, town, and county engineering office in the state will have either a hard copy or an electronic copy of the MUTCD, with revisions and modifications for Washington, in its possession.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "The 11th Edition of the "
+                ],
+                [
+                  "i",
+                  "Manual on Uniform Traffic Control Devices for Streets and Highways"
+                ],
+                [
+                  "same",
+                  " ("
+                ],
+                [
+                  "i",
+                  "MUTCD"
+                ],
+                [
+                  "same",
+                  "), published by the Federal Highway Administration and approved by the Federal Highway Administrator as the national standard for all highways open to public travel, was duly adopted by the Washington state secretary of transportation. Revisions are incorporated into the 11th Edition of the MUTCD, except as may be modified herein, when published by the Federal Highway Administration. The manual includes in part many illustrations, some of which depend on color for proper interpretation. The code reviser has deemed it inexpedient to convert these regulations and illustrations to the prescribed form and style of WAC and therefore excludes them from publication. The document is available for public inspection at the headquarters office and all region offices of the Washington state department of transportation. Further, each city, town, and county engineering office in the state will have either a hard copy or an electronic copy of the MUTCD, with revisions and modifications for Washington, in its possession."
+                ]
+              ],
+              "text": "The 11th Edition of the Manual on Uniform Traffic Control Devices for Streets and Highways (MUTCD), published by the Federal Highway Administration and approved by the Federal Highway Administrator as the national standard for all highways open to public travel, was duly adopted by the Washington state secretary of transportation. Revisions are incorporated into the 11th Edition of the MUTCD, except as may be modified herein, when published by the Federal Highway Administration. The manual includes in part many illustrations, some of which depend on color for proper interpretation. The code reviser has deemed it inexpedient to convert these regulations and illustrations to the prescribed form and style of WAC and therefore excludes them from publication. The document is available for public inspection at the headquarters office and all region offices of the Washington state department of transportation. Further, each city, town, and county engineering office in the state will have either a hard copy or an electronic copy of the MUTCD, with revisions and modifications for Washington, in its possession."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-010, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-010, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-010, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-010, filed 2/28/03, effective 3/31/03; WSR 91-02-008 (Order 127), § 468-95-010, filed 12/21/90, effective 1/21/91. Statutory Authority: RCW 47.36.030. WSR 87-05-043 (Order 108), § 468-95-010, filed 2/18/87; WSR 85-23-041 (Order 98), § 468-95-010, filed 11/18/85; WSR 85-01-056 (Order 93), § 468-95-010, filed 12/17/84.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-010"
+    },
+    {
+      "id": "wa-468-95-022",
+      "state": "WA",
+      "state_citation": "WAC 468-95-022",
+      "wac_number": "468-95-022",
+      "title": "Definitions of headings, words, and phrases used in this manual.",
+      "part": "1",
+      "chapter": "1C",
+      "federal_section": "1C.02",
+      "printed_citation": "Section 1C.02, definition number 113, Intersections, Subsection (b)",
+      "mapping_note": "WAC prints definition number 113 (Intersections); in MUTCD 11th Edition Revision 1 Section 1C.02, Intersection is definition 112 (113 is Intersection Control Beacon). Mapped to Section 1C.02.",
+      "provision_type": null,
+      "provision_types": [],
+      "action": "revised",
+      "instruction": "Pursuant to RCW 46.04.220, amend MUTCD Section 1C.02, definition number 113, Intersections, Subsection (b) to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Pursuant to RCW 46.04.220, amend MUTCD Section 1C.02, definition number 113, Intersections, Subsection (b) to read:"
+        ]
+      ],
+      "full_text": "Pursuant to RCW 46.04.220, amend MUTCD Section 1C.02, definition number 113, Intersections, Subsection (b) to read:\n\nThe junction of an alley with a street or highway shall not constitute an intersection.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "The junction of an alley with a street or highway shall not constitute an intersection."
+                ]
+              ],
+              "text": "The junction of an alley with a street or highway shall not constitute an intersection."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-022, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-022, filed 11/18/11, effective 12/19/11.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-022"
+    },
+    {
+      "id": "wa-468-95-045",
+      "state": "WA",
+      "state_citation": "WAC 468-95-045",
+      "wac_number": "468-95-045",
+      "title": "Speed limit sign (R2-1).",
+      "part": "2",
+      "chapter": "2B",
+      "federal_section": "2B.21",
+      "printed_citation": "Revise MUTCD Section 2B.21, Paragraph 13 to read",
+      "mapping_note": null,
+      "provision_type": "Standard",
+      "provision_types": [
+        "Standard"
+      ],
+      "action": "revised",
+      "instruction": "Revise MUTCD Section 2B.21, Paragraph 13 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Revise MUTCD Section 2B.21, Paragraph 13 to read:"
+        ]
+      ],
+      "full_text": "Revise MUTCD Section 2B.21, Paragraph 13 to read:\n\nStandard:\n\nSpeed Limit (R2-1) signs (see Figure 2B-3) shall display the speed limit established by statute; or, by an ordinance or regulation adopted by the authorized agency, based on the engineering study and traffic investigation required by RCW 46.61.405, 46.61.410, and 46.61.415. The speed limit shall be set in multiples of - 5 mph.",
+      "deleted_federal_text": null,
+      "figure_ids": [
+        "Figure 2B-3"
+      ],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Standard",
+          "label_printed": true,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Speed Limit (R2-1) signs (see Figure 2B-3) shall display the speed limit established by statute; or, by an ordinance or regulation adopted by the authorized agency, based on the engineering study and traffic investigation required by RCW 46.61.405, 46.61.410, and 46.61.415. The speed limit shall be set in multiples of - 5 mph."
+                ]
+              ],
+              "text": "Speed Limit (R2-1) signs (see Figure 2B-3) shall display the speed limit established by statute; or, by an ordinance or regulation adopted by the authorized agency, based on the engineering study and traffic investigation required by RCW 46.61.405, 46.61.410, and 46.61.415. The speed limit shall be set in multiples of - 5 mph."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-045, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-045, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-045, filed 11/3/05, effective 12/4/05.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-045"
+    },
+    {
+      "id": "wa-468-95-120",
+      "state": "WA",
+      "state_citation": "WAC 468-95-120",
+      "wac_number": "468-95-120",
+      "title": "Traffic signal signs.",
+      "part": "2",
+      "chapter": "2B",
+      "federal_section": "2B.60",
+      "printed_citation": "Paragraph 01 of MUTCD Section 2B.60",
+      "mapping_note": "WAC section title retains older caption \"Traffic signal signs.\"; text amends Section 2B.60 Paragraph 01 (No Turn on Red Signs).",
+      "provision_type": null,
+      "provision_types": [],
+      "action": "revised",
+      "instruction": "Pursuant to RCW 46.61.055, amend Paragraph 01 of MUTCD Section 2B.60 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Pursuant to RCW 46.61.055, amend Paragraph 01 of MUTCD Section 2B.60 to read:"
+        ]
+      ],
+      "full_text": "Pursuant to RCW 46.61.055, amend Paragraph 01 of MUTCD Section 2B.60 to read:\n\nThe NO TURN ON RED sign (R10-11, R10-11b) shall be used to prohibit any right turn on red; or a left turn on red from a one-way or two-way street into a one-way street carrying traffic in the direction of the left turn. The NO TURN ON RED (R10-11a) symbol sign may be used in lieu of the R10-11 or R10-11b sign when the approach is controlled by a circular red indication.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "The NO TURN ON RED sign (R10-11, R10-11b) shall be used to prohibit any right turn on red; or a left turn on red from a one-way or two-way street into a one-way street carrying traffic in the direction of the left turn. The NO TURN ON RED (R10-11a) symbol sign may be used in lieu of the R10-11 or R10-11b sign when the approach is controlled by a circular red indication."
+                ]
+              ],
+              "text": "The NO TURN ON RED sign (R10-11, R10-11b) shall be used to prohibit any right turn on red; or a left turn on red from a one-way or two-way street into a one-way street carrying traffic in the direction of the left turn. The NO TURN ON RED (R10-11a) symbol sign may be used in lieu of the R10-11 or R10-11b sign when the approach is controlled by a circular red indication."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-120, filed 9/26/25, effective 10/27/25; WSR 23-08-052, § 468-95-120, filed 3/31/23, effective 5/1/23; WSR 11-23-101, § 468-95-120, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-120, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-120, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-120"
+    },
+    {
+      "id": "wa-468-95-123",
+      "state": "WA",
+      "state_citation": "WAC 468-95-123",
+      "wac_number": "468-95-123",
+      "title": "Overhead sign installations.",
+      "part": "2",
+      "chapter": "2B",
+      "federal_section": "2B.57",
+      "printed_citation": "MUTCD Section 2B.57",
+      "mapping_note": "WAC section title reads \"Overhead sign installations.\"; text adds an Option to Section 2B.57 for R9-2 and R9-3 pedestrian crossing signs at closed crosswalks.",
+      "provision_type": "Option",
+      "provision_types": [
+        "Option"
+      ],
+      "action": "added",
+      "instruction": "Add new option at the end of MUTCD Section 2B.57 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Add new option at the end of MUTCD Section 2B.57 to read:"
+        ]
+      ],
+      "full_text": "Add new option at the end of MUTCD Section 2B.57 to read:\n\nOption:\n\nSign supports for R9-2 and R9-3 series signs located at closed crosswalks may include a cane detectable device as part of the sign base.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Option",
+          "label_printed": true,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Sign supports for R9-2 and R9-3 series signs located at closed crosswalks may include a cane detectable device as part of the sign base."
+                ]
+              ],
+              "text": "Sign supports for R9-2 and R9-3 series signs located at closed crosswalks may include a cane detectable device as part of the sign base."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-123, filed 9/26/25, effective 10/27/25.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-123"
+    },
+    {
+      "id": "wa-468-95-140",
+      "state": "WA",
+      "state_citation": "WAC 468-95-140",
+      "wac_number": "468-95-140",
+      "title": "Signing to regional shopping centers.",
+      "part": "2",
+      "chapter": "2D, 2E",
+      "federal_section": null,
+      "printed_citation": "MUTCD Part 2 Chapter 2D and Part 2 Chapter 2E",
+      "mapping_note": "Cites Chapters 2D and 2E generally rather than a single federal section; kept in full on the Washington MUTCD page without forcing a section match.",
+      "provision_type": null,
+      "provision_types": [],
+      "action": "added",
+      "instruction": null,
+      "instruction_runs": null,
+      "full_text": "Pursuant to RCW 47.36.270, a regional shopping center may be signed as a supplemental guide sign destination from state highways in accordance with the applicable sections of MUTCD Part 2 Chapter 2D, Guide Signs - Conventional Roads, and MUTCD Part 2 Chapter 2E Guide Signs - Freeways and Expressways, and in accordance with subsections (1) through (8) of this section.\n\n(1) There shall be at least 500,000 square feet of retail floor space;\n\n(2) There shall be at least three major department stores owned by national or regional retail chain organizations;\n\n(3) The center shall be located within one highway mile of the state highway;\n\n(4) The center shall generate at least 9,000 daily one-way vehicle trips to the center;\n\n(5) Sufficient sign space as specified in the MUTCD shall be available for installation;\n\n(6) Supplemental follow-through directional signing is required on county roads or city streets at key motorist decision points, if the center is not clearly visible from the point of exit from the state highway. The required supplemental follow-through directional signs shall be installed by the city or county prior to the installation of signs on the state highway;\n\n(7) Signing on the state highway to a county road or city street that bears the name of the regional shopping center fulfills the statutory requirements for signing to those centers;\n\n(8) The costs of materials and labor for fabricating, installing, and maintaining regional shopping center signs shall be borne by the center.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Pursuant to RCW 47.36.270, a regional shopping center may be signed as a supplemental guide sign destination from state highways in accordance with the applicable sections of MUTCD Part 2 Chapter 2D, Guide Signs - Conventional Roads, and MUTCD Part 2 Chapter 2E Guide Signs - Freeways and Expressways, and in accordance with subsections (1) through (8) of this section."
+                ]
+              ],
+              "text": "Pursuant to RCW 47.36.270, a regional shopping center may be signed as a supplemental guide sign destination from state highways in accordance with the applicable sections of MUTCD Part 2 Chapter 2D, Guide Signs - Conventional Roads, and MUTCD Part 2 Chapter 2E Guide Signs - Freeways and Expressways, and in accordance with subsections (1) through (8) of this section."
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(1) There shall be at least 500,000 square feet of retail floor space;"
+                ]
+              ],
+              "text": "(1) There shall be at least 500,000 square feet of retail floor space;"
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(2) There shall be at least three major department stores owned by national or regional retail chain organizations;"
+                ]
+              ],
+              "text": "(2) There shall be at least three major department stores owned by national or regional retail chain organizations;"
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(3) The center shall be located within one highway mile of the state highway;"
+                ]
+              ],
+              "text": "(3) The center shall be located within one highway mile of the state highway;"
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(4) The center shall generate at least 9,000 daily one-way vehicle trips to the center;"
+                ]
+              ],
+              "text": "(4) The center shall generate at least 9,000 daily one-way vehicle trips to the center;"
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(5) Sufficient sign space as specified in the MUTCD shall be available for installation;"
+                ]
+              ],
+              "text": "(5) Sufficient sign space as specified in the MUTCD shall be available for installation;"
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(6) Supplemental follow-through directional signing is required on county roads or city streets at key motorist decision points, if the center is not clearly visible from the point of exit from the state highway. The required supplemental follow-through directional signs shall be installed by the city or county prior to the installation of signs on the state highway;"
+                ]
+              ],
+              "text": "(6) Supplemental follow-through directional signing is required on county roads or city streets at key motorist decision points, if the center is not clearly visible from the point of exit from the state highway. The required supplemental follow-through directional signs shall be installed by the city or county prior to the installation of signs on the state highway;"
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(7) Signing on the state highway to a county road or city street that bears the name of the regional shopping center fulfills the statutory requirements for signing to those centers;"
+                ]
+              ],
+              "text": "(7) Signing on the state highway to a county road or city street that bears the name of the regional shopping center fulfills the statutory requirements for signing to those centers;"
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(8) The costs of materials and labor for fabricating, installing, and maintaining regional shopping center signs shall be borne by the center."
+                ]
+              ],
+              "text": "(8) The costs of materials and labor for fabricating, installing, and maintaining regional shopping center signs shall be borne by the center."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 11-23-101, § 468-95-140, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-140, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-140, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-140"
+    },
+    {
+      "id": "wa-468-95-190",
+      "state": "WA",
+      "state_citation": "WAC 468-95-190",
+      "wac_number": "468-95-190",
+      "title": "Pavement edge lines and raised pavement markers supplementing other markings.",
+      "part": "3",
+      "chapter": "3B",
+      "federal_section": "3B.10",
+      "printed_citation": "Pursuant to RCW 47.36.280, the Standard in MUTCD Section 3B.10, is revised to read",
+      "mapping_note": null,
+      "provision_type": "Standard",
+      "provision_types": [
+        "Standard"
+      ],
+      "action": "revised",
+      "instruction": "Pursuant to RCW 47.36.280, the Standard in MUTCD Section 3B.10, is revised to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Pursuant to RCW 47.36.280, the Standard in MUTCD Section 3B.10, is revised to read:"
+        ]
+      ],
+      "full_text": "Pursuant to RCW 47.36.280, the Standard in MUTCD Section 3B.10, is revised to read:\n\nEdge lines shall be used on all freeways and expressways, rural multilane divided highways, all principal arterials and minor arterials within urbanized areas, except when curb or sidewalk exists, and may be used on other classes of roads. A jurisdiction shall conform to these requirements at such time that it undertakes to renew or install permanent markings on new or existing roadways.\n\nEdge line markings shall also be placed on paved rural arterials with a traveled way of 20 feet or more in width and an ADT of 6,000 or greater vehicles per day.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Standard",
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Edge lines shall be used on all freeways and expressways, rural multilane divided highways, all principal arterials and minor arterials within urbanized areas, except when curb or sidewalk exists, and may be used on other classes of roads. A jurisdiction shall conform to these requirements at such time that it undertakes to renew or install permanent markings on new or existing roadways."
+                ]
+              ],
+              "text": "Edge lines shall be used on all freeways and expressways, rural multilane divided highways, all principal arterials and minor arterials within urbanized areas, except when curb or sidewalk exists, and may be used on other classes of roads. A jurisdiction shall conform to these requirements at such time that it undertakes to renew or install permanent markings on new or existing roadways."
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Edge line markings shall also be placed on paved rural arterials with a traveled way of 20 feet or more in width and an ADT of 6,000 or greater vehicles per day."
+                ]
+              ],
+              "text": "Edge line markings shall also be placed on paved rural arterials with a traveled way of 20 feet or more in width and an ADT of 6,000 or greater vehicles per day."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-190, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-190, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-190, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-190, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-190"
+    },
+    {
+      "id": "wa-468-95-220",
+      "state": "WA",
+      "state_citation": "WAC 468-95-220",
+      "wac_number": "468-95-220",
+      "title": "Stop and yield lines.",
+      "part": "3",
+      "chapter": "3B",
+      "federal_section": "3B.19",
+      "printed_citation": "Amend paragraph 13 of MUTCD Section 3B.19 to read",
+      "mapping_note": null,
+      "provision_type": null,
+      "provision_types": [],
+      "action": "revised",
+      "instruction": "Amend paragraph 13 of MUTCD Section 3B.19 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Amend paragraph 13 of MUTCD Section 3B.19 to read:"
+        ]
+      ],
+      "full_text": "Amend paragraph 13 of MUTCD Section 3B.19 to read:\n\nIf used, stop lines should be placed a minimum of 4 feet in advance of the nearest crosswalk line at controlled intersections. Yield lines at roundabout intersections should be as provided in Section 3D.04. In the absence of a marked crosswalk, the stop line or yield line should be placed at the desired stopping or yielding point, in no case less than 4 feet from the nearest edge of the intersecting roadway.\n\nIf used at an unsignalized midblock crosswalk, stop lines should be placed adjacent to the Stop Here for Pedestrians sign located 20 to 50 feet in advance of the nearest crosswalk line, and parking should be prohibited in the area between the stop line and the crosswalk (see Figure 3B-16).",
+      "deleted_federal_text": null,
+      "figure_ids": [
+        "Figure 3B-16"
+      ],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "If used, stop lines should be placed a minimum of 4 feet in advance of the nearest crosswalk line at controlled intersections. Yield lines at roundabout intersections should be as provided in Section 3D.04. In the absence of a marked crosswalk, the stop line or yield line should be placed at the desired stopping or yielding point, in no case less than 4 feet from the nearest edge of the intersecting roadway."
+                ]
+              ],
+              "text": "If used, stop lines should be placed a minimum of 4 feet in advance of the nearest crosswalk line at controlled intersections. Yield lines at roundabout intersections should be as provided in Section 3D.04. In the absence of a marked crosswalk, the stop line or yield line should be placed at the desired stopping or yielding point, in no case less than 4 feet from the nearest edge of the intersecting roadway."
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "If used at an unsignalized midblock crosswalk, stop lines should be placed adjacent to the Stop Here for Pedestrians sign located 20 to 50 feet in advance of the nearest crosswalk line, and parking should be prohibited in the area between the stop line and the crosswalk (see Figure 3B-16)."
+                ]
+              ],
+              "text": "If used at an unsignalized midblock crosswalk, stop lines should be placed adjacent to the Stop Here for Pedestrians sign located 20 to 50 feet in advance of the nearest crosswalk line, and parking should be prohibited in the area between the stop line and the crosswalk (see Figure 3B-16)."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-220, filed 9/26/25, effective 10/27/25; WSR 17-06-032, § 468-95-220, filed 2/23/17, effective 3/26/17; WSR 11-23-101, § 468-95-220, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-220, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-220, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-220"
+    },
+    {
+      "id": "wa-468-95-250",
+      "state": "WA",
+      "state_citation": "WAC 468-95-250",
+      "wac_number": "468-95-250",
+      "title": "Meaning of signal indications.",
+      "part": "4",
+      "chapter": "4A",
+      "federal_section": "4A.03",
+      "printed_citation": "paragraph 03 in the Standard of MUTCD Section 4A.03, item C.1; Standard of MUTCD Section 4A.03, item C.2",
+      "mapping_note": "WAC prints \"paragraph 03\" (carryover from 2009 MUTCD 4D.04); in MUTCD 11th Edition Section 4A.03, Items C.1 and C.2 are in Paragraph 01.",
+      "provision_type": "Standard",
+      "provision_types": [
+        "Standard"
+      ],
+      "action": "revised",
+      "instruction": "Pursuant to RCW 46.61.055, amend paragraph 03 in the Standard of MUTCD Section 4A.03, item C.1, to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Pursuant to RCW 46.61.055, amend paragraph 03 in the Standard of MUTCD Section 4A.03, item C.1, to read:"
+        ]
+      ],
+      "full_text": "Pursuant to RCW 46.61.055, amend paragraph 03 in the Standard of MUTCD Section 4A.03, item C.1, to read:\n\nVehicle operators facing a steady circular red signal may, after stopping, proceed to make a right turn from a one-way or two-way street into a two-way street or into a one-way street carrying traffic in the direction of the right turn; or a left turn from a one-way or two-way street into a one-way street carrying traffic in the direction of the left turn; unless a sign posted by a competent authority prohibits such movement. Vehicle operators planning to make such turns shall remain stopped to allow other vehicles lawfully within or approaching the intersection control area to complete their movements. Vehicle operators planning to make such turns shall also remain stopped for pedestrians who are lawfully within the intersection control area.\n\nPursuant to RCW 46.61.055, amend the Standard of MUTCD Section 4A.03, item C.2, to read:\n\nVehicle operators facing a steady red arrow indication may, after stopping, proceed to make a right turn from a one-way or two-way street or into a one-way street carrying traffic in the direction of the right turn, or a left turn from a one-way street or two-way street into a one-way street carrying traffic in the direction of the left turn, unless a sign posted by a competent authority prohibits such movement. Vehicle operators planning to make such turns shall remain stopped to allow other vehicles lawfully within or approaching the intersection control area to complete their movements. Vehicle operators planning to make such turns shall also remain stopped for pedestrians who are lawfully within the intersection control area.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Standard",
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Vehicle operators facing a steady circular red signal may, after stopping, proceed to make a right turn from a one-way or two-way street into a two-way street or into a one-way street carrying traffic in the direction of the right turn; or a left turn from a one-way or two-way street into a one-way street carrying traffic in the direction of the left turn; unless a sign posted by a competent authority prohibits such movement. Vehicle operators planning to make such turns shall remain stopped to allow other vehicles lawfully within or approaching the intersection control area to complete their movements. Vehicle operators planning to make such turns shall also remain stopped for pedestrians who are lawfully within the intersection control area."
+                ]
+              ],
+              "text": "Vehicle operators facing a steady circular red signal may, after stopping, proceed to make a right turn from a one-way or two-way street into a two-way street or into a one-way street carrying traffic in the direction of the right turn; or a left turn from a one-way or two-way street into a one-way street carrying traffic in the direction of the left turn; unless a sign posted by a competent authority prohibits such movement. Vehicle operators planning to make such turns shall remain stopped to allow other vehicles lawfully within or approaching the intersection control area to complete their movements. Vehicle operators planning to make such turns shall also remain stopped for pedestrians who are lawfully within the intersection control area."
+            }
+          ]
+        },
+        {
+          "kind": "instruction",
+          "text": "Pursuant to RCW 46.61.055, amend the Standard of MUTCD Section 4A.03, item C.2, to read:",
+          "runs": [
+            [
+              "same",
+              "Pursuant to RCW 46.61.055, amend the Standard of MUTCD Section 4A.03, item C.2, to read:"
+            ]
+          ]
+        },
+        {
+          "provision_type": "Standard",
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Vehicle operators facing a steady red arrow indication may, after stopping, proceed to make a right turn from a one-way or two-way street or into a one-way street carrying traffic in the direction of the right turn, or a left turn from a one-way street or two-way street into a one-way street carrying traffic in the direction of the left turn, unless a sign posted by a competent authority prohibits such movement. Vehicle operators planning to make such turns shall remain stopped to allow other vehicles lawfully within or approaching the intersection control area to complete their movements. Vehicle operators planning to make such turns shall also remain stopped for pedestrians who are lawfully within the intersection control area."
+                ]
+              ],
+              "text": "Vehicle operators facing a steady red arrow indication may, after stopping, proceed to make a right turn from a one-way or two-way street or into a one-way street carrying traffic in the direction of the right turn, or a left turn from a one-way street or two-way street into a one-way street carrying traffic in the direction of the left turn, unless a sign posted by a competent authority prohibits such movement. Vehicle operators planning to make such turns shall remain stopped to allow other vehicles lawfully within or approaching the intersection control area to complete their movements. Vehicle operators planning to make such turns shall also remain stopped for pedestrians who are lawfully within the intersection control area."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-250, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-250, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-250, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-250, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-250"
+    },
+    {
+      "id": "wa-468-95-270",
+      "state": "WA",
+      "state_citation": "WAC 468-95-270",
+      "wac_number": "468-95-270",
+      "title": "Meaning of lane-use control indications.",
+      "part": "4",
+      "chapter": "4T",
+      "federal_section": "4T.02",
+      "printed_citation": "Standard of MUTCD Section 4T.02, paragraph B",
+      "mapping_note": "In MUTCD 11th Edition Section 4T.02, Item B is under Paragraph 01.",
+      "provision_type": "Standard",
+      "provision_types": [
+        "Standard"
+      ],
+      "action": "revised",
+      "instruction": "Pursuant to RCW 46.61.072, amend the Standard of MUTCD Section 4T.02, paragraph B, to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Pursuant to RCW 46.61.072, amend the Standard of MUTCD Section 4T.02, paragraph B, to read:"
+        ]
+      ],
+      "full_text": "Pursuant to RCW 46.61.072, amend the Standard of MUTCD Section 4T.02, paragraph B, to read:\n\nA steady yellow x or a flashing red x means that a driver should prepare to vacate, in a safe manner, the lane over which the signal is located because a lane control change is being made, and to avoid occupying that lane when a steady RED X is displayed.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Standard",
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "A steady "
+                ],
+                [
+                  "sc",
+                  "yellow x"
+                ],
+                [
+                  "same",
+                  " or a flashing "
+                ],
+                [
+                  "sc",
+                  "red x"
+                ],
+                [
+                  "same",
+                  " means that a driver should prepare to vacate, in a safe manner, the lane over which the signal is located because a lane control change is being made, and to avoid occupying that lane when a steady RED X is displayed."
+                ]
+              ],
+              "text": "A steady yellow x or a flashing red x means that a driver should prepare to vacate, in a safe manner, the lane over which the signal is located because a lane control change is being made, and to avoid occupying that lane when a steady RED X is displayed."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-270, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-270, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-270, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-270, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-270"
+    },
+    {
+      "id": "wa-468-95-280",
+      "state": "WA",
+      "state_citation": "WAC 468-95-280",
+      "wac_number": "468-95-280",
+      "title": "Operation of lane-use control signals.",
+      "part": "4",
+      "chapter": "4T",
+      "federal_section": "4T.04",
+      "printed_citation": "Pursuant to RCW 46.61.072, in MUTCD Section 4T.04, amend paragraph 03 to read",
+      "mapping_note": null,
+      "provision_type": null,
+      "provision_types": [],
+      "action": "revised",
+      "instruction": "Pursuant to RCW 46.61.072, in MUTCD Section 4T.04, amend paragraph 03 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Pursuant to RCW 46.61.072, in MUTCD Section 4T.04, amend paragraph 03 to read:"
+        ]
+      ],
+      "full_text": "Pursuant to RCW 46.61.072, in MUTCD Section 4T.04, amend paragraph 03 to read:\n\nA moving condition in one direction shall be terminated either by the immediate display of a red x signal indication or by a yellow x signal indication followed by a red x signal indication or a flashing red x indication followed by a red x indication.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "A moving condition in one direction shall be terminated either by the immediate display of a "
+                ],
+                [
+                  "sc",
+                  "red x"
+                ],
+                [
+                  "same",
+                  " signal indication or by a "
+                ],
+                [
+                  "sc",
+                  "yellow x"
+                ],
+                [
+                  "same",
+                  " signal indication followed by a "
+                ],
+                [
+                  "sc",
+                  "red x"
+                ],
+                [
+                  "same",
+                  " signal indication or a flashing "
+                ],
+                [
+                  "sc",
+                  "red x"
+                ],
+                [
+                  "same",
+                  " indication followed by a "
+                ],
+                [
+                  "sc",
+                  "red x"
+                ],
+                [
+                  "same",
+                  " indication."
+                ]
+              ],
+              "text": "A moving condition in one direction shall be terminated either by the immediate display of a red x signal indication or by a yellow x signal indication followed by a red x signal indication or a flashing red x indication followed by a red x indication."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-280, filed 9/26/25, effective 10/27/25; WSR 23-08-052, § 468-95-280, filed 3/31/23, effective 5/1/23; WSR 11-23-101, § 468-95-280, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-280, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-280, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-280"
+    },
+    {
+      "id": "wa-468-95-290",
+      "state": "WA",
+      "state_citation": "WAC 468-95-290",
+      "wac_number": "468-95-290",
+      "title": "County road signing.",
+      "part": "2",
+      "chapter": "2C",
+      "federal_section": "2C.33",
+      "printed_citation": "Pursuant to RCW 36.75.300, there is added to paragraph 01 of Section 2C.33 of the MUTCD, the following pertaining to signing of low volume county roads",
+      "mapping_note": null,
+      "provision_type": null,
+      "provision_types": [],
+      "action": "added",
+      "instruction": "Pursuant to RCW 36.75.300, there is added to paragraph 01 of Section 2C.33 of the MUTCD, the following pertaining to signing of low volume county roads:",
+      "instruction_runs": [
+        [
+          "same",
+          "Pursuant to RCW 36.75.300, there is added to paragraph 01 of Section 2C.33 of the MUTCD, the following pertaining to signing of low volume county roads:"
+        ]
+      ],
+      "full_text": "Pursuant to RCW 36.75.300, there is added to paragraph 01 of Section 2C.33 of the MUTCD, the following pertaining to signing of low volume county roads:\n\nThe PRIMITIVE ROAD (I7-701) sign may be used for gravel roads that are not part of the county primary road system and have an annual average daily traffic of less than 100 vehicles per day.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "The PRIMITIVE ROAD (I7-701) sign may be used for gravel roads that are not part of the county primary road system and have an annual average daily traffic of less than 100 vehicles per day."
+                ]
+              ],
+              "text": "The PRIMITIVE ROAD (I7-701) sign may be used for gravel roads that are not part of the county primary road system and have an annual average daily traffic of less than 100 vehicles per day."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-290, filed 9/26/25, effective 10/27/25. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-290, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-290"
+    },
+    {
+      "id": "wa-468-95-300",
+      "state": "WA",
+      "state_citation": "WAC 468-95-300",
+      "wac_number": "468-95-300",
+      "title": "Temporary traffic control.",
+      "part": "6",
+      "chapter": "6B",
+      "federal_section": "6B.04",
+      "printed_citation": "MUTCD Table 6B-1",
+      "mapping_note": "WAC cites Table 6B-1 without a section number; Table 6B-1 is governed exclusively by Section 6B.04 (Advance Warning Area).",
+      "provision_type": null,
+      "provision_types": [],
+      "action": "revised",
+      "instruction": "Amend MUTCD Table 6B-1 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Amend MUTCD Table 6B-1 to read:"
+        ]
+      ],
+      "full_text": "Amend MUTCD Table 6B-1 to read:\n\nRecommended Temporary Sign Spacing (1)\n\nFREEWAYS & EXPRESSWAYS (1) 1000'+/-\n\nHIGHWAYS, ROADS, & STREETS 60-70 MPH 800'+/-\n\n45-55 MPH 500'+/-\n\n35-40 MPH 350'+/-\n\n20-30 MPH 200'+/- (2)\n\n(1) If necessary, spacing may be adjusted (increased or decreased) for field conditions based on engineering judgment.\n\n(2) Recommended spacing is 100'+/- on urban streets 25 mph or less.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [
+        "Table 6B-1"
+      ],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Recommended Temporary Sign Spacing (1)"
+                ]
+              ],
+              "text": "Recommended Temporary Sign Spacing (1)"
+            }
+          ]
+        },
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "table": {
+            "rows": [
+              [
+                {
+                  "text": "FREEWAYS & EXPRESSWAYS (1)",
+                  "colspan": 2
+                },
+                {
+                  "text": "1000'+/-"
+                }
+              ],
+              [
+                {
+                  "text": "HIGHWAYS, ROADS, & STREETS",
+                  "rowspan": 4
+                },
+                {
+                  "text": "60-70 MPH"
+                },
+                {
+                  "text": "800'+/-"
+                }
+              ],
+              [
+                {
+                  "text": "45-55 MPH"
+                },
+                {
+                  "text": "500'+/-"
+                }
+              ],
+              [
+                {
+                  "text": "35-40 MPH"
+                },
+                {
+                  "text": "350'+/-"
+                }
+              ],
+              [
+                {
+                  "text": "20-30 MPH"
+                },
+                {
+                  "text": "200'+/- (2)"
+                }
+              ]
+            ]
+          },
+          "paragraphs": []
+        },
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(1) If necessary, spacing may be adjusted (increased or decreased) for field conditions based on engineering judgment."
+                ]
+              ],
+              "text": "(1) If necessary, spacing may be adjusted (increased or decreased) for field conditions based on engineering judgment."
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(2) Recommended spacing is 100'+/- on urban streets 25 mph or less."
+                ]
+              ],
+              "text": "(2) Recommended spacing is 100'+/- on urban streets 25 mph or less."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-300, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-300, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [ 47.36.030]. WSR 05-23-003, § 468-95-300, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-300, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-300"
+    },
+    {
+      "id": "wa-468-95-301",
+      "state": "WA",
+      "state_citation": "WAC 468-95-301",
+      "wac_number": "468-95-301",
+      "title": "Tapers.",
+      "part": "6",
+      "chapter": "6K",
+      "federal_section": "6K.01",
+      "printed_citation": "MUTCD Section 6K.01, paragraph 04",
+      "mapping_note": "WAC section title retains \"Tapers.\"; text amends Section 6K.01 Paragraph 04 (Channelizing Devices - General).",
+      "provision_type": "Guidance",
+      "provision_types": [
+        "Guidance"
+      ],
+      "action": "revised",
+      "instruction": "Amend MUTCD Section 6K.01, paragraph 04 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Amend MUTCD Section 6K.01, paragraph 04 to read:"
+        ]
+      ],
+      "full_text": "Amend MUTCD Section 6K.01, paragraph 04 to read:\n\nGuidance:\n\nThe spacing between channelizing devices at tapers should not exceed a distance in feet equal to the speed limit in mph, up to a maximum of 40 feet. The spacing between channelizing devices along tangents should not exceed a distance in feet equal to 2 times the speed limit in mph, up to a maximum of 80 feet, except during working hours at active construction egress and ingress locations where a 120-foot gap between channelizing devices is permitted.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Guidance",
+          "label_printed": true,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "The spacing between channelizing devices at tapers should not exceed a distance in feet equal to the speed limit in mph, up to a maximum of 40 feet. The spacing between channelizing devices along tangents should not exceed a distance in feet equal to 2 times the speed limit in mph, up to a maximum of 80 feet, except during working hours at active construction egress and ingress locations where a 120-foot gap between channelizing devices is permitted."
+                ]
+              ],
+              "text": "The spacing between channelizing devices at tapers should not exceed a distance in feet equal to the speed limit in mph, up to a maximum of 40 feet. The spacing between channelizing devices along tangents should not exceed a distance in feet equal to 2 times the speed limit in mph, up to a maximum of 80 feet, except during working hours at active construction egress and ingress locations where a 120-foot gap between channelizing devices is permitted."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-301, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-301, filed 11/18/11, effective 12/19/11.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-301"
+    },
+    {
+      "id": "wa-468-95-3015",
+      "state": "WA",
+      "state_citation": "WAC 468-95-3015",
+      "wac_number": "468-95-3015",
+      "title": "Flagger procedures.",
+      "part": "6",
+      "chapter": "6D",
+      "federal_section": "6D.05",
+      "printed_citation": "Add a new Standard to MUTCD Section 6D.05 to read",
+      "mapping_note": null,
+      "provision_type": "Standard",
+      "provision_types": [
+        "Standard"
+      ],
+      "action": "added",
+      "instruction": "Add a new Standard to MUTCD Section 6D.05 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Add a new Standard to MUTCD Section 6D.05 to read:"
+        ]
+      ],
+      "full_text": "Add a new Standard to MUTCD Section 6D.05 to read:\n\nStandard:\n\nFlagger directions at signalized intersections shall not be in conflict with signal displays and the signal must be either shut down or placed in all-red flash mode as appropriate for the intersection operation except during emergencies.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Standard",
+          "label_printed": true,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Flagger directions at signalized intersections shall not be in conflict with signal displays and the signal must be either shut down or placed in all-red flash mode as appropriate for the intersection operation except during emergencies."
+                ]
+              ],
+              "text": "Flagger directions at signalized intersections shall not be in conflict with signal displays and the signal must be either shut down or placed in all-red flash mode as appropriate for the intersection operation except during emergencies."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-3015, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-3015, filed 11/18/11, effective 12/19/11.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-3015"
+    },
+    {
+      "id": "wa-468-95-302",
+      "state": "WA",
+      "state_citation": "WAC 468-95-302",
+      "wac_number": "468-95-302",
+      "title": "Flagger stations.",
+      "part": "6",
+      "chapter": "6D",
+      "federal_section": "6D.06",
+      "printed_citation": "Add a new Standard to MUTCD Section 6D.06 to read",
+      "mapping_note": null,
+      "provision_type": "Standard, Support",
+      "provision_types": [
+        "Standard",
+        "Support"
+      ],
+      "action": "added",
+      "instruction": "Add a new Standard to MUTCD Section 6D.06 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Add a new Standard to MUTCD Section 6D.06 to read:"
+        ]
+      ],
+      "full_text": "Add a new Standard to MUTCD Section 6D.06 to read:\n\nStandard:\n\nExcept for emergencies, a single flagger shall not flag from the center of an intersection unless separate flaggers are controlling each intersection approach.\n\nSupport:\n\nA law enforcement officer may flag from the intersection without each approach controlled by separate flaggers.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Standard",
+          "label_printed": true,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Except for emergencies, a single flagger shall not flag from the center of an intersection unless separate flaggers are controlling each intersection approach."
+                ]
+              ],
+              "text": "Except for emergencies, a single flagger shall not flag from the center of an intersection unless separate flaggers are controlling each intersection approach."
+            }
+          ]
+        },
+        {
+          "provision_type": "Support",
+          "label_printed": true,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "A law enforcement officer may flag from the intersection without each approach controlled by separate flaggers."
+                ]
+              ],
+              "text": "A law enforcement officer may flag from the intersection without each approach controlled by separate flaggers."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-302, filed 9/26/25, effective 10/27/25; WSR 17-23-015, § 468-95-302, filed 11/3/17, effective 12/4/17; WSR 11-23-101, § 468-95-302, filed 11/18/11, effective 12/19/11.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-302"
+    },
+    {
+      "id": "wa-468-95-304",
+      "state": "WA",
+      "state_citation": "WAC 468-95-304",
+      "wac_number": "468-95-304",
+      "title": "Portable temporary sign duration.",
+      "part": "6",
+      "chapter": "6F",
+      "federal_section": "6F.02",
+      "printed_citation": "Amend MUTCD Section 6F.02, Paragraph 11 and 12 to read",
+      "mapping_note": null,
+      "provision_type": "Guidance, Option",
+      "provision_types": [
+        "Guidance",
+        "Option"
+      ],
+      "action": "revised",
+      "instruction": "Amend MUTCD Section 6F.02, Paragraph 11 and 12 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Amend MUTCD Section 6F.02, Paragraph 11 and 12 to read:"
+        ]
+      ],
+      "full_text": "Amend MUTCD Section 6F.02, Paragraph 11 and 12 to read:\n\nGuidance:\n\n11 Except as provided in Paragraph 12 of this Section, signs mounted on portable sign supports that do not meet the minimum mounting heights provided in Part 2 should not be used for a duration of more than seven days.\n\nOption:\n\n12 The R9-8 through R9-11a series, R11 series, W1-6 through W1-8 series, M4-10, E5-1, or other similar type signs (see Figures 6G-1, 6H-1, and 6I-1) may be used on portable sign supports that do not meet the minimum mounting heights provided in Part 2 for longer than seven days.",
+      "deleted_federal_text": null,
+      "figure_ids": [
+        "Figure 6G-1"
+      ],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Guidance",
+          "label_printed": true,
+          "paragraphs": [
+            {
+              "pn": "11",
+              "runs": [
+                [
+                  "same",
+                  "Except as provided in Paragraph 12 of this Section, signs mounted on portable sign supports that do not meet the minimum mounting heights provided in Part 2 should not be used for a duration of more than seven days."
+                ]
+              ],
+              "text": "11 Except as provided in Paragraph 12 of this Section, signs mounted on portable sign supports that do not meet the minimum mounting heights provided in Part 2 should not be used for a duration of more than seven days."
+            }
+          ]
+        },
+        {
+          "provision_type": "Option",
+          "label_printed": true,
+          "paragraphs": [
+            {
+              "pn": "12",
+              "runs": [
+                [
+                  "same",
+                  "The R9-8 through R9-11a series, R11 series, W1-6 through W1-8 series, M4-10, E5-1, or other similar type signs (see Figures 6G-1, 6H-1, and 6I-1) may be used on portable sign supports that do not meet the minimum mounting heights provided in Part 2 for longer than seven days."
+                ]
+              ],
+              "text": "12 The R9-8 through R9-11a series, R11 series, W1-6 through W1-8 series, M4-10, E5-1, or other similar type signs (see Figures 6G-1, 6H-1, and 6I-1) may be used on portable sign supports that do not meet the minimum mounting heights provided in Part 2 for longer than seven days."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-304, filed 9/26/25, effective 10/27/25.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-304"
+    },
+    {
+      "id": "wa-468-95-305",
+      "state": "WA",
+      "state_citation": "WAC 468-95-305",
+      "wac_number": "468-95-305",
+      "title": "Motorcycle construction warning sign.",
+      "part": "6",
+      "chapter": "6H",
+      "federal_section": null,
+      "printed_citation": "MUTCD Figure 6H-1",
+      "mapping_note": "Adds W21-1701 to chapter-wide Figure 6H-1 without citing a single federal section; kept in full on the Washington MUTCD page without forcing a section match.",
+      "provision_type": null,
+      "provision_types": [],
+      "action": "added",
+      "instruction": null,
+      "instruction_runs": null,
+      "full_text": "Pursuant to RCW 47.36.200, a warning sign displaying the word message motorcycles use extreme caution (W21-1701) is added to MUTCD Figure 6H-1. The sign shall be diamond shaped with black letters on an orange background.",
+      "deleted_federal_text": null,
+      "figure_ids": [
+        "Figure 6H-1"
+      ],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Pursuant to RCW 47.36.200, a warning sign displaying the word message "
+                ],
+                [
+                  "sc",
+                  "motorcycles use extreme caution"
+                ],
+                [
+                  "same",
+                  " (W21-1701) is added to MUTCD Figure 6H-1. The sign shall be diamond shaped with black letters on an orange background."
+                ]
+              ],
+              "text": "Pursuant to RCW 47.36.200, a warning sign displaying the word message motorcycles use extreme caution (W21-1701) is added to MUTCD Figure 6H-1. The sign shall be diamond shaped with black letters on an orange background."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-305, filed 9/26/25, effective 10/27/25. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-305, filed 11/3/05, effective 12/4/05.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-305"
+    },
+    {
+      "id": "wa-468-95-306",
+      "state": "WA",
+      "state_citation": "WAC 468-95-306",
+      "wac_number": "468-95-306",
+      "title": "Motorcycles use extreme caution supplemental plaque.",
+      "part": "6",
+      "chapter": "6H",
+      "federal_section": "6H.34",
+      "printed_citation": "MUTCD Section 6H.34 and Figure 6H-1",
+      "mapping_note": "WAC prints plaque code W8-15P; MUTCD 11th Edition Section 6H.34 designates the Motorcycle plaque as W8-15aP.",
+      "provision_type": null,
+      "provision_types": [],
+      "action": "revised",
+      "instruction": "Pursuant to RCW 47.36.200, amend MUTCD Section 6H.34 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Pursuant to RCW 47.36.200, amend MUTCD Section 6H.34 to read:"
+        ]
+      ],
+      "full_text": "Pursuant to RCW 47.36.200, amend MUTCD Section 6H.34 to read:\n\nA supplemental plaque displaying the message motorcycles use extreme caution is added to MUTCD Figure 6H-1. Delete the Motorcycle symbol (W8-15P) plaque from Figure 6H-1.\n\nThe motorcycles use extreme caution (W21-1701P) plaque (see Figure 6H-1) may be mounted below a loose gravel (W8-7) sign, a grooved pavement (W8-15) sign, a abrupt lane edge (W21-801), a metal bridge deck (W8-16) sign, or a steel plate ahead (W8-24) sign if the warning is intended to be directed primarily to motorcyclists.",
+      "deleted_federal_text": null,
+      "figure_ids": [
+        "Figure 6H-1"
+      ],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "A supplemental plaque displaying the message "
+                ],
+                [
+                  "sc",
+                  "motorcycles use extreme caution"
+                ],
+                [
+                  "same",
+                  " is added to MUTCD Figure 6H-1. Delete the Motorcycle symbol (W8-15P) plaque from Figure 6H-1."
+                ]
+              ],
+              "text": "A supplemental plaque displaying the message motorcycles use extreme caution is added to MUTCD Figure 6H-1. Delete the Motorcycle symbol (W8-15P) plaque from Figure 6H-1."
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "The "
+                ],
+                [
+                  "sc",
+                  "motorcycles use extreme caution"
+                ],
+                [
+                  "same",
+                  " (W21-1701P) plaque (see Figure 6H-1) may be mounted below a "
+                ],
+                [
+                  "sc",
+                  "loose gravel"
+                ],
+                [
+                  "same",
+                  " (W8-7) sign, a "
+                ],
+                [
+                  "sc",
+                  "grooved pavement"
+                ],
+                [
+                  "same",
+                  " (W8-15) sign, a "
+                ],
+                [
+                  "sc",
+                  "abrupt lane edge"
+                ],
+                [
+                  "same",
+                  " (W21-801), a "
+                ],
+                [
+                  "sc",
+                  "metal bridge deck"
+                ],
+                [
+                  "same",
+                  " (W8-16) sign, or a "
+                ],
+                [
+                  "sc",
+                  "steel plate ahead"
+                ],
+                [
+                  "same",
+                  " (W8-24) sign if the warning is intended to be directed primarily to motorcyclists."
+                ]
+              ],
+              "text": "The motorcycles use extreme caution (W21-1701P) plaque (see Figure 6H-1) may be mounted below a loose gravel (W8-7) sign, a grooved pavement (W8-15) sign, a abrupt lane edge (W21-801), a metal bridge deck (W8-16) sign, or a steel plate ahead (W8-24) sign if the warning is intended to be directed primarily to motorcyclists."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-306, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-306, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-306, filed 11/3/05, effective 12/4/05.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-306"
+    },
+    {
+      "id": "wa-468-95-307",
+      "state": "WA",
+      "state_citation": "WAC 468-95-307",
+      "wac_number": "468-95-307",
+      "title": "Abrupt lane edge warning sign.",
+      "part": "6",
+      "chapter": "6H",
+      "federal_section": "6H.27",
+      "printed_citation": "MUTCD Figure 6H-1 and Section 6H.27",
+      "mapping_note": "In MUTCD 11th Edition, Section 6H.27 is UNEVEN LANES Sign (W8-11); WAC amends Section 6H.27 as Abrupt lane edge sign (W21-801) for elevation differentials between lanes or lane and shoulder.",
+      "provision_type": "Guidance",
+      "provision_types": [
+        "Guidance"
+      ],
+      "action": "revised",
+      "instruction": "Amend MUTCD Figure 6H-1 and Section 6H.27 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Amend MUTCD Figure 6H-1 and Section 6H.27 to read:"
+        ]
+      ],
+      "full_text": "Amend MUTCD Figure 6H-1 and Section 6H.27 to read:\n\nA warning sign displaying the word message abrupt lane edge is added to MUTCD Figure 6H-1. The sign shall be diamond shaped with black letters on an orange background.\n\nSection 6H.27 Abrupt lane edge sign (W21-801)\n\nGuidance:\n\nThe abrupt lane edge (W21-801) sign should be used when traffic is exposed to a significant elevation differential between lanes or between the outside lane and the shoulder.",
+      "deleted_federal_text": null,
+      "figure_ids": [
+        "Figure 6H-1"
+      ],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "A warning sign displaying the word message "
+                ],
+                [
+                  "sc",
+                  "abrupt lane edge"
+                ],
+                [
+                  "same",
+                  " is added to MUTCD Figure 6H-1. The sign shall be diamond shaped with black letters on an orange background."
+                ]
+              ],
+              "text": "A warning sign displaying the word message abrupt lane edge is added to MUTCD Figure 6H-1. The sign shall be diamond shaped with black letters on an orange background."
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Section 6H.27 Abrupt lane edge sign (W21-801)"
+                ]
+              ],
+              "text": "Section 6H.27 Abrupt lane edge sign (W21-801)"
+            }
+          ]
+        },
+        {
+          "provision_type": "Guidance",
+          "label_printed": true,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "The "
+                ],
+                [
+                  "sc",
+                  "abrupt lane edge"
+                ],
+                [
+                  "same",
+                  " (W21-801) sign should be used when traffic is exposed to a significant elevation differential between lanes or between the outside lane and the shoulder."
+                ]
+              ],
+              "text": "The abrupt lane edge (W21-801) sign should be used when traffic is exposed to a significant elevation differential between lanes or between the outside lane and the shoulder."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-307, filed 9/26/25, effective 10/27/25. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-307, filed 11/3/05, effective 12/4/05.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-307"
+    },
+    {
+      "id": "wa-468-95-310",
+      "state": "WA",
+      "state_citation": "WAC 468-95-310",
+      "wac_number": "468-95-310",
+      "title": "Temporary pavement markings.",
+      "part": "6",
+      "chapter": "6J",
+      "federal_section": "6J.02",
+      "printed_citation": "Amend MUTCD Section 6J.02, paragraph 02 to read",
+      "mapping_note": null,
+      "provision_type": "Guidance",
+      "provision_types": [
+        "Guidance"
+      ],
+      "action": "revised",
+      "instruction": "Amend MUTCD Section 6J.02, paragraph 02 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Amend MUTCD Section 6J.02, paragraph 02 to read:"
+        ]
+      ],
+      "full_text": "Amend MUTCD Section 6J.02, paragraph 02 to read:\n\nGuidance:\n\nWhen permanent markings are either removed or obliterated during work activities and the road is open to traffic, temporary pavement markings should remain in place until it is practical and possible to install permanent markings.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Guidance",
+          "label_printed": true,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "When permanent markings are either removed or obliterated during work activities and the road is open to traffic, temporary pavement markings should remain in place until it is practical and possible to install permanent markings."
+                ]
+              ],
+              "text": "When permanent markings are either removed or obliterated during work activities and the road is open to traffic, temporary pavement markings should remain in place until it is practical and possible to install permanent markings."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-310, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-310, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-310, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-310, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-310"
+    },
+    {
+      "id": "wa-468-95-322",
+      "state": "WA",
+      "state_citation": "WAC 468-95-322",
+      "wac_number": "468-95-322",
+      "title": "School bus turn signs.",
+      "part": "7",
+      "chapter": "7B",
+      "federal_section": null,
+      "printed_citation": "Figure 7B-1 and Table 7B-1",
+      "mapping_note": "Amends both Figure 7B-1 (shown in Section 7B.02) and Table 7B-1 (referenced in Section 7B.01) for school bus turn signing (related to Section 7B.04) without naming a single federal section; kept in full on the Washington MUTCD page.",
+      "provision_type": null,
+      "provision_types": [],
+      "action": "added",
+      "instruction": null,
+      "instruction_runs": null,
+      "full_text": "In Figure 7B-1 and Table 7B-1 add the school bus turn around (S3-201) sign.",
+      "deleted_federal_text": null,
+      "figure_ids": [
+        "Figure 7B-1"
+      ],
+      "table_ids": [
+        "Table 7B-1"
+      ],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "In Figure 7B-1 and Table 7B-1 add the "
+                ],
+                [
+                  "sc",
+                  "school bus turn around"
+                ],
+                [
+                  "same",
+                  " (S3-201) sign."
+                ]
+              ],
+              "text": "In Figure 7B-1 and Table 7B-1 add the school bus turn around (S3-201) sign."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-322, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-322, filed 11/18/11, effective 12/19/11.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-322"
+    },
+    {
+      "id": "wa-468-95-330",
+      "state": "WA",
+      "state_citation": "WAC 468-95-330",
+      "wac_number": "468-95-330",
+      "title": "School speed limit assembly (S4-1, S4-2, S4-3, S4-4, S5-1).",
+      "part": "7",
+      "chapter": "7B",
+      "federal_section": "7B.05",
+      "printed_citation": "Pursuant to RCW 46.61.440, paragraph 05 in MUTCD Section 7B.05 is replaced with a Standard to read",
+      "mapping_note": null,
+      "provision_type": "Standard",
+      "provision_types": [
+        "Standard"
+      ],
+      "action": "revised",
+      "instruction": "Pursuant to RCW 46.61.440, paragraph 05 in MUTCD Section 7B.05 is replaced with a Standard to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Pursuant to RCW 46.61.440, paragraph 05 in MUTCD Section 7B.05 is replaced with a Standard to read:"
+        ]
+      ],
+      "full_text": "Pursuant to RCW 46.61.440, paragraph 05 in MUTCD Section 7B.05 is replaced with a Standard to read:\n\nThe beginning point of a reduced school or playground speed zone shall extend for 300 feet in either direction from the marked crosswalk when the marked crosswalk is fully posted with standard school speed limit signs or standard playground speed limit signs.\n\nOn county roads or city streets, the school or playground speed zone may extend up to 300 feet from the border of the school or playground property when fully posted with standard school speed limit signs or standard playground speed limit signs. The speed zone may only include the area consistent with active school or playground use.\n\nNo school or playground speed zone may extend less than 300 feet from a marked school or playground crosswalk, but may extend by traffic regulation beyond 300 feet based on a traffic and engineering investigation.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Standard",
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "The beginning point of a reduced school or playground speed zone shall extend for 300 feet in either direction from the marked crosswalk when the marked crosswalk is fully posted with standard school speed limit signs or standard playground speed limit signs."
+                ]
+              ],
+              "text": "The beginning point of a reduced school or playground speed zone shall extend for 300 feet in either direction from the marked crosswalk when the marked crosswalk is fully posted with standard school speed limit signs or standard playground speed limit signs."
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "On county roads or city streets, the school or playground speed zone may extend up to 300 feet from the border of the school or playground property when fully posted with standard school speed limit signs or standard playground speed limit signs. The speed zone may only include the area consistent with active school or playground use."
+                ]
+              ],
+              "text": "On county roads or city streets, the school or playground speed zone may extend up to 300 feet from the border of the school or playground property when fully posted with standard school speed limit signs or standard playground speed limit signs. The speed zone may only include the area consistent with active school or playground use."
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "No school or playground speed zone may extend less than 300 feet from a marked school or playground crosswalk, but may extend by traffic regulation beyond 300 feet based on a traffic and engineering investigation."
+                ]
+              ],
+              "text": "No school or playground speed zone may extend less than 300 feet from a marked school or playground crosswalk, but may extend by traffic regulation beyond 300 feet based on a traffic and engineering investigation."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-330, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-330, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-330, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-330, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-330"
+    },
+    {
+      "id": "wa-468-95-335",
+      "state": "WA",
+      "state_citation": "WAC 468-95-335",
+      "wac_number": "468-95-335",
+      "title": "When children are present.",
+      "part": "7",
+      "chapter": "7B",
+      "federal_section": "7B.05",
+      "printed_citation": "Amend MUTCD Section 7B.05 by adding the following to paragraph 07",
+      "mapping_note": null,
+      "provision_type": null,
+      "provision_types": [],
+      "action": "added",
+      "instruction": "Amend MUTCD Section 7B.05 by adding the following to paragraph 07:",
+      "instruction_runs": [
+        [
+          "same",
+          "Amend MUTCD Section 7B.05 by adding the following to paragraph 07:"
+        ]
+      ],
+      "full_text": "Amend MUTCD Section 7B.05 by adding the following to paragraph 07:\n\nThe supplemental or lower panel of a School Speed Limit 20 sign which reads When Children are Present shall indicate to the motorist that the 20 mile per hour school speed limit is in force under any of the following conditions:\n\n(1) School children are occupying or walking within the marked crosswalk.\n\n(2) School children are waiting at the curb or on the shoulder of the roadway and are about to cross the roadway by way of the marked crosswalk.\n\n(3) School children are present or walking along the roadway, either on the adjacent sidewalk or, in the absence of sidewalks, on the shoulder within the posted school speed limit zone extending 300 feet, or other distance established by regulation, in either direction from the marked crosswalk.",
+      "deleted_federal_text": null,
+      "figure_ids": [],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "The supplemental or lower panel of a School Speed Limit 20 sign which reads When Children are Present shall indicate to the motorist that the 20 mile per hour school speed limit is in force under any of the following conditions:"
+                ]
+              ],
+              "text": "The supplemental or lower panel of a School Speed Limit 20 sign which reads When Children are Present shall indicate to the motorist that the 20 mile per hour school speed limit is in force under any of the following conditions:"
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(1) School children are occupying or walking within the marked crosswalk."
+                ]
+              ],
+              "text": "(1) School children are occupying or walking within the marked crosswalk."
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(2) School children are waiting at the curb or on the shoulder of the roadway and are about to cross the roadway by way of the marked crosswalk."
+                ]
+              ],
+              "text": "(2) School children are waiting at the curb or on the shoulder of the roadway and are about to cross the roadway by way of the marked crosswalk."
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "(3) School children are present or walking along the roadway, either on the adjacent sidewalk or, in the absence of sidewalks, on the shoulder within the posted school speed limit zone extending 300 feet, or other distance established by regulation, in either direction from the marked crosswalk."
+                ]
+              ],
+              "text": "(3) School children are present or walking along the roadway, either on the adjacent sidewalk or, in the absence of sidewalks, on the shoulder within the posted school speed limit zone extending 300 feet, or other distance established by regulation, in either direction from the marked crosswalk."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-335, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-335, filed 11/18/11, effective 12/19/11.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-335"
+    },
+    {
+      "id": "wa-468-95-340",
+      "state": "WA",
+      "state_citation": "WAC 468-95-340",
+      "wac_number": "468-95-340",
+      "title": "School speed limit assembly (S4-1, S4-2, S4-3, S4-4, S5-1).",
+      "part": "7",
+      "chapter": "7B",
+      "federal_section": "7B.05",
+      "printed_citation": "Amend paragraph 07 of the standard in MUTCD Section 7B.05 to read",
+      "mapping_note": null,
+      "provision_type": "Standard",
+      "provision_types": [
+        "Standard"
+      ],
+      "action": "revised",
+      "instruction": "Amend paragraph 07 of the standard in MUTCD Section 7B.05 to read:",
+      "instruction_runs": [
+        [
+          "same",
+          "Amend paragraph 07 of the standard in MUTCD Section 7B.05 to read:"
+        ]
+      ],
+      "full_text": "Amend paragraph 07 of the standard in MUTCD Section 7B.05 to read:\n\nThe School Speed Limit assembly shall be either a fixed-message sign assembly or a changeable message sign. The fixed-message School Speed Limit assembly shall consist of a top plaque (S4-3) with the legend SCHOOL, a Speed Limit (R2-1) sign, and a bottom plaque (S4-1, S4-2, S4-4, S4-6, or S4-501) indicating the specific periods of the day and/or days of the week that the special school speed limit is in effect (see Figure 7B-1).\n\nAmend Figure 7B-1 to include the when flagged (S4-501) sign.",
+      "deleted_federal_text": null,
+      "figure_ids": [
+        "Figure 7B-1"
+      ],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": "Standard",
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "The School Speed Limit assembly shall be either a fixed-message sign assembly or a changeable message sign. The fixed-message School Speed Limit assembly shall consist of a top plaque (S4-3) with the legend SCHOOL, a Speed Limit (R2-1) sign, and a bottom plaque (S4-1, S4-2, S4-4, S4-6, or S4-501) indicating the specific periods of the day and/or days of the week that the special school speed limit is in effect (see Figure 7B-1)."
+                ]
+              ],
+              "text": "The School Speed Limit assembly shall be either a fixed-message sign assembly or a changeable message sign. The fixed-message School Speed Limit assembly shall consist of a top plaque (S4-3) with the legend SCHOOL, a Speed Limit (R2-1) sign, and a bottom plaque (S4-1, S4-2, S4-4, S4-6, or S4-501) indicating the specific periods of the day and/or days of the week that the special school speed limit is in effect (see Figure 7B-1)."
+            },
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Amend Figure 7B-1 to include the "
+                ],
+                [
+                  "sc",
+                  "when flagged"
+                ],
+                [
+                  "same",
+                  " (S4-501) sign."
+                ]
+              ],
+              "text": "Amend Figure 7B-1 to include the when flagged (S4-501) sign."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-340, filed 9/26/25, effective 10/27/25; WSR 11-23-101, § 468-95-340, filed 11/18/11, effective 12/19/11. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-340, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-340, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-340"
+    },
+    {
+      "id": "wa-468-95-370",
+      "state": "WA",
+      "state_citation": "WAC 468-95-370",
+      "wac_number": "468-95-370",
+      "title": "Pavement markings for obstructions.",
+      "part": "9",
+      "chapter": "9E",
+      "federal_section": "9E.16",
+      "printed_citation": "MUTCD Figure 9E-17",
+      "mapping_note": "WAC cites Figure 9E-17 (\"Pavement markings for obstructions.\") without a section number; Figure 9E-17 belongs exclusively to Section 9E.16 (Pavement Markings for Obstructions).",
+      "provision_type": null,
+      "provision_types": [],
+      "action": "revised",
+      "instruction": null,
+      "instruction_runs": null,
+      "full_text": "Amend MUTCD Figure 9E-17, to show a normal solid white line instead of a wide solid white line.",
+      "deleted_federal_text": null,
+      "figure_ids": [
+        "Figure 9E-17"
+      ],
+      "table_ids": [],
+      "blocks": [
+        {
+          "provision_type": null,
+          "label_printed": false,
+          "paragraphs": [
+            {
+              "pn": null,
+              "runs": [
+                [
+                  "same",
+                  "Amend MUTCD Figure 9E-17, to show a normal solid white line instead of a wide solid white line."
+                ]
+              ],
+              "text": "Amend MUTCD Figure 9E-17, to show a normal solid white line instead of a wide solid white line."
+            }
+          ]
+        }
+      ],
+      "filing_history": "[Statutory Authority: RCW 47.36.030. WSR 25-20-055, s 468-95-370, filed 9/26/25, effective 10/27/25. Statutory Authority: Chapter 34.05 RCW and RCW 46.36.030 [RCW 47.36.030]. WSR 05-23-003, § 468-95-370, filed 11/3/05, effective 12/4/05. Statutory Authority: Chapter 34.05 RCW and RCW 47.36.030. WSR 03-06-053, § 468-95-370, filed 2/28/03, effective 3/31/03.]",
+      "source_url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-370"
+    }
+  ]
+}

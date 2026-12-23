@@ -62,7 +62,7 @@ for row in read(DIST/'data/details.json'):
     if edition and row['type'] in ('Figure','Table'):
         figures[edition][row['type'].lower(),row['num'].upper().replace(' ','')]=row['url']
 titles='|'.join(re.escape(k) for k in sorted(targets,key=len,reverse=True))
-pattern=re.compile(r'(?<![\w/-])(?:(?P<web>https?://[^\s<>\x22\x27]+)|(?P<kind>Figure|Table)\s+(?P<fid>\d[A-Z]-\d+(?:\s*\(CA\))?)|(?P<section>(?:(?:CA|California|Federal) MUTCD\s+)?(?:Section\s+|§\s*)(?P<num>\d[A-Z]\.\d+(?:\(CA\))?))|'+titles+r')(?![\w/-]|\.\d)',re.I)
+pattern=re.compile(r'(?<![\w/-])(?:(?P<web>https?://[^\s<>\x22\x27]+)|(?P<kind>Figure|Table)\s+(?P<fid>\d[A-Z]-\d+(?:\s*\(CA\))?)|(?P<section>(?:(?:CA|California|Federal) MUTCD\s+)?(?:Section\s+|§\s*)(?P<num>\d[A-Z]\.\d+(?:\(CA\))?))|'+titles+r')(?![\w/-]|\.\d|\s*\(OR\))',re.I)
 tag_split=re.compile(r'(<!--.*?-->|</?[A-Za-z][^>]*>)',re.S)
 void={'br','hr','img','input','source','col','meta','link','wbr','area','embed','track'}
 exclude={'math','annotation','a','button','nav','code','pre','script','style','svg','textarea','select','del','summary','h1','h2','h3','h4','h5','h6'}
@@ -88,19 +88,24 @@ for page in DIST.rglob('*.html'):
     paragraph_start = None
     nearby_text = ''
     family = page.relative_to(DIST).parts[0]
-    reading = family not in {'keywords','search','sources','signs','map'} and 'class="inline-examples"' not in body
+    reading = family not in {'keywords','search','sources','signs','map','wa-mutcd','or-mutcd'} and 'class="inline-examples"' not in body
+    in_state_block = 0
     for token in tag_split.split(body):
         if token.startswith('<'):
             tag=re.match(r'</?([\w-]+)',token)
             if tag:
                 name=tag[1].lower()
+                if name == 'section' and not token.startswith('</') and 'state-mutcd' in token:
+                    in_state_block += 1
+                elif name == 'section' and token.startswith('</') and in_state_block:
+                    in_state_block -= 1
                 if name in {'p','li','td','th','div','h1','h2','h3','h4','h5','h6'}:
                     nearby_text = ''
                 if name == 'p':
                     publisher_urls='data-publisher-urls' in token
                 if name == 'h2' and not token.startswith('</'):
                     illustrated.clear()
-                if reading and name == 'p' and not BLOCKED.intersection(stack):
+                if reading and not in_state_block and name == 'p' and not BLOCKED.intersection(stack):
                     if token.startswith('</') and paragraph_start is not None:
                         result.append(token)
                         paragraph = ''.join(result[paragraph_start:])
@@ -111,7 +116,7 @@ for page in DIST.rglob('*.html'):
                         paragraph_start = None
                         if name in stack:del stack[len(stack)-1-stack[::-1].index(name):]
                         continue
-                    if not token.startswith('</') and not re.search(r'class="(?:detail-description|boe-source|srcbar)',token):
+                    if not token.startswith('</') and not re.search(r'class="(?:detail-description|boe-source|srcbar|state-inst|or-inst)',token):
                         paragraph_start = len(result)
                 if token.startswith('</'):
                     if name in stack:del stack[len(stack)-1-stack[::-1].index(name):]
@@ -135,12 +140,14 @@ for page in DIST.rglob('*.html'):
                 lastchar=match.start()+len(phrase)
                 url=phrase
             if match['kind']:
-                edition=citation_manual(before_token + value[:match.start()], family)
+                cite_family = 'mutcd' if family in ('wa-mutcd', 'or-mutcd') else family
+                edition=citation_manual(before_token + value[:match.start()], cite_family)
                 if edition in figures:url=figures[edition].get((match['kind'].lower(),match['fid'].upper().replace(' ','')))
             if match['section']:
-                edition='mutcd' if 'federal' in phrase.lower() or ('/mutcd/' in route and not re.search('CA|California',phrase)) else 'ca-mutcd'
+                fed_route = any(x in route for x in ('/mutcd/', '/wa-mutcd/', '/or-mutcd/'))
+                edition='mutcd' if 'federal' in phrase.lower() or (fed_route and not re.search('CA|California',phrase)) else 'ca-mutcd'
                 url=sections[edition].get(match['num'].upper())
-                if not phrase.lower().startswith(('ca ','california ','federal ')) and not any(x in route for x in ('/ca-mutcd/','/mutcd/')):continue
+                if not phrase.lower().startswith(('ca ','california ','federal ')) and not any(x in route for x in ('/ca-mutcd/','/mutcd/','/wa-mutcd/','/or-mutcd/')):continue
             if not url or url==route:continue
             if not chunks and not last:seen.clear()
             if url in seen:continue

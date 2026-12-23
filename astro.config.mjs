@@ -109,6 +109,7 @@ export default defineConfig({
         { tag: 'script', attrs: { src: '/js/panel.js?v=' + scriptVersion('panel'), defer: true } },
         { tag: 'script', attrs: { src: '/js/illustrations.js?v=' + scriptVersion('illustrations'), defer: true } },
         { tag: 'script', attrs: { src: '/js/state-pages.js?v=' + scriptVersion('state-pages'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/mutcd-state.js?v=' + scriptVersion('mutcd-state') } },
       ],
       routeMiddleware: './src/lib/boe-navigation.ts',
       pagination: true,
@@ -172,6 +173,8 @@ export default defineConfig({
         ] },
         { label: 'Manuals and bulletins', collapsed: true, items: [
           { label: 'CA MUTCD 2026', collapsed: true, items: [{ label: 'Overview', link: '/ca-mutcd/' }, ...caParts, { label: 'LA28 Supplement (GRN)', link: '/caltrans/la28-supplement/' }] },
+          { label: 'Washington MUTCD (WAC 468-95)', link: '/wa-mutcd/' },
+          { label: 'Oregon MUTCD Supplement', link: '/or-mutcd/' },
           { label: 'Caltrans 2026 Standard Plans', link: '/caltrans/standard-plans-2026/' },
           { label: 'Federal MUTCD 11th Ed. R1', collapsed: true, items: [{ label: 'Overview', link: '/mutcd/' }, ...fedParts] },
           { label: 'Bulletins and policy memos', collapsed: true, items: [

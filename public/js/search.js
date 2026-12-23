@@ -88,6 +88,10 @@
      triggers:['signal pole','caltrans signal pole','traffic signal pole']},
     {url:'/ca-mutcd/3b/', label:'CA MUTCD Chapter 3B · Pavement and Curb Markings (Figures 3B)', tag:'CA MUTCD',
      triggers:['figure 3b','chapter 3b','3b']},
+    {url:'/wa-mutcd/', label:'Washington MUTCD (Chapter 468-95 WAC)', tag:'WA MUTCD', score:150,
+     triggers:['washington mutcd','wa mutcd','wac 468 95','chapter 468 95 wac','wsdot mutcd']},
+    {url:'/or-mutcd/', label:'Oregon MUTCD Supplement (11th Edition with Revision 1)', tag:'OR MUTCD', score:150,
+     triggers:['oregon mutcd','or mutcd','oregon supplement','oregon mutcd supplement','oar 734 020 0005','odot mutcd','ottch','oregon temporary traffic control handbook']},
     {url:'/details/pasadena/', label:'City of Pasadena Standard Plans & Drawings', tag:'Municipal',
      triggers:['pasadena standard plan','pasadena standard drawing']},
     {url:'/signs/w1-4/', label:'Sign W1-4 · Horizontal Alignment — Reverse Curve warning sign', tag:'Signs',
@@ -198,7 +202,8 @@
   }
   const sources = [
     [/^sign\s+(?=[a-z]{1,4}-?\d)/i,'Signs'],
-    [/^(?:california|ca)\s+mutcd\s+/i, 'CA MUTCD'], [/^(?:federal|fhwa)\s+mutcd\s+/i, 'Federal MUTCD'],
+    [/^(?:california|ca)\s+mutcd\s+/i, 'CA MUTCD'], [/^(?:washington|wa)\s+mutcd\s+/i, 'WA MUTCD'],
+    [/^(?:oregon|or)\s+mutcd\s+/i, 'OR MUTCD'], [/^(?:federal|fhwa)\s+mutcd\s+/i, 'Federal MUTCD'],
     [/^(?:la\s+)?boe\s+/i, 'LA BOE'], [/^ladot\s+/i, 'LADOT'], [/^caltrans\s+/i, 'Caltrans']
   ];
   function parse(raw, facet) {

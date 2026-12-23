@@ -1,0 +1,152 @@
+[
+  {
+    "file": "public/figs/or-mutcd/fig-2b-2.webp",
+    "image": "/figs/or-mutcd/fig-2b-2.webp",
+    "pdf_page": 11,
+    "title": "Figure 2B-2. Unsignalized Pedestrian Crosswalk Signs",
+    "width": 1738,
+    "height": 2049,
+    "bytes": 237484,
+    "sha256": "39374ef749f0037f099deaaa44f755c569b90ced1710b11637e60f099238787d"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-3b-16-or.webp",
+    "image": "/figs/or-mutcd/fig-3b-16-or.webp",
+    "pdf_page": 17,
+    "title": "Figure 3B-16(OR). Examples of Stop Line Applications",
+    "width": 1738,
+    "height": 1639,
+    "bytes": 141824,
+    "sha256": "ac66804c43fa7932b183d2eb73d7750e142106bf3b815236d0ef8b68616e476b"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-3i-1-sheet2.webp",
+    "image": "/figs/or-mutcd/fig-3i-1-sheet2.webp",
+    "pdf_page": 18,
+    "title": "Figure 3I-1. Examples of Tubular Markers Supplementing Pavement Markings in Advance of an Unsignalized Crosswalk (Sheet 2 of 2)",
+    "width": 1534,
+    "height": 1874,
+    "bytes": 159610,
+    "sha256": "af9c6c872e3ed70c01a45c5bccffe08ec2d261f7070b279187c645ae81389b45"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-4i-5-or.webp",
+    "image": "/figs/or-mutcd/fig-4i-5-or.webp",
+    "pdf_page": 23,
+    "title": "Figure 4I-5(OR). Pedestrian WALK Interval and Flashing Yellow Arrow Signal Face",
+    "width": 1623,
+    "height": 1574,
+    "bytes": 100864,
+    "sha256": "9f2a1341f9986d03f798be550bd1688a178529ada11996d2d608ac016360c262"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-7b-1-sheet2.webp",
+    "image": "/figs/or-mutcd/fig-7b-1-sheet2.webp",
+    "pdf_page": 26,
+    "title": "Figure 7B-1. Signs in School Areas and at School Crossings (Sheet 2 of 2)",
+    "width": 1466,
+    "height": 1740,
+    "bytes": 182144,
+    "sha256": "90a0b68ade9e33758629cbc68e6b288c3854bdb7624da6cfb930f652a2cdddf2"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-8b-2.webp",
+    "image": "/figs/or-mutcd/fig-8b-2.webp",
+    "pdf_page": 30,
+    "title": "Figure 8B-2. Crossbuck Assembly with a YIELD or STOP Sign on the Crossbuck Sign Support",
+    "width": 1589,
+    "height": 1468,
+    "bytes": 140178,
+    "sha256": "61fcd19fdd2c925b530720423b0e47e0baa145da8251149ca077c448a7425d64"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-8b-6-or.webp",
+    "image": "/figs/or-mutcd/fig-8b-6-or.webp",
+    "pdf_page": 31,
+    "title": "Figure 8B-6(OR). Private Crossing Sign",
+    "width": 1648,
+    "height": 620,
+    "bytes": 56528,
+    "sha256": "73d6b07d300e32dc1159bea42699fc98da4746228190a2787ae20a7d2b00f61a"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-8b-7-or.webp",
+    "image": "/figs/or-mutcd/fig-8b-7-or.webp",
+    "pdf_page": 32,
+    "title": "Figure 8B-7(OR). Private Crossing Sign Placement",
+    "width": 1449,
+    "height": 2109,
+    "bytes": 94830,
+    "sha256": "df34a99e37c94c4c01daa026de9b8023f1eb40a8b6f3849a810dbc481cf3f183"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-8d-3-or.webp",
+    "image": "/figs/or-mutcd/fig-8d-3-or.webp",
+    "pdf_page": 35,
+    "title": "Figure 8D-3(OR). Light Rail Transit and Bus Rapid Transit Signal Indications",
+    "width": 1683,
+    "height": 359,
+    "bytes": 39260,
+    "sha256": "a75b4b46cc258179b4b7e3a1a2d7fb3cb0714b765b1e6315819e0d10ffa546f6"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-9b-1-or.webp",
+    "image": "/figs/or-mutcd/fig-9b-1-or.webp",
+    "pdf_page": 37,
+    "title": "Figure 9B-1(OR). Regulatory Signs and Plaques for Bicycle Facilities",
+    "width": 1376,
+    "height": 595,
+    "bytes": 48966,
+    "sha256": "07e2bd1f3128da3b618755f8ddc5ddf75fe310d343d151269668528c54da4ba8"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-9d-1-or.webp",
+    "image": "/figs/or-mutcd/fig-9d-1-or.webp",
+    "pdf_page": 39,
+    "title": "Figure 9D-1(OR). Guide Signs for Bicycle Facilities",
+    "width": 1523,
+    "height": 656,
+    "bytes": 58552,
+    "sha256": "4bfe5f118819ca70f47fd2a7a31f2539dd7493768793eb3a15109a0ac66a5db6"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-9e-1.webp",
+    "image": "/figs/or-mutcd/fig-9e-1.webp",
+    "pdf_page": 41,
+    "title": "Figure 9E-1. Word, Symbol, and Arrow Pavement Markings for Bicycle Lanes",
+    "width": 1524,
+    "height": 1550,
+    "bytes": 67932,
+    "sha256": "cd5454bf2052ceda999b89384309d5cf5b92f6d4a224f90f1375c7077fc76750"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-9e-2-or.webp",
+    "image": "/figs/or-mutcd/fig-9e-2-or.webp",
+    "pdf_page": 43,
+    "title": "Figure 9E-2(OR). Example of Pavement Markings for Bicycle Lanes on a Two-Way Street",
+    "width": 1344,
+    "height": 2095,
+    "bytes": 87280,
+    "sha256": "2dbdcb9c82a59e3a11466db238cc0637c92c504ad0bf699717af8de230a2ba7b"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-9e-12-or-sheet1.webp",
+    "image": "/figs/or-mutcd/fig-9e-12-or-sheet1.webp",
+    "pdf_page": 45,
+    "title": "Figure 9E-12(OR). Examples of Intersection Bicycle Boxes (Sheet 1 of 2)",
+    "width": 1483,
+    "height": 1502,
+    "bytes": 72124,
+    "sha256": "67ca3e125501ad15d2da047559f553e703ab110bb1115121dac5262d02affb00"
+  },
+  {
+    "file": "public/figs/or-mutcd/fig-9e-12-or-sheet2.webp",
+    "image": "/figs/or-mutcd/fig-9e-12-or-sheet2.webp",
+    "pdf_page": 46,
+    "title": "Figure 9E-12(OR). Examples of Intersection Bicycle Boxes (Sheet 2 of 2)",
+    "width": 1712,
+    "height": 1955,
+    "bytes": 109812,
+    "sha256": "49b7d0e3129f2e93b04255b26f468d3df44633b37678883a6f4817d6ab1b2561"
+  }
+]

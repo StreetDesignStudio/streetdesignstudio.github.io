@@ -39,6 +39,8 @@ SECTIONS={
  'markings':('Pavement markings','Caltrans striping details, arrows, words, crosswalks, bicycle and colored-pavement markings and curb paint.','amber'),
  'mutcd':('Federal MUTCD','FHWA · 11th Edition with Revision 1','blue'),
  'ca-mutcd':('California MUTCD','Caltrans · California MUTCD 2026','green'),
+ 'wa-mutcd':('Washington MUTCD','WSDOT · Chapter 468-95 WAC (11th Edition, effective Oct. 27, 2025)','green'),
+ 'or-mutcd':('Oregon MUTCD Supplement','ODOT · 11th Edition with Revision 1 (OAR 734-020-0005, effective June 1, 2026)','blue'),
  'details':('Drawings and details','Find the drawing number, source publication, and all sheets in the set.','amber'),
  'transit':('Transit agencies','Select the operating agency and trace the boarding, vehicle, and street design requirements.','violet'),
  'states':('States','California, Washington, and Oregon state DOT and municipal street design standards.','green'),

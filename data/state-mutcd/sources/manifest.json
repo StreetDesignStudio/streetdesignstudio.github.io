@@ -1,0 +1,36 @@
+{
+  "wa_wac_html": {
+    "url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95&full=true",
+    "role": "Official codified Chapter 468-95 WAC (HTML)",
+    "retrieved_date": "2026-12-23",
+    "bytes": 217680,
+    "sha256": "36b9caf29ac3eff9389ad66d81928125df2627584e306512320b082e2531e4fe",
+    "saved_source": "data/state-mutcd/sources/wa-468-95.html",
+    "saved_lf_sha256": "7ca3d4219053480ad3bccd1bf099f740ac412e7276a032d0ac1eae62fd5d9651"
+  },
+  "wa_wsr_pdf": {
+    "url": "https://lawfilesext.leg.wa.gov/law/wsrpdf/2025/20/25-20-055.pdf",
+    "role": "Official WSR 25-20-055 rule filing (PDF, extracted text saved for verification)",
+    "retrieved_date": "2026-12-23",
+    "bytes": 263442,
+    "sha256": "62ce365bf5ccae0fa4d9c43dff815ec0d8c337733f97b4a0fb788512367d7c2f",
+    "saved_source": "data/state-mutcd/sources/wa-wsr-25-20-055.txt"
+  },
+  "or_supplement_pdf": {
+    "url": "https://www.oregon.gov/odot/Get-Involved/OTCDC/MUTCD11R1-OR-Supplement.pdf",
+    "role": "Official Oregon Supplement to the MUTCD 11th Edition including Revision 1 (PDF, lossless styled text saved)",
+    "retrieved_date": "2026-12-23",
+    "bytes": 1685814,
+    "sha256": "a15f5fe625149f0e1f10d54ba421be6dca1e8f4cb0b29f92ef14b1e7ad175f8b",
+    "saved_source": "data/state-mutcd/sources/or-supplement-pages.json"
+  },
+  "or_adoption_html": {
+    "url": "https://www.oregon.gov/odot/Engineering/Pages/MUTCD.aspx",
+    "role": "Official ODOT MUTCD adoption page (HTML)",
+    "retrieved_date": "2026-12-23",
+    "bytes": 95706,
+    "sha256": "df6fd7c601d3ad70e284a79362c9b42b666871f451231227bb07006e0cc08fe7",
+    "saved_source": "data/state-mutcd/sources/or-adoption.html",
+    "saved_lf_sha256": "a9edb0a35958822081e1c9fe7d897b53ef5092bd4103f86b006641bbc34c32e4"
+  }
+}

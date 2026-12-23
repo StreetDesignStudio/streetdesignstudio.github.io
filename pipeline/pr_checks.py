@@ -25,7 +25,8 @@ SETUP = [
 SAFEGUARDS = [
     [PY, '-m', 'unittest', *(f'pipeline/test_{name}.py' for name in (
         'targeted_publish', 'pages_snapshot', 'mutcd_arrows', 'illustration_layout', 'lane_placement_qa',
-        'search_embeddings', 'tool_palettes', 'block_catalog', 'pr_checks', 'drawing_fingerprints'))],
+        'search_embeddings', 'tool_palettes', 'block_catalog', 'pr_checks', 'drawing_fingerprints',
+        'state_mutcd'))],
     [PY, '-m', 'unittest', 'pipeline.test_blocklab_legacy_assets'],
     [PY, 'pipeline/test_cmdecho_hardening.py'],
     [PY, 'pipeline/test_blkmrg_hardening.py'],
@@ -45,10 +46,11 @@ STATIC = [
     [PY, '-m', 'py_compile', *(f'pipeline/{name}.py' for name in (
         'search_embeddings', 'test_search_embeddings', 'blocklab_design_vectors', 'blocklab_catalog',
         'blocklab_legacy_assets', 'test_blocklab_catalog_parity', 'test_blocklab_catalog_parity_browser',
-        'test_catalog_vector_previews_browser'))],
+        'test_catalog_vector_previews_browser', 'extract_state_mutcd', 'inject_state_mutcd',
+        'crop_oregon_mutcd_figures', 'test_state_mutcd'))],
 ]
 # One at a time: these drive Chrome and have page timeouts.
-BROWSER = [['node', f'pipeline/test_{name}.mjs'] for name in ('lisp_kits', 'sign_editor', 'west', 'library_shell')]
+BROWSER = [['node', f'pipeline/test_{name}.mjs'] for name in ('lisp_kits', 'sign_editor', 'west', 'library_shell', 'state_mutcd_browser')]
 
 
 def run(command):

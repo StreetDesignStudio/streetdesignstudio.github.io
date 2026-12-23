@@ -168,7 +168,11 @@ for manual,other in [('mutcd','ca-mutcd'),('ca-mutcd','mutcd')]:
     chapters=json.loads(Path('data',manual,'chapters.json').read_text())
     chapters=[c for c in chapters if (root/manual/(c['code'].lower()+'.md')).exists()]
     counterpart='California MUTCD' if other=='ca-mutcd' else 'Federal MUTCD'
-    lines=['---',front.strip(),'---','',f'[Read Chapter 1A · General]({base}/{manual}/1a/) · [Open the {counterpart}]({base}/{other}/)','']
+    nav_line=(
+        f'[Read Chapter 1A · General]({base}/{manual}/1a/) · [Open the {counterpart}]({base}/{other}/)'
+        + (f' · [Washington MUTCD (WAC 468-95)]({base}/wa-mutcd/) · [Oregon MUTCD Supplement]({base}/or-mutcd/)' if manual=='mutcd' else '')
+    )
+    lines=['---',front.strip(),'---','',nav_line,'']
     part=None
     for chapter in chapters:
         code=chapter['code']

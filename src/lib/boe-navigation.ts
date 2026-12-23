@@ -106,6 +106,36 @@ function collection(current: string, route: StarlightRouteData): Group | undefin
     const edition = findGroup(route.sidebar, section === 'mutcd' ? 'Federal MUTCD 11th Ed. R1' : 'CA MUTCD 2026');
     if (edition) return manualNavigation(edition, current, index);
   }
+  if (section === 'wa-mutcd') {
+    return group('Washington MUTCD (WAC 468-95)', [
+      sectionLink('Overview and adoption', BASE + '/wa-mutcd/', current),
+      sectionLink('Part 1 · General', BASE + '/wa-mutcd/#part-1', current),
+      sectionLink('Part 2 · Signs', BASE + '/wa-mutcd/#part-2', current),
+      sectionLink('Part 3 · Markings', BASE + '/wa-mutcd/#part-3', current),
+      sectionLink('Part 4 · Highway Traffic Signals', BASE + '/wa-mutcd/#part-4', current),
+      sectionLink('Part 6 · Temporary Traffic Control', BASE + '/wa-mutcd/#part-6', current),
+      sectionLink('Part 7 · School Areas', BASE + '/wa-mutcd/#part-7', current),
+      sectionLink('Part 9 · Bicycle Facilities', BASE + '/wa-mutcd/#part-9', current),
+      sectionLink('Federal MUTCD (Washington view)', BASE + '/mutcd/?state=wa', current),
+      sectionLink('Oregon MUTCD Supplement', BASE + '/or-mutcd/', current),
+      sectionLink('California MUTCD 2026', BASE + '/ca-mutcd/', current),
+    ]);
+  }
+  if (section === 'or-mutcd') {
+    return group('Oregon MUTCD Supplement', [
+      sectionLink('Overview and notation', BASE + '/or-mutcd/', current),
+      sectionLink('Part 2 · Signs', BASE + '/or-mutcd/#part-2', current),
+      sectionLink('Part 3 · Markings', BASE + '/or-mutcd/#part-3', current),
+      sectionLink('Part 4 · Highway Traffic Signals', BASE + '/or-mutcd/#part-4', current),
+      sectionLink('Part 6 · Temporary Traffic Control', BASE + '/or-mutcd/#part-6', current),
+      sectionLink('Part 7 · School Areas', BASE + '/or-mutcd/#part-7', current),
+      sectionLink('Part 8 · Grade Crossings', BASE + '/or-mutcd/#part-8', current),
+      sectionLink('Part 9 · Bicycle Facilities', BASE + '/or-mutcd/#part-9', current),
+      sectionLink('Federal MUTCD (Oregon view)', BASE + '/mutcd/?state=or', current),
+      sectionLink('Washington MUTCD (WAC 468-95)', BASE + '/wa-mutcd/', current),
+      sectionLink('California MUTCD 2026', BASE + '/ca-mutcd/', current),
+    ]);
+  }
   // a drawing page sits in the publication that issues it: contents, the neighbouring drawings, the drawing list
   if (section === 'details') {
     const [, agency, slug = ''] = id.split('/');
