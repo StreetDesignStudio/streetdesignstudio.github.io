@@ -17,6 +17,8 @@ import re
 import unicodedata
 from urllib.parse import quote, urlencode
 
+from state_parity import apply as apply_state_parity
+
 BASE = ''
 ORIGIN = 'https://streetdesignstudio.github.io'
 INDEX_PATH = Path('public/js/west-index.json')
@@ -66,7 +68,6 @@ CATEGORY_ORDER = (
 
 # Existing canonical SDS collections kept at their current routes and linked under California.
 CA_EXISTING_COLLECTIONS = (
-    ('CA MUTCD 2026', '/ca-mutcd/', 'Statewide California traffic control manual, parts 1 through 9 and appendices.'),
     ('Caltrans 2026 Standard Plans', '/caltrans/standard-plans-2026/', 'Caltrans A, B, ES, RSP, and T series standard plan drawings.'),
     ('Caltrans agency profile', '/regions/caltrans/', 'Caltrans manuals, Design Information Bulletins, HDM Chapter 1000, and plans.'),
     ('LADOT manuals and drawings', '/regions/ladot/', 'City of Los Angeles MPP 531, MPP 521, Red Book, and standard drawings.'),
@@ -79,6 +80,10 @@ CA_EXISTING_COLLECTIONS = (
 
 # State MUTCD readers, linked from the state page of the state that adopts them.
 STATE_MANUALS = {
+    'CA': (
+        ('California MUTCD 2026', '/ca-mutcd/', 'Statewide California manual, parts 1 through 9 and appendices, effective January 18, 2026.'),
+        ('Federal MUTCD, California view', '/mutcd/?state=ca', 'The federal text, with the matching California sections for comparison.'),
+    ),
     'WA': (
         ('Washington MUTCD', '/wa-mutcd/', 'Chapter 468-95 WAC modifications to the MUTCD 11th Edition, effective October 27, 2025.'),
         ('Federal MUTCD, Washington view', '/mutcd/?state=wa', 'Each Washington modification shown under the federal section it changes.'),
@@ -409,17 +414,17 @@ def render_state_body(state: dict) -> str:
         f'<nav class="state-breadcrumb" aria-label="Breadcrumb"><a href="/states/">West Coast states</a><span aria-hidden="true">/</span><span>{escape(state["name"])}</span></nav>',
         f'<p>{escape(state["summary"])} Select an issuing agency below to browse its standards by category and open direct PDF or CAD links, or <a href="{escape(west_url, quote=True)}">filter {escape(state["name"])} in the interactive index</a>.</p>',
     ]
-    if state['code'] == 'CA':
-        parts.append('<h2>Statewide manuals and Los Angeles collections</h2>')
-        parts.append('<p>California MUTCD, Caltrans Standard Plans, LADOT, LA Bureau of Engineering, and Southern California county collections remain at their established Street Design Studio pages:</p>')
-        parts.append('<div class="state-ca-collections">')
-        for label, href, desc in CA_EXISTING_COLLECTIONS:
-            parts.append(f'<a href="{href}"><strong>{escape(label)}</strong><span>{escape(desc)}</span></a>')
-        parts.append('</div>')
-    elif state['code'] in STATE_MANUALS:
+    if state['code'] in STATE_MANUALS:
         parts.append('<h2>Statewide traffic control manual</h2>')
         parts.append('<div class="state-ca-collections">')
         for label, href, desc in STATE_MANUALS[state['code']]:
+            parts.append(f'<a href="{href}"><strong>{escape(label)}</strong><span>{escape(desc)}</span></a>')
+        parts.append('</div>')
+    if state['code'] == 'CA':
+        parts.append('<h2>Caltrans and Los Angeles collections</h2>')
+        parts.append('<p>Caltrans Standard Plans, LADOT, LA Bureau of Engineering, and Southern California county collections remain at their established Street Design Studio pages:</p>')
+        parts.append('<div class="state-ca-collections">')
+        for label, href, desc in CA_EXISTING_COLLECTIONS:
             parts.append(f'<a href="{href}"><strong>{escape(label)}</strong><span>{escape(desc)}</span></a>')
         parts.append('</div>')
 
@@ -778,6 +783,7 @@ def build_markdown(docs_root: Path, index_path: Path = INDEX_PATH, lookup: dict 
             )
             if lookup is not None:
                 lookup.setdefault(ag['name'], []).append([f'{ag["name"]} · {st["name"]}', f'{BASE}{ag["route"]}'])
+    apply_state_parity(Path(docs_root), model, record_files)
     return model
 
 

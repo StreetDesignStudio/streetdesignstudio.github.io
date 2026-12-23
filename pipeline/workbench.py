@@ -180,7 +180,7 @@ def home_page(place):
         'Browse the municipal standards map →', 'Open municipal map').replace('>Select city</option>', '>Choose a city</option>')
     examples = ''.join(f'<button type="button" data-q="{escape(query)}">{escape(label)}</button>' for label,query in [
         ('R2-1','R2-1'), ('Bike lane width','bike lane width'), ('Continental crosswalk','continental crosswalk'),
-        ('WSDOT','WSDOT'), ('Seattle','Seattle'), ('Pasadena','Pasadena'), ('AutoLISP','AutoLISP')])
+        ('Caltrans','Caltrans'), ('WSDOT','WSDOT'), ('ODOT','ODOT'), ('AutoLISP','AutoLISP')])
     utilities = [
         ('01','BlockLab','Configure dynamic blocks & download DWGs','blocklab/'),
         ('02','AutoLISP','Automate striping, callouts & layer cleanup','cad/autolisp/'),
@@ -231,8 +231,8 @@ template: splash
     <aside class="sds-desk-panel" aria-label="Interactive engineering workbench">
       <div class="sds-desk-head"><span class="sds-desk-title">QUICK WORKBENCH</span><a class="sds-desk-mini-link" href="{BASE}/signs/">1,468 signs ↗</a></div>
       <div class="sds-desk-fallback">
-        <p>Quick lookup for CA MUTCD signs, Southern California street-map locations, and taper/daylighting checks.</p>
-        <div class="sds-loc-chips"><a href="{BASE}/signs/r2-1/">R2-1 Speed Limit</a><a href="{BASE}/signs/r1-1/">R1-1 Stop</a><a href="{BASE}/signs/r3-17/">R3-17 Bike Lane</a><a href="{BASE}/map/">Street Map</a><a href="{BASE}/tools/#calculators">Calculators</a></div>
+        <p>Quick lookup for MUTCD signs, state manuals, street-map locations, and taper/daylighting checks.</p>
+        <div class="sds-loc-chips"><a href="{BASE}/signs/r2-1/">R2-1 Speed Limit</a><a href="{BASE}/signs/r1-1/">R1-1 Stop</a><a href="{BASE}/signs/r3-17/">R3-17 Bike Lane</a><a href="{BASE}/ca-mutcd/">California MUTCD</a><a href="{BASE}/wa-mutcd/">Washington MUTCD</a><a href="{BASE}/or-mutcd/">Oregon MUTCD</a><a href="{BASE}/map/">Street Map</a><a href="{BASE}/tools/#calculators">Calculators</a></div>
       </div>
     </aside>
   </div>
@@ -256,7 +256,7 @@ template: splash
   <section class="sds-reference-section" aria-labelledby="sds-reference-title">
     <div class="sds-section-top"><div><span class="sds-index">03 / GOVERNING STANDARDS</span><h2 id="sds-reference-title">Browse by jurisdiction or street element</h2></div><p>Confirm the owning agency, applicable edition, and local supplement before issuing plans.</p></div>
     <div class="sds-reference-grid">
-      <div class="sds-place-block"><h3>By municipality or county</h3><div class="studio-place-grid">{place}<details class="studio-agency-directory"><summary>Issuing agencies &amp; supplements</summary><!--home-agencies--></details></div><a class="sds-text-link" href="{BASE}/regions/">All agencies and municipalities ↗</a></div>
+      <div class="sds-place-block"><h3>By state, municipality or county</h3><nav class="sds-loc-chips" aria-label="Standards by state"><a href="{BASE}/states/california/">California</a><a href="{BASE}/states/washington/">Washington</a><a href="{BASE}/states/oregon/">Oregon</a></nav><div class="studio-place-grid">{place}<details class="studio-agency-directory"><summary>Issuing agencies &amp; supplements</summary><!--home-agencies--></details></div><a class="sds-text-link" href="{BASE}/regions/">All agencies and municipalities ↗</a></div>
       <div class="sds-topic-block"><h3>By street element</h3><nav class="sds-topic-grid" aria-label="Design subjects">{topics}</nav><a class="sds-text-link" href="{BASE}/guides/">Browse design guides ↗</a> <a class="sds-text-link" href="{BASE}/bulletins/standards-status/">Which standard governs? ↗</a></div>
     </div>
   </section>
