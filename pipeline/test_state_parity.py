@@ -62,6 +62,13 @@ class StateParityTest(unittest.TestCase):
         self.assertIn('/mutcd/2b/?state=wa#2b26', self.sign('r3-1'))
         self.assertIn('WSDOT sign drawing R2-1', self.sign('r2-1'))
 
+    def test_sign_that_cites_only_california_sections(self):
+        links = '<li><a href="/ca-mutcd/2b/#2b20">CA MUTCD 2026 &sect;2B.20</a> Title</li>'
+        text = sp.sign_items('R1-9c', links, sp.load_provisions(), {})
+        self.assertIn('/mutcd/2b/?state=wa">Washington MUTCD Chapter 2B', text)
+        self.assertIn('data-state="or"', text)
+        self.assertEqual(sp.sign_items('R32(CA)', links, sp.load_provisions(), {}), '')
+
     def test_every_topic_lists_both_states(self):
         for slug in PATTERNS:
             text = (self.root / 'topics' / f'{slug}.md').read_text()

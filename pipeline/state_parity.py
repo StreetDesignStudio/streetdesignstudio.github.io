@@ -100,6 +100,13 @@ def sign_items(code: str, links_html: str, provisions: dict, drawings: dict) -> 
                 next((f for f in federal if f[0].startswith('2')), federal[0])
             items.append(f'<li data-state="{slug}"><a href="/mutcd/{chapter}/?state={slug}#{anchor}">{name} MUTCD &sect;{section}</a> '
                          'Federal text; no state change to the sections listed here</li>')
+        elif not found and '(CA)' not in code:
+            # The page cites only California sections. Point to the same chapter without claiming a section match.
+            chapters = re.findall(r'<a href="/ca-mutcd/(\d[a-z]+)/#', links_html)
+            chapter = next((c for c in chapters if c.startswith('2')), chapters[0] if chapters else '')
+            if chapter:
+                items.append(f'<li data-state="{slug}"><a href="/mutcd/{chapter}/?state={slug}">{name} MUTCD Chapter {chapter.upper()}</a> '
+                             f'{escape(code)} is not named in the state changes</li>')
         for record in drawings.get(state, {}).get(code, [])[:3]:
             edition = f', {escape(record["edition"])}' if record.get('edition') else ''
             items.append(f'<li data-state="{slug}"><a href="{escape(record["url"], quote=True)}">{escape(record["agency"])} sign drawing {escape(record["code"])}</a> '
