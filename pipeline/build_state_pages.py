@@ -77,6 +77,18 @@ CA_EXISTING_COLLECTIONS = (
     ('Southern California counties & transit', '/regions/', 'County-by-county Southern California agency profiles and transit design guides.'),
 )
 
+# State MUTCD readers, linked from the state page of the state that adopts them.
+STATE_MANUALS = {
+    'WA': (
+        ('Washington MUTCD', '/wa-mutcd/', 'Chapter 468-95 WAC modifications to the MUTCD 11th Edition, effective October 27, 2025.'),
+        ('Federal MUTCD, Washington view', '/mutcd/?state=wa', 'Each Washington modification shown under the federal section it changes.'),
+    ),
+    'OR': (
+        ('Oregon MUTCD Supplement', '/or-mutcd/', 'Oregon Supplement to the MUTCD 11th Edition with Revision 1, effective June 1, 2026.'),
+        ('Federal MUTCD, Oregon view', '/mutcd/?state=or', 'Each Oregon change and figure shown under the federal section it changes.'),
+    ),
+}
+
 # Verified existing /regions/<slug>/ profiles for CA agencies also present in west-index.json.
 EXISTING_CA_PROFILES = {
     'Caltrans': '/regions/caltrans/',
@@ -402,6 +414,12 @@ def render_state_body(state: dict) -> str:
         parts.append('<p>California MUTCD, Caltrans Standard Plans, LADOT, LA Bureau of Engineering, and Southern California county collections remain at their established Street Design Studio pages:</p>')
         parts.append('<div class="state-ca-collections">')
         for label, href, desc in CA_EXISTING_COLLECTIONS:
+            parts.append(f'<a href="{href}"><strong>{escape(label)}</strong><span>{escape(desc)}</span></a>')
+        parts.append('</div>')
+    elif state['code'] in STATE_MANUALS:
+        parts.append('<h2>Statewide traffic control manual</h2>')
+        parts.append('<div class="state-ca-collections">')
+        for label, href, desc in STATE_MANUALS[state['code']]:
             parts.append(f'<a href="{href}"><strong>{escape(label)}</strong><span>{escape(desc)}</span></a>')
         parts.append('</div>')
 
