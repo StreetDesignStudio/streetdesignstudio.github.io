@@ -247,7 +247,7 @@ export function evaluateDynamicBlockLocal(blk, dynamicProps = null) {
     const targetHandles = Array.isArray(act.entityHandles) && act.entityHandles.length > 0
       ? new Set(act.entityHandles.map(h => String(h).toUpperCase()))
       : null;
-    const matches = (item) => !targetHandles || targetHandles.has(item.handle);
+    const matches = (item) => !targetHandles || targetHandles.has(item.handle) || (item.sourceHandle && targetHandles.has(item.sourceHandle));
 
     if (act.type === 'ARRAY' && param.type === 'LINEAR') {
       const p1 = param.p1 || [0, 0, 0];
@@ -261,7 +261,7 @@ export function evaluateDynamicBlockLocal(blk, dynamicProps = null) {
       for (const item of working) {
         if (!matches(item)) continue;
         for (let k = 1; k < count; k++) {
-          const dup = { handle: `${item.handle}_ARR_${k}`, dxf: clonePairs(item.dxf) };
+          const dup = { handle: `${item.handle}_ARR_${k}`, sourceHandle: item.sourceHandle || item.handle, dxf: clonePairs(item.dxf) };
           transformLocalDxf(dup.dxf, 1, 0, dir[0] * step * k, 0, 1, dir[1] * step * k);
           added.push(dup);
         }
@@ -429,9 +429,18 @@ export function evaluateInsertToWorldDxf(db, insEnt) {
     if (!lyr || lyr === '0') setPair(dxf, 8, insLayer);
     outEnts.push({ handle: item.handle, dxf });
   }
-  const outGrips = local.grips.map(g => ({
-    ...g,
-    point: [a * g.point[0] + b * g.point[1] + tx, c * g.point[0] + d * g.point[1] + ty, 0]
-  }));
+  const xformPt = (pt) => [a * pt[0] + b * pt[1] + tx, c * pt[0] + d * pt[1] + ty, 0];
+  const outGrips = local.grips.map(g => {
+    const ng = { ...g, point: xformPt(g.point) };
+    if (g.basePoint) ng.basePoint = xformPt(g.basePoint);
+    if (g.axisP1) ng.axisP1 = xformPt(g.axisP1);
+    if (g.axisP2) ng.axisP2 = xformPt(g.axisP2);
+    if (g.dir) {
+      const dx = a * g.dir[0] + b * g.dir[1], dy = c * g.dir[0] + d * g.dir[1];
+      const l = Math.hypot(dx, dy) || 1;
+      ng.dir = [dx / l, dy / l, 0];
+    }
+    return ng;
+  });
   return { entities: outEnts, grips: outGrips };
 }

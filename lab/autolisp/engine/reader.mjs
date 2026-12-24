@@ -228,8 +228,151 @@ export function parse(source, file = '<eval>') {
 
 /**
  * Parse a single datum for AutoLISP (read [string]).
+ * Per Autodesk AutoLISP Reference, (read) stops immediately after reading the
+ * first list or atom, so trailing text or malformed trailing tokens are ignored.
  */
 export function readOne(source, file = '<read>') {
-  const forms = parse(source, file);
-  return forms.length > 0 ? forms[0] : NIL;
+  const s = String(source || '');
+  const n = s.length;
+  let i = (n > 0 && s.charCodeAt(0) === 0xfeff) ? 1 : 0;
+  let line = 1;
+
+  function skipWsAndComments() {
+    while (i < n) {
+      const ch = s[i];
+      if (ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n' || ch === '\f' || ch === '\v') {
+        if (ch === '\n') line++;
+        i++;
+        continue;
+      }
+      if (ch === ';' && s[i + 1] === '|') {
+        const startLine = line;
+        i += 2;
+        let closed = false;
+        while (i < n) {
+          if (s[i] === '|' && s[i + 1] === ';') { i += 2; closed = true; break; }
+          if (s[i] === '\n') line++;
+          i++;
+        }
+        if (!closed) throw new LispError('Unterminated block comment ;| ... |;', { file, line: startLine });
+        continue;
+      }
+      if (ch === ';') {
+        while (i < n && s[i] !== '\n') i++;
+        continue;
+      }
+      break;
+    }
+  }
+
+  function nextToken() {
+    skipWsAndComments();
+    if (i >= n) return null;
+    const ch = s[i];
+    if (ch === '(' || ch === ')' || ch === "'") {
+      i++;
+      return { type: ch, value: ch, line };
+    }
+    if (ch === '"') {
+      const startLine = line;
+      i++;
+      let out = '';
+      let closed = false;
+      while (i < n) {
+        const c = s[i];
+        if (c === '"') { i++; closed = true; break; }
+        if (c === '\\' && i + 1 < n) {
+          const next = s[i + 1];
+          if (next === 'n') { out += '\n'; i += 2; }
+          else if (next === 'r') { out += '\r'; i += 2; }
+          else if (next === 't') { out += '\t'; i += 2; }
+          else if (next === 'e') { out += '\x1b'; i += 2; }
+          else if (next === '"') { out += '"'; i += 2; }
+          else if (next === '\\') { out += '\\'; i += 2; }
+          else if (next === 'U' && s[i + 2] === '+') {
+            const hex = s.slice(i + 3, i + 7);
+            if (/^[0-9a-fA-F]{4}$/.test(hex)) { out += String.fromCharCode(parseInt(hex, 16)); i += 7; }
+            else { out += '\\U+'; i += 3; }
+          } else if (next >= '0' && next <= '7') {
+            let oct = next;
+            let k = i + 2;
+            while (k < n && oct.length < 3 && s[k] >= '0' && s[k] <= '7') oct += s[k++];
+            out += String.fromCharCode(parseInt(oct, 8));
+            i = k;
+          } else if (next === '\r' && s[i + 2] === '\n') { i += 3; line++; }
+          else if (next === '\n') { i += 2; line++; }
+          else { out += next; i += 2; }
+        } else {
+          if (c === '\n') line++;
+          out += c;
+          i++;
+        }
+      }
+      if (!closed) throw new LispError('Unterminated string literal', { file, line: startLine });
+      return { type: 'STR', value: out, line: startLine };
+    }
+    const startLine = line;
+    let raw = '';
+    while (i < n) {
+      const c = s[i];
+      if (c === ' ' || c === '\t' || c === '\r' || c === '\n' || c === '\f' || c === '\v' ||
+          c === '(' || c === ')' || c === '"' || c === ';' || c === "'") break;
+      raw += c;
+      i++;
+    }
+    if (raw === '.') return { type: 'DOT', value: '.', line: startLine };
+    if (/^[+-]?\d+$/.test(raw)) {
+      const num = Number(raw);
+      return (num > 2147483647 || num < -2147483648)
+        ? { type: 'REAL', value: num, line: startLine }
+        : { type: 'INT', value: num | 0, line: startLine };
+    }
+    if (/^[+-]?(?:\d+\.\d*|\.\d+)(?:[eEdD][+-]?\d+)?$|^[+-]?\d+[eEdD][+-]?\d+$/.test(raw)) {
+      return { type: 'REAL', value: parseFloat(raw.replace(/[dD]/, 'e')), line: startLine };
+    }
+    return { type: 'SYM', value: raw.toUpperCase(), line: startLine };
+  }
+
+  let peeked = null;
+  const peek = () => (peeked ?? (peeked = nextToken()));
+  const take = () => { const t = peek(); peeked = null; return t; };
+
+  function readDatum() {
+    const tok = take();
+    if (!tok) return null;
+    if (tok.type === "'") {
+      const q = readDatum();
+      if (q === null) throw new LispError("Unexpected EOF after quote (')", { file, line: tok.line });
+      return cons(sym('QUOTE'), cons(q, NIL));
+    }
+    if (tok.type === '(') {
+      if (peek()?.type === ')') { take(); return NIL; }
+      const items = [];
+      let tail = NIL;
+      while (peek() && peek().type !== ')') {
+        if (peek().type === 'DOT') {
+          if (items.length === 0) throw new LispError("Misplaced dot '.' at start of list", { file, line: peek().line });
+          take();
+          if (!peek() || peek().type === ')') throw new LispError("Missing expression after '.'", { file, line: tok.line });
+          tail = readDatum();
+          break;
+        }
+        items.push(readDatum());
+      }
+      if (!peek() || peek().type !== ')') throw new LispError("Malformed list: missing closing ')'", { file, line: tok.line });
+      take();
+      let list = tail;
+      for (let k = items.length - 1; k >= 0; k--) list = cons(items[k], list);
+      return list;
+    }
+    if (tok.type === ')') throw new LispError("Extra right parenthesis ')'", { file, line: tok.line });
+    if (tok.type === 'DOT') throw new LispError("Unexpected dot '.' outside list", { file, line: tok.line });
+    if (tok.type === 'INT') return makeInt(tok.value);
+    if (tok.type === 'REAL') return makeReal(tok.value);
+    if (tok.type === 'STR') return makeStr(tok.value);
+    return sym(tok.value);
+  }
+
+  const datum = readDatum();
+  return datum === null ? NIL : datum;
 }

@@ -321,6 +321,15 @@ export class VirtualFileSystem {
     return true;
   }
 
+  writeRaw(handleId, str) {
+    const h = this.openHandles.get(handleId);
+    if (!h || h.closed || (h.mode !== 'w' && h.mode !== 'a')) return false;
+    h.buffer += String(str);
+    h.dirty = true;
+    this.writeFile(h.path, h.buffer);
+    return true;
+  }
+
   readChar(handleId) {
     const h = this.openHandles.get(handleId);
     if (!h || h.closed || h.mode !== 'r') return null;
@@ -371,6 +380,7 @@ export class VirtualFileSystem {
   clone() {
     const copy = new VirtualFileSystem({ clockMs: this.clockMs });
     copy.dirs = new Set(this.dirs);
+    copy.dirNames = new Map(this.dirNames);
     copy.searchPaths = [...this.searchPaths];
     for (const [k, v] of this.files.entries()) {
       copy.files.set(k, { ...v, bytes: v.bytes ? v.bytes.slice() : null });

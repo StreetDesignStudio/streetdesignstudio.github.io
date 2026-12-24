@@ -297,19 +297,23 @@ test('Curves', 'ELLIPSE & SPLINE curve evaluation, length, area, and vla-Interse
   assert(arr[3].value === 0, 'acExtendNone must return 0 coords');
   assert(approx(arr[4].car.value, 20.0) && approx(arr[4].cdr.car.value, 0.0), 'acExtendThisEntity intersects at (20,0,0)');
 });
-test('Geometry', 'inters (segment vs infinite), osnap (_END/_MID/_CEN), and trans (WCS<->UCS)', async () => {
+test('Geometry', 'inters (segment vs infinite), osnap (_END/_MID/_CEN in WCS & UCS), and trans (WCS<->UCS)', async () => {
   const r = await evalStr(`
     (command "_.LINE" '(0 0 0) '(10 0 0) "")
     (command "_.CIRCLE" '(20 20 0) 5.0)
+    (setq pEnd (osnap '(9.5 0.2 0) "_END"))
+    (setq pMid (osnap '(5.2 0.1 0) "_MID"))
+    (setq pCen (osnap '(21 21 0) "_CEN"))
     (command "_.UCS" "_Origin" '(10 5 0))
     (command "_.UCS" "_Z" 90)
     (list
       (inters '(0 0) '(5 0) '(10 -5) '(10 5) T)
       (inters '(0 0) '(5 0) '(10 -5) '(10 5) nil)
-      (osnap '(9.5 0.2 0) "_END")
-      (osnap '(5.2 0.1 0) "_MID")
-      (osnap '(21 21 0) "_CEN")
+      pEnd
+      pMid
+      pCen
       (trans '(10 15 0) 0 1)
+      (osnap '(-4.8 0.2 0) "_END")
     )
   `);
   const arr = [];
@@ -321,6 +325,8 @@ test('Geometry', 'inters (segment vs infinite), osnap (_END/_MID/_CEN), and tran
   assert(approx(arr[4].car.value, 20.0) && approx(arr[4].cdr.car.value, 20.0), 'OSNAP CEN (20,20)');
   // WCS (10,15,0) relative to UCS org (10,5,0) = (0,10,0); rotated 90 deg CCW -> UCS x=(0,1), y=(-1,0) -> (10, 0, 0)
   assert(approx(arr[5].car.value, 10.0) && approx(arr[5].cdr.car.value, 0.0), `trans WCS->UCS got ${formatLisp(arr[5])}`);
+  // WCS (10,0,0) in rotated UCS -> (-5, 0, 0)
+  assert(approx(arr[6].car.value, -5.0) && approx(arr[6].cdr.car.value, 0.0), `UCS OSNAP END got ${formatLisp(arr[6])}`);
 });
 
 // =========================================================================

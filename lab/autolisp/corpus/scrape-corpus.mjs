@@ -1084,6 +1084,116 @@ async function collectFromGitHub() {
       { q: 'language:"Common Lisp" "entmake" OR "entmod" OR "ssget"', sort: 'updated', page: 1 },
       { q: 'language:"Common Lisp" lisp created:2024-01-01..2026-12-31 autocad', sort: 'updated', page: 1 },
       { q: 'language:"Common Lisp" lisp created:2020-01-01..2023-12-31 autocad', sort: 'stars', page: 1 }
+    ],
+    71: [
+      { q: 'language:"NewLisp" autocad', sort: 'stars', page: 1 },
+      { q: 'language:"NewLisp" cad', sort: 'stars', page: 1 },
+      { q: 'language:"NewLisp" autolisp', sort: 'stars', page: 1 },
+      { q: 'language:"NewLisp" dwg OR dxf', sort: 'stars', page: 1 },
+      { q: 'language:"NewLisp" lisp autocad OR cad', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad', sort: 'stars', page: 7 },
+      { q: 'language:"Common Lisp" autocad', sort: 'updated', page: 7 },
+      { q: 'language:"Common Lisp" cad', sort: 'stars', page: 6 },
+      { q: 'language:"Common Lisp" cad', sort: 'updated', page: 6 }
+    ],
+    72: [
+      { q: 'language:"Common Lisp" autocad', sort: 'stars', page: 8 },
+      { q: 'language:"Common Lisp" autocad', sort: 'updated', page: 8 },
+      { q: 'language:"Common Lisp" autocad', sort: 'stars', page: 9 },
+      { q: 'language:"Common Lisp" autocad', sort: 'updated', page: 9 },
+      { q: 'language:"Common Lisp" cad', sort: 'stars', page: 7 },
+      { q: 'language:"Common Lisp" cad', sort: 'updated', page: 7 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'stars', page: 3 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'updated', page: 3 },
+      { q: 'language:"Common Lisp" dwg', sort: 'stars', page: 2 }
+    ],
+    73: [
+      { q: 'language:"Common Lisp" autocad license:mit', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" cad license:mit', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" autolisp license:mit', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" autocad license:unlicense', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" autocad license:isc', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" autocad license:bsd-2-clause', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" bricscad OR zwcad OR gstarcad license:mit', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" civil3d OR survey OR gis license:mit', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" architectural OR structural OR mep license:mit', sort: 'updated', page: 1 }
+    ],
+    74: [
+      { q: 'language:"Common Lisp" autocad created:2025-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad created:2023-01-01..2024-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad created:2021-01-01..2022-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad created:2018-01-01..2020-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad created:2012-01-01..2017-12-31', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" cad created:2025-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad created:2023-01-01..2024-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad created:2021-01-01..2022-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad created:2015-01-01..2020-12-31', sort: 'stars', page: 1 }
+    ],
+    75: [
+      { q: 'language:"Common Lisp" autocad', sort: 'stars', page: 10 },
+      { q: 'language:"Common Lisp" autocad', sort: 'updated', page: 10 },
+      { q: 'language:"Common Lisp" cad', sort: 'stars', page: 8 },
+      { q: 'language:"Common Lisp" cad', sort: 'updated', page: 8 },
+      { q: 'language:"Common Lisp" cad', sort: 'stars', page: 9 },
+      { q: 'language:"Common Lisp" cad', sort: 'updated', page: 9 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'stars', page: 4 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'updated', page: 4 },
+      { q: 'language:"Common Lisp" dxf', sort: 'stars', page: 1 }
+    ],
+    76: [
+      { q: 'language:"Common Lisp" autocad license:mit', sort: 'stars', page: 2 },
+      { q: 'language:"Common Lisp" autocad license:mit', sort: 'stars', page: 3 },
+      { q: 'language:"Common Lisp" cad license:mit', sort: 'stars', page: 2 },
+      { q: 'language:"Common Lisp" cad license:mit', sort: 'stars', page: 3 },
+      { q: 'language:"Common Lisp" autocad license:apache-2.0', sort: 'stars', page: 2 },
+      { q: 'language:"Common Lisp" cad license:apache-2.0', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" autocad license:bsd-3-clause', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" autocad license:gpl-3.0', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autolisp license:mit', sort: 'created', page: 1 }
+    ],
+    77: [
+      { q: 'language:"Common Lisp" block OR layer OR text OR polyline', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" block OR layer OR text OR polyline', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" hatch OR dimension OR viewport OR xref', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" survey OR civil OR topo OR rebar OR steel', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" architectural OR electrical OR hvac OR pipe', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" drawing OR drafting OR plot OR print', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" dcl OR dialog OR vlisp OR acad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" bricscad OR zwcad OR draftsight OR nanocad', sort: 'stars', page: 1 },
+      { q: 'language:"NewLisp" lisp cad OR dwg OR dxf OR block', sort: 'stars', page: 1 }
+    ],
+    78: [
+      { q: 'language:"Common Lisp" created:2026-01-01..2026-12-31 autocad OR cad OR lisp', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" created:2024-01-01..2024-12-31 autocad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" created:2022-01-01..2022-12-31 autocad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" created:2020-01-01..2020-12-31 autocad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" created:2018-01-01..2019-12-31 autocad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" created:2015-01-01..2017-12-31 autocad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" autocad', sort: 'forks', page: 1 },
+      { q: 'language:"Common Lisp" cad', sort: 'forks', page: 1 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'forks', page: 1 }
+    ],
+    79: [
+      { q: 'language:"Common Lisp" autocad', sort: 'stars', page: 11 },
+      { q: 'language:"Common Lisp" cad', sort: 'stars', page: 10 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'stars', page: 5 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'updated', page: 5 },
+      { q: 'language:"Common Lisp" dwg OR dxf OR acaddoc', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" polyline OR hatch OR mtext OR block', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" layer OR xref OR viewport OR layout', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" dimension OR leader OR table OR attrib', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:mit cad OR dwg OR block OR layer', sort: 'updated', page: 1 }
+    ],
+    80: [
+      { q: 'language:"Common Lisp" civil OR road OR pipe OR drainage OR grading', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" rebar OR concrete OR steel OR beam OR truss', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" arch OR floor OR wall OR door OR stair', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" topo OR survey OR gis OR coord OR elevation', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" electric OR hvac OR duct OR cable OR lighting', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:apache-2.0 autocad OR cad OR autolisp', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:bsd-3-clause autocad OR cad OR autolisp', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:unlicense autocad OR cad OR autolisp', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:isc autocad OR cad OR autolisp', sort: 'updated', page: 1 }
     ]
   };
   const queries = waveQueries[WAVE] || waveQueries[1];
@@ -1114,8 +1224,8 @@ async function collectFromGitHub() {
       }
       const data = resp.data;
       for (const r of (data.items || [])) {
-        // Skip our own repo & obvious non-AutoLISP runtimes
-        if (/streetdesignstudio|femtolisp/i.test(r.full_name)) continue;
+        // Skip our own repo, mirrors of SDS Easy AutoLISP Toolkit, & obvious non-AutoLISP runtimes
+        if (/streetdesignstudio|easy-autolisp-toolkit|drzkid96|femtolisp/i.test(r.full_name)) continue;
         if (!repos.has(r.full_name)) {
           const lang = String(r.language || '');
           const desc = String(r.description || '');
@@ -1228,19 +1338,37 @@ async function collectFromGitHub() {
 async function collectFromGitLab() {
   console.log(`[GitLab] Searching public AutoLISP projects (wave=${WAVE})...`);
   const queries = WAVE >= 7
-    ? ['autolisp', 'autocad lisp', 'vlisp', 'acad lisp', 'cad lisp', 'autocad', 'bricscad', 'zwcad', 'civil3d', 'draftsight', 'autocad_lisp', 'autocad-lisp', 'lisp', 'dwg', 'dcl', 'nanocad']
+    ? ['autolisp', 'autocad lisp', 'vlisp', 'acad lisp', 'cad lisp', 'autocad', 'bricscad', 'zwcad', 'civil3d', 'draftsight', 'autocad_lisp', 'autocad-lisp', 'lisp', 'dwg', 'dcl', 'nanocad', 'entmake', 'defun', 'topografia', 'geodezja']
     : WAVE >= 3
       ? ['autolisp', 'autocad', 'bricscad', 'lisp', 'dwg', 'dcl']
       : ['autolisp', 'autocad', 'bricscad', 'cad lisp', 'vlisp'];
-  const pages = WAVE >= 7 ? [1, 2] : (WAVE >= 3 ? [1, 2] : [1]);
+  const topics = ['autolisp', 'autocad', 'vlisp', 'bricscad', 'zwcad'];
+  const pages = WAVE >= 7 ? [1, 2, 3] : (WAVE >= 3 ? [1, 2] : [1]);
   const perPage = WAVE >= 7 ? 50 : 25;
   const projects = new Map();
+
+  for (const t of topics) {
+    const url = `https://gitlab.com/api/v4/projects?topic=${encodeURIComponent(t)}&visibility=public&per_page=50&page=1`;
+    try {
+      const resp = await politeFetch(url, { minDelayMs: 900, accept: 'application/json', as: 'json' });
+      if (resp.ok && Array.isArray(resp.data)) {
+        for (const p of resp.data) {
+          if (!projects.has(p.id)) {
+            projects.set(p.id, {
+              id: p.id, fullName: p.path_with_namespace, branch: p.default_branch || 'main',
+              author: p.namespace?.path || 'unknown', webUrl: p.web_url, date: p.last_activity_at || null
+            });
+          }
+        }
+      }
+    } catch { /* ignore */ }
+  }
 
   for (const q of queries) {
     for (const page of pages) {
       const url = `https://gitlab.com/api/v4/projects?search=${encodeURIComponent(q)}&visibility=public&per_page=${perPage}&page=${page}`;
       try {
-        const resp = await politeFetch(url, { minDelayMs: 1100, accept: 'application/json', as: 'json' });
+        const resp = await politeFetch(url, { minDelayMs: 900, accept: 'application/json', as: 'json' });
         if (!resp.ok) {
           if (resp.status === 429) break;
           continue;
@@ -1263,9 +1391,11 @@ async function collectFromGitLab() {
     }
   }
 
+  const glScannedPath = path.join(CACHE_DIR, 'gl-scanned-projects.json');
+  const glScanned = new Set(fs.existsSync(glScannedPath) ? JSON.parse(fs.readFileSync(glScannedPath, 'utf8')) : []);
   const repoExistingCounts = new Map();
   for (const e of entries) if (e.repo) repoExistingCounts.set(e.repo, (repoExistingCounts.get(e.repo) || 0) + 1);
-  const newProjects = [...projects.values()].filter(p => (repoExistingCounts.get(p.fullName) || 0) < 12);
+  const newProjects = [...projects.values()].filter(p => !glScanned.has(p.fullName) && (repoExistingCounts.get(p.fullName) || 0) < 12);
 
   console.log(`[GitLab] Discovered ${projects.size} candidate projects (${newProjects.length} new to scan).`);
   stats.sourcesQueried.gitlab = { candidateProjects: projects.size, collected: stats.sourcesQueried.gitlab?.collected || 0 };
@@ -1274,8 +1404,10 @@ async function collectFromGitLab() {
     if (entries.length >= MAX_TOTAL_FILES) break;
     try {
       const treeUrl = `https://gitlab.com/api/v4/projects/${p.id}/repository/tree?recursive=true&per_page=100`;
-      const resp = await politeFetch(treeUrl, { minDelayMs: 900, accept: 'application/json', as: 'json' });
+      const resp = await politeFetch(treeUrl, { minDelayMs: 700, accept: 'application/json', as: 'json' });
       if (!resp.ok) continue;
+      glScanned.add(p.fullName);
+      try { fs.writeFileSync(glScannedPath, JSON.stringify([...glScanned]), 'utf8'); } catch {}
       const items = resp.data;
       const lsps = (Array.isArray(items) ? items : []).filter(it => it.type === 'blob' && /\.lsp$/i.test(it.path));
       let cnt = 0;
@@ -1724,6 +1856,17 @@ async function collectFromCadNotes() {
       }
     } catch { /* ignore */ }
   }
+  // Also query public WordPress REST API for posts containing "(defun" (finds Lisp tutorials whose URL slug doesn't contain "lisp")
+  try {
+    for (const q of ['defun', 'vl-load-com', 'entmake']) {
+      const apiResp = await politeFetch(`https://www.cad-notes.com/wp-json/wp/v2/posts?search=${encodeURIComponent(q)}&per_page=50`, { minDelayMs: 1100, accept: 'application/json', as: 'json' });
+      if (apiResp.ok && Array.isArray(apiResp.data)) {
+        for (const post of apiResp.data) {
+          if (post.link) pageUrls.add(post.link);
+        }
+      }
+    }
+  } catch { /* ignore */ }
   const decodeEntities = (s) => s
     .replace(/<[^>]+>/g, '')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
@@ -2185,6 +2328,72 @@ async function collectFromGileCad() {
   }
 }
 
+async function collectFromCadPanacea() {
+  const baseCheck = 'https://cadpanacea.com/wp/?rest_route=/wp/v2/posts&search=defun&per_page=50&page=1';
+  stats.sourcesQueried.cadpanacea = { robotsAllowed: true, collected: stats.sourcesQueried.cadpanacea?.collected || 0 };
+  const chk = await checkRobotsAllowed(baseCheck);
+  if (!chk.allowed) { stats.sourcesQueried.cadpanacea.robotsAllowed = false; return; }
+  console.log('[CadPanacea] Reading official WP REST API (robots.txt allowed, polite 1100ms delay)...');
+  const decodeHtml = (s) => String(s || '')
+    .replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&#8217;/g, "'")
+    .replace(/&#8220;|&#8221;/g, '"').replace(/&#8211;|&#8212;/g, '-').replace(/&nbsp;/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+  const seenPosts = new Set();
+  for (const term of ['defun', 'autolisp', 'vl-load-com', 'ssget', 'entget']) {
+    for (let page = 1; page <= 2; page++) {
+      if (entries.length >= MAX_TOTAL_FILES) break;
+      const apiUrl = `https://cadpanacea.com/wp/?rest_route=/wp/v2/posts&search=${encodeURIComponent(term)}&per_page=50&page=${page}`;
+      try {
+        const resp = await politeFetch(apiUrl, { minDelayMs: Math.max(1100, chk.delayMs), accept: 'application/json', as: 'json' });
+        if (!resp.ok || !Array.isArray(resp.data) || resp.data.length === 0) break;
+        for (const post of resp.data) {
+          if (entries.length >= MAX_TOTAL_FILES) break;
+          if (seenPosts.has(post.id)) continue;
+          seenPosts.add(post.id);
+          const html = post.content?.rendered || '';
+          const link = post.link || `https://cadpanacea.com/wp/?p=${post.id}`;
+          const slug = String(post.slug || `post_${post.id}`).replace(/[^a-zA-Z0-9_-]+/g, '_');
+          const blocks = [
+            ...[...html.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/gi)].map(m => decodeHtml(m[1]).trim()),
+            ...[...html.matchAll(/<code[^>]*>([\s\S]*?)<\/code>/gi)].map(m => decodeHtml(m[1]).trim())
+          ];
+          const good = [];
+          const seenTxt = new Set();
+          for (const b of blocks) {
+            if (b.length >= 60 && /\(defun\s+/i.test(b) && !seenTxt.has(b)) {
+              seenTxt.add(b);
+              good.push(b);
+            }
+          }
+          let idx = 0;
+          for (const text of good) {
+            idx++;
+            const ok = await ingestCandidate({
+              url: `${link}#lisp-${idx}`,
+              rawUrl: `${link}#lisp-${idx}`,
+              sourceHost: 'cadpanacea.com',
+              repo: 'cadpanacea-autolisp',
+              filePath: `cp_${slug}_${idx}.lsp`,
+              author: 'CAD Panacea',
+              license: 'public-web-unspecified',
+              date: post.date || null,
+              preloadedText: text
+            });
+            if (ok) stats.sourcesQueried.cadpanacea.collected++;
+          }
+        }
+        if (resp.data.length < 50) break;
+      } catch { break; }
+    }
+  }
+  if (stats.sourcesQueried.cadpanacea.collected > 0) {
+    console.log(`  [CadPanacea] +${stats.sourcesQueried.cadpanacea.collected} unique .lsp (total=${entries.length})`);
+    saveManifest();
+  }
+}
+
 async function main() {
   console.log(`=== SDS AUTOLISP ONLINE CORPUS COLLECTOR (cap=${MAX_TOTAL_FILES}, existing=${entries.length}) ===`);
   const skipGh = process.argv.includes('--skip-github');
@@ -2202,6 +2411,7 @@ async function main() {
   const onlyDraftsperson = process.argv.includes('--only-draftsperson');
   const onlySanders = process.argv.includes('--only-sanders');
   const onlyGile = process.argv.includes('--only-gilecad');
+  const onlyCadPanacea = process.argv.includes('--only-cadpanacea');
   if (onlyJtb) {
     await collectFromJtbWorld();
   } else if (onlyAfra) {
@@ -2224,6 +2434,8 @@ async function main() {
     await collectFromJefferyPSanders();
   } else if (onlyGile) {
     await collectFromGileCad();
+  } else if (onlyCadPanacea) {
+    await collectFromCadPanacea();
   } else {
     if (!skipGh) await collectFromGitHub();
     if (!skipGl) await collectFromGitLab();
@@ -2241,6 +2453,7 @@ async function main() {
       await collectFromDraftspersonBlog();
       await collectFromJefferyPSanders();
       await collectFromGileCad();
+      await collectFromCadPanacea();
     }
   }
   saveManifest();

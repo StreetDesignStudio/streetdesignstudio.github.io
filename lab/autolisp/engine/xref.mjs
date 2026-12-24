@@ -57,23 +57,32 @@ function syncDependentLayers(hostDb, xrefName, srcDb, visretain) {
     const srcLw = getDxfValue(srcLyr.dxf, 370) ?? -3;
 
     const existing = hostDb.tables.LAYER.get(depName.toUpperCase());
+    const srcRgb = getDxfValue(srcLyr.dxf, 420);
+    const srcCb = getDxfValue(srcLyr.dxf, 430);
+    const applyColorExtras = (rec) => {
+      rec.dxf = rec.dxf.filter(([c]) => c !== 420 && c !== 430);
+      if (srcRgb !== undefined) rec.dxf.push([420, srcRgb]);
+      if (srcCb !== undefined) rec.dxf.push([430, srcCb]);
+    };
     if (!existing) {
-      hostDb.ensureLayer(depName, {
+      const created = hostDb.ensureLayer(depName, {
         flags: srcFlags,
         color: srcColor,
         linetype: srcLtype,
         plottable: srcPlot,
         lineweight: srcLw
       });
+      applyColorExtras(created);
       added.push(depName);
     } else if (visretain === 0) {
-      hostDb.ensureLayer(existing.name, {
+      const upd = hostDb.ensureLayer(existing.name, {
         flags: srcFlags,
         color: srcColor,
         linetype: srcLtype,
         plottable: srcPlot,
         lineweight: srcLw
       });
+      applyColorExtras(upd);
       updated.push(existing.name);
     }
   }
@@ -289,9 +298,31 @@ export function bindXrefs(session, db, pattern = '*', insertStyle = false) {
         lrec.name = newName;
         setDxfPair(lrec.dxf, 2, newName);
         db.tables.LAYER.set(newName.toUpperCase(), lrec);
+      } else {
+        // Host already owns target layer (Insert-style merge) — remove obsolete dependent layer!
+        db.tables.LAYER.delete(lk);
       }
       for (const be of blk.entities || []) {
         if ((getDxfValue(be.dxf, 8) || '').toUpperCase() === lk) setDxfPair(be.dxf, 8, newName);
+      }
+    }
+    // Convert dependent helper blocks (<XREF>|<SUBBLK> -> <XREF>$0$<SUBBLK> or <SUBBLK>)
+    for (const [bk, brec] of [...db.tables.BLOCK.entries()]) {
+      if (!bk.startsWith(pref)) continue;
+      const suffix = brec.name.slice(blk.name.length + 1);
+      const newBlkName = insertStyle ? suffix : `${blk.name}$0$${suffix}`;
+      if (!db.tables.BLOCK.has(newBlkName.toUpperCase())) {
+        db.tables.BLOCK.delete(bk);
+        brec.name = newBlkName;
+        setDxfPair(brec.dxf, 2, newBlkName);
+        db.tables.BLOCK.set(newBlkName.toUpperCase(), brec);
+      } else {
+        db.tables.BLOCK.delete(bk);
+      }
+      for (const be of blk.entities || []) {
+        if (getDxfValue(be.dxf, 0) === 'INSERT' && (getDxfValue(be.dxf, 2) || '').toUpperCase() === bk) {
+          setDxfPair(be.dxf, 2, newBlkName);
+        }
       }
     }
     blk.isXref = false;

@@ -11,7 +11,7 @@ import {
   lispEqual, lispEq, lispTypeSym, formatLisp, LispError, UnsupportedError, CancelError, ExitError, StepLimitError
 } from './types.mjs';
 import {
-  getDxfValue, dist3, dist2, ucsToWcs, wcsToUcs, ocsToWcs, wcsToOcs,
+  TWO_PI, getDxfValue, dist3, dist2, ucsToWcs, wcsToUcs, ocsToWcs, wcsToOcs,
   intersectLineLine2D, intersectEntities, entityBoundingBox, normAngle, extractLwPolyVerts, curveClosestPointTo,
   curveStartParam, curveEndParam, curvePointAtParam, curveDistAtParam, curveArea
 } from './geometry.mjs';
@@ -226,35 +226,78 @@ function parseDistof(str) {
 /**
  * DIESEL expression evaluator for (menucmd "M=$(edtime,$(getvar,date),YYYY-MO-DD HH:MM)")
  */
-function evalDiesel(expr, db) {
+function splitDieselArgs(argStr) {
+  const parts = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < argStr.length; i++) {
+    const ch = argStr[i];
+    if (ch === '"') {
+      if (inQ && argStr[i + 1] === '"') { cur += '"'; i++; }
+      else inQ = !inQ;
+    } else if (ch === ',' && !inQ) {
+      parts.push(cur);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  parts.push(cur);
+  return parts;
+}
+
+function evalDiesel(expr, db, session = null) {
   let s = String(expr || '');
   if (s.startsWith('M=') || s.startsWith('m=')) s = s.slice(2);
-  // Evaluate innermost $(fn,args...) recursively
-  for (let guard = 0; guard < 32; guard++) {
+  // Evaluate innermost $(fn,args...) recursively (complete official Autodesk DIESEL function table)
+  for (let guard = 0; guard < 64; guard++) {
     const m = s.match(/\$\(([a-zA-Z0-9_+\-*/=<>!]+),([^()$]*)\)/);
     if (!m) break;
     const fn = m[1].toLowerCase();
-    const parts = m[2].split(',');
+    const parts = splitDieselArgs(m[2]);
     let rep = '';
     if (fn === 'getvar') {
       const v = db.getSysvar(parts[0].trim());
-      rep = v !== undefined ? String(v) : '';
+      rep = v !== undefined ? (Array.isArray(v) ? v.join(',') : String(v)) : '';
+    } else if (fn === 'getenv') {
+      const key = parts[0].trim();
+      rep = session?.envVars?.get(key) ?? session?.envVars?.get(key.toUpperCase()) ?? '';
     } else if (fn === 'edtime') {
       const jul = parseFloat(parts[0]);
       const fmt = parts.slice(1).join(',');
       const ms = Number.isFinite(jul) && jul > 1000 ? (jul - 2440587.5) * 86400000 : db._nowDate().getTime();
       const d = new Date(ms);
       const pad2 = n => String(n).padStart(2, '0');
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      rep = fmt
-        .replace(/YYYY/g, String(d.getFullYear()))
-        .replace(/YY/g, String(d.getFullYear()).slice(-2))
-        .replace(/MON/g, months[d.getMonth()])
-        .replace(/MO/g, pad2(d.getMonth() + 1))
-        .replace(/DD/g, pad2(d.getDate()))
-        .replace(/HH/g, pad2(d.getHours()))
-        .replace(/MM/g, pad2(d.getMinutes()))
-        .replace(/SS/g, pad2(d.getSeconds()));
+      const monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const monthsFull = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const daysShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const daysFull = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const hr24 = d.getHours();
+      const hasAmPm = /\b(?:am\/pm|a\/p)\b/i.test(fmt);
+      const hrDisp = hasAmPm ? ((hr24 % 12) || 12) : hr24;
+      rep = fmt.replace(/YYYY|YY|MONTH|MON|MO|DDDD|DDD|DD|D|HH|H|MM|MSEC|SS|AM\/PM|am\/pm|A\/P|a\/p|M/g, (tok) => {
+        switch (tok) {
+          case 'YYYY': return String(d.getFullYear());
+          case 'YY': return String(d.getFullYear()).slice(-2);
+          case 'MONTH': return monthsFull[d.getMonth()];
+          case 'MON': return monthsShort[d.getMonth()];
+          case 'MO': return pad2(d.getMonth() + 1);
+          case 'M': return String(d.getMonth() + 1);
+          case 'DDDD': return daysFull[d.getDay()];
+          case 'DDD': return daysShort[d.getDay()];
+          case 'DD': return pad2(d.getDate());
+          case 'D': return String(d.getDate());
+          case 'HH': return pad2(hrDisp);
+          case 'H': return String(hrDisp);
+          case 'MM': return pad2(d.getMinutes());
+          case 'SS': return pad2(d.getSeconds());
+          case 'MSEC': return String(d.getMilliseconds()).padStart(3, '0');
+          case 'AM/PM': return hr24 >= 12 ? 'PM' : 'AM';
+          case 'am/pm': return hr24 >= 12 ? 'pm' : 'am';
+          case 'A/P': return hr24 >= 12 ? 'P' : 'A';
+          case 'a/p': return hr24 >= 12 ? 'p' : 'a';
+          default: return tok;
+        }
+      });
     } else if (fn === '+') {
       rep = String(parts.reduce((acc, x) => acc + (parseFloat(x) || 0), 0));
     } else if (fn === '-') {
@@ -263,11 +306,38 @@ function evalDiesel(expr, db) {
       rep = String(parts.reduce((acc, x) => acc * (parseFloat(x) || 0), 1));
     } else if (fn === '/') {
       rep = String(parts.slice(1).reduce((acc, x) => { const d = parseFloat(x); return d ? acc / d : acc; }, parseFloat(parts[0]) || 0));
+    } else if (fn === 'fix') {
+      rep = String(Math.trunc(parseFloat(parts[0]) || 0));
+    } else if (fn === 'and') {
+      rep = String(parts.reduce((acc, x, idx) => idx === 0 ? (Math.trunc(parseFloat(x) || 0) | 0) : (acc & (Math.trunc(parseFloat(x) || 0) | 0)), 0));
+    } else if (fn === 'or') {
+      rep = String(parts.reduce((acc, x) => acc | (Math.trunc(parseFloat(x) || 0) | 0), 0));
+    } else if (fn === 'xor') {
+      rep = String(parts.reduce((acc, x) => acc ^ (Math.trunc(parseFloat(x) || 0) | 0), 0));
+    } else if (fn === '=') {
+      rep = (parseFloat(parts[0]) || 0) === (parseFloat(parts[1]) || 0) ? '1' : '0';
+    } else if (fn === '!=') {
+      rep = (parseFloat(parts[0]) || 0) !== (parseFloat(parts[1]) || 0) ? '1' : '0';
+    } else if (fn === '<') {
+      rep = (parseFloat(parts[0]) || 0) < (parseFloat(parts[1]) || 0) ? '1' : '0';
+    } else if (fn === '<=') {
+      rep = (parseFloat(parts[0]) || 0) <= (parseFloat(parts[1]) || 0) ? '1' : '0';
+    } else if (fn === '>') {
+      rep = (parseFloat(parts[0]) || 0) > (parseFloat(parts[1]) || 0) ? '1' : '0';
+    } else if (fn === '>=') {
+      rep = (parseFloat(parts[0]) || 0) >= (parseFloat(parts[1]) || 0) ? '1' : '0';
     } else if (fn === 'eq') {
       rep = parts[0]?.trim() === parts[1]?.trim() ? '1' : '0';
     } else if (fn === 'if') {
       const cond = parseFloat(parts[0]);
       rep = (Number.isFinite(cond) ? cond !== 0 : Boolean(parts[0]?.trim())) ? (parts[1] ?? '') : (parts[2] ?? '');
+    } else if (fn === 'index') {
+      const which = Math.trunc(parseFloat(parts[0]) || 0);
+      const list = (parts[1] ?? '').split(',');
+      rep = (which >= 0 && which < list.length) ? list[which] : '';
+    } else if (fn === 'nth') {
+      const which = Math.trunc(parseFloat(parts[0]) || 0);
+      rep = (which >= 0 && which + 1 < parts.length) ? parts[which + 1] : '';
     } else if (fn === 'upper') {
       rep = (parts[0] ?? '').toUpperCase();
     } else if (fn === 'lower') {
@@ -280,7 +350,12 @@ function evalDiesel(expr, db) {
       const ln = parts[2] !== undefined ? parseInt(parts[2], 10) : undefined;
       rep = ln !== undefined ? src.slice(st, st + Math.max(0, ln)) : src.slice(st);
     } else if (fn === 'rtos') {
-      rep = formatRtos(parseFloat(parts[0]) || 0, parseInt(parts[1], 10) || 2, parseInt(parts[2], 10) || 4);
+      rep = formatRtos(parseFloat(parts[0]) || 0, parseInt(parts[1], 10) || (db.getSysvar('LUNITS') || 2), parseInt(parts[2], 10) || (db.getSysvar('LUPREC') ?? 4));
+    } else if (fn === 'angtos') {
+      const deg = parseFloat(parts[0]) || 0;
+      const mode = parts[1] !== undefined && parts[1].trim() !== '' ? parseInt(parts[1], 10) : (db.getSysvar('AUNITS') || 0);
+      const prec = parts[2] !== undefined && parts[2].trim() !== '' ? parseInt(parts[2], 10) : (db.getSysvar('AUPREC') ?? 4);
+      rep = formatAngtos((deg * Math.PI) / 180, mode, prec);
     } else {
       rep = '';
     }
@@ -396,6 +471,7 @@ export function registerCoreBuiltins(env, session) {
   def('COS', ([a]) => makeReal(Math.cos(numVal(a))));
   def('ATAN', ([a, b]) => b !== undefined ? makeReal(Math.atan2(numVal(a), numVal(b))) : makeReal(Math.atan(numVal(a))));
   def('REM', (args) => {
+    if (args.length === 0) return makeInt(0);
     let isFloat = args.some(a => a.tag === 'REAL');
     let acc = numVal(args[0], 'rem');
     for (let i = 1; i < args.length; i++) {
@@ -411,10 +487,12 @@ export function registerCoreBuiltins(env, session) {
     return makeInt(x);
   });
   def('MIN', (args) => {
+    if (args.length === 0) return makeInt(0);
     const isFloat = args.some(a => a.tag === 'REAL');
     return makeRealOrInt(Math.min(...args.map(a => numVal(a, 'min'))), isFloat);
   });
   def('MAX', (args) => {
+    if (args.length === 0) return makeInt(0);
     const isFloat = args.some(a => a.tag === 'REAL');
     return makeRealOrInt(Math.max(...args.map(a => numVal(a, 'max'))), isFloat);
   });
@@ -553,12 +631,24 @@ export function registerCoreBuiltins(env, session) {
     return n < arr.length ? arr[n] : NIL;
   });
   def('APPEND', (args) => {
+    const nonNil = args.filter(a => !isNil(a));
+    if (nonNil.length === 0) return NIL;
     const out = [];
-    for (const a of args) {
-      if (isNil(a)) continue;
-      out.push(...listToArray(a));
+    let tail = NIL;
+    for (let i = 0; i < nonNil.length; i++) {
+      const a = nonNil[i];
+      if (i === nonNil.length - 1) {
+        if (a.tag !== 'CONS') { tail = a; break; }
+        const { items, tail: t } = listToArrayAllowImproper(a);
+        out.push(...items);
+        tail = t ?? NIL;
+      } else {
+        out.push(...listToArray(a));
+      }
     }
-    return arrayToList(out);
+    let res = tail;
+    for (let i = out.length - 1; i >= 0; i--) res = cons(out[i], res);
+    return res;
   });
   def('ASSOC', ([key, alist]) => {
     if (isNil(alist)) return NIL;
@@ -868,7 +958,7 @@ export function registerCoreBuiltins(env, session) {
     session.envVars.set(key, val);
     return makeStr(val);
   });
-  def('MENUCMD', ([expr]) => makeStr(evalDiesel(strVal(expr, 'menucmd'), session.db)));
+  def('MENUCMD', ([expr]) => makeStr(evalDiesel(strVal(expr, 'menucmd'), session.db, session)));
   def('LAYOUTLIST', () => arrayToList(
     [...session.db.layouts.keys()].filter(n => n.toUpperCase() !== 'MODEL').map(makeStr)
   ));
@@ -1174,29 +1264,29 @@ export function registerCoreBuiltins(env, session) {
   def('PRINC', ([v, fd]) => {
     if (v === undefined) return makeStr('');
     const s = formatLisp(v, true);
-    if (fd && fd.tag === 'FILE') session.vfs.writeLine(fd.id, s);
+    if (fd && fd.tag === 'FILE') session.vfs.writeRaw(fd.id, s);
     else session.print(s);
     return v;
   });
   def('PRIN1', ([v, fd]) => {
     if (v === undefined) return makeStr('');
     const s = formatLisp(v, false);
-    if (fd && fd.tag === 'FILE') session.vfs.writeLine(fd.id, s);
+    if (fd && fd.tag === 'FILE') session.vfs.writeRaw(fd.id, s);
     else session.print(s);
     return v;
   });
   def('PRINT', ([v, fd]) => {
     const s = '\n' + formatLisp(v ?? NIL, false) + ' ';
-    if (fd && fd.tag === 'FILE') session.vfs.writeLine(fd.id, s);
+    if (fd && fd.tag === 'FILE') session.vfs.writeRaw(fd.id, s);
     else session.print(s);
     return v ?? NIL;
   });
   def('PROMPT', ([s]) => { session.print(strVal(s, 'prompt')); return NIL; });
   def('TERPRI', () => { session.print('\n'); return NIL; });
   def('ALERT', ([s]) => { session.print(`\n[ALERT] ${strVal(s, 'alert')}\n`); return NIL; });
-  def('TEXTSCR', () => NIL);
-  def('TEXTPAGE', () => NIL);
-  def('GRAPHSCR', () => NIL);
+  def('TEXTSCR', () => { session.screenMode = 'TEXT'; return NIL; });
+  def('TEXTPAGE', () => { session.screenMode = 'TEXT'; return NIL; });
+  def('GRAPHSCR', () => { session.screenMode = 'GRAPHICS'; return NIL; });
   def('REDRAW', () => { session.transientGraphics = []; return NIL; });
   def('VMON', () => NIL);
   def('INITDIA', ([flag]) => {
@@ -2031,7 +2121,8 @@ export function registerCoreBuiltins(env, session) {
 
   // Geometric OSNAP solver
   def('OSNAP', ([ptLisp, modeStr]) => {
-    const pt = pointToJs(ptLisp);
+    const ucs = session.db.getUcs();
+    const pt = ucsToWcs(pointToJs(ptLisp), ucs, false);
     const modes = strVal(modeStr, 'osnap').toUpperCase().split(',').map(s => s.trim().replace(/^_+/, ''));
     let bestPt = null;
     let bestD = Infinity;
@@ -2041,7 +2132,8 @@ export function registerCoreBuiltins(env, session) {
       if (d < bestD) { bestD = d; bestPt = [cand[0], cand[1], cand[2] || 0]; }
     };
     const want = (k) => modes.some(m => m.startsWith(k));
-    for (const ent of session.db.getTopLevelEntities()) {
+    const visibleEnts = session.db.getTopLevelEntities().filter(e => session.db.isLayerVisible(getDxfValue(e.dxf, 8) || '0'));
+    for (const ent of visibleEnts) {
       const t = getDxfValue(ent.dxf, 0);
       if (t === 'LINE') {
         const p0 = getDxfValue(ent.dxf, 10), p1 = getDxfValue(ent.dxf, 11);
@@ -2057,10 +2149,40 @@ export function registerCoreBuiltins(env, session) {
         if (want('QUA')) {
           for (const a of [0, Math.PI / 2, Math.PI, 1.5 * Math.PI]) consider([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), c[2] || 0]);
         }
-        if (t === 'ARC' && want('END')) {
-          const sa = getDxfValue(ent.dxf, 50) || 0, ea = getDxfValue(ent.dxf, 51) || 0;
-          consider([c[0] + r * Math.cos(sa), c[1] + r * Math.sin(sa), c[2] || 0]);
-          consider([c[0] + r * Math.cos(ea), c[1] + r * Math.sin(ea), c[2] || 0]);
+        if (t === 'ARC') {
+          const sa = normAngle(getDxfValue(ent.dxf, 50) || 0);
+          let ea = normAngle(getDxfValue(ent.dxf, 51) || 0);
+          if (ea <= sa) ea += TWO_PI;
+          if (want('END')) {
+            consider([c[0] + r * Math.cos(sa), c[1] + r * Math.sin(sa), c[2] || 0]);
+            consider([c[0] + r * Math.cos(ea), c[1] + r * Math.sin(ea), c[2] || 0]);
+          }
+          if (want('MID')) {
+            const ma = (sa + ea) / 2;
+            consider([c[0] + r * Math.cos(ma), c[1] + r * Math.sin(ma), c[2] || 0]);
+          }
+        }
+        if (want('TAN') && r > 1e-12) {
+          const dx = pt[0] - c[0], dy = pt[1] - c[1];
+          const d = Math.hypot(dx, dy);
+          if (d > r + 1e-9) {
+            const baseA = Math.atan2(dy, dx);
+            const alpha = Math.acos(Math.min(1, r / d));
+            for (const ta of [baseA + alpha, baseA - alpha]) {
+              consider([c[0] + r * Math.cos(ta), c[1] + r * Math.sin(ta), c[2] || 0]);
+            }
+          }
+        }
+        if (want('NEA') || want('PER')) {
+          const cp = curveClosestPointTo(ent, pt, false, session.db);
+          if (cp) consider(cp.point);
+        }
+      } else if (t === 'ELLIPSE' || t === 'SPLINE') {
+        if (t === 'ELLIPSE' && want('CEN')) consider(getDxfValue(ent.dxf, 10));
+        if (want('END')) {
+          const sp = curveStartParam(ent, session.db), ep = curveEndParam(ent, session.db);
+          if (sp !== null) consider(curvePointAtParam(ent, sp, session.db));
+          if (ep !== null) consider(curvePointAtParam(ent, ep, session.db));
         }
         if (want('NEA')) {
           const cp = curveClosestPointTo(ent, pt, false, session.db);
@@ -2087,7 +2209,7 @@ export function registerCoreBuiltins(env, session) {
       }
     }
     if (want('INT')) {
-      const curves = session.db.getTopLevelEntities().filter(e =>
+      const curves = visibleEnts.filter(e =>
         ['LINE', 'CIRCLE', 'ARC', 'LWPOLYLINE', 'POLYLINE', 'ELLIPSE'].includes(getDxfValue(e.dxf, 0))
       );
       for (let i = 0; i < curves.length; i++) {
@@ -2097,30 +2219,48 @@ export function registerCoreBuiltins(env, session) {
         }
       }
     }
-    return bestPt ? jsToPoint(bestPt) : NIL;
+    return bestPt ? jsToPoint(wcsToUcs(bestPt, ucs, false)) : NIL;
   });
 
-  // AutoCAD Unit Conversion (cvunit)
+  // AutoCAD Unit Conversion (cvunit — aligned with acad.unt)
   const UNIT_MAP = {
     // Length -> meters
     M: ['len', 1], METER: ['len', 1], METERS: ['len', 1], METRE: ['len', 1], METRES: ['len', 1],
     CM: ['len', 0.01], CENTIMETER: ['len', 0.01], CENTIMETERS: ['len', 0.01],
     MM: ['len', 0.001], MILLIMETER: ['len', 0.001], MILLIMETERS: ['len', 0.001],
+    MICRON: ['len', 1e-6], MICRONS: ['len', 1e-6],
     KM: ['len', 1000], KILOMETER: ['len', 1000], KILOMETERS: ['len', 1000],
     IN: ['len', 0.0254], INCH: ['len', 0.0254], INCHES: ['len', 0.0254],
     FT: ['len', 0.3048], FOOT: ['len', 0.3048], FEET: ['len', 0.3048],
+    SURVEY_FOOT: ['len', 1200 / 3937], SURVEY_FEET: ['len', 1200 / 3937],
     YD: ['len', 0.9144], YARD: ['len', 0.9144], YARDS: ['len', 0.9144],
+    CHAIN: ['len', 20.1168], CHAINS: ['len', 20.1168],
+    ROD: ['len', 5.0292], RODS: ['len', 5.0292],
+    FURLONG: ['len', 201.168], FURLONGS: ['len', 201.168],
     MI: ['len', 1609.344], MILE: ['len', 1609.344], MILES: ['len', 1609.344],
+    NAUTICAL_MILE: ['len', 1852], NAUTICAL_MILES: ['len', 1852],
     // Angle -> radians
     RAD: ['ang', 1], RADIAN: ['ang', 1], RADIANS: ['ang', 1],
     DEG: ['ang', Math.PI / 180], DEGREE: ['ang', Math.PI / 180], DEGREES: ['ang', Math.PI / 180],
     GRAD: ['ang', Math.PI / 200], GRADS: ['ang', Math.PI / 200],
+    CIRCLE: ['ang', TWO_PI], CIRCLES: ['ang', TWO_PI],
     // Area -> square meters
     'SQ M': ['area', 1], 'SQ METER': ['area', 1], 'SQ METERS': ['area', 1],
+    'SQ CM': ['area', 1e-4], 'SQ MM': ['area', 1e-6], 'SQ KM': ['area', 1e6],
     'SQ FT': ['area', 0.09290304], 'SQ FOOT': ['area', 0.09290304], 'SQ FEET': ['area', 0.09290304],
-    'SQ IN': ['area', 0.00064516], 'SQ YD': ['area', 0.83612736],
+    'SQ IN': ['area', 0.00064516], 'SQ YD': ['area', 0.83612736], 'SQ MI': ['area', 2589988.110336],
     ACRE: ['area', 4046.8564224], ACRES: ['area', 4046.8564224],
-    HECTARE: ['area', 10000], HECTARES: ['area', 10000]
+    HECTARE: ['area', 10000], HECTARES: ['area', 10000],
+    // Volume -> cubic meters
+    'CU M': ['vol', 1], 'CU FT': ['vol', 0.028316846592], 'CU IN': ['vol', 0.000016387064],
+    'CU YD': ['vol', 0.764554857984], LITER: ['vol', 0.001], LITERS: ['vol', 0.001],
+    GALLON: ['vol', 0.003785411784], GALLONS: ['vol', 0.003785411784],
+    // Time -> seconds
+    SECOND: ['time', 1], SECONDS: ['time', 1], MINUTE: ['time', 60], MINUTES: ['time', 60],
+    HOUR: ['time', 3600], HOURS: ['time', 3600], DAY: ['time', 86400], DAYS: ['time', 86400],
+    // Mass -> kilograms
+    GRAM: ['mass', 0.001], GRAMS: ['mass', 0.001], KG: ['mass', 1], KILOGRAM: ['mass', 1], KILOGRAMS: ['mass', 1],
+    POUND: ['mass', 0.45359237], POUNDS: ['mass', 0.45359237], OUNCE: ['mass', 0.028349523125], OUNCES: ['mass', 0.028349523125]
   };
   def('CVUNIT', ([val, fromStr, toStr]) => {
     const f = UNIT_MAP[strVal(fromStr, 'cvunit').trim().toUpperCase()];

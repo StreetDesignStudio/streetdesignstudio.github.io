@@ -912,6 +912,21 @@ function entityToPrimitives(ent, db) {
       ? { kind: 'ARC', center: s.center, radius: s.radius, startAngle: s.startAngle, sweep: s.sweep, full: false }
       : { kind: 'LINE', p0: s.w0 || s.p0, p1: s.w1 || s.p1 });
   }
+  if (t === 'ELLIPSE' || t === 'SPLINE') {
+    const sp = curveStartParam(ent, db);
+    const ep = curveEndParam(ent, db);
+    if (sp !== null && ep !== null && ep > sp) {
+      const steps = 64;
+      const out = [];
+      let prev = curvePointAtParam(ent, sp, db);
+      for (let i = 1; i <= steps; i++) {
+        const cur = curvePointAtParam(ent, sp + (ep - sp) * (i / steps), db);
+        if (prev && cur) out.push({ kind: 'LINE', p0: prev, p1: cur, tessellated: true });
+        prev = cur;
+      }
+      return out;
+    }
+  }
   return [];
 }
 
@@ -930,16 +945,16 @@ export function intersectEntities(ent1, ent2, extendOption = 0, db = null) {
     for (const b of prims2) {
       let found = [];
       if (a.kind === 'LINE' && b.kind === 'LINE') {
-        found = intersectLineLine2D(a.p0, a.p1, b.p0, b.p1, ext1 || a.xline, ext2 || b.xline);
+        found = intersectLineLine2D(a.p0, a.p1, b.p0, b.p1, (!a.tessellated && ext1) || a.xline, (!b.tessellated && ext2) || b.xline);
       } else if (a.kind === 'LINE' && b.kind === 'ARC') {
-        found = intersectLineArc2D(a.p0, a.p1, b.center, b.radius, b.startAngle, b.sweep, b.full, ext1 || a.xline, ext2);
+        found = intersectLineArc2D(a.p0, a.p1, b.center, b.radius, b.startAngle, b.sweep, b.full, (!a.tessellated && ext1) || a.xline, ext2);
       } else if (a.kind === 'ARC' && b.kind === 'LINE') {
-        found = intersectLineArc2D(b.p0, b.p1, a.center, a.radius, a.startAngle, a.sweep, a.full, ext2 || b.xline, ext1);
+        found = intersectLineArc2D(b.p0, b.p1, a.center, a.radius, a.startAngle, a.sweep, a.full, (!b.tessellated && ext2) || b.xline, ext1);
       } else if (a.kind === 'ARC' && b.kind === 'ARC') {
         found = intersectArcArc2D(a.center, a.radius, a.startAngle, a.sweep, a.full, b.center, b.radius, b.startAngle, b.sweep, b.full, ext1, ext2);
       }
       for (const p of found) {
-        if (!pts.some(q => dist3(p, q) < 1e-7)) {
+        if (!pts.some(q => dist3(p, q) < 1e-4)) {
           pts.push(p);
         }
       }
@@ -1002,11 +1017,20 @@ export function entityBoundingBox(ent, db = null) {
   } else if (t === 'TEXT' || t === 'MTEXT' || t === 'ATTRIB' || t === 'ATTDEF') {
     const p = getDxfValue(ent.dxf, 10) || [0, 0, 0];
     const h = getDxfValue(ent.dxf, 40) || 1.0;
-    const txt = getDxfValue(ent.dxf, 1) || '';
+    const chunks = t === 'MTEXT' ? ent.dxf.filter(([c]) => c === 3).map(([, v]) => String(v || '')) : [];
+    const txt = chunks.join('') + String(getDxfValue(ent.dxf, 1) || '');
     const w = Math.max(h, txt.length * h * 0.65);
     const ang = getDxfValue(ent.dxf, 50) || 0;
     const ca = Math.cos(ang), sa = Math.sin(ang);
-    for (const [lx, ly] of [[0, 0], [w, 0], [w, h], [0, h]]) {
+    let x0 = 0, x1 = w, y0 = 0, y1 = h;
+    if (t === 'MTEXT') {
+      const att = getDxfValue(ent.dxf, 71) || 1; // 1..3 top, 4..6 middle, 7..9 bottom
+      const col = ((att - 1) % 3); // 0=left, 1=center, 2=right
+      const row = Math.floor((att - 1) / 3); // 0=top, 1=mid, 2=bot
+      x0 = col === 0 ? 0 : (col === 1 ? -w / 2 : -w); x1 = x0 + w;
+      y0 = row === 0 ? -h : (row === 1 ? -h / 2 : 0); y1 = y0 + h;
+    }
+    for (const [lx, ly] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) {
       add([p[0] + lx * ca - ly * sa, p[1] + lx * sa + ly * ca, p[2] || 0]);
     }
   } else if (t === 'INSERT') {
@@ -1056,16 +1080,47 @@ export function entityBoundingBox(ent, db = null) {
     for (const [code, val] of ent.dxf) {
       if ((code === 10 || code === 11 || code === 13 || code === 14) && Array.isArray(val)) add(val);
     }
-  } else if (t === 'HATCH' || t === 'WIPEOUT' || t === 'IMAGE') {
+  } else if (t === 'SOLID' || t === '3DFACE') {
+    for (const [code, val] of ent.dxf) {
+      if ((code === 10 || code === 11 || code === 12 || code === 13) && Array.isArray(val)) add(val);
+    }
+  } else if (t === 'HATCH' || t === 'WIPEOUT') {
     for (const [code, val] of ent.dxf) {
       if ((code === 10 || code === 11 || code === 12 || code === 14) && Array.isArray(val)) add(val);
     }
-  } else if (t === 'ELLIPSE' || t === 'SPLINE') {
+  } else if (t === 'IMAGE') {
+    const p = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const sz = getDxfValue(ent.dxf, 13) || [10, 10, 0];
+    const w = ent.imageWidth ?? sz[0] ?? 10;
+    const h = ent.imageHeight ?? sz[1] ?? 10;
+    add(p);
+    add([p[0] + w, p[1] + h, p[2] || 0]);
+  } else if (t === 'ELLIPSE') {
+    const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const maj = getDxfValue(ent.dxf, 11) || [1, 0, 0];
+    const ratio = getDxfValue(ent.dxf, 40) ?? 1.0;
+    const sp = getDxfValue(ent.dxf, 41) ?? 0.0;
+    const ep = getDxfValue(ent.dxf, 42) ?? TWO_PI;
+    if (Math.abs((ep - sp) - TWO_PI) < 1e-6) {
+      // Exact analytical closed-form bounding box for full (possibly rotated) ellipse
+      const a = Math.hypot(maj[0], maj[1]);
+      const b = a * ratio;
+      const phi = Math.atan2(maj[1], maj[0]);
+      const dx = Math.hypot(a * Math.cos(phi), b * Math.sin(phi));
+      const dy = Math.hypot(a * Math.sin(phi), b * Math.cos(phi));
+      add([c[0] - dx, c[1] - dy, c[2] || 0]);
+      add([c[0] + dx, c[1] + dy, c[2] || 0]);
+    } else {
+      for (let i = 0; i <= 64; i++) {
+        add(curvePointAtParam(ent, sp + (ep - sp) * (i / 64), db));
+      }
+    }
+  } else if (t === 'SPLINE') {
     const sp = curveStartParam(ent, db);
     const ep = curveEndParam(ent, db);
     if (sp !== null && ep !== null) {
-      for (let i = 0; i <= 32; i++) {
-        add(curvePointAtParam(ent, sp + (ep - sp) * (i / 32), db));
+      for (let i = 0; i <= 64; i++) {
+        add(curvePointAtParam(ent, sp + (ep - sp) * (i / 64), db));
       }
     }
   } else {

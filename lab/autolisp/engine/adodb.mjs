@@ -165,12 +165,21 @@ export class AdodbStream {
       return full;
     }
     if (numChars === -2) {
-      // adReadLine
-      const nl = full.indexOf('\n');
-      const line = nl >= 0 ? full.slice(0, nl).replace(/\r$/, '') : full;
-      const consumed = nl >= 0 ? full.slice(0, nl + 1) : full;
+      // adReadLine respecting LineSeparator (-1=adCRLF, 10=adLF, 13=adCR)
+      let line = full, consumed = full;
+      if (this.lineSeparator === 13) {
+        const cr = full.indexOf('\r');
+        if (cr >= 0) { line = full.slice(0, cr); consumed = full.slice(0, cr + 1); }
+      } else if (this.lineSeparator === 10) {
+        const lf = full.indexOf('\n');
+        if (lf >= 0) { line = full.slice(0, lf); consumed = full.slice(0, lf + 1); }
+      } else {
+        const crlf = full.indexOf('\r\n');
+        const lf = full.indexOf('\n');
+        if (crlf >= 0 && (lf < 0 || crlf <= lf)) { line = full.slice(0, crlf); consumed = full.slice(0, crlf + 2); }
+        else if (lf >= 0) { line = full.slice(0, lf).replace(/\r$/, ''); consumed = full.slice(0, lf + 1); }
+      }
       const encLen = encodeTextBytes(consumed, this.charset, false).length;
-      // Account for leading BOM if at position 0
       const bomLen = this.position === 0 ? this._detectBomLen() : 0;
       this.position = Math.min(this.buffer.length, this.position + bomLen + encLen);
       return line;
@@ -310,9 +319,11 @@ export function adodbInvokeMethod(session, streamObj, method, args, rawMode = fa
       stm.readText(-2);
       return NIL;
     case 'COPYTO': {
+      stm._requireOpen('CopyTo');
       const destObj = args[0];
       const dest = destObj?.kind === 'ADODB_STREAM' ? session.adodbStreams.get(destObj.ref) : null;
       if (!dest) throw new LispError('ADODB.Stream.CopyTo: destination must be an ADODB.Stream');
+      dest._requireOpen('CopyTo');
       const count = args[1] && isNum(args[1]) ? args[1].value : -1;
       const rem = stm.buffer.subarray(stm.position);
       const slice = count < 0 ? rem : rem.subarray(0, count);

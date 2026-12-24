@@ -122,7 +122,19 @@ export function executeExportLayout(session, srcDb, outPath) {
     const pairs = cloneDxfPairs(e.dxf);
     setDxfPair(pairs, 67, 0);
     setDxfPair(pairs, 410, 'Model');
-    outDb.addEntity(pairs, { space: 'Model', xdata: e.xdata, dynamicProps: e.dynamicProps, effectiveName: e.effectiveName });
+    const addedP = outDb.addEntity(pairs, { space: 'Model', xdata: e.xdata, dynamicProps: e.dynamicProps, effectiveName: e.effectiveName });
+    if (Array.isArray(e.subentities) && e.subentities.length > 0) {
+      addedP.subentities = [];
+      for (const sid of e.subentities) {
+        const sub = srcDb.getEntityById(sid);
+        if (!sub || sub.deleted) continue;
+        const sp = cloneDxfPairs(sub.dxf);
+        setDxfPair(sp, 67, 0);
+        setDxfPair(sp, 410, 'Model');
+        const subAdded = outDb.addEntity(sp, { space: 'Model', parentId: addedP.id, xdata: sub.xdata });
+        addedP.subentities.push(subAdded.id);
+      }
+    }
     paperEntCount++;
   }
 
@@ -130,6 +142,7 @@ export function executeExportLayout(session, srcDb, outPath) {
   const modelEnts = srcDb.getTopLevelEntities().filter(e => e.space.toUpperCase() === 'MODEL');
 
   for (const vp of viewports) {
+    if (vp.vpOn === false || getDxfValue(vp.dxf, 68) === 0) continue;
     viewportCount++;
     const pCtr = getDxfValue(vp.dxf, 10) || [5, 5, 0];
     const vpW = getDxfValue(vp.dxf, 40) || 10;
@@ -212,7 +225,21 @@ export function executeExportLayout(session, srcDb, outPath) {
         if (!boxIntersectsRect(bb, rect)) continue;
         const centerPt = [(bb.min[0] + bb.max[0]) / 2, (bb.min[1] + bb.max[1]) / 2];
         if (clipPoly && !pointInsideClip(centerPt, rect, clipPoly)) continue;
-        outDb.addEntity(tmp.dxf, { space: 'Model', dynamicProps: me.dynamicProps, effectiveName: me.effectiveName });
+        const addedM = outDb.addEntity(tmp.dxf, { space: 'Model', dynamicProps: me.dynamicProps, effectiveName: me.effectiveName });
+        if (Array.isArray(me.subentities) && me.subentities.length > 0) {
+          addedM.subentities = [];
+          for (const sid of me.subentities) {
+            const sub = srcDb.getEntityById(sid);
+            if (!sub || sub.deleted) continue;
+            const sp = cloneDxfPairs(sub.dxf);
+            setDxfPair(sp, 67, 0);
+            setDxfPair(sp, 410, 'Model');
+            const stmp = { id: 0, handle: '0', deleted: false, dxf: sp, subentities: null };
+            outDb.transformEntityByMatrix(stmp, mat);
+            const subAdded = outDb.addEntity(stmp.dxf, { space: 'Model', parentId: addedM.id, xdata: sub.xdata });
+            addedM.subentities.push(subAdded.id);
+          }
+        }
         modelFlattenedCount++;
       }
     }

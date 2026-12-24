@@ -168,13 +168,17 @@ export function importDxf(text, dbOpts = {}) {
         while (i < n && pairs[i][0] !== 0) lp.push(pairs[i++]);
         const name = getDxfValue(lp, 2);
         if (name) {
-          db.ensureLayer(name, {
+          const lyr = db.ensureLayer(name, {
             flags: getDxfValue(lp, 70) ?? 0,
             color: getDxfValue(lp, 62) ?? 7,
             linetype: getDxfValue(lp, 6) || 'Continuous',
             plottable: getDxfValue(lp, 290) ?? 1,
             lineweight: getDxfValue(lp, 370) ?? -3
           });
+          const rgb = getDxfValue(lp, 420);
+          if (rgb !== undefined) lyr.dxf.push([420, rgb]);
+          const cb = getDxfValue(lp, 430);
+          if (cb !== undefined) lyr.dxf.push([430, cb]);
         }
         continue;
       }
@@ -183,7 +187,20 @@ export function importDxf(text, dbOpts = {}) {
         const lp = [];
         while (i < n && pairs[i][0] !== 0) lp.push(pairs[i++]);
         const name = getDxfValue(lp, 2);
-        if (name) db.ensureLinetype(name, { description: getDxfValue(lp, 3) || '' });
+        if (name) {
+          const lt = db.ensureLinetype(name, { description: getDxfValue(lp, 3) || '' });
+          const patLen = getDxfValue(lp, 40);
+          if (patLen !== undefined) {
+            const idx = lt.dxf.findIndex(([c]) => c === 40);
+            if (idx >= 0) lt.dxf[idx] = [40, patLen]; else lt.dxf.push([40, patLen]);
+          }
+          const dashes = lp.filter(([c]) => c === 49);
+          if (dashes.length > 0) {
+            const idx73 = lt.dxf.findIndex(([c]) => c === 73);
+            if (idx73 >= 0) lt.dxf[idx73] = [73, dashes.length]; else lt.dxf.push([73, dashes.length]);
+            for (const d of dashes) lt.dxf.push([49, d[1]]);
+          }
+        }
         continue;
       }
       if (code === 0 && val === 'STYLE') {
@@ -191,7 +208,73 @@ export function importDxf(text, dbOpts = {}) {
         const sp = [];
         while (i < n && pairs[i][0] !== 0) sp.push(pairs[i++]);
         const name = getDxfValue(sp, 2);
-        if (name) db.ensureStyle(name, { font: getDxfValue(sp, 3) || 'txt.shx', height: getDxfValue(sp, 40) ?? 0 });
+        if (name) {
+          const st = db.ensureStyle(name, {
+            font: getDxfValue(sp, 3) || 'txt.shx',
+            height: getDxfValue(sp, 40) ?? 0
+          });
+          const wf = getDxfValue(sp, 41);
+          if (wf !== undefined) {
+            const idx = st.dxf.findIndex(([c]) => c === 41);
+            if (idx >= 0) st.dxf[idx] = [41, wf]; else st.dxf.push([41, wf]);
+          }
+          const ob = getDxfValue(sp, 50);
+          if (ob !== undefined) {
+            const idx = st.dxf.findIndex(([c]) => c === 50);
+            if (idx >= 0) st.dxf[idx] = [50, ob * DEG_TO_RAD]; else st.dxf.push([50, ob * DEG_TO_RAD]);
+          }
+          const bf = getDxfValue(sp, 4);
+          if (bf) {
+            const idx = st.dxf.findIndex(([c]) => c === 4);
+            if (idx >= 0) st.dxf[idx] = [4, bf]; else st.dxf.push([4, bf]);
+          }
+        }
+        continue;
+      }
+      if (code === 0 && val === 'DIMSTYLE') {
+        i++;
+        const dp = [];
+        while (i < n && pairs[i][0] !== 0) dp.push(pairs[i++]);
+        const name = getDxfValue(dp, 2);
+        if (name) {
+          const ds = db.ensureDimStyle(name);
+          for (const [c, v] of dp) {
+            if (c === 0 || c === 2 || c === 5 || c === 105) continue;
+            const idx = ds.dxf.findIndex(([kc]) => kc === c);
+            if (idx >= 0) ds.dxf[idx] = [c, v]; else ds.dxf.push([c, v]);
+          }
+        }
+        continue;
+      }
+      if (code === 0 && val === 'UCS') {
+        i++;
+        const up = [];
+        while (i < n && pairs[i][0] !== 0) up.push(pairs[i++]);
+        const cup = collapsePointTriples(up, 'UCS');
+        const name = getDxfValue(cup, 2);
+        if (name) {
+          const org = getDxfValue(cup, 10) || [0, 0, 0];
+          const xdir = getDxfValue(cup, 11) || [1, 0, 0];
+          const ydir = getDxfValue(cup, 12) || [0, 1, 0];
+          db.tables.UCS.set(name.toUpperCase(), {
+            name, org, xdir, ydir,
+            dxf: [[0, 'UCS'], [2, name], [70, 0], [10, org], [11, xdir], [12, ydir]]
+          });
+        }
+        continue;
+      }
+      if (code === 0 && val === 'VIEW') {
+        i++;
+        const vp = [];
+        while (i < n && pairs[i][0] !== 0) vp.push(pairs[i++]);
+        const cvp = collapsePointTriples(vp, 'VIEW');
+        const name = getDxfValue(cvp, 2);
+        if (name) {
+          db.tables.VIEW.set(name.toUpperCase(), {
+            name,
+            dxf: [[0, 'VIEW'], ...cvp]
+          });
+        }
         continue;
       }
       if (code === 0 && val === 'APPID') {
@@ -346,9 +429,33 @@ export function exportDxf(db) {
   // STYLE table
   p(0, 'TABLE'); p(2, 'STYLE'); p(70, db.tables.STYLE.size);
   for (const st of db.tables.STYLE.values()) {
-    for (const [c, v] of st.dxf) p(c, v);
+    for (const [c, v] of st.dxf) p(c, c === 50 ? v * RAD_TO_DEG : v);
   }
   p(0, 'ENDTAB');
+  // DIMSTYLE table
+  if (db.tables.DIMSTYLE?.size > 0) {
+    p(0, 'TABLE'); p(2, 'DIMSTYLE'); p(70, db.tables.DIMSTYLE.size);
+    for (const ds of db.tables.DIMSTYLE.values()) {
+      for (const [c, v] of ds.dxf) p(c, v);
+    }
+    p(0, 'ENDTAB');
+  }
+  // UCS table
+  if (db.tables.UCS?.size > 0) {
+    p(0, 'TABLE'); p(2, 'UCS'); p(70, db.tables.UCS.size);
+    for (const u of db.tables.UCS.values()) {
+      for (const [c, v] of u.dxf) p(c, v);
+    }
+    p(0, 'ENDTAB');
+  }
+  // VIEW table
+  if (db.tables.VIEW?.size > 0) {
+    p(0, 'TABLE'); p(2, 'VIEW'); p(70, db.tables.VIEW.size);
+    for (const vw of db.tables.VIEW.values()) {
+      for (const [c, v] of vw.dxf) p(c, v);
+    }
+    p(0, 'ENDTAB');
+  }
   // APPID table
   p(0, 'TABLE'); p(2, 'APPID'); p(70, db.tables.APPID.size);
   for (const app of db.tables.APPID.values()) {
@@ -388,11 +495,18 @@ export function exportDxf(db) {
   }
   p(0, 'ENDSEC');
 
-  // ENTITIES
+  // ENTITIES — emit top-level entities with their complex subentities (ATTRIB/VERTEX + SEQEND) grouped contiguously!
   p(0, 'SECTION'); p(2, 'ENTITIES');
   for (const ent of db.entities) {
-    if (ent.deleted) continue;
+    if (ent.deleted || ent.parentId) continue;
     emitEntity(ent);
+    if (Array.isArray(ent.subentities) && ent.subentities.length > 0) {
+      const subs = ent.subentities.map(id => db.getEntityById(id)).filter(s => s && !s.deleted);
+      const nonSeq = subs.filter(s => getDxfValue(s.dxf, 0) !== 'SEQEND');
+      const seqEnds = subs.filter(s => getDxfValue(s.dxf, 0) === 'SEQEND');
+      for (const s of nonSeq) emitEntity(s);
+      for (const s of seqEnds) emitEntity(s);
+    }
   }
   p(0, 'ENDSEC');
   p(0, 'EOF');

@@ -8,7 +8,7 @@
  * Plain ES module, zero DOM or Node dependencies.
  */
 import { isNil, isNum, listToArray, LispError } from './types.mjs';
-import { getDxfValue, getAllDxfValues, entityBoundingBox, pointInPolygon2D, intersectLineLine2D } from './geometry.mjs';
+import { getDxfValue, getAllDxfValues, entityBoundingBox, pointInPolygon2D, intersectLineLine2D, extractLwPolyVerts } from './geometry.mjs';
 
 // ---- AutoCAD wcmatch implementation (Autodesk AutoLISP Reference) ----
 
@@ -219,7 +219,10 @@ function matchTest(ent, test) {
     else if (code === 67) values.push(ent.space && ent.space.toUpperCase() !== 'MODEL' ? 1 : 0);
     else if (code === 410) values.push(ent.space || 'Model');
     else if (code === 70 || code === 71 || code === 72 || code === 73) values.push(0);
-    else if (code === 43 || code === 50 || code === 38) values.push(0.0);
+    else if (code === 43 || code === 50 || code === 38 || code === 39) values.push(0.0);
+    else if (code === 48) values.push(1.0);
+    else if (code === 370) values.push(-1);
+    else if (code === 210) values.push([0, 0, 1]);
     else return false;
   }
 
@@ -263,6 +266,24 @@ export function compileFilter(filterLisp) {
 
 // ---- Spatial Geometry Tests for W, C, WP, CP, F, Point-pick ----
 
+function getLinearSegments(ent) {
+  const type = getDxfValue(ent.dxf, 0);
+  if (type === 'LINE') {
+    const p1 = getDxfValue(ent.dxf, 10), p2 = getDxfValue(ent.dxf, 11);
+    return (p1 && p2) ? [[p1, p2]] : null;
+  }
+  if (type === 'LWPOLYLINE') {
+    const { verts, closed } = extractLwPolyVerts(ent.dxf);
+    if (verts.length < 2) return null;
+    if (verts.some(v => Math.abs(v.bulge || 0) > 1e-6)) return null; // bulged arcs fall back to bbox
+    const segs = [];
+    for (let i = 0; i < verts.length - 1; i++) segs.push([[verts[i].x, verts[i].y], [verts[i + 1].x, verts[i + 1].y]]);
+    if (closed && verts.length > 2) segs.push([[verts[verts.length - 1].x, verts[verts.length - 1].y], [verts[0].x, verts[0].y]]);
+    return segs;
+  }
+  return null;
+}
+
 export function entityInBox(ent, p1, p2, crossing, db) {
   const bb = entityBoundingBox(ent, db);
   if (!bb) return false;
@@ -270,13 +291,28 @@ export function entityInBox(ent, p1, p2, crossing, db) {
   const minY = Math.min(p1[1], p2[1]), maxY = Math.max(p1[1], p2[1]);
   if (crossing) {
     if (bb.max[0] < minX - 1e-9 || bb.min[0] > maxX + 1e-9 || bb.max[1] < minY - 1e-9 || bb.min[1] > maxY + 1e-9) return false;
-    // Exact geometric crossing check for CIRCLE so empty bounding-box corners don't false-hit!
+    // Exact geometric crossing check for CIRCLE, LINE, and straight LWPOLYLINE so empty bbox corners don't false-hit!
     if (getDxfValue(ent.dxf, 0) === 'CIRCLE') {
       const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
       const r = getDxfValue(ent.dxf, 40) || 0;
       const nx = Math.max(minX, Math.min(c[0], maxX));
       const ny = Math.max(minY, Math.min(c[1], maxY));
       return Math.hypot(c[0] - nx, c[1] - ny) <= r + 1e-9;
+    }
+    const segs = getLinearSegments(ent);
+    if (segs) {
+      const boxEdges = [
+        [[minX, minY], [maxX, minY]], [[maxX, minY], [maxX, maxY]],
+        [[maxX, maxY], [minX, maxY]], [[minX, maxY], [minX, minY]]
+      ];
+      const inB = (pt) => pt[0] >= minX - 1e-9 && pt[0] <= maxX + 1e-9 && pt[1] >= minY - 1e-9 && pt[1] <= maxY + 1e-9;
+      for (const [a, b] of segs) {
+        if (inB(a) || inB(b)) return true;
+        for (const [c, d] of boxEdges) {
+          if (intersectLineLine2D(a, b, c, d).length > 0) return true;
+        }
+      }
+      return false;
     }
     return true;
   }
@@ -321,6 +357,16 @@ export function entityHitByFence(ent, pts, db) {
       const dMin = Math.hypot(c[0] - (p0[0] + t * dx), c[1] - (p0[1] + t * dy));
       const dMax = Math.max(Math.hypot(c[0] - p0[0], c[1] - p0[1]), Math.hypot(c[0] - p1[0], c[1] - p1[1]));
       if (dMin <= r + 1e-9 && dMax >= r - 1e-9) return true;
+    }
+    return false;
+  }
+  const segs = getLinearSegments(ent);
+  if (segs) {
+    for (let s = 0; s < pts.length - 1; s++) {
+      const p0 = pts[s], p1 = pts[s + 1];
+      for (const [a, b] of segs) {
+        if (intersectLineLine2D(p0, p1, a, b).length > 0) return true;
+      }
     }
     return false;
   }

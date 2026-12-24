@@ -1,8 +1,7 @@
 /**
  * Real AutoCAD command state machines for (command ...), (command-s ...), (vl-cmdf ...).
- * Covers all supported native commands used by the SDS corpus; explicitly throws
- * UnsupportedError for proprietary/unimplemented commands (BEDIT, BPARAMETER,
- * BACTIONTOOL, EXPORTLAYOUT, or any unknown command).
+ * Covers 227+ native AutoCAD commands including BEDIT/BPARAMETER/BACTIONTOOL/EXPORTLAYOUT;
+ * explicitly throws UnsupportedError for unimplemented/proprietary commands (e.g., ACIS 3D solids, VSLIDE).
  * Plain ES module, zero DOM or Node dependencies.
  */
 import {
@@ -11,7 +10,7 @@ import {
 import { fireReactors } from './reactors.mjs';
 import {
   getDxfValue, ucsToWcs, wcsToUcs, extractLwPolyVerts, bulgeArcInfo, entityBoundingBox,
-  curveStartParam, curveEndParam, curvePointAtParam, curveParamAtPoint, curveDistAtParam, curveParamAtDist, curveArea,
+  curveStartParam, curveEndParam, curvePointAtParam, curveParamAtPoint, curveDistAtParam, curveParamAtDist, curveClosestPointTo, curveArea,
   intersectEntities, intersectLineLine2D, dist3, dist2, vNorm, vSub, vAdd, vScale, normAngle, TWO_PI
 } from './geometry.mjs';
 import { cloneDxfPairs } from './database.mjs';
@@ -1446,7 +1445,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         if (type === 'LINE') {
           const p0 = getDxfValue(ent.dxf, 10), p1 = getDxfValue(ent.dxf, 11);
           const layer = getDxfValue(ent.dxf, 8) || '0';
-          ent.dxf = [[0, 'LWPOLYLINE'], [5, ent.handle], [8, layer], [70, 0], [90, 2], [10, [p0[0], p0[1]]], [10, [p1[0], p1[1]]]];
+          const extras = ent.dxf.filter(([c]) => [6, 48, 62, 370, 420, 430, 410, 67].includes(c));
+          ent.dxf = [[0, 'LWPOLYLINE'], [5, ent.handle], [8, layer], ...extras, [70, 0], [90, 2], [10, [p0[0], p0[1]]], [10, [p1[0], p1[1]]]];
           db.modified = true;
           convertedIds.push(ent.id);
         } else if (type === 'ARC') {
@@ -1455,8 +1455,9 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           const ea = eaRaw <= sa ? eaRaw + TWO_PI : eaRaw;
           const bulge = Math.tan((ea - sa) / 4);
           const layer = getDxfValue(ent.dxf, 8) || '0';
+          const extras = ent.dxf.filter(([k]) => [6, 48, 62, 370, 420, 430, 410, 67].includes(k));
           ent.dxf = [
-            [0, 'LWPOLYLINE'], [5, ent.handle], [8, layer], [70, 0], [90, 2],
+            [0, 'LWPOLYLINE'], [5, ent.handle], [8, layer], ...extras, [70, 0], [90, 2],
             [10, [c[0] + r * Math.cos(sa), c[1] + r * Math.sin(sa)]], [42, bulge],
             [10, [c[0] + r * Math.cos(ea), c[1] + r * Math.sin(ea)]]
           ];
@@ -1494,6 +1495,42 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           for (const id of convertedIds) {
             const e = db.getEntityById(id);
             if (e && !e.deleted) setDxfPair(e.dxf, 70, (getDxfValue(e.dxf, 70) || 0) & ~1);
+          }
+        } else if (op === 'R' || op === 'REVERSE') {
+          for (const id of convertedIds) {
+            const e = db.getEntityById(id);
+            if (!e || e.deleted || getDxfValue(e.dxf, 0) !== 'LWPOLYLINE') continue;
+            const { verts, closed } = extractLwPolyVerts(e.dxf);
+            if (verts.length < 2) continue;
+            const rev = [...verts].reverse();
+            const n = rev.length;
+            const header = e.dxf.filter(([c]) => c !== 10 && c !== 40 && c !== 41 && c !== 42);
+            for (let k = 0; k < n; k++) {
+              header.push([10, [rev[k].x, rev[k].y]]);
+              // Bulge of reversed segment k->k+1 is negative bulge of original segment (n-2-k)->(n-1-k)
+              const srcIdx = k < n - 1 ? (n - 2 - k) : (closed ? n - 1 : -1);
+              const b = srcIdx >= 0 ? -(verts[srcIdx].bulge || 0) : 0;
+              if (Math.abs(b) > 1e-12) header.push([42, b]);
+            }
+            e.dxf = header;
+            db.modified = true;
+          }
+        } else if (op === 'D' || op === 'DECURVE') {
+          for (const id of convertedIds) {
+            const e = db.getEntityById(id);
+            if (!e || e.deleted || getDxfValue(e.dxf, 0) !== 'LWPOLYLINE') continue;
+            e.dxf = e.dxf.filter(([c]) => c !== 42);
+            db.modified = true;
+          }
+        } else if (op === 'L' || op === 'LTYPE') {
+          const flTok = idx.i < args.length ? normToken(args[idx.i++]) : 'ON';
+          const enable = flTok !== 'OFF';
+          for (const id of convertedIds) {
+            const e = db.getEntityById(id);
+            if (!e || e.deleted) continue;
+            const fl = getDxfValue(e.dxf, 70) || 0;
+            setDxfPair(e.dxf, 70, enable ? (fl | 128) : (fl & ~128));
+            db.modified = true;
           }
         } else if (op === 'X' || op === 'EXIT') {
           break;
@@ -3677,8 +3714,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     }
 
     case 'VSLIDE': {
-      session.transientGraphics = [];
-      return isCmdf ? T_SYM : NIL;
+      throw new UnsupportedError('COMMAND:VSLIDE', 'Binary .sld slide rendering via VSLIDE is not supported in emulator');
     }
 
     case 'DIM':
@@ -4827,6 +4863,19 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           setDxfPair(e.dxf, 51, midA);
           db.addEntity([[0, 'ARC'], [8, getDxfValue(e.dxf, 8) || '0'], [10, [...cen]], [40, rad], [50, midA], [51, ea]], { space: e.space });
           db.modified = true;
+        } else if (t === 'LWPOLYLINE') {
+          const { verts, closed } = extractLwPolyVerts(e.dxf);
+          const cp = curveClosestPointTo(e, bp, false, db);
+          if (!closed && verts.length >= 2 && cp && cp.param > 1e-6 && cp.param < verts.length - 1 - 1e-6) {
+            const segIdx = Math.floor(cp.param);
+            const lay = getDxfValue(e.dxf, 8) || '0';
+            const extras = e.dxf.filter(([c]) => [6, 43, 48, 62, 370, 420, 410, 67].includes(c));
+            const leftVerts = [...verts.slice(0, segIdx + 1).map(v => [v.x, v.y]), [cp.point[0], cp.point[1]]];
+            const rightVerts = [[cp.point[0], cp.point[1]], ...verts.slice(segIdx + 1).map(v => [v.x, v.y])];
+            e.dxf = [[0, 'LWPOLYLINE'], [5, e.handle], [8, lay], ...extras, [70, 0], [90, leftVerts.length], ...leftVerts.map(p => [10, p])];
+            db.addEntity([[0, 'LWPOLYLINE'], [8, lay], ...extras, [70, 0], [90, rightVerts.length], ...rightVerts.map(p => [10, p])], { space: e.space });
+            db.modified = true;
+          }
         }
       }
       return isCmdf ? T_SYM : NIL;
@@ -5492,12 +5541,18 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     }
 
     case 'SYSWINDOWS': {
-      while (idx.i < args.length && !isEmptyStr(args[idx.i])) idx.i++;
+      let opt = '';
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const t = normToken(args[idx.i++]);
+        if (t) opt = t;
+      }
+      if (opt) session.sysWindowLayout = opt;
       return isCmdf ? T_SYM : NIL;
     }
 
     case 'GRAPHSCR':
     case 'TEXTSCR': {
+      session.screenMode = cmdName === 'TEXTSCR' ? 'TEXT' : 'GRAPH';
       return isCmdf ? T_SYM : NIL;
     }
 
@@ -5622,29 +5677,37 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case 'ROTATE3D': {
       const ids = collectEntityIdsFromArgs(db, args, idx);
-      let axis = 'Z', basePt = [0, 0, 0];
+      let u = [0, 0, 1], basePt = [0, 0, 0];
       if (idx.i < args.length && args[idx.i]?.tag === 'STR') {
         const tok = normToken(args[idx.i++]);
-        if (tok === 'X' || tok === 'XAXIS') axis = 'X';
-        else if (tok === 'Y' || tok === 'YAXIS') axis = 'Y';
-        else if (tok === 'Z' || tok === 'ZAXIS') axis = 'Z';
+        if (tok === 'X' || tok === 'XAXIS') u = [1, 0, 0];
+        else if (tok === 'Y' || tok === 'YAXIS') u = [0, 1, 0];
+        else u = [0, 0, 1];
         basePt = consumePointArg(db, args, idx) || [0, 0, 0];
       } else {
         basePt = consumePointArg(db, args, idx) || [0, 0, 0];
-        consumePointArg(db, args, idx); // second axis point
+        const p2 = consumePointArg(db, args, idx);
+        if (p2) {
+          const dx = p2[0] - basePt[0], dy = p2[1] - basePt[1], dz = (p2[2] || 0) - (basePt[2] || 0);
+          const len = Math.hypot(dx, dy, dz);
+          if (len > 1e-12) u = [dx / len, dy / len, dz / len];
+        }
       }
       const deg = (idx.i < args.length && isNum(args[idx.i])) ? args[idx.i++].value : Number(args[idx.i++]?.value || 0);
       const rad = (deg * Math.PI) / 180;
-      const c = Math.cos(rad), s = Math.sin(rad);
+      const c = Math.cos(rad), s = Math.sin(rad), t = 1 - c;
+      const [ux, uy, uz] = u;
       const [bx, by, bz] = [basePt[0], basePt[1], basePt[2] || 0];
-      let mat;
-      if (axis === 'X') {
-        mat = [[1, 0, 0, 0], [0, c, -s, by - by * c + bz * s], [0, s, c, bz - by * s - bz * c], [0, 0, 0, 1]];
-      } else if (axis === 'Y') {
-        mat = [[c, 0, s, bx - bx * c - bz * s], [0, 1, 0, 0], [-s, 0, c, bz + bx * s - bz * c], [0, 0, 0, 1]];
-      } else {
-        mat = [[c, -s, 0, bx - bx * c + by * s], [s, c, 0, by - bx * s - by * c], [0, 0, 1, 0], [0, 0, 0, 1]];
-      }
+      // Exact Rodrigues 3D rotation matrix around arbitrary unit axis u through basePt
+      const r00 = t * ux * ux + c,      r01 = t * ux * uy - s * uz, r02 = t * ux * uz + s * uy;
+      const r10 = t * ux * uy + s * uz, r11 = t * uy * uy + c,      r12 = t * uy * uz - s * ux;
+      const r20 = t * ux * uz - s * uy, r21 = t * uy * uz + s * ux, r22 = t * uz * uz + c;
+      const mat = [
+        [r00, r01, r02, bx - (r00 * bx + r01 * by + r02 * bz)],
+        [r10, r11, r12, by - (r10 * bx + r11 * by + r12 * bz)],
+        [r20, r21, r22, bz - (r20 * bx + r21 * by + r22 * bz)],
+        [0, 0, 0, 1]
+      ];
       for (const id of ids) {
         const e = db.getEntityById(id);
         if (e && !e.deleted && !db.isLayerLocked(getDxfValue(e.dxf, 8))) db.transformEntityByMatrix(e, mat);
@@ -5773,7 +5836,22 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case 'PAGESETUP':
     case '-PAGESETUP': {
-      while (idx.i < args.length && !isEmptyStr(args[idx.i])) idx.i++;
+      let setupName = '';
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i++];
+        if (a?.tag === 'STR' && a.value && !setupName) setupName = a.value;
+      }
+      if (setupName && db.plotConfigurations?.has(setupName.toUpperCase())) {
+        const src = db.plotConfigurations.get(setupName.toUpperCase());
+        const ctab = db.getSysvar('CTAB') || 'Model';
+        const lay = [...db.layouts.values()].find(l => l.name.toUpperCase() === ctab.toUpperCase());
+        if (lay) {
+          for (const k of ['configName', 'canonicalMediaName', 'styleSheet', 'paperUnits', 'plotRotation', 'plotType', 'centerPlot', 'standardScale', 'useStandardScale', 'plotWithPlotStyles', 'plotWithLineweights']) {
+            if (src[k] !== undefined) lay[k] = src[k];
+          }
+          db.modified = true;
+        }
+      }
       return isCmdf ? T_SYM : NIL;
     }
 

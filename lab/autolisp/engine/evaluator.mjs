@@ -421,8 +421,11 @@ export class Evaluator {
   resolveCallable(fn) {
     if (fn && fn.tag === 'SYM') {
       let resolved = this.env.get(fn.name);
-      if (isNil(resolved) && fn.name.startsWith('VLA-')) {
-        resolved = resolveVlaDynamicSubr(this.session, fn.name);
+      if (isNil(resolved)) {
+        if (fn.name === 'AND') return { tag: 'SUBR', name: 'AND', fn: (args) => args.every(isTruthy) ? T_SYM : NIL };
+        if (fn.name === 'OR') return { tag: 'SUBR', name: 'OR', fn: (args) => args.some(isTruthy) ? T_SYM : NIL };
+        if (fn.name === 'PROGN') return { tag: 'SUBR', name: 'PROGN', fn: (args) => args.length ? args[args.length - 1] : NIL };
+        if (fn.name.startsWith('VLA-')) resolved = resolveVlaDynamicSubr(this.session, fn.name);
       }
       return resolved ?? NIL;
     }

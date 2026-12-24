@@ -113,7 +113,9 @@ function acadEntityToDxf(ent) {
       [1, String(ent.value ?? '')],
       [50, Number(ent.rotation) || 0],
       [41, Number(ent.widthFactor) || 1],
+      [51, Number(ent.obliqueAngle) || 0],
       [7, ent.style?.name || 'Standard'],
+      [71, Number(ent.mirror ?? ent._mirror) || 0],
       [72, Number(ent.horizontalAlignment) || 0],
       [73, Number(ent.verticalAlignment) || 0]
     ];
@@ -158,6 +160,16 @@ function acadEntityToDxf(ent) {
       [13, xyzArr(ent.fourthCorner || ent.thirdCorner)]
     ];
   }
+  if (cls === 'Face3D' || objName === '3DFACE') {
+    return [
+      [0, '3DFACE'], ...common,
+      [10, xyzArr(ent.firstCorner)],
+      [11, xyzArr(ent.secondCorner)],
+      [12, xyzArr(ent.thirdCorner)],
+      [13, xyzArr(ent.fourthCorner || ent.thirdCorner)],
+      [70, Number(ent.flags) || 0]
+    ];
+  }
   if (cls === 'Point' || objName === 'POINT') {
     return [[0, 'POINT'], ...common, [10, xyzArr(ent.location)]];
   }
@@ -172,8 +184,19 @@ function acadEntityToDxf(ent) {
     ];
   }
   if (cls === 'Spline' || objName === 'SPLINE') {
-    const pairs = [[0, 'SPLINE'], ...common, [70, ent.isClosed ? 1 : 8], [71, Number(ent.degree) || 3]];
-    for (const cp of ent.controlPoints || []) pairs.push([10, xyzArr(cp)]);
+    const cps = ent.controlPoints || [];
+    const fps = ent.fitPoints || [];
+    const ks = ent.knots || [];
+    const ws = ent.weights || [];
+    const flags = Number(ent._flags ?? (ent.isClosed ? 1 : 8)) || 8;
+    const pairs = [[0, 'SPLINE'], ...common, [70, flags], [71, Number(ent.degree) || 3], [72, ks.length], [73, cps.length], [74, fps.length]];
+    if (ent.fitTolerance) pairs.push([44, Number(ent.fitTolerance)]);
+    if (ent.startTangent) pairs.push([12, xyzArr(ent.startTangent)]);
+    if (ent.endTangent) pairs.push([13, xyzArr(ent.endTangent)]);
+    for (const k of ks) pairs.push([40, Number(k) || 0]);
+    for (const w of ws) pairs.push([41, Number(w) || 1]);
+    for (const cp of cps) pairs.push([10, xyzArr(cp)]);
+    for (const fp of fps) pairs.push([11, xyzArr(fp)]);
     return pairs;
   }
   if (cls === 'Hatch' || objName === 'HATCH') {
@@ -221,6 +244,15 @@ function acadEntityToDxf(ent) {
   }
   if (cls === 'Ray' || cls === 'XLine' || objName === 'RAY' || objName === 'XLINE') {
     return [[0, objName === 'RAY' || cls === 'Ray' ? 'RAY' : 'XLINE'], ...common, [10, xyzArr(ent.startPoint)], [11, xyzArr(ent.direction)]];
+  }
+  if (cls === 'Leader' || objName === 'LEADER') {
+    const pairs = [
+      [0, 'LEADER'], ...common,
+      [71, ent.arrowHeadEnabled === false ? 0 : 1],
+      [72, Number(ent.pathType) || 0]
+    ];
+    for (const v of ent.vertices || []) pairs.push([10, xyzArr(v)]);
+    return pairs;
   }
   if (cls === 'MultiLeader' || objName === 'MULTILEADER') {
     return [[0, 'MULTILEADER'], ...common, [10, xyzArr(ent.contextData?.basePoint || [0, 0, 0])], [12, xyzArr(ent.contextData?.textLocation || [5, 5, 0])], [304, String(ent.contextData?.textLabel || '')]];
@@ -668,6 +700,11 @@ function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null) {
     o.value = String(getDxfValue(ent.dxf, 1) ?? '');
     o.rotation = Number(getDxfValue(ent.dxf, 50)) || 0;
     o.widthFactor = Number(getDxfValue(ent.dxf, 41)) || 1;
+    o.obliqueAngle = Number(getDxfValue(ent.dxf, 51)) || 0;
+    o.horizontalAlignment = Number(getDxfValue(ent.dxf, 72)) || 0;
+    o.verticalAlignment = Number(getDxfValue(ent.dxf, 73)) || 0;
+    const g71 = Number(getDxfValue(ent.dxf, 71)) || 0;
+    if (g71) o._mirror = g71;
     return applyCommon(o);
   }
   if (type === 'MTEXT') {
@@ -676,8 +713,13 @@ function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null) {
     o.insertPoint = new acad.XYZ(p0[0], p0[1], p0[2] || 0);
     o.height = Number(getDxfValue(ent.dxf, 40)) || 2.5;
     o.rectangleWidth = Number(getDxfValue(ent.dxf, 41)) || 0;
-    o.value = String(getDxfValue(ent.dxf, 1) ?? '');
+    const chunks = ent.dxf.filter(p => p[0] === 3).map(p => String(p[1] ?? '')).join('');
+    o.value = chunks + String(getDxfValue(ent.dxf, 1) ?? '');
     o.rotation = Number(getDxfValue(ent.dxf, 50)) || 0;
+    const g71 = getDxfValue(ent.dxf, 71);
+    if (g71 !== undefined) o.attachmentPoint = Number(g71);
+    const g72 = getDxfValue(ent.dxf, 72);
+    if (g72 !== undefined) o.drawingDirection = Number(g72);
     return applyCommon(o);
   }
   if (type === 'ATTDEF') {
@@ -722,6 +764,38 @@ function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null) {
     o.fourthCorner = new acad.XYZ(p3[0], p3[1], p3[2] || 0);
     return applyCommon(o);
   }
+  if (type === '3DFACE') {
+    const o = new acad.Face3D();
+    const p0 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const p1 = getDxfValue(ent.dxf, 11) || p0;
+    const p2 = getDxfValue(ent.dxf, 12) || p1;
+    const p3 = getDxfValue(ent.dxf, 13) || p2;
+    o.firstCorner = new acad.XYZ(p0[0], p0[1], p0[2] || 0);
+    o.secondCorner = new acad.XYZ(p1[0], p1[1], p1[2] || 0);
+    o.thirdCorner = new acad.XYZ(p2[0], p2[1], p2[2] || 0);
+    o.fourthCorner = new acad.XYZ(p3[0], p3[1], p3[2] || 0);
+    o.flags = Number(getDxfValue(ent.dxf, 70)) || 0;
+    return applyCommon(o);
+  }
+  if (type === 'SPLINE') {
+    const o = new acad.Spline();
+    o.degree = Number(getDxfValue(ent.dxf, 71)) || 3;
+    const cps = ent.dxf.filter(p => p[0] === 10 && Array.isArray(p[1])).map(p => p[1]);
+    const fps = ent.dxf.filter(p => p[0] === 11 && Array.isArray(p[1])).map(p => p[1]);
+    const ks = ent.dxf.filter(p => p[0] === 40).map(p => Number(p[1]) || 0);
+    const ws = ent.dxf.filter(p => p[0] === 41).map(p => Number(p[1]) || 1);
+    for (const p of cps) o.controlPoints.push(new acad.XYZ(p[0], p[1], p[2] || 0));
+    for (const p of fps) o.fitPoints.push(new acad.XYZ(p[0], p[1], p[2] || 0));
+    for (const k of ks) o.knots.push(k);
+    for (const w of ws) o.weights.push(w);
+    const st = getDxfValue(ent.dxf, 12);
+    const en = getDxfValue(ent.dxf, 13);
+    if (Array.isArray(st)) o.startTangent = new acad.XYZ(st[0], st[1], st[2] || 0);
+    if (Array.isArray(en)) o.endTangent = new acad.XYZ(en[0], en[1], en[2] || 0);
+    const ft = getDxfValue(ent.dxf, 44);
+    if (ft !== undefined) o.fitTolerance = Number(ft) || 0;
+    return applyCommon(o);
+  }
   if (type === 'POINT') {
     const o = new acad.Point();
     const p = getDxfValue(ent.dxf, 10) || [0, 0, 0];
@@ -748,30 +822,54 @@ function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null) {
     return applyCommon(o);
   }
   if (type === 'HATCH') {
-    // Emit boundary polyline inside hatch or fallback closed LwPolyline if no hatch paths constructible
+    const o = new acad.Hatch();
+    const patName = String(getDxfValue(ent.dxf, 2) || 'ANSI31');
+    o.isSolid = (Number(getDxfValue(ent.dxf, 70)) || 0) === 1 || patName.toUpperCase() === 'SOLID';
+    o.isAssociative = (Number(getDxfValue(ent.dxf, 71)) || 0) === 1;
+    o.pattern = new acad.HatchPattern(patName);
+    o.patternScale = Number(getDxfValue(ent.dxf, 41)) || 1.0;
+    o.patternAngle = Number(getDxfValue(ent.dxf, 52)) || 0.0;
     const pts = ent.dxf.filter(([c, v]) => c === 10 && Array.isArray(v)).map(([, v]) => v);
     if (pts.length >= 3) {
-      const o = new acad.LwPolyline();
-      o.isClosed = true;
-      for (const p of pts) o.vertices.push(new acad.LwPolylineVertex(new acad.XY(p[0], p[1]), 0, 0, 0));
-      return applyCommon(o);
+      const bp = new acad.HatchBoundaryPath();
+      const pe = new acad.HatchBoundaryPathPolyline();
+      pe.isClosed = true;
+      for (const p of pts) pe.vertices.push(new acad.XYZ(p[0], p[1], 0));
+      bp.edges.push(pe);
+      o.paths.push(bp);
     }
-    return null;
+    return applyCommon(o);
   }
-  if (type === 'MULTILEADER' || type === 'LEADER') {
+  if (type === 'LEADER') {
+    const o = new acad.Leader();
+    o.arrowHeadEnabled = (getDxfValue(ent.dxf, 71) ?? 1) !== 0;
+    o.pathType = Number(getDxfValue(ent.dxf, 72)) || 0;
+    const pts = ent.dxf.filter(([c, v]) => c === 10 && Array.isArray(v)).map(([, v]) => v);
+    for (const p of pts) o.vertices.push(new acad.XYZ(p[0], p[1], p[2] || 0));
+    if (o.vertices.length < 2) {
+      o.vertices.push(new acad.XYZ(0, 0, 0), new acad.XYZ(5, 5, 0));
+    }
+    return applyCommon(o);
+  }
+  if (type === 'MULTILEADER') {
     const p0 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
     const p1 = getDxfValue(ent.dxf, 12) || [p0[0] + 5, p0[1] + 5, 0];
-    const o = new acad.Line();
-    o.startPoint = new acad.XYZ(p0[0], p0[1], p0[2] || 0);
-    o.endPoint = new acad.XYZ(p1[0], p1[1], p1[2] || 0);
+    const o = new acad.Leader();
+    o.vertices.push(new acad.XYZ(p0[0], p0[1], p0[2] || 0), new acad.XYZ(p1[0], p1[1], p1[2] || 0));
     return applyCommon(o);
   }
   if (type === 'DIMENSION') {
     const p0 = getDxfValue(ent.dxf, 13) || getDxfValue(ent.dxf, 10) || [0, 0, 0];
     const p1 = getDxfValue(ent.dxf, 14) || getDxfValue(ent.dxf, 11) || [10, 0, 0];
-    const o = new acad.Line();
-    o.startPoint = new acad.XYZ(p0[0], p0[1], p0[2] || 0);
-    o.endPoint = new acad.XYZ(p1[0], p1[1], p1[2] || 0);
+    const defPt = getDxfValue(ent.dxf, 10) || p1;
+    const midPt = getDxfValue(ent.dxf, 11) || [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, 0];
+    const o = new acad.DimensionAligned();
+    o.firstPoint = new acad.XYZ(p0[0], p0[1], p0[2] || 0);
+    o.secondPoint = new acad.XYZ(p1[0], p1[1], p1[2] || 0);
+    o.definitionPoint = new acad.XYZ(defPt[0], defPt[1], defPt[2] || 0);
+    o.textMiddlePoint = new acad.XYZ(midPt[0], midPt[1], midPt[2] || 0);
+    const txt = getDxfValue(ent.dxf, 1);
+    if (txt) o.text = String(txt);
     return applyCommon(o);
   }
   return null;

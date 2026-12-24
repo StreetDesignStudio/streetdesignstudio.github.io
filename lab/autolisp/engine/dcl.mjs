@@ -78,7 +78,11 @@ export function parseDcl(src) {
         const id = next().value;
         if (peek()?.type === '=') {
           next(); // =
-          const val = next().value;
+          let val = next().value;
+          // AutoCAD DCL concatenates adjacent string literals across whitespace/newlines
+          while (typeof val === 'string' && peek()?.type === 'STR') {
+            val += next().value;
+          }
           if (peek()?.type === ';') next();
           attrs[id] = val;
         } else if (peek()?.type === ';') {
@@ -148,6 +152,28 @@ export class DclManager {
     const radioParent = new Map();   // btnKey -> clusterKey
     const isRadioCluster = (t) => ['radio_column', 'radio_row', 'boxed_radio_column', 'boxed_radio_row'].includes(t);
 
+    const resolveNode = (node, depth = 0) => {
+      if (depth > 16 || !node) return node;
+      const proto = rec.dialogs.get(String(node.type || '').toLowerCase());
+      if (!proto || proto === node) {
+        return { ...node, children: (node.children || []).map(ch => resolveNode(ch, depth + 1)) };
+      }
+      const base = resolveNode(proto, depth + 1);
+      return {
+        ...base,
+        name: node.name || base.name,
+        attrs: { ...(base.attrs || {}), ...(node.attrs || {}) },
+        children: [
+          ...(base.children || []),
+          ...(node.children || []).map(ch => resolveNode(ch, depth + 1))
+        ]
+      };
+    };
+    const resolvedDef = {
+      ...def,
+      children: (def.children || []).map(ch => resolveNode(ch, 0))
+    };
+
     const walk = (node, activeClusterKey = null) => {
       let curCluster = activeClusterKey;
       if (node.attrs && node.attrs.key) {
@@ -197,7 +223,7 @@ export class DclManager {
       }
       for (const ch of node.children || []) walk(ch, curCluster);
     };
-    walk(def, null);
+    walk(resolvedDef, null);
 
     // Ensure every radio cluster with no explicit initial value defaults to its first radio_button
     for (const [ck, btns] of radioClusters.entries()) {
@@ -211,8 +237,8 @@ export class DclManager {
 
     this.active = {
       dclId,
-      name: def.name,
-      definition: def,
+      name: resolvedDef.name,
+      definition: resolvedDef,
       tiles,
       radioClusters,
       radioParent,
