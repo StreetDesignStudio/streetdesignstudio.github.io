@@ -203,6 +203,16 @@ export function registerReactorBuiltins(env, session) {
     return rec;
   });
   def('VLR-PERS-LIST', () => arrayToList(session.reactors.filter(r => r.persistent)));
+  def('VLR-NOTIFICATION', ([r]) => {
+    const rec = assertReactor(r, 'vlr-notification');
+    return sym(rec.notification || 'ACTIVE-DOCUMENT-ONLY');
+  });
+  def('VLR-SET-NOTIFICATION', ([r, mode]) => {
+    const rec = assertReactor(r, 'vlr-set-notification');
+    const nm = mode?.tag === 'SYM' ? mode.name.toUpperCase() : 'ACTIVE-DOCUMENT-ONLY';
+    rec.notification = nm === 'ALL-DOCUMENTS' ? 'ALL-DOCUMENTS' : 'ACTIVE-DOCUMENT-ONLY';
+    return rec;
+  });
   def('VLR-BEEP-REACTION', () => NIL);
   def('VLR-TRACE-REACTION', ([r, params]) => {
     session.print(`\n[VLR TRACE] ${r?.reactorType || 'REACTOR'}`);

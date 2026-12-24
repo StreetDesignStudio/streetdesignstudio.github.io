@@ -1,55 +1,56 @@
 {
-  "generatedAt": "2026-12-24T09:15:55.004Z",
-  "label": "iter-38-dimreassoc-menus",
-  "durationMs": 78033,
+  "generatedAt": "2026-12-24T10:10:40.502Z",
+  "label": "iter-46-wave24-5k-corpus",
+  "durationMs": 96679,
   "overall": {
-    "total": 3719,
-    "parsed": 3678,
+    "total": 4721,
+    "parsed": 4671,
     "parsedPct": 98.9,
-    "loaded": 3473,
-    "loadedPct": 93.4,
-    "filesWithCommands": 2928,
-    "commandsRun": 2156,
-    "commandsRunPctOfWithCmds": 73.6,
-    "outcomesProven": 1811,
-    "outcomesProvenPctOfWithCmds": 61.9,
-    "outcomesProvenPctOfTotal": 48.7
+    "loaded": 4426,
+    "loadedPct": 93.8,
+    "filesWithCommands": 3776,
+    "commandsRun": 2794,
+    "commandsRunPctOfWithCmds": 74,
+    "outcomesProven": 2415,
+    "outcomesProvenPctOfWithCmds": 64,
+    "outcomesProvenPctOfTotal": 51.2
   },
   "dev80": {
-    "total": 2976,
-    "parsed": 2949,
-    "parsedPct": 99.1,
-    "loaded": 2793,
-    "loadedPct": 93.9,
-    "filesWithCommands": 2356,
-    "commandsRun": 1729,
-    "commandsRunPctOfWithCmds": 73.4,
-    "outcomesProven": 1448,
-    "outcomesProvenPctOfWithCmds": 61.5,
-    "outcomesProvenPctOfTotal": 48.7
+    "total": 3773,
+    "parsed": 3737,
+    "parsedPct": 99,
+    "loaded": 3551,
+    "loadedPct": 94.1,
+    "filesWithCommands": 3030,
+    "commandsRun": 2238,
+    "commandsRunPctOfWithCmds": 73.9,
+    "outcomesProven": 1933,
+    "outcomesProvenPctOfWithCmds": 63.8,
+    "outcomesProvenPctOfTotal": 51.2
   },
   "heldOut20": {
-    "total": 743,
-    "parsed": 729,
-    "parsedPct": 98.1,
-    "loaded": 680,
-    "loadedPct": 91.5,
-    "filesWithCommands": 572,
-    "commandsRun": 427,
-    "commandsRunPctOfWithCmds": 74.7,
-    "outcomesProven": 363,
-    "outcomesProvenPctOfWithCmds": 63.5,
-    "outcomesProvenPctOfTotal": 48.9
+    "total": 948,
+    "parsed": 934,
+    "parsedPct": 98.5,
+    "loaded": 875,
+    "loadedPct": 92.3,
+    "filesWithCommands": 746,
+    "commandsRun": 556,
+    "commandsRunPctOfWithCmds": 74.5,
+    "outcomesProven": 482,
+    "outcomesProvenPctOfWithCmds": 64.6,
+    "outcomesProvenPctOfTotal": 50.8
   },
   "devErrorKinds": {
-    "CMD_ERROR": 289,
-    "CMD_UNSUPPORTED": 391,
-    "LOAD_LISP_ERROR": 75,
-    "LOAD_UNSUPPORTED": 71,
-    "CMD_STEP_LIMIT": 86,
-    "PARSE_ERROR": 27,
+    "CMD_ERROR": 344,
+    "CMD_UNSUPPORTED": 510,
+    "LOAD_LISP_ERROR": 86,
+    "LOAD_UNSUPPORTED": 88,
+    "CMD_STEP_LIMIT": 106,
+    "PARSE_ERROR": 36,
     "LOAD_STEP_LIMIT": 6,
-    "LOAD_EXIT": 4
+    "LOAD_EXIT": 6,
+    "CMD_OK": 1
   },
   "topMissingFunctionsDev80": [
     {
@@ -58,12 +59,12 @@
       "weightedScore": 50
     },
     {
-      "key": "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented)",
-      "files": 22,
-      "weightedScore": 22
+      "key": "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented)",
+      "files": 23,
+      "weightedScore": 23
     },
     {
-      "key": "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented)",
+      "key": "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented)",
       "files": 22,
       "weightedScore": 22
     },
@@ -79,8 +80,8 @@
     },
     {
       "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
-      "files": 14,
-      "weightedScore": 14
+      "files": 15,
+      "weightedScore": 15
     },
     {
       "key": "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator)",
@@ -89,7 +90,17 @@
     },
     {
       "key": "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator)",
-      "files": 5,
+      "files": 6,
+      "weightedScore": 12
+    },
+    {
+      "key": "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP)",
+      "files": 11,
+      "weightedScore": 11
+    },
+    {
+      "key": "FUNCTION:BR:SAVESYSVARS (AutoLISP function \"BR:SAVESYSVARS\" is not defined/implemented)",
+      "files": 10,
       "weightedScore": 10
     },
     {
@@ -108,6 +119,11 @@
       "weightedScore": 8
     },
     {
+      "key": "VLA-SENDCOMMAND (Asynchronous AutoCAD command-queue dispatch via vla-SendCommand requires native AutoCAD)",
+      "files": 4,
+      "weightedScore": 8
+    },
+    {
       "key": "VLA-GET-CENTROID (AcDbLine.CENTROID)",
       "files": 4,
       "weightedScore": 8
@@ -123,12 +139,12 @@
       "weightedScore": 7
     },
     {
-      "key": "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP)",
+      "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
       "files": 7,
       "weightedScore": 7
     },
     {
-      "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
+      "key": "FUNCTION:ACT:UNDO-START (AutoLISP function \"ACT:UNDO-START\" is not defined/implemented)",
       "files": 7,
       "weightedScore": 7
     },
@@ -138,12 +154,22 @@
       "weightedScore": 6
     },
     {
+      "key": "COMMAND:EXTRUDE (AutoCAD native command \"EXTRUDE\" is not implemented in emulator)",
+      "files": 6,
+      "weightedScore": 6
+    },
+    {
+      "key": "WSCRIPT.SHELL.POPUP",
+      "files": 6,
+      "weightedScore": 6
+    },
+    {
       "key": "FUNCTION:VARIANT-VALUE (AutoLISP function \"VARIANT-VALUE\" is not defined/implemented)",
       "files": 6,
       "weightedScore": 6
     },
     {
-      "key": "FUNCTION:ACT:UNDO-START (AutoLISP function \"ACT:UNDO-START\" is not defined/implemented)",
+      "key": "FUNCTION:FBOUNDP (AutoLISP function \"FBOUNDP\" is not defined/implemented)",
       "files": 6,
       "weightedScore": 6
     },
@@ -163,6 +189,11 @@
       "weightedScore": 6
     },
     {
+      "key": "VLA-COLLECTION->LIST (Application.COLLECTION->LIST)",
+      "files": 3,
+      "weightedScore": 6
+    },
+    {
       "key": "FUNCTION:RC:ENV (AutoLISP function \"RC:ENV\" is not defined/implemented)",
       "files": 5,
       "weightedScore": 5
@@ -171,49 +202,19 @@
       "key": "FUNCTION:LC:BEGIN-SESSION (AutoLISP function \"LC:BEGIN-SESSION\" is not defined/implemented)",
       "files": 5,
       "weightedScore": 5
-    },
-    {
-      "key": "FUNCTION:AG:GETPASSO (AutoLISP function \"AG:GETPASSO\" is not defined/implemented)",
-      "files": 5,
-      "weightedScore": 5
-    },
-    {
-      "key": "FUNCTION:JD:CLEARVARS (AutoLISP function \"JD:CLEARVARS\" is not defined/implemented)",
-      "files": 4,
-      "weightedScore": 4
-    },
-    {
-      "key": "FUNCTION:ASSERT (AutoLISP function \"ASSERT\" is not defined/implemented)",
-      "files": 4,
-      "weightedScore": 4
-    },
-    {
-      "key": "COMMAND:EXTRUDE (AutoCAD native command \"EXTRUDE\" is not implemented in emulator)",
-      "files": 4,
-      "weightedScore": 4
-    },
-    {
-      "key": "FUNCTION:C3D:TXTH (AutoLISP function \"C3D:TXTH\" is not defined/implemented)",
-      "files": 4,
-      "weightedScore": 4
-    },
-    {
-      "key": "FUNCTION:LET (AutoLISP function \"LET\" is not defined/implemented)",
-      "files": 4,
-      "weightedScore": 4
     }
   ],
   "topTenMissingFunctions": [
     "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (25 dev files)",
+    "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (23 dev files)",
     "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented) (22 dev files)",
-    "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (22 dev files)",
     "FUNCTION:GETDIR (AutoLISP function \"GETDIR\" is not defined/implemented) (20 dev files)",
     "FUNCTION:INCLUDE (AutoLISP function \"INCLUDE\" is not defined/implemented) (15 dev files)",
-    "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator) (14 dev files)",
+    "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator) (15 dev files)",
     "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator) (14 dev files)",
-    "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (5 dev files)",
-    "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented) (9 dev files)",
-    "FUNCTION:RUN-SUITE (AutoLISP function \"RUN-SUITE\" is not defined/implemented) (8 dev files)"
+    "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (6 dev files)",
+    "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP) (11 dev files)",
+    "FUNCTION:BR:SAVESYSVARS (AutoLISP function \"BR:SAVESYSVARS\" is not defined/implemented) (10 dev files)"
   ],
-  "sandboxExternalCallsBlocked": 11
+  "sandboxExternalCallsBlocked": 29
 }

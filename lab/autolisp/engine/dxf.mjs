@@ -13,8 +13,12 @@ const RAD_TO_DEG = 180 / Math.PI;
 
 function isDxfAngleCode(entityType, code) {
   if (code === 50 && (entityType === 'ARC' || entityType === 'TEXT' || entityType === 'MTEXT' ||
-      entityType === 'ATTDEF' || entityType === 'ATTRIB' || entityType === 'INSERT')) return true;
-  if (code === 51 && entityType === 'ARC') return true;
+      entityType === 'ATTDEF' || entityType === 'ATTRIB' || entityType === 'INSERT' ||
+      entityType === 'DIMENSION' || entityType === 'POINT')) return true;
+  if (code === 51 && (entityType === 'ARC' || entityType === 'TEXT' || entityType === 'ATTDEF' ||
+      entityType === 'ATTRIB' || entityType === 'VIEWPORT')) return true;
+  if (code === 52 && (entityType === 'HATCH' || entityType === 'DIMENSION')) return true;
+  if (code === 53 && entityType === 'DIMENSION') return true;
   return false;
 }
 

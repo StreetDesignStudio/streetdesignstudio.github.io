@@ -357,7 +357,7 @@ export function createLabWorkerController(postMsg) {
             } catch (assertErr) {
               verdict = 'FAIL';
               verdictDetail = assertErr.message;
-              if (spec.knownLispBug) fault = 'LISP';
+              if (spec.knownLispDefect || spec.knownLispBug) fault = 'LISP';
             }
           } else {
             verdict = 'PASS';
@@ -369,24 +369,28 @@ export function createLabWorkerController(postMsg) {
           if (verdict === 'PASS' && spec && Array.isArray(spec.extraScenarios) && spec.extraScenarios.length > 0) {
             const primarySession = session;
             for (const extra of spec.extraScenarios) {
-              const exDb = dxfText
-                ? hydrateFixtureDb(dxfText, { name: msg.fixtureName || spec.fixture || currentFixtureName, clockMs: FIXED_CLOCK_MS })
-                : new DrawingDatabase({ name: currentFixtureName, clockMs: FIXED_CLOCK_MS });
+              const exFixName = extra.fixture || msg.fixtureName || spec.fixture || currentFixtureName;
+              const exDxf = extra.fixture
+                ? (msg.fixtures?.[extra.fixture] ?? (extra.fixture === 'empty-model.dxf' ? '' : dxfText))
+                : dxfText;
+              const exDb = exDxf
+                ? hydrateFixtureDb(exDxf, { name: exFixName, clockMs: FIXED_CLOCK_MS })
+                : new DrawingDatabase({ name: exFixName, clockMs: FIXED_CLOCK_MS });
               const exSess = new AutoLispSession({
                 db: exDb,
                 stepLimit,
                 clockMs: FIXED_CLOCK_MS,
                 host: makeInteractiveHost(),
-                onPrint: (text) => emit({ type: 'PRINT', text })
+                onPrint: () => {}
               });
               if (msg.source) {
                 await exSess.loadSource(msg.source, msg.file || `${cmd}.lsp`);
               }
-              if (spec.setup) spec.setup(exSess, exDb);
               if (extra.setup) extra.setup(exSess, exDb);
+              const exCmdecho0 = exDb.getSysvar('CMDECHO');
               const exBefore = exDb.toRenderScene();
               const exAns = typeof extra.answers === 'function' ? extra.answers(exSess, exDb) : (extra.answers || []);
-              const exRes = await exSess.runCommand(cmd, exAns);
+              const exRes = await exSess.runCommand(extra.command || cmd, exAns);
               const exAfter = exDb.toRenderScene();
 
               let exFail = null;
@@ -403,6 +407,8 @@ export function createLabWorkerController(postMsg) {
                 exFail = `Scenario "${extra.name}" raised handled error: ${exRes.handledErrors[0].message}`;
               } else if (exRes.undoDepth !== 0) {
                 exFail = `Scenario "${extra.name}" left unbalanced UNDO (${exRes.undoDepth})`;
+              } else if (exDb.getSysvar('CMDECHO') !== exCmdecho0) {
+                exFail = `Scenario "${extra.name}" leaked CMDECHO`;
               } else if (extra.verify) {
                 try {
                   extra.verify(exRes, exSess, exDb);
@@ -414,7 +420,7 @@ export function createLabWorkerController(postMsg) {
               if (exFail) {
                 verdict = 'FAIL';
                 verdictDetail = exFail;
-                if (spec.knownLispBug) fault = 'LISP';
+                if (spec.knownLispDefect || spec.knownLispBug) fault = 'LISP';
                 displayBeforeScene = exBefore;
                 afterScene = exAfter;
                 res = exRes;
@@ -664,7 +670,7 @@ export function createLabWorkerController(postMsg) {
           if (key === 'EASYWORKFLOW') {
             // Run EXPLAYALL from EASYWORKFLOW.lsp as the live visual showcase (and confirm all 5 workflow drivers load!)
             const spec = ALL_SPECS.EXPLAYALL;
-            createFreshSession(msg.dxf || '', 'empty-model.dxf');
+            createFreshSession('', 'empty-model.dxf');
             await session.loadSource(source, file);
             if (spec.setup) spec.setup(session, session.db);
             const beforeScene = session.db.toRenderScene();

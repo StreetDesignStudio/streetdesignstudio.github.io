@@ -279,6 +279,31 @@ export class DrawingDatabase {
       STARTUP: 3,
       BINDTYPE: 0,
       SYSMON: 1,
+      ANNOALLVISIBLE: 1,
+      PERSPECTIVE: 0,
+      GRIPBLOCK: 0,
+      VERNUM: 'T.53.0.0',
+      DIMTOLJ: 1,
+      DIMALTD: 2,
+      DIMFIT: 3,
+      DIMTZIN: 0,
+      DIMALTZ: 0,
+      DIMALTTZ: 0,
+      DIMUNIT: 2,
+      DIMTDEC: 4,
+      DIMALTU: 2,
+      DIMALTTD: 2,
+      DIMTP: 0.0,
+      DIMTM: 0.0,
+      DIMTSZ: 0.0,
+      DIMTVP: 0.0,
+      DIMTFAC: 1.0,
+      DIMALTRND: 0.0,
+      LOFTNORMALS: 1,
+      LOFTPARAM: 7,
+      PROXYGRAPHICS: 1,
+      CGEOCS: '',
+      USERS5: '',
       LTSCALE: 1.0,
       PSLTSCALE: 1,
       MSLTSCALE: 1,
@@ -495,6 +520,10 @@ export class DrawingDatabase {
       return isW ? 1 : 0;
     }
     if (k === 'DBMOD') return this.modified ? 1 : 0;
+    if (k === 'UNDOCTL') {
+      const base = Number(this.sysvars.get('UNDOCTL') ?? 53) & ~8;
+      return this.undoDepth > 0 ? (base | 8) : base;
+    }
     if (this.sysvars.has(k)) {
       const v = this.sysvars.get(k);
       return Array.isArray(v) ? [...v] : v;

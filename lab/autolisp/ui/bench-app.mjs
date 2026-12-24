@@ -457,12 +457,16 @@ export async function bootCommandBench() {
       await client.call('SET_STEP_LIMIT', { stepLimit: Number(document.getElementById('inStepLimit').value) || 250000 });
       const payload = currentDrawingPayload();
       const msgType = mode === 'guided' && !customLsp && !payload.dwgBase64 ? 'RUN_GUIDED_SPEC' : 'RUN_INTERACTIVE';
+      const fixtures = msgType === 'RUN_GUIDED_SPEC'
+        ? Object.fromEntries(Object.entries(bundle.fixtures || {}).map(([k, v]) => [k, v.dxf]))
+        : undefined;
       const out = await client.call(msgType, {
         command: cmd,
         source,
         file,
         ...payload,
-        fixtureName: payload.name
+        fixtureName: payload.name,
+        fixtures
       });
       applyRunResult(cmd, out, source, file, payload.name, payload);
     } catch (err) {

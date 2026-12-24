@@ -225,6 +225,7 @@ ${css}
 
   <!-- MODE A: COMMAND BENCH -->
   <section class="mode-pane" id="modeBench">
+    <div id="saReadinessSlot"></div>
     <div class="sa-bench">
       <aside class="sds-panel sa-cat">
         <div style="padding:10px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:6px">
@@ -239,10 +240,9 @@ ${css}
             <h1 id="saCmdName" style="margin:0;font-size:1.35rem">TEXTFLIP</h1>
             <span id="saCmdBadge"></span>
             <span id="saCmdSuite" class="sds-badge not_run">EASYTEXT</span>
-            <span class="proof-inline" id="saCmdProofInline"></span>
+            <span style="font-size:0.78rem;color:var(--ink-muted)" id="saCmdPlainNote"></span>
           </div>
-          <p id="saCmdDesc" style="margin:0 0 8px;font-size:0.88rem;color:var(--ink-muted)"></p>
-          <div id="saCmdProofSlot" style="margin-bottom:8px"></div>
+          <p id="saCmdDesc" style="margin:0 0 10px;font-size:0.88rem;color:var(--ink-muted)"></p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
             <select id="saFixture" class="sds-select" style="width:auto;max-width:250px"></select>
             <button type="button" class="sds-btn sds-btn-primary" id="saRunGuided">Run sample test</button>
@@ -252,7 +252,8 @@ ${css}
           </div>
         </div>
         <div class="prompt-bar" id="saPromptBar" hidden></div>
-        <div class="sds-notice" id="saVerdict">Choose "Run sample test" or "Run interactively".</div>
+        <div class="sds-notice" id="saVerdict">Choose "Run sample test" for an automatic walkthrough, or "Run interactively" to pick objects yourself.</div>
+        <div class="dyn-bar" id="saDynBar" hidden aria-live="polite"></div>
         <div class="sa-compare">
           <div class="cad-viewport">
             <div class="cad-viewport-bar"><strong>Before</strong></div>
@@ -263,6 +264,7 @@ ${css}
             <div class="cad-canvas-wrap" style="height:290px"><canvas id="saCvAfter"></canvas></div>
           </div>
         </div>
+        <div id="saVfsSlot" hidden class="sds-panel" style="padding:10px"></div>
         <div class="cmdline-box" id="saCmdLog">Ready.</div>
       </div>
     </div>
@@ -350,19 +352,31 @@ ${engineBundleJs}
 <script>
 (async function() {
   const { LabClient, loadLabBundle, CadCanvas, sharedUi } = window.__SDS_MODULES__;
-  const { initTheme, initMobileNav, esc, statusBadgeHtml, formatPassProofInline, formatPassProofDetailHtml, downloadTextFile, wireInteractivePrompt } = sharedUi;
+  const {
+    initTheme, initMobileNav, esc, statusBadgeHtml,
+    formatPassProofPlain, formatPassProofInline, formatPassProofDetailHtml, formatPlainRunSummary,
+    renderReadinessBoard, renderDynamicBlockBar, nextDynamicGripValue,
+    downloadTextFile, downloadBase64File, wireInteractivePrompt
+  } = sharedUi;
   initTheme();
   initMobileNav();
 
   const bundle = await loadLabBundle();
   let activeCmd = 'TEXTFLIP';
+  let activeDriverKey = null;
   let customLsp = null;
   let activeFixture = 'street-plan.dxf';
   let customDxf = null;
   let activeMode = 'bench';
 
+  const saDynBar = document.getElementById('saDynBar');
   const cvB = new CadCanvas(document.getElementById('saCvBefore'));
-  const cvA = new CadCanvas(document.getElementById('saCvAfter'));
+  const cvA = new CadCanvas(document.getElementById('saCvAfter'), {
+    onDynamicGripClick: (ent, grip) => {
+      const next = nextDynamicGripValue(ent, grip);
+      if (next) updateSaDynamicProp(ent.id, next.propName, next.value);
+    }
+  });
   cvB.linkSyncPeer(cvA);
   const cvDesk = new CadCanvas(document.getElementById('saDeskCv'), {
     onCoord: (x, y, snap) => {
@@ -428,6 +442,7 @@ ${engineBundleJs}
       .map(l => '<option value="' + esc(l) + '" ' + (l === sp ? 'selected' : '') + '>' + esc(l) + '</option>').join('');
     document.getElementById('saDeskHud').textContent = '0.00, 0.00 · ' + sp;
     renderLayers(res.scene);
+    renderDynamicBlockBar(saDynBar, res.scene, { onChangeProp: updateSaDynamicProp });
   }
 
   const SA_ACI = { 1: '#EF4444', 2: '#EAB308', 3: '#22C55E', 4: '#06B6D4', 5: '#3B82F6', 6: '#D946EF', 7: 'var(--ink)', 8: '#64748B', 9: '#94A3B8', 30: '#F97316', 140: '#568CBB' };
@@ -450,6 +465,82 @@ ${engineBundleJs}
     ).join('');
   }
 
+  async function updateSaDynamicProp(entityId, propName, value) {
+    try {
+      const out = await client.call('SET_DYNAMIC_PROP', { entityId, propName, value });
+      if (out.scene) {
+        cvA.setScene(out.scene, { fit: false });
+        renderDynamicBlockBar(saDynBar, out.scene, { onChangeProp: updateSaDynamicProp });
+      }
+    } catch (e) { console.error(e); }
+  }
+
+  function renderSaVfs(files) {
+    const slot = document.getElementById('saVfsSlot');
+    if (!files || !files.length) { slot.hidden = true; slot.innerHTML = ''; return; }
+    slot.hidden = false;
+    slot.innerHTML = '<div style="font-weight:700;font-size:0.84rem;margin-bottom:6px">Output files written (' + files.length + ')</div>' +
+      files.map((f, i) => '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--border);font-size:0.8rem"><span>' + esc(f.path) + '</span><button type="button" class="sds-btn sds-btn-sm" data-savfs="' + i + '">Download (' + f.size + ' B)</button></div>').join('');
+    slot.querySelectorAll('[data-savfs]').forEach(btn => btn.addEventListener('click', () => {
+      const f = files[Number(btn.dataset.savfs)];
+      const base = (f.path || 'output.bin').split(/[\\\\/]/).pop();
+      if (f.isBinary && f.base64) downloadBase64File(base, f.base64);
+      else downloadTextFile(base, f.content || '');
+    }));
+  }
+
+  function renderSaBoard() {
+    renderReadinessBoard(document.getElementById('saReadinessSlot'), bundle, {
+      technical: false,
+      defaultCollapsed: false,
+      activeKey: activeDriverKey,
+      onOpenRow: (row, opts) => runSaDriverRow(row, opts)
+    });
+  }
+
+  async function runSaDriverRow(row, { applyPatch = false } = {}) {
+    const drvSrc = bundle.driverSources?.[row.key];
+    if (!drvSrc) return;
+    activePromptTarget = 'bench';
+    activeDriverKey = row.key;
+    customLsp = null;
+    document.getElementById('saCmdName').textContent = row.key;
+    document.getElementById('saCmdSuite').textContent = 'Core workflow #' + row.id;
+    document.getElementById('saCmdBadge').innerHTML = statusBadgeHtml(applyPatch ? 'PASS' : row.emulatorStatus);
+    document.getElementById('saCmdPlainNote').textContent = 'Source: ' + row.sourceDwg;
+    document.getElementById('saCmdDesc').textContent = row.title + ' — ' + row.feature;
+    renderSaBoard();
+    renderCatalog();
+    document.getElementById('saStop').disabled = false;
+    document.getElementById('saCmdLog').textContent = 'Opening ' + row.sourceDwg + ' and running ' + row.commands[0] + '...\\n';
+    try {
+      const fixName = bundle.commandResults?.[row.key]?.fixture || 'street-plan.dxf';
+      const dxf = bundle.fixtures?.[fixName]?.dxf || '';
+      const out = await client.call('RUN_DRIVER_ROW', {
+        key: row.key,
+        source: drvSrc.code,
+        file: drvSrc.file,
+        dxf,
+        applyPatch,
+        sampleDwgB64: bundle.sampleDwgs?.['DYNBLK-ARROW-LT.dwg']?.base64 || null,
+        sampleCsv: bundle.sampleCsvs?.['DYNAMIC-FAMILY-MAP.csv'] || ''
+      });
+      benchPrompt.clearPrompt();
+      cvB.setScene(out.beforeScene, { fit: true });
+      cvA.setScene(out.afterScene, { fit: false, diff: out.res?.diff, beforeScene: out.beforeScene });
+      cvA.zoomToChanged(out.res?.diff, false);
+      renderDynamicBlockBar(saDynBar, out.afterScene, { onChangeProp: updateSaDynamicProp });
+      renderSaVfs(out.vfsFiles);
+      const plainLine = formatPlainRunSummary(out.res?.command || row.key, out.res?.diff, out.vfsFiles, out.afterScene);
+      const vEl = document.getElementById('saVerdict');
+      vEl.className = 'sds-notice ' + (out.verdict === 'FAIL' ? 'err' : out.verdict === 'UNSUPPORTED' ? 'warn' : '');
+      vEl.innerHTML = statusBadgeHtml(out.verdict) + ' <strong>' + esc(out.res?.command || row.key) + '</strong>: ' + esc(plainLine) + ' · ' + esc(out.verdictDetail) + ' (' + (out.res?.durationMs || 0) + ' ms)';
+      if (out.res?.output) document.getElementById('saCmdLog').textContent += out.res.output;
+    } finally {
+      document.getElementById('saStop').disabled = true;
+    }
+  }
+
   function renderCatalog() {
     const q = document.getElementById('saSearch').value.trim().toLowerCase();
     const list = bundle.catalog.filter(e => !q || (e.command + ' ' + e.label + ' ' + e.description).toLowerCase().includes(q));
@@ -458,8 +549,7 @@ ${engineBundleJs}
     el.innerHTML = list.map(e => {
       const rec = bundle.commandResults[e.command];
       const st = rec?.status || 'NOT_RUN';
-      const pLine = formatPassProofInline(rec);
-      return '<button type="button" class="cmd-item ' + (!customLsp && activeCmd === e.command ? 'active' : '') + '" style="--g:' + esc(e.groupColor) + '" data-c="' + esc(e.command) + '"><div style="display:flex;justify-content:space-between;gap:6px"><strong>' + esc(e.command) + '</strong>' + statusBadgeHtml(st) + '</div><span style="font-size:0.78rem;color:var(--ink-muted)">' + esc(e.label) + '</span>' + (pLine ? '<span class="proof-inline">' + esc(pLine) + '</span>' : '') + '</button>';
+      return '<button type="button" class="cmd-item ' + (!customLsp && !activeDriverKey && activeCmd === e.command ? 'active' : '') + '" style="--g:' + esc(e.groupColor) + '" data-c="' + esc(e.command) + '"><div style="display:flex;justify-content:space-between;gap:6px"><strong>' + esc(e.command) + '</strong>' + statusBadgeHtml(st) + '</div><span style="font-size:0.78rem;color:var(--ink-muted)">' + esc(e.label) + '</span></button>';
     }).join('');
     el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => selectCmd(b.dataset.c)));
   }
@@ -468,24 +558,30 @@ ${engineBundleJs}
     const entry = bundle.catalog.find(e => e.command === cmd);
     if (!entry) return;
     customLsp = null;
+    activeDriverKey = null;
     activeCmd = cmd;
     const rec = bundle.commandResults[cmd];
     document.getElementById('saCmdName').textContent = entry.command;
     document.getElementById('saCmdSuite').textContent = entry.suite;
     document.getElementById('saCmdBadge').innerHTML = statusBadgeHtml(rec?.status || 'NOT_RUN');
-    document.getElementById('saCmdProofInline').textContent = formatPassProofInline(rec);
-    document.getElementById('saCmdProofSlot').innerHTML = rec?.status === 'PASS' ? formatPassProofDetailHtml(rec) : '';
+    document.getElementById('saCmdPlainNote').textContent = formatPassProofPlain(rec);
     document.getElementById('saCmdDesc').textContent = entry.description;
     if (!customDxf && rec?.fixture && bundle.fixtures[rec.fixture]) {
       activeFixture = rec.fixture;
       document.getElementById('saFixture').value = activeFixture;
     }
+    renderSaVfs([]);
+    renderSaBoard();
     renderCatalog();
     renderDbgCode();
     await resetCanvases();
   }
 
   async function runBench(mode) {
+    if (activeDriverKey && mode === 'guided') {
+      const row = (bundle.readiness13 || []).find(r => r.key === activeDriverKey);
+      if (row) return runSaDriverRow(row, { applyPatch: false });
+    }
     activePromptTarget = 'bench';
     const cmd = customLsp ? customLsp.command : activeCmd;
     const source = customLsp ? customLsp.code : bundle.sources[cmd]?.code;
@@ -493,15 +589,23 @@ ${engineBundleJs}
     document.getElementById('saStop').disabled = false;
     document.getElementById('saCmdLog').textContent = 'Command: ' + cmd + '\\n';
     try {
-      const out = await client.call(mode === 'guided' && !customLsp ? 'RUN_GUIDED_SPEC' : 'RUN_INTERACTIVE', {
-        command: cmd, source, file: cmd + '.lsp', dxf: getDxf(), fixtureName: activeFixture
+      const msgType = mode === 'guided' && !customLsp ? 'RUN_GUIDED_SPEC' : 'RUN_INTERACTIVE';
+      const fixtures = msgType === 'RUN_GUIDED_SPEC'
+        ? Object.fromEntries(Object.entries(bundle.fixtures || {}).map(([k, v]) => [k, v.dxf]))
+        : undefined;
+      const out = await client.call(msgType, {
+        command: cmd, source, file: cmd + '.lsp', dxf: getDxf(), fixtureName: activeFixture, fixtures
       });
       benchPrompt.clearPrompt();
-      cvB.setScene(out.beforeScene, { fit: true });
-      cvA.setScene(out.afterScene, { fit: true, diff: out.res?.diff, beforeScene: out.beforeScene });
+      cvB.setScene(out.beforeScene, { fit: false });
+      cvA.setScene(out.afterScene, { fit: false, diff: out.res?.diff, beforeScene: out.beforeScene });
+      cvA.zoomToChanged(out.res?.diff, false);
+      renderDynamicBlockBar(saDynBar, out.afterScene, { onChangeProp: updateSaDynamicProp });
+      renderSaVfs(out.vfsFiles);
+      const plainLine = formatPlainRunSummary(cmd, out.res?.diff, out.vfsFiles, out.afterScene);
       const vEl = document.getElementById('saVerdict');
       vEl.className = 'sds-notice ' + (out.verdict === 'FAIL' ? 'err' : out.verdict === 'UNSUPPORTED' ? 'warn' : '');
-      vEl.innerHTML = statusBadgeHtml(out.verdict) + ' <strong>' + esc(cmd) + '</strong>: ' + esc(out.verdictDetail) + ' (' + (out.res?.durationMs || 0) + ' ms)';
+      vEl.innerHTML = statusBadgeHtml(out.verdict) + ' <strong>' + esc(cmd) + '</strong>: ' + esc(plainLine) + ' · ' + esc(out.verdictDetail) + ' (' + (out.res?.durationMs || 0) + ' ms)';
       if (out.res?.output) document.getElementById('saCmdLog').textContent += out.res.output;
     } finally {
       document.getElementById('saStop').disabled = true;
@@ -638,8 +742,15 @@ ${engineBundleJs}
       document.getElementById('saDeskStop').disabled = true;
     }
   }
-  document.getElementById('saDeskRun').addEventListener('click', () => { const i = document.getElementById('saDeskIn'); const v = i.value; i.value = ''; execDesk(v); });
-  document.getElementById('saDeskIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const v = e.target.value; e.target.value = ''; execDesk(v); } });
+  function submitDeskInput(raw) {
+    if (deskPrompt && deskPrompt.submitExternalInput(raw)) {
+      document.getElementById('saDeskLog').textContent += '> ' + raw + '\\n';
+      return;
+    }
+    execDesk(raw);
+  }
+  document.getElementById('saDeskRun').addEventListener('click', () => { const i = document.getElementById('saDeskIn'); const v = i.value; i.value = ''; submitDeskInput(v); });
+  document.getElementById('saDeskIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const v = e.target.value; e.target.value = ''; submitDeskInput(v); } else if (e.key === 'Escape' && deskPrompt) { deskPrompt.cancelActivePrompt(); } });
   document.getElementById('saDeskStop').addEventListener('click', () => client.stop());
   document.getElementById('saDbgStart').addEventListener('click', () => execDesk(activeCmd, true));
   document.getElementById('saDbgStep').addEventListener('click', () => client.sendDebugCmd('step_into'));
@@ -730,12 +841,12 @@ Zero external network access is required.
 | \`410\` | Layout tab name (\`Model\`, \`Layout1\`, etc.) |
 
 ## 3. Supported ActiveX / Curve / DCL / Binary DWG / Dynamic Blocks / Native Commands
-- **Core AutoLISP & Visual LISP (397/407 = 97.5% of official Autodesk AutoLISP/VLISP standard library — 100% of all non-binary, non-VBA, non-hardware functions):** Full reader/evaluator with dynamic scope, \`/\` locals (with Autodesk duplicate-param first-occurrence semantics), real-list \`defun-q\` / \`defun-q-list-ref/set\`, integer vs real math (32-bit overflow wrap), \`boole\`, \`cvunit\`, \`osnap\`, \`inters\`, \`trans\` (WCS/UCS/OCS), \`rtos\`/\`angtos\`, \`wcmatch\`, \`atoms-family\`, \`dictadd/dictsearch/dictrename/dictremove\`, \`nentselp\`, \`ssnamex\`, \`xdsize\`/\`xdroom\`, \`autoload\`, \`setview\`, \`findtrustedfile\`, \`initcommandversion\`, \`initdia\`, \`vmon\`, \`trace/untrace\`, modern AutoCAD object properties (\`getpropertyvalue\`, \`setpropertyvalue\`, \`ispropertyreadonly\`, \`dumpallproperties\` incl. MTEXT \`BackgroundFill\` & DIMENSION \`Dimtfill\`), \`vl-*\`, \`vlr-*\` reactors (18 types), \`vl-bb-*\`, isolated \`vl-registry-*\` (incl. \`vl-registry-descendents\`), \`vlax-ldata-*\`, \`vlax-map-collection\`, \`vlax-add-cmd/remove-cmd\`, \`vlax-product-key\`, Express Tools \`acet-*\` (incl. \`acet-ent-geomextents\`, \`acet-geom-object-point-list\`, \`acet-geom-*\`, \`acet-ss-visible\`, \`acet-autoload2\`), and isolated VFS I/O.
+- **Core AutoLISP & Visual LISP (406/407 = 99.8% of official Autodesk AutoLISP/VLISP standard library — 100% of all non-binary, non-VBA, non-hardware functions):** Full reader/evaluator with dynamic scope, \`/\` locals (with Autodesk duplicate-param first-occurrence semantics), real-list \`defun-q\` / \`defun-q-list-ref/set\`, integer vs real math (32-bit overflow wrap), \`boole\`, \`cvunit\`, \`osnap\`, \`inters\`, \`trans\` (WCS/UCS/OCS), \`rtos\`/\`angtos\`, \`wcmatch\`, \`atoms-family\`, \`dictadd/dictsearch/dictrename/dictremove\`, \`nentselp\`, \`ssnamex\`, \`xdsize\`/\`xdroom\`, \`autoload\`, \`setview\`, \`findtrustedfile\`, \`initcommandversion\`, \`initdia\`, \`vmon\`, \`trace/untrace\`, modern AutoCAD object properties (\`getpropertyvalue\`, \`setpropertyvalue\`, \`ispropertyreadonly\`, \`dumpallproperties\` incl. MTEXT \`BackgroundFill\` & DIMENSION \`Dimtfill\`), \`vl-*\`, \`vlr-*\` reactors (18 types incl. \`vlr-set-notification\`/\`vlr-notification\`), \`vl-bb-*\`, isolated \`vl-registry-*\` (incl. \`vl-registry-descendents\`), \`vlax-ldata-*\`, \`vlax-map-collection\`, \`vlax-add-cmd/remove-cmd\`, \`vlax-product-key\`, Express Tools \`acet-*\` (incl. \`acet-ent-geomextents\`, \`acet-geom-object-point-list\`, \`acet-geom-*\`, \`acet-ss-visible\`, \`acet-ss-zoom-extents\`, \`acet-str-to-list/replace/format\`, \`acet-list-remove-duplicates/m-assoc/remove-nth\`, \`acet-autoload2\`), and isolated VFS I/O.
 - **Real Binary DWG (AC1015+) & DXF Codec:** Reads and writes real binary \`.dwg\` files (via vendored MIT \`acad-ts.min.js\` + full DXF round-trip) with multi-document \`Documents.Open/Add\`, \`ObjectDBX.AxDbDocument\` + \`vla-CopyObjects\`, \`vla-WBlock\`, \`EXPORTLAYOUT\`, and full \`-XREF\` Attach/Overlay/Reload/Unload/Detach/Bind with \`VISRETAIN\` layer state.
 - **Dynamic Block Editor:** Full \`BEDIT\`, \`BPARAMETER\` (Rotation/Linear/Flip/Visibility), \`BACTIONTOOL\` (Rotate/Flip/Stretch/Array/Move/Scale), \`-BVSTATE\`, \`BSAVE\`, \`BCLOSE\` with live evaluation graph and \`vla-GetDynamicBlockProperties\`.
-- **ActiveX / COM:** \`ModelSpace\`/\`PaperSpace\`/\`Block\` creation (\`AddLine\`, \`AddCircle\`, \`AddArc\`, \`AddLightWeightPolyline\`, \`AddPolyline\`, \`Add3DPoly\`, \`AddPoint\`, \`AddEllipse\`, \`AddSpline\`, \`AddText\`, \`AddMText\`, \`AddMLeader\`, \`AddLeader\`, \`AddDimAligned/Rotated/Radial/Diametric/Angular/Ordinate\`, \`AddRay\`, \`AddXline\`, \`AddSolid\`, \`Add3DFace\`, \`AddRegion\`, \`AddHatch\` + \`AppendOuterLoop/InnerLoop/Evaluate\`, \`AddAttribute\`, \`AddTable\` + full \`AcadTable\` break/cell/rowType API & \`AcDbTableStyle\`, \`AddPViewport\`, \`InsertBlock\`, \`ModelSpace/PaperSpace.Layout\`), \`Document.Database\`, \`Document.Activate\`, \`Document.Utility\` (incl. \`GetObjectIdString\`), \`Document.Plot\`, \`Document.PlotConfigurations\`, \`Document.Groups\`/\`AcadGroup\`, \`Document.DimStyles\`/\`ActiveDimStyle\`, \`Document.ActiveUCS\`, \`Document.SummaryInfo\` (8 standard properties + custom keys + Variant out-params), \`Document.MSpace\`, \`Document.HWND\`, \`Document.UndoRecording\`, \`Document.GetExtensionDictionary\`, \`Document.AuditInfo\`, \`Document.GetVariable/SetVariable\`, \`Document.ActiveLayer/ActiveTextStyle/ActiveLinetype/ActiveViewport/ActiveSelectionSet/PickfirstSelectionSet\`, \`SelectionSets\` (\`vlax-for\`), \`AcadEntity.ObjectID32/OwnerID32/LinetypeGeneration/Material/Offset/GetConstantAttributes/SetXData/GetXData/Erase/Delete/IntersectWith\` (3D Z-aware), \`AcDbMText\` (\`LineSpacingStyle/Factor/Distance/DrawingDirection/BackgroundFill/AttachmentPoint\`), \`AcDbViewport\` (\`Width/Height/CustomScale/StandardScale/TwistAngle/Target/Direction/ViewportOn/Clipped/DisplayLocked/Display\`), \`AcadRasterImage\` (\`ImageWidth/ImageHeight/ImageFile\`), \`Block.Explodable/Units/Origin/Layout\`, \`TextStyle.BigFontFile\`, \`Layout.Delete/CopyFrom/ModelType/ObjectID/TabOrder/PlotOrigin/SetWindowToPlot/SetCustomScale/PlotPaperSpaceLast/PlotWithTransparency\`, \`Layer.ViewportDefault/TrueColor/PlotStyleName\`, \`MenuGroup.Toolbars\`, \`Application.Preferences\` (\`Files/Display/Drafting/OpenSave/Profiles/...\`), \`Dictionaries\`/\`ExtensionDictionary\`/\`XRecord\`, \`AutoCAD.AcCmColor\`, sandboxed \`ADODB.Stream\`, \`Scripting.FileSystemObject\` (via both \`vlax-create-object\` and \`vla-GetInterfaceObject\`), pure-JS \`Scripting.Dictionary\` & \`VBScript.RegExp\`, and in-memory \`htmlfile\` clipboard.
+- **ActiveX / COM:** \`ModelSpace\`/\`PaperSpace\`/\`Block\` creation (\`AddLine\`, \`AddCircle\`, \`AddArc\`, \`AddLightWeightPolyline\`, \`AddPolyline\`, \`Add3DPoly\`, \`AddPoint\`, \`AddEllipse\`, \`AddSpline\`, \`AddText\`, \`AddMText\`, \`AddMLeader\`, \`AddLeader\`, \`AddDimAligned/Rotated/Radial/Diametric/Angular/Ordinate\`, \`AddRay\`, \`AddXline\`, \`AddSolid\`, \`Add3DFace\`, \`AddRegion\`, \`AddHatch\` + \`AppendOuterLoop/InnerLoop/Evaluate\`, \`AddAttribute\`, \`AddTable\` + full \`AcadTable\` break/cell/rowType/\`HitTest\` API & \`AcDbTableStyle\` \`BitFlags\`, \`AddPViewport\`, \`InsertBlock\`, \`ModelSpace/PaperSpace.Layout\`), \`Document.Database\`, \`Document.Activate\`, \`Document.ActiveMaterial\`, \`Document.Utility\` (incl. \`GetObjectIdString\`), \`Document.Plot\`, \`Document.PlotConfigurations\`, \`Document.Groups\`/\`AcadGroup\`, \`Document.DimStyles\`/\`ActiveDimStyle\`, \`Document.ActiveUCS\`, \`Document.SummaryInfo\` (8 standard properties + custom keys + Variant out-params), \`Document.MSpace\`, \`Document.HWND\`, \`Document.UndoRecording\`, \`Document.GetExtensionDictionary\`, \`Document.AuditInfo\`, \`Document.GetVariable/SetVariable\`, \`Document.ActiveLayer/ActiveTextStyle/ActiveLinetype/ActiveViewport/ActiveSelectionSet/PickfirstSelectionSet\`, \`SelectionSets\` (\`vlax-for\`), \`AcadEntity.ObjectID32/OwnerID32/Hyperlinks/LinetypeGeneration/Material/TextGenerationFlag/VerticalAlignment/ArrowheadType/ArrowheadBlock/Offset/GetConstantAttributes/SetXData/GetXData/Erase/Delete/IntersectWith\` (3D Z-aware), \`AcadSpline.ControlPoints\`, \`AcDbMText\` (\`LineSpacingStyle/Factor/Distance/DrawingDirection/BackgroundFill/AttachmentPoint/TextWidth\`), \`AcDbMLeaderStyle\` (\`TextStyle/TextStyleName/ArrowSymbol/DoglegLength/LandingGap\`), \`AcDbViewport\` (\`Width/Height/CustomScale/StandardScale/TwistAngle/Target/Direction/ViewportOn/Clipped/DisplayLocked/Display\`), \`AcadRasterImage\` (\`ImageWidth/ImageHeight/ImageFile/ImageVisibility\`), \`Block.Explodable/Units/Origin/Layout\`, \`TextStyle.BigFontFile/Bold/Italic/TextGenerationFlag/ObliqueAngle\`, \`Layout.Delete/CopyFrom/ModelType/ObjectID/TabOrder/PlotOrigin/SetWindowToPlot/SetCustomScale/PlotPaperSpaceLast/PlotWithTransparency\`, \`Layer.ViewportDefault/TrueColor/PlotStyleName\`, \`MenuGroup.Toolbars\`, full \`AcadPopupMenus\`/\`AcadPopupMenu\`/\`AcadPopupMenuItem\`/\`AcadMenuBar\` lifecycle, \`Application.Preferences\` (\`Files/Display/Drafting/OpenSave/Output/Profiles/...\`), \`Dictionaries\`/\`ExtensionDictionary\`/\`XRecord\` (incl. \`vlax-ename->vla-object\` dictionary redirect), \`AutoCAD.AcCmColor\`, sandboxed \`ADODB.Stream\`, \`Scripting.FileSystemObject\` (via both \`vlax-create-object\` and \`vla-GetInterfaceObject\`), pure-JS \`Scripting.Dictionary\`, \`VBScript.RegExp\`, \`Scriptlet.TypeLib\` (RFC-4122 GUID), and in-memory \`htmlfile\` clipboard.
 - **Curve math (complete \`vlax-curve-*\` API):** \`getStartPoint\`, \`getEndPoint\`, \`getStartParam\`, \`getEndParam\`, \`getPointAtParam\`, \`getParamAtPoint\`, \`getDistAtParam\`, \`getParamAtDist\`, \`getDistAtPoint\`, \`getPointAtDist\`, \`getFirstDeriv\`, \`getSecondDeriv\`, \`getClosestPointTo\`, \`getClosestPointToProjection\`, \`getArea\`, \`isClosed\`, \`isPlanar\`, \`isPeriodic\` across LINE, ARC, CIRCLE, bulged LWPOLYLINE, heavyweight POLYLINE, ELLIPSE, and SPLINE (strict Autodesk \`nil\` return on off-curve/out-of-range inputs).
-- **Native AutoCAD commands (190+ state machines + transparent \`'\` prefix + 234+ transparent sysvars incl. dynamic \`WORLDUCS\`/\`MILLISECS\`/\`CPUTICKS\`/\`TDUSRTIMER\` & \`USERR/I/S\`):** \`LINE\`, \`PLINE\`, \`MLINE\`, \`3DPOLY\`, \`3DMESH\`, \`ARC\`, \`CIRCLE\`, \`RECTANG\`, \`POLYGON\`, \`ELLIPSE\`, \`SPLINE\`, \`SPLINEDIT\`, \`REVCLOUD\`, \`POINT\`, \`DONUT\`, \`XLINE\`, \`RAY\`, \`SOLID\`, \`WIPEOUT\`, \`REGION\`, \`CONVERTPOLY\`, \`TEXT\`, \`-TEXT\`, \`MTEXT\`, \`TEXTEDIT\`, \`TXT2MTXT\`, \`TCASE\`, \`TORIENT\`, \`HATCH\`, \`BHATCH\`, \`-HATCHEDIT\`, \`HATCHGENERATEBOUNDARY\`, \`BOUNDARY\`, \`BPOLY\`, \`MLEADER\`, \`MLEADERALIGN\`, \`LEADER\`, \`QLEADER\`, \`DIM\`, \`DIM1\`, \`DIMLINEAR\`, \`DIMALIGNED\`, \`DIMRADIUS\`, \`DIMDIAMETER\`, \`DIMANGULAR\`, \`DIMARC\`, \`DIMCONTINUE\`, \`DIMBASELINE\`, \`DIMEDIT\`, \`DIMBREAK\`, \`DIMDISASSOCIATE\`, \`DIMOVERRIDE\`, \`-DIMSTYLE\`, \`DIST\`, \`LIST\`, \`MASSPROP\`, \`MOVE\`, \`COPY\`, \`ROTATE\`, \`ROTATE3D\`, \`SCALE\`, \`MIRROR\`, \`OFFSET\`, \`TRIM\`, \`EXTEND\`, \`BREAK\`, \`BREAKATPOINT\`, \`REVERSE\`, \`FILLET\`, \`CHAMFER\`, \`JOIN\`, \`EXPLODE\`, \`PEDIT\`, \`STRETCH\`, \`LENGTHEN\`, \`DIVIDE\`, \`MEASURE\`, \`ARRAY\`, \`ARRAYPATH\`, \`ALIGN\`, \`ERASE\`, \`OOPS\`, \`CHPROP\`, \`CHANGE\`, \`MATCHPROP\`, \`SETBYLAYER\`, \`LWEIGHT\`, \`SELECTSIMILAR\`, \`LAYER\`, \`LAYERP\`, \`LAYDEL\`, \`LAYISO\`, \`LAYUNISO\`, \`LAYOFF\`, \`LAYON\`, \`LAYTHW\`, \`LAYFRZ\`, \`LAYLCK\`, \`LAYULK\`, \`LAYMCUR\`, \`LAYMRG\`, \`VPLAYER\` (multi-call streaming), \`HIDEOBJECTS\`, \`ISOLATEOBJECTS\`, \`UNISOLATEOBJECTS\`, \`BLOCK\`, \`INSERT\`, \`ATTEDIT\`, \`DDATTE\`, \`ATTSYNC\`, \`BCOUNT\`, \`REFEDIT\`, \`REFCLOSE\`, \`GROUP\`, \`BURST\`, \`OVERKILL\`, \`FLATTEN\`, \`PURGE\`, \`AUDIT\`, \`REGENAUTO\`, \`UPDATEFIELD\`, \`XCLIP\`, \`-IMAGE\`, \`-IMAGEATTACH\`, \`IMAGECLIP\`, \`COPYCLIP\`, \`COPYBASE\`, \`PASTECLIP\`, \`PASTEORIG\`, \`PASTEBLOCK\`, \`UCS\`, \`UCSICON\`, \`PLAN\`, \`VIEW\`, \`DVIEW\`, \`ZOOM\`, \`LIMITS\`, \`NAVVCUBE\`, \`SYSWINDOWS\`, \`GRAPHSCR\`, \`TEXTSCR\`, \`VSCURRENT\`, \`LAYOUT\`, \`PAGESETUP\`, \`MVIEW\`, \`VPORTS\` (incl. \`-VPORTS _L _ON/_OFF\`), \`MSPACE\`, \`PSPACE\`, \`CHSPACE\`, \`DRAWORDER\`, \`TEXTTOFRONT\`, \`HATCHTOBACK\`, \`UNDO\`, \`U\`, \`REDO\`, \`RENAME\`, \`SETVAR\`, \`UNITS\`, \`ORTHO\`, \`SNAP\`, \`OSNAP\`, \`COLOR\`, \`STYLE\`, \`LINETYPE\`, \`AREA\`, \`ELEV\`, \`SELECT\`, \`PSELECT\`, \`SAVEAS\`, \`QSAVE\`, \`DXFOUT\`, \`WBLOCK\`, \`EXPORTLAYOUT\`, \`AIOBJECTSCALEADD\`, \`-PLOT\`, \`-PUBLISH\`, \`SCRIPT\`, \`CONVERTPSTYLES\`, \`VISUALSTYLES\`, \`-SCALELISTEDIT\`, \`BEDIT\`, \`BPARAMETER\`, \`BACTIONTOOL\`, \`BVSTATE\`, \`BSAVE\`, \`BCLOSE\`, \`XREF\`, \`MENULOAD\`, \`MENUUNLOAD\`.
+- **Native AutoCAD commands (205+ state machines + transparent \`'\` prefix + 284+ transparent sysvars incl. dynamic \`UNDOCTL\` bit 8, \`DBMOD\`, \`WORLDUCS\`, \`MILLISECS\`, \`CPUTICKS\`, \`TDUSRTIMER\` & \`USERR/I/S\`):** \`LINE\`, \`PLINE\`, \`MLINE\`, \`3DPOLY\`, \`3DMESH\`, \`ARC\`, \`CIRCLE\`, \`RECTANG\`, \`POLYGON\`, \`ELLIPSE\`, \`SPLINE\`, \`SPLINEDIT\`, \`REVCLOUD\`, \`POINT\`, \`PTYPE\`, \`DONUT\`, \`XLINE\`, \`RAY\`, \`SOLID\`, \`WIPEOUT\`, \`REGION\`, \`CONVERTPOLY\`, \`TEXT\`, \`-TEXT\`, \`MTEXT\`, \`TEXTEDIT\`, \`JUSTIFYTEXT\`, \`TXT2MTXT\`, \`TCASE\`, \`TORIENT\`, \`HATCH\`, \`BHATCH\`, \`-HATCHEDIT\`, \`HATCHGENERATEBOUNDARY\`, \`BOUNDARY\`, \`BPOLY\`, \`MLEADER\`, \`MLEADERALIGN\`, \`MLEADERCOLLECT\`, \`LEADER\`, \`QLEADER\`, \`TOLERANCE\`, \`DIM\`, \`DIM1\`, \`DIMLINEAR\`, \`DIMALIGNED\`, \`DIMROTATED\`, \`DIMORDINATE\`, \`DIMRADIUS\`, \`DIMDIAMETER\`, \`DIMANGULAR\`, \`DIMARC\`, \`DIMCONTINUE\`, \`DIMBASELINE\`, \`DIMEDIT\`, \`DIMBREAK\`, \`DIMDISASSOCIATE\`, \`DIMREASSOCIATE\`, \`DIMOVERRIDE\`, \`DCALIGNED\`, \`-DIMSTYLE\`, \`DIST\`, \`LIST\`, \`MASSPROP\`, \`MOVE\`, \`COPY\`, \`ROTATE\`, \`ROTATE3D\`, \`SCALE\`, \`MIRROR\`, \`OFFSET\`, \`TRIM\`, \`EXTEND\`, \`BREAK\`, \`BREAKATPOINT\`, \`REVERSE\`, \`FILLET\`, \`CHAMFER\`, \`JOIN\`, \`EXPLODE\`, \`PEDIT\`, \`STRETCH\`, \`LENGTHEN\`, \`DIVIDE\`, \`MEASURE\`, \`ARRAY\`, \`ARRAYRECT\`, \`ARRAYPOLAR\`, \`ARRAYPATH\`, \`ALIGN\`, \`ERASE\`, \`OOPS\`, \`CHPROP\`, \`CHANGE\`, \`MATCHPROP\`, \`SETBYLAYER\`, \`-SETBYLAYER\`, \`LWEIGHT\`, \`SELECTSIMILAR\`, \`LAYER\`, \`LAYERP\`, \`LAYDEL\`, \`LAYISO\`, \`LAYUNISO\`, \`LAYOFF\`, \`LAYON\`, \`LAYTHW\`, \`LAYFRZ\`, \`LAYLCK\`, \`LAYULK\`, \`LAYMCUR\`, \`LAYMRG\`, \`VPLAYER\` (multi-call streaming), \`HIDEOBJECTS\`, \`ISOLATEOBJECTS\`, \`UNISOLATEOBJECTS\`, \`BLOCK\`, \`INSERT\`, \`ATTEDIT\`, \`ATTIPEDIT\`, \`DDATTE\`, \`ATTSYNC\`, \`BCOUNT\`, \`REFEDIT\`, \`REFCLOSE\`, \`GROUP\`, \`BURST\`, \`OVERKILL\`, \`FLATTEN\`, \`PURGE\`, \`AUDIT\`, \`REGENAUTO\`, \`UPDATEFIELD\`, \`XCLIP\`, \`-IMAGE\`, \`-IMAGEATTACH\`, \`IMAGECLIP\`, \`-HYPERLINK\`, \`COPYCLIP\`, \`COPYBASE\`, \`PASTECLIP\`, \`PASTEORIG\`, \`PASTEBLOCK\`, \`UCS\`, \`UCSICON\`, \`PLAN\`, \`VIEW\`, \`DVIEW\`, \`ZOOM\`, \`PAN\`, \`LIMITS\`, \`NAVVCUBE\`, \`SYSWINDOWS\`, \`GRAPHSCR\`, \`TEXTSCR\`, \`VSCURRENT\`, \`LAYOUT\`, \`PAGESETUP\`, \`MVIEW\`, \`VPORTS\` (incl. \`-VPORTS _L _ON/_OFF\`), \`MSPACE\`, \`PSPACE\`, \`CHSPACE\`, \`DRAWORDER\`, \`TEXTTOFRONT\`, \`HATCHTOBACK\`, \`UNDO\`, \`U\`, \`REDO\`, \`RENAME\`, \`SETVAR\`, \`UNITS\`, \`-DWGUNITS\`, \`ORTHO\`, \`SNAP\`, \`OSNAP\`, \`COLOR\`, \`STYLE\`, \`LINETYPE\`, \`AREA\`, \`ELEV\`, \`SELECT\`, \`PSELECT\`, \`SAVEAS\`, \`QSAVE\`, \`DXFOUT\`, \`WBLOCK\`, \`EXPORTLAYOUT\`, \`AIOBJECTSCALEADD\`, \`OBJECTSCALE\`, \`-PLOT\`, \`-PUBLISH\`, \`SCRIPT\`, \`CONVERTPSTYLES\`, \`VISUALSTYLES\`, \`-SCALELISTEDIT\`, \`BEDIT\`, \`BPARAMETER\`, \`BACTIONTOOL\`, \`BVSTATE\`, \`BSAVE\`, \`BCLOSE\`, \`XREF\`, \`MENULOAD\`, \`MENUUNLOAD\`.
 - **DCL dialogs:** \`load_dialog\`, \`new_dialog\` (with default action), \`start_list\`, \`add_list\`, \`end_list\`, \`action_tile\`, \`set_tile\`, \`get_tile\`, \`get_attr\`, \`mode_tile\`, \`client_data_tile\`, \`start_dialog\`, \`done_dialog\`, \`unload_dialog\`, \`base.dcl\` clusters (\`ok_cancel\`, \`ok_only\`, \`ok_cancel_help_errtile\`, \`errtile\`), bidirectional radio cluster sync, and vector image tile helpers (\`start_image\`, \`fill_image\`, \`vector_image\`, \`end_image\`).
 - **Honest UNSUPPORTED boundaries (zero silent no-ops):** ACIS 3D solid modeling (\`CYLINDER\`, \`EXTRUDE\`, \`UNION\`, \`SOLPROF\`), VBA macro host (\`vl-vbarun\`), asynchronous MDI queue (\`vla-SendCommand\`), binary \`.sld\` slides (\`slide_image\`), network downloads (\`Utility.GetRemoteFile\`), and host OS shell/COM (\`Shell.Application\`, \`CAO.dbConnect\`, \`Excel.Application\`) stop honestly as \`UNSUPPORTED\` (and \`startapp\`/\`WScript.Shell\` are recorded without executing).
 

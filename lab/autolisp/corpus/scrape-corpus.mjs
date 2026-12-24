@@ -556,6 +556,94 @@ async function collectFromGitHub() {
       { q: 'autocad lisp license:apache-2.0', sort: 'updated', page: 1 },
       { q: 'autocad lisp license:bsd-3-clause', sort: 'stars', page: 1 },
       { q: 'autocad lisp license:unlicense', sort: 'stars', page: 1 }
+    ],
+    17: [
+      { q: 'autolisp in:name,description,topics', sort: 'updated', page: 7 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'updated', page: 7 },
+      { q: 'autolisp in:name,description,topics', sort: 'updated', page: 8 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'updated', page: 8 },
+      { q: 'autolisp license:mit', sort: 'stars', page: 2 },
+      { q: 'autocad lisp license:mit', sort: 'stars', page: 2 },
+      { q: 'autolisp license:mit', sort: 'updated', page: 2 },
+      { q: 'autocad lisp license:mit', sort: 'updated', page: 2 },
+      { q: 'lisp autocad dwg in:readme', sort: 'updated', page: 1 }
+    ],
+    18: [
+      { q: 'autolisp in:name,description,topics', sort: 'forks', page: 2 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'forks', page: 2 },
+      { q: 'autolisp "vlax-" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "entmod" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "tblsearch" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "getpoint" in:readme', sort: 'stars', page: 1 },
+      { q: 'bricscad lisp in:name,description,topics', sort: 'updated', page: 1 },
+      { q: 'zwcad lisp in:name,description,topics', sort: 'updated', page: 1 },
+      { q: 'civil3d lisp in:name,description,topics', sort: 'updated', page: 1 }
+    ],
+    19: [
+      { q: 'autolisp in:name,description,topics', sort: 'updated', page: 9 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'updated', page: 9 },
+      { q: 'autolisp in:name,description,topics', sort: 'updated', page: 10 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'updated', page: 10 },
+      { q: 'autolisp license:mit', sort: 'stars', page: 3 },
+      { q: 'autocad lisp license:mit', sort: 'stars', page: 3 },
+      { q: 'autocad "vl-load-com" in:readme', sort: 'updated', page: 1 },
+      { q: 'autocad "ssget" in:readme', sort: 'updated', page: 1 },
+      { q: 'autocad "entmake" in:readme', sort: 'updated', page: 1 }
+    ],
+    20: [
+      { q: 'autolisp license:apache-2.0', sort: 'stars', page: 1 },
+      { q: 'autolisp license:gpl-3.0', sort: 'stars', page: 1 },
+      { q: 'autocad lisp license:gpl-3.0', sort: 'stars', page: 1 },
+      { q: 'autolisp "dcl" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "setvar" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "entsel" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "defun c:" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "defun c:" in:readme', sort: 'updated', page: 1 },
+      { q: 'gstarcad lisp in:name,description,topics', sort: 'updated', page: 1 }
+    ],
+    21: [
+      { q: 'autolisp in:name,description,topics', sort: 'created', page: 1 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'created', page: 1 },
+      { q: 'autolisp in:name,description,topics', sort: 'created', page: 2 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'created', page: 2 },
+      { q: 'autolisp license:mit', sort: 'updated', page: 3 },
+      { q: 'autocad lisp license:mit', sort: 'updated', page: 3 },
+      { q: 'autocad "vla-get-activedocument" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "command" lisp in:readme', sort: 'stars', page: 1 },
+      { q: 'dwg autolisp in:name,description', sort: 'updated', page: 1 }
+    ],
+    22: [
+      { q: 'autolisp in:name,description,topics', sort: 'created', page: 3 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'created', page: 3 },
+      { q: 'autolisp in:name,description,topics', sort: 'forks', page: 3 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'forks', page: 3 },
+      { q: 'autolisp "vlax-ename->vla-object" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "entnext" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "getkword" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "tblnext" in:readme', sort: 'stars', page: 1 },
+      { q: 'lsp autocad in:name,description', sort: 'stars', page: 2 }
+    ],
+    23: [
+      { q: 'autolisp in:name,description,topics', sort: 'created', page: 4 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'created', page: 4 },
+      { q: 'autolisp in:name,description,topics', sort: 'created', page: 5 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'created', page: 5 },
+      { q: 'autocad "vl-load-com" in:readme', sort: 'stars', page: 2 },
+      { q: 'autocad "entget" in:readme', sort: 'updated', page: 1 },
+      { q: 'autocad "sslength" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "vla-addline" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "vlax-curve" in:readme', sort: 'stars', page: 1 }
+    ],
+    24: [
+      { q: 'autolisp license:mit', sort: 'created', page: 1 },
+      { q: 'autocad lisp license:mit', sort: 'created', page: 1 },
+      { q: 'autolisp license:apache-2.0', sort: 'updated', page: 1 },
+      { q: 'autocad "entmake" in:readme', sort: 'stars', page: 2 },
+      { q: 'autocad "ssget" in:readme', sort: 'stars', page: 2 },
+      { q: 'autocad "defun c:" in:readme', sort: 'stars', page: 2 },
+      { q: 'autocad "load_dialog" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "vla-insertblock" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "tblsearch" in:readme', sort: 'updated', page: 1 }
     ]
   };
   const queries = waveQueries[WAVE] || waveQueries[1];

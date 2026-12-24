@@ -614,7 +614,7 @@ export function registerCoreBuiltins(env, session) {
     if (typeof val === 'string') return makeStr(val);
     if (Array.isArray(val)) return jsToPoint(val, val.length === 2);
     if (typeof val === 'number') {
-      const realVars = new Set(['TEXTSIZE', 'DIMSCALE', 'LTSCALE', 'ANGBASE', 'VIEWSIZE', 'CDATE', 'DATE', 'CPUTICKS', 'TDUSRTIMER', 'ELEVATION', 'THICKNESS', 'AREA', 'PERIMETER', 'DISTANCE', 'LASTANGLE', 'FILLETRAD', 'OFFSETDIST', 'CHAMFERA', 'CHAMFERB', 'DIMTXT', 'DIMASZ', 'DIMEXO', 'DIMEXE', 'DIMGAP', 'DIMLFAC', 'DIMRND', 'DIMALTF', 'DIMDLI', 'DIMDLE', 'DIMCEN', 'FACETRES', 'CANNOSCALEVALUE', 'PLINEWID', 'CMLSCALE', 'REVCLOUDMINARCLENGTH', 'REVCLOUDMAXARCLENGTH', 'PDSIZE', 'DONUTID', 'DONUTOD', 'HPSCALE', 'HPANG', 'HPGAPTOL', 'CELTSCALE', 'SNAPANG', 'POLARANG', 'USERR1', 'USERR2', 'USERR3', 'USERR4', 'USERR5']);
+      const realVars = new Set(['TEXTSIZE', 'DIMSCALE', 'LTSCALE', 'ANGBASE', 'VIEWSIZE', 'VIEWTWIST', 'CDATE', 'DATE', 'TDINDWG', 'TDCREATE', 'CPUTICKS', 'TDUSRTIMER', 'ELEVATION', 'THICKNESS', 'AREA', 'PERIMETER', 'DISTANCE', 'LASTANGLE', 'FILLETRAD', 'OFFSETDIST', 'CHAMFERA', 'CHAMFERB', 'DIMTXT', 'DIMASZ', 'DIMEXO', 'DIMEXE', 'DIMGAP', 'DIMLFAC', 'DIMRND', 'DIMALTF', 'DIMDLI', 'DIMDLE', 'DIMCEN', 'DIMTP', 'DIMTM', 'DIMTSZ', 'DIMTVP', 'DIMTFAC', 'DIMALTRND', 'FACETRES', 'CANNOSCALEVALUE', 'PLINEWID', 'CMLSCALE', 'REVCLOUDMINARCLENGTH', 'REVCLOUDMAXARCLENGTH', 'PDSIZE', 'DONUTID', 'DONUTOD', 'HPSCALE', 'HPANG', 'HPGAPTOL', 'CELTSCALE', 'SNAPANG', 'POLARANG', 'USERR1', 'USERR2', 'USERR3', 'USERR4', 'USERR5']);
       return (realVars.has(key) || !Number.isInteger(val)) ? makeReal(val) : makeInt(val);
     }
     return NIL;
@@ -1944,6 +1944,53 @@ export function registerCoreBuiltins(env, session) {
     const from = startPos && isNum(startPos) ? Math.max(0, intVal(startPos) - 1) : 0;
     const pos = s.indexOf(f, from);
     return pos >= 0 ? makeInt(pos + 1) : NIL;
+  });
+  def('ACET-STR-TO-LIST', ([delimArg, strArg]) => {
+    const d = strVal(delimArg, 'acet-str-to-list');
+    const s = strVal(strArg, 'acet-str-to-list');
+    if (!d) return arrayToList([makeStr(s)]);
+    return arrayToList(s.split(d).map(makeStr));
+  });
+  def('ACET-STR-REPLACE', ([findArg, replArg, strArg, ignoreCase]) => {
+    const f = strVal(findArg, 'acet-str-replace');
+    const r = strVal(replArg, 'acet-str-replace');
+    const s = strVal(strArg, 'acet-str-replace');
+    if (!f) return makeStr(s);
+    const rx = new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), isTruthy(ignoreCase) ? 'gi' : 'g');
+    return makeStr(s.replace(rx, () => r));
+  });
+  def('ACET-STR-FORMAT', (args) => {
+    let fmt = strVal(args[0], 'acet-str-format');
+    for (let i = 1; i < args.length; i++) {
+      const a = args[i];
+      const v = a?.tag === 'STR' ? a.value : formatLisp(a ?? NIL);
+      fmt = fmt.replace(new RegExp(`%${i}`, 'g'), () => v);
+    }
+    return makeStr(fmt);
+  });
+  def('ACET-LIST-REMOVE-DUPLICATES', ([lst, fuzzArg]) => {
+    if (isNil(lst)) return NIL;
+    const fuzz = fuzzArg && isNum(fuzzArg) ? fuzzArg.value : 0;
+    const out = [];
+    for (const item of listToArray(lst)) {
+      if (!out.some(prev => lispEqual(prev, item, fuzz))) out.push(item);
+    }
+    return arrayToList(out);
+  });
+  def('ACET-LIST-M-ASSOC', ([key, alist]) => {
+    if (isNil(alist)) return NIL;
+    const hits = [];
+    for (const pair of listToArray(alist)) {
+      if (pair?.tag === 'CONS' && lispEqual(pair.car, key)) hits.push(pair);
+    }
+    return hits.length ? arrayToList(hits) : NIL;
+  });
+  def('ACET-LIST-REMOVE-NTH', ([nArg, lst]) => {
+    if (isNil(lst)) return NIL;
+    const n = intVal(nArg, 'acet-list-remove-nth');
+    const arr = listToArray(lst);
+    if (n >= 0 && n < arr.length) arr.splice(n, 1);
+    return arrayToList(arr);
   });
   def('SETFUNHELP', ([cfunc, helpfile, topic]) => {
     const fn = strVal(cfunc, 'setfunhelp').toUpperCase();
