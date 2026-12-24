@@ -89,6 +89,7 @@ export class AutoLispSession {
     this.menuBar = [...defaultMenus];
     this.reactors = [];
     this.tracedFunctions = new Set();
+    this.undefinedCommands = new Set();
     this.preferences = {
       files: {
         supportPath: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT',

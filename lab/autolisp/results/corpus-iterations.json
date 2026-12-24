@@ -4199,6 +4199,118 @@
         "FUNCTION:BR:SAVESYSVARS (AutoLISP function \"BR:SAVESYSVARS\" is not defined/implemented) (12 dev files)",
         "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP) (10 dev files)"
       ]
+    },
+    {
+      "iteration": 76,
+      "label": "iter-68-devcheck",
+      "time": "2026-12-24T12:30:16.443Z",
+      "overall": {
+        "total": 5881,
+        "parsed": 5816,
+        "parsedPct": 98.9,
+        "loaded": 5480,
+        "loadedPct": 93.2,
+        "filesWithCommands": 4572,
+        "commandsRun": 3387,
+        "commandsRunPctOfWithCmds": 74.1,
+        "outcomesProven": 2934,
+        "outcomesProvenPctOfWithCmds": 64.2,
+        "outcomesProvenPctOfTotal": 49.9
+      },
+      "dev80": {
+        "total": 4680,
+        "parsed": 4632,
+        "parsedPct": 99,
+        "loaded": 4369,
+        "loadedPct": 93.4,
+        "filesWithCommands": 3649,
+        "commandsRun": 2704,
+        "commandsRunPctOfWithCmds": 74.1,
+        "outcomesProven": 2339,
+        "outcomesProvenPctOfWithCmds": 64.1,
+        "outcomesProvenPctOfTotal": 50
+      },
+      "heldOut20": {
+        "total": 1201,
+        "parsed": 1184,
+        "parsedPct": 98.6,
+        "loaded": 1111,
+        "loadedPct": 92.5,
+        "filesWithCommands": 923,
+        "commandsRun": 683,
+        "commandsRunPctOfWithCmds": 74,
+        "outcomesProven": 595,
+        "outcomesProvenPctOfWithCmds": 64.5,
+        "outcomesProvenPctOfTotal": 49.5
+      },
+      "topTenMissingFunctions": [
+        "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (27 dev files)",
+        "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (23 dev files)",
+        "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented) (22 dev files)",
+        "FUNCTION:GETDIR (AutoLISP function \"GETDIR\" is not defined/implemented) (20 dev files)",
+        "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator) (16 dev files)",
+        "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator) (16 dev files)",
+        "FUNCTION:INCLUDE (AutoLISP function \"INCLUDE\" is not defined/implemented) (15 dev files)",
+        "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (7 dev files)",
+        "FUNCTION:BR:SAVESYSVARS (AutoLISP function \"BR:SAVESYSVARS\" is not defined/implemented) (12 dev files)",
+        "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP) (10 dev files)"
+      ]
+    },
+    {
+      "iteration": 77,
+      "label": "iter-74-hour13-6077",
+      "time": "2026-12-24T13:06:47.474Z",
+      "overall": {
+        "total": 6077,
+        "parsed": 6008,
+        "parsedPct": 98.9,
+        "loaded": 5651,
+        "loadedPct": 93,
+        "filesWithCommands": 4708,
+        "commandsRun": 3478,
+        "commandsRunPctOfWithCmds": 73.9,
+        "outcomesProven": 3009,
+        "outcomesProvenPctOfWithCmds": 63.9,
+        "outcomesProvenPctOfTotal": 49.5
+      },
+      "dev80": {
+        "total": 4837,
+        "parsed": 4785,
+        "parsedPct": 98.9,
+        "loaded": 4505,
+        "loadedPct": 93.1,
+        "filesWithCommands": 3756,
+        "commandsRun": 2776,
+        "commandsRunPctOfWithCmds": 73.9,
+        "outcomesProven": 2400,
+        "outcomesProvenPctOfWithCmds": 63.9,
+        "outcomesProvenPctOfTotal": 49.6
+      },
+      "heldOut20": {
+        "total": 1240,
+        "parsed": 1223,
+        "parsedPct": 98.6,
+        "loaded": 1146,
+        "loadedPct": 92.4,
+        "filesWithCommands": 952,
+        "commandsRun": 702,
+        "commandsRunPctOfWithCmds": 73.7,
+        "outcomesProven": 609,
+        "outcomesProvenPctOfWithCmds": 64,
+        "outcomesProvenPctOfTotal": 49.1
+      },
+      "topTenMissingFunctions": [
+        "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (27 dev files)",
+        "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (23 dev files)",
+        "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented) (22 dev files)",
+        "FUNCTION:GETDIR (AutoLISP function \"GETDIR\" is not defined/implemented) (20 dev files)",
+        "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator) (17 dev files)",
+        "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator) (16 dev files)",
+        "FUNCTION:INCLUDE (AutoLISP function \"INCLUDE\" is not defined/implemented) (15 dev files)",
+        "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (7 dev files)",
+        "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator) (12 dev files)",
+        "FUNCTION:BR:SAVESYSVARS (AutoLISP function \"BR:SAVESYSVARS\" is not defined/implemented) (12 dev files)"
+      ]
     }
   ]
 }

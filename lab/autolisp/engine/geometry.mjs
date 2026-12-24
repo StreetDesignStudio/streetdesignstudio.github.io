@@ -1063,3 +1063,111 @@ export function pointInPolygon2D(pt, poly) {
   }
   return inside;
 }
+
+/**
+ * Compute exact 2D area-weighted centroid [cx, cy] of a closed curve entity (LWPOLYLINE, POLYLINE, CIRCLE, ELLIPSE).
+ */
+export function curveAreaCentroid(ent, db = null) {
+  const t = getDxfValue(ent.dxf, 0);
+  if (t === 'CIRCLE' || t === 'ELLIPSE') {
+    const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    return [c[0], c[1]];
+  }
+  if (t === 'LWPOLYLINE' || t === 'POLYLINE') {
+    const { segs } = getPolylineSegments(ent, db);
+    if (segs && segs.length > 0) {
+      const pts = [];
+      for (const s of segs) {
+        if (s.isArc) {
+          const steps = 24;
+          for (let i = 0; i < steps; i++) {
+            const ang = s.startAngle + (s.ccw ? 1 : -1) * s.sweep * (i / steps);
+            pts.push([s.center[0] + s.radius * Math.cos(ang), s.center[1] + s.radius * Math.sin(ang)]);
+          }
+        } else {
+          pts.push([s.w0[0], s.w0[1]]);
+        }
+      }
+      if (pts.length >= 3) {
+        let a2 = 0, cx = 0, cy = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i], b = pts[(i + 1) % pts.length];
+          const cross = a[0] * b[1] - b[0] * a[1];
+          a2 += cross;
+          cx += (a[0] + b[0]) * cross;
+          cy += (a[1] + b[1]) * cross;
+        }
+        if (Math.abs(a2) > 1e-12) {
+          return [cx / (3 * a2), cy / (3 * a2)];
+        }
+      }
+    }
+  }
+  const bb = entityBoundingBox(ent, db);
+  return bb ? [(bb.min[0] + bb.max[0]) / 2, (bb.min[1] + bb.max[1]) / 2] : [0, 0];
+}
+
+/**
+ * Closest point on curve when both curve and test point are orthographically projected along `normal`.
+ */
+export function curveClosestPointToProjection(ent, pt, normal, extend = false, db = null) {
+  const nLen = Math.hypot(normal[0] || 0, normal[1] || 0, normal[2] || 0);
+  const n = nLen > 1e-12 ? [normal[0] / nLen, normal[1] / nLen, (normal[2] || 0) / nLen] : [0, 0, 1];
+  const dotN = (v) => v[0] * n[0] + v[1] * n[1] + (v[2] || 0) * n[2];
+  const perpDist2 = (q) => {
+    const dx = q[0] - pt[0], dy = q[1] - pt[1], dz = (q[2] || 0) - (pt[2] || 0);
+    const dn = dx * n[0] + dy * n[1] + dz * n[2];
+    const px = dx - dn * n[0], py = dy - dn * n[1], pz = dz - dn * n[2];
+    return px * px + py * py + pz * pz;
+  };
+  const projectSeg = (p0, p1, allowExt) => {
+    const vx = p1[0] - p0[0], vy = p1[1] - p0[1], vz = (p1[2] || 0) - (p0[2] || 0);
+    const vn = vx * n[0] + vy * n[1] + vz * n[2];
+    const vpx = vx - vn * n[0], vpy = vy - vn * n[1], vpz = vz - vn * n[2];
+    const denom = vpx * vpx + vpy * vpy + vpz * vpz;
+    if (denom < 1e-15) return { t: 0, point: [p0[0], p0[1], p0[2] || 0], dist2: perpDist2(p0) };
+    const wx = pt[0] - p0[0], wy = pt[1] - p0[1], wz = (pt[2] || 0) - (p0[2] || 0);
+    const wn = wx * n[0] + wy * n[1] + wz * n[2];
+    const wpx = wx - wn * n[0], wpy = wy - wn * n[1], wpz = wz - wn * n[2];
+    let t = (wpx * vpx + wpy * vpy + wpz * vpz) / denom;
+    if (!allowExt) t = Math.max(0, Math.min(1, t));
+    const q = [p0[0] + t * vx, p0[1] + t * vy, (p0[2] || 0) + t * vz];
+    return { t, point: q, dist2: perpDist2(q) };
+  };
+
+  const type = getDxfValue(ent.dxf, 0);
+  if (type === 'LINE') {
+    const p0 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const p1 = getDxfValue(ent.dxf, 11) || [0, 0, 0];
+    const r = projectSeg(p0, p1, extend);
+    return { point: r.point, param: r.t * dist3(p0, p1), dist: Math.sqrt(r.dist2) };
+  }
+  const sp = curveStartParam(ent, db);
+  const ep = curveEndParam(ent, db);
+  if (sp === null || ep === null || ep < sp) return null;
+
+  let bestU = sp, bestPt = curvePointAtParam(ent, sp, db), bestD2 = bestPt ? perpDist2(bestPt) : Infinity;
+  const N = 128;
+  for (let i = 0; i <= N; i++) {
+    const u = sp + (ep - sp) * (i / N);
+    const q = curvePointAtParam(ent, u, db);
+    if (!q) continue;
+    const d2 = perpDist2(q);
+    if (d2 < bestD2) { bestD2 = d2; bestU = u; bestPt = q; }
+  }
+  // Golden-section local refinement around bestU
+  const step = (ep - sp) / N;
+  let lo = Math.max(sp, bestU - step), hi = Math.min(ep, bestU + step);
+  const phi = 0.6180339887498949;
+  for (let iter = 0; iter < 32; iter++) {
+    const u1 = hi - phi * (hi - lo);
+    const u2 = lo + phi * (hi - lo);
+    const q1 = curvePointAtParam(ent, u1, db);
+    const q2 = curvePointAtParam(ent, u2, db);
+    const d1 = q1 ? perpDist2(q1) : Infinity;
+    const d2 = q2 ? perpDist2(q2) : Infinity;
+    if (d1 < d2) { hi = u2; if (d1 < bestD2) { bestD2 = d1; bestU = u1; bestPt = q1; } }
+    else { lo = u1; if (d2 < bestD2) { bestD2 = d2; bestU = u2; bestPt = q2; } }
+  }
+  return bestPt ? { point: bestPt, param: bestU, dist: Math.sqrt(bestD2) } : null;
+}

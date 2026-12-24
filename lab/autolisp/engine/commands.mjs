@@ -16,7 +16,7 @@ import {
 } from './geometry.mjs';
 import { cloneDxfPairs } from './database.mjs';
 import { wcmatch, entityInPolygon, entityInBox, entityHitByFence } from './selection.mjs';
-import { explodeEntityToDb, offsetEntity } from './activex.mjs';
+import { explodeEntityToDb, offsetEntity, deepCopyBlockAcrossDbs, deepCopyEntityAcrossDbs } from './activex.mjs';
 import { attachOrLoadXrefBlock, reloadXrefs, unloadXrefs, detachXrefs, bindXrefs } from './xref.mjs';
 import { executeExportLayout } from './export-layout.mjs';
 import { buildDynamicPropsForBlock } from './dynamic-blocks.mjs';
@@ -634,6 +634,17 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     session.print(`\nCommand: ${first.tag === 'STR' ? first.value : formatLisp(first)}`);
   }
 
+  // Honor UNDEFINE / REDEFINE: non-dot-prefixed invocation of an undefined command routes to C:<cmd> if defined!
+  const hasDotPrefix = first?.tag === 'STR' && /(?:^|\s)[_'"]*\.+/i.test(first.value);
+  if (!hasDotPrefix && session.undefinedCommands?.has(cmdName)) {
+    const customFn = session.evaluator.env.get(`C:${cmdName}`);
+    if (customFn && !isNil(customFn)) {
+      await session.evaluator.applyFn(customFn, [], `C:${cmdName}`);
+      return isCmdf ? T_SYM : NIL;
+    }
+    throw new LispError(`Unknown command "${cmdName}".`);
+  }
+
   // Detect split-call PEDIT / 3DPOLY / PLINE / LINE initiation (e.g. (command "_3dpoly") (command p1) ... (command ""))
   if (cmdName === 'PEDIT' && args.length === 1 && args[0]?.tag === 'ENAME') {
     const ent = db.getEntityById(args[0].id);
@@ -1089,13 +1100,11 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
     case 'REGEN':
-    case 'REGENALL':
-    case 'REDRAW': {
+    case 'REGENALL': {
       return isCmdf ? T_SYM : NIL;
     }
 
-    case 'QSAVE':
-    case 'SAVE': {
+    case 'QSAVE': {
       session.saveDrawingToVfs(db);
       return isCmdf ? T_SYM : NIL;
     }
@@ -3504,27 +3513,46 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     case '-WBLOCK':
     case 'WBLOCK': {
       const fileArg = args[idx.i++];
-      const outPath = fileArg && fileArg.tag === 'STR' ? fileArg.value : 'C:\\SDS_VFS\\WORK\\wblock.dwg';
+      const outPathRaw = fileArg && fileArg.tag === 'STR' ? fileArg.value : 'C:\\SDS_VFS\\WORK\\wblock.dwg';
+      const outPath = outPathRaw.toLowerCase().endsWith('.dwg') ? outPathRaw : outPathRaw + '.dwg';
       const targetArg = args[idx.i++];
-      const wdb = new db.constructor({ name: outPath.replace(/^.*[\\/]/, ''), prefix: outPath.replace(/[^\\/]+$/, '') });
+      const baseName = outPath.replace(/^.*[\\/]/, '');
+      const wdb = new db.constructor({ name: baseName, prefix: outPath.replace(/[^\\/]+$/, ''), titled: true, clockMs: session.clockMs });
       if (targetArg && targetArg.tag === 'STR' && targetArg.value === '*') {
-        // Whole drawing
-        for (const e of db.getTopLevelEntities()) wdb.addEntity(cloneDxfPairs(e.dxf), { space: e.space });
-      } else if (targetArg && targetArg.tag === 'STR' && targetArg.value && targetArg.value !== '=') {
-        const blk = db.tables.BLOCK.get(targetArg.value.toUpperCase());
-        if (blk) for (const e of blk.entities) wdb.addEntity(cloneDxfPairs(e.dxf));
+        // Whole drawing: clone all non-layout blocks, layers, styles, linetypes, and entities + subentities
+        for (const l of db.tables.LAYER.values()) {
+          wdb.ensureLayer(l.name, {
+            flags: getDxfValue(l.dxf, 70) || 0, color: getDxfValue(l.dxf, 62) ?? 7,
+            linetype: getDxfValue(l.dxf, 6) || 'Continuous', plottable: getDxfValue(l.dxf, 290) ?? 1,
+            lineweight: getDxfValue(l.dxf, 370) ?? -3
+          });
+        }
+        for (const b of db.tables.BLOCK.values()) {
+          if (!b.isLayout) deepCopyBlockAcrossDbs(db, b, wdb, true);
+        }
+        for (const e of db.getTopLevelEntities()) {
+          deepCopyEntityAcrossDbs(db, e, wdb, { space: e.space });
+        }
+      } else if (targetArg && targetArg.tag === 'STR' && targetArg.value) {
+        const blkName = targetArg.value === '=' ? baseName.replace(/\.dwg$/i, '') : targetArg.value;
+        const blk = db.tables.BLOCK.get(blkName.toUpperCase());
+        if (blk) {
+          const bp = blk.basePoint || [0, 0, 0];
+          for (const e of blk.entities) {
+            if (!e || e.deleted || e.isBlockParamEntity) continue;
+            deepCopyEntityAcrossDbs(db, e, wdb, { space: 'Model', translate: [-bp[0], -bp[1], -(bp[2] || 0)], forceModelSpace: true });
+          }
+        }
       } else {
         const bp = consumePointArg(db, args, idx) || [0, 0, 0];
         const ids = collectEntityIdsFromArgs(db, args, idx);
         for (const id of ids) {
           const e = db.getEntityById(id);
           if (!e || e.deleted) continue;
-          const cp = cloneDxfPairs(e.dxf);
-          wdb._translateDxfPairs(cp, -bp[0], -bp[1], -(bp[2] || 0));
-          wdb.addEntity(cp);
+          deepCopyEntityAcrossDbs(db, e, wdb, { space: 'Model', translate: [-bp[0], -bp[1], -(bp[2] || 0)], forceModelSpace: true });
         }
       }
-      session.vfs.writeBytes(outPath.toLowerCase().endsWith('.dwg') ? outPath : outPath + '.dwg', exportDwg(wdb, { version: 'AC1015' }));
+      session.vfs.writeBytes(outPath, exportDwg(wdb, { version: 'AC1015' }));
       return isCmdf ? T_SYM : NIL;
     }
 
@@ -4629,17 +4657,27 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         const blk = db.tables.BLOCK.get(targetBlkName.toUpperCase());
         if (blk) {
           const attdefs = blk.entities.filter(e => !e.deleted && getDxfValue(e.dxf, 0) === 'ATTDEF');
+          const validTags = new Set(attdefs.map(ad => String(getDxfValue(ad.dxf, 2) || '').toUpperCase()));
           for (const ins of db.entities) {
             if (ins.deleted || getDxfValue(ins.dxf, 0) !== 'INSERT') continue;
             if (String(getDxfValue(ins.dxf, 2) || '').toUpperCase() !== blk.name.toUpperCase()) continue;
             if (!ins.subentities) ins.subentities = [];
             const existingByTag = new Map();
+            const keptSubs = [];
             for (const sid of ins.subentities) {
               const sub = db.getEntityById(sid);
-              if (sub && !sub.deleted && getDxfValue(sub.dxf, 0) === 'ATTRIB') {
-                existingByTag.set(String(getDxfValue(sub.dxf, 2) || '').toUpperCase(), sub);
+              if (!sub || sub.deleted) continue;
+              if (getDxfValue(sub.dxf, 0) === 'ATTRIB') {
+                const upTag = String(getDxfValue(sub.dxf, 2) || '').toUpperCase();
+                if (!validTags.has(upTag)) {
+                  sub.deleted = true;
+                  continue;
+                }
+                existingByTag.set(upTag, sub);
               }
+              keptSubs.push(sid);
             }
+            ins.subentities = keptSubs;
             const insPt = getDxfValue(ins.dxf, 10) || [0, 0, 0];
             for (const ad of attdefs) {
               const tag = String(getDxfValue(ad.dxf, 2) || '');
@@ -4647,25 +4685,44 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
               const defVal = String(getDxfValue(ad.dxf, 1) || '');
               const lay = getDxfValue(ad.dxf, 8) || '0';
               const h = getDxfValue(ad.dxf, 40) || 2.5;
+              const sty = getDxfValue(ad.dxf, 7);
               const existing = existingByTag.get(upTag);
               if (existing) {
                 setDxfPair(existing.dxf, 8, lay);
                 setDxfPair(existing.dxf, 40, h);
+                if (sty) setDxfPair(existing.dxf, 7, sty);
               } else {
                 const adPt = getDxfValue(ad.dxf, 10) || [0, 0, 0];
                 const newAtt = db.addEntity([
                   [0, 'ATTRIB'], [8, lay], [2, tag], [1, defVal], [40, h],
+                  ...(sty ? [[7, sty]] : []),
                   [10, [insPt[0] + adPt[0], insPt[1] + adPt[1], (insPt[2] || 0) + (adPt[2] || 0)]]
                 ], { space: ins.space, parentId: ins.id });
-                // Insert new ATTRIB before trailing SEQEND so (entnext ...) visits it before SEQEND!
                 const seqIdx = ins.subentities.findIndex(sid => {
                   const sub = db.getEntityById(sid);
                   return sub && getDxfValue(sub.dxf, 0) === 'SEQEND';
                 });
                 if (seqIdx >= 0) ins.subentities.splice(seqIdx, 0, newAtt.id);
                 else ins.subentities.push(newAtt.id);
-                setDxfPair(ins.dxf, 66, 1);
               }
+            }
+            if (attdefs.length > 0) {
+              const hasSeq = ins.subentities.some(sid => {
+                const sub = db.getEntityById(sid);
+                return sub && !sub.deleted && getDxfValue(sub.dxf, 0) === 'SEQEND';
+              });
+              if (!hasSeq) {
+                const sq = db.addEntity([[0, 'SEQEND'], [8, getDxfValue(ins.dxf, 8) || '0']], { space: ins.space, parentId: ins.id });
+                ins.subentities.push(sq.id);
+              }
+              setDxfPair(ins.dxf, 66, 1);
+            } else {
+              for (const sid of ins.subentities) {
+                const sub = db.getEntityById(sid);
+                if (sub) sub.deleted = true;
+              }
+              ins.subentities = [];
+              setDxfPair(ins.dxf, 66, 0);
             }
             db.modified = true;
           }
@@ -5675,8 +5732,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
-    case 'AIOBJECTSCALEADD':
-    case '-OBJECTSCALE': {
+    case 'AIOBJECTSCALEADD': {
       const ids = collectEntityIdsFromArgs(db, args, idx);
       const scaleName = (idx.i < args.length && args[idx.i]?.tag === 'STR' && args[idx.i].value) ? args[idx.i++].value : (db.getSysvar('CANNOSCALE') || '1:1');
       for (const id of ids) {
@@ -5742,6 +5798,42 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         session.activeDocIndex = Math.max(0, session.activeDocIndex - 1);
         session.db = session.documents[session.activeDocIndex];
       }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CLOSEALL': {
+      if (session.documents.length > 1) {
+        session.documents.splice(1);
+        session.activeDocIndex = 0;
+        session.db = session.documents[0];
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'UNDEFINE': {
+      const target = args[idx.i++];
+      if (target?.tag === 'STR' && target.value.trim()) {
+        session.undefinedCommands ||= new Set();
+        session.undefinedCommands.add(normToken(target));
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'REDEFINE': {
+      const target = args[idx.i++];
+      if (target?.tag === 'STR' && target.value.trim()) {
+        session.undefinedCommands?.delete(normToken(target));
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'VIEWRES': {
+      const fzArg = args[idx.i++];
+      const pctArg = args[idx.i++];
+      const fastZoom = !(fzArg?.tag === 'STR' && /^N/i.test(normToken(fzArg)));
+      const rawPct = isNum(pctArg) ? pctArg.value : (pctArg?.tag === 'STR' && Number.isFinite(Number(pctArg.value)) ? Number(pctArg.value) : 1000);
+      const percent = Math.max(1, Math.min(20000, Math.trunc(rawPct)));
+      db.viewres = { fastZoom, percent };
       return isCmdf ? T_SYM : NIL;
     }
 

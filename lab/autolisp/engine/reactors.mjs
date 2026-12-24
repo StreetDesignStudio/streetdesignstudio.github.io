@@ -214,6 +214,9 @@ export function registerReactorBuiltins(env, session) {
     return rec;
   });
   def('VLR-BEEP-REACTION', () => NIL);
+  def('VLR-CURRENT-REACTION-NAME', () => {
+    return session._currentReactionName ? sym(session._currentReactionName) : NIL;
+  });
   def('VLR-TRACE-REACTION', ([r, params]) => {
     session.print(`\n[VLR TRACE] ${r?.reactorType || 'REACTOR'}`);
     return NIL;
@@ -235,6 +238,8 @@ export async function fireReactors(session, reactorType, eventKw, paramsList = N
   );
   if (matches.length === 0) return;
   session._inReactor = true;
+  const prevReaction = session._currentReactionName || null;
+  session._currentReactionName = evKw;
   try {
     for (const r of matches) {
       for (const [k, cb] of r.callbacks) {
@@ -248,6 +253,7 @@ export async function fireReactors(session, reactorType, eventKw, paramsList = N
       }
     }
   } finally {
+    session._currentReactionName = prevReaction;
     session._inReactor = false;
   }
 }

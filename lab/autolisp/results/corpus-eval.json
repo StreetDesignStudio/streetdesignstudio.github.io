@@ -1,55 +1,55 @@
 {
-  "generatedAt": "2026-12-24T12:15:00.935Z",
-  "label": "iter-64-hour12-5782",
-  "durationMs": 129113,
+  "generatedAt": "2026-12-24T13:06:47.474Z",
+  "label": "iter-74-hour13-6077",
+  "durationMs": 111566,
   "overall": {
-    "total": 5782,
-    "parsed": 5717,
+    "total": 6077,
+    "parsed": 6008,
     "parsedPct": 98.9,
-    "loaded": 5384,
-    "loadedPct": 93.1,
-    "filesWithCommands": 4495,
-    "commandsRun": 3313,
-    "commandsRunPctOfWithCmds": 73.7,
-    "outcomesProven": 2865,
-    "outcomesProvenPctOfWithCmds": 63.7,
-    "outcomesProvenPctOfTotal": 49.6
+    "loaded": 5651,
+    "loadedPct": 93,
+    "filesWithCommands": 4708,
+    "commandsRun": 3478,
+    "commandsRunPctOfWithCmds": 73.9,
+    "outcomesProven": 3009,
+    "outcomesProvenPctOfWithCmds": 63.9,
+    "outcomesProvenPctOfTotal": 49.5
   },
   "dev80": {
-    "total": 4607,
-    "parsed": 4559,
-    "parsedPct": 99,
-    "loaded": 4299,
-    "loadedPct": 93.3,
-    "filesWithCommands": 3593,
-    "commandsRun": 2652,
-    "commandsRunPctOfWithCmds": 73.8,
-    "outcomesProven": 2290,
-    "outcomesProvenPctOfWithCmds": 63.7,
-    "outcomesProvenPctOfTotal": 49.7
+    "total": 4837,
+    "parsed": 4785,
+    "parsedPct": 98.9,
+    "loaded": 4505,
+    "loadedPct": 93.1,
+    "filesWithCommands": 3756,
+    "commandsRun": 2776,
+    "commandsRunPctOfWithCmds": 73.9,
+    "outcomesProven": 2400,
+    "outcomesProvenPctOfWithCmds": 63.9,
+    "outcomesProvenPctOfTotal": 49.6
   },
   "heldOut20": {
-    "total": 1175,
-    "parsed": 1158,
+    "total": 1240,
+    "parsed": 1223,
     "parsedPct": 98.6,
-    "loaded": 1085,
-    "loadedPct": 92.3,
-    "filesWithCommands": 902,
-    "commandsRun": 661,
-    "commandsRunPctOfWithCmds": 73.3,
-    "outcomesProven": 575,
-    "outcomesProvenPctOfWithCmds": 63.7,
-    "outcomesProvenPctOfTotal": 48.9
+    "loaded": 1146,
+    "loadedPct": 92.4,
+    "filesWithCommands": 952,
+    "commandsRun": 702,
+    "commandsRunPctOfWithCmds": 73.7,
+    "outcomesProven": 609,
+    "outcomesProvenPctOfWithCmds": 64,
+    "outcomesProvenPctOfTotal": 49.1
   },
   "devErrorKinds": {
-    "CMD_ERROR": 418,
-    "CMD_UNSUPPORTED": 617,
-    "LOAD_LISP_ERROR": 98,
-    "LOAD_UNSUPPORTED": 142,
-    "CMD_STEP_LIMIT": 123,
-    "PARSE_ERROR": 48,
+    "CMD_ERROR": 441,
+    "CMD_UNSUPPORTED": 636,
+    "LOAD_LISP_ERROR": 106,
+    "LOAD_UNSUPPORTED": 153,
+    "CMD_STEP_LIMIT": 128,
+    "PARSE_ERROR": 52,
     "LOAD_STEP_LIMIT": 9,
-    "LOAD_EXIT": 10,
+    "LOAD_EXIT": 11,
     "CMD_OK": 1,
     "LOAD_ERROR": 1
   },
@@ -75,12 +75,12 @@
       "weightedScore": 20
     },
     {
-      "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
-      "files": 16,
-      "weightedScore": 16
+      "key": "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator)",
+      "files": 17,
+      "weightedScore": 17
     },
     {
-      "key": "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator)",
+      "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
       "files": 16,
       "weightedScore": 16
     },
@@ -95,8 +95,18 @@
       "weightedScore": 14
     },
     {
+      "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
+      "files": 12,
+      "weightedScore": 12
+    },
+    {
       "key": "FUNCTION:BR:SAVESYSVARS (AutoLISP function \"BR:SAVESYSVARS\" is not defined/implemented)",
       "files": 12,
+      "weightedScore": 12
+    },
+    {
+      "key": "VLA-SENDCOMMAND (Asynchronous AutoCAD command-queue dispatch via vla-SendCommand requires native AutoCAD)",
+      "files": 6,
       "weightedScore": 12
     },
     {
@@ -115,17 +125,7 @@
       "weightedScore": 10
     },
     {
-      "key": "VLA-SENDCOMMAND (Asynchronous AutoCAD command-queue dispatch via vla-SendCommand requires native AutoCAD)",
-      "files": 5,
-      "weightedScore": 10
-    },
-    {
       "key": "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented)",
-      "files": 9,
-      "weightedScore": 9
-    },
-    {
-      "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
       "files": 9,
       "weightedScore": 9
     },
@@ -200,8 +200,8 @@
       "weightedScore": 6
     },
     {
-      "key": "COMMAND:VIEWRES (AutoCAD native command \"VIEWRES\" is not implemented in emulator)",
-      "files": 6,
+      "key": "FUNCTION:DCL-TREE-ADDPARENT (AutoLISP function \"DCL-TREE-ADDPARENT\" is not defined/implemented)",
+      "files": 3,
       "weightedScore": 6
     }
   ],
@@ -210,12 +210,12 @@
     "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (23 dev files)",
     "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented) (22 dev files)",
     "FUNCTION:GETDIR (AutoLISP function \"GETDIR\" is not defined/implemented) (20 dev files)",
+    "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator) (17 dev files)",
     "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator) (16 dev files)",
-    "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator) (16 dev files)",
     "FUNCTION:INCLUDE (AutoLISP function \"INCLUDE\" is not defined/implemented) (15 dev files)",
     "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (7 dev files)",
-    "FUNCTION:BR:SAVESYSVARS (AutoLISP function \"BR:SAVESYSVARS\" is not defined/implemented) (12 dev files)",
-    "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP) (10 dev files)"
+    "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator) (12 dev files)",
+    "FUNCTION:BR:SAVESYSVARS (AutoLISP function \"BR:SAVESYSVARS\" is not defined/implemented) (12 dev files)"
   ],
   "sandboxExternalCallsBlocked": 32
 }

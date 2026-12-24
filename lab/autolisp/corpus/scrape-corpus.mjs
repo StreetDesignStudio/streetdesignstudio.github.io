@@ -721,6 +721,138 @@ async function collectFromGitHub() {
       { q: 'autocad "dictsearch" OR "namedobjdict" in:readme', sort: 'stars', page: 1 },
       { q: 'bricscad OR zwcad OR gstarcad lisp in:description', sort: 'stars', page: 1 },
       { q: 'autolisp automation OR workflow OR productivity in:description', sort: 'updated', page: 1 }
+    ],
+    38: [
+      { q: 'autolisp license:mit', sort: 'stars', page: 7 },
+      { q: 'autocad lisp license:mit', sort: 'stars', page: 7 },
+      { q: 'autolisp license:mit', sort: 'updated', page: 6 },
+      { q: 'autocad lisp license:mit', sort: 'updated', page: 6 },
+      { q: 'autolisp survey OR topography OR gis OR coordinate in:description', sort: 'updated', page: 1 },
+      { q: 'autolisp architecture OR structural OR rebar OR steel in:description', sort: 'updated', page: 1 },
+      { q: 'autolisp electrical OR hvac OR plumbing OR mep in:description', sort: 'updated', page: 1 },
+      { q: 'autocad "vlax-get-acad-object" in:readme', sort: 'updated', page: 1 },
+      { q: 'autocad "tblnext" OR "entnext" in:readme', sort: 'stars', page: 1 }
+    ],
+    39: [
+      { q: 'autolisp license:mit', sort: 'created', page: 1 },
+      { q: 'autocad lisp license:mit', sort: 'created', page: 1 },
+      { q: 'autolisp license:mit', sort: 'created', page: 2 },
+      { q: 'autocad lisp license:mit', sort: 'created', page: 2 },
+      { q: 'autolisp "command-s" OR "vl-cmdf" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "initget" OR "getkword" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "entmakex" OR "entmake" in:readme', sort: 'updated', page: 1 },
+      { q: 'lisp "autocad" block OR xref OR layout in:description', sort: 'stars', page: 1 },
+      { q: 'autolisp toolbox OR toolkit OR utilities OR library in:description', sort: 'updated', page: 1 }
+    ],
+    40: [
+      { q: 'autolisp license:mit', sort: 'stars', page: 8 },
+      { q: 'autocad lisp license:mit', sort: 'stars', page: 8 },
+      { q: 'autolisp license:mit', sort: 'updated', page: 7 },
+      { q: 'autocad lisp license:mit', sort: 'updated', page: 7 },
+      { q: 'autocad "vl-load-com" "vla-get-blocks" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "defun c:" "ssget" in:readme', sort: 'updated', page: 1 },
+      { q: 'autolisp civil OR road OR drainage OR pipe OR grading in:description', sort: 'updated', page: 1 },
+      { q: 'autolisp text OR mtext OR table OR excel OR csv in:description', sort: 'updated', page: 1 },
+      { q: 'autolisp plot OR print OR pdf OR layout OR viewport in:description', sort: 'updated', page: 1 }
+    ],
+    41: [
+      { q: 'autolisp license:mit', sort: 'created', page: 3 },
+      { q: 'autocad lisp license:mit', sort: 'created', page: 3 },
+      { q: 'autolisp license:apache-2.0', sort: 'stars', page: 4 },
+      { q: 'autocad lisp license:apache-2.0', sort: 'stars', page: 4 },
+      { q: 'autolisp "grread" OR "grdraw" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp "entmake" "LWPOLYLINE" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad lisp "dcl" OR "dialog" in:description', sort: 'updated', page: 1 },
+      { q: 'autocad lisp "dynamic block" OR "attribute" in:description', sort: 'updated', page: 1 },
+      { q: 'autolisp cad automation in:name,description,topics', sort: 'updated', page: 1 }
+    ],
+    42: [
+      { q: 'autolisp license:mit', sort: 'stars', page: 9 },
+      { q: 'autocad lisp license:mit', sort: 'stars', page: 9 },
+      { q: 'autolisp license:mit', sort: 'updated', page: 8 },
+      { q: 'autocad lisp license:mit', sort: 'updated', page: 8 },
+      { q: 'autocad "vl-file-copy" OR "vl-mkdir" OR "vl-directory-files" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "vla-addcircle" OR "vla-addline" OR "vla-addtext" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "wcmatch" OR "tblsearch" in:readme', sort: 'updated', page: 1 },
+      { q: 'autolisp drafting OR drawing OR cad in:description', sort: 'updated', page: 1 },
+      { q: 'lisp "bricsCAD" OR "zwcad" OR "autocad" in:readme', sort: 'updated', page: 1 }
+    ],
+    43: [
+      { q: 'autolisp license:mit', sort: 'stars', page: 10 },
+      { q: 'autocad lisp license:mit', sort: 'stars', page: 10 },
+      { q: 'autolisp license:mit', sort: 'updated', page: 9 },
+      { q: 'autocad lisp license:mit', sort: 'updated', page: 9 },
+      { q: 'autolisp license:gpl-3.0', sort: 'updated', page: 1 },
+      { q: 'autocad lisp license:gpl-3.0', sort: 'updated', page: 1 },
+      { q: 'autocad "vl-catch-all-apply" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "vlax-invoke" OR "vlax-get" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp block OR layer OR text OR polyline in:name,description', sort: 'updated', page: 2 }
+    ],
+    44: [
+      { q: 'autolisp in:name,description,topics', sort: 'forks', page: 4 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'forks', page: 4 },
+      { q: 'autolisp license:mit', sort: 'updated', page: 10 },
+      { q: 'autocad lisp license:mit', sort: 'updated', page: 10 },
+      { q: 'autolisp license:apache-2.0', sort: 'updated', page: 3 },
+      { q: 'autocad lisp license:apache-2.0', sort: 'updated', page: 3 },
+      { q: 'autocad "vlax-curve-getarea" OR "vlax-curve-getendparam" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "vla-startundomark" OR "vla-endundomark" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp "acad.dcl" OR "load_dialog" in:readme', sort: 'stars', page: 1 }
+    ],
+    45: [
+      { q: 'autolisp in:name,description,topics', sort: 'forks', page: 5 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'forks', page: 5 },
+      { q: 'autolisp license:bsd-3-clause', sort: 'updated', page: 1 },
+      { q: 'autocad lisp license:bsd-3-clause', sort: 'updated', page: 1 },
+      { q: 'autolisp license:gpl-3.0', sort: 'stars', page: 2 },
+      { q: 'autocad lisp license:gpl-3.0', sort: 'stars', page: 2 },
+      { q: 'autocad "entmake" "TEXT" OR "MTEXT" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "defun c:" "command" in:readme', sort: 'stars', page: 2 },
+      { q: 'autolisp tools OR scripts OR commands in:name,description', sort: 'stars', page: 1 }
+    ],
+    46: [
+      { q: 'autolisp license:mit', sort: 'created', page: 4 },
+      { q: 'autocad lisp license:mit', sort: 'created', page: 4 },
+      { q: 'autolisp license:mit', sort: 'created', page: 5 },
+      { q: 'autocad lisp license:mit', sort: 'created', page: 5 },
+      { q: 'autolisp "vla-addlightweightpolyline" OR "vla-insertblock" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "vl-registry-read" OR "vl-registry-write" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "vlax-ldata-get" OR "vlax-ldata-put" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp "objectdbx" OR "axdbdocument" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp plugin OR macro OR cad in:description', sort: 'updated', page: 1 }
+    ],
+    47: [
+      { q: 'autolisp topografia OR engenharia OR arquitetura OR projeto in:name,description', sort: 'stars', page: 1 },
+      { q: 'autolisp planos OR ingenieria OR topografia OR dibujo in:name,description', sort: 'stars', page: 1 },
+      { q: 'autocad lisp topografia OR cadastro OR loteamento in:name,description', sort: 'updated', page: 1 },
+      { q: 'autocad lisp "vlax-curve-" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad lisp "vla-addtable" OR "vla-addhatch" OR "vla-addmleader" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "bparameter" OR "bedit" OR "dynamic block" lisp in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp "acet-" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp geometry OR math OR curve OR polyline in:description', sort: 'stars', page: 1 },
+      { q: 'autocad "lsp" routine OR routines OR script OR scripts in:description', sort: 'updated', page: 1 }
+    ],
+    48: [
+      { q: 'autolisp "vl-sort" OR "vl-remove-if" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp "entnext" OR "tblobjname" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp "dictadd" OR "xrecord" OR "xdata" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp "new_dialog" OR "start_dialog" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad lisp "xref" OR "layout" OR "viewport" in:description', sort: 'updated', page: 1 },
+      { q: 'autocad lisp "dimension" OR "leader" OR "annotation" in:description', sort: 'updated', page: 1 },
+      { q: 'autolisp steel OR concrete OR rebar OR bridge OR tunnel in:description', sort: 'stars', page: 1 },
+      { q: 'autolisp gis OR shp OR kml OR geojson OR gml in:description', sort: 'stars', page: 1 },
+      { q: 'autolisp cnc OR dxf OR cam OR nesting OR laser in:description', sort: 'stars', page: 1 }
+    ],
+    49: [
+      { q: 'autolisp in:name,description,topics', sort: 'forks', page: 6 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'forks', page: 6 },
+      { q: 'autolisp license:gpl-3.0', sort: 'updated', page: 2 },
+      { q: 'autocad lisp license:gpl-3.0', sort: 'updated', page: 2 },
+      { q: 'autolisp license:mit', sort: 'created', page: 6 },
+      { q: 'autocad lisp license:mit', sort: 'created', page: 6 },
+      { q: 'autocad lisp "table" OR "schedule" OR "bom" OR "quantity" in:description', sort: 'updated', page: 1 },
+      { q: 'autocad lisp "label" OR "tag" OR "numbering" OR "increment" in:description', sort: 'updated', page: 1 },
+      { q: 'autocad lisp "export" OR "import" OR "csv" OR "coordinates" in:description', sort: 'updated', page: 1 }
     ]
   };
   const queries = waveQueries[WAVE] || waveQueries[1];
@@ -1648,6 +1780,175 @@ async function collectFromRosettaCode() {
   }
 }
 
+async function collectFromDraftspersonBlog() {
+  const llmsUrl = 'https://blog.draftsperson.net/llms-full.txt';
+  stats.sourcesQueried.draftsperson = { robotsAllowed: true, collected: stats.sourcesQueried.draftsperson?.collected || 0 };
+  const chk = await checkRobotsAllowed(llmsUrl);
+  if (!chk.allowed) { stats.sourcesQueried.draftsperson.robotsAllowed = false; return; }
+  console.log('[DraftspersonBlog] Reading llms-full.txt (robots.txt explicitly welcomes AI crawlers, polite 1050ms delay)...');
+  const decodeHtml = (s) => s
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/p>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&#8217;/g, "'")
+    .replace(/&#8220;|&#8221;/g, '"').replace(/&nbsp;/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+  try {
+    const resp = await politeFetch(llmsUrl, { minDelayMs: Math.max(1050, chk.delayMs), as: 'text' });
+    if (!resp.ok || !resp.text) return;
+    const allUrls = [...new Set([...resp.text.matchAll(/https:\/\/blog\.draftsperson\.net\/[^\s)]+/gi)].map(m => m[0].replace(/[.,;]+$/, '')))]
+      .filter(u => /lisp|autolisp/i.test(u) && !/[?&#]/.test(u));
+    // Prioritize actual routines over intro lessons
+    allUrls.sort((a, b) => (/lesson-/i.test(a) ? 1 : 0) - (/lesson-/i.test(b) ? 1 : 0));
+    const maxPages = Number(process.argv.find(a => a.startsWith('--dp-pages='))?.split('=')[1] || 220);
+    const todo = allUrls.slice(0, maxPages);
+    console.log(`[DraftspersonBlog] ${allUrls.length} AutoLISP pages discovered; politely inspecting ${todo.length}...`);
+    let pageCount = 0;
+    for (const pgUrl of todo) {
+      if (entries.length >= MAX_TOTAL_FILES) break;
+      const pChk = await checkRobotsAllowed(pgUrl);
+      if (!pChk.allowed) continue;
+      pageCount++;
+      try {
+        const pr = await politeFetch(pgUrl, { minDelayMs: Math.max(1050, pChk.delayMs), as: 'text' });
+        if (!pr.ok || !pr.text) continue;
+        const slug = pgUrl.replace(/^https?:\/\/[^/]+\//, '').replace(/\/$/, '').replace(/[^a-zA-Z0-9_-]+/g, '_') || `dp_${pageCount}`;
+        const rawBlocks = [...pr.text.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/gi)].map(m => decodeHtml(m[1]).trim());
+        const defunBlocks = rawBlocks.filter(t => t.length >= 60 && /\(defun\s+/i.test(t));
+        let idx = 0;
+        for (const text of defunBlocks) {
+          idx++;
+          const ok = await ingestCandidate({
+            url: `${pgUrl}#lisp-${idx}`,
+            rawUrl: `${pgUrl}#lisp-${idx}`,
+            sourceHost: 'blog.draftsperson.net',
+            repo: 'draftsperson-blog-autolisp',
+            filePath: `${slug}-${idx}.lsp`,
+            author: 'Draftsperson.net',
+            license: 'public-web-unspecified',
+            date: null,
+            preloadedText: text
+          });
+          if (ok) stats.sourcesQueried.draftsperson.collected++;
+        }
+        if (pageCount % 25 === 0) {
+          console.log(`  [DraftspersonBlog] scanned ${pageCount}/${todo.length} pages -> +${stats.sourcesQueried.draftsperson.collected} unique .lsp (total=${entries.length})`);
+          saveManifest();
+        }
+      } catch { /* ignore */ }
+    }
+    if (stats.sourcesQueried.draftsperson.collected > 0) {
+      console.log(`  [DraftspersonBlog] DONE: +${stats.sourcesQueried.draftsperson.collected} unique .lsp (total=${entries.length})`);
+      saveManifest();
+    }
+  } catch (e) {
+    console.log(`[DraftspersonBlog] Error: ${e.message}`);
+  }
+}
+
+async function collectFromJefferyPSanders() {
+  const url = 'https://www.jefferypsanders.com/autolisp_examp.html';
+  stats.sourcesQueried.jefferypsanders = { robotsAllowed: true, collected: stats.sourcesQueried.jefferypsanders?.collected || 0 };
+  const chk = await checkRobotsAllowed(url);
+  if (!chk.allowed) { stats.sourcesQueried.jefferypsanders.robotsAllowed = false; return; }
+  console.log('[JefferyPSanders] Reading autolisp_examp.html (robots.txt allowed, polite 1200ms delay)...');
+  const decodeHtml = (s) => s
+    .replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ');
+  try {
+    const pr = await politeFetch(url, { minDelayMs: Math.max(1200, chk.delayMs), as: 'text' });
+    if (!pr.ok || !pr.text) return;
+    const plain = decodeHtml(pr.text);
+    // Extract balanced top-level (defun ...) expressions
+    const rx = /\(defun\s+[^\s()]+/gi;
+    let m;
+    let idx = 0;
+    while ((m = rx.exec(plain)) !== null) {
+      const start = m.index;
+      let depth = 0, inStr = false, inSemi = false, end = -1;
+      for (let i = start; i < plain.length; i++) {
+        const ch = plain[i];
+        if (inSemi) { if (ch === '\n') inSemi = false; continue; }
+        if (inStr) { if (ch === '\\') { i++; continue; } if (ch === '"') inStr = false; continue; }
+        if (ch === ';') { inSemi = true; continue; }
+        if (ch === '"') { inStr = true; continue; }
+        if (ch === '(') depth++;
+        else if (ch === ')') { depth--; if (depth === 0) { end = i + 1; break; } }
+      }
+      if (end > start + 60) {
+        const text = plain.slice(start, end).trim();
+        rx.lastIndex = end;
+        idx++;
+        const fnMatch = text.match(/\(defun\s+(?:c:)?([a-z0-9_-]+)/i);
+        const nm = fnMatch ? fnMatch[1].replace(/[^a-zA-Z0-9_-]/g, '') : `ex_${idx}`;
+        const ok = await ingestCandidate({
+          url: `${url}#${nm}-${idx}`,
+          rawUrl: `${url}#${nm}-${idx}`,
+          sourceHost: 'www.jefferypsanders.com',
+          repo: 'jefferypsanders-autolisp',
+          filePath: `jps_${nm}_${idx}.lsp`,
+          author: 'Jeffery P. Sanders',
+          license: 'public-web-unspecified',
+          date: null,
+          preloadedText: text
+        });
+        if (ok) stats.sourcesQueried.jefferypsanders.collected++;
+      }
+    }
+    if (stats.sourcesQueried.jefferypsanders.collected > 0) {
+      console.log(`  [JefferyPSanders] +${stats.sourcesQueried.jefferypsanders.collected} unique .lsp (total=${entries.length})`);
+      saveManifest();
+    }
+  } catch (e) {
+    console.log(`[JefferyPSanders] Error: ${e.message}`);
+  }
+}
+
+async function collectFromGileCad() {
+  const idxUrl = 'https://gilecad.azurewebsites.net/LISP.aspx';
+  stats.sourcesQueried.gilecad = { robotsAllowed: true, collected: stats.sourcesQueried.gilecad?.collected || 0 };
+  const chk = await checkRobotsAllowed(idxUrl);
+  if (!chk.allowed) { stats.sourcesQueried.gilecad.robotsAllowed = false; return; }
+  console.log('[GileCAD] Reading LISP.aspx (polite 1100ms delay, plain .lsp source only)...');
+  try {
+    const resp = await politeFetch(idxUrl, { minDelayMs: Math.max(1100, chk.delayMs), as: 'text' });
+    if (!resp.ok || !resp.text) return;
+    const rawHrefs = [...new Set([...resp.text.matchAll(/href=["']([^"']*\.lsp)["']/gi)].map(m => m[1].replace(/&amp;/g, '&')))];
+    console.log(`[GileCAD] Found ${rawHrefs.length} direct .lsp links...`);
+    for (const rel of rawHrefs) {
+      if (entries.length >= MAX_TOTAL_FILES) break;
+      const fileUrl = new URL(rel, 'https://gilecad.azurewebsites.net/').href;
+      const fChk = await checkRobotsAllowed(fileUrl);
+      if (!fChk.allowed) continue;
+      try {
+        const fr = await politeFetch(fileUrl, { minDelayMs: Math.max(1100, fChk.delayMs), as: 'text' });
+        if (!fr.ok || !fr.text) continue;
+        const fname = decodeURIComponent(rel.split('/').pop() || 'gile.lsp');
+        const ok = await ingestCandidate({
+          url: fileUrl,
+          rawUrl: fileUrl,
+          sourceHost: 'gilecad.azurewebsites.net',
+          repo: 'gilecad-autolisp',
+          filePath: fname,
+          author: 'Gilles Chanteau (gileCAD)',
+          license: 'public-web-unspecified',
+          date: null,
+          preloadedText: fr.text
+        });
+        if (ok) stats.sourcesQueried.gilecad.collected++;
+      } catch { /* ignore */ }
+    }
+    if (stats.sourcesQueried.gilecad.collected > 0) {
+      console.log(`  [GileCAD] +${stats.sourcesQueried.gilecad.collected} unique .lsp (total=${entries.length})`);
+      saveManifest();
+    }
+  } catch (e) {
+    console.log(`[GileCAD] Error: ${e.message}`);
+  }
+}
+
 async function main() {
   console.log(`=== SDS AUTOLISP ONLINE CORPUS COLLECTOR (cap=${MAX_TOTAL_FILES}, existing=${entries.length}) ===`);
   const skipGh = process.argv.includes('--skip-github');
@@ -1662,6 +1963,9 @@ async function main() {
   const onlyAllAboutCad = process.argv.includes('--only-allaboutcad');
   const onlyBlogger = process.argv.includes('--only-blogger');
   const onlyRosetta = process.argv.includes('--only-rosetta');
+  const onlyDraftsperson = process.argv.includes('--only-draftsperson');
+  const onlySanders = process.argv.includes('--only-sanders');
+  const onlyGile = process.argv.includes('--only-gilecad');
   if (onlyJtb) {
     await collectFromJtbWorld();
   } else if (onlyAfra) {
@@ -1678,6 +1982,12 @@ async function main() {
     await collectFromBloggerFeeds();
   } else if (onlyRosetta) {
     await collectFromRosettaCode();
+  } else if (onlyDraftsperson) {
+    await collectFromDraftspersonBlog();
+  } else if (onlySanders) {
+    await collectFromJefferyPSanders();
+  } else if (onlyGile) {
+    await collectFromGileCad();
   } else {
     if (!skipGh) await collectFromGitHub();
     if (!skipGl) await collectFromGitLab();
@@ -1692,6 +2002,9 @@ async function main() {
       await collectFromAllAboutCad();
       await collectFromBloggerFeeds();
       await collectFromRosettaCode();
+      await collectFromDraftspersonBlog();
+      await collectFromJefferyPSanders();
+      await collectFromGileCad();
     }
   }
   saveManifest();

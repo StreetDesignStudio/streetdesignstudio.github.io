@@ -472,6 +472,33 @@ export class DrawingDatabase {
     dict.entries.set(key.toUpperCase(), { key, enameId: targetId });
   }
 
+  getOrCreateSubDictionary(name) {
+    const nod = this.dictionaries.get(this.namedObjDictId);
+    const key = String(name).toUpperCase();
+    const existing = nod?.entries.get(key);
+    if (existing && this.dictionaries.has(existing.enameId)) {
+      return this.dictionaries.get(existing.enameId);
+    }
+    const id = this._createDictionary(String(name));
+    this._dictSet(this.namedObjDictId, String(name), id);
+    return this.dictionaries.get(id);
+  }
+
+  addNonGraphical(pairs) {
+    const type = String(getDxfValue(pairs, 0) || 'XRECORD').toUpperCase();
+    const id = this._allocId();
+    const handle = this._allocHandle();
+    const rec = {
+      id, handle, isNonGraphical: true, deleted: false,
+      dxf: [[0, type], [5, handle], ...pairs.filter(([c]) => c !== 0 && c !== 5)],
+      xdata: new Map()
+    };
+    this.entityMap.set(id, rec);
+    this.handleMap.set(handle, rec);
+    this.modified = true;
+    return rec;
+  }
+
   dictAdd(dictId, key, targetId) {
     const dict = this.dictionaries.get(Number(dictId));
     if (!dict) return null;
@@ -1494,18 +1521,8 @@ export class DrawingDatabase {
       d.dxf = [[0, 'DICTIONARY'], [5, d.handle], ...pairs.filter(([c]) => c !== 0 && c !== 5)];
       return d;
     }
-    if (type === 'XRECORD') {
-      const id = this._allocId();
-      const handle = this._allocHandle();
-      const rec = {
-        id, handle, isNonGraphical: true, deleted: false,
-        dxf: [[0, 'XRECORD'], [5, handle], ...pairs.filter(([c]) => c !== 0 && c !== 5)],
-        xdata: new Map()
-      };
-      this.entityMap.set(id, rec);
-      this.handleMap.set(handle, rec);
-      this.modified = true;
-      return rec;
+    if (type === 'XRECORD' || type === 'GROUP') {
+      return this.addNonGraphical(pairs);
     }
 
     // Support entmake on LAYER, STYLE, and LTYPE table records

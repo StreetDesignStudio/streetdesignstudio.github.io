@@ -370,21 +370,21 @@ export function parseSsgetMode(rawMode) {
     interactive: false
   };
 
-  if (s === 'X') flags.allDb = true;
-  else if (s === 'A') flags.allNonFrozen = true;
-  else if (s === 'I') flags.implied = true;
-  else if (s === 'L') flags.last = true;
-  else if (s === 'P') flags.previous = true;
-  else if (s === 'W') flags.window = true;
-  else if (s === 'C') flags.crossing = true;
-  else if (s === 'WP') flags.wPoly = true;
-  else if (s === 'CP') flags.cPoly = true;
-  else if (s === 'F') flags.fence = true;
-  else {
-    flags.interactive = true;
-    if (s.includes(':S')) flags.single = true;
-    if (s.includes(':L')) flags.excludeLocked = true;
-    if (s.includes(':E') || s.includes('+.')) flags.singlePickPoint = true;
-  }
+  if (s.includes(':S')) flags.single = true;
+  if (s.includes(':L')) flags.excludeLocked = true;
+  if (s.includes(':E') || s.includes('+.')) flags.singlePickPoint = true;
+
+  const base = s.split(':')[0].replace(/^\+\.?/, '');
+  if (base === 'X') flags.allDb = true;
+  else if (base === 'A') flags.allNonFrozen = true;
+  else if (base === 'I') flags.implied = true;
+  else if (base === 'L') flags.last = true;
+  else if (base === 'P') flags.previous = true;
+  else if (base === 'W') flags.window = true;
+  else if (base === 'C') flags.crossing = true;
+  else if (base === 'WP') flags.wPoly = true;
+  else if (base === 'CP') flags.cPoly = true;
+  else if (base === 'F') flags.fence = true;
+  else flags.interactive = true;
   return flags;
 }

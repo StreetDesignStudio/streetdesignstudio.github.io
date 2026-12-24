@@ -503,7 +503,7 @@ export function registerCoreBuiltins(env, session) {
   def('>=', (args) => cmpChain(args, (x, y) => x >= y, (x, y) => x >= y));
 
   def('EQ', ([a, b]) => lispEq(a, b) ? T_SYM : NIL);
-  def('EQUAL', ([a, b, fuzz]) => lispEqual(a, b, fuzz ? numVal(fuzz) : 0) ? T_SYM : NIL);
+  def('EQUAL', ([a, b, fuzz]) => lispEqual(a, b, fuzz && !isNil(fuzz) ? numVal(fuzz) : 0) ? T_SYM : NIL);
   def('NOT', ([a]) => isNil(a) ? T_SYM : NIL);
   def('NULL', ([a]) => isNil(a) ? T_SYM : NIL);
   def('ATOM', ([a]) => (isNil(a) || a.tag !== 'CONS') ? T_SYM : NIL);
@@ -669,20 +669,20 @@ export function registerCoreBuiltins(env, session) {
   def('CHR', ([n]) => makeStr(String.fromCharCode(intVal(n, 'chr'))));
   def('RTOS', ([n, mode, prec]) => makeStr(formatRtos(
     numVal(n, 'rtos'),
-    mode ? intVal(mode) : (session.db.getSysvar('LUNITS') ?? 2),
-    prec !== undefined ? intVal(prec) : (session.db.getSysvar('LUPREC') ?? 4)
+    mode && !isNil(mode) ? intVal(mode) : (session.db.getSysvar('LUNITS') ?? 2),
+    prec && !isNil(prec) ? intVal(prec) : (session.db.getSysvar('LUPREC') ?? 4)
   )));
   def('ANGTOS', ([a, mode, prec]) => makeStr(formatAngtos(
     numVal(a, 'angtos'),
-    mode !== undefined ? intVal(mode) : (session.db.getSysvar('AUNITS') ?? 0),
-    prec !== undefined ? intVal(prec) : (session.db.getSysvar('AUPREC') ?? 4)
+    mode && !isNil(mode) ? intVal(mode) : (session.db.getSysvar('AUNITS') ?? 0),
+    prec && !isNil(prec) ? intVal(prec) : (session.db.getSysvar('AUPREC') ?? 4)
   )));
   def('DISTOF', ([s]) => {
     const v = parseDistof(strVal(s, 'distof'));
     return v === null ? NIL : makeReal(v);
   });
   def('ANGTOF', ([s, mode]) => {
-    const m = mode !== undefined ? intVal(mode) : (session.db.getSysvar('AUNITS') ?? 0);
+    const m = mode && !isNil(mode) ? intVal(mode) : (session.db.getSysvar('AUNITS') ?? 0);
     const v = parseAngtof(strVal(s, 'angtof'), m);
     return v === null ? NIL : makeReal(v);
   });
@@ -708,16 +708,69 @@ export function registerCoreBuiltins(env, session) {
   def('TRANS', ([pt, fromArg, toArg, disp]) => {
     const p = pointToJs(pt);
     const isDisp = isTruthy(disp) && (!isNum(disp) || disp.value !== 0);
-    const ucs = session.db.getUcs();
+    const db = session.db;
+    const ucs = db.getUcs();
+
+    function getActiveVp() {
+      const ctab = (db.getSysvar('CTAB') || 'Model').toUpperCase();
+      const cvport = Number(db.getSysvar('CVPORT')) || 2;
+      const vps = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'VIEWPORT' && (getDxfValue(e.dxf, 69) || 0) > 1);
+      return vps.find(v => v.space.toUpperCase() === ctab && getDxfValue(v.dxf, 69) === cvport)
+          || vps.find(v => v.space.toUpperCase() === ctab)
+          || vps[0]
+          || null;
+    }
+
+    function dcsToWcs(point) {
+      const twist = Number(db.getSysvar('VIEWTWIST')) || 0;
+      const ct = Math.cos(-twist), st = Math.sin(-twist);
+      const rx = point[0] * ct - point[1] * st;
+      const ry = point[0] * st + point[1] * ct;
+      return [rx, ry, point[2] || 0];
+    }
+
+    function wcsToDcs(point) {
+      const twist = Number(db.getSysvar('VIEWTWIST')) || 0;
+      const ct = Math.cos(twist), st = Math.sin(twist);
+      const rx = point[0] * ct - point[1] * st;
+      const ry = point[0] * st + point[1] * ct;
+      return [rx, ry, point[2] || 0];
+    }
+
+    function psdcsToDcs(point) {
+      const vp = getActiveVp();
+      if (!vp) return point;
+      const pCtr = getDxfValue(vp.dxf, 10) || [0, 0, 0];
+      const vCtr = getDxfValue(vp.dxf, 12) || [0, 0, 0];
+      const pH = getDxfValue(vp.dxf, 41) || 12.0;
+      const vH = getDxfValue(vp.dxf, 45) || pH;
+      const scale = pH > 1e-12 ? (pH / vH) : 1.0;
+      if (isDisp) return [point[0] / scale, point[1] / scale, (point[2] || 0) / scale];
+      return [(point[0] - pCtr[0]) / scale + vCtr[0], (point[1] - pCtr[1]) / scale + vCtr[1], point[2] || 0];
+    }
+
+    function dcsToPsdcs(point) {
+      const vp = getActiveVp();
+      if (!vp) return point;
+      const pCtr = getDxfValue(vp.dxf, 10) || [0, 0, 0];
+      const vCtr = getDxfValue(vp.dxf, 12) || [0, 0, 0];
+      const pH = getDxfValue(vp.dxf, 41) || 12.0;
+      const vH = getDxfValue(vp.dxf, 45) || pH;
+      const scale = pH > 1e-12 ? (pH / vH) : 1.0;
+      if (isDisp) return [point[0] * scale, point[1] * scale, (point[2] || 0) * scale];
+      return [(point[0] - vCtr[0]) * scale + pCtr[0], (point[1] - vCtr[1]) * scale + pCtr[1], point[2] || 0];
+    }
 
     function toWcs(point, spec) {
       if (isNum(spec)) {
         if (spec.value === 0) return point;
         if (spec.value === 1) return ucsToWcs(point, ucs, isDisp);
+        if (spec.value === 2) return dcsToWcs(point);
+        if (spec.value === 3) return dcsToWcs(psdcsToDcs(point));
         return point;
       }
       if (spec.tag === 'ENAME') {
-        const e = session.db.getEntityById(spec.id);
+        const e = db.getEntityById(spec.id);
         const norm = (e && getDxfValue(e.dxf, 210)) || [0, 0, 1];
         return ocsToWcs(point, norm);
       }
@@ -731,10 +784,12 @@ export function registerCoreBuiltins(env, session) {
       if (isNum(spec)) {
         if (spec.value === 0) return point;
         if (spec.value === 1) return wcsToUcs(point, ucs, isDisp);
+        if (spec.value === 2) return wcsToDcs(point);
+        if (spec.value === 3) return dcsToPsdcs(wcsToDcs(point));
         return point;
       }
       if (spec.tag === 'ENAME') {
-        const e = session.db.getEntityById(spec.id);
+        const e = db.getEntityById(spec.id);
         const norm = (e && getDxfValue(e.dxf, 210)) || [0, 0, 1];
         return wcsToOcs(point, norm);
       }
@@ -1010,22 +1065,22 @@ export function registerCoreBuiltins(env, session) {
 
     let selected = [];
     if (mode.allDb) {
-      selected = allTop.filter(filterFn);
+      selected = allTop.filter(e => (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) && filterFn(e));
     } else if (mode.allNonFrozen) {
-      selected = allTop.filter(e => !db.isLayerFrozen(getDxfValue(e.dxf, 8)) && filterFn(e));
+      selected = allTop.filter(e => !db.isLayerFrozen(getDxfValue(e.dxf, 8)) && (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) && filterFn(e));
     } else if (mode.implied) {
       if (db.getSysvar('PICKFIRST') !== 0 && db.impliedSelection.length > 0) {
         selected = db.impliedSelection
           .map(id => db.getEntityById(id))
-          .filter(e => e && !e.deleted && filterFn(e));
+          .filter(e => e && !e.deleted && (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) && filterFn(e));
       }
     } else if (mode.last) {
       const last = db.entlast();
-      if (last && filterFn(last)) selected = [last];
+      if (last && (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(last.dxf, 8))) && filterFn(last)) selected = [last];
     } else if (mode.previous) {
       selected = db.previousSelection
         .map(id => db.getEntityById(id))
-        .filter(e => e && !e.deleted && filterFn(e));
+        .filter(e => e && !e.deleted && (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) && filterFn(e));
     } else if (mode.window || mode.crossing) {
       selected = allTop.filter(e =>
         e.space.toUpperCase() === curSpace.toUpperCase() &&
@@ -1038,6 +1093,7 @@ export function registerCoreBuiltins(env, session) {
       selected = allTop.filter(e =>
         e.space.toUpperCase() === curSpace.toUpperCase() &&
         db.isLayerVisible(getDxfValue(e.dxf, 8)) &&
+        (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) &&
         ptList && entityInPolygon(e, ptList, mode.cPoly, db) &&
         filterFn(e)
       );
@@ -1045,6 +1101,7 @@ export function registerCoreBuiltins(env, session) {
       selected = allTop.filter(e =>
         e.space.toUpperCase() === curSpace.toUpperCase() &&
         db.isLayerVisible(getDxfValue(e.dxf, 8)) &&
+        (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) &&
         ptList && entityHitByFence(e, ptList, db) &&
         filterFn(e)
       );
@@ -1104,7 +1161,13 @@ export function registerCoreBuiltins(env, session) {
     if (selected.length === 0) return NIL;
     const ids = selected.map(e => e.id);
     db.previousSelection = ids;
-    return makePickset(ids);
+    const ps = makePickset(ids);
+    ps.methodId = mode.fence ? 4
+      : (mode.crossing || mode.cPoly) ? 3
+      : (mode.window || mode.wPoly) ? 2
+      : pt1 ? 1
+      : 0;
+    return ps;
   });
 
   // ---- Interactive Prompt & Console Functions ----
@@ -1440,8 +1503,8 @@ export function registerCoreBuiltins(env, session) {
     const resp = await session.host.prompt({
       kind: 'GRREAD',
       track: isTruthy(track),
-      allkeys: allkeys ? numVal(allkeys) : 0,
-      curtype: curtype ? numVal(curtype) : 0
+      allkeys: allkeys && !isNil(allkeys) ? numVal(allkeys) : 0,
+      curtype: curtype && !isNil(curtype) ? numVal(curtype) : 0
     });
     if (resp?.cancelled) throw new CancelError();
     if (Array.isArray(resp)) {
@@ -1501,7 +1564,7 @@ export function registerCoreBuiltins(env, session) {
       title: strVal(title, 'getfiled'),
       defaultPath: defPath?.tag === 'STR' ? defPath.value : '',
       ext: ext?.tag === 'STR' ? ext.value : '',
-      flags: flags ? intVal(flags) : 0
+      flags: flags && !isNil(flags) ? intVal(flags) : 0
     });
     if (!resp || resp.cancelled || resp.empty) return NIL;
     return makeStr(typeof resp === 'string' ? resp : (resp.path || resp.value || ''));
@@ -1563,7 +1626,7 @@ export function registerCoreBuiltins(env, session) {
   ) ? T_SYM : NIL);
   def('UNLOAD_DIALOG', ([dclId]) => { session.dcl.unloadDialog(intVal(dclId)); return NIL; });
   def('START_LIST', ([key, op, idx]) => {
-    const k = session.dcl.startList(strVal(key), op ? intVal(op) : 3, idx ? intVal(idx) : 0);
+    const k = session.dcl.startList(strVal(key), op && !isNil(op) ? intVal(op) : 3, idx && !isNil(idx) ? intVal(idx) : 0);
     return k ? makeStr(k) : NIL;
   });
   def('ADD_LIST', ([s]) => {
@@ -1577,7 +1640,7 @@ export function registerCoreBuiltins(env, session) {
   def('MODE_TILE', ([key, mode]) => { session.dcl.modeTile(strVal(key), intVal(mode)); return NIL; });
   def('CLIENT_DATA_TILE', ([key, data]) => { session.dcl.clientDataTile(strVal(key), strVal(data)); return NIL; });
   def('DONE_DIALOG', ([status]) => {
-    const pt = session.dcl.doneDialog(status !== undefined ? intVal(status) : 0);
+    const pt = session.dcl.doneDialog(status && !isNil(status) ? intVal(status) : 0);
     return jsToPoint(pt, true);
   });
   def('TERM_DIALOG', () => { session.dcl.termDialog(); return NIL; });
@@ -1626,7 +1689,7 @@ export function registerCoreBuiltins(env, session) {
   def('VL-STRING-SEARCH', ([pat, str, startPos]) => {
     const s = strVal(str, 'vl-string-search');
     const p = strVal(pat, 'vl-string-search');
-    const pos = s.indexOf(p, startPos ? intVal(startPos) : 0);
+    const pos = s.indexOf(p, startPos && !isNil(startPos) ? intVal(startPos) : 0);
     return pos >= 0 ? makeInt(pos) : NIL;
   });
   def('VL-STRING-TRIM', ([chars, str]) => {
@@ -1662,7 +1725,7 @@ export function registerCoreBuiltins(env, session) {
   });
   def('VL-STRING-SUBST', ([newStr, pat, str, startPos]) => {
     const s = strVal(str), p = strVal(pat), rep = strVal(newStr);
-    const from = startPos ? intVal(startPos) : 0;
+    const from = startPos && !isNil(startPos) ? intVal(startPos) : 0;
     const idx = s.indexOf(p, from);
     if (idx < 0) return makeStr(s);
     return makeStr(s.slice(0, idx) + rep + s.slice(idx + p.length));
@@ -1672,6 +1735,7 @@ export function registerCoreBuiltins(env, session) {
   def('VL-PRINC-TO-STRING', ([v]) => makeStr(formatLisp(v ?? NIL, true)));
   def('VL-PRIN1-TO-STRING', ([v]) => makeStr(formatLisp(v ?? NIL, false)));
   def('VL-SYMBOL-NAME', ([s]) => {
+    if (isNil(s)) return makeStr('NIL');
     if (!s || s.tag !== 'SYM') throw new LispError('vl-symbol-name: bad argument type');
     return makeStr(s.name);
   });
@@ -1949,10 +2013,11 @@ export function registerCoreBuiltins(env, session) {
     return arrayToList([makeEname(entId), jsToPoint(pt), arrayToList(identMat), parents]);
   });
 
-  // Selection set metadata
+  // Selection set metadata (method IDs: 0=non-specific, 1=pick, 2=window/WP, 3=crossing/CP, 4=fence)
   def('SSNAMEX', ([ss, idx]) => {
     if (!ss || ss.tag !== 'PICKSET') return NIL;
-    const makeEntry = (id) => arrayToList([makeInt(0), makeEname(id), makeInt(0)]);
+    const mid = Number.isInteger(ss.methodId) ? ss.methodId : 0;
+    const makeEntry = (id) => arrayToList([makeInt(mid), makeEname(id), makeInt(0)]);
     if (idx !== undefined && !isNil(idx)) {
       const i = intVal(idx, 'ssnamex');
       if (i < 0 || i >= ss.ids.length) return NIL;
@@ -2221,7 +2286,7 @@ export function registerCoreBuiltins(env, session) {
   });
   def('SETFUNHELP', ([cfunc, helpfile, topic]) => {
     const fn = strVal(cfunc, 'setfunhelp').toUpperCase();
-    session.cfgStore.set(`FUNHELP:${fn}`, `${helpfile ? strVal(helpfile) : ''}|${topic ? strVal(topic) : ''}`);
+    session.cfgStore.set(`FUNHELP:${fn}`, `${helpfile && !isNil(helpfile) ? strVal(helpfile) : ''}|${topic && !isNil(topic) ? strVal(topic) : ''}`);
     return makeStr(fn);
   });
   def('START_IMAGE', ([key]) => {
@@ -2271,6 +2336,7 @@ export function registerCoreBuiltins(env, session) {
   });
   def('VL-SYMBOLP', ([x]) => (x && (x.tag === 'SYM' || isNil(x))) ? T_SYM : NIL);
   def('VL-SYMBOL-VALUE', ([s]) => {
+    if (isNil(s)) return NIL;
     if (!s || s.tag !== 'SYM') throw new LispError('vl-symbol-value: expected symbol');
     return env.get(s.name);
   });
@@ -2280,8 +2346,8 @@ export function registerCoreBuiltins(env, session) {
     return makeInt(s.charCodeAt(i));
   });
   def('VL-STRING-MISMATCH', ([s1, s2, p1, p2, ignoreCase]) => {
-    let a = strVal(s1).slice(p1 ? intVal(p1) : 0);
-    let b = strVal(s2).slice(p2 ? intVal(p2) : 0);
+    let a = strVal(s1).slice(p1 && !isNil(p1) ? intVal(p1) : 0);
+    let b = strVal(s2).slice(p2 && !isNil(p2) ? intVal(p2) : 0);
     if (isTruthy(ignoreCase)) { a = a.toUpperCase(); b = b.toUpperCase(); }
     let i = 0;
     while (i < a.length && i < b.length && a[i] === b[i]) i++;
@@ -2507,6 +2573,256 @@ export function registerCoreBuiltins(env, session) {
     const cap = caption && caption.tag === 'STR' && caption.value ? `[${caption.value}] ` : '';
     session.print(`\n${cap}${text}`);
     return makeInt(1); // IDOK
+  });
+  def('ACET-UI-PROGRESS', ([a, b]) => {
+    // Express Tools progress bar: nil closes, (label max) opens, (int) updates
+    if (isNil(a)) return T_SYM;
+    return T_SYM;
+  });
+  def('ACET-SYS-SHIFT-DOWN', () => NIL);
+  def('ACET-DXF', ([code, elist]) => {
+    if (!isNum(code) || isNil(elist)) return NIL;
+    const target = code.value;
+    for (const pair of listToArray(elist)) {
+      if (pair && pair.tag === 'CONS' && isNum(pair.car) && pair.car.value === target) return pair.cdr;
+    }
+    return NIL;
+  });
+  def('ACET-FLATN', ([lst]) => {
+    const out = [];
+    const walk = (node) => {
+      if (isNil(node)) return;
+      if (node.tag === 'CONS') {
+        walk(node.car);
+        walk(node.cdr);
+      } else {
+        out.push(node);
+      }
+    };
+    walk(lst);
+    return arrayToList(out);
+  });
+  def('ACET-LAYER-LOCKED', ([layerName]) => {
+    if (!layerName || layerName.tag !== 'STR') return NIL;
+    return session.db.isLayerLocked(layerName.value) ? T_SYM : NIL;
+  });
+  def('ACET-SYSVAR-SET', ([pairsList]) => {
+    session._acetSysvarStack ||= [];
+    const saved = [];
+    const arr = isNil(pairsList) ? [] : listToArray(pairsList);
+    for (let i = 0; i + 1 < arr.length; i += 2) {
+      const key = strVal(arr[i], 'acet-sysvar-set').toUpperCase();
+      const prev = session.db.getSysvar(key);
+      if (prev !== undefined) saved.push([key, prev]);
+      const v = arr[i + 1];
+      if (!isNil(v)) {
+        const jsVal = v.tag === 'STR' ? v.value : isNum(v) ? v.value : (v.tag === 'CONS' ? pointToJs(v) : '');
+        session.db.setSysvar(key, jsVal);
+      }
+    }
+    session._acetSysvarStack.push(saved);
+    return T_SYM;
+  });
+  def('ACET-SYSVAR-RESTORE', () => {
+    const saved = session._acetSysvarStack?.pop();
+    if (!saved) return NIL;
+    for (const [k, v] of saved) {
+      try { session.db.setSysvar(k, v); } catch {}
+    }
+    return T_SYM;
+  });
+  def('ACET-UNDO-BEGIN', () => {
+    session.db.beginUndoGroup();
+    return T_SYM;
+  });
+  def('ACET-UNDO-END', () => {
+    session.db.endUndoGroup();
+    return T_SYM;
+  });
+  def('ACET-SS-ENTDEL', ([ss]) => {
+    if (!ss || ss.tag !== 'PICKSET') return NIL;
+    for (const id of ss.ids) {
+      const e = session.db.getEntityById(id);
+      if (e && !session.db.isLayerLocked(getDxfValue(e.dxf, 8))) session.db.entdel(id);
+    }
+    return ss;
+  });
+  def('ACET-SS-FILTER', ([argList]) => {
+    const parts = isNil(argList) ? [] : listToArray(argList);
+    const ss = parts[0], flt = parts[1];
+    if (!ss || ss.tag !== 'PICKSET') return NIL;
+    const pred = isNil(flt) ? () => true : compileFilter(flt, session.db);
+    const matched = [];
+    for (const id of ss.ids) {
+      const e = session.db.getEntityById(id);
+      if (e && !e.deleted && pred(e)) matched.push(id);
+    }
+    return matched.length ? makePickset(matched) : NIL;
+  });
+  def('ACET-GEOM-SS-EXTENTS', ([ss, _shrink]) => {
+    if (!ss || ss.tag !== 'PICKSET' || ss.ids.length === 0) return NIL;
+    let minX = Infinity, minY = Infinity, minZ = Infinity, maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (const id of ss.ids) {
+      const e = session.db.getEntityById(id);
+      if (!e || e.deleted) continue;
+      const bb = entityBoundingBox(e, session.db);
+      if (!bb) continue;
+      if (bb.min[0] < minX) minX = bb.min[0];
+      if (bb.min[1] < minY) minY = bb.min[1];
+      if ((bb.min[2] || 0) < minZ) minZ = bb.min[2] || 0;
+      if (bb.max[0] > maxX) maxX = bb.max[0];
+      if (bb.max[1] > maxY) maxY = bb.max[1];
+      if ((bb.max[2] || 0) > maxZ) maxZ = bb.max[2] || 0;
+    }
+    if (!Number.isFinite(minX)) return NIL;
+    return arrayToList([jsToPoint([minX, minY, minZ]), jsToPoint([maxX, maxY, maxZ])]);
+  });
+  def('ACET-GEOM-LIST-EXTENTS', ([ptsList]) => {
+    const pts = isNil(ptsList) ? [] : listToArray(ptsList).map(pointToJs);
+    if (pts.length === 0) return NIL;
+    let minX = Infinity, minY = Infinity, minZ = Infinity, maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (const p of pts) {
+      if (p[0] < minX) minX = p[0];
+      if (p[1] < minY) minY = p[1];
+      if ((p[2] || 0) < minZ) minZ = p[2] || 0;
+      if (p[0] > maxX) maxX = p[0];
+      if (p[1] > maxY) maxY = p[1];
+      if ((p[2] || 0) > maxZ) maxZ = p[2] || 0;
+    }
+    return arrayToList([jsToPoint([minX, minY, minZ]), jsToPoint([maxX, maxY, maxZ])]);
+  });
+  def('ACET-GEOM-DELTA-VECTOR', ([p1, p2]) => {
+    const a = pointToJs(p1), b = pointToJs(p2);
+    return jsToPoint([b[0] - a[0], b[1] - a[1], (b[2] || 0) - (a[2] || 0)]);
+  });
+  def('ACET-GEOM-M-TRANS', ([ptsList, fromSys, toSys]) => {
+    if (isNil(ptsList)) return NIL;
+    const transFn = env.get('TRANS');
+    const out = [];
+    for (const p of listToArray(ptsList)) {
+      out.push(transFn.fn([p, fromSys, toSys]));
+    }
+    return arrayToList(out);
+  });
+  def('ACET-GEOM-PIXEL-UNIT', () => {
+    const vs = Number(session.db.getSysvar('VIEWSIZE')) || 100.0;
+    return makeReal(vs / 768.0);
+  });
+  def('ACET-GEOM-VIEW-POINTS', () => {
+    const ctr = session.db.getSysvar('VIEWCTR') || [0, 0, 0];
+    const h = (Number(session.db.getSysvar('VIEWSIZE')) || 100.0) / 2;
+    const w = h * 1.5;
+    return arrayToList([jsToPoint([ctr[0] - w, ctr[1] - h, 0]), jsToPoint([ctr[0] + w, ctr[1] + h, 0])]);
+  });
+  def('ACET-GEOM-TEXTBOX', ([elistOrEn, offArg]) => {
+    let ent = null;
+    let dxf = null;
+    if (elistOrEn?.tag === 'ENAME') {
+      ent = session.db.getEntityById(elistOrEn.id);
+      dxf = ent?.dxf;
+    } else if (elistOrEn?.tag === 'CONS') {
+      const pairs = listToArray(elistOrEn);
+      const enPair = pairs.find(p => p?.tag === 'CONS' && isNum(p.car) && p.car.value === -1);
+      if (enPair && enPair.cdr?.tag === 'ENAME') {
+        ent = session.db.getEntityById(enPair.cdr.id);
+        dxf = ent?.dxf;
+      }
+    }
+    if (!dxf) return NIL;
+    const off = isNum(offArg) ? offArg.value : 0.0;
+    const p10 = getDxfValue(dxf, 10) || [0, 0, 0];
+    const h = Number(getDxfValue(dxf, 40)) || 2.5;
+    const txt = String(getDxfValue(dxf, 1) || '');
+    const rot = Number(getDxfValue(dxf, 50)) || 0;
+    const w = Math.max(h * 0.6, txt.length * h * 0.7);
+    const ca = Math.cos(rot), sa = Math.sin(rot);
+    const pt = (lx, ly) => jsToPoint([p10[0] + lx * ca - ly * sa, p10[1] + lx * sa + ly * ca, p10[2] || 0]);
+    return arrayToList([pt(-off, -off), pt(w + off, -off), pt(w + off, h + off), pt(-off, h + off)]);
+  });
+  def('ACET-PLINE-MAKE', ([argList]) => {
+    const outer = isNil(argList) ? [] : listToArray(argList);
+    const ptsRaw = outer.length && outer[0]?.tag === 'CONS' && outer[0].car?.tag === 'CONS' ? listToArray(outer[0]) : outer;
+    const pts = ptsRaw.map(pointToJs);
+    if (pts.length < 2) return NIL;
+    const pairs = [[0, 'LWPOLYLINE'], [8, session.db.getSysvar('CLAYER') || '0'], [70, 0], [90, pts.length]];
+    for (const p of pts) pairs.push([10, [p[0], p[1]]]);
+    const rec = session.db.addEntity(pairs);
+    return makeEname(rec.id);
+  });
+  def('ACET-CURRENTVIEWPORT-ENAME', () => {
+    const ctab = (session.db.getSysvar('CTAB') || 'Model').toUpperCase();
+    const cvport = Number(session.db.getSysvar('CVPORT')) || 2;
+    const vp = session.db.getTopLevelEntities().find(e =>
+      e.space.toUpperCase() === ctab &&
+      getDxfValue(e.dxf, 0) === 'VIEWPORT' &&
+      (getDxfValue(e.dxf, 69) === cvport || (getDxfValue(e.dxf, 69) || 0) > 1)
+    );
+    return vp ? makeEname(vp.id) : NIL;
+  });
+  def('ACET-VIEWPORT-LOCK-SET', ([vpEn, lockFlag]) => {
+    if (!vpEn || vpEn.tag !== 'ENAME') return NIL;
+    const vp = session.db.getEntityById(vpEn.id);
+    if (!vp || vp.deleted || getDxfValue(vp.dxf, 0) !== 'VIEWPORT') return NIL;
+    const on = isTruthy(lockFlag);
+    const cur = Number(getDxfValue(vp.dxf, 90)) || 0;
+    const next = on ? (cur | 16384) : (cur & ~16384);
+    const pair = vp.dxf.find(p => p[0] === 90);
+    if (pair) pair[1] = next; else vp.dxf.push([90, next]);
+    session.db.modified = true;
+    return T_SYM;
+  });
+  def('ACET-ATTSYNC', async ([blkName]) => {
+    const nm = strVal(blkName, 'acet-attsync');
+    await executeNativeCommand(session, [makeStr('_.ATTSYNC'), makeStr('_N'), makeStr(nm)], false);
+    return T_SYM;
+  });
+  def('ACET-UCS-CMD', async ([argList]) => {
+    const items = isNil(argList) ? [] : listToArray(argList);
+    await executeNativeCommand(session, [makeStr('_.UCS'), ...items], false);
+    return T_SYM;
+  });
+  def('ACET-UCS-TO-OBJECT', async ([ename]) => {
+    if (!ename || ename.tag !== 'ENAME') return NIL;
+    await executeNativeCommand(session, [makeStr('_.UCS'), makeStr('_OB'), ename], false);
+    return T_SYM;
+  });
+  def('ACET-GROUP-MAKE-ANON', ([ss, descArg]) => {
+    if (!ss || ss.tag !== 'PICKSET' || ss.ids.length === 0) return NIL;
+    const desc = descArg && descArg.tag === 'STR' ? descArg.value : '';
+    const gDict = session.db.getOrCreateSubDictionary('ACAD_GROUP');
+    let n = 1;
+    while (gDict.entries.has(`*A${n}`)) n++;
+    const gName = `*A${n}`;
+    const pairs = [[0, 'GROUP'], [100, 'AcDbGroup'], [300, desc], [70, 1], [71, 1]];
+    for (const id of ss.ids) pairs.push([340, id]);
+    const gRec = session.db.addNonGraphical(pairs);
+    gRec.groupName = gName;
+    gRec.groupMembers = [...ss.ids];
+    session.db._dictSet(gDict.id, gName, gRec.id);
+    return makeStr(gName);
+  });
+  def('ACET-XDATA-SET', ([argList]) => {
+    const parts = isNil(argList) ? [] : listToArray(argList);
+    if (parts.length < 3 || parts[0]?.tag !== 'ENAME') return NIL;
+    const ent = session.db.getEntityById(parts[0].id);
+    if (!ent || ent.deleted) return NIL;
+    const app = strVal(parts[1], 'acet-xdata-set');
+    session.db.registerAppId(app);
+    const xdPairs = [];
+    for (let i = 2; i < parts.length; i++) {
+      const item = parts[i];
+      if (item?.tag === 'CONS' && isNum(item.car)) {
+        const v = item.cdr;
+        xdPairs.push([item.car.value, v.tag === 'STR' ? v.value : isNum(v) ? v.value : (v.tag === 'CONS' ? pointToJs(v) : '')]);
+      } else if (item?.tag === 'STR') {
+        xdPairs.push([1000, item.value]);
+      } else if (isNum(item)) {
+        xdPairs.push([1040, item.value]);
+      }
+    }
+    ent.xdata.set(app, xdPairs);
+    session.db.modified = true;
+    return T_SYM;
   });
   def('ACET-AUTOLOAD2', ([specs]) => {
     if (isNil(specs)) return NIL;
@@ -2774,7 +3090,16 @@ export function registerCoreBuiltins(env, session) {
       case 'AREA': return makeReal(curveArea(ent, db) || 0);
       case 'TEXTSTRING':
       case 'CONTENTS':
-      case 'TEXT': return makeStr(getDxfValue(ent.dxf, type === 'MULTILEADER' ? 304 : 1) || '');
+      case 'TEXT': {
+        if (type === 'MTEXT') {
+          let s = '';
+          for (const [c, v] of ent.dxf) if (c === 3 && typeof v === 'string') s += v;
+          const tail = getDxfValue(ent.dxf, 1);
+          if (typeof tail === 'string') s += tail;
+          return makeStr(s);
+        }
+        return makeStr(getDxfValue(ent.dxf, type === 'MULTILEADER' ? 304 : 1) || '');
+      }
       case 'HEIGHT':
       case 'TEXTHEIGHT': return makeReal(getDxfValue(ent.dxf, 40) ?? 2.5);
       case 'WIDTH':
@@ -2849,7 +3174,20 @@ export function registerCoreBuiltins(env, session) {
       case 'RADIUS': setPair(40, numVal(val)); break;
       case 'TEXTSTRING':
       case 'CONTENTS':
-      case 'TEXT': setPair(type === 'MULTILEADER' ? 304 : 1, strVal(val)); break;
+      case 'TEXT': {
+        const txt = strVal(val);
+        if (type === 'MTEXT') {
+          for (let i = ent.dxf.length - 1; i >= 0; i--) {
+            if (ent.dxf[i][0] === 3 || ent.dxf[i][0] === 1) ent.dxf.splice(i, 1);
+          }
+          let pos = 0;
+          while (txt.length - pos > 250) { ent.dxf.push([3, txt.slice(pos, pos + 250)]); pos += 250; }
+          ent.dxf.push([1, txt.slice(pos)]);
+        } else {
+          setPair(type === 'MULTILEADER' ? 304 : 1, txt);
+        }
+        break;
+      }
       case 'HEIGHT':
       case 'TEXTHEIGHT': setPair(40, numVal(val)); break;
       case 'WIDTH':
