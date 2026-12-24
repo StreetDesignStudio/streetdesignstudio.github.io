@@ -18,10 +18,11 @@
 
 (defun VP2NV:sorted (lst)
 
-  (vl-sort lst
-    (function (lambda (a b / pa pb)
-      (setq pa (cdr (assoc 10 (entget a))) pb (cdr (assoc 10 (entget b))))
-      (if (equal (cadr pa) (cadr pb) 0.01) (< (car pa) (car pb)) (> (cadr pa) (cadr pb))))))
+  (mapcar '(lambda (k) (nth k lst))
+    (vl-sort-i lst
+      (function (lambda (a b / pa pb)
+        (setq pa (cdr (assoc 10 (entget a))) pb (cdr (assoc 10 (entget b))))
+        (if (equal (cadr pa) (cadr pb) 0.01) (< (car pa) (car pb)) (> (cadr pa) (cadr pb)))))))
 )
 
 (defun c:VP2NV ( / *error* doc oldtab oldce oldfol made over views ucss ss i lst n name uname vo locked num)
@@ -60,7 +61,7 @@
               (if (member (strcase name) views) (progn (command "_.-VIEW" "_D" name) (setq over (1+ over))))
               (if (member (strcase uname) ucss) (progn (command "_.UCS" "_W") (command "_.UCS" "_D" uname)))
               (setq vo (vlax-ename->vla-object vp) locked (= :vlax-true (vla-get-DisplayLocked vo)))
-              (if locked (vla-put-DisplayLocked vo :vlax-false))
+              (if locked (vl-catch-all-apply 'vla-put-DisplayLocked (list vo :vlax-false)))
               (setq num (cdr (assoc 69 (entget vp))))
               (command "_.MSPACE")
               (vl-catch-all-apply 'setvar (list "CVPORT" num))
@@ -73,7 +74,7 @@
                   (princ (strcat "\n  " name)))
                 (princ (strcat "\n  Skipped a viewport on " (vla-get-Name lay) " (could not be activated).")))
               (command "_.PSPACE")
-              (if locked (vla-put-DisplayLocked vo :vlax-true))))
+              (if locked (vl-catch-all-apply 'vla-put-DisplayLocked (list vo :vlax-true)))))
           (setq n (1+ n))))))
   (setvar "CTAB" oldtab)
   (command "_.UCS" "_W")

@@ -102,7 +102,7 @@
       nil
     )
     (progn
-      (if (boundp '*bac:piece-collector*)
+      (if *bac:piece-collector-active*
         (setq *bac:piece-collector* (cons result *bac:piece-collector*))
       )
       result
@@ -139,7 +139,7 @@
       nil
     )
     (progn
-      (if (boundp '*bac:piece-collector*)
+      (if *bac:piece-collector-active*
         (setq *bac:piece-collector* (cons result *bac:piece-collector*))
       )
       result

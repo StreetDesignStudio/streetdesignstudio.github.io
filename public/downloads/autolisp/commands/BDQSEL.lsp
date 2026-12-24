@@ -102,7 +102,7 @@
       )
     )
   )
-  (vl-sort tbl '(lambda (a b) (> (cdr a) (cdr b))))
+  (mapcar '(lambda (k) (nth k tbl)) (vl-sort-i tbl '(lambda (a b) (> (cdr a) (cdr b)))))
 )
 
 (defun ES:assoc-equal (key tbl / found item)

@@ -107,7 +107,7 @@
           (foreach p pairs
             (setq keyed (cons (cons (car (trans (car p) 0 1)) p) keyed))
           )
-          (setq keyed (vl-sort keyed '(lambda (a b) (< (car a) (car b)))))
+          (setq keyed (mapcar '(lambda (k) (nth k keyed)) (vl-sort-i keyed '(lambda (a b) (< (car a) (car b))))))
           (setq sorted (mapcar 'cdr keyed))
           (setq newent (mdpc:build (mapcar 'car sorted)))
           (if newent

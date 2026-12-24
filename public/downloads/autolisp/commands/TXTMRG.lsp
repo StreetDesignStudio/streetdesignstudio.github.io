@@ -232,9 +232,12 @@
 )
 
 (defun TXTMRG:defaults ()
-  (if (null *txtmrg:delete*) (setq *txtmrg:delete* T))
+  (if (not *txtmrg:init*)
+    (setq *txtmrg:delete* T *txtmrg:init* T)
+  )
   (princ)
 )
+(TXTMRG:defaults)
 
 (defun c:TXTMRGCFG ( / kw)
   (TXTMRG:defaults)
@@ -641,7 +644,7 @@
               (if result
                 (progn
                   (if targetlyr
-                    (vla-put-Layer (vlax-ename->vla-object result) targetlyr)
+                    (vl-catch-all-apply 'vla-put-Layer (list (vlax-ename->vla-object result) targetlyr))
                   )
                   (princ "\n>> MERGED MTEXT PLACED <<")
                   (princ (strcat "\n  Layer: " (if targetlyr targetlyr "(current layer)")))

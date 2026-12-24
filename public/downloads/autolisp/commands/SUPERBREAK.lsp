@@ -323,7 +323,7 @@
       nil
     )
     (progn
-      (if (boundp '*bac:piece-collector*)
+      (if *bac:piece-collector-active*
         (setq *bac:piece-collector* (cons result *bac:piece-collector*))
       )
       result
@@ -360,7 +360,7 @@
       nil
     )
     (progn
-      (if (boundp '*bac:piece-collector*)
+      (if *bac:piece-collector-active*
         (setq *bac:piece-collector* (cons result *bac:piece-collector*))
       )
       result
@@ -545,6 +545,7 @@
                  obj1 obj2 pts ptmap j existing brkcount lockskip cmdecho
                  undo-open e entry)
   (defun *error* (msg)
+    (setq *bac:piece-collector-active* nil)
     (if undo-open
       (vl-catch-all-apply 'command-s (list "._undo" "_end")))
     (if cmdecho (setvar "CMDECHO" cmdecho))
@@ -573,7 +574,7 @@
         (setq i (1+ i))
       )
 
-      (setq *bac:piece-collector* '())
+      (setq *bac:piece-collector-active* T *bac:piece-collector* '())
       (setq total-split 0 total-pieces 0 total-skip 0 total-err 0)
       (setq surviving-corner '())
       (setq n (length ents-corner) i 0)
@@ -607,7 +608,8 @@
         )
         (setq i (1+ i))
       )
-      (setq surviving-corner (append surviving-corner *bac:piece-collector*))
+      (setq surviving-corner (append surviving-corner *bac:piece-collector*)
+            *bac:piece-collector-active* nil)
 
       (setq combined-ss (ssadd))
       (foreach e surviving-corner (ssadd e combined-ss))

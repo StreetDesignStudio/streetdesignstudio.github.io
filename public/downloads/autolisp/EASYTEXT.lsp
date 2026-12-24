@@ -1286,67 +1286,75 @@
 
 (defun RC:writetext (ename etype lines / ed content result ln)
   (setq ed (entget ename))
-  (cond
-    ((= etype "MTEXT")
-      (setq content (car lines))
-      (foreach ln (cdr lines) (setq content (strcat content "\\P" ln)))
-      (setq result
-        (vl-catch-all-apply 'entmod
-          (list
-            (if (assoc 1 ed)
-              (subst (cons 1 content) (assoc 1 ed) ed)
-              (append ed (list (cons 1 content)))
+  (if (or (not ed) (not lines))
+    nil
+    (cond
+      ((= etype "MTEXT")
+        (setq content (car lines))
+        (foreach ln (cdr lines) (setq content (strcat content "\\P" ln)))
+        (setq result
+          (vl-catch-all-apply 'entmod
+            (list
+              (if (assoc 1 ed)
+                (subst (cons 1 content) (assoc 1 ed) ed)
+                (append ed (list (cons 1 content)))
+              )
             )
           )
         )
+        (and result (not (vl-catch-all-error-p result)))
       )
-      (not (vl-catch-all-error-p result))
-    )
-    ((= etype "TEXT")
-      (setq content (car lines))
-      (setq result
-        (vl-catch-all-apply 'entmod
-          (list
-            (if (assoc 1 ed)
-              (subst (cons 1 content) (assoc 1 ed) ed)
-              (append ed (list (cons 1 content)))
+      ((= etype "TEXT")
+        (setq content "")
+        (foreach ln lines
+          (if (and ln (/= ln ""))
+            (setq content (if (= content "") ln (strcat content " " ln)))
+          )
+        )
+        (setq result
+          (vl-catch-all-apply 'entmod
+            (list
+              (if (assoc 1 ed)
+                (subst (cons 1 content) (assoc 1 ed) ed)
+                (append ed (list (cons 1 content)))
+              )
             )
           )
         )
+        (and result (not (vl-catch-all-error-p result)))
       )
-      (not (vl-catch-all-error-p result))
-    )
-    ((= etype "MULTILEADER")
-      (setq content (car lines))
-      (foreach ln (cdr lines) (setq content (strcat content "\\P" ln)))
-      (setq result
-        (vl-catch-all-apply 'entmod
-          (list
-            (if (assoc 304 ed)
-              (subst (cons 304 content) (assoc 304 ed) ed)
-              (append ed (list (cons 304 content)))
+      ((= etype "MULTILEADER")
+        (setq content (car lines))
+        (foreach ln (cdr lines) (setq content (strcat content "\\P" ln)))
+        (setq result
+          (vl-catch-all-apply 'entmod
+            (list
+              (if (assoc 304 ed)
+                (subst (cons 304 content) (assoc 304 ed) ed)
+                (append ed (list (cons 304 content)))
+              )
             )
           )
         )
+        (and result (not (vl-catch-all-error-p result)))
       )
-      (not (vl-catch-all-error-p result))
-    )
-    ((= etype "DIMENSION")
-      (setq content (car lines))
-      (foreach ln (cdr lines) (setq content (strcat content "\n" ln)))
-      (setq result
-        (vl-catch-all-apply 'entmod
-          (list
-            (if (assoc 1 ed)
-              (subst (cons 1 content) (assoc 1 ed) ed)
-              (append ed (list (cons 1 content)))
+      ((= etype "DIMENSION")
+        (setq content (car lines))
+        (foreach ln (cdr lines) (setq content (strcat content "\n" ln)))
+        (setq result
+          (vl-catch-all-apply 'entmod
+            (list
+              (if (assoc 1 ed)
+                (subst (cons 1 content) (assoc 1 ed) ed)
+                (append ed (list (cons 1 content)))
+              )
             )
           )
         )
+        (and result (not (vl-catch-all-error-p result)))
       )
-      (not (vl-catch-all-error-p result))
+      (T nil)
     )
-    (T nil)
   )
 )
 
@@ -1456,9 +1464,12 @@
 )
 
 (defun TXTMRG:defaults ()
-  (if (null *txtmrg:delete*) (setq *txtmrg:delete* T))
+  (if (not *txtmrg:init*)
+    (setq *txtmrg:delete* T *txtmrg:init* T)
+  )
   (princ)
 )
+(TXTMRG:defaults)
 
 (defun c:TXTMRGCFG ( / kw)
   (TXTMRG:defaults)
@@ -1865,7 +1876,7 @@
               (if result
                 (progn
                   (if targetlyr
-                    (vla-put-Layer (vlax-ename->vla-object result) targetlyr)
+                    (vl-catch-all-apply 'vla-put-Layer (list (vlax-ename->vla-object result) targetlyr))
                   )
                   (princ "\n>> MERGED MTEXT PLACED <<")
                   (princ (strcat "\n  Layer: " (if targetlyr targetlyr "(current layer)")))
@@ -2878,7 +2889,9 @@
                 )
               )
               (if changed
-                (vla-put-TextString obj newval)
+                (if (vl-catch-all-error-p (vl-catch-all-apply 'vla-put-TextString (list obj newval)))
+                  (setq changed nil)
+                )
               )
             )
           )

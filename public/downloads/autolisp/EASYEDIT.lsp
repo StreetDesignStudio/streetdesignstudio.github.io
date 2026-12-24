@@ -557,7 +557,7 @@
       nil
     )
     (progn
-      (if (boundp '*bac:piece-collector*)
+      (if *bac:piece-collector-active*
         (setq *bac:piece-collector* (cons result *bac:piece-collector*))
       )
       result
@@ -594,7 +594,7 @@
       nil
     )
     (progn
-      (if (boundp '*bac:piece-collector*)
+      (if *bac:piece-collector-active*
         (setq *bac:piece-collector* (cons result *bac:piece-collector*))
       )
       result
@@ -1533,6 +1533,7 @@
                  obj1 obj2 pts ptmap j existing brkcount lockskip cmdecho
                  undo-open e entry)
   (defun *error* (msg)
+    (setq *bac:piece-collector-active* nil)
     (if undo-open
       (vl-catch-all-apply 'command-s (list "._undo" "_end")))
     (if cmdecho (setvar "CMDECHO" cmdecho))
@@ -1561,7 +1562,7 @@
         (setq i (1+ i))
       )
 
-      (setq *bac:piece-collector* '())
+      (setq *bac:piece-collector-active* T *bac:piece-collector* '())
       (setq total-split 0 total-pieces 0 total-skip 0 total-err 0)
       (setq surviving-corner '())
       (setq n (length ents-corner) i 0)
@@ -1595,7 +1596,8 @@
         )
         (setq i (1+ i))
       )
-      (setq surviving-corner (append surviving-corner *bac:piece-collector*))
+      (setq surviving-corner (append surviving-corner *bac:piece-collector*)
+            *bac:piece-collector-active* nil)
 
       (setq combined-ss (ssadd))
       (foreach e surviving-corner (ssadd e combined-ss))
@@ -3932,7 +3934,7 @@
       (while (< i n)
         (setq ent (ssname ss i))
         (setq obj (vlax-ename->vla-object ent))
-        (if (= (vlax-get obj 'Closed) :vlax-true)
+        (if (= (vla-get-Closed obj) :vlax-true)
           (progn
             (setq skipped (1+ skipped))
             (prompt (strcat "\nSkipped closed polyline, handle " (vla-get-Handle obj)))
@@ -4041,7 +4043,7 @@
           (foreach p pairs
             (setq keyed (cons (cons (car (trans (car p) 0 1)) p) keyed))
           )
-          (setq keyed (vl-sort keyed '(lambda (a b) (< (car a) (car b)))))
+          (setq keyed (mapcar '(lambda (k) (nth k keyed)) (vl-sort-i keyed '(lambda (a b) (< (car a) (car b))))))
           (setq sorted (mapcar 'cdr keyed))
           (setq newent (mdpc:build (mapcar 'car sorted)))
           (if newent
@@ -5394,12 +5396,12 @@
   )
 )
 
-(defun c:PLOUTLINE ( / *error* oldce ss i e w res ok bad doc)
+(defun c:PLOUTLINE ( / *error* oldce ss i e w res ok bad doc undo-open)
   (vl-load-com)
-  (setq oldce (getvar "CMDECHO") doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (setq oldce (getvar "CMDECHO") doc (vla-get-ActiveDocument (vlax-get-acad-object)) undo-open nil)
   (defun *error* (msg)
     (if oldce (setvar "CMDECHO" oldce))
-    (vla-EndUndoMark doc)
+    (if undo-open (progn (vla-EndUndoMark doc) (setq undo-open nil)))
     (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*")))
       (princ (strcat "\nPLOUTLINE: " msg)))
     (princ)
@@ -5415,7 +5417,7 @@
   (if ss
     (progn
       (vla-StartUndoMark doc)
-      (setq i 0 ok 0 bad 0)
+      (setq undo-open T i 0 ok 0 bad 0)
       (repeat (sslength ss)
         (setq e (ssname ss i) w (PLO:maxwidth e))
         (if (> w 0.0)
@@ -5430,6 +5432,7 @@
         (setq i (1+ i))
       )
       (vla-EndUndoMark doc)
+      (setq undo-open nil)
       (princ (strcat "\nPLOUTLINE: " (itoa ok) " outlined"
                      (if (> bad 0) (strcat ", " (itoa bad) " skipped (no width or offset failed)") "") "."))
     )

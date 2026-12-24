@@ -203,7 +203,7 @@
           (if (not hits)
             (princ (strcat "\n  No .lsp files modified in the last " (rtos hrs 2 1) " hours."))
             (progn
-              (setq hits (vl-sort hits '(lambda (a b) (> (caddr a) (caddr b)))))
+              (setq hits (mapcar '(lambda (k) (nth k hits)) (vl-sort-i hits '(lambda (a b) (> (caddr a) (caddr b))))))
               (setq loaded 0 failed nil selfhit nil)
               (foreach h hits
                 (setq res (vl-catch-all-apply 'load (list (cadr h))))

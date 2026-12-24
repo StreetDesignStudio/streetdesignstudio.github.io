@@ -981,10 +981,11 @@
 
 (defun VP2NV:sorted (lst)
   ;; top to bottom, then left to right
-  (vl-sort lst
-    (function (lambda (a b / pa pb)
-      (setq pa (cdr (assoc 10 (entget a))) pb (cdr (assoc 10 (entget b))))
-      (if (equal (cadr pa) (cadr pb) 0.01) (< (car pa) (car pb)) (> (cadr pa) (cadr pb))))))
+  (mapcar '(lambda (k) (nth k lst))
+    (vl-sort-i lst
+      (function (lambda (a b / pa pb)
+        (setq pa (cdr (assoc 10 (entget a))) pb (cdr (assoc 10 (entget b))))
+        (if (equal (cadr pa) (cadr pb) 0.01) (< (car pa) (car pb)) (> (cadr pa) (cadr pb)))))))
 )
 
 (defun c:VP2NV ( / *error* doc oldtab oldce oldfol made over views ucss ss i lst n name uname vo locked num)
@@ -1023,7 +1024,7 @@
               (if (member (strcase name) views) (progn (command "_.-VIEW" "_D" name) (setq over (1+ over))))
               (if (member (strcase uname) ucss) (progn (command "_.UCS" "_W") (command "_.UCS" "_D" uname)))
               (setq vo (vlax-ename->vla-object vp) locked (= :vlax-true (vla-get-DisplayLocked vo)))
-              (if locked (vla-put-DisplayLocked vo :vlax-false))
+              (if locked (vl-catch-all-apply 'vla-put-DisplayLocked (list vo :vlax-false)))
               (setq num (cdr (assoc 69 (entget vp))))
               (command "_.MSPACE")
               (vl-catch-all-apply 'setvar (list "CVPORT" num))
@@ -1036,7 +1037,7 @@
                   (princ (strcat "\n  " name)))
                 (princ (strcat "\n  Skipped a viewport on " (vla-get-Name lay) " (could not be activated).")))
               (command "_.PSPACE")
-              (if locked (vla-put-DisplayLocked vo :vlax-true))))
+              (if locked (vl-catch-all-apply 'vla-put-DisplayLocked (list vo :vlax-true)))))
           (setq n (1+ n))))))
   (setvar "CTAB" oldtab)
   (command "_.UCS" "_W")
@@ -2152,7 +2153,7 @@
           (if (not hits)
             (princ (strcat "\n  No .lsp files modified in the last " (rtos hrs 2 1) " hours."))
             (progn
-              (setq hits (vl-sort hits '(lambda (a b) (> (caddr a) (caddr b)))))
+              (setq hits (mapcar '(lambda (k) (nth k hits)) (vl-sort-i hits '(lambda (a b) (> (caddr a) (caddr b))))))
               (setq loaded 0 failed nil selfhit nil)
               (foreach h hits
                 (setq res (vl-catch-all-apply 'load (list (cadr h))))
@@ -2960,7 +2961,7 @@
 
 (defun QTB:Collapse (recs / out cur r)
   (setq out nil cur nil)
-  (foreach r (vl-sort recs (function (lambda (a b) (< (car a) (car b)))))
+  (foreach r (mapcar '(lambda (k) (nth k recs)) (vl-sort-i recs (function (lambda (a b) (< (car a) (car b))))))
     (if (and cur (= (car r) (car cur)))
       (setq cur
         (list (car cur) (cadr cur) (caddr cur)
