@@ -591,22 +591,41 @@ export function wireInteractivePrompt({
       if (kwMatch) return { keyword: kwMatch, value: kwMatch };
     }
     if (kind === 'GETPOINT' || kind === 'GETCORNER' || kind === 'GETDIST' || kind === 'GETANGLE') {
-      // Support relative "@dx,dy" coordinates as well as "x,y" or "x,y,z"
+      // Support polar "@dist<angle" / "dist<angle" as well as relative "@dx,dy" and absolute "x,y[,z]"
       const isRel = raw.startsWith('@');
-      const cleaned = isRel ? raw.slice(1) : raw;
+      const cleaned = isRel ? raw.slice(1).trim() : raw;
+      const base = req?.basePoint || req?.basePt || null;
+      const polarMatch = cleaned.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)<([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)$/);
+      if (polarMatch) {
+        const dist = Number(polarMatch[1]);
+        const rad = (Number(polarMatch[2]) * Math.PI) / 180;
+        let px = dist * Math.cos(rad), py = dist * Math.sin(rad), pz = 0;
+        if (isRel && base) {
+          px += base[0];
+          py += base[1];
+          pz = base[2] || 0;
+        }
+        if (kind === 'GETDIST' && base) {
+          return { value: Math.hypot(px - base[0], py - base[1]) };
+        }
+        if (kind === 'GETANGLE' && base) {
+          return { value: Math.atan2(py - base[1], px - base[0]) };
+        }
+        return { point: [px, py, pz] };
+      }
       const parts = cleaned.split(/[,\s]+/).map(Number);
       if (parts.length >= 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
         let px = parts[0], py = parts[1], pz = Number.isFinite(parts[2]) ? parts[2] : 0;
-        if (isRel && req?.basePoint) {
-          px += req.basePoint[0];
-          py += req.basePoint[1];
-          pz += req.basePoint[2] || 0;
+        if (isRel && base) {
+          px += base[0];
+          py += base[1];
+          pz += base[2] || 0;
         }
-        if (kind === 'GETDIST' && req?.basePoint) {
-          return { value: Math.hypot(px - req.basePoint[0], py - req.basePoint[1]) };
+        if (kind === 'GETDIST' && base) {
+          return { value: Math.hypot(px - base[0], py - base[1]) };
         }
-        if (kind === 'GETANGLE' && req?.basePoint) {
-          return { value: Math.atan2(py - req.basePoint[1], px - req.basePoint[0]) };
+        if (kind === 'GETANGLE' && base) {
+          return { value: Math.atan2(py - base[1], px - base[0]) };
         }
         return { point: [px, py, pz] };
       }
@@ -676,7 +695,7 @@ export function wireInteractivePrompt({
       SSGET: 'Click objects on the drawing (or drag a box), then choose Confirm selection (or press Enter).',
       ENTSEL: 'Click an object on the drawing.',
       NENTSEL: 'Click an object or block component on the drawing.',
-      GETPOINT: 'Click a point on the drawing or type X,Y (or @dX,dY) in the command line.',
+      GETPOINT: 'Click a point on the drawing or type X,Y, @dX,dY, or @dist<angle in the command line.',
       GETCORNER: 'Click the opposite corner on the drawing or type X,Y coordinates.',
       GETDIST: 'Type a distance or click a point on the drawing.',
       GETANGLE: 'Type an angle in degrees or click a point on the drawing.',

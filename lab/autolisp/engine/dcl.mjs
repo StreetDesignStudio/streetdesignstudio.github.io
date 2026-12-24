@@ -429,13 +429,32 @@ export class DclManager {
         this.setTile(actionKey, response.value);
       }
       const tile = this.active.tiles.get(actionKey);
-      const actionExpr = tile?.action || (actionKey !== 'accept' && actionKey !== 'cancel' ? this.active.defaultAction : null);
+      let actionExpr = tile?.action || null;
+      let fireKey = actionKey;
+      let fireValue = tile?.value || '';
+      let fireData = tile?.clientData || '';
+      // Per AutoCAD DCL spec: clicking a radio_button with no action bubbles to its parent radio cluster action
+      if (!actionExpr && this.active.radioParent?.has(actionKey)) {
+        const ck = this.active.radioParent.get(actionKey);
+        const cTile = this.active.tiles.get(ck);
+        if (cTile?.action) {
+          actionExpr = cTile.action;
+          fireKey = ck;
+          fireValue = cTile.value || actionKey;
+          fireData = cTile.clientData || '';
+        }
+      }
+      if (!actionExpr && actionKey !== 'accept' && actionKey !== 'cancel') {
+        actionExpr = this.active.defaultAction;
+      }
       if (actionExpr) {
         await evalActionStr(actionExpr, {
-          $key: actionKey,
-          $value: tile?.value || '',
-          $data: tile?.clientData || '',
-          $reason: response.reason || 1
+          $key: fireKey,
+          $value: fireValue,
+          $data: fireData,
+          $reason: response.reason || 1,
+          $x: response.x ?? 0,
+          $y: response.y ?? 0
         });
       } else if (actionKey === 'accept') {
         this.doneDialog(1);

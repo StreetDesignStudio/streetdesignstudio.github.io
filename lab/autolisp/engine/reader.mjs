@@ -19,9 +19,11 @@ export function tokenize(source, file = '<eval>') {
 
   while (i < n) {
     const ch = source[i];
+    // DOS Ctrl-Z (0x1A) EOF sentinel used in legacy AutoLISP archives
+    if (ch === '\x1a') break;
     // Whitespace
     if (ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n' || ch === '\f' || ch === '\v') {
-      if (ch === '\n') { line++; col = 1; } else { col++; }
+      if (ch === '\n' || (ch === '\r' && source[i + 1] !== '\n')) { line++; col = 1; } else { col++; }
       i++;
       continue;
     }
@@ -44,9 +46,9 @@ export function tokenize(source, file = '<eval>') {
       }
       continue;
     }
-    // Line comment ; ...
+    // Line comment ; ... (stops at LF or classic CR)
     if (ch === ';') {
-      while (i < n && source[i] !== '\n') { i++; col++; }
+      while (i < n && source[i] !== '\n' && source[i] !== '\r') { i++; col++; }
       continue;
     }
     // Delimiters

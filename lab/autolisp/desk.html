@@ -836,15 +836,20 @@
         });
         promptCtrl.clearPrompt();
         setDebuggerPaused(false, `${out.verdict}`);
+        const ensureNl = () => { if (cmdLog.textContent && !cmdLog.textContent.endsWith('\n')) appendLog('\n'); };
         if (out.verdict === 'UNSUPPORTED') {
+          ensureNl();
           appendLog(`[Not supported] ${out.verdictDetail}\n`);
         } else if (out.verdict === 'FAIL') {
+          ensureNl();
           appendLog(`[Error] ${out.verdictDetail}\n`);
         } else if (out.verdict === 'CANCELLED') {
+          ensureNl();
           appendLog(`*Cancel*\n`);
         } else {
           const plain = formatPlainRunSummary(out.res?.command || cmdToken, out.res?.diff, out.vfsFiles, out.afterScene);
           document.getElementById('deskPlainResult').textContent = plain;
+          ensureNl();
           appendLog(`${plain}\n`);
         }
         updateScene(out.afterScene, false, out.res?.diff, out.beforeScene, out.verdict === 'PASS');

@@ -753,7 +753,7 @@ export function curveArea(ent, db) {
     case 'LWPOLYLINE':
     case 'POLYLINE': {
       const { segs, verts } = getPolylineSegments(ent, db);
-      if (verts.length < 3) return 0;
+      if (verts.length < 2) return 0;
       let area2 = 0;
       const n = verts.length;
       for (let i = 0; i < n; i++) {
@@ -1162,7 +1162,7 @@ export function curveAreaCentroid(ent, db = null) {
         if (s.isArc) {
           const steps = 24;
           for (let i = 0; i < steps; i++) {
-            const ang = s.startAngle + (s.ccw ? 1 : -1) * s.sweep * (i / steps);
+            const ang = s.startAngle + s.sweep * (i / steps);
             pts.push([s.center[0] + s.radius * Math.cos(ang), s.center[1] + s.radius * Math.sin(ang)]);
           }
         } else {

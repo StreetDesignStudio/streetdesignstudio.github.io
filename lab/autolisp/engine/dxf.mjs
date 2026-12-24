@@ -353,6 +353,7 @@ export function importDxf(text, dbOpts = {}) {
           db._importComplex = null;
         } else {
           const rec = db.addEntity(cep, { space, xdata });
+          if (etype === 'VIEWPORT' && xdata.size > 0) db.syncViewportFrozenFromXdata(rec);
           if (etype === 'POLYLINE' || (etype === 'INSERT' && getDxfValue(cep, 66) === 1)) {
             rec.subentities = [];
             db._importComplex = rec;
@@ -475,6 +476,10 @@ export function exportDxf(db) {
         p(1001, appName);
         for (const [xc, xv] of xpairs) p(xc, xv);
       }
+    }
+    if (etype === 'VIEWPORT' && ent.vpFrozenLayers?.size > 0 && !(ent.xdata && [...ent.xdata.keys()].some(k => k.toUpperCase() === 'ACAD'))) {
+      p(1001, 'ACAD');
+      for (const [xc, xv] of db.getViewportAcadXdata(ent)) p(xc, xv);
     }
   };
 

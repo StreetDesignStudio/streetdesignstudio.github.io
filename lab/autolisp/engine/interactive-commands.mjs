@@ -58,7 +58,10 @@ export const NATIVE_COMMAND_ALIASES = {
   R: 'REDRAW',
   PU: 'PURGE',
   MS: 'MSPACE',
-  PS: 'PSPACE'
+  PS: 'PSPACE',
+  DI: 'DIST',
+  AA: 'AREA',
+  LI: 'LIST'
 };
 
 export const NATIVE_COMMAND_CATALOG = [
@@ -108,7 +111,12 @@ export const NATIVE_COMMAND_CATALOG = [
   { cmd: 'MSPACE', aliases: ['MS'], label: 'Native · Switch to Model Space' },
   { cmd: 'PSPACE', aliases: ['PS'], label: 'Native · Switch to Paper Space' },
   { cmd: 'TEXTTOFRONT', aliases: [], label: 'Native · Bring text and annotations to front' },
-  { cmd: 'HATCHTOBACK', aliases: [], label: 'Native · Send hatches to back' }
+  { cmd: 'HATCHTOBACK', aliases: [], label: 'Native · Send hatches to back' },
+  { cmd: 'DIST', aliases: ['DI'], label: 'Native · Measure distance and angle between two points' },
+  { cmd: 'AREA', aliases: ['AA'], label: 'Native · Calculate area and perimeter of object or points' },
+  { cmd: 'LIST', aliases: ['LI'], label: 'Native · Display DXF properties of selected objects' },
+  { cmd: 'CAL', aliases: [], label: 'Native · Geometry and math expression calculator' },
+  { cmd: 'REDO', aliases: [], label: 'Native · Redo last undone operation' }
 ];
 
 const SUPPORTED_SET = new Set([
@@ -120,7 +128,6 @@ const SUPPORTED_SET = new Set([
   'DIMRADIUS', 'DIMDIAMETER', 'DIMANGULAR', 'LEADER', 'MLEADER', 'MVIEW',
   'STRETCH', 'LENGTHEN', 'ARRAY', '-ARRAY', 'ALIGN', 'CHANGE', 'PEDIT',
   'BLOCK', '-BLOCK', 'INSERT', '-INSERT', 'RENAME', '-RENAME', 'XREF', '-XREF',
-  // Explicitly recognized unsupported commands so they report UNSUPPORTED rather than "Unknown command"
   'BEDIT', '-BEDIT', 'BPARAMETER', 'BACTIONTOOL', 'BSAVE', 'BCLOSE', 'EXPORTLAYOUT', 'BOUNDARY', '-BOUNDARY'
 ]);
 
@@ -134,11 +141,25 @@ export function isNativeInteractiveCommand(raw) {
   return SUPPORTED_SET.has(clean) || SUPPORTED_SET.has(NATIVE_COMMAND_ALIASES[clean] || '');
 }
 
-function parsePointToken(tok) {
+function parsePointToken(tok, basePoint = null) {
   if (typeof tok !== 'string') return null;
-  const parts = tok.split(',').map(Number);
+  let s = tok.trim();
+  const isRel = s.startsWith('@');
+  if (isRel) s = s.slice(1);
+  const bx = (isRel && basePoint) ? (basePoint[0] || 0) : 0;
+  const by = (isRel && basePoint) ? (basePoint[1] || 0) : 0;
+  const bz = (isRel && basePoint) ? (basePoint[2] || 0) : 0;
+  // Polar coordinate: dist<angleDeg (or @dist<angleDeg)
+  const pm = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))<([+-]?(?:\d+\.?\d*|\.\d+))$/);
+  if (pm) {
+    const dist = Number(pm[1]), ang = (Number(pm[2]) * Math.PI) / 180;
+    if (Number.isFinite(dist) && Number.isFinite(ang)) {
+      return [bx + dist * Math.cos(ang), by + dist * Math.sin(ang), bz];
+    }
+  }
+  const parts = s.split(',').map(Number);
   if (parts.length >= 2 && parts.every(Number.isFinite)) {
-    return [parts[0], parts[1], parts[2] || 0];
+    return [bx + parts[0], by + parts[1], bz + (parts[2] || 0)];
   }
   return null;
 }
@@ -151,7 +172,7 @@ async function askPoint(session, prompt, { basePoint = null, keywords = '', kind
   if (queue && queue.length > 0) {
     const raw = queue.shift();
     if (raw === '' || raw === '""') return { empty: true };
-    const pt = parsePointToken(raw);
+    const pt = parsePointToken(raw, basePoint);
     if (pt) return { point: pt };
     if (keywords) {
       const kws = keywords.split(/\s+/).filter(Boolean);
@@ -256,7 +277,7 @@ export async function runInteractiveNativeCommand(session, rawCmd, inlineTokens 
   const t0 = Date.now();
   const beforeSnap = session.db.takeSnapshot();
   const txStart = session.transcript.length;
-  const needsUndo = cmd !== 'UNDO' && cmd !== 'ZOOM' && cmd !== 'REGEN' && cmd !== 'REGENALL' && cmd !== 'REDRAW';
+  const needsUndo = cmd !== 'UNDO' && cmd !== 'REDO' && cmd !== 'ZOOM' && cmd !== 'REGEN' && cmd !== 'REGENALL' && cmd !== 'REDRAW' && cmd !== 'DIST' && cmd !== 'LIST' && cmd !== 'CAL';
   let status = 'OK';
   let error = null;
 
@@ -657,6 +678,49 @@ export async function runInteractiveNativeCommand(session, rawCmd, inlineTokens 
       case 'UNDO': {
         await executeNativeCommand(session, [makeStr('UNDO'), makeStr('1')], false);
         session.print('\nLast command undone.\n');
+        break;
+      }
+
+      case 'REDO': {
+        await executeNativeCommand(session, [makeStr('REDO')], false);
+        break;
+      }
+
+      case 'DIST': {
+        const p1 = await askPoint(session, 'DIST Specify first point:', { queue });
+        const p2 = p1.point ? await askPoint(session, 'DIST Specify second point:', { basePoint: p1.point, queue }) : null;
+        if (p1.point && p2?.point) {
+          await executeNativeCommand(session, [makeStr('DIST'), toLispPt(p1.point), toLispPt(p2.point)], false);
+        }
+        break;
+      }
+
+      case 'LIST': {
+        const ids = await askSelection(session, 'LIST Select objects:');
+        if (ids.length > 0) {
+          await executeNativeCommand(session, [makeStr('LIST'), makePickset(ids), makeStr('')], false);
+        }
+        break;
+      }
+
+      case 'CAL': {
+        const expr = queue.length > 0 ? queue.join(' ') : await askString(session, 'CAL >> Expression:', { queue });
+        if (expr) await executeNativeCommand(session, [makeStr('CAL'), makeStr(expr)], false);
+        break;
+      }
+
+      case 'AREA': {
+        const ent = queue.length === 0 ? await askEntity(session, 'AREA Select object:') : null;
+        if (ent) {
+          await executeNativeCommand(session, [makeStr('AREA'), makeStr('_O'), makeEname(ent.id)], false);
+        } else if (queue.length > 0) {
+          const pts = [];
+          while (queue.length > 0) {
+            const p = parsePointToken(queue.shift(), pts[pts.length - 1] || null);
+            if (p) pts.push(toLispPt(p));
+          }
+          if (pts.length >= 3) await executeNativeCommand(session, [makeStr('AREA'), ...pts, makeStr('')], false);
+        }
         break;
       }
 

@@ -4591,6 +4591,62 @@
         "FUNCTION:INCLUDE (AutoLISP function \"INCLUDE\" is not defined/implemented) (15 dev files)",
         "FUNCTION:HVAC:INIT-DEFAULTS (AutoLISP function \"HVAC:INIT-DEFAULTS\" is not defined/implemented) (15 dev files)"
       ]
+    },
+    {
+      "iteration": 83,
+      "label": "iter-142-hour16-8960",
+      "time": "2026-12-24T16:14:40.229Z",
+      "overall": {
+        "total": 8960,
+        "parsed": 8859,
+        "parsedPct": 98.9,
+        "loaded": 8393,
+        "loadedPct": 93.7,
+        "filesWithCommands": 7081,
+        "commandsRun": 5187,
+        "commandsRunPctOfWithCmds": 73.3,
+        "outcomesProven": 4489,
+        "outcomesProvenPctOfWithCmds": 63.4,
+        "outcomesProvenPctOfTotal": 50.1
+      },
+      "dev80": {
+        "total": 7127,
+        "parsed": 7052,
+        "parsedPct": 98.9,
+        "loaded": 6682,
+        "loadedPct": 93.8,
+        "filesWithCommands": 5639,
+        "commandsRun": 4126,
+        "commandsRunPctOfWithCmds": 73.2,
+        "outcomesProven": 3562,
+        "outcomesProvenPctOfWithCmds": 63.2,
+        "outcomesProvenPctOfTotal": 50
+      },
+      "heldOut20": {
+        "total": 1833,
+        "parsed": 1807,
+        "parsedPct": 98.6,
+        "loaded": 1711,
+        "loadedPct": 93.3,
+        "filesWithCommands": 1442,
+        "commandsRun": 1061,
+        "commandsRunPctOfWithCmds": 73.6,
+        "outcomesProven": 927,
+        "outcomesProvenPctOfWithCmds": 64.3,
+        "outcomesProvenPctOfTotal": 50.6
+      },
+      "topTenMissingFunctions": [
+        "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (30 dev files)",
+        "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator) (31 dev files)",
+        "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator) (24 dev files)",
+        "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (23 dev files)",
+        "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented) (22 dev files)",
+        "FUNCTION:GETDIR (AutoLISP function \"GETDIR\" is not defined/implemented) (20 dev files)",
+        "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (10 dev files)",
+        "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator) (17 dev files)",
+        "FUNCTION:INCLUDE (AutoLISP function \"INCLUDE\" is not defined/implemented) (15 dev files)",
+        "FUNCTION:HVAC:INIT-DEFAULTS (AutoLISP function \"HVAC:INIT-DEFAULTS\" is not defined/implemented) (15 dev files)"
+      ]
     }
   ]
 }

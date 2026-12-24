@@ -1,57 +1,56 @@
 {
-  "generatedAt": "2026-12-24T15:15:05.827Z",
-  "label": "iter-104-hour15-8375",
-  "durationMs": 190195,
+  "generatedAt": "2026-12-24T16:14:40.229Z",
+  "label": "iter-142-hour16-8960",
+  "durationMs": 210781,
   "overall": {
-    "total": 8375,
-    "parsed": 8285,
+    "total": 8960,
+    "parsed": 8859,
     "parsedPct": 98.9,
-    "loaded": 7830,
-    "loadedPct": 93.5,
-    "filesWithCommands": 6558,
-    "commandsRun": 4810,
+    "loaded": 8393,
+    "loadedPct": 93.7,
+    "filesWithCommands": 7081,
+    "commandsRun": 5187,
     "commandsRunPctOfWithCmds": 73.3,
-    "outcomesProven": 4153,
-    "outcomesProvenPctOfWithCmds": 63.3,
-    "outcomesProvenPctOfTotal": 49.6
+    "outcomesProven": 4489,
+    "outcomesProvenPctOfWithCmds": 63.4,
+    "outcomesProvenPctOfTotal": 50.1
   },
   "dev80": {
-    "total": 6655,
-    "parsed": 6585,
+    "total": 7127,
+    "parsed": 7052,
     "parsedPct": 98.9,
-    "loaded": 6226,
-    "loadedPct": 93.6,
-    "filesWithCommands": 5217,
-    "commandsRun": 3822,
-    "commandsRunPctOfWithCmds": 73.3,
-    "outcomesProven": 3293,
-    "outcomesProvenPctOfWithCmds": 63.1,
-    "outcomesProvenPctOfTotal": 49.5
-  },
-  "heldOut20": {
-    "total": 1720,
-    "parsed": 1700,
-    "parsedPct": 98.8,
-    "loaded": 1604,
-    "loadedPct": 93.3,
-    "filesWithCommands": 1341,
-    "commandsRun": 988,
-    "commandsRunPctOfWithCmds": 73.7,
-    "outcomesProven": 860,
-    "outcomesProvenPctOfWithCmds": 64.1,
+    "loaded": 6682,
+    "loadedPct": 93.8,
+    "filesWithCommands": 5639,
+    "commandsRun": 4126,
+    "commandsRunPctOfWithCmds": 73.2,
+    "outcomesProven": 3562,
+    "outcomesProvenPctOfWithCmds": 63.2,
     "outcomesProvenPctOfTotal": 50
   },
+  "heldOut20": {
+    "total": 1833,
+    "parsed": 1807,
+    "parsedPct": 98.6,
+    "loaded": 1711,
+    "loadedPct": 93.3,
+    "filesWithCommands": 1442,
+    "commandsRun": 1061,
+    "commandsRunPctOfWithCmds": 73.6,
+    "outcomesProven": 927,
+    "outcomesProvenPctOfWithCmds": 64.3,
+    "outcomesProvenPctOfTotal": 50.6
+  },
   "devErrorKinds": {
-    "CMD_ERROR": 580,
-    "CMD_UNSUPPORTED": 946,
-    "LOAD_LISP_ERROR": 150,
-    "LOAD_UNSUPPORTED": 181,
-    "CMD_STEP_LIMIT": 182,
-    "PARSE_ERROR": 70,
+    "CMD_ERROR": 637,
+    "CMD_UNSUPPORTED": 1021,
+    "LOAD_LISP_ERROR": 158,
+    "LOAD_UNSUPPORTED": 185,
+    "CMD_STEP_LIMIT": 199,
+    "PARSE_ERROR": 75,
     "LOAD_STEP_LIMIT": 13,
     "LOAD_EXIT": 14,
-    "CMD_OK": 2,
-    "LOAD_ERROR": 1
+    "CMD_OK": 2
   },
   "topMissingFunctionsDev80": [
     {
@@ -61,13 +60,13 @@
     },
     {
       "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
-      "files": 26,
-      "weightedScore": 26
+      "files": 31,
+      "weightedScore": 31
     },
     {
       "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
-      "files": 23,
-      "weightedScore": 23
+      "files": 24,
+      "weightedScore": 24
     },
     {
       "key": "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented)",
@@ -86,8 +85,8 @@
     },
     {
       "key": "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator)",
-      "files": 9,
-      "weightedScore": 18
+      "files": 10,
+      "weightedScore": 20
     },
     {
       "key": "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator)",
@@ -111,8 +110,8 @@
     },
     {
       "key": "COMMAND:EXTRUDE (AutoCAD native command \"EXTRUDE\" is not implemented in emulator)",
-      "files": 12,
-      "weightedScore": 12
+      "files": 13,
+      "weightedScore": 13
     },
     {
       "key": "FUNCTION:FBOUNDP (AutoLISP function \"FBOUNDP\" is not defined/implemented)",
@@ -207,15 +206,15 @@
   ],
   "topTenMissingFunctions": [
     "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (30 dev files)",
-    "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator) (26 dev files)",
-    "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator) (23 dev files)",
+    "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator) (31 dev files)",
+    "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator) (24 dev files)",
     "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (23 dev files)",
     "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented) (22 dev files)",
     "FUNCTION:GETDIR (AutoLISP function \"GETDIR\" is not defined/implemented) (20 dev files)",
-    "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (9 dev files)",
+    "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (10 dev files)",
     "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator) (17 dev files)",
     "FUNCTION:INCLUDE (AutoLISP function \"INCLUDE\" is not defined/implemented) (15 dev files)",
     "FUNCTION:HVAC:INIT-DEFAULTS (AutoLISP function \"HVAC:INIT-DEFAULTS\" is not defined/implemented) (15 dev files)"
   ],
-  "sandboxExternalCallsBlocked": 43
+  "sandboxExternalCallsBlocked": 45
 }

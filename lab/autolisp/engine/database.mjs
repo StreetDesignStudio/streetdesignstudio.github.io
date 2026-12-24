@@ -9,7 +9,8 @@ import {
   NIL, cons, arrayToList, listToArray, makeInt, makeReal, makeStr, makeEname,
   dxfValToLisp, lispToDxfVal, isNil, isNum, LispError
 } from './types.mjs';
-import { getDxfValue, getAllDxfValues, vNorm, vCross, dist3 } from './geometry.mjs';
+import { getDxfValue, getAllDxfValues, vNorm, vCross, dist3, normAngle } from './geometry.mjs';
+import { wcmatch } from './selection.mjs';
 import { createEmptyEvalGraph, cloneEvalGraph, buildDynamicPropsForBlock, evaluateInsertToWorldDxf } from './dynamic-blocks.mjs';
 
 export function cloneDxfPairs(pairs) {
@@ -718,8 +719,8 @@ export class DrawingDatabase {
     const handle = this._allocHandle();
     const dxf = [
       [0, 'STYLE'], [5, handle], [2, String(name)], [70, 0],
-      [40, opts.height ?? 0.0], [41, opts.widthFactor ?? 1.0],
-      [50, 0.0], [71, 0], [42, 2.5], [3, opts.font ?? 'txt.shx'], [4, '']
+      [40, opts.height ?? 0.0], [41, opts.widthFactor ?? opts.width ?? 1.0],
+      [50, opts.oblique ?? 0.0], [71, 0], [42, 2.5], [3, opts.font ?? 'txt.shx'], [4, '']
     ];
     rec = { id, handle, isTableRecord: true, tableType: 'STYLE', name: String(name), dxf, xdata: new Map() };
     this.tables.STYLE.set(key, rec);
@@ -1041,12 +1042,35 @@ export class DrawingDatabase {
       if (!has(292)) pairs.push([292, 0]); // background fill
     } else if (type === 'DIMENSION') {
       if (!has(1)) pairs.push([1, '']);
-      if (!has(42)) {
-        const p13 = getDxfValue(pairs, 13);
-        const p14 = getDxfValue(pairs, 14);
-        pairs.push([42, (p13 && p14) ? dist3(p13, p14) : 0.0]);
-      }
       if (!has(70)) pairs.push([70, 1]); // aligned
+      if (!has(42)) {
+        const flags = getDxfValue(pairs, 70) || 0;
+        const dType = flags & 7;
+        let meas = 0.0;
+        if (dType === 3 || dType === 4) {
+          const p10 = getDxfValue(pairs, 10), p15 = getDxfValue(pairs, 15);
+          if (p10 && p15) meas = dist3(p10, p15);
+        } else if (dType === 6) {
+          const p13 = getDxfValue(pairs, 13) || [0, 0, 0];
+          meas = Math.abs((flags & 64) ? p13[0] : p13[1]);
+        } else if (dType === 2 || dType === 5) {
+          const p13 = getDxfValue(pairs, 13), p14 = getDxfValue(pairs, 14), p15 = getDxfValue(pairs, 15);
+          if (p13 && p14 && p15) {
+            meas = normAngle(Math.atan2(p14[1] - p15[1], p14[0] - p15[0]) - Math.atan2(p13[1] - p15[1], p13[0] - p15[0]));
+          }
+        } else {
+          const p13 = getDxfValue(pairs, 13), p14 = getDxfValue(pairs, 14);
+          if (p13 && p14) {
+            if (dType === 0) {
+              const rot = getDxfValue(pairs, 50) || 0.0;
+              meas = Math.abs((p14[0] - p13[0]) * Math.cos(rot) + (p14[1] - p13[1]) * Math.sin(rot));
+            } else {
+              meas = dist3(p13, p14);
+            }
+          }
+        }
+        pairs.push([42, meas]);
+      }
     } else if (type === 'HATCH') {
       if (!has(2)) pairs.push([2, 'SOLID']);
       if (!has(70)) pairs.push([70, getDxfValue(pairs, 2) === 'SOLID' ? 1 : 0]);
@@ -1340,7 +1364,7 @@ export class DrawingDatabase {
       if (rec.xdata && rec.xdata.size > 0) {
         for (const [appName, xdPairs] of rec.xdata.entries()) {
           if (appName.toUpperCase() === 'ACAD') hasAcad = true;
-          const match = appList.some(pat => pat === '*' || pat.toUpperCase() === appName.toUpperCase());
+          const match = appList.some(pat => pat === '*' || pat.toUpperCase() === appName.toUpperCase() || wcmatch(appName.toUpperCase(), pat.toUpperCase()));
           if (match) {
             const appItems = [makeStr(appName), ...xdPairs.map(([c, v]) => cons(makeInt(c), dxfValToLisp(c, v)))];
             xdOut.push(arrayToList(appItems));
@@ -1348,7 +1372,7 @@ export class DrawingDatabase {
         }
       }
       if (!hasAcad && !rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'VIEWPORT') {
-        const wantAcad = appList.some(pat => pat === '*' || pat.toUpperCase() === 'ACAD');
+        const wantAcad = appList.some(pat => pat === '*' || pat.toUpperCase() === 'ACAD' || wcmatch('ACAD', pat.toUpperCase()));
         if (wantAcad) {
           const vpPairs = this.getViewportAcadXdata(rec);
           xdOut.push(arrayToList([makeStr('ACAD'), ...vpPairs.map(([c, v]) => cons(makeInt(c), dxfValToLisp(c, v)))]));
@@ -1719,10 +1743,12 @@ export class DrawingDatabase {
             pair[1] = v * sx;
           } else if (c === 42 && (type === 'LWPOLYLINE' || type === 'VERTEX') && reflected) {
             pair[1] = -v;
-          } else if ((c === 41 || c === 42 || c === 43) && type === 'INSERT') {
+          } else if (c === 41 && type === 'INSERT') {
+            pair[1] = reflected ? -v * sx : v * sx;
+          } else if ((c === 42 || c === 43) && type === 'INSERT') {
             pair[1] = v * sx;
           } else if (c === 50 && (type === 'TEXT' || type === 'MTEXT' || type === 'INSERT' || type === 'ATTRIB')) {
-            pair[1] = v + rot;
+            pair[1] = normAngle(reflected ? (rot - v) : (v + rot));
           }
         }
       }
@@ -1732,8 +1758,8 @@ export class DrawingDatabase {
         if (saP && eaP) {
           const d0 = applyVec([Math.cos(saP[1]), Math.sin(saP[1]), 0]);
           const d1 = applyVec([Math.cos(eaP[1]), Math.sin(eaP[1]), 0]);
-          const a0 = Math.atan2(d0[1], d0[0]);
-          const a1 = Math.atan2(d1[1], d1[0]);
+          const a0 = normAngle(Math.atan2(d0[1], d0[0]));
+          const a1 = normAngle(Math.atan2(d1[1], d1[0]));
           if (reflected) { saP[1] = a1; eaP[1] = a0; }
           else { saP[1] = a0; eaP[1] = a1; }
         }

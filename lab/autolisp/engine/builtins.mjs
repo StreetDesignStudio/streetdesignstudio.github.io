@@ -20,7 +20,7 @@ import {
 } from './selection.mjs';
 import { filenameDirectory, filenameBase, filenameExtension } from './vfs.mjs';
 import { executeNativeCommand, evalCalExpr } from './commands.mjs';
-import { fireReactors } from './reactors.mjs';
+import { fireReactors, fireObjectReactors } from './reactors.mjs';
 import { readOne } from './reader.mjs';
 
 function makeRealOrInt(val, isFloat) {
@@ -49,7 +49,7 @@ function formatFraction(absVal, prec) {
  * AutoLISP (rtos number [mode [precision]]) — all 5 official AutoCAD linear modes:
  * 1=Scientific, 2=Decimal, 3=Engineering, 4=Architectural, 5=Fractional.
  */
-function formatRtos(val, mode = 2, prec = 4) {
+function formatRtos(val, mode = 2, prec = 4, dimzin = 0) {
   const n = Number(val);
   const p = Math.max(0, Math.min(12, Math.trunc(prec)));
   const sign = n < 0 ? '-' : '';
@@ -82,9 +82,17 @@ function formatRtos(val, mode = 2, prec = 4) {
   if (mode === 5) {
     return `${sign}${formatFraction(abs, p)}`;
   }
-  // Mode 2 (Decimal)
-  const s = n.toFixed(p);
-  return s === '-0' || /^-0\.0+$/.test(s) ? s.slice(1) : s;
+  // Mode 2 (Decimal) with DIMZIN bit 4 (suppress leading zero) and bit 8 (suppress trailing zeros)
+  let s = n.toFixed(p);
+  if (s === '-0' || /^-0\.0+$/.test(s)) s = s.slice(1);
+  if ((dimzin & 8) && s.includes('.')) {
+    s = s.replace(/0+$/, '').replace(/\.$/, '');
+  }
+  if (dimzin & 4) {
+    if (s.startsWith('0.')) s = s.slice(1);
+    else if (s.startsWith('-0.')) s = '-' + s.slice(2);
+  }
+  return s === '' || s === '-' ? '0' : s;
 }
 
 function formatDms(absDeg, prec) {
@@ -760,7 +768,8 @@ export function registerCoreBuiltins(env, session) {
   def('RTOS', ([n, mode, prec]) => makeStr(formatRtos(
     numVal(n, 'rtos'),
     mode && !isNil(mode) ? intVal(mode) : (session.db.getSysvar('LUNITS') ?? 2),
-    prec && !isNil(prec) ? intVal(prec) : (session.db.getSysvar('LUPREC') ?? 4)
+    prec && !isNil(prec) ? intVal(prec) : (session.db.getSysvar('LUPREC') ?? 4),
+    Number(session.db.getSysvar('DIMZIN') || 0)
   )));
   def('ANGTOS', ([a, mode, prec]) => makeStr(formatAngtos(
     numVal(a, 'angtos'),
@@ -894,21 +903,37 @@ export function registerCoreBuiltins(env, session) {
 
   def('TEXTBOX', ([elist]) => {
     const items = listToArray(elist);
-    let txt = '', ht = session.db.getSysvar('TEXTSIZE') || 2.5, wfac = 1.0;
+    let txt = '', ht = null, wfac = null, oblique = null, styleName = null;
     for (const it of items) {
       if (it?.tag === 'CONS' && isNum(it.car)) {
         if (it.car.value === 1 && it.cdr.tag === 'STR') txt = it.cdr.value;
         if (it.car.value === 40 && isNum(it.cdr)) ht = it.cdr.value;
         if (it.car.value === 41 && isNum(it.cdr)) wfac = it.cdr.value;
+        if (it.car.value === 51 && isNum(it.cdr)) oblique = it.cdr.value;
+        if (it.car.value === 7 && it.cdr.tag === 'STR') styleName = it.cdr.value;
       }
     }
+    if (txt.length === 0) {
+      return arrayToList([jsToPoint([0, 0, 0]), jsToPoint([0, 0, 0])]);
+    }
+    const stName = (styleName || session.db.getSysvar('TEXTSTYLE') || 'Standard').toUpperCase();
+    const stRec = session.db.tables.STYLE?.get(stName);
+    const stFixedHt = stRec ? Number(getDxfValue(stRec.dxf, 40) || 0) : 0;
+    const stWfac = stRec ? Number(getDxfValue(stRec.dxf, 41) || 1.0) : 1.0;
+    const stObl = stRec ? Number(getDxfValue(stRec.dxf, 50) || 0.0) : 0.0;
+    if (ht === null || ht <= 0) ht = stFixedHt > 0 ? stFixedHt : (session.db.getSysvar('TEXTSIZE') || 2.5);
+    if (wfac === null || wfac <= 0) wfac = stWfac > 0 ? stWfac : 1.0;
+    if (oblique === null) oblique = stObl;
     let width = 0;
     for (const ch of txt) {
       if ('iIl1.,;:\'!| '.includes(ch)) width += ht * 0.42 * wfac;
       else if ('mMwW@%'.includes(ch)) width += ht * 0.85 * wfac;
       else width += ht * 0.667 * wfac;
     }
-    return arrayToList([jsToPoint([0, 0, 0]), jsToPoint([width, ht, 0])]);
+    const shear = Math.abs(oblique) > 1e-9 ? ht * Math.tan(oblique) : 0;
+    const xMin = Math.min(0, shear);
+    const xMax = width + Math.max(0, shear);
+    return arrayToList([jsToPoint([xMin, 0, 0]), jsToPoint([xMax, ht, 0])]);
   });
 
   // ---- System Variables & Environment ----
@@ -969,13 +994,20 @@ export function registerCoreBuiltins(env, session) {
     const apps = (appList && !isNil(appList)) ? listToArray(appList).map(a => strVal(a)) : null;
     return session.db.entgetLisp(en.id, apps);
   });
-  def('ENTMOD', ([elist]) => {
+  def('ENTMOD', async ([elist]) => {
     if (isNil(elist)) return NIL;
     const rec = session.db.entmodLisp(elist);
+    if (rec && !rec.isTableRecord && session.reactors?.length) {
+      await fireObjectReactors(session, rec.id, ':VLR-MODIFIED');
+    }
     return rec ? elist : NIL;
   });
   def('ENTMAKE', ([elist]) => {
-    if (isNil(elist)) return NIL;
+    if (isNil(elist)) {
+      session.db._pendingBlock = null;
+      session.db._pendingComplex = null;
+      return NIL;
+    }
     const rec = session.db.entmakeLisp(elist);
     if (!rec) return NIL;
     if (typeof rec.endblkName === 'string') return makeStr(rec.endblkName);
@@ -986,9 +1018,12 @@ export function registerCoreBuiltins(env, session) {
     const rec = session.db.entmakeLisp(elist);
     return rec ? makeEname(rec.id) : NIL;
   });
-  def('ENTDEL', ([en]) => {
+  def('ENTDEL', async ([en]) => {
     if (!en || en.tag !== 'ENAME') throw new LispError('entdel: bad argument type');
     const rec = session.db.entdel(en.id, false);
+    if (rec && session.reactors?.length) {
+      await fireObjectReactors(session, en.id, rec.deleted ? ':VLR-ERASED' : ':VLR-UNERASED');
+    }
     return rec ? en : NIL;
   });
   def('ENTNEXT', ([en]) => {
@@ -1510,8 +1545,20 @@ export function registerCoreBuiltins(env, session) {
     const resp = await session.host.prompt({ kind: 'GETANGLE', prompt, basePt, initget: ig });
     if (resp?.cancelled) throw new CancelError();
     if (resp === null || resp === undefined || resp.empty) return NIL;
-    const raw = typeof resp === 'object' ? (resp.value ?? resp.point) : resp;
-    if (Array.isArray(raw) && basePt) return makeReal(normAngle(Math.atan2(raw[1] - basePt[1], raw[0] - basePt[0])));
+    const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword ?? resp.string ?? resp.point) : resp;
+    if (typeof raw === 'string') {
+      const kw = matchKeyword(raw, ig.keywords);
+      if (kw) return makeStr(kw);
+      const parsed = parseAngtof(raw, Number(session.db.getSysvar('AUNITS') || 0));
+      if (parsed !== null) return makeReal(normAngle(parsed));
+      return NIL;
+    }
+    if (Array.isArray(raw) && basePt) {
+      const rawAng = Math.atan2(raw[1] - basePt[1], raw[0] - basePt[0]);
+      const angbase = Number(session.db.getSysvar('ANGBASE') || 0);
+      const angdir = Number(session.db.getSysvar('ANGDIR') || 0);
+      return makeReal(normAngle(angdir ? (angbase - rawAng) : (rawAng - angbase)));
+    }
     return makeReal((Number(raw) * Math.PI) / 180);
   });
 
@@ -1746,12 +1793,14 @@ export function registerCoreBuiltins(env, session) {
   def('TERM_DIALOG', () => { session.dcl.termDialog(); return NIL; });
   def('START_DIALOG', async () => {
     const status = await session.dcl.startDialog(session.host, async (actionExpr, dclVars) => {
-      // Bind $key, $value, $data, $reason dynamically in current scope and evaluate action string!
-      const saved = env.pushLocals(['$KEY', '$VALUE', '$DATA', '$REASON']);
+      // Bind $key, $value, $data, $reason, $x, $y dynamically in current scope and evaluate action string!
+      const saved = env.pushLocals(['$KEY', '$VALUE', '$DATA', '$REASON', '$X', '$Y']);
       env.set('$KEY', makeStr(dclVars.$key || ''));
       env.set('$VALUE', makeStr(dclVars.$value || ''));
       env.set('$DATA', makeStr(dclVars.$data || ''));
       env.set('$REASON', makeInt(dclVars.$reason || 1));
+      env.set('$X', makeInt(dclVars.$x ?? 0));
+      env.set('$Y', makeInt(dclVars.$y ?? 0));
       try {
         await session.evaluator.evalSource(actionExpr, '<dcl-action>');
       } finally {
@@ -2035,13 +2084,28 @@ export function registerCoreBuiltins(env, session) {
     return makeStr(s.startsWith('_') ? s.slice(1) : '_' + s);
   });
   def('GETORIENT', async (args) => {
+    const ig = consumeInitget();
     const { basePt, prompt: promptStr } = parsePtAndPrompt(args, '\nSpecify angle: ');
-    const resp = await session.host.prompt({ kind: 'GETANGLE', prompt: promptStr, basePoint: basePt, keywords: session.initget.keywords, bits: session.initget.bits });
-    session.initget = { bits: 0, keywords: '' };
+    if (promptStr) session.print(promptStr);
+    const resp = await session.host.prompt({ kind: 'GETANGLE', prompt: promptStr, basePoint: basePt, basePt, initget: ig, keywords: ig.keywords, bits: ig.bits });
     if (!resp || resp.cancelled) throw new CancelError('Function cancelled');
     if (resp.empty) return NIL;
-    if (resp.keyword) return makeStr(resp.keyword);
-    return makeReal(typeof resp === 'number' ? resp : Number(resp.value ?? 0));
+    if (resp.keyword) {
+      const kw = matchKeyword(resp.keyword, ig.keywords);
+      return makeStr(kw || resp.keyword);
+    }
+    const raw = typeof resp === 'object' ? (resp.value ?? resp.string ?? resp.point) : resp;
+    if (typeof raw === 'string') {
+      const kw = matchKeyword(raw, ig.keywords);
+      if (kw) return makeStr(kw);
+      const parsed = parseAngtof(raw, Number(session.db.getSysvar('AUNITS') || 0));
+      if (parsed !== null) return makeReal(normAngle(parsed));
+      return NIL;
+    }
+    if (Array.isArray(raw) && basePt) {
+      return makeReal(normAngle(Math.atan2(raw[1] - basePt[1], raw[0] - basePt[0])));
+    }
+    return makeReal(typeof raw === 'number' ? raw : Number(raw ?? 0));
   });
 
   // Character-level VFS I/O
@@ -2295,7 +2359,12 @@ export function registerCoreBuiltins(env, session) {
   });
   def('VL-LOAD-ALL', async ([fileArg]) => {
     const fn = strVal(fileArg, 'vl-load-all');
-    const resolved = session.vfs.findFile(fn) || (session.vfs.exists(fn) ? fn : null);
+    const tryNames = /\.[a-z0-9]+$/i.test(fn) ? [fn] : [fn, fn + '.lsp'];
+    let resolved = null;
+    for (const cand of tryNames) {
+      resolved = session.vfs.findFile(cand) || (session.vfs.exists(cand) ? cand : null);
+      if (resolved) break;
+    }
     if (!resolved) throw new LispError(`vl-load-all failed: "${fn}" not found in virtual filesystem`);
     const src = session.vfs.readFile(resolved);
     return session.evaluator.evalSource(src, resolved);
@@ -2858,29 +2927,51 @@ export function registerCoreBuiltins(env, session) {
     return arrayToList([jsToPoint([ctr[0] - w, ctr[1] - h, 0]), jsToPoint([ctr[0] + w, ctr[1] + h, 0])]);
   });
   def('ACET-GEOM-TEXTBOX', ([elistOrEn, offArg]) => {
-    let ent = null;
     let dxf = null;
     if (elistOrEn?.tag === 'ENAME') {
-      ent = session.db.getEntityById(elistOrEn.id);
-      dxf = ent?.dxf;
+      dxf = session.db.getEntityById(elistOrEn.id)?.dxf || null;
     } else if (elistOrEn?.tag === 'CONS') {
       const pairs = listToArray(elistOrEn);
       const enPair = pairs.find(p => p?.tag === 'CONS' && isNum(p.car) && p.car.value === -1);
       if (enPair && enPair.cdr?.tag === 'ENAME') {
-        ent = session.db.getEntityById(enPair.cdr.id);
-        dxf = ent?.dxf;
+        dxf = session.db.getEntityById(enPair.cdr.id)?.dxf || null;
+      }
+      if (!dxf) {
+        dxf = [];
+        for (const p of pairs) {
+          if (p?.tag === 'CONS' && isNum(p.car)) {
+            const c = Math.trunc(p.car.value);
+            if (p.cdr?.tag === 'STR') dxf.push([c, p.cdr.value]);
+            else if (isNum(p.cdr)) dxf.push([c, p.cdr.value]);
+            else if (p.cdr?.tag === 'CONS') dxf.push([c, pointToJs(p.cdr)]);
+          }
+        }
       }
     }
-    if (!dxf) return NIL;
+    if (!dxf || !dxf.length) return NIL;
     const off = isNum(offArg) ? offArg.value : 0.0;
     const p10 = getDxfValue(dxf, 10) || [0, 0, 0];
-    const h = Number(getDxfValue(dxf, 40)) || 2.5;
+    const stName = String(getDxfValue(dxf, 7) || session.db.getSysvar('TEXTSTYLE') || 'Standard').toUpperCase();
+    const stRec = session.db.tables.STYLE?.get(stName);
+    const stWfac = stRec ? Number(getDxfValue(stRec.dxf, 41) || 1.0) : 1.0;
+    const h = Number(getDxfValue(dxf, 40)) || session.db.getSysvar('TEXTSIZE') || 2.5;
+    const wfac = Number(getDxfValue(dxf, 41)) || stWfac || 1.0;
     const txt = String(getDxfValue(dxf, 1) || '');
     const rot = Number(getDxfValue(dxf, 50)) || 0;
-    const w = Math.max(h * 0.6, txt.length * h * 0.7);
+    const obl = Number(getDxfValue(dxf, 51)) || 0;
+    let w = 0;
+    for (const ch of txt) {
+      if ('iIl1.,;:\'!| '.includes(ch)) w += h * 0.42 * wfac;
+      else if ('mMwW@%'.includes(ch)) w += h * 0.85 * wfac;
+      else w += h * 0.667 * wfac;
+    }
+    if (w === 0 && txt.length === 0) w = 0;
+    const shear = Math.abs(obl) > 1e-9 ? h * Math.tan(obl) : 0;
+    const x0 = Math.min(0, shear) - off;
+    const x1 = w + Math.max(0, shear) + off;
     const ca = Math.cos(rot), sa = Math.sin(rot);
     const pt = (lx, ly) => jsToPoint([p10[0] + lx * ca - ly * sa, p10[1] + lx * sa + ly * ca, p10[2] || 0]);
-    return arrayToList([pt(-off, -off), pt(w + off, -off), pt(w + off, h + off), pt(-off, h + off)]);
+    return arrayToList([pt(x0, -off), pt(x1, -off), pt(x1, h + off), pt(x0, h + off)]);
   });
   def('ACET-PLINE-MAKE', ([argList]) => {
     const outer = isNil(argList) ? [] : listToArray(argList);
@@ -3178,17 +3269,29 @@ export function registerCoreBuiltins(env, session) {
     return vdesc;
   });
 
-  def('ACAD_TRUECOLORDLG', async ([colorArg, allowByLayer]) => {
-    const resp = await session.host.prompt({ kind: 'ACAD_COLORDLG', defaultColor: colorArg });
+  const parseTrueColorResult = (colorArg, resp) => {
     if (resp && resp.cancelled) return NIL;
-    const aci = (resp && typeof resp.value === 'number') ? resp.value : (isNum(colorArg) ? colorArg.value : 7);
+    if (resp && typeof resp.rgb === 'number') {
+      const pairs = [cons(makeInt(62), makeInt(resp.aci ?? 7)), cons(makeInt(420), makeInt(resp.rgb))];
+      if (resp.colorBook) pairs.push(cons(makeInt(430), makeStr(resp.colorBook)));
+      return arrayToList(pairs);
+    }
+    if (resp && typeof resp.value === 'number') return arrayToList([cons(makeInt(62), makeInt(resp.value))]);
+    if (colorArg?.tag === 'CONS' && isNum(colorArg.car)) {
+      const code = colorArg.car.value;
+      if (code === 420 && isNum(colorArg.cdr)) return arrayToList([cons(makeInt(62), makeInt(7)), cons(makeInt(420), makeInt(colorArg.cdr.value))]);
+      if (code === 62 && isNum(colorArg.cdr)) return arrayToList([cons(makeInt(62), makeInt(colorArg.cdr.value))]);
+    }
+    const aci = isNum(colorArg) ? colorArg.value : 7;
     return arrayToList([cons(makeInt(62), makeInt(aci))]);
+  };
+  def('ACAD_TRUECOLORDLG', async ([colorArg, allowByLayer]) => {
+    const resp = await session.host.prompt({ kind: 'ACAD_COLORDLG', defaultColor: colorArg, allowByLayer: allowByLayer === undefined ? true : isTruthy(allowByLayer) });
+    return parseTrueColorResult(colorArg, resp);
   });
   def('ACAD_TRUECOLORCLI', async ([colorArg]) => {
     const resp = await session.host.prompt({ kind: 'ACAD_COLORDLG', defaultColor: colorArg });
-    if (resp && resp.cancelled) return NIL;
-    const aci = (resp && typeof resp.value === 'number') ? resp.value : (isNum(colorArg) ? colorArg.value : 7);
-    return arrayToList([cons(makeInt(62), makeInt(aci))]);
+    return parseTrueColorResult(colorArg, resp);
   });
 
   // Modern AutoCAD 2012+ Object Property API: getpropertyvalue / setpropertyvalue / ispropertyreadonly / dumpallproperties

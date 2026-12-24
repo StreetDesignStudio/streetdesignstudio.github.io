@@ -13,7 +13,7 @@ import {
   getDxfValue, curveStartParam, curveEndParam, curveIsClosed, curvePointAtParam, curveFirstDeriv,
   curveDistAtParam, curveParamAtDist, curveClosestPointTo, curveClosestPointToProjection, curveParamAtPoint, curveArea, curveAreaCentroid,
   intersectEntities, entityBoundingBox, extractLwPolyVerts, bulgeArcInfo, vSub, vAdd, vScale, vNorm, dist3,
-  normAngle, ucsToWcs, wcsToUcs
+  normAngle, ucsToWcs, wcsToUcs, ocsToWcs, wcsToOcs
 } from './geometry.mjs';
 import { DrawingDatabase, cloneDxfPairs } from './database.mjs';
 import { exportDxf } from './dxf.mjs';
@@ -22,6 +22,7 @@ import { cloneEvalGraph, buildDynamicPropsForBlock, evaluateDynamicBlockLocal } 
 import { adodbGetProperty, adodbPutProperty, adodbInvokeMethod, AdodbStream } from './adodb.mjs';
 import { attachOrLoadXrefBlock, reloadXrefs, unloadXrefs, detachXrefs, bindXrefs } from './xref.mjs';
 import { compileFilter, entityInBox, entityInPolygon, entityHitByFence, entityNearPoint } from './selection.mjs';
+import { fireObjectReactors } from './reactors.mjs';
 
 export const ACTIVEX_CONSTANTS = {
   ':VLAX-TRUE': VLAX_TRUE,
@@ -1036,6 +1037,8 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     const grp = db.getEntityById(obj.ref);
     if (!grp || grp.deleted) throw new LispError(`Group not found: ${obj.ref}`);
     if (prop === 'NAME') return makeStr(grp.groupName || getDxfValue(grp.dxf, 300) || '');
+    if (prop === 'DESCRIPTION') return makeStr(getDxfValue(grp.dxf, 300) || grp.description || '');
+    if (prop === 'SELECTABLE') return boolVal((getDxfValue(grp.dxf, 71) ?? 1) !== 0);
     if (prop === 'COUNT') return makeInt(getGroupMemberIds(db, grp).length);
     if (prop === 'HANDLE') return makeStr(grp.handle);
     if (prop === 'OBJECTID' || prop === 'OBJECTID32') return makeInt(grp.id || 0);
@@ -1056,6 +1059,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'ISXREF') return boolVal(!!blk.isXref);
     if (prop === 'ISDYNAMICBLOCK') return boolVal(!!blk.isDynamic);
     if (prop === 'EXPLODABLE') return boolVal(blk.explodable !== false);
+    if (prop === 'BLOCKSCALING') return makeInt(blk.blockScaling ?? 0);
     if (prop === 'COUNT') return makeInt(blk.entities.length);
     if (prop === 'COMMENTS') return makeStr(blk.comments || '');
     if (prop === 'HANDLE') return makeStr(blk.handle);
@@ -1411,6 +1415,22 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
       case 'YEFFECTIVESCALEFACTOR': return makeReal(getDxfValue(ent.dxf, 42) ?? 1.0);
       case 'ZSCALEFACTOR':
       case 'ZEFFECTIVESCALEFACTOR': return makeReal(getDxfValue(ent.dxf, 43) ?? 1.0);
+      case 'INSUNITS': {
+        const uNames = ['Unitless','Inches','Feet','Miles','Millimeters','Centimeters','Meters','Kilometers','Microinches','Mils','Yards','Angstroms','Nanometers','Microns','Decimeters','Decameters','Hectometers','Gigameters','Astronomical Units','Light Years','Parsecs','US Survey Feet','US Survey Inches','US Survey Yards','US Survey Miles'];
+        const bName = String(getDxfValue(ent.dxf, 2) || '').toUpperCase();
+        const blk = db.tables.BLOCK.get(bName);
+        const code = blk?.units ?? (db.getSysvar('INSUNITS') || 0);
+        return makeStr(uNames[code] || 'Unitless');
+      }
+      case 'INSUNITSFACTOR': {
+        const metersPerUnit = { 1: 0.0254, 2: 0.3048, 3: 1609.344, 4: 0.001, 5: 0.01, 6: 1.0, 7: 1000.0, 8: 2.54e-8, 9: 2.54e-5, 10: 0.9144, 14: 0.1, 15: 10.0, 16: 100.0, 21: 1200 / 3937 };
+        const bName = String(getDxfValue(ent.dxf, 2) || '').toUpperCase();
+        const blk = db.tables.BLOCK.get(bName);
+        const blkU = blk?.units ?? 0;
+        const dwgU = Number(db.getSysvar('INSUNITS') || 0);
+        if (!blkU || !dwgU || blkU === dwgU || !metersPerUnit[blkU] || !metersPerUnit[dwgU]) return makeReal(1.0);
+        return makeReal(metersPerUnit[blkU] / metersPerUnit[dwgU]);
+      }
       case 'ROTATION': return makeReal(getDxfValue(ent.dxf, 50) ?? 0.0);
       case 'TEXTSTRING':
         if (type === 'MULTILEADER') return makeStr(getDxfValue(ent.dxf, 304) || '');
@@ -1421,10 +1441,27 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
       case 'MEASUREMENT':
         if (type === 'DIMENSION') {
           const m = getDxfValue(ent.dxf, 42);
-          if (m !== undefined) return makeReal(m);
+          if (m !== undefined && m > 0) return makeReal(m);
+          const dType = (getDxfValue(ent.dxf, 70) || 0) & 7;
+          if (dType === 3 || dType === 4) {
+            const p10 = getDxfValue(ent.dxf, 10), p15 = getDxfValue(ent.dxf, 15);
+            return makeReal(p10 && p15 ? dist3(p10, p15) : 0.0);
+          }
+          if (dType === 6) {
+            const p13 = getDxfValue(ent.dxf, 13) || [0, 0, 0];
+            const isX = ((getDxfValue(ent.dxf, 70) || 0) & 64) !== 0;
+            return makeReal(Math.abs(isX ? p13[0] : p13[1]));
+          }
+          if (dType === 2 || dType === 5) {
+            const p13 = getDxfValue(ent.dxf, 13), p14 = getDxfValue(ent.dxf, 14), p15 = getDxfValue(ent.dxf, 15);
+            if (p13 && p14 && p15) {
+              const a1 = Math.atan2(p13[1] - p15[1], p13[0] - p15[0]);
+              const a2 = Math.atan2(p14[1] - p15[1], p14[0] - p15[0]);
+              return makeReal(normAngle(a2 - a1));
+            }
+          }
           const p13 = getDxfValue(ent.dxf, 13), p14 = getDxfValue(ent.dxf, 14);
           if (!p13 || !p14) return makeReal(0.0);
-          const dType = (getDxfValue(ent.dxf, 70) || 0) & 7;
           if (dType === 0) {
             const rot = getDxfValue(ent.dxf, 50) || 0.0;
             return makeReal(Math.abs((p14[0] - p13[0]) * Math.cos(rot) + (p14[1] - p13[1]) * Math.sin(rot)));
@@ -1493,8 +1530,12 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
         return makeStr((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.textStyleName : ent.mlProps?.textStyleName) ?? getDxfValue(ent.dxf, 7) ?? 'Standard');
       case 'IMAGEVISIBILITY':
         return boolVal(ent.imageVisibility !== false);
-      case 'VERTICALALIGNMENT':
-        return makeInt(getDxfValue(ent.dxf, 73) ?? 0);
+      case 'VERTICALALIGNMENT': {
+        const vCode = (type === 'ATTRIB' || type === 'ATTDEF') ? 74 : 73;
+        return makeInt(getDxfValue(ent.dxf, vCode) ?? getDxfValue(ent.dxf, 73) ?? 0);
+      }
+      case 'HORIZONTALALIGNMENT':
+        return makeInt(getDxfValue(ent.dxf, 72) ?? 0);
       case 'TEXTJUSTIFY':
         return makeInt((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.textJustify : ent.mlProps?.textJustify) ?? 1);
       case 'TEXTALIGNMENTTYPE':
@@ -1705,6 +1746,15 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
           const spl = (getDxfValue(ent.dxf, 72) ?? 0) !== 0 ? 1 : 0;
           return makeInt(arr | spl);
         }
+        if (type === 'POLYLINE') {
+          const st = getDxfValue(ent.dxf, 75) ?? 0;
+          const fl = getDxfValue(ent.dxf, 70) ?? 0;
+          if (fl & 8) return makeInt(st === 5 ? 1 : (st === 6 ? 2 : 0)); // 3DPolyline: 0=Simple, 1=Quad, 2=Cubic
+          if (fl & 2) return makeInt(1); // FitCurvePoly
+          if (st === 5) return makeInt(2); // QuadSplinePoly
+          if (st === 6) return makeInt(3); // CubicSplinePoly
+          return makeInt(0);
+        }
         throw new UnsupportedError(`VLA-GET-${prop}`, `${getEntityObjectName(ent)}.${prop}`);
       case 'TOTALANGLE': {
         const sa = getDxfValue(ent.dxf, 50) ?? 0.0;
@@ -1774,8 +1824,10 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
         return boolVal(((getDxfValue(ent.dxf, 70) || 0) & 8) !== 0);
       case 'MODE':
         return makeInt(getDxfValue(ent.dxf, 70) || 0);
+      case 'LOCKPOSITION':
+        return boolVal((getDxfValue(ent.dxf, 280) ?? 0) !== 0 || (((getDxfValue(ent.dxf, 70) || 0) & 16) !== 0));
       case 'MTEXTATTRIBUTE':
-        return boolVal(false);
+        return boolVal(!!ent.mtextAttribute);
       case 'OBLIQUEANGLE':
         return makeReal(getDxfValue(ent.dxf, 51) ?? 0.0);
       case 'SCALEFACTOR':
@@ -1787,8 +1839,15 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
         return boolVal(((getDxfValue(ent.dxf, 71) || 0) & 2) !== 0);
       case 'UPSIDEDOWN':
         return boolVal(((getDxfValue(ent.dxf, 71) || 0) & 4) !== 0);
-      case 'ALIGNMENT':
-        return makeInt(getDxfValue(ent.dxf, 72) || 0);
+      case 'ALIGNMENT': {
+        const h = getDxfValue(ent.dxf, 72) || 0;
+        const vCode = (type === 'ATTRIB' || type === 'ATTDEF') ? 74 : 73;
+        const v = getDxfValue(ent.dxf, vCode) ?? getDxfValue(ent.dxf, 73) ?? 0;
+        if (v === 3) return makeInt(6 + Math.max(0, Math.min(2, h)));
+        if (v === 2) return makeInt(9 + Math.max(0, Math.min(2, h)));
+        if (v === 1) return makeInt(12 + Math.max(0, Math.min(2, h)));
+        return makeInt(Math.max(0, Math.min(5, h)));
+      }
       case 'ATTACHMENTPOINT':
         return makeInt(getDxfValue(ent.dxf, 71) || 1);
       case 'VERTICALTEXTPOSITION':
@@ -1915,6 +1974,14 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
         return boolVal(!!ent.dimProps?.suppressLeadingZeros);
       case 'SUPPRESSTRAILINGZEROS':
         return boolVal(!!ent.dimProps?.suppressTrailingZeros);
+      case 'ALTUNITS':
+        return boolVal(!!ent.dimProps?.altUnits);
+      case 'ALTUNITSPRECISION':
+        return makeInt(ent.dimProps?.altUnitsPrecision ?? 2);
+      case 'ALTUNITSSCALE':
+        return makeReal(ent.dimProps?.altUnitsScale ?? 25.4);
+      case 'TOLERANCEDISPLAY':
+        return makeInt(ent.dimProps?.toleranceDisplay ?? 0);
       case 'TEXTMOVEMENT':
         return makeInt(ent.dimProps?.textMovement ?? 0);
       case 'TEXTINSIDE':
@@ -2130,6 +2197,10 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
     }
     if (prop === 'EXPLODABLE') {
       blk.explodable = isVlaTrue(val);
+      return NIL;
+    }
+    if (prop === 'BLOCKSCALING') {
+      blk.blockScaling = Math.trunc(numVal(val)) ? 1 : 0;
       return NIL;
     }
     if (prop === 'UNITS') {
@@ -2483,6 +2554,32 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
     throw new UnsupportedError(`VLA-PUT-${prop}`, `DynamicBlockReferenceProperty.${prop}`);
   }
 
+  if (obj.kind === 'GROUP') {
+    const grp = db.getEntityById(obj.ref);
+    if (!grp || grp.deleted) throw new LispError(`Group not found: ${obj.ref}`);
+    if (prop === 'NAME') {
+      const nn = strVal(val);
+      const gDict = db.dictionaries.get(db.groupDictId);
+      if (gDict) {
+        for (const [k, ent] of [...gDict.entries.entries()]) {
+          if (ent.enameId === grp.id) { gDict.entries.delete(k); gDict.entries.set(nn.toUpperCase(), { name: nn, enameId: grp.id }); break; }
+        }
+      }
+      grp.groupName = nn;
+      db.modified = true;
+      return NIL;
+    }
+    if (prop === 'DESCRIPTION') { grp.description = strVal(val); setDxfPair(grp.dxf, 300, strVal(val)); db.modified = true; return NIL; }
+    if (prop === 'SELECTABLE') { setDxfPair(grp.dxf, 71, isVlaTrue(val) ? 1 : 0); db.modified = true; return NIL; }
+    if (prop === 'VISIBLE' || prop === 'LAYER' || prop === 'COLOR' || prop === 'LINETYPE' || prop === 'LINETYPESCALE' || prop === 'LINEWEIGHT') {
+      for (const id of getGroupMemberIds(db, grp)) {
+        vlaPutProperty(session, makeVlaObject('ENTITY', id, { docRef: obj.meta?.docRef ?? 0 }), prop, val);
+      }
+      return NIL;
+    }
+    throw new UnsupportedError(`VLA-PUT-${prop}`, `Group.${prop}`);
+  }
+
   if (obj.kind === 'DIMSTYLE') {
     if (prop === 'NAME') {
       const rec = db.tables.DIMSTYLE.get(String(obj.ref).toUpperCase());
@@ -2720,8 +2817,13 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       case 'IMAGEVISIBILITY':
         ent.imageVisibility = isVlaTrue(val);
         return NIL;
-      case 'VERTICALALIGNMENT':
-        setDxfPair(ent.dxf, 73, Math.trunc(numVal(val)));
+      case 'VERTICALALIGNMENT': {
+        const vCode = (type === 'ATTRIB' || type === 'ATTDEF') ? 74 : 73;
+        setDxfPair(ent.dxf, vCode, Math.trunc(numVal(val)));
+        return NIL;
+      }
+      case 'HORIZONTALALIGNMENT':
+        setDxfPair(ent.dxf, 72, Math.trunc(numVal(val)));
         return NIL;
       case 'TEXTJUSTIFY':
         if (type === 'MLEADERSTYLE') { (ent.mleaderStyle ||= {}).textJustify = Math.trunc(numVal(val)); return NIL; }
@@ -2939,6 +3041,18 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       case 'SUPPRESSTRAILINGZEROS':
         (ent.dimProps ||= {}).suppressTrailingZeros = isVlaTrue(val);
         return NIL;
+      case 'ALTUNITS':
+        (ent.dimProps ||= {}).altUnits = isVlaTrue(val);
+        return NIL;
+      case 'ALTUNITSPRECISION':
+        (ent.dimProps ||= {}).altUnitsPrecision = Math.trunc(numVal(val));
+        return NIL;
+      case 'ALTUNITSSCALE':
+        (ent.dimProps ||= {}).altUnitsScale = numVal(val);
+        return NIL;
+      case 'TOLERANCEDISPLAY':
+        (ent.dimProps ||= {}).toleranceDisplay = Math.trunc(numVal(val));
+        return NIL;
       case 'TEXTMOVEMENT':
         (ent.dimProps ||= {}).textMovement = Math.trunc(numVal(val));
         return NIL;
@@ -3001,8 +3115,37 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
         setDxfPair(ent.dxf, 71, isVlaTrue(val) ? (fl | 4) : (fl & ~4));
         return NIL;
       }
-      case 'ALIGNMENT':
-        setDxfPair(ent.dxf, 72, Math.trunc(numVal(val)));
+      case 'ALIGNMENT': {
+        const ac = Math.trunc(numVal(val));
+        const vCode = (type === 'ATTRIB' || type === 'ATTDEF') ? 74 : 73;
+        const oldH = getDxfValue(ent.dxf, 72) || 0;
+        const oldV = getDxfValue(ent.dxf, vCode) ?? getDxfValue(ent.dxf, 73) ?? 0;
+        let h = 0, v = 0;
+        if (ac >= 6 && ac <= 8) { h = ac - 6; v = 3; }
+        else if (ac >= 9 && ac <= 11) { h = ac - 9; v = 2; }
+        else if (ac >= 12 && ac <= 14) { h = ac - 12; v = 1; }
+        else { h = Math.max(0, Math.min(5, ac)); v = 0; }
+        setDxfPair(ent.dxf, 72, h);
+        setDxfPair(ent.dxf, vCode, v);
+        if (ac !== 0) {
+          const cur11 = getDxfValue(ent.dxf, 11);
+          const isZero11 = !cur11 || (Math.abs(cur11[0] || 0) < 1e-12 && Math.abs(cur11[1] || 0) < 1e-12 && Math.abs(cur11[2] || 0) < 1e-12);
+          if (!cur11 || (oldH === 0 && oldV === 0 && isZero11)) {
+            const p10 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+            setDxfPair(ent.dxf, 11, [...p10]);
+          }
+        }
+        return NIL;
+      }
+      case 'LOCKPOSITION': {
+        const lk = isVlaTrue(val);
+        setDxfPair(ent.dxf, 280, lk ? 1 : 0);
+        const fl = getDxfValue(ent.dxf, 70) || 0;
+        setDxfPair(ent.dxf, 70, lk ? (fl | 16) : (fl & ~16));
+        return NIL;
+      }
+      case 'MTEXTATTRIBUTE':
+        ent.mtextAttribute = isVlaTrue(val);
         return NIL;
       case 'ATTACHMENTPOINT':
         setDxfPair(ent.dxf, 71, Math.trunc(numVal(val)));
@@ -3267,6 +3410,21 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
           setDxfPair(ent.dxf, 72, (tv & 1) ? 1 : 0);
           return NIL;
         }
+        if (type === 'POLYLINE') {
+          const tv = Math.trunc(numVal(val));
+          const fl = getDxfValue(ent.dxf, 70) ?? 0;
+          if (fl & 8) {
+            setDxfPair(ent.dxf, 75, tv === 1 ? 5 : (tv === 2 ? 6 : 0));
+            setDxfPair(ent.dxf, 70, tv > 0 ? (fl | 4) : (fl & ~4));
+          } else {
+            setDxfPair(ent.dxf, 75, tv === 2 ? 5 : (tv === 3 ? 6 : 0));
+            let nfl = fl & ~(2 | 4);
+            if (tv === 1) nfl |= 2;
+            else if (tv >= 2) nfl |= 4;
+            setDxfPair(ent.dxf, 70, nfl);
+          }
+          return NIL;
+        }
         throw new UnsupportedError(`VLA-PUT-${prop}`, `${getEntityObjectName(ent)}.${prop}`);
       case 'TRUECOLOR':
         if (val?.tag === 'VLA-OBJECT' && val.kind === 'ACCMCOLOR') {
@@ -3328,9 +3486,22 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
         ent.vpStandardScale = 0;
         return NIL;
       }
-      case 'STANDARDSCALE':
-        ent.vpStandardScale = Math.trunc(numVal(val));
+      case 'STANDARDSCALE': {
+        const scEnum = Math.trunc(numVal(val));
+        ent.vpStandardScale = scEnum;
+        const stdScaleRatios = {
+          2: 1.0, 3: 0.5, 4: 0.25, 5: 0.125, 6: 0.1, 7: 1 / 16, 8: 0.05, 9: 1 / 30,
+          10: 0.025, 11: 0.02, 12: 0.01, 13: 2.0, 14: 4.0, 15: 8.0, 16: 10.0, 17: 100.0,
+          18: 1 / 1536, 19: 1 / 768, 20: 1 / 384, 21: 1 / 192, 22: 3 / 384, 23: 1 / 96,
+          24: 3 / 192, 25: 1 / 48, 26: 3 / 96, 27: 1 / 24, 28: 3 / 48, 29: 1 / 12,
+          30: 1 / 8, 31: 1 / 4, 32: 0.5, 33: 1.0
+        };
+        if (stdScaleRatios[scEnum]) {
+          const ph = getDxfValue(ent.dxf, 41) || 12.0;
+          setDxfPair(ent.dxf, 45, ph / stdScaleRatios[scEnum]);
+        }
         return NIL;
+      }
       case 'TWISTANGLE':
         setDxfPair(ent.dxf, 51, numVal(val));
         return NIL;
@@ -4728,6 +4899,15 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       db.modified = true;
       return NIL;
     }
+    if (m === 'HIGHLIGHT') {
+      const flag = isVlaTrue(args[0]);
+      for (const id of liveIds()) {
+        const me = db.getEntityById(id);
+        if (me && !me.deleted) me.highlighted = flag;
+      }
+      return NIL;
+    }
+    if (m === 'UPDATE') return NIL;
     if (m === 'DELETE') {
       const gDict = db.dictionaries.get(db.groupDictId);
       if (gDict) {
@@ -5006,24 +5186,83 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         const fromCs = Math.trunc(numVal(args[1]));
         const toCs = Math.trunc(numVal(args[2]));
         const disp = args[3] ? isVlaTrue(args[3]) : false;
+        const ocsNorm = args[4] && !isNil(args[4]) ? extractPtArg(args[4]) : [0, 0, 1];
         const ucs = db.getUcs();
+        const twist = Number(db.getSysvar('VIEWTWIST')) || 0;
         let w = pt;
         if (fromCs === 1) w = ucsToWcs(pt, ucs, disp);
-        const res = toCs === 1 ? wcsToUcs(w, ucs, disp) : w;
+        else if (fromCs === 2 || fromCs === 3) {
+          const ct = Math.cos(-twist), st = Math.sin(-twist);
+          w = [pt[0] * ct - pt[1] * st, pt[0] * st + pt[1] * ct, pt[2] || 0];
+        } else if (fromCs === 4) w = ocsToWcs(pt, ocsNorm);
+        let res = w;
+        if (toCs === 1) res = wcsToUcs(w, ucs, disp);
+        else if (toCs === 2 || toCs === 3) {
+          const ct = Math.cos(twist), st = Math.sin(twist);
+          res = [w[0] * ct - w[1] * st, w[0] * st + w[1] * ct, w[2] || 0];
+        } else if (toCs === 4) res = wcsToOcs(w, ocsNorm);
         return ptWrap(res);
       }
-      case 'REALTOSTRING':
-        return makeStr(numVal(args[0]).toFixed(args[2] ? Math.trunc(numVal(args[2])) : 4));
-      case 'ANGLETOREAL':
-        return makeReal((Number(strVal(args[0])) || 0) * Math.PI / 180);
-      case 'ANGLETOSTRING':
-        return makeStr(((numVal(args[0]) * 180) / Math.PI).toFixed(args[2] ? Math.trunc(numVal(args[2])) : 4));
-      case 'DISTANCETOREAL':
-        return makeReal(Number(strVal(args[0])) || 0);
+      case 'REALTOSTRING': {
+        const unit = args[1] && !isNil(args[1]) ? Math.trunc(numVal(args[1])) : (db.getSysvar('LUNITS') ?? 2);
+        const prec = args[2] && !isNil(args[2]) ? Math.trunc(numVal(args[2])) : (db.getSysvar('LUPREC') ?? 4);
+        const fn = session.evaluator.env.get('RTOS')?.fn;
+        return fn ? fn([makeReal(numVal(args[0])), makeInt(unit), makeInt(prec)]) : makeStr(numVal(args[0]).toFixed(prec));
+      }
+      case 'ANGLETOREAL': {
+        const unit = args[1] && !isNil(args[1]) ? Math.trunc(numVal(args[1])) : (db.getSysvar('AUNITS') ?? 0);
+        const fn = session.evaluator.env.get('ANGTOF')?.fn;
+        const v = fn ? fn([makeStr(strVal(args[0])), makeInt(unit)]) : NIL;
+        if (isNil(v)) throw new LispError(`AngleToReal: invalid angle string "${strVal(args[0])}"`);
+        return v;
+      }
+      case 'ANGLETOSTRING': {
+        const unit = args[1] && !isNil(args[1]) ? Math.trunc(numVal(args[1])) : (db.getSysvar('AUNITS') ?? 0);
+        const prec = args[2] && !isNil(args[2]) ? Math.trunc(numVal(args[2])) : (db.getSysvar('AUPREC') ?? 4);
+        const fn = session.evaluator.env.get('ANGTOS')?.fn;
+        return fn ? fn([makeReal(numVal(args[0])), makeInt(unit), makeInt(prec)]) : makeStr(((numVal(args[0]) * 180) / Math.PI).toFixed(prec));
+      }
+      case 'DISTANCETOREAL': {
+        const fn = session.evaluator.env.get('DISTOF')?.fn;
+        const v = fn ? fn([makeStr(strVal(args[0]))]) : NIL;
+        if (isNil(v)) throw new LispError(`DistanceToReal: invalid distance string "${strVal(args[0])}"`);
+        return v;
+      }
+      case 'CREATETYPEDARRAY': {
+        const outSym = args[0];
+        const vt = Math.trunc(numVal(args[1]));
+        const vals = args.slice(2).map(a => vt === 8 ? makeStr(strVal(a)) : (vt === 2 || vt === 3 ? makeInt(Math.trunc(numVal(a))) : makeReal(numVal(a))));
+        const v = makeVariant(8192 | vt, makeSafearray(vt, [vals.length], vals));
+        if (outSym?.tag === 'SYM') session.evaluator.setSymbol(outSym.name, v);
+        return NIL;
+      }
+      case 'GETCORNER': {
+        const base = extractPtArg(args[0]);
+        const prompt = args[1]?.tag === 'STR' ? args[1].value : '\nSpecify other corner: ';
+        session.print(prompt);
+        return session.host.prompt({ kind: 'GETCORNER', basePoint: base, prompt }).then(r => {
+          if (r?.cancelled) throw new CancelError();
+          if (!r || r.empty) return NIL;
+          return ptWrap(r.point || [0, 0, 0]);
+        });
+      }
+      case 'GETORIENTATION': {
+        const hasBase = args.length > 0 && args[0] && args[0].tag !== 'STR' && !isNil(args[0]);
+        const basePt = hasBase ? extractPtArg(args[0]) : null;
+        const prompt = args[args.length - 1]?.tag === 'STR' ? args[args.length - 1].value : '\nSpecify angle: ';
+        session.print(prompt);
+        return session.host.prompt({ kind: 'GETORIENT', prompt, basePt }).then(r => {
+          if (r?.cancelled) throw new CancelError();
+          if (r?.point && basePt) return makeReal(normAngle(Math.atan2(r.point[1] - basePt[1], r.point[0] - basePt[0])));
+          return makeReal(Number(r?.value ?? 0));
+        });
+      }
       case 'GETPOINT': {
+        const hasBase = args.length > 0 && args[0] && args[0].tag !== 'STR' && !isNil(args[0]);
+        const basePt = hasBase ? extractPtArg(args[0]) : null;
         const prompt = args[1]?.tag === 'STR' ? args[1].value : (args[0]?.tag === 'STR' ? args[0].value : '\nSpecify point: ');
         session.print(prompt);
-        return session.host.prompt({ kind: 'GETPOINT', prompt }).then(r => {
+        return session.host.prompt({ kind: 'GETPOINT', prompt, basePt }).then(r => {
           if (r?.cancelled) throw new CancelError();
           if (!r || r.empty) return NIL;
           return ptWrap(r.point || [0, 0, 0]);
@@ -5048,10 +5287,21 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       case 'GETREAL':
       case 'GETDISTANCE':
       case 'GETANGLE': {
+        const hasBase = (m === 'GETDISTANCE' || m === 'GETANGLE') && args.length > 0 && args[0] && args[0].tag !== 'STR' && !isNil(args[0]);
+        const basePt = hasBase ? extractPtArg(args[0]) : null;
         const prompt = args[args.length - 1]?.tag === 'STR' ? args[args.length - 1].value : '\nEnter value: ';
         session.print(prompt);
-        return session.host.prompt({ kind: m === 'GETANGLE' ? 'GETANGLE' : 'GETREAL', prompt }).then(r => {
+        return session.host.prompt({ kind: m === 'GETANGLE' ? 'GETANGLE' : (m === 'GETDISTANCE' ? 'GETDIST' : 'GETREAL'), prompt, basePt }).then(r => {
           if (r?.cancelled) throw new CancelError();
+          if (r?.point && basePt) {
+            if (m === 'GETDISTANCE') return makeReal(dist3(basePt, r.point));
+            if (m === 'GETANGLE') {
+              const rawAng = Math.atan2(r.point[1] - basePt[1], r.point[0] - basePt[0]);
+              const angbase = Number(db.getSysvar('ANGBASE') || 0);
+              const angdir = Number(db.getSysvar('ANGDIR') || 0);
+              return makeReal(normAngle(angdir ? (angbase - rawAng) : (rawAng - angbase)));
+            }
+          }
           return makeReal(Number(r?.value ?? 0));
         });
       }
@@ -5114,8 +5364,17 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       return NIL;
     }
     if (m === 'GETPAPERSIZE') {
-      const w = lay.paperUnits === 1 ? 863.6 : 34.0;
-      const h = lay.paperUnits === 1 ? 558.8 : 22.0;
+      let w = 34.0, h = 22.0, srcMm = false;
+      const media = String(lay.canonicalMediaName || '');
+      const mmMatch = media.match(/(\d+(?:\.\d+)?)[\s_]*x[\s_]*(\d+(?:\.\d+)?)[\s_]*(mm|inches|in)\b/i);
+      if (mmMatch) {
+        w = parseFloat(mmMatch[1]);
+        h = parseFloat(mmMatch[2]);
+        srcMm = mmMatch[3].toLowerCase() === 'mm';
+      }
+      const wantMm = (lay.paperUnits ?? 0) === 1;
+      if (wantMm && !srcMm) { w *= 25.4; h *= 25.4; }
+      else if (!wantMm && srcMm) { w /= 25.4; h /= 25.4; }
       if (args[0]?.tag === 'SYM') session.evaluator.setSymbol(args[0].name, makeReal(w));
       if (args[1]?.tag === 'SYM') session.evaluator.setSymbol(args[1].name, makeReal(h));
       return NIL;
@@ -5845,6 +6104,13 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         return NIL;
       }
       case 'EXPLODE': {
+        if (type === 'INSERT') {
+          const bname = String(getDxfValue(ent.dxf, 2) || '').toUpperCase();
+          const blk = db.tables.BLOCK.get(bname);
+          if (blk && blk.explodable === false) {
+            throw new LispError(`Automation Error. Not applicable: block "${blk.name}" is not explodable`);
+          }
+        }
         const res = explodeEntityToDb(db, ent);
         const wrapped = res.map(e => makeVlaObject('ENTITY', e.id, { docRef: obj.meta?.docRef ?? 0 }));
         if (rawMode) return arrayToList(wrapped);
@@ -6549,9 +6815,17 @@ function tryAddEntityOnContainer(session, db, space, targetBlkDef, m, args, docR
     }
     case 'ADDPOLYLINE': {
       const flat = extractFlatNums(args[0]);
-      const pairs = [[0, 'LWPOLYLINE'], [8, lay], [70, 0], [90, Math.floor(flat.length / 3)]];
-      for (let i = 0; i + 2 < flat.length; i += 3) pairs.push([10, [flat[i], flat[i + 1]]]);
-      return addEntToContainer(db, space, targetBlkDef, pairs, docRef);
+      const inBlk = !!targetBlkDef && !targetBlkDef.isLayout;
+      const pl = db.addEntity([[0, 'POLYLINE'], [8, lay], [66, 1], [70, 0]], { space: space || 'Model', inBlockDef: inBlk });
+      pl.subentities = [];
+      for (let i = 0; i + 2 < flat.length; i += 3) {
+        const v = db.addEntity([[0, 'VERTEX'], [8, lay], [10, [flat[i], flat[i + 1], flat[i + 2]]], [70, 0]], { parentId: pl.id, space: pl.space, inBlockDef: inBlk });
+        pl.subentities.push(v.id);
+      }
+      const sq = db.addEntity([[0, 'SEQEND'], [8, lay]], { parentId: pl.id, space: pl.space, inBlockDef: inBlk });
+      pl.subentities.push(sq.id);
+      if (inBlk) targetBlkDef.entities.push(pl);
+      return makeVlaObject('ENTITY', pl.id, { docRef });
     }
     case 'ADDPOINT': {
       const p = extractPtArg(args[0]);
@@ -7003,7 +7277,7 @@ export function explodeEntityToDb(db, ent) {
   if (type === 'INSERT') {
     const bname = getDxfValue(ent.dxf, 2) || '';
     const blk = db.tables.BLOCK.get(bname.toUpperCase());
-    if (!blk) return [];
+    if (!blk || blk.explodable === false) return [];
     const ins = getDxfValue(ent.dxf, 10) || [0, 0, 0];
     const sx = getDxfValue(ent.dxf, 41) ?? 1;
     const sy = getDxfValue(ent.dxf, 42) ?? 1;
@@ -7477,14 +7751,34 @@ export function registerActiveXBuiltins(env, session) {
   // Dynamic ActiveX property / method dispatchers
   def('VLAX-GET', ([obj, prop, ...rest]) => vlaGetProperty(session, obj, prop.tag === 'STR' ? prop.value : prop.name, true, rest));
   def('VLAX-GET-PROPERTY', ([obj, prop, ...rest]) => vlaGetProperty(session, obj, prop.tag === 'STR' ? prop.value : prop.name, false, rest));
-  def('VLAX-PUT', ([obj, prop, ...rest]) => rest.length >= 2
-    ? vlaPutProperty(session, obj, prop.tag === 'STR' ? prop.value : prop.name, rest[rest.length - 1], rest.slice(0, -1))
-    : vlaPutProperty(session, obj, prop.tag === 'STR' ? prop.value : prop.name, rest[0], []));
-  def('VLAX-PUT-PROPERTY', ([obj, prop, ...rest]) => rest.length >= 2
-    ? vlaPutProperty(session, obj, prop.tag === 'STR' ? prop.value : prop.name, rest[rest.length - 1], rest.slice(0, -1))
-    : vlaPutProperty(session, obj, prop.tag === 'STR' ? prop.value : prop.name, rest[0], []));
-  def('VLAX-INVOKE', ([obj, method, ...rest]) => vlaInvokeMethod(session, obj, method.tag === 'STR' ? method.value : method.name, rest, true));
-  def('VLAX-INVOKE-METHOD', ([obj, method, ...rest]) => vlaInvokeMethod(session, obj, method.tag === 'STR' ? method.value : method.name, rest, false));
+  def('VLAX-PUT', async ([obj, prop, ...rest]) => {
+    const p = prop.tag === 'STR' ? prop.value : prop.name;
+    const r = rest.length >= 2
+      ? vlaPutProperty(session, obj, p, rest[rest.length - 1], rest.slice(0, -1))
+      : vlaPutProperty(session, obj, p, rest[0], []);
+    if (obj?.kind === 'ENTITY' && session.reactors?.length) await fireObjectReactors(session, obj.ref, ':VLR-MODIFIED');
+    return r;
+  });
+  def('VLAX-PUT-PROPERTY', async ([obj, prop, ...rest]) => {
+    const p = prop.tag === 'STR' ? prop.value : prop.name;
+    const r = rest.length >= 2
+      ? vlaPutProperty(session, obj, p, rest[rest.length - 1], rest.slice(0, -1))
+      : vlaPutProperty(session, obj, p, rest[0], []);
+    if (obj?.kind === 'ENTITY' && session.reactors?.length) await fireObjectReactors(session, obj.ref, ':VLR-MODIFIED');
+    return r;
+  });
+  def('VLAX-INVOKE', async ([obj, method, ...rest]) => {
+    const m = method.tag === 'STR' ? method.value : method.name;
+    const r = await vlaInvokeMethod(session, obj, m, rest, true);
+    if (obj?.kind === 'ENTITY' && /^(DELETE|ERASE)$/i.test(m) && session.reactors?.length) await fireObjectReactors(session, obj.ref, ':VLR-ERASED');
+    return r;
+  });
+  def('VLAX-INVOKE-METHOD', async ([obj, method, ...rest]) => {
+    const m = method.tag === 'STR' ? method.value : method.name;
+    const r = await vlaInvokeMethod(session, obj, m, rest, false);
+    if (obj?.kind === 'ENTITY' && /^(DELETE|ERASE)$/i.test(m) && session.reactors?.length) await fireObjectReactors(session, obj.ref, ':VLR-ERASED');
+    return r;
+  });
   def('VLAX-PROPERTY-AVAILABLE-P', ([obj, prop, checkWrite]) =>
     vlaPropertyAvailable(session, obj, prop.tag === 'STR' ? prop.value : prop.name, isTruthy(checkWrite)) ? T_SYM : NIL
   );
@@ -7758,16 +8052,26 @@ export function resolveVlaDynamicSubr(session, upperName) {
     const prop = upperName.slice(8);
     return {
       tag: 'SUBR', name: upperName, special: false,
-      fn: ([obj, ...rest]) => rest.length >= 2
-        ? vlaPutProperty(session, obj, prop, rest[rest.length - 1], rest.slice(0, -1))
-        : vlaPutProperty(session, obj, prop, rest[0], [])
+      fn: async ([obj, ...rest]) => {
+        const r = rest.length >= 2
+          ? vlaPutProperty(session, obj, prop, rest[rest.length - 1], rest.slice(0, -1))
+          : vlaPutProperty(session, obj, prop, rest[0], []);
+        if (obj?.kind === 'ENTITY' && session.reactors?.length) await fireObjectReactors(session, obj.ref, ':VLR-MODIFIED');
+        return r;
+      }
     };
   }
   if (upperName.startsWith('VLA-')) {
     const method = upperName.slice(4);
     return {
       tag: 'SUBR', name: upperName, special: false,
-      fn: ([obj, ...rest]) => vlaInvokeMethod(session, obj, method, rest, false)
+      fn: async ([obj, ...rest]) => {
+        const r = await vlaInvokeMethod(session, obj, method, rest, false);
+        if (obj?.kind === 'ENTITY' && (method === 'DELETE' || method === 'ERASE') && session.reactors?.length) {
+          await fireObjectReactors(session, obj.ref, ':VLR-ERASED');
+        }
+        return r;
+      }
     };
   }
   return null;

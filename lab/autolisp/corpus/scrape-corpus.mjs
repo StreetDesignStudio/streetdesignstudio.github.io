@@ -1194,6 +1194,226 @@ async function collectFromGitHub() {
       { q: 'language:"Common Lisp" license:bsd-3-clause autocad OR cad OR autolisp', sort: 'updated', page: 1 },
       { q: 'language:"Common Lisp" license:unlicense autocad OR cad OR autolisp', sort: 'updated', page: 1 },
       { q: 'language:"Common Lisp" license:isc autocad OR cad OR autolisp', sort: 'updated', page: 1 }
+    ],
+    81: [
+      { q: 'language:"Common Lisp" autocad', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" autocad', sort: 'created', page: 2 },
+      { q: 'language:"Common Lisp" cad', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" cad', sort: 'created', page: 2 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'created', page: 3 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'created', page: 4 },
+      { q: 'language:"Common Lisp" dwg', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" dxf', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" bricscad OR zwcad OR gstarcad OR nanocad', sort: 'stars', page: 1 }
+    ],
+    82: [
+      { q: 'language:"Common Lisp" autocad', sort: 'created', page: 3 },
+      { q: 'language:"Common Lisp" autocad', sort: 'created', page: 4 },
+      { q: 'language:"Common Lisp" cad', sort: 'created', page: 3 },
+      { q: 'language:"Common Lisp" cad', sort: 'created', page: 4 },
+      { q: 'language:"Common Lisp" lsp autocad OR cad OR dwg', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" lsp autocad OR cad OR dwg', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" vlisp OR visual-lisp OR activex', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" civil3d OR map3d OR plant3d OR mep', sort: 'stars', page: 1 },
+      { q: 'language:"NewLisp" autolisp OR autocad OR dwg OR dxf', sort: 'updated', page: 1 }
+    ],
+    83: [
+      { q: 'language:"Common Lisp" license:mit autocad', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" license:mit cad', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" license:mit dwg OR dxf OR lsp', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" license:mit polyline OR block OR layer OR text', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" license:apache-2.0 autocad', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" license:gpl-3.0 autocad', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" license:bsd-2-clause autocad OR cad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" license:cc0-1.0 autocad OR cad OR lisp', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" license:0bsd autocad OR cad OR lisp', sort: 'stars', page: 1 }
+    ],
+    84: [
+      { q: 'language:"Common Lisp" 建筑 OR 施工 OR 图纸 OR 管线 OR 地形', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" 插件 OR 工具箱 OR 坐标 OR 面积 OR 标注', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" topografia OR curvas OR parcelas OR planos', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" geodezja OR konstrukcja OR rysunek OR warstwa', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" plan OR dessin OR calque OR bloc OR reseau', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" чертеж OR геодезия OR слой OR блок OR автокад', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" çizim OR harita OR katman OR mimari', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" 리습 OR 캐드 OR 도면 OR 레이어', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" CAD 図面 OR レイヤー OR ブロック', sort: 'stars', page: 1 }
+    ],
+    85: [
+      { q: 'language:"Common Lisp" autocad', sort: 'created', page: 5 },
+      { q: 'language:"Common Lisp" autocad', sort: 'created', page: 6 },
+      { q: 'language:"Common Lisp" cad', sort: 'created', page: 5 },
+      { q: 'language:"Common Lisp" cad', sort: 'created', page: 6 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'created', page: 5 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'created', page: 6 },
+      { q: 'language:"Common Lisp" dwg', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" dxf', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" "defun c:"', sort: 'stars', page: 2 }
+    ],
+    86: [
+      { q: 'language:"Common Lisp" autocad', sort: 'created', page: 7 },
+      { q: 'language:"Common Lisp" autocad', sort: 'created', page: 8 },
+      { q: 'language:"Common Lisp" cad', sort: 'created', page: 7 },
+      { q: 'language:"Common Lisp" cad', sort: 'created', page: 8 },
+      { q: 'language:"Common Lisp" "entmake" OR "entmod" OR "entget"', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "ssget" OR "entsel" OR "tblsearch"', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "vla-" OR "vlax-"', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "command" autocad OR cad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "dcl" autocad OR cad OR lisp', sort: 'stars', page: 1 }
+    ],
+    87: [
+      { q: 'language:"Common Lisp" license:mit', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:mit cad OR dwg OR autocad OR lisp', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" license:mit block OR layer OR text OR dim', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:mit hatch OR table OR viewport OR plot', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" license:apache-2.0 cad OR dwg OR block OR layer', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" license:gpl-3.0 cad OR dwg OR block OR layer', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" license:gpl-2.0 autocad OR cad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" license:bsd-3-clause cad OR dwg OR block', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" license:unlicense cad OR dwg OR block', sort: 'stars', page: 1 }
+    ],
+    88: [
+      { q: 'autolisp in:readme license:mit', sort: 'updated', page: 1 },
+      { q: 'autolisp in:readme license:mit', sort: 'created', page: 1 },
+      { q: 'autocad lisp in:readme license:mit', sort: 'created', page: 1 },
+      { q: 'autocad lisp in:readme license:apache-2.0', sort: 'updated', page: 1 },
+      { q: 'autocad "defun c:" in:readme', sort: 'created', page: 1 },
+      { q: 'autocad "vl-load-com" in:readme', sort: 'created', page: 1 },
+      { q: 'autocad "ssget" in:readme', sort: 'created', page: 1 },
+      { q: 'autocad "entmake" in:readme', sort: 'created', page: 1 },
+      { q: 'bricscad OR zwcad OR gstarcad OR nanocad "defun" in:readme', sort: 'updated', page: 1 }
+    ],
+    89: [
+      { q: 'language:"Common Lisp" autocad', sort: 'created', page: 9 },
+      { q: 'language:"Common Lisp" autocad', sort: 'created', page: 10 },
+      { q: 'language:"Common Lisp" cad', sort: 'created', page: 9 },
+      { q: 'language:"Common Lisp" cad', sort: 'created', page: 10 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'created', page: 7 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'created', page: 8 },
+      { q: 'language:"Common Lisp" dwg', sort: 'created', page: 2 },
+      { q: 'language:"Common Lisp" dxf', sort: 'created', page: 2 },
+      { q: 'language:"Common Lisp" "vl-load-com" OR "vla-get-"', sort: 'updated', page: 1 }
+    ],
+    90: [
+      { q: 'language:"Common Lisp" license:mit autocad', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" license:mit autocad', sort: 'updated', page: 3 },
+      { q: 'language:"Common Lisp" license:mit cad', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" license:mit cad', sort: 'updated', page: 3 },
+      { q: 'language:"Common Lisp" license:apache-2.0 autocad OR cad', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" license:gpl-3.0 autocad OR cad', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" license:mit block OR hatch OR polyline', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" license:mit text OR layer OR dim', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" license:bsd-3-clause lisp OR cad', sort: 'updated', page: 1 }
+    ],
+    91: [
+      { q: 'autocad lisp in:description,name created:2024-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'autocad lisp in:description,name created:2021-01-01..2023-12-31', sort: 'updated', page: 1 },
+      { q: 'autocad lisp in:description,name created:2018-01-01..2020-12-31', sort: 'stars', page: 1 },
+      { q: 'autolisp in:description,name created:2024-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'autolisp in:description,name created:2021-01-01..2023-12-31', sort: 'updated', page: 1 },
+      { q: 'autolisp in:description,name created:2015-01-01..2020-12-31', sort: 'stars', page: 1 },
+      { q: 'visuallisp OR vlisp in:description,name,readme', sort: 'updated', page: 1 },
+      { q: 'acad lisp in:description,name', sort: 'updated', page: 1 },
+      { q: 'lsp autocad in:description,name', sort: 'updated', page: 1 }
+    ],
+    92: [
+      { q: 'language:"Common Lisp" 工程 OR 建筑 OR 暖通 OR 给排水 OR 电气', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" 道路 OR 桥梁 OR 结构 OR 市政 OR 测绘', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" 钢筋 OR 门窗 OR 表格 OR 统计 OR 批量', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad OR cad in:topics', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" autolisp in:topics', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" lsp in:topics', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" dcl OR entmake OR ssget', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" civil OR survey OR parcel OR contour', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" piping OR structural OR mechanical OR mep', sort: 'stars', page: 1 }
+    ],
+    93: [
+      { q: 'language:"Common Lisp" autocad', sort: 'updated', page: 11 },
+      { q: 'language:"Common Lisp" autocad', sort: 'updated', page: 12 },
+      { q: 'language:"Common Lisp" cad', sort: 'updated', page: 11 },
+      { q: 'language:"Common Lisp" cad', sort: 'updated', page: 12 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'updated', page: 6 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'updated', page: 7 },
+      { q: 'language:"Common Lisp" dwg', sort: 'stars', page: 2 },
+      { q: 'language:"Common Lisp" dxf', sort: 'stars', page: 2 },
+      { q: 'language:"Common Lisp" "vlax-curve" OR "vlax-ename->vla-object"', sort: 'updated', page: 1 }
+    ],
+    94: [
+      { q: 'language:"Common Lisp" license:mit autocad', sort: 'stars', page: 4 },
+      { q: 'language:"Common Lisp" license:mit cad', sort: 'stars', page: 4 },
+      { q: 'language:"Common Lisp" license:mit dwg OR dxf', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:mit polyline OR spline OR arc', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:apache-2.0 lisp cad OR dwg', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" license:gpl-3.0 dwg OR dxf OR autocad', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" license:mit viewport OR layout OR xref', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:mit text OR mtext OR attrib', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:bsd-3-clause dwg OR dxf OR autolisp', sort: 'created', page: 1 }
+    ],
+    95: [
+      { q: 'language:"Common Lisp" "setq" "entget" OR "entmod" OR "ssget"', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" "defun" "getpoint" OR "entsel" OR "princ"', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" "command" "layer" OR "pline" OR "insert"', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" "bricscad" OR "zwcad" OR "gstarcad"', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" "cad" created:2025-06-01..2026-12-31', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" "autocad" created:2025-06-01..2026-12-31', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" "lisp" created:2025-06-01..2026-12-31 cad OR dwg', sort: 'created', page: 1 },
+      { q: 'language:"NewLisp" autocad OR autolisp OR bricscad', sort: 'updated', page: 1 },
+      { q: 'autocad autolisp in:topics created:2023-01-01..2026-12-31', sort: 'updated', page: 1 }
+    ],
+    96: [
+      { q: 'language:"Common Lisp" topografia OR agrimensura OR catastro OR lotes', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" arquitectura OR ingenieria OR planos OR obras', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" geodesia OR cartografia OR curvas OR perfiles', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" vermessung OR bauwesen OR zeichnung OR lageplan', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" geometre OR voirie OR reseaux OR cadastre', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" rilievo OR catasto OR disegno OR tavola', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" projeto OR planta OR prancha OR topografia', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" геодезия OR генплан OR автокад OR лисп', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" 测量 OR 地形图 OR 断面 OR 放样 OR 坐标', sort: 'updated', page: 1 }
+    ],
+    97: [
+      { q: 'language:"Common Lisp" autocad', sort: 'stars', page: 12 },
+      { q: 'language:"Common Lisp" autocad', sort: 'stars', page: 13 },
+      { q: 'language:"Common Lisp" cad', sort: 'stars', page: 11 },
+      { q: 'language:"Common Lisp" cad', sort: 'stars', page: 12 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'stars', page: 6 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'stars', page: 7 },
+      { q: 'language:"Common Lisp" dwg', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" dxf', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" "vl-load-com" license:mit', sort: 'stars', page: 1 }
+    ],
+    98: [
+      { q: 'language:"Common Lisp" license:mit autocad', sort: 'created', page: 2 },
+      { q: 'language:"Common Lisp" license:mit cad', sort: 'created', page: 2 },
+      { q: 'language:"Common Lisp" license:mit autolisp', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:apache-2.0 autolisp OR autocad', sort: 'stars', page: 3 },
+      { q: 'language:"Common Lisp" license:bsd-3-clause autolisp OR autocad', sort: 'stars', page: 2 },
+      { q: 'language:"Common Lisp" license:gpl-3.0 autolisp', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:mit "defun"', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:mit "ssget" OR "entget"', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" license:unlicense lisp cad OR dwg', sort: 'stars', page: 1 }
+    ],
+    99: [
+      { q: 'language:"Common Lisp" "vla-get-" OR "vla-put-" OR "vlax-invoke"', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "tblsearch" OR "entmod" OR "entmakex"', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "getpoint" OR "getdist" OR "getkword"', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "command" "pline" OR "text" OR "block"', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "dcl" "dialog" OR "load_dialog"', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "xref" OR "viewport" OR "layout" autocad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "hatch" OR "dimension" OR "leader" autocad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "attrib" OR "block" OR "layer" autocad', sort: 'stars', page: 1 },
+      { q: 'language:"Common Lisp" "polyline" OR "spline" OR "ellipse" autocad', sort: 'stars', page: 1 }
+    ],
+    100: [
+      { q: 'autocad lisp in:description created:2010-01-01..2017-12-31', sort: 'stars', page: 1 },
+      { q: 'autolisp in:description created:2010-01-01..2017-12-31', sort: 'stars', page: 1 },
+      { q: 'autolisp in:readme created:2024-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'autolisp in:readme created:2021-01-01..2023-12-31', sort: 'updated', page: 1 },
+      { q: 'autolisp in:readme created:2018-01-01..2020-12-31', sort: 'stars', page: 1 },
+      { q: 'autocad "appload" in:readme', sort: 'updated', page: 1 },
+      { q: 'autocad "appload" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "acaddoc" OR "acad.lsp" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad ".lsp" in:readme license:mit', sort: 'updated', page: 1 }
     ]
   };
   const queries = waveQueries[WAVE] || waveQueries[1];
@@ -1261,13 +1481,15 @@ async function collectFromGitHub() {
   for (const e of entries) if (e.repo) repoExistingCounts.set(e.repo, (repoExistingCounts.get(e.repo) || 0) + 1);
 
   const PERM_LIC = new Set(['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'Unlicense', 'ISC', 'CC0-1.0', '0BSD']);
+  const rankScore = (r) => {
+    let s = r.lispScore + (r.lispScore >= 50 && PERM_LIC.has(r.license) ? 5 : 0);
+    if (/autolisp|autocad|acad|bricscad|zwcad|gstarcad|draftsight|\blsp\b|dwg|dxf|cad/i.test(r.fullName)) s += 15;
+    if (/common-?lisp|sbcl|clisp|quicklisp|emacs|elisp|scheme|clojure|racket|roswell|asdf/i.test(r.fullName)) s -= 35;
+    return s;
+  };
   const sortedRepos = [...repos.values()]
     .filter(r => r.lispScore >= 20 && !scannedRepos.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) < 12)
-    .sort((a, b) => {
-      const sa = a.lispScore + (a.lispScore >= 50 && PERM_LIC.has(a.license) ? 5 : 0);
-      const sb = b.lispScore + (b.lispScore >= 50 && PERM_LIC.has(b.license) ? 5 : 0);
-      return sb - sa || b.stars - a.stars;
-    });
+    .sort((a, b) => rankScore(b) - rankScore(a) || b.stars - a.stars);
   console.log(`[GitHub] Discovered ${repos.size} repos; ${sortedRepos.length} high-signal unscanned AutoLISP repos to inspect...`);
   stats.sourcesQueried.github = { candidateRepos: repos.size, collected: stats.sourcesQueried.github?.collected || 0 };
 

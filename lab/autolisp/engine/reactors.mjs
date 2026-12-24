@@ -257,3 +257,39 @@ export async function fireReactors(session, reactorType, eventKw, paramsList = N
     session._inReactor = false;
   }
 }
+
+/**
+ * Fire enabled :VLR-OBJECT-REACTOR callbacks attached to `entityId` with Autodesk's
+ * 3-argument signature: (callback notifierObject reactorObject paramsList).
+ */
+export async function fireObjectReactors(session, entityId, eventKw, paramsList = NIL) {
+  if (!session?.reactors?.length || !session.evaluator || session._inReactor || entityId == null) return;
+  const evKw = String(eventKw).toUpperCase();
+  const matches = [];
+  for (const r of session.reactors) {
+    if (!r.enabled || r.reactorType !== ':VLR-OBJECT-REACTOR') continue;
+    const ownerObj = r.owners.find(o => o?.tag === 'VLA-OBJECT' && o.kind === 'ENTITY' && o.ref === entityId);
+    if (!ownerObj) continue;
+    if (r.callbacks.some(([k]) => k === evKw)) matches.push([r, ownerObj]);
+  }
+  if (matches.length === 0) return;
+  session._inReactor = true;
+  const prevReaction = session._currentReactionName || null;
+  session._currentReactionName = evKw;
+  try {
+    for (const [r, ownerObj] of matches) {
+      for (const [k, cb] of r.callbacks) {
+        if (k !== evKw) continue;
+        try {
+          const fn = session.evaluator.resolveCallable(cb);
+          if (fn) await session.evaluator.applyFn(fn, [ownerObj, r, paramsList], `VLR:${evKw}`);
+        } catch {
+          // Reactor callback errors must not corrupt database operation
+        }
+      }
+    }
+  } finally {
+    session._currentReactionName = prevReaction;
+    session._inReactor = false;
+  }
+}
