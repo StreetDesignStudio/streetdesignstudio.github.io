@@ -2460,4 +2460,364 @@ export function registerAutodeskRefCases(test, evalStr) {
     `);
     assert(r.formatted === '(0 1 "INSERT" "*U")', `Got ${r.formatted}`);
   }, ref('GUID-ITER27-DIMTFILL-PASTEBLOCK', 'DIMENSION Dimtfill & PASTEBLOCK'));
+
+  // =========================================================================
+  // AK. ITERATION 28 WAVE-9 AUTODESK COMPLETIONS (real-list defun-q, FSO via vla-GetInterfaceObject, Documents.Add, Layout.Delete, transparent 'ZOOM, PSELECT, -TEXT, -IMAGE, DIMARC, MASSPROP, Block.Units, LinetypeGeneration)
+  // =========================================================================
+  test('Ref:CorpusIter28', 'defun-q stores a real AutoLISP list (listp returns T, car returns params) and executes identically to defun', async () => {
+    const r = await evalStr(`
+      (defun-q myq (x / k) (setq k 10) (+ x k))
+      (list (listp myq) (car myq) (myq 5) (equal myq (defun-q-list-ref 'myq)))
+    `);
+    assert(r.formatted === '(T (X / K) 15 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER28-DEFUN-Q-LIST', 'defun-q real list representation per Autodesk Reference'));
+
+  test('Ref:CorpusIter28', 'vla-GetInterfaceObject "Scripting.FileSystemObject" supports VFS GetFile/Attributes/GetBaseName/BuildPath; AutoCAD.Application returns app', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object))
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\fso-test.txt" "w"))
+      (write-line "ok" f)
+      (close f)
+      (setq fso (vla-GetInterfaceObject app "Scripting.FileSystemObject"))
+      (setq fi (vlax-invoke-method fso 'GetFile "C:\\\\SDS_VFS\\\\WORK\\\\fso-test.txt"))
+      (setq app2 (vla-GetInterfaceObject app "AutoCAD.Application"))
+      (list (vlax-invoke fso 'FileExists "C:\\\\SDS_VFS\\\\WORK\\\\fso-test.txt") (vlax-get-property fi 'Attributes) (vlax-invoke fso 'GetBaseName "C:\\\\SDS_VFS\\\\WORK\\\\fso-test.txt") (vlax-invoke fso 'GetExtensionName "C:\\\\SDS_VFS\\\\WORK\\\\fso-test.txt") (vla-get-Name app2))
+    `);
+    assert(r.formatted === '(-1 0 "fso-test" "txt" "AutoCAD")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER28-FSO-GETINTERFACEOBJECT', 'vla-GetInterfaceObject Scripting.FileSystemObject & AutoCAD.Application'));
+
+  test('Ref:CorpusIter28', 'Documents.Add creates new DrawingDatabase; Layout.Delete removes non-Model layout; Block.Units & LWPOLYLINE LinetypeGeneration', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) docs (vla-get-Documents app) doc (vla-get-ActiveDocument app))
+      (setq lay2 (vla-Add (vla-get-Layouts doc) "TempTab"))
+      (setq cntBefore (vla-get-Count (vla-get-Layouts doc)))
+      (vla-Delete lay2)
+      (setq cntAfter (vla-get-Count (vla-get-Layouts doc)))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "U_BLK"))
+      (vla-put-Units blk 4)
+      (setq pl (vla-AddLightWeightPolyline (vla-get-ModelSpace doc) '(0 0 10 0 10 10)))
+      (vla-put-LinetypeGeneration pl :vlax-true)
+      (setq d2 (vla-Add docs))
+      (list cntBefore cntAfter (vla-get-Units blk) (vla-get-LinetypeGeneration pl) (vla-get-Count docs) (vla-get-Name d2))
+    `);
+    assert(r.formatted === '(3 2 4 :VLAX-TRUE 2 "Drawing2.dwg")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER28-DOCS-ADD-LAY-DELETE', 'Documents.Add / Layout.Delete / Block.Units / LinetypeGeneration'));
+
+  test('Ref:CorpusIter28', 'Transparent command apostrophe (\'ZOOM), PSELECT, -TEXT, -IMAGE _A/_D, DIMARC, MASSPROP, and CETRANSPARENCY', async () => {
+    const r = await evalStr(`
+      (command "'ZOOM" "_E")
+      (command "_.-TEXT" '(0 0) 2.5 0 "Hello")
+      (setq tx (entlast))
+      (command "_.PSELECT" tx "")
+      (setq pf (cadr (ssgetfirst)))
+      (command "_.-IMAGE" "_A" "site.png" '(0 0 0) 1.0 0.0)
+      (setq im1 (entlast))
+      (command "_.-IMAGE" "_D" "*")
+      (setq imDel (null (entget im1)))
+      (setq ar (entmakex '((0 . "ARC") (8 . "0") (10 0 0 0) (40 . 10.0) (50 . 0.0) (51 . 1.5707963267948966))))
+      (command "_.DIMARC" ar '(12 12 0))
+      (setq da (entlast))
+      (setq sq (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 4) (70 . 1) (10 0 0) (10 5 0) (10 5 4) (10 0 4))))
+      (command "_.MASSPROP" sq "")
+      (command "CETRANSPARENCY" "50")
+      (list (cdr (assoc 1 (entget tx))) (sslength pf) imDel (cdr (assoc 0 (entget da))) (getvar "AREA") (getvar "CETRANSPARENCY"))
+    `);
+    assert(r.formatted === '("Hello" 1 T "DIMENSION" 20.0 "50")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER28-TRANSPARENT-PSELECT-IMAGE-DIMARC-MASSPROP', '\'ZOOM / PSELECT / -TEXT / -IMAGE / DIMARC / MASSPROP / CETRANSPARENCY'));
+
+  // =========================================================================
+  // AL. ITERATION 29 WAVE-10 AUTODESK COMPLETIONS (SummaryInfo.NumCustomInfo property, DynProp.GetAllowedValues method, Document.Activate)
+  // =========================================================================
+  test('Ref:CorpusIter29', 'SummaryInfo.NumCustomInfo works as both property (vla-get-NumCustomInfo) and method; Document.Activate switches active document', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) docs (vla-get-Documents app) d1 (vla-get-ActiveDocument app))
+      (setq si (vla-get-SummaryInfo d1))
+      (vla-AddCustomInfo si "K1" "V1")
+      (vla-AddCustomInfo si "K2" "V2")
+      (setq nProp (vla-get-NumCustomInfo si) nMeth (vla-NumCustomInfo si))
+      (setq d2 (vla-Add docs))
+      (setq n2 (vla-get-Name (vla-get-ActiveDocument app)))
+      (vla-Activate d1)
+      (setq n1 (vla-get-Name (vla-get-ActiveDocument app)))
+      (list nProp nMeth n2 n1)
+    `);
+    assert(r.formatted === '(2 2 "Drawing2.dwg" "Drawing1.dwg")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER29-SUMMARYINFO-ACTIVATE', 'SummaryInfo.NumCustomInfo property & Document.Activate'));
+
+  test('Ref:CorpusIter29', 'DynamicBlockReferenceProperty exposes AllowedValues via both vla-get-AllowedValues and vla-GetAllowedValues method', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0))))
+      (command "_.-BLOCK" "VIS_BLK" '(0 0 0) ln "")
+      (command "_.-BEDIT" "VIS_BLK")
+      (command "_.BPARAMETER" "_Visibility" '(0 -2 0) "1")
+      (command "_.-BVSTATE" "_New" "STATE_A" "_Current")
+      (command "_.-BVSTATE" "_New" "STATE_B" "_Current")
+      (command "_.BSAVE")
+      (command "_.BCLOSE")
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq ins (vla-InsertBlock ms '(0 0 0) "VIS_BLK" 1.0 1.0 1.0 0.0))
+      (setq props (vlax-invoke ins 'GetDynamicBlockProperties))
+      (setq vp (car (vl-remove-if-not '(lambda (p) (= (vla-get-PropertyName p) "Visibility1")) props)))
+      (setq a1 (vlax-safearray->list (vlax-variant-value (vla-get-AllowedValues vp))))
+      (setq a2 (vlax-safearray->list (vlax-variant-value (vla-GetAllowedValues vp))))
+      (list (length a1) (length a2) (member "STATE_A" (mapcar 'vlax-variant-value a2)))
+    `);
+    assert(r.formatted.startsWith('(3 3 ("STATE_A"'), `Got ${r.formatted}`);
+  }, ref('GUID-ITER29-DYNPROP-GETALLOWEDVALUES', 'DynamicBlockReferenceProperty.GetAllowedValues method'));
+
+  // =========================================================================
+  // AM. ITERATION 30 LAYOUT CUSTOM SCALE & SUMMARYINFO VARIANT OUT-PARAMS
+  // =========================================================================
+  test('Ref:CorpusIter30', 'Layout.SetCustomScale / GetCustomScale, PlotConfiguration.SetCustomScale, and SummaryInfo Variant out-params & SetCustomByIndex', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq lay (vla-Item (vla-get-Layouts doc) "Layout1"))
+      (vla-SetCustomScale lay 1.0 48.0)
+      (vla-GetCustomScale lay 'num 'den)
+      (vla-put-PlotHidden lay :vlax-true)
+      (setq si (vla-get-SummaryInfo doc))
+      (vla-AddCustomInfo si "Sheet" "C-101")
+      (setq kv (vlax-make-variant "" vlax-vbString) vv (vlax-make-variant "" vlax-vbString))
+      (vla-GetCustomByIndex si 0 kv vv)
+      (vla-SetCustomByIndex si 0 "Sheet" "C-102")
+      (vla-GetCustomByKey si "Sheet" 'v2)
+      (list num den (vla-get-UseStandardScale lay) (vla-get-PlotHidden lay) (vlax-variant-value kv) (vlax-variant-value vv) v2)
+    `);
+    assert(r.formatted === '(1.0 48.0 :VLAX-FALSE :VLAX-TRUE "Sheet" "C-101" "C-102")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER30-LAYOUT-CUSTOMSCALE-SUMMARY', 'Layout.SetCustomScale/GetCustomScale & SummaryInfo Variant out-params'));
+
+  test('Ref:CorpusIter31', 'AcadLayout & AcadPlotConfiguration PlotPaperSpaceLast, PlotWithTransparency, ViewToPlot, GetLocaleMediaName', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq lay (vla-Item (vla-get-Layouts doc) "Layout1"))
+      (vla-put-PlotPaperSpaceLast lay :vlax-false)
+      (vla-put-PlotWithTransparency lay :vlax-true)
+      (vla-put-ViewToPlot lay "PLAN_1")
+      (list (vla-get-PlotPaperSpaceLast lay) (vla-get-PlotWithTransparency lay) (vla-get-ViewToPlot lay) (vla-GetLocaleMediaName lay "ANSI_D_(22.00_x_34.00_Inches)"))
+    `);
+    assert(r.formatted === '(:VLAX-FALSE :VLAX-TRUE "PLAN_1" "ANSI D (22.00 x 34.00 Inches)")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER31-LAYOUT-PLOTFLAGS', 'AcadLayout PlotPaperSpaceLast / PlotWithTransparency / ViewToPlot / GetLocaleMediaName'));
+
+  // =========================================================================
+  // AN. ITERATION 32 WAVE-11 AUTODESK COMPLETIONS (AddPViewport, Document.Database, TextStyle.BigFontFile, RasterImage, Scripting.Dictionary, -IMAGEATTACH, IMAGECLIP, ARRAYPATH, VSCURRENT, ROTATE3D)
+  // =========================================================================
+  test('Ref:CorpusIter32', 'PaperSpace.AddPViewport creates VIEWPORT; Document.Database & TextStyle.BigFontFile work cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setvar "CTAB" "Layout1")
+      (setq vp (vla-AddPViewport (vla-get-PaperSpace doc) (vlax-3d-point '(10.0 8.0 0.0)) 16.0 10.0))
+      (setq db (vla-get-Database doc))
+      (setq st (vla-Add (vla-get-TextStyles db) "CJK_ST"))
+      (vla-put-BigFontFile st "bigfont.shx")
+      (list (vla-get-ObjectName vp) (vla-get-Width vp) (vla-get-Height vp) (vla-get-BigFontFile st))
+    `);
+    assert(r.formatted === '("AcDbViewport" 16.0 10.0 "bigfont.shx")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER32-ADDPVIEWPORT-DB-BIGFONT', 'PaperSpace.AddPViewport / Document.Database / TextStyle.BigFontFile'));
+
+  test('Ref:CorpusIter32', 'In-memory Scripting.Dictionary COM object supports Add, Exists, Item, Keys, Count, Remove cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq d (vlax-create-object "Scripting.Dictionary"))
+      (vlax-invoke d 'Add "A" 10)
+      (vlax-invoke d 'Add "B" 20)
+      (setq ex (vlax-invoke d 'Exists "A") va (vlax-invoke d 'Item "B") c1 (vlax-get d 'Count))
+      (vlax-invoke d 'Remove "A")
+      (list ex va c1 (vlax-get d 'Count))
+    `);
+    assert(r.formatted === '(-1 20 2 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER32-SCRIPTING-DICT', 'Scripting.Dictionary in-memory key-value COM object'));
+
+  test('Ref:CorpusIter32', 'Native -IMAGEATTACH, IMAGECLIP, RasterImage ImageWidth/ImageHeight/ImageFile, VSCURRENT, GRAPHSCR, ARRAYPATH, ROTATE3D', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.-IMAGEATTACH" "aerial.png" '(0 0 0) 2.0 0.0)
+      (setq im (vlax-ename->vla-object (entlast)))
+      (command "_.IMAGECLIP" (entlast) "_N" '(0 0) '(5 5) "")
+      (command "_.VSCURRENT" "Conceptual")
+      (command "_.GRAPHSCR")
+      (setq path (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 20 0 0))))
+      (setq dot (entmakex '((0 . "CIRCLE") (8 . "0") (10 0 0 0) (40 . 1.0))))
+      (command "_.ARRAYPATH" dot "" path "_I" 5.0 "")
+      (setq cCnt (sslength (ssget "_X" '((0 . "CIRCLE")))))
+      (setq l3 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 0 10 0))))
+      (command "_.ROTATE3D" l3 "" "_X" '(0 0 0) 90)
+      (setq endZ (caddr (cdr (assoc 11 (entget l3)))))
+      (list (vla-get-ImageWidth im) (vla-get-ImageFile im) (getvar "VSSTYLE") cCnt (< (abs (- endZ 10.0)) 1e-6))
+    `);
+    assert(r.formatted === '(20.0 "aerial.png" "Conceptual" 5 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER32-IMAGE-ARRAYPATH-ROTATE3D', '-IMAGEATTACH / IMAGECLIP / VSCURRENT / ARRAYPATH / ROTATE3D'));
+
+  test('Ref:CorpusIter33', 'AcadTable EnableBreak, SetBreakHeight/GetBreakHeight, SetCellTextHeight/Alignment/TextStyle/GridVisibility', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tb (vla-AddTable ms (vlax-3d-point '(0 0 0)) 3 2 1.0 5.0))
+      (vla-put-EnableBreak tb :vlax-true)
+      (vla-put-RepeatTopLabels tb :vlax-true)
+      (vla-SetBreakHeight tb 0 12.5)
+      (vla-SetCellTextHeight tb 1 0 0.25)
+      (vla-SetCellAlignment tb 1 0 4)
+      (vla-SetCellTextStyle tb 1 0 "Notes")
+      (vla-SetCellGridVisibility tb 1 0 15 :vlax-false)
+      (list (vla-get-EnableBreak tb) (vla-get-RepeatTopLabels tb) (vla-GetBreakHeight tb 0) (vla-GetCellTextHeight tb 1 0) (vla-GetCellAlignment tb 1 0) (vla-GetCellTextStyle tb 1 0))
+    `);
+    assert(r.formatted === '(:VLAX-TRUE :VLAX-TRUE 12.5 0.25 4 "Notes")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER33-TABLE-BREAK-CELLS', 'AcadTable EnableBreak / SetBreakHeight / SetCellTextHeight / SetCellAlignment'));
+
+  test('Ref:CorpusIter34', 'Nonexistent legacy/BricsCAD COM members (Layout.RefreshPlotDevice, AcadTable.TableBreakHeight, AcadLayer.EntityTransparency) throw catchable COM LispError matching AutoCAD', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq lay (vla-Item (vla-get-Layouts doc) "Layout1"))
+      (setq lyr (vla-Item (vla-get-Layers doc) "0"))
+      (setq tb (vla-AddTable ms (vlax-3d-point '(0 0 0)) 2 2 1.0 5.0))
+      (list
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-RefreshPlotDevice (list lay)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-put-TableBreakHeight (list tb 5.0)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-get-EntityTransparency (list lyr)))
+      )
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER34-COM-UNKNOWN-NAME', 'Authentic AutoCAD COM unknown-name error semantics inside vl-catch-all-apply'));
+
+  test('Ref:CorpusIter35', 'Express Tools acet-ent-geomextents, acet-geom-midpoint/vector-*/dot/cross/vertex-list, and REFEDIT/REFCLOSE', async () => {
+    const r = await evalStr(`
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 3) (70 . 0) (10 0 0) (10 10 0) (10 10 6))))
+      (setq ex (acet-ent-geomextents pl))
+      (setq mp (acet-geom-midpoint '(0 0 0) '(10 6 0)))
+      (setq cp (acet-geom-cross-product '(1 0 0) '(0 1 0)))
+      (setq vl (acet-geom-vertex-list pl))
+      (command "_.-BLOCK" "RE_BLK" '(0 0 0) pl "")
+      (setq ins (entmakex '((0 . "INSERT") (8 . "0") (2 . "RE_BLK") (10 0 0 0))))
+      (command "_.-REFEDIT" ins "")
+      (setq rn1 (getvar "REFEDITNAME"))
+      (command "_.REFCLOSE" "_S")
+      (list (car ex) (cadr ex) mp cp (length vl) rn1 (getvar "REFEDITNAME"))
+    `);
+    assert(r.formatted === '((0.0 0.0 0.0) (10.0 6.0 0.0) (5.0 3.0 0.0) (0.0 0.0 1.0) 3 "RE_BLK" "")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER35-ACET-GEOM-REFEDIT', 'Express Tools acet-ent-geomextents / acet-geom-* & REFEDIT/REFCLOSE'));
+
+  test('Ref:CorpusIter36', 'AcDbMText LineSpacingStyle/Factor/DrawingDirection/BackgroundFill, AcadTable SetRowType/GetRowType/IsMergedCell, acet-geom-object-point-list, LIMITS', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq mt (vla-AddMText ms (vlax-3d-point '(0 0 0)) 20.0 "Line1\\\\PLine2"))
+      (vla-put-LineSpacingStyle mt 2)
+      (vla-put-LineSpacingFactor mt 1.25)
+      (vla-put-BackgroundFill mt :vlax-true)
+      (setq tb (vla-AddTable ms (vlax-3d-point '(0 0 0)) 3 2 1.0 5.0))
+      (vla-SetRowType tb 1 4)
+      (vla-MergeCells tb 0 0 0 1)
+      (setq c (entmakex '((0 . "CIRCLE") (8 . "0") (10 0 0 0) (40 . 5.0))))
+      (setq pts (acet-geom-object-point-list c 0.1))
+      (command "_.LIMITS" '(0 0) '(100 50))
+      (command "_.LIMITS" "_ON")
+      (list (vla-get-LineSpacingStyle mt) (vla-get-LineSpacingFactor mt) (vla-get-BackgroundFill mt) (vla-GetRowType tb 1) (vla-IsMergedCell tb 0 1 'r1 'r2 'c1 'c2) (> (length pts) 10) (getvar "LIMMAX") (getvar "LIMCHECK"))
+    `);
+    assert(r.formatted === '(2 1.25 :VLAX-TRUE 4 :VLAX-TRUE T (100.0 50.0) 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER36-MTEXT-TABLE-LIMITS-ACET', 'MText LineSpacingStyle / AcadTable SetRowType / acet-geom-object-point-list / LIMITS'));
+
+  // =========================================================================
+  // AO. ITERATION 37 STATIC-AUDIT POLISH (DIMORDINATE, ATTIPEDIT, TextStyle.Bold/Italic, ActiveMaterial, Preferences.Output.UseLastPlotSettings, 14 sysvars)
+  // =========================================================================
+  test('Ref:CorpusIter37', 'Native DIMORDINATE creates X/Y ordinate DIMENSION with exact measurement; ATTIPEDIT edits ATTRIB; TextStyle.Bold/Italic & ActiveMaterial', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) doc (vla-get-ActiveDocument app))
+      (command "_.DIMORDINATE" '(25.5 14.0 0.0) "_X" '(25.5 22.0 0.0))
+      (setq dx (entlast))
+      (command "_.DIMORDINATE" '(25.5 14.0 0.0) "_Y" '(35.0 14.0 0.0))
+      (setq dy (entlast))
+      (setq st (vla-Item (vla-get-TextStyles doc) "Standard"))
+      (vla-put-Bold st :vlax-true)
+      (vla-put-Italic st :vlax-true)
+      (vla-put-ActiveMaterial doc "Concrete")
+      (setq outp (vla-get-Output (vla-get-Preferences app)))
+      (vla-put-UseLastPlotSettings outp :vlax-true)
+      (list (cdr (assoc 42 (entget dx))) (cdr (assoc 42 (entget dy))) (vla-get-Bold st) (vla-get-Italic st) (vla-get-ActiveMaterial doc) (vla-get-UseLastPlotSettings outp) (getvar "DIMCEN") (getvar "UNITMODE"))
+    `);
+    assert(r.formatted === '(25.5 14.0 :VLAX-TRUE :VLAX-TRUE "Concrete" :VLAX-TRUE 0.09 0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER37-DIMORD-TEXTSTYLE-MATERIAL', 'DIMORDINATE / TextStyle.Bold / ActiveMaterial / UseLastPlotSettings'));
+
+  test('Ref:CorpusIter37', '3D & rendering sysvars (3DOSMODE, SURFTAB1, SURFTAB2, ISOLINES, FACETRES, DIMDLE, WRITESTAT, PROJMODE) return authentic types', async () => {
+    const r = await evalStr(`
+      (setvar "DIMDLE" 0.25)
+      (setvar "FACETRES" 1.5)
+      (setvar "SURFTAB1" 12)
+      (list (getvar "3DOSMODE") (getvar "DIMDLE") (getvar "FACETRES") (getvar "SURFTAB1") (getvar "WRITESTAT") (getvar "PROJMODE"))
+    `);
+    assert(r.formatted === '(11 0.25 1.5 12 1 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER37-SYSVARS-3D', '3DOSMODE / DIMDLE / FACETRES / SURFTAB1 / WRITESTAT / PROJMODE'));
+
+  test('Ref:CorpusIter37', 'Native ATTIPEDIT updates ATTRIB text value on unlocked layer while respecting locked layer', async () => {
+    const r = await evalStr(`
+      (setq at (entmakex '((0 . "ATTRIB") (8 . "0") (10 0 0 0) (40 . 2.5) (2 . "TAG1") (1 . "OLD"))))
+      (command "_.ATTIPEDIT" at "UPDATED")
+      (cdr (assoc 1 (entget at)))
+    `);
+    assert(r.formatted === '"UPDATED"', `Got ${r.formatted}`);
+  }, ref('GUID-ITER37-ATTIPEDIT', 'ATTIPEDIT attribute text edit'));
+
+  // =========================================================================
+  // AP. ITERATION 38 (DIMREASSOCIATE, DIMROTATED, PAN, AcadPopupMenus/PopupMenu/MenuBar, ACET-SS-ZOOM-EXTENTS, ArrowheadBlock/Type, COM Document.MenuBar/ObjectID)
+  // =========================================================================
+  test('Ref:CorpusIter38', 'Native DIMREASSOCIATE updates DIMENSION points with osnap tokens; DIMROTATED computes exact projected measurement; PAN shifts VIEWCTR', async () => {
+    const r = await evalStr(`
+      (command "_.DIMROTATED" 0 '(0 0 0) '(10 5 0) '(5 10 0))
+      (setq dm (entlast))
+      (setq m1 (cdr (assoc 42 (entget dm))))
+      (command "_.DIMREASSOCIATE" dm "" "_end" '(2 0 0) "_end" '(14 0 0))
+      (setq p13 (cdr (assoc 13 (entget dm))) p14 (cdr (assoc 14 (entget dm))))
+      (setvar "VIEWCTR" '(10.0 20.0 0.0))
+      (command "_.-PAN" '(0 0 0) '(4 6 0))
+      (list m1 p13 p14 (getvar "VIEWCTR"))
+    `);
+    assert(r.formatted === '(10.0 (2.0 0.0 0.0) (14.0 0.0 0.0) (6.0 14.0 0.0))', `Got ${r.formatted}`);
+  }, ref('GUID-ITER38-DIMREASSOCIATE-DIMROTATED-PAN', 'DIMREASSOCIATE / DIMROTATED / -PAN'));
+
+  test('Ref:CorpusIter38', 'AcadPopupMenus, AcadPopupMenu, AcadPopupMenuItem, and AcadMenuBar full lifecycle (Add, AddMenuItem, AddSeparator, AddSubMenu, InsertInMenuBar, vlax-map-collection)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) mg (vla-Item (vla-get-MenuGroups app) "ACAD"))
+      (setq pm (vla-Add (vla-get-Menus mg) "&SDS Tools"))
+      (setq it1 (vla-AddMenuItem pm 0 "&Draw Line" "^C^C_LINE "))
+      (vla-put-HelpString it1 "Draws a line")
+      (vla-AddSeparator pm 1)
+      (setq sub (vla-AddSubMenu pm 2 "&Sub"))
+      (vla-AddMenuItem sub 0 "Inner" "^C^C_CIRCLE ")
+      (vla-InsertInMenuBar pm 0)
+      (setq mb (vla-get-MenuBar app))
+      (setq found nil)
+      (vlax-map-collection mb '(lambda (p) (setq found (cons (vla-get-NameNoMnemonic p) found))))
+      (list (vla-get-Count pm) (vla-get-Count sub) (vla-get-OnMenuBar pm) (vla-get-Count mb) (vla-get-HelpString it1) (not (null (member "SDS Tools" found))))
+    `);
+    assert(r.formatted === '(3 1 :VLAX-TRUE 11 "Draws a line" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER38-POPUPMENUS-MENUBAR', 'AcadPopupMenus / AcadPopupMenu / AcadPopupMenuItem / AcadMenuBar'));
+
+  test('Ref:CorpusIter38', 'acet-ss-zoom-extents fits VIEWCTR/VIEWSIZE to selection; ArrowheadBlock/Type on DIMENSION; Document.MenuBar/ObjectID throw catchable COM error', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq l1 (entmakex '((0 . "LINE") (8 . "0") (10 10 20 0) (11 30 40 0))))
+      (setq ss (ssadd l1))
+      (acet-ss-zoom-extents ss)
+      (setq vc (getvar "VIEWCTR"))
+      (command "_.DIMLINEAR" '(0 0) '(10 0) '(5 2))
+      (setq dm (vlax-ename->vla-object (entlast)))
+      (vla-put-ArrowheadType dm 1)
+      (vla-put-ArrowheadBlock dm "_DOT")
+      (list vc (vla-get-ArrowheadType dm) (vla-get-ArrowheadBlock dm)
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-get-MenuBar (list doc)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-get-ObjectID (list doc)))
+        (getvar "WSCURRENT") (getvar "SYSMON"))
+    `);
+    assert(r.formatted === '((20.0 30.0 0.0) 1 "_DOT" T T "Drafting & Annotation" 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER38-ACET-ZOOM-ARROWHEAD-COM', 'acet-ss-zoom-extents / ArrowheadBlock / Document COM unknown-name errors'));
 }

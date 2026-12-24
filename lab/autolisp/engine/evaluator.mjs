@@ -129,7 +129,8 @@ export class Evaluator {
   async invokeCommand(cmdName) {
     const symName = cmdName.toUpperCase().startsWith('C:') ? cmdName.toUpperCase() : `C:${cmdName.toUpperCase()}`;
     const fn = this.env.get(symName);
-    if (isNil(fn) || (fn.tag !== 'USUBR' && fn.tag !== 'SUBR')) {
+    const isListFn = (v) => v && v.tag === 'CONS' && (isNil(v.car) || (v.car.tag === 'CONS' && v.car.car?.tag === 'SYM'));
+    if (isNil(fn) || (fn.tag !== 'USUBR' && fn.tag !== 'SUBR' && !isListFn(fn))) {
       throw new LispError(`Unknown command "${cmdName}" (${symName} is not defined)`);
     }
     try {
@@ -208,8 +209,7 @@ export class Evaluator {
           case 'LAMBDA': {
             return this._makeLambda(tail, loc);
           }
-          case 'DEFUN':
-          case 'DEFUN-Q': {
+          case 'DEFUN': {
             const parts = listToArray(tail);
             if (parts.length < 2 || parts[0].tag !== 'SYM') {
               throw new LispError('Malformed defun', { file: loc.file, line: loc.line, stack: this._stackCopy() });
@@ -219,6 +219,17 @@ export class Evaluator {
             const body = parts.slice(2);
             const fn = makeUsubr(name, params, locals, body, loc.file, loc.line);
             this.env.set(name, fn);
+            if (name === '*ERROR*') this.errorFrameDepth = this.callStack.length;
+            return sym(name);
+          }
+          case 'DEFUN-Q': {
+            // Autodesk AutoLISP Reference: defun-q defines a function as a real list ((params / locals) body...)
+            const parts = listToArray(tail);
+            if (parts.length < 2 || parts[0].tag !== 'SYM') {
+              throw new LispError('Malformed defun-q', { file: loc.file, line: loc.line, stack: this._stackCopy() });
+            }
+            const name = parts[0].name;
+            this.env.set(name, tail.cdr);
             if (name === '*ERROR*') this.errorFrameDepth = this.callStack.length;
             return sym(name);
           }
@@ -428,9 +439,14 @@ export class Evaluator {
         file: callLoc?.file || '<eval>', line: callLoc?.line || 0, stack: this._stackCopy()
       });
     }
-    // Support quoted lambda passed to apply/mapcar/vl-sort e.g. '(lambda (a b) (< a b))
-    if (fn.tag === 'CONS' && fn.car?.tag === 'SYM' && fn.car.name === 'LAMBDA') {
-      fn = this._makeLambda(fn.cdr, callLoc || { file: '<lambda>', line: 0 });
+    // Support quoted lambda '(lambda (a b) ...) AND defun-q list functions '((a b / loc) body...)
+    if (fn.tag === 'CONS') {
+      if (fn.car?.tag === 'SYM' && fn.car.name === 'LAMBDA') {
+        fn = this._makeLambda(fn.cdr, callLoc || { file: '<lambda>', line: 0 });
+      } else if (isNil(fn.car) || (fn.car.tag === 'CONS' && fn.car.car?.tag === 'SYM')) {
+        fn = this._makeLambda(fn, callLoc || { file: '<defun-q>', line: 0 });
+        fn.name = fnName;
+      }
     }
 
     if (fn.tag === 'SUBR') {
@@ -484,7 +500,8 @@ export class Evaluator {
         const ownsErrorHandler = hasLocalError || this.errorFrameDepth === myDepth;
         if (ownsErrorHandler && !(err instanceof UnsupportedError) && !(err instanceof StepLimitError)) {
           const errFn = this.env.get('*ERROR*');
-          if (errFn && (errFn.tag === 'USUBR' || errFn.tag === 'SUBR')) {
+          const errCallable = errFn && (errFn.tag === 'USUBR' || errFn.tag === 'SUBR' || (errFn.tag === 'CONS' && (isNil(errFn.car) || (errFn.car.tag === 'CONS' && errFn.car.car?.tag === 'SYM'))));
+          if (errCallable) {
             this.env.set('*ERROR*', NIL);
             this.errorFrameDepth = -1;
             try {

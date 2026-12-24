@@ -83,7 +83,10 @@ export class AutoLispSession {
     this.clipboardText = '';
     this.plotState = { numberOfCopies: 1, quietErrorMode: true, batchPlotProgress: false, layoutsToPlot: [] };
     this.acetErrorStack = [];
-    this.menuGroups = new Map([['ACAD', { name: 'ACAD', fileName: 'acad.cuix', toolbars: new Map() }]]);
+    const defaultMenus = ['&File', '&Edit', '&View', '&Insert', '&Format', '&Tools', '&Draw', '&Dimension', '&Modify', '&Help']
+      .map(name => ({ name, items: [], menuGroup: 'ACAD', shortcutMenu: false, tagString: name }));
+    this.menuGroups = new Map([['ACAD', { name: 'ACAD', fileName: 'acad.cuix', toolbars: new Map(), menus: new Map(defaultMenus.map(m => [m.name.toUpperCase(), m])) }]]);
+    this.menuBar = [...defaultMenus];
     this.reactors = [];
     this.tracedFunctions = new Set();
     this.preferences = {
@@ -116,6 +119,7 @@ export class AutoLispSession {
         displayScrollBars: false,
         historyLines: 400,
         layoutCreateViewport: true,
+        displayLayoutTabs: true,
         autoTrackingVecColor: 16777215
       },
       openSave: { autoSaveInterval: 10, saveAsType: 64, createBackup: true },
@@ -134,7 +138,7 @@ export class AutoLispSession {
         fullScreenTrackingVector: true,
         alignmentPointAcquisition: 0
       },
-      output: { defaultOutputDevice: 'DWG To PDF.pc3', defaultPlotStyleTable: 'acad.ctb' },
+      output: { defaultOutputDevice: 'DWG To PDF.pc3', defaultPlotStyleTable: 'acad.ctb', useLastPlotSettings: false },
       user: { shortcutMenuDisplay: true }
     };
     this.initget = { bits: 0, keywords: '' };

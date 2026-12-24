@@ -13,7 +13,7 @@ import {
 import {
   getDxfValue, dist3, dist2, ucsToWcs, wcsToUcs, ocsToWcs, wcsToOcs,
   intersectLineLine2D, entityBoundingBox, normAngle, extractLwPolyVerts, curveClosestPointTo,
-  curveEndParam, curveDistAtParam, curveArea
+  curveStartParam, curveEndParam, curvePointAtParam, curveDistAtParam, curveArea
 } from './geometry.mjs';
 import {
   wcmatch, compileFilter, parseSsgetMode, entityInBox, entityInPolygon, entityHitByFence, entityNearPoint
@@ -614,7 +614,7 @@ export function registerCoreBuiltins(env, session) {
     if (typeof val === 'string') return makeStr(val);
     if (Array.isArray(val)) return jsToPoint(val, val.length === 2);
     if (typeof val === 'number') {
-      const realVars = new Set(['TEXTSIZE', 'DIMSCALE', 'LTSCALE', 'ANGBASE', 'VIEWSIZE', 'CDATE', 'DATE', 'CPUTICKS', 'ELEVATION', 'THICKNESS', 'AREA', 'PERIMETER', 'DISTANCE', 'LASTANGLE', 'FILLETRAD', 'OFFSETDIST', 'CHAMFERA', 'CHAMFERB', 'DIMTXT', 'DIMASZ', 'DIMEXO', 'DIMEXE', 'DIMGAP', 'DIMLFAC', 'DIMRND', 'DIMALTF', 'DIMDLI', 'CANNOSCALEVALUE', 'PLINEWID', 'CMLSCALE', 'REVCLOUDMINARCLENGTH', 'REVCLOUDMAXARCLENGTH', 'PDSIZE', 'DONUTID', 'DONUTOD', 'HPSCALE', 'HPANG', 'HPGAPTOL', 'CELTSCALE', 'SNAPANG', 'POLARANG', 'USERR1', 'USERR2', 'USERR3', 'USERR4', 'USERR5']);
+      const realVars = new Set(['TEXTSIZE', 'DIMSCALE', 'LTSCALE', 'ANGBASE', 'VIEWSIZE', 'CDATE', 'DATE', 'CPUTICKS', 'TDUSRTIMER', 'ELEVATION', 'THICKNESS', 'AREA', 'PERIMETER', 'DISTANCE', 'LASTANGLE', 'FILLETRAD', 'OFFSETDIST', 'CHAMFERA', 'CHAMFERB', 'DIMTXT', 'DIMASZ', 'DIMEXO', 'DIMEXE', 'DIMGAP', 'DIMLFAC', 'DIMRND', 'DIMALTF', 'DIMDLI', 'DIMDLE', 'DIMCEN', 'FACETRES', 'CANNOSCALEVALUE', 'PLINEWID', 'CMLSCALE', 'REVCLOUDMINARCLENGTH', 'REVCLOUDMAXARCLENGTH', 'PDSIZE', 'DONUTID', 'DONUTOD', 'HPSCALE', 'HPANG', 'HPGAPTOL', 'CELTSCALE', 'SNAPANG', 'POLARANG', 'USERR1', 'USERR2', 'USERR3', 'USERR4', 'USERR5']);
       return (realVars.has(key) || !Number.isInteger(val)) ? makeReal(val) : makeInt(val);
     }
     return NIL;
@@ -1619,7 +1619,9 @@ export function registerCoreBuiltins(env, session) {
   def('DEFUN-Q-LIST-REF', ([fnSym]) => {
     if (!fnSym || fnSym.tag !== 'SYM') return NIL;
     const fn = env.get(fnSym.name);
-    if (!fn || fn.tag !== 'USUBR') return NIL;
+    if (!fn || isNil(fn)) return NIL;
+    if (fn.tag === 'CONS') return fn;
+    if (fn.tag !== 'USUBR') return NIL;
     const pList = arrayToList([
       ...fn.params.map(sym),
       ...(fn.locals.length ? [sym('/'), ...fn.locals.map(sym)] : [])
@@ -1628,10 +1630,7 @@ export function registerCoreBuiltins(env, session) {
   });
   def('DEFUN-Q-LIST-SET', ([fnSym, defList]) => {
     if (!fnSym || fnSym.tag !== 'SYM' || isNil(defList) || defList.tag !== 'CONS') return NIL;
-    const parts = listToArray(defList);
-    const { params, locals } = session.evaluator._parseParamList(parts[0]);
-    const body = parts.slice(1);
-    env.set(fnSym.name, { tag: 'USUBR', name: fnSym.name, params, locals, body, file: '<defun-q>', line: 0 });
+    env.set(fnSym.name, defList);
     return fnSym;
   });
   def('ACAD_STRLSORT', ([lst]) => {
@@ -2084,6 +2083,145 @@ export function registerCoreBuiltins(env, session) {
     const a = (ss1 && ss1.tag === 'PICKSET') ? ss1.ids : [];
     const b = new Set((ss2 && ss2.tag === 'PICKSET') ? ss2.ids : []);
     return makePickset(a.filter(id => b.has(id)));
+  });
+  def('ACET-ENT-GEOMEXTENTS', ([ename]) => {
+    if (!ename || ename.tag !== 'ENAME') throw new LispError('acet-ent-geomextents: bad argument type');
+    const ent = session.db.getEntityById(ename.id);
+    if (!ent || ent.deleted) return NIL;
+    const bb = entityBoundingBox(ent, session.db);
+    return bb ? arrayToList([jsToPoint(bb.min), jsToPoint(bb.max)]) : NIL;
+  });
+  def('ACET-GEOM-EXTENTS', ([ss]) => {
+    if (!ss || ss.tag !== 'PICKSET' || ss.ids.length === 0) return NIL;
+    let minX = Infinity, minY = Infinity, minZ = Infinity, maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (const id of ss.ids) {
+      const e = session.db.getEntityById(id);
+      if (!e || e.deleted) continue;
+      const bb = entityBoundingBox(e, session.db);
+      if (!bb) continue;
+      minX = Math.min(minX, bb.min[0]); minY = Math.min(minY, bb.min[1]); minZ = Math.min(minZ, bb.min[2] || 0);
+      maxX = Math.max(maxX, bb.max[0]); maxY = Math.max(maxY, bb.max[1]); maxZ = Math.max(maxZ, bb.max[2] || 0);
+    }
+    return Number.isFinite(minX) ? arrayToList([jsToPoint([minX, minY, minZ]), jsToPoint([maxX, maxY, maxZ])]) : NIL;
+  });
+  def('ACET-GEOM-MIDPOINT', ([p1, p2]) => {
+    const a = pointToJs(p1), b = pointToJs(p2);
+    return jsToPoint([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, ((a[2] || 0) + (b[2] || 0)) / 2]);
+  });
+  def('ACET-GEOM-VECTOR-ADD', ([p1, p2]) => {
+    const a = pointToJs(p1), b = pointToJs(p2);
+    return jsToPoint([a[0] + b[0], a[1] + b[1], (a[2] || 0) + (b[2] || 0)]);
+  });
+  def('ACET-GEOM-VECTOR-SUB', ([p1, p2]) => {
+    const a = pointToJs(p1), b = pointToJs(p2);
+    return jsToPoint([a[0] - b[0], a[1] - b[1], (a[2] || 0) - (b[2] || 0)]);
+  });
+  def('ACET-GEOM-VECTOR-SCALE', ([v, s]) => {
+    const a = pointToJs(v), k = numVal(s);
+    return jsToPoint([a[0] * k, a[1] * k, (a[2] || 0) * k]);
+  });
+  def('ACET-GEOM-UNIT-VECTOR', ([p1, p2]) => {
+    const a = pointToJs(p1), b = p2 ? pointToJs(p2) : null;
+    const dx = b ? (b[0] - a[0]) : a[0], dy = b ? (b[1] - a[1]) : a[1], dz = b ? ((b[2] || 0) - (a[2] || 0)) : (a[2] || 0);
+    const len = Math.hypot(dx, dy, dz);
+    return len > 1e-12 ? jsToPoint([dx / len, dy / len, dz / len]) : jsToPoint([0, 0, 0]);
+  });
+  def('ACET-GEOM-DOT-PRODUCT', ([p1, p2]) => {
+    const a = pointToJs(p1), b = pointToJs(p2);
+    return makeReal(a[0] * b[0] + a[1] * b[1] + (a[2] || 0) * (b[2] || 0));
+  });
+  def('ACET-GEOM-CROSS-PRODUCT', ([p1, p2]) => {
+    const a = pointToJs(p1), b = pointToJs(p2);
+    const az = a[2] || 0, bz = b[2] || 0;
+    return jsToPoint([a[1] * bz - az * b[1], az * b[0] - a[0] * bz, a[0] * b[1] - a[1] * b[0]]);
+  });
+  def('ACET-GEOM-VERTEX-LIST', ([ename]) => {
+    if (!ename || ename.tag !== 'ENAME') return NIL;
+    const ent = session.db.getEntityById(ename.id);
+    if (!ent || ent.deleted) return NIL;
+    const t = getDxfValue(ent.dxf, 0);
+    if (t === 'LWPOLYLINE') {
+      const { verts, elevation } = extractLwPolyVerts(ent.dxf);
+      return arrayToList(verts.map(v => jsToPoint([v.x, v.y, elevation || 0])));
+    }
+    if (t === 'LINE') return arrayToList([jsToPoint(getDxfValue(ent.dxf, 10) || [0, 0, 0]), jsToPoint(getDxfValue(ent.dxf, 11) || [0, 0, 0])]);
+    if (t === 'POLYLINE') {
+      const pts = [];
+      for (const sid of (ent.subentities || [])) {
+        const s = session.db.getEntityById(sid);
+        if (s && !s.deleted && getDxfValue(s.dxf, 0) === 'VERTEX') pts.push(jsToPoint(getDxfValue(s.dxf, 10) || [0, 0, 0]));
+      }
+      return arrayToList(pts);
+    }
+    return NIL;
+  });
+  def('ACET-GEOM-OBJECT-POINT-LIST', ([ename, fuzz]) => {
+    if (!ename || ename.tag !== 'ENAME') return NIL;
+    const ent = session.db.getEntityById(ename.id);
+    if (!ent || ent.deleted) return NIL;
+    const t = getDxfValue(ent.dxf, 0);
+    if (t === 'LINE') {
+      return arrayToList([jsToPoint(getDxfValue(ent.dxf, 10) || [0, 0, 0]), jsToPoint(getDxfValue(ent.dxf, 11) || [0, 0, 0])]);
+    }
+    if (t === 'LWPOLYLINE') {
+      const { verts, closed, elevation } = extractLwPolyVerts(ent.dxf);
+      const pts = verts.map(v => jsToPoint([v.x, v.y, elevation || 0]));
+      if (closed && pts.length) pts.push(pts[0]);
+      return arrayToList(pts);
+    }
+    const sp = curveStartParam(ent, session.db);
+    const ep = curveEndParam(ent, session.db);
+    if (sp !== null && ep !== null && ep > sp) {
+      const n = 24;
+      const pts = [];
+      for (let i = 0; i <= n; i++) {
+        const pt = curvePointAtParam(ent, sp + ((ep - sp) * i) / n, session.db);
+        if (pt) pts.push(jsToPoint(pt));
+      }
+      return arrayToList(pts);
+    }
+    const bb = entityBoundingBox(ent, session.db);
+    if (bb) {
+      return arrayToList([
+        jsToPoint([bb.min[0], bb.min[1], bb.min[2] || 0]),
+        jsToPoint([bb.max[0], bb.min[1], bb.min[2] || 0]),
+        jsToPoint([bb.max[0], bb.max[1], bb.max[2] || 0]),
+        jsToPoint([bb.min[0], bb.max[1], bb.max[2] || 0]),
+        jsToPoint([bb.min[0], bb.min[1], bb.min[2] || 0])
+      ]);
+    }
+    return NIL;
+  });
+  def('ACET-SS-VISIBLE', ([ss, flag]) => {
+    if (!ss || ss.tag !== 'PICKSET') return NIL;
+    const hide = isNum(flag) ? flag.value !== 0 : isTruthy(flag);
+    for (const id of ss.ids) {
+      const e = session.db.getEntityById(id);
+      if (e && !e.deleted && !session.db.isLayerLocked(getDxfValue(e.dxf, 8))) {
+        const pair = e.dxf.find(p => p[0] === 60);
+        if (pair) pair[1] = hide ? 1 : 0; else e.dxf.push([60, hide ? 1 : 0]);
+      }
+    }
+    session.db.modified = true;
+    return T_SYM;
+  });
+  def('ACET-SS-ZOOM-EXTENTS', ([ss]) => {
+    if (!ss || ss.tag !== 'PICKSET' || ss.ids.length === 0) return NIL;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const id of ss.ids) {
+      const e = session.db.getEntityById(id);
+      if (!e || e.deleted) continue;
+      const bb = entityBoundingBox(e, session.db);
+      if (!bb) continue;
+      if (bb.min[0] < minX) minX = bb.min[0];
+      if (bb.min[1] < minY) minY = bb.min[1];
+      if (bb.max[0] > maxX) maxX = bb.max[0];
+      if (bb.max[1] > maxY) maxY = bb.max[1];
+    }
+    if (!Number.isFinite(minX)) return NIL;
+    session.db.setSysvar('VIEWCTR', [(minX + maxX) / 2, (minY + maxY) / 2, 0]);
+    session.db.setSysvar('VIEWSIZE', Math.max(1e-3, Math.max(maxX - minX, maxY - minY) * 1.05));
+    return T_SYM;
   });
 
   def('ACET-UI-PICKDIR', ([_msg, startDir]) => {

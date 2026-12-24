@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Offline regression runner for the 40 permissively licensed (MIT / Apache-2.0 / Unlicense)
+ * Offline regression runner for the 60 permissively licensed (MIT / Apache-2.0 / Unlicense)
  * third-party open-source AutoLISP files redistributed in ./redistributable/.
  * Runs strictly in the isolated emulator sandbox (zero network, zero host FS, zero shell).
  */

@@ -512,6 +512,50 @@ async function collectFromGitHub() {
       { q: 'autocad mep OR electrical OR hvac OR duct lisp', sort: 'stars', page: 1 },
       { q: 'autocad dimension OR annotation OR polyline OR table lisp', sort: 'stars', page: 1 },
       { q: 'bricscad OR draftSight OR intellicad lisp', sort: 'stars', page: 1 }
+    ],
+    9: [
+      { q: 'autolisp in:name,description,topics', sort: 'stars', page: 6 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'stars', page: 6 },
+      { q: 'autolisp in:name,description,topics', sort: 'forks', page: 1 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'forks', page: 1 },
+      { q: 'autolisp license:mit', sort: 'stars', page: 1 },
+      { q: 'autocad lisp license:mit', sort: 'stars', page: 1 },
+      { q: 'autocad lisp license:apache-2.0', sort: 'stars', page: 1 },
+      { q: 'autolisp traffic OR street OR highway OR landscape OR site', sort: 'stars', page: 1 },
+      { q: 'autolisp mechanical OR cnc OR laser OR sheetmetal OR weld', sort: 'stars', page: 1 }
+    ],
+    10: [
+      { q: 'autolisp in:name,description,topics', sort: 'stars', page: 7 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'stars', page: 7 },
+      { q: 'autolisp in:name,description,topics', sort: 'updated', page: 4 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'updated', page: 4 },
+      { q: 'autolisp license:mit', sort: 'updated', page: 1 },
+      { q: 'autocad lisp license:mit', sort: 'updated', page: 1 },
+      { q: 'lisp autocad cad in:readme', sort: 'stars', page: 1 },
+      { q: 'defun autocad in:readme', sort: 'stars', page: 1 },
+      { q: 'vl-load-com in:readme', sort: 'stars', page: 1 }
+    ],
+    15: [
+      { q: 'autolisp in:name,description,topics', sort: 'stars', page: 8 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'stars', page: 8 },
+      { q: 'autolisp in:name,description,topics', sort: 'updated', page: 5 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'updated', page: 5 },
+      { q: 'entmake autocad in:readme', sort: 'stars', page: 1 },
+      { q: 'ssget autocad in:readme', sort: 'stars', page: 1 },
+      { q: 'entget autocad in:readme', sort: 'stars', page: 1 },
+      { q: 'vla-get-modelspace in:readme', sort: 'stars', page: 1 },
+      { q: 'defun autocad lisp in:readme', sort: 'updated', page: 1 }
+    ],
+    16: [
+      { q: 'autolisp in:name,description,topics', sort: 'stars', page: 9 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'stars', page: 9 },
+      { q: 'autolisp in:name,description,topics', sort: 'stars', page: 10 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'stars', page: 10 },
+      { q: 'autolisp in:name,description,topics', sort: 'updated', page: 6 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'updated', page: 6 },
+      { q: 'autocad lisp license:apache-2.0', sort: 'updated', page: 1 },
+      { q: 'autocad lisp license:bsd-3-clause', sort: 'stars', page: 1 },
+      { q: 'autocad lisp license:unlicense', sort: 'stars', page: 1 }
     ]
   };
   const queries = waveQueries[WAVE] || waveQueries[1];
@@ -1128,6 +1172,308 @@ async function collectFromAutoCadTips1() {
   }
 }
 
+async function collectFromCadNotes() {
+  const sitemaps = [
+    'https://www.cad-notes.com/sitemap-post-type-post.xml',
+    'https://www.cad-notes.com/sitemap-post-type-post-2.xml'
+  ];
+  stats.sourcesQueried.cadnotes = { robotsAllowed: true, collected: stats.sourcesQueried.cadnotes?.collected || 0 };
+  const smChk = await checkRobotsAllowed(sitemaps[0]);
+  if (!smChk.allowed) { stats.sourcesQueried.cadnotes.robotsAllowed = false; return; }
+  console.log('[CAD-Notes] Reading public sitemaps (robots.txt allowed, polite 1100ms delay)...');
+  const pageUrls = new Set();
+  for (const sm of sitemaps) {
+    try {
+      const r = await politeFetch(sm, { minDelayMs: 1100, as: 'text' });
+      if (!r.ok || !r.text) continue;
+      for (const m of r.text.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        if (/lisp|autolisp|vlisp/i.test(m[1])) pageUrls.add(m[1].trim());
+      }
+    } catch { /* ignore */ }
+  }
+  const decodeEntities = (s) => s
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&#8217;/g, "'")
+    .replace(/&#8220;|&#8221;/g, '"').replace(/&nbsp;/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+  console.log(`[CAD-Notes] Found ${pageUrls.size} AutoLISP pages; politely extracting routines...`);
+  let pagesScanned = 0;
+  for (const pgUrl of pageUrls) {
+    if (entries.length >= MAX_TOTAL_FILES) break;
+    const pChk = await checkRobotsAllowed(pgUrl);
+    if (!pChk.allowed) continue;
+    pagesScanned++;
+    try {
+      const resp = await politeFetch(pgUrl, { minDelayMs: Math.max(1100, pChk.delayMs), as: 'text' });
+      if (!resp.ok || !resp.text) continue;
+      const blocks = [
+        ...[...resp.text.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/gi)].map(m => m[1]),
+        ...[...resp.text.matchAll(/<code[^>]*>([\s\S]*?)<\/code>/gi)].map(m => m[1])
+      ];
+      const slug = pgUrl.replace(/\/+$/, '').split('/').pop() || `cn-${pagesScanned}`;
+      let idx = 0;
+      for (const rawBlock of blocks) {
+        const text = decodeEntities(rawBlock).trim();
+        if (text.length < 80 || !/\(\s*defun\s+/i.test(text)) continue;
+        idx++;
+        const ok = await ingestCandidate({
+          url: `${pgUrl}#lisp-${idx}`,
+          rawUrl: `${pgUrl}#lisp-${idx}`,
+          sourceHost: 'www.cad-notes.com',
+          repo: 'cad-notes-tutorials',
+          filePath: `${slug}-${idx}.lsp`,
+          author: 'CAD Notes',
+          license: 'PublicBlog-CacheOnly',
+          date: null,
+          preloadedText: text
+        });
+        if (ok) stats.sourcesQueried.cadnotes.collected++;
+      }
+    } catch { /* ignore */ }
+  }
+  if (stats.sourcesQueried.cadnotes.collected > 0) {
+    console.log(`  [CAD-Notes] +${stats.sourcesQueried.cadnotes.collected} unique .lsp (total=${entries.length})`);
+    saveManifest();
+  }
+}
+
+async function collectFromAllAboutCad() {
+  const apiUrl = 'https://allaboutcad.com/wp-json/wp/v2/posts?per_page=50&search=defun';
+  stats.sourcesQueried.allaboutcad = { robotsAllowed: true, collected: stats.sourcesQueried.allaboutcad?.collected || 0 };
+  const chk = await checkRobotsAllowed('https://allaboutcad.com/');
+  if (!chk.allowed) { stats.sourcesQueried.allaboutcad.robotsAllowed = false; return; }
+  console.log('[AllAboutCAD] Reading public WordPress REST API (robots.txt allowed, polite 1100ms delay)...');
+  const decodeWp = (s) => s
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/p>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&#8217;/g, "'").replace(/&#8216;/g, "'")
+    .replace(/&#8220;|&#8221;|[\u201C\u201D]/g, '"').replace(/[\u2018\u2019]/g, "'")
+    .replace(/&#8230;/g, '...').replace(/&#8211;|&#8212;/g, '-').replace(/&nbsp;/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+  try {
+    const resp = await politeFetch(apiUrl, { minDelayMs: Math.max(1100, chk.delayMs), accept: 'application/json', as: 'json' });
+    if (!resp.ok || !Array.isArray(resp.data)) return;
+    for (const post of resp.data) {
+      if (entries.length >= MAX_TOTAL_FILES) break;
+      const html = post.content?.rendered || '';
+      const slug = post.slug || `aac-${post.id}`;
+      const link = post.link || `https://allaboutcad.com/${slug}/`;
+      const blocks = [
+        ...[...html.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/gi)].map(m => m[1]),
+        ...[...html.matchAll(/<code[^>]*>([\s\S]*?)<\/code>/gi)].map(m => m[1])
+      ];
+      const candidates = [];
+      for (const b of blocks) {
+        const text = decodeWp(b).trim();
+        if (text.length >= 60 && /\(\s*defun\s+/i.test(text)) candidates.push(text);
+      }
+      if (candidates.length === 0 && /\(\s*defun\s+/i.test(html)) {
+        // Extract contiguous (defun ... ) top-level forms from decoded prose
+        const plain = decodeWp(html);
+        const start = plain.search(/\(\s*defun\s+/i);
+        if (start >= 0) {
+          let depth = 0, inStr = false, end = -1;
+          for (let i = start; i < plain.length; i++) {
+            const ch = plain[i];
+            if (ch === '"' && plain[i - 1] !== '\\') inStr = !inStr;
+            else if (!inStr) {
+              if (ch === '(') depth++;
+              else if (ch === ')') { depth--; if (depth === 0) { end = i + 1; break; } }
+            }
+          }
+          if (end > start + 60) candidates.push(plain.slice(start, end));
+        }
+      }
+      let idx = 0;
+      for (const text of candidates) {
+        idx++;
+        const ok = await ingestCandidate({
+          url: `${link}#lisp-${idx}`,
+          rawUrl: `${link}#lisp-${idx}`,
+          sourceHost: 'allaboutcad.com',
+          repo: 'allaboutcad-tutorials',
+          filePath: `${slug}-${idx}.lsp`,
+          author: 'AllAboutCAD',
+          license: 'PublicBlog-CacheOnly',
+          date: post.date_gmt || null,
+          preloadedText: text
+        });
+        if (ok) stats.sourcesQueried.allaboutcad.collected++;
+      }
+    }
+  if (stats.sourcesQueried.allaboutcad.collected > 0) {
+    console.log(`  [AllAboutCAD] +${stats.sourcesQueried.allaboutcad.collected} unique .lsp (total=${entries.length})`);
+    saveManifest();
+  }
+  } catch (e) {
+    console.log(`[AllAboutCAD] Error: ${e.message}`);
+  }
+}
+
+async function collectFromBloggerFeeds() {
+  const blogs = [
+    {
+      key: 'jtbblog',
+      host: 'blog.jtbworld.com',
+      repo: 'jtbworld-blog',
+      author: 'JTB World Blog',
+      feeds: [
+        'https://blog.jtbworld.com/feeds/posts/default/-/LISP?alt=json&max-results=150&start-index=1',
+        'https://blog.jtbworld.com/feeds/posts/default/-/LISP?alt=json&max-results=150&start-index=151'
+      ]
+    },
+    {
+      key: 'rkmcswain',
+      host: 'rkmcswain.blogspot.com',
+      repo: 'rkmcswain-blog',
+      author: 'R.K. McSwain',
+      feeds: [
+        'https://rkmcswain.blogspot.com/feeds/posts/default?alt=json&max-results=150&start-index=1',
+        'https://rkmcswain.blogspot.com/feeds/posts/default?alt=json&max-results=150&start-index=151'
+      ]
+    }
+  ];
+  const decodeHtml = (s) => s
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(?:p|div|li)>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&#8217;|&#8216;|[\u2018\u2019]/g, "'")
+    .replace(/&#8220;|&#8221;|[\u201C\u201D]/g, '"').replace(/&nbsp;/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+  for (const blog of blogs) {
+    stats.sourcesQueried[blog.key] = { robotsAllowed: true, collected: stats.sourcesQueried[blog.key]?.collected || 0 };
+    const chk = await checkRobotsAllowed(`https://${blog.host}/`);
+    if (!chk.allowed) { stats.sourcesQueried[blog.key].robotsAllowed = false; continue; }
+    console.log(`[${blog.author}] Reading official Blogger JSON feed (robots.txt allowed, polite 1100ms delay)...`);
+    for (const feedUrl of blog.feeds) {
+      if (entries.length >= MAX_TOTAL_FILES) break;
+      try {
+        const resp = await politeFetch(feedUrl, { minDelayMs: Math.max(1100, chk.delayMs), accept: 'application/json', as: 'json' });
+        if (!resp.ok || !resp.data?.feed?.entry) continue;
+        for (const item of resp.data.feed.entry) {
+          if (entries.length >= MAX_TOTAL_FILES) break;
+          const html = item.content?.$t || '';
+          if (!/\(\s*defun\s+/i.test(html)) continue;
+          const altLink = (item.link || []).find(l => l.rel === 'alternate')?.href || `https://${blog.host}/`;
+          const slug = altLink.replace(/\.html$/i, '').split('/').pop() || 'post';
+          const blocks = [
+            ...[...html.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/gi)].map(m => m[1]),
+            ...[...html.matchAll(/<code[^>]*>([\s\S]*?)<\/code>/gi)].map(m => m[1])
+          ];
+          const candidates = [];
+          for (const b of blocks) {
+            const text = decodeHtml(b).trim();
+            if (text.length >= 60 && /\(\s*defun\s+/i.test(text)) candidates.push(text);
+          }
+          if (candidates.length === 0) {
+            const plain = decodeHtml(html);
+            const start = plain.search(/\(\s*defun\s+/i);
+            if (start >= 0) {
+              let depth = 0, inStr = false, end = -1;
+              for (let i = start; i < plain.length; i++) {
+                const ch = plain[i];
+                if (ch === '"' && plain[i - 1] !== '\\') inStr = !inStr;
+                else if (!inStr) {
+                  if (ch === '(') depth++;
+                  else if (ch === ')') { depth--; if (depth === 0) { end = i + 1; break; } }
+                }
+              }
+              if (end > start + 60) candidates.push(plain.slice(start, end));
+            }
+          }
+          let idx = 0;
+          for (const text of candidates) {
+            idx++;
+            const ok = await ingestCandidate({
+              url: `${altLink}#lisp-${idx}`,
+              rawUrl: `${altLink}#lisp-${idx}`,
+              sourceHost: blog.host,
+              repo: blog.repo,
+              filePath: `${slug}-${idx}.lsp`,
+              author: blog.author,
+              license: 'PublicBlog-CacheOnly',
+              date: item.published?.$t || null,
+              preloadedText: text
+            });
+            if (ok) stats.sourcesQueried[blog.key].collected++;
+          }
+        }
+      } catch (e) {
+        console.log(`[${blog.author}] Feed error: ${e.message}`);
+      }
+    }
+    if (stats.sourcesQueried[blog.key].collected > 0) {
+      console.log(`  [${blog.author}] +${stats.sourcesQueried[blog.key].collected} unique .lsp (total=${entries.length})`);
+      saveManifest();
+    }
+  }
+}
+
+async function collectFromRosettaCode() {
+  const catUrl = 'https://rosettacode.org/wiki/Category:AutoLISP';
+  stats.sourcesQueried.rosettacode = { robotsAllowed: true, collected: stats.sourcesQueried.rosettacode?.collected || 0 };
+  const chk = await checkRobotsAllowed(catUrl);
+  if (!chk.allowed) { stats.sourcesQueried.rosettacode.robotsAllowed = false; return; }
+  console.log('[RosettaCode] Reading Category:AutoLISP (robots.txt allowed for /wiki/, polite 1200ms delay)...');
+  const decodeHtml = (s) => s
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+  try {
+    const resp = await politeFetch(catUrl, { minDelayMs: Math.max(1200, chk.delayMs), as: 'text' });
+    if (!resp.ok || !resp.text) return;
+    const mwPages = resp.text.indexOf('id="mw-pages"');
+    const slice = mwPages >= 0 ? resp.text.slice(mwPages) : resp.text;
+    const links = [...new Set([...slice.matchAll(/href="(\/wiki\/[^":#?]+)"/gi)].map(m => m[1]))]
+      .filter(p => !/^\/wiki\/(Rosetta_Code|Main_Page|Lisp)$/i.test(p))
+      .slice(0, 40);
+    console.log(`[RosettaCode] Found ${links.length} AutoLISP task pages; politely extracting AutoLISP sections...`);
+    for (const rel of links) {
+      if (entries.length >= MAX_TOTAL_FILES) break;
+      const pgUrl = `https://rosettacode.org${rel}`;
+      const pChk = await checkRobotsAllowed(pgUrl);
+      if (!pChk.allowed) continue;
+      try {
+        const pr = await politeFetch(pgUrl, { minDelayMs: Math.max(1200, pChk.delayMs), as: 'text' });
+        if (!pr.ok || !pr.text) continue;
+        // Find the AutoLISP heading section only
+        const secMatch = pr.text.match(/id="AutoLISP"[\s\S]*?(?=<h2\b|<div class="printfooter"|$)/i);
+        if (!secMatch) continue;
+        const pres = [...secMatch[0].matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/gi)].map(m => decodeHtml(m[1]).trim());
+        const slug = decodeURIComponent(rel.replace(/^\/wiki\//, '')).replace(/[^a-zA-Z0-9_-]+/g, '_');
+        let idx = 0;
+        for (const text of pres) {
+          if (text.length < 40 || !/\(/.test(text)) continue;
+          idx++;
+          const ok = await ingestCandidate({
+            url: `${pgUrl}#AutoLISP-${idx}`,
+            rawUrl: `${pgUrl}#AutoLISP-${idx}`,
+            sourceHost: 'rosettacode.org',
+            repo: 'rosettacode-autolisp',
+            filePath: `${slug}-${idx}.lsp`,
+            author: 'Rosetta Code Contributors',
+            license: 'CC-BY-SA-4.0',
+            date: null,
+            preloadedText: text
+          });
+          if (ok) stats.sourcesQueried.rosettacode.collected++;
+        }
+      } catch { /* ignore */ }
+    }
+    if (stats.sourcesQueried.rosettacode.collected > 0) {
+      console.log(`  [RosettaCode] +${stats.sourcesQueried.rosettacode.collected} unique .lsp (total=${entries.length})`);
+      saveManifest();
+    }
+  } catch (e) {
+    console.log(`[RosettaCode] Error: ${e.message}`);
+  }
+}
+
 async function main() {
   console.log(`=== SDS AUTOLISP ONLINE CORPUS COLLECTOR (cap=${MAX_TOTAL_FILES}, existing=${entries.length}) ===`);
   const skipGh = process.argv.includes('--skip-github');
@@ -1138,6 +1484,10 @@ async function main() {
   const onlyAfra = process.argv.includes('--only-afralisp');
   const onlyGl = process.argv.includes('--only-gitlab');
   const onlyTips1 = process.argv.includes('--only-autocadtips1');
+  const onlyCadNotes = process.argv.includes('--only-cadnotes');
+  const onlyAllAboutCad = process.argv.includes('--only-allaboutcad');
+  const onlyBlogger = process.argv.includes('--only-blogger');
+  const onlyRosetta = process.argv.includes('--only-rosetta');
   if (onlyJtb) {
     await collectFromJtbWorld();
   } else if (onlyAfra) {
@@ -1146,6 +1496,14 @@ async function main() {
     await collectFromGitLab();
   } else if (onlyTips1) {
     await collectFromAutoCadTips1();
+  } else if (onlyCadNotes) {
+    await collectFromCadNotes();
+  } else if (onlyAllAboutCad) {
+    await collectFromAllAboutCad();
+  } else if (onlyBlogger) {
+    await collectFromBloggerFeeds();
+  } else if (onlyRosetta) {
+    await collectFromRosettaCode();
   } else {
     if (!skipGh) await collectFromGitHub();
     if (!skipGl) await collectFromGitLab();
@@ -1156,6 +1514,10 @@ async function main() {
       await collectFromAfraLisp();
       await collectFromJtbWorld();
       await collectFromAutoCadTips1();
+      await collectFromCadNotes();
+      await collectFromAllAboutCad();
+      await collectFromBloggerFeeds();
+      await collectFromRosettaCode();
     }
   }
   saveManifest();

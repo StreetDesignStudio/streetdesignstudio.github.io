@@ -23,7 +23,7 @@ import { exportDwg } from './dwg-codec.mjs';
 import { exportDxf } from './dxf.mjs';
 
 function normToken(v) {
-  if (v && v.tag === 'STR') return v.value.replace(/^[._]+/, '').toUpperCase();
+  if (v && v.tag === 'STR') return v.value.replace(/^['._]+/, '').toUpperCase();
   return '';
 }
 
@@ -2073,6 +2073,7 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case '-TEXT':
     case 'TEXT':
     case 'DTEXT': {
       const lay = db.getSysvar('CLAYER') || '0';
@@ -2967,6 +2968,13 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     case 'SELECT': {
       const ids = collectEntityIdsFromArgs(db, args, idx);
       db.previousSelection = ids;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'PSELECT': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      db.previousSelection = ids;
+      db.impliedSelection = [...ids];
       return isCmdf ? T_SYM : NIL;
     }
 
@@ -4531,6 +4539,371 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       }
       db.ensureBlock(bname, { basePoint: [0, 0, 0], entities: blkEnts });
       db.addEntity([[0, 'INSERT'], [8, db.getSysvar('CLAYER') || '0'], [2, bname], [10, insPt], [41, 1], [42, 1], [43, 1], [50, 0]]);
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-IMAGE':
+    case 'IMAGE': {
+      // AutoCAD -IMAGE: _D (Detach), _U (Unload), _R (Reload), _A (Attach), _P (Path), _? (List)
+      const opt = idx.i < args.length ? normToken(args[idx.i++]) : '?';
+      if (opt === 'D' || opt === 'DETACH') {
+        const pat = (idx.i < args.length && args[idx.i]?.tag === 'STR') ? args[idx.i++].value : '*';
+        for (const e of db.getTopLevelEntities()) {
+          if (getDxfValue(e.dxf, 0) === 'IMAGE') {
+            const nm = String(getDxfValue(e.dxf, 1) || e.imageName || '');
+            if (wcmatch(nm.toUpperCase(), pat.toUpperCase())) db.entdel(e.id, false);
+          }
+        }
+        const rootDict = db.dictionaries.get(db.rootDictId);
+        const imgEntry = rootDict?.entries.get('ACAD_IMAGE_DICT');
+        if (imgEntry) {
+          const d = db.dictionaries.get(imgEntry.enameId);
+          if (d) {
+            for (const [k, rec] of [...d.entries.entries()]) {
+              if (wcmatch(rec.key.toUpperCase(), pat.toUpperCase())) d.entries.delete(k);
+            }
+          }
+        }
+        db.modified = true;
+      } else if (opt === 'A' || opt === 'ATTACH') {
+        const fpath = (idx.i < args.length && args[idx.i]?.tag === 'STR') ? args[idx.i++].value : 'image.png';
+        const pt = consumePointArg(db, args, idx) || [0, 0, 0];
+        const sc = (idx.i < args.length && isNum(args[idx.i])) ? args[idx.i++].value : 1.0;
+        const rot = (idx.i < args.length && isNum(args[idx.i])) ? args[idx.i++].value : 0.0;
+        const nm = fpath.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '') || 'Image';
+        const img = db.addEntity([[0, 'IMAGE'], [8, db.getSysvar('CLAYER') || '0'], [1, nm], [10, pt], [11, [sc, 0, 0]], [12, [0, sc, 0]], [50, rot]]);
+        img.imagePath = fpath;
+        db.modified = true;
+      } else {
+        while (idx.i < args.length && !isEmptyStr(args[idx.i])) idx.i++;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DIMARC': {
+      const a0 = args[idx.i++];
+      const eid = a0?.tag === 'ENAME' ? a0.id : (a0?.tag === 'CONS' && a0.car?.tag === 'ENAME' ? a0.car.id : null);
+      const locPt = consumePointArg(db, args, idx) || [0, 5, 0];
+      const e = eid ? db.getEntityById(eid) : null;
+      let arcLen = 0;
+      let p1 = [0, 0, 0], p2 = [10, 0, 0];
+      if (e && !e.deleted) {
+        const ep = curveEndParam(e, db);
+        if (ep !== null) arcLen = curveDistAtParam(e, ep, db) || 0;
+        const sp = curveStartParam(e, db);
+        if (sp !== null) p1 = curvePointAtParam(e, sp, db) || p1;
+        if (ep !== null) p2 = curvePointAtParam(e, ep, db) || p2;
+      }
+      db.addEntity([[0, 'DIMENSION'], [8, db.getSysvar('CLAYER') || '0'], [70, 5], [10, locPt], [13, p1], [14, p2], [42, arcLen], [1, '']]);
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DIMORDINATE':
+    case 'DIMORD': {
+      const feat = consumePointArg(db, args, idx) || [0, 0, 0];
+      let isY = false;
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR') {
+        const tok = normToken(args[idx.i]);
+        if (tok === 'X' || tok === 'XDATUM') { isY = false; idx.i++; }
+        else if (tok === 'Y' || tok === 'YDATUM') { isY = true; idx.i++; }
+      }
+      const endPt = consumePointArg(db, args, idx) || [feat[0], feat[1] + 5, feat[2] || 0];
+      const isXDatum = !isY && Math.abs(endPt[1] - feat[1]) >= Math.abs(endPt[0] - feat[0]);
+      const meas = isXDatum ? feat[0] : feat[1];
+      db.addEntity([[0, 'DIMENSION'], [8, db.getSysvar('CLAYER') || '0'], [70, isXDatum ? 70 : 6], [10, [0, 0, 0]], [13, feat], [14, endPt], [42, meas], [1, '']]);
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DIMROTATED': {
+      // AutoCAD DIMROTATED: angleDeg (or 2 pts) -> extPt1 -> extPt2 -> dimLinePt
+      let angleRad = 0;
+      if (idx.i < args.length && isNum(args[idx.i])) {
+        angleRad = args[idx.i++].value * Math.PI / 180;
+      } else if (idx.i < args.length && args[idx.i]?.tag === 'STR' && !isEmptyStr(args[idx.i]) && !Number.isNaN(Number(args[idx.i].value))) {
+        angleRad = Number(args[idx.i++].value) * Math.PI / 180;
+      } else if (idx.i < args.length && isEmptyStr(args[idx.i])) {
+        idx.i++;
+      } else {
+        const ap1 = consumePointArg(db, args, idx);
+        const ap2 = consumePointArg(db, args, idx);
+        if (ap1 && ap2) angleRad = Math.atan2(ap2[1] - ap1[1], ap2[0] - ap1[0]);
+      }
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      const p2 = consumePointArg(db, args, idx) || [10, 0, 0];
+      const loc = consumePointArg(db, args, idx) || [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 + 5, 0];
+      const meas = Math.abs((p2[0] - p1[0]) * Math.cos(angleRad) + (p2[1] - p1[1]) * Math.sin(angleRad));
+      db.addEntity([[0, 'DIMENSION'], [8, db.getSysvar('CLAYER') || '0'], [70, 32], [50, angleRad], [10, loc], [11, loc], [13, p1], [14, p2], [42, meas], [1, '']]);
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DIMREASSOCIATE': {
+      // AutoCAD DIMREASSOCIATE: <dims...> "" [osnap pt1] [osnap pt2] ...
+      const OSNAP_TOKENS = new Set(['END', 'ENDP', 'MID', 'CEN', 'CENTER', 'INT', 'APPINT', 'EXT', 'INS', 'PER', 'PERP', 'TAN', 'NEA', 'NEAR', 'NOD', 'NODE', 'QUA', 'QUAD', 'NON', 'NONE', 'M2P', 'MTP', 'FROM']);
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const pts = [];
+      while (idx.i < args.length) {
+        const cur = args[idx.i];
+        if (isEmptyStr(cur)) { idx.i++; continue; }
+        if (cur?.tag === 'STR' && OSNAP_TOKENS.has(normToken(cur))) { idx.i++; continue; }
+        const pt = consumePointArg(db, args, idx);
+        if (pt) pts.push(pt);
+        else idx.i++;
+      }
+      let pi = 0;
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted || getDxfValue(e.dxf, 0) !== 'DIMENSION') continue;
+        if (db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+        const dimType = (getDxfValue(e.dxf, 70) || 0) & 7;
+        if ((dimType === 3 || dimType === 4) && pi < pts.length) {
+          setDxfPair(e.dxf, 15, pts[pi++]);
+        } else {
+          if (pi < pts.length) setDxfPair(e.dxf, 13, pts[pi++]);
+          if (pi < pts.length) setDxfPair(e.dxf, 14, pts[pi++]);
+        }
+        e.associative = true;
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-PAN':
+    case 'PAN': {
+      const p1 = consumePointArg(db, args, idx);
+      const p2 = consumePointArg(db, args, idx);
+      const ctr = db.getSysvar('VIEWCTR') || [0, 0, 0];
+      if (p1 && p2) {
+        db.setSysvar('VIEWCTR', [ctr[0] - (p2[0] - p1[0]), ctr[1] - (p2[1] - p1[1]), ctr[2] || 0]);
+      } else if (p1) {
+        db.setSysvar('VIEWCTR', [ctr[0] - p1[0], ctr[1] - p1[1], ctr[2] || 0]);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ATTIPEDIT': {
+      const a0 = args[idx.i++];
+      const eid = a0?.tag === 'ENAME' ? a0.id : (a0?.tag === 'CONS' && a0.car?.tag === 'ENAME' ? a0.car.id : null);
+      const newVal = (idx.i < args.length && args[idx.i]?.tag === 'STR') ? args[idx.i++].value : null;
+      const e = eid ? db.getEntityById(eid) : null;
+      if (e && !e.deleted && newVal !== null && getDxfValue(e.dxf, 0) === 'ATTRIB' && !db.isLayerLocked(getDxfValue(e.dxf, 8))) {
+        setDxfPair(e.dxf, 1, newVal);
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DIMOVERRIDE': {
+      // AutoCAD DIMOVERRIDE: varName val ... "" <ss> "" (or _C Clear <ss> "")
+      const firstOpt = idx.i < args.length ? normToken(args[idx.i]) : '';
+      if (firstOpt === 'C' || firstOpt === 'CLEAR') {
+        idx.i++;
+        const ids = collectEntityIdsFromArgs(db, args, idx);
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          if (e && !e.deleted && getDxfValue(e.dxf, 0) === 'DIMENSION') { delete e.dimOverrides; db.modified = true; }
+        }
+      } else {
+        const overrides = {};
+        while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+          const vn = normToken(args[idx.i++]);
+          if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+            const vv = args[idx.i++];
+            overrides[vn] = isNum(vv) ? vv.value : (vv?.tag === 'STR' ? vv.value : '');
+          }
+        }
+        if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+        const ids = collectEntityIdsFromArgs(db, args, idx);
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          if (e && !e.deleted && getDxfValue(e.dxf, 0) === 'DIMENSION' && !db.isLayerLocked(getDxfValue(e.dxf, 8))) {
+            e.dimOverrides = { ...(e.dimOverrides || {}), ...overrides };
+            db.modified = true;
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MASSPROP': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      let totalArea = 0, totalPerim = 0;
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted) continue;
+        const area = getDxfValue(e.dxf, 0) === 'REGION' ? (e.regionData?.area ?? 0) : Math.abs(curveArea(e, db) || 0);
+        const ep = curveEndParam(e, db);
+        const perim = getDxfValue(e.dxf, 0) === 'REGION' ? (e.regionData?.perimeter ?? 0) : (ep !== null ? (curveDistAtParam(e, ep, db) || 0) : 0);
+        totalArea += area;
+        totalPerim += perim;
+      }
+      db.setSysvar('AREA', totalArea);
+      db.setSysvar('PERIMETER', totalPerim);
+      session.print(`\n ----------------   REGIONS   ----------------\nArea:                    ${totalArea.toFixed(4)}\nPerimeter:               ${totalPerim.toFixed(4)}\n`);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SYSWINDOWS': {
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) idx.i++;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'GRAPHSCR':
+    case 'TEXTSCR': {
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'LIMITS': {
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR') {
+        const tok = normToken(args[idx.i]);
+        if (tok === 'ON') { db.setSysvar('LIMCHECK', 1); idx.i++; return isCmdf ? T_SYM : NIL; }
+        if (tok === 'OFF') { db.setSysvar('LIMCHECK', 0); idx.i++; return isCmdf ? T_SYM : NIL; }
+      }
+      if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const p1 = consumePointArg(db, args, idx);
+        if (p1) db.setSysvar('LIMMIN', [p1[0], p1[1]]);
+      } else if (idx.i < args.length) {
+        idx.i++;
+      }
+      if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const p2 = consumePointArg(db, args, idx);
+        if (p2) db.setSysvar('LIMMAX', [p2[0], p2[1]]);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-REFEDIT':
+    case 'REFEDIT': {
+      // AutoCAD REFEDIT: select block reference -> enter in-place block editing, set REFEDITNAME
+      const a0 = args[idx.i++];
+      const eid = a0?.tag === 'ENAME' ? a0.id : (a0?.tag === 'CONS' && a0.car?.tag === 'ENAME' ? a0.car.id : null);
+      const ent = eid ? db.getEntityById(eid) : null;
+      if (ent && !ent.deleted && getDxfValue(ent.dxf, 0) === 'INSERT') {
+        const bname = ent.effectiveName || getDxfValue(ent.dxf, 2) || '';
+        if (bname && db.tables.BLOCK.has(bname.toUpperCase())) {
+          db.enterBlockEditor(bname);
+          db.setSysvar('REFEDITNAME', bname);
+        }
+      }
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) idx.i++;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'REFCLOSE': {
+      const opt = idx.i < args.length ? normToken(args[idx.i++]) : 'S';
+      if (db.blockEditor) {
+        if (opt === 'D' || opt === 'DISCARD') db.closeBlockEditor(false);
+        else { db.saveBlockEditor(); db.closeBlockEditor(true); }
+      }
+      db.setSysvar('REFEDITNAME', '');
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'VSCURRENT': {
+      const vs = (idx.i < args.length && args[idx.i]?.tag === 'STR' && args[idx.i].value) ? args[idx.i++].value : '2DWireframe';
+      db.setSysvar('VSSTYLE', vs);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-IMAGEATTACH':
+    case 'IMAGEATTACH': {
+      const fpath = (idx.i < args.length && args[idx.i]?.tag === 'STR') ? args[idx.i++].value : 'image.png';
+      const pt = consumePointArg(db, args, idx) || [0, 0, 0];
+      const sc = (idx.i < args.length && isNum(args[idx.i])) ? args[idx.i++].value : 1.0;
+      const rot = (idx.i < args.length && isNum(args[idx.i])) ? args[idx.i++].value : 0.0;
+      const nm = fpath.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '') || 'Image';
+      const img = db.addEntity([[0, 'IMAGE'], [8, db.getSysvar('CLAYER') || '0'], [1, nm], [10, pt], [11, [sc, 0, 0]], [12, [0, sc, 0]], [13, [10 * sc, 10 * sc]], [50, rot]]);
+      img.imagePath = fpath;
+      img.imageWidth = 10 * sc;
+      img.imageHeight = 10 * sc;
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'IMAGECLIP': {
+      const a0 = args[idx.i++];
+      const eid = a0?.tag === 'ENAME' ? a0.id : (a0?.tag === 'CONS' && a0.car?.tag === 'ENAME' ? a0.car.id : null);
+      const e = eid ? db.getEntityById(eid) : null;
+      const opt = idx.i < args.length ? normToken(args[idx.i++]) : 'N';
+      if (e && !e.deleted && getDxfValue(e.dxf, 0) === 'IMAGE') {
+        if (opt === 'D' || opt === 'DELETE') { delete e.clipBoundary; e.clipped = false; }
+        else if (opt === 'OFF') { e.clipped = false; }
+        else if (opt === 'ON') { e.clipped = true; }
+        else {
+          const pts = [];
+          while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+            const p = consumePointArg(db, args, idx);
+            if (p) pts.push(p); else idx.i++;
+          }
+          e.clipBoundary = pts;
+          e.clipped = true;
+        }
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ARRAYPATH': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const pathArg = args[idx.i++];
+      const pathId = pathArg?.tag === 'ENAME' ? pathArg.id : (pathArg?.tag === 'CONS' && pathArg.car?.tag === 'ENAME' ? pathArg.car.id : null);
+      const pathEnt = pathId ? db.getEntityById(pathId) : null;
+      let spacing = 5.0;
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const tok = normToken(args[idx.i++]);
+        if ((tok === 'I' || tok === 'ITEMS') && idx.i < args.length && isNum(args[idx.i])) {
+          spacing = Math.max(1e-6, args[idx.i++].value);
+        }
+      }
+      if (pathEnt && !pathEnt.deleted && ids.length > 0) {
+        const ep = curveEndParam(pathEnt, db);
+        const totalLen = ep !== null ? (curveDistAtParam(pathEnt, ep, db) || 0) : 0;
+        const p0 = curvePointAtParam(pathEnt, curveStartParam(pathEnt, db) ?? 0, db) || [0, 0, 0];
+        const steps = Math.min(200, Math.floor(totalLen / spacing));
+        for (let k = 1; k <= steps; k++) {
+          const prm = curveParamAtDist(pathEnt, k * spacing, db);
+          const pt = prm !== null ? curvePointAtParam(pathEnt, prm, db) : null;
+          if (!pt) continue;
+          const dx = pt[0] - p0[0], dy = pt[1] - p0[1], dz = (pt[2] || 0) - (p0[2] || 0);
+          for (const id of ids) db.cloneEntity(id, { dx, dy, dz });
+        }
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ROTATE3D': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      let axis = 'Z', basePt = [0, 0, 0];
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR') {
+        const tok = normToken(args[idx.i++]);
+        if (tok === 'X' || tok === 'XAXIS') axis = 'X';
+        else if (tok === 'Y' || tok === 'YAXIS') axis = 'Y';
+        else if (tok === 'Z' || tok === 'ZAXIS') axis = 'Z';
+        basePt = consumePointArg(db, args, idx) || [0, 0, 0];
+      } else {
+        basePt = consumePointArg(db, args, idx) || [0, 0, 0];
+        consumePointArg(db, args, idx); // second axis point
+      }
+      const deg = (idx.i < args.length && isNum(args[idx.i])) ? args[idx.i++].value : Number(args[idx.i++]?.value || 0);
+      const rad = (deg * Math.PI) / 180;
+      const c = Math.cos(rad), s = Math.sin(rad);
+      const [bx, by, bz] = [basePt[0], basePt[1], basePt[2] || 0];
+      let mat;
+      if (axis === 'X') {
+        mat = [[1, 0, 0, 0], [0, c, -s, by - by * c + bz * s], [0, s, c, bz - by * s - bz * c], [0, 0, 0, 1]];
+      } else if (axis === 'Y') {
+        mat = [[c, 0, s, bx - bx * c - bz * s], [0, 1, 0, 0], [-s, 0, c, bz + bx * s - bz * c], [0, 0, 0, 1]];
+      } else {
+        mat = [[c, -s, 0, bx - bx * c + by * s], [s, c, 0, by - bx * s - by * c], [0, 0, 1, 0], [0, 0, 0, 1]];
+      }
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (e && !e.deleted && !db.isLayerLocked(getDxfValue(e.dxf, 8))) db.transformEntityByMatrix(e, mat);
+      }
       db.modified = true;
       return isCmdf ? T_SYM : NIL;
     }

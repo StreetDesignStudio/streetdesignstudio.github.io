@@ -1,59 +1,69 @@
 {
-  "generatedAt": "2026-12-24T08:16:24.914Z",
-  "label": "iter-27-autocadtips1-complete",
-  "durationMs": 63203,
+  "generatedAt": "2026-12-24T09:15:55.004Z",
+  "label": "iter-38-dimreassoc-menus",
+  "durationMs": 78033,
   "overall": {
-    "total": 2719,
-    "parsed": 2691,
-    "parsedPct": 99,
-    "loaded": 2504,
-    "loadedPct": 92.1,
-    "filesWithCommands": 2050,
-    "commandsRun": 1538,
-    "commandsRunPctOfWithCmds": 75,
-    "outcomesProven": 1266,
-    "outcomesProvenPctOfWithCmds": 61.8,
-    "outcomesProvenPctOfTotal": 46.6
+    "total": 3719,
+    "parsed": 3678,
+    "parsedPct": 98.9,
+    "loaded": 3473,
+    "loadedPct": 93.4,
+    "filesWithCommands": 2928,
+    "commandsRun": 2156,
+    "commandsRunPctOfWithCmds": 73.6,
+    "outcomesProven": 1811,
+    "outcomesProvenPctOfWithCmds": 61.9,
+    "outcomesProvenPctOfTotal": 48.7
   },
   "dev80": {
-    "total": 2192,
-    "parsed": 2173,
+    "total": 2976,
+    "parsed": 2949,
     "parsedPct": 99.1,
-    "loaded": 2027,
-    "loadedPct": 92.5,
-    "filesWithCommands": 1658,
-    "commandsRun": 1244,
-    "commandsRunPctOfWithCmds": 75,
-    "outcomesProven": 1023,
-    "outcomesProvenPctOfWithCmds": 61.7,
-    "outcomesProvenPctOfTotal": 46.7
+    "loaded": 2793,
+    "loadedPct": 93.9,
+    "filesWithCommands": 2356,
+    "commandsRun": 1729,
+    "commandsRunPctOfWithCmds": 73.4,
+    "outcomesProven": 1448,
+    "outcomesProvenPctOfWithCmds": 61.5,
+    "outcomesProvenPctOfTotal": 48.7
   },
   "heldOut20": {
-    "total": 527,
-    "parsed": 518,
-    "parsedPct": 98.3,
-    "loaded": 477,
-    "loadedPct": 90.5,
-    "filesWithCommands": 392,
-    "commandsRun": 294,
-    "commandsRunPctOfWithCmds": 75,
-    "outcomesProven": 243,
-    "outcomesProvenPctOfWithCmds": 62,
-    "outcomesProvenPctOfTotal": 46.1
+    "total": 743,
+    "parsed": 729,
+    "parsedPct": 98.1,
+    "loaded": 680,
+    "loadedPct": 91.5,
+    "filesWithCommands": 572,
+    "commandsRun": 427,
+    "commandsRunPctOfWithCmds": 74.7,
+    "outcomesProven": 363,
+    "outcomesProvenPctOfWithCmds": 63.5,
+    "outcomesProvenPctOfTotal": 48.9
   },
   "devErrorKinds": {
-    "CMD_ERROR": 206,
-    "CMD_UNSUPPORTED": 247,
-    "LOAD_LISP_ERROR": 69,
-    "LOAD_UNSUPPORTED": 68,
-    "CMD_STEP_LIMIT": 59,
-    "PARSE_ERROR": 19,
+    "CMD_ERROR": 289,
+    "CMD_UNSUPPORTED": 391,
+    "LOAD_LISP_ERROR": 75,
+    "LOAD_UNSUPPORTED": 71,
+    "CMD_STEP_LIMIT": 86,
+    "PARSE_ERROR": 27,
     "LOAD_STEP_LIMIT": 6,
-    "LOAD_EXIT": 3
+    "LOAD_EXIT": 4
   },
   "topMissingFunctionsDev80": [
     {
+      "key": "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator)",
+      "files": 25,
+      "weightedScore": 50
+    },
+    {
       "key": "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented)",
+      "files": 22,
+      "weightedScore": 22
+    },
+    {
+      "key": "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented)",
       "files": 22,
       "weightedScore": 22
     },
@@ -66,6 +76,21 @@
       "key": "FUNCTION:INCLUDE (AutoLISP function \"INCLUDE\" is not defined/implemented)",
       "files": 15,
       "weightedScore": 15
+    },
+    {
+      "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
+      "files": 14,
+      "weightedScore": 14
+    },
+    {
+      "key": "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator)",
+      "files": 14,
+      "weightedScore": 14
+    },
+    {
+      "key": "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator)",
+      "files": 5,
+      "weightedScore": 10
     },
     {
       "key": "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented)",
@@ -83,12 +108,12 @@
       "weightedScore": 8
     },
     {
-      "key": "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator)",
+      "key": "VLA-GET-CENTROID (AcDbLine.CENTROID)",
       "files": 4,
       "weightedScore": 8
     },
     {
-      "key": "VLA-GET-CENTROID (AcDbLine.CENTROID)",
+      "key": "FUNCTION:DCL-FORM-CLOSE (AutoLISP function \"DCL-FORM-CLOSE\" is not defined/implemented)",
       "files": 4,
       "weightedScore": 8
     },
@@ -103,19 +128,39 @@
       "weightedScore": 7
     },
     {
+      "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
+      "files": 7,
+      "weightedScore": 7
+    },
+    {
       "key": "FUNCTION:DTR (AutoLISP function \"DTR\" is not defined/implemented)",
       "files": 6,
       "weightedScore": 6
     },
     {
-      "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
-      "files": 5,
-      "weightedScore": 5
+      "key": "FUNCTION:VARIANT-VALUE (AutoLISP function \"VARIANT-VALUE\" is not defined/implemented)",
+      "files": 6,
+      "weightedScore": 6
     },
     {
-      "key": "FUNCTION:VARIANT-VALUE (AutoLISP function \"VARIANT-VALUE\" is not defined/implemented)",
-      "files": 5,
-      "weightedScore": 5
+      "key": "FUNCTION:ACT:UNDO-START (AutoLISP function \"ACT:UNDO-START\" is not defined/implemented)",
+      "files": 6,
+      "weightedScore": 6
+    },
+    {
+      "key": "FUNCTION:CMD (AutoLISP function \"CMD\" is not defined/implemented)",
+      "files": 6,
+      "weightedScore": 6
+    },
+    {
+      "key": "FUNCTION:DCL-TREE-ADDPARENT (AutoLISP function \"DCL-TREE-ADDPARENT\" is not defined/implemented)",
+      "files": 3,
+      "weightedScore": 6
+    },
+    {
+      "key": "FUNCTION:DCL-LISTVIEW-ADDCOLUMNS (AutoLISP function \"DCL-LISTVIEW-ADDCOLUMNS\" is not defined/implemented)",
+      "files": 3,
+      "weightedScore": 6
     },
     {
       "key": "FUNCTION:RC:ENV (AutoLISP function \"RC:ENV\" is not defined/implemented)",
@@ -124,6 +169,11 @@
     },
     {
       "key": "FUNCTION:LC:BEGIN-SESSION (AutoLISP function \"LC:BEGIN-SESSION\" is not defined/implemented)",
+      "files": 5,
+      "weightedScore": 5
+    },
+    {
+      "key": "FUNCTION:AG:GETPASSO (AutoLISP function \"AG:GETPASSO\" is not defined/implemented)",
       "files": 5,
       "weightedScore": 5
     },
@@ -148,72 +198,22 @@
       "weightedScore": 4
     },
     {
-      "key": "FUNCTION:ENVIRONMENT (AutoLISP function \"ENVIRONMENT\" is not defined/implemented)",
+      "key": "FUNCTION:LET (AutoLISP function \"LET\" is not defined/implemented)",
       "files": 4,
       "weightedScore": 4
-    },
-    {
-      "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
-      "files": 4,
-      "weightedScore": 4
-    },
-    {
-      "key": "FUNCTION:GTCONFIG:GETVALUE (AutoLISP function \"GTCONFIG:GETVALUE\" is not defined/implemented)",
-      "files": 4,
-      "weightedScore": 4
-    },
-    {
-      "key": "VLA-GETREMOTEFILE",
-      "files": 2,
-      "weightedScore": 4
-    },
-    {
-      "key": "VLA-GETREMOTEFILE (Utility.GETREMOTEFILE)",
-      "files": 2,
-      "weightedScore": 4
-    },
-    {
-      "key": "VLA-GETTEXT (AcDbLine.GETTEXT)",
-      "files": 2,
-      "weightedScore": 4
-    },
-    {
-      "key": "FUNCTION:GETPTTRANS (AutoLISP function \"GETPTTRANS\" is not defined/implemented)",
-      "files": 2,
-      "weightedScore": 4
-    },
-    {
-      "key": "COMMAND:ЯЩИК (AutoCAD native command \"ЯЩИК\" is not implemented in emulator)",
-      "files": 3,
-      "weightedScore": 3
-    },
-    {
-      "key": "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented)",
-      "files": 3,
-      "weightedScore": 3
-    },
-    {
-      "key": "FUNCTION:MEASURELINESEGMENTS (AutoLISP function \"MEASURELINESEGMENTS\" is not defined/implemented)",
-      "files": 2,
-      "weightedScore": 2
-    },
-    {
-      "key": "FUNCTION:RTD (AutoLISP function \"RTD\" is not defined/implemented)",
-      "files": 2,
-      "weightedScore": 2
     }
   ],
   "topTenMissingFunctions": [
+    "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (25 dev files)",
     "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented) (22 dev files)",
+    "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (22 dev files)",
     "FUNCTION:GETDIR (AutoLISP function \"GETDIR\" is not defined/implemented) (20 dev files)",
     "FUNCTION:INCLUDE (AutoLISP function \"INCLUDE\" is not defined/implemented) (15 dev files)",
+    "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator) (14 dev files)",
+    "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator) (14 dev files)",
+    "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (5 dev files)",
     "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented) (9 dev files)",
-    "FUNCTION:RUN-SUITE (AutoLISP function \"RUN-SUITE\" is not defined/implemented) (8 dev files)",
-    "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (8 dev files)",
-    "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (4 dev files)",
-    "VLA-GET-CENTROID (AcDbLine.CENTROID) (4 dev files)",
-    "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented) (7 dev files)",
-    "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP) (7 dev files)"
+    "FUNCTION:RUN-SUITE (AutoLISP function \"RUN-SUITE\" is not defined/implemented) (8 dev files)"
   ],
-  "sandboxExternalCallsBlocked": 5
+  "sandboxExternalCallsBlocked": 11
 }
