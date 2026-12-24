@@ -9,6 +9,12 @@ export class VirtualFileSystem {
     this.clockMs = clockMs; // optional deterministic timestamp function/number
     this.files = new Map(); // normalized lowercase path -> { path, content, mtimeMs }
     this.dirs = new Set(['c:\\', 'c:\\sds_vfs', 'c:\\sds_vfs\\temp', 'c:\\sds_vfs\\work', 'c:\\sds_vfs\\lisp']);
+    this.dirNames = new Map([
+      ['c:\\sds_vfs', 'SDS_VFS'],
+      ['c:\\sds_vfs\\temp', 'TEMP'],
+      ['c:\\sds_vfs\\work', 'WORK'],
+      ['c:\\sds_vfs\\lisp', 'LISP']
+    ]);
     this.openHandles = new Map(); // id -> { path, mode, lines, cursor, buffer, closed }
     this.nextHandleId = 1;
     this.searchPaths = ['C:\\SDS_VFS\\WORK', 'C:\\SDS_VFS\\LISP', 'C:\\SDS_VFS\\TEMP'];
@@ -60,14 +66,19 @@ export class VirtualFileSystem {
     this.dirs.add(cur.toLowerCase());
     for (let i = 1; i < parts.length - 1; i++) {
       cur = (cur.endsWith('\\') ? cur : cur + '\\') + parts[i];
-      this.dirs.add(cur.toLowerCase());
+      const low = cur.toLowerCase();
+      this.dirs.add(low);
+      if (!this.dirNames.has(low)) this.dirNames.set(low, parts[i]);
     }
   }
 
   mkdir(p) {
     const norm = this.normalize(p);
     this.ensureParentDirs(norm + '\\_');
-    this.dirs.add(norm.toLowerCase());
+    const low = norm.toLowerCase();
+    this.dirs.add(low);
+    const segs = norm.replace(/\\+$/, '').split('\\');
+    if (segs.length > 1) this.dirNames.set(low.replace(/\\+$/, ''), segs[segs.length - 1]);
     return true;
   }
 
@@ -241,6 +252,7 @@ export class VirtualFileSystem {
   }
 
   _originalDirCase(lowerPath) {
+    if (this.dirNames.has(lowerPath)) return this.dirNames.get(lowerPath);
     const prefix = lowerPath + '\\';
     for (const rec of this.files.values()) {
       if (rec.path.toLowerCase().startsWith(prefix)) {

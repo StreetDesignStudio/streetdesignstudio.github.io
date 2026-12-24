@@ -3056,18 +3056,43 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case 'MATCHPROP': {
       const srcArg = args[idx.i++];
-      const src = srcArg?.tag === 'ENAME' ? db.getEntityById(srcArg.id) : null;
+      const srcId = srcArg?.tag === 'ENAME' ? srcArg.id
+        : (srcArg?.tag === 'CONS' && srcArg.car?.tag === 'ENAME' ? srcArg.car.id : null);
+      const src = srcId != null ? db.getEntityById(srcId) : null;
       const dstIds = collectEntityIdsFromArgs(db, args, idx);
       if (src && !src.deleted) {
+        const srcType = String(getDxfValue(src.dxf, 0) || '').toUpperCase();
+        const copyOrClear = (d, code) => {
+          const v = getDxfValue(src.dxf, code);
+          if (v !== undefined) setDxfPair(d.dxf, code, v);
+          else {
+            const pIdx = d.dxf.findIndex(p => p[0] === code);
+            if (pIdx >= 0) d.dxf.splice(pIdx, 1);
+          }
+        };
         const lay = getDxfValue(src.dxf, 8);
-        const col = getDxfValue(src.dxf, 62);
-        const lt = getDxfValue(src.dxf, 6);
         for (const id of dstIds) {
           const d = db.getEntityById(id);
           if (!d || d.deleted || db.isLayerLocked(getDxfValue(d.dxf, 8))) continue;
           if (lay) setDxfPair(d.dxf, 8, lay);
-          if (col !== undefined) setDxfPair(d.dxf, 62, col);
-          if (lt !== undefined) setDxfPair(d.dxf, 6, lt);
+          for (const code of [62, 420, 430, 6, 48, 370, 440, 39, 390]) copyOrClear(d, code);
+          const dstType = String(getDxfValue(d.dxf, 0) || '').toUpperCase();
+          if ((srcType === 'TEXT' || srcType === 'MTEXT') && (dstType === 'TEXT' || dstType === 'MTEXT')) {
+            for (const code of [7, 40]) {
+              const v = getDxfValue(src.dxf, code);
+              if (v !== undefined) setDxfPair(d.dxf, code, v);
+            }
+          } else if (srcType === 'LWPOLYLINE' && dstType === 'LWPOLYLINE') {
+            copyOrClear(d, 43);
+          } else if (srcType === 'HATCH' && dstType === 'HATCH') {
+            for (const code of [2, 41, 52]) {
+              const v = getDxfValue(src.dxf, code);
+              if (v !== undefined) setDxfPair(d.dxf, code, v);
+            }
+          } else if (['DIMENSION', 'LEADER', 'MULTILEADER'].includes(srcType) && ['DIMENSION', 'LEADER', 'MULTILEADER'].includes(dstType)) {
+            const v = getDxfValue(src.dxf, 3);
+            if (v !== undefined) setDxfPair(d.dxf, 3, v);
+          }
           db.modified = true;
         }
       }
@@ -5810,6 +5835,45 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case 'NEW':
+    case 'QNEW': {
+      const tplArg = args[idx.i++];
+      const tplPath = (tplArg?.tag === 'STR' && tplArg.value.trim()) ? tplArg.value.trim() : null;
+      let newDb = null;
+      if (tplPath) {
+        const resPath = session.vfs.exists(tplPath) ? session.vfs.normalize(tplPath) : session.vfs.findFile(tplPath);
+        if (resPath) {
+          try {
+            newDb = importDrawing(session.vfs.readBytes(resPath), { name: `Drawing${session.documents.length + 1}.dwg`, clockMs: session.clockMs });
+          } catch {}
+        }
+      }
+      if (!newDb) {
+        newDb = new db.constructor({ name: `Drawing${session.documents.length + 1}.dwg`, titled: false, clockMs: session.clockMs });
+      }
+      const newIdx = session.addDocument(newDb);
+      session.activeDocIndex = newIdx;
+      session.db = newDb;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CAL': {
+      const exprArg = args[idx.i++];
+      const raw = (exprArg?.tag === 'STR') ? exprArg.value.trim() : '';
+      if (!raw) return isCmdf ? T_SYM : NIL;
+      // Safe pure arithmetic & AutoCAD CAL geometry expression parser (zero eval/Function!)
+      const val = evalCalExpr(raw);
+      if (val !== null) {
+        session.lastCalResult = val;
+        if (Array.isArray(val)) {
+          session.print(`\n(${val.map(n => Number(n).toFixed(4)).join(' ')})`);
+        } else {
+          session.print(`\n${val}`);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
     case 'UNDEFINE': {
       const target = args[idx.i++];
       if (target?.tag === 'STR' && target.value.trim()) {
@@ -5857,5 +5921,132 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       throw new UnsupportedError(`COMMAND:${cmdName}`, `AutoCAD native command "${cmdName}" is not implemented in emulator`);
     }
+  }
+}
+
+export function evalCalExpr(src) {
+  const toks = [];
+  let i = 0;
+  while (i < src.length) {
+    const ch = src[i];
+    if (/\s/.test(ch)) { i++; continue; }
+    if (/[0-9.]/.test(ch)) {
+      let s = '';
+      while (i < src.length && /[0-9.eE]/.test(src[i])) {
+        s += src[i++];
+        if ((s.endsWith('e') || s.endsWith('E')) && (src[i] === '+' || src[i] === '-')) s += src[i++];
+      }
+      toks.push({ t: 'NUM', v: Number(s) });
+      continue;
+    }
+    if (/[a-zA-Z_]/.test(ch)) {
+      let s = '';
+      while (i < src.length && /[a-zA-Z0-9_]/.test(src[i])) s += src[i++];
+      toks.push({ t: 'ID', v: s.toLowerCase() });
+      continue;
+    }
+    if ('+-*/^()[],'.includes(ch)) { toks.push({ t: ch, v: ch }); i++; continue; }
+    return null;
+  }
+  let p = 0;
+  const peek = () => toks[p];
+  const next = () => toks[p++];
+  const addV = (a, b, sign) => {
+    if (Array.isArray(a) && Array.isArray(b)) return [a[0] + sign * b[0], a[1] + sign * b[1], (a[2] || 0) + sign * (b[2] || 0)];
+    return Number(a) + sign * Number(b);
+  };
+  const mulV = (a, b) => {
+    if (Array.isArray(a) && typeof b === 'number') return [a[0] * b, a[1] * b, (a[2] || 0) * b];
+    if (typeof a === 'number' && Array.isArray(b)) return [a * b[0], a * b[1], a * (b[2] || 0)];
+    if (Array.isArray(a) && Array.isArray(b)) return a[0] * b[0] + a[1] * b[1] + (a[2] || 0) * (b[2] || 0);
+    return Number(a) * Number(b);
+  };
+  const parseExpr = () => {
+    let v = parseTerm();
+    while (peek() && (peek().t === '+' || peek().t === '-')) {
+      const op = next().t;
+      v = addV(v, parseTerm(), op === '+' ? 1 : -1);
+    }
+    return v;
+  };
+  const parseTerm = () => {
+    let v = parsePow();
+    while (peek() && (peek().t === '*' || peek().t === '/')) {
+      const op = next().t;
+      const r = parsePow();
+      if (op === '*') v = mulV(v, r);
+      else v = Array.isArray(v) ? [v[0] / r, v[1] / r, (v[2] || 0) / r] : (Number(v) / Number(r));
+    }
+    return v;
+  };
+  const parsePow = () => {
+    let v = parseUnary();
+    if (peek()?.t === '^') { next(); v = Math.pow(Number(v), Number(parsePow())); }
+    return v;
+  };
+  const parseUnary = () => {
+    if (peek()?.t === '-') { next(); const v = parseUnary(); return Array.isArray(v) ? [-v[0], -v[1], -(v[2] || 0)] : -Number(v); }
+    if (peek()?.t === '+') { next(); return parseUnary(); }
+    return parsePrimary();
+  };
+  const parsePrimary = () => {
+    const tk = next();
+    if (!tk) return 0;
+    if (tk.t === 'NUM') return tk.v;
+    if (tk.t === '(') { const v = parseExpr(); if (peek()?.t === ')') next(); return v; }
+    if (tk.t === '[') {
+      const coords = [];
+      while (peek() && peek().t !== ']') {
+        coords.push(Number(parseExpr()));
+        if (peek()?.t === ',') next();
+      }
+      if (peek()?.t === ']') next();
+      return [coords[0] || 0, coords[1] || 0, coords[2] || 0];
+    }
+    if (tk.t === 'ID') {
+      if (tk.v === 'pi') return Math.PI;
+      if (peek()?.t === '(') {
+        next();
+        const a = [];
+        while (peek() && peek().t !== ')') {
+          a.push(parseExpr());
+          if (peek()?.t === ',') next();
+        }
+        if (peek()?.t === ')') next();
+        const d2r = Math.PI / 180;
+        switch (tk.v) {
+          case 'sin': return Math.sin(Number(a[0]) * d2r);
+          case 'cos': return Math.cos(Number(a[0]) * d2r);
+          case 'tan': return Math.tan(Number(a[0]) * d2r);
+          case 'asin': return Math.asin(Number(a[0])) / d2r;
+          case 'acos': return Math.acos(Number(a[0])) / d2r;
+          case 'atan': return Math.atan(Number(a[0])) / d2r;
+          case 'sqrt': return Math.sqrt(Number(a[0]));
+          case 'abs': return Array.isArray(a[0]) ? Math.hypot(a[0][0], a[0][1], a[0][2] || 0) : Math.abs(Number(a[0]));
+          case 'round': return Math.round(Number(a[0]));
+          case 'trunc': return Math.trunc(Number(a[0]));
+          case 'exp': return Math.exp(Number(a[0]));
+          case 'ln': return Math.log(Number(a[0]));
+          case 'log': return Math.log10(Number(a[0]));
+          case 'dist': return Array.isArray(a[0]) && Array.isArray(a[1]) ? dist3(a[0], a[1]) : 0;
+          case 'ang': return Array.isArray(a[0]) && Array.isArray(a[1]) ? (normAngle(Math.atan2(a[1][1] - a[0][1], a[1][0] - a[0][0])) / d2r) : 0;
+          case 'plt': return Array.isArray(a[0]) && Array.isArray(a[1]) ? [a[0][0] + (a[1][0] - a[0][0]) * Number(a[2]), a[0][1] + (a[1][1] - a[0][1]) * Number(a[2]), (a[0][2] || 0) + ((a[1][2] || 0) - (a[0][2] || 0)) * Number(a[2])] : [0, 0, 0];
+          case 'pld': {
+            if (!Array.isArray(a[0]) || !Array.isArray(a[1])) return [0, 0, 0];
+            const L = dist3(a[0], a[1]); const t = L > 1e-12 ? Number(a[2]) / L : 0;
+            return [a[0][0] + (a[1][0] - a[0][0]) * t, a[0][1] + (a[1][1] - a[0][1]) * t, (a[0][2] || 0) + ((a[1][2] || 0) - (a[0][2] || 0)) * t];
+          }
+          default: return 0;
+        }
+      }
+      return 0;
+    }
+    return 0;
+  };
+  try {
+    const res = parseExpr();
+    return (Array.isArray(res) || (typeof res === 'number' && Number.isFinite(res))) ? res : null;
+  } catch {
+    return null;
   }
 }

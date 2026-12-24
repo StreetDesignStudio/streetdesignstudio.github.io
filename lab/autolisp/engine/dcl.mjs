@@ -152,12 +152,15 @@ export class DclManager {
       let curCluster = activeClusterKey;
       if (node.attrs && node.attrs.key) {
         const k = node.attrs.key;
+        const initialItems = typeof node.attrs.list === 'string' && node.attrs.list.length > 0
+          ? node.attrs.list.split(/\r?\n/)
+          : [];
         const tile = {
           key: k,
           type: node.type,
           attrs: { ...node.attrs },
           value: node.attrs.value !== undefined ? String(node.attrs.value) : '',
-          items: [],
+          items: initialItems,
           action: node.attrs.action || null,
           clientData: '',
           disabled: node.attrs.is_enabled === false

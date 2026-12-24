@@ -19,7 +19,7 @@ import {
   wcmatch, compileFilter, parseSsgetMode, entityInBox, entityInPolygon, entityHitByFence, entityNearPoint
 } from './selection.mjs';
 import { filenameDirectory, filenameBase, filenameExtension } from './vfs.mjs';
-import { executeNativeCommand } from './commands.mjs';
+import { executeNativeCommand, evalCalExpr } from './commands.mjs';
 import { fireReactors } from './reactors.mjs';
 import { readOne } from './reader.mjs';
 
@@ -1247,16 +1247,20 @@ export function registerCoreBuiltins(env, session) {
     return ig;
   }
 
+  function parsePtAndPrompt(args, defaultPrompt) {
+    let basePt = null, prompt = defaultPrompt;
+    for (const a of args) {
+      if (!a || isNil(a)) continue;
+      if (a.tag === 'STR') prompt = a.value;
+      else if (a.tag === 'CONS') basePt = pointToJs(a);
+      else throw new LispError(`bad argument type: ${formatLisp(a)}`);
+    }
+    return { basePt, prompt };
+  }
+
   def('GETPOINT', async (args) => {
     const ig = consumeInitget();
-    let basePt = null, prompt = 'Specify point: ';
-    if (args.length === 1) {
-      if (args[0].tag === 'STR') prompt = args[0].value;
-      else if (args[0].tag === 'CONS') basePt = pointToJs(args[0]);
-    } else if (args.length >= 2) {
-      basePt = pointToJs(args[0]);
-      if (args[1].tag === 'STR') prompt = args[1].value;
-    }
+    const { basePt, prompt } = parsePtAndPrompt(args, 'Specify point: ');
     session.print(prompt);
     const resp = await session.host.prompt({ kind: 'GETPOINT', prompt, basePt, initget: ig });
     if (resp?.cancelled) throw new CancelError();
@@ -1274,10 +1278,10 @@ export function registerCoreBuiltins(env, session) {
     return pt ? jsToPoint(pt) : NIL;
   });
 
-  def('GETCORNER', async ([basePt, promptArg]) => {
+  def('GETCORNER', async (args) => {
     const ig = consumeInitget();
-    const pt0 = pointToJs(basePt);
-    const prompt = promptArg?.tag === 'STR' ? promptArg.value : 'Specify opposite corner: ';
+    const { basePt: pt0, prompt } = parsePtAndPrompt(args, 'Specify opposite corner: ');
+    if (!pt0) throw new LispError('getcorner requires a base point');
     session.print(prompt);
     const resp = await session.host.prompt({ kind: 'GETCORNER', prompt, basePt: pt0, initget: ig });
     if (resp?.cancelled) throw new CancelError();
@@ -1377,14 +1381,7 @@ export function registerCoreBuiltins(env, session) {
 
   def('GETDIST', async (args) => {
     const ig = consumeInitget();
-    let basePt = null, prompt = '';
-    if (args.length === 1) {
-      if (args[0].tag === 'STR') prompt = args[0].value;
-      else if (args[0].tag === 'CONS') basePt = pointToJs(args[0]);
-    } else if (args.length >= 2) {
-      basePt = pointToJs(args[0]);
-      if (args[1].tag === 'STR') prompt = args[1].value;
-    }
+    const { basePt, prompt } = parsePtAndPrompt(args, '');
     for (let attempt = 0; attempt < 8; attempt++) {
       if (prompt) session.print(prompt);
       const resp = await session.host.prompt({ kind: 'GETDIST', prompt, basePt, initget: ig });
@@ -1418,14 +1415,7 @@ export function registerCoreBuiltins(env, session) {
 
   def('GETANGLE', async (args) => {
     const ig = consumeInitget();
-    let basePt = null, prompt = '';
-    if (args.length === 1) {
-      if (args[0].tag === 'STR') prompt = args[0].value;
-      else if (args[0].tag === 'CONS') basePt = pointToJs(args[0]);
-    } else if (args.length >= 2) {
-      basePt = pointToJs(args[0]);
-      if (args[1].tag === 'STR') prompt = args[1].value;
-    }
+    const { basePt, prompt } = parsePtAndPrompt(args, '');
     if (prompt) session.print(prompt);
     const resp = await session.host.prompt({ kind: 'GETANGLE', prompt, basePt, initget: ig });
     if (resp?.cancelled) throw new CancelError();
@@ -1538,17 +1528,37 @@ export function registerCoreBuiltins(env, session) {
     return NIL;
   });
 
-  def('GRVECS', ([vlist]) => {
+  def('GRVECS', ([vlist, trans]) => {
     const items = listToArray(vlist);
+    let mat = null;
+    if (trans && !isNil(trans)) {
+      const rows = listToArray(trans).map(r => listToArray(r).map(x => numVal(x)));
+      if (rows.length >= 3 && rows[0].length >= 4) mat = rows;
+    }
+    const xform = (pt) => {
+      if (!mat) return pt;
+      const [x, y, z = 0] = pt;
+      return [
+        mat[0][0] * x + mat[0][1] * y + mat[0][2] * z + mat[0][3],
+        mat[1][0] * x + mat[1][1] * y + mat[1][2] * z + mat[1][3],
+        mat[2][0] * x + mat[2][1] * y + mat[2][2] * z + mat[2][3]
+      ];
+    };
     let col = 7;
     let i = 0;
     while (i < items.length) {
       if (isNum(items[i])) {
         col = items[i++].value;
       } else if (i + 1 < items.length && items[i].tag === 'CONS' && items[i + 1].tag === 'CONS') {
-        const p1 = ucsToWcs(pointToJs(items[i]), session.db.getUcs(), false);
-        const p2 = ucsToWcs(pointToJs(items[i + 1]), session.db.getUcs(), false);
-        session.transientGraphics.push({ kind: 'LINE', p1, p2, color: col });
+        const p1 = ucsToWcs(xform(pointToJs(items[i])), session.db.getUcs(), false);
+        const p2 = ucsToWcs(xform(pointToJs(items[i + 1])), session.db.getUcs(), false);
+        if (col === 0) {
+          session.transientGraphics = session.transientGraphics.filter(g =>
+            !(dist2(g.p1, p1) < 1e-6 && dist2(g.p2, p2) < 1e-6)
+          );
+        } else {
+          session.transientGraphics.push({ kind: 'LINE', p1, p2, color: Math.abs(col), highlight: col < 0 });
+        }
         i += 2;
       } else {
         i++;
@@ -1935,14 +1945,7 @@ export function registerCoreBuiltins(env, session) {
     return makeStr(s.startsWith('_') ? s.slice(1) : '_' + s);
   });
   def('GETORIENT', async (args) => {
-    let basePt = null, promptStr = '\nSpecify angle: ';
-    if (args.length === 1) {
-      if (args[0].tag === 'STR') promptStr = args[0].value;
-      else basePt = pointToJs(args[0]);
-    } else if (args.length >= 2) {
-      basePt = pointToJs(args[0]);
-      promptStr = strVal(args[1]);
-    }
+    const { basePt, prompt: promptStr } = parsePtAndPrompt(args, '\nSpecify angle: ');
     const resp = await session.host.prompt({ kind: 'GETANGLE', prompt: promptStr, basePoint: basePt, keywords: session.initget.keywords, bits: session.initget.bits });
     session.initget = { bits: 0, keywords: '' };
     if (!resp || resp.cancelled) throw new CancelError('Function cancelled');
@@ -3278,5 +3281,11 @@ export function registerCoreBuiltins(env, session) {
   def('VL-LIST-EXPORTED-FUNCTIONS', () => {
     const arr = [...(session.exportedFunctions || [])].map(makeStr);
     return arr.length ? arrayToList(arr) : NIL;
+  });
+  def('CAL', ([expr]) => {
+    const val = evalCalExpr(strVal(expr, 'cal'));
+    if (val === null) return NIL;
+    if (Array.isArray(val)) return jsToPoint(val);
+    return Number.isInteger(val) && Math.abs(val) <= 2147483647 ? makeInt(val) : makeReal(val);
   });
 }

@@ -302,6 +302,7 @@ export function curveStartParam(ent, db) {
     case 'POLYLINE': return 0.0;
     case 'ELLIPSE': return getDxfValue(ent.dxf, 41) ?? 0.0;
     case 'SPLINE': return extractSplineData(ent).uMin;
+    case 'RAY': return 0.0;
     default: return null;
   }
 }
@@ -344,8 +345,8 @@ export function curveIsClosed(ent, db) {
     return ((getDxfValue(ent.dxf, 70) || 0) & 1) === 1;
   }
   if (t === 'ELLIPSE') {
-    const sp = getDxfValue(ent.dxf, 41) ?? 0.0;
-    const ep = getDxfValue(ent.dxf, 42) ?? TWO_PI;
+    const sp = curveStartParam(ent, db);
+    const ep = curveEndParam(ent, db);
     return Math.abs((ep - sp) - TWO_PI) < 1e-6;
   }
   if (t === 'SPLINE') return ((getDxfValue(ent.dxf, 70) || 0) & 1) === 1;
@@ -354,6 +355,13 @@ export function curveIsClosed(ent, db) {
 
 export function curvePointAtParam(ent, param, db) {
   const t = getDxfValue(ent.dxf, 0);
+  if (t === 'RAY' || t === 'XLINE') {
+    if (t === 'RAY' && param < -1e-6) return null;
+    const p0 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const d = vNorm(getDxfValue(ent.dxf, 11) || [1, 0, 0]);
+    const u = (t === 'RAY' && param < 0) ? 0 : param;
+    return vAdd(p0, vScale(d, u));
+  }
   const spB = curveStartParam(ent, db);
   const epB = curveEndParam(ent, db);
   if (spB === null || epB === null) return null;
@@ -432,6 +440,10 @@ export function curveFirstDeriv(ent, param, db) {
       const p0 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
       const p1 = getDxfValue(ent.dxf, 11) || [0, 0, 0];
       return vNorm(vSub(p1, p0));
+    }
+    case 'RAY':
+    case 'XLINE': {
+      return vNorm(getDxfValue(ent.dxf, 11) || [1, 0, 0]);
     }
     case 'CIRCLE':
     case 'ARC': {
@@ -591,6 +603,15 @@ export function curveClosestPointTo(ent, pt, extend = false, db = null) {
       const cp = vAdd(p0, vScale(d, f));
       return { point: cp, param: f * L, dist: dist3(p, cp) };
     }
+    case 'RAY':
+    case 'XLINE': {
+      const p0 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+      const d = vNorm(getDxfValue(ent.dxf, 11) || [1, 0, 0]);
+      let u = vDot(vSub(p, p0), d);
+      if (t === 'RAY' && !extend && u < 0) u = 0;
+      const cp = vAdd(p0, vScale(d, u));
+      return { point: cp, param: u, dist: dist3(p, cp) };
+    }
     case 'CIRCLE':
     case 'ARC': {
       const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
@@ -722,7 +743,12 @@ export function curveArea(ent, db) {
       const maj = getDxfValue(ent.dxf, 11) || [1, 0, 0];
       const ratio = getDxfValue(ent.dxf, 40) ?? 1.0;
       const a = vLen(maj);
-      return Math.PI * a * (a * ratio);
+      const b = a * ratio;
+      const sp = curveStartParam(ent, db);
+      const ep = curveEndParam(ent, db);
+      const theta = Math.max(0, Math.min(TWO_PI, ep - sp));
+      if (Math.abs(theta - TWO_PI) < 1e-6) return Math.PI * a * b;
+      return 0.5 * a * b * (theta - Math.sin(theta));
     }
     case 'LWPOLYLINE':
     case 'POLYLINE': {

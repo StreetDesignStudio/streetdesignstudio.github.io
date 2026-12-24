@@ -1775,6 +1775,11 @@ export class DrawingDatabase {
     const target = deleteSrc ? this.entityMap.get(Number(srcId)) : this.cloneEntity(srcId);
     if (!target) return null;
     this.transformEntityByMatrix(target, mat);
+    if (getDxfValue(target.dxf, 0) === 'TEXT' && Number(this.getSysvar('MIRRTEXT') || 0) !== 0) {
+      const p71 = target.dxf.find(p => p[0] === 71);
+      if (p71) p71[1] = (p71[1] || 0) ^ 2;
+      else target.dxf.push([71, 2]);
+    }
     return target;
   }
 

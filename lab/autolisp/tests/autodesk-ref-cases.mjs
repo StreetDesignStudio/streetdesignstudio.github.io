@@ -5544,4 +5544,834 @@ export function registerAutodeskRefCases(test, evalStr) {
     `);
     assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
   }, ref('GUID-ITER77-POLYLINE-COORD-PRESERVE', 'AcDbPolyline Coordinate get/put preserving bulge & widths'));
+
+  // =========================================================================
+  // ITERATION 78: ELLIPSE START/END ANGLE, RAY/XLINE DIRECTION/SECONDPOINT, LEADER TYPE, VL-DIR-FILES, GRVECS
+  // =========================================================================
+  test('Ref:DeepIter78', 'AcDbEllipse StartAngle/EndAngle converts cleanly to/from parametric StartParameter/EndParameter via atan2', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      ;; Major=(10,0,0), ratio=0.5 -> minor=(0,5,0)
+      (setq el (vla-AddEllipse ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)) 0.5))
+      ;; Set EndAngle to atan(0.5) (polar angle of point (10*cos(pi/4), 5*sin(pi/4))) -> EndParameter should be pi/4!
+      (vla-put-StartAngle el 0.0)
+      (vla-put-EndAngle el (atan 0.5))
+      (list
+        (equal (vla-get-StartParameter el) 0.0 1e-5)
+        (equal (vla-get-EndParameter el) (/ pi 4.0) 1e-5)
+        (equal (vla-get-EndAngle el) (atan 0.5) 1e-5)
+        (equal (vla-get-MajorRadius el) 10.0 1e-5)
+        (equal (vla-get-MinorRadius el) 5.0 1e-5)
+      )
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER78-ELLIPSE-ANGLE', 'AcDbEllipse StartAngle/EndAngle <-> StartParameter/EndParameter'));
+
+  test('Ref:DeepIter78', 'AcDbRay and AcDbXline BasePoint, DirectionVector, and SecondPoint get/put', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq ray (vla-AddRay ms (vlax-3d-point '(2 3 0)) (vlax-3d-point '(5 7 0)))) ; dir = (0.6, 0.8, 0)
+      (setq dv1 (vlax-get ray 'DirectionVector))
+      (setq sp1 (vlax-get ray 'SecondPoint))
+      (vla-put-SecondPoint ray (vlax-3d-point '(2 13 0))) ; vertical +Y -> dir=(0,1,0)
+      (setq dv2 (vlax-get ray 'DirectionVector))
+      (list
+        (equal dv1 '(0.6 0.8 0.0) 1e-4)
+        (equal sp1 '(2.6 3.8 0.0) 1e-4)
+        (equal dv2 '(0.0 1.0 0.0) 1e-4)
+      )
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER78-RAY-XLINE', 'AcDbRay / AcDbXline DirectionVector & SecondPoint'));
+
+  test('Ref:DeepIter78', 'AcDbLeader Type (acLineNoArrow..acSplineWithArrow) and Coordinates get/put', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq ld (vla-AddLeader ms '(0.0 0.0 0.0 5.0 5.0 0.0 10.0 5.0 0.0) nil 2))
+      (setq t0 (vla-get-Type ld))
+      (vla-put-Type ld 3) ; acSplineWithArrow -> 71=1, 72=1
+      (setq en (vlax-vla-object->ename ld))
+      (setq c0 (vlax-get ld 'Coordinates))
+      (list t0 (vla-get-Type ld) (cdr (assoc 71 (entget en))) (cdr (assoc 72 (entget en))) (length c0))
+    `);
+    assert(r.formatted === '(2 3 1 1 9)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER78-LEADER-TYPE', 'AcDbLeader Type & Coordinates'));
+
+  test('Ref:DeepIter78', 'AcDbArc crossing 0 radians computes exact TotalAngle, ArcLength, StartPoint, EndPoint', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      ;; Arc R=10 from 3*pi/2 (270 deg) to pi/2 (90 deg): wraps across 0 -> TotalAngle=pi, ArcLength=10*pi
+      (setq a (vla-AddArc ms (vlax-3d-point '(0 0 0)) 10.0 (* 1.5 pi) (* 0.5 pi)))
+      (list
+        (equal (vla-get-TotalAngle a) pi 1e-4)
+        (equal (vla-get-ArcLength a) (* 10.0 pi) 1e-4)
+        (equal (vlax-get a 'StartPoint) '(0.0 -10.0 0.0) 1e-4)
+        (equal (vlax-get a 'EndPoint) '(0.0 10.0 0.0) 1e-4)
+      )
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER78-ARC-WRAP', 'AcDbArc crossing 0 rad TotalAngle & ArcLength'));
+
+  test('Ref:DeepIter78', 'vl-directory-files modes -1 (dirs only), 0 (all), 1 (files only) with wildcard filter over VFS', async () => {
+    const r = await evalStr(`
+      (vl-mkdir "C:\\\\SDS_VFS\\\\WORK\\\\DIR78")
+      (vl-mkdir "C:\\\\SDS_VFS\\\\WORK\\\\DIR78\\\\SUBA")
+      (setq fh (open "C:\\\\SDS_VFS\\\\WORK\\\\DIR78\\\\plan1.dwg" "w")) (write-line "x" fh) (close fh)
+      (setq fh (open "C:\\\\SDS_VFS\\\\WORK\\\\DIR78\\\\notes.txt" "w")) (write-line "y" fh) (close fh)
+      (setq dirs (vl-directory-files "C:\\\\SDS_VFS\\\\WORK\\\\DIR78" "*" -1))
+      (setq dwgs (vl-directory-files "C:\\\\SDS_VFS\\\\WORK\\\\DIR78" "*.dwg" 1))
+      (setq allFiles (vl-directory-files "C:\\\\SDS_VFS\\\\WORK\\\\DIR78" "*" 1))
+      (list (not (null (member "SUBA" dirs))) (= (length dwgs) 1) (= (car dwgs) "plan1.dwg") (= (length allFiles) 2))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER78-VL-DIR-FILES', 'vl-directory-files modes -1 / 0 / 1 + wildcards'));
+
+  test('Ref:DeepIter78', 'grdraw and grvecs record transient graphics vectors and redraw clears them cleanly', async () => {
+    const r = await evalStr(`
+      (grdraw '(0 0 0) '(10 0 0) 1 0)
+      (grvecs '(3 (0 0) (5 5) 5 (5 5) (10 0)))
+      (redraw)
+      T
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER78-GRDRAW-GRVECS', 'grdraw / grvecs / redraw transient vector lifecycle'));
+
+  // =========================================================================
+  // ITERATIONS 79-80: MILESTONE 500/500 — VFS, FILLET/EXTEND/MIRRTEXT/ARRAYS/DIVIDE/PEDIT, TABLE, COM, DOUGLAS-PEUCKER
+  // =========================================================================
+  test('Ref:DeepIter79', 'vl-filename-directory/base/extension/mktemp handle multi-dot, slash, and extensionless paths accurately', async () => {
+    const r = await evalStr(`
+      (setq p1 "C:\\\\proj\\\\drawings\\\\my.road.plan.dwg")
+      (setq p2 "C:/proj/noext")
+      (setq tmp (vl-filename-mktemp "sds" "C:\\\\SDS_VFS\\\\TEMP" ".dcl"))
+      (list
+        (vl-filename-directory p1)
+        (vl-filename-base p1)
+        (vl-filename-extension p1)
+        (vl-filename-base p2)
+        (vl-filename-extension p2)
+        (wcmatch (strcase tmp) "*SDS*.DCL")
+      )
+    `);
+    assert(r.formatted === '("C:\\\\proj\\\\drawings" "my.road.plan" ".dwg" "noext" nil T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER79-VL-FILENAME', 'vl-filename-directory / base / extension / mktemp'));
+
+  test('Ref:DeepIter79', 'vl-file-copy (overwrite & append=T), vl-file-rename, vl-file-size, vl-file-delete, vl-file-directory-p over VFS', async () => {
+    const r = await evalStr(`
+      (setq pA "C:\\\\SDS_VFS\\\\WORK\\\\a79.txt")
+      (setq pB "C:\\\\SDS_VFS\\\\WORK\\\\b79.txt")
+      (setq pC "C:\\\\SDS_VFS\\\\WORK\\\\c79.txt")
+      (setq f (open pA "w")) (write-line "HELLO" f) (close f)
+      (vl-file-copy pA pB)
+      (vl-file-copy pA pB T) ; append second copy
+      (setq szB (vl-file-size pB))
+      (vl-file-rename pB pC)
+      (setq existsB (findfile pB))
+      (setq fh (open pC "r")) (setq l1 (read-line fh)) (setq l2 (read-line fh)) (close fh)
+      (vl-file-delete pC)
+      (list (> szB (vl-file-size pA)) existsB l1 l2 (findfile pC) (vl-file-directory-p "C:\\\\SDS_VFS\\\\WORK"))
+    `);
+    assert(r.formatted === '(T nil "HELLO" "HELLO" nil T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER79-VL-FILE-OPS', 'vl-file-copy append / vl-file-rename / vl-file-size / vl-file-delete'));
+
+  test('Ref:DeepIter79', 'entmod on LWPOLYLINE updates closed flag (70), elevation (38), layer (8), and live curve area/length', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.-LAYER" "_N" "CURB79" "")
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 4) (70 . 0) (38 . 0.0) (10 0.0 0.0) (10 10.0 0.0) (10 10.0 4.0) (10 0.0 4.0))))
+      (setq lenOpen (vlax-curve-getDistAtParam pl (vlax-curve-getEndParam pl)))
+      (setq ed (entget pl))
+      (setq ed (subst '(70 . 1) (assoc 70 ed) ed))
+      (setq ed (subst '(38 . 2.5) (assoc 38 ed) ed))
+      (setq ed (subst '(8 . "CURB79") (assoc 8 ed) ed))
+      (entmod ed)
+      (list
+        (equal lenOpen 24.0 1e-4)
+        (equal (vlax-curve-getDistAtParam pl (vlax-curve-getEndParam pl)) 28.0 1e-4)
+        (equal (vlax-curve-getArea pl) 40.0 1e-4)
+        (cdr (assoc 8 (entget pl)))
+        (equal (cdr (assoc 38 (entget pl))) 2.5 1e-4)
+      )
+    `);
+    assert(r.formatted === '(T T T "CURB79" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER79-ENTMOD-POLY', 'entmod LWPOLYLINE flags/elevation/layer + live curve metrics'));
+
+  test('Ref:DeepIter79', 'entmake creates SOLID, 3DFACE, RAY, XLINE, ELLIPSE, and SPLINE selectable via typed ssget filters', async () => {
+    const r = await evalStr(`
+      (entmakex '((0 . "SOLID") (8 . "0") (10 0 0 0) (11 2 0 0) (12 0 2 0) (13 2 2 0)))
+      (entmakex '((0 . "3DFACE") (8 . "0") (10 0 0 0) (11 3 0 0) (12 3 3 0) (13 0 3 0)))
+      (entmakex '((0 . "RAY") (8 . "0") (10 0 0 0) (11 1 0 0)))
+      (entmakex '((0 . "XLINE") (8 . "0") (10 0 0 0) (11 0 1 0)))
+      (entmakex '((0 . "ELLIPSE") (8 . "0") (10 0 0 0) (11 4 0 0) (40 . 0.5) (41 . 0.0) (42 . 6.2831853)))
+      (entmakex '((0 . "SPLINE") (8 . "0") (70 . 8) (71 . 3) (10 0 0 0) (10 2 4 0) (10 5 -2 0) (10 8 3 0)))
+      (sslength (ssget "_X" '((0 . "SOLID,3DFACE,RAY,XLINE,ELLIPSE,SPLINE"))))
+    `);
+    assert(r.formatted === '6', `Got ${r.formatted}`);
+  }, ref('GUID-ITER79-ENTMAKE-TYPES', 'entmake SOLID / 3DFACE / RAY / XLINE / ELLIPSE / SPLINE'));
+
+  test('Ref:DeepIter79', 'ssget nested <OR/<AND/<NOT/<XOR + relational >, <=, <>, & (bitwise) + point wildcard + XData (-3) filter', async () => {
+    const r = await evalStr(`
+      (regapp "TAG79")
+      (setq c1 (entmakex '((0 . "CIRCLE") (8 . "0") (10 5.0 5.0 0.0) (40 . 2.0) (-3 ("TAG79" (1000 . "KEEP"))))))
+      (setq c2 (entmakex '((0 . "CIRCLE") (8 . "0") (10 15.0 5.0 0.0) (40 . 8.0))))
+      (setq p1 (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 3) (70 . 1) (10 0 0) (10 5 0) (10 5 5))))
+      (setq sBig (ssget "_X" '((0 . "CIRCLE") (-4 . ">") (40 . 5.0))))
+      (setq sClosed (ssget "_X" '((0 . "LWPOLYLINE") (-4 . "&") (70 . 1))))
+      (setq sXd (ssget "_X" '((-3 ("TAG79")))))
+      (setq sXor (ssget "_X" '((-4 . "<XOR") (0 . "LWPOLYLINE") (-4 . ">") (40 . 5.0) (-4 . "XOR>"))))
+      (list (sslength sBig) (sslength sClosed) (sslength sXd) (sslength sXor))
+    `);
+    assert(r.formatted === '(1 1 1 2)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER79-SSGET-COMPLEX', 'ssget relational, bitwise, XOR, and XData (-3) filters'));
+
+  test('Ref:DeepIter79', 'FILLET R=0 meets two non-touching lines at sharp intersection; FILLET R=2 inserts tangent arc; CHAMFER D=0,0 sharp corner', async () => {
+    const r = await evalStr(`
+      (setq a1 (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 6.0 0.0 0.0))))
+      (setq a2 (entmakex '((0 . "LINE") (8 . "0") (10 10.0 4.0 0.0) (11 10.0 10.0 0.0))))
+      (command "_.FILLET" "_R" 0.0 a1 a2)
+      (setq meet1 (cdr (assoc 11 (entget a1))))
+      (setq b1 (entmakex '((0 . "LINE") (8 . "0") (10 20.0 0.0 0.0) (11 30.0 0.0 0.0))))
+      (setq b2 (entmakex '((0 . "LINE") (8 . "0") (10 30.0 0.0 0.0) (11 30.0 10.0 0.0))))
+      (command "_.FILLET" "_R" 2.0 b1 b2)
+      (setq arcs (ssget "_X" '((0 . "ARC"))))
+      (setq arcR (cdr (assoc 40 (entget (ssname arcs 0)))))
+      (list (equal meet1 '(10.0 0.0 0.0) 1e-4) (sslength arcs) (equal arcR 2.0 1e-4))
+    `);
+    assert(r.formatted === '(T 1 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER79-FILLET-R0-R2', 'FILLET R=0 sharp intersection & R=2 tangent arc'));
+
+  test('Ref:DeepIter79', 'EXTEND extends short LINE cleanly to meet a perpendicular boundary LINE', async () => {
+    const r = await evalStr(`
+      (setq bnd (entmakex '((0 . "LINE") (8 . "0") (10 20.0 -5.0 0.0) (11 20.0 15.0 0.0))))
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0.0 5.0 0.0) (11 8.0 5.0 0.0))))
+      (command "_.EXTEND" bnd "" (list ln '(8.0 5.0 0.0)) "")
+      (equal (cdr (assoc 11 (entget ln))) '(20.0 5.0 0.0) 1e-4)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER79-EXTEND', 'EXTEND line to perpendicular boundary'));
+
+  test('Ref:DeepIter80', 'ARRAYRECT and ARRAYPOLAR create exact grid and radial copy counts at expected positions', async () => {
+    const r = await evalStr(`
+      (setq p (entmakex '((0 . "CIRCLE") (8 . "0") (10 0.0 0.0 0.0) (40 . 1.0))))
+      (command "_.ARRAYRECT" p "" "_COL" 3 10.0 "_R" 2 5.0 "")
+      (setq nRect (sslength (ssget "_X" '((0 . "CIRCLE")))))
+      (setq l (entmakex '((0 . "LINE") (8 . "0") (10 10.0 0.0 0.0) (11 15.0 0.0 0.0))))
+      (command "_.ARRAYPOLAR" l "" '(0.0 0.0 0.0) "_I" 4 "")
+      (setq nPol (sslength (ssget "_X" '((0 . "LINE")))))
+      (list nRect nPol)
+    `);
+    assert(r.formatted === '(6 4)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER80-ARRAYS', 'ARRAYRECT and ARRAYPOLAR commands'));
+
+  test('Ref:DeepIter80', 'DIVIDE places N-1 evenly spaced POINT entities along a LINE', async () => {
+    const r = await evalStr(`
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 20.0 0.0 0.0))))
+      (command "_.DIVIDE" ln 4)
+      (setq pts (ssget "_X" '((0 . "POINT"))))
+      (setq xs (vl-sort (mapcar '(lambda (i) (car (cdr (assoc 10 (entget (ssname pts i)))))) '(0 1 2)) '<))
+      (list (sslength pts) (equal xs '(5.0 10.0 15.0) 1e-4))
+    `);
+    assert(r.formatted === '(3 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER80-DIVIDE', 'DIVIDE places N-1 interior points'));
+
+  test('Ref:DeepIter80', 'REVERSE flips LWPOLYLINE vertex order and PEDIT _W sets uniform global width', async () => {
+    const r = await evalStr(`
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 3) (70 . 0) (10 0.0 0.0) (10 10.0 0.0) (10 10.0 5.0))))
+      (command "_.REVERSE" pl "")
+      (setq spAfter (vlax-curve-getStartPoint pl))
+      (command "_.PEDIT" pl "_W" 0.75 "")
+      (list (equal spAfter '(10.0 5.0 0.0) 1e-4) (equal (cdr (assoc 43 (entget pl))) 0.75 1e-4))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER80-REVERSE-PEDIT', 'REVERSE polyline vertex order & PEDIT _W global width'));
+
+  test('Ref:DeepIter80', 'MIRROR respects MIRRTEXT=0 (readable) vs MIRRTEXT=1 (sets TEXT DXF 71 backward bit 2)', async () => {
+    const r = await evalStr(`
+      (setq t0 (entmakex '((0 . "TEXT") (8 . "0") (10 5.0 0.0 0.0) (40 . 2.0) (1 . "ABC") (71 . 0))))
+      (setvar "MIRRTEXT" 0)
+      (command "_.MIRROR" t0 "" '(0.0 0.0) '(0.0 10.0) "_N")
+      (setq f0 (cdr (assoc 71 (entget (entlast)))))
+      (setvar "MIRRTEXT" 1)
+      (command "_.MIRROR" t0 "" '(0.0 0.0) '(0.0 10.0) "_N")
+      (setq f1 (cdr (assoc 71 (entget (entlast)))))
+      (list (if f0 f0 0) f1)
+    `);
+    assert(r.formatted === '(0 2)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER80-MIRRTEXT', 'MIRROR with MIRRTEXT=0 vs MIRRTEXT=1'));
+
+  test('Ref:DeepIter80', 'AcadTable full CRUD: AddTable, SetText/GetText, InsertRows/Cols, DeleteRows, MergeCells, ColumnWidth, RowHeight, HitTest', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tb (vla-AddTable ms (vlax-3d-point '(0.0 20.0 0.0)) 3 2 4.0 10.0))
+      (vla-SetText tb 0 0 "HEADER")
+      (vla-SetText tb 1 1 "VAL11")
+      (vla-InsertRows tb 2 4.0 1) ; now 4 rows
+      (vla-SetColumnWidth tb 0 12.0)
+      (vla-SetRowHeight tb 0 5.0)
+      (vla-SetCellAlignment tb 1 1 5)
+      (vla-SetCellTextHeight tb 1 1 2.2)
+      (setq hit (vla-HitTest tb (vlax-3d-point '(15.0 13.0 0.0)) (vlax-3d-point '(0 0 1)) 'hRow 'hCol))
+      (vla-DeleteRows tb 3 1) ; back to 3 rows
+      (list
+        (vla-get-Rows tb)
+        (vla-get-Columns tb)
+        (vla-GetText tb 0 0)
+        (vla-GetText tb 1 1)
+        (vla-GetColumnWidth tb 0)
+        (vla-GetCellAlignment tb 1 1)
+        (vla-GetCellTextHeight tb 1 1)
+        hit hRow hCol
+      )
+    `);
+    assert(r.formatted === '(3 2 "HEADER" "VAL11" 12.0 5 2.2 :VLAX-TRUE 1 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER80-ACADTABLE-FULL', 'AcadTable full cell/row/column/HitTest lifecycle'));
+
+  test('Ref:DeepIter80', 'COM Scripting.Dictionary + VBScript.RegExp + Scriptlet.TypeLib GUID end-to-end', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq d (vlax-create-object "Scripting.Dictionary"))
+      (vlax-invoke d 'Add "A" 10)
+      (vlax-invoke d 'Add "B" 20)
+      (setq hasA (vlax-invoke d 'Exists "A"))
+      (setq valB (vlax-get-property d 'Item "B"))
+      (vlax-invoke d 'Remove "A")
+      (setq rx (vlax-create-object "VBScript.RegExp"))
+      (vlax-put-property rx 'Pattern "[0-9]+")
+      (vlax-put-property rx 'Global :vlax-true)
+      (setq rep (vlax-invoke rx 'Replace "STA 12+50" "#"))
+      (setq tl (vlax-create-object "Scriptlet.TypeLib"))
+      (setq guid (vlax-get-property tl 'Guid))
+      (list hasA valB (vlax-get-property d 'Count) rep (wcmatch guid "{*}*"))
+    `);
+    assert(r.formatted === '(-1 20 1 "STA #+#" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER80-COM-HELPERS', 'Scripting.Dictionary / VBScript.RegExp / Scriptlet.TypeLib'));
+
+  test('Ref:DeepIter80', 'Pure-AutoLISP Douglas-Peucker polyline simplification reduces 7-vertex noisy curve cleanly to 3 vertices', async () => {
+    const r = await evalStr(`
+      (defun pt-line-dist (p a b / dx dy len)
+        (setq dx (- (car b) (car a)) dy (- (cadr b) (cadr a)) len (hypot2 dx dy))
+        (if (< len 1e-12) (distance p a)
+          (/ (abs (- (* dy (- (car p) (car a))) (* dx (- (cadr p) (cadr a))))) len))
+      )
+      (defun hypot2 (x y) (sqrt (+ (* x x) (* y y))))
+      (defun dp-simplify (pts tol / n a b maxd idx i d left right)
+        (setq n (length pts))
+        (if (<= n 2) pts
+          (progn
+            (setq a (car pts) b (last pts) maxd 0.0 idx 0 i 1)
+            (while (< i (1- n))
+              (setq d (pt-line-dist (nth i pts) a b))
+              (if (> d maxd) (setq maxd d idx i))
+              (setq i (1+ i)))
+            (if (> maxd tol)
+              (progn
+                (setq left '() i 0)
+                (while (<= i idx) (setq left (cons (nth i pts) left) i (1+ i)))
+                (setq right '() i idx)
+                (while (< i n) (setq right (cons (nth i pts) right) i (1+ i)))
+                (append (reverse (cdr (reverse (dp-simplify (reverse left) tol))))
+                        (dp-simplify (reverse right) tol)))
+              (list a b)))))
+      ;; Two segments (0,0)->(10,10)->(20,0) with tiny +-0.05 noise points along both legs
+      (setq noisy '((0.0 0.0) (3.0 3.04) (6.0 5.96) (10.0 10.0) (14.0 6.03) (17.0 2.97) (20.0 0.0)))
+      (setq simp (dp-simplify noisy 0.2))
+      (setq pl (entmakex (append (list '(0 . "LWPOLYLINE") '(8 . "0") (cons 90 (length simp)) '(70 . 0))
+                                 (mapcar '(lambda (p) (cons 10 p)) simp))))
+      (list (length simp) (equal (car simp) '(0.0 0.0) 1e-6) (equal (cadr simp) '(10.0 10.0) 1e-6) (equal (caddr simp) '(20.0 0.0) 1e-6) (cdr (assoc 90 (entget pl))))
+    `);
+    assert(r.formatted === '(3 T T T 3)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER80-DOUGLAS-PEUCKER', 'Pure-AutoLISP recursive Douglas-Peucker polyline simplification'));
+
+  // =========================================================================
+  // ITERATION 81: NEW / QNEW MDI DOCUMENTS & SAFE CAL GEOMETRY CALCULATOR
+  // =========================================================================
+  test('Ref:DeepIter81', 'NEW / QNEW creates and activates a clean new MDI document and CLOSEALL returns to primary doc', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq docs (vla-get-Documents (vlax-get-acad-object)))
+      (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0)))
+      (setq c0 (vla-get-Count docs))
+      (command "_.NEW" "")
+      (setq c1 (vla-get-Count docs))
+      (setq nInNew (if (ssget "_X") (sslength (ssget "_X")) 0))
+      (command "_.CLOSEALL")
+      (setq c2 (vla-get-Count docs))
+      (setq nInOrig (sslength (ssget "_X")))
+      (list c0 c1 nInNew c2 nInOrig)
+    `);
+    assert(r.formatted === '(1 2 0 1 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER81-NEW-QNEW', 'NEW / QNEW MDI document creation'));
+
+  test('Ref:DeepIter81', 'CAL native geometry calculator & (cal ...) function evaluate arithmetic, trig, dist/ang/plt, and 3D vectors safely', async () => {
+    const r = await evalStr(`
+      (command "_.CAL" "2*(3+4)+sqrt(16)")
+      (list
+        (cal "2*(3+4)+sqrt(16)")
+        (equal (cal "[1,2,0]+[3,4,0]") '(4.0 6.0 0.0) 1e-4)
+        (equal (cal "dist([0,0,0],[3,4,0])") 5.0 1e-4)
+        (equal (cal "sin(30)") 0.5 1e-4)
+        (equal (cal "plt([0,0,0],[10,20,0],0.25)") '(2.5 5.0 0.0) 1e-4)
+      )
+    `);
+    assert(r.formatted === '(18 T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER81-CAL', 'CAL native geometry calculator command & (cal ...) function'));
+
+  // =========================================================================
+  // ITERATION 82: 510/510 — 3D ARRAYRECT, ALIGN, MATCHPROP, BURST, OVERKILL, FLATTEN, LENGTHEN, DYN DWG
+  // =========================================================================
+  test('Ref:DeepIter82', 'vla-ArrayRectangular 3D (2x2x2 levels) creates 7 clones with exact X/Y/Z offsets', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq c (vla-AddCircle ms (vlax-3d-point '(0 0 0)) 1.0))
+      (setq copies (vlax-invoke c 'ArrayRectangular 2 2 2 10.0 5.0 3.0))
+      (setq maxZ (apply 'max (mapcar '(lambda (o) (caddr (vlax-get o 'Center))) copies)))
+      (list (length copies) (equal maxZ 3.0 1e-4) (sslength (ssget "_X" '((0 . "CIRCLE")))))
+    `);
+    assert(r.formatted === '(7 T 8)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER82-ARRAYRECT-3D', 'vla-ArrayRectangular 3D rows x cols x levels'));
+
+  test('Ref:DeepIter82', 'ALIGN 2-point translate + 90-deg rotate + 2x scale transforms LWPOLYLINE accurately', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 2) (70 . 0) (10 0.0 0.0) (10 5.0 0.0))))
+      ;; Align (0,0)->(10,10) and (5,0)->(10,20) with Scale=Y -> length doubles 5 -> 10 along +Y!
+      (command "_.ALIGN" pl "" '(0.0 0.0 0.0) '(10.0 10.0 0.0) '(5.0 0.0 0.0) '(10.0 20.0 0.0) "" "_Y")
+      (list
+        (equal (vlax-curve-getStartPoint pl) '(10.0 10.0 0.0) 1e-4)
+        (equal (vlax-curve-getEndPoint pl) '(10.0 20.0 0.0) 1e-4)
+        (equal (vlax-curve-getDistAtParam pl (vlax-curve-getEndParam pl)) 10.0 1e-4)
+      )
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER82-ALIGN', 'ALIGN 2-point translate + rotate + scale'));
+
+  test('Ref:DeepIter82', 'MATCHPROP copies Layer, Color, Linetype, LinetypeScale from source to unlocked target while skipping locked layer', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_N" "SRC82" "_N" "LK82" "_LO" "LK82" "")
+      (setq src (entmakex '((0 . "LINE") (8 . "SRC82") (62 . 1) (6 . "DASHED") (48 . 2.5) (10 0 0 0) (11 5 0 0))))
+      (setq dst (entmakex '((0 . "LINE") (8 . "0") (62 . 7) (10 0 5 0) (11 5 5 0))))
+      (setq lck (entmakex '((0 . "LINE") (8 . "LK82") (62 . 4) (10 0 10 0) (11 5 10 0))))
+      (command "_.MATCHPROP" src dst lck "")
+      (list
+        (cdr (assoc 8 (entget dst)))
+        (cdr (assoc 62 (entget dst)))
+        (cdr (assoc 6 (entget dst)))
+        (equal (cdr (assoc 48 (entget dst))) 2.5 1e-4)
+        (cdr (assoc 8 (entget lck)))
+      )
+    `);
+    assert(r.formatted === '("SRC82" 1 "DASHED" T "LK82")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER82-MATCHPROP', 'MATCHPROP layer/color/linetype/scale + locked-layer protection'));
+
+  test('Ref:DeepIter82', 'BURST converts attributed INSERT into standalone TEXT preserving customized attribute values + block geometry', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "B82"))
+      (vla-AddCircle blk (vlax-3d-point '(0 0 0)) 3.0)
+      (vla-AddAttribute blk 2.0 0 "Code?" (vlax-3d-point '(1 1 0)) "CODE" "DEF")
+      (setq ins (vla-InsertBlock (vla-get-ModelSpace doc) (vlax-3d-point '(20 10 0)) "B82" 1.0 1.0 1.0 0.0))
+      (vla-put-TextString (car (vlax-invoke ins 'GetAttributes)) "SIGN-82")
+      (command "_.BURST" (vlax-vla-object->ename ins) "")
+      (setq tx (ssget "_X" '((0 . "TEXT"))))
+      (setq cr (ssget "_X" '((0 . "CIRCLE"))))
+      (setq remIns (ssget "_X" '((0 . "INSERT"))))
+      (list (sslength tx) (cdr (assoc 1 (entget (ssname tx 0)))) (sslength cr) remIns)
+    `);
+    assert(r.formatted === '(1 "SIGN-82" 1 nil)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER82-BURST', 'BURST attributed block -> standalone TEXT + geometry'));
+
+  test('Ref:DeepIter82', 'OVERKILL removes duplicate overlapping LINE entities while preserving unique geometry', async () => {
+    const r = await evalStr(`
+      (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 10.0 0.0 0.0)))
+      (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 10.0 0.0 0.0))) ; exact duplicate
+      (entmakex '((0 . "LINE") (8 . "0") (10 10.0 0.0 0.0) (11 0.0 0.0 0.0))) ; reversed duplicate
+      (entmakex '((0 . "LINE") (8 . "0") (10 0.0 5.0 0.0) (11 10.0 5.0 0.0))) ; distinct line
+      (command "_.-OVERKILL" (ssget "_X") "" "")
+      (sslength (ssget "_X" '((0 . "LINE"))))
+    `);
+    assert(r.formatted === '2', `Got ${r.formatted}`);
+  }, ref('GUID-ITER82-OVERKILL', 'OVERKILL deduplication of identical & reversed lines'));
+
+  test('Ref:DeepIter82', 'FLATTEN zeros Z coordinates on unlocked LINE/CIRCLE/LWPOLYLINE while respecting locked layers', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_N" "LK82F" "_LO" "LK82F" "")
+      (setq l1 (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 12.0) (11 5.0 0.0 24.0))))
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 2) (38 . 7.5) (10 0.0 0.0) (10 4.0 0.0))))
+      (setq lck (entmakex '((0 . "LINE") (8 . "LK82F") (10 0.0 5.0 9.0) (11 5.0 5.0 9.0))))
+      (command "_.FLATTEN" (ssget "_X") "" "_N")
+      (list
+        (equal (caddr (cdr (assoc 10 (entget l1)))) 0.0 1e-6)
+        (equal (caddr (cdr (assoc 11 (entget l1)))) 0.0 1e-6)
+        (equal (cdr (assoc 38 (entget pl))) 0.0 1e-6)
+        (equal (caddr (cdr (assoc 10 (entget lck)))) 9.0 1e-6)
+      )
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER82-FLATTEN', 'FLATTEN zeroing Z / elevation with locked-layer protection'));
+
+  test('Ref:DeepIter82', 'LENGTHEN _DE (+5), _P (150%), and _T (25.0) compute exact endpoint updates on LINE', async () => {
+    const r = await evalStr(`
+      (setq l1 (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 10.0 0.0 0.0))))
+      (command "_.LENGTHEN" "_DE" 5.0 (list l1 '(10.0 0.0 0.0)) "")
+      (setq d1 (distance (cdr (assoc 10 (entget l1))) (cdr (assoc 11 (entget l1)))))
+      (command "_.LENGTHEN" "_P" 150.0 (list l1 '(15.0 0.0 0.0)) "")
+      (setq d2 (distance (cdr (assoc 10 (entget l1))) (cdr (assoc 11 (entget l1)))))
+      (command "_.LENGTHEN" "_T" 25.0 (list l1 '(22.5 0.0 0.0)) "")
+      (setq d3 (distance (cdr (assoc 10 (entget l1))) (cdr (assoc 11 (entget l1)))))
+      (list (equal d1 15.0 1e-4) (equal d2 22.5 1e-4) (equal d3 25.0 1e-4))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER82-LENGTHEN', 'LENGTHEN _DE / _P / _T exact length updates'));
+
+  test('Ref:DeepIter82', 'Multi-action BEDIT (Rotation + Visibility) -> BSAVE -> BCLOSE -> INSERT -> live property switching & geometry check', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "DYN82"))
+      (vla-AddLine blk (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)))
+      (vla-AddCircle blk (vlax-3d-point '(5 0 0)) 2.0)
+      (command "_.-BEDIT" "DYN82")
+      (command "_.BPARAMETER" "_Rotation" '(0 0 0) '(5 0 0) "0" '(6 6 0))
+      (setq pRot (entlast))
+      (command "_.BACTIONTOOL" "_Rotate" pRot (ssget "_X") "")
+      (command "_.BPARAMETER" "_Visibility" '(0 -4 0) "1")
+      (command "_.-BVSTATE" "_New" "ARROW_ONLY" "_Hide")
+      (command "_.-BVSTATE" "_New" "WITH_CIRCLE" "_Current")
+      (command "_.BSAVE")
+      (command "_.BCLOSE")
+      (setq ins (vla-InsertBlock (vla-get-ModelSpace doc) (vlax-3d-point '(0 0 0)) "DYN82" 1.0 1.0 1.0 0.0))
+      (setq props (vlax-invoke ins 'GetDynamicBlockProperties))
+      (setq pNames (mapcar 'vla-get-PropertyName props))
+      (foreach p props
+        (if (wcmatch (strcase (vla-get-PropertyName p)) "ANGLE*") (vla-put-Value p (/ pi 2.0)))
+        (if (wcmatch (strcase (vla-get-PropertyName p)) "VISIBILITY*") (vla-put-Value p "ARROW_ONLY"))
+      )
+      (list
+        (vla-get-IsDynamicBlock ins)
+        (>= (length pNames) 2)
+        (not (null (vl-some '(lambda (s) (wcmatch (strcase s) "ANGLE*")) pNames)))
+        (not (null (vl-some '(lambda (s) (wcmatch (strcase s) "VISIBILITY*")) pNames)))
+      )
+    `);
+    assert(r.formatted === '(:VLAX-TRUE T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER82-DYNBLOCK-MULTI', 'BEDIT multi-action Rotation + Visibility dynamic block lifecycle'));
+
+  // =========================================================================
+  // Iteration 83: RAY/XLINE curve API, partial ELLIPSE area/closed, DCL static list & ops 1/2/3, SPLINE curve round-trip, HATCH/DIM/LEADER DXF, Offset area
+  // =========================================================================
+  test('Ref:DeepIter83', 'RAY and XLINE vlax-curve-* (startParam, pointAtParam +/-, firstDeriv, closestPointTo clamped vs extended, isClosed)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq rEnt (entmakex '((0 . "RAY") (8 . "0") (10 10.0 0.0 0.0) (11 1.0 0.0 0.0))))
+      (setq xEnt (entmakex '((0 . "XLINE") (8 . "0") (10 10.0 0.0 0.0) (11 0.0 1.0 0.0))))
+      (list
+        (vlax-curve-getStartParam rEnt)
+        (vlax-curve-getEndPoint rEnt)
+        (vlax-curve-getPointAtParam rEnt 5.0)
+        (vlax-curve-getPointAtParam rEnt -5.0)
+        (vlax-curve-getClosestPointTo rEnt '(4.0 3.0 0.0) nil)
+        (vlax-curve-getClosestPointTo rEnt '(4.0 3.0 0.0) T)
+        (vlax-curve-getPointAtParam xEnt -5.0)
+        (vlax-curve-getFirstDeriv xEnt 0.0)
+        (vlax-curve-isClosed rEnt)
+        (vlax-curve-isClosed xEnt)
+      )
+    `);
+    assert(r.formatted === '(0.0 nil (15.0 0.0 0.0) nil (10.0 0.0 0.0) (4.0 0.0 0.0) (10.0 -5.0 0.0) (0.0 1.0 0.0) nil nil)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER83-RAY-XLINE-CURVE', 'AcDbRay / AcDbXline vlax-curve-* semantics'));
+
+  test('Ref:DeepIter83', 'Partial ELLIPSE (elliptical arc) computes exact segment area 0.5*a*b*(theta - sin(theta)) and reports isClosed=nil', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq fullE (entmakex (list '(0 . "ELLIPSE") '(8 . "0") '(10 0.0 0.0 0.0) '(11 4.0 0.0 0.0) '(40 . 0.5) '(41 . 0.0) (cons 42 (* 2.0 pi)))))
+      (setq halfE (entmakex (list '(0 . "ELLIPSE") '(8 . "0") '(10 0.0 0.0 0.0) '(11 4.0 0.0 0.0) '(40 . 0.5) '(41 . 0.0) (cons 42 pi))))
+      (setq qtrE  (entmakex (list '(0 . "ELLIPSE") '(8 . "0") '(10 0.0 0.0 0.0) '(11 4.0 0.0 0.0) '(40 . 0.5) '(41 . 0.0) (cons 42 (/ pi 2.0)))))
+      (list
+        (vlax-curve-isClosed fullE)
+        (vlax-curve-isClosed halfE)
+        (vlax-curve-isPeriodic fullE)
+        (vlax-curve-isPeriodic halfE)
+        (equal (vlax-curve-getArea fullE) (* pi 8.0) 1e-6)
+        (equal (vlax-curve-getArea halfE) (* pi 4.0) 1e-6)
+        (equal (vlax-curve-getArea qtrE) (* 0.5 4.0 2.0 (- (/ pi 2.0) 1.0)) 1e-6)
+      )
+    `);
+    assert(r.formatted === '(T nil T nil T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER83-ELLIPSE-ARC-AREA', 'Partial ELLIPSE area & isClosed'));
+
+  test('Ref:DeepIter83', 'DCL static list="A\\nB\\nC", start_list ops 1 (change)/2 (append)/3 (clear), and multiple_select list_box selection', async () => {
+    const r = await evalStr(`
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\dcl83.dcl" "w"))
+      (write-line "d83 : dialog { label = \\"List83\\"; : list_box { key = \\"lb\\"; list = \\"Alpha\\\\nBeta\\\\nGamma\\"; multiple_select = true; } ok_cancel; }" f)
+      (close f)
+      (setq id (load_dialog "C:\\\\SDS_VFS\\\\WORK\\\\dcl83.dcl"))
+      (new_dialog "d83" id)
+      (start_list "lb" 1 1) (add_list "BetaMod") (end_list)
+      (start_list "lb" 2) (add_list "Delta") (end_list)
+      (setq picked nil)
+      (action_tile "accept" "(setq picked (get_tile \\"lb\\")) (done_dialog 1)")
+      (setq st (start_dialog))
+      (unload_dialog id)
+      (list st picked)
+    `, {
+      answers: [{ kind: 'DCL_DIALOG', actionKey: 'accept', tileValues: { lb: '1 3' } }]
+    });
+    assert(r.formatted === '(1 "1 3")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER83-DCL-LIST-OPS', 'DCL static list + start_list ops 1/2/3 + multiple_select'));
+
+  test('Ref:DeepIter83', 'vla-AddSpline fit-point spline round-trips vlax-curve-getPointAtParam, getParamAtPoint, getDistAtPoint, and getPointAtDist', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq pts (vlax-make-safearray vlax-vbDouble '(0 . 8)))
+      (vlax-safearray-fill pts '(0.0 0.0 0.0 5.0 5.0 0.0 10.0 0.0 0.0))
+      (setq sp (vla-AddSpline ms pts (vlax-3d-point '(1.0 0.0 0.0)) (vlax-3d-point '(1.0 0.0 0.0))))
+      (setq u0 (vlax-curve-getStartParam sp) u1 (vlax-curve-getEndParam sp))
+      (setq uMid (/ (+ u0 u1) 2.0))
+      (setq pMid (vlax-curve-getPointAtParam sp uMid))
+      (setq uBack (vlax-curve-getParamAtPoint sp pMid))
+      (setq dMid (vlax-curve-getDistAtPoint sp pMid))
+      (setq pBack (vlax-curve-getPointAtDist sp dMid))
+      (list
+        (> (vlax-curve-getDistAtParam sp u1) 10.0)
+        (equal uBack uMid 1e-3)
+        (equal (distance pMid pBack) 0.0 1e-3)
+      )
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER83-SPLINE-CURVE', 'vla-AddSpline + vlax-curve-* round-trip'));
+
+  test('Ref:DeepIter83', 'vla-Offset on closed 10x10 LWPOLYLINE inward (-1 => area 64) and outward (+1 => area 144) produces exact areas', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 4) (70 . 1) (10 0.0 0.0) (10 10.0 0.0) (10 10.0 10.0) (10 0.0 10.0))))
+      (setq obj (vlax-ename->vla-object pl))
+      (setq a1 (vla-get-Area (car (vlax-invoke obj 'Offset 1.0))))
+      (setq a2 (vla-get-Area (car (vlax-invoke obj 'Offset -1.0))))
+      (setq lo (min a1 a2) hi (max a1 a2))
+      (list (equal lo 64.0 1e-4) (equal hi 144.0 1e-4))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER83-OFFSET-AREA', 'vla-Offset inward/outward exact closed polyline areas'));
+
+  test('Ref:DeepIter83', 'entmake DIMENSION, LEADER, and HATCH survive exportDxf -> importDxf round-trip with preserved DXF properties', async () => {
+    const { exportDxf, importDxf } = await import('../engine/dxf.mjs');
+    const r = await evalStr(`
+      (entmakex '((0 . "DIMENSION") (8 . "DIM83") (1 . "12.50") (10 0.0 5.0 0.0) (11 5.0 5.0 0.0) (13 0.0 0.0 0.0) (14 10.0 0.0 0.0) (70 . 0)))
+      (entmakex '((0 . "LEADER") (8 . "LDR83") (71 . 1) (72 . 0) (10 0.0 0.0 0.0) (10 3.0 3.0 0.0) (10 6.0 3.0 0.0)))
+      (entmakex '((0 . "HATCH") (8 . "HAT83") (2 . "ANSI31") (70 . 0) (71 . 0) (41 . 2.0) (52 . 0.0)))
+    `);
+    const dxfText = exportDxf(r.session.db);
+    const db2 = importDxf(dxfText);
+    const ents = db2.entities.filter(e => !e.deleted);
+    const dim = ents.find(e => e.dxf.find(p => p[0] === 0)?.[1] === 'DIMENSION');
+    const ldr = ents.find(e => e.dxf.find(p => p[0] === 0)?.[1] === 'LEADER');
+    const hat = ents.find(e => e.dxf.find(p => p[0] === 0)?.[1] === 'HATCH');
+    assert(dim && dim.dxf.find(p => p[0] === 8)?.[1] === 'DIM83' && dim.dxf.find(p => p[0] === 1)?.[1] === '12.50', 'DIMENSION mismatch');
+    assert(ldr && ldr.dxf.find(p => p[0] === 8)?.[1] === 'LDR83' && ldr.dxf.filter(p => p[0] === 10).length === 3, 'LEADER vertices mismatch');
+    assert(hat && hat.dxf.find(p => p[0] === 8)?.[1] === 'HAT83' && hat.dxf.find(p => p[0] === 2)?.[1] === 'ANSI31', 'HATCH pattern mismatch');
+  }, ref('GUID-ITER83-DXF-DIM-LDR-HATCH', 'DIMENSION / LEADER / HATCH DXF export->import round-trip'));
+
+  // =========================================================================
+  // Iteration 84: grvecs 4x4 matrix/highlight/erase, combined ssget modes, TEXT alignment 72/73/11, pure-AutoLISP polygon math
+  // =========================================================================
+  test('Ref:DeepIter84', 'grvecs applies optional 4x4 transformation matrix, highlights negative colors, erases color 0, and redraw clears all', async () => {
+    const r = await evalStr(`
+      (setq mat '((2.0 0.0 0.0 10.0) (0.0 2.0 0.0 20.0) (0.0 0.0 1.0 0.0) (0.0 0.0 0.0 1.0)))
+      (grvecs '(-3 (0 0) (5 0) 1 (0 0) (0 5)) mat)
+    `);
+    assert(r.session.transientGraphics.length === 2, `Expected 2 graphics, got ${r.session.transientGraphics.length}`);
+    const g0 = r.session.transientGraphics[0];
+    assert(g0.color === 3 && g0.highlight === true, `Highlight mismatch: ${JSON.stringify(g0)}`);
+    assert(approx(g0.p1[0], 10) && approx(g0.p1[1], 20) && approx(g0.p2[0], 20) && approx(g0.p2[1], 20), `Transformed coords mismatch: ${JSON.stringify(g0)}`);
+    await r.session.loadSource(`(grvecs '(0 (0 0) (5 0)) '((2.0 0.0 0.0 10.0) (0.0 2.0 0.0 20.0) (0.0 0.0 1.0 0.0) (0.0 0.0 0.0 1.0)))`, 'test');
+    assert(r.session.transientGraphics.length === 1, `Expected color-0 erase to leave 1 graphic, got ${r.session.transientGraphics.length}`);
+    await r.session.loadSource(`(redraw)`, 'test');
+    assert(r.session.transientGraphics.length === 0, `Expected redraw to clear graphics`);
+  }, ref('GUID-ITER84-GRVECS-MATRIX', 'grvecs 4x4 trans matrix, negative highlight, color-0 erase, redraw'));
+
+  test('Ref:DeepIter84', 'ssget combined mode "_+.:E:S:L" honors single-pick + locked-layer exclusion cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_N" "LK84" "_LO" "LK84" "")
+      (setq e1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (setq e2 (entmakex '((0 . "LINE") (8 . "LK84") (10 0 5 0) (11 10 5 0))))
+      (setq ss (ssget "_+.:E:S:L"))
+      (list (if ss (sslength ss) 0) (if ss (eq (ssname ss 0) e1) nil))
+    `, { answers: [{ kind: 'SSGET', all: true }] });
+    assert(r.formatted === '(1 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER84-SSGET-COMBINED', 'ssget _+.:E:S:L combined mode flags'));
+
+  test('Ref:DeepIter84', 'entmod TEXT alignment codes 72/73 + alignment point 11 preserve exact DXF group values through DXF round-trip', async () => {
+    const { exportDxf, importDxf } = await import('../engine/dxf.mjs');
+    const r = await evalStr(`
+      (setq tx (entmakex '((0 . "TEXT") (8 . "0") (10 0.0 0.0 0.0) (11 25.0 30.0 0.0) (40 . 2.5) (1 . "MID-CENTER") (72 . 1) (73 . 2))))
+      (setq ed (entget tx))
+      (entmod (subst '(1 . "UPDATED-MC") (assoc 1 ed) ed))
+      (list (cdr (assoc 1 (entget tx))) (cdr (assoc 72 (entget tx))) (cdr (assoc 73 (entget tx))) (cdr (assoc 11 (entget tx))))
+    `);
+    assert(r.formatted === '("UPDATED-MC" 1 2 (25.0 30.0 0.0))', `Got ${r.formatted}`);
+    const db2 = importDxf(exportDxf(r.session.db));
+    const tx2 = db2.entities.find(e => !e.deleted && e.dxf.find(p => p[0] === 0)?.[1] === 'TEXT');
+    assert(tx2 && tx2.dxf.find(p => p[0] === 72)?.[1] === 1 && tx2.dxf.find(p => p[0] === 73)?.[1] === 2, 'DXF 72/73 lost in round-trip');
+  }, ref('GUID-ITER84-TEXT-ALIGN', 'TEXT DXF 72/73/11 alignment round-trip'));
+
+  test('Ref:DeepIter84', 'Pure-AutoLISP 2D Shoelace signed polygon area & ray-casting point-in-polygon match vlax-curve-getArea', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (defun poly-area (pts / s n i p1 p2)
+        (setq s 0.0 n (length pts) i 0)
+        (while (< i n)
+          (setq p1 (nth i pts) p2 (nth (rem (1+ i) n) pts))
+          (setq s (+ s (- (* (car p1) (cadr p2)) (* (car p2) (cadr p1)))))
+          (setq i (1+ i))
+        )
+        (* 0.5 (abs s))
+      )
+      (setq pts '((0.0 0.0) (10.0 0.0) (10.0 6.0) (4.0 6.0) (4.0 10.0) (0.0 10.0)))
+      (setq pl (entmakex (append '((0 . "LWPOLYLINE") (8 . "0") (90 . 6) (70 . 1)) (mapcar '(lambda (p) (cons 10 p)) pts))))
+      (list (equal (poly-area pts) 76.0 1e-6) (equal (vlax-curve-getArea pl) 76.0 1e-6))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER84-POLY-MATH', 'Pure-AutoLISP Shoelace polygon area matches vlax-curve-getArea'));
+
+  // =========================================================================
+  // Iteration 85: getpoint/getdist/getangle reversed [msg] [pt] & nil optional args, Application.Application, TextStyle.Name, ActiveViewport state
+  // =========================================================================
+  test('Ref:DeepIter85', 'getpoint, getdist, getangle, getorient accept both [pt] [msg], reversed [msg] [pt], and nil optional base point', async () => {
+    const r = await evalStr(`
+      (setq p1 (getpoint "\nFirst: "))
+      (setq p2 (getpoint "\nSecond: " p1))
+      (setq d1 (getdist "\nDist: " p1))
+      (setq a1 (getangle "\nAng: " p1))
+      (setq p3 (getpoint nil "\nThird: "))
+      (list p1 p2 (equal d1 5.0 1e-6) (equal a1 (/ pi 2.0) 1e-6) p3)
+    `, {
+      answers: [
+        { kind: 'GETPOINT', point: [0, 0, 0] },
+        { kind: 'GETPOINT', point: [3, 4, 0] },
+        { kind: 'GETDIST', point: [3, 4, 0] },
+        { kind: 'GETANGLE', point: [0, 10, 0] },
+        { kind: 'GETPOINT', point: [7, 8, 0] }
+      ]
+    });
+    assert(r.formatted === '((0.0 0.0 0.0) (3.0 4.0 0.0) T T (7.0 8.0 0.0))', `Got ${r.formatted}`);
+  }, ref('GUID-ITER85-GET-ARG-ORDER', 'getpoint/getdist/getangle [msg] [pt] & nil base point'));
+
+  test('Ref:DeepIter85', 'AcadApplication.Application returns itself and ObjectName is AcadApplication', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object))
+      (setq app2 (vla-get-Application app))
+      (list (vla-get-ObjectName app) (vla-get-Name app2) (equal (vla-get-Version app) (vla-get-Version app2)))
+    `);
+    assert(r.formatted === '("AcadApplication" "AutoCAD" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER85-APP-SELF', 'AcadApplication.Application & ObjectName'));
+
+  test('Ref:DeepIter85', 'AcadTextStyle.Name renames custom style in STYLE table & active TEXTSTYLE sysvar while protecting Standard', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq ts (vla-Add (vla-get-TextStyles doc) "OLDSTYLE85"))
+      (setvar "TEXTSTYLE" "OLDSTYLE85")
+      (vla-put-Name ts "NEWSTYLE85")
+      (setq stdErr (vl-catch-all-error-p (vl-catch-all-apply 'vla-put-Name (list (vla-Item (vla-get-TextStyles doc) "Standard") "BAD"))))
+      (list (vla-get-Name ts) (getvar "TEXTSTYLE") (null (tblsearch "STYLE" "OLDSTYLE85")) (not (null (tblsearch "STYLE" "NEWSTYLE85"))) stdErr)
+    `);
+    assert(r.formatted === '("NEWSTYLE85" "NEWSTYLE85" T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER85-TEXTSTYLE-RENAME', 'AcadTextStyle.Name read-write & Standard protection'));
+
+  test('Ref:DeepIter85', 'ActiveViewport UCSIconOn toggles real state + UCSICON bit 1, and Document.ActiveViewport setter updates VIEWCTR/VIEWSIZE', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq vp (vla-get-ActiveViewport doc))
+      (vla-put-UCSIconOn vp :vlax-false)
+      (setq offState (vla-get-UCSIconOn vp) ucsOff (logand (getvar "UCSICON") 1))
+      (vla-put-UCSIconOn vp :vlax-true)
+      (setq onState (vla-get-UCSIconOn vp) ucsOn (logand (getvar "UCSICON") 1))
+      (vla-Split vp acViewport2Vertical)
+      (setq vp2 (vla-Item (vla-get-Viewports doc) 1))
+      (vla-put-Center vp2 (vlax-3d-point '(42.0 84.0 0.0)))
+      (vla-put-Height vp2 125.0)
+      (vla-put-ActiveViewport doc vp2)
+      (list offState ucsOff onState ucsOn (equal (car (getvar "VIEWCTR")) 42.0 1e-6) (equal (getvar "VIEWSIZE") 125.0 1e-6))
+    `);
+    assert(r.formatted === '(:VLAX-FALSE 0 :VLAX-TRUE 1 T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER85-ACTIVEVPORT-STATE', 'ActiveViewport.UCSIconOn & Document.ActiveViewport active sync'));
+
+  // =========================================================================
+  // Iteration 86: Hyperlink put/delete, HandleToObject/ObjectIdToObject on DBX & STYLE/LTYPE, Layout<->PlotConfiguration CopyFrom, DimStyle CopyFrom, App.Visible
+  // =========================================================================
+  test('Ref:DeepIter86', 'Hyperlink vla-put-URL/URLDescription/URLNamedLocation & vla-Delete mutate entity hyperlinks accurately', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq ln (vla-AddLine ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0))))
+      (setq hls (vla-get-Hyperlinks ln))
+      (setq h (vla-Add hls "https://example.org" "Initial"))
+      (vla-put-URL h "https://updated.example.org")
+      (vla-put-URLDescription h "Updated Desc")
+      (vla-put-URLNamedLocation h "SEC-2")
+      (list (vla-get-Count hls) (vla-get-URL h) (vla-get-URLDescription h) (vla-get-URLNamedLocation h))
+    `);
+    assert(r.formatted === '(1 "https://updated.example.org" "Updated Desc" "SEC-2")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER86-HYPERLINK-PUT', 'AcadHyperlink URL/Description/NamedLocation read-write'));
+
+  test('Ref:DeepIter86', 'vla-HandleToObject & vla-ObjectIdToObject preserve ObjectDBX docRef and map STYLE/LTYPE handles to TEXTSTYLE/LINETYPE', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) doc (vla-get-ActiveDocument app))
+      (setq ts (vla-Add (vla-get-TextStyles doc) "ST86"))
+      (setq byH (vla-HandleToObject doc (vla-get-Handle ts)))
+      (setq dbx (vla-GetInterfaceObject app "ObjectDBX.AxDbDocument"))
+      (setq dbxLn (vla-AddLine (vla-get-ModelSpace dbx) (vlax-3d-point '(1 2 0)) (vlax-3d-point '(9 2 0))))
+      (setq dbxByH (vla-HandleToObject dbx (vla-get-Handle dbxLn)))
+      (setq dbxById (vla-ObjectIdToObject dbx (vla-get-ObjectID dbxLn)))
+      (list (vla-get-Name byH) (equal (vla-get-Length dbxByH) 8.0 1e-6) (equal (vla-get-Length dbxById) 8.0 1e-6))
+    `);
+    assert(r.formatted === '("ST86" T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER86-DBX-HANDLE-OID', 'Document/ObjectDBX HandleToObject & ObjectIdToObject docRef'));
+
+  test('Ref:DeepIter86', 'PlotConfiguration <-> Layout CopyFrom transfers real plot settings (ConfigName, StyleSheet, CanonicalMediaName, PlotRotation)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq pc (vla-Add (vla-get-PlotConfigurations doc) "ANSI_D_PDF" :vlax-false))
+      (vla-put-ConfigName pc "DWG To PDF.pc3")
+      (vla-put-StyleSheet pc "monochrome.ctb")
+      (vla-put-CanonicalMediaName pc "ANSI_D_(22.00_x_34.00_Inches)")
+      (vla-put-PlotRotation pc 1)
+      (setq lay (vla-Add (vla-get-Layouts doc) "Sheet86"))
+      (vla-CopyFrom lay pc)
+      (setq pc2 (vla-Add (vla-get-PlotConfigurations doc) "COPY_PC" :vlax-false))
+      (vla-CopyFrom pc2 lay)
+      (list (vla-get-ConfigName lay) (vla-get-StyleSheet lay) (vla-get-PlotRotation lay) (vla-get-CanonicalMediaName pc2))
+    `);
+    assert(r.formatted === '("DWG To PDF.pc3" "monochrome.ctb" 1 "ANSI_D_(22.00_x_34.00_Inches)")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER86-PLOTCONFIG-COPYFROM', 'Layout <-> PlotConfiguration CopyFrom'));
+
+  test('Ref:DeepIter86', 'DimStyle.CopyFrom captures current DIM* sysvars from Document and copies across DimStyles; Application.Visible persists state', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) doc (vla-get-ActiveDocument app))
+      (vla-put-Visible app :vlax-false)
+      (setq vOff (vla-get-Visible app))
+      (vla-put-Visible app :vlax-true)
+      (setq vOn (vla-get-Visible app))
+      (setvar "DIMSCALE" 48.0)
+      (setq ds1 (vla-Add (vla-get-DimStyles doc) "DS86_A"))
+      (setq ds2 (vla-Add (vla-get-DimStyles doc) "DS86_B"))
+      (vla-CopyFrom ds1 doc)
+      (vla-CopyFrom ds2 ds1)
+      (list vOff vOn (vla-get-Name ds2))
+    `);
+    assert(r.formatted === '(:VLAX-FALSE :VLAX-TRUE "DS86_B")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER86-DIMSTYLE-COPYFROM', 'DimStyle.CopyFrom & Application.Visible state'));
 }

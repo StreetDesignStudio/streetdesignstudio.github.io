@@ -10,7 +10,7 @@ import {
   isNil, isNum, isTruthy, numVal, intVal, strVal, pointToJs, jsToPoint, formatLisp, LispError, UnsupportedError, CancelError
 } from './types.mjs';
 import {
-  getDxfValue, curveStartParam, curveEndParam, curvePointAtParam, curveFirstDeriv,
+  getDxfValue, curveStartParam, curveEndParam, curveIsClosed, curvePointAtParam, curveFirstDeriv,
   curveDistAtParam, curveParamAtDist, curveClosestPointTo, curveClosestPointToProjection, curveParamAtPoint, curveArea, curveAreaCentroid,
   intersectEntities, entityBoundingBox, extractLwPolyVerts, bulgeArcInfo, vSub, vAdd, vScale, vNorm, dist3,
   normAngle, ucsToWcs, wcsToUcs
@@ -517,6 +517,8 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
 
   // Application
   if (obj.kind === 'APPLICATION') {
+    if (prop === 'APPLICATION') return obj;
+    if (prop === 'OBJECTNAME') return makeStr('AcadApplication');
     if (prop === 'ACTIVEDOCUMENT') return makeVlaObject('DOCUMENT', session.activeDocIndex || 0);
     if (prop === 'DOCUMENTS') return makeVlaObject('DOCUMENTS', 0);
     if (prop === 'MENUGROUPS') return makeVlaObject('MENUGROUPS', 0);
@@ -527,8 +529,8 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'CAPTION') return makeStr('AutoCAD');
     if (prop === 'PATH') return makeStr('C:\\SDS_VFS\\ACAD');
     if (prop === 'FULLNAME') return makeStr('C:\\SDS_VFS\\ACAD\\acad.exe');
+    if (prop === 'VISIBLE') return boolVal(session.appVisible !== false);
     if (prop === 'WINDOWSTATE') return makeInt(session.windowState ?? 3);
-    if (prop === 'VISIBLE') return boolVal(true);
     if (prop === 'DOCUMENT') throw new LispError('ActiveX Server returned the error: unknown name: Document');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Application.${prop}`);
   }
@@ -880,7 +882,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'GRIDON') return boolVal(!!(db.getSysvar('GRIDMODE') || 0));
     if (prop === 'SNAPON') return boolVal(!!(db.getSysvar('SNAPMODE') || 0));
     if (prop === 'ORTHOON') return boolVal(!!(db.getSysvar('ORTHOMODE') || 0));
-    if (prop === 'UCSICONON') return boolVal(true);
+    if (prop === 'UCSICONON') return boolVal(vpRec?.ucsIconOn !== undefined ? !!vpRec.ucsIconOn : ((db.getSysvar('UCSICON') ?? 3) & 1) !== 0);
     if (prop === 'DIRECTION') return ptVal(vpRec?.direction || db.getSysvar('VIEWDIR') || [0, 0, 1]);
     if (prop === 'TARGET') return ptVal(vpRec?.target || [0, 0, 0]);
     if (prop === 'LOWERLEFTCORNER') return rawMode ? arrayToList((vpRec?.lowerLeft || [0, 0]).map(makeReal)) : makeVariant(8197, makeSafearray(5, [2], vpRec?.lowerLeft || [0, 0]));
@@ -1588,9 +1590,34 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
       case 'DIAMETER':
         return makeReal(2 * (getDxfValue(ent.dxf, 40) || 0.0));
       case 'STARTANGLE':
+        if (type === 'ELLIPSE') {
+          const u = getDxfValue(ent.dxf, 41) ?? 0.0;
+          const r = getDxfValue(ent.dxf, 40) ?? 1.0;
+          return makeReal(normAngle(Math.atan2(r * Math.sin(u), Math.cos(u))));
+        }
         return makeReal(getDxfValue(ent.dxf, 50) ?? 0.0);
       case 'ENDANGLE':
+        if (type === 'ELLIPSE') {
+          const u = getDxfValue(ent.dxf, 42) ?? (Math.PI * 2);
+          const r = getDxfValue(ent.dxf, 40) ?? 1.0;
+          if (Math.abs(u - Math.PI * 2) < 1e-9) return makeReal(Math.PI * 2);
+          return makeReal(normAngle(Math.atan2(r * Math.sin(u), Math.cos(u))));
+        }
         return makeReal(getDxfValue(ent.dxf, 51) ?? (Math.PI * 2));
+      case 'DIRECTIONVECTOR':
+        return ptVal(getDxfValue(ent.dxf, 11) || [1, 0, 0]);
+      case 'SECONDPOINT': {
+        const bp = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+        const dv = getDxfValue(ent.dxf, 11) || [1, 0, 0];
+        return ptVal([bp[0] + dv[0], bp[1] + dv[1], (bp[2] || 0) + (dv[2] || 0)]);
+      }
+      case 'TYPE':
+        if (type === 'LEADER') {
+          const arr = (getDxfValue(ent.dxf, 71) ?? 1) !== 0 ? 2 : 0;
+          const spl = (getDxfValue(ent.dxf, 72) ?? 0) !== 0 ? 1 : 0;
+          return makeInt(arr | spl);
+        }
+        throw new UnsupportedError(`VLA-GET-${prop}`, `${getEntityObjectName(ent)}.${prop}`);
       case 'TOTALANGLE': {
         const sa = getDxfValue(ent.dxf, 50) ?? 0.0;
         const ea = getDxfValue(ent.dxf, 51) ?? 0.0;
@@ -1850,8 +1877,16 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       return NIL;
     }
     if (prop === 'WINDOWSTATE') { session.windowState = Math.trunc(numVal(val)); return NIL; }
-    if (prop === 'VISIBLE') return NIL;
+    if (prop === 'VISIBLE') { session.appVisible = isVlaTrue(val); return NIL; }
     throw new UnsupportedError(`VLA-PUT-${prop}`, `Application.${prop}`);
+  }
+
+  if (obj.kind === 'HYPERLINK') {
+    const hl = obj.ref;
+    if (prop === 'URL') { hl.url = strVal(val); return NIL; }
+    if (prop === 'URLDESCRIPTION') { hl.description = strVal(val); return NIL; }
+    if (prop === 'URLNAMEDLOCATION') { hl.urlNamedLocation = strVal(val); return NIL; }
+    throw new UnsupportedError(`VLA-PUT-${prop}`, `Hyperlink.${prop}`);
   }
 
   if (obj.kind === 'LAYER') {
@@ -2133,9 +2168,6 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       db.setSysvar('TILEMODE', layName.toUpperCase() === 'MODEL' ? 1 : 0);
       return NIL;
     }
-    if (prop === 'ACTIVEVIEWPORT') {
-      return NIL;
-    }
     if (prop === 'MSPACE') {
       if (db.getSysvar('TILEMODE') === 0) {
         db.setSysvar('CVPORT', isVlaTrue(val) ? 2 : 1);
@@ -2192,7 +2224,13 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
     if (prop === 'GRIDON') { db.setSysvar('GRIDMODE', isVlaTrue(val) ? 1 : 0); return NIL; }
     if (prop === 'SNAPON') { db.setSysvar('SNAPMODE', isVlaTrue(val) ? 1 : 0); return NIL; }
     if (prop === 'ORTHOON') { db.setSysvar('ORTHOMODE', isVlaTrue(val) ? 1 : 0); return NIL; }
-    if (prop === 'UCSICONON') return NIL;
+    if (prop === 'UCSICONON') {
+      const on = isVlaTrue(val);
+      vpRec.ucsIconOn = on;
+      const cur = db.getSysvar('UCSICON') ?? 3;
+      db.setSysvar('UCSICON', on ? (cur | 1) : (cur & ~1));
+      return NIL;
+    }
     throw new UnsupportedError(`VLA-PUT-${prop}`, `ActiveViewport.${prop}`);
   }
 
@@ -2218,6 +2256,27 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
   if (obj.kind === 'TEXTSTYLE') {
     const rec = db.tables.STYLE.get(String(obj.ref).toUpperCase());
     if (!rec) throw new LispError(`TextStyle not found: ${obj.ref}`);
+    if (prop === 'NAME') {
+      const newName = strVal(val);
+      const oldUpper = rec.name.toUpperCase();
+      const newUpper = newName.toUpperCase();
+      if (oldUpper === 'STANDARD' && newUpper !== 'STANDARD') {
+        throw new LispError('Cannot rename Standard text style');
+      }
+      const existing = db.tables.STYLE.get(newUpper);
+      if (existing && existing !== rec) {
+        throw new LispError(`Automation Error. Duplicate key: ${newName}`);
+      }
+      db.tables.STYLE.delete(oldUpper);
+      rec.name = newName;
+      setDxfPair(rec.dxf, 2, newName);
+      db.tables.STYLE.set(newUpper, rec);
+      obj.ref = newName;
+      if ((db.getSysvar('TEXTSTYLE') || '').toUpperCase() === oldUpper) {
+        db.setSysvar('TEXTSTYLE', newName);
+      }
+      return NIL;
+    }
     if (prop === 'FONTFILE') { setDxfPair(rec.dxf, 3, strVal(val)); return NIL; }
     if (prop === 'BIGFONTFILE') { setDxfPair(rec.dxf, 4, strVal(val)); return NIL; }
     if (prop === 'HEIGHT') { setDxfPair(rec.dxf, 40, numVal(val)); return NIL; }
@@ -2972,11 +3031,40 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
         setDxfPair(ent.dxf, 11, extractPtArg(val));
         return NIL;
       case 'STARTANGLE':
-        setDxfPair(ent.dxf, 50, numVal(val));
+        if (type === 'ELLIPSE') {
+          const a = numVal(val);
+          const r = getDxfValue(ent.dxf, 40) || 1.0;
+          setDxfPair(ent.dxf, 41, normAngle(Math.atan2(Math.sin(a) / r, Math.cos(a))));
+        } else {
+          setDxfPair(ent.dxf, 50, numVal(val));
+        }
         return NIL;
       case 'ENDANGLE':
-        setDxfPair(ent.dxf, 51, numVal(val));
+        if (type === 'ELLIPSE') {
+          const a = numVal(val);
+          const r = getDxfValue(ent.dxf, 40) || 1.0;
+          setDxfPair(ent.dxf, 42, Math.abs(a - Math.PI * 2) < 1e-9 ? Math.PI * 2 : normAngle(Math.atan2(Math.sin(a) / r, Math.cos(a))));
+        } else {
+          setDxfPair(ent.dxf, 51, numVal(val));
+        }
         return NIL;
+      case 'DIRECTIONVECTOR':
+        setDxfPair(ent.dxf, 11, vNorm(extractPtArg(val)));
+        return NIL;
+      case 'SECONDPOINT': {
+        const bp = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+        const sp = extractPtArg(val);
+        setDxfPair(ent.dxf, 11, vNorm(vSub(sp, bp)));
+        return NIL;
+      }
+      case 'TYPE':
+        if (type === 'LEADER') {
+          const tv = Math.trunc(numVal(val));
+          setDxfPair(ent.dxf, 71, (tv & 2) ? 1 : 0);
+          setDxfPair(ent.dxf, 72, (tv & 1) ? 1 : 0);
+          return NIL;
+        }
+        throw new UnsupportedError(`VLA-PUT-${prop}`, `${getEntityObjectName(ent)}.${prop}`);
       case 'TRUECOLOR':
         if (val?.tag === 'VLA-OBJECT' && val.kind === 'ACCMCOLOR') {
           const c = val.ref;
@@ -3516,31 +3604,39 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
     }
     if (m === 'HANDLETOOBJECT') {
       const h = strVal(args[0]).toUpperCase();
+      const docOpt = { docRef: obj.ref };
       const rec = db.handleMap?.get(h);
       if (rec) {
-        if (rec.isDict) return makeVlaObject('DICTIONARY', rec.id, obj.docRef);
-        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'LAYER') return makeVlaObject('LAYER', rec.name, obj.docRef);
-        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'BLOCK') return makeVlaObject('BLOCK', rec.name, obj.docRef);
-        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'STYLE') return makeVlaObject('STYLE', rec.name, obj.docRef);
-        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'LTYPE') return makeVlaObject('LTYPE', rec.name, obj.docRef);
-        return makeVlaObject('ENTITY', rec.id, obj.docRef);
+        if (rec.isDict) return makeVlaObject('DICTIONARY', rec.id, docOpt);
+        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'LAYER') return makeVlaObject('LAYER', rec.name, docOpt);
+        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'BLOCK') return makeVlaObject('BLOCK', rec.name, docOpt);
+        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'STYLE') return makeVlaObject('TEXTSTYLE', rec.name, docOpt);
+        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'LTYPE') return makeVlaObject('LINETYPE', rec.name, docOpt);
+        return makeVlaObject('ENTITY', rec.id, docOpt);
       }
-      for (const l of db.tables.LAYER.values()) if ((l.handle || '').toUpperCase() === h) return makeVlaObject('LAYER', l.name, obj.docRef);
-      for (const b of db.tables.BLOCK.values()) if ((b.handle || '').toUpperCase() === h) return makeVlaObject('BLOCK', b.name, obj.docRef);
+      for (const l of db.tables.LAYER.values()) if ((l.handle || '').toUpperCase() === h) return makeVlaObject('LAYER', l.name, docOpt);
+      for (const b of db.tables.BLOCK.values()) if ((b.handle || '').toUpperCase() === h) return makeVlaObject('BLOCK', b.name, docOpt);
+      for (const s of db.tables.STYLE.values()) if ((s.handle || '').toUpperCase() === h) return makeVlaObject('TEXTSTYLE', s.name, docOpt);
+      for (const lt of db.tables.LTYPE.values()) if ((lt.handle || '').toUpperCase() === h) return makeVlaObject('LINETYPE', lt.name, docOpt);
       throw new LispError(`Automation Error. Invalid handle: ${h}`);
     }
     if (m === 'OBJECTIDTOOBJECT' || m === 'OBJECTIDTOOBJECT32') {
       const oid = Math.trunc(numVal(args[0]));
-      const rec = db.entityMap?.get(oid);
+      const docOpt = { docRef: obj.ref };
+      const rec = db.entityMap?.get(oid) || db.getEntityById(oid);
       if (rec) {
-        if (rec.isDict) return makeVlaObject('DICTIONARY', rec.id, obj.docRef);
-        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'LAYER') return makeVlaObject('LAYER', rec.name, obj.docRef);
-        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'BLOCK') return makeVlaObject('BLOCK', rec.name, obj.docRef);
-        return makeVlaObject('ENTITY', rec.id, obj.docRef);
+        if (rec.isDict) return makeVlaObject('DICTIONARY', rec.id, docOpt);
+        if (rec.isTableRecord && (rec.tableType === 'LAYER' || getDxfValue(rec.dxf, 0) === 'LAYER')) return makeVlaObject('LAYER', rec.name, docOpt);
+        if (rec.isTableRecord && (rec.tableType === 'BLOCK' || getDxfValue(rec.dxf, 0) === 'BLOCK')) return makeVlaObject('BLOCK', rec.name, docOpt);
+        if (rec.isTableRecord && (rec.tableType === 'STYLE' || getDxfValue(rec.dxf, 0) === 'STYLE')) return makeVlaObject('TEXTSTYLE', rec.name, docOpt);
+        if (rec.isTableRecord && (rec.tableType === 'LTYPE' || getDxfValue(rec.dxf, 0) === 'LTYPE')) return makeVlaObject('LINETYPE', rec.name, docOpt);
+        return makeVlaObject('ENTITY', rec.id, docOpt);
       }
-      for (const b of db.tables.BLOCK.values()) if (b.id === oid) return makeVlaObject('BLOCK', b.name, obj.docRef);
-      for (const l of db.tables.LAYER.values()) if (l.id === oid) return makeVlaObject('LAYER', l.name, obj.docRef);
-      if (db.dictionaries?.has(oid)) return makeVlaObject('DICTIONARY', oid, obj.docRef);
+      for (const b of db.tables.BLOCK.values()) if (b.id === oid) return makeVlaObject('BLOCK', b.name, docOpt);
+      for (const l of db.tables.LAYER.values()) if (l.id === oid) return makeVlaObject('LAYER', l.name, docOpt);
+      for (const s of db.tables.STYLE.values()) if (s.id === oid) return makeVlaObject('TEXTSTYLE', s.name, docOpt);
+      for (const lt of db.tables.LTYPE.values()) if (lt.id === oid) return makeVlaObject('LINETYPE', lt.name, docOpt);
+      if (db.dictionaries?.has(oid)) return makeVlaObject('DICTIONARY', oid, docOpt);
       throw new LispError(`Automation Error. Invalid ObjectID: ${oid}`);
     }
     if (m === 'GETVARIABLE') {
@@ -3593,14 +3689,6 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         session.db = session.documents[session.activeDocIndex];
       }
       return NIL;
-    }
-    if (m === 'OBJECTIDTOOBJECT') {
-      const id = numVal(args[0]);
-      const rec = db.getEntityById(id);
-      if (!rec) throw new LispError(`Invalid ObjectID: ${id}`);
-      if (rec.isTableRecord && rec.tableType === 'BLOCK') return makeVlaObject('BLOCK', rec.name, { docRef: obj.ref });
-      if (rec.isTableRecord && rec.tableType === 'LAYER') return makeVlaObject('LAYER', rec.name, { docRef: obj.ref });
-      return makeVlaObject('ENTITY', rec.id, { docRef: obj.ref });
     }
     if (m === 'COPYOBJECTS') {
       // (vla-CopyObjects srcDoc objectsListOrSafeArray dstOwner)
@@ -4048,15 +4136,41 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
   }
 
   if (obj.kind === 'HYPERLINK') {
-    const hl = obj.ref;
-    if (prop === 'URL') { hl.url = strVal(val); return NIL; }
-    if (prop === 'URLDESCRIPTION') { hl.description = strVal(val); return NIL; }
-    if (prop === 'URLNAMEDLOCATION') { hl.urlNamedLocation = strVal(val); return NIL; }
-    throw new UnsupportedError(`VLA-PUT-${prop}`, `Hyperlink.${prop}`);
+    if (m === 'DELETE') {
+      const ent = obj.meta?.ownerEnt;
+      if (ent && Array.isArray(ent.hyperlinks)) {
+        const idx = ent.hyperlinks.indexOf(obj.ref);
+        if (idx >= 0) ent.hyperlinks.splice(idx, 1);
+      }
+      return NIL;
+    }
+    throw new UnsupportedError(`VLA-${m}`, `Hyperlink.${m}`);
   }
 
   if (obj.kind === 'DIMSTYLE') {
-    if (m === 'COPYFROM') return NIL;
+    const rec = db.tables.DIMSTYLE.get(String(obj.ref).toUpperCase());
+    if (!rec) throw new LispError(`DimStyle not found: ${obj.ref}`);
+    if (m === 'COPYFROM') {
+      const srcObj = args[0];
+      const srcDb = srcObj?.tag === 'VLA-OBJECT' ? resolveDoc(session, srcObj) : db;
+      if (srcObj?.tag === 'VLA-OBJECT' && (srcObj.kind === 'DOCUMENT' || srcObj.kind === 'DBX_DOC')) {
+        rec.dimvars = rec.dimvars || {};
+        for (const [k, v] of Object.entries(srcDb.sysvars || {})) {
+          if (k.startsWith('DIM')) rec.dimvars[k] = Array.isArray(v) ? [...v] : v;
+        }
+        db.modified = true;
+      } else if (srcObj?.tag === 'VLA-OBJECT' && srcObj.kind === 'DIMSTYLE') {
+        const srcRec = srcDb.tables.DIMSTYLE.get(String(srcObj.ref).toUpperCase());
+        if (srcRec) {
+          rec.dimvars = { ...(srcRec.dimvars || {}) };
+          for (const [c, v] of (srcRec.dxf || [])) {
+            if (c !== 0 && c !== 2 && c !== 5) setDxfPair(rec.dxf, c, Array.isArray(v) ? [...v] : v);
+          }
+          db.modified = true;
+        }
+      }
+      return NIL;
+    }
     throw new UnsupportedError(`VLA-${m}`, `DimStyle.${m}`);
   }
 
@@ -4273,7 +4387,10 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       session.plotState.layoutsToPlot = list.map(x => typeof x === 'string' ? x : (x?.value ?? String(x)));
       return NIL;
     }
-    if (m === 'STARTBATCHMODE') return NIL;
+    if (m === 'STARTBATCHMODE') {
+      ps.batchEntryCount = args.length > 0 ? Math.trunc(numVal(args[0])) : 1;
+      return NIL;
+    }
     throw new UnsupportedError(`VLA-${m}`, `Plot.${m}`);
   }
 
@@ -4501,20 +4618,16 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
     }
     if (m === 'COPYFROM') {
       const srcObj = args[0];
+      const srcDb = srcObj?.tag === 'VLA-OBJECT' ? resolveDoc(session, srcObj) : db;
       const srcName = srcObj?.tag === 'VLA-OBJECT' ? String(srcObj.ref) : strVal(srcObj);
-      const srcLay = [...db.layouts.values()].find(l => l.name.toUpperCase() === srcName.toUpperCase());
-      if (srcLay) {
-        lay.configName = srcLay.configName;
-        lay.canonicalMediaName = srcLay.canonicalMediaName;
-        lay.styleSheet = srcLay.styleSheet;
-        lay.paperUnits = srcLay.paperUnits;
-        lay.plotRotation = srcLay.plotRotation;
-        lay.plotType = srcLay.plotType;
-        lay.centerPlot = srcLay.centerPlot;
-        lay.standardScale = srcLay.standardScale;
-        lay.useStandardScale = srcLay.useStandardScale;
-        lay.plotWithPlotStyles = srcLay.plotWithPlotStyles;
-        lay.plotWithLineweights = srcLay.plotWithLineweights;
+      const srcRec = srcObj?.kind === 'PLOTCONFIGURATION'
+        ? srcDb.plotConfigurations?.get(srcName.toUpperCase())
+        : ([...srcDb.layouts.values()].find(l => l.name.toUpperCase() === srcName.toUpperCase()) || srcDb.plotConfigurations?.get(srcName.toUpperCase()));
+      if (srcRec) {
+        for (const k of ['configName', 'canonicalMediaName', 'styleSheet', 'paperUnits', 'plotRotation', 'plotType', 'centerPlot', 'standardScale', 'useStandardScale', 'plotWithPlotStyles', 'plotWithLineweights', 'plotHidden', 'showPlotStyles', 'scaleLineweights', 'plotViewportBorders', 'plotViewportsFirst', 'plotPaperSpaceLast', 'plotWithTransparency', 'viewToPlot', 'customScaleNum', 'customScaleDen']) {
+          if (srcRec[k] !== undefined) lay[k] = srcRec[k];
+        }
+        if (srcRec.plotOrigin) lay.plotOrigin = [...srcRec.plotOrigin];
         db.modified = true;
       }
       return NIL;
@@ -4822,7 +4935,21 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
     const pc = db.plotConfigurations?.get(String(obj.ref).toUpperCase());
     if (!pc) throw new LispError(`PlotConfiguration not found: ${obj.ref}`);
     if (m === 'DELETE') { db.plotConfigurations.delete(pc.name.toUpperCase()); return NIL; }
-    if (m === 'COPYFROM') return NIL;
+    if (m === 'COPYFROM') {
+      const srcObj = args[0];
+      const srcDb = srcObj?.tag === 'VLA-OBJECT' ? resolveDoc(session, srcObj) : db;
+      const srcName = srcObj?.tag === 'VLA-OBJECT' ? String(srcObj.ref) : strVal(srcObj);
+      const srcRec = srcObj?.kind === 'LAYOUT'
+        ? [...srcDb.layouts.values()].find(l => l.name.toUpperCase() === srcName.toUpperCase())
+        : (srcDb.plotConfigurations?.get(srcName.toUpperCase()) || [...srcDb.layouts.values()].find(l => l.name.toUpperCase() === srcName.toUpperCase()));
+      if (srcRec) {
+        for (const k of ['configName', 'canonicalMediaName', 'styleSheet', 'paperUnits', 'plotRotation', 'plotType', 'centerPlot', 'standardScale', 'useStandardScale', 'plotWithPlotStyles', 'plotWithLineweights', 'plotHidden', 'showPlotStyles', 'scaleLineweights', 'plotViewportBorders', 'plotViewportsFirst', 'plotPaperSpaceLast', 'plotWithTransparency', 'viewToPlot', 'customScaleNum', 'customScaleDen']) {
+          if (srcRec[k] !== undefined) pc[k] = srcRec[k];
+        }
+        db.modified = true;
+      }
+      return NIL;
+    }
     if (m === 'SETCUSTOMSCALE') { pc.customScaleNum = numVal(args[0]); pc.customScaleDen = numVal(args[1]); return NIL; }
     if (m === 'GETCUSTOMSCALE') {
       const n = pc.customScaleNum ?? 1.0, d = pc.customScaleDen ?? 1.0;
@@ -6874,14 +7001,16 @@ export function registerActiveXBuiltins(env, session) {
   });
   def('VLAX-CURVE-ISCLOSED', ([c]) => {
     const ent = resolveCurveEntity(session, c);
-    const closed = ((getDxfValue(ent.dxf, 70) || 0) & 1) === 1 || getDxfValue(ent.dxf, 0) === 'CIRCLE';
-    return closed ? T_SYM : NIL;
+    return curveIsClosed(ent, session.db) ? T_SYM : NIL;
   });
   def('VLAX-CURVE-ISPLANAR', () => T_SYM);
   def('VLAX-CURVE-ISPERIODIC', ([c]) => {
     const ent = resolveCurveEntity(session, c);
     const t = getDxfValue(ent.dxf, 0);
-    return (t === 'CIRCLE' || t === 'ELLIPSE') ? T_SYM : NIL;
+    if (t === 'CIRCLE') return T_SYM;
+    if (t === 'ELLIPSE') return curveIsClosed(ent, session.db) ? T_SYM : NIL;
+    if (t === 'SPLINE') return (((getDxfValue(ent.dxf, 70) || 0) & 2) === 2) ? T_SYM : NIL;
+    return NIL;
   });
   def('VLAX-CURVE-GETSECONDDERIV', ([c, p]) => {
     const ent = resolveCurveEntity(session, c);
