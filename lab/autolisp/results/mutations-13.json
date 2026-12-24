@@ -1,6 +1,6 @@
 {
   "seed": 20261223,
-  "generatedAt": "2026-12-24T16:57:58.690Z",
+  "generatedAt": "2026-12-24T17:58:19.012Z",
   "totals": {
     "caught": 86,
     "total": 104,
@@ -1024,7 +1024,7 @@
           "before": "car",
           "after": "CADR",
           "caught": true,
-          "reason": "FAIL: DYNTEST: DYNTEST status=ERROR: bad argument type: listp: <Entity name: 177a>; DYNONE: DYNONE status=ERROR: bad argument "
+          "reason": "FAIL: DYNTEST: DYNTEST status=ERROR: bad argument type: listp: <Entity name: 177f>; DYNONE: DYNONE status=ERROR: bad argument "
         },
         {
           "id": "DYNBUILD-PRE#4",

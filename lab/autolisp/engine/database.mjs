@@ -418,6 +418,41 @@ export class DrawingDatabase {
       DIMLUNIT: 2,
       DIMLFAC: 1.0,
       DIMSTYLE: 'Standard',
+      DIMASSOC: 2,
+      DIMUPT: 0,
+      DIMTOFL: 0,
+      DIMTIX: 0,
+      DIMSOXD: 0,
+      DIMSD1: 0,
+      DIMSD2: 0,
+      DIMSE1: 0,
+      DIMSE2: 0,
+      DIMPOST: '',
+      DIMAPOST: '',
+      DIMBLK: '',
+      DIMBLK1: '',
+      DIMBLK2: '',
+      DIMLDRBLK: '',
+      DIMTXSTY: 'Standard',
+      DIMLWD: -2,
+      DIMLWE: -2,
+      DIMRND: 0.0,
+      DIMFXL: 1.0,
+      DIMFXLON: 0,
+      DIMJUST: 0,
+      DIMTAD: 0,
+      DIMATFIT: 3,
+      DIMTMOVE: 0,
+      DIMADEC: 0,
+      DIMAUNIT: 0,
+      DIMAZIN: 0,
+      DIMFRAC: 0,
+      DIMDSEP: '.',
+      MTEXTCOLUMN: 2,
+      MTEXTED: 'Internal',
+      MTEXTFIXED: 2,
+      TEXTFILL: 1,
+      TEXTQLTY: 50,
       CMLEADERSTYLE: 'Standard',
       CTABLESTYLE: 'Standard',
       VISUALSTYLE: '2dWireframe',
@@ -433,7 +468,6 @@ export class DrawingDatabase {
       EXTMAX: [120.0, 60.0, 0.0],
       LIMMIN: [0.0, 0.0],
       LIMMAX: [12.0, 9.0],
-      SCREENSIZE: [1280.0, 800.0],
       VIEWSIZE: 200.0,
       VIEWCTR: [100.0, 50.0, 0.0],
       SCREENSIZE: [1200.0, 800.0],
@@ -462,6 +496,21 @@ export class DrawingDatabase {
     this.ensureBlock('*Paper_Space', { isLayout: true, layoutName: 'Layout1' });
     this.ensureLayout('Model', { tabOrder: 0, blockName: '*Model_Space' });
     this.ensureLayout('Layout1', { tabOrder: 1, blockName: '*Paper_Space' });
+
+    // Standard default dictionary style entries present in every fresh AutoCAD drawing (fixed low handles preserve nextHandle)
+    const stdMl = this.addNonGraphical([[0, 'MLEADERSTYLE'], [100, 'AcDbMLeaderStyle'], [3, 'Standard'], [1, 'Standard'], [40, 0.18], [45, 0.18], [170, 2]], '25');
+    stdMl.mleaderStyle = { name: 'Standard', description: '' };
+    this._dictSet(this.mleaderStyleDictId, 'Standard', stdMl.id);
+    const stdTs = this.addNonGraphical([[0, 'TABLESTYLE'], [100, 'AcDbTableStyle'], [3, 'Standard'], [1, 'Standard'], [40, 0.06], [41, 0.06]], '26');
+    stdTs.tableStyle = { name: 'Standard', description: '', horzCellMargin: 0.06, vertCellMargin: 0.06 };
+    this._dictSet(this.tableStyleDictId, 'Standard', stdTs.id);
+    const stdMline = this.addNonGraphical([[0, 'MLINESTYLE'], [100, 'AcDbMlineStyle'], [2, 'Standard'], [3, ''], [70, 0], [71, 2]], '27');
+    this._dictSet(this.mlineStyleDictId, 'Standard', stdMline.id);
+    const stdPs = this.addNonGraphical([[0, 'ACDBPLACEHOLDER']], '28');
+    this._dictSet(this.plotStyleNameDictId, 'Normal', stdPs.id);
+    const stdScale = this.addNonGraphical([[0, 'SCALE'], [300, '1:1'], [140, 1.0], [141, 1.0], [290, 1]], '29');
+    this._dictSet(this.scaleListDictId, 'A0', stdScale.id);
+    this.modified = false;
   }
 
   _createDictionary(name, fixedHandle = null) {
@@ -499,10 +548,10 @@ export class DrawingDatabase {
     return this.dictionaries.get(id);
   }
 
-  addNonGraphical(pairs) {
+  addNonGraphical(pairs, fixedHandle = null) {
     const type = String(getDxfValue(pairs, 0) || 'XRECORD').toUpperCase();
     const id = this._allocId();
-    const handle = this._allocHandle();
+    const handle = fixedHandle ? String(fixedHandle).toUpperCase() : this._allocHandle();
     const rec = {
       id, handle, isNonGraphical: true, deleted: false,
       dxf: [[0, type], [5, handle], ...pairs.filter(([c]) => c !== 0 && c !== 5)],
@@ -1370,6 +1419,10 @@ export class DrawingDatabase {
         pairs.push(cons(makeInt(code), dxfValToLisp(code, val)));
       }
     }
+    if (rec.isTableRecord && rec.tableType === 'BLOCK' && Array.isArray(rec.entities)) {
+      const firstEnt = rec.entities.find(be => be && !be.deleted);
+      if (firstEnt) pairs.push(cons(makeInt(-2), makeEname(firstEnt.id)));
+    }
 
     // Include requested Xdata (-3 ((app1 (1000 . "val") ...) ...))
     if (appList) {
@@ -1857,10 +1910,23 @@ export class DrawingDatabase {
     const target = deleteSrc ? this.entityMap.get(Number(srcId)) : this.cloneEntity(srcId);
     if (!target) return null;
     this.transformEntityByMatrix(target, mat);
-    if (getDxfValue(target.dxf, 0) === 'TEXT' && Number(this.getSysvar('MIRRTEXT') || 0) !== 0) {
-      const p71 = target.dxf.find(p => p[0] === 71);
-      if (p71) p71[1] = (p71[1] || 0) ^ 2;
-      else target.dxf.push([71, 2]);
+    const tType = getDxfValue(target.dxf, 0);
+    if (tType === 'TEXT' || tType === 'MTEXT' || tType === 'ATTRIB') {
+      if (Number(this.getSysvar('MIRRTEXT') || 0) !== 0) {
+        if (tType === 'TEXT' || tType === 'ATTRIB') {
+          const p71 = target.dxf.find(p => p[0] === 71);
+          if (p71) p71[1] = (p71[1] || 0) ^ 2;
+          else target.dxf.push([71, 2]);
+        }
+      } else {
+        // MIRRTEXT=0: keep text readable (rotate +PI to counteract reflection flip across mirror line)
+        const p50 = target.dxf.find(p => p[0] === 50);
+        if (p50) p50[1] = normAngle(p50[1] + Math.PI);
+        if (tType === 'MTEXT') {
+          const p11 = target.dxf.find(p => p[0] === 11);
+          if (p11 && Array.isArray(p11[1])) p11[1] = [-p11[1][0], -p11[1][1], p11[1][2] || 0];
+        }
+      }
     }
     return target;
   }

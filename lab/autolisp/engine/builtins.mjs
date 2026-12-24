@@ -151,7 +151,7 @@ function parseAngtof(str, mode = 0) {
   if (u === 'N') return Math.PI / 2;
   if (u === 'W') return Math.PI;
   if (u === 'S') return (3 * Math.PI) / 2;
-  const surv = u.match(/^([NS])\s*([0-9.]+)(?:D(?:\s*([0-9.]+)')?(?:\s*([0-9.]+)")?)?\s*([EW])$/);
+  const surv = u.match(/^([NS])\s*([0-9.]+)(?:[D°](?:\s*([0-9.]+)')?(?:\s*([0-9.]+)")?)?\s*([EW])$/);
   if (surv) {
     const ns = surv[1], ew = surv[5];
     const deg = (parseFloat(surv[2]) || 0) + (parseFloat(surv[3]) || 0) / 60 + (parseFloat(surv[4]) || 0) / 3600;
@@ -172,8 +172,8 @@ function parseAngtof(str, mode = 0) {
     const v = parseFloat(s.slice(0, -1));
     return Number.isFinite(v) ? (v * Math.PI) / 200 : null;
   }
-  // DMS format: e.g. 45d30'15" or -12d30' or 90d
-  const dms = s.match(/^([+-]?)(\d+(?:\.\d+)?)[dD](?:(\d+(?:\.\d+)?)'(?:(\d+(?:\.\d+)?)"?)?)?$/);
+  // DMS format: e.g. 45d30'15" or 45°30'15" or -12d30' or 90d
+  const dms = s.match(/^([+-]?)(\d+(?:\.\d+)?)[dD°](?:(\d+(?:\.\d+)?)'(?:(\d+(?:\.\d+)?)"?)?)?$/);
   if (dms) {
     const sign = dms[1] === '-' ? -1 : 1;
     const deg = (parseFloat(dms[2]) || 0) + (parseFloat(dms[3]) || 0) / 60 + (parseFloat(dms[4]) || 0) / 3600;
@@ -200,19 +200,19 @@ function parseDistof(str) {
     const v = parseFloat(s);
     return Number.isFinite(v) ? v : null;
   }
-  // Standalone fraction or mixed number (with optional trailing "), e.g. "3/8", "6 3/4", "-6 1/2\""
-  const frac = s.match(/^([+-]?)(?:(\d+)\s+)?(\d+)\/(\d+)"?$/);
+  // Standalone fraction or mixed number (with space or hyphen and optional "), e.g. "3/8", "6 3/4", "6-3/4", "-6 1/2\""
+  const frac = s.match(/^([+-]?)(?:(\d+)[\s-]+)?(\d+)\/(\d+)"?$/);
   if (frac) {
     const den = parseFloat(frac[4]);
     if (!den) return null;
     const sign = frac[1] === '-' ? -1 : 1;
     return sign * ((parseFloat(frac[2]) || 0) + (parseFloat(frac[3]) || 0) / den);
   }
-  // Plain inches with quote: e.g. 6.5"
-  const inchOnly = s.match(/^([+-]?\d+(?:\.\d+)?)"$/);
+  // Plain inches with quote: e.g. 6.5", .5", -.25"
+  const inchOnly = s.match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))"$/);
   if (inchOnly) return parseFloat(inchOnly[1]);
-  // Architectural / Engineering feet-inches: e.g. 12'-6 1/2", 12'-6.5", 12'-1/2", 12'
-  const arch = s.match(/^([+-]?)(\d+(?:\.\d+)?)'(?:-?\s*(?:(\d+(?:\.\d+)?)(?:\s+(\d+)\/(\d+))?|(\d+)\/(\d+))?"?)?$/);
+  // Architectural / Engineering feet-inches: e.g. 12'-6 1/2", 12'-6-1/2", -1'-6 1/2", 12'-6.5", 12'-1/2", 12'
+  const arch = s.match(/^([+-]?)(\d+(?:\.\d+)?)'(?:-?\s*(?:(\d+(?:\.\d+)?)(?:[\s-]+(\d+)\/(\d+))?|(\d+)\/(\d+))?"?)?$/);
   if (arch) {
     const sign = arch[1] === '-' ? -1 : 1;
     const ft = parseFloat(arch[2]) || 0;
@@ -1173,7 +1173,7 @@ export function registerCoreBuiltins(env, session) {
     }
 
     const mode = parseSsgetMode(modeStr);
-    if (mode.window || mode.crossing) {
+    if (mode.window || mode.crossing || mode.box) {
       if (pos < args.length && args[pos].tag === 'CONS' && isNum(args[pos].car)) {
         pt1 = ucsToWcs(pointToJs(args[pos++]), db.getUcs(), false);
       }
@@ -1200,7 +1200,12 @@ export function registerCoreBuiltins(env, session) {
     if (mode.allDb) {
       selected = allTop.filter(e => (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) && filterFn(e));
     } else if (mode.allNonFrozen) {
-      selected = allTop.filter(e => !db.isLayerFrozen(getDxfValue(e.dxf, 8)) && (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) && filterFn(e));
+      selected = allTop.filter(e =>
+        e.space.toUpperCase() === curSpace.toUpperCase() &&
+        !db.isLayerFrozen(getDxfValue(e.dxf, 8)) &&
+        (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) &&
+        filterFn(e)
+      );
     } else if (mode.implied) {
       if (db.getSysvar('PICKFIRST') !== 0 && db.impliedSelection.length > 0) {
         selected = db.impliedSelection
@@ -1214,12 +1219,13 @@ export function registerCoreBuiltins(env, session) {
       selected = db.previousSelection
         .map(id => db.getEntityById(id))
         .filter(e => e && !e.deleted && (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) && filterFn(e));
-    } else if (mode.window || mode.crossing) {
+    } else if (mode.window || mode.crossing || mode.box) {
+      const isCrossing = mode.crossing || (mode.box && pt1 && pt2 && pt2[0] < pt1[0]);
       selected = allTop.filter(e =>
         e.space.toUpperCase() === curSpace.toUpperCase() &&
         db.isLayerVisible(getDxfValue(e.dxf, 8)) &&
         (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) &&
-        pt1 && pt2 && entityInBox(e, pt1, pt2, mode.crossing, db) &&
+        pt1 && pt2 && entityInBox(e, pt1, pt2, isCrossing, db) &&
         filterFn(e)
       );
     } else if (mode.wPoly || mode.cPoly) {
@@ -2250,14 +2256,20 @@ export function registerCoreBuiltins(env, session) {
         }
       } else if (t === 'CIRCLE' || t === 'ARC') {
         const c = getDxfValue(ent.dxf, 10), r = getDxfValue(ent.dxf, 40) || 0;
+        const sa = t === 'ARC' ? normAngle(getDxfValue(ent.dxf, 50) || 0) : 0;
+        let ea = t === 'ARC' ? normAngle(getDxfValue(ent.dxf, 51) || 0) : TWO_PI;
+        if (t === 'ARC' && ea <= sa) ea += TWO_PI;
         if (want('CEN')) consider(c);
         if (want('QUA')) {
-          for (const a of [0, Math.PI / 2, Math.PI, 1.5 * Math.PI]) consider([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), c[2] || 0]);
+          for (const a of [0, Math.PI / 2, Math.PI, 1.5 * Math.PI]) {
+            if (t === 'ARC') {
+              const onArc = (a >= sa - 1e-9 && a <= ea + 1e-9) || (a + TWO_PI >= sa - 1e-9 && a + TWO_PI <= ea + 1e-9);
+              if (!onArc) continue;
+            }
+            consider([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), c[2] || 0]);
+          }
         }
         if (t === 'ARC') {
-          const sa = normAngle(getDxfValue(ent.dxf, 50) || 0);
-          let ea = normAngle(getDxfValue(ent.dxf, 51) || 0);
-          if (ea <= sa) ea += TWO_PI;
           if (want('END')) {
             consider([c[0] + r * Math.cos(sa), c[1] + r * Math.sin(sa), c[2] || 0]);
             consider([c[0] + r * Math.cos(ea), c[1] + r * Math.sin(ea), c[2] || 0]);
@@ -2300,7 +2312,12 @@ export function registerCoreBuiltins(env, session) {
           const cnt = closed ? verts.length : verts.length - 1;
           for (let i = 0; i < cnt; i++) {
             const a = verts[i], b = verts[(i + 1) % verts.length];
-            consider([(a.x + b.x) / 2, (a.y + b.y) / 2, elevation]);
+            if (Math.abs(a.bulge || 0) > 1e-9) {
+              const mp = curvePointAtParam(ent, i + 0.5, session.db);
+              if (mp) consider(mp);
+            } else {
+              consider([(a.x + b.x) / 2, (a.y + b.y) / 2, elevation]);
+            }
           }
         }
         if (want('NEA') || want('PER')) {
@@ -3154,7 +3171,10 @@ export function registerCoreBuiltins(env, session) {
 
   // Isolated Virtual Registry (strictly in-memory, NEVER touches host OS registry!)
   def('VL-REGISTRY-WRITE', ([key, name, val]) => {
-    const k = strVal(key).toUpperCase();
+    const rawKey = strVal(key).replace(/\\+$/, '');
+    const k = rawKey.toUpperCase();
+    session.virtualRegistryCase ||= new Map();
+    if (!session.virtualRegistryCase.has(k)) session.virtualRegistryCase.set(k, rawKey);
     if (!session.virtualRegistry.has(k)) session.virtualRegistry.set(k, new Map());
     const n = (name && name.tag === 'STR') ? name.value : '';
     const v = val !== undefined ? val : makeStr('');
@@ -3162,7 +3182,7 @@ export function registerCoreBuiltins(env, session) {
     return v;
   });
   def('VL-REGISTRY-READ', ([key, name]) => {
-    const k = strVal(key).toUpperCase();
+    const k = strVal(key).replace(/\\+$/, '').toUpperCase();
     const bucket = session.virtualRegistry.get(k);
     if (!bucket) return NIL;
     const n = (name && name.tag === 'STR') ? name.value.toUpperCase() : '';
@@ -3170,12 +3190,13 @@ export function registerCoreBuiltins(env, session) {
     return rec ? rec.value : NIL;
   });
   def('VL-REGISTRY-DELETE', ([key, name]) => {
-    const k = strVal(key).toUpperCase();
+    const k = strVal(key).replace(/\\+$/, '').toUpperCase();
     const bucket = session.virtualRegistry.get(k);
     if (!bucket) return NIL;
     if (name && name.tag === 'STR') {
       return bucket.delete(name.value.toUpperCase()) ? T_SYM : NIL;
     }
+    session.virtualRegistryCase?.delete(k);
     return session.virtualRegistry.delete(k) ? T_SYM : NIL;
   });
   const vlRegDescendentsFn = ([key, wantVals]) => {
@@ -3185,14 +3206,15 @@ export function registerCoreBuiltins(env, session) {
       return bucket ? arrayToList([...bucket.values()].map(v => makeStr(v.name))) : NIL;
     }
     const prefix = k + '\\';
-    const subs = new Set();
+    const subs = new Map();
     for (const rk of session.virtualRegistry.keys()) {
       if (rk.startsWith(prefix)) {
-        const rest = rk.slice(prefix.length).split('\\')[0];
-        if (rest) subs.add(rest);
+        const orig = session.virtualRegistryCase?.get(rk) || rk;
+        const rest = orig.slice(prefix.length).split('\\')[0];
+        if (rest && !subs.has(rest.toUpperCase())) subs.set(rest.toUpperCase(), rest);
       }
     }
-    return arrayToList([...subs].map(makeStr));
+    return arrayToList([...subs.values()].map(makeStr));
   };
   // Official Autodesk Visual LISP spelling is vl-registry-descendents (-ents); keep -ants alias too
   def('VL-REGISTRY-DESCENDENTS', vlRegDescendentsFn);

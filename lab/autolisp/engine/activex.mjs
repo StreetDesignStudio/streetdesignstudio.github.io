@@ -462,6 +462,9 @@ function assertUnlocked(db, ent, prop) {
 
 function getEntityObjectName(ent) {
   const t = getDxfValue(ent.dxf, 0);
+  if (t === 'INSERT' && ((getDxfValue(ent.dxf, 70) || 1) > 1 || (getDxfValue(ent.dxf, 71) || 1) > 1)) {
+    return 'AcDbMInsertBlock';
+  }
   const map = {
     LINE: 'AcDbLine',
     ARC: 'AcDbArc',
@@ -476,6 +479,7 @@ function getEntityObjectName(ent) {
     MULTILEADER: 'AcDbMLeader',
     LEADER: 'AcDbLeader',
     DIMENSION: 'AcDbAlignedDimension',
+    ARC_DIMENSION: 'AcDbArcDimension',
     HATCH: 'AcDbHatch',
     VIEWPORT: 'AcDbViewport',
     ELLIPSE: 'AcDbEllipse',
@@ -1329,8 +1333,9 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
       case 'NAME':
         if (type === 'INSERT') return makeStr(getDxfValue(ent.dxf, 2) || '');
         if (type === 'IMAGE') return makeStr(getDxfValue(ent.dxf, 1) || 'Image');
-        if (type === 'TABLESTYLE') return makeStr(ent.tableStyle?.name || getDxfValue(ent.dxf, 1) || 'Standard');
-        if (type === 'MLEADERSTYLE') return makeStr(ent.mleaderStyle?.name || getDxfValue(ent.dxf, 1) || 'Standard');
+        if (type === 'TABLESTYLE') return makeStr(ent.tableStyle?.name || getDxfValue(ent.dxf, 3) || getDxfValue(ent.dxf, 1) || 'Standard');
+        if (type === 'MLEADERSTYLE') return makeStr(ent.mleaderStyle?.name || getDxfValue(ent.dxf, 3) || getDxfValue(ent.dxf, 1) || 'Standard');
+        if (type === 'MLINESTYLE') return makeStr(getDxfValue(ent.dxf, 2) || 'Standard');
         throw new LispError(`Unknown property Name on ${type}`);
       case 'DESCRIPTION':
         if (type === 'TABLESTYLE') return makeStr(ent.tableStyle?.description || '');
@@ -1445,7 +1450,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
       case 'TEXTOVERRIDE':
         return makeStr(getDxfValue(ent.dxf, 1) || '');
       case 'MEASUREMENT':
-        if (type === 'DIMENSION') {
+        if (type === 'DIMENSION' || type === 'ARC_DIMENSION') {
           const m = getDxfValue(ent.dxf, 42);
           if (m !== undefined && m > 0) return makeReal(m);
           const dType = (getDxfValue(ent.dxf, 70) || 0) & 7;
@@ -1610,6 +1615,15 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
       case 'VIEWPORTON':
         if (type !== 'VIEWPORT') throw new LispError(`ViewportOn not available on ${type}`);
         return boolVal((getDxfValue(ent.dxf, 68) ?? 1) > 0);
+      case 'SNAPON':
+        if (type !== 'VIEWPORT') throw new LispError(`SnapOn not available on ${type}`);
+        return boolVal((getDxfValue(ent.dxf, 75) || 0) !== 0);
+      case 'GRIDON':
+        if (type !== 'VIEWPORT') throw new LispError(`GridOn not available on ${type}`);
+        return boolVal((getDxfValue(ent.dxf, 76) || 0) !== 0);
+      case 'UCSICONON':
+        if (type !== 'VIEWPORT') throw new LispError(`UCSIconOn not available on ${type}`);
+        return boolVal(((getDxfValue(ent.dxf, 90) || 0) & 32) !== 0);
       case 'CLIPPED':
         if (type !== 'VIEWPORT') throw new LispError(`Clipped not available on ${type}`);
         return boolVal(Boolean(getDxfValue(ent.dxf, 340)));
@@ -1885,6 +1899,9 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
         return ptVal(ep !== null ? curvePointAtParam(ent, ep, db) : [0, 0, 0]);
       }
       case 'COORDINATES': {
+        if (type === 'POINT') {
+          return ptVal(getDxfValue(ent.dxf, 10) || [0, 0, 0]);
+        }
         if (type === '3DFACE' || type === 'SOLID' || type === 'TRACE') {
           const flat = [];
           for (const c of [10, 11, 12, 13]) {
@@ -2364,10 +2381,18 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
     if (prop === 'PLOTORIGIN') { lay.plotOrigin = extractPtArg(val).slice(0, 2); return NIL; }
     if (prop === 'NAME') {
       const newName = strVal(val);
+      const oldUpper = lay.name.toUpperCase();
       db.layouts.delete(lay.name);
       lay.name = newName;
       db.layouts.set(newName, lay);
       obj.ref = newName;
+      for (const e of db.entities) {
+        if ((e.space || '').toUpperCase() === oldUpper) {
+          e.space = newName;
+          setDxfPair(e.dxf, 410, newName);
+        }
+      }
+      if ((db.getSysvar('CTAB') || '').toUpperCase() === oldUpper) db.sysvars.set('CTAB', newName);
       return NIL;
     }
     throw new UnsupportedError(`VLA-PUT-${prop}`, `Layout.${prop}`);
@@ -2982,6 +3007,10 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
         (ent.mlProps ||= {}).enableBlockRotation = isVlaTrue(val);
         return NIL;
       case 'COORDINATES': {
+        if (type === 'POINT') {
+          setDxfPair(ent.dxf, 10, extractPtArg(val));
+          return NIL;
+        }
         const flat = extractFlatNums(val);
         if (type === '3DFACE' || type === 'SOLID' || type === 'TRACE') {
           const codes = [10, 11, 12, 13];
@@ -3070,15 +3099,19 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
         return NIL;
       }
       case 'MINORRADIUS': {
-        const rMin = Math.max(1e-9, numVal(val));
+        const rMin = numVal(val);
         const cur = getDxfValue(ent.dxf, 11) || [1, 0, 0];
         const rMaj = Math.hypot(cur[0], cur[1], cur[2] || 0) || 1;
-        setDxfPair(ent.dxf, 40, rMin / rMaj);
+        if (rMin <= 0 || rMin > rMaj + 1e-9) throw new LispError('MinorRadius must be in (0, MajorRadius]');
+        setDxfPair(ent.dxf, 40, Math.min(1.0, rMin / rMaj));
         return NIL;
       }
-      case 'RADIUSRATIO':
-        setDxfPair(ent.dxf, 40, numVal(val));
+      case 'RADIUSRATIO': {
+        const rr = numVal(val);
+        if (rr <= 0 || rr > 1.0 + 1e-9) throw new LispError('RadiusRatio must be in (0, 1]');
+        setDxfPair(ent.dxf, 40, Math.min(1.0, rr));
         return NIL;
+      }
       case 'STARTPARAMETER':
         setDxfPair(ent.dxf, 41, numVal(val));
         return NIL;
@@ -3348,7 +3381,9 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       case 'TABLEBREAKSPACING':
         throw new LispError(`ActiveX Server returned the error: unknown name: ${prop}`);
       case 'NAME':
-        if (type === 'TABLESTYLE') { (ent.tableStyle ||= {}).name = strVal(val); setDxfPair(ent.dxf, 1, strVal(val)); return NIL; }
+        if (type === 'TABLESTYLE') { const nm = strVal(val); (ent.tableStyle ||= {}).name = nm; setDxfPair(ent.dxf, 3, nm); setDxfPair(ent.dxf, 1, nm); return NIL; }
+        if (type === 'MLEADERSTYLE') { const nm = strVal(val); (ent.mleaderStyle ||= {}).name = nm; setDxfPair(ent.dxf, 3, nm); setDxfPair(ent.dxf, 1, nm); return NIL; }
+        if (type === 'MLINESTYLE') { setDxfPair(ent.dxf, 2, strVal(val)); return NIL; }
         if (type === 'INSERT') {
           const newBname = strVal(val);
           const blk = db.tables.BLOCK.get(newBname.toUpperCase());
@@ -3449,12 +3484,32 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       case 'CENTER':
         setDxfPair(ent.dxf, 10, extractPtArg(val));
         return NIL;
-      case 'RADIUS':
-        setDxfPair(ent.dxf, 40, numVal(val));
+      case 'RADIUS': {
+        const r = numVal(val);
+        if (r <= 0) throw new LispError('Invalid radius (must be > 0)');
+        setDxfPair(ent.dxf, 40, r);
         return NIL;
-      case 'DIAMETER':
-        setDxfPair(ent.dxf, 40, numVal(val) / 2.0);
+      }
+      case 'DIAMETER': {
+        const d = numVal(val);
+        if (d <= 0) throw new LispError('Invalid diameter (must be > 0)');
+        setDxfPair(ent.dxf, 40, d / 2.0);
         return NIL;
+      }
+      case 'CIRCUMFERENCE': {
+        if (type !== 'CIRCLE') throw new UnsupportedError(`VLA-PUT-${prop}`, `${getEntityObjectName(ent)}.${prop}`);
+        const c = numVal(val);
+        if (c <= 0) throw new LispError('Invalid circumference (must be > 0)');
+        setDxfPair(ent.dxf, 40, c / (2 * Math.PI));
+        return NIL;
+      }
+      case 'AREA': {
+        if (type !== 'CIRCLE') throw new UnsupportedError(`VLA-PUT-${prop}`, `${getEntityObjectName(ent)}.${prop}`);
+        const a = numVal(val);
+        if (a <= 0) throw new LispError('Invalid area (must be > 0)');
+        setDxfPair(ent.dxf, 40, Math.sqrt(a / Math.PI));
+        return NIL;
+      }
       case 'STARTPOINT':
         setDxfPair(ent.dxf, 10, extractPtArg(val));
         return NIL;
@@ -3609,6 +3664,20 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       case 'DISPLAYLOCKED': {
         const cur = getDxfValue(ent.dxf, 90) || 0;
         setDxfPair(ent.dxf, 90, isVlaTrue(val) ? (cur | 16384) : (cur & ~16384));
+        return NIL;
+      }
+      case 'SNAPON':
+        if (type !== 'VIEWPORT') throw new LispError(`SnapOn not available on ${type}`);
+        setDxfPair(ent.dxf, 75, isVlaTrue(val) ? 1 : 0);
+        return NIL;
+      case 'GRIDON':
+        if (type !== 'VIEWPORT') throw new LispError(`GridOn not available on ${type}`);
+        setDxfPair(ent.dxf, 76, isVlaTrue(val) ? 1 : 0);
+        return NIL;
+      case 'UCSICONON': {
+        if (type !== 'VIEWPORT') throw new LispError(`UCSIconOn not available on ${type}`);
+        const cur = getDxfValue(ent.dxf, 90) || 0;
+        setDxfPair(ent.dxf, 90, isVlaTrue(val) ? (cur | 32) : (cur & ~32));
         return NIL;
       }
       case 'XSCALEFACTOR': setDxfPair(ent.dxf, 41, numVal(val)); return NIL;
@@ -5135,7 +5204,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       const key = args[0];
       const vals = [...dict.entries.values()];
       const entry = isNum(key) ? vals[Math.trunc(key.value)] : dict.entries.get(strVal(key).toUpperCase());
-      if (!entry) throw new LispError(`Dictionary entry not found: ${key}`);
+      if (!entry) throw new LispError(`Dictionary entry not found: ${formatLisp(key)}`);
       if (db.dictionaries.has(entry.enameId)) return makeVlaObject('DICTIONARY', entry.enameId, { docRef: obj.meta?.docRef ?? 0 });
       return makeVlaObject('ENTITY', entry.enameId, { docRef: obj.meta?.docRef ?? 0 });
     }
@@ -6226,6 +6295,8 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         const fpPairs = ent.dxf.filter(p => p[0] === 11);
         if (i < 0 || i >= fpPairs.length) throw new LispError(`FitPoint index out of range: ${i}`);
         fpPairs[i][1] = pt;
+        const cpPairs = ent.dxf.filter(p => p[0] === 10);
+        if (cpPairs.length === fpPairs.length) cpPairs[i][1] = [...pt];
         db.modified = true;
         return NIL;
       }
@@ -6234,10 +6305,27 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         const i = Math.trunc(numVal(args[0]));
         const pt = extractPtArg(args[1]);
         const pts = ent.dxf.filter(p => p[0] === 11).map(p => p[1]);
-        pts.splice(Math.max(0, Math.min(pts.length, i)), 0, pt);
+        const cps = ent.dxf.filter(p => p[0] === 10).map(p => p[1]);
+        const syncCps = cps.length === pts.length;
+        const at = Math.max(0, Math.min(pts.length, i));
+        pts.splice(at, 0, pt);
         ent.dxf = ent.dxf.filter(p => p[0] !== 11);
         for (const p of pts) ent.dxf.push([11, p]);
         setDxfPair(ent.dxf, 74, pts.length);
+        if (syncCps) {
+          cps.splice(at, 0, [...pt]);
+          const origDeg = getDxfValue(ent.dxf, 71) || 3;
+          const kDeg = Math.min(origDeg, Math.max(1, cps.length - 1));
+          ent.dxf = ent.dxf.filter(p => p[0] !== 10 && p[0] !== 40);
+          const nK = cps.length + kDeg + 1;
+          setDxfPair(ent.dxf, 72, nK);
+          setDxfPair(ent.dxf, 73, cps.length);
+          const intK = nK - 2 * (kDeg + 1);
+          for (let k = 0; k <= kDeg; k++) ent.dxf.push([40, 0.0]);
+          for (let k = 1; k <= intK; k++) ent.dxf.push([40, k / (intK + 1)]);
+          for (let k = 0; k <= kDeg; k++) ent.dxf.push([40, 1.0]);
+          for (const p of cps) ent.dxf.push([10, p]);
+        }
         db.modified = true;
         return NIL;
       }
@@ -6245,11 +6333,41 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         assertUnlocked(db, ent, 'DeleteFitPoint');
         const i = Math.trunc(numVal(args[0]));
         const pts = ent.dxf.filter(p => p[0] === 11).map(p => p[1]);
+        const cps = ent.dxf.filter(p => p[0] === 10).map(p => p[1]);
         if (i < 0 || i >= pts.length) throw new LispError(`FitPoint index out of range: ${i}`);
+        const syncCps = cps.length === pts.length;
         pts.splice(i, 1);
         ent.dxf = ent.dxf.filter(p => p[0] !== 11);
         for (const p of pts) ent.dxf.push([11, p]);
         setDxfPair(ent.dxf, 74, pts.length);
+        if (syncCps && cps.length >= 2) {
+          cps.splice(i, 1);
+          const origDeg = getDxfValue(ent.dxf, 71) || 3;
+          const kDeg = Math.min(origDeg, Math.max(1, cps.length - 1));
+          ent.dxf = ent.dxf.filter(p => p[0] !== 10 && p[0] !== 40);
+          const nK = cps.length + kDeg + 1;
+          setDxfPair(ent.dxf, 72, nK);
+          setDxfPair(ent.dxf, 73, cps.length);
+          const intK = nK - 2 * (kDeg + 1);
+          for (let k = 0; k <= kDeg; k++) ent.dxf.push([40, 0.0]);
+          for (let k = 1; k <= intK; k++) ent.dxf.push([40, k / (intK + 1)]);
+          for (let k = 0; k <= kDeg; k++) ent.dxf.push([40, 1.0]);
+          for (const p of cps) ent.dxf.push([10, p]);
+        }
+        db.modified = true;
+        return NIL;
+      }
+      case 'PURGEFITDATA': {
+        assertUnlocked(db, ent, 'PurgeFitData');
+        if (type !== 'SPLINE') throw new UnsupportedError('VLA-PURGEFITDATA', `${getEntityObjectName(ent)}.PurgeFitData`);
+        const cps = ent.dxf.filter(p => p[0] === 10);
+        if (cps.length === 0) {
+          const fps = ent.dxf.filter(p => p[0] === 11).map(p => p[1]);
+          for (const p of fps) ent.dxf.push([10, [...p]]);
+          setDxfPair(ent.dxf, 73, fps.length);
+        }
+        ent.dxf = ent.dxf.filter(p => p[0] !== 11);
+        setDxfPair(ent.dxf, 74, 0);
         db.modified = true;
         return NIL;
       }
@@ -6289,6 +6407,69 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         for (const wk of ws) ent.dxf.push([41, wk]);
         const f70 = getDxfValue(ent.dxf, 70) || 8;
         setDxfPair(ent.dxf, 70, ws.some(x => Math.abs(x - 1.0) > 1e-9) ? (f70 | 4) : (f70 & ~4));
+        db.modified = true;
+        return NIL;
+      }
+      case 'REVERSE': {
+        assertUnlocked(db, ent, 'Reverse');
+        if (type === 'SPLINE') {
+          const cps = ent.dxf.filter(p => p[0] === 10).map(p => p[1]).reverse();
+          const fps = ent.dxf.filter(p => p[0] === 11).map(p => p[1]).reverse();
+          const ws = ent.dxf.filter(p => p[0] === 41).map(p => p[1]).reverse();
+          const ks = ent.dxf.filter(p => p[0] === 40).map(p => Number(p[1]));
+          const tStart = getDxfValue(ent.dxf, 12);
+          const tEnd = getDxfValue(ent.dxf, 13);
+          const header = ent.dxf.filter(p => ![10, 11, 12, 13, 40, 41].includes(p[0]));
+          if (ks.length > 0) {
+            const kMin = Math.min(...ks), kMax = Math.max(...ks);
+            for (const k of ks.reverse()) header.push([40, kMin + kMax - k]);
+          }
+          for (const w of ws) header.push([41, w]);
+          if (Array.isArray(tEnd)) header.push([12, [-tEnd[0], -tEnd[1], -(tEnd[2] || 0)]]);
+          if (Array.isArray(tStart)) header.push([13, [-tStart[0], -tStart[1], -(tStart[2] || 0)]]);
+          for (const cp of cps) header.push([10, cp]);
+          for (const fp of fps) header.push([11, fp]);
+          ent.dxf = header;
+          db.modified = true;
+          return NIL;
+        }
+        if (type === 'LWPOLYLINE') {
+          const { verts, closed } = extractLwPolyVerts(ent.dxf);
+          if (verts.length >= 2) {
+            const rev = [...verts].reverse();
+            const n = rev.length;
+            const header = ent.dxf.filter(([c]) => c !== 10 && c !== 40 && c !== 41 && c !== 42);
+            for (let k = 0; k < n; k++) {
+              header.push([10, [rev[k].x, rev[k].y]]);
+              const srcIdx = k < n - 1 ? (n - 2 - k) : (closed ? n - 1 : -1);
+              const b = srcIdx >= 0 ? -(verts[srcIdx].bulge || 0) : 0;
+              if (Math.abs(b) > 1e-12) header.push([42, b]);
+            }
+            ent.dxf = header;
+            db.modified = true;
+          }
+          return NIL;
+        }
+        throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+      }
+      case 'ELEVATEORDER': {
+        if (type !== 'SPLINE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        assertUnlocked(db, ent, 'ElevateOrder');
+        const newOrder = Math.trunc(numVal(args[0]));
+        const curDeg = getDxfValue(ent.dxf, 71) || 3;
+        if (newOrder < curDeg + 1 || newOrder > 26) {
+          throw new LispError(`ElevateOrder: new order ${newOrder} must be between ${curDeg + 1} and 26`);
+        }
+        const newDeg = newOrder - 1;
+        setDxfPair(ent.dxf, 71, newDeg);
+        const nCtrl = ent.dxf.filter(p => p[0] === 10).length;
+        const nKnots = nCtrl + newDeg + 1;
+        ent.dxf = ent.dxf.filter(p => p[0] !== 40);
+        setDxfPair(ent.dxf, 72, nKnots);
+        for (let k = 0; k < nKnots; k++) {
+          const kv = k <= newDeg ? 0 : (k >= nCtrl ? Math.max(1, nCtrl - newDeg) : (k - newDeg));
+          ent.dxf.push([40, kv]);
+        }
         db.modified = true;
         return NIL;
       }
@@ -6922,6 +7103,10 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
           shifted[ri >= at ? ri + cnt : ri] = rv;
         }
         td.cells = shifted;
+        for (const mg of (td.merges || [])) {
+          if (mg.r1 >= at) mg.r1 += cnt;
+          if (mg.r2 >= at) mg.r2 += cnt;
+        }
         td.rows += cnt;
         setDxfPair(ent.dxf, 91, td.rows);
         db.modified = true;
@@ -6939,6 +7124,11 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
           else if (ri >= at + cnt) shifted[ri - cnt] = rv;
         }
         td.cells = shifted;
+        td.merges = (td.merges || []).filter(mg => !(mg.r1 >= at && mg.r2 < at + cnt)).map(mg => ({
+          ...mg,
+          r1: mg.r1 >= at + cnt ? mg.r1 - cnt : (mg.r1 > at ? at : mg.r1),
+          r2: mg.r2 >= at + cnt ? mg.r2 - cnt : (mg.r2 >= at ? at - 1 : mg.r2)
+        }));
         td.rows = Math.max(0, td.rows - cnt);
         setDxfPair(ent.dxf, 91, td.rows);
         db.modified = true;
@@ -6949,6 +7139,20 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         const at = Math.trunc(numVal(args[0])), wd = numVal(args[1]), cnt = Math.max(1, Math.trunc(numVal(args[2])));
         const td = ent.tableData;
         for (let i = 0; i < cnt; i++) td.colWidths.splice(at, 0, wd);
+        for (const rk of Object.keys(td.cells || {})) {
+          const rowObj = td.cells[rk];
+          if (!rowObj || typeof rowObj !== 'object') continue;
+          const shiftedRow = {};
+          for (const [ck, cv] of Object.entries(rowObj)) {
+            const ci = Number(ck);
+            shiftedRow[ci >= at ? ci + cnt : ci] = cv;
+          }
+          td.cells[rk] = shiftedRow;
+        }
+        for (const mg of (td.merges || [])) {
+          if (mg.c1 >= at) mg.c1 += cnt;
+          if (mg.c2 >= at) mg.c2 += cnt;
+        }
         td.cols += cnt;
         setDxfPair(ent.dxf, 92, td.cols);
         db.modified = true;
@@ -6959,6 +7163,22 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         const at = Math.trunc(numVal(args[0])), cnt = Math.max(1, Math.trunc(numVal(args[1])));
         const td = ent.tableData;
         td.colWidths.splice(at, cnt);
+        for (const rk of Object.keys(td.cells || {})) {
+          const rowObj = td.cells[rk];
+          if (!rowObj || typeof rowObj !== 'object') continue;
+          const shiftedRow = {};
+          for (const [ck, cv] of Object.entries(rowObj)) {
+            const ci = Number(ck);
+            if (ci < at) shiftedRow[ci] = cv;
+            else if (ci >= at + cnt) shiftedRow[ci - cnt] = cv;
+          }
+          td.cells[rk] = shiftedRow;
+        }
+        td.merges = (td.merges || []).filter(mg => !(mg.c1 >= at && mg.c2 < at + cnt)).map(mg => ({
+          ...mg,
+          c1: mg.c1 >= at + cnt ? mg.c1 - cnt : (mg.c1 > at ? at : mg.c1),
+          c2: mg.c2 >= at + cnt ? mg.c2 - cnt : (mg.c2 >= at ? at - 1 : mg.c2)
+        }));
         td.cols = Math.max(0, td.cols - cnt);
         setDxfPair(ent.dxf, 92, td.cols);
         db.modified = true;
@@ -7265,6 +7485,20 @@ function tryAddEntityOnContainer(session, db, space, targetBlkDef, m, args, docR
       const useX = args[2] ? isVlaTrue(args[2]) : true;
       return addEntToContainer(db, space, targetBlkDef, [
         [0, 'DIMENSION'], [8, lay], [13, defPt], [14, ldrEnd], [42, useX ? defPt[0] : defPt[1]], [70, useX ? 102 : 38], [1, '']
+      ], docRef);
+    }
+    case 'ADDDIMARC': {
+      const ctr = extractPtArg(args[0]), p1 = extractPtArg(args[1]), p2 = extractPtArg(args[2]), arcPt = extractPtArg(args[3]);
+      const r = Math.hypot(p1[0] - ctr[0], p1[1] - ctr[1]);
+      const a1 = normAngle(Math.atan2(p1[1] - ctr[1], p1[0] - ctr[0]));
+      const a2 = normAngle(Math.atan2(p2[1] - ctr[1], p2[0] - ctr[0]));
+      const ap = normAngle(Math.atan2(arcPt[1] - ctr[1], arcPt[0] - ctr[0]));
+      const ccw12 = normAngle(a2 - a1);
+      const ccw1p = normAngle(ap - a1);
+      const sweep = ccw1p <= ccw12 ? ccw12 : ((Math.PI * 2) - ccw12);
+      const arcLen = r * sweep;
+      return addEntToContainer(db, space, targetBlkDef, [
+        [0, 'ARC_DIMENSION'], [8, lay], [10, arcPt], [13, p1], [14, p2], [15, ctr], [42, arcLen], [70, 32], [1, '']
       ], docRef);
     }
     case 'ADD3DFACE': {
@@ -7594,6 +7828,25 @@ export function explodeEntityToDb(db, ent) {
     for (const be of blk.entities) {
       const bt = getDxfValue(be.dxf, 0);
       if (bt === 'ATTDEF') continue;
+      // Non-uniformly scaled CIRCLE inside INSERT explodes to an ELLIPSE in AutoCAD!
+      if (bt === 'CIRCLE' && Math.abs(Math.abs(sx) - Math.abs(sy)) > 1e-6) {
+        const bc = getDxfValue(be.dxf, 10) || [0, 0, 0];
+        const br = getDxfValue(be.dxf, 40) || 1;
+        const wc = xf(bc);
+        const ax = Math.abs(sx) * br, ay = Math.abs(sy) * br;
+        let majVec, ratio;
+        if (ax >= ay) {
+          majVec = [ax * ca, ax * sa, 0];
+          ratio = ay / ax;
+        } else {
+          majVec = [-ay * sa, ay * ca, 0];
+          ratio = ax / ay;
+        }
+        const blyr = getDxfValue(be.dxf, 8);
+        const ep = [[0, 'ELLIPSE'], [8, (!blyr || blyr === '0') ? layer : blyr], [10, wc], [11, majVec], [40, ratio], [41, 0], [42, Math.PI * 2]];
+        created.push(db.addEntity(ep, { space: ent.space }));
+        continue;
+      }
       const pairs = cloneDxfPairs(be.dxf).filter(([c]) => c !== -1 && c !== 5);
       for (const pair of pairs) {
         if ((pair[0] === 10 || pair[0] === 11 || pair[0] === 12) && Array.isArray(pair[1])) {
@@ -8291,12 +8544,55 @@ export function registerActiveXBuiltins(env, session) {
   });
   def('VLAX-CURVE-GETSECONDDERIV', ([c, p]) => {
     const ent = resolveCurveEntity(session, c);
+    if (!ent) return NIL;
     const u = numVal(p);
-    const h = 1e-4;
-    const d1 = curveFirstDeriv(ent, u - h, session.db);
-    const d2 = curveFirstDeriv(ent, u + h, session.db);
-    if (!d1 || !d2) return jsToPoint([0, 0, 0]);
-    return jsToPoint([(d2[0] - d1[0]) / (2 * h), (d2[1] - d1[1]) / (2 * h), ((d2[2] || 0) - (d1[2] || 0)) / (2 * h)]);
+    const sp = curveStartParam(ent, session.db);
+    const ep = curveEndParam(ent, session.db);
+    if (sp === null || ep === null || u < sp - 1e-6 || u > ep + 1e-6) return NIL;
+    const t = getDxfValue(ent.dxf, 0);
+    if (t === 'LINE' || t === 'RAY' || t === 'XLINE') return jsToPoint([0, 0, 0]);
+    if (t === 'CIRCLE' || t === 'ARC') {
+      const r = getDxfValue(ent.dxf, 40) || 0;
+      const n = getDxfValue(ent.dxf, 210) || [0, 0, 1];
+      const ocsAcc = [-r * Math.cos(u), -r * Math.sin(u), 0];
+      // Transform vector from OCS to WCS (origin-free)
+      const p0 = ocsToWcs([0, 0, 0], n);
+      const p1 = ocsToWcs(ocsAcc, n);
+      return jsToPoint([p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]]);
+    }
+    if (t === 'ELLIPSE') {
+      const maj = getDxfValue(ent.dxf, 11) || [1, 0, 0];
+      const ratio = getDxfValue(ent.dxf, 40) ?? 1.0;
+      const n = vNorm(getDxfValue(ent.dxf, 210) || [0, 0, 1]);
+      const minV = [
+        (n[1] * maj[2] - n[2] * maj[1]) * ratio,
+        (n[2] * maj[0] - n[0] * maj[2]) * ratio,
+        (n[0] * maj[1] - n[1] * maj[0]) * ratio
+      ];
+      const ca = Math.cos(u), sa = Math.sin(u);
+      return jsToPoint([
+        -(maj[0] * ca + minV[0] * sa),
+        -(maj[1] * ca + minV[1] * sa),
+        -((maj[2] || 0) * ca + (minV[2] || 0) * sa)
+      ]);
+    }
+    const h = Math.min(1e-4, Math.max(1e-7, (ep - sp) * 1e-4));
+    let d1, d2, denom;
+    if (u - h < sp) {
+      d1 = curveFirstDeriv(ent, u, session.db);
+      d2 = curveFirstDeriv(ent, Math.min(ep, u + h), session.db);
+      denom = Math.min(ep, u + h) - u;
+    } else if (u + h > ep) {
+      d1 = curveFirstDeriv(ent, Math.max(sp, u - h), session.db);
+      d2 = curveFirstDeriv(ent, u, session.db);
+      denom = u - Math.max(sp, u - h);
+    } else {
+      d1 = curveFirstDeriv(ent, u - h, session.db);
+      d2 = curveFirstDeriv(ent, u + h, session.db);
+      denom = 2 * h;
+    }
+    if (!d1 || !d2 || denom < 1e-12) return jsToPoint([0, 0, 0]);
+    return jsToPoint([(d2[0] - d1[0]) / denom, (d2[1] - d1[1]) / denom, ((d2[2] || 0) - (d1[2] || 0)) / denom]);
   });
   def('VLAX-CURVE-GETCLOSESTPOINTTOPROJECTION', ([c, pt, norm, ext]) => {
     const ent = resolveCurveEntity(session, c);

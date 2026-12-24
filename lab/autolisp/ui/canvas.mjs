@@ -405,7 +405,7 @@ export class CadCanvas {
           add(p[0] - 4, p[1] - 4); add(p[0] + 4, p[1] + 4);
         }
       }
-    } else if (t === 'SOLID' || t === '3DFACE') {
+    } else if (t === 'SOLID' || t === '3DFACE' || t === 'TRACE') {
       for (const code of [10, 11, 12, 13]) {
         const p = dxfVal(ent.dxf, code);
         if (Array.isArray(p)) add(p[0], p[1]);
@@ -1208,11 +1208,13 @@ export class CadCanvas {
           }
         }
       }
-    } else if (t === 'SOLID' || t === '3DFACE') {
-      const pts = [10, 11, 13, 12].map(c => dxfVal(ent.dxf, c)).filter(Boolean);
+    } else if (t === 'SOLID' || t === 'TRACE' || t === '3DFACE') {
+      // DXF SOLID & TRACE use bowtie order (10,11,13,12); 3DFACE uses perimeter order (10,11,12,13)
+      const order = t === '3DFACE' ? [10, 11, 12, 13] : [10, 11, 13, 12];
+      const pts = order.map(c => dxfVal(ent.dxf, c)).filter(Boolean);
       if (pts.length >= 3) {
         ctx.save();
-        ctx.fillStyle = (overrideColor || color) + '55';
+        ctx.fillStyle = (overrideColor || color) + (t === '3DFACE' ? '30' : '55');
         ctx.beginPath();
         const [x0, y0] = pt(pts[0]);
         ctx.moveTo(x0, y0);
@@ -1223,6 +1225,18 @@ export class CadCanvas {
         ctx.closePath();
         ctx.fill();
         ctx.restore();
+        if (t === '3DFACE') {
+          const fl = dxfVal(ent.dxf, 70, 0) || 0;
+          strokePath(() => {
+            for (let i = 0; i < pts.length; i++) {
+              if (fl & (1 << i)) continue; // honor invisible-edge flag bits 1/2/4/8
+              const [ax, ay] = pt(pts[i]);
+              const [bx, by] = pt(pts[(i + 1) % pts.length]);
+              ctx.moveTo(ax, ay);
+              ctx.lineTo(bx, by);
+            }
+          });
+        }
       }
     } else if (t === 'POINT') {
       const [px, py] = pt(dxfVal(ent.dxf, 10, [0, 0]));

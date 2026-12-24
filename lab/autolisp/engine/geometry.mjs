@@ -523,20 +523,41 @@ export function curveDistAtParam(ent, param, db) {
       }
       return dist;
     }
-    case 'ELLIPSE':
+    case 'ELLIPSE': {
+      const sp = curveStartParam(ent, db);
+      if (param <= sp) return 0;
+      const maj = getDxfValue(ent.dxf, 11) || [1, 0, 0];
+      const a = Math.hypot(maj[0], maj[1], maj[2] || 0);
+      const b = a * (getDxfValue(ent.dxf, 40) ?? 1.0);
+      const a2 = a * a, b2 = b * b;
+      const speed = (u) => {
+        const s = Math.sin(u), c = Math.cos(u);
+        return Math.sqrt(a2 * s * s + b2 * c * c);
+      };
+      // Composite Simpson's rule (N=128 even intervals) — exact to ~1e-13 with zero chord bias
+      const N = 128;
+      const h = (param - sp) / N;
+      let sum = speed(sp) + speed(param);
+      for (let i = 1; i < N; i++) {
+        sum += (i % 2 === 0 ? 2 : 4) * speed(sp + h * i);
+      }
+      return (h / 3) * sum;
+    }
     case 'SPLINE': {
       const sp = curveStartParam(ent, db);
-      const steps = 128;
       if (param <= sp) return 0;
-      const du = (param - sp) / steps;
-      let len = 0;
-      let prev = curvePointAtParam(ent, sp, db);
-      for (let i = 1; i <= steps; i++) {
-        const cur = curvePointAtParam(ent, sp + du * i, db);
-        len += dist3(prev, cur);
-        prev = cur;
+      // Composite Simpson's rule over analytical/central speed |P'(u)|
+      const N = 64;
+      const h = (param - sp) / N;
+      const speed = (u) => {
+        const d = curveFirstDeriv(ent, u, db);
+        return d ? Math.hypot(d[0], d[1], d[2] || 0) : 0;
+      };
+      let sum = speed(sp) + speed(param);
+      for (let i = 1; i < N; i++) {
+        sum += (i % 2 === 0 ? 2 : 4) * speed(sp + h * i);
       }
-      return len;
+      return (h / 3) * sum;
     }
     default: return null;
   }
@@ -818,7 +839,7 @@ function angleOnArc(ang, startAngle, sweep) {
   }
 }
 
-function intersectLineArc2D(a0, a1, center, radius, startAngle, sweep, isFullCircle, extendLine = false, extendArc = false) {
+export function intersectLineArc2D(a0, a1, center, radius, startAngle, sweep, isFullCircle, extendLine = false, extendArc = false) {
   const dx = a1[0] - a0[0], dy = a1[1] - a0[1];
   const fx = a0[0] - center[0], fy = a0[1] - center[1];
   const A = dx * dx + dy * dy;
@@ -1003,13 +1024,14 @@ export function entityBoundingBox(ent, db = null) {
       }
     }
   } else if (t === 'LWPOLYLINE' || t === 'POLYLINE') {
-    const { segs, verts } = getPolylineSegments(ent, db);
-    for (const v of verts) add([v.x, v.y, v.z || 0]);
+    const { segs, verts, normal, elevation } = getPolylineSegments(ent, db);
+    const toWcs = (pt) => (t === 'LWPOLYLINE' ? ocsToWcs([pt[0], pt[1], pt[2] ?? elevation], normal) : pt);
+    for (const v of verts) add(toWcs([v.x, v.y, v.z ?? elevation]));
     for (const s of segs) {
       if (s.isArc) {
         for (const q of [0, Math.PI / 2, Math.PI, 1.5 * Math.PI]) {
           if (angleOnArc(q, s.startAngle, s.sweep)) {
-            add([s.center[0] + s.radius * Math.cos(q), s.center[1] + s.radius * Math.sin(q), s.center[2] || 0]);
+            add(toWcs([s.center[0] + s.radius * Math.cos(q), s.center[1] + s.radius * Math.sin(q), s.center[2] ?? elevation]));
           }
         }
       }
@@ -1020,7 +1042,10 @@ export function entityBoundingBox(ent, db = null) {
     const chunks = t === 'MTEXT' ? ent.dxf.filter(([c]) => c === 3).map(([, v]) => String(v || '')) : [];
     const txt = chunks.join('') + String(getDxfValue(ent.dxf, 1) || '');
     const w = Math.max(h, txt.length * h * 0.65);
-    const ang = getDxfValue(ent.dxf, 50) || 0;
+    const dir11 = t === 'MTEXT' ? getDxfValue(ent.dxf, 11) : null;
+    const ang = (Array.isArray(dir11) && Math.hypot(dir11[0], dir11[1]) > 1e-12)
+      ? Math.atan2(dir11[1], dir11[0])
+      : (getDxfValue(ent.dxf, 50) || 0);
     const ca = Math.cos(ang), sa = Math.sin(ang);
     let x0 = 0, x1 = w, y0 = 0, y1 = h;
     if (t === 'MTEXT') {
@@ -1066,6 +1091,15 @@ export function entityBoundingBox(ent, db = null) {
       add([p[0] - 1, p[1] - 1, p[2] || 0]);
       add([p[0] + 1, p[1] + 1, p[2] || 0]);
     }
+    if (db && Array.isArray(ent.subentities)) {
+      for (const sid of ent.subentities) {
+        const sub = db.getEntityById(sid);
+        if (!sub || sub.deleted || getDxfValue(sub.dxf, 0) !== 'ATTRIB') continue;
+        if (((getDxfValue(sub.dxf, 70) || 0) & 1) !== 0) continue; // skip invisible ATTRIB
+        const sbb = entityBoundingBox(sub, db);
+        if (sbb) { add(sbb.min); add(sbb.max); }
+      }
+    }
   } else if (t === 'VIEWPORT') {
     const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
     const w = (getDxfValue(ent.dxf, 40) || 10) / 2;
@@ -1076,9 +1110,9 @@ export function entityBoundingBox(ent, db = null) {
     for (const [code, val] of ent.dxf) {
       if ((code === 10 || code === 11 || code === 12) && Array.isArray(val)) add(val);
     }
-  } else if (t === 'DIMENSION') {
+  } else if (t === 'DIMENSION' || t === 'ARC_DIMENSION') {
     for (const [code, val] of ent.dxf) {
-      if ((code === 10 || code === 11 || code === 13 || code === 14) && Array.isArray(val)) add(val);
+      if ((code === 10 || code === 11 || code === 13 || code === 14 || code === 15) && Array.isArray(val)) add(val);
     }
   } else if (t === 'SOLID' || t === '3DFACE' || t === 'TRACE') {
     for (const [code, val] of ent.dxf) {
@@ -1111,8 +1145,23 @@ export function entityBoundingBox(ent, db = null) {
       add([c[0] - dx, c[1] - dy, c[2] || 0]);
       add([c[0] + dx, c[1] + dy, c[2] || 0]);
     } else {
-      for (let i = 0; i <= 64; i++) {
-        add(curvePointAtParam(ent, sp + (ep - sp) * (i / 64), db));
+      // Exact analytical extrema for partial rotated elliptical arc: endpoints + dP/du = 0 roots inside [sp, ep]
+      const n = vNorm(getDxfValue(ent.dxf, 210) || [0, 0, 1]);
+      const minV = vScale(vCross(n, maj), ratio);
+      const sweep = ep >= sp ? (ep - sp) : (ep + TWO_PI - sp);
+      add(curvePointAtParam(ent, sp, db));
+      add(curvePointAtParam(ent, ep, db));
+      const roots = [
+        Math.atan2(minV[0], maj[0]),
+        Math.atan2(minV[0], maj[0]) + Math.PI,
+        Math.atan2(minV[1], maj[1]),
+        Math.atan2(minV[1], maj[1]) + Math.PI
+      ];
+      for (const r0 of roots) {
+        const delta = normAngle(r0 - sp);
+        if (delta > 1e-12 && delta < sweep - 1e-12) {
+          add(curvePointAtParam(ent, sp + delta, db));
+        }
       }
     }
   } else if (t === 'SPLINE') {

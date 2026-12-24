@@ -8,7 +8,7 @@
  * Plain ES module, zero DOM or Node dependencies.
  */
 import { isNil, isNum, listToArray, LispError } from './types.mjs';
-import { getDxfValue, getAllDxfValues, entityBoundingBox, pointInPolygon2D, intersectLineLine2D, extractLwPolyVerts } from './geometry.mjs';
+import { getDxfValue, getAllDxfValues, entityBoundingBox, pointInPolygon2D, intersectLineLine2D, intersectLineArc2D, extractLwPolyVerts, normAngle, TWO_PI } from './geometry.mjs';
 
 // ---- AutoCAD wcmatch implementation (Autodesk AutoLISP Reference) ----
 
@@ -291,13 +291,37 @@ export function entityInBox(ent, p1, p2, crossing, db) {
   const minY = Math.min(p1[1], p2[1]), maxY = Math.max(p1[1], p2[1]);
   if (crossing) {
     if (bb.max[0] < minX - 1e-9 || bb.min[0] > maxX + 1e-9 || bb.max[1] < minY - 1e-9 || bb.min[1] > maxY + 1e-9) return false;
-    // Exact geometric crossing check for CIRCLE, LINE, and straight LWPOLYLINE so empty bbox corners don't false-hit!
-    if (getDxfValue(ent.dxf, 0) === 'CIRCLE') {
+    // Exact geometric crossing check for CIRCLE, ARC, LINE, and straight LWPOLYLINE so empty interiors/corners don't false-hit!
+    const et = getDxfValue(ent.dxf, 0);
+    if (et === 'CIRCLE') {
       const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
       const r = getDxfValue(ent.dxf, 40) || 0;
       const nx = Math.max(minX, Math.min(c[0], maxX));
       const ny = Math.max(minY, Math.min(c[1], maxY));
-      return Math.hypot(c[0] - nx, c[1] - ny) <= r + 1e-9;
+      const dMin = Math.hypot(c[0] - nx, c[1] - ny);
+      const dMax = Math.max(
+        Math.hypot(c[0] - minX, c[1] - minY), Math.hypot(c[0] - maxX, c[1] - minY),
+        Math.hypot(c[0] - maxX, c[1] - maxY), Math.hypot(c[0] - minX, c[1] - maxY)
+      );
+      const circleInsideBox = (c[0] - r >= minX - 1e-9 && c[0] + r <= maxX + 1e-9 && c[1] - r >= minY - 1e-9 && c[1] + r <= maxY + 1e-9);
+      return circleInsideBox || (dMin <= r + 1e-9 && dMax >= r - 1e-9);
+    }
+    if (et === 'ARC') {
+      const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+      const r = getDxfValue(ent.dxf, 40) || 0;
+      const sa = getDxfValue(ent.dxf, 50) || 0;
+      let ea = getDxfValue(ent.dxf, 51) || 0;
+      const sweep = ea <= sa ? (ea + TWO_PI - sa) : (ea - sa);
+      const inB = (pt) => pt[0] >= minX - 1e-9 && pt[0] <= maxX + 1e-9 && pt[1] >= minY - 1e-9 && pt[1] <= maxY + 1e-9;
+      if (inB([c[0] + r * Math.cos(sa), c[1] + r * Math.sin(sa)]) || inB([c[0] + r * Math.cos(sa + sweep), c[1] + r * Math.sin(sa + sweep)])) return true;
+      const boxEdges = [
+        [[minX, minY], [maxX, minY]], [[maxX, minY], [maxX, maxY]],
+        [[maxX, maxY], [minX, maxY]], [[minX, maxY], [minX, minY]]
+      ];
+      for (const [e0, e1] of boxEdges) {
+        if (intersectLineArc2D(e0, e1, c, r, sa, sweep, false, false, false).length > 0) return true;
+      }
+      return false;
     }
     const segs = getLinearSegments(ent);
     if (segs) {
@@ -330,6 +354,37 @@ export function entityInPolygon(ent, poly, crossing, db) {
   if (!crossing) {
     return corners.every(c => pointInPolygon2D(c, poly));
   }
+  const et = getDxfValue(ent.dxf, 0);
+  if (et === 'CIRCLE') {
+    const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const r = getDxfValue(ent.dxf, 40) || 0;
+    let minEdgeDist = Infinity;
+    for (let j = 0; j < poly.length; j++) {
+      const p0 = poly[j], p1 = poly[(j + 1) % poly.length];
+      const dx = p1[0] - p0[0], dy = p1[1] - p0[1];
+      const len2 = dx * dx + dy * dy;
+      const t = len2 < 1e-12 ? 0 : Math.max(0, Math.min(1, ((c[0] - p0[0]) * dx + (c[1] - p0[1]) * dy) / len2));
+      const dMin = Math.hypot(c[0] - (p0[0] + t * dx), c[1] - (p0[1] + t * dy));
+      const dMax = Math.max(Math.hypot(c[0] - p0[0], c[1] - p0[1]), Math.hypot(c[0] - p1[0], c[1] - p1[1]));
+      if (dMin < minEdgeDist) minEdgeDist = dMin;
+      if (dMin <= r + 1e-9 && dMax >= r - 1e-9) return true; // polygon edge crosses circle perimeter
+    }
+    // Circle strictly inside polygon (center inside & polygon does not lie strictly inside circle)
+    return pointInPolygon2D([c[0], c[1]], poly) && minEdgeDist >= r - 1e-9;
+  }
+  if (et === 'ARC') {
+    const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const r = getDxfValue(ent.dxf, 40) || 0;
+    const sa = getDxfValue(ent.dxf, 50) || 0;
+    const ea = getDxfValue(ent.dxf, 51) || 0;
+    const sweep = ea <= sa ? (ea + TWO_PI - sa) : (ea - sa);
+    if (pointInPolygon2D([c[0] + r * Math.cos(sa), c[1] + r * Math.sin(sa)], poly)) return true;
+    if (pointInPolygon2D([c[0] + r * Math.cos(sa + sweep), c[1] + r * Math.sin(sa + sweep)], poly)) return true;
+    for (let j = 0; j < poly.length; j++) {
+      if (intersectLineArc2D(poly[j], poly[(j + 1) % poly.length], c, r, sa, sweep, false, false, false).length > 0) return true;
+    }
+    return false;
+  }
   if (corners.some(c => pointInPolygon2D(c, poly))) return true;
   if (poly.some(p => p[0] >= bb.min[0] && p[0] <= bb.max[0] && p[1] >= bb.min[1] && p[1] <= bb.max[1])) return true;
   // Check bounding box edges against polygon edges
@@ -357,6 +412,17 @@ export function entityHitByFence(ent, pts, db) {
       const dMin = Math.hypot(c[0] - (p0[0] + t * dx), c[1] - (p0[1] + t * dy));
       const dMax = Math.max(Math.hypot(c[0] - p0[0], c[1] - p0[1]), Math.hypot(c[0] - p1[0], c[1] - p1[1]));
       if (dMin <= r + 1e-9 && dMax >= r - 1e-9) return true;
+    }
+    return false;
+  }
+  if (getDxfValue(ent.dxf, 0) === 'ARC') {
+    const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const r = getDxfValue(ent.dxf, 40) || 0;
+    const sa = getDxfValue(ent.dxf, 50) || 0;
+    const ea = getDxfValue(ent.dxf, 51) || 0;
+    const sweep = ea <= sa ? (ea + TWO_PI - sa) : (ea - sa);
+    for (let s = 0; s < pts.length - 1; s++) {
+      if (intersectLineArc2D(pts[s], pts[s + 1], c, r, sa, sweep, false, false, false).length > 0) return true;
     }
     return false;
   }
@@ -407,6 +473,7 @@ export function parseSsgetMode(rawMode) {
     previous: false,     // P
     window: false,       // W
     crossing: false,     // C
+    box: false,          // B (auto W when p2.x >= p1.x, C when p2.x < p1.x)
     wPoly: false,        // WP
     cPoly: false,        // CP
     fence: false,        // F
@@ -428,6 +495,7 @@ export function parseSsgetMode(rawMode) {
   else if (base === 'P') flags.previous = true;
   else if (base === 'W') flags.window = true;
   else if (base === 'C') flags.crossing = true;
+  else if (base === 'B') flags.box = true;
   else if (base === 'WP') flags.wPoly = true;
   else if (base === 'CP') flags.cPoly = true;
   else if (base === 'F') flags.fence = true;
