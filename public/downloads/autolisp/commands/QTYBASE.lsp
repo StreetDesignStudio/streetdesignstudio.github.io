@@ -693,7 +693,7 @@
 
 (defun QTB:Collapse (recs / out cur r)
   (setq out nil cur nil)
-  (foreach r (vl-sort recs (function (lambda (a b) (< (car a) (car b)))))
+  (foreach r (mapcar '(lambda (k) (nth k recs)) (vl-sort-i recs (function (lambda (a b) (< (car a) (car b))))))
     (if (and cur (= (car r) (car cur)))
       (setq cur
         (list (car cur) (cadr cur) (caddr cur)

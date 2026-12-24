@@ -208,7 +208,7 @@
       )
     )
   )
-  (vl-sort tbl '(lambda (a b) (> (cdr a) (cdr b))))
+  (mapcar '(lambda (k) (nth k tbl)) (vl-sort-i tbl '(lambda (a b) (> (cdr a) (cdr b)))))
 )
 
 (defun ES:assoc-equal (key tbl / found item)
@@ -1103,8 +1103,13 @@
   (princ)
 )
 
+(defun ES:layer-unlocked-p (lname / ltab)
+  (setq ltab (tblobjname "LAYER" lname))
+  (if ltab (= (logand (cdr (assoc 70 (entget ltab))) 4) 0) T)
+)
+
 (defun c:LQSELA ( / lyrs ssout)
-  (setq lyrs (ES:lqsel-all-layers))
+  (setq lyrs (vl-remove-if-not 'ES:layer-unlocked-p (ES:lqsel-all-layers)))
   (if (not lyrs)
     (princ "\nLQSELA: No selectable layers found.")
     (progn
@@ -2084,7 +2089,7 @@
       )
     )
   )
-  (vl-sort tbl '(lambda (a b) (> (cdr a) (cdr b))))
+  (mapcar '(lambda (k) (nth k tbl)) (vl-sort-i tbl '(lambda (a b) (> (cdr a) (cdr b)))))
 )
 
 (defun ES:hatch-sweep-select (patlist / ss i ent pat result)

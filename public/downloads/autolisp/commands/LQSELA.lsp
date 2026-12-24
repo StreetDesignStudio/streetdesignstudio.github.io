@@ -57,8 +57,13 @@
   (vl-sort lyrs '<)
 )
 
+(defun ES:layer-unlocked-p (lname / ltab)
+  (setq ltab (tblobjname "LAYER" lname))
+  (if ltab (= (logand (cdr (assoc 70 (entget ltab))) 4) 0) T)
+)
+
 (defun c:LQSELA ( / lyrs ssout)
-  (setq lyrs (ES:lqsel-all-layers))
+  (setq lyrs (vl-remove-if-not 'ES:layer-unlocked-p (ES:lqsel-all-layers)))
   (if (not lyrs)
     (princ "\nLQSELA: No selectable layers found.")
     (progn

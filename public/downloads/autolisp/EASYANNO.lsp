@@ -517,7 +517,7 @@
       (if (= cnt 0)
         (princ "\nRADLEN: No qualifying arc segments found.")
         (progn
-          (setq srt (vl-sort lens '<)
+          (setq srt (mapcar '(lambda (k) (nth k lens)) (vl-sort-i lens '<))
                 i25 (fix (* 0.25 (1- cnt)))
                 i50 (fix (* 0.50 (1- cnt)))
                 i75 (fix (* 0.75 (1- cnt))))

@@ -78,7 +78,9 @@
                 )
               )
               (if changed
-                (vla-put-TextString obj newval)
+                (if (vl-catch-all-error-p (vl-catch-all-apply 'vla-put-TextString (list obj newval)))
+                  (setq changed nil)
+                )
               )
             )
           )

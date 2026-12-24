@@ -25,7 +25,7 @@
       (while (< i n)
         (setq ent (ssname ss i))
         (setq obj (vlax-ename->vla-object ent))
-        (if (= (vlax-get obj 'Closed) :vlax-true)
+        (if (= (vla-get-Closed obj) :vlax-true)
           (progn
             (setq skipped (1+ skipped))
             (prompt (strcat "\nSkipped closed polyline, handle " (vla-get-Handle obj)))
