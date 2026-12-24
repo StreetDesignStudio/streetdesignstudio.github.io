@@ -836,7 +836,7 @@
         });
         promptCtrl.clearPrompt();
         setDebuggerPaused(false, `${out.verdict}`);
-        const ensureNl = () => { if (cmdLog.textContent && !cmdLog.textContent.endsWith('\n')) appendLog('\n'); };
+        const ensureNl = () => { if (logEl.textContent && !logEl.textContent.endsWith('\n')) appendLog('\n'); };
         if (out.verdict === 'UNSUPPORTED') {
           ensureNl();
           appendLog(`[Not supported] ${out.verdictDetail}\n`);

@@ -36,7 +36,8 @@ const MAX_FILE_BYTES = 512 * 1024;
 const MIN_FILE_BYTES = 45;
 const MAX_TOTAL_FILES = Number(process.argv.find(a => a.startsWith('--max='))?.split('=')[1] || 500);
 const WAVE = Number(process.argv.find(a => a.startsWith('--wave='))?.split('=')[1] || 1);
-const MAX_PER_REPO = WAVE >= 4 ? 35 : (WAVE >= 3 ? 30 : 25);
+const DEEP_REPOS = process.argv.includes('--deep-repos');
+const MAX_PER_REPO = Number(process.argv.find(a => a.startsWith('--max-per-repo='))?.split('=')[1] || (DEEP_REPOS ? 90 : (WAVE >= 4 ? 35 : (WAVE >= 3 ? 30 : 25))));
 
 // Polite per-host rate limiter (strictly 1 request at a time per host!)
 const hostLastReq = new Map();
@@ -1414,6 +1415,50 @@ async function collectFromGitHub() {
       { q: 'autocad "appload" in:readme', sort: 'stars', page: 1 },
       { q: 'autocad "acaddoc" OR "acad.lsp" in:readme', sort: 'stars', page: 1 },
       { q: 'autocad ".lsp" in:readme license:mit', sort: 'updated', page: 1 }
+    ],
+    101: [
+      { q: 'language:"Common Lisp" autolisp stars:0 created:2024-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autolisp stars:0 created:2022-01-01..2023-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autolisp stars:0 created:2019-01-01..2021-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autolisp stars:0 created:2012-01-01..2018-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad stars:0 created:2025-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad stars:0 created:2024-01-01..2024-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad stars:0 created:2023-01-01..2023-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad stars:0 created:2022-01-01..2022-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad stars:0 created:2020-01-01..2021-12-31', sort: 'updated', page: 1 }
+    ],
+    102: [
+      { q: 'language:"Common Lisp" autocad stars:0 created:2018-01-01..2019-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad stars:0 created:2010-01-01..2017-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad stars:1 created:2022-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad stars:1 created:2012-01-01..2021-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad stars:2..5 created:2022-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad stars:2..5 created:2012-01-01..2021-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad stars:0 created:2025-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad stars:0 created:2024-01-01..2024-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad stars:0 created:2023-01-01..2023-12-31', sort: 'updated', page: 1 }
+    ],
+    103: [
+      { q: 'language:"Common Lisp" cad stars:0 created:2022-01-01..2022-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad stars:0 created:2020-01-01..2021-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad stars:0 created:2015-01-01..2019-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad stars:1 created:2022-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad stars:2..5 created:2022-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" lisp autocad stars:0', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" lisp autocad stars:0', sort: 'created', page: 2 },
+      { q: 'language:"Common Lisp" lisp cad stars:0', sort: 'created', page: 1 },
+      { q: 'language:"Common Lisp" lisp cad stars:0', sort: 'created', page: 2 }
+    ],
+    104: [
+      { q: 'autolisp in:name stars:0 created:2024-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'autolisp in:name stars:0 created:2022-01-01..2023-12-31', sort: 'updated', page: 1 },
+      { q: 'autolisp in:name stars:0 created:2018-01-01..2021-12-31', sort: 'updated', page: 1 },
+      { q: 'autolisp in:name stars:1..5', sort: 'updated', page: 1 },
+      { q: 'autocad-lisp OR autocad_lisp OR acad-lisp OR cad-lisp in:name', sort: 'updated', page: 1 },
+      { q: 'autocad-lisp OR autocad_lisp OR acad-lisp OR cad-lisp in:name', sort: 'created', page: 1 },
+      { q: 'lisp-autocad OR lisp_autocad OR lsp-autocad OR cad-lsp in:name', sort: 'updated', page: 1 },
+      { q: 'bricscad OR zwcad OR gstarcad OR nanocad lisp in:name,description', sort: 'updated', page: 1 },
+      { q: 'civil3d OR map3d OR plant3d autolisp OR lisp in:name,description', sort: 'updated', page: 1 }
     ]
   };
   const queries = waveQueries[WAVE] || waveQueries[1];
@@ -1481,16 +1526,27 @@ async function collectFromGitHub() {
   for (const e of entries) if (e.repo) repoExistingCounts.set(e.repo, (repoExistingCounts.get(e.repo) || 0) + 1);
 
   const PERM_LIC = new Set(['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'Unlicense', 'ISC', 'CC0-1.0', '0BSD']);
+  const deepScannedPath = path.join(CACHE_DIR, 'gh-deep-scanned.json');
+  const deepScanned = new Set(fs.existsSync(deepScannedPath) ? JSON.parse(fs.readFileSync(deepScannedPath, 'utf8')) : []);
   const rankScore = (r) => {
-    let s = r.lispScore + (r.lispScore >= 50 && PERM_LIC.has(r.license) ? 5 : 0);
-    if (/autolisp|autocad|acad|bricscad|zwcad|gstarcad|draftsight|\blsp\b|dwg|dxf|cad/i.test(r.fullName)) s += 15;
-    if (/common-?lisp|sbcl|clisp|quicklisp|emacs|elisp|scheme|clojure|racket|roswell|asdf/i.test(r.fullName)) s -= 35;
+    if (/emacs/i.test(r.lang || '')) return -100;
+    const isLispLang = /lisp/i.test(r.lang || '');
+    const explicitAutoLisp = /autolisp|vlisp|\blsp\b|autocad.*lisp|lisp.*autocad|cad.*lisp|lisp.*cad/i.test(r.fullName);
+    if (!isLispLang && !explicitAutoLisp) return r.lispScore - 30;
+    let s = r.lispScore + (r.lispScore >= 70 && PERM_LIC.has(r.license) ? 5 : 0);
+    if (explicitAutoLisp) s += 20;
+    else if (isLispLang && /autocad|acad|bricscad|zwcad|gstarcad|draftsight|dwg|dxf|cad/i.test(r.fullName)) s += 15;
+    if (/common-?lisp|sbcl|clisp|quicklisp|emacs|elisp|scheme|clojure|racket|roswell|asdf/i.test(r.fullName)) s -= 40;
     return s;
   };
-  const sortedRepos = [...repos.values()]
-    .filter(r => r.lispScore >= 20 && !scannedRepos.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) < 12)
-    .sort((a, b) => rankScore(b) - rankScore(a) || b.stars - a.stars);
-  console.log(`[GitHub] Discovered ${repos.size} repos; ${sortedRepos.length} high-signal unscanned AutoLISP repos to inspect...`);
+  const sortedRepos = DEEP_REPOS
+    ? [...repos.values()]
+        .filter(r => !deepScanned.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) >= 25 && (repoExistingCounts.get(r.fullName) || 0) < MAX_PER_REPO)
+        .sort((a, b) => (PERM_LIC.has(b.license) ? 1 : 0) - (PERM_LIC.has(a.license) ? 1 : 0) || b.stars - a.stars)
+    : [...repos.values()]
+        .filter(r => rankScore(r) >= 65 && !scannedRepos.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) < 12)
+        .sort((a, b) => rankScore(b) - rankScore(a) || b.stars - a.stars);
+  console.log(`[GitHub] Discovered ${repos.size} repos; ${sortedRepos.length} ${DEEP_REPOS ? 'capped proven AutoLISP repos to deep-harvest' : 'high-signal unscanned AutoLISP repos to inspect'}...`);
   stats.sourcesQueried.github = { candidateRepos: repos.size, collected: stats.sourcesQueried.github?.collected || 0 };
 
   for (const repo of sortedRepos) {
@@ -1506,11 +1562,16 @@ async function collectFromGitHub() {
         if (resp.status === 404 || resp.status === 409) {
           scannedRepos.add(repo.fullName);
           try { fs.writeFileSync(scannedCachePath, JSON.stringify([...scannedRepos]), 'utf8'); } catch {}
+          if (DEEP_REPOS) { deepScanned.add(repo.fullName); try { fs.writeFileSync(deepScannedPath, JSON.stringify([...deepScanned]), 'utf8'); } catch {} }
         }
         continue;
       }
       scannedRepos.add(repo.fullName);
       try { fs.writeFileSync(scannedCachePath, JSON.stringify([...scannedRepos]), 'utf8'); } catch {}
+      if (DEEP_REPOS) {
+        deepScanned.add(repo.fullName);
+        try { fs.writeFileSync(deepScannedPath, JSON.stringify([...deepScanned]), 'utf8'); } catch {}
+      }
       const tree = resp.data;
       const lspItems = (tree.tree || []).filter(item =>
         item.type === 'blob' &&
@@ -1748,8 +1809,9 @@ async function collectFromLeeMac() {
       if (/^(index|programs|tutorials|contact|about|donate|links|faqs|customprograms)/i.test(rel)) continue;
       pageLinks.add(`https://www.lee-mac.com/${rel}`);
     }
-    const pages = [...pageLinks].slice(0, 75); // Polite cap of 75 diverse public program pages
-    console.log(`[LeeMac] Found ${pageLinks.size} program pages; politely sampling up to ${pages.length}...`);
+    const lmStart = process.argv.includes('--leemac-tail') ? 75 : 0;
+    const pages = [...pageLinks].slice(lmStart, lmStart ? pageLinks.size : 75); // Polite slice of public program pages
+    console.log(`[LeeMac] Found ${pageLinks.size} program pages; politely sampling ${lmStart}..${lmStart + pages.length}...`);
 
     for (const pgUrl of pages) {
       if (entries.length >= MAX_TOTAL_FILES) break;
@@ -2634,8 +2696,11 @@ async function main() {
   const onlySanders = process.argv.includes('--only-sanders');
   const onlyGile = process.argv.includes('--only-gilecad');
   const onlyCadPanacea = process.argv.includes('--only-cadpanacea');
+  const onlyLeeMac = process.argv.includes('--only-leemac');
   if (onlyJtb) {
     await collectFromJtbWorld();
+  } else if (onlyLeeMac) {
+    await collectFromLeeMac();
   } else if (onlyAfra) {
     await collectFromAfraLisp();
   } else if (onlyGl) {

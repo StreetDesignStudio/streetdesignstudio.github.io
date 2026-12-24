@@ -1080,7 +1080,7 @@ export function entityBoundingBox(ent, db = null) {
     for (const [code, val] of ent.dxf) {
       if ((code === 10 || code === 11 || code === 13 || code === 14) && Array.isArray(val)) add(val);
     }
-  } else if (t === 'SOLID' || t === '3DFACE') {
+  } else if (t === 'SOLID' || t === '3DFACE' || t === 'TRACE') {
     for (const [code, val] of ent.dxf) {
       if ((code === 10 || code === 11 || code === 12 || code === 13) && Array.isArray(val)) add(val);
     }

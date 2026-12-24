@@ -283,6 +283,20 @@ export class DrawingDatabase {
       ANNOALLVISIBLE: 1,
       PERSPECTIVE: 0,
       GRIPBLOCK: 0,
+      XDWGFADECTL: 50,
+      EXPLMODE: 1,
+      DYNMODE: 3,
+      DYNPROMPT: 1,
+      CLEANSCREENSTATE: 0,
+      TOOLTIPS: 1,
+      CHAMFERC: 0.0,
+      CHAMFERD: 0.0,
+      RIBBONSTATE: 1,
+      PICKBOX: 3,
+      APERTURE: 10,
+      GRIPSIZE: 5,
+      GRIPS: 2,
+      TRACEWID: 0.05,
       VERNUM: 'T.53.0.0',
       DIMTOLJ: 1,
       DIMALTD: 2,
@@ -1483,11 +1497,44 @@ export class DrawingDatabase {
       // If table record renamed via group 2
       if (rec.isTableRecord && rec.tableType) {
         const newName = getDxfValue(filtered, 2);
-        if (newName && newName.toUpperCase() !== rec.name.toUpperCase()) {
+        const oldUpper = rec.name.toUpperCase();
+        if (newName && newName.toUpperCase() !== oldUpper) {
           const tbl = this.tables[rec.tableType];
-          tbl.delete(rec.name.toUpperCase());
+          tbl.delete(oldUpper);
           rec.name = newName;
           tbl.set(newName.toUpperCase(), rec);
+          if (rec.tableType === 'LAYER') {
+            for (const e of this.entities) {
+              const l = getDxfValue(e.dxf, 8);
+              if (l && l.toUpperCase() === oldUpper) this._setTableCode(e, 8, newName);
+            }
+            if ((this.getSysvar('CLAYER') || '').toUpperCase() === oldUpper) this.sysvars.set('CLAYER', newName);
+          } else if (rec.tableType === 'STYLE') {
+            for (const e of this.entities) {
+              const st = getDxfValue(e.dxf, 7);
+              if (st && st.toUpperCase() === oldUpper) this._setTableCode(e, 7, newName);
+            }
+            if ((this.getSysvar('TEXTSTYLE') || '').toUpperCase() === oldUpper) this.sysvars.set('TEXTSTYLE', newName);
+          } else if (rec.tableType === 'LTYPE') {
+            for (const e of this.entities) {
+              const lt = getDxfValue(e.dxf, 6);
+              if (lt && lt.toUpperCase() === oldUpper) this._setTableCode(e, 6, newName);
+            }
+            if ((this.getSysvar('CELTYPE') || '').toUpperCase() === oldUpper) this.sysvars.set('CELTYPE', newName);
+          } else if (rec.tableType === 'BLOCK') {
+            for (const e of this.entities) {
+              if (getDxfValue(e.dxf, 0) === 'INSERT' && (getDxfValue(e.dxf, 2) || '').toUpperCase() === oldUpper) {
+                this._setTableCode(e, 2, newName);
+              }
+            }
+          } else if (rec.tableType === 'DIMSTYLE') {
+            for (const e of this.entities) {
+              if (getDxfValue(e.dxf, 0) === 'DIMENSION' && (getDxfValue(e.dxf, 3) || '').toUpperCase() === oldUpper) {
+                this._setTableCode(e, 3, newName);
+              }
+            }
+            if ((this.getSysvar('DIMSTYLE') || '').toUpperCase() === oldUpper) this.sysvars.set('DIMSTYLE', newName);
+          }
         }
       }
 
@@ -1696,9 +1743,11 @@ export class DrawingDatabase {
       const c = pair[0];
       const v = pair[1];
       if (!Array.isArray(v)) continue;
-      // Coordinate group codes (exclude normal 210, direction 11 on RAY/XLINE/ELLIPSE/MTEXT)
-      const isDir11 = c === 11 && (type === 'RAY' || type === 'XLINE' || type === 'ELLIPSE' || type === 'MTEXT');
-      if (c === 10 || (c === 11 && !isDir11) || c === 12 || c === 13 || c === 14 || c === 15 || c === 16) {
+      // Coordinate group codes (exclude normal 210, direction vectors: 11 on RAY/XLINE/ELLIPSE/MTEXT/IMAGE, 12 on IMAGE/SPLINE, 13 on SPLINE)
+      const isDirVec = (c === 11 && (type === 'RAY' || type === 'XLINE' || type === 'ELLIPSE' || type === 'MTEXT' || type === 'IMAGE'))
+        || (c === 12 && (type === 'IMAGE' || type === 'SPLINE'))
+        || (c === 13 && type === 'SPLINE');
+      if (!isDirVec && (c === 10 || c === 11 || c === 12 || c === 13 || c === 14 || c === 15 || c === 16)) {
         pair[1] = v.length === 2 ? [v[0] + dx, v[1] + dy] : [v[0] + dx, v[1] + dy, (v[2] || 0) + dz];
       }
     }
@@ -1735,8 +1784,15 @@ export class DrawingDatabase {
       for (const pair of pairs) {
         const c = pair[0], v = pair[1];
         if (Array.isArray(v)) {
-          const isDir11 = c === 11 && (type === 'RAY' || type === 'XLINE' || type === 'ELLIPSE' || type === 'MTEXT');
-          if (isDir11) pair[1] = applyVec(v);
+          const isDirVec = (c === 11 && (type === 'RAY' || type === 'XLINE' || type === 'ELLIPSE' || type === 'MTEXT' || type === 'IMAGE'))
+            || (c === 12 && (type === 'IMAGE' || type === 'SPLINE'))
+            || (c === 13 && type === 'SPLINE');
+          if (isDirVec) {
+            const nv = applyVec(v);
+            if (type === 'RAY' || type === 'XLINE') pair[1] = vNorm(nv);
+            else if (type === 'SPLINE') pair[1] = sx > 1e-12 ? [nv[0] / sx, nv[1] / sx, nv[2] / sx] : nv;
+            else pair[1] = nv;
+          }
           else if (c === 10 || c === 11 || c === 12 || c === 13 || c === 14 || c === 15 || c === 16) pair[1] = applyPt(v);
         } else if (typeof v === 'number') {
           if (c === 40 && (type === 'CIRCLE' || type === 'ARC' || type === 'TEXT' || type === 'MTEXT' || type === 'ATTRIB')) {

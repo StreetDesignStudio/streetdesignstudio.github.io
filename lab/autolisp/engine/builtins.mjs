@@ -743,7 +743,7 @@ export function registerCoreBuiltins(env, session) {
     const st = intVal(start, 'substr');
     if (st < 1) throw new LispError('substr: start index must be >= 1');
     if (st > str.length) return makeStr('');
-    if (len === undefined) return makeStr(str.slice(st - 1));
+    if (len === undefined || isNil(len)) return makeStr(str.slice(st - 1));
     const l = Math.max(0, intVal(len, 'substr'));
     return makeStr(str.slice(st - 1, st - 1 + l));
   });
@@ -757,7 +757,8 @@ export function registerCoreBuiltins(env, session) {
     return makeInt(m ? parseInt(m[0], 10) : 0);
   });
   def('ATOF', ([s]) => {
-    const v = parseFloat(strVal(s, 'atof').trim());
+    const raw = strVal(s, 'atof').trim().replace(/^([+-]?(?:\d+\.?\d*|\.\d+))[dD]([+-]?\d+)/, '$1e$2');
+    const v = parseFloat(raw);
     return makeReal(Number.isFinite(v) ? v : 0.0);
   });
   def('ASCII', ([s]) => {
@@ -1044,9 +1045,16 @@ export function registerCoreBuiltins(env, session) {
     session.db.registerAppId(nm);
     return makeStr(nm);
   });
-  def('SNVALID', ([name]) => {
+  def('SNVALID', ([name, flag]) => {
     const s = strVal(name, 'snvalid');
-    if (!s || /[<>\/\\":;?*|,=`]/.test(s)) return NIL;
+    if (!s || s.length > 255) return NIL;
+    const allowBar = flag !== undefined && !isNil(flag) && intVal(flag) === 1;
+    if (allowBar) {
+      if (s.startsWith('|') || s.endsWith('|')) return NIL;
+      if (/[<>\/\\":;?*,=`]/.test(s)) return NIL;
+    } else {
+      if (/[<>\/\\":;?*|,=`]/.test(s)) return NIL;
+    }
     return T_SYM;
   });
 
@@ -1592,6 +1600,32 @@ export function registerCoreBuiltins(env, session) {
     return arrayToList([makeEname(ent.id), jsToPoint(pickPt)]);
   });
 
+  const buildInsertChainMatrix4 = (parentIds) => {
+    const mul4 = (A, B) => {
+      const C = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) for (let k = 0; k < 4; k++) C[r][c] += A[r][k] * B[k][c];
+      return C;
+    };
+    let M = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+    // parentIds are innermost -> outermost; compose outer * inner
+    for (let i = parentIds.length - 1; i >= 0; i--) {
+      const p = session.db.getEntityById(parentIds[i]);
+      if (!p || getDxfValue(p.dxf, 0) !== 'INSERT') continue;
+      const ins = getDxfValue(p.dxf, 10) || [0, 0, 0];
+      const sx = getDxfValue(p.dxf, 41) ?? 1, sy = getDxfValue(p.dxf, 42) ?? 1, sz = getDxfValue(p.dxf, 43) ?? 1;
+      const rot = getDxfValue(p.dxf, 50) ?? 0;
+      const ca = Math.cos(rot), sa = Math.sin(rot);
+      const bname = String(getDxfValue(p.dxf, 2) || '').toUpperCase();
+      const bp = session.db.tables.BLOCK.get(bname)?.basePoint || [0, 0, 0];
+      const tx = ins[0] - (ca * sx * bp[0] - sa * sy * bp[1]);
+      const ty = ins[1] - (sa * sx * bp[0] + ca * sy * bp[1]);
+      const tz = (ins[2] || 0) - sz * (bp[2] || 0);
+      const L = [[ca * sx, -sa * sy, 0, tx], [sa * sx, ca * sy, 0, ty], [0, 0, sz, tz], [0, 0, 0, 1]];
+      M = mul4(M, L);
+    }
+    return M;
+  };
+
   def('NENTSEL', async ([promptArg]) => {
     const ig = consumeInitget();
     const prompt = promptArg?.tag === 'STR' ? promptArg.value : '\nSelect nested object: ';
@@ -1615,12 +1649,17 @@ export function registerCoreBuiltins(env, session) {
     }
     const pickPt = resp.point || getDxfValue(ent.dxf, 10) || [0, 0, 0];
     if (resp.nested || (Array.isArray(resp.parents) && resp.parents.length > 0) || ent.parentId) {
-      const mat4x3 = [
-        [1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 0]
-      ].map(r => arrayToList(r.map(makeReal)));
       const parentIds = Array.isArray(resp.parents) && resp.parents.length > 0
         ? resp.parents
         : (ent.parentId ? [ent.parentId] : [ent.id]);
+      const M = buildInsertChainMatrix4(parentIds);
+      // Per Autodesk Reference: nentsel returns 4x3 column vectors: (xVec yVec zVec originPt)
+      const mat4x3 = [
+        [M[0][0], M[1][0], M[2][0]],
+        [M[0][1], M[1][1], M[2][1]],
+        [M[0][2], M[1][2], M[2][2]],
+        [M[0][3], M[1][3], M[2][3]]
+      ].map(r => arrayToList(r.map(makeReal)));
       return arrayToList([makeEname(ent.id), jsToPoint(pickPt), arrayToList(mat4x3), arrayToList(parentIds.map(makeEname))]);
     }
     return arrayToList([makeEname(ent.id), jsToPoint(pickPt)]);
@@ -2150,6 +2189,7 @@ export function registerCoreBuiltins(env, session) {
       pickPt = pointToJs(args[1]);
     }
     let entId = null;
+    let respParents = null;
     let pt = pickPt || [0, 0, 0];
     if (pickPt) {
       const hit = session.db.getTopLevelEntities().find(e => entityNearPoint(e, pickPt, 2.0, session.db));
@@ -2159,15 +2199,16 @@ export function registerCoreBuiltins(env, session) {
       if (!resp || resp.cancelled) throw new CancelError('Function cancelled');
       if (resp.empty) return NIL;
       entId = resp.entityId ?? resp.id ?? null;
+      if (Array.isArray(resp.parents)) respParents = resp.parents;
       if (resp.point) pt = resp.point;
     }
     if (!entId) return NIL;
     const ent = session.db.getEntityById(entId);
-    const identMat = [
-      [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]
-    ].map(r => arrayToList(r.map(makeReal)));
-    const parents = ent && ent.parentId ? arrayToList([makeEname(ent.parentId)]) : NIL;
-    return arrayToList([makeEname(entId), jsToPoint(pt), arrayToList(identMat), parents]);
+    const parentIds = (respParents && respParents.length) ? respParents : (ent && ent.parentId ? [ent.parentId] : []);
+    const M = buildInsertChainMatrix4(parentIds);
+    const mat4x4 = M.map(r => arrayToList(r.map(makeReal)));
+    const parents = parentIds.length ? arrayToList(parentIds.map(makeEname)) : NIL;
+    return arrayToList([makeEname(entId), jsToPoint(pt), arrayToList(mat4x4), parents]);
   });
 
   // Selection set metadata (method IDs: 0=non-specific, 1=pick, 2=window/WP, 3=crossing/CP, 4=fence)
@@ -2568,8 +2609,12 @@ export function registerCoreBuiltins(env, session) {
   def('VL-STRING-POSITION', ([charCode, str, startPos, fromEnd]) => {
     const ch = String.fromCharCode(intVal(charCode));
     const s = strVal(str);
-    const start = startPos && !isNil(startPos) ? intVal(startPos) : (isTruthy(fromEnd) ? s.length - 1 : 0);
-    const idx = isTruthy(fromEnd) ? s.lastIndexOf(ch, start) : s.indexOf(ch, start);
+    const start = startPos && !isNil(startPos) ? Math.max(0, intVal(startPos)) : 0;
+    if (isTruthy(fromEnd)) {
+      const idx = s.lastIndexOf(ch);
+      return idx >= start ? makeInt(idx) : NIL;
+    }
+    const idx = s.indexOf(ch, start);
     return idx >= 0 ? makeInt(idx) : NIL;
   });
   def('VL-MEMBER-IF', async ([pred, lst]) => {
@@ -3079,6 +3124,8 @@ export function registerCoreBuiltins(env, session) {
     }
     return T_SYM;
   });
+
+  def('ACET-LOAD-EXPRESSTOOLS', () => T_SYM);
 
   // Express Tools drag-move helper: prompts for destination point, translates selection set, returns destination point or nil
   def('ACET-SS-DRAG-MOVE', async ([ss, basePt, promptStr]) => {
