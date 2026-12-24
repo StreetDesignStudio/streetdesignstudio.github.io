@@ -12,7 +12,7 @@ import {
 } from './types.mjs';
 import {
   TWO_PI, getDxfValue, dist3, dist2, ucsToWcs, wcsToUcs, ocsToWcs, wcsToOcs,
-  intersectLineLine2D, intersectEntities, entityBoundingBox, normAngle, extractLwPolyVerts, curveClosestPointTo,
+  intersectLineLine2D, intersectEntities, entityBoundingBox, normAngle, extractLwPolyVerts, bulgeArcInfo, curveClosestPointTo,
   curveStartParam, curveEndParam, curvePointAtParam, curveDistAtParam, curveArea
 } from './geometry.mjs';
 import {
@@ -20,6 +20,7 @@ import {
 } from './selection.mjs';
 import { filenameDirectory, filenameBase, filenameExtension } from './vfs.mjs';
 import { executeNativeCommand, evalCalExpr } from './commands.mjs';
+import { explodeEntityToDb } from './activex.mjs';
 import { fireReactors, fireObjectReactors } from './reactors.mjs';
 import { readOne } from './reader.mjs';
 
@@ -474,7 +475,11 @@ export function registerCoreBuiltins(env, session) {
     return makeRealOrInt(Math.pow(numVal(a), numVal(b)), isFloat);
   });
   def('EXP', ([a]) => makeReal(Math.exp(numVal(a))));
-  def('LOG', ([a]) => makeReal(Math.log(numVal(a))));
+  def('LOG', ([a]) => {
+    const n = numVal(a, 'log');
+    if (n <= 0) throw new LispError('log: bad argument value: positive required');
+    return makeReal(Math.log(n));
+  });
   def('SIN', ([a]) => makeReal(Math.sin(numVal(a))));
   def('COS', ([a]) => makeReal(Math.cos(numVal(a))));
   def('ATAN', ([a, b]) => b !== undefined ? makeReal(Math.atan2(numVal(a), numVal(b))) : makeReal(Math.atan(numVal(a))));
@@ -510,8 +515,9 @@ export function registerCoreBuiltins(env, session) {
   // Bitwise
   def('~', ([a]) => makeInt(~intVal(a, '~')));
   def('LOGAND', (args) => {
-    let r = ~0;
-    for (const a of args) r &= intVal(a, 'logand');
+    if (args.length === 0) return makeInt(0);
+    let r = intVal(args[0], 'logand');
+    for (let i = 1; i < args.length; i++) r &= intVal(args[i], 'logand');
     return makeInt(r);
   });
   def('LOGIOR', (args) => {
@@ -522,7 +528,8 @@ export function registerCoreBuiltins(env, session) {
   def('LSH', ([a, b]) => {
     const n = intVal(a, 'lsh');
     const shift = intVal(b, 'lsh');
-    return makeInt(shift >= 0 ? (n << shift) : (n >>> (-shift)));
+    if (shift >= 32 || shift <= -32) return makeInt(0);
+    return makeInt((shift >= 0 ? (n << shift) : (n >>> (-shift))) | 0);
   });
   def('BOOLE', ([op, ...nums]) => {
     const f = intVal(op, 'boole') & 15;
@@ -803,7 +810,9 @@ export function registerCoreBuiltins(env, session) {
     const a0 = pointToJs(p1), a1 = pointToJs(p2), b0 = pointToJs(p3), b1 = pointToJs(p4);
     const infinite = onSeg !== undefined && isNil(onSeg);
     const pts = intersectLineLine2D(a0, a1, b0, b1, infinite, infinite);
-    return pts.length ? jsToPoint(pts[0]) : NIL;
+    if (!pts.length) return NIL;
+    const is2D = listToArray(p1).length === 2 && listToArray(p2).length === 2 && listToArray(p3).length === 2 && listToArray(p4).length === 2;
+    return jsToPoint(pts[0], is2D);
   });
   def('TRANS', ([pt, fromArg, toArg, disp]) => {
     const p = pointToJs(pt);
@@ -1000,30 +1009,55 @@ export function registerCoreBuiltins(env, session) {
     const rec = session.db.entmodLisp(elist);
     if (rec && !rec.isTableRecord && session.reactors?.length) {
       await fireObjectReactors(session, rec.id, ':VLR-MODIFIED');
+      await fireReactors(session, ':VLR-ACDB-REACTOR', ':VLR-OBJECTMODIFIED', arrayToList([makeEname(rec.id)]));
     }
     return rec ? elist : NIL;
   });
-  def('ENTMAKE', ([elist]) => {
+  def('ENTMAKE', async ([elist]) => {
     if (isNil(elist)) {
-      session.db._pendingBlock = null;
-      session.db._pendingComplex = null;
+      if (session.db._pendingBlock) {
+        const pb = session.db._pendingBlock;
+        if (!pb._preExisted) {
+          session.db.tables.BLOCK.delete(String(pb.name).toUpperCase());
+          session.db.entityMap.delete(pb.id);
+          session.db.handleMap.delete(pb.handle);
+        }
+        session.db._pendingBlock = null;
+      }
+      if (session.db._pendingComplex) {
+        const pc = session.db._pendingComplex;
+        pc.deleted = true;
+        for (const sid of (pc.subentities || [])) {
+          const se = session.db.entityMap.get(sid);
+          if (se) se.deleted = true;
+        }
+        session.db._pendingComplex = null;
+      }
       return NIL;
     }
     const rec = session.db.entmakeLisp(elist);
     if (!rec) return NIL;
     if (typeof rec.endblkName === 'string') return makeStr(rec.endblkName);
+    if (!rec.isTableRecord && rec.id != null && session.reactors?.length) {
+      await fireReactors(session, ':VLR-ACDB-REACTOR', ':VLR-OBJECTAPPENDED', arrayToList([makeEname(rec.id)]));
+    }
     return elist;
   });
-  def('ENTMAKEX', ([elist]) => {
+  def('ENTMAKEX', async ([elist]) => {
     if (isNil(elist)) return NIL;
     const rec = session.db.entmakeLisp(elist);
-    return rec ? makeEname(rec.id) : NIL;
+    if (!rec) return NIL;
+    if (!rec.isTableRecord && rec.id != null && session.reactors?.length) {
+      await fireReactors(session, ':VLR-ACDB-REACTOR', ':VLR-OBJECTAPPENDED', arrayToList([makeEname(rec.id)]));
+    }
+    return makeEname(rec.id);
   });
   def('ENTDEL', async ([en]) => {
     if (!en || en.tag !== 'ENAME') throw new LispError('entdel: bad argument type');
     const rec = session.db.entdel(en.id, false);
     if (rec && session.reactors?.length) {
       await fireObjectReactors(session, en.id, rec.deleted ? ':VLR-ERASED' : ':VLR-UNERASED');
+      await fireReactors(session, ':VLR-ACDB-REACTOR', rec.deleted ? ':VLR-OBJECTERASED' : ':VLR-OBJECTUNERASED', arrayToList([en]));
     }
     return rec ? en : NIL;
   });
@@ -1047,10 +1081,15 @@ export function registerCoreBuiltins(env, session) {
   });
   def('SNVALID', ([name, flag]) => {
     const s = strVal(name, 'snvalid');
-    if (!s || s.length > 255) return NIL;
+    const extNames = Number(session.db.getSysvar('EXTNAMES') ?? 1) !== 0;
     const allowBar = flag !== undefined && !isNil(flag) && intVal(flag) === 1;
+    if (!s || s.length > (extNames ? 255 : 31)) return NIL;
+    if (allowBar && (s.startsWith('|') || s.endsWith('|'))) return NIL;
+    if (!extNames) {
+      const rx = allowBar ? /^[A-Za-z0-9$_|-]+$/ : /^[A-Za-z0-9$_-]+$/;
+      return rx.test(s) ? T_SYM : NIL;
+    }
     if (allowBar) {
-      if (s.startsWith('|') || s.endsWith('|')) return NIL;
       if (/[<>\/\\":;?*,=`]/.test(s)) return NIL;
     } else {
       if (/[<>\/\\":;?*|,=`]/.test(s)) return NIL;
@@ -1414,7 +1453,11 @@ export function registerCoreBuiltins(env, session) {
       return NIL;
     }
     const pt = Array.isArray(resp) ? resp : resp.point;
-    return pt ? jsToPoint(pt) : NIL;
+    if (pt) {
+      session.db.setSysvar('LASTPOINT', [pt[0] || 0, pt[1] || 0, pt[2] || 0]);
+      return jsToPoint(pt);
+    }
+    return NIL;
   });
 
   def('GETCORNER', async (args) => {
@@ -1426,7 +1469,11 @@ export function registerCoreBuiltins(env, session) {
     if (resp?.cancelled) throw new CancelError();
     if (!resp || resp.empty) return NIL;
     const pt = Array.isArray(resp) ? resp : resp.point;
-    return pt ? jsToPoint(pt) : NIL;
+    if (pt) {
+      session.db.setSysvar('LASTPOINT', [pt[0] || 0, pt[1] || 0, pt[2] || 0]);
+      return jsToPoint(pt);
+    }
+    return NIL;
   });
 
   def('GETKWORD', async ([promptArg]) => {
@@ -1457,7 +1504,12 @@ export function registerCoreBuiltins(env, session) {
     const resp = await session.host.prompt({ kind: 'GETSTRING', prompt, allowSpaces });
     if (resp?.cancelled) throw new CancelError();
     if (resp === null || resp === undefined || resp.empty) return makeStr('');
-    return makeStr(typeof resp === 'string' ? resp : String(resp.value ?? ''));
+    let strVal = typeof resp === 'string' ? resp : String(resp.value ?? '');
+    if (!allowSpaces) {
+      const wsIdx = strVal.search(/[ \t\r\n]/);
+      if (wsIdx >= 0) strVal = strVal.slice(0, wsIdx);
+    }
+    return makeStr(strVal);
   });
 
   def('GETINT', async ([promptArg]) => {
@@ -1467,7 +1519,10 @@ export function registerCoreBuiltins(env, session) {
       if (prompt) session.print(prompt);
       const resp = await session.host.prompt({ kind: 'GETINT', prompt, initget: ig });
       if (resp?.cancelled) throw new CancelError();
-      if (resp === null || resp === undefined || resp.empty) return NIL;
+      if (resp === null || resp === undefined || resp.empty) {
+        if ((ig.bits & 1) !== 0 && attempt < 7) { session.print('\nRequires an integer value.\n'); continue; }
+        return NIL;
+      }
       const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword ?? resp.string) : resp;
       if (typeof raw === 'string') {
         const kw = matchKeyword(raw, ig.keywords);
@@ -1496,7 +1551,10 @@ export function registerCoreBuiltins(env, session) {
       if (prompt) session.print(prompt);
       const resp = await session.host.prompt({ kind: 'GETREAL', prompt, initget: ig });
       if (resp?.cancelled) throw new CancelError();
-      if (resp === null || resp === undefined || resp.empty) return NIL;
+      if (resp === null || resp === undefined || resp.empty) {
+        if ((ig.bits & 1) !== 0 && attempt < 7) { session.print('\nRequires numeric value.\n'); continue; }
+        return NIL;
+      }
       const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword ?? resp.string) : resp;
       if (typeof raw === 'string') {
         const kw = matchKeyword(raw, ig.keywords);
@@ -1525,10 +1583,15 @@ export function registerCoreBuiltins(env, session) {
       if (prompt) session.print(prompt);
       const resp = await session.host.prompt({ kind: 'GETDIST', prompt, basePt, initget: ig });
       if (resp?.cancelled) throw new CancelError();
-      if (resp === null || resp === undefined || resp.empty) return NIL;
+      if (resp === null || resp === undefined || resp.empty) {
+        if ((ig.bits & 1) !== 0 && attempt < 7) { session.print('\nRequires numeric distance or two points.\n'); continue; }
+        return NIL;
+      }
       const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword ?? resp.string ?? resp.point) : resp;
       if (Array.isArray(raw) && basePt) {
-        const d = dist3(basePt, raw);
+        const d = (ig.bits & 64) !== 0
+          ? Math.hypot((raw[0] || 0) - (basePt[0] || 0), (raw[1] || 0) - (basePt[1] || 0))
+          : dist3(basePt, raw);
         if ((ig.bits & 2) !== 0 && d === 0 && attempt < 7) { session.print('\nValue must be nonzero.\n'); continue; }
         return makeReal(d);
       }
@@ -1555,25 +1618,37 @@ export function registerCoreBuiltins(env, session) {
   def('GETANGLE', async (args) => {
     const ig = consumeInitget();
     const { basePt, prompt } = parsePtAndPrompt(args, '');
-    if (prompt) session.print(prompt);
-    const resp = await session.host.prompt({ kind: 'GETANGLE', prompt, basePt, initget: ig });
-    if (resp?.cancelled) throw new CancelError();
-    if (resp === null || resp === undefined || resp.empty) return NIL;
-    const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword ?? resp.string ?? resp.point) : resp;
-    if (typeof raw === 'string') {
-      const kw = matchKeyword(raw, ig.keywords);
-      if (kw) return makeStr(kw);
-      const parsed = parseAngtof(raw, Number(session.db.getSysvar('AUNITS') || 0));
-      if (parsed !== null) return makeReal(normAngle(parsed));
-      return NIL;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      if (prompt) session.print(prompt);
+      const resp = await session.host.prompt({ kind: 'GETANGLE', prompt, basePt, initget: ig });
+      if (resp?.cancelled) throw new CancelError();
+      if (resp === null || resp === undefined || resp.empty) {
+        if ((ig.bits & 1) !== 0 && attempt < 7) { session.print('\nRequires valid numeric angle or second point.\n'); continue; }
+        return NIL;
+      }
+      const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword ?? resp.string ?? resp.point) : resp;
+      if (typeof raw === 'string') {
+        const kw = matchKeyword(raw, ig.keywords);
+        if (kw) return makeStr(kw);
+        const parsed = parseAngtof(raw, Number(session.db.getSysvar('AUNITS') || 0));
+        if (parsed !== null) {
+          if ((ig.bits & 2) !== 0 && Math.abs(parsed) < 1e-12 && attempt < 7) { session.print('\nValue must be nonzero.\n'); continue; }
+          return makeReal(normAngle(parsed));
+        }
+        if ((ig.bits & 128) !== 0) return makeStr(raw);
+        return NIL;
+      }
+      if (Array.isArray(raw) && basePt) {
+        const rawAng = Math.atan2(raw[1] - basePt[1], raw[0] - basePt[0]);
+        const angbase = Number(session.db.getSysvar('ANGBASE') || 0);
+        const angdir = Number(session.db.getSysvar('ANGDIR') || 0);
+        return makeReal(normAngle(angdir ? (angbase - rawAng) : (rawAng - angbase)));
+      }
+      const rad = (Number(raw) * Math.PI) / 180;
+      if ((ig.bits & 2) !== 0 && Math.abs(rad) < 1e-12 && attempt < 7) { session.print('\nValue must be nonzero.\n'); continue; }
+      return makeReal(rad);
     }
-    if (Array.isArray(raw) && basePt) {
-      const rawAng = Math.atan2(raw[1] - basePt[1], raw[0] - basePt[0]);
-      const angbase = Number(session.db.getSysvar('ANGBASE') || 0);
-      const angdir = Number(session.db.getSysvar('ANGDIR') || 0);
-      return makeReal(normAngle(angdir ? (angbase - rawAng) : (rawAng - angbase)));
-    }
-    return makeReal((Number(raw) * Math.PI) / 180);
+    return NIL;
   });
 
   def('ENTSEL', async ([promptArg]) => {
@@ -1686,6 +1761,11 @@ export function registerCoreBuiltins(env, session) {
     }
     if (resp && typeof resp === 'object') {
       if (resp.empty) return arrayToList([makeInt(2), makeInt(13)]);
+      if (resp.mouse !== undefined) return arrayToList([makeInt(5), jsToPoint(resp.mouse)]);
+      if (resp.click !== undefined) return arrayToList([makeInt(3), jsToPoint(resp.click)]);
+      if (resp.key !== undefined && resp.code === undefined && resp.type === undefined) {
+        return arrayToList([makeInt(2), makeInt(resp.key)]);
+      }
       const code = resp.code ?? resp.type ?? 3;
       const rawVal = resp.value !== undefined ? resp.value : (resp.point !== undefined ? resp.point : (resp.key !== undefined ? resp.key : 13));
       const val = Array.isArray(rawVal) ? jsToPoint(rawVal) : makeInt(rawVal);
@@ -2349,44 +2429,60 @@ export function registerCoreBuiltins(env, session) {
     // Length -> meters
     M: ['len', 1], METER: ['len', 1], METERS: ['len', 1], METRE: ['len', 1], METRES: ['len', 1],
     CM: ['len', 0.01], CENTIMETER: ['len', 0.01], CENTIMETERS: ['len', 0.01],
-    MM: ['len', 0.001], MILLIMETER: ['len', 0.001], MILLIMETERS: ['len', 0.001],
-    MICRON: ['len', 1e-6], MICRONS: ['len', 1e-6],
-    KM: ['len', 1000], KILOMETER: ['len', 1000], KILOMETERS: ['len', 1000],
+    MM: ['len', 0.001], MILLIMETER: ['len', 0.001], MILLIMETERS: ['len', 0.001], MILLIMETRE: ['len', 0.001], MILLIMETRES: ['len', 0.001],
+    CM: ['len', 0.01], CENTIMETER: ['len', 0.01], CENTIMETERS: ['len', 0.01], CENTIMETRE: ['len', 0.01], CENTIMETRES: ['len', 0.01],
+    M: ['len', 1], METER: ['len', 1], METERS: ['len', 1], METRE: ['len', 1], METRES: ['len', 1],
+    MICRON: ['len', 1e-6], MICRONS: ['len', 1e-6], MICROMETER: ['len', 1e-6], MICROMETERS: ['len', 1e-6],
+    KM: ['len', 1000], KILOMETER: ['len', 1000], KILOMETERS: ['len', 1000], KILOMETRE: ['len', 1000], KILOMETRES: ['len', 1000],
     IN: ['len', 0.0254], INCH: ['len', 0.0254], INCHES: ['len', 0.0254],
     FT: ['len', 0.3048], FOOT: ['len', 0.3048], FEET: ['len', 0.3048],
-    SURVEY_FOOT: ['len', 1200 / 3937], SURVEY_FEET: ['len', 1200 / 3937],
+    'SURVEY FOOT': ['len', 1200 / 3937], 'SURVEY FEET': ['len', 1200 / 3937],
     YD: ['len', 0.9144], YARD: ['len', 0.9144], YARDS: ['len', 0.9144],
     CHAIN: ['len', 20.1168], CHAINS: ['len', 20.1168],
     ROD: ['len', 5.0292], RODS: ['len', 5.0292],
     FURLONG: ['len', 201.168], FURLONGS: ['len', 201.168],
     MI: ['len', 1609.344], MILE: ['len', 1609.344], MILES: ['len', 1609.344],
-    NAUTICAL_MILE: ['len', 1852], NAUTICAL_MILES: ['len', 1852],
+    'NAUTICAL MILE': ['len', 1852], 'NAUTICAL MILES': ['len', 1852],
     // Angle -> radians
     RAD: ['ang', 1], RADIAN: ['ang', 1], RADIANS: ['ang', 1],
     DEG: ['ang', Math.PI / 180], DEGREE: ['ang', Math.PI / 180], DEGREES: ['ang', Math.PI / 180],
     GRAD: ['ang', Math.PI / 200], GRADS: ['ang', Math.PI / 200],
     CIRCLE: ['ang', TWO_PI], CIRCLES: ['ang', TWO_PI],
     // Area -> square meters
-    'SQ M': ['area', 1], 'SQ METER': ['area', 1], 'SQ METERS': ['area', 1],
-    'SQ CM': ['area', 1e-4], 'SQ MM': ['area', 1e-6], 'SQ KM': ['area', 1e6],
+    'SQ M': ['area', 1], 'SQ METER': ['area', 1], 'SQ METERS': ['area', 1], 'SQ METRE': ['area', 1], 'SQ METRES': ['area', 1],
+    'SQUARE M': ['area', 1], 'SQUARE METER': ['area', 1], 'SQUARE METERS': ['area', 1], 'SQUARE METRE': ['area', 1], 'SQUARE METRES': ['area', 1],
+    'SQ CM': ['area', 1e-4], 'SQ CENTIMETER': ['area', 1e-4], 'SQ CENTIMETERS': ['area', 1e-4], 'SQUARE CENTIMETER': ['area', 1e-4], 'SQUARE CENTIMETERS': ['area', 1e-4],
+    'SQ MM': ['area', 1e-6], 'SQ MILLIMETER': ['area', 1e-6], 'SQ MILLIMETERS': ['area', 1e-6], 'SQUARE MILLIMETER': ['area', 1e-6], 'SQUARE MILLIMETERS': ['area', 1e-6],
+    'SQ KM': ['area', 1e6], 'SQ KILOMETER': ['area', 1e6], 'SQ KILOMETERS': ['area', 1e6], 'SQUARE KILOMETER': ['area', 1e6], 'SQUARE KILOMETERS': ['area', 1e6],
     'SQ FT': ['area', 0.09290304], 'SQ FOOT': ['area', 0.09290304], 'SQ FEET': ['area', 0.09290304],
-    'SQ IN': ['area', 0.00064516], 'SQ YD': ['area', 0.83612736], 'SQ MI': ['area', 2589988.110336],
+    'SQUARE FT': ['area', 0.09290304], 'SQUARE FOOT': ['area', 0.09290304], 'SQUARE FEET': ['area', 0.09290304],
+    'SQ IN': ['area', 0.00064516], 'SQ INCH': ['area', 0.00064516], 'SQ INCHES': ['area', 0.00064516], 'SQUARE INCH': ['area', 0.00064516], 'SQUARE INCHES': ['area', 0.00064516],
+    'SQ YD': ['area', 0.83612736], 'SQ YARD': ['area', 0.83612736], 'SQ YARDS': ['area', 0.83612736], 'SQUARE YARD': ['area', 0.83612736], 'SQUARE YARDS': ['area', 0.83612736],
+    'SQ MI': ['area', 2589988.110336], 'SQ MILE': ['area', 2589988.110336], 'SQ MILES': ['area', 2589988.110336], 'SQUARE MILE': ['area', 2589988.110336], 'SQUARE MILES': ['area', 2589988.110336],
     ACRE: ['area', 4046.8564224], ACRES: ['area', 4046.8564224],
     HECTARE: ['area', 10000], HECTARES: ['area', 10000],
     // Volume -> cubic meters
-    'CU M': ['vol', 1], 'CU FT': ['vol', 0.028316846592], 'CU IN': ['vol', 0.000016387064],
-    'CU YD': ['vol', 0.764554857984], LITER: ['vol', 0.001], LITERS: ['vol', 0.001],
+    'CU M': ['vol', 1], 'CU METER': ['vol', 1], 'CU METERS': ['vol', 1], 'CUBIC METER': ['vol', 1], 'CUBIC METERS': ['vol', 1],
+    'CU FT': ['vol', 0.028316846592], 'CU FOOT': ['vol', 0.028316846592], 'CU FEET': ['vol', 0.028316846592], 'CUBIC FOOT': ['vol', 0.028316846592], 'CUBIC FEET': ['vol', 0.028316846592],
+    'CU IN': ['vol', 0.000016387064], 'CU INCH': ['vol', 0.000016387064], 'CU INCHES': ['vol', 0.000016387064], 'CUBIC INCH': ['vol', 0.000016387064], 'CUBIC INCHES': ['vol', 0.000016387064],
+    'CU YD': ['vol', 0.764554857984], 'CU YARD': ['vol', 0.764554857984], 'CU YARDS': ['vol', 0.764554857984], 'CUBIC YARD': ['vol', 0.764554857984], 'CUBIC YARDS': ['vol', 0.764554857984],
+    LITER: ['vol', 0.001], LITERS: ['vol', 0.001], LITRE: ['vol', 0.001], LITRES: ['vol', 0.001],
     GALLON: ['vol', 0.003785411784], GALLONS: ['vol', 0.003785411784],
     // Time -> seconds
-    SECOND: ['time', 1], SECONDS: ['time', 1], MINUTE: ['time', 60], MINUTES: ['time', 60],
-    HOUR: ['time', 3600], HOURS: ['time', 3600], DAY: ['time', 86400], DAYS: ['time', 86400],
+    SEC: ['time', 1], SECOND: ['time', 1], SECONDS: ['time', 1],
+    MIN: ['time', 60], MINUTE: ['time', 60], MINUTES: ['time', 60],
+    HR: ['time', 3600], HOUR: ['time', 3600], HOURS: ['time', 3600],
+    DAY: ['time', 86400], DAYS: ['time', 86400],
     // Mass -> kilograms
     GRAM: ['mass', 0.001], GRAMS: ['mass', 0.001], KG: ['mass', 1], KILOGRAM: ['mass', 1], KILOGRAMS: ['mass', 1],
-    POUND: ['mass', 0.45359237], POUNDS: ['mass', 0.45359237], OUNCE: ['mass', 0.028349523125], OUNCES: ['mass', 0.028349523125]
+    LB: ['mass', 0.45359237], LBS: ['mass', 0.45359237], POUND: ['mass', 0.45359237], POUNDS: ['mass', 0.45359237],
+    OZ: ['mass', 0.028349523125], OUNCE: ['mass', 0.028349523125], OUNCES: ['mass', 0.028349523125],
+    TON: ['mass', 907.18474], TONS: ['mass', 907.18474], TONNE: ['mass', 1000], TONNES: ['mass', 1000], 'METRIC TON': ['mass', 1000]
   };
+  const normUnitKey = (s) => s.trim().replace(/[_\s]+/g, ' ').toUpperCase();
   def('CVUNIT', ([val, fromStr, toStr]) => {
-    const f = UNIT_MAP[strVal(fromStr, 'cvunit').trim().toUpperCase()];
-    const t = UNIT_MAP[strVal(toStr, 'cvunit').trim().toUpperCase()];
+    const f = UNIT_MAP[normUnitKey(strVal(fromStr, 'cvunit'))];
+    const t = UNIT_MAP[normUnitKey(strVal(toStr, 'cvunit'))];
     if (!f || !t || f[0] !== t[0]) return NIL;
     const factor = f[1] / t[1];
     if (isNum(val)) return makeReal(val.value * factor);
@@ -2408,6 +2504,20 @@ export function registerCoreBuiltins(env, session) {
     return makeStr(v);
   });
   def('GRCLEAR', () => { session.transientGraphics = []; session.emitGraphics(); return NIL; });
+  def('BPOLY', async ([ptArg, ssArg, _optsArg]) => {
+    if (!ptArg || isNil(ptArg)) return NIL;
+    const pt = pointToJs(ptArg);
+    const prevLastId = session.db.entlast()?.id ?? null;
+    const prevFilter = session._bpolyFilterIds || null;
+    if (ssArg && ssArg.tag === 'PICKSET') session._bpolyFilterIds = new Set(ssArg.ids);
+    try {
+      await executeNativeCommand(session, [makeStr('_.-BOUNDARY'), jsToPoint(pt), makeStr('')], false);
+    } finally {
+      session._bpolyFilterIds = prevFilter;
+    }
+    const afterLast = session.db.entlast();
+    return (afterLast && afterLast.id !== prevLastId) ? makeEname(afterLast.id) : NIL;
+  });
   def('GRTEXT', ([box, text]) => text && text.tag === 'STR' ? text : NIL);
   def('VPORTS', () => arrayToList([arrayToList([makeInt(session.db.getSysvar('CVPORT') || 2), jsToPoint([0, 0], true), jsToPoint([1, 1], true)])]));
   def('MENUGROUP', ([name]) => {
@@ -2688,15 +2798,38 @@ export function registerCoreBuiltins(env, session) {
     const ids = listToArray(lst).filter(x => x && x.tag === 'ENAME').map(x => x.id);
     return makePickset([...new Set(ids)]);
   });
-  def('ACET-SS-UNION', ([ss1, ss2]) => {
-    const a = (ss1 && ss1.tag === 'PICKSET') ? ss1.ids : [];
-    const b = (ss2 && ss2.tag === 'PICKSET') ? ss2.ids : [];
-    return makePickset([...new Set([...a, ...b])]);
+  def('ACET-SS-UNION', (args) => {
+    const ids = [];
+    for (const a of args) {
+      if (a && a.tag === 'PICKSET') ids.push(...a.ids);
+      else if (a && a.tag === 'CONS') {
+        for (const item of listToArray(a)) if (item && item.tag === 'PICKSET') ids.push(...item.ids);
+      }
+    }
+    return makePickset([...new Set(ids)]);
   });
-  def('ACET-SS-INTERSECTION', ([ss1, ss2]) => {
-    const a = (ss1 && ss1.tag === 'PICKSET') ? ss1.ids : [];
-    const b = new Set((ss2 && ss2.tag === 'PICKSET') ? ss2.ids : []);
-    return makePickset(a.filter(id => b.has(id)));
+  def('ACET-SS-INTERSECTION', (args) => {
+    const sets = [];
+    for (const a of args) {
+      if (a && a.tag === 'PICKSET') sets.push(a.ids);
+      else if (a && a.tag === 'CONS') {
+        for (const item of listToArray(a)) if (item && item.tag === 'PICKSET') sets.push(item.ids);
+      }
+    }
+    if (sets.length === 0) return NIL;
+    let common = [...sets[0]];
+    for (let i = 1; i < sets.length; i++) {
+      const s = new Set(sets[i]);
+      common = common.filter(id => s.has(id));
+    }
+    return makePickset(common);
+  });
+  def('ACET-SS-REMOVE', ([remArg, fromArg]) => {
+    if (!fromArg || fromArg.tag !== 'PICKSET') return NIL;
+    const drop = new Set();
+    if (remArg && remArg.tag === 'PICKSET') for (const id of remArg.ids) drop.add(id);
+    else if (remArg && remArg.tag === 'ENAME') drop.add(remArg.id);
+    return makePickset(fromArg.ids.filter(id => !drop.has(id)));
   });
   def('ACET-ENT-GEOMEXTENTS', ([ename]) => {
     if (!ename || ename.tag !== 'ENAME') throw new LispError('acet-ent-geomextents: bad argument type');
@@ -2853,7 +2986,85 @@ export function registerCoreBuiltins(env, session) {
     if (isNil(a)) return T_SYM;
     return T_SYM;
   });
+  def('ACET-UI-PROGRESS-INIT', ([label, max]) => {
+    if (label && label.tag === 'STR' && label.value) session.print(`\n${label.value}`);
+    return T_SYM;
+  });
+  def('ACET-UI-PROGRESS-SAFE', ([pos]) => T_SYM);
+  def('ACET-UI-PROGRESS-DONE', () => T_SYM);
   def('ACET-SYS-SHIFT-DOWN', () => NIL);
+  def('ACET-SYS-CONTROL-DOWN', () => NIL);
+  def('ACET-SYS-KEYSTATE', ([vk]) => { numVal(vk, 'acet-sys-keystate'); return makeInt(0); });
+  def('ACET-SYS-SLEEP', ([ms]) => {
+    const n = numVal(ms, 'acet-sys-sleep');
+    if (n < 0) throw new LispError('acet-sys-sleep: negative duration');
+    return NIL;
+  });
+  def('ACET-STR-SPACE-TRIM', ([s]) => makeStr(strVal(s, 'acet-str-space-trim').trim()));
+  def('ACET-STR-LR-TRIM', ([charsArg, strArg]) => {
+    const chSet = new Set(strVal(charsArg, 'acet-str-lr-trim').split(''));
+    const s = strVal(strArg, 'acet-str-lr-trim');
+    let a = 0, b = s.length;
+    while (a < b && chSet.has(s[a])) a++;
+    while (b > a && chSet.has(s[b - 1])) b--;
+    return makeStr(s.slice(a, b));
+  });
+  def('ACET-LIST-PUT-NTH', ([val, lst, nArg]) => {
+    const idx = Math.trunc(numVal(nArg, 'acet-list-put-nth'));
+    const arr = isNil(lst) ? [] : listToArray(lst);
+    if (idx < 0 || idx >= arr.length) return lst;
+    arr[idx] = val;
+    return arrayToList(arr);
+  });
+  def('ACET-LIST-ASSOC-PUT', ([newPair, alist]) => {
+    if (!newPair || newPair.tag !== 'CONS') throw new LispError('acet-list-assoc-put: expected dotted pair');
+    const arr = isNil(alist) ? [] : listToArray(alist);
+    const key = newPair.car;
+    let replaced = false;
+    const out = arr.map(item => {
+      if (!replaced && item && item.tag === 'CONS' && lispEqual(item.car, key, 1e-9)) {
+        replaced = true;
+        return newPair;
+      }
+      return item;
+    });
+    if (!replaced) out.push(newPair);
+    return arrayToList(out);
+  });
+  def('ACET-LIST-ASSOC-REMOVE', ([key, alist]) => {
+    const arr = isNil(alist) ? [] : listToArray(alist);
+    return arrayToList(arr.filter(item => !(item && item.tag === 'CONS' && lispEqual(item.car, key, 1e-9))));
+  });
+  def('ACET-GEOM-ARC-D2B', ([deltaArg]) => makeReal(Math.tan(numVal(deltaArg, 'acet-geom-arc-d2b') / 4)));
+  def('ACET-GEOM-ARC-B2D', ([bulgeArg]) => makeReal(4 * Math.atan(numVal(bulgeArg, 'acet-geom-arc-b2d'))));
+  def('ACET-GEOM-Z-AXIS', ([p1, p2]) => {
+    if (isNil(p1) && isNil(p2)) {
+      return jsToPoint(session.db.getUcs().zdir);
+    }
+    const a = pointToJs(p1), b = pointToJs(p2);
+    const dx = b[0] - a[0], dy = b[1] - a[1], dz = (b[2] || 0) - (a[2] || 0);
+    const len = Math.hypot(dx, dy, dz);
+    return len > 1e-12 ? jsToPoint([dx / len, dy / len, dz / len]) : jsToPoint([0, 0, 1]);
+  });
+  def('ACET-GEOM-ARC-CENTER', ([p1Arg, p2Arg, bulgeArg]) => {
+    const p1 = pointToJs(p1Arg), p2 = pointToJs(p2Arg);
+    const b = numVal(bulgeArg, 'acet-geom-arc-center');
+    if (Math.abs(b) < 1e-12) return NIL;
+    const info = bulgeArcInfo(p1, p2, b);
+    return info?.center ? jsToPoint([info.center[0], info.center[1], p1[2] || 0]) : NIL;
+  });
+  def('ACET-GEOM-POINT-INSIDE', ([ptArg, polyListArg]) => {
+    const pt = pointToJs(ptArg);
+    const verts = isNil(polyListArg) ? [] : listToArray(polyListArg).map(pointToJs);
+    if (verts.length < 3) return NIL;
+    let inside = false;
+    for (let i = 0, j = verts.length - 1; i < verts.length; j = i++) {
+      const xi = verts[i][0], yi = verts[i][1], xj = verts[j][0], yj = verts[j][1];
+      const intersect = ((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < ((xj - xi) * (pt[1] - yi)) / (yj - yi) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside ? T_SYM : NIL;
+  });
   def('ACET-DXF', ([code, elist]) => {
     if (!isNum(code) || isNil(elist)) return NIL;
     const target = code.value;
@@ -2920,6 +3131,26 @@ export function registerCoreBuiltins(env, session) {
       if (e && !session.db.isLayerLocked(getDxfValue(e.dxf, 8))) session.db.entdel(id);
     }
     return ss;
+  });
+  def('ACET-EXPLODE', ([target]) => {
+    const ids = target?.tag === 'PICKSET' ? [...target.ids] : (target?.tag === 'ENAME' ? [target.id] : []);
+    if (ids.length === 0) return NIL;
+    const createdIds = [];
+    for (const id of ids) {
+      const ent = session.db.getEntityById(id);
+      if (!ent || ent.deleted || session.db.isLayerLocked(getDxfValue(ent.dxf, 8))) continue;
+      if (getDxfValue(ent.dxf, 0) === 'INSERT') {
+        const bname = (ent.effectiveName || getDxfValue(ent.dxf, 2) || '').toUpperCase();
+        const blk = session.db.tables.BLOCK.get(bname);
+        if (blk && blk.explodable === false) continue;
+      }
+      const res = explodeEntityToDb(session.db, ent);
+      if (res && res.length > 0) {
+        for (const ne of res) if (ne && ne.id !== undefined) createdIds.push(ne.id);
+        session.db.entdel(ent.id, false);
+      }
+    }
+    return createdIds.length > 0 ? makePickset(createdIds) : NIL;
   });
   def('ACET-SS-FILTER', ([argList]) => {
     const parts = isNil(argList) ? [] : listToArray(argList);
@@ -3559,6 +3790,24 @@ export function registerCoreBuiltins(env, session) {
     session.print(`\nBegin dumping object (class: AcDb${type})\n`);
     session.print(`Layer (type: string) = "${getDxfValue(ent.dxf, 8) || '0'}"\n`);
     session.print(`Handle (type: string) (RO) = "${ent.handle}"\n`);
+    if (type === 'CIRCLE' || type === 'ARC') {
+      const r = getDxfValue(ent.dxf, 40) || 0;
+      const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+      session.print(`Center (type: AcGePoint3d) = (${c[0]}, ${c[1]}, ${c[2] || 0})\n`);
+      session.print(`Radius (type: double) = ${r}\n`);
+      session.print(`Area (type: double) (RO) = ${Math.PI * r * r}\n`);
+    } else if (type === 'LINE') {
+      const p0 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+      const p1 = getDxfValue(ent.dxf, 11) || [0, 0, 0];
+      session.print(`StartPoint (type: AcGePoint3d) = (${p0[0]}, ${p0[1]}, ${p0[2] || 0})\n`);
+      session.print(`EndPoint (type: AcGePoint3d) = (${p1[0]}, ${p1[1]}, ${p1[2] || 0})\n`);
+      session.print(`Length (type: double) (RO) = ${dist3(p0, p1)}\n`);
+    } else if (type === 'TEXT' || type === 'MTEXT') {
+      session.print(`TextString (type: string) = "${getDxfValue(ent.dxf, 1) || ''}"\n`);
+      session.print(`Height (type: double) = ${getDxfValue(ent.dxf, 40) || 2.5}\n`);
+    } else if (type === 'INSERT') {
+      session.print(`Name (type: string) (RO) = "${getDxfValue(ent.dxf, 2) || ''}"\n`);
+    }
     session.print(`End object dump\n`);
     return NIL;
   });

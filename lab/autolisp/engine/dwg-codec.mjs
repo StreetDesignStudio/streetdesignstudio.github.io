@@ -140,7 +140,9 @@ function acadEntityToDxf(ent) {
   if (cls === 'Insert' || objName === 'INSERT') {
     const bname = ent.block?.name || '';
     const hasAttrs = !!(ent.attributes && [...ent.attributes].length > 0);
-    return [
+    const cols = Number(ent.columnCount) || 1;
+    const rows = Number(ent.rowCount) || 1;
+    const pairs = [
       [0, 'INSERT'], ...common,
       [2, bname],
       [10, xyzArr(ent.insertPoint)],
@@ -150,6 +152,15 @@ function acadEntityToDxf(ent) {
       [50, Number(ent.rotation) || 0],
       [66, hasAttrs ? 1 : 0]
     ];
+    if (cols > 1 || rows > 1 || Number(ent.columnSpacing) || Number(ent.rowSpacing)) {
+      pairs.push(
+        [70, cols],
+        [71, rows],
+        [44, Number(ent.columnSpacing) || 0],
+        [45, Number(ent.rowSpacing) || 0]
+      );
+    }
+    return pairs;
   }
   if (cls === 'Solid' || objName === 'SOLID') {
     return [
@@ -258,6 +269,51 @@ function acadEntityToDxf(ent) {
     return [[0, 'MULTILEADER'], ...common, [10, xyzArr(ent.contextData?.basePoint || [0, 0, 0])], [12, xyzArr(ent.contextData?.textLocation || [5, 5, 0])], [304, String(ent.contextData?.textLabel || '')]];
   }
   if (objName.includes('DIMENSION') || cls.includes('Dimension')) {
+    if (cls === 'DimensionRadius' || cls === 'DimensionDiameter') {
+      const isRad = cls === 'DimensionRadius';
+      const p10 = xyzArr(ent.definitionPoint);
+      const p15 = xyzArr(ent.angleVertex || ent.definitionPoint);
+      const p11 = xyzArr(ent.textMiddlePoint || p15);
+      const meas = Number(ent.measurement) || Math.hypot(p15[0] - p10[0], p15[1] - p10[1], (p15[2] || 0) - (p10[2] || 0));
+      return [
+        [0, 'DIMENSION'], ...common,
+        [10, p10],
+        [11, p11],
+        [15, p15],
+        [40, Number(ent.leaderLength) || 0],
+        [1, String(ent.text || '')],
+        [42, meas],
+        [70, isRad ? 36 : 35]
+      ];
+    }
+    if (cls === 'DimensionOrdinate') {
+      const p13 = xyzArr(ent.featureLocation || ent.firstPoint || ent.definitionPoint);
+      const p14 = xyzArr(ent.leaderEndpoint || ent.secondPoint || p13);
+      const isX = ent.isOrdinateTypeX !== false;
+      return [
+        [0, 'DIMENSION'], ...common,
+        [10, xyzArr(ent.definitionPoint)],
+        [11, xyzArr(ent.textMiddlePoint || p14)],
+        [13, p13],
+        [14, p14],
+        [1, String(ent.text || '')],
+        [42, Number(ent.measurement) || Math.abs(isX ? p13[0] : p13[1])],
+        [70, isX ? 102 : 38]
+      ];
+    }
+    if (cls === 'DimensionLinear') {
+      return [
+        [0, 'DIMENSION'], ...common,
+        [10, xyzArr(ent.definitionPoint)],
+        [11, xyzArr(ent.textMiddlePoint || ent.definitionPoint)],
+        [13, xyzArr(ent.firstPoint || ent.definitionPoint)],
+        [14, xyzArr(ent.secondPoint || ent.definitionPoint)],
+        [50, Number(ent.rotation) || 0],
+        [1, String(ent.text || '')],
+        [42, Number(ent.measurement) || 0],
+        [70, 32]
+      ];
+    }
     return [
       [0, 'DIMENSION'], ...common,
       [10, xyzArr(ent.definitionPoint)],
@@ -266,7 +322,7 @@ function acadEntityToDxf(ent) {
       [14, xyzArr(ent.secondPoint || ent.definitionPoint)],
       [1, String(ent.text || '')],
       [42, Number(ent.measurement) || 0],
-      [70, 1]
+      [70, 33]
     ];
   }
   return null;
@@ -555,6 +611,24 @@ export function importDwg(bytesOrAb, dbOpts = {}) {
         }
       }
       const rec = db.addEntity(pairs, extra);
+      if (e.extendedData && typeof e.extendedData.entries === 'function') {
+        for (const [appKey, edObj] of e.extendedData.entries()) {
+          const appName = appKey?.name ? String(appKey.name) : String(appKey || '');
+          if (!appName || !edObj?.records?.length) continue;
+          db.registerAppId(appName);
+          const xPairs = [];
+          for (const xr of edObj.records) {
+            const c = Number(xr.code);
+            const v = xr.value;
+            if (v && typeof v === 'object' && 'x' in v && 'y' in v) {
+              xPairs.push([c, [Number(v.x) || 0, Number(v.y) || 0, Number(v.z) || 0]]);
+            } else {
+              xPairs.push([c, v]);
+            }
+          }
+          if (xPairs.length > 0) rec.xdata.set(appName, xPairs);
+        }
+      }
       // Import Insert attributes if present
       if (e.constructor?.name === 'Insert' && e.attributes) {
         const attrs = [...e.attributes];
@@ -637,7 +711,7 @@ export function importDwg(bytesOrAb, dbOpts = {}) {
 /**
  * Convert a DrawingDatabase entity DXF array into an @node-projects/acad-ts entity.
  */
-function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null) {
+function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null, appIdMap = null) {
   const type = getDxfValue(ent.dxf, 0);
   const lyrName = getDxfValue(ent.dxf, 8) || '0';
   const lyrObj = layerMap.get(lyrName.toUpperCase()) || layerMap.get('0');
@@ -648,6 +722,35 @@ function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null) {
     if (lyrObj) obj.layer = lyrObj;
     if (col !== undefined && col !== 256) obj.color = new acad.Color(Math.abs(col));
     if (ltName && ltMap && ltMap.has(ltName.toUpperCase())) obj.lineType = ltMap.get(ltName.toUpperCase());
+    if (ent.xdata && ent.xdata.size > 0 && obj.extendedData && appIdMap) {
+      for (const [appName, pairs] of ent.xdata.entries()) {
+        if (!Array.isArray(pairs) || pairs.length === 0) continue;
+        const ak = String(appName).toUpperCase();
+        let appObj = appIdMap.get(ak);
+        if (!appObj) {
+          appObj = new acad.AppId(String(appName));
+          doc.appIds.add(appObj);
+          appIdMap.set(ak, appObj);
+        }
+        const recs = [];
+        for (const [code, val] of pairs) {
+          if (code === 1000) recs.push(new acad.ExtendedDataString(String(val ?? '')));
+          else if (code === 1002) recs.push(new acad.ExtendedDataControlString(val === '}'));
+          else if (code === 1003) recs.push(new acad.ExtendedDataLayer(0n));
+          else if (code === 1005) recs.push(new acad.ExtendedDataHandle(BigInt('0x' + String(val || '0'))));
+          else if (code === 1010 && Array.isArray(val)) recs.push(new acad.ExtendedDataCoordinate(new acad.XYZ(val[0] || 0, val[1] || 0, val[2] || 0)));
+          else if (code === 1011 && Array.isArray(val)) recs.push(new acad.ExtendedDataWorldCoordinate(new acad.XYZ(val[0] || 0, val[1] || 0, val[2] || 0)));
+          else if (code === 1012 && Array.isArray(val)) recs.push(new acad.ExtendedDataDisplacement(new acad.XYZ(val[0] || 0, val[1] || 0, val[2] || 0)));
+          else if (code === 1013 && Array.isArray(val)) recs.push(new acad.ExtendedDataDirection(new acad.XYZ(val[0] || 0, val[1] || 0, val[2] || 0)));
+          else if (code === 1040) recs.push(new acad.ExtendedDataReal(Number(val) || 0));
+          else if (code === 1041) recs.push(new acad.ExtendedDataDistance(Number(val) || 0));
+          else if (code === 1042) recs.push(new acad.ExtendedDataScale(Number(val) || 0));
+          else if (code === 1070) recs.push(new acad.ExtendedDataInteger16(Math.trunc(Number(val) || 0)));
+          else if (code === 1071) recs.push(new acad.ExtendedDataInteger32(Math.trunc(Number(val) || 0)));
+        }
+        if (recs.length > 0) obj.extendedData.addWithRecords(appObj, recs);
+      }
+    }
     return obj;
   };
 
@@ -750,6 +853,14 @@ function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null) {
     o.yScale = Number(getDxfValue(ent.dxf, 42) ?? 1);
     o.zScale = Number(getDxfValue(ent.dxf, 43) ?? 1);
     o.rotation = Number(getDxfValue(ent.dxf, 50) ?? 0);
+    const cols = Number(getDxfValue(ent.dxf, 70) ?? 1);
+    const rows = Number(getDxfValue(ent.dxf, 71) ?? 1);
+    if (cols > 1 || rows > 1) {
+      o.columnCount = Math.max(1, Math.trunc(cols));
+      o.rowCount = Math.max(1, Math.trunc(rows));
+      o.columnSpacing = Number(getDxfValue(ent.dxf, 44) ?? 0);
+      o.rowSpacing = Number(getDxfValue(ent.dxf, 45) ?? 0);
+    }
     return applyCommon(o);
   }
   if (type === 'SOLID') {
@@ -859,16 +970,45 @@ function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null) {
     return applyCommon(o);
   }
   if (type === 'DIMENSION') {
+    const flags = Number(getDxfValue(ent.dxf, 70) ?? 1);
+    const dimType = flags & 7;
+    const txt = getDxfValue(ent.dxf, 1);
+    if ((dimType === 3 || dimType === 4) && acad.DimensionRadius && acad.DimensionDiameter) {
+      const p10 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+      const p15 = getDxfValue(ent.dxf, 15) || [10, 0, 0];
+      const p11 = getDxfValue(ent.dxf, 11) || p15;
+      const o = dimType === 4 ? new acad.DimensionRadius() : new acad.DimensionDiameter();
+      o.definitionPoint = new acad.XYZ(p10[0], p10[1], p10[2] || 0);
+      o.angleVertex = new acad.XYZ(p15[0], p15[1], p15[2] || 0);
+      o.textMiddlePoint = new acad.XYZ(p11[0], p11[1], p11[2] || 0);
+      o.leaderLength = Number(getDxfValue(ent.dxf, 40)) || 0;
+      if (txt) o.text = String(txt);
+      return applyCommon(o);
+    }
+    if (dimType === 6 && acad.DimensionOrdinate) {
+      const p10 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+      const p13 = getDxfValue(ent.dxf, 13) || [0, 0, 0];
+      const p14 = getDxfValue(ent.dxf, 14) || p13;
+      const p11 = getDxfValue(ent.dxf, 11) || p14;
+      const o = new acad.DimensionOrdinate();
+      o.definitionPoint = new acad.XYZ(p10[0], p10[1], p10[2] || 0);
+      o.featureLocation = new acad.XYZ(p13[0], p13[1], p13[2] || 0);
+      o.leaderEndpoint = new acad.XYZ(p14[0], p14[1], p14[2] || 0);
+      o.textMiddlePoint = new acad.XYZ(p11[0], p11[1], p11[2] || 0);
+      o.isOrdinateTypeX = (flags & 64) !== 0;
+      if (txt) o.text = String(txt);
+      return applyCommon(o);
+    }
     const p0 = getDxfValue(ent.dxf, 13) || getDxfValue(ent.dxf, 10) || [0, 0, 0];
     const p1 = getDxfValue(ent.dxf, 14) || getDxfValue(ent.dxf, 11) || [10, 0, 0];
     const defPt = getDxfValue(ent.dxf, 10) || p1;
     const midPt = getDxfValue(ent.dxf, 11) || [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, 0];
-    const o = new acad.DimensionAligned();
+    const o = (dimType === 0 && acad.DimensionLinear) ? new acad.DimensionLinear() : new acad.DimensionAligned();
     o.firstPoint = new acad.XYZ(p0[0], p0[1], p0[2] || 0);
     o.secondPoint = new acad.XYZ(p1[0], p1[1], p1[2] || 0);
     o.definitionPoint = new acad.XYZ(defPt[0], defPt[1], defPt[2] || 0);
     o.textMiddlePoint = new acad.XYZ(midPt[0], midPt[1], midPt[2] || 0);
-    const txt = getDxfValue(ent.dxf, 1);
+    if (dimType === 0) o.rotation = Number(getDxfValue(ent.dxf, 50)) || 0;
     if (txt) o.text = String(txt);
     return applyCommon(o);
   }
@@ -886,7 +1026,17 @@ export function exportDwg(db, { version = 'AC1015' } = {}) {
   doc.header.lineTypeScale = Number(db.getSysvar('LTSCALE')) || 1.0;
   doc.header.dimensionScaleFactor = Number(db.getSysvar('DIMSCALE')) || 1.0;
 
-  // 0. Linetypes
+  // 0. Linetypes & AppIds
+  const appIdMap = new Map();
+  for (const existing of doc.appIds || []) appIdMap.set(existing.name.toUpperCase(), existing);
+  for (const appRec of db.tables.APPID?.values() || []) {
+    const k = appRec.name.toUpperCase();
+    if (!appIdMap.has(k)) {
+      const a = new acad.AppId(appRec.name);
+      doc.appIds.add(a);
+      appIdMap.set(k, a);
+    }
+  }
   const ltMap = new Map();
   for (const existing of doc.lineTypes || []) ltMap.set(existing.name.toUpperCase(), existing);
   for (const ltRec of db.tables.LTYPE.values()) {
@@ -1013,7 +1163,7 @@ export function exportDwg(db, { version = 'AC1015' } = {}) {
     if (!br) continue;
     for (const be of blk.entities || []) {
       if (!be || be.deleted) continue;
-      const ae = dxfEntityToAcad(be, doc, layerMap, blockMap, ltMap);
+      const ae = dxfEntityToAcad(be, doc, layerMap, blockMap, ltMap, appIdMap);
       if (ae) {
         br.entities.add(ae);
         attachInsertAttributes(be, ae);
@@ -1024,7 +1174,7 @@ export function exportDwg(db, { version = 'AC1015' } = {}) {
   // 3. Model space entities
   for (const ent of db.getTopLevelEntities()) {
     if (ent.space.toUpperCase() !== 'MODEL') continue;
-    const ae = dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap);
+    const ae = dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap, appIdMap);
     if (ae) {
       doc.modelSpace.entities.add(ae);
       attachInsertAttributes(ent, ae);

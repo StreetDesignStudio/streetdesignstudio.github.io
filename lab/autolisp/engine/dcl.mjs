@@ -136,7 +136,20 @@ export class DclManager {
     if (!found) return -1;
     const src = vfs.readFile(found);
     if (src === null) return -1;
-    const dialogs = parseDcl(src);
+    // Resolve recursive @include "file.dcl" directives against VFS cleanly
+    const seen = new Set([found.toUpperCase()]);
+    const expandIncludes = (text, depth = 0) => {
+      if (depth > 8) return text;
+      return text.replace(/@include\s+"([^"]+)"/gi, (_m, incName) => {
+        if (/^base\.dcl$/i.test(incName)) return '';
+        let incFound = vfs.findFile(incName) || (!incName.toLowerCase().endsWith('.dcl') ? vfs.findFile(incName + '.dcl') : null);
+        if (!incFound || seen.has(incFound.toUpperCase())) return '';
+        seen.add(incFound.toUpperCase());
+        const incSrc = vfs.readFile(incFound);
+        return incSrc ? expandIncludes(incSrc, depth + 1) : '';
+      });
+    };
+    const dialogs = parseDcl(expandIncludes(src));
     const id = this.nextId++;
     this.loaded.set(id, { id, path: found, dialogs });
     return id;

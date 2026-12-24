@@ -366,7 +366,7 @@ export async function runCore10Tests() {
     //    - Piece B crosses crossLine at (20,10) -> Piece B broken into (20,0)-(20,10) and (20,10)-(20,20) [2 pieces]; crossLine broken into (10,10)-(20,10) and (20,10)-(30,10) [2 pieces]!
     // Total unlocked pieces from poly+crossLine: 4 LWPOLYLINE pieces + 2 LINE pieces = 6! Plus 1 unbroken lockedLine = 7!
     assert(poly.deleted, 'Original L-shaped polyline must be deleted after corner split');
-    const survivingCurbPlines = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'LWPOLYLINE' && getDxfValue(e.dxf, 90) === 2 && !e.dxf.some(p => p[0] === 42));
+    const survivingCurbPlines = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'LWPOLYLINE' && getDxfValue(e.dxf, 90) === 2 && !e.dxf.some(p => p[0] === 42 && Math.abs(p[1]) > 1e-4));
     const survivingLaneLines = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'LINE' && getDxfValue(e.dxf, 8) === 'C-LANE');
     const survivingLockedLines = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'LINE' && getDxfValue(e.dxf, 8) === 'C-LOCKED');
     assert(survivingCurbPlines.length === 4, `Expected 4 broken curb polyline segments, got ${survivingCurbPlines.length}`);

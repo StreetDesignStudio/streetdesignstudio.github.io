@@ -228,6 +228,14 @@ export class DrawingDatabase {
       PUBLISHCOLLATE: 1,
       SDI: 0,
       CETRANSPARENCY: 'ByLayer',
+      TPSTATE: 0,
+      ADCSTATE: 0,
+      CLEANSCREENSTATE: 0,
+      RIBBONSTATE: 1,
+      CLISTATE: 1,
+      ERSTATE: 0,
+      SSMSTATE: 0,
+      LAYERDLGMODE: 1,
       XLOADCTL: 2,
       DEMANDLOAD: 3,
       OSNAPZ: 0,
@@ -291,6 +299,7 @@ export class DrawingDatabase {
       TOOLTIPS: 1,
       CHAMFERC: 0.0,
       CHAMFERD: 0.0,
+      CHAMMODE: 0,
       RIBBONSTATE: 1,
       PICKBOX: 3,
       APERTURE: 10,
@@ -298,6 +307,44 @@ export class DrawingDatabase {
       GRIPS: 2,
       TRACEWID: 0.05,
       VERNUM: 'T.53.0.0',
+      _VERNUM: 'T.53.0.0',
+      OPMSTATE: 0,
+      HPORIGINMODE: 0,
+      HPORIGIN: [0.0, 0.0],
+      HPSPACE: 1.0,
+      HPDOUBLE: 0,
+      HPISLANDDETECTION: 1,
+      TEXTEVAL: 0,
+      MLEADERSCALE: 1.0,
+      MENUBAR: 1,
+      BLOCKEDITLOCK: 0,
+      TRANSPARENCYDISPLAY: 1,
+      PROMPTMENU: 0,
+      SNAPSTYL: 0,
+      SPLINETYPE: 6,
+      SPLINESEGS: 8,
+      DIMSAH: 0,
+      DIMTOL: 0,
+      DIMANNO: 0,
+      LAYOUTREGENCTL: 2,
+      LAYOUTCREATEVIEWPORT: 1,
+      OSNAPHATCH: 0,
+      OSNAPCOORD: 2,
+      LOGFILENAME: 'C:\\SDS_VFS\\WORK\\acad.log',
+      PLOTTRANSPARENCYOVERRIDE: 1,
+      SAVENAME: 'C:\\SDS_VFS\\WORK\\drawing.dwg',
+      MESHTYPE: 1,
+      UCSDETECT: 1,
+      PELLIPSE: 0,
+      TRIMEXTENDMODE: 1,
+      ACADLSPASDOC: 0,
+      SETBYLAYERMODE: 127,
+      QPMODE: 0,
+      CPLOTSTYLE: 'ByLayer',
+      SKPOLY: 0,
+      ANNOMONITOR: -2,
+      SHORTCUTMENU: 11,
+      DWGWRITE: 1,
       DIMTOLJ: 1,
       DIMALTD: 2,
       DIMFIT: 3,
@@ -603,7 +650,11 @@ export class DrawingDatabase {
     if (k === 'CDATE') return this._computeCdate();
     if (k === 'DATE') return this._computeJulianDate();
     if (k === 'MILLISECS') return ((this.clockMs ?? Date.now()) >>> 0) & 0x7fffffff;
-    if (k === 'CPUTICKS') return ((this.clockMs ?? Date.now()) * 1000.0);
+    if (k === 'CPUTICKS') {
+      this._cpuTickOffset = (this._cpuTickOffset || 0) + 137;
+      if (this.clockMs != null) return this.clockMs * 1000.0 + this._cpuTickOffset;
+      return Date.now() * 1000.0 + this._cpuTickOffset;
+    }
     if (k === 'WORLDUCS') {
       const o = this.sysvars.get('UCSORG') || [0, 0, 0];
       const x = this.sysvars.get('UCSXDIR') || [1, 0, 0];
@@ -1049,12 +1100,50 @@ export class DrawingDatabase {
       }
       if (!has(210)) pairs.push([210, [0, 0, 1]]);
     } else if (type === 'LWPOLYLINE') {
-      if (!has(70)) pairs.push([70, 0]);
-      if (!has(43)) pairs.push([43, 0.0]);
-      if (!has(38)) pairs.push([38, 0.0]);
-      if (!has(210)) pairs.push([210, [0, 0, 1]]);
       const vcount = pairs.filter(p => p[0] === 10).length;
-      if (!has(90)) pairs.push([90, vcount]);
+      // Per AutoCAD DXF spec, LWPOLYLINE header codes (90, 70, 43, 38, 39) MUST precede the first (10 . pt) vertex
+      const firstVtx = pairs.findIndex(p => p[0] === 10);
+      const insertAt = firstVtx >= 0 ? firstVtx : pairs.length;
+      const missingHdr = [];
+      if (!has(90)) missingHdr.push([90, vcount]);
+      if (!has(70)) missingHdr.push([70, 0]);
+      if (!has(43)) missingHdr.push([43, 0.0]);
+      if (!has(38)) missingHdr.push([38, 0.0]);
+      if (!has(39)) missingHdr.push([39, 0.0]);
+      if (missingHdr.length > 0) pairs.splice(insertAt, 0, ...missingHdr);
+      // Ensure every (10 . pt) vertex block carries (40 . sw) (41 . ew) (42 . bulge) per AutoCAD entget invariant
+      for (let i = 0; i < pairs.length; i++) {
+        if (pairs[i][0] !== 10) continue;
+        let j = i + 1;
+        let has40 = false, has41 = false, has42 = false;
+        while (j < pairs.length && [40, 41, 42, 91].includes(pairs[j][0])) {
+          if (pairs[j][0] === 40) has40 = true;
+          else if (pairs[j][0] === 41) has41 = true;
+          else if (pairs[j][0] === 42) has42 = true;
+          j++;
+        }
+        const addV = [];
+        if (!has40) addV.push([40, 0.0]);
+        if (!has41) addV.push([41, 0.0]);
+        if (!has42) addV.push([42, 0.0]);
+        if (addV.length > 0) {
+          pairs.splice(j, 0, ...addV);
+          i = j + addV.length - 1;
+        }
+      }
+      if (!has(210)) pairs.push([210, [0, 0, 1]]);
+    } else if (type === 'POLYLINE') {
+      if (!has(66)) pairs.push([66, 1]);
+      if (!has(70)) pairs.push([70, 0]);
+      if (!has(210)) pairs.push([210, [0, 0, 1]]);
+    } else if (type === 'SPLINE') {
+      const firstPt = pairs.findIndex(p => p[0] === 10 || p[0] === 11);
+      const insertAt = firstPt >= 0 ? firstPt : pairs.length;
+      const missingHdr = [];
+      if (!has(70)) missingHdr.push([70, 0]);
+      if (!has(71)) missingHdr.push([71, 3]);
+      if (missingHdr.length > 0) pairs.splice(insertAt, 0, ...missingHdr);
+      if (!has(210)) pairs.push([210, [0, 0, 1]]);
     } else if (type === 'TEXT') {
       if (!has(10)) pairs.push([10, [0, 0, 0]]);
       if (!has(11)) pairs.push([11, [0, 0, 0]]);
@@ -1401,7 +1490,12 @@ export class DrawingDatabase {
     if (!rec || rec.deleted) return NIL;
 
     if (rec.isDict) {
-      const pairs = [cons(makeInt(-1), makeEname(rec.id)), cons(makeInt(0), makeStr('DICTIONARY')), cons(makeInt(5), makeStr(rec.handle))];
+      const pairs = [
+        cons(makeInt(-1), makeEname(rec.id)),
+        cons(makeInt(0), makeStr('DICTIONARY')),
+        cons(makeInt(5), makeStr(rec.handle)),
+        cons(makeInt(100), makeStr('AcDbDictionary'))
+      ];
       for (const entry of rec.entries.values()) {
         pairs.push(cons(makeInt(3), makeStr(entry.key)));
         pairs.push(cons(makeInt(350), makeEname(entry.enameId)));
@@ -1409,14 +1503,100 @@ export class DrawingDatabase {
       return arrayToList(pairs);
     }
 
+    const getSubclassMarkers = (r) => {
+      if (r.isTableRecord) {
+        const tblMap = {
+          LAYER: 'AcDbLayerTableRecord',
+          BLOCK: 'AcDbBlockTableRecord',
+          STYLE: 'AcDbTextStyleTableRecord',
+          LTYPE: 'AcDbLinetypeTableRecord',
+          DIMSTYLE: 'AcDbDimStyleTableRecord',
+          UCS: 'AcDbUCSTableRecord',
+          VIEW: 'AcDbViewTableRecord',
+          VPORT: 'AcDbViewportTableRecord',
+          APPID: 'AcDbRegAppTableRecord'
+        };
+        const sub = tblMap[r.tableType];
+        return sub ? ['AcDbSymbolTableRecord', sub] : null;
+      }
+      const et = String(getDxfValue(r.dxf, 0) || '').toUpperCase();
+      if (et === 'POLYLINE') {
+        const fl = getDxfValue(r.dxf, 70) || 0;
+        const sub = (fl & 64) ? 'AcDbPolyFaceMesh' : (fl & 16) ? 'AcDbPolygonMesh' : (fl & 8) ? 'AcDb3dPolyline' : 'AcDb2dPolyline';
+        return ['AcDbEntity', sub];
+      }
+      if (et === 'VERTEX') {
+        const fl = getDxfValue(r.dxf, 70) || 0;
+        return ['AcDbEntity', 'AcDbVertex', (fl & 32) ? 'AcDb3dPolylineVertex' : 'AcDb2dVertex'];
+      }
+      if (et === 'INSERT') {
+        const isMi = (getDxfValue(r.dxf, 70) || 1) > 1 || (getDxfValue(r.dxf, 71) || 1) > 1;
+        return ['AcDbEntity', isMi ? 'AcDbMInsertBlock' : 'AcDbBlockReference'];
+      }
+      const map = {
+        LINE: ['AcDbEntity', 'AcDbLine'],
+        CIRCLE: ['AcDbEntity', 'AcDbCircle'],
+        ARC: ['AcDbEntity', 'AcDbCircle', 'AcDbArc'],
+        LWPOLYLINE: ['AcDbEntity', 'AcDbPolyline'],
+        SPLINE: ['AcDbEntity', 'AcDbSpline'],
+        ELLIPSE: ['AcDbEntity', 'AcDbEllipse'],
+        POINT: ['AcDbEntity', 'AcDbPoint'],
+        RAY: ['AcDbEntity', 'AcDbRay'],
+        XLINE: ['AcDbEntity', 'AcDbXline'],
+        TEXT: ['AcDbEntity', 'AcDbText'],
+        MTEXT: ['AcDbEntity', 'AcDbMText'],
+        ATTRIB: ['AcDbEntity', 'AcDbText', 'AcDbAttribute'],
+        ATTDEF: ['AcDbEntity', 'AcDbText', 'AcDbAttributeDefinition'],
+        DIMENSION: ['AcDbEntity', 'AcDbDimension'],
+        ARC_DIMENSION: ['AcDbEntity', 'AcDbDimension', 'AcDbArcDimension'],
+        LEADER: ['AcDbEntity', 'AcDbLeader'],
+        MULTILEADER: ['AcDbEntity', 'AcDbMLeader'],
+        HATCH: ['AcDbEntity', 'AcDbHatch'],
+        VIEWPORT: ['AcDbEntity', 'AcDbViewport'],
+        SOLID: ['AcDbEntity', 'AcDbTrace'],
+        TRACE: ['AcDbEntity', 'AcDbTrace'],
+        '3DFACE': ['AcDbEntity', 'AcDbFace'],
+        WIPEOUT: ['AcDbEntity', 'AcDbWipeout'],
+        IMAGE: ['AcDbEntity', 'AcDbRasterImage'],
+        REGION: ['AcDbEntity', 'AcDbModelerGeometry', 'AcDbRegion'],
+        ACAD_TABLE: ['AcDbEntity', 'AcDbBlockReference', 'AcDbTable'],
+        XRECORD: ['AcDbXrecord'],
+        GROUP: ['AcDbGroup'],
+        LAYOUT: ['AcDbPlotSettings', 'AcDbLayout']
+      };
+      return map[et] || null;
+    };
+
+    const has100 = rec.dxf.some(([c]) => c === 100);
+    const markers = !has100 ? getSubclassMarkers(rec) : null;
+    const ENTITY_COMMON = new Set([67, 410, 8, 6, 48, 60, 62, 370, 420, 430, 440, 284]);
+    let emittedBase = false;
+    let emittedSub = false;
+
     const pairs = [cons(makeInt(-1), makeEname(rec.id))];
     for (const [code, val] of rec.dxf) {
       if (code === -1) continue;
+      if (markers) {
+        if (!emittedBase && code !== 0 && code !== 5 && code !== 330 && code !== 102) {
+          pairs.push(cons(makeInt(100), makeStr(markers[0])));
+          emittedBase = true;
+        }
+        if (emittedBase && !emittedSub && markers.length > 1 && (rec.isTableRecord || !ENTITY_COMMON.has(code))) {
+          for (let mi = 1; mi < markers.length; mi++) pairs.push(cons(makeInt(100), makeStr(markers[mi])));
+          emittedSub = true;
+        }
+      }
       if (Array.isArray(val)) {
         // AutoLISP DXF points are proper lists (10 x y z) or (10 x y) where car=10, cdr=(x y z)
         pairs.push(cons(makeInt(code), arrayToList(val.map(n => makeReal(n)))));
       } else {
         pairs.push(cons(makeInt(code), dxfValToLisp(code, val)));
+      }
+    }
+    if (markers) {
+      if (!emittedBase) pairs.push(cons(makeInt(100), makeStr(markers[0])));
+      if (!emittedSub && markers.length > 1) {
+        for (let mi = 1; mi < markers.length; mi++) pairs.push(cons(makeInt(100), makeStr(markers[mi])));
       }
     }
     if (rec.isTableRecord && rec.tableType === 'BLOCK' && Array.isArray(rec.entities)) {
@@ -1612,7 +1792,13 @@ export class DrawingDatabase {
             pairs.push([p.car.value, lispToDxfVal(p.cdr)]);
           }
         }
-        rec.xdata.set(appName, pairs);
+        if (pairs.length === 0) {
+          for (const k of [...rec.xdata.keys()]) {
+            if (k.toUpperCase() === appName.toUpperCase()) rec.xdata.delete(k);
+          }
+        } else {
+          rec.xdata.set(appName, pairs);
+        }
         if (appName.toUpperCase() === 'ACAD') this.syncViewportFrozenFromXdata(rec);
       }
     }
@@ -1702,11 +1888,13 @@ export class DrawingDatabase {
         while (this.tables.BLOCK.has(`${prefix}${n}`)) n++;
         name = `${prefix}${n}`;
       }
+      const preExisted = this.tables.BLOCK.has(String(name).toUpperCase());
       this._pendingBlock = this.ensureBlock(name, {
         flags,
         basePoint: getDxfValue(pairs, 10) || [0, 0, 0],
         entities: []
       });
+      this._pendingBlock._preExisted = preExisted;
       return this._pendingBlock;
     }
     if (type === 'ENDBLK') {
@@ -2063,6 +2251,7 @@ export class DrawingDatabase {
     if (this.undoDepth > 0) {
       const snap = this.undoGroups.pop();
       this.undoHistory.push(snap);
+      this.redoHistory = [];
       this.undoDepth--;
     } else {
       // Match AutoCAD vla-EndUndoMark (no-op at depth 0), while recording unmatched EndUndo calls for auditing
@@ -2076,12 +2265,18 @@ export class DrawingDatabase {
 
   undoToMark() {
     const snap = this.undoMarks.pop() || this.undoHistory.pop() || this.undoGroups.pop();
-    if (snap) this.restoreSnapshot(snap);
+    if (snap) {
+      (this.redoHistory ||= []).push(this.takeSnapshot());
+      this.restoreSnapshot(snap);
+    }
   }
 
   undoLast() {
     const snap = this.undoHistory.pop() || this.undoGroups.pop();
-    if (snap) this.restoreSnapshot(snap);
+    if (snap) {
+      (this.redoHistory ||= []).push(this.takeSnapshot());
+      this.restoreSnapshot(snap);
+    }
   }
 
   /**

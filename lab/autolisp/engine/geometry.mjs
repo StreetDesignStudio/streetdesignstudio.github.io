@@ -90,9 +90,10 @@ export function wcsToUcs(pt, ucs, isDisp = false) {
 export function bulgeArcInfo(p0, p1, bulge) {
   const dx = p1[0] - p0[0];
   const dy = p1[1] - p0[1];
+  const dz = (p1[2] || 0) - (p0[2] || 0);
   const chord = Math.hypot(dx, dy);
   if (Math.abs(bulge) < 1e-12 || chord < 1e-12) {
-    return { isArc: false, p0, p1, length: chord };
+    return { isArc: false, p0, p1, length: Math.hypot(dx, dy, dz) };
   }
   const theta = 4 * Math.atan(bulge); // signed: >0 CCW, <0 CW
   const halfTheta = Math.abs(theta) / 2;

@@ -37,7 +37,9 @@ const MIN_FILE_BYTES = 45;
 const MAX_TOTAL_FILES = Number(process.argv.find(a => a.startsWith('--max='))?.split('=')[1] || 500);
 const WAVE = Number(process.argv.find(a => a.startsWith('--wave='))?.split('=')[1] || 1);
 const DEEP_REPOS = process.argv.includes('--deep-repos');
-const MAX_PER_REPO = Number(process.argv.find(a => a.startsWith('--max-per-repo='))?.split('=')[1] || (DEEP_REPOS ? 90 : (WAVE >= 4 ? 35 : (WAVE >= 3 ? 30 : 25))));
+const MEGA_REPOS = process.argv.includes('--mega-repos');
+const SUPER_MEGA = process.argv.includes('--super-mega');
+const MAX_PER_REPO = Number(process.argv.find(a => a.startsWith('--max-per-repo='))?.split('=')[1] || (SUPER_MEGA ? 800 : (MEGA_REPOS ? 400 : (DEEP_REPOS ? 90 : (WAVE >= 4 ? 35 : (WAVE >= 3 ? 30 : 25))))));
 
 // Polite per-host rate limiter (strictly 1 request at a time per host!)
 const hostLastReq = new Map();
@@ -1459,6 +1461,160 @@ async function collectFromGitHub() {
       { q: 'lisp-autocad OR lisp_autocad OR lsp-autocad OR cad-lsp in:name', sort: 'updated', page: 1 },
       { q: 'bricscad OR zwcad OR gstarcad OR nanocad lisp in:name,description', sort: 'updated', page: 1 },
       { q: 'civil3d OR map3d OR plant3d autolisp OR lisp in:name,description', sort: 'updated', page: 1 }
+    ],
+    113: [
+      { q: 'topic:autolisp', sort: 'updated', page: 2 },
+      { q: 'topic:autolisp', sort: 'updated', page: 3 },
+      { q: 'language:"Common Lisp" dwg OR dxf OR dcl', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" vlisp OR bricscad OR zwcad OR civil3d', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" topografia OR arquitectura OR ingenieria OR planos', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad OR cad', sort: 'stars', page: 4 },
+      { q: 'language:"Common Lisp" autocad OR cad', sort: 'stars', page: 5 },
+      { q: '"AutoLISP" OR "Visual LISP" in:description stars:0..10', sort: 'updated', page: 2 },
+      { q: '"AutoLISP" OR "Visual LISP" in:description stars:0..10', sort: 'updated', page: 3 }
+    ],
+    116: [
+      { q: 'autolisp OR vlisp in:name,description stars:0 created:2025-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'autolisp OR vlisp in:name,description stars:0 created:2023-01-01..2024-12-31', sort: 'updated', page: 1 },
+      { q: 'lisp autocad OR dwg in:name created:2015-01-01..2022-12-31', sort: 'updated', page: 1 },
+      { q: 'autocad lisp in:name,description created:2025-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'autocad lisp in:name,description created:2024-01-01..2024-12-31', sort: 'updated', page: 1 },
+      { q: 'CAD lisp OR AutoCAD lisp in:name,description language:"Common Lisp"', sort: 'updated', page: 2 },
+      { q: 'CAD lisp OR AutoCAD lisp in:name,description language:"Common Lisp"', sort: 'updated', page: 3 },
+      { q: 'topografia OR arquitectura OR ingenieria OR geodezja lisp autocad', sort: 'updated', page: 1 },
+      { q: 'bricscad OR zwcad OR nanocad OR draftsight lisp', sort: 'updated', page: 1 }
+    ],
+    117: [
+      { q: 'language:"Common Lisp" autocad created:2025-06-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autolisp created:2025-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad created:2025-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" dwg OR dxf created:2018-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" dcl OR vlisp OR acad created:2015-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" civil OR survey OR topo OR pipe OR hvac OR arch OR elec', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" bim OR revit OR bricscad OR zwcad OR gstarcad', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" layer OR polyline OR block OR hatch OR dimension', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" lisp in:name autocad OR cad OR dwg', sort: 'updated', page: 1 }
+    ],
+    118: [
+      { q: 'language:"Common Lisp" autocad created:2024-01-01..2025-05-31', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" rebar OR steel OR concrete OR beam OR structural', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" road OR highway OR bridge OR alignment OR profile', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" electrical OR lighting OR cable OR panel OR mep', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" drafting OR drawing OR blueprint OR sheet OR layout', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autolisp created:2020-01-01..2024-12-31', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" autocad created:2020-01-01..2023-12-31', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" cad created:2022-01-01..2024-12-31', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" acad OR vlisp OR dcl OR lsp', sort: 'updated', page: 2 }
+    ],
+    119: [
+      { q: 'autolisp in:readme stars:0 created:2024-01-01..2026-12-31', sort: 'updated', page: 1 },
+      { q: 'autolisp in:readme stars:0 created:2024-01-01..2026-12-31', sort: 'updated', page: 2 },
+      { q: 'autolisp in:readme stars:0 created:2020-01-01..2023-12-31', sort: 'updated', page: 1 },
+      { q: 'autolisp in:readme stars:0 created:2020-01-01..2023-12-31', sort: 'updated', page: 2 },
+      { q: 'autolisp in:readme stars:0 created:2012-01-01..2019-12-31', sort: 'updated', page: 1 },
+      { q: 'autolisp in:readme stars:1..10', sort: 'updated', page: 1 },
+      { q: 'autolisp in:readme stars:1..10', sort: 'updated', page: 2 },
+      { q: '"defun c:" in:readme', sort: 'updated', page: 1 },
+      { q: '"vl-load-com" in:readme', sort: 'updated', page: 1 }
+    ],
+    120: [
+      { q: 'language:"Common Lisp" autocad created:2010-01-01..2018-12-31', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" autocad created:2019-01-01..2021-12-31', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" autocad created:2022-01-01..2023-12-31', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" autocad created:2024-01-01..2026-12-31', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" autolisp stars:0', sort: 'updated', page: 3 },
+      { q: 'language:"Common Lisp" autolisp stars:0', sort: 'updated', page: 4 },
+      { q: 'language:"Common Lisp" cad stars:0', sort: 'updated', page: 3 },
+      { q: '"AutoCAD" ".lsp" in:readme language:"Common Lisp"', sort: 'updated', page: 1 },
+      { q: '"AutoCAD" ".lsp" in:readme language:"Common Lisp"', sort: 'updated', page: 2 }
+    ],
+    121: [
+      { q: '"defun c:" in:readme', sort: 'updated', page: 2 },
+      { q: '"vl-load-com" in:readme', sort: 'updated', page: 2 },
+      { q: '"ssget" autocad in:readme', sort: 'updated', page: 1 },
+      { q: '"entmake" autocad in:readme', sort: 'updated', page: 1 },
+      { q: '"vla-get-" in:readme', sort: 'updated', page: 1 },
+      { q: 'autolisp rebar OR steel OR concrete OR bridge in:name,description,readme', sort: 'updated', page: 1 },
+      { q: 'autolisp survey OR topo OR parcel OR contour in:name,description,readme', sort: 'updated', page: 1 },
+      { q: 'autolisp hvac OR duct OR pipe OR plumbing in:name,description,readme', sort: 'updated', page: 1 },
+      { q: 'autolisp electrical OR lighting OR cable OR panel in:name,description,readme', sort: 'updated', page: 1 }
+    ],
+    122: [
+      { q: 'topic:autolisp', sort: 'updated', page: 1 },
+      { q: 'topic:autolisp', sort: 'updated', page: 2 },
+      { q: 'topic:autolisp', sort: 'updated', page: 3 },
+      { q: 'topic:autolisp', sort: 'updated', page: 4 },
+      { q: 'topic:autocad-lisp', sort: 'updated', page: 1 },
+      { q: 'topic:vlisp OR topic:bricscad OR topic:zwcad', sort: 'updated', page: 1 },
+      { q: 'autocad-lisp in:name', sort: 'updated', page: 1 },
+      { q: 'cad-lisp in:name', sort: 'updated', page: 1 },
+      { q: 'lisp-autocad OR lisp-cad in:name', sort: 'updated', page: 1 }
+    ],
+    123: [
+      { q: 'topic:autolisp', sort: 'stars', page: 5 },
+      { q: 'topic:autolisp', sort: 'stars', page: 6 },
+      { q: 'topic:autolisp', sort: 'stars', page: 7 },
+      { q: 'topic:autolisp', sort: 'stars', page: 8 },
+      { q: 'topic:autocad language:"Common Lisp"', sort: 'updated', page: 1 },
+      { q: 'topic:autocad language:"Common Lisp"', sort: 'updated', page: 2 },
+      { q: 'topic:cad language:"Common Lisp"', sort: 'updated', page: 1 },
+      { q: 'topic:lisp autocad', sort: 'updated', page: 1 },
+      { q: 'acad-lisp OR acadlisp OR cadlisp in:name,description', sort: 'updated', page: 1 }
+    ],
+    124: [
+      { q: 'language:"Common Lisp" autocad size:>100', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad size:20..100', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad size:1..19', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autolisp size:>50', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autolisp size:1..50', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad size:>100', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" cad size:10..100', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:mit size:>20 autocad OR cad OR lisp OR dwg', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" pushed:>=2025-01-01 autocad OR autolisp OR cad OR dwg', sort: 'updated', page: 1 }
+    ],
+    125: [
+      { q: 'language:"Common Lisp" lsp size:>20', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" lsp size:1..20', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" acad OR vlisp OR dcl', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" autocad', sort: 'forks', page: 1 },
+      { q: 'language:"Common Lisp" autolisp', sort: 'forks', page: 1 },
+      { q: 'language:"Common Lisp" cad', sort: 'forks', page: 1 },
+      { q: 'language:"Common Lisp" pushed:2023-01-01..2024-12-31 autocad OR cad', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" pushed:2020-01-01..2022-12-31 autocad OR cad', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" pushed:2012-01-01..2019-12-31 autocad OR cad', sort: 'updated', page: 1 }
+    ],
+    126: [
+      { q: 'autocad lsp stars:0..3 size:>20', sort: 'updated', page: 1 },
+      { q: 'autolisp stars:0..3 size:>50', sort: 'updated', page: 1 },
+      { q: 'cad lisp stars:0..3 size:>50', sort: 'updated', page: 1 },
+      { q: 'dwg lisp OR dxf lisp size:>20', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" license:apache-2.0 OR license:bsd-3-clause OR license:isc cad OR autocad OR dwg', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" "defun" autocad OR cad OR dwg', sort: 'updated', page: 1 },
+      { q: 'language:"Common Lisp" polyline OR block OR layer OR hatch OR text', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" survey OR civil OR arch OR structural OR mep', sort: 'updated', page: 2 },
+      { q: 'language:"Common Lisp" pushed:>=2026-01-01 lisp OR cad OR dwg', sort: 'updated', page: 1 }
+    ],
+    127: [
+      { q: 'autolisp', sort: 'updated', page: 2 },
+      { q: 'autolisp', sort: 'updated', page: 3 },
+      { q: 'autolisp', sort: 'updated', page: 4 },
+      { q: 'autolisp', sort: 'stars', page: 2 },
+      { q: 'autolisp', sort: 'stars', page: 3 },
+      { q: 'autocad lisp', sort: 'updated', page: 2 },
+      { q: 'autocad lisp', sort: 'updated', page: 3 },
+      { q: 'autocad lisp', sort: 'stars', page: 2 },
+      { q: 'autocad lisp', sort: 'stars', page: 3 }
+    ],
+    128: [
+      { q: 'autolisp', sort: 'updated', page: 5 },
+      { q: 'autolisp', sort: 'updated', page: 6 },
+      { q: 'autocad lisp', sort: 'updated', page: 4 },
+      { q: 'autocad lisp', sort: 'updated', page: 5 },
+      { q: 'autocad lsp', sort: 'updated', page: 1 },
+      { q: 'autocad lsp', sort: 'updated', page: 2 },
+      { q: 'language:"NewLisp" cad OR autocad OR autolisp OR dwg OR lisp', sort: 'updated', page: 1 },
+      { q: 'language:"NewLisp" autocad OR cad OR block OR layer', sort: 'stars', page: 1 },
+      { q: 'vlisp OR "visual lisp" OR "defun c:"', sort: 'updated', page: 1 }
     ]
   };
   const queries = waveQueries[WAVE] || waveQueries[1];
@@ -1477,9 +1633,9 @@ async function collectFromGitHub() {
 
   for (const item of (skipSearch ? [] : queries)) {
     if (searchCalls >= 9) break;
-    const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(item.q)}&sort=${item.sort}&per_page=30&page=${item.page}`;
+    const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(item.q)}&sort=${item.sort}&per_page=100&page=${item.page}`;
     try {
-      const resp = await politeFetch(url, { minDelayMs: 1200, accept: 'application/vnd.github+json', as: 'json' });
+      const resp = await politeFetch(url, { minDelayMs: 5500, accept: 'application/vnd.github+json', as: 'json' });
       searchCalls++;
       const rem = Number(resp.headers.get('x-ratelimit-remaining') ?? 5);
       if (!resp.ok) {
@@ -1528,25 +1684,47 @@ async function collectFromGitHub() {
   const PERM_LIC = new Set(['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'Unlicense', 'ISC', 'CC0-1.0', '0BSD']);
   const deepScannedPath = path.join(CACHE_DIR, 'gh-deep-scanned.json');
   const deepScanned = new Set(fs.existsSync(deepScannedPath) ? JSON.parse(fs.readFileSync(deepScannedPath, 'utf8')) : []);
+  const megaScannedPath = path.join(CACHE_DIR, 'gh-mega-scanned.json');
+  const megaScanned = new Set(fs.existsSync(megaScannedPath) ? JSON.parse(fs.readFileSync(megaScannedPath, 'utf8')) : []);
+  const superMegaPath = path.join(CACHE_DIR, 'gh-super-mega-scanned.json');
+  const superMegaScanned = new Set(fs.existsSync(superMegaPath) ? JSON.parse(fs.readFileSync(superMegaPath, 'utf8')) : []);
   const rankScore = (r) => {
     if (/emacs/i.test(r.lang || '')) return -100;
     const isLispLang = /lisp/i.test(r.lang || '');
-    const explicitAutoLisp = /autolisp|vlisp|\blsp\b|autocad.*lisp|lisp.*autocad|cad.*lisp|lisp.*cad/i.test(r.fullName);
+    const explicitAutoLisp = /autolisp|vlisp|\blsp\b|acadlisp|cadlisp|autocad.*lisp|lisp.*autocad|cad.*lisp|lisp.*cad|acad.*lisp|lisp.*acad|civil3d|autocad_helper|autocad-hatch|flange.*lisp/i.test(r.fullName);
     if (!isLispLang && !explicitAutoLisp) return r.lispScore - 30;
     let s = r.lispScore + (r.lispScore >= 70 && PERM_LIC.has(r.license) ? 5 : 0);
-    if (explicitAutoLisp) s += 20;
+    if (explicitAutoLisp) s += (!r.lang ? 45 : 20);
     else if (isLispLang && /autocad|acad|bricscad|zwcad|gstarcad|draftsight|dwg|dxf|cad/i.test(r.fullName)) s += 15;
-    if (/common-?lisp|sbcl|clisp|quicklisp|emacs|elisp|scheme|clojure|racket|roswell|asdf/i.test(r.fullName)) s -= 40;
+    if (/common-?lisp|sbcl|clisp|quicklisp|emacs|elisp|scheme|clojure|racket|roswell|asdf|objvlisp|smalltalk/i.test(r.fullName + ' ' + (r.lang || ''))) s -= 45;
     return s;
   };
-  const sortedRepos = DEEP_REPOS
+  const isSdsMirror = (r) => /streetdesignstudio|easy-autolisp-toolkit/i.test(r.fullName || '');
+  const MIN_SCORE = Number(process.argv.find(a => a.startsWith('--min-score='))?.split('=')[1] || '65');
+  const ONLY_REPO = process.argv.find(a => a.startsWith('--only-repo='))?.split('=')[1] || '';
+  const sortedRepos = ONLY_REPO
+    ? [...repos.values()].filter(r => r.fullName.toLowerCase() === ONLY_REPO.toLowerCase())
+    : SUPER_MEGA
     ? [...repos.values()]
-        .filter(r => !deepScanned.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) >= 25 && (repoExistingCounts.get(r.fullName) || 0) < MAX_PER_REPO)
-        .sort((a, b) => (PERM_LIC.has(b.license) ? 1 : 0) - (PERM_LIC.has(a.license) ? 1 : 0) || b.stars - a.stars)
+        .filter(r => !isSdsMirror(r) && !superMegaScanned.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) >= 40 && (repoExistingCounts.get(r.fullName) || 0) < MAX_PER_REPO)
+        .sort((a, b) => (repoExistingCounts.get(b.fullName) || 0) - (repoExistingCounts.get(a.fullName) || 0) || b.stars - a.stars)
+    : MEGA_REPOS
+    ? [...repos.values()]
+        .filter(r => !isSdsMirror(r) && !megaScanned.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) >= 100 && (repoExistingCounts.get(r.fullName) || 0) < MAX_PER_REPO)
+        .sort((a, b) => (repoExistingCounts.get(b.fullName) || 0) - (repoExistingCounts.get(a.fullName) || 0) || b.stars - a.stars)
+    : DEEP_REPOS
+    ? [
+        ...[...repos.values()]
+          .filter(r => !isSdsMirror(r) && !deepScanned.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) >= 10 && (repoExistingCounts.get(r.fullName) || 0) < MAX_PER_REPO)
+          .sort((a, b) => (PERM_LIC.has(b.license) ? 1 : 0) - (PERM_LIC.has(a.license) ? 1 : 0) || (repoExistingCounts.get(b.fullName) || 0) - (repoExistingCounts.get(a.fullName) || 0) || b.stars - a.stars),
+        ...[...repos.values()]
+          .filter(r => !isSdsMirror(r) && rankScore(r) >= MIN_SCORE && !scannedRepos.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) < 12)
+          .sort((a, b) => rankScore(b) - rankScore(a) || b.stars - a.stars)
+      ]
     : [...repos.values()]
-        .filter(r => rankScore(r) >= 65 && !scannedRepos.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) < 12)
+        .filter(r => !isSdsMirror(r) && rankScore(r) >= MIN_SCORE && !scannedRepos.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) < 12)
         .sort((a, b) => rankScore(b) - rankScore(a) || b.stars - a.stars);
-  console.log(`[GitHub] Discovered ${repos.size} repos; ${sortedRepos.length} ${DEEP_REPOS ? 'capped proven AutoLISP repos to deep-harvest' : 'high-signal unscanned AutoLISP repos to inspect'}...`);
+  console.log(`[GitHub] Discovered ${repos.size} repos; ${sortedRepos.length} ${MEGA_REPOS ? 'mega AutoLISP repos (>=100 files) to harvest up to ' + MAX_PER_REPO : (DEEP_REPOS ? 'capped proven AutoLISP repos to deep-harvest' : 'high-signal unscanned AutoLISP repos to inspect')}...`);
   stats.sourcesQueried.github = { candidateRepos: repos.size, collected: stats.sourcesQueried.github?.collected || 0 };
 
   for (const repo of sortedRepos) {
@@ -1572,6 +1750,14 @@ async function collectFromGitHub() {
         deepScanned.add(repo.fullName);
         try { fs.writeFileSync(deepScannedPath, JSON.stringify([...deepScanned]), 'utf8'); } catch {}
       }
+      if (MEGA_REPOS) {
+        megaScanned.add(repo.fullName);
+        try { fs.writeFileSync(megaScannedPath, JSON.stringify([...megaScanned]), 'utf8'); } catch {}
+      }
+      if (SUPER_MEGA) {
+        superMegaScanned.add(repo.fullName);
+        try { fs.writeFileSync(superMegaPath, JSON.stringify([...superMegaScanned]), 'utf8'); } catch {}
+      }
       const tree = resp.data;
       const lspItems = (tree.tree || []).filter(item =>
         item.type === 'blob' &&
@@ -1581,8 +1767,14 @@ async function collectFromGitHub() {
         (item.size || 100) <= MAX_FILE_BYTES
       );
       let repoCount = 0;
+      const repoStart = Date.now();
+      const MAX_REPO_MS = ONLY_REPO ? 300000 : 120000;
       for (const item of lspItems) {
         if (entries.length >= MAX_TOTAL_FILES || repoCount >= MAX_PER_REPO) break;
+        if (Date.now() - repoStart > MAX_REPO_MS) {
+          console.log(`  [GitHub] ${repo.fullName}: per-repo time cap (${MAX_REPO_MS / 1000}s) reached after +${repoCount} files; moving on.`);
+          break;
+        }
         const encodedPath = item.path.split('/').map(encodeURIComponent).join('/');
         const rawUrl = `https://raw.githubusercontent.com/${repo.fullName}/${encodeURIComponent(repo.branch)}/${encodedPath}`;
         const htmlUrl = `https://github.com/${repo.fullName}/blob/${encodeURIComponent(repo.branch)}/${encodedPath}`;
@@ -1599,11 +1791,14 @@ async function collectFromGitHub() {
         if (ok) {
           repoCount++;
           stats.sourcesQueried.github.collected++;
+          if (repoCount % 80 === 0) saveManifest();
         }
       }
       if (repoCount > 0) {
         console.log(`  [GitHub] ${repo.fullName} (${repo.license}): +${repoCount} unique .lsp (total=${entries.length})`);
         saveManifest();
+      } else {
+        console.log(`  [GitHub] ${repo.fullName} (${repo.license}): +0 new (${lspItems.length} .lsp blobs)`);
       }
       if (rem <= 3) {
         console.log(`[GitHub] Rate-limit buffer reached (rem=${rem}, coreCalls=${coreCalls}); stopping GitHub API politely.`);
@@ -1683,8 +1878,11 @@ async function collectFromGitLab() {
   console.log(`[GitLab] Discovered ${projects.size} candidate projects (${newProjects.length} new to scan).`);
   stats.sourcesQueried.gitlab = { candidateProjects: projects.size, collected: stats.sourcesQueried.gitlab?.collected || 0 };
 
+  let glChecked = 0;
+  const MAX_GL_PER_WAVE = 120;
   for (const p of newProjects) {
-    if (entries.length >= MAX_TOTAL_FILES) break;
+    if (entries.length >= MAX_TOTAL_FILES || glChecked >= MAX_GL_PER_WAVE) break;
+    glChecked++;
     try {
       const treeUrl = `https://gitlab.com/api/v4/projects/${p.id}/repository/tree?recursive=true&per_page=100`;
       const resp = await politeFetch(treeUrl, { minDelayMs: 700, accept: 'application/json', as: 'json' });
@@ -2687,6 +2885,7 @@ async function main() {
   const onlyJtb = process.argv.includes('--only-jtb');
   const onlyAfra = process.argv.includes('--only-afralisp');
   const onlyGl = process.argv.includes('--only-gitlab');
+  const onlyBb = process.argv.includes('--only-bitbucket');
   const onlyTips1 = process.argv.includes('--only-autocadtips1');
   const onlyCadNotes = process.argv.includes('--only-cadnotes');
   const onlyAllAboutCad = process.argv.includes('--only-allaboutcad');
@@ -2705,6 +2904,8 @@ async function main() {
     await collectFromAfraLisp();
   } else if (onlyGl) {
     await collectFromGitLab();
+  } else if (onlyBb) {
+    await collectFromBitbucket();
   } else if (onlyTips1) {
     await collectFromAutoCadTips1();
   } else if (onlyCadNotes) {

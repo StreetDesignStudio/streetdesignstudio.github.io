@@ -363,7 +363,7 @@ export class CadCanvas {
         if (Array.isArray(p)) add(p[0], p[1]);
       }
     } else if (t === 'DIMENSION') {
-      for (const code of [10, 11, 13, 14]) {
+      for (const code of [10, 11, 13, 14, 15]) {
         const p = dxfVal(ent.dxf, code);
         if (Array.isArray(p)) add(p[0], p[1]);
       }
@@ -1130,23 +1130,59 @@ export class CadCanvas {
       ctx.fillText(txt.split('\n')[0], lx + 5, ly);
       ctx.restore();
     } else if (t === 'DIMENSION') {
-      const p1 = dxfVal(ent.dxf, 13, [0, 0]);
-      const p2 = dxfVal(ent.dxf, 14, [10, 0]);
-      const dl = dxfVal(ent.dxf, 10, [(p1[0] + p2[0]) / 2, Math.max(p1[1], p2[1]) + 4]);
-      const txt = dxfVal(ent.dxf, 1, '') || `${Math.hypot(p2[0] - p1[0], p2[1] - p1[1]).toFixed(1)}'`;
-      strokePath(() => {
-        const [x1, y1] = pt(p1); const [x2, y2] = pt(p2); const [xd, yd] = pt(dl);
-        ctx.moveTo(x1, y1); ctx.lineTo(x1, yd);
-        ctx.moveTo(x2, y2); ctx.lineTo(x2, yd);
-        ctx.moveTo(x1, yd); ctx.lineTo(x2, yd);
-      });
-      const [x1, y1] = pt(p1); const [x2] = pt(p2); const [, yd] = pt(dl);
-      ctx.save();
-      ctx.fillStyle = color;
-      ctx.font = '600 10.5px "Albert Sans", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(txt, (x1 + x2) / 2, yd - 4);
-      ctx.restore();
+      const dimType = (Number(dxfVal(ent.dxf, 70, 0)) || 0) & 7;
+      if (dimType === 3 || dimType === 4) {
+        const p10 = dxfVal(ent.dxf, 10, [0, 0]);
+        const p15 = dxfVal(ent.dxf, 15, [p10[0] + 4, p10[1]]);
+        const p11 = dxfVal(ent.dxf, 11, p15);
+        const meas = Number(dxfVal(ent.dxf, 42, Math.hypot(p15[0] - p10[0], p15[1] - p10[1])));
+        const rawTxt = dxfVal(ent.dxf, 1, '');
+        const prefix = dimType === 3 ? 'Ø' : 'R';
+        const valStr = `${prefix}${meas.toFixed(1)}`;
+        const txt = rawTxt ? rawTxt.replace('<>', valStr) : valStr;
+        const [x0, y0] = pt(p10);
+        const [x1, y1] = pt(p15);
+        const [xt, yt] = pt(p11);
+        strokePath(() => {
+          ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+          if (Math.hypot(xt - x1, yt - y1) > 2) { ctx.moveTo(x1, y1); ctx.lineTo(xt, yt); }
+        });
+        // Crisp arrowhead pointing at rim point p15
+        const ang = Math.atan2(y1 - y0, x1 - x0);
+        const al = 7;
+        strokePath(() => {
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x1 - al * Math.cos(ang - 0.35), y1 - al * Math.sin(ang - 0.35));
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x1 - al * Math.cos(ang + 0.35), y1 - al * Math.sin(ang + 0.35));
+        });
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.font = '600 10.5px "Albert Sans", sans-serif';
+        ctx.textAlign = xt >= x0 ? 'left' : 'right';
+        ctx.fillText(txt, xt + (xt >= x0 ? 4 : -4), yt - 4);
+        ctx.restore();
+      } else {
+        const p1 = dxfVal(ent.dxf, 13, [0, 0]);
+        const p2 = dxfVal(ent.dxf, 14, [10, 0]);
+        const dl = dxfVal(ent.dxf, 10, [(p1[0] + p2[0]) / 2, Math.max(p1[1], p2[1]) + 4]);
+        const meas = Number(dxfVal(ent.dxf, 42, Math.hypot(p2[0] - p1[0], p2[1] - p1[1])));
+        const rawTxt = dxfVal(ent.dxf, 1, '');
+        const txt = rawTxt ? rawTxt.replace('<>', `${meas.toFixed(1)}'`) : `${meas.toFixed(1)}'`;
+        strokePath(() => {
+          const [x1, y1] = pt(p1); const [x2, y2] = pt(p2); const [xd, yd] = pt(dl);
+          ctx.moveTo(x1, y1); ctx.lineTo(x1, yd);
+          ctx.moveTo(x2, y2); ctx.lineTo(x2, yd);
+          ctx.moveTo(x1, yd); ctx.lineTo(x2, yd);
+        });
+        const [x1] = pt(p1); const [x2] = pt(p2); const [, yd] = pt(dl);
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.font = '600 10.5px "Albert Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(txt, (x1 + x2) / 2, yd - 4);
+        ctx.restore();
+      }
     } else if (t === 'VIEWPORT') {
       const c = dxfVal(ent.dxf, 10, [10, 8]);
       const w = Number(dxfVal(ent.dxf, 40, 10));

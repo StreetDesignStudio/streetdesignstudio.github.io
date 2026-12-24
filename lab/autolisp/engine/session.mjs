@@ -60,14 +60,26 @@ export class AutoLispSession {
     this.host = host || new ScriptedHost([]);
     // Synthetic sandboxed virtual environment defaults (zero host OS/user leakage)
     const defaultEnv = {
+      HOME: 'C:\\SDS_VFS\\HOME',
       USERPROFILE: 'C:\\SDS_VFS\\HOME',
       USERNAME: 'caduser',
+      COMPUTERNAME: 'SDS-CAD-HOST',
+      WINDIR: 'C:\\SDS_VFS\\WINDOWS',
+      SYSTEMROOT: 'C:\\SDS_VFS\\WINDOWS',
+      COMSPEC: 'C:\\SDS_VFS\\WINDOWS\\system32\\cmd.exe',
+      PROGRAMDATA: 'C:\\SDS_VFS\\PROGRAMDATA',
+      PROGRAMFILES: 'C:\\SDS_VFS\\PROGRAMFILES',
+      'PROGRAMFILES(X86)': 'C:\\SDS_VFS\\PROGRAMFILES86',
       TEMP: 'C:\\SDS_VFS\\TEMP',
       TMP: 'C:\\SDS_VFS\\TEMP',
       APPDATA: 'C:\\SDS_VFS\\APPDATA',
       LOCALAPPDATA: 'C:\\SDS_VFS\\APPDATA',
       PROCESSOR_ARCHITECTURE: 'AMD64',
-      ACAD: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT'
+      ACAD: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT',
+      PRINTERSTYLESHEETDIR: 'C:\\SDS_VFS\\SUPPORT\\Plotters\\Plot Styles',
+      MAXHATCH: '100000',
+      MAXARRAY: '100000',
+      AUTOSNAPSIZE: '5'
     };
     this.envVars = new Map([
       ...Object.entries(defaultEnv),

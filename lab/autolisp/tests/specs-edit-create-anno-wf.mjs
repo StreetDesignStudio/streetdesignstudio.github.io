@@ -266,7 +266,7 @@ export const SPECS_PART_2 = {
     },
     answers: () => [],
     verify: (res, s, db) => {
-      const curbPieces = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'LWPOLYLINE' && getDxfValue(e.dxf, 90) === 2 && !e.dxf.some(p => p[0] === 42));
+      const curbPieces = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'LWPOLYLINE' && getDxfValue(e.dxf, 90) === 2 && !e.dxf.some(p => p[0] === 42 && Math.abs(p[1]) > 1e-4));
       assert(curbPieces.length === 4, `LISP DEFECT (Finding #1): expected 4 corner+intersection broken curb segments, got ${curbPieces.length} because (boundp '*bac:piece-collector*) is nil when bound to '()`);
     },
     edgeCases: ['empty', 'cancel']

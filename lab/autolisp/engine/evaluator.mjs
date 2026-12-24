@@ -193,6 +193,43 @@ export class Evaluator {
 
       if (head && head.tag === 'SYM') {
         switch (head.name) {
+          case 'COMMAND':
+          case 'COMMAND-S':
+          case 'VL-CMDF': {
+            const isCmdf = head.name === 'VL-CMDF';
+            const argExprs = listToArray(tail);
+            if (this._nestedCmdBuf) {
+              for (const ae of argExprs) {
+                const v = await this.evalNode(ae);
+                if (!isNil(v)) this._nestedCmdBuf.push(v);
+              }
+              return isCmdf ? T_SYM : NIL;
+            }
+            const hasNestedCmd = (nd) => {
+              if (!nd || nd.tag !== 'CONS') return false;
+              if (nd.car?.tag === 'SYM' && (nd.car.name === 'COMMAND' || nd.car.name === 'COMMAND-S' || nd.car.name === 'VL-CMDF')) return true;
+              return hasNestedCmd(nd.car) || hasNestedCmd(nd.cdr);
+            };
+            if (argExprs.some(hasNestedCmd)) {
+              const buf = [];
+              const prevBuf = this._nestedCmdBuf;
+              this._nestedCmdBuf = buf;
+              try {
+                for (const ae of argExprs) {
+                  if (hasNestedCmd(ae)) {
+                    await this.evalNode(ae);
+                  } else {
+                    buf.push(await this.evalNode(ae));
+                  }
+                }
+              } finally {
+                this._nestedCmdBuf = prevBuf;
+              }
+              const fn = this.env.get(head.name);
+              return await this.applyFn(fn, buf, head.name);
+            }
+            break;
+          }
           case 'QUOTE': {
             if (isNil(tail) || tail.tag !== 'CONS') return NIL;
             return tail.car;

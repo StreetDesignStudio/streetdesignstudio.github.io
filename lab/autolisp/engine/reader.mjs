@@ -38,7 +38,7 @@ export function tokenize(source, file = '<eval>') {
           closed = true;
           break;
         }
-        if (source[i] === '\n') { line++; col = 1; } else { col++; }
+        if (source[i] === '\n' || (source[i] === '\r' && source[i + 1] !== '\n')) { line++; col = 1; } else { col++; }
         i++;
       }
       if (!closed) {
@@ -99,6 +99,8 @@ export function tokenize(source, file = '<eval>') {
             i = k;
           } else if (next === '\r' && source[i + 2] === '\n') {
             i += 3; line++; col = 1;
+          } else if (next === '\r') {
+            i += 2; line++; col = 1;
           } else if (next === '\n') {
             i += 2; line++; col = 1;
           } else {
@@ -106,7 +108,7 @@ export function tokenize(source, file = '<eval>') {
             i += 2; col += 2;
           }
         } else {
-          if (c === '\n') { line++; col = 1; } else { col++; }
+          if (c === '\n' || (c === '\r' && source[i + 1] !== '\n')) { line++; col = 1; } else { col++; }
           out += c;
           i++;
         }
