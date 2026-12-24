@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Offline regression runner for the 13 permissively licensed (MIT / Apache-2.0)
+ * Offline regression runner for the 30 permissively licensed (MIT / Apache-2.0)
  * third-party open-source AutoLISP files redistributed in ./redistributable/.
  * Runs strictly in the isolated emulator sandbox (zero network, zero host FS, zero shell).
  */
@@ -32,7 +32,13 @@ function createHost(db) {
       const pick = t => all.find(e => e.dxf[0]?.[1] === t) || all[0];
       if (req.kind === 'SSGET') return pc > 10 ? { empty: true } : { ids: all.map(e => e.id) };
       if (req.kind === 'ENTSEL' || req.kind === 'NENTSEL') {
-        return pc > 10 ? { empty: true } : { id: pick('LWPOLYLINE').id, point: [20, 10, 0] };
+        if (pc > 10) return { enter: true };
+        const pr = (req.prompt || '').toLowerCase();
+        const t = /text|mtext/.test(pr) ? (all.find(e => ['TEXT', 'MTEXT'].includes(e.dxf[0]?.[1])) || all[0]) :
+                  /circ/.test(pr) ? pick('CIRCLE') :
+                  /block|insert/.test(pr) ? pick('INSERT') :
+                  /dim/.test(pr) ? pick('DIMENSION') : pick('LWPOLYLINE');
+        return { id: t.id, point: [20, 10, 0] };
       }
       if (req.kind === 'GETPOINT' || req.kind === 'GETCORNER') {
         return { point: [[0, 0, 0], [30, 0, 0], [30, 20, 0], [0, 20, 0]][(pc - 1) % 4] };

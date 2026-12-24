@@ -302,6 +302,19 @@ export class DclManager {
     return tile ? tile.value : '';
   }
 
+  getAttr(key, attrName) {
+    if (!this.active) return '';
+    const tile = this.active.tiles.get(key);
+    if (!tile) return '';
+    const k = String(attrName || '').toLowerCase();
+    if (k === 'key') return String(tile.key ?? '');
+    if (k === 'value') return String(tile.value ?? '');
+    if (k === 'is_enabled') return tile.disabled ? 'false' : 'true';
+    const raw = tile.attrs?.[attrName] ?? tile.attrs?.[k];
+    if (raw === undefined || raw === null) return '';
+    return String(raw);
+  }
+
   modeTile(key, mode) {
     if (!this.active) return null;
     const tile = this.active.tiles.get(key);

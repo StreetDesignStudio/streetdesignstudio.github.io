@@ -1,17 +1,17 @@
 {
   "seed": 20261223,
   "maxPerCommand": 8,
-  "generatedAt": "2026-12-24T04:26:08.062Z",
-  "durationMs": 41136,
-  "commandsTested": 123,
-  "totalMutations": 952,
-  "caught": 609,
-  "survived": 343,
-  "catchRatePct": 64,
+  "generatedAt": "2026-12-24T07:17:43.482Z",
+  "durationMs": 43448,
+  "commandsTested": 121,
+  "totalMutations": 936,
+  "caught": 660,
+  "survived": 276,
+  "catchRatePct": 70.5,
   "levels": {
-    "Strong": 23,
-    "Partial": 94,
-    "Weak": 6
+    "Strong": 34,
+    "Partial": 86,
+    "Weak": 1
   },
   "zeroCatchCommands": [],
   "perCommand": {
@@ -19,9 +19,9 @@
       "command": "ANNOBSEL",
       "file": "public/downloads/autolisp/commands/ANNOBSEL.lsp",
       "candidatesFound": 39,
-      "caught": 5,
+      "caught": 6,
       "total": 8,
-      "pct": 62.5,
+      "pct": 75,
       "level": "Partial",
       "mutations": [
         {
@@ -75,8 +75,8 @@
           "line": 41,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [ANNOBSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] ANNOBSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "ANNOBSEL#7",
@@ -102,9 +102,9 @@
       "command": "ANNOSEL",
       "file": "public/downloads/autolisp/commands/ANNOSEL.lsp",
       "candidatesFound": 15,
-      "caught": 4,
+      "caught": 6,
       "total": 8,
-      "pct": 50,
+      "pct": 75,
       "level": "Partial",
       "mutations": [
         {
@@ -140,8 +140,8 @@
           "line": 24,
           "before": "(member (cdr (assoc 0 (entget ent))) typelist)",
           "after": "(not (member (cdr (assoc 0 (entget ent))) typelist))",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [ANNOSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] ANNOSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "ANNOSEL#5",
@@ -176,8 +176,8 @@
           "line": 38,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [ANNOSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] ANNOSEL must clear non-matching pickfirst selection, left 1"
         }
       ]
     },
@@ -232,10 +232,10 @@
       "command": "ARCQSEL",
       "file": "public/downloads/autolisp/commands/ARCQSEL.lsp",
       "candidatesFound": 14,
-      "caught": 6,
+      "caught": 8,
       "total": 8,
-      "pct": 75,
-      "level": "Partial",
+      "pct": 100,
+      "level": "Strong",
       "mutations": [
         {
           "id": "ARCQSEL#1",
@@ -261,8 +261,8 @@
           "line": 36,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [ARCQSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] ARCQSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "ARCQSEL#4",
@@ -279,8 +279,8 @@
           "line": 34,
           "before": ">",
           "after": "<",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [ARCQSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] ARCQSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "ARCQSEL#6",
@@ -362,10 +362,10 @@
       "command": "ARRAYQSELECT",
       "file": "public/downloads/autolisp/commands/ARRAYQSELECT.lsp",
       "candidatesFound": 42,
-      "caught": 6,
+      "caught": 7,
       "total": 8,
-      "pct": 75,
-      "level": "Partial",
+      "pct": 87.5,
+      "level": "Strong",
       "mutations": [
         {
           "id": "ARRAYQSELECT#1",
@@ -400,8 +400,8 @@
           "line": 53,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [ARRAYQSELECT clears non-matching pre-selected POINT via (sssetfirst nil nil)] ARRAYQSELECT must clear non-matching pickfirst selection, lef"
         },
         {
           "id": "ARRAYQSELECT#5",
@@ -428,7 +428,7 @@
           "before": "car",
           "after": "CADR",
           "caught": true,
-          "reason": "FAIL: ERROR: bad argument type: listp: <Entity name: 48> (public/downloads/autolisp/commands/ARRAYQSELECT.lsp:76)"
+          "reason": "FAIL: ERROR: bad argument type: listp: <Entity name: 4d> (public/downloads/autolisp/commands/ARRAYQSELECT.lsp:76)"
         },
         {
           "id": "ARRAYQSELECT#8",
@@ -611,9 +611,9 @@
       "command": "BDQSEL",
       "file": "public/downloads/autolisp/commands/BDQSEL.lsp",
       "candidatesFound": 103,
-      "caught": 7,
+      "caught": 8,
       "total": 8,
-      "pct": 87.5,
+      "pct": 100,
       "level": "Strong",
       "mutations": [
         {
@@ -631,8 +631,8 @@
           "line": 224,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [BDQSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] BDQSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "BDQSEL#3",
@@ -769,7 +769,7 @@
           "before": "=",
           "after": "/=",
           "caught": true,
-          "reason": "EDGE(locked): Locked-layer entity #65 was deleted!"
+          "reason": "EDGE(locked): Locked-layer entity #70 was deleted!"
         }
       ]
     },
@@ -860,9 +860,9 @@
       "command": "BLKZERO",
       "file": "public/downloads/autolisp/commands/BLKZERO.lsp",
       "candidatesFound": 20,
-      "caught": 4,
+      "caught": 5,
       "total": 8,
-      "pct": 50,
+      "pct": 62.5,
       "level": "Partial",
       "mutations": [
         {
@@ -898,8 +898,8 @@
           "line": 73,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: BLKZERO must clear pickfirst selection via (sssetfirst nil nil), left 1"
         },
         {
           "id": "BLKZERO#5",
@@ -943,10 +943,10 @@
       "command": "BLOCKCAPS",
       "file": "public/downloads/autolisp/commands/BLOCKCAPS.lsp",
       "candidatesFound": 9,
-      "caught": 4,
+      "caught": 7,
       "total": 8,
-      "pct": 50,
-      "level": "Partial",
+      "pct": 87.5,
+      "level": "Strong",
       "mutations": [
         {
           "id": "BLOCKCAPS#1",
@@ -972,8 +972,8 @@
           "line": 21,
           "before": "and",
           "after": "OR",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Unexpected BLOCKCAPS summary: \n  Skipped dup_blk (a block named DUP_BLK already exists).\nBLOCKCAPS: 12 block name(s) changed to capitals, 1 "
         },
         {
           "id": "BLOCKCAPS#4",
@@ -981,8 +981,8 @@
           "line": 29,
           "before": "(> skip 0)",
           "after": "(not (> skip 0))",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Unexpected BLOCKCAPS summary: \n  Skipped dup_blk (a block named DUP_BLK already exists).\nBLOCKCAPS: 1 block name(s) changed to capitals."
         },
         {
           "id": "BLOCKCAPS#5",
@@ -990,8 +990,8 @@
           "line": 29,
           "before": ">",
           "after": "<",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Unexpected BLOCKCAPS summary: \n  Skipped dup_blk (a block named DUP_BLK already exists).\nBLOCKCAPS: 1 block name(s) changed to capitals."
         },
         {
           "id": "BLOCKCAPS#6",
@@ -1188,89 +1188,6 @@
         }
       ]
     },
-    "BOXVIEW": {
-      "command": "BOXVIEW",
-      "file": "public/downloads/autolisp/commands/BOXVIEW.lsp",
-      "candidatesFound": 148,
-      "caught": 4,
-      "total": 8,
-      "pct": 50,
-      "level": "Partial",
-      "mutations": [
-        {
-          "id": "BOXVIEW#1",
-          "kind": "cmp-swap",
-          "line": 169,
-          "before": "/=",
-          "after": "=",
-          "caught": true,
-          "reason": "FAIL: Expected only VIEW1 saved (temp view deleted), got []"
-        },
-        {
-          "id": "BOXVIEW#2",
-          "kind": "drop-setvar",
-          "line": 331,
-          "before": "(setvar \"CMDECHO\" 0)",
-          "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
-        },
-        {
-          "id": "BOXVIEW#3",
-          "kind": "logic-swap",
-          "line": 106,
-          "before": "or",
-          "after": "AND",
-          "caught": true,
-          "reason": "FAIL: [nonzero-margin-10pct] Scenario \"nonzero-margin-10pct\" crashed: Execution stopped: exceeded step limit (500000)"
-        },
-        {
-          "id": "BOXVIEW#4",
-          "kind": "if-negate",
-          "line": 74,
-          "before": "(> num maxn)",
-          "after": "(not (> num maxn))",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
-        },
-        {
-          "id": "BOXVIEW#5",
-          "kind": "accessor-swap",
-          "line": 30,
-          "before": "cadr",
-          "after": "CAR",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
-        },
-        {
-          "id": "BOXVIEW#6",
-          "kind": "arith-swap",
-          "line": 195,
-          "before": "/",
-          "after": "*",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
-        },
-        {
-          "id": "BOXVIEW#7",
-          "kind": "cmp-swap",
-          "line": 189,
-          "before": ">",
-          "after": "<",
-          "caught": true,
-          "reason": "FAIL: STEP_LIMIT: Execution stopped: exceeded step limit (500000) (public/downloads/autolisp/commands/BOXVIEW.lsp:187)"
-        },
-        {
-          "id": "BOXVIEW#8",
-          "kind": "drop-setvar",
-          "line": 344,
-          "before": "(setvar \"CMDECHO\" saved-cmdecho)",
-          "after": "nil",
-          "caught": true,
-          "reason": "FAIL: CMDECHO leaked: before=1, after=0"
-        }
-      ]
-    },
     "BQSEL": {
       "command": "BQSEL",
       "file": "public/downloads/autolisp/commands/BQSEL.lsp",
@@ -1441,9 +1358,9 @@
       "command": "BRKALL",
       "file": "public/downloads/autolisp/commands/BRKALL.lsp",
       "candidatesFound": 32,
-      "caught": 5,
+      "caught": 6,
       "total": 8,
-      "pct": 62.5,
+      "pct": 75,
       "level": "Partial",
       "mutations": [
         {
@@ -1471,7 +1388,7 @@
           "before": "car",
           "after": "CADR",
           "caught": true,
-          "reason": "FAIL: Handled runtime error in *error*: bad argument type: listp: #<VLA-OBJECT ENTITY 22> (public/downloads/autolisp/commands/BRKALL.lsp:140)"
+          "reason": "FAIL: Handled runtime error in *error*: bad argument type: listp: #<VLA-OBJECT ENTITY 27> (public/downloads/autolisp/commands/BRKALL.lsp:140)"
         },
         {
           "id": "BRKALL#4",
@@ -1479,8 +1396,8 @@
           "line": 97,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: BRKALL must clear pickfirst selection via (sssetfirst nil nil), left 3"
         },
         {
           "id": "BRKALL#5",
@@ -1607,9 +1524,9 @@
       "command": "BRKSPINE",
       "file": "public/downloads/autolisp/commands/BRKSPINE.lsp",
       "candidatesFound": 43,
-      "caught": 4,
+      "caught": 5,
       "total": 8,
-      "pct": 50,
+      "pct": 62.5,
       "level": "Partial",
       "mutations": [
         {
@@ -1636,8 +1553,8 @@
           "line": 109,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: BRKSPINE must clear pickfirst selection via (sssetfirst nil nil), left 3"
         },
         {
           "id": "BRKSPINE#4",
@@ -1773,9 +1690,9 @@
       "command": "COLBBB",
       "file": "public/downloads/autolisp/commands/COLBBB.lsp",
       "candidatesFound": 14,
-      "caught": 4,
+      "caught": 6,
       "total": 8,
-      "pct": 50,
+      "pct": 75,
       "level": "Partial",
       "mutations": [
         {
@@ -1785,7 +1702,7 @@
           "before": "(not ss)",
           "after": "(not (not ss))",
           "caught": true,
-          "reason": "FAIL: Block entity color must be set to ByBlock (0)"
+          "reason": "FAIL: TREE-24 block entity color must be set to ByBlock (0)"
         },
         {
           "id": "COLBBB#2",
@@ -1794,7 +1711,7 @@
           "before": "(entmod newdata)",
           "after": "nil",
           "caught": true,
-          "reason": "FAIL: Block entity color must be set to ByBlock (0)"
+          "reason": "FAIL: TREE-24 block entity color must be set to ByBlock (0)"
         },
         {
           "id": "COLBBB#3",
@@ -1812,7 +1729,7 @@
           "before": "=",
           "after": "/=",
           "caught": true,
-          "reason": "FAIL: Block entity color must be set to ByBlock (0)"
+          "reason": "FAIL: TREE-24 block entity color must be set to ByBlock (0)"
         },
         {
           "id": "COLBBB#5",
@@ -1838,8 +1755,8 @@
           "line": 45,
           "before": "and",
           "after": "OR",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected XREF-BASE skipped notice: \nCOLBBB: sets every entity in the selected block's DEFINITION to BYBLOCK (affects all inserts of that blo"
         },
         {
           "id": "COLBBB#8",
@@ -1847,8 +1764,8 @@
           "line": 54,
           "before": "skiplist",
           "after": "(not skiplist)",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected XREF-BASE skipped notice: \nCOLBBB: sets every entity in the selected block's DEFINITION to BYBLOCK (affects all inserts of that blo"
         }
       ]
     },
@@ -2864,7 +2781,7 @@
           "before": "-",
           "after": "+",
           "caught": true,
-          "reason": "FAIL: [DTAPER 127:10 snaps 12.74 -> 12:1 (avoid37) on -Y side with negative yscale arrow blocks] Expected 12:1 from 12.74:1 avoid37, got \"<>TAPER@"
+          "reason": "FAIL: [DTAPER 127:10 snaps 12.74 -> 12:1 (avoid37) on -Y side with negative yscale arrow blocks and restores DIMTIH=0] Expected 12:1 from 12.74:1 "
         },
         {
           "id": "DTAPER#4",
@@ -3083,9 +3000,9 @@
       "command": "ENTDUMP",
       "file": "public/downloads/autolisp/commands/ENTDUMP.lsp",
       "candidatesFound": 165,
-      "caught": 4,
+      "caught": 5,
       "total": 8,
-      "pct": 50,
+      "pct": 62.5,
       "level": "Partial",
       "mutations": [
         {
@@ -3131,7 +3048,7 @@
           "before": "(sssetfirst nil ss)",
           "after": "nil",
           "caught": true,
-          "reason": "FAIL: ENTDUMP keeps dumped entities selected: expected exact handles [12D, 12E, 134, 14B, 157] (5), got [] (0)"
+          "reason": "FAIL: ENTDUMP keeps dumped entities selected: expected exact handles [12D, 12E, 134, 14B, 157, 158] (6), got [] (0)"
         },
         {
           "id": "ENTDUMP#6",
@@ -3139,8 +3056,8 @@
           "line": 142,
           "before": "*",
           "after": "/",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Wrap-around arc length (10*pi=31.4159) must appear in ENTDUMP-LOG.txt"
         },
         {
           "id": "ENTDUMP#7",
@@ -3332,9 +3249,9 @@
       "command": "FINDSEL",
       "file": "public/downloads/autolisp/commands/FINDSEL.lsp",
       "candidatesFound": 87,
-      "caught": 4,
+      "caught": 5,
       "total": 8,
-      "pct": 50,
+      "pct": 62.5,
       "level": "Partial",
       "mutations": [
         {
@@ -3397,8 +3314,8 @@
           "line": 43,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [FINDSEL clears prior pickfirst selection when pattern matches nothing] FINDSEL must clear stale pickfirst on 0 matches, left 1"
         },
         {
           "id": "FINDSEL#8",
@@ -3415,9 +3332,9 @@
       "command": "FLAYFREEZE",
       "file": "public/downloads/autolisp/commands/FLAYFREEZE.lsp",
       "candidatesFound": 55,
-      "caught": 4,
+      "caught": 6,
       "total": 8,
-      "pct": 50,
+      "pct": 75,
       "level": "Partial",
       "mutations": [
         {
@@ -3462,8 +3379,8 @@
           "line": 199,
           "before": "-",
           "after": "+",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: C-BIKE must be frozen after FLAYFREEZE"
         },
         {
           "id": "FLAYFREEZE#6",
@@ -3489,8 +3406,8 @@
           "line": 87,
           "before": "i",
           "after": "(not i)",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [FLAYFREEZE Select dialog multi-selects C-BIKE and C-LANE] Both multi-selected layers must be frozen"
         }
       ]
     },
@@ -3581,9 +3498,9 @@
       "command": "FLAYTHAW",
       "file": "public/downloads/autolisp/commands/FLAYTHAW.lsp",
       "candidatesFound": 55,
-      "caught": 4,
+      "caught": 5,
       "total": 8,
-      "pct": 50,
+      "pct": 62.5,
       "level": "Partial",
       "mutations": [
         {
@@ -3610,8 +3527,8 @@
           "line": 214,
           "before": "-",
           "after": "+",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected exact 32-col padded skip line for C-CURB: \n[FLAYTHAW -- THAW LAYERS]\nTHAW LAYERS BY [Wildcard/Select] <Wildcard>: \nENTER LAYER WILD"
         },
         {
           "id": "FLAYTHAW#4",
@@ -3664,9 +3581,9 @@
       "command": "FQS",
       "file": "public/downloads/autolisp/commands/FQS.lsp",
       "candidatesFound": 117,
-      "caught": 4,
+      "caught": 5,
       "total": 8,
-      "pct": 50,
+      "pct": 62.5,
       "level": "Partial",
       "mutations": [
         {
@@ -3684,8 +3601,8 @@
           "line": 82,
           "before": "+",
           "after": "-",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [FQS strips {\\fArial|b0;\\H1.5;CURB\\PRAMP} to exact \"CURBRAMP\" (no wildcards) and skips empty TEXT] Scenario \"FQS strips {\\fArial|b0;\\H1.5;CU"
         },
         {
           "id": "FQS#3",
@@ -3694,7 +3611,7 @@
           "before": "and",
           "after": "OR",
           "caught": true,
-          "reason": "FAIL: [FQS strips MTEXT formatting codes {\\C1;\\H1.5x;CURB\\PRAMP} and matches *CURBRAMP*] FQS stripped MTEXT *CURBRAMP*: expected exact handles [15"
+          "reason": "FAIL: [FQS strips {\\fArial|b0;\\H1.5;CURB\\PRAMP} to exact \"CURBRAMP\" (no wildcards) and skips empty TEXT] FQS exact stripped MTEXT CURBRAMP: expect"
         },
         {
           "id": "FQS#4",
@@ -3739,7 +3656,7 @@
           "before": "+",
           "after": "-",
           "caught": true,
-          "reason": "FAIL: [FQS strips MTEXT formatting codes {\\C1;\\H1.5x;CURB\\PRAMP} and matches *CURBRAMP*] Scenario \"FQS strips MTEXT formatting codes {\\C1;\\H1.5x;C"
+          "reason": "FAIL: [FQS strips {\\fArial|b0;\\H1.5;CURB\\PRAMP} to exact \"CURBRAMP\" (no wildcards) and skips empty TEXT] Scenario \"FQS strips {\\fArial|b0;\\H1.5;CU"
         }
       ]
     },
@@ -3830,9 +3747,9 @@
       "command": "GEOQSEL",
       "file": "public/downloads/autolisp/commands/GEOQSEL.lsp",
       "candidatesFound": 14,
-      "caught": 5,
+      "caught": 6,
       "total": 8,
-      "pct": 62.5,
+      "pct": 75,
       "level": "Partial",
       "mutations": [
         {
@@ -3895,8 +3812,8 @@
           "line": 37,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [GEOQSEL clears non-matching pre-selected TEXT via (sssetfirst nil nil)] GEOQSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "GEOQSEL#8",
@@ -4126,9 +4043,9 @@
       "command": "HQSEL",
       "file": "public/downloads/autolisp/commands/HQSEL.lsp",
       "candidatesFound": 14,
-      "caught": 4,
+      "caught": 6,
       "total": 8,
-      "pct": 50,
+      "pct": 75,
       "level": "Partial",
       "mutations": [
         {
@@ -4137,8 +4054,8 @@
           "line": 37,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [HQSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] HQSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "HQSEL#2",
@@ -4146,8 +4063,8 @@
           "line": 35,
           "before": ">",
           "after": "<",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [HQSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] HQSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "HQSEL#3",
@@ -4588,9 +4505,9 @@
       "command": "JOINRIGHTANGLES",
       "file": "public/downloads/autolisp/commands/JOINRIGHTANGLES.lsp",
       "candidatesFound": 216,
-      "caught": 4,
+      "caught": 5,
       "total": 8,
-      "pct": 50,
+      "pct": 62.5,
       "level": "Partial",
       "mutations": [
         {
@@ -4617,8 +4534,8 @@
           "line": 241,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: JOINRIGHTANGLES must clear pickfirst selection via (sssetfirst nil nil), left 2"
         },
         {
           "id": "JOINRIGHTANGLES#4",
@@ -4754,10 +4671,10 @@
       "command": "LCAPS",
       "file": "public/downloads/autolisp/commands/LCAPS.lsp",
       "candidatesFound": 9,
-      "caught": 3,
+      "caught": 4,
       "total": 8,
-      "pct": 37.5,
-      "level": "Weak",
+      "pct": 50,
+      "level": "Partial",
       "mutations": [
         {
           "id": "LCAPS#1",
@@ -4783,8 +4700,8 @@
           "line": 64,
           "before": "(vl-catch-all-error-p res)",
           "after": "(not (vl-catch-all-error-p res))",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: LCAPS must not log ERROR on layer: \n  c-lower-test -> C-LOWER-TEST\n  ERROR on layer: c-lower-test\n  SKIP (already uppercase): C-VP\n  ERROR o"
         },
         {
           "id": "LCAPS#4",
@@ -4837,10 +4754,10 @@
       "command": "LENGTHQUICKSELECT",
       "file": "public/downloads/autolisp/commands/LENGTHQUICKSELECT.lsp",
       "candidatesFound": 49,
-      "caught": 4,
+      "caught": 8,
       "total": 8,
-      "pct": 50,
-      "level": "Partial",
+      "pct": 100,
+      "level": "Strong",
       "mutations": [
         {
           "id": "LENGTHQUICKSELECT#1",
@@ -4848,8 +4765,8 @@
           "line": 41,
           "before": ">",
           "after": "<",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [LENGTHQUICKSELECT Less mode on pre-selection selects only matching line and reports length <] LENGTHQUICKSELECT Less 150 on pre-selection: "
         },
         {
           "id": "LENGTHQUICKSELECT#2",
@@ -4875,8 +4792,8 @@
           "line": 97,
           "before": "(or (not lo) (not hi))",
           "after": "(not (or (not lo) (not hi)))",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [LENGTHQUICKSELECT Range mode with swapped bounds selects 120' lines] LENGTHQUICKSELECT Range 115..125: expected exact handles [12D, 130, 13"
         },
         {
           "id": "LENGTHQUICKSELECT#5",
@@ -4902,8 +4819,8 @@
           "line": 158,
           "before": "=",
           "after": "/=",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [LENGTHQUICKSELECT Less mode on pre-selection selects only matching line and reports length <] Scenario \"LENGTHQUICKSELECT Less mode on pre-"
         },
         {
           "id": "LENGTHQUICKSELECT#8",
@@ -4911,8 +4828,8 @@
           "line": 81,
           "before": "or",
           "after": "AND",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [LENGTHQUICKSELECT reports empty curve pre-selection when only TEXT pre-selected] Expected empty pre-selection notice: \nLength value, or [Ra"
         }
       ]
     },
@@ -4920,10 +4837,10 @@
       "command": "LINQSEL",
       "file": "public/downloads/autolisp/commands/LINQSEL.lsp",
       "candidatesFound": 14,
-      "caught": 6,
+      "caught": 7,
       "total": 8,
-      "pct": 75,
-      "level": "Partial",
+      "pct": 87.5,
+      "level": "Strong",
       "mutations": [
         {
           "id": "LINQSEL#1",
@@ -4994,8 +4911,8 @@
           "line": 37,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [LINQSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] LINQSEL must clear non-matching pickfirst selection, left 1"
         }
       ]
     },
@@ -5216,9 +5133,9 @@
       "command": "MIDPOINTCONNECT",
       "file": "public/downloads/autolisp/commands/MIDPOINTCONNECT.lsp",
       "candidatesFound": 31,
-      "caught": 5,
+      "caught": 6,
       "total": 8,
-      "pct": 62.5,
+      "pct": 75,
       "level": "Partial",
       "mutations": [
         {
@@ -5254,8 +5171,8 @@
           "line": 70,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: MIDPOINTCONNECT must clear pickfirst selection via (sssetfirst nil nil), left 2"
         },
         {
           "id": "MIDPOINTCONNECT#5",
@@ -5382,10 +5299,10 @@
       "command": "MPJC",
       "file": "public/downloads/autolisp/commands/MPJC.lsp",
       "candidatesFound": 207,
-      "caught": 2,
+      "caught": 5,
       "total": 8,
-      "pct": 25,
-      "level": "Weak",
+      "pct": 62.5,
+      "level": "Partial",
       "mutations": [
         {
           "id": "MPJC#1",
@@ -5394,7 +5311,7 @@
           "before": "=",
           "after": "/=",
           "caught": true,
-          "reason": "FAIL: Handled runtime error in *error*: bad argument type: listp: <Entity name: 12> (public/downloads/autolisp/commands/MPJC.lsp:26)"
+          "reason": "FAIL: Handled runtime error in *error*: bad argument type: listp: <Entity name: 19> (public/downloads/autolisp/commands/MPJC.lsp:26)"
         },
         {
           "id": "MPJC#2",
@@ -5429,8 +5346,8 @@
           "line": 235,
           "before": "(= (length recs) 0)",
           "after": "(not (= (length recs) 0))",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [MPJC trace mode logs NO FREE ENDPOINTS only on closed polyline] Closed poly must be tagged NO FREE ENDPOINTS, got {\"tag\":\"CONS\",\"car\":{\"tag"
         },
         {
           "id": "MPJC#6",
@@ -5438,8 +5355,8 @@
           "line": 157,
           "before": "car",
           "after": "CADR",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected 5 singletons (sharp, gap1, gap2, closed, degen): \n--- MPJC summary ---\n  Entities selected:      8\n  Clusters found:         7\n  Cl"
         },
         {
           "id": "MPJC#7",
@@ -5456,8 +5373,8 @@
           "line": 143,
           "before": "/",
           "after": "*",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected 5 singletons (sharp, gap1, gap2, closed, degen): \n--- MPJC summary ---\n  Entities selected:      8\n  Clusters found:         7\n  Cl"
         }
       ]
     },
@@ -5465,9 +5382,9 @@
       "command": "MPM",
       "file": "public/downloads/autolisp/commands/MPM.lsp",
       "candidatesFound": 25,
-      "caught": 4,
+      "caught": 5,
       "total": 8,
-      "pct": 50,
+      "pct": 62.5,
       "level": "Partial",
       "mutations": [
         {
@@ -5485,8 +5402,8 @@
           "line": 60,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: MPM must clear pickfirst selection via (sssetfirst nil nil), left 2"
         },
         {
           "id": "MPM#3",
@@ -5631,9 +5548,9 @@
       "command": "MTEXT2MLEADER",
       "file": "public/downloads/autolisp/commands/MTEXT2MLEADER.lsp",
       "candidatesFound": 238,
-      "caught": 4,
+      "caught": 5,
       "total": 8,
-      "pct": 50,
+      "pct": 62.5,
       "level": "Partial",
       "mutations": [
         {
@@ -5696,8 +5613,8 @@
           "line": 109,
           "before": "<=",
           "after": ">=",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [MTEXT2MLEADER strips {\\fArial;CLEAN} formatting to exact \"CLEAN\" in MULTILEADER] Expected stripped \"CLEAN\", got \"Arial;CLEAN\""
         },
         {
           "id": "MTEXT2MLEADER#8",
@@ -5797,10 +5714,10 @@
       "command": "NEWLENGTH",
       "file": "public/downloads/autolisp/commands/NEWLENGTH.lsp",
       "candidatesFound": 54,
-      "caught": 4,
+      "caught": 8,
       "total": 8,
-      "pct": 50,
-      "level": "Partial",
+      "pct": 100,
+      "level": "Strong",
       "mutations": [
         {
           "id": "NEWLENGTH#1",
@@ -5826,8 +5743,8 @@
           "line": 63,
           "before": "-",
           "after": "+",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [NEWLENGTH resizes diagonal 3-4-5 polyline about midpoint (13,24) and skips bulged polyline] Expected diag v0=(7,16), got (3.4422099127805,2"
         },
         {
           "id": "NEWLENGTH#4",
@@ -5835,8 +5752,8 @@
           "line": 53,
           "before": "(> numV 0)",
           "after": "(not (> numV 0))",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [NEWLENGTH resizes diagonal 3-4-5 polyline about midpoint (13,24) and skips bulged polyline] Expected Resized: 1 Skipped: 1: \nNew length: \nN"
         },
         {
           "id": "NEWLENGTH#5",
@@ -5862,8 +5779,8 @@
           "line": 76,
           "before": "cadr",
           "after": "CAR",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected v0=(-7.5,50), got (-7.5,35)"
         },
         {
           "id": "NEWLENGTH#8",
@@ -5871,91 +5788,8 @@
           "line": 75,
           "before": "*",
           "after": "/",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
-        }
-      ]
-    },
-    "NOPLOTLAYFRZ": {
-      "command": "NOPLOTLAYFRZ",
-      "file": "public/downloads/autolisp/commands/NOPLOTLAYFRZ.lsp",
-      "candidatesFound": 52,
-      "caught": 4,
-      "total": 8,
-      "pct": 50,
-      "level": "Partial",
-      "mutations": [
-        {
-          "id": "NOPLOTLAYFRZ#1",
-          "kind": "accessor-swap",
-          "line": 273,
-          "before": "car",
-          "after": "CADR",
           "caught": true,
-          "reason": "FAIL: Handled runtime error in *error*: bad argument type: listp: 1 (public/downloads/autolisp/commands/NOPLOTLAYFRZ.lsp:273)"
-        },
-        {
-          "id": "NOPLOTLAYFRZ#2",
-          "kind": "drop-setvar",
-          "line": 266,
-          "before": "(setvar (car p) (cdr p))",
-          "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
-        },
-        {
-          "id": "NOPLOTLAYFRZ#3",
-          "kind": "cmp-swap",
-          "line": 195,
-          "before": "<=",
-          "after": ">=",
-          "caught": true,
-          "reason": "FAIL: No-plot layer G-NOPLOT must be frozen"
-        },
-        {
-          "id": "NOPLOTLAYFRZ#4",
-          "kind": "if-negate",
-          "line": 208,
-          "before": "(/= cur \"\")",
-          "after": "(not (/= cur \"\"))",
-          "caught": true,
-          "reason": "FAIL: [LAYCFG updates Freeze and Noplotonly wildcard patterns then exits Done] LAYCFG must echo updated wildcard lists: \n---------------- EASYLAYE"
-        },
-        {
-          "id": "NOPLOTLAYFRZ#5",
-          "kind": "arith-swap",
-          "line": 176,
-          "before": "-",
-          "after": "+",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
-        },
-        {
-          "id": "NOPLOTLAYFRZ#6",
-          "kind": "logic-swap",
-          "line": 247,
-          "before": "or",
-          "after": "AND",
-          "caught": true,
-          "reason": "FAIL: [LAYCFG updates Freeze and Noplotonly wildcard patterns then exits Done] Scenario \"LAYCFG updates Freeze and Noplotonly wildcard patterns th"
-        },
-        {
-          "id": "NOPLOTLAYFRZ#7",
-          "kind": "accessor-swap",
-          "line": 167,
-          "before": "car",
-          "after": "CADR",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
-        },
-        {
-          "id": "NOPLOTLAYFRZ#8",
-          "kind": "drop-setvar",
-          "line": 273,
-          "before": "(setvar (car p) (cdr p))",
-          "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "reason": "FAIL: Expected v0=(-7.5,50), got (-17.475,50)"
         }
       ]
     },
@@ -6046,10 +5880,10 @@
       "command": "PLDIVIDE",
       "file": "public/downloads/autolisp/commands/PLDIVIDE.lsp",
       "candidatesFound": 69,
-      "caught": 6,
+      "caught": 7,
       "total": 8,
-      "pct": 75,
-      "level": "Partial",
+      "pct": 87.5,
+      "level": "Strong",
       "mutations": [
         {
           "id": "PLDIVIDE#1",
@@ -6057,8 +5891,8 @@
           "line": 109,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: PLDIVIDE must clear pickfirst selection via (sssetfirst nil nil), left 1"
         },
         {
           "id": "PLDIVIDE#2",
@@ -6129,9 +5963,9 @@
       "command": "PLNSPLIT",
       "file": "public/downloads/autolisp/commands/PLNSPLIT.lsp",
       "candidatesFound": 109,
-      "caught": 4,
+      "caught": 5,
       "total": 8,
-      "pct": 50,
+      "pct": 62.5,
       "level": "Partial",
       "mutations": [
         {
@@ -6185,8 +6019,8 @@
           "line": 309,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: PLNSPLIT must clear pickfirst selection via (sssetfirst nil nil), left 1"
         },
         {
           "id": "PLNSPLIT#7",
@@ -6295,10 +6129,10 @@
       "command": "PLQSEL",
       "file": "public/downloads/autolisp/commands/PLQSEL.lsp",
       "candidatesFound": 14,
-      "caught": 5,
+      "caught": 7,
       "total": 8,
-      "pct": 62.5,
-      "level": "Partial",
+      "pct": 87.5,
+      "level": "Strong",
       "mutations": [
         {
           "id": "PLQSEL#1",
@@ -6333,8 +6167,8 @@
           "line": 36,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [PLQSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] PLQSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "PLQSEL#5",
@@ -6351,8 +6185,8 @@
           "line": 34,
           "before": ">",
           "after": "<",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [PLQSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] PLQSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "PLQSEL#7",
@@ -6425,9 +6259,9 @@
       "command": "PLSPLIT",
       "file": "public/downloads/autolisp/commands/PLSPLIT.lsp",
       "candidatesFound": 75,
-      "caught": 5,
+      "caught": 6,
       "total": 8,
-      "pct": 62.5,
+      "pct": 75,
       "level": "Partial",
       "mutations": [
         {
@@ -6472,8 +6306,8 @@
           "line": 251,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: PLSPLIT must clear pickfirst selection via (sssetfirst nil nil), left 1"
         },
         {
           "id": "PLSPLIT#6",
@@ -6674,10 +6508,10 @@
       "command": "QUICKMASK",
       "file": "public/downloads/autolisp/commands/QUICKMASK.lsp",
       "candidatesFound": 107,
-      "caught": 3,
+      "caught": 4,
       "total": 8,
-      "pct": 37.5,
-      "level": "Weak",
+      "pct": 50,
+      "level": "Partial",
       "mutations": [
         {
           "id": "QUICKMASK#1",
@@ -6712,8 +6546,8 @@
           "line": 44,
           "before": "=",
           "after": "/=",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [QUICKMASK strips \\f font and \\P line-break format codes when fitting MTEXT mask width (DXF 41)] Expected stripped 5-char width ~6.6, got 26"
         },
         {
           "id": "QUICKMASK#5",
@@ -6722,7 +6556,7 @@
           "before": "car",
           "after": "CADR",
           "caught": true,
-          "reason": "FAIL: Handled runtime error in *error*: bad argument type: listp: <Entity name: 19> (public/downloads/autolisp/commands/QUICKMASK.lsp:197)"
+          "reason": "FAIL: Handled runtime error in *error*: bad argument type: listp: <Entity name: 1e> (public/downloads/autolisp/commands/QUICKMASK.lsp:197)"
         },
         {
           "id": "QUICKMASK#6",
@@ -6923,10 +6757,10 @@
       "command": "RADTICK",
       "file": "public/downloads/autolisp/commands/RADTICK.lsp",
       "candidatesFound": 74,
-      "caught": 4,
+      "caught": 7,
       "total": 8,
-      "pct": 50,
-      "level": "Partial",
+      "pct": 87.5,
+      "level": "Strong",
       "mutations": [
         {
           "id": "RADTICK#1",
@@ -6934,8 +6768,8 @@
           "line": 101,
           "before": "=",
           "after": "/=",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [RADTICK places exact 2 perpendicular ticks on bulged LWPOLYLINE and skips 3D POLYLINE (70=8)] Expected placed=2 and 3D polyline skip: \n[RAD"
         },
         {
           "id": "RADTICK#2",
@@ -6952,8 +6786,8 @@
           "line": 116,
           "before": "(RTK:place p1 a1)",
           "after": "(not (RTK:place p1 a1))",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [RADTICK places exact 2 perpendicular ticks on bulged LWPOLYLINE and skips 3D POLYLINE (70=8)] Expected placed=2 and 3D polyline skip: \n[RAD"
         },
         {
           "id": "RADTICK#4",
@@ -6962,7 +6796,7 @@
           "before": "car",
           "after": "CADR",
           "caught": true,
-          "reason": "FAIL: [RADTICK places exact 2 perpendicular ticks on bulged LWPOLYLINE segment] Bulged LWPOLYLINE tick coords mismatch: [\"0.000,10.400->0.000,9.60"
+          "reason": "FAIL: [RADTICK places exact 2 perpendicular ticks on bulged LWPOLYLINE and skips 3D POLYLINE (70=8)] Bulged LWPOLYLINE tick coords mismatch: [\"0.0"
         },
         {
           "id": "RADTICK#5",
@@ -6988,8 +6822,8 @@
           "line": 122,
           "before": "=",
           "after": "/=",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [RADTICK places exact 2 perpendicular ticks on bulged LWPOLYLINE and skips 3D POLYLINE (70=8)] Expected placed=2 and 3D polyline skip: \n[RAD"
         },
         {
           "id": "RADTICK#8",
@@ -8067,10 +7901,10 @@
       "command": "TQSEL",
       "file": "public/downloads/autolisp/commands/TQSEL.lsp",
       "candidatesFound": 21,
-      "caught": 5,
+      "caught": 7,
       "total": 8,
-      "pct": 62.5,
-      "level": "Partial",
+      "pct": 87.5,
+      "level": "Strong",
       "mutations": [
         {
           "id": "TQSEL#1",
@@ -8096,8 +7930,8 @@
           "line": 37,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [TQSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] TQSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "TQSEL#4",
@@ -8123,8 +7957,8 @@
           "line": 35,
           "before": ">",
           "after": "<",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [TQSEL clears non-matching pre-selected POINT via (sssetfirst nil nil)] TQSEL must clear non-matching pickfirst selection, left 1"
         },
         {
           "id": "TQSEL#7",
@@ -8280,10 +8114,10 @@
       "command": "TXT2DIM",
       "file": "public/downloads/autolisp/commands/TXT2DIM.lsp",
       "candidatesFound": 21,
-      "caught": 4,
+      "caught": 7,
       "total": 8,
-      "pct": 50,
-      "level": "Partial",
+      "pct": 87.5,
+      "level": "Strong",
       "mutations": [
         {
           "id": "TXT2DIM#1",
@@ -8301,7 +8135,7 @@
           "before": "(entmod elist)",
           "after": "nil",
           "caught": true,
-          "reason": "FAIL: Expected BIKE LANE in dim text, got "
+          "reason": "FAIL: Expected exact \"BIKE LANE\" in dim text, got \"\""
         },
         {
           "id": "TXT2DIM#3",
@@ -8309,8 +8143,8 @@
           "line": 85,
           "before": "(= combined \"\")",
           "after": "(not (= combined \"\"))",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected exact \"BIKE LANE\" in dim text, got \" BIKE LANE\""
         },
         {
           "id": "TXT2DIM#4",
@@ -8327,8 +8161,8 @@
           "line": 85,
           "before": "=",
           "after": "/=",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected exact \"BIKE LANE\" in dim text, got \" BIKE LANE\""
         },
         {
           "id": "TXT2DIM#6",
@@ -8336,8 +8170,8 @@
           "line": 46,
           "before": "(sssetfirst nil nil)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [TXT2DIM with preselected 2 TEXT + DIMENSION joins with single space, clears pickfirst, deletes both sources] Preselection must be cleared"
         },
         {
           "id": "TXT2DIM#7",
@@ -8346,7 +8180,7 @@
           "before": "car",
           "after": "CADR",
           "caught": true,
-          "reason": "FAIL: Expected BIKE LANE in dim text, got "
+          "reason": "FAIL: Expected exact \"BIKE LANE\" in dim text, got \"\""
         },
         {
           "id": "TXT2DIM#8",
@@ -8355,7 +8189,7 @@
           "before": "(assoc 1 elist)",
           "after": "(not (assoc 1 elist))",
           "caught": true,
-          "reason": "FAIL: Expected BIKE LANE in dim text, got "
+          "reason": "FAIL: Expected exact \"BIKE LANE\" in dim text, got \"\""
         }
       ]
     },
@@ -8778,10 +8612,10 @@
       "command": "VP2NV",
       "file": "public/downloads/autolisp/commands/VP2NV.lsp",
       "candidatesFound": 47,
-      "caught": 3,
+      "caught": 4,
       "total": 8,
-      "pct": 37.5,
-      "level": "Weak",
+      "pct": 50,
+      "level": "Partial",
       "mutations": [
         {
           "id": "VP2NV#1",
@@ -8852,8 +8686,8 @@
           "line": 24,
           "before": "cadr",
           "after": "CAR",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Topmost VP (8.5,18, mCtr 10,10) must be LAYOUT1-1, got center 90,10,0"
         }
       ]
     },
@@ -8861,9 +8695,9 @@
       "command": "VP2PL",
       "file": "public/downloads/autolisp/commands/VP2PL.lsp",
       "candidatesFound": 47,
-      "caught": 4,
+      "caught": 6,
       "total": 8,
-      "pct": 50,
+      "pct": 75,
       "level": "Partial",
       "mutations": [
         {
@@ -8917,8 +8751,8 @@
           "line": 76,
           "before": "(member (cdr (assoc 0 (entget clipid))) '(\"LWPOLYLINE\"))",
           "after": "(not (member (cdr (assoc 0 (entget clipid))) '(\"LWPOLYLINE\")",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [VP2PL traces clipped viewport (DXF 340 LWPOLYLINE) and falls back to layer 0 when CLAYER is VP-frozen (DXF 331)] Expected 1 traced clip pol"
         },
         {
           "id": "VP2PL#7",
@@ -8926,8 +8760,8 @@
           "line": 29,
           "before": "=",
           "after": "/=",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [VP2PL traces clipped viewport (DXF 340 LWPOLYLINE) and falls back to layer 0 when CLAYER is VP-frozen (DXF 331)] VP-frozen CLAYER must fall"
         },
         {
           "id": "VP2PL#8",
@@ -9608,10 +9442,10 @@
       "command": "XRADPICK",
       "file": "public/downloads/autolisp/commands/XRADPICK.lsp",
       "candidatesFound": 246,
-      "caught": 3,
+      "caught": 4,
       "total": 8,
-      "pct": 37.5,
-      "level": "Weak",
+      "pct": 50,
+      "level": "Partial",
       "mutations": [
         {
           "id": "XRADPICK#1",
@@ -9655,8 +9489,8 @@
           "line": 362,
           "before": "<",
           "after": ">",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [XRADPICK picks middle arc segment (idx=1 of 3 vertices) & wraps readable angle > pi] Expected R=21' on bulge 0.4142 chord 30, got R=14'"
         },
         {
           "id": "XRADPICK#6",

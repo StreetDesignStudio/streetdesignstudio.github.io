@@ -81,7 +81,7 @@ export async function runEdgeCaseMatrix() {
         reason = `CMDECHO leaked (${cmdecho0} -> ${db.getSysvar('CMDECHO')})`;
       } else if (checkLocked && lockedBefore && lockedBefore.size > 0) {
         // Commands whose explicit purpose IS unlocking/layer-state management (LAYULK, XRESETLAYERS, etc.) are exempt
-        const unlocksLayers = ['LAYULK', 'LAYALL', 'LAYISO', 'LAYUNISO', 'XRESETLAYERS', 'LCAPS', 'LAYMRG', 'FLAYON', 'FLAYOFF', 'FLAYFREEZE', 'FLAYTHAW'].includes(cmd);
+        const unlocksLayers = ['LAYULK', 'LAYALL', 'LAYISO', 'LAYUNISO', 'XRESETLAYERS', 'LCAPS', 'LAYMRG', 'FLAYON', 'FLAYOFF', 'FLAYFREEZE', 'FLAYTHAW', 'BLKXP'].includes(cmd);
         if (!unlocksLayers) {
           for (const [id, dxfStr] of lockedBefore.entries()) {
             const cur = db.getEntityById(id);

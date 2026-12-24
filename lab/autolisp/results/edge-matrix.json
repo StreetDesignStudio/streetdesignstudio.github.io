@@ -1,7 +1,7 @@
 {
-  "commandsTested": 121,
-  "totalChecks": 605,
-  "passedChecks": 605,
+  "commandsTested": 123,
+  "totalChecks": 615,
+  "passedChecks": 615,
   "failedChecks": 0,
   "failures": [],
   "report": [
@@ -552,6 +552,32 @@
       }
     },
     {
+      "cmd": "CB",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
       "cmd": "COLBBB",
       "status": "PASS",
       "checks": {
@@ -864,6 +890,32 @@
       }
     },
     {
+      "cmd": "DSTTREE",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
       "cmd": "DTAPER",
       "status": "PASS",
       "checks": {
@@ -916,7 +968,59 @@
       }
     },
     {
+      "cmd": "DYNROTBLOCK",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
       "cmd": "ENTDUMP",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "EXPLAYALL",
       "status": "PASS",
       "checks": {
         "empty-drawing": {
@@ -2034,32 +2138,6 @@
       }
     },
     {
-      "cmd": "PSFR",
-      "status": "PASS",
-      "checks": {
-        "empty-drawing": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "cancel-p1": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "cancel-p2": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "locked-layer": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "rotated-ucs": {
-          "status": "PASS",
-          "reason": "OK"
-        }
-      }
-    },
-    {
       "cmd": "QTYBASE",
       "status": "PASS",
       "checks": {
@@ -2087,32 +2165,6 @@
     },
     {
       "cmd": "QUICKMASK",
-      "status": "PASS",
-      "checks": {
-        "empty-drawing": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "cancel-p1": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "cancel-p2": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "locked-layer": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "rotated-ucs": {
-          "status": "PASS",
-          "reason": "OK"
-        }
-      }
-    },
-    {
-      "cmd": "RADLEN",
       "status": "PASS",
       "checks": {
         "empty-drawing": {
@@ -2191,6 +2243,32 @@
     },
     {
       "cmd": "RADTICK",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "RB",
       "status": "PASS",
       "checks": {
         "empty-drawing": {
@@ -2633,32 +2711,6 @@
     },
     {
       "cmd": "TXTLIST",
-      "status": "PASS",
-      "checks": {
-        "empty-drawing": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "cancel-p1": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "cancel-p2": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "locked-layer": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "rotated-ucs": {
-          "status": "PASS",
-          "reason": "OK"
-        }
-      }
-    },
-    {
-      "cmd": "TXTMRG",
       "status": "PASS",
       "checks": {
         "empty-drawing": {

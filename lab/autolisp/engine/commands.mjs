@@ -3513,6 +3513,456 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case 'DIST':
+    case 'DI': {
+      const p1 = consumePointArg(db, args, idx);
+      const p2 = consumePointArg(db, args, idx);
+      if (p1 && p2) {
+        const dx = p2[0] - p1[0], dy = p2[1] - p1[1], dz = (p2[2] || 0) - (p1[2] || 0);
+        const d = Math.hypot(dx, dy, dz);
+        const ang = normAngle(Math.atan2(dy, dx));
+        db.setSysvar('DISTANCE', d);
+        db.setSysvar('LASTANGLE', ang);
+        session.print(`\nDistance = ${d.toFixed(4)},  Angle in XY Plane = ${(ang * 180 / Math.PI).toFixed(2)},  Angle from XY Plane = 0.00\nDelta X = ${dx.toFixed(4)},  Delta Y = ${dy.toFixed(4)},  Delta Z = ${dz.toFixed(4)}\n`);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'UPDATEFIELD': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const targets = ids.length ? ids.map(id => db.getEntityById(id)).filter(Boolean) : db.getTopLevelEntities();
+      for (const e of targets) {
+        if (!e || e.deleted) continue;
+        e.fieldsUpdated = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'XCLIP': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const opt = normToken(args[idx.i++]);
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted || getDxfValue(e.dxf, 0) !== 'INSERT') continue;
+        if (opt === 'D' || opt === 'DELETE') {
+          delete e.xclip;
+        } else if (opt === 'OFF') {
+          (e.xclip ||= { boundary: [] }).enabled = false;
+        } else if (opt === 'ON') {
+          (e.xclip ||= { boundary: [] }).enabled = true;
+        } else if (opt === 'I' || opt === 'INVERT' || opt === 'INVERTCLIP') {
+          (e.xclip ||= { enabled: true, boundary: [] }).inverted = !e.xclip.inverted;
+        } else {
+          // New boundary (Rectangular or Polygonal)
+          const sub = normToken(args[idx.i]);
+          if (sub === 'Y' || sub === 'YES') idx.i++;
+          const mode = normToken(args[idx.i]);
+          if (mode === 'R' || mode === 'RECTANGULAR' || mode === 'P' || mode === 'POLYGONAL') idx.i++;
+          const pts = [];
+          while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+            const p = consumePointArg(db, args, idx);
+            if (p) pts.push(p);
+            else break;
+          }
+          e.xclip = { enabled: true, inverted: false, boundary: pts };
+        }
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MLEADERALIGN': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const refArg = args[idx.i++];
+      const refId = refArg?.tag === 'ENAME' ? refArg.id : (refArg?.tag === 'CONS' && refArg.car?.tag === 'ENAME' ? refArg.car.id : ids[0]);
+      const refEnt = refId ? db.getEntityById(refId) : null;
+      const refPt = refEnt ? (getDxfValue(refEnt.dxf, 12) || getDxfValue(refEnt.dxf, 10) || [0, 0, 0]) : [0, 0, 0];
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted || getDxfValue(e.dxf, 0) !== 'MULTILEADER' || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+        const cur = getDxfValue(e.dxf, 12) || [0, 0, 0];
+        setDxfPair(e.dxf, 12, [refPt[0], cur[1], cur[2] || 0]);
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'WIPEOUT': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const firstTok = (idx.i < args.length && args[idx.i]?.tag === 'STR') ? normToken(args[idx.i]) : '';
+      if (firstTok === 'F' || firstTok === 'FRAMES') {
+        idx.i++;
+        const mode = normToken(args[idx.i++]);
+        if (mode === 'ON') db.setSysvar('WIPEOUTFRAME', 1);
+        else if (mode === 'OFF') db.setSysvar('WIPEOUTFRAME', 0);
+        else if (mode === 'D' || mode === 'DISPLAY') db.setSysvar('WIPEOUTFRAME', 2);
+      } else if (firstTok === 'P' || firstTok === 'POLYLINE') {
+        idx.i++;
+        const entArg = args[idx.i++];
+        const eid = entArg?.tag === 'ENAME' ? entArg.id : (entArg?.tag === 'CONS' && entArg.car?.tag === 'ENAME' ? entArg.car.id : null);
+        const delArg = normToken(args[idx.i++]);
+        const src = eid ? db.getEntityById(eid) : null;
+        if (src && !src.deleted) {
+          const { verts } = extractLwPolyVerts(src.dxf);
+          const pts = verts.map(v => [v.x, v.y, 0]);
+          const pairs = [[0, 'WIPEOUT'], [8, getDxfValue(src.dxf, 8) || lay], [10, pts[0] || [0, 0, 0]]];
+          for (const p of pts) pairs.push([14, p]);
+          db.addEntity(pairs, { space: src.space });
+          if (delArg === 'Y' || delArg === 'YES') db.entdel(src.id, false);
+        }
+      } else {
+        const pts = [];
+        while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+          const p = consumePointArg(db, args, idx);
+          if (p) pts.push(p);
+          else break;
+        }
+        if (pts.length >= 3) {
+          const pairs = [[0, 'WIPEOUT'], [8, lay], [10, pts[0]]];
+          for (const p of pts) pairs.push([14, p]);
+          db.addEntity(pairs);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-SCALELISTEDIT':
+    case 'SCALELISTEDIT': {
+      // Consume options (_R _Y _E, _A, _D, _E) and reset/manage scale list cleanly
+      while (idx.i < args.length) {
+        const tok = normToken(args[idx.i++]);
+        if (tok === 'E' || tok === 'EXIT' || tok === '') break;
+        if (tok === 'R' || tok === 'RESET') {
+          db.setSysvar('CANNOSCALE', '1:1');
+          db.setSysvar('CANNOSCALEVALUE', 1.0);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'TXT2MTXT':
+    case '-TXT2MTXT': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const txts = ids.map(id => db.getEntityById(id)).filter(e => e && !e.deleted && getDxfValue(e.dxf, 0) === 'TEXT' && !db.isLayerLocked(getDxfValue(e.dxf, 8)));
+      if (txts.length > 0) {
+        const first = txts[0];
+        const joined = txts.map(e => getDxfValue(e.dxf, 1) || '').join('\\P');
+        const lay = getDxfValue(first.dxf, 8) || db.getSysvar('CLAYER') || '0';
+        const pt = getDxfValue(first.dxf, 10) || [0, 0, 0];
+        const h = getDxfValue(first.dxf, 40) || 2.5;
+        const st = getDxfValue(first.dxf, 7) || 'Standard';
+        for (const e of txts) db.entdel(e.id, false);
+        db.addEntity([[0, 'MTEXT'], [8, lay], [10, pt], [40, h], [41, 0.0], [7, st], [71, 1], [1, joined]], { space: first.space });
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'REGENAUTO': {
+      const tok = normToken(args[idx.i++]);
+      if (tok === 'OFF' || tok === '0') db.setSysvar('REGENMODE', 0);
+      else if (tok === 'ON' || tok === '1') db.setSysvar('REGENMODE', 1);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'HIDEOBJECTS': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (e && !e.deleted) {
+          setDxfPair(e.dxf, 60, 1);
+          db.modified = true;
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ISOLATEOBJECTS': {
+      const keep = new Set(collectEntityIdsFromArgs(db, args, idx));
+      if (keep.size > 0) {
+        const curSpace = db.getSysvar('TILEMODE') === 1 ? 'Model' : (db.getSysvar('CTAB') || 'Layout1');
+        for (const e of db.getTopLevelEntities(curSpace)) {
+          if (!keep.has(e.id)) {
+            setDxfPair(e.dxf, 60, 1);
+            db.modified = true;
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'UNISOLATEOBJECTS':
+    case 'UNHIDEOBJECTS': {
+      for (const e of db.entities) {
+        if (!e.deleted && getDxfValue(e.dxf, 60) === 1) {
+          setDxfPair(e.dxf, 60, 0);
+          db.modified = true;
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-HATCHEDIT':
+    case 'HATCHEDIT': {
+      const entArg = args[idx.i++];
+      const eid = entArg?.tag === 'ENAME' ? entArg.id : (entArg?.tag === 'CONS' && entArg.car?.tag === 'ENAME' ? entArg.car.id : null);
+      const h = eid ? db.getEntityById(eid) : null;
+      if (!h || h.deleted || getDxfValue(h.dxf, 0) !== 'HATCH') return isCmdf ? T_SYM : NIL;
+      const opt = normToken(args[idx.i++]);
+      if (opt === 'B' || opt === 'BOUNDARY') {
+        const btype = normToken(args[idx.i++]); // P (Polyline) or R (Region)
+        const assocOpt = normToken(args[idx.i++]); // Y or N
+        // Extract boundary vertices from hatch DXF 10 pairs (skipping first origin 10 if > 3 points or all 10s after 93)
+        let pts = [];
+        let seenBoundary = false;
+        for (const [c, v] of h.dxf) {
+          if (c === 93 || c === 92) seenBoundary = true;
+          if (seenBoundary && c === 10 && Array.isArray(v)) pts.push([v[0], v[1]]);
+        }
+        if (pts.length < 3) {
+          const bb = entityBoundingBox(h, db);
+          if (bb) {
+            pts = [[bb.min[0], bb.min[1]], [bb.max[0], bb.min[1]], [bb.max[0], bb.max[1]], [bb.min[0], bb.max[1]]];
+          }
+        }
+        if (pts.length >= 3) {
+          const lay = getDxfValue(h.dxf, 8) || db.getSysvar('CLAYER') || '0';
+          const pairs = [[0, btype === 'R' || btype === 'REGION' ? 'REGION' : 'LWPOLYLINE'], [8, lay], [70, 1], [90, pts.length]];
+          for (const p of pts) pairs.push([10, p]);
+          const created = db.addEntity(pairs, { space: h.space });
+          if (assocOpt === 'Y' || assocOpt === 'YES') {
+            setDxfPair(h.dxf, 71, 1);
+            h.dxf.push([330, created.id]);
+          }
+          db.modified = true;
+        }
+      } else if (opt === 'DI' || opt === 'DISASSOCIATE') {
+        setDxfPair(h.dxf, 71, 0);
+        db.modified = true;
+      } else if (opt === 'P' || opt === 'PROPERTIES') {
+        const pat = args[idx.i++];
+        if (pat?.tag === 'STR' && pat.value) setDxfPair(h.dxf, 2, pat.value);
+        if (idx.i < args.length && isNum(args[idx.i])) setDxfPair(h.dxf, 41, args[idx.i++].value);
+        if (idx.i < args.length && isNum(args[idx.i])) setDxfPair(h.dxf, 52, args[idx.i++].value);
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MLINE': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const pts = [];
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i];
+        if (a?.tag === 'STR') {
+          const tok = normToken(a);
+          if (tok === 'J' || tok === 'JUSTIFICATION') {
+            idx.i++;
+            const jt = normToken(args[idx.i++]);
+            if (jt === 'T' || jt === 'TOP') db.setSysvar('CMLJUST', 0);
+            else if (jt === 'Z' || jt === 'ZERO') db.setSysvar('CMLJUST', 1);
+            else if (jt === 'B' || jt === 'BOTTOM') db.setSysvar('CMLJUST', 2);
+            continue;
+          }
+          if (tok === 'S' || tok === 'SCALE') {
+            idx.i++;
+            const sv = args[idx.i++];
+            const num = isNum(sv) ? sv.value : parseFloat(sv?.value);
+            if (Number.isFinite(num)) db.setSysvar('CMLSCALE', num);
+            continue;
+          }
+          if (tok === 'ST' || tok === 'STYLE') {
+            idx.i++;
+            const stv = args[idx.i++];
+            if (stv?.tag === 'STR' && stv.value) db.setSysvar('CMLSTYLE', stv.value);
+            continue;
+          }
+          if (tok === 'C' || tok === 'CLOSE') { idx.i++; break; }
+        }
+        const p = consumePointArg(db, args, idx);
+        if (p) pts.push(p);
+        else idx.i++;
+      }
+      if (pts.length >= 2) {
+        const pairs = [
+          [0, 'MLINE'], [8, lay], [2, db.getSysvar('CMLSTYLE') || 'STANDARD'],
+          [40, db.getSysvar('CMLSCALE') || 1.0], [70, db.getSysvar('CMLJUST') || 0],
+          [10, pts[0]], [72, pts.length]
+        ];
+        for (const p of pts) pairs.push([11, p]);
+        db.addEntity(pairs);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-REVCLOUD':
+    case 'REVCLOUD': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const pts = [];
+      let objSrc = null;
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i];
+        if (a?.tag === 'STR') {
+          const tok = normToken(a);
+          if (tok === 'A' || tok === 'ARC') {
+            idx.i++;
+            const v1 = args[idx.i++];
+            const n1 = isNum(v1) ? v1.value : parseFloat(v1?.value);
+            if (Number.isFinite(n1) && n1 > 0) db.setSysvar('REVCLOUDMINARCLENGTH', n1);
+            if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+              const v2 = args[idx.i];
+              const n2 = isNum(v2) ? v2.value : (v2?.tag === 'STR' && /^\s*\d/.test(v2.value) ? parseFloat(v2.value) : NaN);
+              if (Number.isFinite(n2) && n2 > 0) { db.setSysvar('REVCLOUDMAXARCLENGTH', n2); idx.i++; }
+            }
+            continue;
+          }
+          if (tok === 'O' || tok === 'OBJECT') {
+            idx.i++;
+            const ea = args[idx.i++];
+            const eid = ea?.tag === 'ENAME' ? ea.id : (ea?.tag === 'CONS' && ea.car?.tag === 'ENAME' ? ea.car.id : null);
+            if (eid) objSrc = db.getEntityById(eid);
+            continue;
+          }
+          if (tok === 'S' || tok === 'STYLE' || tok === 'R' || tok === 'RECTANGULAR' || tok === 'P' || tok === 'POLYGONAL' || tok === 'F' || tok === 'FREEHAND' || tok === 'N' || tok === 'NO' || tok === 'Y' || tok === 'YES') {
+            idx.i++;
+            continue;
+          }
+        }
+        const p = consumePointArg(db, args, idx);
+        if (p) pts.push(p);
+        else idx.i++;
+      }
+      if (objSrc && !objSrc.deleted) {
+        const { verts } = extractLwPolyVerts(objSrc.dxf);
+        const vpts = verts.length >= 2 ? verts.map(v => [v.x, v.y]) : [];
+        if (vpts.length >= 2) {
+          const pairs = [[0, 'LWPOLYLINE'], [8, getDxfValue(objSrc.dxf, 8) || lay], [70, 1], [90, vpts.length]];
+          for (const p of vpts) { pairs.push([10, p]); pairs.push([42, 0.5206]); }
+          db.addEntity(pairs, { space: objSrc.space });
+          db.entdel(objSrc.id, false);
+        }
+      } else if (pts.length >= 2) {
+        const vpts = pts.length === 2
+          ? [[pts[0][0], pts[0][1]], [pts[1][0], pts[0][1]], [pts[1][0], pts[1][1]], [pts[0][0], pts[1][1]]]
+          : pts.map(p => [p[0], p[1]]);
+        const pairs = [[0, 'LWPOLYLINE'], [8, lay], [70, 1], [90, vpts.length]];
+        for (const p of vpts) { pairs.push([10, p]); pairs.push([42, 0.5206]); }
+        db.addEntity(pairs);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'LWEIGHT':
+    case '-LWEIGHT': {
+      const a = args[idx.i++];
+      if (a) {
+        if (isNum(a)) {
+          const v = a.value;
+          db.setSysvar('CELWEIGHT', v < 0 ? Math.trunc(v) : (v <= 2.5 ? Math.round(v * 100) : Math.round(v)));
+        } else if (a.tag === 'STR') {
+          const t = normToken(a);
+          if (t === 'BYLAYER') db.setSysvar('CELWEIGHT', -1);
+          else if (t === 'BYBLOCK') db.setSysvar('CELWEIGHT', -2);
+          else if (t === 'DEFAULT') db.setSysvar('CELWEIGHT', -3);
+          else {
+            const num = parseFloat(a.value);
+            if (Number.isFinite(num)) db.setSysvar('CELWEIGHT', num < 0 ? Math.trunc(num) : (num <= 2.5 ? Math.round(num * 100) : Math.round(num)));
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'COPYCLIP': {
+      let ids = collectEntityIdsFromArgs(db, args, idx);
+      if (ids.length === 0 && db.impliedSelection.length > 0) ids = [...db.impliedSelection];
+      const ents = ids.map(id => db.getEntityById(id)).filter(e => e && !e.deleted);
+      if (ents.length > 0) {
+        let minX = Infinity, minY = Infinity;
+        for (const e of ents) {
+          const bb = entityBoundingBox(e, db);
+          if (bb) { minX = Math.min(minX, bb.min[0]); minY = Math.min(minY, bb.min[1]); }
+        }
+        const bp = Number.isFinite(minX) ? [minX, minY, 0] : [0, 0, 0];
+        db.clipboard = {
+          basePoint: bp,
+          entities: ents.map(e => ({ dxf: cloneDxfPairs(e.dxf), space: e.space }))
+        };
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SELECTSIMILAR': {
+      let ids = collectEntityIdsFromArgs(db, args, idx);
+      if (ids.length === 0 && db.impliedSelection.length > 0) ids = [...db.impliedSelection];
+      const mode = Number(db.getSysvar('SELECTSIMILARMODE') ?? 130);
+      const templates = ids.map(id => db.getEntityById(id)).filter(e => e && !e.deleted);
+      if (templates.length > 0) {
+        const curSpace = db.getSysvar('TILEMODE') === 1 ? 'Model' : (db.getSysvar('CTAB') || 'Layout1');
+        const matched = [];
+        for (const e of db.getTopLevelEntities(curSpace)) {
+          const et = getDxfValue(e.dxf, 0);
+          const elay = (getDxfValue(e.dxf, 8) || '0').toUpperCase();
+          const ecol = getDxfValue(e.dxf, 62) ?? 256;
+          const elt = (getDxfValue(e.dxf, 6) || 'BYLAYER').toUpperCase();
+          const eblk = (getDxfValue(e.dxf, 2) || '').toUpperCase();
+          const ok = templates.some(t => {
+            if (getDxfValue(t.dxf, 0) !== et) return false;
+            if ((mode & 2) && (getDxfValue(t.dxf, 8) || '0').toUpperCase() !== elay) return false;
+            if ((mode & 1) && (getDxfValue(t.dxf, 62) ?? 256) !== ecol) return false;
+            if ((mode & 4) && (getDxfValue(t.dxf, 6) || 'BYLAYER').toUpperCase() !== elt) return false;
+            if ((mode & 128) && et === 'INSERT' && (getDxfValue(t.dxf, 2) || '').toUpperCase() !== eblk) return false;
+            return true;
+          });
+          if (ok) matched.push(e.id);
+        }
+        db.impliedSelection = matched;
+        db.previousSelection = [...matched];
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DIMCONTINUE':
+    case 'DIMCONT':
+    case 'DCO':
+    case 'DIMBASELINE':
+    case 'DIMBASE':
+    case 'DBA': {
+      const isBaseline = cmd === 'DIMBASELINE' || cmd === 'DIMBASE' || cmd === 'DBA';
+      const lay = db.getSysvar('CLAYER') || '0';
+      const existingDims = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'DIMENSION');
+      let baseDim = existingDims.length ? existingDims[existingDims.length - 1] : null;
+      let p1 = baseDim ? (getDxfValue(baseDim.dxf, isBaseline ? 13 : 14) || [0, 0, 0]) : [0, 0, 0];
+      let loc = baseDim ? (getDxfValue(baseDim.dxf, 10) || [p1[0], p1[1] + 5, 0]) : [0, 5, 0];
+      let stepIdx = 0;
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i];
+        if (a?.tag === 'STR' && (normToken(a) === 'S' || normToken(a) === 'SELECT')) {
+          idx.i++;
+          const ea = args[idx.i++];
+          const eid = ea?.tag === 'ENAME' ? ea.id : (ea?.tag === 'CONS' && ea.car?.tag === 'ENAME' ? ea.car.id : null);
+          const picked = eid ? db.getEntityById(eid) : null;
+          if (picked && getDxfValue(picked.dxf, 0) === 'DIMENSION') {
+            baseDim = picked;
+            p1 = getDxfValue(baseDim.dxf, isBaseline ? 13 : 14) || p1;
+            loc = getDxfValue(baseDim.dxf, 10) || loc;
+          }
+          continue;
+        }
+        const p2 = consumePointArg(db, args, idx);
+        if (!p2) { idx.i++; continue; }
+        stepIdx++;
+        const dyOff = isBaseline ? stepIdx * (Number(db.getSysvar('DIMTXT') || 2.5) * 2) : 0;
+        const dimLoc = [p2[0], (loc[1] ?? p2[1]) + dyOff, loc[2] || 0];
+        const meas = dist3(p1, p2);
+        db.addEntity([
+          [0, 'DIMENSION'], [8, lay], [3, db.getSysvar('DIMSTYLE') || 'Standard'],
+          [70, 32], [10, dimLoc], [13, p1], [14, p2], [42, meas], [1, '']
+        ]);
+        if (!isBaseline) p1 = p2;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
     case 'CLOSE': {
       if (session.documents.length > 1 && session.activeDocIndex > 0) {
         session.documents.splice(session.activeDocIndex, 1);

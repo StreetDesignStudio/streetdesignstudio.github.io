@@ -91,9 +91,19 @@ export class AutoLispSession {
         supportPath: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT',
         tempFilePath: 'C:\\SDS_VFS\\TEMP\\',
         templateDwgPath: 'C:\\SDS_VFS\\TEMPLATES',
+        qNewTemplateFile: 'C:\\SDS_VFS\\TEMPLATES\\acad.dwt',
         printerConfigPath: 'C:\\SDS_VFS\\PLOTTERS',
+        printerDescPath: 'C:\\SDS_VFS\\PLOTTERS\\PMP Files',
         printerStyleSheetPath: 'C:\\SDS_VFS\\PLOTSTYLES',
-        autoSavePath: 'C:\\SDS_VFS\\TEMP\\'
+        autoSavePath: 'C:\\SDS_VFS\\TEMP\\',
+        logFilePath: 'C:\\SDS_VFS\\TEMP\\',
+        plotLogFilePath: 'C:\\SDS_VFS\\TEMP\\',
+        toolPalettePath: 'C:\\SDS_VFS\\SUPPORT\\ToolPalette',
+        workspacePath: 'C:\\SDS_VFS\\SUPPORT',
+        menuFile: 'C:\\SDS_VFS\\SUPPORT\\acad.cuix',
+        enterpriseMenuFile: '',
+        customDictionary: 'C:\\SDS_VFS\\SUPPORT\\sample.cus',
+        mainDictionary: 'enu'
       },
       display: {
         graphicsWinModelBackgrndColor: 0,
@@ -110,7 +120,18 @@ export class AutoLispSession {
       profiles: { activeProfile: '<<Unnamed Profile>>', allProfiles: ['<<Unnamed Profile>>'] },
       selection: { pickFirst: true, pickAdd: true, gripSize: 5 },
       system: { singleDocumentMode: false, beepOnError: false },
-      drafting: { autoSnapApertureSize: 10, autoSnapMarkerSize: 5 },
+      drafting: {
+        autoSnapApertureSize: 10,
+        autoSnapMarkerSize: 5,
+        autoSnapMarkerColor: 2,
+        autoSnapMarker: true,
+        autoSnapAperture: false,
+        autoSnapMagnet: true,
+        autoSnapTooltip: true,
+        polarTrackingVector: true,
+        fullScreenTrackingVector: true,
+        alignmentPointAcquisition: 0
+      },
       output: { defaultOutputDevice: 'DWG To PDF.pc3', defaultPlotStyleTable: 'acad.ctb' },
       user: { shortcutMenuDisplay: true }
     };

@@ -1,6 +1,6 @@
 {
   "seed": 20261223,
-  "generatedAt": "2026-12-24T05:47:00.039Z",
+  "generatedAt": "2026-12-24T07:07:31.174Z",
   "totals": {
     "caught": 86,
     "total": 104,
@@ -778,7 +778,7 @@
           "before": "and",
           "after": "OR",
           "caught": true,
-          "reason": "FAIL: Expected PM-DYNBLK-ARROW-LT-DYN, PM-SIGN-TWO-DYN, and unrenamed COLLIDE in WBLOCK DWG, got: *MODEL_SPACE,*PAPER_SPACE,PM"
+          "reason": "FAIL: DYNEXPORT runtime status=ERROR: Automation Error. Duplicate key: PM-COLLIDE-DYN"
         },
         {
           "id": "CAD-TOOLS#4",

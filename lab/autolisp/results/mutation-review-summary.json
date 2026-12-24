@@ -1,31 +1,21 @@
 {
-  "generatedAt": "2026-12-24T04:31:03.175Z",
+  "generatedAt": "2026-12-24T07:17:43.779Z",
   "tuning": {
     "seed": 20261223,
-    "caught": 609,
-    "total": 952,
-    "rawPct": 64,
-    "equivSurvivors": 110,
-    "killableSurvivors": 233,
-    "behaviorChangingDenom": 842,
-    "behaviorChangingPct": 72.3,
+    "caught": 660,
+    "total": 936,
+    "rawPct": 70.5,
+    "equivSurvivors": 101,
+    "killableSurvivors": 175,
+    "behaviorChangingDenom": 835,
+    "behaviorChangingPct": 79,
     "levels": {
-      "Strong": 23,
-      "Partial": 94,
-      "Weak": 6
+      "Strong": 34,
+      "Partial": 86,
+      "Weak": 1
     },
     "zeroCatch": [],
     "weakCommands": [
-      {
-        "command": "MPJC",
-        "rawCaught": 2,
-        "rawTotal": 8,
-        "rawPct": 25,
-        "equivSurv": 1,
-        "killableSurv": 5,
-        "behTotal": 7,
-        "behPct": 28.6
-      },
       {
         "command": "CWORLD",
         "rawCaught": 2,
@@ -35,46 +25,6 @@
         "killableSurv": 0,
         "behTotal": 2,
         "behPct": 100
-      },
-      {
-        "command": "LCAPS",
-        "rawCaught": 3,
-        "rawTotal": 8,
-        "rawPct": 37.5,
-        "equivSurv": 4,
-        "killableSurv": 1,
-        "behTotal": 4,
-        "behPct": 75
-      },
-      {
-        "command": "QUICKMASK",
-        "rawCaught": 3,
-        "rawTotal": 8,
-        "rawPct": 37.5,
-        "equivSurv": 2,
-        "killableSurv": 3,
-        "behTotal": 6,
-        "behPct": 50
-      },
-      {
-        "command": "VP2NV",
-        "rawCaught": 3,
-        "rawTotal": 8,
-        "rawPct": 37.5,
-        "equivSurv": 3,
-        "killableSurv": 2,
-        "behTotal": 5,
-        "behPct": 60
-      },
-      {
-        "command": "XRADPICK",
-        "rawCaught": 3,
-        "rawTotal": 8,
-        "rawPct": 37.5,
-        "equivSurv": 2,
-        "killableSurv": 3,
-        "behTotal": 6,
-        "behPct": 50
       }
     ]
   },
@@ -82,45 +32,45 @@
     "seeds": [
       {
         "seed": 1,
-        "caught": 567,
+        "caught": 607,
         "total": 952,
-        "rawPct": 59.6,
+        "rawPct": 63.8,
         "levels": {
-          "Strong": 19,
-          "Partial": 84,
-          "Weak": 20
+          "Strong": 29,
+          "Partial": 77,
+          "Weak": 17
         },
         "zeroCatch": []
       },
       {
         "seed": 2,
-        "caught": 573,
+        "caught": 613,
         "total": 952,
-        "rawPct": 60.2,
+        "rawPct": 64.4,
         "levels": {
-          "Strong": 21,
-          "Partial": 76,
-          "Weak": 26
+          "Strong": 30,
+          "Partial": 71,
+          "Weak": 22
         },
         "zeroCatch": []
       },
       {
         "seed": 3,
-        "caught": 579,
+        "caught": 614,
         "total": 952,
-        "rawPct": 60.8,
+        "rawPct": 64.5,
         "levels": {
-          "Strong": 21,
-          "Partial": 80,
-          "Weak": 22
+          "Strong": 32,
+          "Partial": 72,
+          "Weak": 19
         },
         "zeroCatch": []
       }
     ],
     "aggregate": {
-      "caught": 1719,
+      "caught": 1834,
       "total": 2856,
-      "rawPct": 60.2,
+      "rawPct": 64.2,
       "zeroCatchCount": 0
     }
   }

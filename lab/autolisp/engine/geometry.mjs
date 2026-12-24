@@ -293,7 +293,7 @@ export function curveStartParam(ent, db) {
   switch (t) {
     case 'LINE': return 0.0;
     case 'CIRCLE': return 0.0;
-    case 'ARC': return getDxfValue(ent.dxf, 50) || 0.0;
+    case 'ARC': return normAngle(getDxfValue(ent.dxf, 50) || 0.0);
     case 'LWPOLYLINE':
     case 'POLYLINE': return 0.0;
     case 'ELLIPSE': return getDxfValue(ent.dxf, 41) ?? 0.0;
@@ -312,9 +312,9 @@ export function curveEndParam(ent, db) {
     }
     case 'CIRCLE': return TWO_PI;
     case 'ARC': {
-      const sa = getDxfValue(ent.dxf, 50) || 0.0;
-      let ea = getDxfValue(ent.dxf, 51) || 0.0;
-      if (ea <= sa) ea += TWO_PI;
+      const sa = normAngle(getDxfValue(ent.dxf, 50) || 0.0);
+      let ea = normAngle(getDxfValue(ent.dxf, 51) || 0.0);
+      if (ea <= sa + 1e-12) ea += TWO_PI;
       return ea;
     }
     case 'LWPOLYLINE':
@@ -350,6 +350,11 @@ export function curveIsClosed(ent, db) {
 
 export function curvePointAtParam(ent, param, db) {
   const t = getDxfValue(ent.dxf, 0);
+  const spB = curveStartParam(ent, db);
+  const epB = curveEndParam(ent, db);
+  if (spB === null || epB === null) return null;
+  if (param < spB - 1e-6 || param > epB + 1e-6) return null;
+  param = Math.max(spB, Math.min(epB, param));
   switch (t) {
     case 'LINE': {
       const p0 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
@@ -475,6 +480,11 @@ export function curveFirstDeriv(ent, param, db) {
 
 export function curveDistAtParam(ent, param, db) {
   const t = getDxfValue(ent.dxf, 0);
+  const spB = curveStartParam(ent, db);
+  const epB = curveEndParam(ent, db);
+  if (spB === null || epB === null) return null;
+  if (param < spB - 1e-6 || param > epB + 1e-6) return null;
+  param = Math.max(spB, Math.min(epB, param));
   switch (t) {
     case 'LINE': return Math.max(0, param);
     case 'CIRCLE':
@@ -761,7 +771,10 @@ export function intersectLineLine2D(a0, a1, b0, b1, extendA = false, extendB = f
   const eps = 1e-9;
   if (!extendA && (t < -eps || t > 1 + eps)) return [];
   if (!extendB && (u < -eps || u > 1 + eps)) return [];
-  return [[a0[0] + t * dax, a0[1] + t * day, a0[2] || 0]];
+  const za = (a0[2] || 0) + t * ((a1[2] || 0) - (a0[2] || 0));
+  const zb = (b0[2] || 0) + u * ((b1[2] || 0) - (b0[2] || 0));
+  if (Math.abs(za - zb) > 1e-5) return [];
+  return [[a0[0] + t * dax, a0[1] + t * day, za]];
 }
 
 function angleOnArc(ang, startAngle, sweep) {
@@ -791,6 +804,8 @@ function intersectLineArc2D(a0, a1, center, radius, startAngle, sweep, isFullCir
   const eps = 1e-9;
   for (const t of ts) {
     if (!extendLine && (t < -eps || t > 1 + eps)) continue;
+    const zl = (a0[2] || 0) + t * ((a1[2] || 0) - (a0[2] || 0));
+    if (Math.abs(zl - (center[2] || 0)) > 1e-5) continue;
     const x = a0[0] + t * dx;
     const y = a0[1] + t * dy;
     if (!isFullCircle && !extendArc) {
@@ -803,6 +818,7 @@ function intersectLineArc2D(a0, a1, center, radius, startAngle, sweep, isFullCir
 }
 
 function intersectArcArc2D(c1, r1, sa1, sw1, full1, c2, r2, sa2, sw2, full2, extend1 = false, extend2 = false) {
+  if (Math.abs((c1[2] || 0) - (c2[2] || 0)) > 1e-5) return [];
   const dx = c2[0] - c1[0], dy = c2[1] - c1[1];
   const d = Math.hypot(dx, dy);
   if (d < 1e-12 || d > r1 + r2 + 1e-9 || d < Math.abs(r1 - r2) - 1e-9) return [];

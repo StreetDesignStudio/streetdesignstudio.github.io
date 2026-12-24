@@ -289,13 +289,14 @@ export const SPECS_PART_1 = {
     },
     extraScenarios: [
       {
-        name: 'FQS strips MTEXT formatting codes {\\C1;\\H1.5x;CURB\\PRAMP} and matches *CURBRAMP*',
+        name: 'FQS strips {\\fArial|b0;\\H1.5;CURB\\PRAMP} to exact "CURBRAMP" (no wildcards) and skips empty TEXT',
         setup: (s, db) => {
-          s._fmt = db.addEntity([[0, 'MTEXT'], [8, 'C-ANNO-TEXT'], [10, [15, 35, 0]], [40, 2.5], [1, '{\\C1;\\H1.5x;CURB\\PRAMP}']]);
+          s._fmt = db.addEntity([[0, 'MTEXT'], [8, 'C-ANNO-TEXT'], [10, [15, 35, 0]], [40, 2.5], [1, '{\\fArial|b0;\\H1.5;CURB\\PRAMP}']]);
+          s._blank = db.addEntity([[0, 'TEXT'], [8, 'C-ANNO-TEXT'], [10, [15, 45, 0]], [40, 2.5], [1, ' ']]);
         },
-        answers: () => [{ value: '*CURBRAMP*' }],
+        answers: () => [{ value: 'CURBRAMP' }],
         verify: (res, s, db) => {
-          assertExactSelection(db, [s._fmt.handle], 'FQS stripped MTEXT *CURBRAMP*');
+          assertExactSelection(db, [s._fmt.handle], 'FQS exact stripped MTEXT CURBRAMP');
         }
       },
       {
@@ -393,11 +394,50 @@ export const SPECS_PART_1 = {
   LENGTHQUICKSELECT: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: vlax-curve-getDistAtParam, vlax-curve-getEndParam, getdist, sssetfirst',
-    proofSummary: 'Exact 3 unlocked non-xref 120\' LINE handles (12D, 130, 131); excludes locked 135 & xref layer 13A',
+    proofSummary: 'Exact 3 unlocked non-xref 120\' LINE handles (12D, 130, 131); plus Less/Range/pre-selection and empty pre-selection scenarios',
     answers: () => [{ value: '120.0' }],
     verify: (res, s, db) => {
       assertExactSelection(db, ['12D', '130', '131'], 'LENGTHQUICKSELECT 120\' unlocked lines');
     },
+    extraScenarios: [
+      {
+        name: 'LENGTHQUICKSELECT Less mode on pre-selection selects only matching line and reports length <',
+        setup: (s, db) => {
+          const ln = db.getTopLevelEntities().find(e => e.handle === '12D'); // 120'
+          const txt = db.getTopLevelEntities().find(e => e.handle === '14A'); // filtered out
+          db.impliedSelection = [ln.id, txt.id];
+        },
+        answers: () => [{ keyword: 'Less' }, { value: 150.0 }],
+        verify: (res, s, db) => {
+          assertExactSelection(db, ['12D'], 'LENGTHQUICKSELECT Less 150 on pre-selection');
+          assert(res.output.includes('length < 150') && res.output.includes('from pre-selection'), `Unexpected Less output: ${res.output}`);
+        }
+      },
+      {
+        name: 'LENGTHQUICKSELECT Range mode with swapped bounds selects 120\' lines',
+        answers: () => [{ keyword: 'Range' }, { value: 125.0 }, { value: 115.0 }],
+        verify: (res, s, db) => {
+          assertExactSelection(db, ['12D', '130', '131'], 'LENGTHQUICKSELECT Range 115..125');
+          assert(res.output.includes('range 115.0000 to 125.0000'), `Expected range 115.0000 to 125.0000: ${res.output}`);
+        }
+      },
+      {
+        name: 'LENGTHQUICKSELECT Range aborts cleanly when upper limit is empty',
+        answers: () => [{ keyword: 'Range' }, { value: 10.0 }, { empty: true }],
+        verify: (res, s, db) => {
+          assertExactSelection(db, [], 'Aborted range must leave selection empty');
+          assert(res.output.includes('Range requires both limits'), `Expected range abort msg: ${res.output}`);
+        }
+      },
+      {
+        name: 'LENGTHQUICKSELECT reports empty curve pre-selection when only TEXT pre-selected',
+        setup: (s, db) => { db.impliedSelection = [db.getTopLevelEntities().find(e => e.handle === '14A').id]; },
+        answers: () => [],
+        verify: (res, s, db) => {
+          assert(res.output.includes('No LINE/LWPOLYLINE/POLYLINE entities in pre-selection'), `Expected empty pre-selection notice: ${res.output}`);
+        }
+      }
+    ],
     edgeCases: ['cancel']
   },
   WQSEL: {
@@ -667,12 +707,16 @@ export const SPECS_PART_1 = {
   ENTDUMP: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: entget, vlax-curve-*, princ diagnostic report + VFS log + *ENTDUMP-DATA*',
-    proofSummary: 'Read-only dump emits exact handle/layer/anchor for LINE 12D, closed LWPOLYLINE 134, variable-width LWPOLYLINE, ARC 12E, MTEXT 14B, writes ENTDUMP-LOG.txt, sets selection & *ENTDUMP-DATA*',
+    proofSummary: 'Read-only dump emits exact handle/layer/anchor/arc-length/wrap-angle/widths for LINE, LWPOLYLINE, wrapping ARC, MTEXT, writes ENTDUMP-LOG.txt, sets selection & *ENTDUMP-DATA*',
     setup: (s, db) => {
       s._varPl = db.addEntity([
         [0, 'LWPOLYLINE'], [8, 'C-CURB'], [70, 0], [90, 2],
         [10, [0, 0]], [40, 0.25], [41, 0.75],
         [10, [10, 0]], [40, 0.75], [41, 0.75]
+      ]);
+      s._wrapArc = db.addEntity([
+        [0, 'ARC'], [8, 'C-CURB'], [10, [5, 5, 0]], [40, 10.0],
+        [50, 1.5 * Math.PI], [51, 0.5 * Math.PI] // 180 deg wrap-around arc -> length = 10*pi = 31.4159
       ]);
     },
     answers: (s, db) => {
@@ -680,7 +724,7 @@ export const SPECS_PART_1 = {
       const pl = db.getTopLevelEntities().find(e => e.handle === '134'); // closed 4-vertex island
       const ar = db.getTopLevelEntities().find(e => e.handle === '12E'); // ARC
       const mt = db.getTopLevelEntities().find(e => e.handle === '14B');
-      return [{ ids: [ln.id, pl.id, ar.id, mt.id, s._varPl.id] }];
+      return [{ ids: [ln.id, pl.id, ar.id, mt.id, s._varPl.id, s._wrapArc.id] }];
     },
     verify: (res, s, db) => {
       assert(res.diff.added.length === 0 && res.diff.modified.length === 0 && res.diff.deleted.length === 0, 'ENTDUMP is strictly read-only');
@@ -688,12 +732,13 @@ export const SPECS_PART_1 = {
       assert(res.output.includes('LWPOLYLINE') && res.output.includes('h=134'), `Missing LWPOLYLINE 134 summary: ${res.output}`);
       assert(res.output.includes('ARC') && res.output.includes('h=12E'), `Missing ARC 12E summary: ${res.output}`);
       assert(res.output.includes('MTEXT') && res.output.includes('h=14B') && res.output.includes('ly=C-ANNO-TEXT'), `Missing MTEXT 14B summary: ${res.output}`);
-      assert(res.output.includes('5 entities dumped'), `Expected 5 entities dumped: ${res.output}`);
+      assert(res.output.includes('6 entities dumped'), `Expected 6 entities dumped: ${res.output}`);
       const logContent = s.vfs.readFile('C:\\SDS_VFS\\WORK\\ENTDUMP-LOG.txt');
       assert(logContent && logContent.includes('12D') && logContent.includes('134') && logContent.includes('INSTALL CURB RAMP'), 'ENTDUMP-LOG.txt must contain all dumped entities');
       assert(logContent.includes('0.25') && logContent.includes('0.75'), 'Variable-width polyline vertex widths must appear in ENTDUMP-LOG.txt');
+      assert(logContent.includes('31.4159') || logContent.includes('31.416'), `Wrap-around arc length (10*pi=31.4159) must appear in ENTDUMP-LOG.txt`);
       assert(s.evaluator.getSymbol('*ENTDUMP-DATA*').tag === 'CONS', '*ENTDUMP-DATA* must be populated');
-      assertExactSelection(db, ['12D', '134', '12E', '14B', s._varPl.handle], 'ENTDUMP keeps dumped entities selected');
+      assertExactSelection(db, ['12D', '134', '12E', '14B', s._varPl.handle, s._wrapArc.handle], 'ENTDUMP keeps dumped entities selected');
     },
     edgeCases: ['empty', 'cancel']
   },
@@ -702,23 +747,45 @@ export const SPECS_PART_1 = {
   FLAYFREEZE: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: initget, getkword, getstring, command "._-LAYER" "_F"',
-    proofSummary: 'Freezes C-BIKE only; leaves C-CURB and C-LANE thawed',
-    answers: () => [{ value: 'Wildcard' }, { value: 'C-BIKE' }],
+    proofSummary: 'Freezes trimmed wildcard "  C-BIKE  " only (leaves C-CURB/C-LANE thawed) + multi-select DCL dialog scenario',
+    answers: () => [{ value: 'Wildcard' }, { value: '  C-BIKE  ' }],
     verify: (res, s, db) => {
       assert(db.isLayerFrozen('C-BIKE'), 'C-BIKE must be frozen after FLAYFREEZE');
       assert(!db.isLayerFrozen('C-CURB') && !db.isLayerFrozen('C-LANE'), 'Unmatched layers must stay thawed');
     },
+    extraScenarios: [
+      {
+        name: 'FLAYFREEZE Select dialog multi-selects C-BIKE and C-LANE',
+        answers: () => [
+          { value: 'Select' },
+          (req) => {
+            const i1 = req.dialog.tiles.lyrlist.items.indexOf('C-BIKE');
+            const i2 = req.dialog.tiles.lyrlist.items.indexOf('C-LANE');
+            assert(i1 >= 0 && i2 >= 0, 'C-BIKE and C-LANE must appear in FLAYFREEZE dialog');
+            return { actionKey: 'accept', tileValues: { lyrlist: `${i1} ${i2}` } };
+          }
+        ],
+        verify: (res, s, db) => {
+          assert(db.isLayerFrozen('C-BIKE') && db.isLayerFrozen('C-LANE'), 'Both multi-selected layers must be frozen');
+          assert(!db.isLayerFrozen('C-CURB'), 'Unselected C-CURB must remain thawed');
+        }
+      }
+    ],
     edgeCases: ['cancel']
   },
   FLAYTHAW: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: initget, getkword, getstring, command "._-LAYER" "_T"',
-    proofSummary: 'Thaws C-FROZEN cleanly while preserving C-LOCKED lock bit, trims spaces, skips already-thawed & xref layers',
+    proofSummary: 'Thaws C-FROZEN cleanly while preserving C-LOCKED lock bit, trims spaces, skips already-thawed & xref layers, verifies padded report',
+    setup: (s, db) => {
+      db.ensureLayer('XREF-BASE|FROZEN', { flags: 1 });
+    },
     answers: () => [{ value: 'Wildcard' }, { value: '  C-FROZEN , C-CURB  ' }],
     verify: (res, s, db) => {
       assert(!db.isLayerFrozen('C-FROZEN'), 'C-FROZEN must be thawed after FLAYTHAW');
+      assert(db.isLayerFrozen('XREF-BASE|FROZEN'), 'XREF-BASE|FROZEN must be skipped (not thawed) when inc-xref is nil');
       assert(db.isLayerLocked('C-LOCKED'), 'C-LOCKED must remain locked');
-      assert(res.output.includes('C-CURB') && res.output.includes('[NOT FROZEN]'), `Expected padded skip line for C-CURB: ${res.output}`);
+      assert(res.output.includes('C-CURB                          [NOT FROZEN]'), `Expected exact 32-col padded skip line for C-CURB: ${res.output}`);
     },
     extraScenarios: [
       {
@@ -820,12 +887,14 @@ export const SPECS_PART_1 = {
   LCAPS: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: vlax-for Layers, vla-put-Name strcase',
-    proofSummary: 'Uppercases c-lower-test -> C-LOWER-TEST and skips xref layers',
+    proofSummary: 'Uppercases c-lower-test -> C-LOWER-TEST, skips xref and already-uppercase layers cleanly without error output',
     setup: (s, db) => { db.ensureLayer('c-lower-test'); },
     answers: () => [],
     verify: (res, s, db) => {
       const rec = db.tables.LAYER.get('C-LOWER-TEST');
       assert(rec && rec.name === 'C-LOWER-TEST', `Expected uppercase C-LOWER-TEST, got ${rec?.name}`);
+      assert(!res.output.includes('ERROR on layer'), `LCAPS must not log ERROR on layer: ${res.output}`);
+      assert(res.output.includes('c-lower-test -> C-LOWER-TEST') && res.output.includes('SKIP (already uppercase)'), `Expected rename + skip summary: ${res.output}`);
     },
     edgeCases: []
   },
@@ -842,6 +911,7 @@ export const SPECS_PART_1 = {
       assert(db.isLayerFrozen('G-NOPLOT-2'), 'No-plot layer G-NOPLOT-2 must be frozen');
       assert(!db.isLayerFrozen('C-CURB') && !db.isLayerFrozen('C-LANE') && !db.isLayerFrozen('0'), 'Plottable layers must stay thawed');
       assert(res.output.includes('G-NOPLOT'), `Output must list frozen no-plot layer: ${res.output}`);
+      assert(res.output.includes('(2 already NOPLOT, unchanged.)'), `Output must report exact 2 already NOPLOT count: ${res.output}`);
     },
     extraScenarios: [
       {
@@ -854,8 +924,8 @@ export const SPECS_PART_1 = {
         verify: (res, s, db) => {
           assert(!db.isLayerFrozen('G-NOPLOT-CUR'), 'Current layer cannot be frozen');
           assert(db.isLayerFrozen('G-NOPLOT'), 'Other no-plot layer G-NOPLOT must still be frozen');
-          assert(res.output.includes('G-NOPLOT-CUR') && res.output.includes('CURRENT'), `Must list skipped current layer: ${res.output}`);
-          assert(res.output.includes('already NOPLOT'), `Must report already-NOPLOT count: ${res.output}`);
+          assert(res.output.includes('G-NOPLOT-CUR                    [CURRENT LAYER]'), `Must list 32-col padded skipped current layer: ${res.output}`);
+          assert(res.output.includes('(2 already NOPLOT, unchanged.)'), `Must report exact 2 already-NOPLOT count: ${res.output}`);
         }
       },
       {
@@ -1231,6 +1301,18 @@ export const SPECS_PART_1 = {
           assert((getDxfValue(mt.dxf, 90) & 3) === 3, 'Mtext mode must enable background fill mask');
           assert(db.getEntityById(s._srcId).deleted, 'Source deleted in Mtext mode');
         }
+      },
+      {
+        name: 'MTEXT2MLEADER strips {\\fArial;CLEAN} formatting to exact "CLEAN" in MULTILEADER',
+        setup: (s, db) => {
+          s._fmt = db.addEntity([[0, 'MTEXT'], [8, 'C-NOTE'], [10, [20, 30, 0]], [40, 2.5], [1, '{\\fArial;CLEAN}']]);
+          db.impliedSelection = [s._fmt.id];
+        },
+        answers: () => [{ point: [45, 22, 0] }, { point: [55, 28, 0] }, { cancelled: true }],
+        verify: (res, s, db) => {
+          const ml = res.diff.added.map(a => db.getEntityById(a.id)).find(e => getDxfValue(e.dxf, 0) === 'MULTILEADER');
+          assert(ml && getDxfValue(ml.dxf, 304) === 'CLEAN', `Expected stripped "CLEAN", got "${ml ? getDxfValue(ml.dxf, 304) : 'none'}"`);
+        }
       }
     ],
     edgeCases: ['cancel']
@@ -1261,6 +1343,21 @@ export const SPECS_PART_1 = {
         verify: (res, s, db) => {
           const mt = db.getTopLevelEntities().find(e => e.handle === '118');
           assert(getDxfValue(mt.dxf, 90) === 3 && approx(getDxfValue(mt.dxf, 45), 1.33, 1e-4), 'Interactive MTEXT mask enabled');
+        }
+      },
+      {
+        name: 'QUICKMASK strips \\f font and \\P line-break format codes when fitting MTEXT mask width (DXF 41)',
+        setup: (s, db) => {
+          s._fmtMt = db.addEntity([[0, 'MTEXT'], [8, 'C-NOTE'], [10, [10, 40, 0]], [40, 2.0], [41, 60.0], [1, '{\\fArial|b1|i0;HELLO\\PWORLD}'], [7, 'Standard']]);
+          db.impliedSelection = [s._fmtMt.id];
+        },
+        answers: () => [],
+        verify: (res, s, db) => {
+          const mt = db.getEntityById(s._fmtMt.id);
+          const w41 = getDxfValue(mt.dxf, 41);
+          // "HELLO" / "WORLD" (5 chars at ht=2.0) => width ~ 6.6; unstripped 28 chars => ~ 36!
+          assert(getDxfValue(mt.dxf, 90) === 3, 'Formatted MTEXT mask 90=3 must be enabled');
+          assert(w41 > 4.0 && w41 < 12.0, `Expected stripped 5-char width ~6.6, got ${w41}`);
         }
       }
     ],
@@ -1400,7 +1497,7 @@ export const SPECS_PART_1 = {
   TXT2DIM: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: entsel TEXT/DIMENSION, entmod DXF 1 override, entdel',
-    proofSummary: 'Transfers "BIKE LANE" from TEXT 14A into DIMENSION 14D override and deletes TEXT 14A',
+    proofSummary: 'Transfers "BIKE LANE" from TEXT 14A into DIMENSION 14D override and deletes TEXT 14A; plus pre-selected multi-TEXT + DIMENSION join scenario',
     answers: (s, db) => {
       const txt = db.getTopLevelEntities().find(e => e.handle === '14A');
       const dim = db.getTopLevelEntities().find(e => e.handle === '14D');
@@ -1409,9 +1506,28 @@ export const SPECS_PART_1 = {
     },
     verify: (res, s, db) => {
       const dim = db.getEntityById(s._dimId);
-      assert(getDxfValue(dim.dxf, 1).includes('BIKE LANE'), `Expected BIKE LANE in dim text, got ${getDxfValue(dim.dxf, 1)}`);
+      assert(getDxfValue(dim.dxf, 1) === 'BIKE LANE', `Expected exact "BIKE LANE" in dim text, got "${getDxfValue(dim.dxf, 1)}"`);
       assert(db.getEntityById(s._txtId).deleted, 'Source text must be deleted');
     },
+    extraScenarios: [
+      {
+        name: 'TXT2DIM with preselected 2 TEXT + DIMENSION joins with single space, clears pickfirst, deletes both sources',
+        setup: (s, db) => {
+          const t1 = db.getTopLevelEntities().find(e => e.handle === '14A'); // "BIKE LANE"
+          const t2 = db.addEntity([[0, 'TEXT'], [8, 'C-ANNO-TEXT'], [10, [65, 10, 0]], [40, 2.0], [1, 'TYP']]);
+          const dim = db.getTopLevelEntities().find(e => e.handle === '14D');
+          db.impliedSelection = [t1.id, t2.id, dim.id];
+          s._t1 = t1.id; s._t2 = t2.id; s._dim = dim.id;
+        },
+        answers: () => [],
+        verify: (res, s, db) => {
+          const dim = db.getEntityById(s._dim);
+          assert(getDxfValue(dim.dxf, 1) === 'BIKE LANE TYP', `Expected exact "BIKE LANE TYP", got "${getDxfValue(dim.dxf, 1)}"`);
+          assert(db.getEntityById(s._t1).deleted && db.getEntityById(s._t2).deleted, 'Both preselected texts must be deleted');
+          assert(db.impliedSelection.length === 0, 'Preselection must be cleared');
+        }
+      }
+    ],
     edgeCases: ['cancel']
   },
   TXTLIST: {
@@ -1547,3 +1663,73 @@ export const SPECS_PART_1 = {
     edgeCases: ['empty', 'cancel']
   }
 };
+
+// Verify pickfirst clearing (sssetfirst nil nil) on pre-selected non-matching entities across EASYSELECT & editing commands
+for (const cmd of ['ANNOBSEL', 'ANNOSEL', 'ARCQSEL', 'ARRAYQSELECT', 'BDQSEL', 'DQSEL', 'HQSEL', 'LINQSEL', 'PLQSEL', 'TQSEL']) {
+  const sp = SPECS_PART_1[cmd];
+  if (!sp) continue;
+  sp.extraScenarios = [...(sp.extraScenarios || []), {
+    name: `${cmd} clears non-matching pre-selected POINT via (sssetfirst nil nil)`,
+    fixture: 'empty-model.dxf',
+    setup: (s, db) => {
+      const pt = db.addEntity([[0, 'POINT'], [8, '0'], [10, [5, 5, 0]]]);
+      db.impliedSelection = [pt.id];
+    },
+    answers: () => [{ empty: true }],
+    verify: (res, s, db) => {
+      assert(db.impliedSelection.length === 0, `${cmd} must clear non-matching pickfirst selection, left ${db.impliedSelection.length}`);
+    }
+  }];
+}
+SPECS_PART_1.WQSEL.extraScenarios = [...(SPECS_PART_1.WQSEL.extraScenarios || []), {
+  name: 'WQSEL Exact width with no match clears pickfirst selection via (sssetfirst nil nil)',
+  fixture: 'empty-model.dxf',
+  setup: (s, db) => {
+    db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [43, 0.5], [90, 2], [10, [0, 0]], [10, [10, 0]]]);
+  },
+  answers: () => [{ keyword: 'Exact' }, { value: 99.0 }],
+  verify: (res, s, db) => {
+    assert(db.impliedSelection.length === 0, `WQSEL Exact 99.0 must clear pickfirst selection, left ${db.impliedSelection.length}`);
+  }
+}];
+for (const cmd of ['GEOQSEL']) {
+  const sp = SPECS_PART_1[cmd];
+  if (!sp) continue;
+  sp.extraScenarios = [...(sp.extraScenarios || []), {
+    name: 'GEOQSEL clears non-matching pre-selected TEXT via (sssetfirst nil nil)',
+    fixture: 'empty-model.dxf',
+    setup: (s, db) => {
+      const tx = db.addEntity([[0, 'TEXT'], [8, '0'], [10, [5, 5, 0]], [40, 2.0], [1, 'NOTE']]);
+      db.impliedSelection = [tx.id];
+    },
+    answers: () => [],
+    verify: (res, s, db) => {
+      assert(db.impliedSelection.length === 0, `GEOQSEL must clear non-matching pickfirst selection, left ${db.impliedSelection.length}`);
+    }
+  }];
+}
+for (const cmd of ['FINDSEL']) {
+  const sp = SPECS_PART_1[cmd];
+  if (!sp) continue;
+  sp.extraScenarios = [...(sp.extraScenarios || []), {
+    name: 'FINDSEL clears prior pickfirst selection when pattern matches nothing',
+    fixture: 'street-plan.dxf',
+    setup: (s, db) => {
+      const ln = db.getTopLevelEntities().find(e => getDxfValue(e.dxf, 0) === 'LINE');
+      db.impliedSelection = [ln.id];
+    },
+    answers: () => [{ value: '*ZZZ_NO_MATCH_999*' }],
+    verify: (res, s, db) => {
+      assert(db.impliedSelection.length === 0, `FINDSEL must clear stale pickfirst on 0 matches, left ${db.impliedSelection.length}`);
+    }
+  }];
+}
+for (const cmd of ['LAYCB', 'MTEXT2MLEADER']) {
+  const sp = SPECS_PART_1[cmd];
+  if (!sp || !sp.verify) continue;
+  const origVerify = sp.verify;
+  sp.verify = (res, s, db) => {
+    origVerify(res, s, db);
+    assert(db.impliedSelection.length === 0, `${cmd} must clear pickfirst selection via (sssetfirst nil nil), left ${db.impliedSelection.length}`);
+  };
+}

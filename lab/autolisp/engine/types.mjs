@@ -312,6 +312,10 @@ export function dxfValToLisp(code, val) {
   }
   if (typeof val === 'string') return makeStr(val);
   if (typeof val === 'number') {
+    // DXF object pointer / owner IDs (330-369: soft/hard pointer & owner IDs like 330 owner, 331 VP-frozen layer, 340 viewport clip, 350 dict entry)
+    if (code >= 330 && code <= 369 && Number.isInteger(val) && val > 0) {
+      return makeEname(val);
+    }
     // DXF group code conventions:
     // 10-59: reals (points/angles/scales/lengths), 40-59 reals, 60-79 ints, 90-99 ints,
     // 140-149 reals, 170-179 ints, 210-239 reals, 270-299 ints/bools, 370-389 ints, 400-409 ints, 420-429 ints, 440-449 ints

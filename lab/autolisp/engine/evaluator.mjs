@@ -451,11 +451,26 @@ export class Evaluator {
       const prevErrDepth = this.errorFrameDepth;
       this.callStack.push(frame);
       const myDepth = this.callStack.length;
-      const allBound = [...fn.params, ...fn.locals];
-      const hasLocalError = allBound.includes('*ERROR*');
+      // Autodesk AutoLISP Reference (defun): "If duplicate argument or symbol names are specified,
+      // AutoLISP uses the first occurrence of each name and ignores the following occurrences."
+      const seenBound = new Set();
+      const allBound = [];
+      for (const p of fn.params) {
+        const up = p.toUpperCase();
+        if (!seenBound.has(up)) { seenBound.add(up); allBound.push(up); }
+      }
+      for (const l of fn.locals) {
+        const up = l.toUpperCase();
+        if (!seenBound.has(up)) { seenBound.add(up); allBound.push(up); }
+      }
+      const hasLocalError = seenBound.has('*ERROR*');
       const saved = this.env.pushLocals(allBound);
+      const seenParams = new Set();
       for (let i = 0; i < fn.params.length; i++) {
-        this.env.set(fn.params[i], i < args.length ? args[i] : NIL);
+        const up = fn.params[i].toUpperCase();
+        if (seenParams.has(up)) continue;
+        seenParams.add(up);
+        this.env.set(up, i < args.length ? args[i] : NIL);
       }
       let result = NIL;
       try {

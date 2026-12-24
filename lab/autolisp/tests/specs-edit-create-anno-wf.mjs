@@ -439,7 +439,7 @@ export const SPECS_PART_2 = {
   NEWLENGTH: {
     fixture: 'curves-and-intersections.dxf',
     ref: 'Autodesk AutoLISP Ref: vlax-curve-getDistAtParam, getdist, entmod LWPOLYLINE',
-    proofSummary: 'Resizes 20\' polyline symmetrically to exact 35.0\'',
+    proofSummary: 'Resizes horizontal & diagonal straight 2-vertex polylines symmetrically about their midpoint to exact endpoints and skips bulged polylines',
     setup: (s, db) => {
       const pl = db.addEntity([[0, 'LWPOLYLINE'], [8, 'C-CURB'], [70, 0], [90, 2], [10, [0, 50]], [10, [20, 50]]]);
       db.impliedSelection = [pl.id];
@@ -450,7 +450,28 @@ export const SPECS_PART_2 = {
       const pl = db.getEntityById(s._plId);
       const len = curveDistAtParam(pl, curveEndParam(pl, db), db);
       assert(approx(len, 35.0, 1e-4), `Expected new length 35.0, got ${len}`);
+      const { verts } = extractLwPolyVerts(pl.dxf);
+      assert(approx(verts[0].x, -7.5, 1e-4) && approx(verts[0].y, 50.0, 1e-4), `Expected v0=(-7.5,50), got (${verts[0].x},${verts[0].y})`);
+      assert(approx(verts[1].x, 27.5, 1e-4) && approx(verts[1].y, 50.0, 1e-4), `Expected v1=(27.5,50), got (${verts[1].x},${verts[1].y})`);
     },
+    extraScenarios: [
+      {
+        name: 'NEWLENGTH resizes diagonal 3-4-5 polyline about midpoint (13,24) and skips bulged polyline',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          s._diag = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 0], [90, 2], [10, [10, 20]], [10, [16, 28]]]);
+          s._bulge = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 0], [90, 2], [10, [0, 0]], [42, 0.5], [10, [10, 0]]]);
+          db.impliedSelection = [s._diag.id, s._bulge.id];
+        },
+        answers: () => [{ value: 20.0 }],
+        verify: (res, s, db) => {
+          const { verts } = extractLwPolyVerts(db.getEntityById(s._diag.id).dxf);
+          assert(approx(verts[0].x, 7.0, 1e-4) && approx(verts[0].y, 16.0, 1e-4), `Expected diag v0=(7,16), got (${verts[0].x},${verts[0].y})`);
+          assert(approx(verts[1].x, 19.0, 1e-4) && approx(verts[1].y, 32.0, 1e-4), `Expected diag v1=(19,32), got (${verts[1].x},${verts[1].y})`);
+          assert(res.output.includes('Resized: 1') && res.output.includes('Skipped: 1'), `Expected Resized: 1 Skipped: 1: ${res.output}`);
+        }
+      }
+    ],
     edgeCases: ['empty', 'cancel']
   },
   MPJ: {
@@ -474,26 +495,48 @@ export const SPECS_PART_2 = {
   },
   MPJC: {
     fixture: 'empty-model.dxf',
-    ref: 'Autodesk AutoLISP Ref: PEDIT smooth-angle (>150 deg) join, skipping sharp corners, UNDO',
-    proofSummary: 'Joins smooth bulged LWPOLYLINE + tangent LINE at non-zero Y, skips sharp 90° branch, flags closed polyline as NO FREE ENDPOINTS',
+    ref: 'Autodesk AutoLISP Ref: PEDIT smooth-angle (>150 deg) join across ARC/LINE/LWPOLYLINE, bucket tolerance, trace mode, UNDO',
+    proofSummary: 'Joins smooth ARC + LINE + LWPOLYLINE, rejects sharp 90° branch, 0.5-gap pair, degenerate polyline, and verifies *MPJC:TRACELOG*',
     setup: (s, db) => {
-      // Smooth chain at y=25: bulged arc (0,15)->(10,25) ending horizontal + straight (10,25)->(30,25) + diagonal smooth (30,25)->(50,27)
-      // Plus a sharp 90° vertical branch (10,25)->(10,45) that MUST NOT join the smooth chain!
-      const bPl = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 0], [90, 2], [10, [0, 15]], [42, -Math.tan(Math.PI / 8)], [10, [10, 25]]]);
-      const lMid = db.addEntity([[0, 'LINE'], [8, '0'], [10, [10, 25, 0]], [11, [30, 25, 0]]]);
-      const lEnd = db.addEntity([[0, 'LINE'], [8, '0'], [10, [30, 25, 0]], [11, [50, 27, 0]]]);
-      const sharp = db.addEntity([[0, 'LINE'], [8, '0'], [10, [10, 25, 0]], [11, [10, 45, 0]]]);
-      const closed = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 1], [90, 4], [10, [70, 20]], [10, [80, 20]], [10, [80, 30]], [10, [70, 30]]]);
-      db.impliedSelection = [bPl.id, lMid.id, lEnd.id, sharp.id, closed.id];
+      // Real 90° ARC from (30,25) CCW to (20,15) [center (30,15), r=10, sa=pi/2, ea=pi] -> tangent at (30,25) is horizontal, with x0=30 > y=25!
+      const arc1 = db.addEntity([[0, 'ARC'], [8, '0'], [10, [30, 15, 0]], [40, 10.0], [50, Math.PI / 2], [51, Math.PI]]);
+      const lMid = db.addEntity([[0, 'LINE'], [8, '0'], [10, [30, 25, 0]], [11, [50, 25, 0]]]);
+      const lEnd = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 0], [90, 2], [10, [50, 25]], [10, [70, 27]]]);
+      const sharp = db.addEntity([[0, 'LINE'], [8, '0'], [10, [30, 25, 0]], [11, [30, 45, 0]]]);
+      // Two collinear lines separated by 0.5 (> 0.1 tol): MUST stay separate
+      const gap1 = db.addEntity([[0, 'LINE'], [8, '0'], [10, [80, 25, 0]], [11, [85, 25, 0]]]);
+      const gap2 = db.addEntity([[0, 'LINE'], [8, '0'], [10, [85.5, 25, 0]], [11, [90, 25, 0]]]);
+      const closed = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 1], [90, 4], [10, [95, 20]], [10, [105, 20]], [10, [105, 30]], [10, [95, 30]]]);
+      const degen = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 0], [90, 2], [10, [110, 20]], [10, [110, 20]]]);
+      db.impliedSelection = [arc1.id, lMid.id, lEnd.id, sharp.id, gap1.id, gap2.id, closed.id, degen.id];
     },
     answers: () => [],
     verify: (res, s, db) => {
       const pls = entsByType(db, 'LWPOLYLINE');
-      const lines = entsByType(db, 'LINE');
-      assert(pls.some(p => extractLwPolyVerts(p.dxf).verts.length === 4), `Smooth bulged chain (bPl+lMid+lEnd) must have 4 vertices, got ${pls.map(p => extractLwPolyVerts(p.dxf).verts.length)}`);
-      assert(lines.length === 1 || pls.some(p => extractLwPolyVerts(p.dxf).verts.length === 2), 'Sharp 90° branch must NOT join smooth chain');
-      assert(res.output.includes('Clusters joined:        1') && res.output.includes('Singletons skipped:     2') && res.output.includes('Resulting polylines:    3'), `Unexpected MPJC summary: ${res.output}`);
+      assert(pls.some(p => extractLwPolyVerts(p.dxf).verts.length === 4), `Smooth ARC+LINE+PLINE chain must have 4 vertices, got ${pls.map(p => extractLwPolyVerts(p.dxf).verts.length)}`);
+      assert(res.output.includes('Clusters joined:        1'), `Expected exactly 1 joined cluster (gap pair & sharp must NOT join): ${res.output}`);
+      assert(res.output.includes('Singletons skipped:     5'), `Expected 5 singletons (sharp, gap1, gap2, closed, degen): ${res.output}`);
+      assert(res.output.includes('Resulting polylines:    6'), `Expected 6 resulting polylines: ${res.output}`);
     },
+    extraScenarios: [
+      {
+        name: 'MPJC trace mode logs NO FREE ENDPOINTS only on closed polyline',
+        setup: (s, db) => {
+          s.evaluator.setSymbol('*MPJC:TRACE*', { tag: 'SYM', name: 'T' });
+          const l1 = db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [10, 0, 0]]]);
+          const l2 = db.addEntity([[0, 'LINE'], [8, '0'], [10, [10, 0, 0]], [11, [20, 0, 0]]]);
+          const cl = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 1], [90, 3], [10, [40, 0]], [10, [50, 0]], [10, [45, 10]]]);
+          db.impliedSelection = [l1.id, l2.id, cl.id];
+        },
+        answers: () => [],
+        verify: (res, s) => {
+          const log = s.evaluator.getSymbol('*MPJC:TRACELOG*');
+          const txt = JSON.stringify(log);
+          assert(txt.includes('endpoints=0  (NO FREE ENDPOINTS'), `Closed poly must be tagged NO FREE ENDPOINTS, got ${txt.slice(0, 300)}`);
+          assert(!txt.includes('endpoints=2  (NO FREE ENDPOINTS'), `Open lines must NOT be tagged NO FREE ENDPOINTS, got ${txt.slice(0, 300)}`);
+        }
+      }
+    ],
     edgeCases: ['empty', 'cancel']
   },
   MPM: {
@@ -820,33 +863,56 @@ export const SPECS_PART_2 = {
   BLOCKCAPS: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: vlax-for Blocks, vla-put-Name strcase',
-    proofSummary: 'Uppercases small_blk -> SMALL_BLK while skipping XREF-BASE and layouts',
-    setup: (s, db) => { db.ensureBlock('small_blk', { entities: [] }); },
+    proofSummary: 'Uppercases small_blk -> SMALL_BLK, skips anonymous *U1, XREF-BASE, layouts, and name collision dup_blk/DUP_BLK with exact counts',
+    setup: (s, db) => {
+      db.ensureBlock('small_blk', { entities: [] });
+      db.ensureBlock('*U1', { entities: [] });
+      db.ensureBlock('DUP_BLK', { entities: [] });
+      // Inject a case-variant collision block to verify vla-put-Name catch-all skip branch
+      const colRec = {
+        id: db._allocId(), handle: db._allocHandle(), isTableRecord: true, tableName: 'BLOCK',
+        name: 'dup_blk', basePoint: [0, 0, 0], isLayout: false, isXref: false, isDynamic: false,
+        entities: [], dxf: [[0, 'BLOCK'], [2, 'dup_blk'], [70, 0], [10, [0, 0, 0]]]
+      };
+      db.tables.BLOCK.set('DUP_BLK_COLLISION', colRec);
+    },
     answers: () => [],
     verify: (res, s, db) => {
       const b = db.tables.BLOCK.get('SMALL_BLK');
       assert(b && b.name === 'SMALL_BLK', `Expected SMALL_BLK, got ${b?.name}`);
+      assert(db.tables.BLOCK.has('*U1'), 'Anonymous *U1 block must not be renamed');
+      assert(db.tables.BLOCK.get('DUP_BLK_COLLISION')?.name === 'dup_blk' && db.tables.BLOCK.has('DUP_BLK'), 'Colliding dup_blk must be skipped safely');
+      assert(res.output.includes('1 block name(s) changed to capitals, 1 skipped.'), `Unexpected BLOCKCAPS summary: ${res.output}`);
     },
     edgeCases: []
   },
   COLBBB: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: block definition entities entmod 62=0 (ByBlock), REGENALL',
-    proofSummary: 'Sets all entities inside TREE-24 block definition to color ByBlock (62 = 0)',
+    proofSummary: 'Sets all entities in TREE-24 & SIGN-POST block definitions to ByBlock (62=0), skips XREF-BASE (flag 4), verifies exact counts',
+    setup: (s, db) => {
+      s._xrefIns = db.addEntity([[0, 'INSERT'], [8, '0'], [2, 'XREF-BASE'], [10, [0, 0, 0]]]);
+    },
     answers: (s, db) => {
       const tree = db.getTopLevelEntities().find(e => e.handle === '145');
-      return [{ ids: [tree.id] }];
+      const sign = db.getTopLevelEntities().find(e => e.handle === '142');
+      return [{ ids: [tree.id, sign.id, s._xrefIns.id] }];
     },
     verify: (res, s, db) => {
       const blk = db.tables.BLOCK.get('TREE-24');
-      assert(getDxfValue(blk.entities[0].dxf, 62) === 0, 'Block entity color must be set to ByBlock (0)');
+      const sblk = db.tables.BLOCK.get('SIGN-POST');
+      assert(getDxfValue(blk.entities[0].dxf, 62) === 0, 'TREE-24 block entity color must be set to ByBlock (0)');
+      assert(sblk.entities.every(e => getDxfValue(e.dxf, 62) === 0), 'SIGN-POST entities must be ByBlock (0)');
+      const expectedTotal = blk.entities.length + sblk.entities.length;
+      assert(res.output.includes('Skipped (xref-dependent or missing)') && res.output.includes('XREF-BASE'), `Expected XREF-BASE skipped notice: ${res.output}`);
+      assert(res.output.includes(`${expectedTotal} total entities set to BYBLOCK across 2 block definition(s)`), `Expected exact total ${expectedTotal}: ${res.output}`);
     },
     edgeCases: ['empty', 'cancel']
   },
   VP2PL: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: ssget "_+.:E:S" VIEWPORT, entmakex LWPOLYLINE, vl-cmdf "_.chspace"',
-    proofSummary: 'Creates exact 18x12 closed LWPOLYLINE around VP 152 centered at (11,8.5) -> [2,2.5]..[20,14.5] + CHSPACE Yes scenario',
+    proofSummary: 'Creates exact 18x12 closed LWPOLYLINE around VP 152, handles CHSPACE Yes, VP-frozen CLAYER fallback to 0, and clipped polyline viewport',
     setup: (s, db) => { db.setSysvar('CTAB', 'Layout1'); },
     answers: (s, db) => {
       const vp = db.getTopLevelEntities().find(e => e.handle === '152');
@@ -871,6 +937,28 @@ export const SPECS_PART_2 = {
           assert(res.diff.added.length === 2, `Expected 2 polylines (Layout1 frame + Model CHSPACE copy), got ${res.diff.added.length}`);
           const spaces = res.diff.added.map(a => db.getEntityById(a.id).space).sort();
           assert(JSON.stringify(spaces) === JSON.stringify(['Layout1', 'Model']), `Expected spaces [Layout1, Model], got ${JSON.stringify(spaces)}`);
+        }
+      },
+      {
+        name: 'VP2PL traces clipped viewport (DXF 340 LWPOLYLINE) and falls back to layer 0 when CLAYER is VP-frozen (DXF 331)',
+        setup: (s, db) => {
+          db.setSysvar('CTAB', 'Layout1');
+          db.setSysvar('CLAYER', 'C-CURB');
+          const curbLayId = db.tables.LAYER.get('C-CURB').id;
+          const clipPl = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 1], [90, 3], [10, [1, 1]], [10, [9, 1]], [10, [5, 7]]], 'Layout1');
+          s._clipVp = db.addEntity([
+            [0, 'VIEWPORT'], [8, '0'], [10, [5, 4, 0]], [40, 8], [41, 6], [69, 3],
+            [331, curbLayId], [340, clipPl.id]
+          ], 'Layout1');
+        },
+        answers: (s) => [{ ids: [s._clipVp.id] }, { value: 'No' }],
+        verify: (res, s, db) => {
+          assert(res.diff.added.length === 1, 'Expected 1 traced clip polyline');
+          const pl = db.getEntityById(res.diff.added[0].id);
+          assert(getDxfValue(pl.dxf, 8) === '0', `VP-frozen CLAYER must fall back to layer 0, got ${getDxfValue(pl.dxf, 8)}`);
+          const { verts, closed } = extractLwPolyVerts(pl.dxf);
+          assert(closed && verts.length === 3 && approx(verts[2].x, 5) && approx(verts[2].y, 7), 'Must trace 3-vertex clipped boundary');
+          assert(res.output.includes('VP-frozen') && res.output.includes('clip boundary'), `Expected VP-frozen + clip messages: ${res.output}`);
         }
       }
     ],
@@ -1451,6 +1539,9 @@ export const SPECS_PART_2 = {
       const pt = getDxfValue(mt.dxf, 10);
       assert(dist3(pt, [60.6066, 10.6066, 0]) < 8.0, `Label must sit near R=15' arc midpoint, got ${pt}`);
       assert(getDxfValue(mt.dxf, 40) > 0, 'MTEXT height must be > 0');
+      // Arc 117 spans 0..90 deg, midpoint tangent is 135 deg -> readable angle is -45 deg (-0.7854 rad)!
+      const rot = getDxfValue(mt.dxf, 50) || 0;
+      assert(approx(rot, -Math.PI / 4, 0.25), `Expected readable tangent rotation ~ -pi/4 (-0.785), got ${rot}`);
     },
     extraScenarios: [
       {
@@ -1463,6 +1554,24 @@ export const SPECS_PART_2 = {
         verify: (res, s) => {
           assert(approx(s.evaluator.getSymbol('*RTG-MAX-RADIUS*').value, 50.0, 1e-4), 'RADCFG must set *RTG-MAX-RADIUS* to 50.0');
           assert(res.output.includes('Set to 50.'), `Expected RADCFG confirmation: ${res.output}`);
+        }
+      },
+      {
+        name: 'XRADPICK picks middle arc segment (idx=1 of 3 vertices) & wraps readable angle > pi',
+        setup: (s, db) => {
+          // 3-vertex open polyline: seg 0 straight (0,20)->(0,0), seg 1 CCW lower-right arc (0,0)->(30,0) with bulge 0.4142 (R~21.21)
+          s._p3 = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 0], [90, 3], [10, [0, 20]], [42, 0.0], [10, [0, 0]], [42, 0.41421356], [10, [30, 0]]]);
+          // Rotate UCS by 120 deg so tangent angle + ucsT exceeds pi and triggers _RTG:readable wrap!
+          const a = 120 * Math.PI / 180;
+          db.setUcs([0, 0, 0], [Math.cos(a), Math.sin(a), 0], [-Math.sin(a), Math.cos(a), 0]);
+        },
+        answers: (s) => [{ id: s._p3.id, point: [15, -6, 0] }],
+        verify: (res, s, db) => {
+          assert(res.diff.added.length === 1, `Expected 1 label on 3-vertex bulged polyline, got ${res.diff.added.length}`);
+          const mt = db.getEntityById(res.diff.added[0].id);
+          assert(getDxfValue(mt.dxf, 1) === "R=21'", `Expected R=21' on bulge 0.4142 chord 30, got ${getDxfValue(mt.dxf, 1)}`);
+          const rot = getDxfValue(mt.dxf, 50) || 0;
+          assert(rot >= -Math.PI - 0.1 && rot <= Math.PI + 0.1, `Readable rotation must stay bounded in [-pi,pi], got ${rot}`);
         }
       },
       {
@@ -1536,12 +1645,13 @@ export const SPECS_PART_2 = {
     },
     extraScenarios: [
       {
-        name: 'RADTICK places exact 2 perpendicular ticks on bulged LWPOLYLINE segment',
+        name: 'RADTICK places exact 2 perpendicular ticks on bulged LWPOLYLINE and skips 3D POLYLINE (70=8)',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
           // 90-degree arc segment from (10,0) to (0,10) centered at (0,0), bulge = tan(22.5°)
           const pl = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 0], [90, 2], [10, [10, 0]], [42, Math.tan(Math.PI / 8)], [10, [0, 10]]]);
-          db.impliedSelection = [pl.id];
+          const pl3d = db.addEntity([[0, 'POLYLINE'], [8, '0'], [70, 8], [10, [0, 0, 0]]]);
+          db.impliedSelection = [pl.id, pl3d.id];
         },
         answers: () => [],
         verify: (res, s, db) => {
@@ -1551,6 +1661,7 @@ export const SPECS_PART_2 = {
             '0.000,10.400->0.000,9.600',
             '10.400,0.000->9.600,0.000'
           ]), `Bulged LWPOLYLINE tick coords mismatch: ${JSON.stringify(keys)}`);
+          assert(res.output.includes('Ticks placed: 2') && res.output.includes('Skipped POLYLINE (3D/mesh'), `Expected placed=2 and 3D polyline skip: ${res.output}`);
         }
       }
     ],
@@ -1607,8 +1718,10 @@ export const SPECS_PART_2 = {
     },
     extraScenarios: [
       {
-        name: 'DTAPER 127:10 snaps 12.74 -> 12:1 (avoid37) on -Y side with negative yscale arrow blocks',
+        name: 'DTAPER 127:10 snaps 12.74 -> 12:1 (avoid37) on -Y side with negative yscale arrow blocks and restores DIMTIH=0',
         setup: (s, db) => {
+          db.setSysvar('DIMTIH', 0);
+          db.setSysvar('DIMTOH', 0);
           db.ensureBlock('DIM-ARROW', { entities: [db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [1, 0, 0]]], { inBlockDef: true })] });
           s.evaluator.setSymbol('*DC-ARROW-BLOCK*', { tag: 'STR', value: 'DIM-ARROW' });
         },
@@ -1617,8 +1730,13 @@ export const SPECS_PART_2 = {
           const dims = entsByType(db, 'DIMENSION');
           assert(dims.length === 1 && getDxfValue(dims[0].dxf, 1).includes('12:1'), `Expected 12:1 from 12.74:1 avoid37, got "${getDxfValue(dims[0].dxf, 1)}"`);
           assert(getDxfValue(dims[0].dxf, 10)[1] < 0.0, 'Dimension must sit on -Y side');
+          assert(db.getSysvar('DIMTIH') === 0 && db.getSysvar('DIMTOH') === 0, 'DIMTIH=0 and DIMTOH=0 must be restored');
           const arrows = entsByType(db, 'INSERT').filter(e => getDxfValue(e.dxf, 2) === 'DIM-ARROW');
           assert(arrows.length === 2 && approx(getDxfValue(arrows[0].dxf, 42), -1.0, 1e-4), 'Arrow inserts on -Y side must have yscale=-1.0');
+          // Verify exact arrow placement along diagonal taper vector (dx=127, dy=10)
+          const pA = getDxfValue(arrows[0].dxf, 10), pB = getDxfValue(arrows[1].dxf, 10);
+          assert(approx(Math.abs(pB[0] - pA[0]), 127.0, 1e-3) && approx(Math.abs(pB[1] - pA[1]), 10.0, 1e-3),
+            `Arrow span must match taper (127,10), got (${pA}) -> (${pB})`);
         }
       }
     ],
@@ -1728,9 +1846,9 @@ export const SPECS_PART_2 = {
       db.setSysvar('CVPORT', 2);
       // Pre-existing UCS VP-LAYOUT1-1 with sentinel origin (999,999,0) tests delete-before-recreate branch!
       db.tables.UCS.set('VP-LAYOUT1-1', { name: 'VP-LAYOUT1-1', org: [999, 999, 0], xdir: [1, 0, 0], ydir: [0, 1, 0] });
-      // Add 2nd & 3rd viewports on Layout1: one higher Y (18.0) -> LAYOUT1-1, two at same Y (8.5) left-to-right (x=11 -> LAYOUT1-2, x=25 -> LAYOUT1-3)!
-      db.addEntity([[0, 'VIEWPORT'], [8, '0'], [10, [11, 18.0, 0]], [40, 8], [41, 4], [69, 3], [68, 2], [90, 0], [12, [10, 10, 0]], [45, 20]], { space: 'Layout1' });
-      db.addEntity([[0, 'VIEWPORT'], [8, '0'], [10, [25, 8.5, 0]], [40, 8], [41, 4], [69, 4], [68, 3], [90, 0], [12, [90, 10, 0]], [45, 20]], { space: 'Layout1' });
+      // Add 2nd & 3rd viewports on Layout1: topmost at (x=8.5, y=18.0) -> LAYOUT1-1; lower row at y=8.5: left at (x=4, y=8.5, mCtr=90,10) -> LAYOUT1-2, right is fixture 152 at (x=11, y=8.5) -> LAYOUT1-3!
+      db.addEntity([[0, 'VIEWPORT'], [8, '0'], [10, [8.5, 18.0, 0]], [40, 8], [41, 4], [69, 3], [68, 2], [90, 0], [12, [10, 10, 0]], [45, 20]], { space: 'Layout1' });
+      db.addEntity([[0, 'VIEWPORT'], [8, '0'], [10, [4.0, 8.5, 0]], [40, 8], [41, 4], [69, 4], [68, 3], [90, 0], [12, [90, 10, 0]], [45, 20]], { space: 'Layout1' });
     },
     answers: () => [],
     verify: (res, s, db) => {
@@ -1742,9 +1860,9 @@ export const SPECS_PART_2 = {
       const v1 = db.tables.VIEW.get('LAYOUT1-1');
       const v2 = db.tables.VIEW.get('LAYOUT1-2');
       const v3 = db.tables.VIEW.get('LAYOUT1-3');
-      assert(approx(v1.center[0], 10.0, 1.0), `Topmost VP (y=18, mCtr 10,10) must be LAYOUT1-1, got center ${v1.center}`);
-      assert(approx(v3.center[0], 90.0, 1.0), `Rightmost lower VP (x=25, mCtr 90,10) must be LAYOUT1-3, got center ${v3.center}`);
-      assert(!approx(v2.center[0], 90.0, 1.0) && !approx(v2.center[0], 10.0, 1.0), `Left lower VP 152 must be LAYOUT1-2, got center ${v2.center}`);
+      assert(approx(v1.center[0], 10.0, 1.0), `Topmost VP (8.5,18, mCtr 10,10) must be LAYOUT1-1, got center ${v1.center}`);
+      assert(approx(v2.center[0], 90.0, 1.0), `Leftmost lower VP (4,8.5, mCtr 90,10) must be LAYOUT1-2, got center ${v2.center}`);
+      assert(!approx(v3.center[0], 90.0, 1.0) && !approx(v3.center[0], 10.0, 1.0), `Right lower VP 152 (11,8.5) must be LAYOUT1-3, got center ${v3.center}`);
       assert(!approx(db.tables.UCS.get('VP-LAYOUT1-1').org[0], 999, 1.0), 'Pre-existing VP-LAYOUT1-1 UCS must be deleted and replaced');
       assert(db.getSysvar('CTAB') === 'Layout1', `CTAB must be restored to Layout1, got ${db.getSysvar('CTAB')}`);
       assert(db.getSysvar('UCSFOLLOW') === 1, `UCSFOLLOW must be restored to 1, got ${db.getSysvar('UCSFOLLOW')}`);
@@ -1774,6 +1892,26 @@ export const SPECS_PART_2 = {
         verify: (res, s, db) => {
           const v = db.tables.VIEW.get('VIEW1');
           assert(v && approx(v.height, 9.6, 1e-3), `10% per-side margin on 8.0 height must produce 9.6, got ${v?.height}`);
+        }
+      },
+      {
+        name: 'BOXVIEW auto-increments VIEW3 past VIEW1/VIEW2, rejects non-rectangular parallelogram, and aligns rotated rectangle',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.tables.VIEW.set('VIEW1', { name: 'VIEW1', center: [0, 0, 0], height: 10, width: 10, dxf: [[0, 'VIEW'], [2, 'VIEW1'], [40, 10], [41, 10], [10, [0, 0, 0]]] });
+          db.tables.VIEW.set('VIEW2', { name: 'VIEW2', center: [0, 0, 0], height: 10, width: 10, dxf: [[0, 'VIEW'], [2, 'VIEW2'], [40, 10], [41, 10], [10, [0, 0, 0]]] });
+          // Non-rectangular parallelogram (skewed 20 deg) at (0,0)
+          db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 1], [90, 4], [10, [0, 0]], [10, [10, 0]], [10, [14, 10]], [10, [4, 10]]]);
+          // Valid 45-degree rotated 10x10 square centered at (50, 50)
+          const r = 5 * Math.SQRT2;
+          db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 1], [90, 4], [10, [50, 50 - r]], [10, [50 + r, 50]], [10, [50, 50 + r]], [10, [50 - r, 50]]]);
+        },
+        answers: () => [{ point: [0, 0, 0] }, { point: [50, 50 - 5 * Math.SQRT2, 0] }, { empty: true }],
+        verify: (res, s, db) => {
+          assert(db.tables.VIEW.has('VIEW3'), `Expected auto-named VIEW3 past VIEW1/VIEW2, got [${[...db.tables.VIEW.keys()]}]`);
+          assert(res.output.includes('not a rectangle') || res.output.includes('90'), `Expected rejection of skewed parallelogram: ${res.output}`);
+          const v3 = db.tables.VIEW.get('VIEW3');
+          assert(approx(v3.height, 10.0, 0.05), `Rotated 10x10 square must yield height ~10.0, got ${v3.height}`);
         }
       }
     ],
@@ -2433,3 +2571,14 @@ export const SPECS_PART_2 = {
     edgeCases: []
   }
 };
+
+// Verify pickfirst selection is cleared (sssetfirst nil nil) on editing commands that start with impliedSelection
+for (const cmd of ['MPM', 'JOINRIGHTANGLES', 'BLKZERO', 'BRKALL', 'BRKSPINE', 'MIDPOINTCONNECT', 'PLDIVIDE', 'PLNSPLIT', 'PLSPLIT', 'TWINOFFSET', 'TXT2DIM']) {
+  const sp = SPECS_PART_2[cmd];
+  if (!sp || !sp.verify) continue;
+  const origVerify = sp.verify;
+  sp.verify = (res, s, db) => {
+    origVerify(res, s, db);
+    assert(db.impliedSelection.length === 0, `${cmd} must clear pickfirst selection via (sssetfirst nil nil), left ${db.impliedSelection.length}`);
+  };
+}

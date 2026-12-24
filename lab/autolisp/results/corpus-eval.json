@@ -1,55 +1,55 @@
 {
-  "generatedAt": "2026-12-24T06:08:53.351Z",
-  "label": "iter-13-wave4-1346-longtail-complete",
-  "durationMs": 20262,
+  "generatedAt": "2026-12-24T07:16:10.837Z",
+  "label": "iter-19-defun-dup-explodable-lweight-selectsimilar",
+  "durationMs": 36584,
   "overall": {
-    "total": 1346,
-    "parsed": 1338,
-    "parsedPct": 99.4,
-    "loaded": 1205,
-    "loadedPct": 89.5,
-    "filesWithCommands": 965,
-    "commandsRun": 642,
-    "commandsRunPctOfWithCmds": 66.5,
-    "outcomesProven": 508,
-    "outcomesProvenPctOfWithCmds": 52.6,
-    "outcomesProvenPctOfTotal": 37.7
+    "total": 2143,
+    "parsed": 2122,
+    "parsedPct": 99,
+    "loaded": 1944,
+    "loadedPct": 90.7,
+    "filesWithCommands": 1578,
+    "commandsRun": 1145,
+    "commandsRunPctOfWithCmds": 72.6,
+    "outcomesProven": 938,
+    "outcomesProvenPctOfWithCmds": 59.4,
+    "outcomesProvenPctOfTotal": 43.8
   },
   "dev80": {
-    "total": 1086,
-    "parsed": 1080,
-    "parsedPct": 99.4,
-    "loaded": 978,
-    "loadedPct": 90.1,
-    "filesWithCommands": 772,
-    "commandsRun": 518,
-    "commandsRunPctOfWithCmds": 67.1,
-    "outcomesProven": 410,
-    "outcomesProvenPctOfWithCmds": 53.1,
-    "outcomesProvenPctOfTotal": 37.8
+    "total": 1734,
+    "parsed": 1719,
+    "parsedPct": 99.1,
+    "loaded": 1581,
+    "loadedPct": 91.2,
+    "filesWithCommands": 1277,
+    "commandsRun": 928,
+    "commandsRunPctOfWithCmds": 72.7,
+    "outcomesProven": 763,
+    "outcomesProvenPctOfWithCmds": 59.7,
+    "outcomesProvenPctOfTotal": 44
   },
   "heldOut20": {
-    "total": 260,
-    "parsed": 258,
-    "parsedPct": 99.2,
-    "loaded": 227,
-    "loadedPct": 87.3,
-    "filesWithCommands": 193,
-    "commandsRun": 124,
-    "commandsRunPctOfWithCmds": 64.2,
-    "outcomesProven": 98,
-    "outcomesProvenPctOfWithCmds": 50.8,
-    "outcomesProvenPctOfTotal": 37.7
+    "total": 409,
+    "parsed": 403,
+    "parsedPct": 98.5,
+    "loaded": 363,
+    "loadedPct": 88.8,
+    "filesWithCommands": 301,
+    "commandsRun": 217,
+    "commandsRunPctOfWithCmds": 72.1,
+    "outcomesProven": 175,
+    "outcomesProvenPctOfWithCmds": 58.1,
+    "outcomesProvenPctOfTotal": 42.8
   },
   "devErrorKinds": {
-    "CMD_ERROR": 95,
-    "CMD_UNSUPPORTED": 166,
-    "LOAD_LISP_ERROR": 45,
-    "LOAD_UNSUPPORTED": 51,
-    "CMD_STEP_LIMIT": 31,
-    "PARSE_ERROR": 6,
-    "LOAD_STEP_LIMIT": 4,
-    "LOAD_EXIT": 2
+    "CMD_ERROR": 155,
+    "CMD_UNSUPPORTED": 218,
+    "LOAD_LISP_ERROR": 63,
+    "LOAD_UNSUPPORTED": 66,
+    "CMD_STEP_LIMIT": 46,
+    "PARSE_ERROR": 15,
+    "LOAD_STEP_LIMIT": 6,
+    "LOAD_EXIT": 3
   },
   "topMissingFunctionsDev80": [
     {
@@ -83,6 +83,11 @@
       "weightedScore": 8
     },
     {
+      "key": "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator)",
+      "files": 4,
+      "weightedScore": 8
+    },
+    {
       "key": "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented)",
       "files": 7,
       "weightedScore": 7
@@ -93,9 +98,19 @@
       "weightedScore": 6
     },
     {
-      "key": "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator)",
-      "files": 3,
-      "weightedScore": 6
+      "key": "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP)",
+      "files": 5,
+      "weightedScore": 5
+    },
+    {
+      "key": "FUNCTION:RC:ENV (AutoLISP function \"RC:ENV\" is not defined/implemented)",
+      "files": 5,
+      "weightedScore": 5
+    },
+    {
+      "key": "FUNCTION:LC:BEGIN-SESSION (AutoLISP function \"LC:BEGIN-SESSION\" is not defined/implemented)",
+      "files": 5,
+      "weightedScore": 5
     },
     {
       "key": "FUNCTION:JD:CLEARVARS (AutoLISP function \"JD:CLEARVARS\" is not defined/implemented)",
@@ -104,6 +119,11 @@
     },
     {
       "key": "FUNCTION:ASSERT (AutoLISP function \"ASSERT\" is not defined/implemented)",
+      "files": 4,
+      "weightedScore": 4
+    },
+    {
+      "key": "COMMAND:EXTRUDE (AutoCAD native command \"EXTRUDE\" is not implemented in emulator)",
       "files": 4,
       "weightedScore": 4
     },
@@ -123,6 +143,16 @@
       "weightedScore": 4
     },
     {
+      "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
+      "files": 4,
+      "weightedScore": 4
+    },
+    {
+      "key": "FUNCTION:GTCONFIG:GETVALUE (AutoLISP function \"GTCONFIG:GETVALUE\" is not defined/implemented)",
+      "files": 4,
+      "weightedScore": 4
+    },
+    {
       "key": "VLA-GETREMOTEFILE",
       "files": 2,
       "weightedScore": 4
@@ -138,9 +168,9 @@
       "weightedScore": 4
     },
     {
-      "key": "COMMAND:EXTRUDE (AutoCAD native command \"EXTRUDE\" is not implemented in emulator)",
-      "files": 3,
-      "weightedScore": 3
+      "key": "FUNCTION:GETPTTRANS (AutoLISP function \"GETPTTRANS\" is not defined/implemented)",
+      "files": 2,
+      "weightedScore": 4
     },
     {
       "key": "COMMAND:ЯЩИК (AutoCAD native command \"ЯЩИК\" is not implemented in emulator)",
@@ -171,36 +201,6 @@
       "key": "FUNCTION:RTD (AutoLISP function \"RTD\" is not defined/implemented)",
       "files": 2,
       "weightedScore": 2
-    },
-    {
-      "key": "FUNCTION:DT:PRINTVAR (AutoLISP function \"DT:PRINTVAR\" is not defined/implemented)",
-      "files": 2,
-      "weightedScore": 2
-    },
-    {
-      "key": "FUNCTION:DEFSUITE (AutoLISP function \"DEFSUITE\" is not defined/implemented)",
-      "files": 2,
-      "weightedScore": 2
-    },
-    {
-      "key": "FUNCTION:DEFINE-CLASS (AutoLISP function \"DEFINE-CLASS\" is not defined/implemented)",
-      "files": 2,
-      "weightedScore": 2
-    },
-    {
-      "key": "WSCRIPT.SHELL.POPUP",
-      "files": 2,
-      "weightedScore": 2
-    },
-    {
-      "key": "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP)",
-      "files": 2,
-      "weightedScore": 2
-    },
-    {
-      "key": "FUNCTION:CAB:RECORDCOMMAND (AutoLISP function \"CAB:RECORDCOMMAND\" is not defined/implemented)",
-      "files": 2,
-      "weightedScore": 2
     }
   ],
   "topTenMissingFunctions": [
@@ -210,10 +210,10 @@
     "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented) (9 dev files)",
     "FUNCTION:RUN-SUITE (AutoLISP function \"RUN-SUITE\" is not defined/implemented) (8 dev files)",
     "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (8 dev files)",
+    "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (4 dev files)",
     "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented) (7 dev files)",
     "FUNCTION:DTR (AutoLISP function \"DTR\" is not defined/implemented) (6 dev files)",
-    "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (3 dev files)",
-    "FUNCTION:JD:CLEARVARS (AutoLISP function \"JD:CLEARVARS\" is not defined/implemented) (4 dev files)"
+    "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP) (5 dev files)"
   ],
-  "sandboxExternalCallsBlocked": 4
+  "sandboxExternalCallsBlocked": 5
 }

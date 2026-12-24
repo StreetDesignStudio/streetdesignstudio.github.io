@@ -496,6 +496,17 @@ async function collectFromGitHub() {
       { q: 'vlisp OR "visual-lisp" in:name,description,topics', sort: 'stars', page: 1 },
       { q: 'civil3d OR autocad-civil OR topography lisp', sort: 'stars', page: 1 },
       { q: 'autocad blocks OR layers OR text OR hatch lisp', sort: 'updated', page: 1 }
+    ],
+    6: [
+      { q: 'autolisp in:name,description,topics', sort: 'stars', page: 5 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'stars', page: 5 },
+      { q: 'autolisp in:name,description,topics', sort: 'updated', page: 3 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'updated', page: 3 },
+      { q: 'autocad survey OR gis OR road OR pipe OR drainage lisp', sort: 'stars', page: 1 },
+      { q: 'autocad architecture OR structural OR rebar OR steel lisp', sort: 'stars', page: 1 },
+      { q: 'autocad mep OR electrical OR hvac OR duct lisp', sort: 'stars', page: 1 },
+      { q: 'autocad dimension OR annotation OR polyline OR table lisp', sort: 'stars', page: 1 },
+      { q: 'bricscad OR draftSight OR intellicad lisp', sort: 'stars', page: 1 }
     ]
   };
   const queries = waveQueries[WAVE] || waveQueries[1];
@@ -510,8 +521,9 @@ async function collectFromGitHub() {
   }
   let searchCalls = 0;
   let coreCalls = 0;
+  const skipSearch = process.argv.includes('--skip-search');
 
-  for (const item of queries) {
+  for (const item of (skipSearch ? [] : queries)) {
     if (searchCalls >= 9) break;
     const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(item.q)}&sort=${item.sort}&per_page=30&page=${item.page}`;
     try {
