@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T21:30:22.245Z",
-  "totalPatches": 8,
-  "verifiedPatches": 8,
+  "generatedAt": "2026-12-24T06:08:20.605Z",
+  "totalPatches": 9,
+  "verifiedPatches": 9,
   "allVerified": true,
   "note": "Patches are stored strictly in lab/autolisp/patches/ and applied in memory only. Tracked repo source files under public/ remain completely unmodified.",
   "patches": [
@@ -70,6 +70,41 @@
           "after": {
             "status": "PASS",
             "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        }
+      ]
+    },
+    {
+      "command": "DYNBUILD",
+      "patchFile": "lab/autolisp/patches/DYNBUILD.patch",
+      "verified": true,
+      "targets": [
+        {
+          "file": "build-kit/dynamic/DYNBUILD.lsp",
+          "scope": "single",
+          "hunks": 2,
+          "before": {
+            "status": "FAIL",
+            "reason": "DYNTEST: DYNTEST expected 4 PASS / 0 FAIL, got 2 PASS / 2 FAIL (  FAIL CROSSWALK CONTINENTAL  visibility 0/0  properties: ;   FAIL LANE WORD  visibility 0/15  properties: ); DYNONE: DYNONE expected PASS LANE WORD 15/15, got:\n---- DYNBUILD v6  2026-12-23 09:29  AutoCAD 24.3s (LMS Tech)\nfamily LANE WORD (15 states)\n    STEP rotation stopped: bad argument type: numberp: nil (*)\n    STEP visibility stopped: bad argument type: numberp: nil (*)\n  FAIL LANE WORD  visibility 0/15  properties: \n1 families built, 0 stopped. Check the PASS / FAIL lines above, then SAVE and send the drawing.\n; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode; DYNSWAP: DYNSWAP must set visibility state to \"BIKE\", got \"ONLY\""
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "DYNTEST: PASS; DYNONE: PASS; DYNBUILD: PASS; DYNSWAP: PASS"
+          },
+          "flipped": true
+        },
+        {
+          "file": "data/reference/pre-root-migration-20261130/DYNBUILD.lsp",
+          "scope": "suite",
+          "hunks": 2,
+          "before": {
+            "status": "FAIL",
+            "reason": "DYNTEST: DYNTEST expected 4 PASS / 0 FAIL, got 2 PASS / 2 FAIL (  FAIL CROSSWALK CONTINENTAL  visibility 0/0  properties: ;   FAIL LANE WORD  visibility 0/15  properties: ); DYNONE: DYNONE expected PASS LANE WORD 15/15, got:\n---- DYNBUILD v6  2026-12-23 09:29  AutoCAD 24.3s (LMS Tech)\nfamily LANE WORD (15 states)\n    STEP rotation stopped: bad argument type: numberp: nil (*)\n    STEP visibility stopped: bad argument type: numberp: nil (*)\n  FAIL LANE WORD  visibility 0/15  properties: \n1 families built, 0 stopped. Check the PASS / FAIL lines above, then SAVE and send the drawing.\n; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode; DYNSWAP: DYNSWAP must set visibility state to \"BIKE\", got \"ONLY\""
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "DYNTEST: PASS; DYNONE: PASS; DYNBUILD: PASS; DYNSWAP: PASS"
           },
           "flipped": true
         }

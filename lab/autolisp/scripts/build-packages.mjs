@@ -33,6 +33,11 @@ fs.mkdirSync(PKG_ROOT, { recursive: true });
 function transformEsmToCjs(src, modId, resolveId) {
   let code = src;
 
+  // Replace `import * as ns from '...';`
+  code = code.replace(/import\s*\*\s*as\s+([A-Za-z0-9_$]+)\s+from\s+['"]([^'"]+)['"]\s*;?/g, (_, ns, spec) => {
+    return `const ${ns} = __req(${JSON.stringify(resolveId(modId, spec))});`;
+  });
+
   // Replace multi-line and single-line `import { ... } from '...';`
   code = code.replace(/import\s*\{([\s\S]*?)\}\s*from\s*['"]([^'"]+)['"]\s*;?/g, (_, names, spec) => {
     const mapped = names
@@ -42,6 +47,14 @@ function transformEsmToCjs(src, modId, resolveId) {
       .map(s => s.replace(/\s+as\s+/, ': '))
       .join(', ');
     return `const { ${mapped} } = __req(${JSON.stringify(resolveId(modId, spec))});`;
+  });
+
+  // Replace `export { a as b, c };` (such as minified vendor ESM bundles like acad-ts.min.js)
+  code = code.replace(/export\s*\{([^}]+)\}\s*;?/g, (_, list) => {
+    return list.split(',').map(item => item.trim()).filter(Boolean).map(item => {
+      const m = item.match(/^([A-Za-z0-9_$]+)\s+as\s+([A-Za-z0-9_$]+)$/);
+      return m ? `exports.${m[2]}=${m[1]};` : `exports.${item}=${item};`;
+    }).join('');
   });
 
   // Replace import.meta.url and dynamic import('./worker.mjs') for classic standalone script compatibility
@@ -61,15 +74,22 @@ function transformEsmToCjs(src, modId, resolveId) {
 
 function buildInlineEngineBundle() {
   const modules = [
+    'vendor/acad-ts.min.js',
     'engine/types.mjs',
     'engine/reader.mjs',
     'engine/geometry.mjs',
     'engine/vfs.mjs',
     'engine/database.mjs',
+    'engine/dynamic-blocks.mjs',
     'engine/selection.mjs',
     'engine/dxf.mjs',
+    'engine/dwg-codec.mjs',
+    'engine/adodb.mjs',
+    'engine/xref.mjs',
+    'engine/export-layout.mjs',
     'engine/dcl.mjs',
     'engine/activex.mjs',
+    'engine/reactors.mjs',
     'engine/commands.mjs',
     'engine/interactive-commands.mjs',
     'engine/builtins.mjs',
@@ -709,14 +729,15 @@ Zero external network access is required.
 | \`90\` | MTEXT background mask (\`1\`=On, \`3\`=Drawing bg) / VIEWPORT status flags (\`16384\`=Locked) |
 | \`410\` | Layout tab name (\`Model\`, \`Layout1\`, etc.) |
 
-## 3. Supported ActiveX / Curve / DCL / Native Commands
-- **Core AutoLISP & Visual LISP (~300+ functions):** Full reader/evaluator with dynamic scope, \`/\` locals, integer vs real math, \`boole\`, \`cvunit\`, \`osnap\`, \`inters\`, \`trans\` (WCS/UCS/OCS), \`rtos\`/\`angtos\`, \`wcmatch\`, \`defun-q-list-ref/set\`, \`atoms-family\`, \`dictadd/dictsearch/dictrename/dictremove\`, \`nentselp\`, \`ssnamex\`, \`vl-*\`, \`vl-bb-*\`, isolated \`vl-registry-*\`, \`vlax-ldata-*\`, and isolated VFS I/O.
-- **ActiveX creation & transforms:** \`vla-AddLine\`, \`AddCircle\`, \`AddArc\`, \`AddLightWeightPolyline\`, \`AddPolyline\`, \`AddPoint\`, \`AddEllipse\`, \`AddSpline\`, \`AddText\`, \`AddMText\`, \`AddMLeader\`, \`AddDimAligned\`, \`AddDimRotated\`, \`AddRay\`, \`AddXline\`, \`AddHatch\`, \`InsertBlock\`, \`TransformBy\` (4x4 matrix), \`Move\`, \`Rotate\`, \`ScaleEntity\`, \`Mirror\`, \`Copy\`, \`Offset\`, \`Explode\`, \`ArrayRectangular\`, \`ArrayPolar\`, \`GetBoundingBox\`, \`IntersectWith\`, \`GetBulge\`/\`SetBulge\`, \`GetWidth\`/\`SetWidth\`, \`AddVertex\`.
-- **Curve math (complete \`vlax-curve-*\` API):** \`getStartPoint\`, \`getEndPoint\`, \`getStartParam\`, \`getEndParam\`, \`getPointAtParam\`, \`getParamAtPoint\`, \`getDistAtParam\`, \`getParamAtDist\`, \`getDistAtPoint\`, \`getPointAtDist\`, \`getFirstDeriv\`, \`getSecondDeriv\`, \`getClosestPointTo\`, \`getClosestPointToProjection\`, \`getArea\`, \`isClosed\`, \`isPlanar\`, \`isPeriodic\` across LINE, ARC, CIRCLE, bulged LWPOLYLINE, ELLIPSE, and SPLINE.
-- **Native AutoCAD commands (80+ state machines + interactive Drafting Desk prompts):** \`LINE\`, \`PLINE\`, \`ARC\`, \`CIRCLE\`, \`RECTANG\`, \`POLYGON\`, \`ELLIPSE\`, \`SPLINE\`, \`POINT\`, \`DONUT\`, \`XLINE\`, \`RAY\`, \`SOLID\`, \`TEXT\`, \`MTEXT\`, \`HATCH\`, \`MLEADER\`, \`LEADER\`, \`DIMLINEAR\`, \`DIMALIGNED\`, \`DIMRADIUS\`, \`DIMDIAMETER\`, \`DIMANGULAR\`, \`MOVE\`, \`COPY\`, \`ROTATE\`, \`SCALE\`, \`MIRROR\`, \`OFFSET\`, \`TRIM\`, \`EXTEND\`, \`BREAK\`, \`FILLET\`, \`CHAMFER\`, \`JOIN\`, \`EXPLODE\`, \`PEDIT\`, \`STRETCH\`, \`LENGTHEN\`, \`DIVIDE\`, \`MEASURE\`, \`ARRAY\`, \`ALIGN\`, \`ERASE\`, \`CHPROP\`, \`CHANGE\`, \`MATCHPROP\`, \`LAYER\`, \`VPLAYER\`, \`BLOCK\`, \`INSERT\`, \`BURST\`, \`OVERKILL\`, \`FLATTEN\`, \`PURGE\`, \`COPYBASE\`, \`PASTECLIP\`, \`PASTEORIG\`, \`UCS\`, \`PLAN\`, \`VIEW\`, \`ZOOM\`, \`LAYOUT\`, \`MVIEW\`, \`MSPACE\`, \`PSPACE\`, \`CHSPACE\`, \`DRAWORDER\`, \`TEXTTOFRONT\`, \`HATCHTOBACK\`, \`UNDO\`, \`RENAME\`, \`QSAVE\`, \`XREF\` (\`_Detach\`).
-- **AutoCAD-standard ASCII DXF round-trip:** Exports angles in degrees and imports degrees -> radians (matching native AutoCAD DXF), preserving XData (\`1001\`..\`1071\`), \`APPID\`, \`LAYER\`, \`BLOCK\`, \`STYLE\`, \`LTYPE\`, and Paper Space viewports.
-- **DCL dialogs:** \`load_dialog\`, \`new_dialog\`, \`start_list\`, \`add_list\`, \`end_list\`, \`action_tile\`, \`set_tile\`, \`get_tile\`, \`mode_tile\`, \`client_data_tile\`, \`start_dialog\`, \`done_dialog\`, \`unload_dialog\`, plus vector image tile helpers (\`start_image\`, \`fill_image\`, \`vector_image\`, \`end_image\`).
-- **Honest UNSUPPORTED boundaries (zero silent no-ops):** Binary \`.dwg\` export/reload (\`vla-WBlock\`, \`EXPORTLAYOUT\`, \`vla-Reload\`, \`-XREF _Reload/_Unload/_Attach/_Overlay/_Bind\`), ObjectDBX COM (\`ObjectDBX.AxDbDocument\`), Dynamic Block Editor (\`BEDIT\`, \`-BEDIT\`, \`BPARAMETER\`, \`BACTIONTOOL\`), closed-region flood tracing (\`BOUNDARY\`), document MDI commands (\`vla-SendCommand\`, \`vla-Close\`), binary \`.sld\` slides (\`slide_image\`), Windows COM (\`ADODB.Stream\`), and external OS process launch (\`startapp\`) always stop cleanly as \`UNSUPPORTED\`.
+## 3. Supported ActiveX / Curve / DCL / Binary DWG / Dynamic Blocks / Native Commands
+- **Core AutoLISP & Visual LISP (~360+ functions):** Full reader/evaluator with dynamic scope, \`/\` locals, integer vs real math (32-bit overflow wrap), \`boole\`, \`cvunit\`, \`osnap\`, \`inters\`, \`trans\` (WCS/UCS/OCS), \`rtos\`/\`angtos\`, \`wcmatch\`, \`defun-q-list-ref/set\`, \`atoms-family\`, \`dictadd/dictsearch/dictrename/dictremove\`, \`nentselp\`, \`ssnamex\`, \`initdia\`, \`vmon\`, \`trace/untrace\`, \`vl-*\`, \`vlr-*\` reactors (18 types), \`vl-bb-*\`, isolated \`vl-registry-*\`, \`vlax-ldata-*\`, \`vlax-product-key\`, \`acet-error-init/restore\`, \`acet-ucs-get/set\`, and isolated VFS I/O.
+- **Real Binary DWG (AC1015+) & DXF Codec:** Reads and writes real binary \`.dwg\` files (via vendored MIT \`acad-ts.min.js\` + full DXF round-trip) with multi-document \`Documents.Open\`, \`ObjectDBX.AxDbDocument\` + \`vla-CopyObjects\`, \`vla-WBlock\`, \`EXPORTLAYOUT\`, and full \`-XREF\` Attach/Overlay/Reload/Unload/Detach/Bind with \`VISRETAIN\` layer state.
+- **Dynamic Block Editor:** Full \`BEDIT\`, \`BPARAMETER\` (Rotation/Linear/Flip/Visibility), \`BACTIONTOOL\` (Rotate/Flip/Stretch/Array/Move/Scale), \`-BVSTATE\`, \`BSAVE\`, \`BCLOSE\` with live evaluation graph and \`vla-GetDynamicBlockProperties\`.
+- **ActiveX / COM:** \`ModelSpace\`/\`PaperSpace\`/\`Block\` creation (\`AddLine\`, \`AddCircle\`, \`AddArc\`, \`AddLightWeightPolyline\`, \`AddPolyline\`, \`Add3DPoly\`, \`AddPoint\`, \`AddEllipse\`, \`AddSpline\`, \`AddText\`, \`AddMText\`, \`AddMLeader\`, \`AddLeader\`, \`AddDimAligned/Rotated/Radial/Diametric/Angular/Ordinate\`, \`AddRay\`, \`AddXline\`, \`AddSolid\`, \`Add3DFace\`, \`AddHatch\` + \`AppendOuterLoop/InnerLoop/Evaluate\`, \`AddAttribute\`, \`AddTable\` + full \`AcadTable\` & \`AcDbTableStyle\`, \`InsertBlock\`), \`Document.Utility\`, \`Document.Plot\`, \`Document.ActiveLayer/ActiveTextStyle/ActiveLinetype/ActiveViewport/ActiveSelectionSet/PickfirstSelectionSet\`, \`Application.Preferences\` (\`Files/Display/Profiles/...\`), \`Dictionaries\`/\`ExtensionDictionary\`/\`XRecord\`, \`AutoCAD.AcCmColor\`, sandboxed \`ADODB.Stream\`, \`Scripting.FileSystemObject\`, pure-JS \`VBScript.RegExp\`, and in-memory \`htmlfile\` clipboard.
+- **Curve math (complete \`vlax-curve-*\` API):** \`getStartPoint\`, \`getEndPoint\`, \`getStartParam\`, \`getEndParam\`, \`getPointAtParam\`, \`getParamAtPoint\`, \`getDistAtParam\`, \`getParamAtDist\`, \`getDistAtPoint\`, \`getPointAtDist\`, \`getFirstDeriv\`, \`getSecondDeriv\`, \`getClosestPointTo\`, \`getClosestPointToProjection\`, \`getArea\`, \`isClosed\`, \`isPlanar\`, \`isPeriodic\` across LINE, ARC, CIRCLE, bulged LWPOLYLINE, heavyweight POLYLINE, ELLIPSE, and SPLINE.
+- **Native AutoCAD commands (115+ state machines + transparent sysvars):** \`LINE\`, \`PLINE\`, \`3DPOLY\`, \`3DMESH\`, \`ARC\`, \`CIRCLE\`, \`RECTANG\`, \`POLYGON\`, \`ELLIPSE\`, \`SPLINE\`, \`SPLINEDIT\`, \`POINT\`, \`DONUT\`, \`XLINE\`, \`RAY\`, \`SOLID\`, \`TEXT\`, \`MTEXT\`, \`HATCH\`, \`BHATCH\`, \`BOUNDARY\`, \`BPOLY\`, \`MLEADER\`, \`LEADER\`, \`DIM\`, \`DIMLINEAR\`, \`DIMALIGNED\`, \`DIMRADIUS\`, \`DIMDIAMETER\`, \`DIMANGULAR\`, \`DIMEDIT\`, \`MOVE\`, \`COPY\`, \`ROTATE\`, \`SCALE\`, \`MIRROR\`, \`OFFSET\`, \`TRIM\`, \`EXTEND\`, \`BREAK\`, \`FILLET\`, \`CHAMFER\`, \`JOIN\`, \`EXPLODE\`, \`PEDIT\`, \`STRETCH\`, \`LENGTHEN\`, \`DIVIDE\`, \`MEASURE\`, \`ARRAY\`, \`ALIGN\`, \`ERASE\`, \`CHPROP\`, \`CHANGE\`, \`MATCHPROP\`, \`SETBYLAYER\`, \`LAYER\`, \`LAYERP\`, \`LAYDEL\`, \`VPLAYER\`, \`BLOCK\`, \`INSERT\`, \`ATTEDIT\`, \`GROUP\`, \`BURST\`, \`OVERKILL\`, \`FLATTEN\`, \`PURGE\`, \`AUDIT\`, \`COPYBASE\`, \`PASTECLIP\`, \`PASTEORIG\`, \`UCS\`, \`PLAN\`, \`VIEW\`, \`ZOOM\`, \`LAYOUT\`, \`MVIEW\`, \`MSPACE\`, \`PSPACE\`, \`CHSPACE\`, \`DRAWORDER\`, \`TEXTTOFRONT\`, \`HATCHTOBACK\`, \`UNDO\`, \`U\`, \`RENAME\`, \`SETVAR\`, \`ORTHO\`, \`SNAP\`, \`OSNAP\`, \`COLOR\`, \`STYLE\`, \`LINETYPE\`, \`AREA\`, \`ELEV\`, \`SELECT\`, \`SAVEAS\`, \`QSAVE\`, \`WBLOCK\`, \`EXPORTLAYOUT\`, \`BEDIT\`, \`BPARAMETER\`, \`BACTIONTOOL\`, \`BVSTATE\`, \`BSAVE\`, \`BCLOSE\`, \`XREF\`, \`MENULOAD\`, \`MENUUNLOAD\`.
+- **DCL dialogs:** \`load_dialog\`, \`new_dialog\` (with default action), \`start_list\`, \`add_list\`, \`end_list\`, \`action_tile\`, \`set_tile\`, \`get_tile\`, \`mode_tile\`, \`client_data_tile\`, \`start_dialog\`, \`done_dialog\`, \`unload_dialog\`, \`base.dcl\` clusters (\`ok_cancel\`, \`ok_only\`, \`ok_cancel_help_errtile\`, \`errtile\`), bidirectional radio cluster sync, and vector image tile helpers (\`start_image\`, \`fill_image\`, \`vector_image\`, \`end_image\`).
+- **Honest UNSUPPORTED boundaries (zero silent no-ops):** ACIS 3D solid modeling (\`CYLINDER\`, \`EXTRUDE\`, \`UNION\`, \`SOLPROF\`), VBA macro host (\`vl-vbarun\`), asynchronous MDI queue (\`vla-SendCommand\`), binary \`.sld\` slides (\`slide_image\`), network downloads (\`Utility.GetRemoteFile\`), and host OS shell/COM (\`Shell.Application\`, \`CAO.dbConnect\`, \`Excel.Application\`) stop honestly as \`UNSUPPORTED\` (and \`startapp\`/\`WScript.Shell\` are recorded without executing).
 
 ## 4. Documented Emulator Assumptions
 ${assumptions.replace(/https?:\/\/\S+/g, '[Autodesk AutoLISP Documentation]')}
@@ -759,9 +780,12 @@ function buildSkillPackage({ pkgDirName, platform, offline, standaloneHtmlPath }
   fs.mkdirSync(fixturesDir, { recursive: true });
   fs.mkdirSync(refDir, { recursive: true });
 
-  // Copy portable CLI runner + complete zero-dependency JS engine
+  // Copy portable CLI runner + complete zero-dependency JS engine + MIT DWG codec vendor bundle
   fs.copyFileSync(path.join(LAB_ROOT, 'scripts/portable-run-lisp.mjs'), path.join(scriptsDir, 'run-lisp.mjs'));
   copyDirContents(path.join(LAB_ROOT, 'engine'), engineDir, (n) => n.endsWith('.mjs'));
+  const vendorDir = path.join(scriptsDir, 'vendor');
+  fs.mkdirSync(vendorDir, { recursive: true });
+  copyDirContents(path.join(LAB_ROOT, 'vendor'), vendorDir, (n) => n.endsWith('.js') || n.endsWith('.txt') || n.endsWith('.md'));
 
   // Copy DXF fixtures + load-fixture.mjs
   copyDirContents(path.join(LAB_ROOT, 'fixtures'), fixturesDir, (n) => n.endsWith('.dxf') || n === 'load-fixture.mjs');

@@ -70,6 +70,8 @@ const conformancePath = path.join(LAB_ROOT, 'results/conformance.json');
 const conformance = fs.existsSync(conformancePath) ? JSON.parse(fs.readFileSync(conformancePath, 'utf8')) : null;
 const patchVerPath = path.join(LAB_ROOT, 'results/patch-verification.json');
 const patchVerification = fs.existsSync(patchVerPath) ? JSON.parse(fs.readFileSync(patchVerPath, 'utf8')) : null;
+const corpusEvalPath = path.join(LAB_ROOT, 'results/corpus-eval.json');
+const corpusEval = fs.existsSync(corpusEvalPath) ? JSON.parse(fs.readFileSync(corpusEvalPath, 'utf8')) : null;
 
 function proofLevelForPct(pct) {
   if (pct == null || Number.isNaN(pct)) return 'Partial';
@@ -338,6 +340,15 @@ const bundle = {
         totalPatches: patchVerification.totalPatches,
         verifiedPatches: patchVerification.verifiedPatches,
         results: patchVerification.results
+      }
+    : null,
+  corpusEval: corpusEval
+    ? {
+        label: corpusEval.label,
+        overall: corpusEval.overall,
+        dev80: corpusEval.dev80,
+        heldOut20: corpusEval.heldOut20,
+        sandboxExternalCallsBlocked: corpusEval.sandboxExternalCallsBlocked
       }
     : null,
   findings

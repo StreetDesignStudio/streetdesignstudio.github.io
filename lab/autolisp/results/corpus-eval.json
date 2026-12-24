@@ -1,56 +1,62 @@
 {
-  "generatedAt": "2026-12-24T05:16:02.620Z",
-  "label": "iter-4-wave2-expanded",
-  "durationMs": 7447,
+  "generatedAt": "2026-12-24T06:08:53.351Z",
+  "label": "iter-13-wave4-1346-longtail-complete",
+  "durationMs": 20262,
   "overall": {
-    "total": 649,
-    "parsed": 645,
+    "total": 1346,
+    "parsed": 1338,
     "parsedPct": 99.4,
-    "loaded": 573,
-    "loadedPct": 88.3,
-    "filesWithCommands": 410,
-    "commandsRun": 226,
-    "commandsRunPctOfWithCmds": 55.1,
-    "outcomesProven": 176,
-    "outcomesProvenPctOfWithCmds": 42.9,
-    "outcomesProvenPctOfTotal": 27.1
+    "loaded": 1205,
+    "loadedPct": 89.5,
+    "filesWithCommands": 965,
+    "commandsRun": 642,
+    "commandsRunPctOfWithCmds": 66.5,
+    "outcomesProven": 508,
+    "outcomesProvenPctOfWithCmds": 52.6,
+    "outcomesProvenPctOfTotal": 37.7
   },
   "dev80": {
-    "total": 533,
-    "parsed": 531,
-    "parsedPct": 99.6,
-    "loaded": 472,
-    "loadedPct": 88.6,
-    "filesWithCommands": 329,
-    "commandsRun": 179,
-    "commandsRunPctOfWithCmds": 54.4,
-    "outcomesProven": 140,
-    "outcomesProvenPctOfWithCmds": 42.6,
-    "outcomesProvenPctOfTotal": 26.3
+    "total": 1086,
+    "parsed": 1080,
+    "parsedPct": 99.4,
+    "loaded": 978,
+    "loadedPct": 90.1,
+    "filesWithCommands": 772,
+    "commandsRun": 518,
+    "commandsRunPctOfWithCmds": 67.1,
+    "outcomesProven": 410,
+    "outcomesProvenPctOfWithCmds": 53.1,
+    "outcomesProvenPctOfTotal": 37.8
   },
   "heldOut20": {
-    "total": 116,
-    "parsed": 114,
-    "parsedPct": 98.3,
-    "loaded": 101,
-    "loadedPct": 87.1,
-    "filesWithCommands": 81,
-    "commandsRun": 47,
-    "commandsRunPctOfWithCmds": 58,
-    "outcomesProven": 36,
-    "outcomesProvenPctOfWithCmds": 44.4,
-    "outcomesProvenPctOfTotal": 31
+    "total": 260,
+    "parsed": 258,
+    "parsedPct": 99.2,
+    "loaded": 227,
+    "loadedPct": 87.3,
+    "filesWithCommands": 193,
+    "commandsRun": 124,
+    "commandsRunPctOfWithCmds": 64.2,
+    "outcomesProven": 98,
+    "outcomesProvenPctOfWithCmds": 50.8,
+    "outcomesProvenPctOfTotal": 37.7
   },
   "devErrorKinds": {
-    "CMD_ERROR": 49,
-    "LOAD_LISP_ERROR": 31,
-    "LOAD_UNSUPPORTED": 26,
-    "CMD_UNSUPPORTED": 106,
-    "CMD_STEP_LIMIT": 14,
-    "PARSE_ERROR": 2,
-    "LOAD_STEP_LIMIT": 2
+    "CMD_ERROR": 95,
+    "CMD_UNSUPPORTED": 166,
+    "LOAD_LISP_ERROR": 45,
+    "LOAD_UNSUPPORTED": 51,
+    "CMD_STEP_LIMIT": 31,
+    "PARSE_ERROR": 6,
+    "LOAD_STEP_LIMIT": 4,
+    "LOAD_EXIT": 2
   },
   "topMissingFunctionsDev80": [
+    {
+      "key": "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented)",
+      "files": 22,
+      "weightedScore": 22
+    },
     {
       "key": "FUNCTION:GETDIR (AutoLISP function \"GETDIR\" is not defined/implemented)",
       "files": 20,
@@ -62,18 +68,33 @@
       "weightedScore": 15
     },
     {
-      "key": "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented)",
-      "files": 7,
-      "weightedScore": 7
+      "key": "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented)",
+      "files": 9,
+      "weightedScore": 9
     },
     {
-      "key": "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented)",
+      "key": "FUNCTION:RUN-SUITE (AutoLISP function \"RUN-SUITE\" is not defined/implemented)",
+      "files": 8,
+      "weightedScore": 8
+    },
+    {
+      "key": "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented)",
+      "files": 8,
+      "weightedScore": 8
+    },
+    {
+      "key": "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented)",
       "files": 7,
       "weightedScore": 7
     },
     {
       "key": "FUNCTION:DTR (AutoLISP function \"DTR\" is not defined/implemented)",
       "files": 6,
+      "weightedScore": 6
+    },
+    {
+      "key": "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator)",
+      "files": 3,
       "weightedScore": 6
     },
     {
@@ -92,6 +113,16 @@
       "weightedScore": 4
     },
     {
+      "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
+      "files": 4,
+      "weightedScore": 4
+    },
+    {
+      "key": "FUNCTION:ENVIRONMENT (AutoLISP function \"ENVIRONMENT\" is not defined/implemented)",
+      "files": 4,
+      "weightedScore": 4
+    },
+    {
       "key": "VLA-GETREMOTEFILE",
       "files": 2,
       "weightedScore": 4
@@ -102,12 +133,32 @@
       "weightedScore": 4
     },
     {
-      "key": "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator)",
+      "key": "VLA-GETTEXT (AcDbLine.GETTEXT)",
       "files": 2,
       "weightedScore": 4
     },
     {
+      "key": "COMMAND:EXTRUDE (AutoCAD native command \"EXTRUDE\" is not implemented in emulator)",
+      "files": 3,
+      "weightedScore": 3
+    },
+    {
       "key": "COMMAND:ЯЩИК (AutoCAD native command \"ЯЩИК\" is not implemented in emulator)",
+      "files": 3,
+      "weightedScore": 3
+    },
+    {
+      "key": "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented)",
+      "files": 3,
+      "weightedScore": 3
+    },
+    {
+      "key": "FUNCTION:VARIANT-VALUE (AutoLISP function \"VARIANT-VALUE\" is not defined/implemented)",
+      "files": 3,
+      "weightedScore": 3
+    },
+    {
+      "key": "FUNCTION:C:NORMAL (AutoLISP function \"C:NORMAL\" is not defined/implemented)",
       "files": 3,
       "weightedScore": 3
     },
@@ -127,7 +178,7 @@
       "weightedScore": 2
     },
     {
-      "key": "FUNCTION:RUN-SUITE (AutoLISP function \"RUN-SUITE\" is not defined/implemented)",
+      "key": "FUNCTION:DEFSUITE (AutoLISP function \"DEFSUITE\" is not defined/implemented)",
       "files": 2,
       "weightedScore": 2
     },
@@ -137,82 +188,32 @@
       "weightedScore": 2
     },
     {
-      "key": "COM:VBSCRIPT.REGEXP (Windows COM object \"VBScript.RegExp\" is not available in the emulator)",
+      "key": "WSCRIPT.SHELL.POPUP",
       "files": 2,
       "weightedScore": 2
     },
     {
-      "key": "COMMAND:BOUNDARY",
+      "key": "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP)",
       "files": 2,
       "weightedScore": 2
     },
     {
-      "key": "COMMAND:BOUNDARY (Ray-cast closed region boundary detection requires native AutoCAD)",
+      "key": "FUNCTION:CAB:RECORDCOMMAND (AutoLISP function \"CAB:RECORDCOMMAND\" is not defined/implemented)",
       "files": 2,
-      "weightedScore": 2
-    },
-    {
-      "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
-      "files": 2,
-      "weightedScore": 2
-    },
-    {
-      "key": "FUNCTION:VLAX-CATCH-ALL-APPLY (AutoLISP function \"VLAX-CATCH-ALL-APPLY\" is not defined/implemented)",
-      "files": 1,
-      "weightedScore": 2
-    },
-    {
-      "key": "VLA-GET-DESCRIPTION (Layer.DESCRIPTION)",
-      "files": 1,
-      "weightedScore": 2
-    },
-    {
-      "key": "VLA-PUT-DESCRIPTION (Layer.DESCRIPTION)",
-      "files": 1,
-      "weightedScore": 2
-    },
-    {
-      "key": "FUNCTION:VLAX-CURVE-GETPERIMETER (AutoLISP function \"VLAX-CURVE-GETPERIMETER\" is not defined/implemented)",
-      "files": 1,
-      "weightedScore": 2
-    },
-    {
-      "key": "VLA-ADDSOLID",
-      "files": 1,
-      "weightedScore": 2
-    },
-    {
-      "key": "VLA-ADDSOLID (MODELSPACE.ADDSOLID)",
-      "files": 1,
-      "weightedScore": 2
-    },
-    {
-      "key": "FUNCTION:COUNTBLOCKSBYATTRIBVALUE (AutoLISP function \"COUNTBLOCKSBYATTRIBVALUE\" is not defined/implemented)",
-      "files": 1,
-      "weightedScore": 2
-    },
-    {
-      "key": "COM:AUTOCAD.ACCMCOLOR.24 (vla-GetInterfaceObject \"AutoCAD.AcCmColor.24\" is not implemented in emulator)",
-      "files": 1,
-      "weightedScore": 2
-    },
-    {
-      "key": "VLA-GET-ACTIVESPACE (Document.ACTIVESPACE)",
-      "files": 1,
       "weightedScore": 2
     }
   ],
   "topTenMissingFunctions": [
+    "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented) (22 dev files)",
     "FUNCTION:GETDIR (AutoLISP function \"GETDIR\" is not defined/implemented) (20 dev files)",
     "FUNCTION:INCLUDE (AutoLISP function \"INCLUDE\" is not defined/implemented) (15 dev files)",
+    "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented) (9 dev files)",
+    "FUNCTION:RUN-SUITE (AutoLISP function \"RUN-SUITE\" is not defined/implemented) (8 dev files)",
+    "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (8 dev files)",
     "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented) (7 dev files)",
-    "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented) (7 dev files)",
     "FUNCTION:DTR (AutoLISP function \"DTR\" is not defined/implemented) (6 dev files)",
-    "FUNCTION:JD:CLEARVARS (AutoLISP function \"JD:CLEARVARS\" is not defined/implemented) (4 dev files)",
-    "FUNCTION:ASSERT (AutoLISP function \"ASSERT\" is not defined/implemented) (4 dev files)",
-    "FUNCTION:C3D:TXTH (AutoLISP function \"C3D:TXTH\" is not defined/implemented) (4 dev files)",
-    "VLA-GETREMOTEFILE (2 dev files)",
-    "VLA-GETREMOTEFILE (Utility.GETREMOTEFILE) (2 dev files)"
+    "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (3 dev files)",
+    "FUNCTION:JD:CLEARVARS (AutoLISP function \"JD:CLEARVARS\" is not defined/implemented) (4 dev files)"
   ],
-  "sandboxExternalCallsBlocked": 2
+  "sandboxExternalCallsBlocked": 4
 }

@@ -188,10 +188,11 @@ export class VirtualFileSystem {
   findFile(name) {
     const norm = this.normalize(name);
     if (this.exists(norm)) return this.files.get(norm.toLowerCase()).path;
-    // Also check bare name in search paths
-    if (!/[\\/]/.test(name)) {
+    // Also check relative names and subpaths across support search paths (per AutoCAD findfile spec)
+    if (!/^[a-zA-Z]:[\\/]/.test(name)) {
+      const cleanRel = String(name).replace(/^[\\/]+/, '');
       for (const dir of this.searchPaths) {
-        const cand = this.normalize(dir + '\\' + name);
+        const cand = this.normalize(dir + '\\' + cleanRel);
         if (this.exists(cand)) return this.files.get(cand.toLowerCase()).path;
       }
     }

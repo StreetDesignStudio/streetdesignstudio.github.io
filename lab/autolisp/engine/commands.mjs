@@ -79,6 +79,10 @@ function collectEntityIdsFromArgs(db, args, idxRef) {
     } else if (a.tag === 'ENAME') {
       if (!ids.includes(a.id)) ids.push(a.id);
       idxRef.i++;
+    } else if (a.tag === 'CONS' && a.car?.tag === 'ENAME') {
+      // AutoCAD commands accept an (entsel) return pair (ename point) directly at Select objects: prompts
+      if (!ids.includes(a.car.id)) ids.push(a.car.id);
+      idxRef.i++;
     } else if (a.tag === 'STR') {
       const t = normToken(a);
       if (t === 'ALL') {
@@ -455,7 +459,7 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       db.setSysvar('CMDACTIVE', 0);
       return isCmdf ? T_SYM : NIL;
     }
-    // Check if this call closes the active PEDIT command (bare "" or "_X")
+    // Check if this call closes the active multi-call command (PEDIT / 3DPOLY / PLINE / LINE)
     if (session.activeCommand.name === 'PEDIT') {
       session.activeCommand.args.push(...rawArgs);
       const last = rawArgs[rawArgs.length - 1];
@@ -466,6 +470,19 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
         session.activeCommand = null;
         db.setSysvar('CMDACTIVE', 0);
         return executeNativeCommand(session, [makeStr('_.PEDIT'), ...fullArgs], isCmdf);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+    if (session.activeCommand.name === '3DPOLY' || session.activeCommand.name === 'PLINE' || session.activeCommand.name === 'LINE') {
+      const cmdNm = session.activeCommand.name;
+      session.activeCommand.args.push(...rawArgs);
+      const last = rawArgs[rawArgs.length - 1];
+      const isClose = isEmptyStr(last) || (last?.tag === 'STR' && (normToken(last) === 'C' || normToken(last) === 'CLOSE'));
+      if (isClose) {
+        const fullArgs = session.activeCommand.args;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return executeNativeCommand(session, [makeStr(`_.${cmdNm}`), ...fullArgs], isCmdf);
       }
       return isCmdf ? T_SYM : NIL;
     }
@@ -508,18 +525,21 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     session.print(`\nCommand: ${first.tag === 'STR' ? first.value : formatLisp(first)}`);
   }
 
-  // Detect split-call PEDIT initiation: (command "_.PEDIT" ent) with no trailing "" or "_X"
+  // Detect split-call PEDIT / 3DPOLY / PLINE / LINE initiation (e.g. (command "_3dpoly") (command p1) ... (command ""))
   if (cmdName === 'PEDIT' && args.length === 1 && args[0]?.tag === 'ENAME') {
-    // Convert LINE/ARC immediately on entry if PEDITACCEPT=1, and stay active awaiting suboptions or ""
     const ent = db.getEntityById(args[0].id);
     if (ent && !ent.deleted && !db.isLayerLocked(getDxfValue(ent.dxf, 8))) {
       const t = getDxfValue(ent.dxf, 0);
       if (t === 'LINE' || t === 'ARC') {
-        // Defer full conversion + join until closing "" so both (command "_.PEDIT" ent) + (command "") (MPM)
-        // and (command "_.PEDIT" base) (command "_J") (command ss "") (command "") (MPJ) execute identically!
+        // Defer full conversion + join until closing ""
       }
     }
     session.activeCommand = { name: 'PEDIT', args: [...args] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
+  if ((cmdName === '3DPOLY' || cmdName === 'PLINE' || cmdName === 'LINE') && args.length === 0) {
+    session.activeCommand = { name: cmdName, args: [] };
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
@@ -1844,10 +1864,37 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
         idx.i++;
         const c = consumePointArg(db, args, idx) || [0, 0, 0];
         const p1 = consumePointArg(db, args, idx) || [c[0] + 10, c[1], 0];
-        const p2 = consumePointArg(db, args, idx) || [c[0], c[1] + 10, 0];
         const r = dist2(c, p1);
-        const sa = normAngle(Math.atan2(p1[1] - c[1], p1[0] - c[0]));
-        const ea = normAngle(Math.atan2(p2[1] - c[1], p2[0] - c[0]));
+        let sa = normAngle(Math.atan2(p1[1] - c[1], p1[0] - c[0]));
+        let ea;
+        const optTok = (idx.i < args.length && args[idx.i]?.tag === 'STR') ? normToken(args[idx.i]) : '';
+        if (optTok === 'A' || optTok === 'ANGLE') {
+          idx.i++;
+          const angArg = args[idx.i++];
+          const deg = isNum(angArg) ? angArg.value : (angArg?.tag === 'STR' ? parseFloat(angArg.value) || 90 : 90);
+          const rad = deg * Math.PI / 180;
+          if (rad >= 0) {
+            ea = normAngle(sa + rad);
+          } else {
+            ea = sa;
+            sa = normAngle(sa + rad);
+          }
+        } else if (optTok === 'L' || optTok === 'LENGTH') {
+          idx.i++;
+          const lenArg = args[idx.i++];
+          const chord = isNum(lenArg) ? lenArg.value : (lenArg?.tag === 'STR' ? parseFloat(lenArg.value) || r : r);
+          const ratio = Math.max(-1, Math.min(1, Math.abs(chord) / Math.max(2 * r, 1e-9)));
+          const rad = 2 * Math.asin(ratio);
+          if (chord >= 0) {
+            ea = normAngle(sa + rad);
+          } else {
+            ea = sa;
+            sa = normAngle(sa - rad);
+          }
+        } else {
+          const p2 = consumePointArg(db, args, idx) || [c[0], c[1] + 10, 0];
+          ea = normAngle(Math.atan2(p2[1] - c[1], p2[0] - c[0]));
+        }
         db.addEntity([[0, 'ARC'], [8, lay], [10, c], [40, r], [50, sa], [51, ea]]);
       } else {
         // 3-point arc
@@ -2043,9 +2090,13 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     }
 
     case 'HATCH':
-    case '-HATCH': {
+    case '-HATCH':
+    case 'BHATCH':
+    case '-BHATCH': {
       const lay = db.getSysvar('CLAYER') || '0';
       let pat = 'SOLID';
+      let patScale = 1.0;
+      let patAngle = 0.0;
       const verts = [];
       while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
         const a = args[idx.i];
@@ -2054,6 +2105,8 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
           if (t === 'P' || t === 'PROPERTIES') {
             idx.i++;
             if (args[idx.i]?.tag === 'STR') pat = args[idx.i++].value;
+            if (idx.i < args.length && isNum(args[idx.i])) patScale = args[idx.i++].value;
+            if (idx.i < args.length && isNum(args[idx.i])) patAngle = args[idx.i++].value;
             while (idx.i < args.length && isNum(args[idx.i])) idx.i++;
           } else if (t === 'S' || t === 'SELECT') {
             idx.i++;
@@ -2064,22 +2117,174 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
                 for (const v of extractLwPolyVerts(e.dxf).verts) verts.push([v.x, v.y]);
               }
             }
+          } else if (t === 'A' || t === 'ADVANCED') {
+            idx.i++;
+            while (idx.i < args.length && !isEmptyStr(args[idx.i])) idx.i++;
+            if (isEmptyStr(args[idx.i])) idx.i++;
           } else {
             idx.i++;
           }
+        } else if (a?.tag === 'CONS' && isNum(a.car)) {
+          const pt = consumePointArg(db, args, idx);
+          if (pt) verts.push([pt[0], pt[1]]);
         } else {
           idx.i++;
         }
       }
-      const pairs = [[0, 'HATCH'], [8, lay], [2, pat], [70, pat.toUpperCase() === 'SOLID' ? 1 : 0], [76, 1]];
+      const pairs = [
+        [0, 'HATCH'], [8, lay], [2, pat],
+        [70, pat.toUpperCase() === 'SOLID' ? 1 : 0],
+        [41, patScale], [52, patAngle], [76, 1]
+      ];
       for (const v of verts) pairs.push([10, v]);
       db.addEntity(pairs);
       return isCmdf ? T_SYM : NIL;
     }
 
     case 'BOUNDARY':
-    case '-BOUNDARY': {
-      throw new UnsupportedError('COMMAND:BOUNDARY', 'Ray-cast closed region boundary detection requires native AutoCAD');
+    case '-BOUNDARY':
+    case 'BPOLY':
+    case '-BPOLY': {
+      // Real 2D planar graph face-tracing closed boundary detector around interior seed point(s).
+      // Collects LINE & LWPOLYLINE segments in active space, splits at all pairwise intersections,
+      // ray-casts +X from seed point to find nearest boundary half-edge, and traces minimal closed CCW face.
+      const seedPts = [];
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const tok = normToken(args[idx.i]);
+        if (tok === 'A' || tok === 'ADVANCED') {
+          idx.i++;
+          // Consume advanced sub-options until blank Enter
+          while (idx.i < args.length && !isEmptyStr(args[idx.i])) idx.i++;
+          if (isEmptyStr(args[idx.i])) idx.i++;
+          continue;
+        }
+        const p = consumePointArg(db, args, idx);
+        if (!p) { idx.i++; continue; }
+        seedPts.push(p);
+      }
+      if (seedPts.length === 0) return isCmdf ? T_SYM : NIL;
+
+      const curSpace = db.getSysvar('TILEMODE') === 1 ? 'Model' : (db.getSysvar('CTAB') || 'Layout1');
+      const rawSegs = [];
+      for (const e of db.getTopLevelEntities()) {
+        if ((e.space || 'Model').toUpperCase() !== curSpace.toUpperCase()) continue;
+        const ty = getDxfValue(e.dxf, 0);
+        if (ty === 'LINE') {
+          const p0 = getDxfValue(e.dxf, 10), p1 = getDxfValue(e.dxf, 11);
+          if (p0 && p1 && Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 1e-7) rawSegs.push([[p0[0], p0[1]], [p1[0], p1[1]]]);
+        } else if (ty === 'LWPOLYLINE') {
+          const { verts, closed } = extractLwPolyVerts(e.dxf);
+          const n = verts.length;
+          for (let j = 0; j < (closed ? n : n - 1); j++) {
+            const a = verts[j], b = verts[(j + 1) % n];
+            if (Math.hypot(b.x - a.x, b.y - a.y) > 1e-7) rawSegs.push([[a.x, a.y], [b.x, b.y]]);
+          }
+        }
+      }
+      if (rawSegs.length < 3 || rawSegs.length > 400) return isCmdf ? T_SYM : NIL;
+
+      // Split raw segments at all pairwise intersections to form a clean planar arrangement
+      const splits = rawSegs.map(() => [0, 1]);
+      for (let i = 0; i < rawSegs.length; i++) {
+        for (let j = i + 1; j < rawSegs.length; j++) {
+          const [a0, a1] = rawSegs[i], [b0, b1] = rawSegs[j];
+          const dax = a1[0] - a0[0], day = a1[1] - a0[1];
+          const dbx = b1[0] - b0[0], dby = b1[1] - b0[1];
+          const denom = dax * dby - day * dbx;
+          if (Math.abs(denom) < 1e-10) continue;
+          const dx = b0[0] - a0[0], dy = b0[1] - a0[1];
+          const ta = (dx * dby - dy * dbx) / denom;
+          const tb = (dx * day - dy * dax) / denom;
+          if (ta >= -1e-7 && ta <= 1 + 1e-7 && tb >= -1e-7 && tb <= 1 + 1e-7) {
+            splits[i].push(Math.max(0, Math.min(1, ta)));
+            splits[j].push(Math.max(0, Math.min(1, tb)));
+          }
+        }
+      }
+
+      const vKey = (x, y) => `${Math.round(x * 1e4)},${Math.round(y * 1e4)}`;
+      const vertsMap = new Map();
+      const adj = new Map();
+      const getVert = (x, y) => {
+        const k = vKey(x, y);
+        if (!vertsMap.has(k)) { vertsMap.set(k, [x, y]); adj.set(k, []); }
+        return k;
+      };
+      const halfEdges = [];
+      const edgeSet = new Set();
+      for (let i = 0; i < rawSegs.length; i++) {
+        const [a0, a1] = rawSegs[i];
+        const ts = splits[i].sort((u, v) => u - v);
+        for (let k = 0; k < ts.length - 1; k++) {
+          if (ts[k + 1] - ts[k] < 1e-6) continue;
+          const x0 = a0[0] + (a1[0] - a0[0]) * ts[k], y0 = a0[1] + (a1[1] - a0[1]) * ts[k];
+          const x1 = a0[0] + (a1[0] - a0[0]) * ts[k + 1], y1 = a0[1] + (a1[1] - a0[1]) * ts[k + 1];
+          const u = getVert(x0, y0), v = getVert(x1, y1);
+          if (u === v) continue;
+          const ek = u < v ? `${u}|${v}` : `${v}|${u}`;
+          if (edgeSet.has(ek)) continue;
+          edgeSet.add(ek);
+          const id1 = halfEdges.length;
+          const id2 = id1 + 1;
+          halfEdges.push({ id: id1, from: u, to: v, twin: id2, angle: Math.atan2(y1 - y0, x1 - x0) });
+          halfEdges.push({ id: id2, from: v, to: u, twin: id1, angle: Math.atan2(y0 - y1, x0 - x1) });
+          adj.get(u).push(id1);
+          adj.get(v).push(id2);
+        }
+      }
+      for (const list of adj.values()) list.sort((a, b) => halfEdges[a].angle - halfEdges[b].angle);
+
+      const lay = db.getSysvar('CLAYER') || '0';
+      for (const seed of seedPts) {
+        const sx = seed[0], sy = seed[1];
+        // Cast +X horizontal ray from (sx, sy) to find nearest intersected segment
+        let bestX = Infinity, bestHe = -1;
+        for (let i = 0; i < halfEdges.length; i += 2) {
+          const he = halfEdges[i];
+          const p0 = vertsMap.get(he.from), p1 = vertsMap.get(he.to);
+          const y0 = p0[1], y1 = p1[1];
+          if ((y0 <= sy && y1 > sy) || (y1 <= sy && y0 > sy)) {
+            const t = (sy - y0) / (y1 - y0);
+            const ix = p0[0] + t * (p1[0] - p0[0]);
+            if (ix > sx + 1e-7 && ix < bestX) {
+              bestX = ix;
+              // Orient half-edge so seed (sx,sy) is on its LEFT (upward edge y1 > y0 keeps left interior!)
+              bestHe = y1 > y0 ? he.id : he.twin;
+            }
+          }
+        }
+        if (bestHe < 0) continue;
+
+        // Trace minimal CCW face by taking next CW outgoing edge after incoming twin
+        const loop = [];
+        let cur = bestHe;
+        const visited = new Set();
+        for (let step = 0; step < 500; step++) {
+          if (visited.has(cur)) break;
+          visited.add(cur);
+          const he = halfEdges[cur];
+          loop.push(vertsMap.get(he.from));
+          const outList = adj.get(he.to);
+          const twinPos = outList.indexOf(he.twin);
+          const nextIdx = (twinPos - 1 + outList.length) % outList.length;
+          cur = outList[nextIdx];
+          if (cur === bestHe) break;
+        }
+        if (cur === bestHe && loop.length >= 3) {
+          // Verify positive (CCW) signed area so we found an interior bounded face, not the outer infinite face
+          let area2 = 0;
+          for (let i = 0; i < loop.length; i++) {
+            const a = loop[i], b = loop[(i + 1) % loop.length];
+            area2 += a[0] * b[1] - b[0] * a[1];
+          }
+          if (area2 > 1e-5) {
+            const pairs = [[0, 'LWPOLYLINE'], [8, lay], [70, 1], [90, loop.length]];
+            for (const pt of loop) pairs.push([10, [pt[0], pt[1]]]);
+            db.addEntity(pairs, { space: curSpace });
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
     }
 
     case 'DIMLINEAR':
@@ -2142,9 +2347,15 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     }
 
     case 'OFFSET': {
-      let dist = 1.0;
-      if (idx.i < args.length && isNum(args[idx.i])) dist = args[idx.i++].value;
-      else if (idx.i < args.length && args[idx.i]?.tag === 'STR' && normToken(args[idx.i]).startsWith('T')) idx.i++;
+      let dist = db.getSysvar('OFFSETDIST');
+      if (!(typeof dist === 'number' && dist > 0)) dist = 1.0;
+      if (idx.i < args.length && isNum(args[idx.i])) {
+        dist = args[idx.i++].value;
+        if (dist > 0) db.setSysvar('OFFSETDIST', dist);
+      } else if (idx.i < args.length && args[idx.i]?.tag === 'STR' && normToken(args[idx.i]).startsWith('T')) {
+        db.setSysvar('OFFSETDIST', -1.0);
+        idx.i++;
+      }
       while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
         let ent = null;
         const a = args[idx.i];
@@ -2970,7 +3181,8 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
-    case 'DIM': {
+    case 'DIM':
+    case 'DIM1': {
       // AutoCAD legacy DIM sub-command mode (LEADER, HOR, VER, ALI, RAD, DIA, EXIT)
       while (idx.i < args.length) {
         const sub = normToken(args[idx.i++]);
@@ -3065,6 +3277,239 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
 
     case 'AUDIT': {
       session.print('\nAuditing Header, Tables, Entities... Total errors found 0 fixed 0');
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SPLINEDIT': {
+      // AutoCAD SPLINEDIT takes a single spline entity, then options: _P (Convert to Polyline), _C (Close), _O (Open), _R (Reverse)
+      let ent = null;
+      const a0 = args[idx.i++];
+      if (a0?.tag === 'ENAME') ent = db.getEntityById(a0.id);
+      else if (a0?.tag === 'PICKSET' && a0.ids.length) ent = db.getEntityById(a0.ids[0]);
+      else if (a0?.tag === 'STR' && (normToken(a0) === 'L' || normToken(a0) === 'LAST')) ent = db.entlast();
+      if (!ent || ent.deleted || getDxfValue(ent.dxf, 0) !== 'SPLINE' || db.isLayerLocked(getDxfValue(ent.dxf, 8))) {
+        return isCmdf ? T_SYM : NIL;
+      }
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const opt = normToken(args[idx.i++]);
+        if (opt === 'X' || opt === 'EXIT') break;
+        if (opt === 'P' || opt === 'POLYLINE') {
+          let prec = 10;
+          if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+            const pv = args[idx.i++];
+            if (isNum(pv)) prec = Math.max(2, Math.min(99, Math.trunc(pv.value)));
+            else if (pv?.tag === 'STR' && Number.isFinite(Number(pv.value))) prec = Math.max(2, Math.min(99, Math.trunc(Number(pv.value))));
+          }
+          const sp = curveStartParam(ent, db) ?? 0;
+          const ep = curveEndParam(ent, db) ?? 1;
+          const segs = Math.max(4, Math.min(64, prec * 2));
+          const pts = [];
+          for (let k = 0; k <= segs; k++) {
+            const u = sp + ((ep - sp) * k) / segs;
+            const pt = curvePointAtParam(ent, u, db);
+            if (pt) pts.push(pt);
+          }
+          if (pts.length >= 2) {
+            const closed = ((getDxfValue(ent.dxf, 70) || 0) & 1) === 1;
+            const pairs = [
+              [0, 'LWPOLYLINE'],
+              [8, getDxfValue(ent.dxf, 8) || '0'],
+              [70, closed ? 1 : 0],
+              [90, pts.length]
+            ];
+            const col = getDxfValue(ent.dxf, 62);
+            if (col !== undefined) pairs.push([62, col]);
+            for (const p of pts) pairs.push([10, [p[0], p[1]]]);
+            db.addEntity(pairs, { space: ent.space });
+            db.entdel(ent.id, false);
+          }
+          break;
+        } else if (opt === 'C' || opt === 'CLOSE') {
+          setDxfPair(ent.dxf, 70, (getDxfValue(ent.dxf, 70) || 0) | 1);
+          db.modified = true;
+        } else if (opt === 'O' || opt === 'OPEN') {
+          setDxfPair(ent.dxf, 70, (getDxfValue(ent.dxf, 70) || 0) & ~1);
+          db.modified = true;
+        } else if (opt === 'R' || opt === 'REVERSE') {
+          const ctrlIdx = [];
+          ent.dxf.forEach((p, i) => { if (p[0] === 10) ctrlIdx.push(i); });
+          const vals = ctrlIdx.map(i => ent.dxf[i][1]).reverse();
+          ctrlIdx.forEach((pos, k) => { ent.dxf[pos][1] = vals[k]; });
+          db.modified = true;
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-GROUP':
+    case 'GROUP': {
+      // AutoCAD -GROUP: _C (Create), _E (Explode/delete), _A (Add), _R (Remove), _REN (Rename), _S (Selectable)
+      const opt = normToken(args[idx.i++]);
+      const gDict = db.dictionaries.get(db.groupDictId);
+      if (!gDict) return isCmdf ? T_SYM : NIL;
+      if (opt === 'C' || opt === 'CREATE') {
+        const rawName = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '*';
+        const gname = (!rawName || rawName === '*') ? `*A${gDict.entries.size + 1}` : rawName;
+        const desc = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+        const ids = collectEntityIdsFromArgs(db, args, idx);
+        const grpPairs = [[0, 'GROUP'], [300, desc], [70, gname.startsWith('*') ? 1 : 0], [71, 1]];
+        for (const id of ids) grpPairs.push([340, id]);
+        const grpEnt = db.addEntity(grpPairs, { inBlockDef: true });
+        grpEnt.groupMembers = [...ids];
+        db._dictSet(db.groupDictId, gname, grpEnt.id);
+        db.modified = true;
+      } else if (opt === 'E' || opt === 'EXPLODE') {
+        const gname = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+        if (gname) {
+          gDict.entries.delete(gname.toUpperCase());
+          db.modified = true;
+        }
+      } else if (opt === 'A' || opt === 'ADD' || opt === 'R' || opt === 'REMOVE') {
+        const gname = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+        const entry = gDict.entries.get(gname.toUpperCase());
+        const grpEnt = entry ? db.getEntityById(entry.enameId) : null;
+        if (grpEnt) {
+          const ids = collectEntityIdsFromArgs(db, args, idx);
+          if (!grpEnt.groupMembers) grpEnt.groupMembers = [];
+          if (opt.startsWith('A')) {
+            for (const id of ids) if (!grpEnt.groupMembers.includes(id)) grpEnt.groupMembers.push(id);
+          } else {
+            const drop = new Set(ids);
+            grpEnt.groupMembers = grpEnt.groupMembers.filter(id => !drop.has(id));
+          }
+          grpEnt.dxf = grpEnt.dxf.filter(([c]) => c !== 340);
+          for (const id of grpEnt.groupMembers) grpEnt.dxf.push([340, id]);
+          db.modified = true;
+        }
+      } else if (opt === 'REN' || opt === 'RENAME') {
+        const oldN = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+        const newN = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+        if (oldN && newN) {
+          db.dictRename(db.groupDictId, oldN, newN);
+          db.modified = true;
+        }
+      } else if (opt === 'S' || opt === 'SELECTABLE') {
+        const gname = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+        const yn = normToken(args[idx.i++]);
+        const entry = gDict.entries.get(gname.toUpperCase());
+        const grpEnt = entry ? db.getEntityById(entry.enameId) : null;
+        if (grpEnt) { setDxfPair(grpEnt.dxf, 71, yn === 'N' || yn === 'NO' ? 0 : 1); db.modified = true; }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-PLOT':
+    case 'PLOT': {
+      // AutoCAD command-line -PLOT: captures plotter, paper, style sheet, and writes sandboxed PDF/PLT artifact in VFS
+      const curTab = db.getSysvar('CTAB') || 'Model';
+      const lay = [...db.layouts.values()].find(l => l.name.toUpperCase() === curTab.toUpperCase());
+      let outFile = null;
+      const strArgs = [];
+      while (idx.i < args.length) {
+        const a = args[idx.i++];
+        if (a && a.tag === 'STR') strArgs.push(a.value);
+      }
+      for (const s of strArgs) {
+        if (/\.pc3$/i.test(s) && lay) lay.configName = s;
+        else if (/\.(ctb|stb)$/i.test(s) && lay) lay.styleSheet = s;
+        else if (/\.(pdf|plt|dwf|png|jpg|eps)$/i.test(s)) outFile = s;
+      }
+      if (!outFile) {
+        const base = (db.getSysvar('DWGNAME') || 'Drawing1').replace(/\.[^.]+$/, '');
+        outFile = `C:\\SDS_VFS\\WORK\\${base}-${curTab}.pdf`;
+      }
+      session.vfs.writeFile(outFile, `%PDF-1.4\n% SDS AutoLISP Lab -PLOT output (${curTab})\n%%EOF\n`);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SCRIPT': {
+      const fArg = args[idx.i++];
+      const rawPath = fArg && fArg.tag === 'STR' ? fArg.value : '';
+      let resolved = rawPath ? (session.vfs.findFile(rawPath) || (!rawPath.toLowerCase().endsWith('.scr') ? session.vfs.findFile(rawPath + '.scr') : null)) : null;
+      if (resolved) {
+        const txt = session.vfs.readFile(resolved) || '';
+        for (const rawLine of txt.split(/\r?\n/)) {
+          const line = rawLine.trim();
+          if (!line || line.startsWith(';')) continue;
+          if (line.startsWith('(')) {
+            await session.evaluator.evalSource(line, resolved);
+          } else {
+            const toks = line.split(/\s+/).filter(Boolean).map(t => {
+              const n = Number(t);
+              return Number.isFinite(n) && t !== '' ? makeReal(n) : makeStr(t);
+            });
+            if (toks.length) await executeNativeCommand(session, toks, isCmdf);
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CONVERTPSTYLES': {
+      db.setSysvar('PSTYLEMODE', db.getSysvar('PSTYLEMODE') ? 0 : 1);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'VISUALSTYLES':
+    case '-VISUALSTYLES': {
+      const opt = normToken(args[idx.i++]);
+      if (opt === 'C' || opt === 'CURRENT') {
+        const st = args[idx.i++];
+        if (st && st.tag === 'STR' && st.value) db.setSysvar('VISUALSTYLE', st.value);
+      } else if (opt) {
+        db.setSysvar('VISUALSTYLE', opt);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'HATCHGENERATEBOUNDARY': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const lay = db.getSysvar('CLAYER') || '0';
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted || getDxfValue(e.dxf, 0) !== 'HATCH') continue;
+        const pts = e.dxf.filter(([c]) => c === 10).map(([, v]) => v);
+        if (pts.length >= 3) {
+          const pairs = [[0, 'LWPOLYLINE'], [8, getDxfValue(e.dxf, 8) || lay], [70, 1], [90, pts.length]];
+          for (const p of pts) pairs.push([10, [p[0], p[1]]]);
+          db.addEntity(pairs, { space: e.space });
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-PUBLISH':
+    case 'PUBLISH': {
+      const dsdArg = args[idx.i++];
+      const dsdPath = dsdArg?.tag === 'STR' ? dsdArg.value : '';
+      const outPdf = dsdPath ? dsdPath.replace(/\.dsd$/i, '.pdf') : 'C:\\SDS_VFS\\WORK\\published.pdf';
+      session.vfs.writeFile(outPdf, `%PDF-1.4\n% Published from ${dsdPath || db.getSysvar('DWGNAME')}\n%%EOF\n`);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'TEXTEDIT':
+    case 'DDEDIT': {
+      const entArg = args[idx.i++];
+      const eid = entArg?.tag === 'ENAME' ? entArg.id : (entArg?.tag === 'CONS' && entArg.car?.tag === 'ENAME' ? entArg.car.id : null);
+      const newStrArg = args[idx.i++];
+      if (eid && newStrArg?.tag === 'STR') {
+        const e = db.getEntityById(eid);
+        if (e && !e.deleted && !db.isLayerLocked(getDxfValue(e.dxf, 8))) {
+          const t = getDxfValue(e.dxf, 0);
+          setDxfPair(e.dxf, t === 'MULTILEADER' ? 304 : 1, newStrArg.value);
+          db.modified = true;
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'UNITS':
+    case '-UNITS':
+    case 'DDUNITS': {
+      if (idx.i < args.length && isNum(args[idx.i])) db.setSysvar('LUNITS', Math.trunc(args[idx.i++].value));
+      if (idx.i < args.length && isNum(args[idx.i])) db.setSysvar('LUPREC', Math.trunc(args[idx.i++].value));
+      if (idx.i < args.length && isNum(args[idx.i])) db.setSysvar('AUNITS', Math.trunc(args[idx.i++].value));
+      if (idx.i < args.length && isNum(args[idx.i])) db.setSysvar('AUPREC', Math.trunc(args[idx.i++].value));
       return isCmdf ? T_SYM : NIL;
     }
 

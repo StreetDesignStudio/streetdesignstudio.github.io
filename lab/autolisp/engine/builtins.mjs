@@ -958,6 +958,10 @@ export function registerCoreBuiltins(env, session) {
   def('GRAPHSCR', () => NIL);
   def('REDRAW', () => { session.transientGraphics = []; return NIL; });
   def('VMON', () => NIL);
+  def('INITDIA', ([flag]) => {
+    session.nextCmdDialogFlag = (flag === undefined || isNil(flag) || (isNum(flag) && flag.value !== 0)) ? 1 : 0;
+    return NIL;
+  });
   def('TRACE', (args) => {
     let last = NIL;
     for (const a of args) {
@@ -1337,7 +1341,9 @@ export function registerCoreBuiltins(env, session) {
 
   // ---- DCL Dialog Functions ----
   def('LOAD_DIALOG', ([fpath]) => makeInt(session.dcl.loadDialog(session.vfs, strVal(fpath, 'load_dialog'))));
-  def('NEW_DIALOG', ([dlgName, dclId]) => session.dcl.newDialog(strVal(dlgName), intVal(dclId)) ? T_SYM : NIL);
+  def('NEW_DIALOG', ([dlgName, dclId, defAction]) => session.dcl.newDialog(
+    strVal(dlgName), intVal(dclId), defAction && defAction.tag === 'STR' ? defAction.value : null
+  ) ? T_SYM : NIL);
   def('UNLOAD_DIALOG', ([dclId]) => { session.dcl.unloadDialog(intVal(dclId)); return NIL; });
   def('START_LIST', ([key, op, idx]) => {
     const k = session.dcl.startList(strVal(key), op ? intVal(op) : 3, idx ? intVal(idx) : 0);
@@ -1863,6 +1869,82 @@ export function registerCoreBuiltins(env, session) {
     throw new LispError(msg?.tag === 'STR' ? msg.value : formatLisp(msg ?? NIL));
   });
   def('VL-EXIT-WITH-VALUE', ([val]) => val ?? NIL);
+  // Official Autodesk Express Tools error/sysvar/undo helpers
+  def('ACET-ERROR-INIT', ([specList]) => {
+    const saved = [];
+    let undoStarted = false;
+    if (specList && !isNil(specList) && specList.tag === 'CONS') {
+      const items = listToArray(specList);
+      const svList = items[0];
+      if (svList && !isNil(svList) && svList.tag === 'CONS') {
+        const flat = listToArray(svList);
+        for (let i = 0; i + 1 < flat.length; i += 2) {
+          const nm = flat[i]?.tag === 'STR' ? flat[i].value.toUpperCase() : (flat[i]?.tag === 'SYM' ? flat[i].name.toUpperCase() : null);
+          if (!nm) continue;
+          const prev = session.db.getSysvar(nm);
+          if (prev !== undefined) saved.push([nm, prev]);
+          const nv = flat[i + 1];
+          if (isNum(nv)) session.db.setSysvar(nm, nv.value);
+          else if (nv?.tag === 'STR') session.db.setSysvar(nm, nv.value);
+          else if (nv?.tag === 'CONS') session.db.setSysvar(nm, pointToJs(nv));
+        }
+      }
+      if (items[1] && isTruthy(items[1])) {
+        session.db.beginUndoGroup();
+        undoStarted = true;
+      }
+    }
+    session.acetErrorStack.push({ saved, undoStarted });
+    return T_SYM;
+  });
+  def('ACET-ERROR-RESTORE', () => {
+    const rec = session.acetErrorStack.pop();
+    if (rec) {
+      for (const [nm, val] of rec.saved) session.db.setSysvar(nm, val);
+      if (rec.undoStarted && session.db.undoDepth > 0) session.db.endUndoGroup();
+    }
+    return NIL;
+  });
+  def('ACET-UCS-GET', ([nameArg]) => {
+    if (nameArg && nameArg.tag === 'STR') {
+      const rec = session.db.tables.UCS.get(nameArg.value.toUpperCase());
+      if (!rec) return NIL;
+      return arrayToList([jsToPoint(rec.org), jsToPoint(rec.xdir), jsToPoint(rec.ydir)]);
+    }
+    const u = session.db.getUcs();
+    return arrayToList([jsToPoint(u.org), jsToPoint(u.xdir), jsToPoint(u.ydir)]);
+  });
+  def('ACET-UCS-SET', ([spec]) => {
+    if (spec && spec.tag === 'CONS') {
+      const parts = listToArray(spec);
+      if (parts.length >= 3) {
+        session.db.setSysvar('UCSORG', pointToJs(parts[0]));
+        session.db.setSysvar('UCSXDIR', pointToJs(parts[1]));
+        session.db.setSysvar('UCSYDIR', pointToJs(parts[2]));
+        return T_SYM;
+      }
+    }
+    return NIL;
+  });
+  def('ARX', () => arrayToList(['acismui.arx', 'geom3d.crx'].map(makeStr)));
+  def('ACET-SS-REDRAW', ([ss, mode]) => {
+    if (ss && ss.tag === 'PICKSET') {
+      const m = mode && isNum(mode) ? mode.value : 1;
+      for (const id of ss.ids) {
+        const e = session.db.getEntityById(id);
+        if (e && !e.deleted) e.highlighted = (m === 3);
+      }
+    }
+    return NIL;
+  });
+  def('ACET-STR-FIND', ([findArg, strArg, ignoreCase, startPos]) => {
+    let f = strVal(findArg, 'acet-str-find');
+    let s = strVal(strArg, 'acet-str-find');
+    if (isTruthy(ignoreCase)) { f = f.toUpperCase(); s = s.toUpperCase(); }
+    const from = startPos && isNum(startPos) ? Math.max(0, intVal(startPos) - 1) : 0;
+    const pos = s.indexOf(f, from);
+    return pos >= 0 ? makeInt(pos + 1) : NIL;
+  });
   def('SETFUNHELP', ([cfunc, helpfile, topic]) => {
     const fn = strVal(cfunc, 'setfunhelp').toUpperCase();
     session.cfgStore.set(`FUNHELP:${fn}`, `${helpfile ? strVal(helpfile) : ''}|${topic ? strVal(topic) : ''}`);
@@ -1976,6 +2058,30 @@ export function registerCoreBuiltins(env, session) {
     return env.set(s.name, v ?? NIL);
   });
   def('VL-DOC-REF', ([s]) => (s && s.tag === 'SYM') ? env.get(s.name) : NIL);
+
+  // Express Tools drag-move helper: prompts for destination point, translates selection set, returns destination point or nil
+  def('ACET-SS-DRAG-MOVE', async ([ss, basePt, promptStr]) => {
+    if (!ss || ss.tag !== 'PICKSET') return NIL;
+    const bp = pointToJs(basePt);
+    const pr = promptStr && promptStr.tag === 'STR' ? promptStr.value : '\nSpecify second point: ';
+    const ans = await session.host.prompt({ kind: 'GETPOINT', prompt: pr, basePoint: bp });
+    if (!ans || ans.cancelled || ans.empty || !ans.point) return NIL;
+    const dp = Array.isArray(ans.point) ? ans.point : pointToJs(ans.point);
+    const dx = dp[0] - bp[0], dy = dp[1] - bp[1], dz = (dp[2] || 0) - (bp[2] || 0);
+    for (const id of ss.ids) {
+      const e = db.getEntityById(id);
+      if (!e || e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+      db._translateDxfPairs(e.dxf, dx, dy, dz);
+      if (e.subentities) {
+        for (const sid of e.subentities) {
+          const sub = db.getEntityById(sid);
+          if (sub && !sub.deleted) db._translateDxfPairs(sub.dxf, dx, dy, dz);
+        }
+      }
+      db.modified = true;
+    }
+    return jsToPoint(dp);
+  });
 
   // Isolated Virtual Registry (strictly in-memory, NEVER touches host OS registry!)
   def('VL-REGISTRY-WRITE', ([key, name, val]) => {

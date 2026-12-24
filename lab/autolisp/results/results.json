@@ -1,6 +1,6 @@
 {
   "commit": "e44aeb9",
-  "generatedAt": "2026-12-24T05:13:04.949Z",
+  "generatedAt": "2026-12-24T06:08:07.254Z",
   "disclaimer": "All results produced in the SDS AutoLISP emulator (PASS (AutoCAD) stays NOT RUN until real AutoCAD Calibration Pack outputs are imported).",
   "counts": {
     "totalFiles": 143,
@@ -43,7 +43,7 @@
       "autocadStatus": "NOT RUN",
       "reason": "275 steps, +1/~0/-0 ents, sel=1",
       "patchedReason": null,
-      "durationMs": 13
+      "durationMs": 21
     },
     {
       "id": 2,
@@ -73,7 +73,7 @@
       "autocadStatus": "NOT RUN",
       "reason": "36761 steps, +0/~0/-0 ents, sel=0",
       "patchedReason": null,
-      "durationMs": 108
+      "durationMs": 111
     },
     {
       "id": 4,
@@ -89,7 +89,7 @@
       "autocadStatus": "NOT RUN",
       "reason": "222 steps, +1/~0/-1 ents, sel=0",
       "patchedReason": null,
-      "durationMs": 10
+      "durationMs": 11
     },
     {
       "id": 5,
@@ -105,7 +105,7 @@
       "autocadStatus": "NOT RUN",
       "reason": "1367 steps, +0/~0/-0 ents, sel=0",
       "patchedReason": null,
-      "durationMs": 47
+      "durationMs": 72
     },
     {
       "id": 6,
@@ -121,7 +121,7 @@
       "autocadStatus": "NOT RUN",
       "reason": "249 steps, +0/~0/-0 ents, sel=0",
       "patchedReason": null,
-      "durationMs": 24
+      "durationMs": 35
     },
     {
       "id": 7,
@@ -138,7 +138,7 @@
       "autocadStatus": "NOT RUN",
       "reason": "1317 steps, +0/~0/-0 ents, sel=0",
       "patchedReason": null,
-      "durationMs": 64
+      "durationMs": 120
     },
     {
       "id": 8,
@@ -153,7 +153,7 @@
       "autocadStatus": "NOT RUN",
       "reason": "576 steps, +0/~0/-0 ents, sel=0",
       "patchedReason": null,
-      "durationMs": 44
+      "durationMs": 71
     },
     {
       "id": 9,
@@ -168,7 +168,7 @@
       "autocadStatus": "NOT RUN",
       "reason": "21 PASS, 0 FAIL, 0 UNSUPPORTED across 21 suite commands",
       "patchedReason": null,
-      "durationMs": 923
+      "durationMs": 1066
     },
     {
       "id": 10,
@@ -181,9 +181,9 @@
       "patchedEmulatorStatus": null,
       "knownLispDefect": null,
       "autocadStatus": "NOT RUN",
-      "reason": "DYNEXPORT passed all 4 scenarios on real DYNBLK-ARROW-LT.dwg (17151B real AC1015 DWG, 5 CSV rows, UNDO _Back verified)",
+      "reason": "DYNEXPORT passed all 4 scenarios on real DYNBLK-ARROW-LT.dwg (17196B real AC1015 DWG, 5 CSV rows, UNDO _Back verified)",
       "patchedReason": null,
-      "durationMs": 158
+      "durationMs": 182
     },
     {
       "id": 11,
@@ -201,7 +201,7 @@
       "autocadStatus": "NOT RUN",
       "reason": "DYNTEST: DYNTEST expected 4 PASS / 0 FAIL, got 2 PASS / 2 FAIL (  FAIL CROSSWALK CONTINENTAL  visibility 0/0  properties: ;   FAIL LANE WORD  visibility 0/15  properties: ); DYNONE: DYNONE expected PASS LANE WORD 15/15, got:\n---- DYNBUILD v6  2026-12-23 09:29  AutoCAD 24.3s (LMS Tech)\nfamily LANE WORD (15 states)\n    STEP rotation stopped: bad argument type: numberp: nil (*)\n    STEP visibility stopped: bad argument type: numberp: nil (*)\n  FAIL LANE WORD  visibility 0/15  properties: \n1 families built, 0 stopped. Check the PASS / FAIL lines above, then SAVE and send the drawing.\n; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode; DYNSWAP: DYNSWAP must set visibility state to \"BIKE\", got \"ONLY\"",
       "patchedReason": "DYNTEST: PASS; DYNONE: PASS; DYNBUILD: PASS; DYNSWAP: PASS",
-      "durationMs": 3543
+      "durationMs": 3496
     },
     {
       "id": 12,
@@ -214,9 +214,9 @@
       "patchedEmulatorStatus": null,
       "knownLispDefect": null,
       "autocadStatus": "NOT RUN",
-      "reason": "DYNEXPORT passed all 4 scenarios on real DYNBLK-ARROW-LT.dwg (17151B real AC1015 DWG, 5 CSV rows, UNDO _Back verified)",
+      "reason": "DYNEXPORT passed all 4 scenarios on real DYNBLK-ARROW-LT.dwg (17196B real AC1015 DWG, 5 CSV rows, UNDO _Back verified)",
       "patchedReason": null,
-      "durationMs": 70
+      "durationMs": 94
     },
     {
       "id": 13,
@@ -234,7 +234,7 @@
       "autocadStatus": "NOT RUN",
       "reason": "DYNTEST: DYNTEST expected 4 PASS / 0 FAIL, got 2 PASS / 2 FAIL (  FAIL CROSSWALK CONTINENTAL  visibility 0/0  properties: ;   FAIL LANE WORD  visibility 0/15  properties: ); DYNONE: DYNONE expected PASS LANE WORD 15/15, got:\n---- DYNBUILD v6  2026-12-23 09:29  AutoCAD 24.3s (LMS Tech)\nfamily LANE WORD (15 states)\n    STEP rotation stopped: bad argument type: numberp: nil (*)\n    STEP visibility stopped: bad argument type: numberp: nil (*)\n  FAIL LANE WORD  visibility 0/15  properties: \n1 families built, 0 stopped. Check the PASS / FAIL lines above, then SAVE and send the drawing.\n; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode; DYNSWAP: DYNSWAP must set visibility state to \"BIKE\", got \"ONLY\"",
       "patchedReason": "DYNTEST: PASS; DYNONE: PASS; DYNBUILD: PASS; DYNSWAP: PASS",
-      "durationMs": 3306
+      "durationMs": 3331
     }
   ],
   "edgeCaseTotals": {
@@ -262,7 +262,7 @@
       "knownLispDefect": null,
       "reason": "1045 steps, +0/~0/-0 ents, sel=8",
       "ref": "Autodesk AutoLISP Ref: ssget, block definition text/attribute inspection, sssetfirst",
-      "durationMs": 67,
+      "durationMs": 70,
       "steps": 1045,
       "diff": {
         "added": [],
@@ -325,7 +325,7 @@
       "knownLispDefect": null,
       "reason": "146 steps, +0/~0/-0 ents, sel=7",
       "ref": "Autodesk AutoLISP Ref: ssget, DXF 0 TEXT/MTEXT/MULTILEADER/DIMENSION, sssetfirst",
-      "durationMs": 11,
+      "durationMs": 15,
       "steps": 146,
       "diff": {
         "added": [],
@@ -388,7 +388,7 @@
       "knownLispDefect": null,
       "reason": "24 steps, +0/~0/-0 ents, sel=7",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\" annotation filter, sssetfirst",
-      "durationMs": 6,
+      "durationMs": 12,
       "steps": 24,
       "diff": {
         "added": [],
@@ -451,7 +451,7 @@
       "knownLispDefect": null,
       "reason": "48 steps, +0/~0/-0 ents, sel=2",
       "ref": "Autodesk AutoLISP Ref: ssget ARC filter, sssetfirst",
-      "durationMs": 7,
+      "durationMs": 9,
       "steps": 48,
       "diff": {
         "added": [],
@@ -514,7 +514,7 @@
       "knownLispDefect": null,
       "reason": "28 steps, +0/~0/-0 ents, sel=2",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\" ((0 . \"ARC\")), sssetfirst",
-      "durationMs": 6,
+      "durationMs": 7,
       "steps": 28,
       "diff": {
         "added": [],
@@ -577,7 +577,7 @@
       "knownLispDefect": null,
       "reason": "1434 steps, +0/~0/-0 ents, sel=1",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\", ACAD_XDICTIONARY 360 ACAD_ASSOC* check, sssetfirst",
-      "durationMs": 15,
+      "durationMs": 11,
       "steps": 1434,
       "diff": {
         "added": [],
@@ -640,12 +640,12 @@
       "knownLispDefect": null,
       "reason": "600 steps, +1/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: entnext ATTRIB traversal, grread, entmakex MTEXT",
-      "durationMs": 22,
+      "durationMs": 14,
       "steps": 600,
       "diff": {
         "added": [
           {
-            "id": 88,
+            "id": 93,
             "handle": "157",
             "type": "MTEXT",
             "layer": "0"
@@ -710,18 +710,18 @@
       "knownLispDefect": null,
       "reason": "1373 steps, +2/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: LWPOLYLINE corner break at default angle, entmakex, entdel",
-      "durationMs": 19,
+      "durationMs": 13,
       "steps": 1373,
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
           },
           {
-            "id": 29,
+            "id": 34,
             "handle": "11C",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -729,7 +729,7 @@
         ],
         "deleted": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -788,7 +788,7 @@
       "knownLispDefect": null,
       "reason": "1203 steps, +0/~0/-0 ents, sel=2",
       "ref": "Autodesk AutoLISP Ref: vlax-invoke GetDynamicBlockProperties, vla-get-Value, sssetfirst",
-      "durationMs": 37,
+      "durationMs": 27,
       "steps": 1203,
       "diff": {
         "added": [],
@@ -848,12 +848,12 @@
       "knownLispDefect": null,
       "reason": "696 steps, +1/~0/-0 ents, sel=3",
       "ref": "Autodesk AutoLISP Ref: vla-Add Block, vla-CopyObjects, vla-InsertBlock, UNDO",
-      "durationMs": 25,
+      "durationMs": 16,
       "steps": 696,
       "diff": {
         "added": [
           {
-            "id": 101,
+            "id": 106,
             "handle": "164",
             "type": "INSERT",
             "layer": "0"
@@ -918,24 +918,24 @@
       "knownLispDefect": null,
       "reason": "1041 steps, +3/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: command \"_.EXPLODE\", CMDACTIVE, outline cleanup, SOLID hatch, locked-layer override & relock",
-      "durationMs": 5,
+      "durationMs": 12,
       "steps": 1041,
       "diff": {
         "added": [
           {
-            "id": 25,
+            "id": 30,
             "handle": "118",
             "type": "HATCH",
             "layer": "L-LOCKED-BLK"
           },
           {
-            "id": 27,
+            "id": 32,
             "handle": "11A",
             "type": "LWPOLYLINE",
             "layer": "L-LOCKED-BLK"
           },
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "LINE",
             "layer": "L-LOCKED-BLK"
@@ -943,7 +943,7 @@
         ],
         "deleted": [
           {
-            "id": 24,
+            "id": 29,
             "handle": "117",
             "type": "INSERT",
             "layer": "L-LOCKED-BLK"
@@ -1004,12 +1004,12 @@
       "knownLispDefect": null,
       "reason": "199 steps, +1/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: command \"_.CHPROP\", \"_.-BLOCK\", \"_.-INSERT\", menucmd, UNDO",
-      "durationMs": 2,
+      "durationMs": 7,
       "steps": 199,
       "diff": {
         "added": [
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "INSERT",
             "layer": "0"
@@ -1017,7 +1017,7 @@
         ],
         "deleted": [
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LINE",
             "layer": "C-TEMP"
@@ -1077,7 +1077,7 @@
       "knownLispDefect": null,
       "reason": "231 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vlax-for Blocks, vla-put-Name strcase",
-      "durationMs": 6,
+      "durationMs": 8,
       "steps": 231,
       "diff": {
         "added": [],
@@ -1145,7 +1145,7 @@
       "diff": {
         "added": [
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "INSERT",
             "layer": "0"
@@ -1153,7 +1153,7 @@
         ],
         "deleted": [
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LINE",
             "layer": "C-TEMP"
@@ -1213,12 +1213,12 @@
       "knownLispDefect": null,
       "reason": "2414 steps, +1/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vla-GetBoundingBox, entmakex closed LWPOLYLINE, command \"_.ZOOM\"",
-      "durationMs": 25,
+      "durationMs": 32,
       "steps": 2414,
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -1283,7 +1283,7 @@
       "knownLispDefect": null,
       "reason": "1629 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget \"_C\" LWPOLYLINE, command \"_.UCS\"/\"_.ZOOM\" \"_Window\"/\"_.-VIEW\" \"_Save\"",
-      "durationMs": 20,
+      "durationMs": 27,
       "steps": 1629,
       "diff": {
         "added": [],
@@ -1346,7 +1346,7 @@
       "knownLispDefect": null,
       "reason": "865 steps, +0/~0/-0 ents, sel=2",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\", vlax-get EffectiveName, sssetfirst",
-      "durationMs": 9,
+      "durationMs": 10,
       "steps": 865,
       "diff": {
         "added": [],
@@ -1406,7 +1406,7 @@
       "knownLispDefect": null,
       "reason": "744 steps, +0/~0/-0 ents, sel=5",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\", tblobjname, vlax-get IsDynamicBlock/EffectiveName, sssetfirst",
-      "durationMs": 8,
+      "durationMs": 6,
       "steps": 744,
       "diff": {
         "added": [],
@@ -1469,24 +1469,24 @@
       "knownLispDefect": null,
       "reason": "664 steps, +3/~2/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vla-IntersectWith, vlax-curve-getParamAtPoint, command \"._break\"",
-      "durationMs": 9,
+      "durationMs": 8,
       "steps": 664,
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "LINE",
             "layer": "C-LANE"
           },
           {
-            "id": 29,
+            "id": 34,
             "handle": "11C",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
           },
           {
-            "id": 30,
+            "id": 35,
             "handle": "11D",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -1495,7 +1495,7 @@
         "deleted": [],
         "modified": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "LWPOLYLINE",
             "layer": "C-CURB",
@@ -1503,7 +1503,7 @@
             "dxfChanged": true
           },
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "LINE",
             "layer": "C-LANE",
@@ -1564,18 +1564,18 @@
       "knownLispDefect": null,
       "reason": "1358 steps, +2/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: LWPOLYLINE interior angle math, entmakex, entdel",
-      "durationMs": 16,
+      "durationMs": 18,
       "steps": 1358,
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
           },
           {
-            "id": 29,
+            "id": 34,
             "handle": "11C",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -1583,7 +1583,7 @@
         ],
         "deleted": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -1643,18 +1643,18 @@
       "knownLispDefect": null,
       "reason": "639 steps, +2/~2/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vla-IntersectWith spine vs branches, command \"._break\"",
-      "durationMs": 4,
+      "durationMs": 6,
       "steps": 639,
       "diff": {
         "added": [
           {
-            "id": 23,
+            "id": 28,
             "handle": "116",
             "type": "LINE",
             "layer": "C-LANE"
           },
           {
-            "id": 24,
+            "id": 29,
             "handle": "117",
             "type": "LINE",
             "layer": "C-LANE"
@@ -1663,7 +1663,7 @@
         "deleted": [],
         "modified": [
           {
-            "id": 20,
+            "id": 25,
             "handle": "113",
             "type": "LINE",
             "layer": "C-LANE",
@@ -1671,7 +1671,7 @@
             "dxfChanged": true
           },
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "LINE",
             "layer": "C-LANE",
@@ -1732,13 +1732,13 @@
       "knownLispDefect": "Finding #2: CAPP.lsp L128-140 (RC:writetext for TEXT) writes only (car lines), silently dropping the appended source text while returning T and deleting the source entity.",
       "reason": "LISP DEFECT (Finding #2): CAPP dropped appended text on TEXT target (\"first line note\") and deleted source",
       "ref": "Autodesk AutoLISP Ref: ssget target, nentsel source, entmod, entdel source",
-      "durationMs": 3,
+      "durationMs": 8,
       "steps": 195,
       "diff": {
         "added": [],
         "deleted": [
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "TEXT",
             "layer": "C-TEXT"
@@ -1763,12 +1763,12 @@
       "knownLispDefect": null,
       "reason": "275 steps, +1/~0/-0 ents, sel=1",
       "ref": "Autodesk AutoLISP Ref: vla-GetInterfaceObject \"ObjectDBX.AxDbDocument\", CopyObjects, vla-Copy, GetDynamicBlockProperties",
-      "durationMs": 13,
+      "durationMs": 21,
       "steps": 275,
       "diff": {
         "added": [
           {
-            "id": 95,
+            "id": 100,
             "handle": "15E",
             "type": "INSERT",
             "layer": "0"
@@ -1835,13 +1835,13 @@
       "diff": {
         "added": [
           {
-            "id": 88,
+            "id": 93,
             "handle": "157",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 89,
+            "id": 94,
             "handle": "158",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -1849,13 +1849,13 @@
         ],
         "deleted": [
           {
-            "id": 45,
+            "id": 50,
             "handle": "12C",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
           },
           {
-            "id": 53,
+            "id": 58,
             "handle": "134",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -1945,7 +1945,7 @@
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "TEXT",
             "layer": "C-NOTE"
@@ -2007,7 +2007,7 @@
       "knownLispDefect": null,
       "reason": "110 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: getpoint p1/p2, command \"_.UCS\" \"_Origin\"/\"_Z\", \"_.PLAN\"",
-      "durationMs": 5,
+      "durationMs": 6,
       "steps": 110,
       "diff": {
         "added": [],
@@ -2070,14 +2070,14 @@
       "knownLispDefect": null,
       "reason": "138 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget target, nentsel source, entmod preserving source",
-      "durationMs": 6,
+      "durationMs": 7,
       "steps": 138,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "TEXT",
             "layer": "C-TEXT",
@@ -2137,24 +2137,24 @@
       "knownLispDefect": null,
       "reason": "1519 steps, +3/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: LWPOLYLINE bulge segmentation, entmakex, entdel",
-      "durationMs": 16,
+      "durationMs": 22,
       "steps": 1519,
       "diff": {
         "added": [
           {
-            "id": 88,
+            "id": 93,
             "handle": "157",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
           },
           {
-            "id": 89,
+            "id": 94,
             "handle": "158",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
           },
           {
-            "id": 90,
+            "id": 95,
             "handle": "159",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -2162,7 +2162,7 @@
         ],
         "deleted": [
           {
-            "id": 45,
+            "id": 50,
             "handle": "12C",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -2221,14 +2221,14 @@
       "knownLispDefect": null,
       "reason": "954 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: entsel, LWPOLYLINE bulge removal (code 42 -> 0), entmod",
-      "durationMs": 11,
+      "durationMs": 10,
       "steps": 954,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 45,
+            "id": 50,
             "handle": "12C",
             "type": "LWPOLYLINE",
             "layer": "C-CURB",
@@ -2289,7 +2289,7 @@
       "knownLispDefect": null,
       "reason": "46 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: command \"_.UCS\" \"_World\", \"_.PLAN\" \"_C\"",
-      "durationMs": 5,
+      "durationMs": 7,
       "steps": 46,
       "diff": {
         "added": [],
@@ -2362,7 +2362,7 @@
         "deleted": [],
         "modified": [
           {
-            "id": 60,
+            "id": 65,
             "handle": "13B",
             "type": "HATCH",
             "layer": "C-HATCH",
@@ -2422,14 +2422,14 @@
       "knownLispDefect": null,
       "reason": "97 steps, +0/~1/-0 ents, sel=1",
       "ref": "Autodesk AutoLISP Ref: ssget \"_I\", command \"_.DRAWORDER\" \"_Front\", D2BCFG filter & All mode",
-      "durationMs": 12,
+      "durationMs": 10,
       "steps": 97,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 74,
+            "id": 79,
             "handle": "149",
             "type": "TEXT",
             "layer": "C-ANNO-TEXT",
@@ -2489,12 +2489,12 @@
       "knownLispDefect": null,
       "reason": "536 steps, +1/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: getpoint, grread side pick, dc:avoid37 taper snap, command \"_.DIMALIGNED\", DIMTOH/DIMTIH restore",
-      "durationMs": 3,
+      "durationMs": 10,
       "steps": 536,
       "diff": {
         "added": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "DIMENSION",
             "layer": "0"
@@ -2559,7 +2559,7 @@
       "knownLispDefect": null,
       "reason": "363 steps, +0/~0/-0 ents, sel=1",
       "ref": "Autodesk AutoLISP Ref: initget, getdist, vla-get-Measurement, sssetfirst",
-      "durationMs": 18,
+      "durationMs": 15,
       "steps": 363,
       "diff": {
         "added": [],
@@ -2685,7 +2685,7 @@
       "knownLispDefect": null,
       "reason": "36761 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vlax-create-object \"ADODB.Stream\" (binary Read), DST nibble decode, UTF-8 text write, sandboxed startapp",
-      "durationMs": 108,
+      "durationMs": 111,
       "steps": 36761,
       "diff": {
         "added": [],
@@ -2745,12 +2745,12 @@
       "knownLispDefect": null,
       "reason": "349 steps, +1/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: taper ratio calculation + dc:avoid37, command \"_.DIMALIGNED\", vla-put-TextOverride, DIMTIH restore",
-      "durationMs": 6,
+      "durationMs": 8,
       "steps": 349,
       "diff": {
         "added": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "DIMENSION",
             "layer": "0"
@@ -2815,30 +2815,30 @@
       "knownLispDefect": null,
       "reason": "2908 steps, +4/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget LINE/LWPOLYLINE parallel pairs, entmakex X-diagonals",
-      "durationMs": 3,
+      "durationMs": 7,
       "steps": 2908,
       "diff": {
         "added": [
           {
-            "id": 23,
+            "id": 28,
             "handle": "116",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 24,
+            "id": 29,
             "handle": "117",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 25,
+            "id": 30,
             "handle": "118",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 26,
+            "id": 31,
             "handle": "119",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -2903,12 +2903,12 @@
       "knownLispDefect": null,
       "reason": "222 steps, +1/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: command _.-BLOCK, _.-INSERT, _.BEDIT, _.BPARAMETER Rotation, _.BACTIONTOOL Rotate, _.BSAVE, _.BCLOSE",
-      "durationMs": 10,
+      "durationMs": 11,
       "steps": 222,
       "diff": {
         "added": [
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "INSERT",
             "layer": "0"
@@ -2916,7 +2916,7 @@
         ],
         "deleted": [
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LINE",
             "layer": "C-SIGN"
@@ -2976,7 +2976,7 @@
       "knownLispDefect": null,
       "reason": "4537 steps, +0/~0/-0 ents, sel=5",
       "ref": "Autodesk AutoLISP Ref: entget, vlax-curve-*, princ diagnostic report + VFS log + *ENTDUMP-DATA*",
-      "durationMs": 18,
+      "durationMs": 16,
       "steps": 4537,
       "diff": {
         "added": [],
@@ -3036,7 +3036,7 @@
       "knownLispDefect": null,
       "reason": "1367 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: layoutlist, setvar CTAB, command \"_.EXPORTLAYOUT\", binary DWG AC1015 export",
-      "durationMs": 47,
+      "durationMs": 72,
       "steps": 1367,
       "diff": {
         "added": [],
@@ -3099,12 +3099,12 @@
       "knownLispDefect": null,
       "reason": "2560 steps, +1/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: auto-named block creation on layer 0 ByBlock with smart center base point",
-      "durationMs": 32,
+      "durationMs": 29,
       "steps": 2560,
       "diff": {
         "added": [
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "INSERT",
             "layer": "0"
@@ -3112,7 +3112,7 @@
         ],
         "deleted": [
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LINE",
             "layer": "C-TEMP"
@@ -3172,7 +3172,7 @@
       "knownLispDefect": null,
       "reason": "2793 steps, +0/~0/-0 ents, sel=3",
       "ref": "Autodesk AutoLISP Ref: getstring, wcmatch across TEXT/MTEXT/MULTILEADER/ATTRIB, stripcodes, sssetfirst",
-      "durationMs": 5,
+      "durationMs": 11,
       "steps": 2793,
       "diff": {
         "added": [],
@@ -3232,7 +3232,7 @@
       "knownLispDefect": null,
       "reason": "1136 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: initget, getkword, getstring, command \"._-LAYER\" \"_F\"",
-      "durationMs": 4,
+      "durationMs": 6,
       "steps": 1136,
       "diff": {
         "added": [],
@@ -3297,14 +3297,14 @@
       "knownLispDefect": null,
       "reason": "1117 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: DCL list_box, getkword, getstring, command \"._-RENAME\" \"_LA\"",
-      "durationMs": 32,
+      "durationMs": 26,
       "steps": 1117,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 50,
+            "id": 55,
             "handle": "131",
             "type": "LINE",
             "layer": "C-CYCLE",
@@ -3375,7 +3375,7 @@
       "knownLispDefect": null,
       "reason": "2013 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: initget, getkword, getstring, command \"._-LAYER\" \"_T\"",
-      "durationMs": 9,
+      "durationMs": 15,
       "steps": 2013,
       "diff": {
         "added": [],
@@ -3440,7 +3440,7 @@
       "knownLispDefect": null,
       "reason": "2957 steps, +0/~0/-0 ents, sel=1",
       "ref": "Autodesk AutoLISP Ref: getstring, wcmatch, command \"_.ZOOM\" \"_Object\", sssetfirst",
-      "durationMs": 17,
+      "durationMs": 10,
       "steps": 2957,
       "diff": {
         "added": [],
@@ -3500,30 +3500,30 @@
       "knownLispDefect": null,
       "reason": "658 steps, +4/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: getpoint PT1/PT2, entmakex perpendicular pick markers & offset cross-lines, GDLCFG, SELECTIONCYCLING restore, UNDO",
-      "durationMs": 11,
+      "durationMs": 7,
       "steps": 658,
       "diff": {
         "added": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 20,
+            "id": 25,
             "handle": "113",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -3651,7 +3651,7 @@
       "knownLispDefect": null,
       "reason": "28 steps, +0/~0/-0 ents, sel=14",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\" LINE,ARC,LWPOLYLINE,POLYLINE, sssetfirst",
-      "durationMs": 5,
+      "durationMs": 2,
       "steps": 28,
       "diff": {
         "added": [],
@@ -3714,24 +3714,24 @@
       "knownLispDefect": null,
       "reason": "1832 steps, +3/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: getpoint PT1, grread PT2 preview/click, entmakex 45° gore stripes, EXTEND + revert guard",
-      "durationMs": 7,
+      "durationMs": 4,
       "steps": 1832,
       "diff": {
         "added": [
           {
-            "id": 20,
+            "id": 25,
             "handle": "113",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -3796,7 +3796,7 @@
       "knownLispDefect": null,
       "reason": "449 steps, +0/~0/-0 ents, sel=1",
       "ref": "Autodesk AutoLISP Ref: DXF 2 hatch pattern list, getstring, sssetfirst",
-      "durationMs": 3,
+      "durationMs": 4,
       "steps": 449,
       "diff": {
         "added": [],
@@ -3856,7 +3856,7 @@
       "knownLispDefect": null,
       "reason": "42 steps, +0/~0/-0 ents, sel=2",
       "ref": "Autodesk AutoLISP Ref: ssget HATCH filter, sssetfirst",
-      "durationMs": 3,
+      "durationMs": 2,
       "steps": 42,
       "diff": {
         "added": [],
@@ -3919,7 +3919,7 @@
       "knownLispDefect": null,
       "reason": "23 steps, +0/~0/-0 ents, sel=2",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\" ((0 . \"HATCH\")), sssetfirst",
-      "durationMs": 2,
+      "durationMs": 4,
       "steps": 23,
       "diff": {
         "added": [],
@@ -4045,14 +4045,14 @@
       "knownLispDefect": null,
       "reason": "195 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\" IMAGE, command \"_.DRAWORDER\" \"_Back\", D2BCFG",
-      "durationMs": 6,
+      "durationMs": 5,
       "steps": 195,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 80,
+            "id": 85,
             "handle": "14F",
             "type": "IMAGE",
             "layer": "C-HATCH",
@@ -4112,14 +4112,14 @@
       "knownLispDefect": null,
       "reason": "183 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget \"_+.:E:S\", getpoint, getreal, command \"_.SCALE\"",
-      "durationMs": 6,
+      "durationMs": 4,
       "steps": 183,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 80,
+            "id": 85,
             "handle": "14F",
             "type": "IMAGE",
             "layer": "C-HATCH",
@@ -4180,14 +4180,14 @@
       "knownLispDefect": null,
       "reason": "280 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget, IMGSCALE:center (uvec/vvec/size), command \"_.SCALE\", command \"_.ROTATE\"",
-      "durationMs": 8,
+      "durationMs": 9,
       "steps": 280,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 88,
+            "id": 93,
             "handle": "157",
             "type": "IMAGE",
             "layer": "0",
@@ -4254,7 +4254,7 @@
         "added": [],
         "deleted": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -4262,7 +4262,7 @@
         ],
         "modified": [
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LWPOLYLINE",
             "layer": "0",
@@ -4323,7 +4323,7 @@
       "knownLispDefect": null,
       "reason": "630 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: DCL list_box, command \"_.COPYBASE\", ssget \"_X\"",
-      "durationMs": 3,
+      "durationMs": 8,
       "steps": 630,
       "diff": {
         "added": [],
@@ -4383,7 +4383,7 @@
       "knownLispDefect": null,
       "reason": "691 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vlax-for Layers, vla-put-Name strcase",
-      "durationMs": 3,
+      "durationMs": 8,
       "steps": 691,
       "diff": {
         "added": [],
@@ -4451,7 +4451,7 @@
       "knownLispDefect": null,
       "reason": "1046 steps, +0/~0/-0 ents, sel=3",
       "ref": "Autodesk AutoLISP Ref: vlax-curve-getDistAtParam, vlax-curve-getEndParam, getdist, sssetfirst",
-      "durationMs": 3,
+      "durationMs": 8,
       "steps": 1046,
       "diff": {
         "added": [],
@@ -4514,7 +4514,7 @@
       "knownLispDefect": null,
       "reason": "48 steps, +0/~0/-0 ents, sel=9",
       "ref": "Autodesk AutoLISP Ref: ssget LINE filter, sssetfirst",
-      "durationMs": 4,
+      "durationMs": 6,
       "steps": 48,
       "diff": {
         "added": [],
@@ -4640,7 +4640,7 @@
       "knownLispDefect": null,
       "reason": "1737 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: getenv, vl-directory-files, FSO DateLastModified, load, QSAVE, LISPYCFG",
-      "durationMs": 10,
+      "durationMs": 12,
       "steps": 1737,
       "diff": {
         "added": [],
@@ -4700,7 +4700,7 @@
       "knownLispDefect": null,
       "reason": "1062 steps, +0/~0/-0 ents, sel=8",
       "ref": "Autodesk AutoLISP Ref: DCL list_box, ssget \"_X\" wildcard layer, sssetfirst",
-      "durationMs": 16,
+      "durationMs": 23,
       "steps": 1062,
       "diff": {
         "added": [],
@@ -4763,7 +4763,7 @@
       "knownLispDefect": "Finding #4: LQSELA.lsp L21-24 (ES:layer-visible-p) checks only bit 1 (frozen) and color < 0 (off), never bit 4 (locked), so LQSELA selects entities on locked layers despite the SDS catalog stating \"skipping frozen and locked layers\".",
       "reason": "LISP DEFECT (Finding #4): LQSELA selected entity on locked layer C-LOCKED (ES:layer-visible-p omits bit 4 check)",
       "ref": "Autodesk AutoLISP Ref: tblnext LAYER, DXF 70 bit 1 (frozen) & bit 4 (locked), ssget \"_X\", sssetfirst",
-      "durationMs": 4,
+      "durationMs": 8,
       "steps": 956,
       "diff": {
         "added": [],
@@ -4787,12 +4787,12 @@
       "knownLispDefect": null,
       "reason": "337 steps, +1/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vlax-curve-getPointAtDist midpoint on single-segment LWPOLYLINEs, entmakex",
-      "durationMs": 2,
+      "durationMs": 4,
       "steps": 337,
       "diff": {
         "added": [
           {
-            "id": 20,
+            "id": 25,
             "handle": "113",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -4857,13 +4857,13 @@
       "knownLispDefect": null,
       "reason": "2793 steps, +0/~2/-1 ents, sel=3",
       "ref": "Autodesk AutoLISP Ref: multi-call command \"_.PEDIT\" \"_J\", CMDACTIVE, UNDO",
-      "durationMs": 5,
+      "durationMs": 6,
       "steps": 2793,
       "diff": {
         "added": [],
         "deleted": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LINE",
             "layer": "0"
@@ -4871,7 +4871,7 @@
         ],
         "modified": [
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LWPOLYLINE",
             "layer": "0",
@@ -4879,7 +4879,7 @@
             "dxfChanged": true
           },
           {
-            "id": 20,
+            "id": 25,
             "handle": "113",
             "type": "LWPOLYLINE",
             "layer": "0",
@@ -4946,13 +4946,13 @@
         "added": [],
         "deleted": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LINE",
             "layer": "0"
@@ -4960,7 +4960,7 @@
         ],
         "modified": [
           {
-            "id": 20,
+            "id": 25,
             "handle": "113",
             "type": "LWPOLYLINE",
             "layer": "0",
@@ -5021,14 +5021,14 @@
       "knownLispDefect": null,
       "reason": "183 steps, +0/~2/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: PEDIT single-entity LINE->LWPOLYLINE conversion",
-      "durationMs": 2,
+      "durationMs": 3,
       "steps": 183,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LWPOLYLINE",
             "layer": "0",
@@ -5036,7 +5036,7 @@
             "dxfChanged": true
           },
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LWPOLYLINE",
             "layer": "0",
@@ -5096,14 +5096,14 @@
       "knownLispDefect": null,
       "reason": "49 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: command \"_.MOVE\" + \"_.ROTATE\" \"_R\" pause",
-      "durationMs": 1,
+      "durationMs": 2,
       "steps": 49,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 27,
+            "id": 32,
             "handle": "11A",
             "type": "LINE",
             "layer": "C-TEXT",
@@ -5164,12 +5164,12 @@
       "knownLispDefect": null,
       "reason": "2352 steps, +1/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget, getpoint, command \"_.MLEADER\", entmod layer, entdel",
-      "durationMs": 14,
+      "durationMs": 5,
       "steps": 2352,
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "MULTILEADER",
             "layer": "C-NOTE"
@@ -5177,7 +5177,7 @@
         ],
         "deleted": [
           {
-            "id": 25,
+            "id": 30,
             "handle": "118",
             "type": "MTEXT",
             "layer": "C-NOTE"
@@ -5237,14 +5237,14 @@
       "knownLispDefect": null,
       "reason": "2207 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: textbox, entmod MTEXT group 41 width, UNDO",
-      "durationMs": 9,
+      "durationMs": 7,
       "steps": 2207,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 25,
+            "id": 30,
             "handle": "118",
             "type": "MTEXT",
             "layer": "C-NOTE",
@@ -5311,7 +5311,7 @@
         "deleted": [],
         "modified": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "LWPOLYLINE",
             "layer": "C-CURB",
@@ -5372,7 +5372,7 @@
       "knownLispDefect": null,
       "reason": "7240 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vla-get-Plottable, command \"._-LAYER\" \"_F\"",
-      "durationMs": 26,
+      "durationMs": 25,
       "steps": 7240,
       "diff": {
         "added": [],
@@ -5441,78 +5441,78 @@
       "knownLispDefect": null,
       "reason": "921 steps, +12/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vlax-curve-getPointAtDist, command \"_.COPY\" & \"_.BREAK\", entdel, PLDASHCFG",
-      "durationMs": 11,
+      "durationMs": 14,
       "steps": 921,
       "diff": {
         "added": [
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 20,
+            "id": 25,
             "handle": "113",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 23,
+            "id": 28,
             "handle": "116",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 24,
+            "id": 29,
             "handle": "117",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 25,
+            "id": 30,
             "handle": "118",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 26,
+            "id": 31,
             "handle": "119",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 27,
+            "id": 32,
             "handle": "11A",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 29,
+            "id": 34,
             "handle": "11C",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 30,
+            "id": 35,
             "handle": "11D",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -5520,7 +5520,7 @@
         ],
         "deleted": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -5579,30 +5579,30 @@
       "knownLispDefect": null,
       "reason": "1383 steps, +4/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vlax-curve-getPointAtDist, getint, entmakex, entdel (2-vertex segment)",
-      "durationMs": 4,
+      "durationMs": 6,
       "steps": 1383,
       "diff": {
         "added": [
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 20,
+            "id": 25,
             "handle": "113",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -5610,7 +5610,7 @@
         ],
         "deleted": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -5669,18 +5669,18 @@
       "knownLispDefect": null,
       "reason": "1131 steps, +2/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vertex neighbor isolation distance (default 40') split, entmakex, entdel",
-      "durationMs": 3,
+      "durationMs": 6,
       "steps": 1131,
       "diff": {
         "added": [
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 20,
+            "id": 25,
             "handle": "113",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -5688,7 +5688,7 @@
         ],
         "deleted": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -5748,12 +5748,12 @@
       "knownLispDefect": null,
       "reason": "754 steps, +1/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vla-Offset +/- half-width, entmakex closed outline",
-      "durationMs": 4,
+      "durationMs": 7,
       "steps": 754,
       "diff": {
         "added": [
           {
-            "id": 90,
+            "id": 95,
             "handle": "159",
             "type": "LWPOLYLINE",
             "layer": "C-MRKG"
@@ -5815,7 +5815,7 @@
       "knownLispDefect": null,
       "reason": "48 steps, +0/~0/-0 ents, sel=3",
       "ref": "Autodesk AutoLISP Ref: ssget LWPOLYLINE/POLYLINE filter, sssetfirst",
-      "durationMs": 2,
+      "durationMs": 5,
       "steps": 48,
       "diff": {
         "added": [],
@@ -5878,7 +5878,7 @@
       "knownLispDefect": null,
       "reason": "28 steps, +0/~0/-0 ents, sel=3",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\" LWPOLYLINE/POLYLINE, sssetfirst",
-      "durationMs": 3,
+      "durationMs": 4,
       "steps": 28,
       "diff": {
         "added": [],
@@ -5941,18 +5941,18 @@
       "knownLispDefect": null,
       "reason": "1048 steps, +2/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: LWPOLYLINE vertex-by-vertex split, entmakex, entdel",
-      "durationMs": 5,
+      "durationMs": 8,
       "steps": 1048,
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
           },
           {
-            "id": 29,
+            "id": 34,
             "handle": "11C",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -5960,7 +5960,7 @@
         ],
         "deleted": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -6019,7 +6019,7 @@
       "knownLispDefect": null,
       "reason": "111 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vlax-for Layouts, vla-put-StyleSheet, PSTYLEMODE extension & EasyWorkflowPlotStyle env",
-      "durationMs": 10,
+      "durationMs": 5,
       "steps": 111,
       "diff": {
         "added": [],
@@ -6079,14 +6079,14 @@
       "knownLispDefect": null,
       "reason": "ERROR: Automation Error. On locked layer (setting TEXTSTRING) (public/downloads/autolisp/commands/PSFR.lsp:81)",
       "ref": "Autodesk AutoLISP Ref: vlax-for Documents, Layouts (Paper Space), vla-put-TextString",
-      "durationMs": 9,
+      "durationMs": 6,
       "steps": 1101,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 88,
+            "id": 93,
             "handle": "157",
             "type": "TEXT",
             "layer": "C-ANNO-TEXT",
@@ -6112,7 +6112,7 @@
       "knownLispDefect": null,
       "reason": "178713 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\", vlax-curve-getDistAtParam, open/write-line SpreadsheetML XML, menucmd",
-      "durationMs": 283,
+      "durationMs": 284,
       "steps": 178713,
       "diff": {
         "added": [],
@@ -6172,14 +6172,14 @@
       "knownLispDefect": null,
       "reason": "2346 steps, +0/~2/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: entmod MTEXT 90/45, vla-put-TextBackgroundFill, UNDO",
-      "durationMs": 6,
+      "durationMs": 13,
       "steps": 2346,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 25,
+            "id": 30,
             "handle": "118",
             "type": "MTEXT",
             "layer": "C-NOTE",
@@ -6187,7 +6187,7 @@
             "dxfChanged": true
           },
           {
-            "id": 26,
+            "id": 31,
             "handle": "119",
             "type": "MULTILEADER",
             "layer": "C-NOTE",
@@ -6247,7 +6247,7 @@
       "knownLispDefect": null,
       "reason": "[RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)] Scenario \"RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)\" crashed: bad argument type: numberp: nil (rtos)",
       "ref": "Autodesk AutoLISP Ref: ARC & bulged LWPOLYLINE arc-length calculation, vl-sort duplicate drop bug",
-      "durationMs": 5,
+      "durationMs": 7,
       "steps": 1227,
       "diff": {
         "added": [],
@@ -6271,12 +6271,12 @@
       "knownLispDefect": null,
       "reason": "435 steps, +1/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: getpoint, ssget \"_C\" crossing pick, bulged LWPOLYLINE, entmakex MTEXT + BackgroundFill, duplicate replace",
-      "durationMs": 9,
+      "durationMs": 28,
       "steps": 435,
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "MTEXT",
             "layer": "0"
@@ -6341,24 +6341,24 @@
       "knownLispDefect": null,
       "reason": "2559 steps, +3/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: entget ARC/LWPOLYLINE bulge, trans OCS->WCS, entmakex MTEXT + BackgroundFill, RADCFG, duplicate replace",
-      "durationMs": 7,
+      "durationMs": 8,
       "steps": 2559,
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "MTEXT",
             "layer": "0"
           },
           {
-            "id": 29,
+            "id": 34,
             "handle": "11C",
             "type": "MTEXT",
             "layer": "0"
           },
           {
-            "id": 30,
+            "id": 35,
             "handle": "11D",
             "type": "MTEXT",
             "layer": "0"
@@ -6428,13 +6428,13 @@
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 29,
+            "id": 34,
             "handle": "11C",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -6503,7 +6503,7 @@
         "deleted": [],
         "modified": [
           {
-            "id": 91,
+            "id": 96,
             "handle": "15A",
             "type": "INSERT",
             "layer": "0",
@@ -6563,12 +6563,12 @@
       "knownLispDefect": null,
       "reason": "434 steps, +1/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: getpoint start/end, entmakex 2 tangent ARCs, PEDIT join",
-      "durationMs": 5,
+      "durationMs": 4,
       "steps": 434,
       "diff": {
         "added": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -6633,12 +6633,12 @@
       "knownLispDefect": null,
       "reason": "1563 steps, +1/~0/-2 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: entsel 2 parallel polylines, semicircle bulge=1.0 cap, entmake",
-      "durationMs": 2,
+      "durationMs": 5,
       "steps": 1563,
       "diff": {
         "added": [
           {
-            "id": 20,
+            "id": 25,
             "handle": "113",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -6646,13 +6646,13 @@
         ],
         "deleted": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -6719,7 +6719,7 @@
         "deleted": [],
         "modified": [
           {
-            "id": 27,
+            "id": 32,
             "handle": "11A",
             "type": "LINE",
             "layer": "C-TEXT",
@@ -6780,14 +6780,14 @@
       "knownLispDefect": null,
       "reason": "35 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget, getpoint, command \"_.SCALE\" \"_R\" pause",
-      "durationMs": 2,
+      "durationMs": 1,
       "steps": 35,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 27,
+            "id": 32,
             "handle": "11A",
             "type": "LINE",
             "layer": "C-TEXT",
@@ -6848,14 +6848,14 @@
       "knownLispDefect": null,
       "reason": "973 steps, +0/~3/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: getvar UCSXDIR, getpoint, angle, entmod 50, vla-put-TextRotation",
-      "durationMs": 5,
+      "durationMs": 4,
       "steps": 973,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "TEXT",
             "layer": "C-TEXT",
@@ -6863,7 +6863,7 @@
             "dxfChanged": true
           },
           {
-            "id": 25,
+            "id": 30,
             "handle": "118",
             "type": "MTEXT",
             "layer": "C-NOTE",
@@ -6871,7 +6871,7 @@
             "dxfChanged": true
           },
           {
-            "id": 26,
+            "id": 31,
             "handle": "119",
             "type": "MULTILEADER",
             "layer": "C-NOTE",
@@ -6932,14 +6932,14 @@
       "knownLispDefect": null,
       "reason": "400 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: entsel, vlax-curve-getFirstDeriv, entmod 50",
-      "durationMs": 10,
+      "durationMs": 4,
       "steps": 400,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "TEXT",
             "layer": "C-TEXT",
@@ -7000,7 +7000,7 @@
       "knownLispDefect": null,
       "reason": "242 steps, +0/~0/-0 ents, sel=1",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\" ((62 . N)), sssetfirst",
-      "durationMs": 17,
+      "durationMs": 5,
       "steps": 242,
       "diff": {
         "added": [],
@@ -7060,7 +7060,7 @@
       "knownLispDefect": null,
       "reason": "730 steps, +0/~0/-0 ents, sel=2",
       "ref": "Autodesk AutoLISP Ref: tblsearch LAYER DXF 6 resolution, getstring, sssetfirst",
-      "durationMs": 3,
+      "durationMs": 2,
       "steps": 730,
       "diff": {
         "added": [],
@@ -7120,7 +7120,7 @@
       "knownLispDefect": null,
       "reason": "167 steps, +0/~0/-0 ents, sel=2",
       "ref": "Autodesk AutoLISP Ref: entsel, DXF 62 color match, ssget \"_X\", sssetfirst",
-      "durationMs": 4,
+      "durationMs": 2,
       "steps": 167,
       "diff": {
         "added": [],
@@ -7185,7 +7185,7 @@
       "diff": {
         "added": [
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -7193,7 +7193,7 @@
         ],
         "deleted": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -7253,18 +7253,18 @@
       "knownLispDefect": "Finding #1: SUPERBREAK.lsp L326/L363/L576 uses (boundp '*bac:piece-collector*) after initializing it to '() (nil), dropping all corner-broken polyline pieces before intersection-break phase.",
       "reason": "LISP DEFECT (Finding #1): expected 4 corner+intersection broken curb segments, got 2 because (boundp '*bac:piece-collector*) is nil when bound to '()",
       "ref": "Autodesk AutoLISP Ref: boundp (returns nil when bound to nil!), vla-IntersectWith, command \"._break\"",
-      "durationMs": 3,
+      "durationMs": 2,
       "steps": 1629,
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
           },
           {
-            "id": 29,
+            "id": 34,
             "handle": "11C",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -7272,7 +7272,7 @@
         ],
         "deleted": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "LWPOLYLINE",
             "layer": "C-CURB"
@@ -7297,12 +7297,12 @@
       "knownLispDefect": null,
       "reason": "284 steps, +1/~0/-1 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: entmakex MTEXT, vla-put-BackgroundFill, entdel",
-      "durationMs": 2,
+      "durationMs": 5,
       "steps": 284,
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "MTEXT",
             "layer": "C-TEXT"
@@ -7310,7 +7310,7 @@
         ],
         "deleted": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "TEXT",
             "layer": "C-TEXT"
@@ -7369,14 +7369,14 @@
       "knownLispDefect": null,
       "reason": "229 steps, +0/~2/-0 ents, sel=3",
       "ref": "Autodesk AutoLISP Ref: ssget \"_I\", entget, boole 6, entmod, entupd",
-      "durationMs": 2,
+      "durationMs": 5,
       "steps": 229,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "TEXT",
             "layer": "C-TEXT",
@@ -7384,7 +7384,7 @@
             "dxfChanged": true
           },
           {
-            "id": 29,
+            "id": 34,
             "handle": "11C",
             "type": "TEXT",
             "layer": "C-TEXT",
@@ -7444,7 +7444,7 @@
       "knownLispDefect": null,
       "reason": "191 steps, +0/~0/-0 ents, sel=4",
       "ref": "Autodesk AutoLISP Ref: initget, getkword, ssget \"_X\", sssetfirst",
-      "durationMs": 2,
+      "durationMs": 3,
       "steps": 191,
       "diff": {
         "added": [],
@@ -7504,7 +7504,7 @@
       "knownLispDefect": null,
       "reason": "23 steps, +0/~0/-0 ents, sel=4",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\" (-4 <OR TEXT MTEXT OR>), sssetfirst",
-      "durationMs": 5,
+      "durationMs": 2,
       "steps": 23,
       "diff": {
         "added": [],
@@ -7567,18 +7567,18 @@
       "knownLispDefect": null,
       "reason": "374 steps, +2/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: getpoint PT1/PT2, entmakex parallel offset lines, UNDO",
-      "durationMs": 3,
+      "durationMs": 2,
       "steps": 374,
       "diff": {
         "added": [
           {
-            "id": 18,
+            "id": 23,
             "handle": "111",
             "type": "LWPOLYLINE",
             "layer": "0"
           },
           {
-            "id": 19,
+            "id": 24,
             "handle": "112",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -7649,7 +7649,7 @@
         "added": [],
         "deleted": [
           {
-            "id": 75,
+            "id": 80,
             "handle": "14A",
             "type": "TEXT",
             "layer": "C-ANNO-TEXT"
@@ -7657,7 +7657,7 @@
         ],
         "modified": [
           {
-            "id": 78,
+            "id": 83,
             "handle": "14D",
             "type": "DIMENSION",
             "layer": "C-ANNO-DIM",
@@ -7782,7 +7782,7 @@
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "MTEXT",
             "layer": "C-TEXT"
@@ -7790,13 +7790,13 @@
         ],
         "deleted": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "TEXT",
             "layer": "C-TEXT"
           },
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "TEXT",
             "layer": "C-TEXT"
@@ -7826,7 +7826,7 @@
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "MTEXT",
             "layer": "C-TEXT"
@@ -7834,13 +7834,13 @@
         ],
         "deleted": [
           {
-            "id": 21,
+            "id": 26,
             "handle": "114",
             "type": "TEXT",
             "layer": "C-TEXT"
           },
           {
-            "id": 22,
+            "id": 27,
             "handle": "115",
             "type": "TEXT",
             "layer": "C-TEXT"
@@ -7900,7 +7900,7 @@
       "knownLispDefect": null,
       "reason": "122 steps, +0/~0/-0 ents, sel=2",
       "ref": "Autodesk AutoLISP Ref: initget, getkword, entsel, ssget \"_X\" (0 + 8), sssetfirst",
-      "durationMs": 11,
+      "durationMs": 7,
       "steps": 122,
       "diff": {
         "added": [],
@@ -7967,7 +7967,7 @@
         "deleted": [],
         "modified": [
           {
-            "id": 25,
+            "id": 30,
             "handle": "118",
             "type": "MTEXT",
             "layer": "C-NOTE",
@@ -8027,36 +8027,36 @@
       "knownLispDefect": null,
       "reason": "3574 steps, +5/~2/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vlax-curve-getPointAtDist, getkword, entsel bollard block, vla-InsertBlock, VBUFCFG",
-      "durationMs": 19,
+      "durationMs": 27,
       "steps": 3574,
       "diff": {
         "added": [
           {
-            "id": 91,
+            "id": 96,
             "handle": "15A",
             "type": "INSERT",
             "layer": "C-SIGN"
           },
           {
-            "id": 92,
+            "id": 97,
             "handle": "15B",
             "type": "INSERT",
             "layer": "C-SIGN"
           },
           {
-            "id": 93,
+            "id": 98,
             "handle": "15C",
             "type": "INSERT",
             "layer": "C-SIGN"
           },
           {
-            "id": 94,
+            "id": 99,
             "handle": "15D",
             "type": "INSERT",
             "layer": "C-SIGN"
           },
           {
-            "id": 95,
+            "id": 100,
             "handle": "15E",
             "type": "INSERT",
             "layer": "C-SIGN"
@@ -8065,7 +8065,7 @@
         "deleted": [],
         "modified": [
           {
-            "id": 88,
+            "id": 93,
             "handle": "157",
             "type": "LWPOLYLINE",
             "layer": "SDS-NOPLOT-VBUF",
@@ -8073,7 +8073,7 @@
             "dxfChanged": true
           },
           {
-            "id": 89,
+            "id": 94,
             "handle": "158",
             "type": "LWPOLYLINE",
             "layer": "SDS-NOPLOT-VBUF",
@@ -8138,7 +8138,7 @@
       "knownLispDefect": null,
       "reason": "757 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: command \"_.PSPACE\"/\"_.MSPACE\"/\"_.UCS\"/\"_.-VIEW\" \"_S\", UCSFOLLOW restore, multi-VP ordering",
-      "durationMs": 4,
+      "durationMs": 12,
       "steps": 757,
       "diff": {
         "added": [],
@@ -8201,12 +8201,12 @@
       "knownLispDefect": null,
       "reason": "225 steps, +1/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget \"_+.:E:S\" VIEWPORT, entmakex LWPOLYLINE, vl-cmdf \"_.chspace\"",
-      "durationMs": 9,
+      "durationMs": 8,
       "steps": 225,
       "diff": {
         "added": [
           {
-            "id": 88,
+            "id": 93,
             "handle": "157",
             "type": "LWPOLYLINE",
             "layer": "0"
@@ -8268,14 +8268,14 @@
       "knownLispDefect": null,
       "reason": "92 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget \"_+.:E:S:L\" VIEWPORT, vla-put-DisplayLocked :vlax-true",
-      "durationMs": 7,
+      "durationMs": 8,
       "steps": 92,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 83,
+            "id": 88,
             "handle": "152",
             "type": "VIEWPORT",
             "layer": "C-VP",
@@ -8342,7 +8342,7 @@
         "deleted": [],
         "modified": [
           {
-            "id": 83,
+            "id": 88,
             "handle": "152",
             "type": "VIEWPORT",
             "layer": "C-VP",
@@ -8405,14 +8405,14 @@
       "knownLispDefect": null,
       "reason": "1833 steps, +0/~2/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: command \"._-VPLAYER\" \"_F\" ... \"_A\"",
-      "durationMs": 26,
+      "durationMs": 31,
       "steps": 1833,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 83,
+            "id": 88,
             "handle": "152",
             "type": "VIEWPORT",
             "layer": "C-VP",
@@ -8420,7 +8420,7 @@
             "dxfChanged": false
           },
           {
-            "id": 87,
+            "id": 92,
             "handle": "156",
             "type": "VIEWPORT",
             "layer": "C-VP",
@@ -8480,14 +8480,14 @@
       "knownLispDefect": null,
       "reason": "56 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: command \"._-VPLAYER\" \"_T\" \"*\" \"_A\"",
-      "durationMs": 3,
+      "durationMs": 9,
       "steps": 56,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 83,
+            "id": 88,
             "handle": "152",
             "type": "VIEWPORT",
             "layer": "C-VP",
@@ -8550,14 +8550,14 @@
       "knownLispDefect": null,
       "reason": "1095 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: command \"._-VPLAYER\" \"_T\" ... \"_A\"",
-      "durationMs": 4,
+      "durationMs": 13,
       "steps": 1095,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 83,
+            "id": 88,
             "handle": "152",
             "type": "VIEWPORT",
             "layer": "C-VP",
@@ -8624,7 +8624,7 @@
         "deleted": [],
         "modified": [
           {
-            "id": 87,
+            "id": 92,
             "handle": "156",
             "type": "VIEWPORT",
             "layer": "C-VP",
@@ -8684,14 +8684,14 @@
       "knownLispDefect": null,
       "reason": "194 steps, +0/~1/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: ssget \"_X\" VIEWPORT, vla-put-DisplayLocked :vlax-false",
-      "durationMs": 5,
+      "durationMs": 4,
       "steps": 194,
       "diff": {
         "added": [],
         "deleted": [],
         "modified": [
           {
-            "id": 87,
+            "id": 92,
             "handle": "156",
             "type": "VIEWPORT",
             "layer": "C-VP",
@@ -8754,7 +8754,7 @@
       "knownLispDefect": null,
       "reason": "157 steps, +0/~0/-0 ents, sel=1",
       "ref": "Autodesk AutoLISP Ref: DXF 43 global width filter, getkword, sssetfirst",
-      "durationMs": 12,
+      "durationMs": 16,
       "steps": 157,
       "diff": {
         "added": [],
@@ -8814,12 +8814,12 @@
       "knownLispDefect": null,
       "reason": "455 steps, +1/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: nentsel, bulged LWPOLYLINE, RADCFG Settings, entmakex MTEXT + BackgroundFill",
-      "durationMs": 13,
+      "durationMs": 5,
       "steps": 455,
       "diff": {
         "added": [
           {
-            "id": 28,
+            "id": 33,
             "handle": "11B",
             "type": "MTEXT",
             "layer": "0"
@@ -8884,7 +8884,7 @@
       "knownLispDefect": null,
       "reason": "249 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: command \"._-XREF\" \"_Reload\", setvar VISRETAIN=0, vla-get-Documents",
-      "durationMs": 24,
+      "durationMs": 35,
       "steps": 249,
       "diff": {
         "added": [],
@@ -8952,7 +8952,7 @@
       "knownLispDefect": null,
       "reason": "1317 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: tblnext BLOCK isXref, command \"._-XREF\" \"_Reload\", XRLCONFIG .xrl sidecar",
-      "durationMs": 64,
+      "durationMs": 120,
       "steps": 1317,
       "diff": {
         "added": [],
@@ -9012,7 +9012,7 @@
       "knownLispDefect": null,
       "reason": "576 steps, +0/~0/-0 ents, sel=0",
       "ref": "Autodesk AutoLISP Ref: vla-get-Documents, open \"a\" writability check, command \"._-XREF\" \"_Reload\"",
-      "durationMs": 44,
+      "durationMs": 71,
       "steps": 576,
       "diff": {
         "added": [],
@@ -9068,7 +9068,7 @@
       "suite": "EASYANNO",
       "status": "FAIL",
       "reason": "8 PASS, 1 FAIL, 0 UNSUPPORTED across 9 suite commands (fails: RADLEN)",
-      "durationMs": 129,
+      "durationMs": 113,
       "passCount": 8,
       "failCount": 1,
       "unsupportedCount": 0
@@ -9090,7 +9090,7 @@
       "suite": "EASYEDIT",
       "status": "FAIL",
       "reason": "34 PASS, 2 FAIL, 0 UNSUPPORTED across 36 suite commands (fails: SUPERBREAK, CHORD)",
-      "durationMs": 984,
+      "durationMs": 1126,
       "passCount": 34,
       "failCount": 2,
       "unsupportedCount": 0
@@ -9101,7 +9101,7 @@
       "suite": "EASYLAYER",
       "status": "PASS",
       "reason": "10 PASS, 0 FAIL, 0 UNSUPPORTED across 10 suite commands",
-      "durationMs": 148,
+      "durationMs": 167,
       "passCount": 10,
       "failCount": 0,
       "unsupportedCount": 0
@@ -9112,7 +9112,7 @@
       "suite": "EASYSELECT",
       "status": "FAIL",
       "reason": "36 PASS, 1 FAIL, 0 UNSUPPORTED across 37 suite commands (fails: LQSELA)",
-      "durationMs": 632,
+      "durationMs": 741,
       "passCount": 36,
       "failCount": 1,
       "unsupportedCount": 0
@@ -9123,7 +9123,7 @@
       "suite": "EASYTEXT",
       "status": "FAIL",
       "reason": "15 PASS, 3 FAIL, 0 UNSUPPORTED across 18 suite commands (fails: TXTMRG, CAPP, PSFR)",
-      "durationMs": 294,
+      "durationMs": 324,
       "passCount": 15,
       "failCount": 3,
       "unsupportedCount": 0
@@ -9134,7 +9134,7 @@
       "suite": "EASYTRANSFORM",
       "status": "PASS",
       "reason": "7 PASS, 0 FAIL, 0 UNSUPPORTED across 7 suite commands",
-      "durationMs": 19,
+      "durationMs": 36,
       "passCount": 7,
       "failCount": 0,
       "unsupportedCount": 0
@@ -9145,7 +9145,7 @@
       "suite": "EASYWORKFLOW",
       "status": "PASS",
       "reason": "21 PASS, 0 FAIL, 0 UNSUPPORTED across 21 suite commands",
-      "durationMs": 923,
+      "durationMs": 1066,
       "passCount": 21,
       "failCount": 0,
       "unsupportedCount": 0
@@ -9154,13 +9154,13 @@
       "file": "build-kit/dynamic/CAD-TOOLS.lsp",
       "category": "build-tool",
       "status": "PASS",
-      "durationMs": 158,
-      "reason": "DYNEXPORT passed all 4 scenarios on real DYNBLK-ARROW-LT.dwg (17151B real AC1015 DWG, 5 CSV rows, UNDO _Back verified)",
+      "durationMs": 182,
+      "reason": "DYNEXPORT passed all 4 scenarios on real DYNBLK-ARROW-LT.dwg (17196B real AC1015 DWG, 5 CSV rows, UNDO _Back verified)",
       "commands": [
         {
           "command": "DYNEXPORT",
           "status": "PASS",
-          "reason": "Exported 17151B real DWG + 5 CSV rows, cleaned layers/colors, restored host via UNDO _Back"
+          "reason": "Exported 17196B real DWG + 5 CSV rows, cleaned layers/colors, restored host via UNDO _Back"
         }
       ]
     },
@@ -9170,7 +9170,7 @@
       "status": "FAIL",
       "fault": "lisp",
       "knownLispDefect": "Finding #9: sss:step local / r shadows sss:build-new local r in dynamic scope (patches/DYNBUILD.patch fixes 49/49)",
-      "durationMs": 3543,
+      "durationMs": 3496,
       "reason": "DYNTEST: DYNTEST expected 4 PASS / 0 FAIL, got 2 PASS / 2 FAIL (  FAIL CROSSWALK CONTINENTAL  visibility 0/0  properties: ;   FAIL LANE WORD  visibility 0/15  properties: ); DYNONE: DYNONE expected PASS LANE WORD 15/15, got:\n---- DYNBUILD v6  2026-12-23 09:29  AutoCAD 24.3s (LMS Tech)\nfamily LANE WORD (15 states)\n    STEP rotation stopped: bad argument type: numberp: nil (*)\n    STEP visibility stopped: bad argument type: numberp: nil (*)\n  FAIL LANE WORD  visibility 0/15  properties: \n1 families built, 0 stopped. Check the PASS / FAIL lines above, then SAVE and send the drawing.\n; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode; DYNSWAP: DYNSWAP must set visibility state to \"BIKE\", got \"ONLY\"",
       "commands": [
         {
@@ -9226,13 +9226,13 @@
       "file": "data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp",
       "category": "build-tool",
       "status": "PASS",
-      "durationMs": 70,
-      "reason": "DYNEXPORT passed all 4 scenarios on real DYNBLK-ARROW-LT.dwg (17151B real AC1015 DWG, 5 CSV rows, UNDO _Back verified)",
+      "durationMs": 94,
+      "reason": "DYNEXPORT passed all 4 scenarios on real DYNBLK-ARROW-LT.dwg (17196B real AC1015 DWG, 5 CSV rows, UNDO _Back verified)",
       "commands": [
         {
           "command": "DYNEXPORT",
           "status": "PASS",
-          "reason": "Exported 17151B real DWG + 5 CSV rows, cleaned layers/colors, restored host via UNDO _Back"
+          "reason": "Exported 17196B real DWG + 5 CSV rows, cleaned layers/colors, restored host via UNDO _Back"
         }
       ]
     },
@@ -9242,7 +9242,7 @@
       "status": "FAIL",
       "fault": "lisp",
       "knownLispDefect": "Finding #9: sss:step local / r shadows sss:build-new local r in dynamic scope (patches/DYNBUILD.patch fixes 49/49)",
-      "durationMs": 3306,
+      "durationMs": 3331,
       "reason": "DYNTEST: DYNTEST expected 4 PASS / 0 FAIL, got 2 PASS / 2 FAIL (  FAIL CROSSWALK CONTINENTAL  visibility 0/0  properties: ;   FAIL LANE WORD  visibility 0/15  properties: ); DYNONE: DYNONE expected PASS LANE WORD 15/15, got:\n---- DYNBUILD v6  2026-12-23 09:29  AutoCAD 24.3s (LMS Tech)\nfamily LANE WORD (15 states)\n    STEP rotation stopped: bad argument type: numberp: nil (*)\n    STEP visibility stopped: bad argument type: numberp: nil (*)\n  FAIL LANE WORD  visibility 0/15  properties: \n1 families built, 0 stopped. Check the PASS / FAIL lines above, then SAVE and send the drawing.\n; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode; DYNSWAP: DYNSWAP must set visibility state to \"BIKE\", got \"ONLY\"",
       "commands": [
         {
@@ -9308,7 +9308,7 @@
       "file": "public/downloads/autolisp/commands/ANNOBSEL.lsp",
       "status": "PASS",
       "reason": "1045 steps, +0/~0/-0 ents, sel=8",
-      "durationMs": 67
+      "durationMs": 70
     },
     {
       "command": "ABSEL",
@@ -9324,7 +9324,7 @@
       "file": "public/downloads/autolisp/commands/ANNOSEL.lsp",
       "status": "PASS",
       "reason": "146 steps, +0/~0/-0 ents, sel=7",
-      "durationMs": 11
+      "durationMs": 15
     },
     {
       "command": "ANNOQSEL",
@@ -9340,7 +9340,7 @@
       "file": "public/downloads/autolisp/commands/ANNOSELA.lsp",
       "status": "PASS",
       "reason": "24 steps, +0/~0/-0 ents, sel=7",
-      "durationMs": 6
+      "durationMs": 12
     },
     {
       "command": "ARCQSEL",
@@ -9348,7 +9348,7 @@
       "file": "public/downloads/autolisp/commands/ARCQSEL.lsp",
       "status": "PASS",
       "reason": "48 steps, +0/~0/-0 ents, sel=2",
-      "durationMs": 7
+      "durationMs": 9
     },
     {
       "command": "ARCQSELA",
@@ -9356,7 +9356,7 @@
       "file": "public/downloads/autolisp/commands/ARCQSELA.lsp",
       "status": "PASS",
       "reason": "28 steps, +0/~0/-0 ents, sel=2",
-      "durationMs": 6
+      "durationMs": 7
     },
     {
       "command": "ARRAYQSELECT",
@@ -9364,7 +9364,7 @@
       "file": "public/downloads/autolisp/commands/ARRAYQSELECT.lsp",
       "status": "PASS",
       "reason": "1434 steps, +0/~0/-0 ents, sel=1",
-      "durationMs": 15
+      "durationMs": 11
     },
     {
       "command": "ARYQS",
@@ -9380,7 +9380,7 @@
       "file": "public/downloads/autolisp/commands/ATT2M.lsp",
       "status": "PASS",
       "reason": "600 steps, +1/~0/-0 ents, sel=0",
-      "durationMs": 22
+      "durationMs": 14
     },
     {
       "command": "BAC",
@@ -9388,7 +9388,7 @@
       "file": "public/downloads/autolisp/commands/BAC.lsp",
       "status": "PASS",
       "reason": "1373 steps, +2/~0/-1 ents, sel=0",
-      "durationMs": 19
+      "durationMs": 13
     },
     {
       "command": "BDQSEL",
@@ -9396,7 +9396,7 @@
       "file": "public/downloads/autolisp/commands/BDQSEL.lsp",
       "status": "PASS",
       "reason": "1203 steps, +0/~0/-0 ents, sel=2",
-      "durationMs": 37
+      "durationMs": 27
     },
     {
       "command": "SELECTBYBLOCKSTATE",
@@ -9412,7 +9412,7 @@
       "file": "public/downloads/autolisp/commands/BLKMRG.lsp",
       "status": "PASS",
       "reason": "696 steps, +1/~0/-0 ents, sel=3",
-      "durationMs": 25
+      "durationMs": 16
     },
     {
       "command": "BMRG",
@@ -9428,7 +9428,7 @@
       "file": "public/downloads/autolisp/commands/BLKXP.lsp",
       "status": "PASS",
       "reason": "1041 steps, +3/~0/-1 ents, sel=0",
-      "durationMs": 5
+      "durationMs": 12
     },
     {
       "command": "BLKZERO",
@@ -9436,7 +9436,7 @@
       "file": "public/downloads/autolisp/commands/BLKZERO.lsp",
       "status": "PASS",
       "reason": "199 steps, +1/~0/-1 ents, sel=0",
-      "durationMs": 2
+      "durationMs": 7
     },
     {
       "command": "B0",
@@ -9452,7 +9452,7 @@
       "file": "public/downloads/autolisp/commands/BLOCKCAPS.lsp",
       "status": "PASS",
       "reason": "231 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 6
+      "durationMs": 8
     },
     {
       "command": "BCAPS",
@@ -9476,7 +9476,7 @@
       "file": "public/downloads/autolisp/commands/BOXBOUND.lsp",
       "status": "PASS",
       "reason": "2414 steps, +1/~0/-0 ents, sel=0",
-      "durationMs": 25
+      "durationMs": 32
     },
     {
       "command": "BOXBOUNDCFG",
@@ -9492,7 +9492,7 @@
       "file": "public/downloads/autolisp/commands/BOXVIEW.lsp",
       "status": "PASS",
       "reason": "1629 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 20
+      "durationMs": 27
     },
     {
       "command": "BQSEL",
@@ -9500,7 +9500,7 @@
       "file": "public/downloads/autolisp/commands/BQSEL.lsp",
       "status": "PASS",
       "reason": "865 steps, +0/~0/-0 ents, sel=2",
-      "durationMs": 9
+      "durationMs": 10
     },
     {
       "command": "QSBLOCK",
@@ -9524,7 +9524,7 @@
       "file": "public/downloads/autolisp/commands/BQSELA.lsp",
       "status": "PASS",
       "reason": "744 steps, +0/~0/-0 ents, sel=5",
-      "durationMs": 8
+      "durationMs": 6
     },
     {
       "command": "BRKALL",
@@ -9532,7 +9532,7 @@
       "file": "public/downloads/autolisp/commands/BRKALL.lsp",
       "status": "PASS",
       "reason": "664 steps, +3/~2/-0 ents, sel=0",
-      "durationMs": 9
+      "durationMs": 8
     },
     {
       "command": "BRKA",
@@ -9556,7 +9556,7 @@
       "file": "public/downloads/autolisp/commands/BRKATANGLES.lsp",
       "status": "PASS",
       "reason": "1358 steps, +2/~0/-1 ents, sel=0",
-      "durationMs": 16
+      "durationMs": 18
     },
     {
       "command": "BRKANG",
@@ -9580,7 +9580,7 @@
       "file": "public/downloads/autolisp/commands/BRKSPINE.lsp",
       "status": "PASS",
       "reason": "639 steps, +2/~2/-0 ents, sel=0",
-      "durationMs": 4
+      "durationMs": 6
     },
     {
       "command": "BRKSPN",
@@ -9596,7 +9596,7 @@
       "file": "public/downloads/autolisp/commands/CAPP.lsp",
       "status": "FAIL",
       "reason": "LISP DEFECT (Finding #2): CAPP dropped appended text on TEXT target (\"first line note\") and deleted source",
-      "durationMs": 3
+      "durationMs": 8
     },
     {
       "command": "CB",
@@ -9604,7 +9604,7 @@
       "file": "public/downloads/autolisp/commands/CB.lsp",
       "status": "PASS",
       "reason": "275 steps, +1/~0/-0 ents, sel=1",
-      "durationMs": 13
+      "durationMs": 21
     },
     {
       "command": "CHORD",
@@ -9652,7 +9652,7 @@
       "file": "public/downloads/autolisp/commands/CPLAN.lsp",
       "status": "PASS",
       "reason": "110 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 5
+      "durationMs": 6
     },
     {
       "command": "CREP",
@@ -9660,7 +9660,7 @@
       "file": "public/downloads/autolisp/commands/CREP.lsp",
       "status": "PASS",
       "reason": "138 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 6
+      "durationMs": 7
     },
     {
       "command": "CURVEBREAK",
@@ -9668,7 +9668,7 @@
       "file": "public/downloads/autolisp/commands/CURVEBREAK.lsp",
       "status": "PASS",
       "reason": "1519 steps, +3/~0/-1 ents, sel=0",
-      "durationMs": 16
+      "durationMs": 22
     },
     {
       "command": "CRVBRK",
@@ -9684,7 +9684,7 @@
       "file": "public/downloads/autolisp/commands/CURVETOSTRAIGHT.lsp",
       "status": "PASS",
       "reason": "954 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 11
+      "durationMs": 10
     },
     {
       "command": "CR2S",
@@ -9700,7 +9700,7 @@
       "file": "public/downloads/autolisp/commands/CWORLD.lsp",
       "status": "PASS",
       "reason": "46 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 5
+      "durationMs": 7
     },
     {
       "command": "CWCS",
@@ -9732,7 +9732,7 @@
       "file": "public/downloads/autolisp/commands/D2F.lsp",
       "status": "PASS",
       "reason": "97 steps, +0/~1/-0 ents, sel=1",
-      "durationMs": 12
+      "durationMs": 10
     },
     {
       "command": "D2BCFG",
@@ -9748,7 +9748,7 @@
       "file": "public/downloads/autolisp/commands/DCOMBO.lsp",
       "status": "PASS",
       "reason": "536 steps, +1/~0/-0 ents, sel=0",
-      "durationMs": 3
+      "durationMs": 10
     },
     {
       "command": "DCCFG",
@@ -9764,7 +9764,7 @@
       "file": "public/downloads/autolisp/commands/DQSEL.lsp",
       "status": "PASS",
       "reason": "363 steps, +0/~0/-0 ents, sel=1",
-      "durationMs": 18
+      "durationMs": 15
     },
     {
       "command": "DIMSEL",
@@ -9788,7 +9788,7 @@
       "file": "public/downloads/autolisp/commands/DSTTREE.lsp",
       "status": "PASS",
       "reason": "36761 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 108
+      "durationMs": 111
     },
     {
       "command": "DTAPER",
@@ -9796,7 +9796,7 @@
       "file": "public/downloads/autolisp/commands/DTAPER.lsp",
       "status": "PASS",
       "reason": "349 steps, +1/~0/-0 ents, sel=0",
-      "durationMs": 6
+      "durationMs": 8
     },
     {
       "command": "DCCFG",
@@ -9820,7 +9820,7 @@
       "file": "public/downloads/autolisp/commands/DWY.lsp",
       "status": "PASS",
       "reason": "2908 steps, +4/~0/-0 ents, sel=0",
-      "durationMs": 3
+      "durationMs": 7
     },
     {
       "command": "DYNROTBLOCK",
@@ -9828,7 +9828,7 @@
       "file": "public/downloads/autolisp/commands/DYNROTBLOCK.lsp",
       "status": "PASS",
       "reason": "222 steps, +1/~0/-1 ents, sel=0",
-      "durationMs": 10
+      "durationMs": 11
     },
     {
       "command": "DRB",
@@ -9844,7 +9844,7 @@
       "file": "public/downloads/autolisp/commands/ENTDUMP.lsp",
       "status": "PASS",
       "reason": "4537 steps, +0/~0/-0 ents, sel=5",
-      "durationMs": 18
+      "durationMs": 16
     },
     {
       "command": "EDMP",
@@ -9860,7 +9860,7 @@
       "file": "public/downloads/autolisp/commands/EXPLAYALL.lsp",
       "status": "PASS",
       "reason": "1367 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 47
+      "durationMs": 72
     },
     {
       "command": "ELA",
@@ -9876,7 +9876,7 @@
       "file": "public/downloads/autolisp/commands/EZBLKZERO.lsp",
       "status": "PASS",
       "reason": "2560 steps, +1/~0/-1 ents, sel=0",
-      "durationMs": 32
+      "durationMs": 29
     },
     {
       "command": "EZBZ",
@@ -9892,7 +9892,7 @@
       "file": "public/downloads/autolisp/commands/FINDSEL.lsp",
       "status": "PASS",
       "reason": "2793 steps, +0/~0/-0 ents, sel=3",
-      "durationMs": 5
+      "durationMs": 11
     },
     {
       "command": "SELECTBYTEXT",
@@ -9916,7 +9916,7 @@
       "file": "public/downloads/autolisp/commands/FLAYFREEZE.lsp",
       "status": "PASS",
       "reason": "1136 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 4
+      "durationMs": 6
     },
     {
       "command": "FLFRZ",
@@ -9932,7 +9932,7 @@
       "file": "public/downloads/autolisp/commands/FLAYRENAME.lsp",
       "status": "PASS",
       "reason": "1117 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 32
+      "durationMs": 26
     },
     {
       "command": "FLRN",
@@ -9956,7 +9956,7 @@
       "file": "public/downloads/autolisp/commands/FLAYTHAW.lsp",
       "status": "PASS",
       "reason": "2013 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 9
+      "durationMs": 15
     },
     {
       "command": "FLTHW",
@@ -9972,7 +9972,7 @@
       "file": "public/downloads/autolisp/commands/FQS.lsp",
       "status": "PASS",
       "reason": "2957 steps, +0/~0/-0 ents, sel=1",
-      "durationMs": 17
+      "durationMs": 10
     },
     {
       "command": "FINDQSELECT",
@@ -9988,7 +9988,7 @@
       "file": "public/downloads/autolisp/commands/GDL.lsp",
       "status": "PASS",
       "reason": "658 steps, +4/~0/-0 ents, sel=0",
-      "durationMs": 11
+      "durationMs": 7
     },
     {
       "command": "GDLCFG",
@@ -10020,7 +10020,7 @@
       "file": "public/downloads/autolisp/commands/GEOQSELA.lsp",
       "status": "PASS",
       "reason": "28 steps, +0/~0/-0 ents, sel=14",
-      "durationMs": 5
+      "durationMs": 2
     },
     {
       "command": "GORE",
@@ -10028,7 +10028,7 @@
       "file": "public/downloads/autolisp/commands/GORE.lsp",
       "status": "PASS",
       "reason": "1832 steps, +3/~0/-0 ents, sel=0",
-      "durationMs": 7
+      "durationMs": 4
     },
     {
       "command": "GORECFG",
@@ -10044,7 +10044,7 @@
       "file": "public/downloads/autolisp/commands/HPQSEL.lsp",
       "status": "PASS",
       "reason": "449 steps, +0/~0/-0 ents, sel=1",
-      "durationMs": 3
+      "durationMs": 4
     },
     {
       "command": "SELECTBYHATCHPATTERN",
@@ -10068,7 +10068,7 @@
       "file": "public/downloads/autolisp/commands/HQSEL.lsp",
       "status": "PASS",
       "reason": "42 steps, +0/~0/-0 ents, sel=2",
-      "durationMs": 3
+      "durationMs": 2
     },
     {
       "command": "HATCHQSEL",
@@ -10084,7 +10084,7 @@
       "file": "public/downloads/autolisp/commands/HQSELA.lsp",
       "status": "PASS",
       "reason": "23 steps, +0/~0/-0 ents, sel=2",
-      "durationMs": 2
+      "durationMs": 4
     },
     {
       "command": "HSOLQSEL",
@@ -10108,7 +10108,7 @@
       "file": "public/downloads/autolisp/commands/IMGD2B.lsp",
       "status": "PASS",
       "reason": "195 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 6
+      "durationMs": 5
     },
     {
       "command": "D2BCFG",
@@ -10124,7 +10124,7 @@
       "file": "public/downloads/autolisp/commands/IMGSC.lsp",
       "status": "PASS",
       "reason": "183 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 6
+      "durationMs": 4
     },
     {
       "command": "IMGSCALE",
@@ -10140,7 +10140,7 @@
       "file": "public/downloads/autolisp/commands/IMGSR.lsp",
       "status": "PASS",
       "reason": "280 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 8
+      "durationMs": 9
     },
     {
       "command": "JOINRIGHTANGLES",
@@ -10164,7 +10164,7 @@
       "file": "public/downloads/autolisp/commands/LAYCB.lsp",
       "status": "PASS",
       "reason": "630 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 3
+      "durationMs": 8
     },
     {
       "command": "LCAPS",
@@ -10172,7 +10172,7 @@
       "file": "public/downloads/autolisp/commands/LCAPS.lsp",
       "status": "PASS",
       "reason": "691 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 3
+      "durationMs": 8
     },
     {
       "command": "LAYCAP",
@@ -10188,7 +10188,7 @@
       "file": "public/downloads/autolisp/commands/LENGTHQUICKSELECT.lsp",
       "status": "PASS",
       "reason": "1046 steps, +0/~0/-0 ents, sel=3",
-      "durationMs": 3
+      "durationMs": 8
     },
     {
       "command": "SELECTBYLENGTH",
@@ -10212,7 +10212,7 @@
       "file": "public/downloads/autolisp/commands/LINQSEL.lsp",
       "status": "PASS",
       "reason": "48 steps, +0/~0/-0 ents, sel=9",
-      "durationMs": 4
+      "durationMs": 6
     },
     {
       "command": "LINQSELA",
@@ -10228,7 +10228,7 @@
       "file": "public/downloads/autolisp/commands/LISPY.lsp",
       "status": "PASS",
       "reason": "1737 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 10
+      "durationMs": 12
     },
     {
       "command": "LISPYCFG",
@@ -10252,7 +10252,7 @@
       "file": "public/downloads/autolisp/commands/LQSEL.lsp",
       "status": "PASS",
       "reason": "1062 steps, +0/~0/-0 ents, sel=8",
-      "durationMs": 16
+      "durationMs": 23
     },
     {
       "command": "SELECTBYLAYER",
@@ -10276,7 +10276,7 @@
       "file": "public/downloads/autolisp/commands/LQSELA.lsp",
       "status": "FAIL",
       "reason": "LISP DEFECT (Finding #4): LQSELA selected entity on locked layer C-LOCKED (ES:layer-visible-p omits bit 4 check)",
-      "durationMs": 4
+      "durationMs": 8
     },
     {
       "command": "MIDPOINTCONNECT",
@@ -10284,7 +10284,7 @@
       "file": "public/downloads/autolisp/commands/MIDPOINTCONNECT.lsp",
       "status": "PASS",
       "reason": "337 steps, +1/~0/-0 ents, sel=0",
-      "durationMs": 2
+      "durationMs": 4
     },
     {
       "command": "MDPC",
@@ -10300,7 +10300,7 @@
       "file": "public/downloads/autolisp/commands/MPJ.lsp",
       "status": "PASS",
       "reason": "2793 steps, +0/~2/-1 ents, sel=3",
-      "durationMs": 5
+      "durationMs": 6
     },
     {
       "command": "MPJC",
@@ -10316,7 +10316,7 @@
       "file": "public/downloads/autolisp/commands/MPM.lsp",
       "status": "PASS",
       "reason": "183 steps, +0/~2/-0 ents, sel=0",
-      "durationMs": 2
+      "durationMs": 3
     },
     {
       "command": "MRROT",
@@ -10324,7 +10324,7 @@
       "file": "public/downloads/autolisp/commands/MRROT.lsp",
       "status": "PASS",
       "reason": "49 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 1
+      "durationMs": 2
     },
     {
       "command": "MRR",
@@ -10340,7 +10340,7 @@
       "file": "public/downloads/autolisp/commands/MTEXT2MLEADER.lsp",
       "status": "PASS",
       "reason": "2352 steps, +1/~0/-1 ents, sel=0",
-      "durationMs": 14
+      "durationMs": 5
     },
     {
       "command": "MT2ML",
@@ -10356,7 +10356,7 @@
       "file": "public/downloads/autolisp/commands/MTFIT.lsp",
       "status": "PASS",
       "reason": "2207 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 9
+      "durationMs": 7
     },
     {
       "command": "MTF",
@@ -10380,7 +10380,7 @@
       "file": "public/downloads/autolisp/commands/NOPLOTLAYFRZ.lsp",
       "status": "PASS",
       "reason": "7240 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 26
+      "durationMs": 25
     },
     {
       "command": "LAYCFG",
@@ -10404,7 +10404,7 @@
       "file": "public/downloads/autolisp/commands/PLDASH.lsp",
       "status": "PASS",
       "reason": "921 steps, +12/~0/-1 ents, sel=0",
-      "durationMs": 11
+      "durationMs": 14
     },
     {
       "command": "PLDASHCFG",
@@ -10420,7 +10420,7 @@
       "file": "public/downloads/autolisp/commands/PLDIVIDE.lsp",
       "status": "PASS",
       "reason": "1383 steps, +4/~0/-1 ents, sel=0",
-      "durationMs": 4
+      "durationMs": 6
     },
     {
       "command": "PDIV",
@@ -10436,7 +10436,7 @@
       "file": "public/downloads/autolisp/commands/PLNSPLIT.lsp",
       "status": "PASS",
       "reason": "1131 steps, +2/~0/-1 ents, sel=0",
-      "durationMs": 3
+      "durationMs": 6
     },
     {
       "command": "PLOUTLINE",
@@ -10444,7 +10444,7 @@
       "file": "public/downloads/autolisp/commands/PLOUTLINE.lsp",
       "status": "PASS",
       "reason": "754 steps, +1/~0/-0 ents, sel=0",
-      "durationMs": 4
+      "durationMs": 7
     },
     {
       "command": "PLOUTLINECFG",
@@ -10468,7 +10468,7 @@
       "file": "public/downloads/autolisp/commands/PLQSEL.lsp",
       "status": "PASS",
       "reason": "48 steps, +0/~0/-0 ents, sel=3",
-      "durationMs": 2
+      "durationMs": 5
     },
     {
       "command": "PLQSELA",
@@ -10476,7 +10476,7 @@
       "file": "public/downloads/autolisp/commands/PLQSELA.lsp",
       "status": "PASS",
       "reason": "28 steps, +0/~0/-0 ents, sel=3",
-      "durationMs": 3
+      "durationMs": 4
     },
     {
       "command": "PLSPLIT",
@@ -10484,7 +10484,7 @@
       "file": "public/downloads/autolisp/commands/PLSPLIT.lsp",
       "status": "PASS",
       "reason": "1048 steps, +2/~0/-1 ents, sel=0",
-      "durationMs": 5
+      "durationMs": 8
     },
     {
       "command": "PSCTB",
@@ -10492,7 +10492,7 @@
       "file": "public/downloads/autolisp/commands/PSCTB.lsp",
       "status": "PASS",
       "reason": "111 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 10
+      "durationMs": 5
     },
     {
       "command": "PSFR",
@@ -10500,7 +10500,7 @@
       "file": "public/downloads/autolisp/commands/PSFR.lsp",
       "status": "FAIL",
       "reason": "ERROR: Automation Error. On locked layer (setting TEXTSTRING) (public/downloads/autolisp/commands/PSFR.lsp:81)",
-      "durationMs": 9
+      "durationMs": 6
     },
     {
       "command": "QTYBASE",
@@ -10508,7 +10508,7 @@
       "file": "public/downloads/autolisp/commands/QTYBASE.lsp",
       "status": "PASS",
       "reason": "178713 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 283
+      "durationMs": 284
     },
     {
       "command": "QUICKMASK",
@@ -10516,7 +10516,7 @@
       "file": "public/downloads/autolisp/commands/QUICKMASK.lsp",
       "status": "PASS",
       "reason": "2346 steps, +0/~2/-0 ents, sel=0",
-      "durationMs": 6
+      "durationMs": 13
     },
     {
       "command": "QMASK",
@@ -10532,7 +10532,7 @@
       "file": "public/downloads/autolisp/commands/RADLEN.lsp",
       "status": "FAIL",
       "reason": "[RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)] Scenario \"RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)\" crashed: bad argument type: numberp: nil (rtos)",
-      "durationMs": 5
+      "durationMs": 7
     },
     {
       "command": "RADPICK",
@@ -10540,7 +10540,7 @@
       "file": "public/downloads/autolisp/commands/RADPICK.lsp",
       "status": "PASS",
       "reason": "435 steps, +1/~0/-0 ents, sel=0",
-      "durationMs": 9
+      "durationMs": 28
     },
     {
       "command": "RADCFG",
@@ -10556,7 +10556,7 @@
       "file": "public/downloads/autolisp/commands/RADTAG.lsp",
       "status": "PASS",
       "reason": "2559 steps, +3/~0/-0 ents, sel=0",
-      "durationMs": 7
+      "durationMs": 8
     },
     {
       "command": "RADCFG",
@@ -10588,7 +10588,7 @@
       "file": "public/downloads/autolisp/commands/RCURVE.lsp",
       "status": "PASS",
       "reason": "434 steps, +1/~0/-0 ents, sel=0",
-      "durationMs": 5
+      "durationMs": 4
     },
     {
       "command": "RNDCAP",
@@ -10596,7 +10596,7 @@
       "file": "public/downloads/autolisp/commands/RNDCAP.lsp",
       "status": "PASS",
       "reason": "1563 steps, +1/~0/-2 ents, sel=0",
-      "durationMs": 2
+      "durationMs": 5
     },
     {
       "command": "CAP",
@@ -10636,7 +10636,7 @@
       "file": "public/downloads/autolisp/commands/RSCALE.lsp",
       "status": "PASS",
       "reason": "35 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 2
+      "durationMs": 1
     },
     {
       "command": "RSC",
@@ -10652,7 +10652,7 @@
       "file": "public/downloads/autolisp/commands/RTA.lsp",
       "status": "PASS",
       "reason": "973 steps, +0/~3/-0 ents, sel=0",
-      "durationMs": 5
+      "durationMs": 4
     },
     {
       "command": "ROTALIGN",
@@ -10668,7 +10668,7 @@
       "file": "public/downloads/autolisp/commands/RTAX.lsp",
       "status": "PASS",
       "reason": "400 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 10
+      "durationMs": 4
     },
     {
       "command": "SELECTBYCOLOR",
@@ -10676,7 +10676,7 @@
       "file": "public/downloads/autolisp/commands/SELECTBYCOLOR.lsp",
       "status": "PASS",
       "reason": "242 steps, +0/~0/-0 ents, sel=1",
-      "durationMs": 17
+      "durationMs": 5
     },
     {
       "command": "CLQS",
@@ -10692,7 +10692,7 @@
       "file": "public/downloads/autolisp/commands/SELECTBYLINETYPE.lsp",
       "status": "PASS",
       "reason": "730 steps, +0/~0/-0 ents, sel=2",
-      "durationMs": 3
+      "durationMs": 2
     },
     {
       "command": "LTQS",
@@ -10708,7 +10708,7 @@
       "file": "public/downloads/autolisp/commands/SELECTSIMILARBYCOLOR.lsp",
       "status": "PASS",
       "reason": "167 steps, +0/~0/-0 ents, sel=2",
-      "durationMs": 4
+      "durationMs": 2
     },
     {
       "command": "SSBC",
@@ -10740,7 +10740,7 @@
       "file": "public/downloads/autolisp/commands/SUPERBREAK.lsp",
       "status": "FAIL",
       "reason": "LISP DEFECT (Finding #1): expected 4 corner+intersection broken curb segments, got 2 because (boundp '*bac:piece-collector*) is nil when bound to '()",
-      "durationMs": 3
+      "durationMs": 2
     },
     {
       "command": "SUPBRK",
@@ -10756,7 +10756,7 @@
       "file": "public/downloads/autolisp/commands/T2M.lsp",
       "status": "PASS",
       "reason": "284 steps, +1/~0/-1 ents, sel=0",
-      "durationMs": 2
+      "durationMs": 5
     },
     {
       "command": "TEXTFLIP",
@@ -10764,7 +10764,7 @@
       "file": "public/downloads/autolisp/commands/TEXTFLIP.lsp",
       "status": "PASS",
       "reason": "229 steps, +0/~2/-0 ents, sel=3",
-      "durationMs": 2
+      "durationMs": 5
     },
     {
       "command": "TQSEL",
@@ -10772,7 +10772,7 @@
       "file": "public/downloads/autolisp/commands/TQSEL.lsp",
       "status": "PASS",
       "reason": "191 steps, +0/~0/-0 ents, sel=4",
-      "durationMs": 2
+      "durationMs": 3
     },
     {
       "command": "TXTQSEL",
@@ -10788,7 +10788,7 @@
       "file": "public/downloads/autolisp/commands/TQSELA.lsp",
       "status": "PASS",
       "reason": "23 steps, +0/~0/-0 ents, sel=4",
-      "durationMs": 5
+      "durationMs": 2
     },
     {
       "command": "TWINOFFSET",
@@ -10796,7 +10796,7 @@
       "file": "public/downloads/autolisp/commands/TWINOFFSET.lsp",
       "status": "PASS",
       "reason": "374 steps, +2/~0/-0 ents, sel=0",
-      "durationMs": 3
+      "durationMs": 2
     },
     {
       "command": "TWOFF",
@@ -10892,7 +10892,7 @@
       "file": "public/downloads/autolisp/commands/TYLSEL.lsp",
       "status": "PASS",
       "reason": "122 steps, +0/~0/-0 ents, sel=2",
-      "durationMs": 11
+      "durationMs": 7
     },
     {
       "command": "SELECTBYTYPELAYER",
@@ -10924,7 +10924,7 @@
       "file": "public/downloads/autolisp/commands/VBUF.lsp",
       "status": "PASS",
       "reason": "3574 steps, +5/~2/-0 ents, sel=0",
-      "durationMs": 19
+      "durationMs": 27
     },
     {
       "command": "VBUFCFG",
@@ -10956,7 +10956,7 @@
       "file": "public/downloads/autolisp/commands/VP2NV.lsp",
       "status": "PASS",
       "reason": "757 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 4
+      "durationMs": 12
     },
     {
       "command": "VP2PL",
@@ -10964,7 +10964,7 @@
       "file": "public/downloads/autolisp/commands/VP2PL.lsp",
       "status": "PASS",
       "reason": "225 steps, +1/~0/-0 ents, sel=0",
-      "durationMs": 9
+      "durationMs": 8
     },
     {
       "command": "VPL",
@@ -10972,7 +10972,7 @@
       "file": "public/downloads/autolisp/commands/VPL.lsp",
       "status": "PASS",
       "reason": "92 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 7
+      "durationMs": 8
     },
     {
       "command": "VPLA",
@@ -10988,7 +10988,7 @@
       "file": "public/downloads/autolisp/commands/VPLAYFRZ.lsp",
       "status": "PASS",
       "reason": "1833 steps, +0/~2/-0 ents, sel=0",
-      "durationMs": 26
+      "durationMs": 31
     },
     {
       "command": "VPLAYFREEZE",
@@ -11004,7 +11004,7 @@
       "file": "public/downloads/autolisp/commands/VPLAYTHAWALL.lsp",
       "status": "PASS",
       "reason": "56 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 3
+      "durationMs": 9
     },
     {
       "command": "VPLTA",
@@ -11020,7 +11020,7 @@
       "file": "public/downloads/autolisp/commands/VPLAYTHW.lsp",
       "status": "PASS",
       "reason": "1095 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 4
+      "durationMs": 13
     },
     {
       "command": "VPLAYTHAW",
@@ -11044,7 +11044,7 @@
       "file": "public/downloads/autolisp/commands/VPUA.lsp",
       "status": "PASS",
       "reason": "194 steps, +0/~1/-0 ents, sel=0",
-      "durationMs": 5
+      "durationMs": 4
     },
     {
       "command": "WQSEL",
@@ -11052,7 +11052,7 @@
       "file": "public/downloads/autolisp/commands/WQSEL.lsp",
       "status": "PASS",
       "reason": "157 steps, +0/~0/-0 ents, sel=1",
-      "durationMs": 12
+      "durationMs": 16
     },
     {
       "command": "SELECTBYGLOBALWIDTH",
@@ -11076,7 +11076,7 @@
       "file": "public/downloads/autolisp/commands/XRADPICK.lsp",
       "status": "PASS",
       "reason": "455 steps, +1/~0/-0 ents, sel=0",
-      "durationMs": 13
+      "durationMs": 5
     },
     {
       "command": "RADCFG",
@@ -11092,7 +11092,7 @@
       "file": "public/downloads/autolisp/commands/XRESETLAYERS.lsp",
       "status": "PASS",
       "reason": "249 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 24
+      "durationMs": 35
     },
     {
       "command": "XREFRESET",
@@ -11108,7 +11108,7 @@
       "file": "public/downloads/autolisp/commands/XRL.lsp",
       "status": "PASS",
       "reason": "1317 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 64
+      "durationMs": 120
     },
     {
       "command": "XRLCONFIG",
@@ -11132,7 +11132,7 @@
       "file": "public/downloads/autolisp/commands/XRLA.lsp",
       "status": "PASS",
       "reason": "576 steps, +0/~0/-0 ents, sel=0",
-      "durationMs": 44
+      "durationMs": 71
     },
     {
       "command": "XRLCONFIG",
@@ -11259,7 +11259,7 @@
       "source": "build-tool",
       "file": "build-kit/dynamic/CAD-TOOLS.lsp",
       "status": "PASS",
-      "reason": "Exported 17151B real DWG + 5 CSV rows, cleaned layers/colors, restored host via UNDO _Back"
+      "reason": "Exported 17196B real DWG + 5 CSV rows, cleaned layers/colors, restored host via UNDO _Back"
     },
     {
       "command": "DYNTEST",
@@ -11294,7 +11294,7 @@
       "source": "build-tool",
       "file": "data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp",
       "status": "PASS",
-      "reason": "Exported 17151B real DWG + 5 CSV rows, cleaned layers/colors, restored host via UNDO _Back"
+      "reason": "Exported 17196B real DWG + 5 CSV rows, cleaned layers/colors, restored host via UNDO _Back"
     },
     {
       "command": "DYNTEST",

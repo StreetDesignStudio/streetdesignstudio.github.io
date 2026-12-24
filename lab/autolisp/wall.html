@@ -133,6 +133,7 @@
     <div class="wall-kpi pass"><strong id="kpiConf">—</strong><span>Autodesk Ref conformance</span></div>
     <div class="wall-kpi pass"><strong id="kpiEdge">—</strong><span>Edge-case checks (0 fail)</span></div>
     <div class="wall-kpi"><strong id="kpiParity">0</strong><span>Full suite parity diffs</span></div>
+    <div class="wall-kpi"><strong id="kpiCorpus">—</strong><span id="kpiCorpusLabel">Online open-source corpus</span></div>
   </section>
 
   <section class="wall-filters" aria-label="Filter test cells">
@@ -572,7 +573,13 @@
   if (bundle.edgeMatrix) {
     document.getElementById('kpiEdge').textContent = `${bundle.edgeMatrix.passedChecks}/${bundle.edgeMatrix.totalChecks}`;
   }
-  document.getElementById('kpiParity').textContent = String(bundle.results.suiteParity?.diffCount ?? 0);
+  document.getElementById('kpiParity').textContent = String((bundle.results.suiteParityDiffs || []).length);
+  if (bundle.corpusEval?.overall) {
+    const co = bundle.corpusEval.overall;
+    const ho = bundle.corpusEval.heldOut20;
+    document.getElementById('kpiCorpus').textContent = `${co.total} files`;
+    document.getElementById('kpiCorpusLabel').textContent = `Online corpus (${co.loadedPct}% load · ${co.outcomesProvenPctOfWithCmds}% proven · ${ho?.outcomesProvenPctOfWithCmds ?? 0}% held-out)`;
+  }
 
   const groups = ['ALL', ...new Set(bundle.catalog.map(x => x.groupName))];
   document.getElementById('wallGroup').innerHTML = groups.map(g => `<option value="${esc(g)}">${g === 'ALL' ? 'All task groups' : esc(g)}</option>`).join('');

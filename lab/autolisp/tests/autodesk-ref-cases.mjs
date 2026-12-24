@@ -641,10 +641,10 @@ export function registerAutodeskRefCases(test, evalStr) {
     assert(ent.highlighted === true, 'vla-Highlight must set entity highlighted state');
   }, ref('GUID-8B53E90D-8880-4F43-A70C-5EE05B7BB23B', 'vla-Highlight / QSAVE'));
 
-  test('Ref:HonestStubs', 'Unimplemented vla-SendCommand, BOUNDARY, and slide_image throw honest UNSUPPORTED', async () => {
+  test('Ref:HonestStubs', 'Unimplemented vla-SendCommand, SOLPROF, and slide_image throw honest UNSUPPORTED', async () => {
     const calls = [
       '(vl-load-com) (setq d (vla-get-ActiveDocument (vlax-get-acad-object))) (vla-SendCommand d "LINE ")',
-      '(command "_.BOUNDARY" \'(0 0 0) "")',
+      '(command "_.SOLPROF" "")',
       '(slide_image 0 0 50 50 "test.sld")'
     ];
     for (const code of calls) {
@@ -1164,7 +1164,7 @@ export function registerAutodeskRefCases(test, evalStr) {
     const r = await evalStr(`
       (vl-load-com)
       (setq re (vlax-create-object "VBScript.RegExp"))
-      (vlax-put-property re 'Pattern "([A-Z]+)-([0-9]+)")
+      (vlax-put-property re 'Pattern "([A-Z][0-9]*)-([0-9]+)")
       (vlax-put-property re 'Global :vlax-true)
       (vlax-put-property re 'IgnoreCase :vlax-true)
       (setq ok (vlax-invoke re 'Test "Sign r1-1 and R2-5"))
@@ -1194,4 +1194,512 @@ export function registerAutodeskRefCases(test, evalStr) {
     `);
     assert(r.formatted === '(1 "SOLID" T "EQ")', `Got ${r.formatted}`);
   }, ref('GUID-ADDSOLID-LAYDEL-DIMEDIT', 'ActiveSpace / AddSolid / -LAYDEL / DIMEDIT / AUDIT'));
+
+  // =========================================================================
+  // P. ITERATION 5 CORPUS-DRIVEN AUTODESK REFERENCE CONFORMANCE TESTS
+  // =========================================================================
+  test('Ref:CorpusIter5', 'Standard AutoCAD sysvars DIMTXT/PROGRAM/VSMIN/VSMAX and synthetic sandboxed env defaults exist', async () => {
+    const r = await evalStr(`
+      (list (numberp (getvar "DIMTXT")) (getvar "PROGRAM") (listp (getvar "VSMAX")) (not (null (getenv "USERPROFILE"))) (not (null (getenv "USERNAME"))))
+    `);
+    assert(r.formatted === '(T "acad" T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-SYSVARS-ENV-DEFAULTS', 'DIMTXT / PROGRAM / VSMAX / getenv'));
+
+  test('Ref:CorpusIter5', 'Native -BOUNDARY traces exact closed CCW LWPOLYLINE face around interior seed point from crossing lines', async () => {
+    const r = await evalStr(`
+      (command "_.LINE" '(-5 0) '(25 0) "")
+      (command "_.LINE" '(-5 10) '(25 10) "")
+      (command "_.LINE" '(0 -5) '(0 15) "")
+      (command "_.LINE" '(20 -5) '(20 15) "")
+      (command "_.-BOUNDARY" '(10 5) "")
+      (setq b (entlast))
+      (command "_.AREA" "_O" b)
+      (list (cdr (assoc 0 (entget b))) (cdr (assoc 70 (entget b))) (cdr (assoc 90 (entget b))) (getvar "AREA") (getvar "PERIMETER"))
+    `);
+    const vals = []; let c = r.val; while (c && c.tag === 'CONS') { vals.push(c.car.value); c = c.cdr; }
+    assert(vals[0] === 'LWPOLYLINE' && vals[1] === 1 && vals[2] === 4, `Expected 4-vert closed LWPOLYLINE, got ${JSON.stringify(vals)}`);
+    assert(approx(vals[3], 200.0, 1e-4) && approx(vals[4], 60.0, 1e-4), `Expected exact 20x10 area=200 & perimeter=60, got ${JSON.stringify(vals)}`);
+  }, ref('GUID-BOUNDARY-CMD', '-BOUNDARY'));
+
+  // =========================================================================
+  // Q. ITERATION 6 CORPUS-DRIVEN AUTODESK ACTIVEX ENTITY PROPERTIES
+  // =========================================================================
+  test('Ref:CorpusIter6', 'AcadEntity Visible (DXF 60), LinetypeScale, TrueColor, Elevation, Thickness, PlotStyleName', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.CIRCLE" '(10 20) 5.0)
+      (setq c (vlax-ename->vla-object (entlast)))
+      (setq v0 (vla-get-Visible c))
+      (vla-put-Visible c :vlax-false)
+      (vla-put-LinetypeScale c 2.5)
+      (vla-put-Diameter c 12.0)
+      (setq col (vla-get-TrueColor c))
+      (vla-SetRGB col 255 128 0)
+      (vla-put-TrueColor c col)
+      (list v0 (vla-get-Visible c) (cdr (assoc 60 (entget (entlast)))) (vla-get-Radius c) (vla-get-LinetypeScale c) (vla-get-Red (vla-get-TrueColor c)))
+    `);
+    assert(r.formatted === '(:VLAX-TRUE :VLAX-FALSE 1 6.0 2.5 255)', `Got ${r.formatted}`);
+  }, ref('GUID-ACADENTITY-PROPS', 'Visible / Diameter / LinetypeScale / TrueColor'));
+
+  test('Ref:CorpusIter6', 'AcadLine Angle/Delta/StartPoint/EndPoint & AcadArc TotalAngle/ArcLength', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.LINE" '(0 0) '(10 10) "")
+      (setq l (vlax-ename->vla-object (entlast)))
+      (setq ang (vla-get-Angle l) dlt (vlax-get l 'Delta))
+      (entmakex '((0 . "ARC") (8 . "0") (10 0.0 0.0 0.0) (40 . 10.0) (50 . 0.0) (51 . 1.5707963267948966)))
+      (setq a (vlax-ename->vla-object (entlast)))
+      (list ang (car dlt) (cadr dlt) (vla-get-TotalAngle a) (vla-get-ArcLength a))
+    `);
+    const vals = []; let c = r.val; while (c && c.tag === 'CONS') { vals.push(c.car.value); c = c.cdr; }
+    assert(approx(vals[0], Math.PI / 4, 1e-5) && approx(vals[1], 10) && approx(vals[2], 10), `Line angle/delta mismatch: ${vals}`);
+    assert(approx(vals[3], Math.PI / 2, 1e-5) && approx(vals[4], 5 * Math.PI, 1e-4), `Arc angle/len mismatch: ${vals}`);
+  }, ref('GUID-ACADLINE-ACADARC-PROPS', 'Angle / Delta / TotalAngle / ArcLength'));
+
+  // =========================================================================
+  // R. ITERATION 7 CORPUS-DRIVEN AUTODESK SEMANTICS & ACTIVEX CONFORMANCE
+  // =========================================================================
+  test('Ref:CorpusIter7', 'vla-GetBoundingBox assigns SAFEARRAYs (compatible with vlax-safearray-type, get-element, and ->list)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.LINE" '(10.0 20.0 0.0) '(35.0 50.0 0.0) "")
+      (setq o (vlax-ename->vla-object (entlast)))
+      (vla-GetBoundingBox o 'mn 'mx)
+      (list
+        (vlax-safearray-type mn)
+        (vlax-safearray-get-element mn 0)
+        (vlax-safearray-get-element mn 1)
+        (vlax-safearray-get-element mx 0)
+        (vlax-safearray-get-element mx 1)
+        (vlax-safearray-type "not-an-array")
+      )
+    `);
+    assert(r.formatted === '(5 10.0 20.0 35.0 50.0 nil)', `Expected (5 10.0 20.0 35.0 50.0 nil), got ${r.formatted}`);
+  }, ref('GUID-VLA-GETBOUNDINGBOX', 'vla-GetBoundingBox / vlax-safearray-type'));
+
+  test('Ref:CorpusIter7', 'vlax-curve-getStartPoint / getEndPoint / getStartParam return nil cleanly on non-curve entities', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq e (entmakex '((0 . "TEXT") (8 . "0") (10 0.0 0.0 0.0) (40 . 2.5) (1 . "NOTCURVE"))))
+      (list (vlax-curve-getStartParam e) (vlax-curve-getEndParam e) (vlax-curve-getStartPoint e) (vlax-curve-getEndPoint e))
+    `);
+    assert(r.formatted === '(nil nil nil nil)', `Got ${r.formatted}`);
+  }, ref('GUID-VLAX-CURVE-NIL', 'vlax-curve-getStartPoint / getEndPoint'));
+
+  test('Ref:CorpusIter7', 'Layer.TrueColor getter round-trips SetRGB and ACI color index', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq lyr (vla-Add (vla-get-Layers doc) "C-TC-GET"))
+      (setq col (vla-get-TrueColor lyr))
+      (vla-SetRGB col 42 150 210)
+      (vla-put-TrueColor lyr col)
+      (setq col2 (vla-get-TrueColor lyr))
+      (list (vla-get-Red col2) (vla-get-Green col2) (vla-get-Blue col2))
+    `);
+    assert(r.formatted === '(42 150 210)', `Got ${r.formatted}`);
+  }, ref('GUID-LAYER-TRUECOLOR', 'Layer.TrueColor'));
+
+  test('Ref:CorpusIter7', 'AcDbAttribute Invisible, Constant, Verify, Preset, PromptString, Mode properties', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq e (entmakex '((0 . "ATTRIB") (8 . "0") (10 0 0 0) (40 . 2.0) (1 . "VAL1") (2 . "TAG1") (70 . 0))))
+      (setq o (vlax-ename->vla-object e))
+      (setq b0 (vla-get-Invisible o))
+      (vla-put-Invisible o :vlax-true)
+      (vla-put-Preset o :vlax-true)
+      (list b0 (vla-get-Invisible o) (vla-get-Preset o) (vla-get-Mode o))
+    `);
+    assert(r.formatted === '(:VLAX-FALSE :VLAX-TRUE :VLAX-TRUE 9)', `Got ${r.formatted}`);
+  }, ref('GUID-ATTRIB-INVISIBLE', 'AcDbAttribute.Invisible / Preset / Mode'));
+
+  test('Ref:CorpusIter7', 'Document.ActiveSelectionSet & PickfirstSelectionSet with Count, Item, Clear, and vlax-for', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq e1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0))))
+      (setq e2 (entmakex '((0 . "LINE") (8 . "0") (10 0 5 0) (11 5 5 0))))
+      (setq ss (ssadd)) (ssadd e1 ss) (ssadd e2 ss)
+      (sssetfirst nil ss)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq ass (vla-get-ActiveSelectionSet doc))
+      (setq pss (vla-get-PickfirstSelectionSet doc))
+      (setq n 0)
+      (vlax-for o ass (setq n (1+ n)))
+      (list (vla-get-Count ass) (vla-get-Count pss) n (vla-get-ObjectName (vla-Item ass 0)))
+    `);
+    assert(r.formatted === '(2 2 2 "AcDbLine")', `Got ${r.formatted}`);
+  }, ref('GUID-ACTIVESELECTIONSET', 'Document.ActiveSelectionSet / PickfirstSelectionSet'));
+
+  test('Ref:CorpusIter7', 'Dictionaries.Item standard ACAD_TABLESTYLE, Dictionary.AddXRecord & XRecord Get/SetXRecordData', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq dicts (vla-get-Dictionaries doc))
+      (setq tsDict (vla-Item dicts "ACAD_TABLESTYLE"))
+      (setq myDict (vla-Add dicts "SDS_CUSTOM_DICT"))
+      (setq xr (vla-AddXRecord myDict "REC1"))
+      (vla-SetXRecordData xr '(1 40) '("HELLO" 12.5))
+      (vla-GetXRecordData xr 'dxfCodes 'dxfVals)
+      (list (vla-get-Name tsDict) (vla-get-Count myDict) (vlax-safearray->list dxfCodes) (vlax-safearray->list dxfVals))
+    `);
+    assert(r.formatted === '("ACAD_TABLESTYLE" 1 (1 40) ("HELLO" 12.5))', `Got ${r.formatted}`);
+  }, ref('GUID-DICTIONARIES-XRECORD', 'Dictionaries.Item / AddXRecord / GetXRecordData'));
+
+  test('Ref:CorpusIter7', 'TextStyles.Add / Item & Linetypes.Add / Load via ActiveX collections', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq st (vla-Add (vla-get-TextStyles doc) "SDS_AX_STYLE"))
+      (vla-put-Height st 3.5)
+      (vla-put-Width st 0.9)
+      (setq lt (vla-Add (vla-get-Linetypes doc) "SDS_DASH"))
+      (list (vla-get-Name (vla-Item (vla-get-TextStyles doc) "SDS_AX_STYLE")) (vla-get-Height st) (vla-get-Name lt))
+    `);
+    assert(r.formatted === '("SDS_AX_STYLE" 3.5 "SDS_DASH")', `Got ${r.formatted}`);
+  }, ref('GUID-TEXTSTYLES-LINETYPES', 'TextStyles.Add / Linetypes.Add'));
+
+  test('Ref:CorpusIter7', 'Document.Plot PlotToFile creates sandboxed VFS PDF output and tracks NumberOfCopies', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq plt (vla-get-Plot doc))
+      (vla-put-NumberOfCopies plt 2)
+      (setq ok (vla-PlotToFile plt "C:\\\\SDS_VFS\\\\WORK\\\\sheet01.pdf"))
+      (list (vla-get-NumberOfCopies plt) ok (not (null (findfile "C:\\\\SDS_VFS\\\\WORK\\\\sheet01.pdf"))))
+    `);
+    assert(r.formatted === '(2 :VLAX-TRUE T)', `Got ${r.formatted}`);
+  }, ref('GUID-ACADPLOT', 'Document.Plot / PlotToFile'));
+
+  test('Ref:CorpusIter7', 'Sandboxed htmlfile ParentWindow.ClipBoardData SetData/GetData + multi-call 3DPOLY + SPLINEDIT _P + acet-error-init/restore', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq hf (vlax-create-object "htmlfile"))
+      (setq cb (vlax-get (vlax-get hf 'ParentWindow) 'ClipBoardData))
+      (vlax-invoke cb 'SetData "TEXT" "SDS-CLIP-42")
+      (setq gotClip (vlax-invoke cb 'GetData "TEXT"))
+      (acet-error-init (list (list "cmdecho" 0) T))
+      (setq ceIn (getvar "CMDECHO"))
+      (command "_.3DPOLY")
+      (command '(0 0 0))
+      (command '(10 0 0))
+      (command '(10 10 0))
+      (command "")
+      (setq p3 (cdr (assoc 0 (entget (entlast)))))
+      (setq sp (entmakex '((0 . "SPLINE") (8 . "0") (70 . 8) (71 . 3) (10 0 0 0) (10 10 10 0) (10 20 0 0) (10 30 10 0))))
+      (command "_.SPLINEDIT" sp "_P" 8 "")
+      (setq spConv (cdr (assoc 0 (entget (entlast)))))
+      (acet-error-restore)
+      (list gotClip ceIn (getvar "CMDECHO") p3 spConv)
+    `);
+    assert(r.formatted === '("SDS-CLIP-42" 0 1 "LWPOLYLINE" "LWPOLYLINE")', `Got ${r.formatted}`);
+    assert(r.db.undoDepth === 0, 'acet-error-restore must balance undoDepth to 0');
+  }, ref('GUID-SPLINEDIT-3DPOLY-ACET', 'htmlfile / 3DPOLY / SPLINEDIT / acet-error-init'));
+
+  // =========================================================================
+  // S. ITERATION 8 CORPUS-DRIVEN AUTODESK TABLE, GROUP, BHATCH/BPOLY, DCL
+  // =========================================================================
+  test('Ref:CorpusIter8', 'vla-AddTable & AcadTable SetText/GetText/InsertRows/DeleteRows/MergeCells/ColumnWidth/RowHeight', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 3 2 2.0 15.0))
+      (vla-put-RegenerateTableSuppressed tbl :vlax-true)
+      (vla-SetText tbl 0 0 "SIGN SCHEDULE")
+      (vla-SetText tbl 1 0 "CODE")
+      (vla-SetText tbl 1 1 "QTY")
+      (vla-SetText tbl 2 0 "R1-1")
+      (vla-SetText tbl 2 1 "4")
+      (vla-InsertRows tbl 2 2.5 1)
+      (vla-SetText tbl 2 0 "W11-2")
+      (vla-SetColumnWidth tbl 1 8.0)
+      (vla-MergeCells tbl 0 0 0 1)
+      (vla-put-RegenerateTableSuppressed tbl :vlax-false)
+      (list (vla-get-Rows tbl) (vla-get-Columns tbl) (vla-GetText tbl 0 0) (vla-GetText tbl 2 0) (vla-GetText tbl 3 0) (vla-GetColumnWidth tbl 1))
+    `);
+    assert(r.formatted === '(4 2 "SIGN SCHEDULE" "W11-2" "R1-1" 8.0)', `Got ${r.formatted}`);
+  }, ref('GUID-ACADTABLE', 'vla-AddTable / AcadTable'));
+
+  test('Ref:CorpusIter8', 'AcDbTableStyle via ACAD_TABLESTYLE AddObject with HorzCellMargin, VertCellMargin, SetTextHeight, SetAlignment', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq dicts (vla-get-Dictionaries (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tsDict (vla-Item dicts "ACAD_TABLESTYLE"))
+      (setq ts (vla-AddObject tsDict "SDS_TBL" "AcDbTableStyle"))
+      (vla-put-HorzCellMargin ts 0.15)
+      (vla-put-VertCellMargin ts 0.12)
+      (vla-SetTextHeight ts 1 0.25)
+      (vla-SetAlignment ts 1 5)
+      (list (vla-get-HorzCellMargin ts) (vla-get-VertCellMargin ts) (vla-GetTextHeight ts 1) (vla-GetAlignment ts 1))
+    `);
+    assert(r.formatted === '(0.15 0.12 0.25 5)', `Got ${r.formatted}`);
+  }, ref('GUID-ACDBTABLESTYLE', 'AcDbTableStyle'));
+
+  test('Ref:CorpusIter8', 'Native -BPOLY, -BHATCH, and -GROUP (Create/Add/Remove/Explode) persist accurately in DB & ACAD_GROUP', async () => {
+    const r = await evalStr(`
+      (command "_.LINE" '(-2 0) '(12 0) "") (setq l1 (entlast))
+      (command "_.LINE" '(-2 8) '(12 8) "") (setq l2 (entlast))
+      (command "_.LINE" '(0 -2) '(0 10) "")
+      (command "_.LINE" '(10 -2) '(10 10) "")
+      (command "_.-BPOLY" '(5 4) "")
+      (setq bp (entlast))
+      (command "_.-BHATCH" "_P" "ANSI31" 2.0 45 "_S" bp "" "")
+      (setq ht (entlast))
+      (command "_.-GROUP" "_C" "G_TEST" "Curb group" l1 l2 "")
+      (setq g1 (not (null (dictsearch (cdr (assoc -1 (dictsearch (namedobjdict) "ACAD_GROUP"))) "G_TEST"))))
+      (command "_.-GROUP" "_E" "G_TEST")
+      (setq g2 (null (dictsearch (cdr (assoc -1 (dictsearch (namedobjdict) "ACAD_GROUP"))) "G_TEST")))
+      (list (cdr (assoc 0 (entget bp))) (cdr (assoc 0 (entget ht))) (cdr (assoc 2 (entget ht))) g1 g2)
+    `);
+    assert(r.formatted === '("LWPOLYLINE" "HATCH" "ANSI31" T T)', `Got ${r.formatted}`);
+  }, ref('GUID-BPOLY-BHATCH-GROUP', '-BPOLY / -BHATCH / -GROUP'));
+
+  test('Ref:CorpusIter8', 'DCL radio_column bidirectional sync, ok_cancel_help_errtile, and new_dialog default action', async () => {
+    const r = await evalStr(`
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\rad.dcl" "w"))
+      (write-line "rad_dlg : dialog { label = \\"Test\\"; : radio_column { key = \\"grp\\"; : radio_button { key = \\"r1\\"; label = \\"One\\"; } : radio_button { key = \\"r2\\"; label = \\"Two\\"; } } ok_cancel_help_errtile; }" f)
+      (close f)
+      (setq dcl (load_dialog "rad"))
+      (new_dialog "rad_dlg" dcl "(setq defHit $key)")
+      (set_tile "grp" "r2")
+      (setq a (list (get_tile "grp") (get_tile "r1") (get_tile "r2")))
+      (set_tile "r1" "1")
+      (set_tile "error" "Check input")
+      (setq b (list (get_tile "grp") (get_tile "r1") (get_tile "r2") (get_tile "error")))
+      (unload_dialog dcl)
+      (list a b)
+    `);
+    assert(r.formatted === '(("r2" "0" "1") ("r1" "1" "0" "Check input"))', `Got ${r.formatted}`);
+  }, ref('GUID-DCL-RADIO-CLUSTER', 'DCL radio_column / ok_cancel_help_errtile'));
+
+  test('Ref:CorpusIter8', 'acet-ucs-get / acet-ucs-set, relative subpath findfile/load, and entmake POLYLINE+VERTEX+SEQEND with entnext', async () => {
+    const r = await evalStr(`
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\sub\\\\helper.lsp" "w"))
+      (write-line "(setq *sub-loaded* 777)" f)
+      (close f)
+      (load "sub/helper")
+      (setq u0 (acet-ucs-get nil))
+      (command "_.UCS" "_Z" 90)
+      (setq u1 (acet-ucs-get nil))
+      (acet-ucs-set u0)
+      (entmake '((0 . "POLYLINE") (8 . "0") (70 . 8)))
+      (setq pl (entlast))
+      (entmake '((0 . "VERTEX") (10 0.0 0.0 0.0)))
+      (entmake '((0 . "VERTEX") (10 10.0 5.0 2.0)))
+      (entmake '((0 . "SEQEND")))
+      (setq v1 (entnext pl) v2 (entnext v1) sq (entnext v2))
+      (list *sub-loaded* (car (cadr u1)) (car (cadr (acet-ucs-get nil))) (cdr (assoc 0 (entget v1))) (cdr (assoc 0 (entget sq))))
+    `);
+    const a = []; let c = r.val; while (c && c.tag === 'CONS') { a.push(c.car.value); c = c.cdr; }
+    assert(a[0] === 777 && approx(a[1], 0, 1e-6) && approx(a[2], 1, 1e-6) && a[3] === 'VERTEX' && a[4] === 'SEQEND', `Got ${JSON.stringify(a)}`);
+  }, ref('GUID-ENTMAKE-POLYLINE-ACET-UCS', 'entmake POLYLINE+VERTEX+SEQEND / acet-ucs / relative load'));
+
+  // =========================================================================
+  // T. ITERATION 9 CORPUS-DRIVEN ACTIVEX BLOCKREF, HATCH LOOPS & GEOMETRY
+  // =========================================================================
+  test('Ref:CorpusIter9', 'AcDbBlockReference.Name setter switches INSERT to another defined block', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq blks (vla-get-Blocks doc))
+      (vla-Add blks (vlax-3d-point '(0 0 0)) "BLK_A")
+      (vla-Add blks (vlax-3d-point '(0 0 0)) "BLK_B")
+      (setq ins (vla-InsertBlock (vla-get-ModelSpace doc) (vlax-3d-point '(10 10 0)) "BLK_A" 1 1 1 0))
+      (setq n1 (vla-get-Name ins))
+      (vla-put-Name ins "BLK_B")
+      (list n1 (vla-get-Name ins) (cdr (assoc 2 (entget (vlax-vla-object->ename ins)))))
+    `);
+    assert(r.formatted === '("BLK_A" "BLK_B" "BLK_B")', `Got ${r.formatted}`);
+  }, ref('GUID-BLOCKREF-NAME', 'AcDbBlockReference.Name'));
+
+  test('Ref:CorpusIter9', 'vla-AddHatch + AppendOuterLoop + AppendInnerLoop + Evaluate computes exact hatch loops & properties', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq outer (vla-AddLightWeightPolyline ms '(0.0 0.0 20.0 0.0 20.0 10.0 0.0 10.0)))
+      (vla-put-Closed outer :vlax-true)
+      (setq inner (vla-AddCircle ms (vlax-3d-point '(10.0 5.0 0.0)) 2.0))
+      (setq h (vla-AddHatch ms 1 "ANSI31" :vlax-true))
+      (vla-put-PatternScale h 2.0)
+      (vla-put-PatternAngle h 0.5)
+      (setq sa1 (vlax-make-safearray vlax-vbObject '(0 . 0))) (vlax-safearray-put-element sa1 0 outer)
+      (setq sa2 (vlax-make-safearray vlax-vbObject '(0 . 0))) (vlax-safearray-put-element sa2 0 inner)
+      (vla-AppendOuterLoop h sa1)
+      (vla-AppendInnerLoop h sa2)
+      (vla-Evaluate h)
+      (list (vla-get-NumberOfLoops h) (vla-get-PatternName h) (vla-get-PatternScale h) (vla-get-PatternAngle h))
+    `);
+    assert(r.formatted === '(2 "ANSI31" 2.0 0.5)', `Got ${r.formatted}`);
+  }, ref('GUID-ACAD-HATCH-LOOPS', 'vla-AddHatch / AppendOuterLoop / Evaluate'));
+
+  test('Ref:CorpusIter9', 'vla-Add3DPoly, AddAttribute, AddLeader, AddDimRadial, AddDimAngular, Add3DFace create real entities', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq p3 (vla-Add3DPoly ms '(0.0 0.0 0.0 10.0 0.0 0.0 10.0 10.0 5.0)))
+      (setq att (vla-AddAttribute ms 2.5 0 "Enter ID:" (vlax-3d-point '(0 0 0)) "ID_TAG" "A1"))
+      (setq ldr (vla-AddLeader ms '(0.0 0.0 0.0 5.0 5.0 0.0 10.0 5.0 0.0) nil 2))
+      (setq dr  (vla-AddDimRadial ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)) 2.0))
+      (setq f3  (vla-Add3DFace ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0)) (vlax-3d-point '(5 5 0)) (vlax-3d-point '(0 5 0))))
+      (list (vla-get-NumberOfVertices p3) (vla-get-TagString att) (vla-get-PromptString att) (vla-get-Measurement dr) (cdr (assoc 0 (entget (vlax-vla-object->ename f3)))))
+    `);
+    assert(r.formatted === '(3 "ID_TAG" "Enter ID:" 10.0 "3DFACE")', `Got ${r.formatted}`);
+  }, ref('GUID-ACTIVEX-ADD-ENTITIES', 'Add3DPoly / AddAttribute / AddLeader / AddDimRadial / AddDimAngular / Add3DFace'));
+
+  test('Ref:CorpusIter9', 'Native commands (COPY/MOVE/ERASE) accept (entsel) (ename point) pairs and string coordinates "x,y,z"', async () => {
+    const r = await evalStr(`
+      (setq e (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 10.0 0.0 0.0))))
+      (setq pick (list e '(5.0 0.0 0.0)))
+      (command "_.COPY" pick "" "0,0,0" "0,15,0")
+      (setq cp (entlast))
+      (list (car (cdr (assoc 10 (entget cp)))) (cadr (cdr (assoc 10 (entget cp)))))
+    `);
+    assert(r.formatted === '(0.0 15.0)', `Expected (0.0 15.0), got ${r.formatted}`);
+  }, ref('GUID-CMD-ENTSEL-PAIR', 'command entsel pair & string coordinates'));
+
+  test('Ref:CorpusIter10', 'AcadObject HasExtensionDictionary/GetExtensionDictionary on Layers collection & Dictionary.Delete (layer filters)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq lyrs (vla-get-Layers doc))
+      (setq h0 (vla-get-HasExtensionDictionary lyrs))
+      (setq ed (vla-GetExtensionDictionary lyrs))
+      (setq h1 (vla-get-HasExtensionDictionary lyrs))
+      (setq xr (vla-AddXRecord ed "ACAD_LAYERFILTERS"))
+      (setq c1 (vla-get-Count ed))
+      (vla-Remove ed "ACAD_LAYERFILTERS")
+      (list h0 h1 c1 (vla-get-Count ed))
+    `);
+    assert(r.formatted === '(:VLAX-FALSE :VLAX-TRUE 1 0)', `Got ${r.formatted}`);
+  }, ref('GUID-LAYERS-EXTDICT', 'Layers.GetExtensionDictionary / Dictionary.Delete'));
+
+  // =========================================================================
+  // U. ITERATION 11 JTB-WORLD / CORPUS-DRIVEN AUTODESK ACTIVEX & PREFS
+  // =========================================================================
+  test('Ref:CorpusIter11', 'initdia, vlax-product-key, Preferences.Display.HistoryLines & Profiles.GetAllProfileNames', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (initdia 1)
+      (setq prefs (vla-get-Preferences (vlax-get-acad-object)))
+      (setq disp (vla-get-Display prefs))
+      (vla-put-HistoryLines disp 1000)
+      (setq prof (vla-get-Profiles prefs))
+      (vla-CopyProfile prof "<<Unnamed Profile>>" "SDS_PROF")
+      (vla-GetAllProfileNames prof 'pnames)
+      (list (not (null (vl-string-search "AutoCAD" (vlax-product-key)))) (vla-get-HistoryLines disp) (vlax-safearray->list pnames))
+    `);
+    assert(r.formatted === '(T 1000 ("<<Unnamed Profile>>" "SDS_PROF"))', `Got ${r.formatted}`);
+  }, ref('GUID-INITDIA-PRODUCTKEY-PROFILES', 'initdia / vlax-product-key / Preferences.Profiles'));
+
+  test('Ref:CorpusIter11', 'Document.ActiveLayer, ActiveTextStyle, ActiveLinetype, ActiveViewport, and ActiveLayout get/put', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq lyr (vla-Add (vla-get-Layers doc) "C-ACTIVE-AX"))
+      (vla-put-ActiveLayer doc lyr)
+      (setq st (vla-Add (vla-get-TextStyles doc) "SDS-AX-ST"))
+      (vla-put-ActiveTextStyle doc st)
+      (setq vp (vla-get-ActiveViewport doc))
+      (vla-put-GridOn vp :vlax-true)
+      (list (getvar "CLAYER") (vla-get-Name (vla-get-ActiveLayer doc)) (getvar "TEXTSTYLE") (vla-get-Name vp) (vla-get-GridOn vp))
+    `);
+    assert(r.formatted === '("C-ACTIVE-AX" "C-ACTIVE-AX" "SDS-AX-ST" "*Active" :VLAX-TRUE)', `Got ${r.formatted}`);
+  }, ref('GUID-DOC-ACTIVE-PROPS', 'Document.ActiveLayer / ActiveTextStyle / ActiveViewport'));
+
+  // =========================================================================
+  // V. ITERATION 12 WAVE-4 CORPUS-DRIVEN AUTODESK MLEADERSTYLE, -PLOT, SCRIPT
+  // =========================================================================
+  test('Ref:CorpusIter12', 'AcDbMLeaderStyle creation via ACAD_MLEADERSTYLE + properties + SetDoglegDirection + CMLEADERSTYLE', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq app2 (vla-get-Application doc))
+      (setq dict (vla-Item (vla-get-Dictionaries doc) "ACAD_MLEADERSTYLE"))
+      (setq st (vla-AddObject dict "SDS_ML" "AcDbMLeaderStyle"))
+      (vlax-put-property st 'ContentType 2)
+      (vlax-put-property st 'LeaderLineType 1)
+      (vlax-put-property st 'MaxLeaderSegmentsPoints 2)
+      (vlax-put-property st 'EnableLanding :vlax-true)
+      (vlax-put-property st 'EnableDogleg :vlax-true)
+      (vlax-put-property st 'TextHeight 0.25)
+      (vlax-put-property st 'ArrowSize 0.18)
+      (vlax-put-property st 'DoglegLength 0.5)
+      (vlax-put-property st 'LandingGap 0.1)
+      (vlax-put-property st 'TextStyleName "Standard")
+      (setvar "CMLEADERSTYLE" "SDS_ML")
+      (setq ml (vla-AddMLeader (vla-get-ModelSpace doc) '(0.0 0.0 0.0 5.0 5.0 0.0) 0))
+      (vla-SetDoglegDirection ml 0 (vlax-3d-point '(1.0 0.0 0.0)))
+      (list (vla-get-Name app2) (vla-get-ContentType st) (vla-get-TextHeight st) (getvar "CMLEADERSTYLE") (car (vlax-invoke ml 'GetDoglegDirection 0)))
+    `);
+    assert(r.formatted === '("AutoCAD" 2 0.25 "SDS_ML" 1.0)', `Got ${r.formatted}`);
+  }, ref('GUID-ACDBMLEADERSTYLE', 'AcDbMLeaderStyle / SetDoglegDirection / Document.Application'));
+
+  test('Ref:CorpusIter12', 'vla-put-Coordinates updates LWPOLYLINE vertices & length cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq pl (vla-AddLightWeightPolyline ms '(0.0 0.0 10.0 0.0)))
+      (setq sa (vlax-make-safearray vlax-vbDouble '(0 . 5)))
+      (vlax-safearray-fill sa '(0.0 0.0 20.0 0.0 20.0 10.0))
+      (vla-put-Coordinates pl sa)
+      (list (vla-get-NumberOfVertices pl) (vla-get-Length pl))
+    `);
+    assert(r.formatted === '(3 30.0)', `Got ${r.formatted}`);
+  }, ref('GUID-POLYLINE-PUT-COORDS', 'AcDbPolyline.Coordinates setter'));
+
+  test('Ref:CorpusIter12', 'Native -PLOT writes VFS PDF output, SCRIPT runs VFS .scr, CONVERTPSTYLES & -VISUALSTYLES update state', async () => {
+    const r = await evalStr(`
+      (command "_.-PLOT" "_Y" "Model" "DWG To PDF.pc3" "ANSI_D" "_I" "_L" "_N" "_E" "_F" "_C" "_Y" "monochrome.ctb" "_Y" "_A" "C:\\\\SDS_VFS\\\\WORK\\\\sheet_out.pdf" "_N" "_Y")
+      (setq fh (open "C:\\\\SDS_VFS\\\\WORK\\\\auto.scr" "w"))
+      (write-line "(setq *scr-ran* 123)" fh)
+      (close fh)
+      (command "_.SCRIPT" "C:\\\\SDS_VFS\\\\WORK\\\\auto.scr")
+      (setq pm0 (getvar "PSTYLEMODE"))
+      (command "_.CONVERTPSTYLES")
+      (command "_.-VISUALSTYLES" "_C" "Conceptual")
+      (list (not (null (findfile "C:\\\\SDS_VFS\\\\WORK\\\\sheet_out.pdf"))) *scr-ran* pm0 (getvar "PSTYLEMODE") (getvar "VISUALSTYLE"))
+    `);
+    assert(r.formatted === '(T 123 1 0 "Conceptual")', `Got ${r.formatted}`);
+  }, ref('GUID-PLOT-SCRIPT-CONVERTPSTYLES', '-PLOT / SCRIPT / CONVERTPSTYLES / -VISUALSTYLES'));
+
+  // =========================================================================
+  // W. ITERATION 13 LONG-TAIL AUTODESK ACTIVEX & COMMAND CONFORMANCE
+  // =========================================================================
+  test('Ref:CorpusIter13', 'XEffectiveScaleFactor, EntityTransparency, Layer.PlotStyleName, Dimension props, TextStyle.GetFont, ZoomCenter, WindowState', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) doc (vla-get-ActiveDocument app) ms (vla-get-ModelSpace doc))
+      (vla-put-WindowState doc 3)
+      (vla-ZoomCenter app (vlax-3d-point '(50.0 25.0 0.0)) 40.0)
+      (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "B_SC")
+      (setq ins (vla-InsertBlock ms (vlax-3d-point '(0 0 0)) "B_SC" 2.5 2.5 1.0 0.0))
+      (vla-put-EntityTransparency ins "50")
+      (setq lyr (vla-Add (vla-get-Layers doc) "L_PS"))
+      (vla-put-PlotStyleName lyr "Normal")
+      (setq st (vla-Add (vla-get-TextStyles doc) "ST_F"))
+      (vla-SetFont st "Albert Sans" :vlax-true :vlax-false 0 34)
+      (vla-GetFont st 'tf 'bd 'it 'cs 'pf)
+      (setq dm (vla-AddDimAligned ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)) (vlax-3d-point '(5 3 0))))
+      (vla-put-DimensionLineColor dm 1)
+      (vla-put-PrimaryUnitsPrecision dm 2)
+      (list (vla-get-XEffectiveScaleFactor ins) (vla-get-EntityTransparency ins) (vla-get-PlotStyleName lyr) tf bd (vla-get-DimensionLineColor dm) (vla-get-PrimaryUnitsPrecision dm) (getvar "VIEWSIZE"))
+    `);
+    assert(r.formatted === '(2.5 "50" "Normal" "Albert Sans" :VLAX-TRUE 1 2 40.0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER13-ACTIVEX', 'XEffectiveScaleFactor / EntityTransparency / TextStyle.GetFont / DimProps / ZoomCenter'));
+
+  test('Ref:CorpusIter13', 'HATCHGENERATEBOUNDARY, DIM1, arx, acet-ss-redraw, and acet-str-find work cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.RECTANG" '(0 0) '(10 5))
+      (setq r1 (entlast))
+      (command "_.-HATCH" "_P" "SOLID" "_S" r1 "" "")
+      (setq h1 (entlast))
+      (command "_.HATCHGENERATEBOUNDARY" h1 "")
+      (setq gb (entlast))
+      (command "_.DIM1" "_HOR" '(0 0) '(10 0) '(5 2) "")
+      (setq d1 (entlast))
+      (setq ss (ssadd gb))
+      (acet-ss-redraw ss 3)
+      (list (cdr (assoc 0 (entget gb))) (cdr (assoc 0 (entget d1))) (listp (arx)) (acet-str-find "cad" "AutoCAD" T))
+    `);
+    assert(r.formatted === '("LWPOLYLINE" "DIMENSION" T 5)', `Got ${r.formatted}`);
+  }, ref('GUID-HATCHGEN-DIM1-ARX', 'HATCHGENERATEBOUNDARY / DIM1 / arx / acet-ss-redraw / acet-str-find'));
 }

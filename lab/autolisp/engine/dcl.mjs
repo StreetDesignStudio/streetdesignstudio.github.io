@@ -138,40 +138,82 @@ export class DclManager {
     return id;
   }
 
-  newDialog(dlgName, dclId) {
+  newDialog(dlgName, dclId, defaultAction = null) {
     const rec = this.loaded.get(dclId);
     if (!rec) return false;
     const def = rec.dialogs.get(String(dlgName).toLowerCase());
     if (!def) return false;
     const tiles = new Map();
-    const walk = (node) => {
+    const radioClusters = new Map(); // clusterKey -> [btnKey, ...]
+    const radioParent = new Map();   // btnKey -> clusterKey
+    const isRadioCluster = (t) => ['radio_column', 'radio_row', 'boxed_radio_column', 'boxed_radio_row'].includes(t);
+
+    const walk = (node, activeClusterKey = null) => {
+      let curCluster = activeClusterKey;
       if (node.attrs && node.attrs.key) {
-        tiles.set(node.attrs.key, {
-          key: node.attrs.key,
+        const k = node.attrs.key;
+        const tile = {
+          key: k,
           type: node.type,
           attrs: { ...node.attrs },
           value: node.attrs.value !== undefined ? String(node.attrs.value) : '',
           items: [],
           action: node.attrs.action || null,
           clientData: '',
-          disabled: !!node.attrs.is_enabled === false && node.attrs.is_enabled !== undefined
-        });
-      }
-      if (node.type === 'ok_cancel' || node.type === 'ok_only') {
-        tiles.set('accept', { key: 'accept', type: 'button', attrs: { label: 'OK', is_default: true }, value: '', items: [], action: '(done_dialog 1)', clientData: '', disabled: false });
-        if (node.type === 'ok_cancel') {
-          tiles.set('cancel', { key: 'cancel', type: 'button', attrs: { label: 'Cancel', is_cancel: true }, value: '', items: [], action: '(done_dialog 0)', clientData: '', disabled: false });
+          disabled: node.attrs.is_enabled === false
+        };
+        tiles.set(k, tile);
+        if (isRadioCluster(node.type)) {
+          curCluster = k;
+          if (!radioClusters.has(k)) radioClusters.set(k, []);
+        } else if (node.type === 'radio_button' && curCluster) {
+          radioClusters.get(curCluster).push(k);
+          radioParent.set(k, curCluster);
+          if (tile.value === '1') {
+            const p = tiles.get(curCluster);
+            if (p) p.value = k;
+          }
         }
       }
-      for (const ch of node.children || []) walk(ch);
+      if (['ok_cancel', 'ok_only', 'ok_cancel_help', 'ok_cancel_help_info', 'ok_cancel_help_errtile', 'ok_cancel_err'].includes(node.type)) {
+        tiles.set('accept', { key: 'accept', type: 'button', attrs: { label: 'OK', is_default: true }, value: '', items: [], action: '(done_dialog 1)', clientData: '', disabled: false });
+        if (node.type !== 'ok_only') {
+          tiles.set('cancel', { key: 'cancel', type: 'button', attrs: { label: 'Cancel', is_cancel: true }, value: '', items: [], action: '(done_dialog 0)', clientData: '', disabled: false });
+        }
+        if (node.type.includes('help')) {
+          tiles.set('help', { key: 'help', type: 'button', attrs: { label: 'Help' }, value: '', items: [], action: null, clientData: '', disabled: false });
+        }
+        if (node.type.includes('info')) {
+          tiles.set('info', { key: 'info', type: 'button', attrs: { label: 'Info...' }, value: '', items: [], action: null, clientData: '', disabled: false });
+        }
+        if (node.type.includes('err')) {
+          tiles.set('error', { key: 'error', type: 'text', attrs: { label: '' }, value: '', items: [], action: null, clientData: '', disabled: false });
+        }
+      } else if (node.type === 'errtile') {
+        tiles.set('error', { key: 'error', type: 'text', attrs: { label: '' }, value: '', items: [], action: null, clientData: '', disabled: false });
+      }
+      for (const ch of node.children || []) walk(ch, curCluster);
     };
-    walk(def);
+    walk(def, null);
+
+    // Ensure every radio cluster with no explicit initial value defaults to its first radio_button
+    for (const [ck, btns] of radioClusters.entries()) {
+      const cTile = tiles.get(ck);
+      if (cTile && !cTile.value && btns.length > 0) {
+        cTile.value = btns[0];
+        const b0 = tiles.get(btns[0]);
+        if (b0) b0.value = '1';
+      }
+    }
 
     this.active = {
       dclId,
       name: def.name,
       definition: def,
       tiles,
+      radioClusters,
+      radioParent,
+      defaultAction: defaultAction ? String(defaultAction) : null,
       activeListKey: null,
       done: false,
       exitStatus: 0
@@ -229,9 +271,29 @@ export class DclManager {
 
   setTile(key, val) {
     if (!this.active) return '';
+    const sVal = String(val);
     const tile = this.active.tiles.get(key);
-    if (tile) tile.value = String(val);
-    return String(val);
+    if (tile) {
+      tile.value = sVal;
+      // Bidirectional radio cluster <-> radio_button sync per AutoCAD DCL spec
+      if (this.active.radioClusters?.has(key)) {
+        for (const bk of this.active.radioClusters.get(key)) {
+          const bt = this.active.tiles.get(bk);
+          if (bt) bt.value = (bk === sVal) ? '1' : '0';
+        }
+      } else if (this.active.radioParent?.has(key) && sVal === '1') {
+        const ck = this.active.radioParent.get(key);
+        const ct = this.active.tiles.get(ck);
+        if (ct) ct.value = key;
+        for (const bk of (this.active.radioClusters.get(ck) || [])) {
+          if (bk !== key) {
+            const bt = this.active.tiles.get(bk);
+            if (bt) bt.value = '0';
+          }
+        }
+      }
+    }
+    return sVal;
   }
 
   getTile(key) {
@@ -322,11 +384,12 @@ export class DclManager {
       }
       const actionKey = response.actionKey || (response.accept === false ? 'cancel' : 'accept');
       const tile = this.active.tiles.get(actionKey);
-      if (tile && tile.action) {
-        await evalActionStr(tile.action, {
+      const actionExpr = tile?.action || (actionKey !== 'accept' && actionKey !== 'cancel' ? this.active.defaultAction : null);
+      if (actionExpr) {
+        await evalActionStr(actionExpr, {
           $key: actionKey,
-          $value: tile.value,
-          $data: tile.clientData || '',
+          $value: tile?.value || '',
+          $data: tile?.clientData || '',
           $reason: response.reason || 1
         });
       } else if (actionKey === 'accept') {

@@ -45,13 +45,24 @@ export class DrawingDatabase {
 
     // Named Object Dictionary & sub-dictionaries
     this.dictionaries = new Map(); // id -> { id, handle, name, entries: Map<UPPER, { key, enameId }> }
+    this.tableExtDicts = new Map(); // table/collection key -> dictId (for AcadObject.GetExtensionDictionary)
     this.namedObjDictId = this._createDictionary('NAMEDOBJDICT');
     this.layoutDictId = this._createDictionary('ACAD_LAYOUT');
     this.groupDictId = this._createDictionary('ACAD_GROUP');
     this.mleaderStyleDictId = this._createDictionary('ACAD_MLEADERSTYLE');
+    this.tableStyleDictId = this._createDictionary('ACAD_TABLESTYLE', '20');
+    this.mlineStyleDictId = this._createDictionary('ACAD_MLINESTYLE', '21');
+    this.plotSettingsDictId = this._createDictionary('ACAD_PLOTSETTINGS', '22');
+    this.plotStyleNameDictId = this._createDictionary('ACAD_PLOTSTYLENAME', '23');
+    this.scaleListDictId = this._createDictionary('ACAD_SCALELIST', '24');
     this._dictSet(this.namedObjDictId, 'ACAD_LAYOUT', this.layoutDictId);
     this._dictSet(this.namedObjDictId, 'ACAD_GROUP', this.groupDictId);
     this._dictSet(this.namedObjDictId, 'ACAD_MLEADERSTYLE', this.mleaderStyleDictId);
+    this._dictSet(this.namedObjDictId, 'ACAD_TABLESTYLE', this.tableStyleDictId);
+    this._dictSet(this.namedObjDictId, 'ACAD_MLINESTYLE', this.mlineStyleDictId);
+    this._dictSet(this.namedObjDictId, 'ACAD_PLOTSETTINGS', this.plotSettingsDictId);
+    this._dictSet(this.namedObjDictId, 'ACAD_PLOTSTYLENAME', this.plotStyleNameDictId);
+    this._dictSet(this.namedObjDictId, 'ACAD_SCALELIST', this.scaleListDictId);
 
     // Layouts ordered map: name -> { name, tabOrder, blockName, styleSheet, paperWidth, paperHeight, id }
     this.layouts = new Map();
@@ -125,6 +136,11 @@ export class DrawingDatabase {
       CMDACTIVE: 0,
       ERRNO: 0,
       DWGTITLED: titled ? 1 : 0,
+      MYDOCUMENTSPREFIX: 'C:\\SDS_VFS\\WORK\\',
+      ROAMABLEROOTPREFIX: 'C:\\SDS_VFS\\SUPPORT\\',
+      LOCALROOTPREFIX: 'C:\\SDS_VFS\\SUPPORT\\',
+      TEMPPREFIX: 'C:\\SDS_VFS\\TEMP\\',
+      ACADPREFIX: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT',
       DBMOD: 0,
       UNDOCTL: 53,
       INSUNITS: 2, // Feet (standard US traffic engineering plans)
@@ -134,6 +150,44 @@ export class DrawingDatabase {
       AUPREC: 4,
       ANGBASE: 0.0,
       ANGDIR: 0,
+      FILLETRAD: 0.0,
+      CHAMFERA: 0.0,
+      CHAMFERB: 0.0,
+      ELEVATION: 0.0,
+      THICKNESS: 0.0,
+      AREA: 0.0,
+      PERIMETER: 0.0,
+      ORTHOMODE: 0,
+      SNAPMODE: 0,
+      SNAPUNIT: [0.5, 0.5],
+      HIGHLIGHT: 1,
+      APERTURE: 10,
+      PICKBOX: 3,
+      DIMTXT: 0.18,
+      DIMASZ: 0.18,
+      DIMEXO: 0.0625,
+      DIMEXE: 0.18,
+      DIMGAP: 0.09,
+      DIMDEC: 4,
+      DIMLUNIT: 2,
+      DIMLFAC: 1.0,
+      DIMSTYLE: 'Standard',
+      CMLEADERSTYLE: 'Standard',
+      CTABLESTYLE: 'Standard',
+      VISUALSTYLE: '2dWireframe',
+      PROGRAM: 'acad',
+      PRODUCT: 'AutoCAD',
+      PLATFORM: 'Microsoft Windows NT Version 10.0 (x64)',
+      LOGINNAME: 'caduser',
+      LOCALE: 'ENU',
+      CPROFILE: '<<Unnamed Profile>>',
+      VSMIN: [0.0, 0.0, 0.0],
+      VSMAX: [200.0, 150.0, 0.0],
+      EXTMIN: [0.0, 0.0, 0.0],
+      EXTMAX: [120.0, 60.0, 0.0],
+      LIMMIN: [0.0, 0.0],
+      LIMMAX: [12.0, 9.0],
+      SCREENSIZE: [1280.0, 800.0],
       VIEWSIZE: 200.0,
       VIEWCTR: [100.0, 50.0, 0.0],
       SCREENSIZE: [1200.0, 800.0],
@@ -164,9 +218,9 @@ export class DrawingDatabase {
     this.ensureLayout('Layout1', { tabOrder: 1, blockName: '*Paper_Space' });
   }
 
-  _createDictionary(name) {
+  _createDictionary(name, fixedHandle = null) {
     const id = this._allocId();
-    const handle = this._allocHandle();
+    const handle = fixedHandle ? String(fixedHandle).toUpperCase() : this._allocHandle();
     const dict = {
       id,
       handle,

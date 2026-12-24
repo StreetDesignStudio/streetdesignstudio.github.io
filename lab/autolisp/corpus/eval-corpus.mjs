@@ -34,8 +34,18 @@ const ITER_PATH = path.join(LAB_ROOT, 'results', 'corpus-iterations.json');
 
 const DRIVER_DOMAIN_RX = /(?:VLA-|VLAX-|OBJECTDBX|AXDB|DYN|BLOCK|BEDIT|BPARAM|BACTION|VISIB|XREF|EXPORTLAYOUT|WBLOCK|ADODB|STREAM|LAYOUT|VIEWPORT|VPLAYER|DCL|DIALOG|CURVE|COPYOBJECTS|DOCUMENTS|SSGET|ENTMAKE|ENTMOD|TRANS|UCS|TABLE|DICT)/i;
 
-// Load rich default street-plan DXF once into memory for fast cloning
+// Load rich default street-plan DXF once into memory and enrich with CIRCLE, SPLINE, ELLIPSE, DIMENSION
 const STREET_DXF_TEXT = fs.readFileSync(path.join(LAB_ROOT, 'fixtures', 'street-plan.dxf'), 'utf8');
+
+function createRichCorpusDb() {
+  const db = hydrateFixtureDb(STREET_DXF_TEXT, { name: 'street-plan.dxf' });
+  // Ensure every major AutoCAD entity class exists for ssget filter coverage
+  db.addEntity([[0, 'CIRCLE'], [8, 'C-CURB'], [10, [60, 40, 0]], [40, 8.0]]);
+  db.addEntity([[0, 'ELLIPSE'], [8, 'C-CURB'], [10, [90, 40, 0]], [11, [10, 0, 0]], [40, 0.5], [41, 0.0], [42, Math.PI * 2]]);
+  db.addEntity([[0, 'SPLINE'], [8, 'C-LANE'], [70, 8], [71, 3], [73, 4], [10, [0, 40, 0]], [10, [10, 50, 0]], [10, [20, 40, 0]], [10, [30, 50, 0]]]);
+  db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 1], [13, [0, 0, 0]], [14, [20, 0, 0]], [10, [10, -5, 0]], [42, 20.0], [1, '']]);
+  return db;
+}
 
 /**
  * Smart sandboxed interactive host for arbitrary third-party AutoLISP commands.
@@ -51,7 +61,9 @@ function createCorpusHost(db, vfs) {
     async prompt(req) {
       promptCount++;
       if (promptCount > maxPrompts) {
-        return req.kind === 'GRREAD' ? { cancelled: true } : { empty: true };
+        if (req.kind === 'GRREAD') return { cancelled: true };
+        if (req.kind === 'ENTSEL' || req.kind === 'NENTSEL') return { enter: true };
+        return { empty: true };
       }
       const all = ents();
       const firstLine = all.find(e => e.dxf[0]?.[1] === 'LINE') || all[0];
@@ -66,12 +78,12 @@ function createCorpusHost(db, vfs) {
       switch (req.kind) {
         case 'SSGET': {
           if (promptCount > 12) return { empty: true };
-          const ids = all.slice(0, Math.min(10, all.length)).map(e => e.id);
+          const ids = all.map(e => e.id);
           return ids.length ? { ids } : { empty: true };
         }
         case 'ENTSEL':
         case 'NENTSEL': {
-          if (promptCount > 12) return { empty: true };
+          if (promptCount > 12) return { enter: true };
           const p = (req.prompt || '').toLowerCase();
           let target = firstLine;
           if (/dim/i.test(p)) target = firstDim;
@@ -156,8 +168,11 @@ async function evaluateEntry(entry, repoSiblingsMap) {
     const sibs = entry.repo ? (repoSiblingsMap.get(entry.repo) || []) : [];
     for (const sib of sibs) {
       if (sib.id === entry.id) continue;
-      // Only stage sibling library files into VFS (isolated virtual FS, zero host access)
+      // Stage sibling library files at both root WORK and their relative repo path inside isolated VFS
       vfs.writeFile(`C:\\SDS_VFS\\WORK\\${sib.fileName}`, sib.source);
+      if (sib.relPath && sib.relPath !== sib.fileName) {
+        vfs.writeFile(`C:\\SDS_VFS\\WORK\\${sib.relPath.replace(/\//g, '\\')}`, sib.source);
+      }
     }
   };
   const out = {
@@ -187,7 +202,7 @@ async function evaluateEntry(entry, repoSiblingsMap) {
   }
 
   // 2. LOADED (strict sandbox, 60k step budget)
-  const db0 = hydrateFixtureDb(STREET_DXF_TEXT, { name: 'street-plan.dxf' });
+  const db0 = createRichCorpusDb();
   const session = new AutoLispSession({ db: db0, stepLimit: 60000 });
   stageSiblings(session.vfs);
   session.host = createCorpusHost(session.db, session.vfs);
@@ -226,7 +241,7 @@ async function evaluateEntry(entry, repoSiblingsMap) {
 
   // 3. COMMANDS RUN & 4. OUTCOMES PROVEN
   for (const cmd of cmds) {
-    const cmdDb = hydrateFixtureDb(STREET_DXF_TEXT, { name: 'street-plan.dxf' });
+    const cmdDb = createRichCorpusDb();
     const cmdSession = new AutoLispSession({ db: cmdDb, stepLimit: 80000 });
     stageSiblings(cmdSession.vfs);
     cmdSession.host = createCorpusHost(cmdSession.db, cmdSession.vfs);
@@ -334,7 +349,9 @@ async function main() {
     const p = path.join(CACHE_DIR, e.cacheFile);
     if (!fs.existsSync(p)) continue;
     if (!repoSiblingsMap.has(e.repo)) repoSiblingsMap.set(e.repo, []);
-    repoSiblingsMap.get(e.repo).push({ id: e.id, fileName: e.fileName, source: fs.readFileSync(p, 'utf8') });
+    const mRel = String(e.url || '').match(/\/(?:blob|src\/branch)\/[^/]+\/(.+)$/);
+    const relPath = mRel ? decodeURIComponent(mRel[1]) : e.fileName;
+    repoSiblingsMap.get(e.repo).push({ id: e.id, fileName: e.fileName, relPath, source: fs.readFileSync(p, 'utf8') });
   }
 
   for (const e of entries) {

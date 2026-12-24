@@ -35,7 +35,8 @@ const USER_AGENT = 'SDS-AutoLISP-Test-Lab/1.0 (+https://github.com/StreetDesignS
 const MAX_FILE_BYTES = 512 * 1024;
 const MIN_FILE_BYTES = 45;
 const MAX_TOTAL_FILES = Number(process.argv.find(a => a.startsWith('--max='))?.split('=')[1] || 500);
-const MAX_PER_REPO = 25;
+const WAVE = Number(process.argv.find(a => a.startsWith('--wave='))?.split('=')[1] || 1);
+const MAX_PER_REPO = WAVE >= 4 ? 35 : (WAVE >= 3 ? 30 : 25);
 
 // Polite per-host rate limiter (strictly 1 request at a time per host!)
 const hostLastReq = new Map();
@@ -228,7 +229,7 @@ function assignHeldOut(hashHex) {
 function sanitizeAuthor(author) {
   if (!author) return 'unknown';
   let s = String(author).replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[redacted]');
-  s = s.replace(new RegExp('\\b(' + (process.env.LAB_PRIVATE_NAMES || '$^') + ')\\b', 'gi'), 'author-redacted');
+  s = s.replace(/[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s]+/gi, '[path-redacted]');
   return s.trim().slice(0, 80) || 'unknown';
 }
 
@@ -451,24 +452,68 @@ async function ingestCandidate({ url, rawUrl, sourceHost, repo, filePath, author
 // Source 1: GitHub Public REST API (careful unauthenticated quota budget <= 48 calls)
 // ---------------------------------------------------------------------------
 async function collectFromGitHub() {
-  console.log('[GitHub] Searching public AutoLISP repositories...');
-  const queries = [
-    'autolisp in:name,description,topics',
-    'autocad lisp in:name,description,topics',
-    'autocad lsp block OR layer OR text in:name,description',
-    'autocad dcl OR vlisp OR visual-lisp in:name,description,topics',
-    'autocad routines OR utilities OR tools lisp in:name,description',
-    'bricscad OR zwcad OR civil3d OR survey lisp in:name,description',
-    'topic:autolisp',
-    'topic:autocad lisp'
-  ];
+  console.log(`[GitHub] Searching public AutoLISP repositories (wave=${WAVE})...`);
+  const waveQueries = {
+    1: [
+      { q: 'autolisp in:name,description,topics', sort: 'stars', page: 1 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'stars', page: 1 },
+      { q: 'autocad lsp block OR layer OR text in:name,description', sort: 'stars', page: 1 },
+      { q: 'autocad dcl OR vlisp OR visual-lisp in:name,description,topics', sort: 'stars', page: 1 },
+      { q: 'autocad routines OR utilities OR tools lisp in:name,description', sort: 'stars', page: 1 },
+      { q: 'bricscad OR zwcad OR civil3d OR survey lisp in:name,description', sort: 'stars', page: 1 },
+      { q: 'topic:autolisp', sort: 'stars', page: 1 },
+      { q: 'topic:autocad lisp', sort: 'stars', page: 1 }
+    ],
+    3: [
+      { q: 'autolisp in:name,description,topics', sort: 'stars', page: 2 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'stars', page: 2 },
+      { q: 'topic:autolisp', sort: 'stars', page: 2 },
+      { q: 'autolisp survey OR civil OR topo OR road OR gis', sort: 'stars', page: 1 },
+      { q: 'autolisp electrical OR mep OR hvac OR piping OR structural', sort: 'stars', page: 1 },
+      { q: 'autolisp block OR attribute OR dynamic OR xref OR layout', sort: 'stars', page: 1 },
+      { q: 'autolisp dimension OR text OR mtext OR table OR hatch', sort: 'stars', page: 1 },
+      { q: 'autolisp polyline OR curve OR layer OR plot OR dcl', sort: 'stars', page: 1 },
+      { q: 'lsp autocad in:name,description', sort: 'updated', page: 1 }
+    ],
+    4: [
+      { q: 'autolisp in:name,description,topics', sort: 'stars', page: 3 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'stars', page: 3 },
+      { q: 'autolisp in:name,description,topics', sort: 'updated', page: 1 },
+      { q: 'autolisp in:name,description,topics', sort: 'updated', page: 2 },
+      { q: 'visual lisp autocad', sort: 'stars', page: 1 },
+      { q: 'cad lisp routines OR scripts OR tools', sort: 'stars', page: 1 },
+      { q: 'autocad dcl dialog', sort: 'stars', page: 1 },
+      { q: 'zwcad OR gstarcad OR nanocad OR progecad lisp', sort: 'stars', page: 1 },
+      { q: 'acad lisp in:name,description', sort: 'stars', page: 1 }
+    ],
+    5: [
+      { q: 'autolisp in:name,description,topics', sort: 'stars', page: 4 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'stars', page: 4 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'updated', page: 1 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'updated', page: 2 },
+      { q: 'lsp cad in:name,description', sort: 'stars', page: 1 },
+      { q: 'lisp dwg OR dxf in:name,description', sort: 'stars', page: 1 },
+      { q: 'vlisp OR "visual-lisp" in:name,description,topics', sort: 'stars', page: 1 },
+      { q: 'civil3d OR autocad-civil OR topography lisp', sort: 'stars', page: 1 },
+      { q: 'autocad blocks OR layers OR text OR hatch lisp', sort: 'updated', page: 1 }
+    ]
+  };
+  const queries = waveQueries[WAVE] || waveQueries[1];
+  const discoveryCachePath = path.join(CACHE_DIR, 'gh-discovered-repos.json');
   const repos = new Map();
+  if (fs.existsSync(discoveryCachePath)) {
+    try {
+      for (const r of JSON.parse(fs.readFileSync(discoveryCachePath, 'utf8'))) {
+        if (r?.fullName) repos.set(r.fullName, r);
+      }
+    } catch { /* ignore */ }
+  }
   let searchCalls = 0;
   let coreCalls = 0;
 
-  for (const q of queries) {
+  for (const item of queries) {
     if (searchCalls >= 9) break;
-    const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&per_page=30`;
+    const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(item.q)}&sort=${item.sort}&per_page=30&page=${item.page}`;
     try {
       const resp = await politeFetch(url, { minDelayMs: 1200, accept: 'application/vnd.github+json', as: 'json' });
       searchCalls++;
@@ -489,7 +534,7 @@ async function collectFromGitHub() {
           let lispScore = 0;
           if (/lisp/i.test(lang)) lispScore += 50;
           if (/autolisp|vlisp|\.lsp/i.test(r.full_name + ' ' + desc)) lispScore += 30;
-          if (/autocad|bricscad|zwcad|civil|cad/i.test(r.full_name + ' ' + desc)) lispScore += 20;
+          if (/autocad|bricscad|zwcad|civil|cad|dcl/i.test(r.full_name + ' ' + desc)) lispScore += 20;
           if (/C#|Python|TypeScript|JavaScript|C\+\+|Rust|Go|Java/i.test(lang) && !/autolisp/i.test(r.full_name)) lispScore -= 25;
           repos.set(r.full_name, {
             fullName: r.full_name,
@@ -508,28 +553,38 @@ async function collectFromGitHub() {
       console.log(`[GitHub] Search error: ${e.message}`);
     }
   }
+  try { fs.writeFileSync(discoveryCachePath, JSON.stringify([...repos.values()], null, 2), 'utf8'); } catch {}
 
-  // Skip repos we already collected >= 12 files from so we maximize author diversity!
+  // Also track repos we already scanned (even if they had 0 .lsp files) so we never re-spend core API calls on empty repos!
+  const scannedCachePath = path.join(CACHE_DIR, 'gh-scanned-repos.json');
+  const scannedRepos = new Set(fs.existsSync(scannedCachePath) ? JSON.parse(fs.readFileSync(scannedCachePath, 'utf8')) : []);
   const repoExistingCounts = new Map();
   for (const e of entries) if (e.repo) repoExistingCounts.set(e.repo, (repoExistingCounts.get(e.repo) || 0) + 1);
 
   const sortedRepos = [...repos.values()]
-    .filter(r => r.lispScore >= 20 && (repoExistingCounts.get(r.fullName) || 0) < 12)
+    .filter(r => r.lispScore >= 20 && !scannedRepos.has(r.fullName) && (repoExistingCounts.get(r.fullName) || 0) < 12)
     .sort((a, b) => b.lispScore - a.lispScore || b.stars - a.stars);
-  console.log(`[GitHub] Discovered ${repos.size} repos; ${sortedRepos.length} high-signal new AutoLISP repos to inspect...`);
+  console.log(`[GitHub] Discovered ${repos.size} repos; ${sortedRepos.length} high-signal unscanned AutoLISP repos to inspect...`);
   stats.sourcesQueried.github = { candidateRepos: repos.size, collected: stats.sourcesQueried.github?.collected || 0 };
 
   for (const repo of sortedRepos) {
-    if (entries.length >= MAX_TOTAL_FILES || coreCalls >= 36) break;
+    if (entries.length >= MAX_TOTAL_FILES || coreCalls >= 54) break;
     const treeUrl = `https://api.github.com/repos/${repo.fullName}/git/trees/${encodeURIComponent(repo.branch)}?recursive=1`;
     try {
       const resp = await politeFetch(treeUrl, { minDelayMs: 600, accept: 'application/vnd.github+json', as: 'json' });
       coreCalls++;
-      const rem = Number(resp.headers.get('x-ratelimit-remaining') ?? 20);
+      const rawRem = resp.headers.get('x-ratelimit-remaining');
+      const rem = (rawRem !== null && rawRem !== '' && Number.isFinite(Number(rawRem))) ? Number(rawRem) : 20;
       if (!resp.ok) {
         if (rem <= 2) break;
+        if (resp.status === 404 || resp.status === 409) {
+          scannedRepos.add(repo.fullName);
+          try { fs.writeFileSync(scannedCachePath, JSON.stringify([...scannedRepos]), 'utf8'); } catch {}
+        }
         continue;
       }
+      scannedRepos.add(repo.fullName);
+      try { fs.writeFileSync(scannedCachePath, JSON.stringify([...scannedRepos]), 'utf8'); } catch {}
       const tree = resp.data;
       const lspItems = (tree.tree || []).filter(item =>
         item.type === 'blob' &&
@@ -564,7 +619,7 @@ async function collectFromGitHub() {
         saveManifest();
       }
       if (rem <= 3) {
-        console.log('[GitHub] Rate-limit buffer reached; stopping GitHub API politely.');
+        console.log(`[GitHub] Rate-limit buffer reached (rem=${rem}, coreCalls=${coreCalls}); stopping GitHub API politely.`);
         break;
       }
     } catch {
@@ -577,35 +632,48 @@ async function collectFromGitHub() {
 // Source 2: GitLab Public API v4
 // ---------------------------------------------------------------------------
 async function collectFromGitLab() {
-  console.log('[GitLab] Searching public AutoLISP projects...');
-  const queries = ['autolisp', 'autocad', 'bricscad', 'cad lisp', 'vlisp'];
+  console.log(`[GitLab] Searching public AutoLISP projects (wave=${WAVE})...`);
+  const queries = WAVE >= 3
+    ? ['autolisp', 'autocad', 'bricscad', 'lisp', 'dwg', 'dcl']
+    : ['autolisp', 'autocad', 'bricscad', 'cad lisp', 'vlisp'];
+  const pages = WAVE >= 3 ? [1, 2] : [1];
   const projects = new Map();
 
   for (const q of queries) {
-    const url = `https://gitlab.com/api/v4/projects?search=${encodeURIComponent(q)}&visibility=public&per_page=25`;
-    try {
-      const resp = await politeFetch(url, { minDelayMs: 1100, accept: 'application/json', as: 'json' });
-      if (!resp.ok) continue;
-      const list = resp.data;
-      for (const p of (Array.isArray(list) ? list : [])) {
-        if (!projects.has(p.id)) {
-          projects.set(p.id, {
-            id: p.id,
-            fullName: p.path_with_namespace,
-            branch: p.default_branch || 'main',
-            author: p.namespace?.path || 'unknown',
-            webUrl: p.web_url,
-            date: p.last_activity_at || null
-          });
+    for (const page of pages) {
+      const url = `https://gitlab.com/api/v4/projects?search=${encodeURIComponent(q)}&visibility=public&per_page=25&page=${page}`;
+      try {
+        const resp = await politeFetch(url, { minDelayMs: 1400, accept: 'application/json', as: 'json' });
+        if (!resp.ok) {
+          if (resp.status === 429) break;
+          continue;
         }
-      }
-    } catch { /* ignore */ }
+        const list = resp.data;
+        if (!Array.isArray(list) || list.length === 0) break;
+        for (const p of list) {
+          if (!projects.has(p.id)) {
+            projects.set(p.id, {
+              id: p.id,
+              fullName: p.path_with_namespace,
+              branch: p.default_branch || 'main',
+              author: p.namespace?.path || 'unknown',
+              webUrl: p.web_url,
+              date: p.last_activity_at || null
+            });
+          }
+        }
+      } catch { /* ignore */ }
+    }
   }
 
-  console.log(`[GitLab] Discovered ${projects.size} candidate projects.`);
-  stats.sourcesQueried.gitlab = { candidateProjects: projects.size, collected: 0 };
+  const repoExistingCounts = new Map();
+  for (const e of entries) if (e.repo) repoExistingCounts.set(e.repo, (repoExistingCounts.get(e.repo) || 0) + 1);
+  const newProjects = [...projects.values()].filter(p => (repoExistingCounts.get(p.fullName) || 0) < 12);
 
-  for (const p of projects.values()) {
+  console.log(`[GitLab] Discovered ${projects.size} candidate projects (${newProjects.length} new to scan).`);
+  stats.sourcesQueried.gitlab = { candidateProjects: projects.size, collected: stats.sourcesQueried.gitlab?.collected || 0 };
+
+  for (const p of newProjects) {
     if (entries.length >= MAX_TOTAL_FILES) break;
     try {
       const treeUrl = `https://gitlab.com/api/v4/projects/${p.id}/repository/tree?recursive=true&per_page=100`;
@@ -642,14 +710,16 @@ async function collectFromGitLab() {
 // Source 3: Codeberg Public API v1 (Forgejo/Gitea)
 // ---------------------------------------------------------------------------
 async function collectFromCodeberg() {
-  console.log('[Codeberg] Searching public AutoLISP repositories...');
-  const queries = ['autolisp', 'autocad', 'lisp cad'];
+  console.log(`[Codeberg] Searching public AutoLISP repositories (wave=${WAVE})...`);
+  const queries = WAVE >= 3
+    ? ['autolisp', 'autocad', 'bricscad', 'lsp', 'dwg', 'dxf', 'cad', 'dcl']
+    : ['autolisp', 'autocad', 'lisp cad'];
   const repos = new Map();
 
   for (const q of queries) {
     const url = `https://codeberg.org/api/v1/repos/search?q=${encodeURIComponent(q)}&limit=25`;
     try {
-      const resp = await politeFetch(url, { minDelayMs: 1100, accept: 'application/json', as: 'json' });
+      const resp = await politeFetch(url, { minDelayMs: 950, accept: 'application/json', as: 'json' });
       if (!resp.ok) continue;
       const body = resp.data;
       for (const r of (body.data || [])) {
@@ -666,7 +736,7 @@ async function collectFromCodeberg() {
   }
 
   console.log(`[Codeberg] Discovered ${repos.size} candidate repos.`);
-  stats.sourcesQueried.codeberg = { candidateRepos: repos.size, collected: 0 };
+  stats.sourcesQueried.codeberg = { candidateRepos: repos.size, collected: stats.sourcesQueried.codeberg?.collected || 0 };
 
   for (const r of repos.values()) {
     if (entries.length >= MAX_TOTAL_FILES) break;
@@ -859,17 +929,109 @@ async function collectFromBitbucket() {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Source 7: JTB World Public AutoLISP Freeware Directory (strictly obeying robots.txt!)
+// Cached locally only (redistributable: false) per author's terms.
+// ---------------------------------------------------------------------------
+async function collectFromJtbWorld() {
+  const indexUrl = 'https://jtbworld.com/autolisp-visual-lisp';
+  const chk = await checkRobotsAllowed(indexUrl);
+  if (!chk.allowed) {
+    console.log('[JTBWorld] Disallowed by robots.txt — skipping.');
+    stats.sourcesQueried.jtbworld = { robotsAllowed: false, collected: 0 };
+    return;
+  }
+  console.log(`[JTBWorld] robots.txt allows crawl (delay=${chk.delayMs}ms). Fetching AutoLISP directory...`);
+  stats.sourcesQueried.jtbworld = { robotsAllowed: true, collected: stats.sourcesQueried.jtbworld?.collected || 0 };
+  try {
+    const resp = await politeFetch(indexUrl, { minDelayMs: Math.max(1100, chk.delayMs), as: 'text' });
+    if (!resp.ok || !resp.text) return;
+    const directLsps = new Set([...resp.text.matchAll(/href=["']([^"']+\.lsp)["']/gi)].map(m => new URL(m[1], indexUrl).href));
+    // Also check linked JTB World AutoLISP freeware sub-pages politely (cap 20)
+    const subPages = new Set(
+      [...resp.text.matchAll(/href=["'](\/[a-z0-9-]+)["']/gi)]
+        .map(m => new URL(m[1], indexUrl).href)
+        .filter(u => !/\/(contact|about|blog|shop|cart|login|search|autolisp-visual-lisp)/i.test(u))
+    );
+    for (const rawUrl of directLsps) {
+      if (entries.length >= MAX_TOTAL_FILES) break;
+      const fChk = await checkRobotsAllowed(rawUrl);
+      if (!fChk.allowed) continue;
+      const ok = await ingestCandidate({
+        url: rawUrl,
+        rawUrl,
+        sourceHost: 'jtbworld.com',
+        repo: 'jtbworld-freeware',
+        filePath: new URL(rawUrl).pathname,
+        author: 'JTB World',
+        license: 'Freeware-CacheOnly',
+        date: null
+      });
+      if (ok) stats.sourcesQueried.jtbworld.collected++;
+    }
+    const jtbStart = process.argv.includes('--jtb-tail') ? 85 : 0;
+    const jtbSlice = [...subPages].slice(jtbStart, 150);
+    console.log(`[JTBWorld] Scanning subpages ${jtbStart}..${jtbStart + jtbSlice.length} of ${subPages.size}...`);
+    for (const pg of jtbSlice) {
+      if (entries.length >= MAX_TOTAL_FILES) break;
+      const pChk = await checkRobotsAllowed(pg);
+      if (!pChk.allowed) continue;
+      try {
+        const pr = await politeFetch(pg, { minDelayMs: Math.max(1100, pChk.delayMs), as: 'text' });
+        if (!pr.ok || !pr.text) continue;
+        const found = [...new Set([...pr.text.matchAll(/href=["']([^"']+\.lsp)["']/gi)].map(m => new URL(m[1], pg).href))];
+        for (const rawUrl of found.slice(0, 3)) {
+          if (entries.length >= MAX_TOTAL_FILES) break;
+          const fChk = await checkRobotsAllowed(rawUrl);
+          if (!fChk.allowed) continue;
+          const ok = await ingestCandidate({
+            url: rawUrl,
+            rawUrl,
+            sourceHost: 'jtbworld.com',
+            repo: 'jtbworld-freeware',
+            filePath: new URL(rawUrl).pathname,
+            author: 'JTB World',
+            license: 'Freeware-CacheOnly',
+            date: null
+          });
+          if (ok) {
+            stats.sourcesQueried.jtbworld.collected++;
+            if (stats.sourcesQueried.jtbworld.collected % 10 === 0) {
+              console.log(`  [JTBWorld] total from JTB=${stats.sourcesQueried.jtbworld.collected} (corpus=${entries.length})`);
+              saveManifest();
+            }
+          }
+        }
+      } catch { /* ignore */ }
+    }
+    if (stats.sourcesQueried.jtbworld.collected > 0) {
+      console.log(`  [JTBWorld] +${stats.sourcesQueried.jtbworld.collected} unique .lsp (total=${entries.length})`);
+      saveManifest();
+    }
+  } catch (e) {
+    console.log(`[JTBWorld] Error: ${e.message}`);
+  }
+}
+
 async function main() {
   console.log(`=== SDS AUTOLISP ONLINE CORPUS COLLECTOR (cap=${MAX_TOTAL_FILES}, existing=${entries.length}) ===`);
   const skipGh = process.argv.includes('--skip-github');
+  const skipGl = process.argv.includes('--skip-gitlab');
+  const skipCb = process.argv.includes('--skip-codeberg');
   const skipWeb = process.argv.includes('--skip-web');
-  if (!skipGh) await collectFromGitHub();
-  await collectFromGitLab();
-  await collectFromCodeberg();
-  if (!skipWeb) {
-    await collectFromBitbucket();
-    await collectFromLeeMac();
-    await collectFromAfraLisp();
+  const onlyJtb = process.argv.includes('--only-jtb');
+  if (onlyJtb) {
+    await collectFromJtbWorld();
+  } else {
+    if (!skipGh) await collectFromGitHub();
+    if (!skipGl) await collectFromGitLab();
+    if (!skipCb) await collectFromCodeberg();
+    if (!skipWeb) {
+      await collectFromBitbucket();
+      await collectFromLeeMac();
+      await collectFromAfraLisp();
+      await collectFromJtbWorld();
+    }
   }
   saveManifest();
 

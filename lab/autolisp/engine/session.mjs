@@ -58,7 +58,21 @@ export class AutoLispSession {
     this.vfs = vfs || new VirtualFileSystem({ clockMs });
     this.dcl = new DclManager();
     this.host = host || new ScriptedHost([]);
-    this.envVars = new Map(Object.entries(envVars).map(([k, v]) => [k.toUpperCase(), String(v)]));
+    // Synthetic sandboxed virtual environment defaults (zero host OS/user leakage)
+    const defaultEnv = {
+      USERPROFILE: 'C:\\SDS_VFS\\HOME',
+      USERNAME: 'caduser',
+      TEMP: 'C:\\SDS_VFS\\TEMP',
+      TMP: 'C:\\SDS_VFS\\TEMP',
+      APPDATA: 'C:\\SDS_VFS\\APPDATA',
+      LOCALAPPDATA: 'C:\\SDS_VFS\\APPDATA',
+      PROCESSOR_ARCHITECTURE: 'AMD64',
+      ACAD: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT'
+    };
+    this.envVars = new Map([
+      ...Object.entries(defaultEnv),
+      ...Object.entries(envVars).map(([k, v]) => [k.toUpperCase(), String(v)])
+    ]);
     this.blackboard = new Map();       // vl-bb-set / vl-bb-ref
     this.virtualRegistry = new Map();  // isolated in-memory vl-registry-* (never touches host OS)
     this.cfgStore = new Map();         // getcfg / setcfg
@@ -66,6 +80,9 @@ export class AutoLispSession {
     this.dclImageTiles = new Map();    // start_image / fill_image / vector_image ops
     this.activeImageTile = null;
     this.namedSelectionSets = new Map();
+    this.clipboardText = '';
+    this.plotState = { numberOfCopies: 1, quietErrorMode: true, batchPlotProgress: false, layoutsToPlot: [] };
+    this.acetErrorStack = [];
     this.menuGroups = new Map([['ACAD', { name: 'ACAD', fileName: 'acad.cuix' }]]);
     this.reactors = [];
     this.tracedFunctions = new Set();
@@ -78,9 +95,19 @@ export class AutoLispSession {
         printerStyleSheetPath: 'C:\\SDS_VFS\\PLOTSTYLES',
         autoSavePath: 'C:\\SDS_VFS\\TEMP\\'
       },
-      display: { graphicsWinModelBackgrndColor: 0, cursorSize: 5, displayScrollBars: false },
+      display: {
+        graphicsWinModelBackgrndColor: 0,
+        graphicsWinLayoutBackgrndColor: 16777215,
+        modelCrosshairColor: 16777215,
+        layoutCrosshairColor: 0,
+        textWinBackgrndColor: 16777215,
+        textWinTextColor: 0,
+        cursorSize: 5,
+        displayScrollBars: false,
+        historyLines: 400
+      },
       openSave: { autoSaveInterval: 10, saveAsType: 64, createBackup: true },
-      profiles: { activeProfile: '<<Unnamed Profile>>' },
+      profiles: { activeProfile: '<<Unnamed Profile>>', allProfiles: ['<<Unnamed Profile>>'] },
       selection: { pickFirst: true, pickAdd: true, gripSize: 5 },
       system: { singleDocumentMode: false, beepOnError: false },
       drafting: { autoSnapApertureSize: 10, autoSnapMarkerSize: 5 },
