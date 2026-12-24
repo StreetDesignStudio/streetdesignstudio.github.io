@@ -1,16 +1,16 @@
 {
   "seed": 20261223,
   "maxPerCommand": 8,
-  "generatedAt": "2026-12-24T07:17:43.482Z",
-  "durationMs": 43448,
-  "commandsTested": 121,
-  "totalMutations": 936,
-  "caught": 660,
-  "survived": 276,
-  "catchRatePct": 70.5,
+  "generatedAt": "2026-12-24T07:30:18.962Z",
+  "durationMs": 74879,
+  "commandsTested": 123,
+  "totalMutations": 952,
+  "caught": 682,
+  "survived": 270,
+  "catchRatePct": 71.6,
   "levels": {
-    "Strong": 34,
-    "Partial": 86,
+    "Strong": 38,
+    "Partial": 84,
     "Weak": 1
   },
   "zeroCatchCommands": [],
@@ -777,9 +777,9 @@
       "command": "BLKXP",
       "file": "public/downloads/autolisp/commands/BLKXP.lsp",
       "candidatesFound": 92,
-      "caught": 4,
+      "caught": 5,
       "total": 8,
-      "pct": 50,
+      "pct": 62.5,
       "level": "Partial",
       "mutations": [
         {
@@ -806,8 +806,8 @@
           "line": 27,
           "before": "(and (member (car pr) '(40 41 43)) (> (abs (cdr pr)) 1.0e-9)",
           "after": "(not (and (member (car pr) '(40 41 43)) (> (abs (cdr pr)) 1)",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Only the 2 wide LWPOLYLINEs (43=0.5) must be preserved; 0-width outlines deleted"
         },
         {
           "id": "BLKXP#4",
@@ -834,7 +834,7 @@
           "before": "car",
           "after": "CADR",
           "caught": true,
-          "reason": "FAIL: FILLED_SIGN insert must be exploded"
+          "reason": "FAIL: Both FILLED_SIGN inserts must be exploded"
         },
         {
           "id": "BLKXP#7",
@@ -843,7 +843,7 @@
           "before": "<",
           "after": ">",
           "caught": true,
-          "reason": "FAIL: FILLED_SIGN insert must be exploded"
+          "reason": "FAIL: Both FILLED_SIGN inserts must be exploded"
         },
         {
           "id": "BLKXP#8",
@@ -852,7 +852,7 @@
           "before": "and",
           "after": "OR",
           "caught": true,
-          "reason": "FAIL: Wide LWPOLYLINE (43=0.5) must be preserved, not deleted as 0-width outline"
+          "reason": "FAIL: Only the 2 wide LWPOLYLINEs (43=0.5) must be preserved; 0-width outlines deleted"
         }
       ]
     },
@@ -860,10 +860,10 @@
       "command": "BLKZERO",
       "file": "public/downloads/autolisp/commands/BLKZERO.lsp",
       "candidatesFound": 20,
-      "caught": 5,
+      "caught": 7,
       "total": 8,
-      "pct": 62.5,
-      "level": "Partial",
+      "pct": 87.5,
+      "level": "Strong",
       "mutations": [
         {
           "id": "BLKZERO#1",
@@ -872,7 +872,7 @@
           "before": "=",
           "after": "/=",
           "caught": true,
-          "reason": "FAIL: Block TEST_SYM must exist with 1 entity"
+          "reason": "FAIL: Block TEST_SYM must exist with 2 entities"
         },
         {
           "id": "BLKZERO#2",
@@ -880,8 +880,8 @@
           "line": 48,
           "before": "(assoc 62 newdata)",
           "after": "(not (assoc 62 newdata))",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Block definition entity color must be ByBlock (0), got 1"
         },
         {
           "id": "BLKZERO#3",
@@ -889,8 +889,8 @@
           "line": 56,
           "before": "(entmod newdata)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Block definition entity color must be ByBlock (0), got 1"
         },
         {
           "id": "BLKZERO#4",
@@ -899,7 +899,7 @@
           "before": "(sssetfirst nil nil)",
           "after": "nil",
           "caught": true,
-          "reason": "FAIL: BLKZERO must clear pickfirst selection via (sssetfirst nil nil), left 1"
+          "reason": "FAIL: BLKZERO must clear pickfirst"
         },
         {
           "id": "BLKZERO#5",
@@ -926,7 +926,7 @@
           "before": "bpname",
           "after": "(not bpname)",
           "caught": true,
-          "reason": "FAIL: Block TEST_SYM must exist with 1 entity"
+          "reason": "FAIL: Block TEST_SYM must exist with 2 entities"
         },
         {
           "id": "BLKZERO#8",
@@ -935,7 +935,7 @@
           "before": "and",
           "after": "OR",
           "caught": true,
-          "reason": "EDGE(empty): Empty input raised handled error: sslength: bad argument type"
+          "reason": "FAIL: [BLKZERO interactive selection (no pickfirst) builds auto-named block] Scenario \"BLKZERO interactive selection (no pickfirst) builds auto-na"
         }
       ]
     },
@@ -1188,13 +1188,96 @@
         }
       ]
     },
+    "BOXVIEW": {
+      "command": "BOXVIEW",
+      "file": "public/downloads/autolisp/commands/BOXVIEW.lsp",
+      "candidatesFound": 148,
+      "caught": 6,
+      "total": 8,
+      "pct": 75,
+      "level": "Partial",
+      "mutations": [
+        {
+          "id": "BOXVIEW#1",
+          "kind": "cmp-swap",
+          "line": 169,
+          "before": "/=",
+          "after": "=",
+          "caught": true,
+          "reason": "FAIL: Expected only VIEW1 saved (temp view deleted), got []"
+        },
+        {
+          "id": "BOXVIEW#2",
+          "kind": "drop-setvar",
+          "line": 331,
+          "before": "(setvar \"CMDECHO\" 0)",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED (spec + edge cases still passed)"
+        },
+        {
+          "id": "BOXVIEW#3",
+          "kind": "logic-swap",
+          "line": 106,
+          "before": "or",
+          "after": "AND",
+          "caught": true,
+          "reason": "FAIL: [nonzero-margin-10pct] Scenario \"nonzero-margin-10pct\" crashed: Execution stopped: exceeded step limit (500000)"
+        },
+        {
+          "id": "BOXVIEW#4",
+          "kind": "if-negate",
+          "line": 74,
+          "before": "(> num maxn)",
+          "after": "(not (> num maxn))",
+          "caught": true,
+          "reason": "FAIL: [BOXVIEW auto-increments VIEW3/VIEW4 past VIEW1/VIEW2, warns on skewed parallelogram, and aligns 45-deg rotated square] Expected auto-named "
+        },
+        {
+          "id": "BOXVIEW#5",
+          "kind": "accessor-swap",
+          "line": 30,
+          "before": "cadr",
+          "after": "CAR",
+          "caught": false,
+          "reason": "SURVIVED (spec + edge cases still passed)"
+        },
+        {
+          "id": "BOXVIEW#6",
+          "kind": "arith-swap",
+          "line": 195,
+          "before": "/",
+          "after": "*",
+          "caught": true,
+          "reason": "FAIL: [BOXVIEW auto-increments VIEW3/VIEW4 past VIEW1/VIEW2, warns on skewed parallelogram, and aligns 45-deg rotated square] Expected ~90 deg war"
+        },
+        {
+          "id": "BOXVIEW#7",
+          "kind": "cmp-swap",
+          "line": 189,
+          "before": ">",
+          "after": "<",
+          "caught": true,
+          "reason": "FAIL: STEP_LIMIT: Execution stopped: exceeded step limit (500000) (public/downloads/autolisp/commands/BOXVIEW.lsp:187)"
+        },
+        {
+          "id": "BOXVIEW#8",
+          "kind": "drop-setvar",
+          "line": 344,
+          "before": "(setvar \"CMDECHO\" saved-cmdecho)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: CMDECHO leaked: before=1, after=0"
+        }
+      ]
+    },
     "BQSEL": {
       "command": "BQSEL",
       "file": "public/downloads/autolisp/commands/BQSEL.lsp",
       "candidatesFound": 95,
-      "caught": 5,
+      "caught": 6,
       "total": 8,
-      "pct": 62.5,
+      "pct": 75,
       "level": "Partial",
       "mutations": [
         {
@@ -1204,7 +1287,7 @@
           "before": "car",
           "after": "CADR",
           "caught": true,
-          "reason": "EDGE(empty): Empty input returned ERROR: bad argument type: listp: 1"
+          "reason": "FAIL: [BQSEL interactive comma-separated numbered menu picks 2 distinct block names with spaces] Scenario \"BQSEL interactive comma-separated numbe"
         },
         {
           "id": "BQSEL#2",
@@ -1230,8 +1313,8 @@
           "line": 176,
           "before": "+",
           "after": "-",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [BQSEL interactive comma-separated numbered menu picks 2 distinct block names with spaces] Scenario \"BQSEL interactive comma-separated numbe"
         },
         {
           "id": "BQSEL#5",
@@ -1249,7 +1332,7 @@
           "before": "and",
           "after": "OR",
           "caught": true,
-          "reason": "EDGE(empty): Empty input returned ERROR: sslength: bad argument type"
+          "reason": "FAIL: [BQSEL interactive comma-separated numbered menu picks 2 distinct block names with spaces] Scenario \"BQSEL interactive comma-separated numbe"
         },
         {
           "id": "BQSEL#7",
@@ -1773,10 +1856,10 @@
       "command": "COPYINPLACE",
       "file": "public/downloads/autolisp/commands/COPYINPLACE.lsp",
       "candidatesFound": 15,
-      "caught": 5,
+      "caught": 7,
       "total": 8,
-      "pct": 62.5,
-      "level": "Partial",
+      "pct": 87.5,
+      "level": "Strong",
       "mutations": [
         {
           "id": "COPYINPLACE#1",
@@ -1802,8 +1885,8 @@
           "line": 36,
           "before": "lastBefore",
           "after": "(not lastBefore)",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected exact copy count message: \nCopies left on their original layers: 1\n>> 7 OBJECT(S) COPIED IN PLACE TO LAYER \"C-NOTE\", BROUGHT TO FRO"
         },
         {
           "id": "COPYINPLACE#4",
@@ -1820,8 +1903,8 @@
           "line": 51,
           "before": ">",
           "after": "<",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [COPYINPLACE on locked source entity reports failed layer move count] Expected failed layer-move notice: \n>> 0 OBJECT(S) COPIED IN PLACE TO "
         },
         {
           "id": "COPYINPLACE#6",
@@ -2502,10 +2585,10 @@
       "command": "DQSEL",
       "file": "public/downloads/autolisp/commands/DQSEL.lsp",
       "candidatesFound": 58,
-      "caught": 5,
+      "caught": 7,
       "total": 8,
-      "pct": 62.5,
-      "level": "Partial",
+      "pct": 87.5,
+      "level": "Strong",
       "mutations": [
         {
           "id": "DQSEL#1",
@@ -2522,8 +2605,8 @@
           "line": 187,
           "before": "(sssetfirst nil ssout)",
           "after": "nil",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [DQSEL Range skips length filter cleanly when upper limit is empty and selects all visible dims] Skipped DQSEL range filter selects all visi"
         },
         {
           "id": "DQSEL#3",
@@ -2549,8 +2632,8 @@
           "line": 116,
           "before": "or",
           "after": "AND",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: [DQSEL Range skips length filter cleanly when upper limit is empty and selects all visible dims] Skipped DQSEL range filter selects all visi"
         },
         {
           "id": "DQSEL#6",
@@ -5793,6 +5876,89 @@
         }
       ]
     },
+    "NOPLOTLAYFRZ": {
+      "command": "NOPLOTLAYFRZ",
+      "file": "public/downloads/autolisp/commands/NOPLOTLAYFRZ.lsp",
+      "candidatesFound": 52,
+      "caught": 4,
+      "total": 8,
+      "pct": 50,
+      "level": "Partial",
+      "mutations": [
+        {
+          "id": "NOPLOTLAYFRZ#1",
+          "kind": "accessor-swap",
+          "line": 273,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: Handled runtime error in *error*: bad argument type: listp: 1 (public/downloads/autolisp/commands/NOPLOTLAYFRZ.lsp:273)"
+        },
+        {
+          "id": "NOPLOTLAYFRZ#2",
+          "kind": "drop-setvar",
+          "line": 266,
+          "before": "(setvar (car p) (cdr p))",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED (spec + edge cases still passed)"
+        },
+        {
+          "id": "NOPLOTLAYFRZ#3",
+          "kind": "cmp-swap",
+          "line": 195,
+          "before": "<=",
+          "after": ">=",
+          "caught": true,
+          "reason": "FAIL: No-plot layer G-NOPLOT must be frozen"
+        },
+        {
+          "id": "NOPLOTLAYFRZ#4",
+          "kind": "if-negate",
+          "line": 208,
+          "before": "(/= cur \"\")",
+          "after": "(not (/= cur \"\"))",
+          "caught": true,
+          "reason": "FAIL: [LAYCFG updates Freeze and Noplotonly wildcard patterns then exits Done] LAYCFG must echo updated wildcard lists: \n---------------- EASYLAYE"
+        },
+        {
+          "id": "NOPLOTLAYFRZ#5",
+          "kind": "arith-swap",
+          "line": 176,
+          "before": "-",
+          "after": "+",
+          "caught": false,
+          "reason": "SURVIVED (spec + edge cases still passed)"
+        },
+        {
+          "id": "NOPLOTLAYFRZ#6",
+          "kind": "logic-swap",
+          "line": 247,
+          "before": "or",
+          "after": "AND",
+          "caught": true,
+          "reason": "FAIL: [LAYCFG updates Freeze and Noplotonly wildcard patterns then exits Done] Scenario \"LAYCFG updates Freeze and Noplotonly wildcard patterns th"
+        },
+        {
+          "id": "NOPLOTLAYFRZ#7",
+          "kind": "accessor-swap",
+          "line": 167,
+          "before": "car",
+          "after": "CADR",
+          "caught": false,
+          "reason": "SURVIVED (spec + edge cases still passed)"
+        },
+        {
+          "id": "NOPLOTLAYFRZ#8",
+          "kind": "drop-setvar",
+          "line": 273,
+          "before": "(setvar (car p) (cdr p))",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED (spec + edge cases still passed)"
+        }
+      ]
+    },
     "PLDASH": {
       "command": "PLDASH",
       "file": "public/downloads/autolisp/commands/PLDASH.lsp",
@@ -8861,10 +9027,10 @@
       "command": "VPLA",
       "file": "public/downloads/autolisp/commands/VPLA.lsp",
       "candidatesFound": 12,
-      "caught": 4,
+      "caught": 8,
       "total": 8,
-      "pct": 50,
-      "level": "Partial",
+      "pct": 100,
+      "level": "Strong",
       "mutations": [
         {
           "id": "VPLA#1",
@@ -8873,7 +9039,7 @@
           "before": "=",
           "after": "/=",
           "caught": true,
-          "reason": "FAIL: Expected exact VPLA summary, got: \nUnlocked 2 viewport(s) on 2 layout(s)."
+          "reason": "FAIL: Expected exact VPLA summary, got: \nUnlocked 3 viewport(s) on 2 layout(s). 1 could not be changed."
         },
         {
           "id": "VPLA#2",
@@ -8882,7 +9048,7 @@
           "before": "(vl-catch-all-error-p\r\n              (vl-catch-all-apply 'vl",
           "after": "(not (vl-catch-all-error-p\r\n              (vl-catch-all-app)",
           "caught": true,
-          "reason": "FAIL: Expected exact VPLA summary, got: \nLocked 0 viewport(s) on 0 layout(s). 2 could not be changed."
+          "reason": "FAIL: Expected exact VPLA summary, got: \nLocked 1 viewport(s) on 1 layout(s). 3 could not be changed."
         },
         {
           "id": "VPLA#3",
@@ -8890,8 +9056,8 @@
           "line": 28,
           "before": "and",
           "after": "OR",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected exact VPLA summary, got: \nLocked 3 viewport(s) on 3 layout(s). 1 could not be changed."
         },
         {
           "id": "VPLA#4",
@@ -8899,8 +9065,8 @@
           "line": 42,
           "before": "cadr",
           "after": "CAR",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected exact VPLA summary, got: \nLocked 3 viewport(s) on 3 layout(s). 1 could not be changed."
         },
         {
           "id": "VPLA#5",
@@ -8926,8 +9092,8 @@
           "line": 42,
           "before": "car",
           "after": "CADR",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected exact VPLA summary, got: \nLocked 2 viewport(s) on 2 layout(s). 1 could not be changed."
         },
         {
           "id": "VPLA#8",
@@ -8935,8 +9101,8 @@
           "line": 43,
           "before": ">",
           "after": "<",
-          "caught": false,
-          "reason": "SURVIVED (spec + edge cases still passed)"
+          "caught": true,
+          "reason": "FAIL: Expected exact VPLA summary, got: \nLocked 3 viewport(s) on 2 layout(s)."
         }
       ]
     },

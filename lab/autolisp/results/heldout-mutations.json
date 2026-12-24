@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-24T07:10:52.803Z",
+  "generatedAt": "2026-12-24T07:36:11.402Z",
   "aggregate": {
-    "caught": 1834,
+    "caught": 1885,
     "totalMutations": 2856,
-    "catchRatePct": 64.2
+    "catchRatePct": 66
   },
   "seeds": [
     {
       "seed": 1,
       "commandsTested": 123,
-      "caught": 607,
+      "caught": 624,
       "totalMutations": 952,
-      "catchRatePct": 63.8,
+      "catchRatePct": 65.5,
       "levels": {
-        "Strong": 29,
-        "Partial": 77,
-        "Weak": 17
+        "Strong": 31,
+        "Partial": 76,
+        "Weak": 16
       },
       "zeroCatchCommands": [],
       "under50": [
@@ -24,12 +24,6 @@
           "caught": 2,
           "total": 8,
           "pct": 25
-        },
-        {
-          "command": "BQSEL",
-          "caught": 1,
-          "total": 8,
-          "pct": 12.5
         },
         {
           "command": "CWORLD",
@@ -126,13 +120,13 @@
     {
       "seed": 2,
       "commandsTested": 123,
-      "caught": 613,
+      "caught": 633,
       "totalMutations": 952,
-      "catchRatePct": 64.4,
+      "catchRatePct": 66.5,
       "levels": {
-        "Strong": 30,
-        "Partial": 71,
-        "Weak": 22
+        "Strong": 35,
+        "Partial": 69,
+        "Weak": 19
       },
       "zeroCatchCommands": [],
       "under50": [
@@ -149,12 +143,6 @@
           "pct": 37.5
         },
         {
-          "command": "BQSEL",
-          "caught": 3,
-          "total": 8,
-          "pct": 37.5
-        },
-        {
           "command": "CWORLD",
           "caught": 2,
           "total": 6,
@@ -165,18 +153,6 @@
           "caught": 1,
           "total": 8,
           "pct": 12.5
-        },
-        {
-          "command": "FLAYFREEZE",
-          "caught": 3,
-          "total": 8,
-          "pct": 37.5
-        },
-        {
-          "command": "FQS",
-          "caught": 3,
-          "total": 8,
-          "pct": 37.5
         },
         {
           "command": "JOINRIGHTANGLES",
@@ -273,13 +249,13 @@
     {
       "seed": 3,
       "commandsTested": 123,
-      "caught": 614,
+      "caught": 628,
       "totalMutations": 952,
-      "catchRatePct": 64.5,
+      "catchRatePct": 66,
       "levels": {
-        "Strong": 32,
-        "Partial": 72,
-        "Weak": 19
+        "Strong": 35,
+        "Partial": 71,
+        "Weak": 17
       },
       "zeroCatchCommands": [],
       "under50": [
@@ -332,12 +308,6 @@
           "pct": 37.5
         },
         {
-          "command": "FLAYFREEZE",
-          "caught": 3,
-          "total": 8,
-          "pct": 37.5
-        },
-        {
           "command": "IMGSC",
           "caught": 2,
           "total": 8,
@@ -357,12 +327,6 @@
         },
         {
           "command": "MTEXT2MLEADER",
-          "caught": 3,
-          "total": 8,
-          "pct": 37.5
-        },
-        {
-          "command": "NOPLOTLAYFRZ",
           "caught": 3,
           "total": 8,
           "pct": 37.5

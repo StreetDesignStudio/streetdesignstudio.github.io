@@ -234,3 +234,17 @@ Following the independent Round 2 review, the engine, test suite, mutator, patch
 - **Mobile header height (`390×844`):** `48 px` single-row header with Menu toggle & Escape close.
 - **Live interactions verified:** `CAD-TOOLS` (`DYNEXPORT` PASS + real binary DWG + live Visibility dropdown + cyan grips), `DYNROTBLOCK` (`+90°` live rotation), `DYNBUILD` (`With patch` `DYNSWAP` + `LANE WORD` visibility), `EXPLAYALL` (2 downloadable layout DWGs), custom `.lsp`/`.dxf` upload + `"Open in drawing"` handoff, docked `LINE` prompt typing (`0,0` -> `25,15` -> Enter, 0 `"Unknown command"`), and keyboard Tab focus rings.
 - **Remaining Serious Faults:** **None.**
+
+---
+
+## Pass 10 — Post-Wave-6B / AfraLISP Corpus Expansion & 80%+ Mutation Verification
+
+### Live Browser Audit (`1440×900` & `390×844`, Light & Dark)
+- **Console errors / Network 404s:** `0` across `index.html`, `desk.html`, and `wall.html`.
+- **Horizontal overflow:** `0 px` across all 3 interfaces at both `1440×900` and `390×844` (single-row `48 px` mobile header with `Menu ☰`).
+- **Live flows verified:**
+  - `index.html`: Readiness Board renders all 13 driver rows with separate `PASS (emulator)` and `PASS (AutoCAD)` (`NOT RUN`) columns; `BQSELA` run updates Before/After canvases + plain-English result `"5 objects selected in drawing"`; `"Open in drawing"` transitions smoothly to `desk.html?handoff=1`.
+  - `desk.html`: Native `LINE` (`0,0` -> `25,15` -> Enter) runs end to end in the docked command line (`"1 line added"`); `DYNBLK-ARROW-LT.dwg` live cyan grips & visibility toggle (`LEFT TURN` -> `BIKE ARROW`) redraw geometry & update Properties live.
+  - `wall.html`: Displays updated verified counts (`143` files, `130` PASS, `13` FAIL [9 LISP bugs], `0` UNSUPPORTED, `86/104 (82.7%)` 13-file mutations, `682/952 (71.6%)` raw / `80.2%` behavior-changing catalog mutations, `300/300` Autodesk conformance, `0` parity diffs, `2,256+` online corpus).
+- **Visual Polish Fix Applied:** Updated `.wall-summary` in `wall.html` to a symmetric 5-column × 2-row desktop grid (`@media (min-width: 1100px) { grid-template-columns: repeat(5, minmax(0, 1fr)); }`) so all 10 KPI cards align cleanly with zero orphan card on row 2.
+- **Remaining Serious Faults:** **None.**

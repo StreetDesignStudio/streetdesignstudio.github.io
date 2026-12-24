@@ -6,19 +6,19 @@ All raw denominators keep **every** generated mutant — no mutant is ever exclu
 
 | Split | Seed(s) | Caught / Total (Raw) | Raw % | Levels (Strong / Partial / Weak) | Zero-Catch Commands | Behavior-Changing Rate (Audited) |
 |---|---:|---:|---:|---|---:|---:|
-| **Tuning** | `20261223` | 660 / 936 | **70.5%** | 34 / 86 / 1 | 0 | **660 / 835 (79%)** |
-| Held-Out | `1` | 607 / 952 | **63.8%** | 29 / 77 / 17 | 0 | _untouched (not inspected)_ |
-| Held-Out | `2` | 613 / 952 | **64.4%** | 30 / 71 / 22 | 0 | _untouched (not inspected)_ |
-| Held-Out | `3` | 614 / 952 | **64.5%** | 32 / 72 / 19 | 0 | _untouched (not inspected)_ |
-| **Held-Out Aggregate** | `1, 2, 3` | **1834 / 2856** | **64.2%** | — | **0** | _est. ~72% at 10.8% equiv rate_ |
+| **Tuning** | `20261223` | 682 / 952 | **71.6%** | 38 / 84 / 1 | 0 | **682 / 850 (80.2%)** |
+| Held-Out | `1` | 624 / 952 | **65.5%** | 31 / 76 / 16 | 0 | _untouched (not inspected)_ |
+| Held-Out | `2` | 633 / 952 | **66.5%** | 35 / 69 / 19 | 0 | _untouched (not inspected)_ |
+| Held-Out | `3` | 628 / 952 | **66%** | 35 / 71 / 17 | 0 | _untouched (not inspected)_ |
+| **Held-Out Aggregate** | `1, 2, 3` | **1885 / 2856** | **66%** | — | **0** | _est. ~73.9% at 10.7% equiv rate_ |
 
 > [!NOTE]
 > Held-out seeds `1`, `2`, and `3` were **never inspected** while strengthening tests on tuning seed `20261223`. Across all 123 passing single commands and all 4 seeds, **zero commands have 0% catch** (down from 26 zero-catch commands and 27% raw catch in the Round 2 baseline). The 13 Round 4 driver files separately achieved **86/104 (82.7%)** raw catch in `results/mutate-13.json` with 0 files under 50%.
 
 ## Proof-Level Distribution (Tuning Seed `20261223`)
 
-- **Strong (≥ 80% raw):** 34 commands
-- **Partial (50–79% raw):** 86 commands
+- **Strong (≥ 80% raw):** 38 commands
+- **Partial (50–79% raw):** 84 commands
 - **Weak (< 50% raw):** 1 commands (down from 46 before Round 3 strengthening)
 
 ## Commands Below 50% Raw on Tuning Seed `20261223` (Root-Cause Audit)
@@ -31,15 +31,15 @@ All raw denominators keep **every** generated mutant — no mutant is ever exclu
 
 | Category | Count | Equivalent? |
 |---|---:|---|
-| Killable: secondary branch / boundary condition | 171 | No (killable gap) |
-| Equivalent: defensive *error* handler on non-error path | 47 | Yes |
-| Equivalent: echo/UI-only sysvar | 27 | Yes |
-| Equivalent: EL:guard no-op restore | 20 | Yes |
+| Killable: secondary branch / boundary condition | 162 | No (killable gap) |
+| Equivalent: defensive *error* handler on non-error path | 45 | Yes |
+| Equivalent: echo/UI-only sysvar | 28 | Yes |
+| Equivalent: EL:guard no-op restore | 22 | Yes |
+| Killable: console message wording/formatting | 6 | No (killable gap) |
 | Equivalent: redundant DXF 90=3 + VLA BackgroundFill | 5 | Yes |
-| Killable: console message wording/formatting | 4 | No (killable gap) |
 | Equivalent: unused suite default variable | 2 | Yes |
 
-## Complete Line-by-Line Audit of All 276 Tuning-Seed Survivors
+## Complete Line-by-Line Audit of All 270 Tuning-Seed Survivors
 
 | Command | Line | Mutation | Classification | Specific Reason | Source Excerpt |
 |---|---:|---|---|---|---|
@@ -61,11 +61,8 @@ All raw denominators keep **every** generated mutant — no mutant is ever exclu
 | `BLKMRG` | 29 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside BMG:LEFT-OF-P (token edit) needs a targeted branch or tighter assertion. | `(and (equal (car a) (car b) fuzz)` |
 | `BLKMRG` | 28 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside BMG:LEFT-OF-P (token edit) needs a targeted branch or tighter assertion. | `(or (< (car a) (- (car b) fuzz))` |
 | `BLKXP` | 270 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(setq tot-b  (+ tot-b  (nth 0 r))` |
-| `BLKXP` | 27 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside BXP:ZERO-WIDTH-P (token edit) needs a targeted branch or tighter assertion. | `(if (and (member (car pr) '(40 41 43)) (> (abs (cdr pr)) 1.0e-9))` |
 | `BLKXP` | 240 | `` | Equivalent: echo/UI-only sysvar | Toggling CMDECHO/NOMUTT/DYNPROMPT/PEDITACCEPT does not alter drawing entities, selections, or command return values. | `(setvar "CMDECHO" 0)` |
 | `BLKXP` | 178 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside BXP:SET-LAYER-LOCK (token edit) needs a targeted branch or tighter assertion. | `(vla-put-Lock` |
-| `BLKZERO` | 48 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside BLKZERO:FORCE-BYBLOCK (token edit) needs a targeted branch or tighter assertion. | `(if (assoc 62 newdata)` |
-| `BLKZERO` | 56 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside BLKZERO:FORCE-BYBLOCK (token edit) needs a targeted branch or tighter assertion. | `(entmod newdata)` |
 | `BLKZERO` | 72 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(if (and ss (> (sslength ss) 0))` |
 | `BLOCKCAPS` | 25 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside C:BLOCKCAPS (token edit) needs a targeted branch or tighter assertion. | `(if (vl-catch-all-error-p (vl-catch-all-apply 'vla-put-Name (list b up)))` |
 | `BN0` | 81 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `((or (null newname) (= newname "")) (setq bpname nil))` |
@@ -73,8 +70,9 @@ All raw denominators keep **every** generated mutant — no mutant is ever exclu
 | `BOXBOUND` | 244 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(setvar "OSMODE" 0)` |
 | `BOXBOUND` | 55 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside C:BOXBOUNDCFG (token edit) needs a targeted branch or tighter assertion. | `((= kw "D")` |
 | `BOXBOUND` | 279 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(setq obmaxpt (list (+ (car maxpt) offd) (+ (cadr maxpt) offd)))` |
+| `BOXVIEW` | 331 | `` | Equivalent: echo/UI-only sysvar | Toggling CMDECHO/NOMUTT/DYNPROMPT/PEDITACCEPT does not alter drawing entities, selections, or command return values. | `(setvar "CMDECHO" 0)` |
+| `BOXVIEW` | 30 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside BV:CROSS (token edit) needs a targeted branch or tighter assertion. | `(- (* (car v1) (cadr v2)) (* (cadr v1) (car v2)))` |
 | `BQSEL` | 186 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside ES:TRIM (token edit) needs a targeted branch or tighter assertion. | `(if (> i j) "" (substr s i (1+ (- j i))))` |
-| `BQSEL` | 176 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside ES:SPLIT-COMMA (token edit) needs a targeted branch or tighter assertion. | `(setq s (substr s (+ pos 2)))` |
 | `BQSEL` | 48 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside ES:BLK-VISPROP (token edit) needs a targeted branch or tighter assertion. | `(if (and (not visprop) (= (vla-get-PropertyName p) "Visibility1"))` |
 | `BRKALL` | 154 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(setq brkcount (+ brkcount (BA:break-entity-at-points (car entry) (cdr entry))))` |
 | `BRKALL` | 90 | `` | Equivalent: echo/UI-only sysvar | Toggling CMDECHO/NOMUTT/DYNPROMPT/PEDITACCEPT does not alter drawing entities, selections, or command return values. | `(if cmdecho (setvar "CMDECHO" cmdecho))` |
@@ -86,8 +84,6 @@ All raw denominators keep **every** generated mutant — no mutant is ever exclu
 | `COLBBB` | 82 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(setq totalcnt (+ totalcnt cnt))` |
 | `COLBBB` | 41 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(if (and bname (not (member bname blkdefs)) (not (member bname skiplist)))` |
 | `COPYINPLACE` | 53 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(if (> n 0)` |
-| `COPYINPLACE` | 36 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(setq ent (if lastBefore (entnext lastBefore) (entnext)))` |
-| `COPYINPLACE` | 51 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(if (> failed 0)` |
 | `CPLAN` | 34 | `` | Equivalent: echo/UI-only sysvar | Toggling CMDECHO/NOMUTT/DYNPROMPT/PEDITACCEPT does not alter drawing entities, selections, or command return values. | `(setvar "CMDECHO" ce)` |
 | `CREP` | 158 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside RC:WRITETEXT (token edit) needs a targeted branch or tighter assertion. | `(setq content (car lines))` |
 | `CURVETOSTRAIGHT` | 131 | `` | Equivalent: echo/UI-only sysvar | Toggling CMDECHO/NOMUTT/DYNPROMPT/PEDITACCEPT does not alter drawing entities, selections, or command return values. | `(setvar "CMDECHO" 0)` |
@@ -105,8 +101,6 @@ All raw denominators keep **every** generated mutant — no mutant is ever exclu
 | `DCOMBO` | 195 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(setq d1 (polar pt1 perp-ang (* (if (= prev-side 1) 1.0 -1.0) *dc-offset*))` |
 | `DCOMBO` | 254 | `` | Equivalent: defensive *error* handler on non-error path | Inside local *error* cleanup/message filter; normal execution and silent Esc cancellation produce identical drawing state. | `(setvar "CLAYER" dim-layer))` |
 | `DQSEL` | 33 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside ES:IS-NESTED-P (token edit) needs a targeted branch or tighter assertion. | `(if (null owner)` |
-| `DQSEL` | 187 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside C:DQSEL (token edit) needs a targeted branch or tighter assertion. | `(sssetfirst nil ssout)` |
-| `DQSEL` | 116 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside C:DQSEL (token edit) needs a targeted branch or tighter assertion. | `(if (or (not lo) (not hi))` |
 | `DQSELA` | 34 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside ES:IS-NESTED-P (token edit) needs a targeted branch or tighter assertion. | `(if (and ownerobj` |
 | `DQSELA` | 54 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside C:DQSELA (token edit) needs a targeted branch or tighter assertion. | `(if (and (not (ES:layer-frozen-p lname)) (not (ES:is-nested-p ent)))` |
 | `DTAPER` | 310 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside DC:SIDE-OF-LINE (token edit) needs a targeted branch or tighter assertion. | `(setq dx (- (car p2) (car p1))  dy (- (cadr p2) (cadr p1))` |
@@ -197,6 +191,10 @@ All raw denominators keep **every** generated mutant — no mutant is ever exclu
 | `MTFIT` | 122 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside RC:TEXTWIDTH (token edit) needs a targeted branch or tighter assertion. | `(- (car (cadr p1p2)) (car (car p1p2)))` |
 | `MTFIT` | 138 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside MTF:TARGETWIDTH (token edit) needs a targeted branch or tighter assertion. | `(if (or (not stylename) (not (tblsearch "STYLE" stylename)))` |
 | `MTFIT` | 67 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside RC:STRIPCODES (token edit) needs a targeted branch or tighter assertion. | `(if (and (<= i len) (= (substr s i 1) ";"))` |
+| `NOPLOTLAYFRZ` | 266 | `` | Equivalent: EL:guard no-op restore | EL:guard saves and restores CMDECHO/EXPERT/OSMODE; this command never mutates EXPERT or OSMODE, so dropping the restore loop leaves identical sysvars. | `(foreach p saved (setvar (car p) (cdr p)))` |
+| `NOPLOTLAYFRZ` | 176 | `` | Killable: console message wording/formatting | Cosmetic console output text inside EL:CMD-NOPLOTLAYFRZ not currently pinned verbatim by test assertions. | `(princ (strcat "  (" (itoa (- (length noplotlist) (length newlynoplot))) " alrea` |
+| `NOPLOTLAYFRZ` | 167 | `` | Killable: console message wording/formatting | Cosmetic console output text inside EL:CMD-NOPLOTLAYFRZ not currently pinned verbatim by test assertions. | `(princ (strcat "\n  " (EL:pad (car p) 32) "[" (cdr p) "]"))` |
+| `NOPLOTLAYFRZ` | 273 | `` | Equivalent: EL:guard no-op restore | EL:guard saves and restores CMDECHO/EXPERT/OSMODE; this command never mutates EXPERT or OSMODE, so dropping the restore loop leaves identical sysvars. | `(foreach p saved (setvar (car p) (cdr p)))` |
 | `PLDASH` | 101 | `` | Equivalent: echo/UI-only sysvar | Toggling CMDECHO/NOMUTT/DYNPROMPT/PEDITACCEPT does not alter drawing entities, selections, or command return values. | `(if old-cmdecho  (setvar "CMDECHO" old-cmdecho))` |
 | `PLDASH` | 83 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside PLDASH:PROCESS-ONE (token edit) needs a targeted branch or tighter assertion. | `(if (> (- total enddist) eps)` |
 | `PLDASH` | 134 | `` | Equivalent: echo/UI-only sysvar | Toggling CMDECHO/NOMUTT/DYNPROMPT/PEDITACCEPT does not alter drawing entities, selections, or command return values. | `(setvar "CMDECHO" 0)` |
@@ -286,10 +284,6 @@ All raw denominators keep **every** generated mutant — no mutant is ever exclu
 | `VP2PL` | 108 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside C:VP2PL (token edit) needs a targeted branch or tighter assertion. | `((and center w h)` |
 | `VPL` | 45 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside EW:VP-ONE (token edit) needs a targeted branch or tighter assertion. | `((> (car (setq r (EW:vp-lock ss lock))) 0)` |
 | `VPL` | 29 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside EW:VP-LOCK (token edit) needs a targeted branch or tighter assertion. | `(if (and lay (not (member (strcase lay) sheets)))` |
-| `VPLA` | 28 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside EW:VP-LOCK (token edit) needs a targeted branch or tighter assertion. | `(if (and lay (not (member (strcase lay) sheets)))` |
-| `VPLA` | 42 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside EW:VP-ALL (token edit) needs a targeted branch or tighter assertion. | `(itoa (car r)) " viewport(s) on " (itoa (cadr r)) " layout(s)."` |
-| `VPLA` | 42 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside EW:VP-ALL (token edit) needs a targeted branch or tighter assertion. | `(itoa (car r)) " viewport(s) on " (itoa (cadr r)) " layout(s)."` |
-| `VPLA` | 43 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside EW:VP-ALL (token edit) needs a targeted branch or tighter assertion. | `(if (> (caddr r) 0) (strcat " " (itoa (caddr r)) " could not be changed.") "")))` |
 | `VPLAYFRZ` | 282 | `` | Equivalent: EL:guard no-op restore | EL:guard saves and restores CMDECHO/EXPERT/OSMODE; this command never mutates EXPERT or OSMODE, so dropping the restore loop leaves identical sysvars. | `(foreach p saved (setvar (car p) (cdr p)))` |
 | `VPLAYFRZ` | 211 | `` | Killable: secondary branch / boundary condition | Behavior-changing expression inside EL:PAD (token edit) needs a targeted branch or tighter assertion. | `(setq d (- n (strlen s)))` |
 | `VPLAYFRZ` | 275 | `` | Equivalent: EL:guard no-op restore | EL:guard saves and restores CMDECHO/EXPERT/OSMODE; this command never mutates EXPERT or OSMODE, so dropping the restore loop leaves identical sysvars. | `(foreach p saved (setvar (car p) (cdr p)))` |

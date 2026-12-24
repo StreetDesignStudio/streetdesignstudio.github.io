@@ -88,7 +88,7 @@ export const SPECS_PART_2 = {
   COPYINPLACE: {
     fixture: 'text-and-leaders.dxf',
     ref: 'Autodesk AutoLISP Ref: ssget, entlast, command "_.COPY", vla-put-Layer, command "_.DRAWORDER"',
-    proofSummary: 'Exact duplicate of TEXT 114 at (10,20,0) placed on CLAYER C-NOTE in front of original',
+    proofSummary: 'Exact duplicate of TEXT 114 at (10,20,0) on CLAYER C-NOTE in front of original + mixed unlocked/locked-layer partial copy report',
     setup: (s, db) => {
       db.setSysvar('CLAYER', 'C-NOTE');
       const t = db.getTopLevelEntities().find(e => e.handle === '114');
@@ -104,7 +104,26 @@ export const SPECS_PART_2 = {
       const p = getDxfValue(cp.dxf, 10);
       assert(approx(p[0], 10) && approx(p[1], 20), `Copy position expected (10,20), got ${p}`);
       assert(cp.drawOrder > db.getEntityById(s._origId).drawOrder, 'Copy must be at front');
+      assert(res.output.includes('1 OBJECT(S) COPIED IN PLACE'), `Expected exact copy count message: ${res.output}`);
     },
+    extraScenarios: [
+      {
+        name: 'COPYINPLACE on locked source entity reports failed layer move count',
+        fixture: 'text-and-leaders.dxf',
+        setup: (s, db) => {
+          db.ensureLayer('L-LOCK-SRC', { flags: 4 });
+          db.setSysvar('CLAYER', 'C-NOTE');
+          const t = db.addEntity([[0, 'TEXT'], [8, 'L-LOCK-SRC'], [10, [10, 20, 0]], [40, 2.5], [1, 'LOCKED NOTE']]);
+          db.impliedSelection = [t.id];
+        },
+        answers: () => [],
+        verify: (res, s, db) => {
+          assert(res.diff.added.length === 1, 'COPY still creates duplicate on locked layer before layer move');
+          assert(res.output.includes('Copies left on their original layers: 1'), `Expected failed layer-move notice: ${res.output}`);
+          assert(res.output.includes('0 OBJECT(S) COPIED IN PLACE'), `Expected 0 moved to CLAYER: ${res.output}`);
+        }
+      }
+    ],
     edgeCases: ['empty', 'cancel', 'locked']
   },
   BRKALL: {
@@ -177,7 +196,7 @@ export const SPECS_PART_2 = {
     },
     extraScenarios: [
       {
-        name: 'BAC splits non-tangent double-arc bulged polyline at cusp vertex',
+        name: 'BAC splits non-tangent double-arc bulged polyline at cusp vertex (last-vertex bulge=0) and diagonal L-poly',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
           s._cusp = db.addEntity([
@@ -186,12 +205,20 @@ export const SPECS_PART_2 = {
             [10, [20, 0]], [42, 0.6],
             [10, [40, 0]]
           ]);
-          db.impliedSelection = [s._cusp.id];
+          s._diag = db.addEntity([
+            [0, 'LWPOLYLINE'], [8, '0'], [70, 0], [90, 3],
+            [10, [0, 50]], [10, [10, 60]], [10, [20, 50]]
+          ]);
+          db.impliedSelection = [s._cusp.id, s._diag.id];
         },
         answers: () => [],
         verify: (res, s, db) => {
-          assert(db.getEntityById(s._cusp.id).deleted, 'Cusp double-arc polyline must be split');
-          assert(res.diff.added.length === 2, `Expected 2 arc pieces from cusp split, got ${res.diff.added.length}`);
+          assert(db.getEntityById(s._cusp.id).deleted && db.getEntityById(s._diag.id).deleted, 'Both polylines must be deleted after splitting');
+          assert(res.diff.added.length === 4, `Expected 4 pieces (2 cusp arcs + 2 diag legs), got ${res.diff.added.length}`);
+          for (const a of res.diff.added) {
+            const { verts } = extractLwPolyVerts(db.getEntityById(a.id).dxf);
+            assert(approx(verts[verts.length - 1].bulge, 0.0, 1e-6), `Last vertex bulge of open piece must be 0.0, got ${verts[verts.length - 1].bulge}`);
+          }
         }
       }
     ],
@@ -691,22 +718,44 @@ export const SPECS_PART_2 = {
   BLKZERO: {
     fixture: 'empty-model.dxf',
     ref: 'Autodesk AutoLISP Ref: command "_.CHPROP", "_.-BLOCK", "_.-INSERT", menucmd, UNDO',
-    proofSummary: 'Moves geometry to layer 0 ByBlock inside TEST_SYM and inserts at (0,0,0) on layer 0',
+    proofSummary: 'Moves colored & ByLayer entities to layer 0 ByBlock (62=0, 370=-1) inside TEST_SYM and inserts at (0,0,0) + interactive selection scenario',
     setup: (s, db) => {
       db.ensureLayer('C-TEMP');
-      const l = db.addEntity([[0, 'LINE'], [8, 'C-TEMP'], [62, 1], [10, [0, 0, 0]], [11, [10, 0, 0]]]);
-      db.impliedSelection = [l.id];
+      const l1 = db.addEntity([[0, 'LINE'], [8, 'C-TEMP'], [62, 1], [10, [0, 0, 0]], [11, [10, 0, 0]]]);
+      const l2 = db.addEntity([[0, 'LINE'], [8, 'C-TEMP'], [10, [0, 5, 0]], [11, [10, 5, 0]]]);
+      db.impliedSelection = [l1.id, l2.id];
     },
     answers: () => [{ keyword: 'Name' }, { value: 'TEST_SYM' }, { point: [0, 0, 0] }],
     verify: (res, s, db) => {
       const blk = db.tables.BLOCK.get('TEST_SYM');
-      assert(blk && blk.entities.length === 1, 'Block TEST_SYM must exist with 1 entity');
-      assert(getDxfValue(blk.entities[0].dxf, 8) === '0', 'Block definition geometry must be on layer 0');
+      assert(blk && blk.entities.length === 2, 'Block TEST_SYM must exist with 2 entities');
+      for (const e of blk.entities) {
+        assert(getDxfValue(e.dxf, 8) === '0', 'Block definition geometry must be on layer 0');
+        assert(getDxfValue(e.dxf, 62) === 0, `Block definition entity color must be ByBlock (0), got ${getDxfValue(e.dxf, 62)}`);
+        assert(getDxfValue(e.dxf, 370) === -1, `Block definition lineweight must be ByLayer (-1), got ${getDxfValue(e.dxf, 370)}`);
+      }
       const ins = entsByType(db, 'INSERT').find(e => getDxfValue(e.dxf, 2) === 'TEST_SYM');
       assert(ins && getDxfValue(ins.dxf, 8) === '0', 'Inserted block ref must be on layer 0');
+      assert(db.impliedSelection.length === 0, 'BLKZERO must clear pickfirst');
       const pt = getDxfValue(ins.dxf, 10);
       assert(approx(pt[0], 0) && approx(pt[1], 0), 'Insert base point expected (0,0,0)');
     },
+    extraScenarios: [
+      {
+        name: 'BLKZERO interactive selection (no pickfirst) builds auto-named block',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          s._ln = db.addEntity([[0, 'LINE'], [8, '0'], [62, 3], [10, [0, 0, 0]], [11, [5, 0, 0]]]);
+        },
+        answers: (s) => [{ ids: [s._ln.id] }, { point: [0, 0, 0] }],
+        verify: (res, s, db) => {
+          const ins = entsByType(db, 'INSERT');
+          assert(ins.length === 1, 'Expected 1 auto-named block insert');
+          const blk = db.tables.BLOCK.get(getDxfValue(ins[0].dxf, 2).toUpperCase());
+          assert(blk && getDxfValue(blk.entities[0].dxf, 62) === 0, 'Interactive block entity must be forced to ByBlock (0)');
+        }
+      }
+    ],
     edgeCases: ['empty', 'cancel']
   },
   EZBLKZERO: {
@@ -838,24 +887,27 @@ export const SPECS_PART_2 = {
       db.ensureLayer('L-LOCKED-BLK', { flags: 4 });
       const h = db.addEntity([[0, 'HATCH'], [8, '0'], [2, 'ANSI31'], [70, 0], [41, 2.0], [10, [0, 0, 0]], [11, [4, 4, 0]]], { inBlockDef: true });
       const c = db.addEntity([[0, 'CIRCLE'], [8, '0'], [10, [2, 2, 0]], [40, 2.0]], { inBlockDef: true });
+      const thinPl = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 0], [43, 0.0], [90, 2], [10, [0, 1]], [10, [4, 1]]], { inBlockDef: true });
       const widePl = db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 0], [43, 0.5], [90, 2], [10, [0, 2]], [10, [4, 2]]], { inBlockDef: true });
       const ln = db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [4, 0, 0]]], { inBlockDef: true });
-      db.ensureBlock('FILLED_SIGN', { basePoint: [0, 0, 0], entities: [h, c, widePl, ln] });
-      const ins = db.addEntity([[0, 'INSERT'], [8, 'L-LOCKED-BLK'], [2, 'FILLED_SIGN'], [10, [10, 10, 0]]]);
-      db.impliedSelection = [ins.id];
-      s._insId = ins.id;
+      db.ensureBlock('FILLED_SIGN', { basePoint: [0, 0, 0], entities: [h, c, thinPl, widePl, ln] });
+      const ins1 = db.addEntity([[0, 'INSERT'], [8, 'L-LOCKED-BLK'], [2, 'FILLED_SIGN'], [10, [10, 10, 0]]]);
+      const ins2 = db.addEntity([[0, 'INSERT'], [8, 'L-LOCKED-BLK'], [2, 'FILLED_SIGN'], [10, [30, 10, 0]]]);
+      db.impliedSelection = [ins1.id, ins2.id];
+      s._ins1 = ins1.id;
+      s._ins2 = ins2.id;
     },
     answers: () => [],
     verify: (res, s, db) => {
-      assert(db.getEntityById(s._insId).deleted, 'FILLED_SIGN insert must be exploded');
+      assert(db.getEntityById(s._ins1).deleted && db.getEntityById(s._ins2).deleted, 'Both FILLED_SIGN inserts must be exploded');
       assert(db.impliedSelection.length === 0, 'BLKXP must clear pickfirst');
-      assert(entsByType(db, 'CIRCLE').length === 0, 'Outline circle must be deleted by BLKXP');
-      assert(entsByType(db, 'LWPOLYLINE').length === 1, 'Wide LWPOLYLINE (43=0.5) must be preserved, not deleted as 0-width outline');
-      assert(entsByType(db, 'LINE').length === 1, 'Plain LINE must be preserved');
+      assert(entsByType(db, 'CIRCLE').length === 0, 'Outline circles must be deleted by BLKXP');
+      assert(entsByType(db, 'LWPOLYLINE').length === 2, 'Only the 2 wide LWPOLYLINEs (43=0.5) must be preserved; 0-width outlines deleted');
+      assert(entsByType(db, 'LINE').length === 2, 'Both plain LINEs must be preserved');
       const hatches = entsByType(db, 'HATCH');
-      assert(hatches.length === 1 && getDxfValue(hatches[0].dxf, 2) === 'SOLID' && getDxfValue(hatches[0].dxf, 70) === 1, 'Exploded hatch must be set SOLID (70=1)');
+      assert(hatches.length === 2 && hatches.every(ht => getDxfValue(ht.dxf, 2) === 'SOLID' && getDxfValue(ht.dxf, 70) === 1), 'Both exploded hatches must be set SOLID (70=1)');
       assert(db.isLayerLocked('L-LOCKED-BLK'), 'Locked layer L-LOCKED-BLK must be re-locked in cleanup');
-      assert(res.output.includes('1 block refs exploded') && res.output.includes('1 outline entit(ies) deleted') && res.output.includes('1 hatch(es) set SOLID') && res.output.includes('relocked'),
+      assert(res.output.includes('2 block refs exploded') && res.output.includes('4 outline entit(ies) deleted') && res.output.includes('2 hatch(es) set SOLID') && res.output.includes('relocked'),
         `Unexpected BLKXP summary: ${res.output}`);
     },
     edgeCases: ['empty', 'cancel']
@@ -1778,13 +1830,19 @@ export const SPECS_PART_2 = {
   VPLA: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: ssget "_X" VIEWPORT, vla-put-DisplayLocked :vlax-true',
-    proofSummary: 'Locks every Paper Space viewport (152 & 156) across 2 layouts and prints exact locked summary',
+    proofSummary: 'Locks 3 unlocked Paper Space viewports across 2 layouts while reporting 1 locked-layer VP unchanged',
+    setup: (s, db) => {
+      db.addEntity([[0, 'VIEWPORT'], [8, '0'], [10, [4, 4, 0]], [40, 4], [41, 3], [69, 3], [90, 0]], { space: 'Layout1' });
+      db.ensureLayer('VP-LOCKED', { flags: 4 });
+      s._lvp = db.addEntity([[0, 'VIEWPORT'], [8, 'VP-LOCKED'], [10, [8, 4, 0]], [40, 4], [41, 3], [69, 4], [90, 0]], { space: 'Layout1' });
+    },
     answers: () => [],
     verify: (res, s, db) => {
-      const vps = entsByType(db, 'VIEWPORT').filter(e => getDxfValue(e.dxf, 69) > 1);
-      assert(vps.length === 2, 'Expected 2 paper-space viewports');
+      const vps = entsByType(db, 'VIEWPORT').filter(e => getDxfValue(e.dxf, 69) > 1 && e.id !== s._lvp.id);
+      assert(vps.length === 3, `Expected 3 unlocked-layer paper-space viewports, got ${vps.length}`);
       for (const vp of vps) assert((getDxfValue(vp.dxf, 90) & 16384) === 16384, `Viewport ${vp.handle} must be locked`);
-      assert(res.output.includes('Locked 2 viewport(s) on 2 layout(s)'), `Expected exact VPLA summary, got: ${res.output}`);
+      assert((getDxfValue(db.getEntityById(s._lvp.id).dxf, 90) & 16384) === 0, 'Locked-layer VP must stay unchanged');
+      assert(res.output.includes('Locked 3 viewport(s) on 2 layout(s). 1 could not be changed.'), `Expected exact VPLA summary, got: ${res.output}`);
     },
     edgeCases: []
   },
@@ -1895,23 +1953,23 @@ export const SPECS_PART_2 = {
         }
       },
       {
-        name: 'BOXVIEW auto-increments VIEW3 past VIEW1/VIEW2, rejects non-rectangular parallelogram, and aligns rotated rectangle',
+        name: 'BOXVIEW auto-increments VIEW3/VIEW4 past VIEW1/VIEW2, warns on skewed parallelogram, and aligns 45-deg rotated square',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
-          db.tables.VIEW.set('VIEW1', { name: 'VIEW1', center: [0, 0, 0], height: 10, width: 10, dxf: [[0, 'VIEW'], [2, 'VIEW1'], [40, 10], [41, 10], [10, [0, 0, 0]]] });
-          db.tables.VIEW.set('VIEW2', { name: 'VIEW2', center: [0, 0, 0], height: 10, width: 10, dxf: [[0, 'VIEW'], [2, 'VIEW2'], [40, 10], [41, 10], [10, [0, 0, 0]]] });
-          // Non-rectangular parallelogram (skewed 20 deg) at (0,0)
+          db.ensureViewRecord('VIEW1', [0, 0, 0], 10, 10);
+          db.ensureViewRecord('VIEW2', [0, 0, 0], 10, 10);
+          // Non-rectangular parallelogram (skewed 20 deg) at (0,0) -> warns "not ~90 deg", saves VIEW3
           db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 1], [90, 4], [10, [0, 0]], [10, [10, 0]], [10, [14, 10]], [10, [4, 10]]]);
-          // Valid 45-degree rotated 10x10 square centered at (50, 50)
+          // Valid 45-degree rotated 10x10 square centered at (50, 50) -> saves VIEW4 with height 10.0
           const r = 5 * Math.SQRT2;
           db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 1], [90, 4], [10, [50, 50 - r]], [10, [50 + r, 50]], [10, [50, 50 + r]], [10, [50 - r, 50]]]);
         },
         answers: () => [{ point: [0, 0, 0] }, { point: [50, 50 - 5 * Math.SQRT2, 0] }, { empty: true }],
         verify: (res, s, db) => {
-          assert(db.tables.VIEW.has('VIEW3'), `Expected auto-named VIEW3 past VIEW1/VIEW2, got [${[...db.tables.VIEW.keys()]}]`);
-          assert(res.output.includes('not a rectangle') || res.output.includes('90'), `Expected rejection of skewed parallelogram: ${res.output}`);
-          const v3 = db.tables.VIEW.get('VIEW3');
-          assert(approx(v3.height, 10.0, 0.05), `Rotated 10x10 square must yield height ~10.0, got ${v3.height}`);
+          assert(db.tables.VIEW.has('VIEW3') && db.tables.VIEW.has('VIEW4'), `Expected auto-named VIEW3 & VIEW4 past VIEW1/VIEW2, got [${[...db.tables.VIEW.keys()]}]`);
+          assert(res.output.includes('not ~90 deg'), `Expected ~90 deg warning on skewed parallelogram: ${res.output}`);
+          const v4 = db.tables.VIEW.get('VIEW4');
+          assert(approx(v4.height, 10.0, 0.05), `Rotated 10x10 square VIEW4 must yield height ~10.0, got ${v4.height}`);
         }
       }
     ],

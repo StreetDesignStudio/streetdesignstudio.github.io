@@ -614,7 +614,7 @@ export function registerCoreBuiltins(env, session) {
     if (typeof val === 'string') return makeStr(val);
     if (Array.isArray(val)) return jsToPoint(val, val.length === 2);
     if (typeof val === 'number') {
-      const realVars = new Set(['TEXTSIZE', 'DIMSCALE', 'LTSCALE', 'ANGBASE', 'VIEWSIZE', 'CDATE', 'DATE', 'ELEVATION', 'THICKNESS', 'AREA', 'PERIMETER', 'DISTANCE', 'LASTANGLE', 'FILLETRAD', 'OFFSETDIST', 'CHAMFERA', 'CHAMFERB', 'DIMTXT', 'DIMASZ', 'DIMEXO', 'DIMEXE', 'DIMGAP', 'DIMLFAC', 'DIMRND', 'DIMALTF', 'CANNOSCALEVALUE', 'PLINEWID', 'CMLSCALE', 'REVCLOUDMINARCLENGTH', 'REVCLOUDMAXARCLENGTH']);
+      const realVars = new Set(['TEXTSIZE', 'DIMSCALE', 'LTSCALE', 'ANGBASE', 'VIEWSIZE', 'CDATE', 'DATE', 'CPUTICKS', 'ELEVATION', 'THICKNESS', 'AREA', 'PERIMETER', 'DISTANCE', 'LASTANGLE', 'FILLETRAD', 'OFFSETDIST', 'CHAMFERA', 'CHAMFERB', 'DIMTXT', 'DIMASZ', 'DIMEXO', 'DIMEXE', 'DIMGAP', 'DIMLFAC', 'DIMRND', 'DIMALTF', 'DIMDLI', 'CANNOSCALEVALUE', 'PLINEWID', 'CMLSCALE', 'REVCLOUDMINARCLENGTH', 'REVCLOUDMAXARCLENGTH', 'PDSIZE', 'DONUTID', 'DONUTOD', 'HPSCALE', 'HPANG', 'HPGAPTOL', 'CELTSCALE', 'SNAPANG', 'POLARANG', 'USERR1', 'USERR2', 'USERR3', 'USERR4', 'USERR5']);
       return (realVars.has(key) || !Number.isInteger(val)) ? makeReal(val) : makeInt(val);
     }
     return NIL;
@@ -2313,7 +2313,7 @@ export function registerCoreBuiltins(env, session) {
   });
 
   // Modern AutoCAD 2012+ Object Property API: getpropertyvalue / setpropertyvalue / ispropertyreadonly / dumpallproperties
-  const READONLY_PROPS = new Set(['HANDLE', 'CLASSNAME', 'OBJECTID', 'AREA', 'LENGTH', 'CIRCUMFERENCE', 'DIAMETER', 'ARCLENGTH', 'TOTALANGLE']);
+  const READONLY_PROPS = new Set(['HANDLE', 'CLASSNAME', 'OBJECTID', 'AREA', 'LENGTH', 'CIRCUMFERENCE', 'DIAMETER', 'ARCLENGTH', 'TOTALANGLE', 'MEASUREMENT']);
   const resolveObjPropRead = (ent, propPath) => {
     const db = session.db;
     const type = getDxfValue(ent.dxf, 0);
@@ -2340,6 +2340,7 @@ export function registerCoreBuiltins(env, session) {
       case 'STARTPOINT': return pickAxis(getDxfValue(ent.dxf, 10) || [0, 0, 0]);
       case 'ENDPOINT': return pickAxis(getDxfValue(ent.dxf, 11) || [0, 0, 0]);
       case 'CENTER':
+      case 'LOCATION':
       case 'POSITION': return pickAxis(getDxfValue(ent.dxf, 10) || [0, 0, 0]);
       case 'RADIUS': return makeReal(getDxfValue(ent.dxf, 40) ?? 0.0);
       case 'DIAMETER': return makeReal((getDxfValue(ent.dxf, 40) ?? 0.0) * 2.0);
@@ -2356,7 +2357,25 @@ export function registerCoreBuiltins(env, session) {
       case 'TEXT': return makeStr(getDxfValue(ent.dxf, type === 'MULTILEADER' ? 304 : 1) || '');
       case 'HEIGHT':
       case 'TEXTHEIGHT': return makeReal(getDxfValue(ent.dxf, 40) ?? 2.5);
+      case 'WIDTH':
+      case 'DEFINEDWIDTH': return makeReal(getDxfValue(ent.dxf, 41) ?? 0.0);
+      case 'ATTACHMENT': return makeInt(getDxfValue(ent.dxf, 71) ?? 1);
+      case 'LINESPACEFACTOR': return makeReal(getDxfValue(ent.dxf, 44) ?? 1.0);
+      case 'BACKGROUNDFILL': return makeInt(((getDxfValue(ent.dxf, 90) || 0) & 1) ? 1 : 0);
+      case 'USEBACKGROUNDCOLOR': return makeInt(((getDxfValue(ent.dxf, 90) || 0) & 2) ? 1 : 0);
+      case 'BACKGROUNDSCALEFACTOR': return makeReal(getDxfValue(ent.dxf, 45) ?? 1.5);
+      case 'BACKGROUNDFILLCOLOR': return makeInt(getDxfValue(ent.dxf, 63) ?? 256);
+      case 'OBLIQUE': return makeReal(getDxfValue(ent.dxf, 51) ?? 0.0);
+      case 'WIDTHFACTOR': return makeReal(getDxfValue(ent.dxf, 41) ?? 1.0);
       case 'ROTATION': return makeReal(getDxfValue(ent.dxf, 50) ?? 0.0);
+      case 'DIMTFILL': return makeInt(ent.dimProps?.dimtfill ?? (db.getSysvar('DIMTFILL') ?? 0));
+      case 'DIMTFILLCLR': return makeInt(ent.dimProps?.dimtfillclr ?? (db.getSysvar('DIMTFILLCLR') ?? 0));
+      case 'DIMTXT': return makeReal(ent.dimProps?.dimtxt ?? (db.getSysvar('DIMTXT') ?? 2.5));
+      case 'DIMSCALE': return makeReal(ent.dimProps?.dimscale ?? (db.getSysvar('DIMSCALE') ?? 1.0));
+      case 'MEASUREMENT': return makeReal(getDxfValue(ent.dxf, 42) ?? 0.0);
+      case 'DIMENSIONTEXT':
+      case 'TEXTOVERRIDE': return makeStr(getDxfValue(ent.dxf, 1) || '');
+      case 'DIMSTYLENAME': return makeStr(getDxfValue(ent.dxf, 3) || db.getSysvar('DIMSTYLE') || 'Standard');
       case 'CLOSED': return makeInt(((getDxfValue(ent.dxf, 70) || 0) & 1) ? 1 : 0);
       case 'ELEVATION': return makeReal(getDxfValue(ent.dxf, 38) ?? 0.0);
       case 'NAME': return makeStr(ent.effectiveName || getDxfValue(ent.dxf, 2) || '');
@@ -2404,6 +2423,7 @@ export function registerCoreBuiltins(env, session) {
       case 'VISIBLE': setPair(60, isTruthy(val) && !(isNum(val) && val.value === 0) ? 0 : 1); break;
       case 'STARTPOINT':
       case 'CENTER':
+      case 'LOCATION':
       case 'POSITION': setPtAxis(10); break;
       case 'ENDPOINT': setPtAxis(11); break;
       case 'RADIUS': setPair(40, numVal(val)); break;
@@ -2412,7 +2432,34 @@ export function registerCoreBuiltins(env, session) {
       case 'TEXT': setPair(type === 'MULTILEADER' ? 304 : 1, strVal(val)); break;
       case 'HEIGHT':
       case 'TEXTHEIGHT': setPair(40, numVal(val)); break;
+      case 'WIDTH':
+      case 'DEFINEDWIDTH':
+      case 'WIDTHFACTOR': setPair(41, numVal(val)); break;
+      case 'ATTACHMENT': setPair(71, Math.trunc(numVal(val))); break;
+      case 'LINESPACEFACTOR': setPair(44, numVal(val)); break;
+      case 'BACKGROUNDFILL': {
+        const fl = getDxfValue(ent.dxf, 90) || 0;
+        const on = isNum(val) ? val.value !== 0 : isTruthy(val);
+        setPair(90, on ? (fl | 1) : (fl & ~1));
+        break;
+      }
+      case 'USEBACKGROUNDCOLOR': {
+        const fl = getDxfValue(ent.dxf, 90) || 0;
+        const on = isNum(val) ? val.value !== 0 : isTruthy(val);
+        setPair(90, on ? (fl | 2) : (fl & ~2));
+        break;
+      }
+      case 'BACKGROUNDSCALEFACTOR': setPair(45, numVal(val)); break;
+      case 'BACKGROUNDFILLCOLOR': setPair(63, Math.trunc(numVal(val))); break;
+      case 'OBLIQUE': setPair(51, numVal(val)); break;
       case 'ROTATION': setPair(50, numVal(val)); break;
+      case 'DIMTFILL': (ent.dimProps ||= {}).dimtfill = Math.trunc(numVal(val)); break;
+      case 'DIMTFILLCLR': (ent.dimProps ||= {}).dimtfillclr = Math.trunc(numVal(val)); break;
+      case 'DIMTXT': (ent.dimProps ||= {}).dimtxt = numVal(val); break;
+      case 'DIMSCALE': (ent.dimProps ||= {}).dimscale = numVal(val); break;
+      case 'DIMENSIONTEXT':
+      case 'TEXTOVERRIDE': setPair(1, strVal(val)); break;
+      case 'DIMSTYLENAME': setPair(3, strVal(val)); break;
       case 'CLOSED': {
         const fl = getDxfValue(ent.dxf, 70) || 0;
         const on = isNum(val) ? val.value !== 0 : isTruthy(val);

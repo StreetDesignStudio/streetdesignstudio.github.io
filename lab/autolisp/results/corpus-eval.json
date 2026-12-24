@@ -1,53 +1,53 @@
 {
-  "generatedAt": "2026-12-24T07:16:10.837Z",
-  "label": "iter-19-defun-dup-explodable-lweight-selectsimilar",
-  "durationMs": 36584,
+  "generatedAt": "2026-12-24T08:16:24.914Z",
+  "label": "iter-27-autocadtips1-complete",
+  "durationMs": 63203,
   "overall": {
-    "total": 2143,
-    "parsed": 2122,
+    "total": 2719,
+    "parsed": 2691,
     "parsedPct": 99,
-    "loaded": 1944,
-    "loadedPct": 90.7,
-    "filesWithCommands": 1578,
-    "commandsRun": 1145,
-    "commandsRunPctOfWithCmds": 72.6,
-    "outcomesProven": 938,
-    "outcomesProvenPctOfWithCmds": 59.4,
-    "outcomesProvenPctOfTotal": 43.8
+    "loaded": 2504,
+    "loadedPct": 92.1,
+    "filesWithCommands": 2050,
+    "commandsRun": 1538,
+    "commandsRunPctOfWithCmds": 75,
+    "outcomesProven": 1266,
+    "outcomesProvenPctOfWithCmds": 61.8,
+    "outcomesProvenPctOfTotal": 46.6
   },
   "dev80": {
-    "total": 1734,
-    "parsed": 1719,
+    "total": 2192,
+    "parsed": 2173,
     "parsedPct": 99.1,
-    "loaded": 1581,
-    "loadedPct": 91.2,
-    "filesWithCommands": 1277,
-    "commandsRun": 928,
-    "commandsRunPctOfWithCmds": 72.7,
-    "outcomesProven": 763,
-    "outcomesProvenPctOfWithCmds": 59.7,
-    "outcomesProvenPctOfTotal": 44
+    "loaded": 2027,
+    "loadedPct": 92.5,
+    "filesWithCommands": 1658,
+    "commandsRun": 1244,
+    "commandsRunPctOfWithCmds": 75,
+    "outcomesProven": 1023,
+    "outcomesProvenPctOfWithCmds": 61.7,
+    "outcomesProvenPctOfTotal": 46.7
   },
   "heldOut20": {
-    "total": 409,
-    "parsed": 403,
-    "parsedPct": 98.5,
-    "loaded": 363,
-    "loadedPct": 88.8,
-    "filesWithCommands": 301,
-    "commandsRun": 217,
-    "commandsRunPctOfWithCmds": 72.1,
-    "outcomesProven": 175,
-    "outcomesProvenPctOfWithCmds": 58.1,
-    "outcomesProvenPctOfTotal": 42.8
+    "total": 527,
+    "parsed": 518,
+    "parsedPct": 98.3,
+    "loaded": 477,
+    "loadedPct": 90.5,
+    "filesWithCommands": 392,
+    "commandsRun": 294,
+    "commandsRunPctOfWithCmds": 75,
+    "outcomesProven": 243,
+    "outcomesProvenPctOfWithCmds": 62,
+    "outcomesProvenPctOfTotal": 46.1
   },
   "devErrorKinds": {
-    "CMD_ERROR": 155,
-    "CMD_UNSUPPORTED": 218,
-    "LOAD_LISP_ERROR": 63,
-    "LOAD_UNSUPPORTED": 66,
-    "CMD_STEP_LIMIT": 46,
-    "PARSE_ERROR": 15,
+    "CMD_ERROR": 206,
+    "CMD_UNSUPPORTED": 247,
+    "LOAD_LISP_ERROR": 69,
+    "LOAD_UNSUPPORTED": 68,
+    "CMD_STEP_LIMIT": 59,
+    "PARSE_ERROR": 19,
     "LOAD_STEP_LIMIT": 6,
     "LOAD_EXIT": 3
   },
@@ -88,7 +88,17 @@
       "weightedScore": 8
     },
     {
+      "key": "VLA-GET-CENTROID (AcDbLine.CENTROID)",
+      "files": 4,
+      "weightedScore": 8
+    },
+    {
       "key": "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented)",
+      "files": 7,
+      "weightedScore": 7
+    },
+    {
+      "key": "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP)",
       "files": 7,
       "weightedScore": 7
     },
@@ -98,7 +108,12 @@
       "weightedScore": 6
     },
     {
-      "key": "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP)",
+      "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
+      "files": 5,
+      "weightedScore": 5
+    },
+    {
+      "key": "FUNCTION:VARIANT-VALUE (AutoLISP function \"VARIANT-VALUE\" is not defined/implemented)",
       "files": 5,
       "weightedScore": 5
     },
@@ -129,11 +144,6 @@
     },
     {
       "key": "FUNCTION:C3D:TXTH (AutoLISP function \"C3D:TXTH\" is not defined/implemented)",
-      "files": 4,
-      "weightedScore": 4
-    },
-    {
-      "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
       "files": 4,
       "weightedScore": 4
     },
@@ -183,16 +193,6 @@
       "weightedScore": 3
     },
     {
-      "key": "FUNCTION:VARIANT-VALUE (AutoLISP function \"VARIANT-VALUE\" is not defined/implemented)",
-      "files": 3,
-      "weightedScore": 3
-    },
-    {
-      "key": "FUNCTION:C:NORMAL (AutoLISP function \"C:NORMAL\" is not defined/implemented)",
-      "files": 3,
-      "weightedScore": 3
-    },
-    {
       "key": "FUNCTION:MEASURELINESEGMENTS (AutoLISP function \"MEASURELINESEGMENTS\" is not defined/implemented)",
       "files": 2,
       "weightedScore": 2
@@ -211,9 +211,9 @@
     "FUNCTION:RUN-SUITE (AutoLISP function \"RUN-SUITE\" is not defined/implemented) (8 dev files)",
     "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (8 dev files)",
     "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator) (4 dev files)",
+    "VLA-GET-CENTROID (AcDbLine.CENTROID) (4 dev files)",
     "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented) (7 dev files)",
-    "FUNCTION:DTR (AutoLISP function \"DTR\" is not defined/implemented) (6 dev files)",
-    "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP) (5 dev files)"
+    "WSCRIPT.SHELL.POPUP (WScript.Shell.POPUP) (7 dev files)"
   ],
   "sandboxExternalCallsBlocked": 5
 }

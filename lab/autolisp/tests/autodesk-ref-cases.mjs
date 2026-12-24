@@ -2112,4 +2112,352 @@ export function registerAutodeskRefCases(test, evalStr) {
     `);
     assert(r.formatted === '("DIMENSION" 10.0 25.0 15.0 10.0 40.0 30.0)', `Got ${r.formatted}`);
   }, ref('GUID-DIMCONTINUE-DIMBASELINE', 'DIMCONTINUE / DIMBASELINE'));
+
+  test('Ref:CorpusIter20', 'ZOOM _Window measures VIEWSIZE in current rotated UCS rather than WCS bounding height', async () => {
+    const r = await evalStr(`
+      (command "_.UCS" "_Z" 45)
+      (command "_.ZOOM" "_Window" '(0 0) '(10 10))
+      (getvar "VIEWSIZE")
+    `);
+    assert(approx(r.val.value, 10.0, 1e-6), `Expected UCS VIEWSIZE 10.0 under 45-deg UCS, got ${r.formatted}`);
+  }, ref('GUID-ZOOM-WINDOW-UCS', 'ZOOM _Window in rotated UCS'));
+
+  // =========================================================================
+  // AE. ITERATION 21 CLASSIC AUTOCAD SYSTEM VARIABLES (BLIPMODE, HPSCALE, CELTSCALE, LIMMIN/MAX, etc.)
+  // =========================================================================
+  test('Ref:CorpusIter21', 'Classic AutoCAD system variables (BLIPMODE, DELOBJ, HPSCALE, CELTSCALE, LIMMAX, DIMASSOC, PICKADD) get/set with authentic types', async () => {
+    const r = await evalStr(`
+      (setvar "BLIPMODE" 1)
+      (setvar "HPSCALE" 2.5)
+      (setvar "CELTSCALE" 0.5)
+      (setvar "DIMASSOC" 1)
+      (list (getvar "BLIPMODE") (getvar "HPSCALE") (getvar "CELTSCALE") (getvar "DIMASSOC") (getvar "PICKADD") (getvar "HPNAME") (car (getvar "LIMMAX")))
+    `);
+    assert(r.formatted === '(1 2.5 0.5 1 2 "ANSI31" 12.0)', `Got ${r.formatted}`);
+  }, ref('GUID-CLASSIC-SYSVARS', 'BLIPMODE / HPSCALE / CELTSCALE / DIMASSOC / PICKADD / HPNAME / LIMMAX'));
+
+  // =========================================================================
+  // AF. ITERATION 22 BUILT-IN AUTOCAD LAYER II COMMANDS (LAYISO/LAYUNISO/LAYON/LAYTHW/LAYLCK/LAYULK/LAYMCUR/LAYMRG)
+  // =========================================================================
+  test('Ref:CorpusIter22', 'Native LAYISO/LAYUNISO, LAYLCK/LAYULK, LAYFRZ/LAYTHW, LAYOFF/LAYON, LAYMCUR, and -LAYMRG mutate layer state & entities', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_N" "L_A,L_B" "")
+      (setq eA (entmakex '((0 . "LINE") (8 . "L_A") (10 0 0 0) (11 5 0 0))))
+      (setq eB (entmakex '((0 . "LINE") (8 . "L_B") (10 0 2 0) (11 5 2 0))))
+      (command "_.LAYISO" eA "")
+      (setq bOff (< (cdr (assoc 62 (tblsearch "LAYER" "L_B"))) 0))
+      (command "_.LAYUNISO")
+      (setq bBack (> (cdr (assoc 62 (tblsearch "LAYER" "L_B"))) 0))
+      (command "_.LAYLCK" eB "")
+      (setq bLck (= 4 (logand 4 (cdr (assoc 70 (tblsearch "LAYER" "L_B"))))))
+      (command "_.LAYULK" eB "")
+      (command "_.LAYFRZ" eB "")
+      (command "_.LAYTHW")
+      (command "_.LAYMCUR" eA)
+      (setq cur (getvar "CLAYER"))
+      (command "_.-LAYMRG" "_N" "L_B" "" "_N" "L_A" "_Y")
+      (list bOff bBack bLck cur (cdr (assoc 8 (entget eB))) (null (tblsearch "LAYER" "L_B")))
+    `);
+    assert(r.formatted === '(T T T "L_A" "L_A" T)', `Got ${r.formatted}`);
+  }, ref('GUID-LAYER-II-COMMANDS', 'LAYISO / LAYUNISO / LAYLCK / LAYULK / LAYFRZ / LAYTHW / LAYMCUR / LAYMRG'));
+
+  // =========================================================================
+  // AG. ITERATION 23 VIEWPORT ACTIVEX, REVERSE, ATTSYNC, TCASE, TORIENT, BREAKATPOINT, BCOUNT (300/300!)
+  // =========================================================================
+  test('Ref:CorpusIter23', 'AcDbViewport ActiveX Width/Height/CustomScale/TwistAngle/Target/Direction/ViewportOn/Display match DXF 40/41/45/51/17/16/68', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq vpEnt (entmakex '((0 . "VIEWPORT") (8 . "0") (10 10.0 8.0 0.0) (40 . 16.0) (41 . 12.0) (45 . 24.0) (51 . 0.0) (68 . 2) (69 . 2) (90 . 0))))
+      (setq vp (vlax-ename->vla-object vpEnt))
+      (setq w0 (vla-get-Width vp) h0 (vla-get-Height vp) sc0 (vla-get-CustomScale vp))
+      (vla-put-CustomScale vp 0.25)
+      (vla-put-TwistAngle vp 0.5)
+      (vla-Display vp :vlax-false)
+      (setq on1 (vla-get-ViewportOn vp))
+      (vla-Display vp :vlax-true)
+      (list w0 h0 sc0 (vla-get-CustomScale vp) (cdr (assoc 45 (entget vpEnt))) (vla-get-TwistAngle vp) on1 (vla-get-ViewportOn vp))
+    `);
+    assert(r.formatted === '(16.0 12.0 0.5 0.25 48.0 0.5 :VLAX-FALSE :VLAX-TRUE)', `Got ${r.formatted}`);
+  }, ref('GUID-VIEWPORT-ACTIVEX', 'AcDbViewport ActiveX properties and Display method'));
+
+  test('Ref:CorpusIter23', 'Native REVERSE reverses LINE endpoints and open bulged LWPOLYLINE vertices with negated shifted bulges', async () => {
+    const r = await evalStr(`
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 10.0 5.0 0.0))))
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 3) (70 . 0) (10 0.0 0.0) (42 . 0.5) (10 10.0 0.0) (42 . 0.0) (10 20.0 0.0))))
+      (command "_.REVERSE" ln pl "")
+      (setq lnS (cdr (assoc 10 (entget ln))) plPts (mapcar 'cdr (vl-remove-if-not '(lambda (p) (= (car p) 10)) (entget pl)))
+            plB (cdr (assoc 42 (entget pl))))
+      (list (car lnS) (cadr lnS) (car (car plPts)) (car (last plPts)) plB)
+    `);
+    assert(r.formatted === '(10.0 5.0 20.0 0.0 -0.5)', `Got ${r.formatted}`);
+  }, ref('GUID-REVERSE-CMD', 'REVERSE command'));
+
+  test('Ref:CorpusIter23', 'Native ATTSYNC syncs new and updated ATTDEF definitions onto existing INSERT ATTRIBs while preserving user values', async () => {
+    const r = await evalStr(`
+      (entmake '((0 . "BLOCK") (2 . "TAGBLK") (70 . 2) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "ATTDEF") (8 . "0") (2 . "CODE") (1 . "DEF1") (40 . 2.0) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "ENDBLK")))
+      (setq ins (entmakex '((0 . "INSERT") (8 . "0") (2 . "TAGBLK") (66 . 1) (10 10.0 10.0 0.0))))
+      (entmake '((0 . "ATTRIB") (8 . "0") (2 . "CODE") (1 . "USER_KEEP") (40 . 2.0) (10 10.0 10.0 0.0)))
+      (entmake '((0 . "SEQEND")))
+      ;; Redefine block adding a second ATTDEF "NOTE" and larger height 3.5 for CODE
+      (entmake '((0 . "BLOCK") (2 . "TAGBLK") (70 . 2) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "ATTDEF") (8 . "0") (2 . "CODE") (1 . "DEF1") (40 . 3.5) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "ATTDEF") (8 . "0") (2 . "NOTE") (1 . "ADDED") (40 . 2.5) (10 0.0 -4.0 0.0)))
+      (entmake '((0 . "ENDBLK")))
+      (command "_.ATTSYNC" "_N" "TAGBLK")
+      (setq a1 (entget (entnext ins)) a2 (entget (entnext (entnext ins))))
+      (list (cdr (assoc 1 a1)) (cdr (assoc 40 a1)) (cdr (assoc 2 a2)) (cdr (assoc 1 a2)))
+    `);
+    assert(r.formatted === '("USER_KEEP" 3.5 "NOTE" "ADDED")', `Got ${r.formatted}`);
+  }, ref('GUID-ATTSYNC-CMD', 'ATTSYNC command'));
+
+  test('Ref:CorpusIter23', 'Native TCASE converts text case across Upper, Lower, Title, and Toggle modes', async () => {
+    const r = await evalStr(`
+      (setq t1 (entmakex '((0 . "TEXT") (8 . "0") (10 0 0 0) (40 . 2.0) (1 . "curb ramp"))))
+      (command "_.-TCASE" t1 "" "_U")
+      (setq s1 (cdr (assoc 1 (entget t1))))
+      (command "_.-TCASE" t1 "" "_T")
+      (setq s2 (cdr (assoc 1 (entget t1))))
+      (command "_.-TCASE" t1 "" "_G")
+      (list s1 s2 (cdr (assoc 1 (entget t1))))
+    `);
+    assert(r.formatted === '("CURB RAMP" "Curb Ramp" "cURB rAMP")', `Got ${r.formatted}`);
+  }, ref('GUID-TCASE-CMD', 'TCASE command'));
+
+  test('Ref:CorpusIter23', 'Native TORIENT flips upside-down TEXT (180 deg -> 0 deg) to most readable angle', async () => {
+    const r = await evalStr(`
+      (setq t1 (entmakex (list '(0 . "TEXT") '(8 . "0") '(10 0 0 0) '(40 . 2.0) (cons 50 pi) '(1 . "UPSIDE"))))
+      (command "_.TORIENT" t1 "" "_M")
+      (cdr (assoc 50 (entget t1)))
+    `);
+    assert(approx(r.val.value, 0.0, 1e-6), `Expected 0.0 rad after TORIENT, got ${r.formatted}`);
+  }, ref('GUID-TORIENT-CMD', 'TORIENT command'));
+
+  test('Ref:CorpusIter23', 'Native BREAKATPOINT splits LINE cleanly into two contiguous segments at pick point', async () => {
+    const r = await evalStr(`
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 20.0 0.0 0.0))))
+      (command "_.BREAKATPOINT" ln '(8.0 0.0 0.0))
+      (setq ln2 (entlast))
+      (list (car (cdr (assoc 11 (entget ln)))) (car (cdr (assoc 10 (entget ln2)))) (car (cdr (assoc 11 (entget ln2)))))
+    `);
+    assert(r.formatted === '(8.0 8.0 20.0)', `Got ${r.formatted}`);
+  }, ref('GUID-BREAKATPOINT-CMD', 'BREAKATPOINT command'));
+
+  test('Ref:CorpusIter23', 'Native BCOUNT counts named INSERT instances cleanly and prints summary table', async () => {
+    const r = await evalStr(`
+      (entmake '((0 . "BLOCK") (2 . "TREE") (70 . 0) (10 0 0 0)))
+      (entmake '((0 . "ENDBLK")))
+      (entmakex '((0 . "INSERT") (8 . "0") (2 . "TREE") (10 0 0 0)))
+      (entmakex '((0 . "INSERT") (8 . "0") (2 . "TREE") (10 10 0 0)))
+      (command "_.BCOUNT" "")
+      T
+    `);
+    assert(r.formatted === 'T' && r.session.transcript.includes('TREE') && r.session.transcript.includes('2'), `Got ${r.session.transcript}`);
+  }, ref('GUID-BCOUNT-CMD', 'BCOUNT command'));
+
+  // =========================================================================
+  // AH. ITERATION 24 STATIC-AUDIT AUTODESK COMPLETIONS (MSpace, DimStyles, SummaryInfo, ObjectID32, WORLDUCS, MILLISECS, USERR/I/S, REGION, -DIMSTYLE, LIST)
+  // =========================================================================
+  test('Ref:CorpusIter24', 'Document.MSpace, DimStyles/ActiveDimStyle, SummaryInfo custom keys, ObjectID32, UndoRecording, HWND', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setvar "CTAB" "Layout1")
+      (vla-put-MSpace doc :vlax-true)
+      (setq ms1 (vla-get-MSpace doc))
+      (vla-put-MSpace doc :vlax-false)
+      (setq ms0 (vla-get-MSpace doc))
+      (setq ds (vla-Add (vla-get-DimStyles doc) "ARCH_DIM"))
+      (vla-put-ActiveDimStyle doc ds)
+      (setq si (vla-get-SummaryInfo doc))
+      (vla-put-Title si "Street Plan")
+      (vla-AddCustomInfo si "ProjectNo" "SDS-2026")
+      (vla-GetCustomByKey si "ProjectNo" 'pval)
+      (list ms1 ms0 (getvar "DIMSTYLE") (vla-get-Title si) pval (vla-NumCustomInfo si) (> (vla-get-ObjectID32 ds) 0) (vla-get-UndoRecording doc))
+    `);
+    assert(r.formatted === '(:VLAX-TRUE :VLAX-FALSE "ARCH_DIM" "Street Plan" "SDS-2026" 1 T :VLAX-TRUE)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER24-MSPACE-DIMSTYLES-SUMMARYINFO', 'Document.MSpace / DimStyles / SummaryInfo / ObjectID32'));
+
+  test('Ref:CorpusIter24', 'Dynamic WORLDUCS, MILLISECS, ATTDIA, USERR1..5 / USERI1..5 / USERS1..5 system variables', async () => {
+    const r = await evalStr(`
+      (setq w0 (getvar "WORLDUCS"))
+      (command "_.UCS" "_Z" 30)
+      (setq w1 (getvar "WORLDUCS"))
+      (command "_.UCS" "_W")
+      (setvar "USERR1" 12.5)
+      (setvar "USERI1" 7)
+      (setvar "USERS1" "TAG")
+      (setvar "ATTDIA" 0)
+      (list w0 w1 (getvar "WORLDUCS") (> (getvar "MILLISECS") 0) (getvar "USERR1") (getvar "USERI1") (getvar "USERS1") (getvar "ATTDIA"))
+    `);
+    assert(r.formatted === '(1 0 1 T 12.5 7 "TAG" 0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER24-WORLDUCS-MILLISECS-USER', 'WORLDUCS / MILLISECS / USERR / USERI / USERS / ATTDIA'));
+
+  test('Ref:CorpusIter24', 'Native REGION converts closed polyline to REGION with exact area; -DIMSTYLE & LIST work cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 4) (70 . 1) (10 0 0) (10 10 0) (10 10 4) (10 0 4))))
+      (command "_.REGION" pl "")
+      (setq rg (entlast))
+      (command "_.-DIMSTYLE" "_S" "CIV_DIM")
+      (command "_.LIST" rg "")
+      (list (cdr (assoc 0 (entget rg))) (vla-get-Area (vlax-ename->vla-object rg)) (getvar "DIMSTYLE"))
+    `);
+    assert(r.formatted === '("REGION" 40.0 "CIV_DIM")', `Got ${r.formatted}`);
+    assert(r.session.transcript.includes('REGION') && r.session.transcript.includes('Layer: "0"'), 'LIST must print entity summary');
+  }, ref('GUID-ITER24-REGION-DIMSTYLE-LIST', 'REGION / -DIMSTYLE / LIST'));
+
+  // =========================================================================
+  // AI. ITERATION 25 WAVE-7 AUTODESK COMPLETIONS (OOPS, CONVERTPOLY, vla-Offset ELLIPSE/POLYLINE/XLINE, GetConstantAttributes, Document.GetExtensionDictionary, Layout.SetWindowToPlot/TabOrder, PlotConfigurations, Toolbars, MTEXT BackgroundFill, DIMBREAK/DIMDISASSOCIATE, DXFOUT)
+  // =========================================================================
+  test('Ref:CorpusIter25', 'Native OOPS restores entities erased by ERASE or -BLOCK without undoing other work', async () => {
+    const r = await evalStr(`
+      (setq l1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (command "_.ERASE" l1 "")
+      (setq del1 (null (entget l1)))
+      (setq c1 (entmakex '((0 . "CIRCLE") (8 . "0") (10 5 5 0) (40 . 2.0))))
+      (command "_.OOPS")
+      (setq back1 (not (null (entget l1))))
+      (command "_.-BLOCK" "TMP_OOPS" '(0 0 0) l1 "")
+      (setq del2 (null (entget l1)))
+      (command "_.OOPS")
+      (list del1 back1 del2 (not (null (entget l1))) (not (null (entget c1))) (not (null (tblsearch "BLOCK" "TMP_OOPS"))))
+    `);
+    assert(r.formatted === '(T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER25-OOPS', 'OOPS restores last ERASE or -BLOCK objects'));
+
+  test('Ref:CorpusIter25', 'Native CONVERTPOLY converts LWPOLYLINE <-> Heavy POLYLINE preserving vertices and closed flag', async () => {
+    const r = await evalStr(`
+      (setq lw (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 3) (70 . 1) (10 0 0) (10 10 0) (10 10 10))))
+      (command "_.CONVERTPOLY" "_H" lw "")
+      (setq hv (entlast))
+      (setq t1 (cdr (assoc 0 (entget hv))))
+      (command "_.CONVERTPOLY" "_L" hv "")
+      (setq lw2 (entlast))
+      (setq d2 (entget lw2))
+      (list t1 (cdr (assoc 0 d2)) (cdr (assoc 70 d2)) (cdr (assoc 90 d2)))
+    `);
+    assert(r.formatted === '("POLYLINE" "LWPOLYLINE" 1 3)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER25-CONVERTPOLY', 'CONVERTPOLY Heavy <-> Light round-trip'));
+
+  test('Ref:CorpusIter25', 'vla-Offset on ELLIPSE & XLINE, vla-GetConstantAttributes on INSERT, and Document.GetExtensionDictionary', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq el (vla-AddEllipse ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)) 0.5))
+      (setq off (car (vlax-invoke el 'Offset 2.0)))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "CONST_BLK"))
+      (vla-AddAttribute blk 2.5 acAttributeModeConstant "Const" (vlax-3d-point '(0 0 0)) "C_TAG" "FIXED_VAL")
+      (setq ins (vla-InsertBlock ms (vlax-3d-point '(0 0 0)) "CONST_BLK" 1.0 1.0 1.0 0.0))
+      (setq cattrs (vlax-invoke ins 'GetConstantAttributes))
+      (setq ddict (vla-GetExtensionDictionary doc))
+      (list (vla-get-MajorRadius off) (length cattrs) (vla-get-TagString (car cattrs)) (vla-get-HasExtensionDictionary doc) (vla-get-Count ddict))
+    `);
+    assert(r.formatted === '(12.0 1 "C_TAG" :VLAX-TRUE 0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER25-OFFSET-CONST-EXTDICT', 'vla-Offset / GetConstantAttributes / Document.GetExtensionDictionary'));
+
+  test('Ref:CorpusIter25', 'Layout.TabOrder put & SetWindowToPlot, PlotConfigurations, MenuGroup.Toolbars, Preferences.OpenSave', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) doc (vla-get-ActiveDocument app))
+      (setq lay (vla-Item (vla-get-Layouts doc) "Layout1"))
+      (vla-put-TabOrder lay 2)
+      (vla-SetWindowToPlot lay (vlax-2d-point '(1.0 2.0)) (vlax-2d-point '(11.0 12.0)))
+      (setq pc (vla-Add (vla-get-PlotConfigurations doc) "PDF_D"))
+      (vla-put-StyleSheet pc "monochrome.ctb")
+      (setq mg (vla-Item (vla-get-MenuGroups app) "ACAD"))
+      (setq tb (vla-Add (vla-get-Toolbars mg) "SDS_TB"))
+      (vla-AddToolbarButton tb 0 "Run" "Run cmd" "^C^C_LINE ")
+      (setq os (vla-get-OpenSave (vla-get-Preferences app)))
+      (vla-put-AutoSaveInterval os 15)
+      (list (vla-get-TabOrder lay) (vla-get-StyleSheet pc) (vla-get-Count (vla-get-Toolbars mg)) (vla-get-Count tb) (vla-get-AutoSaveInterval os))
+    `);
+    assert(r.formatted === '(2 "monochrome.ctb" 1 1 15)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER25-LAYOUT-PLOTCFG-TOOLBAR-OPENSAVE', 'Layout.TabOrder/SetWindowToPlot / PlotConfigurations / Toolbars / Preferences.OpenSave'));
+
+  test('Ref:CorpusIter25', 'MTEXT getpropertyvalue/setpropertyvalue BackgroundFill, UCSICON, DIMBREAK, DIMDISASSOCIATE, DXFOUT, PICKSTYLE', async () => {
+    const r = await evalStr(`
+      (setq mt (entmakex '((0 . "MTEXT") (8 . "0") (10 0 0 0) (40 . 2.5) (1 . "Note"))))
+      (setq bf0 (getpropertyvalue mt "backgroundfill"))
+      (setpropertyvalue mt "backgroundfill" 1)
+      (setq bf1 (getpropertyvalue mt "backgroundfill"))
+      (command "_.UCSICON" "_OFF")
+      (setq ui0 (getvar "UCSICON"))
+      (command "_.UCSICON" "_ON")
+      (command "_.DIMLINEAR" '(0 0) '(10 0) '(5 2))
+      (setq dm (entlast))
+      (command "_.DIMBREAK" dm "")
+      (command "_.DIMDISASSOCIATE" dm "")
+      (command "_.DXFOUT" "C:\\\\SDS_VFS\\\\WORK\\\\iter25-out.dxf")
+      (list bf0 bf1 ui0 (logand (getvar "UCSICON") 1) (not (null (findfile "C:\\\\SDS_VFS\\\\WORK\\\\iter25-out.dxf"))) (getvar "PICKSTYLE") (> (getvar "CPUTICKS") 0.0))
+    `);
+    assert(r.formatted === '(0 1 2 1 T 1 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER25-MTEXT-PROP-DIMBREAK-DXFOUT', 'MTEXT BackgroundFill / UCSICON / DIMBREAK / DIMDISASSOCIATE / DXFOUT'));
+
+  test('Ref:CorpusIter26', 'Multi-call streaming VPLAYER session (without trailing "") accepts Freeze sub-call and closes cleanly on (command nil)', async () => {
+    const r = await evalStr(`
+      (setvar "CTAB" "Layout1")
+      (command "_.MVIEW" '(1 1) '(10 8))
+      (command "_.-LAYER" "_N" "C-CURB" "")
+      (command "_.VPLAYER" "_T" "*" "_C")
+      (setq act1 (getvar "CMDACTIVE"))
+      (command "_Freeze" "C-CURB" "_C")
+      (command nil)
+      (list act1 (getvar "CMDACTIVE"))
+    `);
+    assert(r.formatted === '(1 0)', `Got ${r.formatted}`);
+    const vps = r.session.db.getTopLevelEntities().filter(e => e.dxf.find(p => p[0] === 0)?.[1] === 'VIEWPORT');
+    assert(vps.some(vp => vp.vpFrozenLayers && vp.vpFrozenLayers.has('C-CURB')), 'VPLAYER multi-call must freeze C-CURB in Layout1 viewport');
+  }, ref('GUID-ITER26-VPLAYER-MULTICALL', 'VPLAYER multi-call streaming session & (command nil)'));
+
+  // =========================================================================
+  // AJ. ITERATION 27 AUTOCADTIPS1 GAPS (SelectionSets vlax-for, Space.Layout, -VPORTS Lock, DVIEW, NAVVCUBE, PASTEBLOCK, DIMENSION Dimtfill)
+  // =========================================================================
+  test('Ref:CorpusIter27', 'vlax-for iterates SelectionSets; ModelSpace.Layout & PaperSpace.Layout return matching AcadLayout objects', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq ssets (vla-get-SelectionSets doc))
+      (vla-Add ssets "SS_A")
+      (vla-Add ssets "SS_B")
+      (setq names nil)
+      (vlax-for ss ssets (setq names (cons (vla-get-Name ss) names)))
+      (list (length names) (vla-get-Name (vla-get-Layout (vla-get-ModelSpace doc))) (vla-get-Name (vla-get-Layout (vla-get-PaperSpace doc))))
+    `);
+    assert(r.formatted === '(2 "Model" "Layout1")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER27-SSETS-SPACE-LAYOUT', 'SelectionSets vlax-for & ModelSpace/PaperSpace.Layout'));
+
+  test('Ref:CorpusIter27', 'Native -VPORTS _L _ON/_OFF locks & unlocks VIEWPORT; DVIEW _PO & _TW update TARGET/VIEWDIR/VIEWTWIST; NAVVCUBE toggles sysvar', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setvar "CTAB" "Layout1")
+      (command "_.MVIEW" '(1 1) '(10 8))
+      (setq vp (entlast))
+      (command "_.-VPORTS" "_L" "_ON" vp "")
+      (setq lk1 (vla-get-DisplayLocked (vlax-ename->vla-object vp)))
+      (command "_.-VPORTS" "_L" "_OFF" vp "")
+      (setq lk0 (vla-get-DisplayLocked (vlax-ename->vla-object vp)))
+      (command "_.DVIEW" "" "_PO" '(0 0 0) '(0 0 10) "_TW" 90 "")
+      (command "_.NAVVCUBE" "_OFF")
+      (list lk1 lk0 (getvar "NAVVCUBEDISPLAY") (> (abs (- (getvar "VIEWTWIST") (/ pi 2.0))) 1e-6))
+    `);
+    assert(r.formatted === '(:VLAX-TRUE :VLAX-FALSE 0 nil)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER27-VPORTS-DVIEW-NAVVCUBE', '-VPORTS _L / DVIEW / NAVVCUBE'));
+
+  test('Ref:CorpusIter27', 'DIMENSION getpropertyvalue/setpropertyvalue Dimtfill & PASTEBLOCK creates anonymous *U block INSERT', async () => {
+    const r = await evalStr(`
+      (command "_.DIMLINEAR" '(0 0) '(10 0) '(5 2))
+      (setq dm (entlast))
+      (setq f0 (getpropertyvalue dm "dimtfill"))
+      (setpropertyvalue dm "dimtfill" 1)
+      (setq f1 (getpropertyvalue dm "dimtfill"))
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0))))
+      (command "_.COPYBASE" '(0 0) ln "")
+      (command "_.PASTEBLOCK" '(20 20 0))
+      (setq ins (entlast))
+      (list f0 f1 (cdr (assoc 0 (entget ins))) (substr (cdr (assoc 2 (entget ins))) 1 2))
+    `);
+    assert(r.formatted === '(0 1 "INSERT" "*U")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER27-DIMTFILL-PASTEBLOCK', 'DIMENSION Dimtfill & PASTEBLOCK'));
 }

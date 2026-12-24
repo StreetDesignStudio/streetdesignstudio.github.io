@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-24T07:17:43.779Z",
+  "generatedAt": "2026-12-24T07:36:11.697Z",
   "tuning": {
     "seed": 20261223,
-    "caught": 660,
-    "total": 936,
-    "rawPct": 70.5,
-    "equivSurvivors": 101,
-    "killableSurvivors": 175,
-    "behaviorChangingDenom": 835,
-    "behaviorChangingPct": 79,
+    "caught": 682,
+    "total": 952,
+    "rawPct": 71.6,
+    "equivSurvivors": 102,
+    "killableSurvivors": 168,
+    "behaviorChangingDenom": 850,
+    "behaviorChangingPct": 80.2,
     "levels": {
-      "Strong": 34,
-      "Partial": 86,
+      "Strong": 38,
+      "Partial": 84,
       "Weak": 1
     },
     "zeroCatch": [],
@@ -32,45 +32,45 @@
     "seeds": [
       {
         "seed": 1,
-        "caught": 607,
+        "caught": 624,
         "total": 952,
-        "rawPct": 63.8,
+        "rawPct": 65.5,
         "levels": {
-          "Strong": 29,
-          "Partial": 77,
-          "Weak": 17
+          "Strong": 31,
+          "Partial": 76,
+          "Weak": 16
         },
         "zeroCatch": []
       },
       {
         "seed": 2,
-        "caught": 613,
+        "caught": 633,
         "total": 952,
-        "rawPct": 64.4,
+        "rawPct": 66.5,
         "levels": {
-          "Strong": 30,
-          "Partial": 71,
-          "Weak": 22
+          "Strong": 35,
+          "Partial": 69,
+          "Weak": 19
         },
         "zeroCatch": []
       },
       {
         "seed": 3,
-        "caught": 614,
+        "caught": 628,
         "total": 952,
-        "rawPct": 64.5,
+        "rawPct": 66,
         "levels": {
-          "Strong": 32,
-          "Partial": 72,
-          "Weak": 19
+          "Strong": 35,
+          "Partial": 71,
+          "Weak": 17
         },
         "zeroCatch": []
       }
     ],
     "aggregate": {
-      "caught": 1834,
+      "caught": 1885,
       "total": 2856,
-      "rawPct": 64.2,
+      "rawPct": 66,
       "zeroCatchCount": 0
     }
   }

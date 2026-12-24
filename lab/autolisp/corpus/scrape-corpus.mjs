@@ -359,11 +359,11 @@ function saveManifest() {
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(doc, null, 2), 'utf8');
 }
 
-async function ingestCandidate({ url, rawUrl, sourceHost, repo, filePath, author, license, date }) {
+async function ingestCandidate({ url, rawUrl, sourceHost, repo, filePath, author, license, date, preloadedText = null }) {
   if (entries.length >= MAX_TOTAL_FILES) return false;
   if (seenUrls.has(url)) return false;
   if (FORBIDDEN_EXT_RX.test(filePath || rawUrl)) return false;
-  if (!/\.lsp$/i.test(filePath || rawUrl)) return false;
+  if (!preloadedText && !/\.lsp$/i.test(filePath || rawUrl)) return false;
 
   // Reject startup malware filenames BEFORE downloading!
   if (MALWARE_FILENAME_RX.test(filePath || rawUrl)) {
@@ -375,13 +375,18 @@ async function ingestCandidate({ url, rawUrl, sourceHost, repo, filePath, author
 
   stats.attempted++;
   try {
-    const resp = await politeFetch(rawUrl, {
-      minDelayMs: rawUrl.includes('raw.githubusercontent.com') ? 150 : 900,
-      timeoutMs: 10000,
-      as: 'buffer'
-    });
-    if (!resp.ok || !resp.buffer) { stats.errors++; return false; }
-    const buf = resp.buffer;
+    let buf;
+    if (preloadedText !== null) {
+      buf = Buffer.from(preloadedText, 'utf8');
+    } else {
+      const resp = await politeFetch(rawUrl, {
+        minDelayMs: rawUrl.includes('raw.githubusercontent.com') ? 150 : 900,
+        timeoutMs: 10000,
+        as: 'buffer'
+      });
+      if (!resp.ok || !resp.buffer) { stats.errors++; return false; }
+      buf = resp.buffer;
+    }
     if (buf.byteLength < MIN_FILE_BYTES || buf.byteLength > MAX_FILE_BYTES) return false;
     if (isBinaryBuffer(buf)) return false;
 
@@ -645,17 +650,20 @@ async function collectFromGitHub() {
 // ---------------------------------------------------------------------------
 async function collectFromGitLab() {
   console.log(`[GitLab] Searching public AutoLISP projects (wave=${WAVE})...`);
-  const queries = WAVE >= 3
-    ? ['autolisp', 'autocad', 'bricscad', 'lisp', 'dwg', 'dcl']
-    : ['autolisp', 'autocad', 'bricscad', 'cad lisp', 'vlisp'];
-  const pages = WAVE >= 3 ? [1, 2] : [1];
+  const queries = WAVE >= 7
+    ? ['autolisp', 'autocad lisp', 'vlisp', 'acad lisp', 'cad lisp', 'autocad', 'bricscad', 'zwcad', 'civil3d', 'draftsight', 'autocad_lisp', 'autocad-lisp', 'lisp', 'dwg', 'dcl', 'nanocad']
+    : WAVE >= 3
+      ? ['autolisp', 'autocad', 'bricscad', 'lisp', 'dwg', 'dcl']
+      : ['autolisp', 'autocad', 'bricscad', 'cad lisp', 'vlisp'];
+  const pages = WAVE >= 7 ? [1, 2] : (WAVE >= 3 ? [1, 2] : [1]);
+  const perPage = WAVE >= 7 ? 50 : 25;
   const projects = new Map();
 
   for (const q of queries) {
     for (const page of pages) {
-      const url = `https://gitlab.com/api/v4/projects?search=${encodeURIComponent(q)}&visibility=public&per_page=25&page=${page}`;
+      const url = `https://gitlab.com/api/v4/projects?search=${encodeURIComponent(q)}&visibility=public&per_page=${perPage}&page=${page}`;
       try {
-        const resp = await politeFetch(url, { minDelayMs: 1400, accept: 'application/json', as: 'json' });
+        const resp = await politeFetch(url, { minDelayMs: 1100, accept: 'application/json', as: 'json' });
         if (!resp.ok) {
           if (resp.status === 429) break;
           continue;
@@ -854,38 +862,65 @@ async function collectFromLeeMac() {
 // ---------------------------------------------------------------------------
 // Source 6: Public Tutorial Archive (AfraLISP — strictly obeying robots.txt!)
 // ---------------------------------------------------------------------------
+function decodeHtmlEntities(s) {
+  return s
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+}
+
 async function collectFromAfraLisp() {
-  const indexUrls = [
-    'https://www.afralisp.net/autolisp/tutorials/index.php',
-    'https://www.afralisp.net/visual-lisp/tutorials/index.php'
-  ];
+  const sitemapUrl = 'https://www.afralisp.net/sitemap.xml';
   stats.sourcesQueried.afralisp = { robotsAllowed: true, collected: 0 };
-  for (const idxUrl of indexUrls) {
-    if (entries.length >= MAX_TOTAL_FILES) break;
-    const chk = await checkRobotsAllowed(idxUrl);
-    if (!chk.allowed) { stats.sourcesQueried.afralisp.robotsAllowed = false; continue; }
-    try {
-      const resp = await politeFetch(idxUrl, { minDelayMs: Math.max(1100, chk.delayMs), as: 'text' });
-      if (!resp.ok || !resp.text) continue;
-      const lspLinks = [...resp.text.matchAll(/href=["']([^"']+\.lsp)["']/gi)].map(m => new URL(m[1], idxUrl).href);
-      for (const rawUrl of new Set(lspLinks).values()) {
-        if (entries.length >= MAX_TOTAL_FILES) break;
-        const fChk = await checkRobotsAllowed(rawUrl);
-        if (!fChk.allowed) continue;
-        const ok = await ingestCandidate({
-          url: rawUrl,
-          rawUrl,
-          sourceHost: 'www.afralisp.net',
-          repo: 'afralisp-tutorials',
-          filePath: new URL(rawUrl).pathname,
-          author: 'AfraLISP',
-          license: 'Tutorial-CacheOnly',
-          date: null
-        });
-        if (ok) stats.sourcesQueried.afralisp.collected++;
-      }
-    } catch { /* ignore */ }
-  }
+  const smChk = await checkRobotsAllowed(sitemapUrl);
+  if (!smChk.allowed) { stats.sourcesQueried.afralisp.robotsAllowed = false; return; }
+  console.log('[AfraLISP] Reading public sitemap.xml (robots.txt allowed, polite 1100ms delay)...');
+  try {
+    const smResp = await politeFetch(sitemapUrl, { minDelayMs: Math.max(1100, smChk.delayMs), as: 'text' });
+    if (!smResp.ok || !smResp.text) return;
+    const pageUrls = [...smResp.text.matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .map(m => m[1].replace(/^http:\/\//i, 'https://'))
+      .filter(u => /\/(autolisp|visual-lisp|tips-and-tricks)\//i.test(u) && !/index\.php/i.test(u));
+    console.log(`[AfraLISP] Found ${pageUrls.length} tutorial pages; politely extracting complete AutoLISP routines...`);
+    for (const pgUrl of pageUrls) {
+      if (entries.length >= MAX_TOTAL_FILES) break;
+      const pChk = await checkRobotsAllowed(pgUrl);
+      if (!pChk.allowed) continue;
+      try {
+        const resp = await politeFetch(pgUrl, { minDelayMs: Math.max(1100, pChk.delayMs), as: 'text' });
+        if (!resp.ok || !resp.text) continue;
+        const slug = pgUrl.split('/').filter(Boolean).pop().replace(/\.php$/i, '');
+        let blockIdx = 0;
+        for (const m of resp.text.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/gi)) {
+          const code = decodeHtmlEntities(m[1]).trim();
+          if (code.length < 180 || !/\(defun\s+/i.test(code)) continue;
+          blockIdx++;
+          const candUrl = `${pgUrl}#lisp-${blockIdx}`;
+          const ok = await ingestCandidate({
+            url: candUrl,
+            rawUrl: candUrl,
+            sourceHost: 'www.afralisp.net',
+            repo: 'afralisp-tutorials',
+            filePath: `${slug}-${blockIdx}.lsp`,
+            author: 'AfraLISP',
+            license: 'Tutorial-CacheOnly',
+            date: null,
+            preloadedText: code
+          });
+          if (ok) {
+            stats.sourcesQueried.afralisp.collected++;
+            if (stats.sourcesQueried.afralisp.collected % 10 === 0) {
+              console.log(`  [AfraLISP] collected=${stats.sourcesQueried.afralisp.collected} (corpus=${entries.length})`);
+              saveManifest();
+            }
+          }
+        }
+      } catch { /* ignore */ }
+    }
+  } catch { /* ignore */ }
   if (stats.sourcesQueried.afralisp.collected > 0) {
     console.log(`  [AfraLISP] +${stats.sourcesQueried.afralisp.collected} unique .lsp (total=${entries.length})`);
     saveManifest();
@@ -1025,6 +1060,74 @@ async function collectFromJtbWorld() {
   }
 }
 
+async function collectFromAutoCadTips1() {
+  const sitemapUrl = 'https://autocadtips1.com/sitemap.xml';
+  stats.sourcesQueried.autocadtips1 = { robotsAllowed: true, collected: stats.sourcesQueried.autocadtips1?.collected || 0 };
+  const smChk = await checkRobotsAllowed(sitemapUrl);
+  if (!smChk.allowed) { stats.sourcesQueried.autocadtips1.robotsAllowed = false; return; }
+  console.log('[AutoCADTips1] Reading public sitemap.xml (robots.txt allowed, polite 1100ms delay)...');
+  try {
+    const smResp = await politeFetch(sitemapUrl, { minDelayMs: Math.max(1100, smChk.delayMs), as: 'text' });
+    if (!smResp.ok || !smResp.text) return;
+    const pageUrls = [...smResp.text.matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .map(m => m[1].trim())
+      .filter(u => /lisp|autolisp|vlisp|routine/i.test(u));
+    console.log(`[AutoCADTips1] Found ${pageUrls.length} AutoLISP pages; politely extracting routines...`);
+    const decodeEntities = (s) => s
+      .replace(/<[^>]+>/g, '')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&#8217;/g, "'")
+      .replace(/&#8220;|&#8221;/g, '"').replace(/&nbsp;/g, ' ')
+      .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+    let pagesScanned = 0;
+    for (const pgUrl of pageUrls) {
+      if (entries.length >= MAX_TOTAL_FILES) break;
+      const pChk = await checkRobotsAllowed(pgUrl);
+      if (!pChk.allowed) continue;
+      pagesScanned++;
+      try {
+        const resp = await politeFetch(pgUrl, { minDelayMs: Math.max(1100, pChk.delayMs), as: 'text' });
+        if (!resp.ok || !resp.text) continue;
+        const blocks = [
+          ...[...resp.text.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/gi)].map(m => m[1]),
+          ...[...resp.text.matchAll(/<textarea[^>]*>([\s\S]*?)<\/textarea>/gi)].map(m => m[1])
+        ];
+        const slug = pgUrl.replace(/\/+$/, '').split('/').pop() || `tip-${pagesScanned}`;
+        let idx = 0;
+        for (const rawBlock of blocks) {
+          const text = decodeEntities(rawBlock).trim();
+          if (text.length < 80 || !/\(\s*defun\s+/i.test(text)) continue;
+          idx++;
+          const ok = await ingestCandidate({
+            url: `${pgUrl}#lisp-${idx}`,
+            rawUrl: `${pgUrl}#lisp-${idx}`,
+            sourceHost: 'autocadtips1.com',
+            repo: 'autocadtips1-public',
+            filePath: `${slug}-${idx}.lsp`,
+            author: 'AutoCAD Tips Blog',
+            license: 'PublicBlog-CacheOnly',
+            date: null,
+            preloadedText: text
+          });
+          if (ok) {
+            stats.sourcesQueried.autocadtips1.collected++;
+            if (stats.sourcesQueried.autocadtips1.collected % 15 === 0) {
+              console.log(`  [AutoCADTips1] collected=${stats.sourcesQueried.autocadtips1.collected} (pages=${pagesScanned}/${pageUrls.length}, corpus=${entries.length})`);
+              saveManifest();
+            }
+          }
+        }
+      } catch { /* ignore */ }
+    }
+    if (stats.sourcesQueried.autocadtips1.collected > 0) {
+      console.log(`  [AutoCADTips1] +${stats.sourcesQueried.autocadtips1.collected} unique .lsp (total=${entries.length})`);
+      saveManifest();
+    }
+  } catch (e) {
+    console.log(`[AutoCADTips1] Error: ${e.message}`);
+  }
+}
+
 async function main() {
   console.log(`=== SDS AUTOLISP ONLINE CORPUS COLLECTOR (cap=${MAX_TOTAL_FILES}, existing=${entries.length}) ===`);
   const skipGh = process.argv.includes('--skip-github');
@@ -1032,8 +1135,17 @@ async function main() {
   const skipCb = process.argv.includes('--skip-codeberg');
   const skipWeb = process.argv.includes('--skip-web');
   const onlyJtb = process.argv.includes('--only-jtb');
+  const onlyAfra = process.argv.includes('--only-afralisp');
+  const onlyGl = process.argv.includes('--only-gitlab');
+  const onlyTips1 = process.argv.includes('--only-autocadtips1');
   if (onlyJtb) {
     await collectFromJtbWorld();
+  } else if (onlyAfra) {
+    await collectFromAfraLisp();
+  } else if (onlyGl) {
+    await collectFromGitLab();
+  } else if (onlyTips1) {
+    await collectFromAutoCadTips1();
   } else {
     if (!skipGh) await collectFromGitHub();
     if (!skipGl) await collectFromGitLab();
@@ -1043,6 +1155,7 @@ async function main() {
       await collectFromLeeMac();
       await collectFromAfraLisp();
       await collectFromJtbWorld();
+      await collectFromAutoCadTips1();
     }
   }
   saveManifest();

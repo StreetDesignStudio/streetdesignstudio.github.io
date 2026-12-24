@@ -83,7 +83,7 @@ export class AutoLispSession {
     this.clipboardText = '';
     this.plotState = { numberOfCopies: 1, quietErrorMode: true, batchPlotProgress: false, layoutsToPlot: [] };
     this.acetErrorStack = [];
-    this.menuGroups = new Map([['ACAD', { name: 'ACAD', fileName: 'acad.cuix' }]]);
+    this.menuGroups = new Map([['ACAD', { name: 'ACAD', fileName: 'acad.cuix', toolbars: new Map() }]]);
     this.reactors = [];
     this.tracedFunctions = new Set();
     this.preferences = {
@@ -114,7 +114,9 @@ export class AutoLispSession {
         textWinTextColor: 0,
         cursorSize: 5,
         displayScrollBars: false,
-        historyLines: 400
+        historyLines: 400,
+        layoutCreateViewport: true,
+        autoTrackingVecColor: 16777215
       },
       openSave: { autoSaveInterval: 10, saveAsType: 64, createBackup: true },
       profiles: { activeProfile: '<<Unnamed Profile>>', allProfiles: ['<<Unnamed Profile>>'] },

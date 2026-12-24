@@ -50,6 +50,16 @@ export const SPECS_PART_1 = {
       assert(res.diff.added.length === 0 && res.diff.modified.length === 0, 'BQSEL must not mutate drawing');
       assert(res.output.includes('2 instance(s)'), `Expected 2 instance(s) in output, got: ${res.output}`);
     },
+    extraScenarios: [
+      {
+        name: 'BQSEL interactive comma-separated numbered menu picks 2 distinct block names with spaces',
+        answers: () => [{ value: ' 1 , 2 ' }],
+        verify: (res, s, db) => {
+          assert(db.impliedSelection.length >= 2, `Interactive multi-number BQSEL must select >=2 instances, got ${db.impliedSelection.length}`);
+          assert(res.output.includes('across 2 block name(s) selected'), `Expected 2 block names selected: ${res.output}`);
+        }
+      }
+    ],
     edgeCases: ['empty', 'cancel']
   },
   BQSELA: {
@@ -215,6 +225,14 @@ export const SPECS_PART_1 = {
         answers: () => [{ keyword: 'Greater' }, { value: 999.0 }],
         verify: (res, s, db) => {
           assertExactSelection(db, [], 'DQSEL no-match must clear pickfirst');
+        }
+      },
+      {
+        name: 'DQSEL Range skips length filter cleanly when upper limit is empty and selects all visible dims',
+        answers: () => [{ keyword: 'Range' }, { value: 5.0 }, { empty: true }],
+        verify: (res, s, db) => {
+          assertExactSelection(db, ['14D', '14E'], 'Skipped DQSEL range filter selects all visible dims');
+          assert(res.output.includes('Range requires both limits. Filter skipped.'), `Expected range filter-skipped notice: ${res.output}`);
         }
       }
     ],

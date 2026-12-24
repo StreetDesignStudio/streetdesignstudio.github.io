@@ -83,10 +83,18 @@ export class DrawingDatabase {
     this.undoGroups = []; // stack of snapshots for UNDO _Begin / _End
     this.undoMarks = [];  // stack of snapshots for UNDO _Mark / _Back
     this.undoHistory = []; // completed undoable snapshots
+    this.redoHistory = []; // undone snapshots for REDO
+    this.lastErasedIds = []; // entity IDs removed by most recent ERASE or -BLOCK (for OOPS)
+    this.plotConfigurations = new Map(); // Document.PlotConfigurations
     this.undoDepth = 0; // must be 0 at end of clean command!
     this.unmatchedEndUndoCount = 0;
     this.blockEditor = null; // active BEDIT session state
     this.modified = false;
+    this.summaryInfo = {
+      author: '', comments: '', hyperlinkBase: '', keywords: '',
+      lastSavedBy: 'caduser', revisionNumber: '', subject: '', title: '',
+      custom: new Map()
+    };
   }
 
   _allocId() { return this.nextId++; }
@@ -139,6 +147,84 @@ export class DrawingDatabase {
       DIMFRAC: 0,
       DIMDSEP: '.',
       SELECTSIMILARMODE: 130,
+      BLIPMODE: 0,
+      MENUECHO: 0,
+      APERTURE: 10,
+      DELOBJ: 3,
+      TRIMMODE: 1,
+      DRAGMODE: 2,
+      COORDS: 1,
+      WORLDVIEW: 1,
+      SPLFRAME: 0,
+      PDMODE: 0,
+      PDSIZE: 0.0,
+      DONUTID: 0.5,
+      DONUTOD: 1.0,
+      HPNAME: 'ANSI31',
+      HPSCALE: 1.0,
+      HPANG: 0.0,
+      HPASSOC: 1,
+      HPBOUND: 1,
+      HPLAYER: '.',
+      HPGAPTOL: 0.0,
+      CELTSCALE: 1.0,
+      INSBASE: [0.0, 0.0, 0.0],
+      LIMMIN: [0.0, 0.0],
+      LIMMAX: [12.0, 9.0],
+      LIMCHECK: 0,
+      GRIDUNIT: [0.5, 0.5],
+      SNAPBASE: [0.0, 0.0],
+      SNAPANG: 0.0,
+      AUTOSNAP: 63,
+      POLARMODE: 0,
+      POLARANG: Math.PI / 2,
+      DYNMODE: 3,
+      ISAVEBAK: 1,
+      MAXSORT: 1000,
+      SORTENTS: 127,
+      DIMASSOC: 2,
+      DIMASO: 1,
+      DIMSHO: 1,
+      PICKADD: 2,
+      PICKAUTO: 5,
+      PICKDRAG: 2,
+      ATTDIA: 1,
+      LASTPOINT: [0.0, 0.0, 0.0],
+      BACKGROUNDPLOT: 2,
+      NOMUTT: 0,
+      SECURELOAD: 1,
+      GRIDMODE: 0,
+      MODEMACRO: '',
+      TRUSTEDPATHS: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT',
+      QAFLAGS: 0,
+      LASTPROMPT: '',
+      PROXYNOTICE: 1,
+      EDGEMODE: 0,
+      CMDNAMES: '',
+      VIEWDIR: [0.0, 0.0, 1.0],
+      DIMLWD: -2,
+      DIMLWE: -2,
+      USERR1: 0.0, USERR2: 0.0, USERR3: 0.0, USERR4: 0.0, USERR5: 0.0,
+      USERI1: 0, USERI2: 0, USERI3: 0, USERI4: 0, USERI5: 0,
+      USERS1: '', USERS2: '', USERS3: '', USERS4: '', USERS5: '',
+      PICKSTYLE: 1,
+      PROXYSHOW: 1,
+      FIELDDISPLAY: 1,
+      DYNPICOORDS: 0,
+      DIMTXSTY: 'Standard',
+      DIMTFILL: 0,
+      DIMTFILLCLR: 0,
+      DIMDLI: 0.38,
+      NAVVCUBEDISPLAY: 3,
+      TARGET: [0.0, 0.0, 0.0],
+      UCSICON: 3,
+      UCSNAME: '',
+      HPCOLOR: '.',
+      FLATLAND: 0,
+      VIEWMODE: 0,
+      DWGCODEPAGE: 'ANSI_1252',
+      PUBLISHCOLLATE: 1,
+      SDI: 0,
       LTSCALE: 1.0,
       PSLTSCALE: 1,
       MSLTSCALE: 1,
@@ -343,6 +429,17 @@ export class DrawingDatabase {
     const k = String(name).toUpperCase();
     if (k === 'CDATE') return this._computeCdate();
     if (k === 'DATE') return this._computeJulianDate();
+    if (k === 'MILLISECS') return ((this.clockMs ?? Date.now()) >>> 0) & 0x7fffffff;
+    if (k === 'CPUTICKS') return ((this.clockMs ?? Date.now()) * 1000.0);
+    if (k === 'WORLDUCS') {
+      const o = this.sysvars.get('UCSORG') || [0, 0, 0];
+      const x = this.sysvars.get('UCSXDIR') || [1, 0, 0];
+      const y = this.sysvars.get('UCSYDIR') || [0, 1, 0];
+      const isW = Math.hypot(o[0] || 0, o[1] || 0, o[2] || 0) < 1e-9 &&
+                  Math.abs((x[0] ?? 1) - 1) < 1e-9 && Math.abs(x[1] || 0) < 1e-9 && Math.abs(x[2] || 0) < 1e-9 &&
+                  Math.abs(y[0] || 0) < 1e-9 && Math.abs((y[1] ?? 1) - 1) < 1e-9 && Math.abs(y[2] || 0) < 1e-9;
+      return isW ? 1 : 0;
+    }
     if (k === 'DBMOD') return this.modified ? 1 : 0;
     if (this.sysvars.has(k)) {
       const v = this.sysvars.get(k);
