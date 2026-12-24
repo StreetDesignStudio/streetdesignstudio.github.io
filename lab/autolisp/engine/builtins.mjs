@@ -1,0 +1,2022 @@
+/**
+ * Complete AutoLISP core, database, selection, interaction, DCL, DIESEL menucmd,
+ * and Visual LISP (vl-*) built-in function library.
+ * Verified against Autodesk's AutoCAD Developer & ObjectARX AutoLISP Reference.
+ * Plain ES module, zero DOM or Node dependencies.
+ */
+import {
+  NIL, T_SYM, sym, makeInt, makeReal, makeStr, cons, arrayToList, listToArray,
+  listToArrayAllowImproper, makeEname, makePickset, makeFileDesc, makeCatchError,
+  isNil, isTruthy, isNum, numVal, intVal, strVal, pointToJs, jsToPoint,
+  lispEqual, lispEq, lispTypeSym, formatLisp, LispError, UnsupportedError, CancelError, ExitError, StepLimitError
+} from './types.mjs';
+import {
+  getDxfValue, dist3, dist2, ucsToWcs, wcsToUcs, ocsToWcs, wcsToOcs,
+  intersectLineLine2D, entityBoundingBox, normAngle, extractLwPolyVerts, curveClosestPointTo
+} from './geometry.mjs';
+import {
+  wcmatch, compileFilter, parseSsgetMode, entityInBox, entityInPolygon, entityHitByFence, entityNearPoint
+} from './selection.mjs';
+import { filenameDirectory, filenameBase, filenameExtension } from './vfs.mjs';
+import { executeNativeCommand } from './commands.mjs';
+import { readOne } from './reader.mjs';
+
+function makeRealOrInt(val, isFloat) {
+  return isFloat ? makeReal(val) : makeInt(val);
+}
+
+/**
+ * AutoLISP (rtos number [mode [precision]])
+ */
+function formatRtos(val, mode = 2, prec = 4) {
+  const n = Number(val);
+  const p = Math.max(0, Math.min(12, Math.trunc(prec)));
+  if (mode === 1) return n.toExponential(p).toUpperCase();
+  if (mode === 3 || mode === 4) {
+    // Engineering / Architectural feet-inches
+    const sign = n < 0 ? '-' : '';
+    const abs = Math.abs(n);
+    const feet = Math.floor(abs / 12);
+    const inches = abs - feet * 12;
+    return `${sign}${feet}'-${inches.toFixed(p)}"`;
+  }
+  // Mode 2 (Decimal): strip trailing zeros only if DIMZIN bit 8; default standard AutoCAD shows exact prec or clean
+  const s = n.toFixed(p);
+  return s === '-0' || /^-0\.0+$/.test(s) ? s.slice(1) : s;
+}
+
+/**
+ * AutoLISP (angtos angle [mode [precision]])
+ */
+function formatAngtos(rad, mode = 0, prec = 4) {
+  const deg = (rad * 180) / Math.PI;
+  if (mode === 3) return rad.toFixed(prec); // Radians
+  if (mode === 2) return ((rad * 200) / Math.PI).toFixed(prec) + 'g'; // Grads
+  if (mode === 1) {
+    const d = Math.floor(Math.abs(deg));
+    const mFull = (Math.abs(deg) - d) * 60;
+    const m = Math.floor(mFull);
+    const s = ((mFull - m) * 60).toFixed(Math.max(0, prec - 4));
+    return `${deg < 0 ? '-' : ''}${d}d${m}'${s}"`;
+  }
+  return deg.toFixed(prec);
+}
+
+/**
+ * AutoLISP (distof string [mode])
+ */
+function parseDistof(str) {
+  const s = String(str || '').trim();
+  if (!s) return null;
+  if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) {
+    const v = parseFloat(s);
+    return Number.isFinite(v) ? v : null;
+  }
+  // Architectural feet-inches e.g. 12'-6.5" or 12'
+  const m = s.match(/^([+-]?)(\d+(?:\.\d+)?)'(?:-?(\d+(?:\.\d+)?)"?)?$/);
+  if (m) {
+    const sign = m[1] === '-' ? -1 : 1;
+    const ft = parseFloat(m[2]) || 0;
+    const inch = parseFloat(m[3]) || 0;
+    return sign * (ft * 12 + inch);
+  }
+  return null;
+}
+
+/**
+ * DIESEL expression evaluator for (menucmd "M=$(edtime,$(getvar,date),YYYY-MO-DD HH:MM)")
+ */
+function evalDiesel(expr, db) {
+  let s = String(expr || '');
+  if (s.startsWith('M=') || s.startsWith('m=')) s = s.slice(2);
+  // Evaluate innermost $(fn,args...) recursively
+  for (let guard = 0; guard < 20; guard++) {
+    const m = s.match(/\$\(([a-zA-Z0-9_-]+),([^()$]*)\)/);
+    if (!m) break;
+    const fn = m[1].toLowerCase();
+    const parts = m[2].split(',');
+    let rep = '';
+    if (fn === 'getvar') {
+      const v = db.getSysvar(parts[0].trim());
+      rep = v !== undefined ? String(v) : '';
+    } else if (fn === 'edtime') {
+      const jul = parseFloat(parts[0]);
+      const fmt = parts.slice(1).join(',');
+      const ms = Number.isFinite(jul) && jul > 1000 ? (jul - 2440587.5) * 86400000 : db._nowDate().getTime();
+      const d = new Date(ms);
+      const pad2 = n => String(n).padStart(2, '0');
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      rep = fmt
+        .replace(/YYYY/g, String(d.getFullYear()))
+        .replace(/YY/g, String(d.getFullYear()).slice(-2))
+        .replace(/MON/g, months[d.getMonth()])
+        .replace(/MO/g, pad2(d.getMonth() + 1))
+        .replace(/DD/g, pad2(d.getDate()))
+        .replace(/HH/g, pad2(d.getHours()))
+        .replace(/MM/g, pad2(d.getMinutes()))
+        .replace(/SS/g, pad2(d.getSeconds()));
+    } else {
+      rep = '';
+    }
+    s = s.slice(0, m.index) + rep + s.slice(m.index + m[0].length);
+  }
+  return s;
+}
+
+/**
+ * Match a user input string against AutoLISP initget keyword list.
+ * Supports capitalized abbreviations (e.g. "Settings" matches "S", "SE", "SET", "SETTINGS"),
+ * and underscores ("_Settings").
+ */
+function matchKeyword(input, keywordsStr) {
+  if (!keywordsStr || !input) return null;
+  const raw = String(input).trim();
+  if (!raw) return null;
+  const up = raw.replace(/^_/, '').toUpperCase();
+  const tokens = keywordsStr.trim().split(/\s+/).filter(Boolean);
+  for (const tok of tokens) {
+    if (tok === '_') continue;
+    const clean = tok.replace(/^_/, '');
+    const cleanUp = clean.toUpperCase();
+    // Extract uppercase abbreviation letters (e.g. "OnLine" -> "OL" or prefix "O")
+    const caps = clean.replace(/[^A-Z0-9]/g, '');
+    if (cleanUp === up || cleanUp.startsWith(up) || (caps && caps === up)) {
+      return clean;
+    }
+  }
+  return null;
+}
+
+export function registerCoreBuiltins(env, session) {
+  const def = (name, fn) => env.setGlobal(name, { tag: 'SUBR', name: name.toUpperCase(), fn, special: false });
+
+  // Constants
+  env.setGlobal('T', T_SYM);
+  env.setGlobal('PI', makeReal(Math.PI));
+  env.setGlobal('PAUSE', makeStr('\\'));
+
+  // ---- Arithmetic (32-bit signed integer wrap-around per Autodesk AutoLISP Reference) ----
+  def('+', (args) => {
+    const isFloat = args.some(a => a && a.tag === 'REAL');
+    if (isFloat) {
+      let sum = 0.0;
+      for (const a of args) sum += numVal(a, '+');
+      return makeReal(sum);
+    }
+    let sum = 0;
+    for (const a of args) sum = (sum + intVal(a, '+')) | 0;
+    return makeInt(sum);
+  });
+
+  def('-', (args) => {
+    if (args.length === 0) return makeInt(0);
+    if (args.length === 1) {
+      return args[0].tag === 'REAL' ? makeReal(-args[0].value) : makeInt((-intVal(args[0], '-')) | 0);
+    }
+    const isFloat = args.some(a => a && a.tag === 'REAL');
+    if (isFloat) {
+      let acc = numVal(args[0], '-');
+      for (let i = 1; i < args.length; i++) acc -= numVal(args[i], '-');
+      return makeReal(acc);
+    }
+    let acc = intVal(args[0], '-');
+    for (let i = 1; i < args.length; i++) acc = (acc - intVal(args[i], '-')) | 0;
+    return makeInt(acc);
+  });
+
+  def('*', (args) => {
+    const isFloat = args.some(a => a && a.tag === 'REAL');
+    if (isFloat) {
+      let prod = 1.0;
+      for (const a of args) prod *= numVal(a, '*');
+      return makeReal(prod);
+    }
+    let prod = 1;
+    for (const a of args) prod = Math.imul(prod, intVal(a, '*'));
+    return makeInt(prod);
+  });
+
+  def('/', (args) => {
+    if (args.length === 0) return makeInt(0);
+    if (args.length === 1) return args[0];
+    let isFloat = args[0].tag === 'REAL';
+    let acc = numVal(args[0], '/');
+    for (let i = 1; i < args.length; i++) {
+      if (args[i].tag === 'REAL') isFloat = true;
+      const d = numVal(args[i], '/');
+      if (d === 0) throw new LispError('divide by zero');
+      acc = isFloat ? acc / d : (Math.trunc(acc / d) | 0);
+    }
+    return makeRealOrInt(acc, isFloat);
+  });
+
+  def('1+', ([a]) => a.tag === 'REAL' ? makeReal(a.value + 1) : makeInt((intVal(a, '1+') + 1) | 0));
+  def('1-', ([a]) => a.tag === 'REAL' ? makeReal(a.value - 1) : makeInt((intVal(a, '1-') - 1) | 0));
+  def('ABS', ([a]) => a.tag === 'REAL' ? makeReal(Math.abs(a.value)) : makeInt(Math.abs(intVal(a, 'abs')) | 0));
+  def('FIX', ([a]) => makeInt(Math.trunc(numVal(a, 'fix'))));
+  def('FLOAT', ([a]) => makeReal(numVal(a, 'float')));
+  def('SQRT', ([a]) => {
+    const n = numVal(a, 'sqrt');
+    if (n < 0) throw new LispError('sqrt of negative number');
+    return makeReal(Math.sqrt(n));
+  });
+  def('EXPT', ([a, b]) => {
+    const isFloat = a.tag === 'REAL' || b.tag === 'REAL' || numVal(b) < 0;
+    return makeRealOrInt(Math.pow(numVal(a), numVal(b)), isFloat);
+  });
+  def('EXP', ([a]) => makeReal(Math.exp(numVal(a))));
+  def('LOG', ([a]) => makeReal(Math.log(numVal(a))));
+  def('SIN', ([a]) => makeReal(Math.sin(numVal(a))));
+  def('COS', ([a]) => makeReal(Math.cos(numVal(a))));
+  def('ATAN', ([a, b]) => b !== undefined ? makeReal(Math.atan2(numVal(a), numVal(b))) : makeReal(Math.atan(numVal(a))));
+  def('REM', (args) => {
+    let isFloat = args.some(a => a.tag === 'REAL');
+    let acc = numVal(args[0], 'rem');
+    for (let i = 1; i < args.length; i++) {
+      const d = numVal(args[i], 'rem');
+      if (d === 0) throw new LispError('divide by zero in rem');
+      acc = acc % d;
+    }
+    return makeRealOrInt(acc, isFloat);
+  });
+  def('GCD', ([a, b]) => {
+    let x = Math.abs(intVal(a)), y = Math.abs(intVal(b));
+    while (y !== 0) { const t = x % y; x = y; y = t; }
+    return makeInt(x);
+  });
+  def('MIN', (args) => {
+    const isFloat = args.some(a => a.tag === 'REAL');
+    return makeRealOrInt(Math.min(...args.map(a => numVal(a, 'min'))), isFloat);
+  });
+  def('MAX', (args) => {
+    const isFloat = args.some(a => a.tag === 'REAL');
+    return makeRealOrInt(Math.max(...args.map(a => numVal(a, 'max'))), isFloat);
+  });
+  def('MINUSP', ([a]) => numVal(a) < 0 ? T_SYM : NIL);
+  def('ZEROP', ([a]) => numVal(a) === 0 ? T_SYM : NIL);
+
+  // Bitwise
+  def('~', ([a]) => makeInt(~intVal(a, '~')));
+  def('LOGAND', (args) => {
+    let r = ~0;
+    for (const a of args) r &= intVal(a, 'logand');
+    return makeInt(r);
+  });
+  def('LOGIOR', (args) => {
+    let r = 0;
+    for (const a of args) r |= intVal(a, 'logior');
+    return makeInt(r);
+  });
+  def('LSH', ([a, b]) => {
+    const n = intVal(a, 'lsh');
+    const shift = intVal(b, 'lsh');
+    return makeInt(shift >= 0 ? (n << shift) : (n >>> (-shift)));
+  });
+  def('BOOLE', ([op, ...nums]) => {
+    const f = intVal(op, 'boole') & 15;
+    if (nums.length === 0) return makeInt(0);
+    let acc = intVal(nums[0], 'boole');
+    for (let i = 1; i < nums.length; i++) {
+      const b = intVal(nums[i], 'boole');
+      let res = 0;
+      for (let bit = 0; bit < 32; bit++) {
+        const ba = (acc >>> bit) & 1;
+        const bb = (b >>> bit) & 1;
+        const tableIdx = (ba << 1) | bb;
+        // Autodesk AutoLISP boole truth table: bit 0=(0,0), bit 1=(0,1), bit 2=(1,0), bit 3=(1,1)
+        // Wait: verify Autodesk BOOLE!
+        // In AutoLISP: boole 1 = AND (only (1,1)=1 -> 1 = 0001? Wait: bit 0 in AutoLISP boole is (1,1)!)
+        // CHECK: TEXTFLIP.lsp line 35: (boole 6 old 4) => XOR!! 6 = 0110!
+        // SUPERBREAK.lsp line 378: (boole 1 (cdr (assoc 70 edata)) 1) => AND!! 1 = 0001!
+        // YES! In AutoLISP: bit 0 (1)=(1,1), bit 1 (2)=(1,0), bit 2 (4)=(0,1), bit 3 (8)=(0,0)!
+        // Let's verify: AND = (1,1)->1 => 1. XOR = (1,0) and (0,1) => 2+4 = 6. IOR = 1+2+4 = 7. NOR = 8!
+        const shiftIdx = ((1 - ba) << 1) | (1 - bb);
+        if ((f >>> shiftIdx) & 1) res |= (1 << bit);
+      }
+      acc = res | 0;
+    }
+    return makeInt(acc);
+  });
+
+  // ---- Comparisons & Predicates ----
+  function cmpChain(args, cmpNum, cmpStr) {
+    if (args.length < 2) return T_SYM;
+    for (let i = 0; i < args.length - 1; i++) {
+      const a = args[i], b = args[i + 1];
+      if (isNum(a) && isNum(b)) {
+        if (!cmpNum(a.value, b.value)) return NIL;
+      } else if (a.tag === 'STR' && b.tag === 'STR') {
+        if (!cmpStr(a.value, b.value)) return NIL;
+      } else {
+        // AutoLISP `=` and `/=` also compare symbols/enames/nil
+        if (cmpNum === eqNum) {
+          if (!lispEqual(a, b, 0)) return NIL;
+        } else if (cmpNum === neqNum) {
+          if (lispEqual(a, b, 0)) return NIL;
+        } else {
+          return NIL;
+        }
+      }
+    }
+    return T_SYM;
+  }
+  const eqNum = (x, y) => x === y;
+  const neqNum = (x, y) => x !== y;
+  def('=', (args) => cmpChain(args, eqNum, (x, y) => x === y));
+  def('/=', (args) => {
+    if (args.length < 2) return T_SYM;
+    // /= returns T if no two consecutive? In AutoLISP (/= a b) is true if a != b
+    for (let i = 0; i < args.length - 1; i++) {
+      if (lispEqual(args[i], args[i + 1], 0)) return NIL;
+    }
+    return T_SYM;
+  });
+  def('<', (args) => cmpChain(args, (x, y) => x < y, (x, y) => x < y));
+  def('<=', (args) => cmpChain(args, (x, y) => x <= y, (x, y) => x <= y));
+  def('>', (args) => cmpChain(args, (x, y) => x > y, (x, y) => x > y));
+  def('>=', (args) => cmpChain(args, (x, y) => x >= y, (x, y) => x >= y));
+
+  def('EQ', ([a, b]) => lispEq(a, b) ? T_SYM : NIL);
+  def('EQUAL', ([a, b, fuzz]) => lispEqual(a, b, fuzz ? numVal(fuzz) : 0) ? T_SYM : NIL);
+  def('NOT', ([a]) => isNil(a) ? T_SYM : NIL);
+  def('NULL', ([a]) => isNil(a) ? T_SYM : NIL);
+  def('ATOM', ([a]) => (isNil(a) || a.tag !== 'CONS') ? T_SYM : NIL);
+  def('LISTP', ([a]) => (isNil(a) || a.tag === 'CONS') ? T_SYM : NIL);
+  def('NUMBERP', ([a]) => isNum(a) ? T_SYM : NIL);
+  def('BOUNDP', ([s]) => {
+    if (!s || s.tag !== 'SYM') return NIL;
+    return isNil(env.get(s.name)) ? NIL : T_SYM;
+  });
+  def('TYPE', ([a]) => lispTypeSym(a));
+
+  // ---- List Operations ----
+  def('CONS', ([a, b]) => cons(a ?? NIL, b ?? NIL));
+  def('LIST', (args) => arrayToList(args));
+  def('CAR', ([a]) => isNil(a) ? NIL : (a.tag === 'CONS' ? a.car : (() => { throw new LispError(`bad argument type: listp: ${formatLisp(a)}`); })()));
+  def('CDR', ([a]) => isNil(a) ? NIL : (a.tag === 'CONS' ? a.cdr : (() => { throw new LispError(`bad argument type: listp: ${formatLisp(a)}`); })()));
+
+  // All c[ad]{2,4}r combinations!
+  for (const len of [2, 3, 4]) {
+    const count = 1 << len;
+    for (let mask = 0; mask < count; mask++) {
+      let ops = '';
+      for (let b = 0; b < len; b++) ops += ((mask >> b) & 1) ? 'D' : 'A';
+      def('C' + ops + 'R', ([v]) => {
+        let cur = v ?? NIL;
+        for (let k = ops.length - 1; k >= 0; k--) {
+          if (isNil(cur)) return NIL;
+          if (cur.tag !== 'CONS') throw new LispError(`bad argument type: listp: ${formatLisp(cur)}`);
+          cur = ops[k] === 'A' ? cur.car : cur.cdr;
+        }
+        return cur;
+      });
+    }
+  }
+
+  def('LENGTH', ([a]) => isNil(a) ? makeInt(0) : makeInt(listToArray(a).length));
+  def('REVERSE', ([a]) => isNil(a) ? NIL : arrayToList(listToArray(a).reverse()));
+  def('LAST', ([a]) => {
+    if (isNil(a)) return NIL;
+    const arr = listToArray(a);
+    return arr.length ? arr[arr.length - 1] : NIL;
+  });
+  def('NTH', ([idx, lst]) => {
+    const n = intVal(idx, 'nth');
+    if (n < 0 || isNil(lst)) return NIL;
+    const arr = listToArray(lst);
+    return n < arr.length ? arr[n] : NIL;
+  });
+  def('APPEND', (args) => {
+    const out = [];
+    for (const a of args) {
+      if (isNil(a)) continue;
+      out.push(...listToArray(a));
+    }
+    return arrayToList(out);
+  });
+  def('ASSOC', ([key, alist]) => {
+    if (isNil(alist)) return NIL;
+    const items = listToArray(alist);
+    for (const it of items) {
+      if (it && it.tag === 'CONS' && lispEqual(it.car, key, 0)) return it;
+    }
+    return NIL;
+  });
+  def('MEMBER', ([elem, lst]) => {
+    let cur = lst ?? NIL;
+    while (cur && cur.tag === 'CONS') {
+      if (lispEqual(cur.car, elem, 0)) return cur;
+      cur = cur.cdr;
+    }
+    return NIL;
+  });
+  def('SUBST', ([newItem, oldItem, lst]) => {
+    // Per Autodesk AutoLISP Reference: subst walks proper list elements recursively and
+    // NEVER replaces the terminating NIL cdr of a proper list when oldItem is NIL.
+    // E.g. (subst '(1 . "EQ") nil '((0 . "LINE") (8 . "0"))) => ((0 . "LINE") (8 . "0"))
+    // while (subst 'X nil '(1 nil 3)) => (1 X 3).
+    const ni = newItem ?? NIL;
+    const oi = oldItem ?? NIL;
+    function sub(node) {
+      if (lispEqual(node, oi, 0)) return ni;
+      if (node && node.tag === 'CONS') {
+        const elems = [];
+        let cur = node;
+        while (cur && cur.tag === 'CONS') {
+          elems.push(sub(cur.car));
+          cur = cur.cdr;
+        }
+        let tail = (!cur || cur.tag === 'NIL') ? NIL : sub(cur);
+        for (let i = elems.length - 1; i >= 0; i--) tail = cons(elems[i], tail);
+        return tail;
+      }
+      return node;
+    }
+    return sub(lst ?? NIL);
+  });
+
+  // ---- Higher-order & Meta ----
+  def('SET', ([s, v]) => {
+    if (!s || s.tag !== 'SYM') throw new LispError(`set: bad symbol ${formatLisp(s)}`);
+    env.set(s.name, v ?? NIL);
+    return v ?? NIL;
+  });
+  def('EVAL', async ([expr]) => session.evaluator.evalNode(expr));
+  def('APPLY', async ([fn, argList]) => {
+    const f = session.evaluator.resolveCallable(fn);
+    const args = isNil(argList) ? [] : listToArray(argList);
+    return session.evaluator.applyFn(f, args, fn.name || 'APPLY');
+  });
+  def('MAPCAR', async ([fn, ...lists]) => {
+    const f = session.evaluator.resolveCallable(fn);
+    const arrs = lists.map(l => isNil(l) ? [] : listToArray(l));
+    if (arrs.length === 0) return NIL;
+    const len = Math.min(...arrs.map(a => a.length));
+    const out = [];
+    for (let i = 0; i < len; i++) {
+      out.push(await session.evaluator.applyFn(f, arrs.map(a => a[i]), 'MAPCAR'));
+    }
+    return arrayToList(out);
+  });
+  def('READ', ([str]) => {
+    if (!str || isNil(str)) return NIL;
+    return readOne(strVal(str), '<read>');
+  });
+  def('EXIT', () => { throw new ExitError(); });
+  def('QUIT', () => { throw new ExitError(); });
+  def('ERROR', ([msg]) => {
+    const err = new LispError(msg ? formatLisp(msg, true) : 'error');
+    err.userTriggered = true;
+    throw err;
+  });
+
+  // ---- Strings & Conversions ----
+  def('STRCAT', (args) => makeStr(args.map(a => strVal(a, 'strcat')).join('')));
+  def('STRLEN', (args) => makeInt(args.reduce((acc, a) => acc + strVal(a, 'strlen').length, 0)));
+  def('SUBSTR', ([s, start, len]) => {
+    const str = strVal(s, 'substr');
+    const st = intVal(start, 'substr');
+    if (st < 1) throw new LispError('substr: start index must be >= 1');
+    if (st > str.length) return makeStr('');
+    if (len === undefined) return makeStr(str.slice(st - 1));
+    const l = Math.max(0, intVal(len, 'substr'));
+    return makeStr(str.slice(st - 1, st - 1 + l));
+  });
+  def('STRCASE', ([s, which]) => {
+    const str = strVal(s, 'strcase');
+    return makeStr(isTruthy(which) ? str.toLowerCase() : str.toUpperCase());
+  });
+  def('ITOA', ([n]) => makeStr(String(intVal(n, 'itoa'))));
+  def('ATOI', ([s]) => {
+    const m = strVal(s, 'atoi').trim().match(/^[+-]?\d+/);
+    return makeInt(m ? parseInt(m[0], 10) : 0);
+  });
+  def('ATOF', ([s]) => {
+    const v = parseFloat(strVal(s, 'atof').trim());
+    return makeReal(Number.isFinite(v) ? v : 0.0);
+  });
+  def('ASCII', ([s]) => {
+    const str = strVal(s, 'ascii');
+    return makeInt(str.length ? str.charCodeAt(0) : 0);
+  });
+  def('CHR', ([n]) => makeStr(String.fromCharCode(intVal(n, 'chr'))));
+  def('RTOS', ([n, mode, prec]) => makeStr(formatRtos(
+    numVal(n, 'rtos'),
+    mode ? intVal(mode) : (session.db.getSysvar('LUNITS') ?? 2),
+    prec !== undefined ? intVal(prec) : (session.db.getSysvar('LUPREC') ?? 4)
+  )));
+  def('ANGTOS', ([a, mode, prec]) => makeStr(formatAngtos(
+    numVal(a, 'angtos'),
+    mode !== undefined ? intVal(mode) : (session.db.getSysvar('AUNITS') ?? 0),
+    prec !== undefined ? intVal(prec) : (session.db.getSysvar('AUPREC') ?? 4)
+  )));
+  def('DISTOF', ([s]) => {
+    const v = parseDistof(strVal(s, 'distof'));
+    return v === null ? NIL : makeReal(v);
+  });
+  def('ANGTOF', ([s]) => {
+    const v = parseFloat(strVal(s, 'angtof'));
+    return Number.isFinite(v) ? makeReal((v * Math.PI) / 180) : NIL;
+  });
+  def('WCMATCH', ([s, pat]) => wcmatch(strVal(s, 'wcmatch'), strVal(pat, 'wcmatch')) ? T_SYM : NIL);
+
+  // ---- Geometry Built-ins ----
+  def('DISTANCE', ([p1, p2]) => makeReal(dist3(pointToJs(p1), pointToJs(p2))));
+  def('ANGLE', ([p1, p2]) => {
+    const a = pointToJs(p1), b = pointToJs(p2);
+    return makeReal(normAngle(Math.atan2(b[1] - a[1], b[0] - a[0])));
+  });
+  def('POLAR', ([pt, ang, dist]) => {
+    const p = pointToJs(pt);
+    const a = numVal(ang), d = numVal(dist);
+    return jsToPoint([p[0] + d * Math.cos(a), p[1] + d * Math.sin(a), p[2] || 0]);
+  });
+  def('INTERS', ([p1, p2, p3, p4, onSeg]) => {
+    const a0 = pointToJs(p1), a1 = pointToJs(p2), b0 = pointToJs(p3), b1 = pointToJs(p4);
+    const infinite = onSeg !== undefined && isNil(onSeg);
+    const pts = intersectLineLine2D(a0, a1, b0, b1, infinite, infinite);
+    return pts.length ? jsToPoint(pts[0]) : NIL;
+  });
+  def('TRANS', ([pt, fromArg, toArg, disp]) => {
+    const p = pointToJs(pt);
+    const isDisp = isTruthy(disp) && (!isNum(disp) || disp.value !== 0);
+    const ucs = session.db.getUcs();
+
+    function toWcs(point, spec) {
+      if (isNum(spec)) {
+        if (spec.value === 0) return point;
+        if (spec.value === 1) return ucsToWcs(point, ucs, isDisp);
+        return point;
+      }
+      if (spec.tag === 'ENAME') {
+        const e = session.db.getEntityById(spec.id);
+        const norm = (e && getDxfValue(e.dxf, 210)) || [0, 0, 1];
+        return ocsToWcs(point, norm);
+      }
+      if (spec.tag === 'CONS') {
+        return ocsToWcs(point, pointToJs(spec));
+      }
+      return point;
+    }
+
+    function fromWcs(point, spec) {
+      if (isNum(spec)) {
+        if (spec.value === 0) return point;
+        if (spec.value === 1) return wcsToUcs(point, ucs, isDisp);
+        return point;
+      }
+      if (spec.tag === 'ENAME') {
+        const e = session.db.getEntityById(spec.id);
+        const norm = (e && getDxfValue(e.dxf, 210)) || [0, 0, 1];
+        return wcsToOcs(point, norm);
+      }
+      if (spec.tag === 'CONS') {
+        return wcsToOcs(point, pointToJs(spec));
+      }
+      return point;
+    }
+
+    return jsToPoint(fromWcs(toWcs(p, fromArg), toArg));
+  });
+
+  def('TEXTBOX', ([elist]) => {
+    const items = listToArray(elist);
+    let txt = '', ht = session.db.getSysvar('TEXTSIZE') || 2.5, wfac = 1.0;
+    for (const it of items) {
+      if (it?.tag === 'CONS' && isNum(it.car)) {
+        if (it.car.value === 1 && it.cdr.tag === 'STR') txt = it.cdr.value;
+        if (it.car.value === 40 && isNum(it.cdr)) ht = it.cdr.value;
+        if (it.car.value === 41 && isNum(it.cdr)) wfac = it.cdr.value;
+      }
+    }
+    let width = 0;
+    for (const ch of txt) {
+      if ('iIl1.,;:\'!| '.includes(ch)) width += ht * 0.42 * wfac;
+      else if ('mMwW@%'.includes(ch)) width += ht * 0.85 * wfac;
+      else width += ht * 0.667 * wfac;
+    }
+    return arrayToList([jsToPoint([0, 0, 0]), jsToPoint([width, ht, 0])]);
+  });
+
+  // ---- System Variables & Environment ----
+  // Per Autodesk AutoLISP Reference: getvar and setvar accept both string names ("CLAYER")
+  // and quoted symbols ('CLAYER, 'ERRNO, 'MYDOCUMENTSPREFIX).
+  const sysvarName = (arg, fn) => {
+    if (arg && arg.tag === 'STR') return arg.value.toUpperCase();
+    if (arg && arg.tag === 'SYM') return arg.name.toUpperCase();
+    return strVal(arg, fn).toUpperCase();
+  };
+  def('GETVAR', ([name]) => {
+    const key = sysvarName(name, 'getvar');
+    const val = session.db.getSysvar(key);
+    if (val === undefined) return NIL;
+    if (typeof val === 'string') return makeStr(val);
+    if (Array.isArray(val)) return jsToPoint(val, val.length === 2);
+    if (typeof val === 'number') {
+      const realVars = new Set(['TEXTSIZE', 'DIMSCALE', 'LTSCALE', 'ANGBASE', 'VIEWSIZE', 'CDATE', 'DATE', 'ELEVATION', 'THICKNESS', 'AREA', 'PERIMETER', 'FILLETRAD', 'CHAMFERA', 'CHAMFERB']);
+      return (realVars.has(key) || !Number.isInteger(val)) ? makeReal(val) : makeInt(val);
+    }
+    return NIL;
+  });
+  def('SETVAR', ([name, val]) => {
+    const key = sysvarName(name, 'setvar');
+    let jsVal;
+    if (val.tag === 'STR') jsVal = val.value;
+    else if (isNum(val)) jsVal = val.value;
+    else if (val.tag === 'CONS') jsVal = pointToJs(val);
+    else jsVal = '';
+    session.db.setSysvar(key, jsVal);
+    return val;
+  });
+  def('GETENV', ([k]) => {
+    const key = strVal(k, 'getenv').toUpperCase();
+    return session.envVars.has(key) ? makeStr(session.envVars.get(key)) : NIL;
+  });
+  def('SETENV', ([k, v]) => {
+    const key = strVal(k, 'setenv').toUpperCase();
+    const val = strVal(v, 'setenv');
+    session.envVars.set(key, val);
+    return makeStr(val);
+  });
+  def('MENUCMD', ([expr]) => makeStr(evalDiesel(strVal(expr, 'menucmd'), session.db)));
+  def('LAYOUTLIST', () => arrayToList(
+    [...session.db.layouts.keys()].filter(n => n.toUpperCase() !== 'MODEL').map(makeStr)
+  ));
+
+  // ---- Database Functions ----
+  def('ENTGET', ([en, appList]) => {
+    if (!en || en.tag !== 'ENAME') return NIL;
+    const apps = (appList && !isNil(appList)) ? listToArray(appList).map(a => strVal(a)) : null;
+    return session.db.entgetLisp(en.id, apps);
+  });
+  def('ENTMOD', ([elist]) => {
+    if (isNil(elist)) return NIL;
+    const rec = session.db.entmodLisp(elist);
+    return rec ? elist : NIL;
+  });
+  def('ENTMAKE', ([elist]) => {
+    if (isNil(elist)) return NIL;
+    const rec = session.db.entmakeLisp(elist);
+    return rec ? elist : NIL;
+  });
+  def('ENTMAKEX', ([elist]) => {
+    if (isNil(elist)) return NIL;
+    const rec = session.db.entmakeLisp(elist);
+    return rec ? makeEname(rec.id) : NIL;
+  });
+  def('ENTDEL', ([en]) => {
+    if (!en || en.tag !== 'ENAME') throw new LispError('entdel: bad argument type');
+    const rec = session.db.entdel(en.id, false);
+    return rec ? en : NIL;
+  });
+  def('ENTNEXT', ([en]) => {
+    const next = session.db.entnext(en && en.tag === 'ENAME' ? en.id : null);
+    return next ? makeEname(next.id) : NIL;
+  });
+  def('ENTLAST', () => {
+    const last = session.db.entlast();
+    return last ? makeEname(last.id) : NIL;
+  });
+  def('ENTUPD', ([en]) => en ?? NIL);
+  def('HANDENT', ([h]) => {
+    const rec = session.db.getEntityByHandle(strVal(h, 'handent'));
+    return rec && !rec.deleted ? makeEname(rec.id) : NIL;
+  });
+  def('REGAPP', ([name]) => {
+    const nm = strVal(name, 'regapp');
+    session.db.registerAppId(nm);
+    return makeStr(nm);
+  });
+  def('SNVALID', ([name]) => {
+    const s = strVal(name, 'snvalid');
+    if (!s || /[<>\/\\":;?*|,=`]/.test(s)) return NIL;
+    return T_SYM;
+  });
+
+  // Symbol tables
+  def('TBLSEARCH', ([tblName, symName, setNext]) => {
+    const t = strVal(tblName, 'tblsearch').toUpperCase();
+    const tbl = session.db.tables[t];
+    if (!tbl) return NIL;
+    const key = strVal(symName, 'tblsearch').toUpperCase();
+    const rec = tbl.get(key);
+    if (!rec) return NIL;
+    if (isTruthy(setNext)) {
+      const keys = [...tbl.keys()];
+      session.db.tableIterators.set(t, { keys, index: keys.indexOf(key) + 1 });
+    }
+    return session.db.entgetLisp(rec.id);
+  });
+  def('TBLNEXT', ([tblName, rewind]) => {
+    const t = strVal(tblName, 'tblnext').toUpperCase();
+    const tbl = session.db.tables[t];
+    if (!tbl) return NIL;
+    let it = session.db.tableIterators.get(t);
+    if (isTruthy(rewind) || !it) {
+      it = { keys: [...tbl.keys()], index: 0 };
+      session.db.tableIterators.set(t, it);
+    }
+    if (it.index >= it.keys.length) return NIL;
+    const rec = tbl.get(it.keys[it.index++]);
+    return rec ? session.db.entgetLisp(rec.id) : NIL;
+  });
+  def('TBLOBJNAME', ([tblName, symName]) => {
+    const t = strVal(tblName, 'tblobjname').toUpperCase();
+    const tbl = session.db.tables[t];
+    if (!tbl) return NIL;
+    const rec = tbl.get(strVal(symName, 'tblobjname').toUpperCase());
+    return rec ? makeEname(rec.id) : NIL;
+  });
+
+  // Dictionaries
+  def('NAMEDOBJDICT', () => makeEname(session.db.namedObjDictId));
+  def('DICTSEARCH', ([dictEn, key]) => {
+    if (!dictEn || dictEn.tag !== 'ENAME') return NIL;
+    const dict = session.db.dictionaries.get(dictEn.id);
+    if (!dict) return NIL;
+    const entry = dict.entries.get(strVal(key).toUpperCase());
+    return entry ? session.db.entgetLisp(entry.enameId) : NIL;
+  });
+  def('DICTNEXT', ([dictEn, rewind]) => {
+    if (!dictEn || dictEn.tag !== 'ENAME') return NIL;
+    const dict = session.db.dictionaries.get(dictEn.id);
+    if (!dict) return NIL;
+    if (isTruthy(rewind) || !dict._iter) dict._iter = { vals: [...dict.entries.values()], idx: 0 };
+    if (dict._iter.idx >= dict._iter.vals.length) return NIL;
+    return session.db.entgetLisp(dict._iter.vals[dict._iter.idx++].enameId);
+  });
+
+  // ---- Selection Sets ----
+  def('SSADD', ([en, ss]) => {
+    if (!en || isNil(en)) return makePickset([]);
+    if (en.tag === 'ENAME') {
+      const target = (ss && ss.tag === 'PICKSET') ? ss : makePickset([]);
+      if (!target.ids.includes(en.id)) target.ids.push(en.id);
+      return target;
+    }
+    throw new LispError('ssadd: bad argument type');
+  });
+  def('SSDEL', ([en, ss]) => {
+    if (!en || en.tag !== 'ENAME' || !ss || ss.tag !== 'PICKSET') throw new LispError('ssdel: bad argument type');
+    ss.ids = ss.ids.filter(id => id !== en.id);
+    return ss;
+  });
+  def('SSLENGTH', ([ss]) => {
+    if (!ss || ss.tag !== 'PICKSET') throw new LispError('sslength: bad argument type');
+    return makeInt(ss.ids.length);
+  });
+  def('SSNAME', ([ss, idx]) => {
+    if (!ss || ss.tag !== 'PICKSET') throw new LispError('ssname: bad argument type');
+    const i = intVal(idx, 'ssname');
+    if (i < 0 || i >= ss.ids.length) return NIL;
+    return makeEname(ss.ids[i]);
+  });
+  def('SSMEMB', ([en, ss]) => {
+    if (!en || en.tag !== 'ENAME' || !ss || ss.tag !== 'PICKSET') return NIL;
+    return ss.ids.includes(en.id) ? en : NIL;
+  });
+  def('SSSETFIRST', ([grips, pickfirst]) => {
+    const src = (pickfirst && pickfirst.tag === 'PICKSET') ? pickfirst : ((grips && grips.tag === 'PICKSET') ? grips : null);
+    session.db.impliedSelection = src ? [...src.ids] : [];
+    return arrayToList([NIL, src || NIL]);
+  });
+  def('SSGETFIRST', () => {
+    const ps = session.db.impliedSelection.length ? makePickset(session.db.impliedSelection) : NIL;
+    return arrayToList([NIL, ps]);
+  });
+
+  def('SSGET', async (args) => {
+    const db = session.db;
+    let modeStr = '';
+    let pt1 = null, pt2 = null, ptList = null, filterLisp = NIL;
+
+    // Parse overloaded ssget signatures:
+    // (ssget), (ssget filter), (ssget mode), (ssget mode filter),
+    // (ssget mode pt1 [pt2] [filter]), (ssget pt [filter])
+    let pos = 0;
+    if (pos < args.length && args[pos].tag === 'STR') {
+      modeStr = args[pos++].value;
+    } else if (pos < args.length && args[pos].tag === 'CONS') {
+      // Distinguish point vs filter list (filter elements are pairs whose car is INT!)
+      if (isNum(args[pos].car)) {
+        pt1 = ucsToWcs(pointToJs(args[pos++]), db.getUcs(), false);
+        modeStr = '_:E';
+      } else {
+        filterLisp = args[pos++];
+      }
+    }
+
+    const mode = parseSsgetMode(modeStr);
+    if (mode.window || mode.crossing) {
+      if (pos < args.length && args[pos].tag === 'CONS' && isNum(args[pos].car)) {
+        pt1 = ucsToWcs(pointToJs(args[pos++]), db.getUcs(), false);
+      }
+      if (pos < args.length && args[pos].tag === 'CONS' && isNum(args[pos].car)) {
+        pt2 = ucsToWcs(pointToJs(args[pos++]), db.getUcs(), false);
+      }
+    } else if (mode.wPoly || mode.cPoly || mode.fence) {
+      if (pos < args.length && args[pos].tag === 'CONS') {
+        ptList = listToArray(args[pos++]).map(p => ucsToWcs(pointToJs(p), db.getUcs(), false));
+      }
+    } else if (modeStr && pos < args.length && args[pos].tag === 'CONS' && isNum(args[pos].car)) {
+      pt1 = ucsToWcs(pointToJs(args[pos++]), db.getUcs(), false);
+    }
+
+    if (pos < args.length && !isNil(args[pos])) {
+      filterLisp = args[pos++];
+    }
+
+    const filterFn = compileFilter(filterLisp);
+    const curSpace = db.getSysvar('TILEMODE') === 1 ? 'Model' : (db.getSysvar('CTAB') || 'Layout1');
+    const allTop = db.isInBlockEditor() ? db.getBlockEditorEntities() : db.getTopLevelEntities();
+
+    let selected = [];
+    if (mode.allDb) {
+      selected = allTop.filter(filterFn);
+    } else if (mode.allNonFrozen) {
+      selected = allTop.filter(e => !db.isLayerFrozen(getDxfValue(e.dxf, 8)) && filterFn(e));
+    } else if (mode.implied) {
+      if (db.getSysvar('PICKFIRST') !== 0 && db.impliedSelection.length > 0) {
+        selected = db.impliedSelection
+          .map(id => db.getEntityById(id))
+          .filter(e => e && !e.deleted && filterFn(e));
+      }
+    } else if (mode.last) {
+      const last = db.entlast();
+      if (last && filterFn(last)) selected = [last];
+    } else if (mode.previous) {
+      selected = db.previousSelection
+        .map(id => db.getEntityById(id))
+        .filter(e => e && !e.deleted && filterFn(e));
+    } else if (mode.window || mode.crossing) {
+      selected = allTop.filter(e =>
+        e.space.toUpperCase() === curSpace.toUpperCase() &&
+        db.isLayerVisible(getDxfValue(e.dxf, 8)) &&
+        (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) &&
+        pt1 && pt2 && entityInBox(e, pt1, pt2, mode.crossing, db) &&
+        filterFn(e)
+      );
+    } else if (mode.wPoly || mode.cPoly) {
+      selected = allTop.filter(e =>
+        e.space.toUpperCase() === curSpace.toUpperCase() &&
+        db.isLayerVisible(getDxfValue(e.dxf, 8)) &&
+        ptList && entityInPolygon(e, ptList, mode.cPoly, db) &&
+        filterFn(e)
+      );
+    } else if (mode.fence) {
+      selected = allTop.filter(e =>
+        e.space.toUpperCase() === curSpace.toUpperCase() &&
+        db.isLayerVisible(getDxfValue(e.dxf, 8)) &&
+        ptList && entityHitByFence(e, ptList, db) &&
+        filterFn(e)
+      );
+    } else if (pt1) {
+      const tol = (db.getSysvar('VIEWSIZE') || 200) * 0.025;
+      selected = allTop.filter(e =>
+        e.space.toUpperCase() === curSpace.toUpperCase() &&
+        db.isLayerVisible(getDxfValue(e.dxf, 8)) &&
+        (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) &&
+        entityNearPoint(e, pt1, tol, db) && filterFn(e)
+      );
+      if (mode.single && selected.length > 1) selected = [selected[0]];
+    } else {
+      // Interactive selection: if PICKFIRST=1 and implied selection exists (and not single-pick forced), AutoCAD consumes implied selection!
+      if (!mode.single && !mode.singlePickPoint && db.getSysvar('PICKFIRST') !== 0 && db.impliedSelection.length > 0) {
+        selected = db.impliedSelection
+          .map(id => db.getEntityById(id))
+          .filter(e => e && !e.deleted && (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) && filterFn(e));
+        db.impliedSelection = [];
+      } else {
+        const eligible = allTop.filter(e =>
+          e.space.toUpperCase() === curSpace.toUpperCase() &&
+          db.isLayerVisible(getDxfValue(e.dxf, 8)) &&
+          (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) &&
+          filterFn(e)
+        );
+        const resp = await session.host.prompt({
+          kind: 'SSGET',
+          mode: modeStr,
+          single: mode.single,
+          excludeLocked: mode.excludeLocked,
+          eligibleIds: eligible.map(e => e.id),
+          prompt: mode.single ? 'Select object:' : 'Select objects:'
+        });
+        if (resp?.cancelled) throw new CancelError();
+        if (resp === 'ALL' || resp?.all) {
+          selected = eligible;
+        } else if (Array.isArray(resp?.ids)) {
+          selected = resp.ids
+            .map(id => db.getEntityById(id))
+            .filter(e => e && !e.deleted && (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) && filterFn(e));
+        } else if (resp?.handles) {
+          selected = resp.handles
+            .map(h => db.getEntityByHandle(h))
+            .filter(e => e && !e.deleted && (!mode.excludeLocked || !db.isLayerLocked(getDxfValue(e.dxf, 8))) && filterFn(e));
+        } else if (resp?.point) {
+          const wpt = ucsToWcs(resp.point, db.getUcs(), false);
+          const tol = (db.getSysvar('VIEWSIZE') || 200) * 0.04;
+          selected = eligible.filter(e => entityNearPoint(e, wpt, tol, db));
+        } else {
+          selected = [];
+        }
+        if (mode.single && selected.length > 1) selected = [selected[0]];
+      }
+    }
+
+    if (selected.length === 0) return NIL;
+    const ids = selected.map(e => e.id);
+    db.previousSelection = ids;
+    return makePickset(ids);
+  });
+
+  // ---- Interactive Prompt & Console Functions ----
+  def('PRINC', ([v, fd]) => {
+    if (v === undefined) return makeStr('');
+    const s = formatLisp(v, true);
+    if (fd && fd.tag === 'FILE') session.vfs.writeLine(fd.id, s);
+    else session.print(s);
+    return v;
+  });
+  def('PRIN1', ([v, fd]) => {
+    if (v === undefined) return makeStr('');
+    const s = formatLisp(v, false);
+    if (fd && fd.tag === 'FILE') session.vfs.writeLine(fd.id, s);
+    else session.print(s);
+    return v;
+  });
+  def('PRINT', ([v, fd]) => {
+    const s = '\n' + formatLisp(v ?? NIL, false) + ' ';
+    if (fd && fd.tag === 'FILE') session.vfs.writeLine(fd.id, s);
+    else session.print(s);
+    return v ?? NIL;
+  });
+  def('PROMPT', ([s]) => { session.print(strVal(s, 'prompt')); return NIL; });
+  def('TERPRI', () => { session.print('\n'); return NIL; });
+  def('ALERT', ([s]) => { session.print(`\n[ALERT] ${strVal(s, 'alert')}\n`); return NIL; });
+  def('TEXTSCR', () => NIL);
+  def('TEXTPAGE', () => NIL);
+  def('GRAPHSCR', () => NIL);
+  def('REDRAW', () => { session.transientGraphics = []; return NIL; });
+  def('VMON', () => NIL);
+  def('TRACE', (args) => {
+    let last = NIL;
+    for (const a of args) {
+      const nm = a?.tag === 'SYM' ? a.name : (a?.name || null);
+      if (nm) { session.tracedFunctions.add(nm.toUpperCase()); last = sym(nm.toUpperCase()); }
+    }
+    return last;
+  });
+  def('UNTRACE', (args) => {
+    let last = NIL;
+    for (const a of args) {
+      const nm = a?.tag === 'SYM' ? a.name : (a?.name || null);
+      if (nm) { session.tracedFunctions.delete(nm.toUpperCase()); last = sym(nm.toUpperCase()); }
+    }
+    return last;
+  });
+  // Default AutoCAD *error* handler (Autodesk AutoLISP Reference): bound at session start so
+  // routines can save `(setq olderr *error*)` and call `(*error* msg)` or `(olderr msg)`.
+  def('*ERROR*', ([msg]) => {
+    const s = msg && msg.tag === 'STR' ? msg.value : '';
+    if (s && !/cancel|quit|exit/i.test(s)) {
+      session.print(`\nerror: ${s}`);
+    }
+    return NIL;
+  });
+
+  def('INITGET', ([bits, kwords]) => {
+    let b = 0, kw = '';
+    if (bits && isNum(bits)) {
+      b = bits.value;
+      if (kwords && kwords.tag === 'STR') kw = kwords.value;
+    } else if (bits && bits.tag === 'STR') {
+      kw = bits.value;
+    }
+    session.initget = { bits: b, keywords: kw };
+    return NIL;
+  });
+
+  function consumeInitget() {
+    const ig = session.initget || { bits: 0, keywords: '' };
+    session.initget = { bits: 0, keywords: '' };
+    return ig;
+  }
+
+  def('GETPOINT', async (args) => {
+    const ig = consumeInitget();
+    let basePt = null, prompt = 'Specify point: ';
+    if (args.length === 1) {
+      if (args[0].tag === 'STR') prompt = args[0].value;
+      else if (args[0].tag === 'CONS') basePt = pointToJs(args[0]);
+    } else if (args.length >= 2) {
+      basePt = pointToJs(args[0]);
+      if (args[1].tag === 'STR') prompt = args[1].value;
+    }
+    session.print(prompt);
+    const resp = await session.host.prompt({ kind: 'GETPOINT', prompt, basePt, initget: ig });
+    if (resp?.cancelled) throw new CancelError();
+    if (resp === null || resp === undefined || resp.empty) {
+      if (ig.bits & 1) throw new LispError('Null input disallowed by initget');
+      return NIL;
+    }
+    if (typeof resp === 'string' || resp.keyword !== undefined) {
+      const kw = matchKeyword(resp.keyword ?? resp, ig.keywords);
+      if (kw) return makeStr(kw);
+      if (ig.bits & 128) return makeStr(String(resp.keyword ?? resp));
+      return NIL;
+    }
+    const pt = Array.isArray(resp) ? resp : resp.point;
+    return pt ? jsToPoint(pt) : NIL;
+  });
+
+  def('GETCORNER', async ([basePt, promptArg]) => {
+    const ig = consumeInitget();
+    const pt0 = pointToJs(basePt);
+    const prompt = promptArg?.tag === 'STR' ? promptArg.value : 'Specify opposite corner: ';
+    session.print(prompt);
+    const resp = await session.host.prompt({ kind: 'GETCORNER', prompt, basePt: pt0, initget: ig });
+    if (resp?.cancelled) throw new CancelError();
+    if (!resp || resp.empty) return NIL;
+    const pt = Array.isArray(resp) ? resp : resp.point;
+    return pt ? jsToPoint(pt) : NIL;
+  });
+
+  def('GETKWORD', async ([promptArg]) => {
+    const ig = consumeInitget();
+    const prompt = promptArg?.tag === 'STR' ? promptArg.value : '';
+    if (prompt) session.print(prompt);
+    const resp = await session.host.prompt({ kind: 'GETKWORD', prompt, initget: ig });
+    if (resp?.cancelled) throw new CancelError();
+    const raw = typeof resp === 'string' ? resp : (resp?.value ?? resp?.keyword ?? '');
+    if (!raw) return NIL;
+    const matched = matchKeyword(raw, ig.keywords);
+    return makeStr(matched || raw);
+  });
+
+  def('GETSTRING', async (args) => {
+    consumeInitget();
+    let allowSpaces = false, prompt = '';
+    if (args.length === 1) {
+      if (args[0].tag === 'STR') prompt = args[0].value;
+      else allowSpaces = isTruthy(args[0]);
+    } else if (args.length >= 2) {
+      allowSpaces = isTruthy(args[0]);
+      if (args[1].tag === 'STR') prompt = args[1].value;
+    }
+    if (prompt) session.print(prompt);
+    const resp = await session.host.prompt({ kind: 'GETSTRING', prompt, allowSpaces });
+    if (resp?.cancelled) throw new CancelError();
+    if (resp === null || resp === undefined || resp.empty) return makeStr('');
+    return makeStr(typeof resp === 'string' ? resp : String(resp.value ?? ''));
+  });
+
+  def('GETINT', async ([promptArg]) => {
+    const ig = consumeInitget();
+    const prompt = promptArg?.tag === 'STR' ? promptArg.value : '';
+    if (prompt) session.print(prompt);
+    const resp = await session.host.prompt({ kind: 'GETINT', prompt, initget: ig });
+    if (resp?.cancelled) throw new CancelError();
+    if (resp === null || resp === undefined || resp.empty) return NIL;
+    const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword) : resp;
+    if (typeof raw === 'string') {
+      const kw = matchKeyword(raw, ig.keywords);
+      if (kw) return makeStr(kw);
+      const n = parseInt(raw, 10);
+      if (!Number.isNaN(n)) return makeInt(n);
+      return NIL;
+    }
+    return makeInt(raw);
+  });
+
+  def('GETREAL', async ([promptArg]) => {
+    const ig = consumeInitget();
+    const prompt = promptArg?.tag === 'STR' ? promptArg.value : '';
+    if (prompt) session.print(prompt);
+    const resp = await session.host.prompt({ kind: 'GETREAL', prompt, initget: ig });
+    if (resp?.cancelled) throw new CancelError();
+    if (resp === null || resp === undefined || resp.empty) return NIL;
+    const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword) : resp;
+    if (typeof raw === 'string') {
+      const kw = matchKeyword(raw, ig.keywords);
+      if (kw) return makeStr(kw);
+      const n = parseFloat(raw);
+      if (Number.isFinite(n)) return makeReal(n);
+      return NIL;
+    }
+    return makeReal(raw);
+  });
+
+  def('GETDIST', async (args) => {
+    const ig = consumeInitget();
+    let basePt = null, prompt = '';
+    if (args.length === 1) {
+      if (args[0].tag === 'STR') prompt = args[0].value;
+      else if (args[0].tag === 'CONS') basePt = pointToJs(args[0]);
+    } else if (args.length >= 2) {
+      basePt = pointToJs(args[0]);
+      if (args[1].tag === 'STR') prompt = args[1].value;
+    }
+    if (prompt) session.print(prompt);
+    const resp = await session.host.prompt({ kind: 'GETDIST', prompt, basePt, initget: ig });
+    if (resp?.cancelled) throw new CancelError();
+    if (resp === null || resp === undefined || resp.empty) return NIL;
+    const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword ?? resp.point) : resp;
+    if (Array.isArray(raw) && basePt) return makeReal(dist3(basePt, raw));
+    if (typeof raw === 'string') {
+      const kw = matchKeyword(raw, ig.keywords);
+      if (kw) return makeStr(kw);
+      const n = parseDistof(raw);
+      if (n !== null) return makeReal(n);
+      return NIL;
+    }
+    return makeReal(raw);
+  });
+
+  def('GETANGLE', async (args) => {
+    const ig = consumeInitget();
+    let basePt = null, prompt = '';
+    if (args.length === 1) {
+      if (args[0].tag === 'STR') prompt = args[0].value;
+      else if (args[0].tag === 'CONS') basePt = pointToJs(args[0]);
+    } else if (args.length >= 2) {
+      basePt = pointToJs(args[0]);
+      if (args[1].tag === 'STR') prompt = args[1].value;
+    }
+    if (prompt) session.print(prompt);
+    const resp = await session.host.prompt({ kind: 'GETANGLE', prompt, basePt, initget: ig });
+    if (resp?.cancelled) throw new CancelError();
+    if (resp === null || resp === undefined || resp.empty) return NIL;
+    const raw = typeof resp === 'object' ? (resp.value ?? resp.point) : resp;
+    if (Array.isArray(raw) && basePt) return makeReal(normAngle(Math.atan2(raw[1] - basePt[1], raw[0] - basePt[0])));
+    return makeReal((Number(raw) * Math.PI) / 180);
+  });
+
+  def('ENTSEL', async ([promptArg]) => {
+    const ig = consumeInitget();
+    const prompt = promptArg?.tag === 'STR' ? promptArg.value : '\nSelect object: ';
+    session.print(prompt);
+    const resp = await session.host.prompt({ kind: 'ENTSEL', prompt, initget: ig });
+    if (resp?.cancelled) throw new CancelError();
+    if (!resp || resp.empty || resp.enter) {
+      session.db.setSysvar('ERRNO', resp?.enter ? 52 : (resp?.errno ?? 7));
+      return NIL;
+    }
+    if (typeof resp === 'string' || resp.keyword) {
+      const kw = matchKeyword(resp.keyword ?? resp, ig.keywords);
+      if (kw) return makeStr(kw);
+    }
+    let ent = null;
+    if (resp.id !== undefined) ent = session.db.getEntityById(resp.id);
+    else if (resp.handle) ent = session.db.getEntityByHandle(resp.handle);
+    else if (resp.point) {
+      const wpt = ucsToWcs(resp.point, session.db.getUcs(), false);
+      const tol = (session.db.getSysvar('VIEWSIZE') || 200) * 0.04;
+      ent = session.db.getTopLevelEntities().find(e => entityNearPoint(e, wpt, tol, session.db));
+    }
+    if (!ent || ent.deleted) {
+      session.db.setSysvar('ERRNO', 7);
+      return NIL;
+    }
+    const pickPt = resp.point || getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    return arrayToList([makeEname(ent.id), jsToPoint(pickPt)]);
+  });
+
+  def('NENTSEL', async ([promptArg]) => {
+    const ig = consumeInitget();
+    const prompt = promptArg?.tag === 'STR' ? promptArg.value : '\nSelect nested object: ';
+    session.print(prompt);
+    const resp = await session.host.prompt({ kind: 'NENTSEL', prompt, initget: ig });
+    if (resp?.cancelled) throw new CancelError();
+    if (!resp || resp.empty || resp.enter) {
+      session.db.setSysvar('ERRNO', resp?.enter ? 52 : (resp?.errno ?? 7));
+      return NIL;
+    }
+    if (typeof resp === 'string' || resp.keyword) {
+      const kw = matchKeyword(resp.keyword ?? resp, ig.keywords);
+      if (kw) return makeStr(kw);
+    }
+    const ent = resp.id !== undefined ? session.db.getEntityById(resp.id)
+      : (resp.entityId !== undefined ? session.db.getEntityById(resp.entityId)
+      : (resp.handle ? session.db.getEntityByHandle(resp.handle) : null));
+    if (!ent || ent.deleted) {
+      session.db.setSysvar('ERRNO', 7);
+      return NIL;
+    }
+    const pickPt = resp.point || getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    if (resp.nested || (Array.isArray(resp.parents) && resp.parents.length > 0) || ent.parentId) {
+      const mat4x3 = [
+        [1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 0]
+      ].map(r => arrayToList(r.map(makeReal)));
+      const parentIds = Array.isArray(resp.parents) && resp.parents.length > 0
+        ? resp.parents
+        : (ent.parentId ? [ent.parentId] : [ent.id]);
+      return arrayToList([makeEname(ent.id), jsToPoint(pickPt), arrayToList(mat4x3), arrayToList(parentIds.map(makeEname))]);
+    }
+    return arrayToList([makeEname(ent.id), jsToPoint(pickPt)]);
+  });
+
+  def('GRREAD', async ([track, allkeys, curtype]) => {
+    const resp = await session.host.prompt({
+      kind: 'GRREAD',
+      track: isTruthy(track),
+      allkeys: allkeys ? numVal(allkeys) : 0,
+      curtype: curtype ? numVal(curtype) : 0
+    });
+    if (resp?.cancelled) throw new CancelError();
+    if (Array.isArray(resp)) {
+      const code = resp[0];
+      const val = Array.isArray(resp[1]) ? jsToPoint(resp[1]) : makeInt(resp[1]);
+      return arrayToList([makeInt(code), val]);
+    }
+    if (resp && typeof resp === 'object') {
+      if (resp.empty) return arrayToList([makeInt(2), makeInt(13)]);
+      const code = resp.code ?? resp.type ?? 3;
+      const rawVal = resp.value !== undefined ? resp.value : (resp.point !== undefined ? resp.point : (resp.key !== undefined ? resp.key : 13));
+      const val = Array.isArray(rawVal) ? jsToPoint(rawVal) : makeInt(rawVal);
+      return arrayToList([makeInt(code), val]);
+    }
+    throw new CancelError();
+  });
+
+  def('GRDRAW', ([from, to, color, highlight]) => {
+    const p1 = ucsToWcs(pointToJs(from), session.db.getUcs(), false);
+    const p2 = ucsToWcs(pointToJs(to), session.db.getUcs(), false);
+    const c = intVal(color, 'grdraw');
+    if (c === 0) {
+      // AutoCAD grdraw with color 0 erases matching transient segment
+      session.transientGraphics = session.transientGraphics.filter(g =>
+        !(dist2(g.p1, p1) < 1e-6 && dist2(g.p2, p2) < 1e-6)
+      );
+    } else {
+      session.transientGraphics.push({ kind: 'LINE', p1, p2, color: c, highlight: isTruthy(highlight) });
+    }
+    session.emitGraphics?.();
+    return NIL;
+  });
+
+  def('GRVECS', ([vlist]) => {
+    const items = listToArray(vlist);
+    let col = 7;
+    let i = 0;
+    while (i < items.length) {
+      if (isNum(items[i])) {
+        col = items[i++].value;
+      } else if (i + 1 < items.length && items[i].tag === 'CONS' && items[i + 1].tag === 'CONS') {
+        const p1 = ucsToWcs(pointToJs(items[i]), session.db.getUcs(), false);
+        const p2 = ucsToWcs(pointToJs(items[i + 1]), session.db.getUcs(), false);
+        session.transientGraphics.push({ kind: 'LINE', p1, p2, color: col });
+        i += 2;
+      } else {
+        i++;
+      }
+    }
+    session.emitGraphics?.();
+    return NIL;
+  });
+
+  def('GETFILED', async ([title, defPath, ext, flags]) => {
+    const resp = await session.host.prompt({
+      kind: 'GETFILED',
+      title: strVal(title, 'getfiled'),
+      defaultPath: defPath?.tag === 'STR' ? defPath.value : '',
+      ext: ext?.tag === 'STR' ? ext.value : '',
+      flags: flags ? intVal(flags) : 0
+    });
+    if (!resp || resp.cancelled || resp.empty) return NIL;
+    return makeStr(typeof resp === 'string' ? resp : (resp.path || resp.value || ''));
+  });
+
+  // ---- Native AutoCAD Commands ----
+  def('COMMAND', async (args) => executeNativeCommand(session, args, false));
+  def('COMMAND-S', async (args) => executeNativeCommand(session, args, false));
+  def('VL-CMDF', async (args) => executeNativeCommand(session, args, true));
+
+  // ---- Virtual File System I/O ----
+  def('OPEN', ([fpath, mode, enc]) => {
+    const id = session.vfs.open(strVal(fpath, 'open'), strVal(mode, 'open'), enc && enc.tag === 'STR' ? enc.value : null);
+    return id === null ? NIL : makeFileDesc(id);
+  });
+  def('CLOSE', ([fd]) => {
+    if (!fd || fd.tag !== 'FILE') return NIL;
+    session.vfs.close(fd.id);
+    return NIL;
+  });
+  def('READ-LINE', ([fd]) => {
+    if (!fd || fd.tag !== 'FILE') throw new LispError('read-line: bad file descriptor');
+    const ln = session.vfs.readLine(fd.id);
+    return ln === null ? NIL : makeStr(ln);
+  });
+  def('WRITE-LINE', ([str, fd]) => {
+    const s = strVal(str, 'write-line');
+    if (fd && fd.tag === 'FILE') session.vfs.writeLine(fd.id, s);
+    else session.print(s + '\n');
+    return makeStr(s);
+  });
+  def('FINDFILE', ([name]) => {
+    const found = session.vfs.findFile(strVal(name, 'findfile'));
+    return found ? makeStr(found) : NIL;
+  });
+  def('LOAD', async ([fpath, onFail]) => {
+    let target = strVal(fpath, 'load');
+    let found = session.vfs.findFile(target);
+    if (!found && !target.toLowerCase().endsWith('.lsp')) found = session.vfs.findFile(target + '.lsp');
+    if (!found) {
+      if (onFail !== undefined) return onFail;
+      throw new LispError(`LOAD failed: "${target}" not found in virtual filesystem`);
+    }
+    const src = session.vfs.readFile(found);
+    return session.evaluator.evalSource(src, found);
+  });
+  def('STARTAPP', ([app, ...rest]) => {
+    const appStr = strVal(app, 'startapp');
+    const argStr = rest.map(a => a && a.tag === 'STR' ? a.value : formatLisp(a, true)).join(' ');
+    // Sandboxed: record external launch request without ever spawning a host OS process!
+    session.recordedExternalCalls.push({ kind: 'startapp', app: appStr, arg: argStr });
+    return makeInt(1);
+  });
+
+  // ---- DCL Dialog Functions ----
+  def('LOAD_DIALOG', ([fpath]) => makeInt(session.dcl.loadDialog(session.vfs, strVal(fpath, 'load_dialog'))));
+  def('NEW_DIALOG', ([dlgName, dclId]) => session.dcl.newDialog(strVal(dlgName), intVal(dclId)) ? T_SYM : NIL);
+  def('UNLOAD_DIALOG', ([dclId]) => { session.dcl.unloadDialog(intVal(dclId)); return NIL; });
+  def('START_LIST', ([key, op, idx]) => {
+    const k = session.dcl.startList(strVal(key), op ? intVal(op) : 3, idx ? intVal(idx) : 0);
+    return k ? makeStr(k) : NIL;
+  });
+  def('ADD_LIST', ([s]) => {
+    const v = session.dcl.addList(strVal(s));
+    return v !== null ? makeStr(v) : NIL;
+  });
+  def('END_LIST', () => { session.dcl.endList(); return NIL; });
+  def('ACTION_TILE', ([key, expr]) => session.dcl.actionTile(strVal(key), strVal(expr)) ? T_SYM : NIL);
+  def('SET_TILE', ([key, val]) => makeStr(session.dcl.setTile(strVal(key), strVal(val))));
+  def('GET_TILE', ([key]) => makeStr(session.dcl.getTile(strVal(key))));
+  def('MODE_TILE', ([key, mode]) => { session.dcl.modeTile(strVal(key), intVal(mode)); return NIL; });
+  def('CLIENT_DATA_TILE', ([key, data]) => { session.dcl.clientDataTile(strVal(key), strVal(data)); return NIL; });
+  def('DONE_DIALOG', ([status]) => {
+    const pt = session.dcl.doneDialog(status !== undefined ? intVal(status) : 0);
+    return jsToPoint(pt, true);
+  });
+  def('TERM_DIALOG', () => { session.dcl.termDialog(); return NIL; });
+  def('START_DIALOG', async () => {
+    const status = await session.dcl.startDialog(session.host, async (actionExpr, dclVars) => {
+      // Bind $key, $value, $data, $reason dynamically in current scope and evaluate action string!
+      const saved = env.pushLocals(['$KEY', '$VALUE', '$DATA', '$REASON']);
+      env.set('$KEY', makeStr(dclVars.$key || ''));
+      env.set('$VALUE', makeStr(dclVars.$value || ''));
+      env.set('$DATA', makeStr(dclVars.$data || ''));
+      env.set('$REASON', makeInt(dclVars.$reason || 1));
+      try {
+        await session.evaluator.evalSource(actionExpr, '<dcl-action>');
+      } finally {
+        env.popLocals(saved);
+      }
+    });
+    return makeInt(status);
+  });
+
+  // ---- Visual LISP (vl-*) Functions ----
+  def('VL-CATCH-ALL-APPLY', async ([fn, argList]) => {
+    try {
+      const f = session.evaluator.resolveCallable(fn);
+      const args = isNil(argList) ? [] : listToArray(argList);
+      return await session.evaluator.applyFn(f, args, fn.name || 'VL-CATCH-ALL-APPLY');
+    } catch (err) {
+      if (err instanceof CancelError || err instanceof ExitError || err instanceof StepLimitError) throw err;
+      if (err instanceof UnsupportedError) {
+        session.unsupportedEncountered.push({ feature: err.feature, detail: err.detail, file: err.file, line: err.line });
+        // Only allow catch-all fallback for explicit optional external integrations (e.g., optional Excel conversion in QTYBASE)
+        if (!err.allowCatchAllFallback) {
+          throw err;
+        }
+        return makeCatchError(err.message, err.feature);
+      }
+      return makeCatchError(err.message || String(err));
+    }
+  });
+  def('VL-CATCH-ALL-ERROR-P', ([v]) => (v && v.tag === 'VL-CATCH-ALL-APPLY-ERROR') ? T_SYM : NIL);
+  def('VL-CATCH-ALL-ERROR-MESSAGE', ([v]) => {
+    if (!v || v.tag !== 'VL-CATCH-ALL-APPLY-ERROR') throw new LispError('bad argument type: VL-CATCH-ALL-APPLY-ERROR');
+    return makeStr(v.message);
+  });
+
+  def('VL-STRING-SEARCH', ([pat, str, startPos]) => {
+    const s = strVal(str, 'vl-string-search');
+    const p = strVal(pat, 'vl-string-search');
+    const pos = s.indexOf(p, startPos ? intVal(startPos) : 0);
+    return pos >= 0 ? makeInt(pos) : NIL;
+  });
+  def('VL-STRING-TRIM', ([chars, str]) => {
+    const set = new Set(strVal(chars));
+    let s = strVal(str);
+    let a = 0, b = s.length;
+    while (a < b && set.has(s[a])) a++;
+    while (b > a && set.has(s[b - 1])) b--;
+    return makeStr(s.slice(a, b));
+  });
+  def('VL-STRING-LEFT-TRIM', ([chars, str]) => {
+    const set = new Set(strVal(chars));
+    let s = strVal(str);
+    let a = 0;
+    while (a < s.length && set.has(s[a])) a++;
+    return makeStr(s.slice(a));
+  });
+  def('VL-STRING-RIGHT-TRIM', ([chars, str]) => {
+    const set = new Set(strVal(chars));
+    let s = strVal(str);
+    let b = s.length;
+    while (b > 0 && set.has(s[b - 1])) b--;
+    return makeStr(s.slice(0, b));
+  });
+  def('VL-STRING-TRANSLATE', ([srcSet, dstSet, str]) => {
+    const src = strVal(srcSet), dst = strVal(dstSet), s = strVal(str);
+    let out = '';
+    for (const ch of s) {
+      const i = src.indexOf(ch);
+      out += (i >= 0 && i < dst.length) ? dst[i] : ch;
+    }
+    return makeStr(out);
+  });
+  def('VL-STRING-SUBST', ([newStr, pat, str, startPos]) => {
+    const s = strVal(str), p = strVal(pat), rep = strVal(newStr);
+    const from = startPos ? intVal(startPos) : 0;
+    const idx = s.indexOf(p, from);
+    if (idx < 0) return makeStr(s);
+    return makeStr(s.slice(0, idx) + rep + s.slice(idx + p.length));
+  });
+  def('VL-STRING->LIST', ([s]) => arrayToList([...strVal(s)].map(c => makeInt(c.charCodeAt(0)))));
+  def('VL-LIST->STRING', ([lst]) => makeStr(listToArray(lst).map(n => String.fromCharCode(intVal(n))).join('')));
+  def('VL-PRINC-TO-STRING', ([v]) => makeStr(formatLisp(v ?? NIL, true)));
+  def('VL-PRIN1-TO-STRING', ([v]) => makeStr(formatLisp(v ?? NIL, false)));
+  def('VL-SYMBOL-NAME', ([s]) => {
+    if (!s || s.tag !== 'SYM') throw new LispError('vl-symbol-name: bad argument type');
+    return makeStr(s.name);
+  });
+
+  def('VL-SORT', async ([lst, cmpFn]) => {
+    if (isNil(lst)) return NIL;
+    const arr = listToArray(lst);
+    const f = cmpFn.tag === 'SYM' ? env.get(cmpFn.name) : cmpFn;
+    // Stable async merge sort (cannot use JS sync Array.prototype.sort with async Lisp comparator!)
+    async function mergeSort(a) {
+      if (a.length <= 1) return a;
+      const mid = a.length >> 1;
+      const left = await mergeSort(a.slice(0, mid));
+      const right = await mergeSort(a.slice(mid));
+      const res = [];
+      let i = 0, j = 0;
+      while (i < left.length && j < right.length) {
+        const lt = await session.evaluator.applyFn(f, [right[j], left[i]], 'VL-SORT');
+        if (isTruthy(lt)) res.push(right[j++]);
+        else res.push(left[i++]);
+      }
+      while (i < left.length) res.push(left[i++]);
+      while (j < right.length) res.push(right[j++]);
+      return res;
+    }
+    const sorted = await mergeSort(arr);
+    // Per Autodesk AutoLISP Reference (vl-sort): duplicate equal elements are eliminated
+    // (e.g. (vl-sort '(3 2 1 3) '<) => (1 2 3)), while non-equal structures (e.g. association pairs
+    // with distinct keys) are retained. Use vl-sort-i to preserve all duplicate indices.
+    const deduped = [];
+    for (const item of sorted) {
+      if (deduped.length === 0 || !lispEqual(deduped[deduped.length - 1], item, 0)) {
+        deduped.push(item);
+      }
+    }
+    return arrayToList(deduped);
+  });
+
+  def('VL-SORT-I', async ([lst, cmpFn]) => {
+    if (isNil(lst)) return NIL;
+    const arr = listToArray(lst).map((val, idx) => ({ val, idx }));
+    const f = cmpFn.tag === 'SYM' ? env.get(cmpFn.name) : cmpFn;
+    async function mergeSort(a) {
+      if (a.length <= 1) return a;
+      const mid = a.length >> 1;
+      const left = await mergeSort(a.slice(0, mid));
+      const right = await mergeSort(a.slice(mid));
+      const res = [];
+      let i = 0, j = 0;
+      while (i < left.length && j < right.length) {
+        const lt = await session.evaluator.applyFn(f, [right[j].val, left[i].val], 'VL-SORT-I');
+        if (isTruthy(lt)) res.push(right[j++]);
+        else res.push(left[i++]);
+      }
+      while (i < left.length) res.push(left[i++]);
+      while (j < right.length) res.push(right[j++]);
+      return res;
+    }
+    return arrayToList((await mergeSort(arr)).map(x => makeInt(x.idx)));
+  });
+
+  def('VL-REMOVE', ([elem, lst]) => {
+    if (isNil(lst)) return NIL;
+    return arrayToList(listToArray(lst).filter(x => !lispEqual(x, elem, 0)));
+  });
+  def('VL-REMOVE-IF', async ([pred, lst]) => {
+    if (isNil(lst)) return NIL;
+    const f = pred.tag === 'SYM' ? env.get(pred.name) : pred;
+    const out = [];
+    for (const x of listToArray(lst)) {
+      if (isNil(await session.evaluator.applyFn(f, [x], 'VL-REMOVE-IF'))) out.push(x);
+    }
+    return arrayToList(out);
+  });
+  def('VL-REMOVE-IF-NOT', async ([pred, lst]) => {
+    if (isNil(lst)) return NIL;
+    const f = pred.tag === 'SYM' ? env.get(pred.name) : pred;
+    const out = [];
+    for (const x of listToArray(lst)) {
+      if (isTruthy(await session.evaluator.applyFn(f, [x], 'VL-REMOVE-IF-NOT'))) out.push(x);
+    }
+    return arrayToList(out);
+  });
+  def('VL-SOME', async ([pred, ...lists]) => {
+    const f = pred.tag === 'SYM' ? env.get(pred.name) : pred;
+    const arrs = lists.map(l => isNil(l) ? [] : listToArray(l));
+    const len = Math.min(...arrs.map(a => a.length));
+    for (let i = 0; i < len; i++) {
+      const r = await session.evaluator.applyFn(f, arrs.map(a => a[i]), 'VL-SOME');
+      if (isTruthy(r)) return r;
+    }
+    return NIL;
+  });
+  def('VL-EVERY', async ([pred, ...lists]) => {
+    const f = pred.tag === 'SYM' ? env.get(pred.name) : pred;
+    const arrs = lists.map(l => isNil(l) ? [] : listToArray(l));
+    const len = Math.min(...arrs.map(a => a.length));
+    for (let i = 0; i < len; i++) {
+      const r = await session.evaluator.applyFn(f, arrs.map(a => a[i]), 'VL-EVERY');
+      if (isNil(r)) return NIL;
+    }
+    return T_SYM;
+  });
+  def('VL-POSITION', ([elem, lst]) => {
+    if (isNil(lst)) return NIL;
+    const idx = listToArray(lst).findIndex(x => lispEqual(x, elem, 0));
+    return idx >= 0 ? makeInt(idx) : NIL;
+  });
+
+  // Visual LISP VFS file helpers
+  def('VL-FILE-DELETE', ([p]) => session.vfs.deleteFile(strVal(p)) ? T_SYM : NIL);
+  def('VL-FILE-DIRECTORY-P', ([p]) => session.vfs.isDirectory(strVal(p)) ? T_SYM : NIL);
+  def('VL-FILE-SIZE', ([p]) => {
+    const st = session.vfs.stat(strVal(p));
+    return st ? makeInt(st.size) : NIL;
+  });
+  def('VL-MKDIR', ([p]) => session.vfs.mkdir(strVal(p)) ? T_SYM : NIL);
+  def('VL-DIRECTORY-FILES', ([dir, pat, mode]) => {
+    const d = dir && dir.tag === 'STR' ? dir.value : 'C:\\SDS_VFS\\WORK';
+    const p = pat && pat.tag === 'STR' ? pat.value : '*';
+    const m = mode && isNum(mode) ? mode.value : 0;
+    const list = session.vfs.listDirectory(d, p, m, (name, pattern) => wcmatch(name.toUpperCase(), pattern.toUpperCase()));
+    return list ? arrayToList(list.map(makeStr)) : NIL;
+  });
+  def('VL-FILENAME-DIRECTORY', ([p]) => makeStr(filenameDirectory(strVal(p))));
+  def('VL-FILENAME-BASE', ([p]) => makeStr(filenameBase(strVal(p))));
+  def('VL-FILENAME-EXTENSION', ([p]) => {
+    const ext = filenameExtension(strVal(p));
+    return ext ? makeStr(ext) : NIL;
+  });
+  def('VL-FILENAME-MKTEMP', ([pat, dir, ext]) => makeStr(session.vfs.mktemp(
+    pat && pat.tag === 'STR' ? pat.value : 'tmp',
+    dir && dir.tag === 'STR' ? dir.value : session.db.getSysvar('TEMPPREFIX'),
+    ext && ext.tag === 'STR' ? ext.value : '.tmp'
+  )));
+  def('VL-FILE-COPY', ([src, dst, append]) => {
+    const n = session.vfs.copyFile(strVal(src, 'vl-file-copy'), strVal(dst, 'vl-file-copy'), isTruthy(append));
+    return n === null ? NIL : makeInt(n);
+  });
+  def('VL-FILE-RENAME', ([src, dst]) => session.vfs.renameFile(strVal(src), strVal(dst)) ? T_SYM : NIL);
+  def('VL-FILE-SYSTIME', ([p]) => {
+    const st = session.vfs.systime(strVal(p));
+    return st ? arrayToList(st.map(makeInt)) : NIL;
+  });
+
+  // ---- Extended Universal AutoLISP & Visual LISP Library ----
+  // Ensures third-party / recreated AutoLISP routines work faithfully online!
+
+  // Symbol & meta introspection
+  def('ATOMS-FAMILY', ([fmt, symList]) => {
+    const asStr = intVal(fmt, 'atoms-family') === 1;
+    const emitSym = (name) => asStr ? makeStr(name) : sym(name);
+    if (symList && !isNil(symList)) {
+      return arrayToList(listToArray(symList).map(s => {
+        const nm = s.tag === 'STR' ? s.value.toUpperCase() : s.tag === 'SYM' ? s.name : '';
+        return env.bindings.has(nm) ? emitSym(nm) : NIL;
+      }));
+    }
+    return arrayToList([...env.bindings.keys()].map(emitSym));
+  });
+  def('DEFUN-Q-LIST-REF', ([fnSym]) => {
+    if (!fnSym || fnSym.tag !== 'SYM') return NIL;
+    const fn = env.get(fnSym.name);
+    if (!fn || fn.tag !== 'USUBR') return NIL;
+    const pList = arrayToList([
+      ...fn.params.map(sym),
+      ...(fn.locals.length ? [sym('/'), ...fn.locals.map(sym)] : [])
+    ]);
+    return cons(pList, arrayToList(fn.body));
+  });
+  def('DEFUN-Q-LIST-SET', ([fnSym, defList]) => {
+    if (!fnSym || fnSym.tag !== 'SYM' || isNil(defList) || defList.tag !== 'CONS') return NIL;
+    const parts = listToArray(defList);
+    const { params, locals } = session.evaluator._parseParamList(parts[0]);
+    const body = parts.slice(1);
+    env.set(fnSym.name, { tag: 'USUBR', name: fnSym.name, params, locals, body, file: '<defun-q>', line: 0 });
+    return fnSym;
+  });
+  def('ACAD_STRLSORT', ([lst]) => {
+    if (isNil(lst)) return NIL;
+    const arr = listToArray(lst).map(x => strVal(x, 'acad_strlsort'));
+    arr.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    return arrayToList(arr.map(makeStr));
+  });
+  def('ACAD_COLORDLG', async ([defaultColor, flag]) => {
+    const defCol = defaultColor && isNum(defaultColor) ? intVal(defaultColor) : 7;
+    const resp = await session.host.prompt({ kind: 'GETINT', prompt: `\nSelect ACI color <${defCol}>: `, defaultValue: defCol });
+    if (!resp || resp.cancelled) return NIL;
+    if (resp.empty) return makeInt(defCol);
+    return makeInt(typeof resp === 'number' ? resp : Number(resp.value ?? defCol));
+  });
+  def('VER', () => makeStr('Visual LISP 2024 (SDS Emulator)'));
+  def('GC', () => NIL);
+  def('ALLOC', ([n]) => makeInt(n && isNum(n) ? intVal(n) : 1024));
+  def('MEM', () => NIL);
+  def('GETCNAME', ([name]) => {
+    const s = strVal(name, 'getcname');
+    return makeStr(s.startsWith('_') ? s.slice(1) : '_' + s);
+  });
+  def('GETORIENT', async (args) => {
+    let basePt = null, promptStr = '\nSpecify angle: ';
+    if (args.length === 1) {
+      if (args[0].tag === 'STR') promptStr = args[0].value;
+      else basePt = pointToJs(args[0]);
+    } else if (args.length >= 2) {
+      basePt = pointToJs(args[0]);
+      promptStr = strVal(args[1]);
+    }
+    const resp = await session.host.prompt({ kind: 'GETANGLE', prompt: promptStr, basePoint: basePt, keywords: session.initget.keywords, bits: session.initget.bits });
+    session.initget = { bits: 0, keywords: '' };
+    if (!resp || resp.cancelled) throw new CancelError('Function cancelled');
+    if (resp.empty) return NIL;
+    if (resp.keyword) return makeStr(resp.keyword);
+    return makeReal(typeof resp === 'number' ? resp : Number(resp.value ?? 0));
+  });
+
+  // Character-level VFS I/O
+  def('READ-CHAR', ([fd]) => {
+    if (!fd || fd.tag !== 'FILE') throw new LispError('read-char: bad file descriptor');
+    const c = session.vfs.readChar(fd.id);
+    return c === null ? NIL : makeInt(c);
+  });
+  def('WRITE-CHAR', ([code, fd]) => {
+    const ch = intVal(code, 'write-char');
+    if (fd && fd.tag === 'FILE') session.vfs.writeChar(ch, fd.id);
+    else session.print(String.fromCharCode(ch));
+    return makeInt(ch);
+  });
+
+  // Dictionary CRUD
+  def('DICTADD', ([dictEname, key, objEname]) => {
+    if (!dictEname || dictEname.tag !== 'ENAME' || !objEname || objEname.tag !== 'ENAME') return NIL;
+    const res = session.db.dictAdd(dictEname.id, strVal(key, 'dictadd'), objEname.id);
+    return res !== null ? makeEname(res) : NIL;
+  });
+  def('DICTREMOVE', ([dictEname, key]) => {
+    if (!dictEname || dictEname.tag !== 'ENAME') return NIL;
+    const res = session.db.dictRemove(dictEname.id, strVal(key, 'dictremove'));
+    return res !== null ? makeEname(res) : NIL;
+  });
+  def('DICTRENAME', ([dictEname, oldKey, newKey]) => {
+    if (!dictEname || dictEname.tag !== 'ENAME') return NIL;
+    const res = session.db.dictRename(dictEname.id, strVal(oldKey), strVal(newKey));
+    return res !== null ? makeStr(res) : NIL;
+  });
+
+  // Nested entity pick with 4x4 transform matrix
+  def('NENTSELP', async (args) => {
+    let promptStr = '\nSelect object: ';
+    let pickPt = null;
+    if (args.length === 1) {
+      if (args[0].tag === 'STR') promptStr = args[0].value;
+      else pickPt = pointToJs(args[0]);
+    } else if (args.length >= 2) {
+      promptStr = strVal(args[0]);
+      pickPt = pointToJs(args[1]);
+    }
+    let entId = null;
+    let pt = pickPt || [0, 0, 0];
+    if (pickPt) {
+      const hit = session.db.getTopLevelEntities().find(e => entityNearPoint(e, pickPt, 2.0, session.db));
+      if (hit) entId = hit.id;
+    } else {
+      const resp = await session.host.prompt({ kind: 'NENTSEL', prompt: promptStr });
+      if (!resp || resp.cancelled) throw new CancelError('Function cancelled');
+      if (resp.empty) return NIL;
+      entId = resp.entityId ?? resp.id ?? null;
+      if (resp.point) pt = resp.point;
+    }
+    if (!entId) return NIL;
+    const ent = session.db.getEntityById(entId);
+    const identMat = [
+      [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]
+    ].map(r => arrayToList(r.map(makeReal)));
+    const parents = ent && ent.parentId ? arrayToList([makeEname(ent.parentId)]) : NIL;
+    return arrayToList([makeEname(entId), jsToPoint(pt), arrayToList(identMat), parents]);
+  });
+
+  // Selection set metadata
+  def('SSNAMEX', ([ss, idx]) => {
+    if (!ss || ss.tag !== 'PICKSET') return NIL;
+    const makeEntry = (id) => arrayToList([makeInt(0), makeEname(id), makeInt(0)]);
+    if (idx !== undefined && !isNil(idx)) {
+      const i = intVal(idx, 'ssnamex');
+      if (i < 0 || i >= ss.ids.length) return NIL;
+      return makeEntry(ss.ids[i]);
+    }
+    return arrayToList(ss.ids.map(makeEntry));
+  });
+
+  // Geometric OSNAP solver
+  def('OSNAP', ([ptLisp, modeStr]) => {
+    const pt = pointToJs(ptLisp);
+    const modes = strVal(modeStr, 'osnap').toUpperCase().split(',').map(s => s.trim().replace(/^_+/, ''));
+    let bestPt = null;
+    let bestD = Infinity;
+    const consider = (cand) => {
+      if (!cand) return;
+      const d = dist3(pt, cand);
+      if (d < bestD) { bestD = d; bestPt = [cand[0], cand[1], cand[2] || 0]; }
+    };
+    const want = (k) => modes.some(m => m.startsWith(k));
+    for (const ent of session.db.getTopLevelEntities()) {
+      const t = getDxfValue(ent.dxf, 0);
+      if (t === 'LINE') {
+        const p0 = getDxfValue(ent.dxf, 10), p1 = getDxfValue(ent.dxf, 11);
+        if (want('END')) { consider(p0); consider(p1); }
+        if (want('MID')) consider([(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, ((p0[2] || 0) + (p1[2] || 0)) / 2]);
+        if (want('NEA') || want('PER')) {
+          const cp = curveClosestPointTo(ent, pt, false, session.db);
+          if (cp) consider(cp.point);
+        }
+      } else if (t === 'CIRCLE' || t === 'ARC') {
+        const c = getDxfValue(ent.dxf, 10), r = getDxfValue(ent.dxf, 40) || 0;
+        if (want('CEN')) consider(c);
+        if (want('QUA')) {
+          for (const a of [0, Math.PI / 2, Math.PI, 1.5 * Math.PI]) consider([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), c[2] || 0]);
+        }
+        if (t === 'ARC' && want('END')) {
+          const sa = getDxfValue(ent.dxf, 50) || 0, ea = getDxfValue(ent.dxf, 51) || 0;
+          consider([c[0] + r * Math.cos(sa), c[1] + r * Math.sin(sa), c[2] || 0]);
+          consider([c[0] + r * Math.cos(ea), c[1] + r * Math.sin(ea), c[2] || 0]);
+        }
+        if (want('NEA')) {
+          const cp = curveClosestPointTo(ent, pt, false, session.db);
+          if (cp) consider(cp.point);
+        }
+      } else if (t === 'LWPOLYLINE') {
+        const { verts, closed, elevation } = extractLwPolyVerts(ent.dxf);
+        if (want('END')) for (const v of verts) consider([v.x, v.y, elevation]);
+        if (want('MID')) {
+          const cnt = closed ? verts.length : verts.length - 1;
+          for (let i = 0; i < cnt; i++) {
+            const a = verts[i], b = verts[(i + 1) % verts.length];
+            consider([(a.x + b.x) / 2, (a.y + b.y) / 2, elevation]);
+          }
+        }
+        if (want('NEA')) {
+          const cp = curveClosestPointTo(ent, pt, false, session.db);
+          if (cp) consider(cp.point);
+        }
+      } else if ((t === 'INSERT' || t === 'TEXT' || t === 'MTEXT') && want('INS')) {
+        consider(getDxfValue(ent.dxf, 10));
+      } else if (t === 'POINT' && want('NOD')) {
+        consider(getDxfValue(ent.dxf, 10));
+      }
+    }
+    return bestPt ? jsToPoint(bestPt) : NIL;
+  });
+
+  // AutoCAD Unit Conversion (cvunit)
+  const UNIT_MAP = {
+    // Length -> meters
+    M: ['len', 1], METER: ['len', 1], METERS: ['len', 1], METRE: ['len', 1], METRES: ['len', 1],
+    CM: ['len', 0.01], CENTIMETER: ['len', 0.01], CENTIMETERS: ['len', 0.01],
+    MM: ['len', 0.001], MILLIMETER: ['len', 0.001], MILLIMETERS: ['len', 0.001],
+    KM: ['len', 1000], KILOMETER: ['len', 1000], KILOMETERS: ['len', 1000],
+    IN: ['len', 0.0254], INCH: ['len', 0.0254], INCHES: ['len', 0.0254],
+    FT: ['len', 0.3048], FOOT: ['len', 0.3048], FEET: ['len', 0.3048],
+    YD: ['len', 0.9144], YARD: ['len', 0.9144], YARDS: ['len', 0.9144],
+    MI: ['len', 1609.344], MILE: ['len', 1609.344], MILES: ['len', 1609.344],
+    // Angle -> radians
+    RAD: ['ang', 1], RADIAN: ['ang', 1], RADIANS: ['ang', 1],
+    DEG: ['ang', Math.PI / 180], DEGREE: ['ang', Math.PI / 180], DEGREES: ['ang', Math.PI / 180],
+    GRAD: ['ang', Math.PI / 200], GRADS: ['ang', Math.PI / 200],
+    // Area -> square meters
+    'SQ M': ['area', 1], 'SQ METER': ['area', 1], 'SQ METERS': ['area', 1],
+    'SQ FT': ['area', 0.09290304], 'SQ FOOT': ['area', 0.09290304], 'SQ FEET': ['area', 0.09290304],
+    'SQ IN': ['area', 0.00064516], 'SQ YD': ['area', 0.83612736],
+    ACRE: ['area', 4046.8564224], ACRES: ['area', 4046.8564224],
+    HECTARE: ['area', 10000], HECTARES: ['area', 10000]
+  };
+  def('CVUNIT', ([val, fromStr, toStr]) => {
+    const f = UNIT_MAP[strVal(fromStr, 'cvunit').trim().toUpperCase()];
+    const t = UNIT_MAP[strVal(toStr, 'cvunit').trim().toUpperCase()];
+    if (!f || !t || f[0] !== t[0]) return NIL;
+    const factor = f[1] / t[1];
+    if (isNum(val)) return makeReal(val.value * factor);
+    if (val && val.tag === 'CONS') {
+      return arrayToList(listToArray(val).map(x => makeReal(numVal(x, 'cvunit') * factor)));
+    }
+    return NIL;
+  });
+
+  // Session-local cfg, status, vports, DCL image tiles
+  def('GETCFG', ([key]) => {
+    const k = strVal(key, 'getcfg').toUpperCase();
+    return session.cfgStore.has(k) ? makeStr(session.cfgStore.get(k)) : NIL;
+  });
+  def('SETCFG', ([key, val]) => {
+    const k = strVal(key, 'setcfg').toUpperCase();
+    const v = strVal(val, 'setcfg');
+    session.cfgStore.set(k, v);
+    return makeStr(v);
+  });
+  def('GRCLEAR', () => { session.transientGraphics = []; session.emitGraphics(); return NIL; });
+  def('GRTEXT', ([box, text]) => text && text.tag === 'STR' ? text : NIL);
+  def('VPORTS', () => arrayToList([arrayToList([makeInt(session.db.getSysvar('CVPORT') || 2), jsToPoint([0, 0], true), jsToPoint([1, 1], true)])]));
+  def('MENUGROUP', ([name]) => {
+    const k = strVal(name, 'menugroup').toUpperCase();
+    const rec = session.menuGroups.get(k);
+    return rec ? makeStr(rec.name) : NIL;
+  });
+  def('VL-LOAD-ALL', async ([fileArg]) => {
+    const fn = strVal(fileArg, 'vl-load-all');
+    const resolved = session.vfs.findFile(fn) || (session.vfs.exists(fn) ? fn : null);
+    if (!resolved) throw new LispError(`vl-load-all failed: "${fn}" not found in virtual filesystem`);
+    const src = session.vfs.readFile(resolved);
+    return session.evaluator.evalSource(src, resolved);
+  });
+  def('VL-EXIT-WITH-ERROR', ([msg]) => {
+    throw new LispError(msg?.tag === 'STR' ? msg.value : formatLisp(msg ?? NIL));
+  });
+  def('VL-EXIT-WITH-VALUE', ([val]) => val ?? NIL);
+  def('SETFUNHELP', ([cfunc, helpfile, topic]) => {
+    const fn = strVal(cfunc, 'setfunhelp').toUpperCase();
+    session.cfgStore.set(`FUNHELP:${fn}`, `${helpfile ? strVal(helpfile) : ''}|${topic ? strVal(topic) : ''}`);
+    return makeStr(fn);
+  });
+  def('START_IMAGE', ([key]) => {
+    const k = strVal(key, 'start_image');
+    session.activeImageTile = k;
+    session.dclImageTiles.set(k, []);
+    return makeStr(k);
+  });
+  def('FILL_IMAGE', ([x1, y1, width, height, color]) => {
+    if (!session.activeImageTile) throw new LispError('fill_image: no active image tile (call start_image first)');
+    session.dclImageTiles.get(session.activeImageTile).push({
+      op: 'fill', x: intVal(x1), y: intVal(y1), w: intVal(width), h: intVal(height), color: intVal(color)
+    });
+    return makeInt(intVal(color));
+  });
+  def('VECTOR_IMAGE', ([x1, y1, x2, y2, color]) => {
+    if (!session.activeImageTile) throw new LispError('vector_image: no active image tile (call start_image first)');
+    session.dclImageTiles.get(session.activeImageTile).push({
+      op: 'vector', x1: intVal(x1), y1: intVal(y1), x2: intVal(x2), y2: intVal(y2), color: intVal(color)
+    });
+    return makeInt(intVal(color));
+  });
+  def('SLIDE_IMAGE', ([_x1, _y1, _w, _h, sld]) => {
+    throw new UnsupportedError('FUNCTION:SLIDE_IMAGE', `Binary AutoCAD slide file "${sld ? strVal(sld) : ''}" cannot be rendered in emulator`);
+  });
+  def('END_IMAGE', () => {
+    const prev = session.activeImageTile;
+    session.activeImageTile = null;
+    return prev ? makeStr(prev) : NIL;
+  });
+  def('DIMX_TILE', () => makeInt(120));
+  def('DIMY_TILE', () => makeInt(60));
+
+  // Visual LISP extended list / string / symbol / blackboard / isolated virtual registry
+  def('VL-CONSP', ([x]) => (x && x.tag === 'CONS') ? T_SYM : NIL);
+  def('VL-LIST*', (args) => {
+    if (args.length === 0) return NIL;
+    let tail = args[args.length - 1];
+    for (let i = args.length - 2; i >= 0; i--) tail = cons(args[i], tail);
+    return tail;
+  });
+  def('VL-LIST-LENGTH', ([lst]) => {
+    if (isNil(lst)) return makeInt(0);
+    let cur = lst, n = 0;
+    while (cur && cur.tag === 'CONS') { n++; cur = cur.cdr; }
+    return isNil(cur) ? makeInt(n) : NIL;
+  });
+  def('VL-SYMBOLP', ([x]) => (x && (x.tag === 'SYM' || isNil(x))) ? T_SYM : NIL);
+  def('VL-SYMBOL-VALUE', ([s]) => {
+    if (!s || s.tag !== 'SYM') throw new LispError('vl-symbol-value: expected symbol');
+    return env.get(s.name);
+  });
+  def('VL-STRING-ELT', ([str, pos]) => {
+    const s = strVal(str), i = intVal(pos);
+    if (i < 0 || i >= s.length) throw new LispError('vl-string-elt: index out of range');
+    return makeInt(s.charCodeAt(i));
+  });
+  def('VL-STRING-MISMATCH', ([s1, s2, p1, p2, ignoreCase]) => {
+    let a = strVal(s1).slice(p1 ? intVal(p1) : 0);
+    let b = strVal(s2).slice(p2 ? intVal(p2) : 0);
+    if (isTruthy(ignoreCase)) { a = a.toUpperCase(); b = b.toUpperCase(); }
+    let i = 0;
+    while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    return makeInt(i);
+  });
+  def('VL-STRING-POSITION', ([charCode, str, startPos, fromEnd]) => {
+    const ch = String.fromCharCode(intVal(charCode));
+    const s = strVal(str);
+    const start = startPos && !isNil(startPos) ? intVal(startPos) : (isTruthy(fromEnd) ? s.length - 1 : 0);
+    const idx = isTruthy(fromEnd) ? s.lastIndexOf(ch, start) : s.indexOf(ch, start);
+    return idx >= 0 ? makeInt(idx) : NIL;
+  });
+  def('VL-MEMBER-IF', async ([pred, lst]) => {
+    const f = session.evaluator.resolveCallable(pred);
+    let cur = lst ?? NIL;
+    while (cur && cur.tag === 'CONS') {
+      if (isTruthy(await session.evaluator.applyFn(f, [cur.car], 'VL-MEMBER-IF'))) return cur;
+      cur = cur.cdr;
+    }
+    return NIL;
+  });
+  def('VL-MEMBER-IF-NOT', async ([pred, lst]) => {
+    const f = session.evaluator.resolveCallable(pred);
+    let cur = lst ?? NIL;
+    while (cur && cur.tag === 'CONS') {
+      if (isNil(await session.evaluator.applyFn(f, [cur.car], 'VL-MEMBER-IF-NOT'))) return cur;
+      cur = cur.cdr;
+    }
+    return NIL;
+  });
+  def('VL-BT', () => {
+    const lines = session.evaluator.callStack.map((f, i) => `[${i}] (${f.name}) ${f.file}:${f.line}`);
+    session.print('\n' + lines.join('\n') + '\n');
+    return NIL;
+  });
+  def('VL-BB-SET', ([s, v]) => {
+    if (!s || s.tag !== 'SYM') throw new LispError('vl-bb-set: expected symbol');
+    session.blackboard.set(s.name, v ?? NIL);
+    return v ?? NIL;
+  });
+  def('VL-BB-REF', ([s]) => {
+    if (!s || s.tag !== 'SYM') return NIL;
+    return session.blackboard.has(s.name) ? session.blackboard.get(s.name) : NIL;
+  });
+  def('VL-PROPAGATE', ([s]) => (s && s.tag === 'SYM') ? env.get(s.name) : NIL);
+  def('VL-DOC-SET', ([s, v]) => {
+    if (!s || s.tag !== 'SYM') return NIL;
+    return env.set(s.name, v ?? NIL);
+  });
+  def('VL-DOC-REF', ([s]) => (s && s.tag === 'SYM') ? env.get(s.name) : NIL);
+
+  // Isolated Virtual Registry (strictly in-memory, NEVER touches host OS registry!)
+  def('VL-REGISTRY-WRITE', ([key, name, val]) => {
+    const k = strVal(key).toUpperCase();
+    if (!session.virtualRegistry.has(k)) session.virtualRegistry.set(k, new Map());
+    const n = (name && name.tag === 'STR') ? name.value : '';
+    const v = val !== undefined ? val : makeStr('');
+    session.virtualRegistry.get(k).set(n.toUpperCase(), { name: n, value: v });
+    return v;
+  });
+  def('VL-REGISTRY-READ', ([key, name]) => {
+    const k = strVal(key).toUpperCase();
+    const bucket = session.virtualRegistry.get(k);
+    if (!bucket) return NIL;
+    const n = (name && name.tag === 'STR') ? name.value.toUpperCase() : '';
+    const rec = bucket.get(n);
+    return rec ? rec.value : NIL;
+  });
+  def('VL-REGISTRY-DELETE', ([key, name]) => {
+    const k = strVal(key).toUpperCase();
+    const bucket = session.virtualRegistry.get(k);
+    if (!bucket) return NIL;
+    if (name && name.tag === 'STR') {
+      return bucket.delete(name.value.toUpperCase()) ? T_SYM : NIL;
+    }
+    return session.virtualRegistry.delete(k) ? T_SYM : NIL;
+  });
+  def('VL-REGISTRY-DESCENDANTS', ([key, wantVals]) => {
+    const k = strVal(key).toUpperCase().replace(/\\+$/, '');
+    if (isTruthy(wantVals)) {
+      const bucket = session.virtualRegistry.get(k);
+      return bucket ? arrayToList([...bucket.values()].map(v => makeStr(v.name))) : NIL;
+    }
+    const prefix = k + '\\';
+    const subs = new Set();
+    for (const rk of session.virtualRegistry.keys()) {
+      if (rk.startsWith(prefix)) {
+        const rest = rk.slice(prefix.length).split('\\')[0];
+        if (rest) subs.add(rest);
+      }
+    }
+    return arrayToList([...subs].map(makeStr));
+  });
+}

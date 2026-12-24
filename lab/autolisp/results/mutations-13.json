@@ -1,0 +1,1077 @@
+{
+  "seed": 20261223,
+  "generatedAt": "2026-12-24T03:27:53.949Z",
+  "totals": {
+    "caught": 86,
+    "total": 104,
+    "catchRatePct": 82.7
+  },
+  "perFile": {
+    "public/downloads/autolisp/commands/CB.lsp": {
+      "id": 1,
+      "key": "CB",
+      "file": "public/downloads/autolisp/commands/CB.lsp",
+      "caught": 6,
+      "total": 8,
+      "catchRatePct": 75,
+      "mutations": [
+        {
+          "id": "CB#1",
+          "kind": "cmp-swap",
+          "line": 108,
+          "before": "/=",
+          "after": "=",
+          "caught": true,
+          "reason": "FAIL: Copied insert must preserve Angle1=pi/2, got 0"
+        },
+        {
+          "id": "CB#2",
+          "kind": "drop-sssetfirst",
+          "line": 121,
+          "before": "(sssetfirst nil (ssadd (vlax-vla-object->ename obj)))",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: CB must select the newly copied reference via sssetfirst"
+        },
+        {
+          "id": "CB#3",
+          "kind": "drop-vla-put",
+          "line": 103,
+          "before": "(vla-put-Name obj new)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: Copied INSERT referencing DYN_SIGN_COPY must exist"
+        },
+        {
+          "id": "CB#4",
+          "kind": "if-negate",
+          "line": 78,
+          "before": "(vl-catch-all-error-p item)",
+          "after": "(not (vl-catch-all-error-p item))",
+          "caught": true,
+          "reason": "FAIL: Handled runtime error in *error*: bad argument type: VL-CATCH-ALL-APPLY-ERROR (public/downloads/autolisp/commands/CB.lsp"
+        },
+        {
+          "id": "CB#5",
+          "kind": "drop-setvar",
+          "line": 20,
+          "before": "(setvar \"ERRNO\" 0)",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "CB#6",
+          "kind": "accessor-swap",
+          "line": 21,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: STEP_LIMIT: Execution stopped: exceeded step limit (500000) (public/downloads/autolisp/commands/CB.lsp:21)"
+        },
+        {
+          "id": "CB#7",
+          "kind": "logic-swap",
+          "line": 98,
+          "before": "and",
+          "after": "OR",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "CB#8",
+          "kind": "cmp-swap",
+          "line": 99,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: Copied insert must preserve Angle1=pi/2, got 0"
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/RB.lsp": {
+      "id": 2,
+      "key": "RB",
+      "file": "public/downloads/autolisp/commands/RB.lsp",
+      "caught": 5,
+      "total": 8,
+      "catchRatePct": 62.5,
+      "mutations": [
+        {
+          "id": "RB#1",
+          "kind": "logic-swap",
+          "line": 98,
+          "before": "and",
+          "after": "OR",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "RB#2",
+          "kind": "accessor-swap",
+          "line": 21,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: STEP_LIMIT: Execution stopped: exceeded step limit (500000) (public/downloads/autolisp/commands/RB.lsp:21)"
+        },
+        {
+          "id": "RB#3",
+          "kind": "if-negate",
+          "line": 57,
+          "before": "(or (null dbx) (vl-catch-all-error-p dbx))",
+          "after": "(not (or (null dbx) (vl-catch-all-error-p dbx)))",
+          "caught": true,
+          "reason": "FAIL: Both original and renamed blocks must exist"
+        },
+        {
+          "id": "RB#4",
+          "kind": "cmp-swap",
+          "line": 108,
+          "before": "/=",
+          "after": "=",
+          "caught": true,
+          "reason": "FAIL: Renamed insert must keep Angle1=pi/2, got 0"
+        },
+        {
+          "id": "RB#5",
+          "kind": "drop-vla-put",
+          "line": 103,
+          "before": "(vla-put-Name obj new)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: Picked insert must now reference DYN_SIGN_REN"
+        },
+        {
+          "id": "RB#6",
+          "kind": "drop-sssetfirst",
+          "line": 121,
+          "before": "(sssetfirst nil (ssadd (vlax-vla-object->ename obj)))",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "RB#7",
+          "kind": "drop-setvar",
+          "line": 20,
+          "before": "(setvar \"ERRNO\" 0)",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "RB#8",
+          "kind": "logic-swap",
+          "line": 23,
+          "before": "and",
+          "after": "OR",
+          "caught": true,
+          "reason": "FAIL: [reject-locked-layer-block] Scenario \"reject-locked-layer-block\" crashed: Execution stopped: exceeded step limit (500000"
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/DSTTREE.lsp": {
+      "id": 3,
+      "key": "DSTTREE",
+      "file": "public/downloads/autolisp/commands/DSTTREE.lsp",
+      "caught": 8,
+      "total": 8,
+      "catchRatePct": 100,
+      "mutations": [
+        {
+          "id": "DSTTREE#1",
+          "kind": "cmp-swap",
+          "line": 261,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: Tree must branch +---A and \\---B"
+        },
+        {
+          "id": "DSTTREE#2",
+          "kind": "arith-swap",
+          "line": 60,
+          "before": "+",
+          "after": "-",
+          "caught": true,
+          "reason": "FAIL: Must write corridor-FILETREE.txt"
+        },
+        {
+          "id": "DSTTREE#3",
+          "kind": "accessor-swap",
+          "line": 234,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: Common directory root must be C:\\SDS_VFS\\WORK\\Sheets\\"
+        },
+        {
+          "id": "DSTTREE#4",
+          "kind": "if-negate",
+          "line": 286,
+          "before": "(not (and (= (type cur) 'STR) (/= cur \"\") (findfile cur)))",
+          "after": "(not (not (and (= (type cur) 'STR) (/= cur \"\") (findfile cu)",
+          "caught": true,
+          "reason": "FAIL: Must write corridor-FILETREE.txt"
+        },
+        {
+          "id": "DSTTREE#5",
+          "kind": "logic-swap",
+          "line": 202,
+          "before": "and",
+          "after": "OR",
+          "caught": true,
+          "reason": "FAIL: ERROR: bad argument type: stringp: nil (findfile) (public/downloads/autolisp/commands/DSTTREE.lsp:202)"
+        },
+        {
+          "id": "DSTTREE#6",
+          "kind": "cmp-swap",
+          "line": 286,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: [ssfound-auto-use-prompt] SSFOUND Yes must process active.dst directly"
+        },
+        {
+          "id": "DSTTREE#7",
+          "kind": "arith-swap",
+          "line": 113,
+          "before": "+",
+          "after": "-",
+          "caught": true,
+          "reason": "FAIL: Single-pass XML unescape must turn &amp;amp; into &amp; without re-scanning backwards"
+        },
+        {
+          "id": "DSTTREE#8",
+          "kind": "accessor-swap",
+          "line": 332,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: ERROR: bad argument type: listp: \"C-1\" (public/downloads/autolisp/commands/DSTTREE.lsp:332)"
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/DYNROTBLOCK.lsp": {
+      "id": 4,
+      "key": "DYNROTBLOCK",
+      "file": "public/downloads/autolisp/commands/DYNROTBLOCK.lsp",
+      "caught": 7,
+      "total": 8,
+      "catchRatePct": 87.5,
+      "mutations": [
+        {
+          "id": "DYNROTBLOCK#1",
+          "kind": "cmp-swap",
+          "line": 48,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: Handled runtime error in *error*: OSMODE must be 33 during base point pick, got 4133 (public/downloads/autolisp/commands"
+        },
+        {
+          "id": "DYNROTBLOCK#2",
+          "kind": "drop-setvar",
+          "line": 70,
+          "before": "(setvar \"OSMODE\" pickosmode)",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "DYNROTBLOCK#3",
+          "kind": "logic-swap",
+          "line": 119,
+          "before": "and",
+          "after": "OR",
+          "caught": true,
+          "reason": "FAIL: [esc-during-base-pick-triggers-guard-error-handler] EE:guard *error* must silence cancel message without \"Error:\": \nBloc"
+        },
+        {
+          "id": "DYNROTBLOCK#4",
+          "kind": "accessor-swap",
+          "line": 118,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: [esc-during-base-pick-triggers-guard-error-handler] EE:guard *error* must restore OSMODE=7 on Esc cancel, got 33"
+        },
+        {
+          "id": "DYNROTBLOCK#5",
+          "kind": "if-negate",
+          "line": 40,
+          "before": "(not ss)",
+          "after": "(not (not ss))",
+          "caught": true,
+          "reason": "FAIL: SIGN_ROT must exist and be a dynamic block"
+        },
+        {
+          "id": "DYNROTBLOCK#6",
+          "kind": "drop-setvar",
+          "line": 60,
+          "before": "(setvar \"OSMODE\" 33)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: Handled runtime error in *error*: OSMODE must be 33 during base point pick, got 4133 (public/downloads/autolisp/commands"
+        },
+        {
+          "id": "DYNROTBLOCK#7",
+          "kind": "accessor-swap",
+          "line": 125,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: Handled runtime error in *error*: bad argument type: listp: 1 (public/downloads/autolisp/commands/DYNROTBLOCK.lsp:125)"
+        },
+        {
+          "id": "DYNROTBLOCK#8",
+          "kind": "if-negate",
+          "line": 20,
+          "before": "btr",
+          "after": "(not btr)",
+          "caught": true,
+          "reason": "FAIL: Block geometry must move to layer 0"
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/EXPLAYALL.lsp": {
+      "id": 5,
+      "key": "EXPLAYALL",
+      "file": "public/downloads/autolisp/commands/EXPLAYALL.lsp",
+      "caught": 6,
+      "total": 8,
+      "catchRatePct": 75,
+      "mutations": [
+        {
+          "id": "EXPLAYALL#1",
+          "kind": "drop-setvar",
+          "line": 98,
+          "before": "(setvar \"CTAB\" lay)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: Expected 2 of 2 exported, got: \n  EXPLAYALL: 0 of 2 layout(s) exported to\n  C:\\SDS_VFS\\WORK\\Layouts\\\n  2 FAILED:\n    Lay"
+        },
+        {
+          "id": "EXPLAYALL#2",
+          "kind": "logic-swap",
+          "line": 75,
+          "before": "and",
+          "after": "OR",
+          "caught": true,
+          "reason": "FAIL: [short-dwg-name-without-ext] Scenario \"short-dwg-name-without-ext\" handled error: substr: start index must be >= 1"
+        },
+        {
+          "id": "EXPLAYALL#3",
+          "kind": "arith-swap",
+          "line": 76,
+          "before": "-",
+          "after": "+",
+          "caught": true,
+          "reason": "FAIL: corridor-Layout1.dwg must be a real binary DWG"
+        },
+        {
+          "id": "EXPLAYALL#4",
+          "kind": "if-negate",
+          "line": 115,
+          "before": "(and (not (vl-catch-all-error-p newDoc)) (not (eq newDoc src",
+          "after": "(not (and (not (vl-catch-all-error-p newDoc)) (not (eq newD)",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "EXPLAYALL#5",
+          "kind": "cmp-swap",
+          "line": 20,
+          "before": "<=",
+          "after": ">=",
+          "caught": true,
+          "reason": "FAIL: corridor-Layout1.dwg must be a real binary DWG"
+        },
+        {
+          "id": "EXPLAYALL#6",
+          "kind": "drop-setvar",
+          "line": 127,
+          "before": "(setvar \"CMDECHO\" old-cmdecho)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: CMDECHO leaked: before=1, after=0"
+        },
+        {
+          "id": "EXPLAYALL#7",
+          "kind": "logic-swap",
+          "line": 47,
+          "before": "and",
+          "after": "OR",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "EXPLAYALL#8",
+          "kind": "arith-swap",
+          "line": 77,
+          "before": "-",
+          "after": "+",
+          "caught": true,
+          "reason": "FAIL: corridor-Layout1.dwg must be a real binary DWG"
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/XRESETLAYERS.lsp": {
+      "id": 6,
+      "key": "XRESETLAYERS",
+      "file": "public/downloads/autolisp/commands/XRESETLAYERS.lsp",
+      "caught": 5,
+      "total": 8,
+      "catchRatePct": 62.5,
+      "mutations": [
+        {
+          "id": "XRESETLAYERS#1",
+          "kind": "if-negate",
+          "line": 50,
+          "before": "(and msg (not (wcmatch (strcase msg) \"*CANCEL*,*QUIT*,*EXIT*",
+          "after": "(not (and msg (not (wcmatch (strcase msg) \"*CANCEL*,*QUIT*,)",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "XRESETLAYERS#2",
+          "kind": "logic-swap",
+          "line": 50,
+          "before": "and",
+          "after": "OR",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "XRESETLAYERS#3",
+          "kind": "cmp-swap",
+          "line": 38,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: Open dirty xref document must be saved first"
+        },
+        {
+          "id": "XRESETLAYERS#4",
+          "kind": "drop-setvar",
+          "line": 58,
+          "before": "(setvar \"VISRETAIN\" 0)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: Dependent layer color must reset to 3, got 1"
+        },
+        {
+          "id": "XRESETLAYERS#5",
+          "kind": "if-negate",
+          "line": 54,
+          "before": "(null xl)",
+          "after": "(not (null xl))",
+          "caught": true,
+          "reason": "FAIL: Open dirty xref document must be saved first"
+        },
+        {
+          "id": "XRESETLAYERS#6",
+          "kind": "logic-swap",
+          "line": 24,
+          "before": "and",
+          "after": "OR",
+          "caught": true,
+          "reason": "FAIL: Output must report 1 DWG xref reloaded (excluding PNG)"
+        },
+        {
+          "id": "XRESETLAYERS#7",
+          "kind": "cmp-swap",
+          "line": 21,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: Open dirty xref document must be saved first"
+        },
+        {
+          "id": "XRESETLAYERS#8",
+          "kind": "drop-setvar",
+          "line": 48,
+          "before": "(setvar \"CMDECHO\" oldce)",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED"
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/XRL.lsp": {
+      "id": 7,
+      "key": "XRL",
+      "file": "public/downloads/autolisp/commands/XRL.lsp",
+      "caught": 7,
+      "total": 8,
+      "catchRatePct": 87.5,
+      "mutations": [
+        {
+          "id": "XRL#1",
+          "kind": "cmp-swap",
+          "line": 96,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: Status panel must print Mode: Saved"
+        },
+        {
+          "id": "XRL#2",
+          "kind": "drop-setvar",
+          "line": 437,
+          "before": "(setvar \"CMDECHO\" old-cmdecho)",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "XRL#3",
+          "kind": "if-negate",
+          "line": 332,
+          "before": "(null xlist)",
+          "after": "(not (null xlist))",
+          "caught": true,
+          "reason": "FAIL: Open dirty target xref XREF_A must be saved first"
+        },
+        {
+          "id": "XRL#4",
+          "kind": "logic-swap",
+          "line": 82,
+          "before": "and",
+          "after": "OR",
+          "caught": true,
+          "reason": "FAIL: [quick-mode-and-select-range] Zero must be filtered out by (> n 0)"
+        },
+        {
+          "id": "XRL#5",
+          "kind": "arith-swap",
+          "line": 47,
+          "before": "-",
+          "after": "+",
+          "caught": true,
+          "reason": "FAIL: [autoload-sidecar-and-missing-entry] Autoloaded .xrl must reload XR1"
+        },
+        {
+          "id": "XRL#6",
+          "kind": "cmp-swap",
+          "line": 351,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: [xrlconfig-remove-and-saveall-off] Removing #1 must leave only XR2 in .xrl, got \"XR1\\nXR2\""
+        },
+        {
+          "id": "XRL#7",
+          "kind": "drop-setvar",
+          "line": 446,
+          "before": "(setvar \"FILEDIA\" old-filedia)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: [xrlconfig-remove-and-saveall-off] XRLCONFIG No must restore CMDECHO and FILEDIA"
+        },
+        {
+          "id": "XRL#8",
+          "kind": "if-negate",
+          "line": 170,
+          "before": "(and (/= line \"\") (not (member line names)))",
+          "after": "(not (and (/= line \"\") (not (member line names))))",
+          "caught": true,
+          "reason": "FAIL: [xrlconfig-remove-and-saveall-off] Removing #1 must leave only XR2 in .xrl, got \"XR1\\nXR2\""
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/XRLA.lsp": {
+      "id": 8,
+      "key": "XRLA",
+      "file": "public/downloads/autolisp/commands/XRLA.lsp",
+      "caught": 6,
+      "total": 8,
+      "catchRatePct": 75,
+      "mutations": [
+        {
+          "id": "XRLA#1",
+          "kind": "drop-setvar",
+          "line": 189,
+          "before": "(setvar \"FILEDIA\" 0)",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "XRLA#2",
+          "kind": "arith-swap",
+          "line": 236,
+          "before": "+",
+          "after": "-",
+          "caught": true,
+          "reason": "FAIL: [bundled-xrlconfig-select-mode] Scenario \"bundled-xrlconfig-select-mode\" handled error: substr: start index must be >= 1"
+        },
+        {
+          "id": "XRLA#3",
+          "kind": "if-negate",
+          "line": 316,
+          "before": "(and prefix (/= prefix \"\"))",
+          "after": "(not (and prefix (/= prefix \"\")))",
+          "caught": true,
+          "reason": "FAIL: [bundled-xrl-and-xrlconfig-sidecar] Bundled XRL must write .xrl sidecar"
+        },
+        {
+          "id": "XRLA#4",
+          "kind": "cmp-swap",
+          "line": 255,
+          "before": "<=",
+          "after": ">=",
+          "caught": true,
+          "reason": "FAIL: [bundled-xrl-and-xrlconfig-sidecar] Scenario \"bundled-xrl-and-xrlconfig-sidecar\" crashed: Execution stopped: exceeded st"
+        },
+        {
+          "id": "XRLA#5",
+          "kind": "logic-swap",
+          "line": 299,
+          "before": "and",
+          "after": "OR",
+          "caught": true,
+          "reason": "FAIL: [bundled-xrlconfig-select-mode] Scenario \"bundled-xrlconfig-select-mode\" handled error: bad argument type: stringp: nil "
+        },
+        {
+          "id": "XRLA#6",
+          "kind": "drop-setvar",
+          "line": 126,
+          "before": "(setvar \"FILEDIA\" old-filedia)",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "XRLA#7",
+          "kind": "arith-swap",
+          "line": 251,
+          "before": "+",
+          "after": "-",
+          "caught": true,
+          "reason": "FAIL: [bundled-xrl-and-xrlconfig-sidecar] Scenario \"bundled-xrl-and-xrlconfig-sidecar\" handled error: substr: start index must"
+        },
+        {
+          "id": "XRLA#8",
+          "kind": "if-negate",
+          "line": 319,
+          "before": "(and (/= sep \"\\\\\") (/= sep \"/\"))",
+          "after": "(not (and (/= sep \"\\\\\") (/= sep \"/\")))",
+          "caught": true,
+          "reason": "FAIL: [bundled-xrl-and-xrlconfig-sidecar] Bundled XRL must write .xrl sidecar"
+        }
+      ]
+    },
+    "public/downloads/autolisp/EASYWORKFLOW.lsp": {
+      "id": 9,
+      "key": "EASYWORKFLOW",
+      "file": "public/downloads/autolisp/EASYWORKFLOW.lsp",
+      "caught": 5,
+      "total": 8,
+      "catchRatePct": 62.5,
+      "mutations": [
+        {
+          "id": "EASYWORKFLOW#1",
+          "kind": "accessor-swap",
+          "line": 1648,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: BOXVIEW FAIL: VIEW1 center expected (20,18), got 20,14,0"
+        },
+        {
+          "id": "EASYWORKFLOW#2",
+          "kind": "drop-vla-put",
+          "line": 1039,
+          "before": "(vla-put-DisplayLocked vo :vlax-true)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: VP2NV FAIL: Locked VP 156 must be re-locked"
+        },
+        {
+          "id": "EASYWORKFLOW#3",
+          "kind": "arith-swap",
+          "line": 1892,
+          "before": "/",
+          "after": "*",
+          "caught": true,
+          "reason": "FAIL: BOXVIEW FAIL: [nonzero-margin-10pct] 10% per-side margin on 8.0 height must produce 9.6, got 16008"
+        },
+        {
+          "id": "EASYWORKFLOW#4",
+          "kind": "logic-swap",
+          "line": 2734,
+          "before": "or",
+          "after": "AND",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "EASYWORKFLOW#5",
+          "kind": "drop-setvar",
+          "line": 422,
+          "before": "(setvar \"FILEDIA\" old-filedia)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: EXPLAYALL FAIL: FILEDIA leaked: before=1, after=0"
+        },
+        {
+          "id": "EASYWORKFLOW#6",
+          "kind": "if-negate",
+          "line": 2545,
+          "before": "(< col 0)",
+          "after": "(not (< col 0))",
+          "caught": true,
+          "reason": "FAIL: QTYBASE FAIL: C-CURB layer column 5 (On) must be \"Yes\", got [\"ARC\",\"2\",\"117.8097\",\"Yes\",\"No\"]"
+        },
+        {
+          "id": "EASYWORKFLOW#7",
+          "kind": "cmp-swap",
+          "line": 2446,
+          "before": "/=",
+          "after": "=",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "EASYWORKFLOW#8",
+          "kind": "accessor-swap",
+          "line": 2610,
+          "before": "car",
+          "after": "CADR",
+          "caught": false,
+          "reason": "SURVIVED"
+        }
+      ]
+    },
+    "build-kit/dynamic/CAD-TOOLS.lsp": {
+      "id": 10,
+      "key": "CAD-TOOLS",
+      "file": "build-kit/dynamic/CAD-TOOLS.lsp",
+      "caught": 8,
+      "total": 8,
+      "catchRatePct": 100,
+      "mutations": [
+        {
+          "id": "CAD-TOOLS#1",
+          "kind": "cmp-swap",
+          "line": 29,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: Expected 3 dynamic blocks written, got: \nNo dynamic blocks in this drawing."
+        },
+        {
+          "id": "CAD-TOOLS#2",
+          "kind": "accessor-swap",
+          "line": 126,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: CSV missing ARROW TYPE row:\nblock,property,current,allowed\n\"PM-DYNBLK-ARROW-LT-DYN\",\"LEFT TURN\",\"LEFT TURN\",\"LEFT TURN; "
+        },
+        {
+          "id": "CAD-TOOLS#3",
+          "kind": "logic-swap",
+          "line": 102,
+          "before": "and",
+          "after": "OR",
+          "caught": true,
+          "reason": "FAIL: Expected PM-DYNBLK-ARROW-LT-DYN, PM-SIGN-TWO-DYN, and unrenamed COLLIDE in WBLOCK DWG, got: *MODEL_SPACE,*PAPER_SPACE,PM"
+        },
+        {
+          "id": "CAD-TOOLS#4",
+          "kind": "drop-vla-put",
+          "line": 102,
+          "before": "(vla-put-Name b new)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: Expected PM-DYNBLK-ARROW-LT-DYN, PM-SIGN-TWO-DYN, and unrenamed COLLIDE in WBLOCK DWG, got: *MODEL_SPACE,*PAPER_SPACE,DY"
+        },
+        {
+          "id": "CAD-TOOLS#5",
+          "kind": "arith-swap",
+          "line": 106,
+          "before": "-",
+          "after": "+",
+          "caught": true,
+          "reason": "FAIL: 2nd insert X spacing must equal width1 + 10ft gap (x1=3.00, x2=10.00)"
+        },
+        {
+          "id": "CAD-TOOLS#6",
+          "kind": "if-negate",
+          "line": 67,
+          "before": "(= ch \"\\\"\")",
+          "after": "(not (= ch \"\\\"\"))",
+          "caught": true,
+          "reason": "FAIL: CSV missing ARROW TYPE row:\nblock,property,current,allowed\n\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\",\"\"\"\"\"\"\"\"\"\"\"\"\"\""
+        },
+        {
+          "id": "CAD-TOOLS#7",
+          "kind": "cmp-swap",
+          "line": 72,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: Expected 7 CSV lines (header + 4 + 1 + 1 writable props), got 4"
+        },
+        {
+          "id": "CAD-TOOLS#8",
+          "kind": "accessor-swap",
+          "line": 106,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: 2nd insert X spacing must equal width1 + 10ft gap (x1=3.00, x2=41.00)"
+        }
+      ]
+    },
+    "build-kit/dynamic/DYNBUILD.lsp": {
+      "id": 11,
+      "key": "DYNBUILD",
+      "file": "build-kit/dynamic/DYNBUILD.lsp",
+      "caught": 7,
+      "total": 8,
+      "catchRatePct": 87.5,
+      "mutations": [
+        {
+          "id": "DYNBUILD#1",
+          "kind": "drop-entmake",
+          "line": 51,
+          "before": "(entmake (list '(0 . \"LAYER\") '(100 . \"AcDbSymbolTableRecord\") '(100 . \"",
+          "after": "nil",
+          "caught": false,
+          "reason": "SURVIVED"
+        },
+        {
+          "id": "DYNBUILD#2",
+          "kind": "arith-swap",
+          "line": 354,
+          "before": "+",
+          "after": "-",
+          "caught": true,
+          "reason": "FAIL: DYNTEST: SIGNAL STANDARD must log exact visibility 9/9; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode"
+        },
+        {
+          "id": "DYNBUILD#3",
+          "kind": "logic-swap",
+          "line": 81,
+          "before": "and",
+          "after": "OR",
+          "caught": true,
+          "reason": "FAIL: DYNTEST: Width stretch action must bind specifically to Distance2 (proving sss:param skips existing Distance1); DYNBUILD"
+        },
+        {
+          "id": "DYNBUILD#4",
+          "kind": "accessor-swap",
+          "line": 381,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: DYNSWAP: Expected SG-STANDARD-DYN replaced by SIGNAL STANDARD"
+        },
+        {
+          "id": "DYNBUILD#5",
+          "kind": "drop-entdel",
+          "line": 136,
+          "before": "(entdel e)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: DYNTEST: sss:explode-into leaked 1 temporary DYN$STATE$* entities in Model Space; DYNBUILD: Covered via DYNTEST/DYNONE i"
+        },
+        {
+          "id": "DYNBUILD#6",
+          "kind": "if-negate",
+          "line": 348,
+          "before": "(= (getvar \"BLOCKEDITOR\") 1)",
+          "after": "(not (= (getvar \"BLOCKEDITOR\") 1))",
+          "caught": true,
+          "reason": "FAIL: DYNTEST: DYNTEST must restore original CLAYER on exit; DYNONE: sss:extend must set SIGNAL STANDARD INSUNITS=2 from famil"
+        },
+        {
+          "id": "DYNBUILD#7",
+          "kind": "cmp-swap",
+          "line": 371,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: DYNSWAP: Expected SG-STANDARD-DYN replaced by SIGNAL STANDARD"
+        },
+        {
+          "id": "DYNBUILD#8",
+          "kind": "drop-setvar",
+          "line": 308,
+          "before": "(setvar \"INSUNITS\" (sss:get f 70))",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: DYNONE: sss:extend must set SIGNAL STANDARD INSUNITS=2 from family group 70, got 0"
+        }
+      ]
+    },
+    "data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp": {
+      "id": 12,
+      "key": "CAD-TOOLS-PRE",
+      "file": "data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp",
+      "caught": 8,
+      "total": 8,
+      "catchRatePct": 100,
+      "mutations": [
+        {
+          "id": "CAD-TOOLS-PRE#1",
+          "kind": "accessor-swap",
+          "line": 106,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: 2nd insert X spacing must equal width1 + 10ft gap (x1=3.00, x2=41.00)"
+        },
+        {
+          "id": "CAD-TOOLS-PRE#2",
+          "kind": "drop-vla-put",
+          "line": 102,
+          "before": "(vla-put-Name b new)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: Expected PM-DYNBLK-ARROW-LT-DYN, PM-SIGN-TWO-DYN, and unrenamed COLLIDE in WBLOCK DWG, got: *MODEL_SPACE,*PAPER_SPACE,DY"
+        },
+        {
+          "id": "CAD-TOOLS-PRE#3",
+          "kind": "arith-swap",
+          "line": 110,
+          "before": "+",
+          "after": "-",
+          "caught": true,
+          "reason": "FAIL: 2nd insert X spacing must equal width1 + 10ft gap (x1=3.00, x2=-16.00)"
+        },
+        {
+          "id": "CAD-TOOLS-PRE#4",
+          "kind": "logic-swap",
+          "line": 46,
+          "before": "and",
+          "after": "OR",
+          "caught": true,
+          "reason": "FAIL: Explicit color=3 entity must keep color 3 on layer 0"
+        },
+        {
+          "id": "CAD-TOOLS-PRE#5",
+          "kind": "if-negate",
+          "line": 58,
+          "before": "(= (type v) 'variant)",
+          "after": "(not (= (type v) 'variant))",
+          "caught": true,
+          "reason": "FAIL: CSV missing ARROW TYPE row:\nblock,property,current,allowed\n\"PM-DYNBLK-ARROW-LT-DYN\",\"ARROW TYPE\",\"#<variant 8 \"\"LEFT TUR"
+        },
+        {
+          "id": "CAD-TOOLS-PRE#6",
+          "kind": "cmp-swap",
+          "line": 60,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: DYNEXPORT runtime status=ERROR: bad argument type: stringp: 1.0 (strcat)"
+        },
+        {
+          "id": "CAD-TOOLS-PRE#7",
+          "kind": "accessor-swap",
+          "line": 125,
+          "before": "cadr",
+          "after": "CAR",
+          "caught": true,
+          "reason": "FAIL: DYNEXPORT runtime status=ERROR: bad list (improper dotted list): \"PM-DYNBLK-ARROW-LT-DYN\""
+        },
+        {
+          "id": "CAD-TOOLS-PRE#8",
+          "kind": "arith-swap",
+          "line": 106,
+          "before": "-",
+          "after": "+",
+          "caught": true,
+          "reason": "FAIL: 2nd insert X spacing must equal width1 + 10ft gap (x1=3.00, x2=10.00)"
+        }
+      ]
+    },
+    "data/reference/pre-root-migration-20261130/DYNBUILD.lsp": {
+      "id": 13,
+      "key": "DYNBUILD-PRE",
+      "file": "data/reference/pre-root-migration-20261130/DYNBUILD.lsp",
+      "caught": 8,
+      "total": 8,
+      "catchRatePct": 100,
+      "mutations": [
+        {
+          "id": "DYNBUILD-PRE#1",
+          "kind": "drop-setvar",
+          "line": 147,
+          "before": "(setvar \"INSUNITS\" (sss:get f 70))",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: DYNTEST: CROSSWALK CONTINENTAL must be built with family INSUNITS=2 (Feet), got 0; DYNBUILD: Covered via DYNTEST/DYNONE "
+        },
+        {
+          "id": "DYNBUILD-PRE#2",
+          "kind": "arith-swap",
+          "line": 354,
+          "before": "+",
+          "after": "-",
+          "caught": true,
+          "reason": "FAIL: DYNTEST: SIGNAL STANDARD must log exact visibility 9/9; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode"
+        },
+        {
+          "id": "DYNBUILD-PRE#3",
+          "kind": "accessor-swap",
+          "line": 107,
+          "before": "car",
+          "after": "CADR",
+          "caught": true,
+          "reason": "FAIL: DYNTEST: DYNTEST status=ERROR: bad argument type: listp: <Entity name: 1775>; DYNONE: DYNONE status=ERROR: bad argument "
+        },
+        {
+          "id": "DYNBUILD-PRE#4",
+          "kind": "cmp-swap",
+          "line": 171,
+          "before": "=",
+          "after": "/=",
+          "caught": true,
+          "reason": "FAIL: DYNTEST: DYNTEST expected 4 PASS / 0 FAIL, got 3 PASS / 1 FAIL (  FAIL CROSSWALK CONTINENTAL  visibility 0/0  properties"
+        },
+        {
+          "id": "DYNBUILD-PRE#5",
+          "kind": "if-negate",
+          "line": 490,
+          "before": "failed",
+          "after": "(not failed)",
+          "caught": true,
+          "reason": "FAIL: DYNTEST: Expected summary \"4 families built, 0 stopped.\" in log:\n---- DYNBUILD v6  2026-12-23 09:29  AutoCAD 24.3s (LMS "
+        },
+        {
+          "id": "DYNBUILD-PRE#6",
+          "kind": "logic-swap",
+          "line": 387,
+          "before": "and",
+          "after": "OR",
+          "caught": true,
+          "reason": "FAIL: DYNSWAP: sss:set-prop must NOT overwrite non-matching Angle1 property (expected 1.25, got ONLY)"
+        },
+        {
+          "id": "DYNBUILD-PRE#7",
+          "kind": "drop-vla-put",
+          "line": 428,
+          "before": "(vla-put-XScaleFactor new (/ (vla-get-XScaleFactor o) k))",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: DYNSWAP: DYNSWAP must preserve XScaleFactor=2, got 1"
+        },
+        {
+          "id": "DYNBUILD-PRE#8",
+          "kind": "drop-entdel",
+          "line": 136,
+          "before": "(entdel e)",
+          "after": "nil",
+          "caught": true,
+          "reason": "FAIL: DYNTEST: sss:explode-into leaked 1 temporary DYN$STATE$* entities in Model Space; DYNBUILD: Covered via DYNTEST/DYNONE i"
+        }
+      ]
+    }
+  }
+}

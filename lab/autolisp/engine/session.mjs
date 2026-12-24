@@ -1,0 +1,213 @@
+/**
+ * High-level AutoLISP runtime session connecting DrawingDatabase, VirtualFileSystem,
+ * DclManager, Evaluator, Builtins, ActiveX, and interactive/scripted host.
+ * Plain ES module, zero DOM or Node dependencies (runs identically in Node and Web Worker).
+ */
+import { DrawingDatabase } from './database.mjs';
+import { VirtualFileSystem } from './vfs.mjs';
+import { DclManager } from './dcl.mjs';
+import { Evaluator } from './evaluator.mjs';
+import { registerCoreBuiltins } from './builtins.mjs';
+import { registerActiveXBuiltins } from './activex.mjs';
+import { registerReactorBuiltins } from './reactors.mjs';
+import { importDxf, exportDxf } from './dxf.mjs';
+import { importDrawing, exportDwg } from './dwg-codec.mjs';
+import { LispError, UnsupportedError, CancelError, StepLimitError } from './types.mjs';
+
+export class ScriptedHost {
+  constructor(answers = []) {
+    this.answers = [...answers];
+    this.cursor = 0;
+    this.promptLog = [];
+  }
+
+  async prompt(req) {
+    this.promptLog.push({ index: this.cursor, kind: req.kind, prompt: req.prompt || req.dialog?.title || '' });
+    if (this.cursor >= this.answers.length) {
+      // No scripted answer left: return cancel/empty depending on prompt kind
+      if (req.kind === 'GRREAD') return { cancelled: true };
+      return { empty: true };
+    }
+    const next = this.answers[this.cursor++];
+    if (typeof next === 'function') return next(req);
+    return next;
+  }
+}
+
+export class AutoLispSession {
+  constructor({
+    db = null,
+    dxf = null,
+    vfs = null,
+    host = null,
+    stepLimit = 500000,
+    clockMs = null,
+    envVars = {},
+    onPrint = null,
+    onGraphics = null
+  } = {}) {
+    this.clockMs = clockMs;
+    this.db = db || (dxf ? importDxf(dxf, { clockMs }) : new DrawingDatabase({ clockMs }));
+    this.documents = [this.db];
+    this.activeDocIndex = 0;
+    this.dbxDocs = new Map();          // dbxId -> DrawingDatabase (ObjectDBX.AxDbDocument)
+    this.nextDbxId = 1;
+    this.adodbStreams = new Map();     // streamId -> AdodbStream
+    this.nextStreamId = 1;
+    this.recordedExternalCalls = [];   // sandboxed startapp / WScript.Shell audit log (never executed)
+    this.vfs = vfs || new VirtualFileSystem({ clockMs });
+    this.dcl = new DclManager();
+    this.host = host || new ScriptedHost([]);
+    this.envVars = new Map(Object.entries(envVars).map(([k, v]) => [k.toUpperCase(), String(v)]));
+    this.blackboard = new Map();       // vl-bb-set / vl-bb-ref
+    this.virtualRegistry = new Map();  // isolated in-memory vl-registry-* (never touches host OS)
+    this.cfgStore = new Map();         // getcfg / setcfg
+    this.ldataStore = new Map();       // vlax-ldata-* keyed by dictKey -> Map<key, lispVal>
+    this.dclImageTiles = new Map();    // start_image / fill_image / vector_image ops
+    this.activeImageTile = null;
+    this.namedSelectionSets = new Map();
+    this.menuGroups = new Map([['ACAD', { name: 'ACAD', fileName: 'acad.cuix' }]]);
+    this.reactors = [];
+    this.tracedFunctions = new Set();
+    this.preferences = {
+      files: {
+        supportPath: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT',
+        tempFilePath: 'C:\\SDS_VFS\\TEMP\\',
+        templateDwgPath: 'C:\\SDS_VFS\\TEMPLATES',
+        printerConfigPath: 'C:\\SDS_VFS\\PLOTTERS',
+        printerStyleSheetPath: 'C:\\SDS_VFS\\PLOTSTYLES',
+        autoSavePath: 'C:\\SDS_VFS\\TEMP\\'
+      },
+      display: { graphicsWinModelBackgrndColor: 0, cursorSize: 5, displayScrollBars: false },
+      openSave: { autoSaveInterval: 10, saveAsType: 64, createBackup: true },
+      profiles: { activeProfile: '<<Unnamed Profile>>' },
+      selection: { pickFirst: true, pickAdd: true, gripSize: 5 },
+      system: { singleDocumentMode: false, beepOnError: false },
+      drafting: { autoSnapApertureSize: 10, autoSnapMarkerSize: 5 },
+      output: { defaultOutputDevice: 'DWG To PDF.pc3', defaultPlotStyleTable: 'acad.ctb' },
+      user: { shortcutMenuDisplay: true }
+    };
+    this.initget = { bits: 0, keywords: '' };
+    this.transcript = '';
+    this.transientGraphics = [];
+    this.unsupportedEncountered = [];
+    this.handledErrors = [];
+    this.onPrint = onPrint;
+    this.onGraphics = onGraphics;
+
+    this.evaluator = new Evaluator(this, { stepLimit });
+    registerCoreBuiltins(this.evaluator.env, this);
+    registerActiveXBuiltins(this.evaluator.env, this);
+    registerReactorBuiltins(this.evaluator.env, this);
+  }
+
+  print(text) {
+    const s = String(text);
+    this.transcript += s;
+    if (this.onPrint) this.onPrint(s);
+  }
+
+  emitGraphics() {
+    if (this.onGraphics) this.onGraphics(this.transientGraphics);
+  }
+
+  addDocument(db) {
+    this.documents.push(db);
+    return this.documents.length - 1;
+  }
+
+  saveDrawingToVfs(targetDb = this.db) {
+    const prefix = targetDb.getSysvar('DWGPREFIX') || 'C:\\SDS_VFS\\WORK\\';
+    const name = targetDb.getSysvar('DWGNAME') || 'Drawing1.dwg';
+    const outPath = (prefix.endsWith('\\') || prefix.endsWith('/') ? prefix : prefix + '\\') + name;
+    if (outPath.toLowerCase().endsWith('.dwg')) {
+      this.vfs.writeBytes(outPath, exportDwg(targetDb, { version: 'AC1015' }));
+    } else {
+      this.vfs.writeFile(outPath, exportDxf(targetDb));
+    }
+    targetDb.modified = false;
+    targetDb.saved = true;
+    return outPath;
+  }
+
+  exportDwg(targetDb = this.db, opts = {}) {
+    return exportDwg(targetDb, opts);
+  }
+
+  async loadSource(source, file = '<buffer>') {
+    return this.evaluator.evalSource(source, file);
+  }
+
+  /**
+   * Run a command cleanly, returning structured execution telemetry + before/after snapshot diff.
+   */
+  async runCommand(cmdName, answers = null) {
+    if (answers !== null) {
+      this.host = new ScriptedHost(answers);
+    }
+    this.evaluator.resetStats();
+    this.unsupportedEncountered = [];
+    this.handledErrors = [];
+    this.transientGraphics = [];
+    const transcriptBefore = this.transcript.length;
+    const beforeSnap = this.db.takeSnapshot();
+    const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+
+    let status = 'OK';
+    let error = null;
+    try {
+      await this.evaluator.invokeCommand(cmdName);
+    } catch (err) {
+      if (err instanceof UnsupportedError) {
+        status = 'UNSUPPORTED';
+        error = {
+          code: 'UNSUPPORTED',
+          feature: err.feature,
+          message: err.message,
+          file: err.file,
+          line: err.line,
+          stack: err.lispStack || []
+        };
+      } else if (err instanceof StepLimitError) {
+        status = 'STEP_LIMIT';
+        error = { code: 'STEP_LIMIT', message: err.message, file: err.file, line: err.line, stack: err.lispStack || [] };
+      } else if (err instanceof CancelError) {
+        status = 'CANCELLED';
+        error = { code: 'CANCEL', message: err.message };
+      } else {
+        status = 'ERROR';
+        error = {
+          code: err.code || 'LISP_ERROR',
+          message: err.message || String(err),
+          file: err.file || '<eval>',
+          line: err.line || 0,
+          stack: err.lispStack || []
+        };
+      }
+    }
+
+    const durationMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
+    const afterSnap = this.db.takeSnapshot();
+    const diff = DrawingDatabase.diffSnapshots(beforeSnap, afterSnap);
+
+    return {
+      command: cmdName,
+      status,
+      error,
+      handledErrors: [...this.handledErrors],
+      unsupportedEncountered: [...this.unsupportedEncountered],
+      steps: this.evaluator.steps,
+      durationMs: Math.round(durationMs * 100) / 100,
+      undoDepth: this.db.undoDepth,
+      output: this.transcript.slice(transcriptBefore),
+      prompts: this.host.promptLog ? [...this.host.promptLog] : [],
+      diff,
+      beforeSnap,
+      afterSnap
+    };
+  }
+
+  exportDxf() {
+    return exportDxf(this.db);
+  }
+}

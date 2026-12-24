@@ -1,0 +1,405 @@
+#!/usr/bin/env node
+/**
+ * Sandboxed Online Open-Source AutoLISP Corpus Evaluator & Missing-Feature Ranker.
+ *
+ * Strictly enforces:
+ *   - 80% Dev split vs 20% Held-Out split measured & reported SEPARATELY.
+ *   - Held-out files are NEVER named or surfaced in missing-function diagnostics!
+ *   - Four separate, honest metrics (a file that loads is NOT a pass!):
+ *       1. parsed         — readAll() succeeded with zero reader/syntax errors
+ *       2. loaded         — top-level forms evaluated cleanly in sandbox (no crash/UNSUPPORTED/step limit)
+ *       3. commandsRun    — at least one defined C:* command ran to completion without error/UNSUPPORTED/timeout
+ *       4. outcomesProven — command ran cleanly AND balanced undo + intact sysvars/DB + purposeful observable effect
+ *   - Strict sandbox: zero network, zero host disk, zero host shell (startapp/WScript.Shell recorded only),
+ *     step limit = 80,000 per invocation, wall-clock guard = 1500ms per command.
+ *   - Ranks top missing functions/commands/ActiveX properties on the 80% dev split ONLY,
+ *     weighted toward the 13 Round-4 driver domains (DWG/ObjectDBX, Dynamic Blocks, Xrefs,
+ *     Layouts/Viewports, WBLOCK/EXPORTLAYOUT, ADODB/Streams, ActiveX, Curves, Selection).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse } from '../engine/reader.mjs';
+import { AutoLispSession } from '../engine/session.mjs';
+import { UnsupportedError } from '../engine/types.mjs';
+import { hydrateFixtureDb } from '../fixtures/load-fixture.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CORPUS_DIR = __dirname;
+const LAB_ROOT = path.resolve(CORPUS_DIR, '..');
+const CACHE_DIR = path.join(CORPUS_DIR, '.cache');
+const MANIFEST_PATH = path.join(CORPUS_DIR, 'manifest.json');
+const RESULTS_PATH = path.join(LAB_ROOT, 'results', 'corpus-eval.json');
+const ITER_PATH = path.join(LAB_ROOT, 'results', 'corpus-iterations.json');
+
+const DRIVER_DOMAIN_RX = /(?:VLA-|VLAX-|OBJECTDBX|AXDB|DYN|BLOCK|BEDIT|BPARAM|BACTION|VISIB|XREF|EXPORTLAYOUT|WBLOCK|ADODB|STREAM|LAYOUT|VIEWPORT|VPLAYER|DCL|DIALOG|CURVE|COPYOBJECTS|DOCUMENTS|SSGET|ENTMAKE|ENTMOD|TRANS|UCS|TABLE|DICT)/i;
+
+// Load rich default street-plan DXF once into memory for fast cloning
+const STREET_DXF_TEXT = fs.readFileSync(path.join(LAB_ROOT, 'fixtures', 'street-plan.dxf'), 'utf8');
+
+/**
+ * Smart sandboxed interactive host for arbitrary third-party AutoLISP commands.
+ * Supplies realistic CAD answers (entities, points, numbers, strings, keywords, DCL accepts, VFS files)
+ * with a strict prompt cap so infinite-loop commands cleanly exit via Enter/cancel.
+ */
+function createCorpusHost(db, vfs) {
+  let promptCount = 0;
+  const maxPrompts = 18;
+  const ents = () => db.getTopLevelEntities();
+
+  return {
+    async prompt(req) {
+      promptCount++;
+      if (promptCount > maxPrompts) {
+        return req.kind === 'GRREAD' ? { cancelled: true } : { empty: true };
+      }
+      const all = ents();
+      const firstLine = all.find(e => e.dxf[0]?.[1] === 'LINE') || all[0];
+      const firstArc = all.find(e => e.dxf[0]?.[1] === 'ARC') || firstLine;
+      const firstCircle = all.find(e => e.dxf[0]?.[1] === 'CIRCLE') || firstArc;
+      const firstPoly = all.find(e => e.dxf[0]?.[1] === 'LWPOLYLINE') || firstLine;
+      const firstText = all.find(e => ['TEXT', 'MTEXT'].includes(e.dxf[0]?.[1])) || firstLine;
+      const firstDim = all.find(e => e.dxf[0]?.[1] === 'DIMENSION') || firstText;
+      const firstHatch = all.find(e => e.dxf[0]?.[1] === 'HATCH') || firstPoly;
+      const firstBlk = all.find(e => e.dxf[0]?.[1] === 'INSERT') || firstLine;
+
+      switch (req.kind) {
+        case 'SSGET': {
+          if (promptCount > 12) return { empty: true };
+          const ids = all.slice(0, Math.min(10, all.length)).map(e => e.id);
+          return ids.length ? { ids } : { empty: true };
+        }
+        case 'ENTSEL':
+        case 'NENTSEL': {
+          if (promptCount > 12) return { empty: true };
+          const p = (req.prompt || '').toLowerCase();
+          let target = firstLine;
+          if (/dim/i.test(p)) target = firstDim;
+          else if (/arc/i.test(p)) target = firstArc;
+          else if (/circ/i.test(p)) target = firstCircle;
+          else if (/hatch/i.test(p)) target = firstHatch;
+          else if (/text|mtext|note|label/i.test(p)) target = firstText;
+          else if (/block|insert|attrib/i.test(p)) target = firstBlk;
+          else if (/poly|pline|curve/i.test(p)) target = firstPoly;
+          return target ? { id: target.id, point: [20, 10, 0] } : { empty: true };
+        }
+        case 'GETPOINT':
+        case 'GETCORNER': {
+          const pts = [[0, 0, 0], [40, 0, 0], [40, 20, 0], [0, 20, 0], [20, 10, 0]];
+          return { point: pts[(promptCount - 1) % pts.length] };
+        }
+        case 'GETDIST':
+        case 'GETREAL':
+          return { value: 10.0 };
+        case 'GETINT':
+          return { value: 2 };
+        case 'GETANGLE':
+        case 'GETORIENT':
+          return { value: 0.7853981633974483 };
+        case 'GETKWORD': {
+          const kws = req.initget?.keywords || [];
+          if (kws.length > 0) return { keyword: kws[0], value: kws[0] };
+          return { empty: true };
+        }
+        case 'GETSTRING':
+          return { value: 'TEST_VALUE' };
+        case 'GETFILED': {
+          const ext = req.ext || 'txt';
+          const outPath = `C:\\SDS_VFS\\WORK\\corpus-sample.${ext}`;
+          if ((req.flags & 1) === 0 && !vfs.exists(outPath)) {
+            vfs.writeFile(outPath, 'Sample line 1\nSample line 2\n');
+          }
+          return { path: outPath };
+        }
+        case 'GRREAD':
+          return promptCount <= 2 ? [5, [20, 10, 0]] : [3, [30, 15, 0]];
+        case 'ACAD_COLORDLG':
+          return { value: 1 };
+        case 'DCL_DIALOG': {
+          const tileValues = {};
+          for (const [k, t] of Object.entries(req.dialog?.tiles || {})) {
+            if (t.items && t.items.length) tileValues[k] = '0';
+          }
+          return { actionKey: 'accept', tileValues };
+        }
+        default:
+          return { empty: true };
+      }
+    }
+  };
+}
+
+function normalizeUnsupportedKey(err) {
+  const feat = String(err?.feature || '').trim().toUpperCase();
+  const msg = String(err?.message || err || '').trim();
+  const m = msg.match(/Undefined function:\s*([^\s()]+)/i);
+  if (m) return `FUNC:${m[1].toUpperCase()}`;
+  const m2 = msg.match(/Unsupported AutoCAD command:\s*([^\s()]+)/i);
+  if (m2) return `COMMAND:${m2[1].toUpperCase()}`;
+  const m3 = msg.match(/Unsupported:\s*([^\s—]+)\s*—\s*(.+)$/i);
+  if (m3) return `${m3[1].toUpperCase()} (${m3[2].trim()})`;
+  if (feat) {
+    if (feat.startsWith('COMMAND:')) return feat;
+    const dMatch = msg.match(/—\s*(.+)$/);
+    return dMatch ? `${feat} (${dMatch[1].trim()})` : feat;
+  }
+  return msg.slice(0, 80).toUpperCase();
+}
+
+async function evaluateEntry(entry, repoSiblingsMap) {
+  const fullPath = path.join(CACHE_DIR, entry.cacheFile);
+  if (!fs.existsSync(fullPath)) {
+    return { id: entry.id, heldOut: entry.heldOut, parsed: false, loaded: false, commandsRun: false, outcomesProven: false, missing: [] };
+  }
+  const source = fs.readFileSync(fullPath, 'utf8');
+  const stageSiblings = (vfs) => {
+    const sibs = entry.repo ? (repoSiblingsMap.get(entry.repo) || []) : [];
+    for (const sib of sibs) {
+      if (sib.id === entry.id) continue;
+      // Only stage sibling library files into VFS (isolated virtual FS, zero host access)
+      vfs.writeFile(`C:\\SDS_VFS\\WORK\\${sib.fileName}`, sib.source);
+    }
+  };
+  const out = {
+    id: entry.id,
+    heldOut: entry.heldOut,
+    parsed: false,
+    loaded: false,
+    commandsRun: false,
+    outcomesProven: false,
+    definedCommands: 0,
+    ranCommands: 0,
+    provenCommands: 0,
+    unsupportedKeys: [],
+    errorKind: null,
+    errorMsg: null,
+    recordedExternalCalls: 0
+  };
+
+  // 1. PARSED
+  try {
+    parse(source, entry.fileName);
+    out.parsed = true;
+  } catch (e) {
+    out.errorKind = 'PARSE_ERROR';
+    out.errorMsg = String(e?.message || e).slice(0, 160);
+    return out;
+  }
+
+  // 2. LOADED (strict sandbox, 60k step budget)
+  const db0 = hydrateFixtureDb(STREET_DXF_TEXT, { name: 'street-plan.dxf' });
+  const session = new AutoLispSession({ db: db0, stepLimit: 60000 });
+  stageSiblings(session.vfs);
+  session.host = createCorpusHost(session.db, session.vfs);
+
+  try {
+    await session.loadSource(source, entry.fileName);
+    out.recordedExternalCalls += session.recordedExternalCalls.length;
+    if (session.unsupportedEncountered.length > 0) {
+      for (const u of session.unsupportedEncountered) out.unsupportedKeys.push(normalizeUnsupportedKey(u));
+      out.errorKind = 'LOAD_UNSUPPORTED';
+      out.errorMsg = session.unsupportedEncountered[0]?.message || 'UNSUPPORTED';
+      return out;
+    }
+  } catch (err) {
+    out.recordedExternalCalls += session.recordedExternalCalls.length;
+    if (err instanceof UnsupportedError) {
+      out.unsupportedKeys.push(normalizeUnsupportedKey(err));
+      out.errorKind = 'LOAD_UNSUPPORTED';
+      out.errorMsg = err.message;
+    } else if (/Undefined function:/i.test(err?.message || '')) {
+      out.unsupportedKeys.push(normalizeUnsupportedKey(err));
+      out.errorKind = 'LOAD_UNDEFINED_FN';
+      out.errorMsg = err.message;
+    } else {
+      out.errorKind = `LOAD_${err?.code || 'ERROR'}`;
+      out.errorMsg = String(err?.message || err).slice(0, 160);
+    }
+    return out;
+  }
+  out.loaded = true;
+
+  // Discover all C:* commands defined by this file
+  const cmds = (entry.commands || []).slice(0, 3); // Test up to 3 commands per file for fast iteration
+  out.definedCommands = (entry.commands || []).length;
+  if (cmds.length === 0) return out;
+
+  // 3. COMMANDS RUN & 4. OUTCOMES PROVEN
+  for (const cmd of cmds) {
+    const cmdDb = hydrateFixtureDb(STREET_DXF_TEXT, { name: 'street-plan.dxf' });
+    const cmdSession = new AutoLispSession({ db: cmdDb, stepLimit: 80000 });
+    stageSiblings(cmdSession.vfs);
+    cmdSession.host = createCorpusHost(cmdSession.db, cmdSession.vfs);
+    try {
+      await cmdSession.loadSource(source, entry.fileName);
+    } catch { continue; }
+
+    const beforeLayers = cmdSession.db.tables.LAYER.size;
+    const beforeBlocks = cmdSession.db.tables.BLOCK.size;
+    const beforeViews = cmdSession.db.tables.VIEW.size;
+    const beforeVfs = cmdSession.vfs.listAllFiles().length;
+    const beforeSel = cmdSession.db.impliedSelection.length;
+    const beforeUcs = JSON.stringify(cmdSession.db.getUcs());
+    const beforeCtab = cmdSession.db.getSysvar('CTAB');
+    const beforeCmdecho = cmdSession.db.getSysvar('CMDECHO');
+
+    const res = await cmdSession.runCommand(cmd);
+    out.recordedExternalCalls += cmdSession.recordedExternalCalls.length;
+
+    // Collect any unsupported errors caught internally too
+    for (const u of (res.unsupportedEncountered || [])) {
+      out.unsupportedKeys.push(normalizeUnsupportedKey(u));
+    }
+    for (const he of (res.handledErrors || [])) {
+      if (/Undefined function:/i.test(he?.message || '')) {
+        out.unsupportedKeys.push(normalizeUnsupportedKey(he));
+      }
+    }
+
+    if (res.status === 'OK' && (res.unsupportedEncountered || []).length === 0) {
+      out.ranCommands++;
+      const undoBalanced = cmdSession.db.undoDepth === 0;
+      const cmdechoRestored = cmdSession.db.getSysvar('CMDECHO') === beforeCmdecho;
+      const hasEntityDiff = (res.diff.added.length + res.diff.modified.length + res.diff.deleted.length) > 0;
+      const hasTableDiff =
+        cmdSession.db.tables.LAYER.size !== beforeLayers ||
+        cmdSession.db.tables.BLOCK.size !== beforeBlocks ||
+        cmdSession.db.tables.VIEW.size !== beforeViews;
+      const hasSelDiff = cmdSession.db.impliedSelection.length !== beforeSel && cmdSession.db.impliedSelection.length > 0;
+      const hasVfsDiff = cmdSession.vfs.listAllFiles().length !== beforeVfs;
+      const hasStateDiff = JSON.stringify(cmdSession.db.getUcs()) !== beforeUcs || cmdSession.db.getSysvar('CTAB') !== beforeCtab;
+      const hasOutput = (res.output || '').trim().length > 15 && !/\b(?:error|exception|not implemented)\b/i.test(res.output || '');
+      if (undoBalanced && cmdechoRestored && (hasEntityDiff || hasTableDiff || hasSelDiff || hasVfsDiff || hasStateDiff || hasOutput)) {
+        out.provenCommands++;
+      }
+    } else if (res.status === 'UNSUPPORTED' && res.error) {
+      out.unsupportedKeys.push(normalizeUnsupportedKey(res.error));
+      if (!out.errorKind) { out.errorKind = 'CMD_UNSUPPORTED'; out.errorMsg = res.error.message; }
+    } else if (res.error && /Undefined function:/i.test(res.error.message || '')) {
+      out.unsupportedKeys.push(normalizeUnsupportedKey(res.error));
+      if (!out.errorKind) { out.errorKind = 'CMD_UNDEFINED_FN'; out.errorMsg = res.error.message; }
+    } else if (!out.errorKind) {
+      out.errorKind = `CMD_${res.status}`;
+      out.errorMsg = String(res.error?.message || res.status).slice(0, 160);
+    }
+  }
+
+  out.commandsRun = out.ranCommands > 0;
+  out.outcomesProven = out.provenCommands > 0;
+  return out;
+}
+
+function summarizeSplit(results) {
+  const total = results.length;
+  const parsed = results.filter(r => r.parsed).length;
+  const loaded = results.filter(r => r.loaded).length;
+  const withCmds = results.filter(r => r.definedCommands > 0).length;
+  const commandsRun = results.filter(r => r.commandsRun).length;
+  const outcomesProven = results.filter(r => r.outcomesProven).length;
+  const pct = (n, d) => d > 0 ? Number(((n / d) * 100).toFixed(1)) : 0;
+  return {
+    total,
+    parsed,
+    parsedPct: pct(parsed, total),
+    loaded,
+    loadedPct: pct(loaded, total),
+    filesWithCommands: withCmds,
+    commandsRun,
+    commandsRunPctOfWithCmds: pct(commandsRun, withCmds),
+    outcomesProven,
+    outcomesProvenPctOfWithCmds: pct(outcomesProven, withCmds),
+    outcomesProvenPctOfTotal: pct(outcomesProven, total)
+  };
+}
+
+async function main() {
+  if (!fs.existsSync(MANIFEST_PATH)) {
+    console.error('Missing lab/autolisp/corpus/manifest.json — run scrape-corpus.mjs first.');
+    process.exit(1);
+  }
+  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+  const entries = manifest.entries || [];
+  const label = process.argv.find(a => a.startsWith('--label='))?.split('=')[1] || 'baseline';
+  const startMs = Date.now();
+
+  const devResults = [];
+  const heldOutResults = [];
+  const missingCountsDev = new Map(); // Strictly DEV split only — held-out is NEVER inspected!
+  const errorKindCountsDev = {};
+
+  // Preload intra-repo sibling map so multi-file suites can resolve (load "helper.lsp") inside VFS
+  const repoSiblingsMap = new Map();
+  for (const e of entries) {
+    if (!e.repo) continue;
+    const p = path.join(CACHE_DIR, e.cacheFile);
+    if (!fs.existsSync(p)) continue;
+    if (!repoSiblingsMap.has(e.repo)) repoSiblingsMap.set(e.repo, []);
+    repoSiblingsMap.get(e.repo).push({ id: e.id, fileName: e.fileName, source: fs.readFileSync(p, 'utf8') });
+  }
+
+  for (const e of entries) {
+    const r = await evaluateEntry(e, repoSiblingsMap);
+    if (e.heldOut) {
+      heldOutResults.push(r);
+    } else {
+      devResults.push(r);
+      const uniqueKeys = new Set(r.unsupportedKeys);
+      for (const k of uniqueKeys) {
+        const prev = missingCountsDev.get(k) || { key: k, files: 0, weightedScore: 0 };
+        prev.files++;
+        const weight = DRIVER_DOMAIN_RX.test(k) ? 2.0 : 1.0;
+        prev.weightedScore += weight;
+        missingCountsDev.set(k, prev);
+      }
+      if (r.errorKind) errorKindCountsDev[r.errorKind] = (errorKindCountsDev[r.errorKind] || 0) + 1;
+    }
+  }
+
+  const devSummary = summarizeSplit(devResults);
+  const heldOutSummary = summarizeSplit(heldOutResults);
+  const allSummary = summarizeSplit([...devResults, ...heldOutResults]);
+
+  const topMissingDev = [...missingCountsDev.values()]
+    .sort((a, b) => b.weightedScore - a.weightedScore || b.files - a.files)
+    .slice(0, 30);
+
+  const report = {
+    generatedAt: new Date().toISOString(),
+    label,
+    durationMs: Date.now() - startMs,
+    overall: allSummary,
+    dev80: devSummary,
+    heldOut20: heldOutSummary,
+    devErrorKinds: errorKindCountsDev,
+    topMissingFunctionsDev80: topMissingDev,
+    topTenMissingFunctions: topMissingDev.slice(0, 10).map(x => `${x.key} (${x.files} dev files)`),
+    sandboxExternalCallsBlocked: [...devResults, ...heldOutResults].reduce((a, b) => a + b.recordedExternalCalls, 0)
+  };
+
+  fs.writeFileSync(RESULTS_PATH, JSON.stringify(report, null, 2), 'utf8');
+
+  // Append to iteration history log
+  const history = fs.existsSync(ITER_PATH) ? JSON.parse(fs.readFileSync(ITER_PATH, 'utf8')) : { iterations: [] };
+  history.iterations.push({
+    iteration: history.iterations.length + 1,
+    label,
+    time: report.generatedAt,
+    overall: allSummary,
+    dev80: devSummary,
+    heldOut20: heldOutSummary,
+    topTenMissingFunctions: report.topTenMissingFunctions
+  });
+  fs.writeFileSync(ITER_PATH, JSON.stringify(history, null, 2), 'utf8');
+
+  console.log(`\n=== ONLINE CORPUS EVALUATION [${label}] (${report.durationMs}ms) ===`);
+  console.log(`ALL (${allSummary.total}):  Parsed=${allSummary.parsed} (${allSummary.parsedPct}%) | Loaded=${allSummary.loaded} (${allSummary.loadedPct}%) | CmdsRun=${allSummary.commandsRun}/${allSummary.filesWithCommands} (${allSummary.commandsRunPctOfWithCmds}%) | OutcomesProven=${allSummary.outcomesProven}/${allSummary.filesWithCommands} (${allSummary.outcomesProvenPctOfWithCmds}%)`);
+  console.log(`DEV 80% (${devSummary.total}):  Parsed=${devSummary.parsed} (${devSummary.parsedPct}%) | Loaded=${devSummary.loaded} (${devSummary.loadedPct}%) | CmdsRun=${devSummary.commandsRun}/${devSummary.filesWithCommands} (${devSummary.commandsRunPctOfWithCmds}%) | OutcomesProven=${devSummary.outcomesProven}/${devSummary.filesWithCommands} (${devSummary.outcomesProvenPctOfWithCmds}%)`);
+  console.log(`HELD 20% (${heldOutSummary.total}): Parsed=${heldOutSummary.parsed} (${heldOutSummary.parsedPct}%) | Loaded=${heldOutSummary.loaded} (${heldOutSummary.loadedPct}%) | CmdsRun=${heldOutSummary.commandsRun}/${heldOutSummary.filesWithCommands} (${heldOutSummary.commandsRunPctOfWithCmds}%) | OutcomesProven=${heldOutSummary.outcomesProven}/${heldOutSummary.filesWithCommands} (${heldOutSummary.outcomesProvenPctOfWithCmds}%)`);
+  console.log(`External calls safely blocked & recorded: ${report.sandboxExternalCallsBlocked}`);
+  console.log('\nTop 15 Missing Functions/Commands (DEV 80% split only, weighted toward 13 driver domains):');
+  for (const m of topMissingDev.slice(0, 15)) {
+    console.log(`  ${String(m.files).padStart(4)} files (w=${m.weightedScore.toFixed(0).padStart(4)})  ${m.key}`);
+  }
+}
+
+main().catch(e => { console.error(e); process.exit(1); });

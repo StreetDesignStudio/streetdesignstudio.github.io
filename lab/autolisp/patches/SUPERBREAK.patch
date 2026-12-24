@@ -1,0 +1,94 @@
+--- a/public/downloads/autolisp/commands/SUPERBREAK.lsp
++++ b/public/downloads/autolisp/commands/SUPERBREAK.lsp
+@@ -323,9 +323,9 @@
+       nil
+     )
+     (progn
+-      (if (boundp '*bac:piece-collector*)
+-        (setq *bac:piece-collector* (cons result *bac:piece-collector*))
+-      )
++      (if *bac:piece-collector-active*
++        (setq *bac:piece-collector* (cons result *bac:piece-collector*))
++      )
+       result
+     )
+   )
+@@ -360,9 +360,9 @@
+       nil
+     )
+     (progn
+-      (if (boundp '*bac:piece-collector*)
+-        (setq *bac:piece-collector* (cons result *bac:piece-collector*))
+-      )
++      (if *bac:piece-collector-active*
++        (setq *bac:piece-collector* (cons result *bac:piece-collector*))
++      )
+       result
+     )
+   )
+@@ -573,7 +573,7 @@
+         (setq i (1+ i))
+       )
+ 
+-      (setq *bac:piece-collector* '())
++      (setq *bac:piece-collector-active* T *bac:piece-collector* '())
+       (setq total-split 0 total-pieces 0 total-skip 0 total-err 0)
+       (setq surviving-corner '())
+       (setq n (length ents-corner) i 0)
+@@ -607,7 +607,8 @@
+         )
+         (setq i (1+ i))
+       )
+-      (setq surviving-corner (append surviving-corner *bac:piece-collector*))
++      (setq surviving-corner (append surviving-corner *bac:piece-collector*)
++            *bac:piece-collector-active* nil)
+ 
+       (setq combined-ss (ssadd))
+       (foreach e surviving-corner (ssadd e combined-ss))
+--- a/public/downloads/autolisp/EASYEDIT.lsp
++++ b/public/downloads/autolisp/EASYEDIT.lsp
+@@ -557,9 +557,9 @@
+       nil
+     )
+     (progn
+-      (if (boundp '*bac:piece-collector*)
+-        (setq *bac:piece-collector* (cons result *bac:piece-collector*))
+-      )
++      (if *bac:piece-collector-active*
++        (setq *bac:piece-collector* (cons result *bac:piece-collector*))
++      )
+       result
+     )
+   )
+@@ -594,9 +594,9 @@
+       nil
+     )
+     (progn
+-      (if (boundp '*bac:piece-collector*)
+-        (setq *bac:piece-collector* (cons result *bac:piece-collector*))
+-      )
++      (if *bac:piece-collector-active*
++        (setq *bac:piece-collector* (cons result *bac:piece-collector*))
++      )
+       result
+     )
+   )
+@@ -1561,7 +1561,7 @@
+         (setq i (1+ i))
+       )
+ 
+-      (setq *bac:piece-collector* '())
++      (setq *bac:piece-collector-active* T *bac:piece-collector* '())
+       (setq total-split 0 total-pieces 0 total-skip 0 total-err 0)
+       (setq surviving-corner '())
+       (setq n (length ents-corner) i 0)
+@@ -1595,7 +1595,8 @@
+         )
+         (setq i (1+ i))
+       )
+-      (setq surviving-corner (append surviving-corner *bac:piece-collector*))
++      (setq surviving-corner (append surviving-corner *bac:piece-collector*)
++            *bac:piece-collector-active* nil)
+ 
+       (setq combined-ss (ssadd))
+       (foreach e surviving-corner (ssadd e combined-ss))

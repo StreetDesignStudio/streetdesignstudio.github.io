@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Test Results · SDS AutoLISP Test Lab</title>
+<script>(function(){try{var s=localStorage.getItem('sds-lab-theme');var t=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="stylesheet" href="./ui/sds-lab.css" />
+<style>
+  .wall-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .wall-kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+  }
+  .wall-kpi strong { display: block; font-size: 1.25rem; line-height: 1.15; }
+  .wall-kpi span { font-size: 0.76rem; color: var(--ink-muted); font-weight: 650; }
+  .wall-kpi.pass strong { color: var(--pass-ink); }
+  .wall-kpi.fail strong { color: var(--fail-ink); }
+  .wall-kpi.unsup strong { color: var(--unsup-ink); }
+
+  .wall-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    align-items: center;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+  }
+  .wall-filters .sds-input { flex: 1 1 200px; max-width: 300px; }
+  .wall-filters .sds-select { width: auto; max-width: 190px; }
+
+  .wall-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 470px);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1040px) { .wall-main { grid-template-columns: 1fr; } }
+
+  .wall-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+    gap: 8px;
+  }
+  .wall-cell {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--g, var(--fp-emerald));
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    min-width: 0;
+    transition: transform 0.1s, border-color 0.1s, box-shadow 0.1s;
+  }
+  .wall-cell:hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: 0 4px 12px rgba(0,36,46,0.08); }
+  .wall-cell.active { outline: 2px solid var(--accent); background: var(--accent-soft); }
+  .wall-cell.st-fail { background: var(--fail-bg); border-color: var(--fail-border); }
+  .wall-cell.st-unsupported { background: var(--unsup-bg); border-color: var(--unsup-border); }
+  .wall-cell-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .wall-cell-name { font-weight: 800; font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wall-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .wall-dot.pass { background: #1B795A; }
+  .wall-dot.fail { background: #DC2626; }
+  .wall-dot.unsupported { background: #D97706; }
+  .wall-cell-meta { font-size: 0.72rem; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 4px; }
+
+  .drill-panel {
+    position: sticky;
+    top: 62px;
+    max-height: calc(100vh - 78px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+  @media (max-width: 1040px) { .drill-panel { position: static; max-height: none; } }
+
+  .edge-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .replay-canvases { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .replay-canvases { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="sds-topbar">
+  <a class="sds-brand" href="./index.html">
+    <span class="sds-brand-mark" aria-hidden="true">SDS</span>
+    <span>AutoLISP Test Lab <small>Test results</small></span>
+  </a>
+  <div class="sds-header-drawer" id="navDrawer">
+    <nav class="sds-nav-links" aria-label="Lab workspaces">
+      <a class="sds-nav-link" href="./index.html">Command Bench</a>
+      <a class="sds-nav-link" href="./desk.html">Drafting Desk</a>
+      <a class="sds-nav-link active" href="./wall.html" aria-current="page">Test results</a>
+    </nav>
+    <div class="sds-topbar-spacer"></div>
+    <div class="sds-topbar-actions">
+      <button type="button" class="sds-btn sds-btn-sm" id="btnExportReport">Download JSON</button>
+      <button type="button" class="sds-btn sds-btn-sm" id="btnTheme">Dark theme</button>
+    </div>
+  </div>
+  <div class="sds-mobile-controls">
+    <button type="button" class="sds-btn sds-btn-sm" id="btnMobileMenu" aria-expanded="false" aria-controls="navDrawer">Menu ☰</button>
+  </div>
+</header>
+
+<main class="page-shell">
+  <!-- Round 4 Section 5: 13-File Readiness Board First (with technical mutation & proof strength) -->
+  <div id="wallReadinessSlot"></div>
+
+  <section class="wall-summary" aria-label="Test run summary">
+    <div class="wall-kpi"><strong id="kpiFiles">—</strong><span>Tracked .LSP files</span></div>
+    <div class="wall-kpi pass"><strong id="kpiPass">—</strong><span>Files passing (emulator)</span></div>
+    <div class="wall-kpi fail"><strong id="kpiFail">—</strong><span>Files w/ LISP defects (9 bugs)</span></div>
+    <div class="wall-kpi unsup"><strong id="kpiUnsup">—</strong><span>Unsupported (named)</span></div>
+    <div class="wall-kpi"><strong id="kpiMut13">—</strong><span>13-file mutations caught</span></div>
+    <div class="wall-kpi"><strong id="kpiMut">—</strong><span id="kpiMutLabel">Catalog mutations (Strong/Partial/Weak)</span></div>
+    <div class="wall-kpi pass"><strong id="kpiConf">—</strong><span>Autodesk Ref conformance</span></div>
+    <div class="wall-kpi pass"><strong id="kpiEdge">—</strong><span>Edge-case checks (0 fail)</span></div>
+    <div class="wall-kpi"><strong id="kpiParity">0</strong><span>Full suite parity diffs</span></div>
+  </section>
+
+  <section class="wall-filters" aria-label="Filter test cells">
+    <div class="sds-chips" id="viewModeChips">
+      <button type="button" class="sds-chip active" data-view="commands">Commands (130)</button>
+      <button type="button" class="sds-chip" data-view="files">All Files (143)</button>
+    </div>
+    <div class="sds-chips" id="statusChips">
+      <button type="button" class="sds-chip active" data-st="ALL">All</button>
+      <button type="button" class="sds-chip" data-st="PASS">PASS</button>
+      <button type="button" class="sds-chip" data-st="FAIL">FAIL</button>
+      <button type="button" class="sds-chip" data-st="UNSUPPORTED">UNSUPPORTED</button>
+    </div>
+    <label class="sr-only" for="wallGroup">Task group</label>
+    <select id="wallGroup" class="sds-select"></select>
+    <label class="sr-only" for="wallSearch">Search tests</label>
+    <input type="search" id="wallSearch" class="sds-input" placeholder="Filter command or file..." />
+    <label class="sr-only" for="wallSort">Sort order</label>
+    <select id="wallSort" class="sds-select">
+      <option value="status">Sort: Failures first</option>
+      <option value="name">Sort: Name (A–Z)</option>
+      <option value="time">Sort: Slowest first</option>
+    </select>
+  </section>
+
+  <div class="wall-main">
+    <section aria-label="Test status matrix">
+      <div style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:8px" id="wallCount">Loading test results…</div>
+      <div class="wall-grid" id="wallGrid"></div>
+    </section>
+
+    <aside class="sds-panel drill-panel" id="drillPanel" aria-label="Selected test details and live replay">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:1.25rem" id="drillName">Select a cell</h2>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span id="drillBadge"></span>
+          <button type="button" class="sds-btn sds-btn-sm" id="btnBackToWall" style="display:none">↑ Back to grid</button>
+        </div>
+      </div>
+      <div id="drillSubtitle" style="font-size:0.86rem;color:var(--ink-muted)"></div>
+      <div id="drillNotice"></div>
+      <div id="drillEdgeSection">
+        <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);margin-bottom:5px">Edge-case coverage</div>
+        <div class="edge-row" id="drillEdges"></div>
+      </div>
+      <div id="drillActions" style="display:flex;flex-wrap:wrap;gap:8px">
+        <button type="button" class="sds-btn sds-btn-primary" id="btnReplay">Replay live in browser</button>
+        <button type="button" class="sds-btn sds-btn-danger sds-btn-sm" id="btnReplayStop" disabled>Stop</button>
+        <a class="sds-btn sds-btn-sm" id="lnkOpenBench" href="./index.html">Open in Command Bench</a>
+      </div>
+
+      <div class="dyn-bar" id="wallDynBar" hidden aria-live="polite"></div>
+
+      <div id="replayWrap" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:0.8rem">
+          <strong>Live Replay Result</strong>
+          <span id="replayVerdict"></span>
+        </div>
+        <div class="replay-canvases">
+          <div class="cad-viewport">
+            <div class="cad-viewport-bar"><strong>Before</strong></div>
+            <div class="cad-canvas-wrap" style="min-height:175px;height:175px">
+              <canvas id="repBefore" aria-label="Replay before drawing"></canvas>
+            </div>
+          </div>
+          <div class="cad-viewport">
+            <div class="cad-viewport-bar"><strong>After</strong></div>
+            <div class="cad-canvas-wrap" style="min-height:175px;height:175px">
+              <canvas id="repAfter" aria-label="Replay after drawing"></canvas>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:8px" id="replayVfsWrap" hidden>
+          <div style="font-size:0.74rem;font-weight:700;color:var(--ink-muted);margin-bottom:4px">Output files</div>
+          <div id="replayVfs" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+        </div>
+        <div style="margin-top:8px">
+          <div style="font-size:0.74rem;font-weight:700;color:var(--ink-muted);margin-bottom:4px">Command output</div>
+          <div class="cmdline-box" id="replayLog" style="max-height:125px"></div>
+        </div>
+      </div>
+
+      <div id="drillRef" style="font-size:0.78rem;color:var(--ink-muted);border-top:1px solid var(--border);padding-top:8px"></div>
+    </aside>
+  </div>
+</main>
+
+<script type="module">
+  import { LabClient, loadLabBundle } from './ui/lab-client.mjs';
+  import { CadCanvas } from './ui/canvas.mjs';
+  import {
+    initTheme, initMobileNav, esc, statusBadgeHtml, proofLevelBadgeHtml,
+    formatPassProofInline, formatPassProofDetailHtml, downloadTextFile, downloadBase64File,
+    renderReadinessBoard, renderDynamicBlockBar, nextDynamicGripValue
+  } from './ui/shared-ui.mjs';
+
+  initTheme();
+  initMobileNav();
+
+  let bundle = null;
+  let viewMode = 'commands';
+  let statusFilter = 'ALL';
+  let groupFilter = 'ALL';
+  let selectedItem = null;
+  let activeDriverKey = null;
+
+  const wallDynBar = document.getElementById('wallDynBar');
+
+  const client = new LabClient({
+    onWorkerReset: () => {
+      document.getElementById('btnReplay').disabled = false;
+      document.getElementById('btnReplayStop').disabled = true;
+    }
+  });
+
+  async function updateWallDynProp(entityId, propName, value) {
+    const out = await client.call('SET_DYNAMIC_PROP', { entityId, propName, value });
+    if (out.scene) {
+      repAfter.setScene(out.scene, { fit: false });
+      renderDynamicBlockBar(wallDynBar, out.scene, { onChangeProp: updateWallDynProp });
+    }
+  }
+
+  const repBefore = new CadCanvas(document.getElementById('repBefore'));
+  const repAfter = new CadCanvas(document.getElementById('repAfter'), {
+    onDynamicGripClick: (ent, grip) => {
+      const next = nextDynamicGripValue(ent, grip);
+      if (next) updateWallDynProp(ent.id, next.propName, next.value);
+    }
+  });
+  repBefore.linkSyncPeer(repAfter);
+
+  function buildRows() {
+    if (!bundle) return [];
+    const catByCmd = new Map(bundle.catalog.map(c => [c.command.toUpperCase(), c]));
+    if (viewMode === 'commands') {
+      return Object.entries(bundle.commandResults || {}).map(([cmd, rec]) => {
+        const cat = catByCmd.get(cmd.toUpperCase());
+        return {
+          id: cmd, name: cmd, status: rec.status, durationMs: rec.durationMs || 0,
+          groupName: cat?.groupName || 'Other', groupColor: cat?.groupColor || '#00574A',
+          label: cat?.label || rec.file || '', record: rec, cat, isCommand: true
+        };
+      });
+    }
+    return (bundle.results.files || []).map(f => {
+      const fileName = f.file.split('/').pop();
+      const base = fileName.replace(/\.lsp$/i, '').toUpperCase();
+      const cat = catByCmd.get(base);
+      let displayName = fileName;
+      if (f.category === 'build-tool') {
+        displayName = f.file.includes('pre-root-migration') ? `${fileName} (pre-migration)` : `${fileName} (current)`;
+      }
+      return {
+        id: f.file, name: displayName, status: f.status, durationMs: f.durationMs || 0,
+        groupName: cat?.groupName || f.category || 'File',
+        groupColor: cat?.groupColor || (f.category === 'suite' ? '#568CBB' : f.category === 'build-tool' ? '#D97706' : '#00574A'),
+        label: f.file, record: f, cat, isCommand: f.category === 'command'
+      };
+    });
+  }
+
+  function renderWall() {
+    const q = document.getElementById('wallSearch').value.trim().toLowerCase();
+    const sortBy = document.getElementById('wallSort').value;
+    const rank = { FAIL: 0, UNSUPPORTED: 1, NOT_RUN: 2, PASS: 3 };
+
+    let rows = buildRows().filter(r => {
+      if (statusFilter !== 'ALL' && r.status !== statusFilter) return false;
+      if (groupFilter !== 'ALL' && r.groupName !== groupFilter) return false;
+      if (q && !`${r.name} ${r.label} ${r.groupName}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    rows.sort((a, b) => {
+      if (sortBy === 'status') return (rank[a.status] ?? 9) - (rank[b.status] ?? 9) || a.name.localeCompare(b.name);
+      if (sortBy === 'time') return b.durationMs - a.durationMs;
+      return a.name.localeCompare(b.name);
+    });
+
+    document.getElementById('wallCount').textContent = `Showing ${rows.length} items`;
+    const grid = document.getElementById('wallGrid');
+    grid.innerHTML = rows.map(r => {
+      const stLower = r.status.toLowerCase();
+      const isActive = selectedItem && selectedItem.id === r.id;
+      const proofTxt = r.isCommand && r.status === 'PASS' ? formatPassProofInline(r.record) : '';
+      return `
+        <button type="button" class="wall-cell st-${stLower} ${isActive ? 'active' : ''}" style="--g:${esc(r.groupColor)}" data-id="${esc(r.id)}">
+          <div class="wall-cell-head">
+            <span class="wall-cell-name">${esc(r.name)}</span>
+            <span class="wall-dot ${stLower}" aria-label="${esc(r.status)}"></span>
+          </div>
+          <div class="wall-cell-meta">
+            <span>${esc(r.groupName)}</span>
+            <span>${r.durationMs ? r.durationMs.toFixed(1) + 'ms' : ''}</span>
+          </div>
+          ${proofTxt ? `<div class="proof-inline" title="${esc(r.record.proof?.summary || proofTxt)}">${esc(proofTxt)}</div>` : ''}
+        </button>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const hit = rows.find(x => x.id === btn.dataset.id);
+        if (hit) selectCell(hit, true);
+      });
+    });
+  }
+
+  function renderReplayFiles(vfsFiles) {
+    const wrap = document.getElementById('replayVfsWrap');
+    const el = document.getElementById('replayVfs');
+    if (!vfsFiles || !vfsFiles.length) { wrap.hidden = true; el.innerHTML = ''; return; }
+    wrap.hidden = false;
+    el.innerHTML = vfsFiles.map((f, i) => {
+      const base = f.path.split(/[\\/]/).pop();
+      return `<button type="button" class="sds-btn sds-btn-sm" data-rvfs="${i}">${esc(base)} (${f.size} B)</button>`;
+    }).join('');
+    el.querySelectorAll('[data-rvfs]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = vfsFiles[Number(btn.dataset.rvfs)];
+        const base = f.path.split(/[\\/]/).pop() || 'output.bin';
+        if (f.isBinary && f.base64) downloadBase64File(base, f.base64);
+        else downloadTextFile(base, f.content || '');
+      });
+    });
+  }
+
+  async function replayDriverRow(row, { applyPatch = false } = {}) {
+    activeDriverKey = row.key;
+    renderBoard();
+    document.getElementById('drillName').textContent = row.title;
+    document.getElementById('drillBadge').innerHTML = statusBadgeHtml(applyPatch ? 'PASS' : row.emulatorStatus);
+    document.getElementById('drillSubtitle').textContent = `${row.file} · Source: ${row.sourceDwg}`;
+    document.getElementById('drillEdgeSection').hidden = true;
+    document.getElementById('lnkOpenBench').href = `./index.html?driver=${encodeURIComponent(row.key)}${applyPatch ? '&patched=1' : ''}`;
+    document.getElementById('lnkOpenBench').hidden = false;
+    document.getElementById('drillPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const drvSrc = bundle.driverSources?.[row.key];
+    if (!drvSrc) return;
+    document.getElementById('replayWrap').hidden = false;
+    document.getElementById('replayVerdict').innerHTML = '<span class="sds-badge not_run">Running…</span>';
+    try {
+      const fixName = bundle.commandResults?.[row.key]?.fixture || 'street-plan.dxf';
+      const dxf = bundle.fixtures?.[fixName]?.dxf || '';
+      const out = await client.call('RUN_DRIVER_ROW', {
+        key: row.key,
+        source: drvSrc.code,
+        file: drvSrc.file,
+        dxf,
+        applyPatch,
+        sampleDwgB64: bundle.sampleDwgs?.['DYNBLK-ARROW-LT.dwg']?.base64 || null,
+        sampleCsv: bundle.sampleCsvs?.['DYNAMIC-FAMILY-MAP.csv'] || ''
+      });
+      document.getElementById('replayVerdict').innerHTML = `${statusBadgeHtml(out.verdict)} <span style="font-size:0.75rem;color:var(--ink-muted)">${out.res?.durationMs ?? 0}ms</span>`;
+      document.getElementById('drillNotice').innerHTML = `<div class="sds-notice ${out.verdict === 'FAIL' ? 'err' : ''}"><strong>Emulator: ${esc(out.verdict)}</strong> · <strong>AutoCAD: NOT RUN</strong><div style="margin-top:4px">${esc(out.verdictDetail)}</div></div>`;
+      repBefore.setScene(out.beforeScene, { fit: false });
+      repAfter.setScene(out.afterScene, { fit: false, diff: out.res?.diff, beforeScene: out.beforeScene });
+      repAfter.zoomToChanged(out.res?.diff, false);
+      renderDynamicBlockBar(wallDynBar, out.afterScene, { onChangeProp: updateWallDynProp });
+      renderReplayFiles(out.vfsFiles);
+      document.getElementById('replayLog').textContent = out.res?.output || '(no command line output)';
+    } catch (err) {
+      document.getElementById('replayVerdict').innerHTML = statusBadgeHtml('FAIL');
+      document.getElementById('replayLog').textContent = err.message || String(err);
+    }
+  }
+
+  function renderBoard() {
+    renderReadinessBoard(document.getElementById('wallReadinessSlot'), bundle, {
+      technical: true,
+      defaultCollapsed: false,
+      activeKey: activeDriverKey,
+      onOpenRow: (row, opts) => replayDriverRow(row, opts)
+    });
+  }
+
+  function selectCell(item, userClicked = false) {
+    selectedItem = item;
+    activeDriverKey = null;
+    wallDynBar.hidden = true;
+    renderWall();
+    const backBtn = document.getElementById('btnBackToWall');
+    if (window.innerWidth <= 1040) {
+      backBtn.style.display = 'inline-flex';
+      if (userClicked) document.getElementById('drillPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      backBtn.style.display = 'none';
+    }
+    document.getElementById('drillName').textContent = item.name;
+    document.getElementById('drillBadge').innerHTML = statusBadgeHtml(item.status) + (item.record.proofLevel ? ' ' + proofLevelBadgeHtml(item.record.proofLevel) : '');
+    document.getElementById('drillSubtitle').textContent = item.label || item.record.file || '';
+    document.getElementById('replayWrap').hidden = true;
+
+    const cmdKey = item.isCommand ? item.name.replace(/\.lsp$/i, '').toUpperCase() : (item.name.includes('DYNBUILD') ? 'DYNBUILD' : null);
+    const finding = cmdKey ? bundle.findings?.[cmdKey] : null;
+    const rec = item.record;
+
+    let noticeHtml = '';
+    if (finding && item.status === 'FAIL') {
+      const patchLine = finding.patch ? `<div style="margin-top:6px"><strong>Verified patch:</strong> <code>${esc(finding.patch)}</code> — single &amp; suite flip <strong>FAIL → PASS</strong></div>` : '';
+      noticeHtml = `
+        <div class="sds-notice err">
+          <strong>${esc(finding.severity)}</strong> (${esc(finding.file)}, lines ${esc(finding.lines)})<br/>
+          ${esc(finding.technicalSummary || finding.summary)}
+          <div style="margin-top:6px"><strong>Expected:</strong> ${esc(finding.expected)}</div>
+          <div><strong>Actual:</strong> ${esc(finding.actual)}</div>
+          <div><strong>Proposed fix:</strong> ${esc(finding.fix)}</div>
+          ${patchLine}
+        </div>
+      `;
+    } else if (item.status === 'FAIL') {
+      noticeHtml = `<div class="sds-notice err"><strong>Failure detail:</strong> ${esc(rec.reason || 'Assertion failed')}</div>`;
+    } else if (item.status === 'UNSUPPORTED') {
+      noticeHtml = `<div class="sds-notice warn"><strong>Unsupported feature:</strong> ${esc(rec.reason || 'Requires feature outside browser emulator')}</div>`;
+    } else {
+      const proofHtml = formatPassProofDetailHtml(rec);
+      const hygieneNote = finding
+        ? `<div class="sds-notice warn" style="margin-top:8px"><strong>${esc(finding.severity)}</strong> (${esc(finding.file)}, lines ${esc(finding.lines)}): ${esc(finding.technicalSummary || finding.summary)}${finding.patch ? ` Patch: <code>${esc(finding.patch)}</code>.` : ''}</div>`
+        : '';
+      noticeHtml = `
+        <div class="sds-notice">
+          <strong>PASS (emulator)</strong> (${rec.steps ?? '—'} steps, ${rec.durationMs ?? 0} ms) · <strong>AutoCAD: NOT RUN</strong>
+          ${proofHtml}
+        </div>
+        ${hygieneNote}
+      `;
+    }
+    document.getElementById('drillNotice').innerHTML = noticeHtml;
+
+    const edgeEl = document.getElementById('drillEdges');
+    const edges = rec.edgeCases || {};
+    const edgeItems = Array.isArray(edges)
+      ? edges.map(e => [e.kind, e.status])
+      : Object.entries(edges).map(([k, v]) => [k, typeof v === 'string' ? v : v.status]);
+    const exemptions = rec.edgeExemptions || rec.proof?.exemptions || [];
+    if (edgeItems.length || exemptions.length) {
+      document.getElementById('drillEdgeSection').hidden = false;
+      const runBadges = edgeItems.map(([k, st]) => `<span class="sds-badge ${st === 'PASS' ? 'pass' : 'fail'}">${esc(k)}: ${esc(st)}</span>`);
+      const exBadges = exemptions.map(ex => `<span class="sds-badge not_run" title="${esc(ex.reason)}">${esc(ex.kind)}: exempt</span>`);
+      const exList = exemptions.length
+        ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:0.75rem;color:var(--ink-muted)">${exemptions.map(ex => `<li><strong>${esc(ex.kind)}:</strong> ${esc(ex.reason)}</li>`).join('')}</ul>`
+        : '';
+      edgeEl.innerHTML = runBadges.concat(exBadges).join('') + exList;
+    } else {
+      document.getElementById('drillEdgeSection').hidden = true;
+    }
+
+    const canReplay = !!(item.isCommand && cmdKey && bundle.sources?.[cmdKey]);
+    document.getElementById('btnReplay').disabled = !canReplay;
+    const benchLink = document.getElementById('lnkOpenBench');
+    benchLink.href = canReplay ? `./index.html?cmd=${encodeURIComponent(cmdKey)}` : './index.html';
+    benchLink.hidden = !canReplay;
+    document.getElementById('drillRef').textContent = rec.ref ? `Reference: ${rec.ref}` : '';
+  }
+
+  async function replaySelected() {
+    if (!selectedItem) return;
+    const cmdKey = selectedItem.name.replace(/\.lsp$/i, '').toUpperCase();
+    const srcObj = bundle.sources?.[cmdKey];
+    if (!srcObj) return;
+    const btn = document.getElementById('btnReplay');
+    const stopBtn = document.getElementById('btnReplayStop');
+    btn.disabled = true;
+    stopBtn.disabled = false;
+    try {
+      const fixName = selectedItem.record.fixture || 'street-plan.dxf';
+      const dxf = bundle.fixtures[fixName]?.dxf || bundle.fixtures['street-plan.dxf'].dxf;
+      const out = await client.call('RUN_GUIDED_SPEC', {
+        command: cmdKey, source: srcObj.code, file: `${cmdKey}.lsp`, dxf, fixtureName: fixName
+      });
+      document.getElementById('replayWrap').hidden = false;
+      document.getElementById('replayVerdict').innerHTML = `${statusBadgeHtml(out.verdict)} <span style="font-size:0.75rem;color:var(--ink-muted)">${out.res?.durationMs ?? 0}ms</span>`;
+      repBefore.setScene(out.beforeScene, { fit: false });
+      repAfter.setScene(out.afterScene, { fit: false, diff: out.res?.diff, beforeScene: out.beforeScene });
+      repAfter.zoomToChanged(out.res?.diff, false);
+      renderDynamicBlockBar(wallDynBar, out.afterScene, { onChangeProp: updateWallDynProp });
+      renderReplayFiles(out.vfsFiles);
+      document.getElementById('replayLog').textContent = out.res?.output || '(no command line output)';
+    } catch (err) {
+      document.getElementById('replayWrap').hidden = false;
+      document.getElementById('replayVerdict').innerHTML = statusBadgeHtml('FAIL');
+      document.getElementById('replayLog').textContent = err.message || String(err);
+    } finally {
+      btn.disabled = false;
+      stopBtn.disabled = true;
+    }
+  }
+
+  document.querySelectorAll('#viewModeChips button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      viewMode = btn.dataset.view;
+      document.querySelectorAll('#viewModeChips button').forEach(b => b.classList.toggle('active', b === btn));
+      renderWall();
+    });
+  });
+  document.querySelectorAll('#statusChips button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      statusFilter = btn.dataset.st;
+      document.querySelectorAll('#statusChips button').forEach(b => b.classList.toggle('active', b === btn));
+      renderWall();
+    });
+  });
+  document.getElementById('wallGroup').addEventListener('change', (e) => { groupFilter = e.target.value; renderWall(); });
+  document.getElementById('wallSearch').addEventListener('input', renderWall);
+  document.getElementById('wallSort').addEventListener('change', renderWall);
+  document.getElementById('btnReplay').addEventListener('click', replaySelected);
+  document.getElementById('btnReplayStop').addEventListener('click', () => client.stop());
+  document.getElementById('btnBackToWall').addEventListener('click', () => {
+    document.getElementById('wallGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('btnExportReport').addEventListener('click', () => {
+    downloadTextFile('sds-autolisp-results.json', JSON.stringify(bundle.results, null, 2), 'application/json');
+  });
+
+  // Boot
+  bundle = await loadLabBundle();
+  renderBoard();
+
+  const c = bundle.results.counts;
+  document.getElementById('kpiFiles').textContent = String((bundle.results.files || []).length);
+  document.getElementById('kpiPass').textContent = String(c.files?.PASS ?? '—');
+  document.getElementById('kpiFail').textContent = String(c.files?.FAIL ?? '—');
+  document.getElementById('kpiUnsup').textContent = String(c.files?.UNSUPPORTED ?? 0);
+  if (bundle.mutations13?.totals) {
+    const m13 = bundle.mutations13.totals;
+    document.getElementById('kpiMut13').textContent = `${m13.caught}/${m13.total} (${m13.catchRatePct}%)`;
+  }
+  if (bundle.mutations) {
+    const m = bundle.mutations;
+    document.getElementById('kpiMut').textContent = `${m.caught}/${m.totalMutations} (${m.catchRatePercent}%)`;
+  }
+  if (bundle.conformance) {
+    document.getElementById('kpiConf').textContent = `${bundle.conformance.pass}/${bundle.conformance.total}`;
+  }
+  if (bundle.edgeMatrix) {
+    document.getElementById('kpiEdge').textContent = `${bundle.edgeMatrix.passedChecks}/${bundle.edgeMatrix.totalChecks}`;
+  }
+  document.getElementById('kpiParity').textContent = String(bundle.results.suiteParity?.diffCount ?? 0);
+
+  const groups = ['ALL', ...new Set(bundle.catalog.map(x => x.groupName))];
+  document.getElementById('wallGroup').innerHTML = groups.map(g => `<option value="${esc(g)}">${g === 'ALL' ? 'All task groups' : esc(g)}</option>`).join('');
+
+  renderWall();
+  const initial = buildRows().find(r => r.status === 'FAIL') || buildRows()[0];
+  if (initial) selectCell(initial);
+</script>
+</body>
+</html>

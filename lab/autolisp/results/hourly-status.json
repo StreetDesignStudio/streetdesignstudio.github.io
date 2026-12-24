@@ -1,0 +1,45 @@
+{
+  "hour": 3,
+  "time": "2026-12-23T23:33:00-05:00",
+  "branch": "antigravity/autolisp-test-lab",
+  "commit": "relayed",
+  "push": "pending",
+  "passingOf13": 11,
+  "passingOf13WithLispPatches": 13,
+  "unsupportedOf143": 0,
+  "mutations13Total": { "caught": 86, "total": 104, "catchRatePct": 82.7 },
+  "round3Mutations": {
+    "tuningSeed20261223": { "caught": 609, "total": 952, "rawPct": 64.0, "behaviorChangingPct": 72.3, "zeroCatch": 0, "levels": { "Strong": 23, "Partial": 94, "Weak": 6 } },
+    "heldOutSeeds123": { "caught": 1719, "total": 2856, "rawPct": 60.2, "zeroCatch": 0 }
+  },
+  "the13": [
+    { "id": 1, "file": "public/downloads/autolisp/commands/CB.lsp", "commands": ["CB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 6, "mutationsTotal": 8, "changeThisHour": "Surfaced on Readiness Board across all 3 views with live before/after dynamic block preview & grips; verified in browser QA", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 2, "file": "public/downloads/autolisp/commands/RB.lsp", "commands": ["RB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 5, "mutationsTotal": 8, "changeThisHour": "Surfaced on Readiness Board across all 3 views; verified in browser QA", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 3, "file": "public/downloads/autolisp/commands/DSTTREE.lsp", "commands": ["DSTTREE"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Surfaced output filetree viewer on Readiness Board; bundled in standalone HTML + offline skills", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 4, "file": "public/downloads/autolisp/commands/DYNROTBLOCK.lsp", "commands": ["DYNROTBLOCK", "DRB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 7, "mutationsTotal": 8, "changeThisHour": "Rendered interactive cyan rotation grip on canvas; verified live +90° rotation in browser QA", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 5, "file": "public/downloads/autolisp/commands/EXPLAYALL.lsp", "commands": ["EXPLAYALL"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 6, "mutationsTotal": 8, "changeThisHour": "Surfaced exported standalone binary DWG downloads in UI; verified 2 layout DWGs in browser QA", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 6, "file": "public/downloads/autolisp/commands/XRESETLAYERS.lsp", "commands": ["XRESETLAYERS"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 2, "testsTotal": 2, "mutationsCaught": 5, "mutationsTotal": 8, "changeThisHour": "Surfaced dependent layer reset diff on Readiness Board; bundled into standalone HTML + offline skills", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 7, "file": "public/downloads/autolisp/commands/XRL.lsp", "commands": ["XRL", "XRLCONFIG"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 6, "testsTotal": 6, "mutationsCaught": 7, "mutationsTotal": 8, "changeThisHour": "Surfaced on Readiness Board; bundled into standalone HTML + offline skills", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 8, "file": "public/downloads/autolisp/commands/XRLA.lsp", "commands": ["XRLA"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 4, "testsTotal": 4, "mutationsCaught": 6, "mutationsTotal": 8, "changeThisHour": "Surfaced on Readiness Board; bundled into standalone HTML + offline skills", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 9, "file": "public/downloads/autolisp/EASYWORKFLOW.lsp", "commands": ["DSTTREE", "EXPLAYALL", "XRESETLAYERS", "XRL", "XRLA"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 21, "testsTotal": 21, "mutationsCaught": 5, "mutationsTotal": 8, "changeThisHour": "Fixed UCS/VIEW ActiveX Name, local-timezone OLE dates for LISPY, CVPORT viewport activation for VP2NV; strengthened all EASYWORKFLOW specs", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 10, "file": "build-kit/dynamic/CAD-TOOLS.lsp", "commands": ["DYNEXPORT"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 2, "testsTotal": 2, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Bundled real DYNBLK-ARROW-LT.dwg in web UI; verified live Visibility dropdown + cyan grips + DYNEXPORT binary DWG output", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 11, "file": "build-kit/dynamic/DYNBUILD.lsp", "commands": ["DYNTEST", "DYNBUILD", "DYNONE", "DYNSWAP"], "emulatorStatus": "FAIL (LISP defect; PASS 49/49 with patches/DYNBUILD.patch)", "autoCadStatus": "NOT_RUN", "testsPassed": 0, "testsTotal": 4, "testsPassedWithPatch": 4, "mutationsCaught": 7, "mutationsTotal": 8, "changeThisHour": "Verified live Unpatched vs With Patch DYNSWAP & DYNONE in browser Readiness Board; wrote round-4-done.json and round-3-done.json", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 12, "file": "data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp", "commands": ["DYNEXPORT"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 2, "testsTotal": 2, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Surfaced on Readiness Board; bundled in standalone HTML + offline skills", "next": "Maintain green during online corpus engine expansion" },
+    { "id": 13, "file": "data/reference/pre-root-migration-20261130/DYNBUILD.lsp", "commands": ["DYNTEST", "DYNBUILD", "DYNONE", "DYNSWAP"], "emulatorStatus": "FAIL (LISP defect; PASS 49/49 with patches/DYNBUILD.patch)", "autoCadStatus": "NOT_RUN", "testsPassed": 0, "testsTotal": 4, "testsPassedWithPatch": 4, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Surfaced on Readiness Board with Unpatched/Patched comparison", "next": "Maintain green during online corpus engine expansion" }
+  ],
+  "realAutoCadRoute": {
+    "calibrationPack": "lab/autolisp/calibration-pack/ (run-calibration.ps1 + sds-calibrate.lsp + import-autocad-calibration.mjs)",
+    "designAutomationAdapter": "lab/autolisp/da-adapter/ (adapter.mjs + README.md + test-mock.mjs 4/4 PASS on loopback mock)"
+  },
+  "corpus": {
+    "filesCollected": 0,
+    "unique": 0,
+    "parsed": 0,
+    "loaded": 0,
+    "commandsRun": 0,
+    "outcomesProven": 0,
+    "heldOutRate": null,
+    "topTenMissingFunctions": [],
+    "nextStep": "Launching Round 4 Section 6 polite online open-source AutoLISP scrape + sandboxed 80/20 iterative engine improvement loop now"
+  }
+}

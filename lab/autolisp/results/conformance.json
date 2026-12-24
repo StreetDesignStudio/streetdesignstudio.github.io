@@ -1,0 +1,2168 @@
+{
+  "total": 231,
+  "pass": 231,
+  "fail": 0,
+  "durationMs": 349,
+  "results": [
+    {
+      "group": "Ref:Math",
+      "name": "+ integer and real promotion examples",
+      "ref": {
+        "fn": "+",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-0C4069F1-E55B-4274-A46E-3724C02B3D12"
+      },
+      "status": "PASS",
+      "ms": 13.4
+    },
+    {
+      "group": "Ref:Math",
+      "name": "+ 32-bit signed integer wrap-around: (+ 2147483646 3) => -2147483647",
+      "ref": {
+        "fn": "+",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-0C4069F1-E55B-4274-A46E-3724C02B3D12"
+      },
+      "status": "PASS",
+      "ms": 0.9
+    },
+    {
+      "group": "Ref:Math",
+      "name": "- unary, multi-arg, and 32-bit signed underflow wrap-around",
+      "ref": {
+        "fn": "-",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-A400D590-B02B-4484-AE49-4536931B7AC9"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:Math",
+      "name": "* integer, real, and 32-bit signed integer wrap-around",
+      "ref": {
+        "fn": "*",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-5D91D87D-514A-43F3-9E9C-1ADFA30B4E62"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Math",
+      "name": "/ integer truncation vs real division and divide-by-zero error",
+      "ref": {
+        "fn": "/",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-11D07119-0835-48E5-9614-7B4AE779F230"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:Math",
+      "name": "1+ and 1- including 32-bit signed wrap-around at INT_MAX / INT_MIN",
+      "ref": {
+        "fn": "1+ / 1-",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-025CE293-7B8A-4375-BDAA-4243D3EC54D8"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Math",
+      "name": "abs integer, real, and INT_MIN",
+      "ref": {
+        "fn": "abs",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-0F70C809-8499-44A3-9C83-C5798B7C30C4"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:Math",
+      "name": "fix truncates toward zero; float promotes int to real",
+      "ref": {
+        "fn": "fix / float",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-5C6A7AC6-9CEB-4104-9530-C0D7F443A8B9"
+      },
+      "status": "PASS",
+      "ms": 0.8
+    },
+    {
+      "group": "Ref:Math",
+      "name": "rem remainder with multiple arguments and reals",
+      "ref": {
+        "fn": "rem",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-5B0D6EE4-A07A-47F8-AC8C-35E92E55CD29"
+      },
+      "status": "PASS",
+      "ms": 0.7
+    },
+    {
+      "group": "Ref:Math",
+      "name": "gcd greatest common denominator",
+      "ref": {
+        "fn": "gcd",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-B1CA1980-4F55-4337-AA5E-19A7C582FCAC"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Math",
+      "name": "min and max with integers and reals",
+      "ref": {
+        "fn": "min / max",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-73F63EC2-8F00-4670-96DC-9730AC5B633F"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:Math",
+      "name": "minusp and zerop predicates",
+      "ref": {
+        "fn": "minusp / zerop",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-8B2CE7BA-3B38-4527-9CE7-527AFBE5B4B0"
+      },
+      "status": "PASS",
+      "ms": 0.8
+    },
+    {
+      "group": "Ref:Math",
+      "name": "expt, exp, log, sqrt transcendental functions",
+      "ref": {
+        "fn": "expt / exp / log / sqrt",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-766CE8CE-7D83-424C-AE8B-13E7F72EB25B"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Math",
+      "name": "sin, cos, atan (1-arg and 2-arg) trigonometry",
+      "ref": {
+        "fn": "sin / cos / atan",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-9C5DC4E4-51DC-4E81-A8EA-AD2B14D15E06"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:Math",
+      "name": "Bitwise ~, logand, logior, lsh, and boole all ops (1=AND, 6=XOR, 7=IOR, 8=NOR)",
+      "ref": {
+        "fn": "boole / logand / logior / lsh / ~",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-E2A1A48A-9B0D-4FBE-96B3-76A20AB9B886"
+      },
+      "status": "PASS",
+      "ms": 1.2
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "= numeric, string, multi-arg chains",
+      "ref": {
+        "fn": "=",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-252A3F4B-B833-4DF8-88AD-D2F27D49A438"
+      },
+      "status": "PASS",
+      "ms": 2.1
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "/= inequality examples",
+      "ref": {
+        "fn": "/=",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-7F129E9D-4A51-4CC2-AC38-67F30C55A239"
+      },
+      "status": "PASS",
+      "ms": 1.4
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "<, <=, >, >= numeric & lexicographic string chains",
+      "ref": {
+        "fn": "< / <= / > / >=",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-B8D69B99-C0CF-4847-AE21-40A613A07C06"
+      },
+      "status": "PASS",
+      "ms": 0.9
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "eq vs equal with and without fuzz factor",
+      "ref": {
+        "fn": "eq / equal",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-1E7AC2B6-89B8-4CD5-AC8E-96B51465196F"
+      },
+      "status": "PASS",
+      "ms": 0.9
+    },
+    {
+      "group": "Ref:Predicates",
+      "name": "atom, listp, numberp, null, not, boundp, type",
+      "ref": {
+        "fn": "type / atom / listp / numberp",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-257B1AA0-E4CC-47C8-8F04-5F3B7FA34D84"
+      },
+      "status": "PASS",
+      "ms": 0.8
+    },
+    {
+      "group": "Ref:Special",
+      "name": "if with 2 args, 3 args, and strict arity errors on 0, 1, or 4 args",
+      "ref": {
+        "fn": "if",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-33302221-8176-4810-9F51-3E7751660863"
+      },
+      "status": "PASS",
+      "ms": 1.3
+    },
+    {
+      "group": "Ref:Special",
+      "name": "setq multi-pair assignment and strict odd-argument error",
+      "ref": {
+        "fn": "setq",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-49328070-D1CD-4BD6-A591-9A39F82D0592"
+      },
+      "status": "PASS",
+      "ms": 1.2
+    },
+    {
+      "group": "Ref:Special",
+      "name": "set dynamic indirect symbol assignment",
+      "ref": {
+        "fn": "set",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-80F789F6-40A7-420A-9BE5-20FA886870EE"
+      },
+      "status": "PASS",
+      "ms": 0.9
+    },
+    {
+      "group": "Ref:Special",
+      "name": "cond multi-clause, fallback T, and single-expr clause returning test value",
+      "ref": {
+        "fn": "cond",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-C70CD0D3-2F0A-4449-8385-5312F832C2CE"
+      },
+      "status": "PASS",
+      "ms": 0.8
+    },
+    {
+      "group": "Ref:Special",
+      "name": "and / or short-circuit evaluation returning T or nil (Autodesk AutoLISP Ref)",
+      "ref": {
+        "fn": "and / or",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-81A10C61-5D1A-4D83-85F7-AE0CEBBF1F6B"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:Special",
+      "name": "progn evaluates sequentially and returns last value",
+      "ref": {
+        "fn": "progn",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-B809823C-C63D-48FB-969F-B9BB892363EE"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Special",
+      "name": "while loop returns last body value and rejects 0-arg (while)",
+      "ref": {
+        "fn": "while",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-F75B057B-54F9-4136-AE00-69E81E3EC994"
+      },
+      "status": "PASS",
+      "ms": 1.1
+    },
+    {
+      "group": "Ref:Special",
+      "name": "repeat loop N times, 0 times returns nil, rejects 0-arg (repeat)",
+      "ref": {
+        "fn": "repeat",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-7E2E5F3E-7112-40B3-BEAD-9D7A9AF7F0F9"
+      },
+      "status": "PASS",
+      "ms": 1
+    },
+    {
+      "group": "Ref:Special",
+      "name": "foreach binds local loop var and restores outer binding on exit",
+      "ref": {
+        "fn": "foreach",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-D0C559A1-12F6-4086-A6FB-65E77671F69D"
+      },
+      "status": "PASS",
+      "ms": 1
+    },
+    {
+      "group": "Ref:Special",
+      "name": "apply, mapcar (single and multi-list), lambda, function, eval, quote",
+      "ref": {
+        "fn": "apply / mapcar / lambda / eval",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-8B0C20C7-6950-43CE-A0D2-2797D0C53139"
+      },
+      "status": "PASS",
+      "ms": 2.4
+    },
+    {
+      "group": "Ref:Wcmatch",
+      "name": "(wcmatch \"Name\" \"~*m*,N*\") => T (comma is OR, ~ scopes to own pattern)",
+      "ref": {
+        "fn": "wcmatch",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-EC2A3096-15C5-4510-B67F-E54909D97A9A"
+      },
+      "status": "PASS",
+      "ms": 1.6
+    },
+    {
+      "group": "Ref:Wcmatch",
+      "name": "(wcmatch \"ABC\" \"X*,~C-L*\") => T and (wcmatch \"C-LINE\" \"X*,~C-L*\") => nil",
+      "ref": {
+        "fn": "wcmatch",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-EC2A3096-15C5-4510-B67F-E54909D97A9A"
+      },
+      "status": "PASS",
+      "ms": 1.3
+    },
+    {
+      "group": "Ref:Wcmatch",
+      "name": "wcmatch special tokens: # (digit), @ (alpha), . (non-alnum), ?, *, [...], [~...], backtick",
+      "ref": {
+        "fn": "wcmatch",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-EC2A3096-15C5-4510-B67F-E54909D97A9A"
+      },
+      "status": "PASS",
+      "ms": 0.8
+    },
+    {
+      "group": "Ref:Sort",
+      "name": "(vl-sort '(3 2 1 3) '<) removes duplicate atoms => (1 2 3)",
+      "ref": {
+        "fn": "vl-sort",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-5B0D65FA-19AF-4E80-8E2C-5E4EE7467B5A"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:Sort",
+      "name": "vl-sort retains non-equal association pairs with equal sort keys",
+      "ref": {
+        "fn": "vl-sort",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-5B0D65FA-19AF-4E80-8E2C-5E4EE7467B5A"
+      },
+      "status": "PASS",
+      "ms": 0.9
+    },
+    {
+      "group": "Ref:Sort",
+      "name": "(vl-sort-i '(3 2 1 3) '<) preserves all duplicate indices (length 4)",
+      "ref": {
+        "fn": "vl-sort-i",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-3E8A0B8B-D8CA-49A1-9730-31D4E21D270E"
+      },
+      "status": "PASS",
+      "ms": 1.1
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "car, cdr, cons, list, dotted pair access",
+      "ref": {
+        "fn": "car / cdr / cons / list",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-023DFC12-9072-41F5-8A3B-DC5A0403E366"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "caar, cadr, cdar, cddr, caddr, cadddr, cdaar, cdadr",
+      "ref": {
+        "fn": "c[ad]{2,4}r",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-25285A9E-4641-4A16-B79C-EC0BB98C9CF9"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "append, reverse, length, nth, last",
+      "ref": {
+        "fn": "append / reverse / length / nth / last",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-73F72047-9D5E-4510-B1CF-281FBE6C9F7B"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "assoc, member, subst",
+      "ref": {
+        "fn": "assoc / member / subst",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4996F31E-B434-4D31-BF1C-70778F120C9C"
+      },
+      "status": "PASS",
+      "ms": 0.7
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "vl-remove, vl-remove-if, vl-remove-if-not, vl-position",
+      "ref": {
+        "fn": "vl-remove / vl-position",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-65E1A94A-B8D0-45B2-B9B5-C21FB3D4B3B9"
+      },
+      "status": "PASS",
+      "ms": 1.1
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "vl-every, vl-some, vl-member-if, vl-member-if-not",
+      "ref": {
+        "fn": "vl-every / vl-some / vl-member-if",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4773B46F-9881-471A-A06A-95C428D0B90C"
+      },
+      "status": "PASS",
+      "ms": 1.2
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "vl-consp, vl-list*, vl-list-length (proper vs dotted)",
+      "ref": {
+        "fn": "vl-consp / vl-list* / vl-list-length",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-F9635B92-D39E-4643-AB94-9424CFEC02D5"
+      },
+      "status": "PASS",
+      "ms": 1
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "strcat, strlen, substr (1-indexed!), strcase (upper & lower)",
+      "ref": {
+        "fn": "strcat / strlen / substr / strcase",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-7D1E7F41-B9A1-4628-B3F7-67B9C1A4B4E4"
+      },
+      "status": "PASS",
+      "ms": 1.1
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "ascii, chr, atoi, atof, itoa, read",
+      "ref": {
+        "fn": "ascii / chr / atoi / atof / itoa / read",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-1C2E5F35-9D2B-40BC-AD9B-1812E1504A01"
+      },
+      "status": "PASS",
+      "ms": 1.6
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "rtos modes 1 (Sci), 2 (Dec), 3 (Eng), 4 (Arch) and distof",
+      "ref": {
+        "fn": "rtos / distof",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-8B20C744-7640-4405-8CA0-F9B434F517CC"
+      },
+      "status": "PASS",
+      "ms": 2.3
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "angtos and angtof conversions",
+      "ref": {
+        "fn": "angtos / angtof",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-9FA50A3E-1589-4E38-9139-9E554B8A2D4F"
+      },
+      "status": "PASS",
+      "ms": 1.3
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "vl-string-search, vl-string-subst, vl-string-trim/left/right, vl-string-translate",
+      "ref": {
+        "fn": "vl-string-*",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-73F72047-9D5E-4510-B1CF-281FBE6C9F7B"
+      },
+      "status": "PASS",
+      "ms": 1.9
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "vl-string-elt, vl-string-mismatch, vl-string-position, vl-string->list, vl-list->string",
+      "ref": {
+        "fn": "vl-string-elt / mismatch / position",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-F24A6D62-A2B4-4F0F-A5E4-2D9E5F4CE812"
+      },
+      "status": "PASS",
+      "ms": 2.6
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "vl-princ-to-string, vl-prin1-to-string, vl-symbol-name, vl-symbol-value, vl-symbolp",
+      "ref": {
+        "fn": "vl-princ-to-string / vl-symbol-*",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-E2594E5C-F9E9-4F0B-A388-0B28F8B4138C"
+      },
+      "status": "PASS",
+      "ms": 0.8
+    },
+    {
+      "group": "Ref:Geom",
+      "name": "angle, distance, polar exact 2D and 3D values",
+      "ref": {
+        "fn": "angle / distance / polar",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-E5C4E952-2F15-4D0E-A98F-4259F9A21850"
+      },
+      "status": "PASS",
+      "ms": 0.8
+    },
+    {
+      "group": "Ref:Geom",
+      "name": "inters on-segment (default T), infinite (nil), and parallel lines (nil)",
+      "ref": {
+        "fn": "inters",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-33A5A3E4-694D-4187-80DA-1064AF1D4C6E"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:Geom",
+      "name": "trans point and displacement vector (disp=T) across rotated+translated UCS",
+      "ref": {
+        "fn": "trans",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-68D189B1-D7FB-4932-AE4B-A1024831D50D"
+      },
+      "status": "PASS",
+      "ms": 10.6
+    },
+    {
+      "group": "Ref:Geom",
+      "name": "textbox returns bounding box lower-left and upper-right for TEXT DXF list",
+      "ref": {
+        "fn": "textbox",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-C34D3C09-592A-4D53-9F7B-743CD8E73E0F"
+      },
+      "status": "PASS",
+      "ms": 0.7
+    },
+    {
+      "group": "Ref:Geom",
+      "name": "osnap _END, _MID, _CEN, _QUA, _INS, _NOD",
+      "ref": {
+        "fn": "osnap",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-C2957A4B-B83D-4457-8306-31B1C8D82A82"
+      },
+      "status": "PASS",
+      "ms": 3.7
+    },
+    {
+      "group": "Ref:DB",
+      "name": "entmakex, entget, entmod, entdel, entlast, entnext, handent lifecycle",
+      "ref": {
+        "fn": "entmakex / entget / entmod / entdel / handent",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-25285A9E-4641-4A16-B79C-EC0BB98C9CF9"
+      },
+      "status": "PASS",
+      "ms": 1.6
+    },
+    {
+      "group": "Ref:DB",
+      "name": "entdel called twice undeletes entity (Autodesk AutoLISP Ref)",
+      "ref": {
+        "fn": "entdel",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-914A3B31-03D4-478B-95B1-9B10CE5F5A21"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:DB",
+      "name": "tblsearch, tblnext (rewind T and stepping), tblobjname",
+      "ref": {
+        "fn": "tblsearch / tblnext / tblobjname",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-B04F45B9-F2A7-42CC-AE5E-0E4B802E97A6"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:DB",
+      "name": "regapp and entget with appid list retrieves -3 XData; entget without omits -3",
+      "ref": {
+        "fn": "regapp / entget XData",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-331C32AB-B42F-4F26-995F-42525E9AE0E0"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:DB",
+      "name": "namedobjdict, dictadd, dictsearch, dictrename, dictremove",
+      "ref": {
+        "fn": "namedobjdict / dictadd / dictsearch / dictrename / dictremove",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-C36EC5A0-9FA8-4510-81F5-8C952A3B6A01"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Select",
+      "name": "ssadd, ssdel, sslength, ssname, ssmemb, ssnamex",
+      "ref": {
+        "fn": "ssadd / ssdel / sslength / ssname / ssmemb",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-97752513-53A7-478B-85EE-3292061630D2"
+      },
+      "status": "PASS",
+      "ms": 1.4
+    },
+    {
+      "group": "Ref:Select",
+      "name": "ssget _X with <OR, <AND, <NOT, <XOR, and relational -4 filters",
+      "ref": {
+        "fn": "ssget",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-0F3E867B-41CE-4C53-9843-90726552905B"
+      },
+      "status": "PASS",
+      "ms": 3.5
+    },
+    {
+      "group": "Ref:Select",
+      "name": "sssetfirst and ssgetfirst implied selection round-trip",
+      "ref": {
+        "fn": "sssetfirst / ssgetfirst",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-A4086F1F-4621-409C-A237-79D1EC114C66"
+      },
+      "status": "PASS",
+      "ms": 0.7
+    },
+    {
+      "group": "Ref:ActiveX",
+      "name": "vlax-make-variant, vlax-variant-type, vlax-variant-value, vlax-make-safearray",
+      "ref": {
+        "fn": "vlax-make-safearray / vlax-make-variant",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-331C32AB-B42F-4F26-995F-42525E9AE0E0"
+      },
+      "status": "PASS",
+      "ms": 1.2
+    },
+    {
+      "group": "Ref:ActiveX",
+      "name": "vlax-ename->vla-object, vlax-vla-object->ename, vlax-property-available-p, vlax-method-applicable-p, vlax-erased-p",
+      "ref": {
+        "fn": "vlax-ename->vla-object / vlax-erased-p",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-73A6F4F5-5669-4A6D-9B72-7C85B8E4C010"
+      },
+      "status": "PASS",
+      "ms": 7.1
+    },
+    {
+      "group": "Ref:ActiveX",
+      "name": "vla-Highlight updates entity highlight state; QSAVE writes real DXF to VFS",
+      "ref": {
+        "fn": "vla-Highlight / QSAVE",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-8B53E90D-8880-4F43-A70C-5EE05B7BB23B"
+      },
+      "status": "PASS",
+      "ms": 32
+    },
+    {
+      "group": "Ref:HonestStubs",
+      "name": "Unimplemented vla-SendCommand, BOUNDARY, and slide_image throw honest UNSUPPORTED",
+      "ref": {
+        "fn": "Honest UNSUPPORTED boundaries",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-1C2E5F35-9D2B-40BC-AD9B-1812E1504A01"
+      },
+      "status": "PASS",
+      "ms": 1.8
+    },
+    {
+      "group": "Ref:Round4",
+      "name": "ADODB.Stream UTF-8 text write/read, binary read, and SaveToFile mode 1 vs 2",
+      "ref": {
+        "fn": "vlax-create-object ADODB.Stream",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4F558B9D-9234-4323-9826-9A2E441F4A89"
+      },
+      "status": "PASS",
+      "ms": 1.7
+    },
+    {
+      "group": "Ref:Round4",
+      "name": "ObjectDBX.AxDbDocument CopyObjects clones block definition and vla-WBlock exports binary DWG",
+      "ref": {
+        "fn": "ObjectDBX CopyObjects & WBlock",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-0A2E1A73-2C1B-4D78-97E7-A4F10969B39E"
+      },
+      "status": "PASS",
+      "ms": 5.8
+    },
+    {
+      "group": "Ref:Round4",
+      "name": "BEDIT / BPARAMETER Rotation / BACTIONTOOL Rotate / BSAVE / BCLOSE creates real dynamic block",
+      "ref": {
+        "fn": "BEDIT / BPARAMETER / BACTIONTOOL / BSAVE / BCLOSE",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-9E2E8C0E-B683-4C5E-A28D-9C4D0E675C39"
+      },
+      "status": "PASS",
+      "ms": 2.6
+    },
+    {
+      "group": "Ref:Round4",
+      "name": "EXPORTLAYOUT flattens Paper Space and scaled viewport geometry into a standalone binary DWG",
+      "ref": {
+        "fn": "EXPORTLAYOUT",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-7A9C13A2-E2D7-4813-AE7F-517B47F3F7A9"
+      },
+      "status": "PASS",
+      "ms": 8.5
+    },
+    {
+      "group": "Ref:DCLImage",
+      "name": "start_image, fill_image, vector_image, end_image record tile drawing operations",
+      "ref": {
+        "fn": "start_image / fill_image / vector_image / end_image",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4996F31E-B434-4D31-BF1C-70778F120C9C"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:VFS",
+      "name": "vl-filename-directory, base, extension, mktemp, open/write-line/read-line/read-char/write-char/close, vl-file-copy/rename/delete",
+      "ref": {
+        "fn": "vl-filename-* / open / read-line / write-line",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-F24A6D62-A2B4-4F0F-A5E4-2D9E5F4CE812"
+      },
+      "status": "PASS",
+      "ms": 2.1
+    },
+    {
+      "group": "Ref:Storage",
+      "name": "vl-bb-set/ref, getcfg/setcfg, getenv/setenv, vlax-ldata-put/get/delete/list, vl-registry-*",
+      "ref": {
+        "fn": "vl-bb-* / setcfg / setenv / vlax-ldata-* / vl-registry-*",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-331C32AB-B42F-4F26-995F-42525E9AE0E0"
+      },
+      "status": "PASS",
+      "ms": 1.1
+    },
+    {
+      "group": "Ref:Sysvars",
+      "name": "ZOOM Extents / Object / Window and PLAN World / Current update VIEWCTR, VIEWSIZE, VIEWTWIST",
+      "ref": {
+        "fn": "ZOOM / PLAN / VIEWCTR / VIEWSIZE / VIEWTWIST",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-68D189B1-D7FB-4932-AE4B-A1024831D50D"
+      },
+      "status": "PASS",
+      "ms": 1.9
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(+ 1 2 3) => 6",
+      "ref": {
+        "fn": "+",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(+ 1 2.0) => 3.0",
+      "ref": {
+        "fn": "+",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(- 10 3 2) => 5",
+      "ref": {
+        "fn": "-",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(- -5) => 5",
+      "ref": {
+        "fn": "-",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(* 2 3 4) => 24",
+      "ref": {
+        "fn": "*",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(/ 10 3) => 3 (integer division)",
+      "ref": {
+        "fn": "/",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(/ 10.0 4) => 2.5",
+      "ref": {
+        "fn": "/",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(1+ 0) => 1",
+      "ref": {
+        "fn": "1+",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(1- 0) => -1",
+      "ref": {
+        "fn": "1-",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(abs -42.5) => 42.5",
+      "ref": {
+        "fn": "abs",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(fix 9.99) => 9",
+      "ref": {
+        "fn": "fix",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(fix -9.99) => -9",
+      "ref": {
+        "fn": "fix",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(float 42) => 42.0",
+      "ref": {
+        "fn": "float",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(rem 17 5) => 2",
+      "ref": {
+        "fn": "rem",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(gcd 100 75) => 25",
+      "ref": {
+        "fn": "gcd",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(min 5 2 9 -1 4) => -1",
+      "ref": {
+        "fn": "min",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(max 5 2 9 -1 4) => 9",
+      "ref": {
+        "fn": "max",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(expt 2 10) => 1024",
+      "ref": {
+        "fn": "expt",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 1.1
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(sqrt 81) => 9.0",
+      "ref": {
+        "fn": "sqrt",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(minusp -0.001) => T",
+      "ref": {
+        "fn": "minusp",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(zerop 0.0) => T",
+      "ref": {
+        "fn": "zerop",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(logand 255 15) => 15",
+      "ref": {
+        "fn": "logand",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(logior 8 4 1) => 13",
+      "ref": {
+        "fn": "logior",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(lsh 1 8) => 256",
+      "ref": {
+        "fn": "lsh",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(lsh 256 -4) => 16",
+      "ref": {
+        "fn": "lsh",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(~ 0) => -1",
+      "ref": {
+        "fn": "~",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(boole 6 15 9) => 6 (XOR)",
+      "ref": {
+        "fn": "boole",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Math",
+      "name": "(boole 8 0 0) => -1 (NOR)",
+      "ref": {
+        "fn": "boole",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(= 5 5.0) => T",
+      "ref": {
+        "fn": "=",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(/= 5 6) => T",
+      "ref": {
+        "fn": "/=",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(< 1 2 3) => T",
+      "ref": {
+        "fn": "<",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.1
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(<= 1 1 2) => T",
+      "ref": {
+        "fn": "<=",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.1
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(> 3 2 1) => T",
+      "ref": {
+        "fn": ">",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.1
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(>= 3 3 2) => T",
+      "ref": {
+        "fn": ">=",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.1
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(equal '(1 (2 3)) '(1 (2 3))) => T",
+      "ref": {
+        "fn": "equal",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.1
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(not nil) => T and (not 0) => nil",
+      "ref": {
+        "fn": "not",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.1
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(null '()) => T",
+      "ref": {
+        "fn": "null",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.1
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(atom 5) => T and (atom '(5)) => nil",
+      "ref": {
+        "fn": "atom",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.1
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(listp '(1 2)) => T and (listp 5) => nil",
+      "ref": {
+        "fn": "listp",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.1
+    },
+    {
+      "group": "Ref:Compare",
+      "name": "(numberp 3.14) => T and (numberp \"3\") => nil",
+      "ref": {
+        "fn": "numberp",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(car '(10 20 30)) => 10",
+      "ref": {
+        "fn": "car",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(cdr '(10 20 30)) => (20 30)",
+      "ref": {
+        "fn": "cdr",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(cadr '(10 20 30)) => 20",
+      "ref": {
+        "fn": "cadr",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 1.1
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(caddr '(10 20 30)) => 30",
+      "ref": {
+        "fn": "caddr",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(cons 1 '(2 3)) => (1 2 3)",
+      "ref": {
+        "fn": "cons",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(cons 1 2) => (1 . 2)",
+      "ref": {
+        "fn": "cons",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.7
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(append '(1 2) '(3 4)) => (1 2 3 4)",
+      "ref": {
+        "fn": "append",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(reverse '(a b c)) => (C B A)",
+      "ref": {
+        "fn": "reverse",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(length '(1 2 3 4 5)) => 5",
+      "ref": {
+        "fn": "length",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(nth 2 '(a b c d)) => C",
+      "ref": {
+        "fn": "nth",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(last '(10 20 30)) => 30",
+      "ref": {
+        "fn": "last",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(assoc 'b '((a 1) (b 2) (c 3))) => (B 2)",
+      "ref": {
+        "fn": "assoc",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(member 2 '(1 2 3 4)) => (2 3 4)",
+      "ref": {
+        "fn": "member",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(subst 'x 'b '(a b (b c))) => (A X (X C))",
+      "ref": {
+        "fn": "subst",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(vl-remove 0 '(0 1 0 2 0)) => (1 2)",
+      "ref": {
+        "fn": "vl-remove",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(vl-position 30 '(10 20 30 40)) => 2",
+      "ref": {
+        "fn": "vl-position",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(vl-list* 1 2 '(3 4)) => (1 2 3 4)",
+      "ref": {
+        "fn": "vl-list*",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Lists",
+      "name": "(acad_strlsort '(\"z\" \"a\" \"m\")) => (\"a\" \"m\" \"z\")",
+      "ref": {
+        "fn": "acad_strlsort",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.8
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(strcat \"SDS\" \"-\" \"LAB\") => \"SDS-LAB\"",
+      "ref": {
+        "fn": "strcat",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(strlen \"AutoLISP\") => 8",
+      "ref": {
+        "fn": "strlen",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(substr \"AutoLISP\" 5 4) => \"LISP\"",
+      "ref": {
+        "fn": "substr",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(strcase \"AbC\") => \"ABC\"",
+      "ref": {
+        "fn": "strcase",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(strcase \"AbC\" T) => \"abc\"",
+      "ref": {
+        "fn": "strcase",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(ascii \"Z\") => 90",
+      "ref": {
+        "fn": "ascii",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(chr 90) => \"Z\"",
+      "ref": {
+        "fn": "chr",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(itoa -2026) => \"-2026\"",
+      "ref": {
+        "fn": "itoa",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(atoi \"-2026\") => -2026",
+      "ref": {
+        "fn": "atoi",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(atof \"3.125\") => 3.125",
+      "ref": {
+        "fn": "atof",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(vl-string-search \"CAD\" \"AutoCAD\") => 4",
+      "ref": {
+        "fn": "vl-string-search",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.9
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(vl-string-subst \"2026\" \"2024\" \"CAD 2024\") => \"CAD 2026\"",
+      "ref": {
+        "fn": "vl-string-subst",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(vl-string-trim \"*\" \"***hi***\") => \"hi\"",
+      "ref": {
+        "fn": "vl-string-trim",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(vl-string-left-trim \"*\" \"***hi***\") => \"hi***\"",
+      "ref": {
+        "fn": "vl-string-left-trim",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(vl-string-right-trim \"*\" \"***hi***\") => \"***hi\"",
+      "ref": {
+        "fn": "vl-string-right-trim",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Strings",
+      "name": "(vl-string-translate \"123\" \"abc\" \"3210\") => \"cba0\"",
+      "ref": {
+        "fn": "vl-string-translate",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Wcmatch",
+      "name": "(wcmatch \"AB\" \"A?,B?\") => T",
+      "ref": {
+        "fn": "wcmatch",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Wcmatch",
+      "name": "(wcmatch \"C-CURB\" \"~*TEMP*,*CURB*\") => T",
+      "ref": {
+        "fn": "wcmatch",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Wcmatch",
+      "name": "(wcmatch \"C-TEMP\" \"~*TEMP*\") => nil",
+      "ref": {
+        "fn": "wcmatch",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Wcmatch",
+      "name": "(wcmatch \"C-TEMP\" \"~*TEMP*,C-*\") => T",
+      "ref": {
+        "fn": "wcmatch",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:Wcmatch",
+      "name": "(wcmatch \"5\" \"#\") => T",
+      "ref": {
+        "fn": "wcmatch",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:Wcmatch",
+      "name": "(wcmatch \"A\" \"@\") => T",
+      "ref": {
+        "fn": "wcmatch",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:Wcmatch",
+      "name": "(wcmatch \"/\" \".\") => T",
+      "ref": {
+        "fn": "wcmatch",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Control",
+      "name": "(apply '* '(2 3 5)) => 30",
+      "ref": {
+        "fn": "apply",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:Control",
+      "name": "(mapcar '- '(10 20) '(3 5)) => (7 15)",
+      "ref": {
+        "fn": "mapcar",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Control",
+      "name": "(eval (list '+ 4 5)) => 9",
+      "ref": {
+        "fn": "eval",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Control",
+      "name": "nested dynamic defun locals restoration",
+      "ref": {
+        "fn": "defun",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Control",
+      "name": "vl-catch-all-apply catches divide-by-zero cleanly",
+      "ref": {
+        "fn": "vl-catch-all-apply",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:Control",
+      "name": "vl-catch-all-apply returns normal value on success",
+      "ref": {
+        "fn": "vl-catch-all-apply",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Ref:Control",
+      "name": "menucmd DIESEL $(getvar,CLAYER) evaluation",
+      "ref": {
+        "fn": "menucmd",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 1.1
+    },
+    {
+      "group": "Ref:CorpusIter2",
+      "name": "Default built-in *error* is bound at startup and callable via saved reference",
+      "ref": {
+        "fn": "*error*",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-025144C3-A977-40E6-879A-18E85F7584D2"
+      },
+      "status": "PASS",
+      "ms": 1.1
+    },
+    {
+      "group": "Ref:CorpusIter2",
+      "name": "vmon and textpage return nil cleanly per Autodesk Reference",
+      "ref": {
+        "fn": "vmon / textpage",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-4CEE5072-8817-4920-8A2D-7060F5E16547"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:CorpusIter2",
+      "name": "Native SETVAR, ORTHO, SNAP, OSNAP, COLOR commands update system variables accurately",
+      "ref": {
+        "fn": "SETVAR / ORTHO / SNAP / OSNAP / COLOR",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-SETVAR-ORTHO-OSNAP"
+      },
+      "status": "PASS",
+      "ms": 1.5
+    },
+    {
+      "group": "Ref:CorpusIter2",
+      "name": "Native STYLE and LINETYPE commands populate tables and update TEXTSTYLE/CELTYPE",
+      "ref": {
+        "fn": "STYLE / LINETYPE",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-STYLE-LINETYPE"
+      },
+      "status": "PASS",
+      "ms": 1.3
+    },
+    {
+      "group": "Ref:CorpusIter2",
+      "name": "Native AREA command computes exact polygon & object AREA and PERIMETER sysvars",
+      "ref": {
+        "fn": "AREA",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-AREA-CMD"
+      },
+      "status": "PASS",
+      "ms": 5.2
+    },
+    {
+      "group": "Ref:CorpusIter2",
+      "name": "Native SELECT, 3DPOLY, SETBYLAYER, and U (single undo) work end to end",
+      "ref": {
+        "fn": "SELECT / 3DPOLY / SETBYLAYER",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-SELECT-3DPOLY-SETBYLAYER"
+      },
+      "status": "PASS",
+      "ms": 2.2
+    },
+    {
+      "group": "Ref:CorpusIter2",
+      "name": "Native MENULOAD, MENUUNLOAD, menugroup, and Application.MenuGroups synchronize",
+      "ref": {
+        "fn": "MENULOAD / MENUUNLOAD / menugroup",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-MENULOAD"
+      },
+      "status": "PASS",
+      "ms": 0.7
+    },
+    {
+      "group": "Ref:CorpusIter2",
+      "name": "Native WBLOCK command exports selection to standalone binary AC1015 DWG on VFS",
+      "ref": {
+        "fn": "WBLOCK",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-WBLOCK-CMD"
+      },
+      "status": "PASS",
+      "ms": 3.6
+    },
+    {
+      "group": "Ref:CorpusIter2",
+      "name": "Document.Utility Prompt, AngleFromXAxis, PolarPoint, RealToString, TranslateCoordinates",
+      "ref": {
+        "fn": "Document.Utility",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-ACAD-UTILITY"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:CorpusIter2",
+      "name": "Layout plot setup properties (PaperUnits, CanonicalMediaName, CenterPlot, PlotRotation, GetPaperSize)",
+      "ref": {
+        "fn": "Layout plot properties",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-LAYOUT-PLOT"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:CorpusIter2",
+      "name": "Entity.HasExtensionDictionary, GetExtensionDictionary, and Entity.Document",
+      "ref": {
+        "fn": "HasExtensionDictionary / GetExtensionDictionary / Document",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-EXTDICT"
+      },
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Ref:CorpusIter3",
+      "name": "subst with nil olditem preserves proper list spine (never creates improper dotted list)",
+      "ref": {
+        "fn": "subst",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-02956C2C-SUBST-NIL"
+      },
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Ref:CorpusIter3",
+      "name": "Visual LISP vlr-* reactor lifecycle (command, xref, object, data, reactions, remove, pers)",
+      "ref": {
+        "fn": "vlr-command-reactor / vlr-xref-reactor / vlr-reactors",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-VLR-REACTORS"
+      },
+      "status": "PASS",
+      "ms": 1.5
+    },
+    {
+      "group": "Ref:CorpusIter3",
+      "name": "Utility.IsURL recognizes http/https/ftp/file URLs and rejects plain paths",
+      "ref": {
+        "fn": "Utility.IsURL",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-ACAD-UTILITY-ISURL"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:CorpusIter3",
+      "name": "Application.Preferences Files/Display/OpenSave/Profiles read and write",
+      "ref": {
+        "fn": "Application.Preferences",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-ACAD-PREFERENCES"
+      },
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Ref:CorpusIter3",
+      "name": "vlax-for iterates MenuBar, MenuGroups, TextStyles, Linetypes, and Dictionaries",
+      "ref": {
+        "fn": "vlax-for collections",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-VLAX-FOR-COLLECTIONS"
+      },
+      "status": "PASS",
+      "ms": 1.3
+    },
+    {
+      "group": "Ref:CorpusIter3",
+      "name": "trace and untrace return symbol name cleanly",
+      "ref": {
+        "fn": "trace / untrace",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-TRACE-UNTRACE"
+      },
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Ref:CorpusIter3",
+      "name": "Native ELEV, LAYERP, 3DMESH, VSLIDE, and DIM LEADER commands work cleanly",
+      "ref": {
+        "fn": "ELEV / LAYERP / 3DMESH / DIM",
+        "url": "https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-ELEV-LAYERP-3DMESH-DIM"
+      },
+      "status": "PASS",
+      "ms": 1.4
+    },
+    {
+      "group": "Reader",
+      "name": "Line comments, block comments ;|...|;, UTF-8 BOM, case folding",
+      "ref": null,
+      "status": "PASS",
+      "ms": 1
+    },
+    {
+      "group": "Reader",
+      "name": "String escapes: \\n \\t \\\" \\\\ octal \\010 and \\U+00B0 degree sign",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Reader",
+      "name": "Dotted pairs, improper lists, negative/scientific reals, int32 promotion",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Reader",
+      "name": "Unterminated string raises LispError with exact line number",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Reader",
+      "name": "Unmatched opening paren & stray closing paren raise LispError with line",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Reader",
+      "name": "Unterminated block comment raises LispError cleanly",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Scope",
+      "name": "True dynamic scoping across nested calls with / locals restoration",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Scope",
+      "name": "Locals unwind cleanly across 5 frames on runtime error caught by vl-catch-all-apply",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Scope",
+      "name": "Infinite (while T) halts cleanly with StepLimitError even inside vl-catch-all-apply",
+      "ref": null,
+      "status": "PASS",
+      "ms": 3.2
+    },
+    {
+      "group": "Scope",
+      "name": "Unknown function stops honestly as UNSUPPORTED even inside vl-catch-all-apply",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Scope",
+      "name": "boundp returns nil when symbol is bound to nil (Autodesk AutoLISP Ref)",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Scope",
+      "name": "defun-q, defun-q-list-ref, defun-q-list-set, and atoms-family",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.7
+    },
+    {
+      "group": "Math",
+      "name": "Integer vs Real division, truncation, rem, gcd, lsh, ~, boole truth table",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Math",
+      "name": "cvunit imperial/metric/angle/area conversions",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Strings",
+      "name": "rtos/distof/angtos/angtof modes and vl-string-* family",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Wildcards",
+      "name": "AutoCAD wcmatch: *, ?, #, @, ., ~, [A-C], [~0-9], comma OR + per-clause negation, backtick escape",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "Lists",
+      "name": "c[ad]{2,4}r accessors, vl-consp, vl-list*, vl-list-length, vl-member-if, vl-sort-i",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Curves",
+      "name": "LINE, ARC, CIRCLE exact length, area, midpoint, tangent, closestPoint, param round-trip",
+      "ref": null,
+      "status": "PASS",
+      "ms": 4.2
+    },
+    {
+      "group": "Curves",
+      "name": "Closed bulged LWPOLYLINE (stadium / pill shape) exact perimeter & area",
+      "ref": null,
+      "status": "PASS",
+      "ms": 3.3
+    },
+    {
+      "group": "Curves",
+      "name": "ELLIPSE & SPLINE curve evaluation, length, area, and vla-IntersectWith all extend modes",
+      "ref": null,
+      "status": "PASS",
+      "ms": 3.8
+    },
+    {
+      "group": "Geometry",
+      "name": "inters (segment vs infinite), osnap (_END/_MID/_CEN), and trans (WCS<->UCS)",
+      "ref": null,
+      "status": "PASS",
+      "ms": 1.7
+    },
+    {
+      "group": "ActiveX",
+      "name": "vla-TransformBy 4x4 matrix, vla-Rotate, vla-ScaleEntity, vla-Mirror, vla-ArrayRectangular/Polar",
+      "ref": null,
+      "status": "PASS",
+      "ms": 4.2
+    },
+    {
+      "group": "Persistence",
+      "name": "Dictionary CRUD (dictadd/dictsearch/dictrename/dictremove), XRecord, vlax-ldata-*, vl-registry-*, vl-bb-*, getcfg/setcfg",
+      "ref": null,
+      "status": "PASS",
+      "ms": 1.5
+    },
+    {
+      "group": "VFS",
+      "name": "vl-file-copy, vl-file-rename, vl-file-systime, read-char, write-char",
+      "ref": null,
+      "status": "PASS",
+      "ms": 2.4
+    },
+    {
+      "group": "Commands",
+      "name": "RECTANG, POLYGON, FILLET (R=2), CHAMFER (D=3,3), MIRROR, OFFSET, TRIM",
+      "ref": null,
+      "status": "PASS",
+      "ms": 2.8
+    },
+    {
+      "group": "Commands",
+      "name": "DIVIDE, MEASURE, ALIGN (with scale), MATCHPROP, COPYBASE+PASTEORIG, OVERKILL, BURST, FLATTEN, PURGE, LAYOUT",
+      "ref": null,
+      "status": "PASS",
+      "ms": 2.6
+    },
+    {
+      "group": "DXF",
+      "name": "All 4 fixtures survive exportDxf -> importDxf with exact counts, angles (deg<->rad), layers & blocks",
+      "ref": null,
+      "status": "PASS",
+      "ms": 16.2
+    },
+    {
+      "group": "Selection",
+      "name": "Nested <OR/<AND/<NOT/<XOR, relational >, <, &, &=, Window, Crossing, Fence, XData (-3)",
+      "ref": null,
+      "status": "PASS",
+      "ms": 2.9
+    },
+    {
+      "group": "RealWorld",
+      "name": "Recreated Polyline Area Labeler with custom DCL dialog (toggle + edit_box + popup_list)",
+      "ref": null,
+      "status": "PASS",
+      "ms": 4.3
+    },
+    {
+      "group": "RealWorld",
+      "name": "Recreated CSV Block Inventory Exporter using VFS + EffectiveName + Dynamic Visibility",
+      "ref": null,
+      "status": "PASS",
+      "ms": 9.7
+    },
+    {
+      "group": "Stress",
+      "name": "500-entity drawing creation, selection, transformation, and DXF export completes cleanly under 500ms",
+      "ref": null,
+      "status": "PASS",
+      "ms": 33.6
+    },
+    {
+      "group": "ActiveX",
+      "name": "vla-AddLightWeightPolyline, vla-SetBulge/GetBulge, vla-AddVertex, vla-SetWidth/GetWidth",
+      "ref": null,
+      "status": "PASS",
+      "ms": 1
+    },
+    {
+      "group": "ActiveX",
+      "name": "vla-ArrayPolar 4 copies around origin preserves radius & quadrants",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.7
+    },
+    {
+      "group": "ActiveX",
+      "name": "vlax-curve-getSecondDeriv on CIRCLE points radially inward (-R, 0, 0) at angle 0",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.8
+    },
+    {
+      "group": "ActiveX",
+      "name": "vlax-write-enabled-p respects locked layer; vlax-dump-object & vlax-object-released-p work",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.9
+    },
+    {
+      "group": "ActiveX",
+      "name": "vlax-ldata-list and vlax-ldata-delete round-trip cleanly",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.4
+    },
+    {
+      "group": "ActiveX",
+      "name": "vl-registry-descendants returns subkeys and value names in isolated virtual registry",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Commands",
+      "name": "ARC (3-pt & Center), ELLIPSE, SPLINE, DONUT, TEXT, MTEXT, HATCH, MVIEW, LEADER",
+      "ref": null,
+      "status": "PASS",
+      "ms": 1.6
+    },
+    {
+      "group": "Commands",
+      "name": "BURST converts attributed INSERT into standalone TEXT + block geometry",
+      "ref": null,
+      "status": "PASS",
+      "ms": 2.4
+    },
+    {
+      "group": "Commands",
+      "name": "LENGTHEN (_DE, _P, _T), MEASURE, ALIGN (rotate + scale), MATCHPROP, CHANGE",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Commands",
+      "name": "TRIM shortens crossing line at exact intersection point",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.3
+    },
+    {
+      "group": "Selection",
+      "name": "ssget _WP, _CP, _L, _P, _I, ssnamex, and nentselp",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Geometry",
+      "name": "trans WCS<->OCS with inverted extrusion normal (0 0 -1) flips X axis per Arbitrary Axis Algorithm",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Interaction",
+      "name": "acad_colordlg, getorient, and getkword with initget bit 1 (disallow empty) + keywords",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "DCL",
+      "name": "Multi-step interactive DCL callback (button updates edit_box via set_tile before OK)",
+      "ref": null,
+      "status": "PASS",
+      "ms": 1.1
+    },
+    {
+      "group": "RealWorld",
+      "name": "Dynamic grread live drag loop places entity at final click coordinate",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.6
+    },
+    {
+      "group": "Strings",
+      "name": "angtos all 5 AutoCAD angular modes (Decimal, DMS, Grads, Radians, Surveyor)",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Lists",
+      "name": "vl-every, vl-some, vl-remove-if, vl-remove-if-not, vl-position, subst on nested lists",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.2
+    },
+    {
+      "group": "Scope",
+      "name": "Error inside *error* handler does not infinite-loop or crash session",
+      "ref": null,
+      "status": "PASS",
+      "ms": 0.5
+    },
+    {
+      "group": "Stress",
+      "name": "1,000-entity drawing round-trips through exportDxf -> importDxf cleanly",
+      "ref": null,
+      "status": "PASS",
+      "ms": 27.8
+    }
+  ]
+}

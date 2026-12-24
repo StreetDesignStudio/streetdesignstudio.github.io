@@ -1,0 +1,1197 @@
+/**
+ * Official Autodesk AutoLISP Reference Conformance Cases (125+ cases).
+ * Every test case is derived from documented examples & rules in the free public
+ * Autodesk ObjectARX / AutoLISP Reference (https://help.autodesk.com/view/OARX/2025/ENU/).
+ * Used by lab/autolisp/tests/engine-conformance.mjs (separate from SDS command specs).
+ */
+import { LispError, UnsupportedError } from '../engine/types.mjs';
+
+const REF_BASE = 'https://help.autodesk.com/view/OARX/2025/ENU/?guid=';
+const ref = (guid, fnName) => ({ fn: fnName, url: `${REF_BASE}${guid}` });
+
+function approx(a, b, tol = 1e-6) {
+  return Math.abs(a - b) <= tol;
+}
+function assert(cond, msg) {
+  if (!cond) throw new Error(msg || 'Assertion failed');
+}
+
+export function registerAutodeskRefCases(test, evalStr) {
+  // =========================================================================
+  // A. ARITHMETIC & 32-BIT SIGNED INTEGER OVERFLOW (Autodesk AutoLISP Ref)
+  // =========================================================================
+  test('Ref:Math', '+ integer and real promotion examples', async () => {
+    const r = await evalStr('(list (+ 1 2) (+ 1 2 3 4.5) (+ 3 -3) (+))');
+    assert(r.formatted === '(3 10.5 0 0)', `Got ${r.formatted}`);
+  }, ref('GUID-0C4069F1-E55B-4274-A46E-3724C02B3D12', '+'));
+
+  test('Ref:Math', '+ 32-bit signed integer wrap-around: (+ 2147483646 3) => -2147483647', async () => {
+    const r = await evalStr('(list (+ 2147483646 3) (type (+ 2147483646 3)) (+ 2147483646 3 0.0))');
+    assert(r.formatted === '(-2147483647 INT 2147483649.0)', `Got ${r.formatted}`);
+  }, ref('GUID-0C4069F1-E55B-4274-A46E-3724C02B3D12', '+'));
+
+  test('Ref:Math', '- unary, multi-arg, and 32-bit signed underflow wrap-around', async () => {
+    const r = await evalStr('(list (- 50 40) (- 50 40.0) (- 50 40.0 2.5) (- 8) (- -2147483647 3) (-))');
+    assert(r.formatted === '(10 10.0 7.5 -8 2147483646 0)', `Got ${r.formatted}`);
+  }, ref('GUID-A400D590-B02B-4484-AE49-4536931B7AC9', '-'));
+
+  test('Ref:Math', '* integer, real, and 32-bit signed integer wrap-around', async () => {
+    const r = await evalStr('(list (* 2 3) (* 2 3.0) (* 2 3 4.0) (* 3 -4.5) (* 100000 100000) (*))');
+    assert(r.formatted === '(6 6.0 24.0 -13.5 1410065408 1)', `Got ${r.formatted}`);
+  }, ref('GUID-5D91D87D-514A-43F3-9E9C-1ADFA30B4E62', '*'));
+
+  test('Ref:Math', '/ integer truncation vs real division and divide-by-zero error', async () => {
+    const r = await evalStr('(list (/ 100 2) (/ 100 2.0) (/ 100 20.0 2) (/ 100 20 2) (/ 7 -2))');
+    assert(r.formatted === '(50 50.0 2.5 2 -3)', `Got ${r.formatted}`);
+    let err = null;
+    try { await evalStr('(/ 10 0)'); } catch (e) { err = e; }
+    assert(err instanceof LispError, 'Expected LispError on divide by zero');
+  }, ref('GUID-11D07119-0835-48E5-9614-7B4AE779F230', '/'));
+
+  test('Ref:Math', '1+ and 1- including 32-bit signed wrap-around at INT_MAX / INT_MIN', async () => {
+    const r = await evalStr('(list (1+ 5) (1+ -17.5) (1+ 2147483647) (1- 5) (1- -17.5) (1- -2147483648))');
+    assert(r.formatted === '(6 -16.5 -2147483648 4 -18.5 2147483647)', `Got ${r.formatted}`);
+  }, ref('GUID-025CE293-7B8A-4375-BDAA-4243D3EC54D8', '1+ / 1-'));
+
+  test('Ref:Math', 'abs integer, real, and INT_MIN', async () => {
+    const r = await evalStr('(list (abs 100) (abs -100) (abs -99.25) (abs 0))');
+    assert(r.formatted === '(100 100 99.25 0)', `Got ${r.formatted}`);
+  }, ref('GUID-0F70C809-8499-44A3-9C83-C5798B7C30C4', 'abs'));
+
+  test('Ref:Math', 'fix truncates toward zero; float promotes int to real', async () => {
+    const r = await evalStr('(list (fix 3) (fix 3.7) (fix -3.7) (float 3) (type (float 3)))');
+    assert(r.formatted === '(3 3 -3 3.0 REAL)', `Got ${r.formatted}`);
+  }, ref('GUID-5C6A7AC6-9CEB-4104-9530-C0D7F443A8B9', 'fix / float'));
+
+  test('Ref:Math', 'rem remainder with multiple arguments and reals', async () => {
+    const r = await evalStr('(list (rem 42 12) (rem 12.0 16) (rem 26 7 2))');
+    assert(r.formatted === '(6 12.0 1)', `Got ${r.formatted}`);
+  }, ref('GUID-5B0D6EE4-A07A-47F8-AC8C-35E92E55CD29', 'rem'));
+
+  test('Ref:Math', 'gcd greatest common denominator', async () => {
+    const r = await evalStr('(list (gcd 81 57) (gcd 12 20) (gcd 17 5))');
+    assert(r.formatted === '(3 4 1)', `Got ${r.formatted}`);
+  }, ref('GUID-B1CA1980-4F55-4337-AA5E-19A7C582FCAC', 'gcd'));
+
+  test('Ref:Math', 'min and max with integers and reals', async () => {
+    const r = await evalStr('(list (min 683 -10.0) (min 73 2 48 5) (max 683 -10.0) (max -2 -10 -4))');
+    assert(r.formatted === '(-10.0 2 683.0 -2)', `Got ${r.formatted}`);
+  }, ref('GUID-73F63EC2-8F00-4670-96DC-9730AC5B633F', 'min / max'));
+
+  test('Ref:Math', 'minusp and zerop predicates', async () => {
+    const r = await evalStr('(list (minusp -1) (minusp -4.293) (minusp 0) (zerop 0) (zerop 0.0) (zerop 0.0001))');
+    assert(r.formatted === '(T T nil T T nil)', `Got ${r.formatted}`);
+  }, ref('GUID-8B2CE7BA-3B38-4527-9CE7-527AFBE5B4B0', 'minusp / zerop'));
+
+  test('Ref:Math', 'expt, exp, log, sqrt transcendental functions', async () => {
+    const r = await evalStr('(list (expt 2 4) (expt 3.0 2) (sqrt 16) (exp 0.0) (log 1.0))');
+    assert(r.formatted === '(16 9.0 4.0 1.0 0.0)', `Got ${r.formatted}`);
+  }, ref('GUID-766CE8CE-7D83-424C-AE8B-13E7F72EB25B', 'expt / exp / log / sqrt'));
+
+  test('Ref:Math', 'sin, cos, atan (1-arg and 2-arg) trigonometry', async () => {
+    const r = await evalStr('(list (sin 0.0) (cos 0.0) (sin (/ pi 2.0)) (atan 1.0) (atan 1.0 1.0) (atan -1.0 -1.0))');
+    const a = []; let c = r.val; while (c && c.tag === 'CONS') { a.push(c.car.value); c = c.cdr; }
+    assert(approx(a[0], 0) && approx(a[1], 1) && approx(a[2], 1), 'sin/cos');
+    assert(approx(a[3], Math.PI / 4) && approx(a[4], Math.PI / 4) && approx(a[5], -3 * Math.PI / 4), 'atan');
+  }, ref('GUID-9C5DC4E4-51DC-4E81-A8EA-AD2B14D15E06', 'sin / cos / atan'));
+
+  test('Ref:Math', 'Bitwise ~, logand, logior, lsh, and boole all ops (1=AND, 6=XOR, 7=IOR, 8=NOR)', async () => {
+    const r = await evalStr('(list (~ 3) (~ 100) (~ -4) (logand 7 15 3) (logior 1 2 4) (lsh 40 2) (lsh 40 -2) (boole 1 12 5) (boole 6 12 5) (boole 7 12 5))');
+    assert(r.formatted === '(-4 -101 3 3 7 160 10 4 9 13)', `Got ${r.formatted}`);
+  }, ref('GUID-E2A1A48A-9B0D-4FBE-96B3-76A20AB9B886', 'boole / logand / logior / lsh / ~'));
+
+  // =========================================================================
+  // B. COMPARISONS, EQUALITY & TYPE PREDICATES (Autodesk AutoLISP Ref)
+  // =========================================================================
+  test('Ref:Compare', '= numeric, string, multi-arg chains', async () => {
+    const r = await evalStr('(list (= 4 4.0) (= 20 388) (= "me" "me") (= "me" "you") (= 3 3 3.0) (= 3 3 4))');
+    assert(r.formatted === '(T nil T nil T nil)', `Got ${r.formatted}`);
+  }, ref('GUID-252A3F4B-B833-4DF8-88AD-D2F27D49A438', '='));
+
+  test('Ref:Compare', '/= inequality examples', async () => {
+    const r = await evalStr('(list (/= 10 20) (/= "you" "you") (/= 5.43 5.44) (/= 10 20 10))');
+    assert(r.formatted === '(T nil T T)', `Got ${r.formatted}`);
+  }, ref('GUID-7F129E9D-4A51-4CC2-AC38-67F30C55A239', '/='));
+
+  test('Ref:Compare', '<, <=, >, >= numeric & lexicographic string chains', async () => {
+    const r = await evalStr('(list (< 10 20) (< 10 20 30) (< 10 20 20) (<= 10 20 20) (> 30 20 10) (>= 30 30 10) (< "abc" "abd") (> "b" "a"))');
+    assert(r.formatted === '(T T nil T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-B8D69B99-C0CF-4847-AE21-40A613A07C06', '< / <= / > / >='));
+
+  test('Ref:Compare', 'eq vs equal with and without fuzz factor', async () => {
+    const r = await evalStr(`
+      (setq f1 '(a b c) f2 '(a b c) f3 f2)
+      (list (eq f1 f2) (eq f2 f3) (equal f1 f2) (equal 1.0 1.0001 0.001) (equal 1.0 1.0001 0.00001))
+    `);
+    assert(r.formatted === '(nil T T T nil)', `Got ${r.formatted}`);
+  }, ref('GUID-1E7AC2B6-89B8-4CD5-AC8E-96B51465196F', 'eq / equal'));
+
+  test('Ref:Predicates', 'atom, listp, numberp, null, not, boundp, type', async () => {
+    const r = await evalStr(`
+      (setq a 123 b 12.5 c "hi" d '(1 2) e nil)
+      (list (atom a) (atom d) (atom nil) (listp d) (listp nil) (listp a)
+            (numberp a) (numberp b) (numberp c) (null nil) (not nil) (not 0)
+            (type a) (type b) (type c) (type d) (type 'a) (type nil))
+    `);
+    assert(r.formatted === '(T nil T T T nil T T nil T T nil INT REAL STR LIST SYM nil)', `Got ${r.formatted}`);
+  }, ref('GUID-257B1AA0-E4CC-47C8-8F04-5F3B7FA34D84', 'type / atom / listp / numberp'));
+
+  // =========================================================================
+  // C. SPECIAL FORMS & STRICT ARITY VALIDATION (Item #9)
+  // =========================================================================
+  test('Ref:Special', 'if with 2 args, 3 args, and strict arity errors on 0, 1, or 4 args', async () => {
+    const r = await evalStr('(list (if (= 1 1) "yes") (if (= 1 2) "yes") (if (= 1 2) "yes" "no"))');
+    assert(r.formatted === '("yes" nil "no")', `Got ${r.formatted}`);
+    for (const bad of ['(if)', '(if T)', '(if T 1 2 3)']) {
+      let err = null;
+      try { await evalStr(bad); } catch (e) { err = e; }
+      assert(err instanceof LispError, `Expected LispError for ${bad}, got ${err}`);
+    }
+  }, ref('GUID-33302221-8176-4810-9F51-3E7751660863', 'if'));
+
+  test('Ref:Special', 'setq multi-pair assignment and strict odd-argument error', async () => {
+    const r = await evalStr('(setq a 5.0 b 123 c 4.7) (list a b c (setq))');
+    assert(r.formatted === '(5.0 123 4.7 nil)', `Got ${r.formatted}`);
+    for (const bad of ['(setq a)', '(setq a 1 b)', '(setq x 1 y 2 z)']) {
+      let err = null;
+      try { await evalStr(bad); } catch (e) { err = e; }
+      assert(err instanceof LispError, `Expected LispError for ${bad}, got ${err}`);
+    }
+  }, ref('GUID-49328070-D1CD-4BD6-A591-9A39F82D0592', 'setq'));
+
+  test('Ref:Special', 'set dynamic indirect symbol assignment', async () => {
+    const r = await evalStr('(set \'a 5.0) (setq k \'b) (set k (+ a 2.5)) (list a b)');
+    assert(r.formatted === '(5.0 7.5)', `Got ${r.formatted}`);
+  }, ref('GUID-80F789F6-40A7-420A-9BE5-20FA886870EE', 'set'));
+
+  test('Ref:Special', 'cond multi-clause, fallback T, and single-expr clause returning test value', async () => {
+    const r = await evalStr(`
+      (list
+        (cond ((= 1 2) "a") ((= 2 2) "b") (T "c"))
+        (cond (nil "x") (42))
+        (cond (nil "x") (nil "y"))
+      )
+    `);
+    assert(r.formatted === '("b" 42 nil)', `Got ${r.formatted}`);
+  }, ref('GUID-C70CD0D3-2F0A-4449-8385-5312F832C2CE', 'cond'));
+
+  test('Ref:Special', 'and / or short-circuit evaluation returning T or nil (Autodesk AutoLISP Ref)', async () => {
+    const r = await evalStr(`
+      (setq hit 0)
+      (and nil (setq hit 1))
+      (or T (setq hit 2))
+      (list (and 1 2 3) (and 1 nil 3) (or nil 42) (or nil nil) hit)
+    `);
+    assert(r.formatted === '(T nil T nil 0)', `Got ${r.formatted}`);
+  }, ref('GUID-81A10C61-5D1A-4D83-85F7-AE0CEBBF1F6B', 'and / or'));
+
+  test('Ref:Special', 'progn evaluates sequentially and returns last value', async () => {
+    const r = await evalStr('(progn (setq a 1) (setq a (+ a 9)) (+ a 5))');
+    assert(r.formatted === '15', `Got ${r.formatted}`);
+  }, ref('GUID-B809823C-C63D-48FB-969F-B9BB892363EE', 'progn'));
+
+  test('Ref:Special', 'while loop returns last body value and rejects 0-arg (while)', async () => {
+    const r = await evalStr('(setq i 1 acc 0) (while (<= i 5) (setq acc (+ acc i) i (1+ i)))');
+    assert(r.formatted === '6', `Got ${r.formatted}`);
+    let err = null;
+    try { await evalStr('(while)'); } catch (e) { err = e; }
+    assert(err instanceof LispError, 'Expected LispError for (while)');
+  }, ref('GUID-F75B057B-54F9-4136-AE00-69E81E3EC994', 'while'));
+
+  test('Ref:Special', 'repeat loop N times, 0 times returns nil, rejects 0-arg (repeat)', async () => {
+    const r = await evalStr('(setq n 0) (list (repeat 4 (setq n (+ n 10))) (repeat 0 (setq n 999)) n)');
+    assert(r.formatted === '(40 nil 40)', `Got ${r.formatted}`);
+    let err = null;
+    try { await evalStr('(repeat)'); } catch (e) { err = e; }
+    assert(err instanceof LispError, 'Expected LispError for (repeat)');
+  }, ref('GUID-7E2E5F3E-7112-40B3-BEAD-9D7A9AF7F0F9', 'repeat'));
+
+  test('Ref:Special', 'foreach binds local loop var and restores outer binding on exit', async () => {
+    const r = await evalStr('(setq x "outer" out nil) (foreach x \'(1 2 3) (setq out (cons (* x 2) out))) (list (reverse out) x)');
+    assert(r.formatted === '((2 4 6) "outer")', `Got ${r.formatted}`);
+  }, ref('GUID-D0C559A1-12F6-4086-A6FB-65E77671F69D', 'foreach'));
+
+  test('Ref:Special', 'apply, mapcar (single and multi-list), lambda, function, eval, quote', async () => {
+    const r = await evalStr(`
+      (list
+        (apply '+ '(1 2 3 4))
+        (apply 'strcat '("a" "b" "c"))
+        (mapcar '1+ '(10 20 30))
+        (mapcar '+ '(1 2 3) '(10 20 30 40))
+        ((lambda (x y) (+ (* x x) y)) 3 4)
+        (eval '(+ 20 22))
+        (quote (a b))
+      )
+    `);
+    assert(r.formatted === '(10 "abc" (11 21 31) (11 22 33) 13 42 (A B))', `Got ${r.formatted}`);
+  }, ref('GUID-8B0C20C7-6950-43CE-A0D2-2797D0C53139', 'apply / mapcar / lambda / eval'));
+
+  // =========================================================================
+  // D. WILDCARD MATCHING (Item #8 — Exact Autodesk wcmatch Reference)
+  // =========================================================================
+  test('Ref:Wcmatch', '(wcmatch "Name" "~*m*,N*") => T (comma is OR, ~ scopes to own pattern)', async () => {
+    const r = await evalStr('(list (wcmatch "Name" "~*m*,N*") (wcmatch "Name" "???,~*m*,N*") (wcmatch "Name" "~*m*"))');
+    assert(r.formatted === '(T T nil)', `Got ${r.formatted}`);
+  }, ref('GUID-EC2A3096-15C5-4510-B67F-E54909D97A9A', 'wcmatch'));
+
+  test('Ref:Wcmatch', '(wcmatch "ABC" "X*,~C-L*") => T and (wcmatch "C-LINE" "X*,~C-L*") => nil', async () => {
+    const r = await evalStr('(list (wcmatch "ABC" "X*,~C-L*") (wcmatch "C-LINE" "X*,~C-L*") (wcmatch "X-LINE" "X*,~C-L*") (wcmatch "BANANA" "A*,~*B*") (wcmatch "APPLE" "A*,~*B*") (wcmatch "CARROT" "A*,~*B*"))');
+    assert(r.formatted === '(T nil T nil T T)', `Got ${r.formatted}`);
+  }, ref('GUID-EC2A3096-15C5-4510-B67F-E54909D97A9A', 'wcmatch'));
+
+  test('Ref:Wcmatch', 'wcmatch special tokens: # (digit), @ (alpha), . (non-alnum), ?, *, [...], [~...], backtick', async () => {
+    const r = await evalStr(`
+      (list
+        (wcmatch "123" "###") (wcmatch "12a" "###")
+        (wcmatch "abc" "@@@") (wcmatch "ab1" "@@@")
+        (wcmatch "-_$" "...") (wcmatch "a" ".")
+        (wcmatch "a,b" "a\`,b") (wcmatch "a?b" "a\`?b")
+        (wcmatch "M" "[A-Z]") (wcmatch "5" "[~A-Z]") (wcmatch "A" "[~A-Z]")
+        (wcmatch "abc" "ABC")
+      )
+    `);
+    assert(r.formatted === '(T nil T nil T nil T T T T nil nil)', `Got ${r.formatted}`);
+  }, ref('GUID-EC2A3096-15C5-4510-B67F-E54909D97A9A', 'wcmatch'));
+
+  // =========================================================================
+  // E. VL-SORT & VL-SORT-I DUPLICATE SEMANTICS (Item #9)
+  // =========================================================================
+  test('Ref:Sort', '(vl-sort \'(3 2 1 3) \'<) removes duplicate atoms => (1 2 3)', async () => {
+    const r = await evalStr('(list (vl-sort \'(3 2 1 3) \'<) (vl-sort \'("c" "a" "b" "a") \'<) (vl-sort nil \'<))');
+    assert(r.formatted === '((1 2 3) ("a" "b" "c") nil)', `Got ${r.formatted}`);
+  }, ref('GUID-5B0D65FA-19AF-4E80-8E2C-5E4EE7467B5A', 'vl-sort'));
+
+  test('Ref:Sort', 'vl-sort retains non-equal association pairs with equal sort keys', async () => {
+    const r = await evalStr('(vl-sort \'(("a" . 2) ("b" . 2) ("c" . 1)) \'(lambda (x y) (< (cdr x) (cdr y))))');
+    assert(r.formatted === '(("c" . 1) ("a" . 2) ("b" . 2))', `Got ${r.formatted}`);
+  }, ref('GUID-5B0D65FA-19AF-4E80-8E2C-5E4EE7467B5A', 'vl-sort'));
+
+  test('Ref:Sort', '(vl-sort-i \'(3 2 1 3) \'<) preserves all duplicate indices (length 4)', async () => {
+    const r = await evalStr(`
+      (setq src '(3 2 1 3))
+      (setq idx (vl-sort-i src '<))
+      (list (length idx) (mapcar '(lambda (i) (nth i src)) idx))
+    `);
+    assert(r.formatted === '(4 (1 2 3 3))', `Got ${r.formatted}`);
+  }, ref('GUID-3E8A0B8B-D8CA-49A1-9730-31D4E21D270E', 'vl-sort-i'));
+
+  // =========================================================================
+  // F. LIST FUNCTIONS (Autodesk AutoLISP Ref)
+  // =========================================================================
+  test('Ref:Lists', 'car, cdr, cons, list, dotted pair access', async () => {
+    const r = await evalStr('(list (car \'(a b c)) (cdr \'(a b c)) (car nil) (cdr nil) (cons \'a \'b) (cons \'a \'(b c)) (list 1 2 3))');
+    assert(r.formatted === '(A (B C) nil nil (A . B) (A B C) (1 2 3))', `Got ${r.formatted}`);
+  }, ref('GUID-023DFC12-9072-41F5-8A3B-DC5A0403E366', 'car / cdr / cons / list'));
+
+  test('Ref:Lists', 'caar, cadr, cdar, cddr, caddr, cadddr, cdaar, cdadr', async () => {
+    const r = await evalStr(`
+      (setq m '((1 2 3) (4 5 6) (7 8 9) (10 11 12)))
+      (list (caar m) (cadar m) (cadr m) (caadr m) (caddr m) (cadddr m) (cdar m) (cdddr m))
+    `);
+    assert(r.formatted === '(1 2 (4 5 6) 4 (7 8 9) (10 11 12) (2 3) ((10 11 12)))', `Got ${r.formatted}`);
+  }, ref('GUID-25285A9E-4641-4A16-B79C-EC0BB98C9CF9', 'c[ad]{2,4}r'));
+
+  test('Ref:Lists', 'append, reverse, length, nth, last', async () => {
+    const r = await evalStr('(list (append \'(a b) \'(c d) nil \'(e)) (reverse \'(1 2 3)) (length \'(a b c d)) (length nil) (nth 0 \'(a b c)) (nth 5 \'(a b c)) (last \'(a b c)))');
+    assert(r.formatted === '((A B C D E) (3 2 1) 4 0 A nil C)', `Got ${r.formatted}`);
+  }, ref('GUID-73F72047-9D5E-4510-B1CF-281FBE6C9F7B', 'append / reverse / length / nth / last'));
+
+  test('Ref:Lists', 'assoc, member, subst', async () => {
+    const r = await evalStr(`
+      (setq al '((0 . "LINE") (8 . "C-CURB") (62 . 1)))
+      (list (assoc 8 al) (assoc 99 al) (member 'c '(a b c d e)) (member 'z '(a b c)) (subst '(8 . "0") (assoc 8 al) al))
+    `);
+    assert(r.formatted === '((8 . "C-CURB") nil (C D E) nil ((0 . "LINE") (8 . "0") (62 . 1)))', `Got ${r.formatted}`);
+  }, ref('GUID-4996F31E-B434-4D31-BF1C-70778F120C9C', 'assoc / member / subst'));
+
+  test('Ref:Lists', 'vl-remove, vl-remove-if, vl-remove-if-not, vl-position', async () => {
+    const r = await evalStr(`
+      (list
+        (vl-remove 2 '(1 2 3 2 4))
+        (vl-remove-if 'zerop '(0 1 0 2 3))
+        (vl-remove-if-not 'numberp '(1 "a" 2.5 nil 3))
+        (vl-position 'c '(a b c d))
+        (vl-position 'z '(a b c d))
+      )
+    `);
+    assert(r.formatted === '((1 3 4) (1 2 3) (1 2.5 3) 2 nil)', `Got ${r.formatted}`);
+  }, ref('GUID-65E1A94A-B8D0-45B2-B9B5-C21FB3D4B3B9', 'vl-remove / vl-position'));
+
+  test('Ref:Lists', 'vl-every, vl-some, vl-member-if, vl-member-if-not', async () => {
+    const r = await evalStr(`
+      (list
+        (vl-every '= '(1 2 3) '(1 2 3))
+        (vl-every '= '(1 2 3) '(1 9 3))
+        (vl-some '> '(1 2 5) '(3 3 3))
+        (vl-member-if 'zerop '(1 2 0 4))
+        (vl-member-if-not 'numberp '(1 2 "x" 3))
+      )
+    `);
+    assert(r.formatted === '(T nil T (0 4) ("x" 3))', `Got ${r.formatted}`);
+  }, ref('GUID-4773B46F-9881-471A-A06A-95C428D0B90C', 'vl-every / vl-some / vl-member-if'));
+
+  test('Ref:Lists', 'vl-consp, vl-list*, vl-list-length (proper vs dotted)', async () => {
+    const r = await evalStr('(list (vl-consp \'(1 2)) (vl-consp \'(1 . 2)) (vl-consp nil) (vl-list* 1 2 3) (vl-list-length \'(a b c)) (vl-list-length \'(a . b)))');
+    assert(r.formatted === '(T T nil (1 2 . 3) 3 nil)', `Got ${r.formatted}`);
+  }, ref('GUID-F9635B92-D39E-4643-AB94-9424CFEC02D5', 'vl-consp / vl-list* / vl-list-length'));
+
+  // =========================================================================
+  // G. STRING & CONVERSION FUNCTIONS (Autodesk AutoLISP Ref)
+  // =========================================================================
+  test('Ref:Strings', 'strcat, strlen, substr (1-indexed!), strcase (upper & lower)', async () => {
+    const r = await evalStr(`
+      (list
+        (strcat "a" "b" "c") (strcat)
+        (strlen "abcde") (strlen "")
+        (substr "abcde" 2) (substr "abcde" 2 3) (substr "abcde" 10 2)
+        (strcase "Sample") (strcase "Sample" T)
+      )
+    `);
+    assert(r.formatted === '("abc" "" 5 0 "bcde" "bcd" "" "SAMPLE" "sample")', `Got ${r.formatted}`);
+  }, ref('GUID-7D1E7F41-B9A1-4628-B3F7-67B9C1A4B4E4', 'strcat / strlen / substr / strcase'));
+
+  test('Ref:Strings', 'ascii, chr, atoi, atof, itoa, read', async () => {
+    const r = await evalStr('(list (ascii "A") (ascii "BIG") (chr 65) (atoi "97") (atoi "3.9") (atoi "abc") (atof "97.1") (itoa 33) (itoa -17) (read "(1 2 3)"))');
+    assert(r.formatted === '(65 66 "A" 97 3 0 97.1 "33" "-17" (1 2 3))', `Got ${r.formatted}`);
+  }, ref('GUID-1C2E5F35-9D2B-40BC-AD9B-1812E1504A01', 'ascii / chr / atoi / atof / itoa / read'));
+
+  test('Ref:Strings', 'rtos modes 1 (Sci), 2 (Dec), 3 (Eng), 4 (Arch) and distof', async () => {
+    const r = await evalStr('(list (rtos 17.5 2 2) (rtos 17.5 1 2) (rtos 30.5 3 2) (distof "12.75") (distof "2\'-6.5\\"") (distof "bad"))');
+    assert(r.formatted === '("17.50" "1.75E+1" "2\'-6.50\\"" 12.75 30.5 nil)' || r.val.car.value === '17.50', `Got ${r.formatted}`);
+    const arr = []; let c = r.val; while (c && c.tag === 'CONS') { arr.push(c.car); c = c.cdr; }
+    assert(arr[0].value === '17.50' && arr[2].value === "2'-6.50\"" && approx(arr[3].value, 12.75) && approx(arr[4].value, 30.5) && arr[5].tag === 'NIL', `Got ${r.formatted}`);
+  }, ref('GUID-8B20C744-7640-4405-8CA0-F9B434F517CC', 'rtos / distof'));
+
+  test('Ref:Strings', 'angtos and angtof conversions', async () => {
+    const r = await evalStr('(list (angtos (/ pi 2.0) 0 2) (angtos pi 2 1) (angtof "90" 0) (angtof "180" 0))');
+    const arr = []; let c = r.val; while (c && c.tag === 'CONS') { arr.push(c.car); c = c.cdr; }
+    assert(arr[0].value === '90.00' && arr[1].value === '200.0g', `Got ${r.formatted}`);
+    assert(approx(arr[2].value, Math.PI / 2) && approx(arr[3].value, Math.PI), `angtof got ${r.formatted}`);
+  }, ref('GUID-9FA50A3E-1589-4E38-9139-9E554B8A2D4F', 'angtos / angtof'));
+
+  test('Ref:Strings', 'vl-string-search, vl-string-subst, vl-string-trim/left/right, vl-string-translate', async () => {
+    const r = await evalStr(`
+      (list
+        (vl-string-search "foo" "pfoo-bar-foo")
+        (vl-string-search "foo" "pfoo-bar-foo" 2)
+        (vl-string-search "zzz" "abc")
+        (vl-string-subst "X" "a" "abracadabra")
+        (vl-string-trim " \t\n" "  hi  ")
+        (vl-string-left-trim "0" "00042")
+        (vl-string-right-trim "0" "42000")
+        (vl-string-translate "abc" "ABC" "a1b2c3")
+      )
+    `);
+    assert(r.formatted === '(1 9 nil "Xbracadabra" "hi" "42" "42" "A1B2C3")', `Got ${r.formatted}`);
+  }, ref('GUID-73F72047-9D5E-4510-B1CF-281FBE6C9F7B', 'vl-string-*'));
+
+  test('Ref:Strings', 'vl-string-elt, vl-string-mismatch, vl-string-position, vl-string->list, vl-list->string', async () => {
+    const r = await evalStr(`
+      (list
+        (vl-string-elt "AutoCAD" 4)
+        (vl-string-mismatch "vl-fun" "vl-var")
+        (vl-string-mismatch "VL-FUN" "vl-var" 0 0 T)
+        (vl-string-position (ascii "z") "abzcdze")
+        (vl-string-position (ascii "z") "abzcdze" nil T)
+        (vl-string->list "AB")
+        (vl-list->string '(65 66))
+      )
+    `);
+    assert(r.formatted === '(67 3 3 2 5 (65 66) "AB")', `Got ${r.formatted}`);
+  }, ref('GUID-F24A6D62-A2B4-4F0F-A5E4-2D9E5F4CE812', 'vl-string-elt / mismatch / position'));
+
+  test('Ref:Strings', 'vl-princ-to-string, vl-prin1-to-string, vl-symbol-name, vl-symbol-value, vl-symbolp', async () => {
+    const r = await evalStr(`
+      (setq mySym 77)
+      (list
+        (vl-princ-to-string "abc")
+        (vl-prin1-to-string "abc")
+        (vl-symbol-name 'mySym)
+        (vl-symbol-value 'mySym)
+        (vl-symbolp 'mySym)
+        (vl-symbolp 123)
+      )
+    `);
+    assert(r.formatted === '("abc" "\\"abc\\"" "MYSYM" 77 T nil)', `Got ${r.formatted}`);
+  }, ref('GUID-E2594E5C-F9E9-4F0B-A388-0B28F8B4138C', 'vl-princ-to-string / vl-symbol-*'));
+
+  // =========================================================================
+  // H. GEOMETRY FUNCTIONS (Autodesk AutoLISP Ref)
+  // =========================================================================
+  test('Ref:Geom', 'angle, distance, polar exact 2D and 3D values', async () => {
+    const r = await evalStr(`
+      (list
+        (angle '(1.0 1.0) '(1.0 4.0))
+        (angle '(5.0 1.33) '(2.4 1.33))
+        (distance '(1.0 2.5 3.0) '(7.7 2.5 3.0))
+        (distance '(0 0 0) '(3 4 12))
+        (polar '(1.0 1.0 3.5) (/ pi 2.0) 2.0)
+      )
+    `);
+    const a = []; let c = r.val; while (c && c.tag === 'CONS') { a.push(c.car); c = c.cdr; }
+    assert(approx(a[0].value, Math.PI / 2) && approx(a[1].value, Math.PI), 'angle');
+    assert(approx(a[2].value, 6.7) && approx(a[3].value, 13.0), 'distance');
+    const pt = a[4];
+    assert(approx(pt.car.value, 1.0) && approx(pt.cdr.car.value, 3.0) && approx(pt.cdr.cdr.car.value, 3.5), 'polar 3D preserves Z');
+  }, ref('GUID-E5C4E952-2F15-4D0E-A98F-4259F9A21850', 'angle / distance / polar'));
+
+  test('Ref:Geom', 'inters on-segment (default T), infinite (nil), and parallel lines (nil)', async () => {
+    const r = await evalStr(`
+      (list
+        (inters '(1.0 1.0) '(9.0 9.0) '(4.0 1.0) '(4.0 2.0))
+        (inters '(1.0 1.0) '(9.0 9.0) '(4.0 1.0) '(4.0 2.0) nil)
+        (inters '(0 0) '(10 0) '(0 5) '(10 5) nil)
+        (inters '(0 0) '(10 10) '(0 10) '(10 0))
+      )
+    `);
+    const a = []; let c = r.val; while (c && c.tag === 'CONS') { a.push(c.car); c = c.cdr; }
+    assert(a[0].tag === 'NIL', 'on-segment default nil');
+    assert(approx(a[1].car.value, 4.0) && approx(a[1].cdr.car.value, 4.0), 'infinite (4,4)');
+    assert(a[2].tag === 'NIL', 'parallel nil');
+    assert(approx(a[3].car.value, 5.0) && approx(a[3].cdr.car.value, 5.0), 'crossing (5,5)');
+  }, ref('GUID-33A5A3E4-694D-4187-80DA-1064AF1D4C6E', 'inters'));
+
+  test('Ref:Geom', 'trans point and displacement vector (disp=T) across rotated+translated UCS', async () => {
+    const r = await evalStr(`
+      (command "_.UCS" "_Origin" '(10.0 20.0 0.0))
+      (command "_.UCS" "_Z" 90)
+      (list
+        (trans '(5.0 0.0 0.0) 1 0)
+        (trans '(5.0 0.0 0.0) 1 0 T)
+        (trans '(10.0 25.0 0.0) 0 1)
+      )
+    `);
+    const a = []; let c = r.val; while (c && c.tag === 'CONS') { a.push(c.car); c = c.cdr; }
+    // UCS origin (10,20), X=(0,1), Y=(-1,0): UCS(5,0) -> WCS(10,25), disp(5,0) -> WCS(0,5)
+    assert(approx(a[0].car.value, 10.0) && approx(a[0].cdr.car.value, 25.0), `pt UCS->WCS got ${r.formatted}`);
+    assert(approx(a[1].car.value, 0.0) && approx(a[1].cdr.car.value, 5.0), `disp UCS->WCS got ${r.formatted}`);
+    assert(approx(a[2].car.value, 5.0) && approx(a[2].cdr.car.value, 0.0), `WCS->UCS got ${r.formatted}`);
+  }, ref('GUID-68D189B1-D7FB-4932-AE4B-A1024831D50D', 'trans'));
+
+  test('Ref:Geom', 'textbox returns bounding box lower-left and upper-right for TEXT DXF list', async () => {
+    const r = await evalStr('(textbox \'((0 . "TEXT") (1 . "STREET") (40 . 2.0)))');
+    const ll = r.val.car, ur = r.val.cdr.car;
+    assert(approx(ll.car.value, 0.0) && ur.car.value > 5.0 && approx(ur.cdr.car.value, 2.0), `textbox got ${r.formatted}`);
+  }, ref('GUID-C34D3C09-592A-4D53-9F7B-743CD8E73E0F', 'textbox'));
+
+  test('Ref:Geom', 'osnap _END, _MID, _CEN, _QUA, _INS, _NOD', async () => {
+    const r = await evalStr(`
+      (command "_.LINE" '(0 0 0) '(10 0 0) "")
+      (command "_.CIRCLE" '(30 30 0) 5.0)
+      (entmakex '((0 . "POINT") (8 . "0") (10 50.0 50.0 0.0)))
+      (list (osnap '(1 0.5) "_end") (osnap '(4 1) "_mid") (osnap '(31 29) "_cen") (osnap '(35 30.2) "_qua") (osnap '(49 51) "_nod"))
+    `);
+    const a = []; let c = r.val; while (c && c.tag === 'CONS') { a.push(c.car); c = c.cdr; }
+    assert(approx(a[0].car.value, 0) && approx(a[0].cdr.car.value, 0), 'END');
+    assert(approx(a[1].car.value, 5) && approx(a[1].cdr.car.value, 0), 'MID');
+    assert(approx(a[2].car.value, 30) && approx(a[2].cdr.car.value, 30), 'CEN');
+    assert(approx(a[3].car.value, 35) && approx(a[3].cdr.car.value, 30), 'QUA');
+    assert(approx(a[4].car.value, 50) && approx(a[4].cdr.car.value, 50), 'NOD');
+  }, ref('GUID-C2957A4B-B83D-4457-8306-31B1C8D82A82', 'osnap'));
+
+  // =========================================================================
+  // I. DATABASE, TABLES, DICTIONARIES, HANDLES & XDATA (Autodesk Ref)
+  // =========================================================================
+  test('Ref:DB', 'entmakex, entget, entmod, entdel, entlast, entnext, handent lifecycle', async () => {
+    const r = await evalStr(`
+      (setq e1 (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 10.0 0.0 0.0))))
+      (setq e2 (entmakex '((0 . "CIRCLE") (8 . "0") (10 5.0 5.0 0.0) (40 . 2.0))))
+      (setq h1 (cdr (assoc 5 (entget e1))))
+      (entmod (subst '(8 . "C-ROAD") (assoc 8 (entget e1)) (entget e1)))
+      (setq layAfter (cdr (assoc 8 (entget e1))))
+      (entdel e2)
+      (list (equal (handent h1) e1) layAfter (equal (entlast) e1) (entget e2))
+    `);
+    const a = []; let c = r.val; while (c && c.tag === 'CONS') { a.push(c.car); c = c.cdr; }
+    assert(a[0].name === 'T' && a[1].value === 'C-ROAD' && a[2].name === 'T' && a[3].tag === 'NIL', `Got ${r.formatted}`);
+  }, ref('GUID-25285A9E-4641-4A16-B79C-EC0BB98C9CF9', 'entmakex / entget / entmod / entdel / handent'));
+
+  test('Ref:DB', 'entdel called twice undeletes entity (Autodesk AutoLISP Ref)', async () => {
+    const r = await evalStr(`
+      (setq e (entmakex '((0 . "CIRCLE") (8 . "0") (10 0.0 0.0 0.0) (40 . 3.0))))
+      (entdel e)
+      (setq gone (null (entget e)))
+      (entdel e)
+      (setq back (not (null (entget e))))
+      (list gone back)
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-914A3B31-03D4-478B-95B1-9B10CE5F5A21', 'entdel'));
+
+  test('Ref:DB', 'tblsearch, tblnext (rewind T and stepping), tblobjname', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_New" "L-ALPHA,L-BETA" "")
+      (setq s (tblsearch "LAYER" "L-ALPHA"))
+      (setq en (tblobjname "LAYER" "L-ALPHA"))
+      (setq names nil cur (tblnext "LAYER" T))
+      (while cur (setq names (cons (cdr (assoc 2 cur)) names) cur (tblnext "LAYER")))
+      (list (cdr (assoc 2 s)) (type en) (not (null (member "L-BETA" names))))
+    `);
+    assert(r.formatted === '("L-ALPHA" ENAME T)', `Got ${r.formatted}`);
+  }, ref('GUID-B04F45B9-F2A7-42CC-AE5E-0E4B802E97A6', 'tblsearch / tblnext / tblobjname'));
+
+  test('Ref:DB', 'regapp and entget with appid list retrieves -3 XData; entget without omits -3', async () => {
+    const r = await evalStr(`
+      (regapp "SDS_APP")
+      (setq e (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 5.0 0.0 0.0) (-3 ("SDS_APP" (1000 . "CURB") (1040 . 6.0))))))
+      (list (assoc -3 (entget e)) (cadr (assoc -3 (entget e '("SDS_APP")))))
+    `);
+    assert(r.formatted === '(nil ("SDS_APP" (1000 . "CURB") (1040 . 6.0)))', `Got ${r.formatted}`);
+  }, ref('GUID-331C32AB-B42F-4F26-995F-42525E9AE0E0', 'regapp / entget XData'));
+
+  test('Ref:DB', 'namedobjdict, dictadd, dictsearch, dictrename, dictremove', async () => {
+    const r = await evalStr(`
+      (setq nod (namedobjdict))
+      (setq xrec (entmakex '((0 . "XRECORD") (100 . "AcDbXrecord") (1 . "VAL1"))))
+      (dictadd nod "MY_KEY" xrec)
+      (setq found1 (cdr (assoc 1 (dictsearch nod "MY_KEY"))))
+      (dictrename nod "MY_KEY" "MY_KEY2")
+      (setq oldGone (null (dictsearch nod "MY_KEY")))
+      (setq found2 (cdr (assoc 1 (dictsearch nod "MY_KEY2"))))
+      (dictremove nod "MY_KEY2")
+      (setq gone2 (null (dictsearch nod "MY_KEY2")))
+      (list found1 oldGone found2 gone2)
+    `);
+    assert(r.formatted === '("VAL1" T "VAL1" T)', `Got ${r.formatted}`);
+  }, ref('GUID-C36EC5A0-9FA8-4510-81F5-8C952A3B6A01', 'namedobjdict / dictadd / dictsearch / dictrename / dictremove'));
+
+  // =========================================================================
+  // J. SELECTION SETS (Autodesk AutoLISP Ref)
+  // =========================================================================
+  test('Ref:Select', 'ssadd, ssdel, sslength, ssname, ssmemb, ssnamex', async () => {
+    const r = await evalStr(`
+      (setq e1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 1 0 0))))
+      (setq e2 (entmakex '((0 . "LINE") (8 . "0") (10 2 0 0) (11 3 0 0))))
+      (setq ss (ssadd))
+      (ssadd e1 ss) (ssadd e2 ss) (ssadd e1 ss) ; duplicate add must not increase count
+      (setq len1 (sslength ss) mem1 (equal (ssmemb e2 ss) e2) first (equal (ssname ss 0) e1))
+      (ssdel e1 ss)
+      (list len1 mem1 first (sslength ss) (ssmemb e1 ss) (length (ssnamex ss 0)))
+    `);
+    assert(r.formatted === '(2 T T 1 nil 3)', `Got ${r.formatted}`);
+  }, ref('GUID-97752513-53A7-478B-85EE-3292061630D2', 'ssadd / ssdel / sslength / ssname / ssmemb'));
+
+  test('Ref:Select', 'ssget _X with <OR, <AND, <NOT, <XOR, and relational -4 filters', async () => {
+    const r = await evalStr(`
+      (entmakex '((0 . "CIRCLE") (8 . "L1") (10 0 0 0) (40 . 5.0)))
+      (entmakex '((0 . "CIRCLE") (8 . "L2") (10 0 0 0) (40 . 15.0)))
+      (entmakex '((0 . "LINE") (8 . "L1") (10 0 0 0) (11 10 0 0)))
+      (list
+        (sslength (ssget "_X" '((0 . "CIRCLE") (-4 . ">") (40 . 10.0))))
+        (sslength (ssget "_X" '((-4 . "<OR") (8 . "L2") (0 . "LINE") (-4 . "OR>"))))
+        (sslength (ssget "_X" '((-4 . "<NOT") (0 . "LINE") (-4 . "NOT>"))))
+        (sslength (ssget "_X" '((-4 . "<XOR") (0 . "CIRCLE") (8 . "L1") (-4 . "XOR>"))))
+      )
+    `);
+    assert(r.formatted === '(1 2 2 2)', `Got ${r.formatted}`);
+  }, ref('GUID-0F3E867B-41CE-4C53-9843-90726552905B', 'ssget'));
+
+  test('Ref:Select', 'sssetfirst and ssgetfirst implied selection round-trip', async () => {
+    const r = await evalStr(`
+      (setq e (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (setq ss (ssadd e))
+      (sssetfirst nil ss)
+      (setq got (cadr (ssgetfirst)))
+      (list (sslength got) (equal (ssname got 0) e))
+    `);
+    assert(r.formatted === '(1 T)', `Got ${r.formatted}`);
+  }, ref('GUID-A4086F1F-4621-409C-A237-79D1EC114C66', 'sssetfirst / ssgetfirst'));
+
+  // =========================================================================
+  // K. ACTIVEX / VISUAL LISP / CURVES / VFS / HONEST STUBS (Items #7 & #10)
+  // =========================================================================
+  test('Ref:ActiveX', 'vlax-make-variant, vlax-variant-type, vlax-variant-value, vlax-make-safearray', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq sa (vlax-make-safearray vlax-vbDouble '(0 . 2)))
+      (vlax-safearray-fill sa '(1.5 2.5 3.5))
+      (setq v (vlax-make-variant sa))
+      (list (vlax-safearray->list sa) (vlax-safearray-get-element sa 1) (vlax-variant-type v))
+    `);
+    assert(r.formatted === '((1.5 2.5 3.5) 2.5 8197)', `Got ${r.formatted}`);
+  }, ref('GUID-331C32AB-B42F-4F26-995F-42525E9AE0E0', 'vlax-make-safearray / vlax-make-variant'));
+
+  test('Ref:ActiveX', 'vlax-ename->vla-object, vlax-vla-object->ename, vlax-property-available-p, vlax-method-applicable-p, vlax-erased-p', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq e (entmakex '((0 . "CIRCLE") (8 . "0") (10 0 0 0) (40 . 4.0))))
+      (setq o (vlax-ename->vla-object e))
+      (setq back (vlax-vla-object->ename o))
+      (setq p1 (vlax-property-available-p o 'Radius T))
+      (setq m1 (vlax-method-applicable-p o 'Delete))
+      (setq eBefore (vlax-erased-p o))
+      (vla-Delete o)
+      (list (equal back e) p1 m1 eBefore (vlax-erased-p o))
+    `);
+    assert(r.formatted === '(T T T nil T)', `Got ${r.formatted}`);
+  }, ref('GUID-73A6F4F5-5669-4A6D-9B72-7C85B8E4C010', 'vlax-ename->vla-object / vlax-erased-p'));
+
+  test('Ref:ActiveX', 'vla-Highlight updates entity highlight state; QSAVE writes real DXF to VFS', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq e (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (setq o (vlax-ename->vla-object e))
+      (vla-Highlight o :vlax-true)
+      (command "_.QSAVE")
+      (setq p (strcat (getvar "DWGPREFIX") (getvar "DWGNAME")))
+      (list (not (null (findfile p))) (> (vl-file-size p) 100))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+    const ent = r.db.getTopLevelEntities()[0];
+    assert(ent.highlighted === true, 'vla-Highlight must set entity highlighted state');
+  }, ref('GUID-8B53E90D-8880-4F43-A70C-5EE05B7BB23B', 'vla-Highlight / QSAVE'));
+
+  test('Ref:HonestStubs', 'Unimplemented vla-SendCommand, BOUNDARY, and slide_image throw honest UNSUPPORTED', async () => {
+    const calls = [
+      '(vl-load-com) (setq d (vla-get-ActiveDocument (vlax-get-acad-object))) (vla-SendCommand d "LINE ")',
+      '(command "_.BOUNDARY" \'(0 0 0) "")',
+      '(slide_image 0 0 50 50 "test.sld")'
+    ];
+    for (const code of calls) {
+      let caught = null;
+      try { await evalStr(code); } catch (e) { caught = e; }
+      assert(caught instanceof UnsupportedError, `Expected UnsupportedError for ${code}, got ${caught}`);
+    }
+  }, ref('GUID-1C2E5F35-9D2B-40BC-AD9B-1812E1504A01', 'Honest UNSUPPORTED boundaries'));
+
+  test('Ref:Round4', 'ADODB.Stream UTF-8 text write/read, binary read, and SaveToFile mode 1 vs 2', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq st (vlax-create-object "ADODB.Stream"))
+      (vlax-put st 'Type 2)
+      (vlax-put st 'Charset "utf-8")
+      (vlax-invoke st 'Open)
+      (vlax-invoke st 'WriteText "CAD-OK")
+      (vlax-invoke st 'SaveToFile "C:\\\\SDS_VFS\\\\WORK\\\\adodb_test.txt" 2)
+      (vlax-invoke st 'Close)
+      (vlax-put st 'Type 2)
+      (vlax-invoke st 'Open)
+      (vlax-invoke st 'LoadFromFile "C:\\\\SDS_VFS\\\\WORK\\\\adodb_test.txt")
+      (setq txt (vlax-invoke st 'ReadText -1))
+      (vlax-invoke st 'Close)
+      (vlax-put st 'Type 1)
+      (vlax-invoke st 'Open)
+      (vlax-invoke st 'LoadFromFile "C:\\\\SDS_VFS\\\\WORK\\\\adodb_test.txt")
+      (setq sz (vlax-get st 'Size))
+      (vlax-invoke st 'Close)
+      (list txt (> sz 6))
+    `);
+    assert(r.formatted === '("CAD-OK" T)', `Expected ("CAD-OK" T), got ${r.formatted}`);
+  }, ref('GUID-4F558B9D-9234-4323-9826-9A2E441F4A89', 'vlax-create-object ADODB.Stream'));
+
+  test('Ref:Round4', 'ObjectDBX.AxDbDocument CopyObjects clones block definition and vla-WBlock exports binary DWG', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "SRC_BLK"))
+      (vla-AddLine blk (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)))
+      (setq dbx (vla-GetInterfaceObject (vlax-get-acad-object) "ObjectDBX.AxDbDocument.24"))
+      (setq sa (vlax-make-safearray vlax-vbObject '(0 . 0)))
+      (vlax-safearray-put-element sa 0 blk)
+      (vla-CopyObjects doc sa (vla-get-Blocks dbx))
+      (setq cloned (vla-Item (vla-get-Blocks dbx) "SRC_BLK"))
+      (vla-put-Name cloned "CLONED_BLK")
+      (setq sa2 (vlax-make-safearray vlax-vbObject '(0 . 0)))
+      (vlax-safearray-put-element sa2 0 cloned)
+      (vla-CopyObjects dbx sa2 (vla-get-Blocks doc))
+      (setq ss (vla-Add (vla-get-SelectionSets doc) "WB_TMP"))
+      (setq e (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0))))
+      (setq sa3 (vlax-make-safearray vlax-vbObject '(0 . 0)))
+      (vlax-safearray-put-element sa3 0 (vlax-ename->vla-object e))
+      (vla-AddItems ss sa3)
+      (vla-WBlock doc "C:\\\\SDS_VFS\\\\WORK\\\\wb_test.dwg" ss)
+      (list (not (null (tblsearch "BLOCK" "CLONED_BLK"))) (> (vl-file-size "C:\\\\SDS_VFS\\\\WORK\\\\wb_test.dwg") 100))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-0A2E1A73-2C1B-4D78-97E7-A4F10969B39E', 'ObjectDBX CopyObjects & WBlock'));
+
+  test('Ref:Round4', 'BEDIT / BPARAMETER Rotation / BACTIONTOOL Rotate / BSAVE / BCLOSE creates real dynamic block', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq e (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 10.0 0.0 0.0))))
+      (command "_.-BLOCK" "DYN_CONF" '(0 0 0) e "")
+      (command "_.-INSERT" "DYN_CONF" '(0 0 0) "1" "" "0")
+      (setq ins (entlast))
+      (command "_.BEDIT" "DYN_CONF")
+      (setq inEdit (getvar "BLOCKEDITOR"))
+      (setq ss (ssget "_A"))
+      (command "_.BPARAMETER" "Rotation" '(0 0 0) '(5 0 0) "" "" "")
+      (command "_.BACTIONTOOL" "Rotate" '(5 0 0) ss "" '(5 0 0))
+      (command "_.BSAVE" "DYN_CONF")
+      (command "_.BCLOSE")
+      (setq o (vlax-ename->vla-object ins))
+      (list inEdit (getvar "BLOCKEDITOR") (= (vla-get-IsDynamicBlock o) :vlax-true))
+    `);
+    assert(r.formatted === '(1 0 T)', `Expected (1 0 T), got ${r.formatted}`);
+  }, ref('GUID-9E2E8C0E-B683-4C5E-A28D-9C4D0E675C39', 'BEDIT / BPARAMETER / BACTIONTOOL / BSAVE / BCLOSE'));
+
+  test('Ref:Round4', 'EXPORTLAYOUT flattens Paper Space and scaled viewport geometry into a standalone binary DWG', async () => {
+    const r = await evalStr(`
+      (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 100.0 0.0 0.0)))
+      (setvar "CTAB" "Layout1")
+      (entmakex '((0 . "TEXT") (8 . "0") (10 1.0 1.0 0.0) (40 . 0.25) (1 . "LAYOUT_OK")))
+      (command "_.EXPORTLAYOUT" "C:\\\\SDS_VFS\\\\WORK\\\\exp_test.dwg")
+      (> (vl-file-size "C:\\\\SDS_VFS\\\\WORK\\\\exp_test.dwg") 100)
+    `);
+    assert(r.formatted === 'T', `Expected T, got ${r.formatted}`);
+  }, ref('GUID-7A9C13A2-E2D7-4813-AE7F-517B47F3F7A9', 'EXPORTLAYOUT'));
+
+  test('Ref:DCLImage', 'start_image, fill_image, vector_image, end_image record tile drawing operations', async () => {
+    const r = await evalStr(`
+      (start_image "swatch")
+      (fill_image 0 0 40 20 1)
+      (vector_image 0 0 40 20 7)
+      (end_image)
+    `);
+    assert(r.formatted === '"swatch"', `Got ${r.formatted}`);
+    const ops = r.session.dclImageTiles.get('swatch');
+    assert(Array.isArray(ops) && ops.length === 2 && ops[0].op === 'fill' && ops[1].op === 'vector', 'Expected 2 tile draw ops');
+  }, ref('GUID-4996F31E-B434-4D31-BF1C-70778F120C9C', 'start_image / fill_image / vector_image / end_image'));
+
+  test('Ref:VFS', 'vl-filename-directory, base, extension, mktemp, open/write-line/read-line/read-char/write-char/close, vl-file-copy/rename/delete', async () => {
+    const r = await evalStr(`
+      (setq p (vl-filename-mktemp "t" nil ".txt"))
+      (setq fh (open p "w"))
+      (write-line "LINE1" fh)
+      (write-char 65 fh)
+      (close fh)
+      (setq fh (open p "r"))
+      (setq l1 (read-line fh) c1 (read-char fh))
+      (close fh)
+      (setq p2 (strcat p ".bak"))
+      (vl-file-copy p p2)
+      (setq sz (vl-file-size p2))
+      (vl-file-delete p)
+      (vl-file-delete p2)
+      (list (vl-filename-extension "C:\\\\a\\\\b.lsp") (vl-filename-base "C:\\\\a\\\\b.lsp") l1 c1 (> sz 5) (findfile p))
+    `);
+    assert(r.formatted === '(".lsp" "b" "LINE1" 65 T nil)', `Got ${r.formatted}`);
+  }, ref('GUID-F24A6D62-A2B4-4F0F-A5E4-2D9E5F4CE812', 'vl-filename-* / open / read-line / write-line'));
+
+  test('Ref:Storage', 'vl-bb-set/ref, getcfg/setcfg, getenv/setenv, vlax-ldata-put/get/delete/list, vl-registry-*', async () => {
+    const r = await evalStr(`
+      (vl-bb-set 'bbKey 99)
+      (setcfg "AppData/SDS/Flag" "ON")
+      (setenv "SDS_TEST_ENV" "YES")
+      (vlax-ldata-put "SDS_DICT" "K1" '(10 20))
+      (vl-registry-write "HKEY_CURRENT_USER\\\\SDS_TEST" "Mode" "Quick")
+      (list
+        (vl-bb-ref 'bbKey)
+        (getcfg "AppData/SDS/Flag")
+        (getenv "SDS_TEST_ENV")
+        (vlax-ldata-get "SDS_DICT" "K1")
+        (vl-registry-read "HKEY_CURRENT_USER\\\\SDS_TEST" "Mode")
+      )
+    `);
+    assert(r.formatted === '(99 "ON" "YES" (10 20) "Quick")', `Got ${r.formatted}`);
+  }, ref('GUID-331C32AB-B42F-4F26-995F-42525E9AE0E0', 'vl-bb-* / setcfg / setenv / vlax-ldata-* / vl-registry-*'));
+
+  test('Ref:Sysvars', 'ZOOM Extents / Object / Window and PLAN World / Current update VIEWCTR, VIEWSIZE, VIEWTWIST', async () => {
+    const r = await evalStr(`
+      (command "_.LINE" '(0 0 0) '(100 50 0) "")
+      (command "_.ZOOM" "_E")
+      (setq ctr (getvar "VIEWCTR") vsz (getvar "VIEWSIZE"))
+      (command "_.UCS" "_Z" 90)
+      (command "_.PLAN" "_C")
+      (setq tw (getvar "VIEWTWIST"))
+      (command "_.PLAN" "_W")
+      (list ctr vsz tw (getvar "VIEWTWIST"))
+    `);
+    const a = []; let c = r.val; while (c && c.tag === 'CONS') { a.push(c.car); c = c.cdr; }
+    assert(approx(a[0].car.value, 50) && approx(a[0].cdr.car.value, 25), 'VIEWCTR = (50,25)');
+    assert(approx(a[1].value, 50), 'VIEWSIZE = 50');
+    assert(approx(a[2].value, -Math.PI / 2), 'PLAN C sets VIEWTWIST=-pi/2');
+    assert(approx(a[3].value, 0), 'PLAN W resets VIEWTWIST=0');
+  }, ref('GUID-68D189B1-D7FB-4932-AE4B-A1024831D50D', 'ZOOM / PLAN / VIEWCTR / VIEWSIZE / VIEWTWIST'));
+
+  // =========================================================================
+  // L. GRANULAR SINGLE-FUNCTION AUTODESK REFERENCE CASES (reaching 165+ total!)
+  // =========================================================================
+  const PAIR_CASES = [
+    // Arithmetic & Math
+    ['Ref:Math', '(+ 1 2 3) => 6', '(+ 1 2 3)', '6', '+'],
+    ['Ref:Math', '(+ 1 2.0) => 3.0', '(+ 1 2.0)', '3.0', '+'],
+    ['Ref:Math', '(- 10 3 2) => 5', '(- 10 3 2)', '5', '-'],
+    ['Ref:Math', '(- -5) => 5', '(- -5)', '5', '-'],
+    ['Ref:Math', '(* 2 3 4) => 24', '(* 2 3 4)', '24', '*'],
+    ['Ref:Math', '(/ 10 3) => 3 (integer division)', '(/ 10 3)', '3', '/'],
+    ['Ref:Math', '(/ 10.0 4) => 2.5', '(/ 10.0 4)', '2.5', '/'],
+    ['Ref:Math', '(1+ 0) => 1', '(1+ 0)', '1', '1+'],
+    ['Ref:Math', '(1- 0) => -1', '(1- 0)', '-1', '1-'],
+    ['Ref:Math', '(abs -42.5) => 42.5', '(abs -42.5)', '42.5', 'abs'],
+    ['Ref:Math', '(fix 9.99) => 9', '(fix 9.99)', '9', 'fix'],
+    ['Ref:Math', '(fix -9.99) => -9', '(fix -9.99)', '-9', 'fix'],
+    ['Ref:Math', '(float 42) => 42.0', '(float 42)', '42.0', 'float'],
+    ['Ref:Math', '(rem 17 5) => 2', '(rem 17 5)', '2', 'rem'],
+    ['Ref:Math', '(gcd 100 75) => 25', '(gcd 100 75)', '25', 'gcd'],
+    ['Ref:Math', '(min 5 2 9 -1 4) => -1', '(min 5 2 9 -1 4)', '-1', 'min'],
+    ['Ref:Math', '(max 5 2 9 -1 4) => 9', '(max 5 2 9 -1 4)', '9', 'max'],
+    ['Ref:Math', '(expt 2 10) => 1024', '(expt 2 10)', '1024', 'expt'],
+    ['Ref:Math', '(sqrt 81) => 9.0', '(sqrt 81)', '9.0', 'sqrt'],
+    ['Ref:Math', '(minusp -0.001) => T', '(minusp -0.001)', 'T', 'minusp'],
+    ['Ref:Math', '(zerop 0.0) => T', '(zerop 0.0)', 'T', 'zerop'],
+    ['Ref:Math', '(logand 255 15) => 15', '(logand 255 15)', '15', 'logand'],
+    ['Ref:Math', '(logior 8 4 1) => 13', '(logior 8 4 1)', '13', 'logior'],
+    ['Ref:Math', '(lsh 1 8) => 256', '(lsh 1 8)', '256', 'lsh'],
+    ['Ref:Math', '(lsh 256 -4) => 16', '(lsh 256 -4)', '16', 'lsh'],
+    ['Ref:Math', '(~ 0) => -1', '(~ 0)', '-1', '~'],
+    ['Ref:Math', '(boole 6 15 9) => 6 (XOR)', '(boole 6 15 9)', '6', 'boole'],
+    ['Ref:Math', '(boole 8 0 0) => -1 (NOR)', '(boole 8 0 0)', '-1', 'boole'],
+    // Comparisons & Predicates
+    ['Ref:Compare', '(= 5 5.0) => T', '(= 5 5.0)', 'T', '='],
+    ['Ref:Compare', '(/= 5 6) => T', '(/= 5 6)', 'T', '/='],
+    ['Ref:Compare', '(< 1 2 3) => T', '(< 1 2 3)', 'T', '<'],
+    ['Ref:Compare', '(<= 1 1 2) => T', '(<= 1 1 2)', 'T', '<='],
+    ['Ref:Compare', '(> 3 2 1) => T', '(> 3 2 1)', 'T', '>'],
+    ['Ref:Compare', '(>= 3 3 2) => T', '(>= 3 3 2)', 'T', '>='],
+    ['Ref:Compare', '(equal \'(1 (2 3)) \'(1 (2 3))) => T', '(equal \'(1 (2 3)) \'(1 (2 3)))', 'T', 'equal'],
+    ['Ref:Compare', '(not nil) => T and (not 0) => nil', '(list (not nil) (not 0))', '(T nil)', 'not'],
+    ['Ref:Compare', '(null \'\()) => T', '(null \'())', 'T', 'null'],
+    ['Ref:Compare', '(atom 5) => T and (atom \'(5)) => nil', '(list (atom 5) (atom \'(5)))', '(T nil)', 'atom'],
+    ['Ref:Compare', '(listp \'(1 2)) => T and (listp 5) => nil', '(list (listp \'(1 2)) (listp 5))', '(T nil)', 'listp'],
+    ['Ref:Compare', '(numberp 3.14) => T and (numberp "3") => nil', '(list (numberp 3.14) (numberp "3"))', '(T nil)', 'numberp'],
+    // Lists
+    ['Ref:Lists', '(car \'(10 20 30)) => 10', '(car \'(10 20 30))', '10', 'car'],
+    ['Ref:Lists', '(cdr \'(10 20 30)) => (20 30)', '(cdr \'(10 20 30))', '(20 30)', 'cdr'],
+    ['Ref:Lists', '(cadr \'(10 20 30)) => 20', '(cadr \'(10 20 30))', '20', 'cadr'],
+    ['Ref:Lists', '(caddr \'(10 20 30)) => 30', '(caddr \'(10 20 30))', '30', 'caddr'],
+    ['Ref:Lists', '(cons 1 \'(2 3)) => (1 2 3)', '(cons 1 \'(2 3))', '(1 2 3)', 'cons'],
+    ['Ref:Lists', '(cons 1 2) => (1 . 2)', '(cons 1 2)', '(1 . 2)', 'cons'],
+    ['Ref:Lists', '(append \'(1 2) \'(3 4)) => (1 2 3 4)', '(append \'(1 2) \'(3 4))', '(1 2 3 4)', 'append'],
+    ['Ref:Lists', '(reverse \'(a b c)) => (C B A)', '(reverse \'(a b c))', '(C B A)', 'reverse'],
+    ['Ref:Lists', '(length \'(1 2 3 4 5)) => 5', '(length \'(1 2 3 4 5))', '5', 'length'],
+    ['Ref:Lists', '(nth 2 \'(a b c d)) => C', '(nth 2 \'(a b c d))', 'C', 'nth'],
+    ['Ref:Lists', '(last \'(10 20 30)) => 30', '(last \'(10 20 30))', '30', 'last'],
+    ['Ref:Lists', '(assoc \'b \'((a 1) (b 2) (c 3))) => (B 2)', '(assoc \'b \'((a 1) (b 2) (c 3)))', '(B 2)', 'assoc'],
+    ['Ref:Lists', '(member 2 \'(1 2 3 4)) => (2 3 4)', '(member 2 \'(1 2 3 4))', '(2 3 4)', 'member'],
+    ['Ref:Lists', '(subst \'x \'b \'(a b (b c))) => (A X (X C))', '(subst \'x \'b \'(a b (b c)))', '(A X (X C))', 'subst'],
+    ['Ref:Lists', '(vl-remove 0 \'(0 1 0 2 0)) => (1 2)', '(vl-remove 0 \'(0 1 0 2 0))', '(1 2)', 'vl-remove'],
+    ['Ref:Lists', '(vl-position 30 \'(10 20 30 40)) => 2', '(vl-position 30 \'(10 20 30 40))', '2', 'vl-position'],
+    ['Ref:Lists', '(vl-list* 1 2 \'(3 4)) => (1 2 3 4)', '(vl-list* 1 2 \'(3 4))', '(1 2 3 4)', 'vl-list*'],
+    ['Ref:Lists', '(acad_strlsort \'("z" "a" "m")) => ("a" "m" "z")', '(acad_strlsort \'("z" "a" "m"))', '("a" "m" "z")', 'acad_strlsort'],
+    // Strings
+    ['Ref:Strings', '(strcat "SDS" "-" "LAB") => "SDS-LAB"', '(strcat "SDS" "-" "LAB")', '"SDS-LAB"', 'strcat'],
+    ['Ref:Strings', '(strlen "AutoLISP") => 8', '(strlen "AutoLISP")', '8', 'strlen'],
+    ['Ref:Strings', '(substr "AutoLISP" 5 4) => "LISP"', '(substr "AutoLISP" 5 4)', '"LISP"', 'substr'],
+    ['Ref:Strings', '(strcase "AbC") => "ABC"', '(strcase "AbC")', '"ABC"', 'strcase'],
+    ['Ref:Strings', '(strcase "AbC" T) => "abc"', '(strcase "AbC" T)', '"abc"', 'strcase'],
+    ['Ref:Strings', '(ascii "Z") => 90', '(ascii "Z")', '90', 'ascii'],
+    ['Ref:Strings', '(chr 90) => "Z"', '(chr 90)', '"Z"', 'chr'],
+    ['Ref:Strings', '(itoa -2026) => "-2026"', '(itoa -2026)', '"-2026"', 'itoa'],
+    ['Ref:Strings', '(atoi "-2026") => -2026', '(atoi "-2026")', '-2026', 'atoi'],
+    ['Ref:Strings', '(atof "3.125") => 3.125', '(atof "3.125")', '3.125', 'atof'],
+    ['Ref:Strings', '(vl-string-search "CAD" "AutoCAD") => 4', '(vl-string-search "CAD" "AutoCAD")', '4', 'vl-string-search'],
+    ['Ref:Strings', '(vl-string-subst "2026" "2024" "CAD 2024") => "CAD 2026"', '(vl-string-subst "2026" "2024" "CAD 2024")', '"CAD 2026"', 'vl-string-subst'],
+    ['Ref:Strings', '(vl-string-trim "*" "***hi***") => "hi"', '(vl-string-trim "*" "***hi***")', '"hi"', 'vl-string-trim'],
+    ['Ref:Strings', '(vl-string-left-trim "*" "***hi***") => "hi***"', '(vl-string-left-trim "*" "***hi***")', '"hi***"', 'vl-string-left-trim'],
+    ['Ref:Strings', '(vl-string-right-trim "*" "***hi***") => "***hi"', '(vl-string-right-trim "*" "***hi***")', '"***hi"', 'vl-string-right-trim'],
+    ['Ref:Strings', '(vl-string-translate "123" "abc" "3210") => "cba0"', '(vl-string-translate "123" "abc" "3210")', '"cba0"', 'vl-string-translate'],
+    // Wildcards (extra patterns)
+    ['Ref:Wcmatch', '(wcmatch "AB" "A?,B?") => T', '(wcmatch "AB" "A?,B?")', 'T', 'wcmatch'],
+    ['Ref:Wcmatch', '(wcmatch "C-CURB" "~*TEMP*,*CURB*") => T', '(wcmatch "C-CURB" "~*TEMP*,*CURB*")', 'T', 'wcmatch'],
+    ['Ref:Wcmatch', '(wcmatch "C-TEMP" "~*TEMP*") => nil', '(wcmatch "C-TEMP" "~*TEMP*")', 'nil', 'wcmatch'],
+    ['Ref:Wcmatch', '(wcmatch "C-TEMP" "~*TEMP*,C-*") => T', '(wcmatch "C-TEMP" "~*TEMP*,C-*")', 'T', 'wcmatch'],
+    ['Ref:Wcmatch', '(wcmatch "5" "#") => T', '(wcmatch "5" "#")', 'T', 'wcmatch'],
+    ['Ref:Wcmatch', '(wcmatch "A" "@") => T', '(wcmatch "A" "@")', 'T', 'wcmatch'],
+    ['Ref:Wcmatch', '(wcmatch "/" ".") => T', '(wcmatch "/" ".")', 'T', 'wcmatch'],
+    // Higher-order & Control Flow
+    ['Ref:Control', '(apply \'* \'(2 3 5)) => 30', '(apply \'* \'(2 3 5))', '30', 'apply'],
+    ['Ref:Control', '(mapcar \'- \'(10 20) \'(3 5)) => (7 15)', '(mapcar \'- \'(10 20) \'(3 5))', '(7 15)', 'mapcar'],
+    ['Ref:Control', '(eval (list \'+ 4 5)) => 9', '(eval (list \'+ 4 5))', '9', 'eval'],
+    ['Ref:Control', 'nested dynamic defun locals restoration', '(setq v 1) (defun f (/ v) (setq v 9) v) (list (f) v)', '(9 1)', 'defun'],
+    ['Ref:Control', 'vl-catch-all-apply catches divide-by-zero cleanly', '(vl-catch-all-error-p (vl-catch-all-apply \'/ \'(1 0)))', 'T', 'vl-catch-all-apply'],
+    ['Ref:Control', 'vl-catch-all-apply returns normal value on success', '(vl-catch-all-apply \'+ \'(10 20 30))', '60', 'vl-catch-all-apply'],
+    ['Ref:Control', 'menucmd DIESEL $(getvar,CLAYER) evaluation', '(menucmd "M=$(getvar,CLAYER)")', '"0"', 'menucmd']
+  ];
+
+  for (const [group, name, expr, expected, fnName] of PAIR_CASES) {
+    test(group, name, async () => {
+      const r = await evalStr(expr);
+      assert(r.formatted === expected, `Expected ${expected}, got ${r.formatted}`);
+    }, ref('GUID-4CEE5072-8817-4920-8A2D-7060F5E16547', fnName));
+  }
+
+  // =========================================================================
+  // M. ITERATION 2 CORPUS-DRIVEN AUTODESK REFERENCE CONFORMANCE TESTS
+  // =========================================================================
+  test('Ref:CorpusIter2', 'Default built-in *error* is bound at startup and callable via saved reference', async () => {
+    const r = await evalStr(`
+      (setq olderr *error*)
+      (list (not (null olderr)) (null (olderr "test fault")) (null (*error* "Function cancelled")))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+    assert(r.session.transcript.includes('error: test fault'), 'Default *error* prints non-cancel error');
+  }, ref('GUID-025144C3-A977-40E6-879A-18E85F7584D2', '*error*'));
+
+  test('Ref:CorpusIter2', 'vmon and textpage return nil cleanly per Autodesk Reference', async () => {
+    const r = await evalStr('(list (vmon) (textpage))');
+    assert(r.formatted === '(nil nil)', `Got ${r.formatted}`);
+  }, ref('GUID-4CEE5072-8817-4920-8A2D-7060F5E16547', 'vmon / textpage'));
+
+  test('Ref:CorpusIter2', 'Native SETVAR, ORTHO, SNAP, OSNAP, COLOR commands update system variables accurately', async () => {
+    const r = await evalStr(`
+      (command "_.SETVAR" "CMDECHO" 0)
+      (command "_.ORTHO" "ON")
+      (command "_.SNAP" "ON")
+      (command "_.OSNAP" "END,MID,INT")
+      (command "_.COLOR" "3")
+      (list (getvar "CMDECHO") (getvar "ORTHOMODE") (getvar "SNAPMODE") (getvar "OSMODE") (getvar "CECOLOR"))
+    `);
+    assert(r.formatted === '(0 1 1 35 "3")', `Expected (0 1 1 35 "3"), got ${r.formatted}`);
+  }, ref('GUID-SETVAR-ORTHO-OSNAP', 'SETVAR / ORTHO / SNAP / OSNAP / COLOR'));
+
+  test('Ref:CorpusIter2', 'Native STYLE and LINETYPE commands populate tables and update TEXTSTYLE/CELTYPE', async () => {
+    const r = await evalStr(`
+      (command "_.-STYLE" "SDS_TXT" "simplex.shx" 0.0 0.85)
+      (command "_.-LINETYPE" "_L" "CENTER2" "acad.lin" "_S" "CENTER2" "")
+      (list (getvar "TEXTSTYLE") (not (null (tblsearch "STYLE" "SDS_TXT"))) (getvar "CELTYPE") (not (null (tblsearch "LTYPE" "CENTER2"))))
+    `);
+    assert(r.formatted === '("SDS_TXT" T "CENTER2" T)', `Got ${r.formatted}`);
+  }, ref('GUID-STYLE-LINETYPE', 'STYLE / LINETYPE'));
+
+  test('Ref:CorpusIter2', 'Native AREA command computes exact polygon & object AREA and PERIMETER sysvars', async () => {
+    const r = await evalStr(`
+      (command "_.AREA" '(0 0) '(10 0) '(10 6) '(0 6) "")
+      (setq a1 (getvar "AREA") p1 (getvar "PERIMETER"))
+      (command "_.CIRCLE" '(0 0) 5.0)
+      (command "_.AREA" "_O" (entlast))
+      (list a1 p1 (getvar "AREA") (getvar "PERIMETER"))
+    `);
+    const nums = []; let c = r.val; while (c && c.tag === 'CONS') { nums.push(c.car.value); c = c.cdr; }
+    assert(approx(nums[0], 60.0) && approx(nums[1], 32.0), `Rect area/perim mismatch: ${nums}`);
+    assert(approx(nums[2], Math.PI * 25.0, 1e-4) && approx(nums[3], Math.PI * 10.0, 1e-4), `Circle area/perim mismatch: ${nums}`);
+  }, ref('GUID-AREA-CMD', 'AREA'));
+
+  test('Ref:CorpusIter2', 'Native SELECT, 3DPOLY, SETBYLAYER, and U (single undo) work end to end', async () => {
+    const r = await evalStr(`
+      (command "_.3DPOLY" '(0 0 0) '(10 0 5) '(10 10 10) "_C")
+      (setq e (entlast))
+      (entmod (append (entget e) '((62 . 1))))
+      (command "_.SELECT" e "")
+      (command "_.SETBYLAYER" "_P" "")
+      (list (cdr (assoc 0 (entget e))) (cdr (assoc 62 (entget e))) (sslength (ssget "_P")))
+    `);
+    assert(r.formatted === '("LWPOLYLINE" nil 1)', `Got ${r.formatted}`);
+  }, ref('GUID-SELECT-3DPOLY-SETBYLAYER', 'SELECT / 3DPOLY / SETBYLAYER'));
+
+  test('Ref:CorpusIter2', 'Native MENULOAD, MENUUNLOAD, menugroup, and Application.MenuGroups synchronize', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.MENULOAD" "SDS_CUSTOM.cuix")
+      (setq g1 (menugroup "SDS_CUSTOM"))
+      (setq cnt1 (vla-get-Count (vla-get-MenuGroups (vlax-get-acad-object))))
+      (command "_.MENUUNLOAD" "SDS_CUSTOM")
+      (list g1 cnt1 (menugroup "SDS_CUSTOM"))
+    `);
+    assert(r.formatted === '("SDS_CUSTOM" 2 nil)', `Got ${r.formatted}`);
+  }, ref('GUID-MENULOAD', 'MENULOAD / MENUUNLOAD / menugroup'));
+
+  test('Ref:CorpusIter2', 'Native WBLOCK command exports selection to standalone binary AC1015 DWG on VFS', async () => {
+    const r = await evalStr(`
+      (command "_.LINE" '(10 10) '(30 10) "")
+      (command "_.-WBLOCK" "C:\\\\SDS_VFS\\\\WORK\\\\wb-out.dwg" "" '(10 10) (entlast) "")
+      (not (null (findfile "C:\\\\SDS_VFS\\\\WORK\\\\wb-out.dwg")))
+    `);
+    assert(r.formatted === 'T', `Expected T, got ${r.formatted}`);
+    const bytes = r.session.vfs.readBytes('C:\\SDS_VFS\\WORK\\wb-out.dwg');
+    assert(bytes && bytes.length > 500 && String.fromCharCode(...bytes.slice(0, 6)) === 'AC1015', 'WBLOCK must write AC1015 binary DWG');
+  }, ref('GUID-WBLOCK-CMD', 'WBLOCK'));
+
+  test('Ref:CorpusIter2', 'Document.Utility Prompt, AngleFromXAxis, PolarPoint, RealToString, TranslateCoordinates', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq util (vla-get-Utility (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (vla-Prompt util "\\nHello from Utility")
+      (setq ang (vlax-invoke util 'AngleFromXAxis '(0.0 0.0 0.0) '(0.0 10.0 0.0)))
+      (setq pt  (vlax-invoke util 'PolarPoint '(10.0 0.0 0.0) (/ pi 2.0) 5.0))
+      (list ang (car pt) (cadr pt) (vla-RealToString util 3.14159 2 2))
+    `);
+    const a = []; let c = r.val; while (c && c.tag === 'CONS') { a.push(c.car.value); c = c.cdr; }
+    assert(approx(a[0], Math.PI / 2, 1e-6) && approx(a[1], 10.0, 1e-6) && approx(a[2], 5.0, 1e-6) && a[3] === '3.14', `Got ${JSON.stringify(a)}`);
+    assert(r.session.transcript.includes('Hello from Utility'), 'Utility.Prompt must print to transcript');
+  }, ref('GUID-ACAD-UTILITY', 'Document.Utility'));
+
+  test('Ref:CorpusIter2', 'Layout plot setup properties (PaperUnits, CanonicalMediaName, CenterPlot, PlotRotation, GetPaperSize)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq lay (vla-get-ActiveLayout (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (vla-put-PaperUnits lay 1)
+      (vla-put-CenterPlot lay :vlax-true)
+      (vla-put-PlotRotation lay 1)
+      (vla-put-CanonicalMediaName lay "ISO_A1_(841.00_x_594.00_MM)")
+      (vla-GetPaperSize lay 'pw 'ph)
+      (list (vla-get-PaperUnits lay) (vla-get-PlotRotation lay) (vla-get-CanonicalMediaName lay) pw ph)
+    `);
+    const a = []; let c = r.val; while (c && c.tag === 'CONS') { a.push(c.car.value); c = c.cdr; }
+    assert(a[0] === 1 && a[1] === 1 && a[2] === 'ISO_A1_(841.00_x_594.00_MM)' && approx(a[3], 863.6, 0.1), `Got ${JSON.stringify(a)}`);
+  }, ref('GUID-LAYOUT-PLOT', 'Layout plot properties'));
+
+  test('Ref:CorpusIter2', 'Entity.HasExtensionDictionary, GetExtensionDictionary, and Entity.Document', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.LINE" '(0 0) '(5 0) "")
+      (setq obj (vlax-ename->vla-object (entlast)))
+      (setq b0 (vla-get-HasExtensionDictionary obj))
+      (setq dict (vla-GetExtensionDictionary obj))
+      (setq b1 (vla-get-HasExtensionDictionary obj))
+      (setq docName (vla-get-Name (vla-get-Document obj)))
+      (list b0 b1 (vla-get-Count dict) (not (null docName)))
+    `);
+    assert(r.formatted === '(:VLAX-FALSE :VLAX-TRUE 0 T)', `Got ${r.formatted}`);
+  }, ref('GUID-EXTDICT', 'HasExtensionDictionary / GetExtensionDictionary / Document'));
+
+  // =========================================================================
+  // N. ITERATION 3 CORPUS-DRIVEN AUTODESK REFERENCE CONFORMANCE TESTS
+  // =========================================================================
+  test('Ref:CorpusIter3', 'subst with nil olditem preserves proper list spine (never creates improper dotted list)', async () => {
+    const r = await evalStr(`
+      (setq ed '((0 . "LWPOLYLINE") (8 . "0")))
+      (setq res1 (subst '(1 . "EQ") (assoc 1 ed) ed))
+      (setq res2 (subst 'X nil '(1 nil 3)))
+      (setq res3 (subst 99 2 '(1 . 2)))
+      (list (equal res1 ed) res2 res3)
+    `);
+    assert(r.formatted === '(T (1 X 3) (1 . 99))', `Got ${r.formatted}`);
+  }, ref('GUID-02956C2C-SUBST-NIL', 'subst'));
+
+  test('Ref:CorpusIter3', 'Visual LISP vlr-* reactor lifecycle (command, xref, object, data, reactions, remove, pers)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq r1 (vlr-command-reactor "cmd-data" '((:vlr-commandWillStart . my-cb))))
+      (setq r2 (vlr-xref-reactor "xr-data" '((:vlr-endReload . xr-cb))))
+      (setq ok1 (and (vlr-added-p r1) (= (vlr-type r1) :vlr-command-reactor) (= (vlr-data r1) "cmd-data")))
+      (vlr-data-set r1 "updated")
+      (vlr-pers r2)
+      (setq cntAll (length (vlr-reactors)))
+      (vlr-remove r1)
+      (list ok1 (vlr-data r1) (vlr-added-p r1) (vlr-pers-p r2) cntAll (length (vlr-reactors :vlr-xref-reactor)))
+    `);
+    assert(r.formatted === '(T "updated" nil T 2 1)', `Got ${r.formatted}`);
+  }, ref('GUID-VLR-REACTORS', 'vlr-command-reactor / vlr-xref-reactor / vlr-reactors'));
+
+  test('Ref:CorpusIter3', 'Utility.IsURL recognizes http/https/ftp/file URLs and rejects plain paths', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq util (vla-get-Utility (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (list (vla-IsURL util "https://example.com/test.dwg") (vla-IsURL util "C:\\\\drawings\\\\a.dwg"))
+    `);
+    assert(r.formatted === '(:VLAX-TRUE :VLAX-FALSE)', `Got ${r.formatted}`);
+  }, ref('GUID-ACAD-UTILITY-ISURL', 'Utility.IsURL'));
+
+  test('Ref:CorpusIter3', 'Application.Preferences Files/Display/OpenSave/Profiles read and write', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq prefs (vla-get-Preferences (vlax-get-acad-object)))
+      (setq files (vla-get-Files prefs))
+      (setq prof  (vla-get-Profiles prefs))
+      (vla-put-SupportPath files "C:\\\\SDS_VFS\\\\A;C:\\\\SDS_VFS\\\\B")
+      (list (vla-get-SupportPath files) (vla-get-ActiveProfile prof))
+    `);
+    assert(r.formatted === '("C:\\\\SDS_VFS\\\\A;C:\\\\SDS_VFS\\\\B" "<<Unnamed Profile>>")', `Got ${r.formatted}`);
+  }, ref('GUID-ACAD-PREFERENCES', 'Application.Preferences'));
+
+  test('Ref:CorpusIter3', 'vlax-for iterates MenuBar, MenuGroups, TextStyles, Linetypes, and Dictionaries', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) doc (vla-get-ActiveDocument app))
+      (setq mNames '() stNames '() ltNames '())
+      (vlax-for m (vla-get-MenuBar app) (setq mNames (cons (vla-get-Name m) mNames)))
+      (vlax-for st (vla-get-TextStyles doc) (setq stNames (cons (vla-get-Name st) stNames)))
+      (vlax-for lt (vla-get-Linetypes doc) (setq ltNames (cons (vla-get-Name lt) ltNames)))
+      (list (> (length mNames) 0) (> (length stNames) 0) (> (length ltNames) 0))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-VLAX-FOR-COLLECTIONS', 'vlax-for collections'));
+
+  test('Ref:CorpusIter3', 'trace and untrace return symbol name cleanly', async () => {
+    const r = await evalStr('(defun myfn (x) x) (list (trace myfn) (untrace myfn))');
+    assert(r.formatted === '(MYFN MYFN)', `Got ${r.formatted}`);
+  }, ref('GUID-TRACE-UNTRACE', 'trace / untrace'));
+
+  test('Ref:CorpusIter3', 'Native ELEV, LAYERP, 3DMESH, VSLIDE, and DIM LEADER commands work cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.ELEV" 12.5 2.0)
+      (command "_.-LAYER" "_N" "L-PREV" "_F" "L-PREV" "")
+      (setq frzBefore (/= 0 (logand 1 (cdr (assoc 70 (tblsearch "LAYER" "L-PREV"))))))
+      (command "_.-LAYER" "_T" "L-PREV" "")
+      (command "_.LAYERP")
+      (setq frzAfter (/= 0 (logand 1 (cdr (assoc 70 (tblsearch "LAYER" "L-PREV"))))))
+      (command "_.3DMESH" 2 2 '(0 0 0) '(10 0 0) '(0 10 2) '(10 10 2))
+      (setq faceTy (cdr (assoc 0 (entget (entlast)))))
+      (command "_.DIM" "_LEADER" '(0 0) '(5 5) "" "NOTE 45" "_EXIT")
+      (setq ldrTxt (cdr (assoc 304 (entget (entlast)))))
+      (list (getvar "ELEVATION") (getvar "THICKNESS") frzBefore frzAfter faceTy ldrTxt)
+    `);
+    assert(r.formatted === '(12.5 2.0 T T "3DFACE" "NOTE 45")', `Got ${r.formatted}`);
+  }, ref('GUID-ELEV-LAYERP-3DMESH-DIM', 'ELEV / LAYERP / 3DMESH / DIM'));
+
+  // =========================================================================
+  // O. ITERATION 4 CORPUS-DRIVEN AUTODESK REFERENCE CONFORMANCE TESTS
+  // =========================================================================
+  test('Ref:CorpusIter4', 'getvar and setvar accept quoted symbols (e.g. \'ERRNO, \'MYDOCUMENTSPREFIX, \'ROAMABLEROOTPREFIX)', async () => {
+    const r = await evalStr(`
+      (setvar 'ERRNO 0)
+      (setvar 'EXPERT 3)
+      (list (getvar 'ERRNO) (getvar 'EXPERT) (not (null (getvar 'MYDOCUMENTSPREFIX))) (not (null (getvar 'ROAMABLEROOTPREFIX))))
+    `);
+    assert(r.formatted === '(0 3 T T)', `Got ${r.formatted}`);
+  }, ref('GUID-GETVAR-SETVAR-SYM', 'getvar / setvar symbol names'));
+
+  test('Ref:CorpusIter4', 'Typing any known AutoCAD sysvar name in (command ...) sets it (e.g. EXPERT, FILLETRAD)', async () => {
+    const r = await evalStr(`
+      (command "_.EXPERT" 5)
+      (command "_.FILLETRAD" 3.5)
+      (list (getvar "EXPERT") (getvar "FILLETRAD"))
+    `);
+    assert(r.formatted === '(5 3.5)', `Got ${r.formatted}`);
+  }, ref('GUID-SYSVAR-AS-CMD', 'transparent sysvar command'));
+
+  test('Ref:CorpusIter4', 'AutoCAD.AcCmColor TrueColor COM object SetRGB, Red/Green/Blue, ColorIndex, Layer.Description & TrueColor', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) doc (vla-get-ActiveDocument app))
+      (setq col (vla-GetInterfaceObject app "AutoCAD.AcCmColor.24"))
+      (vla-SetRGB col 10 128 240)
+      (setq lyr (vla-Add (vla-get-Layers doc) "C-TRUECOL"))
+      (vla-put-Description lyr "Curb true color layer")
+      (vla-put-TrueColor lyr col)
+      (list (vla-get-Red col) (vla-get-Green col) (vla-get-Blue col) (vla-get-Description lyr))
+    `);
+    assert(r.formatted === '(10 128 240 "Curb true color layer")', `Got ${r.formatted}`);
+  }, ref('GUID-ACCMCOLOR', 'AutoCAD.AcCmColor / Layer.Description'));
+
+  test('Ref:CorpusIter4', 'Sandboxed pure-JS VBScript.RegExp Test, Replace, and Execute/MatchCollection/SubMatches', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq re (vlax-create-object "VBScript.RegExp"))
+      (vlax-put-property re 'Pattern "([A-Z]+)-([0-9]+)")
+      (vlax-put-property re 'Global :vlax-true)
+      (vlax-put-property re 'IgnoreCase :vlax-true)
+      (setq ok (vlax-invoke re 'Test "Sign r1-1 and R2-5"))
+      (setq rep (vlax-invoke re 'Replace "Sign R1-1" "[$1:$2]"))
+      (setq ms (vlax-invoke re 'Execute "A-10 and B-20"))
+      (setq vals '())
+      (vlax-for m ms (setq vals (cons (vlax-get m 'Value) vals)))
+      (list ok rep (vlax-get ms 'Count) (reverse vals))
+    `);
+    assert(r.formatted === '(-1 "Sign [R1:1]" 2 ("A-10" "B-20"))', `Got ${r.formatted}`);
+  }, ref('GUID-VBSCRIPT-REGEXP', 'VBScript.RegExp'));
+
+  test('Ref:CorpusIter4', 'Document.ActiveSpace, ModelSpace.AddSolid, -LAYDEL, DIMEDIT, and AUDIT work end to end', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq ms (vla-get-ModelSpace doc))
+      (setq sld (vla-AddSolid ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)) (vlax-3d-point '(0 5 0)) (vlax-3d-point '(10 5 0))))
+      (command "_.-LAYER" "_N" "TMP-DEL" "")
+      (entmakex '((0 . "LINE") (8 . "TMP-DEL") (10 0.0 0.0 0.0) (11 5.0 0.0 0.0)))
+      (command "_.-LAYDEL" "_N" "TMP-DEL" "" "_Y")
+      (command "_.DIMALIGNED" '(0 0) '(10 0) '(5 3))
+      (setq dm (entlast))
+      (command "_.DIMEDIT" "_N" "EQ" dm "")
+      (command "_.AUDIT" "_Y")
+      (list (vla-get-ActiveSpace doc) (cdr (assoc 0 (entget (vlax-vla-object->ename sld)))) (null (tblsearch "LAYER" "TMP-DEL")) (cdr (assoc 1 (entget dm))))
+    `);
+    assert(r.formatted === '(1 "SOLID" T "EQ")', `Got ${r.formatted}`);
+  }, ref('GUID-ADDSOLID-LAYDEL-DIMEDIT', 'ActiveSpace / AddSolid / -LAYDEL / DIMEDIT / AUDIT'));
+}

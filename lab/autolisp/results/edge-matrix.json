@@ -1,0 +1,3155 @@
+{
+  "commandsTested": 121,
+  "totalChecks": 605,
+  "passedChecks": 605,
+  "failedChecks": 0,
+  "failures": [],
+  "report": [
+    {
+      "cmd": "ANNOBSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "ANNOSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "ANNOSELA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "ARCQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "ARCQSELA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "ARRAYQSELECT",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "ATT2M",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BAC",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BDQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BLKMRG",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BLKXP",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BLKZERO",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BLOCKCAPS",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BN0",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BOXBOUND",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BOXVIEW",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BQSELA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BRKALL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BRKATANGLES",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "BRKSPINE",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "COLBBB",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "COPYINPLACE",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "CPLAN",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "CREP",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "CURVEBREAK",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "CURVETOSTRAIGHT",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "CWORLD",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "D2B",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "D2F",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "DCOMBO",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "DQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "DQSELA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "DTAPER",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "DWY",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "ENTDUMP",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "EZBLKZERO",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "FINDSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "FLAYFREEZE",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "FLAYRENAME",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "FLAYTHAW",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "FQS",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "GDL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "GEOQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "GEOQSELA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "GORE",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "HPQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "HQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "HQSELA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "HSOLQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "IMGD2B",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "IMGSC",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "IMGSR",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "JOINRIGHTANGLES",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "LAYCB",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "LCAPS",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "LENGTHQUICKSELECT",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "LINQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "LINQSELA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "LISPY",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "LQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "MIDPOINTCONNECT",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "MPJ",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "MPJC",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "MPM",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "MRROT",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "MTEXT2MLEADER",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "MTFIT",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "NEWLENGTH",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "NOPLOTLAYFRZ",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "PLDASH",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "PLDIVIDE",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "PLNSPLIT",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "PLOUTLINE",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "PLQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "PLQSELA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "PLSPLIT",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "PSCTB",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "PSFR",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "QTYBASE",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "QUICKMASK",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "RADLEN",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "RADPICK",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "RADTAG",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "RADTICK",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "RCURVE",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "RNDCAP",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "RROT",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "RSCALE",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "RTA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "RTAX",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "SELECTBYCOLOR",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "SELECTBYLINETYPE",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "SELECTSIMILARBYCOLOR",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "SHARPCORNERS",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "T2M",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "TEXTFLIP",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "TQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "TQSELA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "TWINOFFSET",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "TXT2DIM",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "TXTLIST",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "TXTMRG",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "TXTMRGROT",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "TYLSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "UNWRAPTEXT",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "VBUF",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "VP2NV",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "VP2PL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "VPL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "VPLA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "VPLAYFRZ",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "VPLAYTHAWALL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "VPLAYTHW",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "VPU",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "VPUA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "WQSEL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "XRADPICK",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "XRESETLAYERS",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "XRL",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "cmd": "XRLA",
+      "status": "PASS",
+      "checks": {
+        "empty-drawing": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p1": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "cancel-p2": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "locked-layer": {
+          "status": "PASS",
+          "reason": "OK"
+        },
+        "rotated-ucs": {
+          "status": "PASS",
+          "reason": "OK"
+        }
+      }
+    }
+  ]
+}

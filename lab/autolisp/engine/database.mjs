@@ -1,0 +1,1657 @@
+/**
+ * AutoCAD-compatible DXF Drawing Database:
+ * Entities (ordered DXF group-code lists), symbol tables (LAYER, BLOCK, LTYPE, STYLE,
+ * DIMSTYLE, APPID, UCS, VIEW, VPORT), Named Object Dictionary, Xdata, Layouts & Viewports,
+ * UCS/OCS, System Variables, Undo groups & snapshots, Clipboard, and Multi-Document host.
+ * Plain ES module, zero DOM or Node dependencies.
+ */
+import {
+  NIL, cons, arrayToList, listToArray, makeInt, makeReal, makeStr, makeEname,
+  dxfValToLisp, lispToDxfVal, isNil, isNum, LispError
+} from './types.mjs';
+import { getDxfValue, getAllDxfValues, vNorm, vCross, dist3 } from './geometry.mjs';
+import { createEmptyEvalGraph, cloneEvalGraph, buildDynamicPropsForBlock, evaluateInsertToWorldDxf } from './dynamic-blocks.mjs';
+
+export function cloneDxfPairs(pairs) {
+  return pairs.map(([c, v]) => [c, Array.isArray(v) ? [...v] : v]);
+}
+
+export class DrawingDatabase {
+  constructor({ name = 'Drawing1.dwg', prefix = 'C:\\SDS_VFS\\WORK\\', titled = false, clockMs = null } = {}) {
+    this.nextId = 1;
+    this.nextHandle = 0x100;
+    this.nextDrawOrder = 1;
+    this.clockMs = clockMs;
+    this.saved = !titled ? false : true;
+
+    // Entities by numeric id (table objects also get numeric ids so tblobjname/entget/entmod work identically!)
+    this.entities = []; // ordered list of graphical + subentity records
+    this.entityMap = new Map(); // id -> record
+    this.handleMap = new Map(); // uppercase hex handle -> record
+
+    // Symbol tables: Map<UPPERCASE_NAME, tableRecord>
+    this.tables = {
+      LAYER: new Map(),
+      BLOCK: new Map(),
+      LTYPE: new Map(),
+      STYLE: new Map(),
+      DIMSTYLE: new Map(),
+      APPID: new Map(),
+      UCS: new Map(),
+      VIEW: new Map(),
+      VPORT: new Map()
+    };
+    this.tableIterators = new Map(); // tableName -> { keys, index }
+
+    // Named Object Dictionary & sub-dictionaries
+    this.dictionaries = new Map(); // id -> { id, handle, name, entries: Map<UPPER, { key, enameId }> }
+    this.namedObjDictId = this._createDictionary('NAMEDOBJDICT');
+    this.layoutDictId = this._createDictionary('ACAD_LAYOUT');
+    this.groupDictId = this._createDictionary('ACAD_GROUP');
+    this.mleaderStyleDictId = this._createDictionary('ACAD_MLEADERSTYLE');
+    this._dictSet(this.namedObjDictId, 'ACAD_LAYOUT', this.layoutDictId);
+    this._dictSet(this.namedObjDictId, 'ACAD_GROUP', this.groupDictId);
+    this._dictSet(this.namedObjDictId, 'ACAD_MLEADERSTYLE', this.mleaderStyleDictId);
+
+    // Layouts ordered map: name -> { name, tabOrder, blockName, styleSheet, paperWidth, paperHeight, id }
+    this.layouts = new Map();
+
+    // Selection state
+    this.impliedSelection = []; // pickfirst entity IDs
+    this.previousSelection = []; // last selection set entity IDs
+    this.clipboard = { basePoint: [0, 0, 0], entities: [] };
+
+    // System Variables
+    this.sysvars = new Map();
+    this._initDefaultSysvars({ name, prefix, titled });
+
+    // Standard default tables & layouts
+    this._initDefaultTables();
+
+    // Undo stack & group depth tracking
+    this.undoGroups = []; // stack of snapshots for UNDO _Begin / _End
+    this.undoMarks = [];  // stack of snapshots for UNDO _Mark / _Back
+    this.undoHistory = []; // completed undoable snapshots
+    this.undoDepth = 0; // must be 0 at end of clean command!
+    this.unmatchedEndUndoCount = 0;
+    this.blockEditor = null; // active BEDIT session state
+    this.modified = false;
+  }
+
+  _allocId() { return this.nextId++; }
+  _allocHandle() { return (this.nextHandle++).toString(16).toUpperCase(); }
+
+  _initDefaultSysvars({ name, prefix, titled }) {
+    const defaults = {
+      CMDECHO: 1,
+      CLAYER: '0',
+      CECOLOR: 'BYLAYER',
+      CELTYPE: 'BYLAYER',
+      CELWEIGHT: -1,
+      OSMODE: 4133,
+      TEXTSTYLE: 'Standard',
+      TEXTSIZE: 2.5,
+      DIMSTYLE: 'Standard',
+      DIMSCALE: 1.0,
+      DIMTIH: 1,
+      DIMTOH: 1,
+      LTSCALE: 1.0,
+      TILEMODE: 1,
+      CTAB: 'Model',
+      CVPORT: 2,
+      UCSORG: [0.0, 0.0, 0.0],
+      UCSXDIR: [1.0, 0.0, 0.0],
+      UCSYDIR: [0.0, 1.0, 0.0],
+      UCSFOLLOW: 0,
+      UCSVIEW: 1,
+      PICKFIRST: 1,
+      PICKBOX: 5,
+      COPYMODE: 0,
+      PEDITACCEPT: 0,
+      FILEDIA: 1,
+      EXPERT: 0,
+      SELECTIONCYCLING: 2,
+      DYNPROMPT: 1,
+      VISRETAIN: 1,
+      LAYERNOTIFY: 0,
+      XREFNOTIFY: 2,
+      PSTYLEMODE: 1,
+      BLOCKEDITOR: 0,
+      BACTIONBARMODE: 0,
+      INSUNITSDEFSOURCE: 0,
+      INSUNITSDEFTARGET: 0,
+      CMDDIA: 1,
+      ATTREQ: 1,
+      CMDACTIVE: 0,
+      ERRNO: 0,
+      DWGTITLED: titled ? 1 : 0,
+      DBMOD: 0,
+      UNDOCTL: 53,
+      INSUNITS: 2, // Feet (standard US traffic engineering plans)
+      LUNITS: 2,
+      LUPREC: 4,
+      AUNITS: 0,
+      AUPREC: 4,
+      ANGBASE: 0.0,
+      ANGDIR: 0,
+      VIEWSIZE: 200.0,
+      VIEWCTR: [100.0, 50.0, 0.0],
+      SCREENSIZE: [1200.0, 800.0],
+      TEMPPREFIX: 'C:\\SDS_VFS\\TEMP\\',
+      DWGPREFIX: prefix,
+      DWGNAME: name,
+      ACADVER: '24.3s (LMS Tech)',
+      SSFOUND: ''
+    };
+    for (const [k, v] of Object.entries(defaults)) {
+      this.sysvars.set(k, v);
+    }
+  }
+
+  _initDefaultTables() {
+    this.ensureLayer('0', { color: 7, linetype: 'Continuous', flags: 0, plottable: 1, lineweight: -3 });
+    this.ensureLinetype('Continuous', { description: 'Solid line', pattern: [] });
+    this.ensureLinetype('DASHED', { description: 'Dashed __ __ __', pattern: [0.5, -0.25] });
+    this.ensureLinetype('CENTER', { description: 'Center ____ _ ____', pattern: [1.25, -0.25, 0.25, -0.25] });
+    this.ensureLinetype('HIDDEN', { description: 'Hidden _ _ _ _', pattern: [0.25, -0.125] });
+    this.ensureLinetype('PHANTOM', { description: 'Phantom _____ _ _', pattern: [1.25, -0.25, 0.25, -0.25, 0.25, -0.25] });
+    this.ensureStyle('Standard', { font: 'txt.shx', height: 0.0, widthFactor: 1.0 });
+    this.ensureDimStyle('Standard');
+    this.registerAppId('ACAD');
+    this.ensureBlock('*Model_Space', { isLayout: true, layoutName: 'Model' });
+    this.ensureBlock('*Paper_Space', { isLayout: true, layoutName: 'Layout1' });
+    this.ensureLayout('Model', { tabOrder: 0, blockName: '*Model_Space' });
+    this.ensureLayout('Layout1', { tabOrder: 1, blockName: '*Paper_Space' });
+  }
+
+  _createDictionary(name) {
+    const id = this._allocId();
+    const handle = this._allocHandle();
+    const dict = {
+      id,
+      handle,
+      isDict: true,
+      name,
+      entries: new Map(),
+      dxf: [[0, 'DICTIONARY'], [5, handle], [100, 'AcDbDictionary']]
+    };
+    this.dictionaries.set(id, dict);
+    this.entityMap.set(id, dict);
+    this.handleMap.set(handle, dict);
+    return id;
+  }
+
+  _dictSet(dictId, key, targetId) {
+    const dict = this.dictionaries.get(dictId);
+    if (!dict) return;
+    dict.entries.set(key.toUpperCase(), { key, enameId: targetId });
+  }
+
+  dictAdd(dictId, key, targetId) {
+    const dict = this.dictionaries.get(Number(dictId));
+    if (!dict) return null;
+    const k = String(key);
+    if (dict.entries.has(k.toUpperCase())) return null;
+    dict.entries.set(k.toUpperCase(), { key: k, enameId: Number(targetId) });
+    this.modified = true;
+    return Number(targetId);
+  }
+
+  dictRemove(dictId, key) {
+    const dict = this.dictionaries.get(Number(dictId));
+    if (!dict) return null;
+    const rec = dict.entries.get(String(key).toUpperCase());
+    if (!rec) return null;
+    dict.entries.delete(String(key).toUpperCase());
+    this.modified = true;
+    return rec.enameId;
+  }
+
+  dictRename(dictId, oldKey, newKey) {
+    const dict = this.dictionaries.get(Number(dictId));
+    if (!dict) return null;
+    const ok = String(oldKey).toUpperCase();
+    const nk = String(newKey);
+    const rec = dict.entries.get(ok);
+    if (!rec || dict.entries.has(nk.toUpperCase())) return null;
+    dict.entries.delete(ok);
+    dict.entries.set(nk.toUpperCase(), { key: nk, enameId: rec.enameId });
+    this.modified = true;
+    return nk;
+  }
+
+  // ---- System Variables ----
+
+  getSysvar(name) {
+    const k = String(name).toUpperCase();
+    if (k === 'CDATE') return this._computeCdate();
+    if (k === 'DATE') return this._computeJulianDate();
+    if (k === 'DBMOD') return this.modified ? 1 : 0;
+    if (this.sysvars.has(k)) {
+      const v = this.sysvars.get(k);
+      return Array.isArray(v) ? [...v] : v;
+    }
+    return undefined;
+  }
+
+  setSysvar(name, value) {
+    const k = String(name).toUpperCase();
+    if (k === 'CLAYER') {
+      const s = String(value);
+      if (!this.tables.LAYER.has(s.toUpperCase())) {
+        throw new LispError(`AutoCAD variable setting rejected: "CLAYER" "${s}" (layer does not exist)`);
+      }
+      this.sysvars.set('CLAYER', this.tables.LAYER.get(s.toUpperCase()).name);
+      return this.sysvars.get('CLAYER');
+    }
+    if (k === 'CTAB') {
+      const s = String(value);
+      const found = [...this.layouts.values()].find(l => l.name.toUpperCase() === s.toUpperCase());
+      if (!found) throw new LispError(`AutoCAD variable setting rejected: "CTAB" "${s}"`);
+      this.sysvars.set('CTAB', found.name);
+      this.sysvars.set('TILEMODE', found.name.toUpperCase() === 'MODEL' ? 1 : 0);
+      this.sysvars.set('CVPORT', found.name.toUpperCase() === 'MODEL' ? 2 : 1);
+      return found.name;
+    }
+    if (k === 'TILEMODE') {
+      const n = Number(value) ? 1 : 0;
+      this.sysvars.set('TILEMODE', n);
+      if (n === 1) {
+        this.sysvars.set('CTAB', 'Model');
+        this.sysvars.set('CVPORT', 2);
+      } else {
+        const ps = [...this.layouts.values()].find(l => l.name.toUpperCase() !== 'MODEL');
+        if (ps) this.sysvars.set('CTAB', ps.name);
+        this.sysvars.set('CVPORT', 1);
+      }
+      return n;
+    }
+    if (k === 'CVPORT') {
+      const n = Math.trunc(Number(value));
+      this.sysvars.set('CVPORT', n);
+      if (this.getSysvar('TILEMODE') === 0 && n > 1) {
+        const ctab = String(this.getSysvar('CTAB') || '').toUpperCase();
+        const vp = this.getTopLevelEntities().find(e =>
+          getDxfValue(e.dxf, 0) === 'VIEWPORT' &&
+          String(e.space || '').toUpperCase() === ctab &&
+          Number(getDxfValue(e.dxf, 69)) === n
+        );
+        if (vp) {
+          const ctr = getDxfValue(vp.dxf, 12);
+          const vh = getDxfValue(vp.dxf, 45);
+          const tw = getDxfValue(vp.dxf, 51);
+          if (Array.isArray(ctr)) this.sysvars.set('VIEWCTR', [ctr[0] ?? 0, ctr[1] ?? 0, ctr[2] ?? 0]);
+          if (typeof vh === 'number' && vh > 0) this.sysvars.set('VIEWSIZE', vh);
+          if (typeof tw === 'number') this.sysvars.set('VIEWTWIST', tw);
+        }
+      }
+      return n;
+    }
+    this.sysvars.set(k, Array.isArray(value) ? [...value] : value);
+    return value;
+  }
+
+  getUcs() {
+    const org = this.sysvars.get('UCSORG') || [0, 0, 0];
+    const xdir = vNorm(this.sysvars.get('UCSXDIR') || [1, 0, 0]);
+    const ydir = vNorm(this.sysvars.get('UCSYDIR') || [0, 1, 0]);
+    const zdir = vNorm(vCross(xdir, ydir));
+    return { org, xdir, ydir, zdir };
+  }
+
+  setUcs(org, xdir, ydir) {
+    const xn = vNorm(xdir);
+    const zn = vNorm(vCross(xn, ydir));
+    const yn = vNorm(vCross(zn, xn));
+    this.sysvars.set('UCSORG', [org[0], org[1], org[2] || 0]);
+    this.sysvars.set('UCSXDIR', xn);
+    this.sysvars.set('UCSYDIR', yn);
+  }
+
+  _nowDate() {
+    if (typeof this.clockMs === 'function') return new Date(this.clockMs());
+    if (typeof this.clockMs === 'number') return new Date(this.clockMs);
+    return new Date();
+  }
+
+  _computeCdate() {
+    const d = this._nowDate();
+    const y = d.getFullYear();
+    const mo = d.getMonth() + 1;
+    const da = d.getDate();
+    const h = d.getHours();
+    const mi = d.getMinutes();
+    const s = d.getSeconds();
+    const datePart = y * 10000 + mo * 100 + da;
+    const timePart = (h * 10000 + mi * 100 + s) / 1e6;
+    return datePart + timePart;
+  }
+
+  _computeJulianDate() {
+    const d = this._nowDate();
+    return (d.getTime() / 86400000) + 2440587.5;
+  }
+
+  // ---- Symbol Tables ----
+
+  ensureLayer(name, opts = {}) {
+    const key = String(name).toUpperCase();
+    let rec = this.tables.LAYER.get(key);
+    if (rec) {
+      if (opts.color !== undefined) this._setTableCode(rec, 62, opts.color);
+      if (opts.flags !== undefined) this._setTableCode(rec, 70, opts.flags);
+      if (opts.linetype !== undefined) this._setTableCode(rec, 6, opts.linetype);
+      if (opts.plottable !== undefined) this._setTableCode(rec, 290, opts.plottable ? 1 : 0);
+      if (opts.lineweight !== undefined) this._setTableCode(rec, 370, opts.lineweight);
+      return rec;
+    }
+    const id = this._allocId();
+    const handle = this._allocHandle();
+    const dxf = [
+      [0, 'LAYER'],
+      [5, handle],
+      [100, 'AcDbSymbolTableRecord'],
+      [100, 'AcDbLayerTableRecord'],
+      [2, String(name)],
+      [70, opts.flags ?? 0],
+      [62, opts.color ?? 7],
+      [6, opts.linetype ?? 'Continuous'],
+      [290, opts.plottable !== undefined ? (opts.plottable ? 1 : 0) : 1],
+      [370, opts.lineweight ?? -3]
+    ];
+    rec = { id, handle, isTableRecord: true, tableType: 'LAYER', name: String(name), dxf, xdata: new Map() };
+    this.tables.LAYER.set(key, rec);
+    this.entityMap.set(id, rec);
+    this.handleMap.set(handle, rec);
+    return rec;
+  }
+
+  ensureLinetype(name, opts = {}) {
+    const key = String(name).toUpperCase();
+    let rec = this.tables.LTYPE.get(key);
+    if (rec) return rec;
+    const id = this._allocId();
+    const handle = this._allocHandle();
+    const dxf = [
+      [0, 'LTYPE'], [5, handle], [2, String(name)], [70, 0],
+      [3, opts.description ?? ''], [72, 65], [73, (opts.pattern || []).length], [40, 0.0]
+    ];
+    rec = { id, handle, isTableRecord: true, tableType: 'LTYPE', name: String(name), pattern: opts.pattern || [], dxf, xdata: new Map() };
+    this.tables.LTYPE.set(key, rec);
+    this.entityMap.set(id, rec);
+    this.handleMap.set(handle, rec);
+    return rec;
+  }
+
+  ensureStyle(name, opts = {}) {
+    const key = String(name).toUpperCase();
+    let rec = this.tables.STYLE.get(key);
+    if (rec) return rec;
+    const id = this._allocId();
+    const handle = this._allocHandle();
+    const dxf = [
+      [0, 'STYLE'], [5, handle], [2, String(name)], [70, 0],
+      [40, opts.height ?? 0.0], [41, opts.widthFactor ?? 1.0],
+      [50, 0.0], [71, 0], [42, 2.5], [3, opts.font ?? 'txt.shx'], [4, '']
+    ];
+    rec = { id, handle, isTableRecord: true, tableType: 'STYLE', name: String(name), dxf, xdata: new Map() };
+    this.tables.STYLE.set(key, rec);
+    this.entityMap.set(id, rec);
+    this.handleMap.set(handle, rec);
+    return rec;
+  }
+
+  ensureDimStyle(name) {
+    const key = String(name).toUpperCase();
+    let rec = this.tables.DIMSTYLE.get(key);
+    if (rec) return rec;
+    const id = this._allocId();
+    const handle = this._allocHandle();
+    const dxf = [[0, 'DIMSTYLE'], [5, handle], [2, String(name)], [70, 0]];
+    rec = { id, handle, isTableRecord: true, tableType: 'DIMSTYLE', name: String(name), dxf, xdata: new Map() };
+    this.tables.DIMSTYLE.set(key, rec);
+    this.entityMap.set(id, rec);
+    this.handleMap.set(handle, rec);
+    return rec;
+  }
+
+  registerAppId(name) {
+    const key = String(name).toUpperCase();
+    let rec = this.tables.APPID.get(key);
+    if (rec) return rec;
+    const id = this._allocId();
+    const handle = this._allocHandle();
+    const dxf = [[0, 'APPID'], [5, handle], [2, String(name)], [70, 0]];
+    rec = { id, handle, isTableRecord: true, tableType: 'APPID', name: String(name), dxf, xdata: new Map() };
+    this.tables.APPID.set(key, rec);
+    this.entityMap.set(id, rec);
+    this.handleMap.set(handle, rec);
+    return rec;
+  }
+
+  ensureBlock(name, opts = {}) {
+    const key = String(name).toUpperCase();
+    let rec = this.tables.BLOCK.get(key);
+    if (rec) {
+      if (opts.entities) rec.entities = opts.entities;
+      if (opts.flags !== undefined) this._setTableCode(rec, 70, opts.flags);
+      if (opts.isXref !== undefined) rec.isXref = opts.isXref;
+      if (opts.isDynamic !== undefined) rec.isDynamic = opts.isDynamic;
+      if (opts.visibilityStates !== undefined) rec.visibilityStates = opts.visibilityStates;
+      if (opts.comments !== undefined) rec.comments = opts.comments;
+      return rec;
+    }
+    const id = this._allocId();
+    const handle = this._allocHandle();
+    let flags = opts.flags ?? 0;
+    if (opts.isXref) flags |= 4;
+    if (String(name).startsWith('*') && !opts.isLayout) flags |= 1;
+    const basePt = opts.basePoint || [0, 0, 0];
+    const dxf = [
+      [0, 'BLOCK'], [5, handle], [2, String(name)], [70, flags],
+      [10, basePt], [1, opts.xrefPath || '']
+    ];
+    rec = {
+      id, handle, isTableRecord: true, tableType: 'BLOCK',
+      name: String(name),
+      basePoint: basePt,
+      isLayout: !!opts.isLayout,
+      layoutName: opts.layoutName || null,
+      isXref: !!opts.isXref || (flags & 4) === 4 || (flags & 8) === 8,
+      isOverlay: !!opts.isOverlay || (flags & 8) === 8,
+      isUnloaded: !!opts.isUnloaded,
+      xrefPath: opts.xrefPath || '',
+      xrefState: opts.xrefState || (opts.isXref ? 'UNRESOLVED' : null),
+      isDynamic: !!opts.isDynamic,
+      evalGraph: opts.evalGraph ? cloneEvalGraph(opts.evalGraph) : null,
+      visibilityStates: opts.visibilityStates || null,
+      comments: opts.comments || '',
+      insunits: opts.insunits ?? this.getSysvar('INSUNITS') ?? 0,
+      entities: opts.entities || [], // array of internal entity records inside block definition
+      dxf, xdata: new Map()
+    };
+    this.tables.BLOCK.set(key, rec);
+    this.entityMap.set(id, rec);
+    this.handleMap.set(handle, rec);
+    return rec;
+  }
+
+  ensureLayout(name, opts = {}) {
+    const existing = [...this.layouts.values()].find(l => l.name.toUpperCase() === String(name).toUpperCase());
+    if (existing) return existing;
+    const id = this._allocId();
+    const handle = this._allocHandle();
+    const blockName = opts.blockName || (String(name).toUpperCase() === 'MODEL' ? '*Model_Space' : `*Paper_Space${this.layouts.size}`);
+    this.ensureBlock(blockName, { isLayout: true, layoutName: String(name) });
+    const rec = {
+      id, handle, isLayoutRecord: true,
+      name: String(name),
+      tabOrder: opts.tabOrder ?? this.layouts.size,
+      blockName,
+      styleSheet: opts.styleSheet ?? 'monochrome.ctb',
+      dxf: [[0, 'LAYOUT'], [5, handle], [1, String(name)], [71, opts.tabOrder ?? this.layouts.size]]
+    };
+    this.layouts.set(rec.name, rec);
+    this.entityMap.set(id, rec);
+    this.handleMap.set(handle, rec);
+    this._dictSet(this.layoutDictId, rec.name, id);
+    return rec;
+  }
+
+  ensureUcsRecord(name, org = [0, 0, 0], xdir = [1, 0, 0], ydir = [0, 1, 0]) {
+    const key = String(name).toUpperCase();
+    const id = this._allocId();
+    const handle = this._allocHandle();
+    const rec = {
+      id, handle, isTableRecord: true, tableType: 'UCS', name: String(name),
+      org: [...org], xdir: [...xdir], ydir: [...ydir],
+      dxf: [[0, 'UCS'], [5, handle], [2, String(name)], [70, 0], [10, [...org]], [11, [...xdir]], [12, [...ydir]]],
+      xdata: new Map()
+    };
+    this.tables.UCS.set(key, rec);
+    this.entityMap.set(id, rec);
+    this.handleMap.set(handle, rec);
+    return rec;
+  }
+
+  ensureViewRecord(name, center = [0, 0, 0], height = 100, width = 150) {
+    const key = String(name).toUpperCase();
+    const id = this._allocId();
+    const handle = this._allocHandle();
+    const rec = {
+      id, handle, isTableRecord: true, tableType: 'VIEW', name: String(name),
+      center: [...center], height, width,
+      dxf: [[0, 'VIEW'], [5, handle], [2, String(name)], [70, 0], [40, height], [41, width], [10, [center[0], center[1]]]],
+      xdata: new Map()
+    };
+    this.tables.VIEW.set(key, rec);
+    this.entityMap.set(id, rec);
+    this.handleMap.set(handle, rec);
+    return rec;
+  }
+
+  _setTableCode(rec, code, val) {
+    const pair = rec.dxf.find(p => p[0] === code);
+    if (pair) pair[1] = val;
+    else rec.dxf.push([code, val]);
+  }
+
+  isLayerLocked(layerName) {
+    const rec = this.tables.LAYER.get(String(layerName || '0').toUpperCase());
+    if (!rec) return false;
+    const flags = getDxfValue(rec.dxf, 70) || 0;
+    return (flags & 4) === 4;
+  }
+
+  isLayerFrozen(layerName) {
+    const rec = this.tables.LAYER.get(String(layerName || '0').toUpperCase());
+    if (!rec) return false;
+    const flags = getDxfValue(rec.dxf, 70) || 0;
+    return (flags & 1) === 1;
+  }
+
+  isLayerOff(layerName) {
+    const rec = this.tables.LAYER.get(String(layerName || '0').toUpperCase());
+    if (!rec) return false;
+    const color = getDxfValue(rec.dxf, 62);
+    return color !== undefined && color < 0;
+  }
+
+  isLayerVisible(layerName) {
+    return !this.isLayerFrozen(layerName) && !this.isLayerOff(layerName);
+  }
+
+  // ---- Entity CRUD ----
+
+  /**
+   * Add a new DXF entity from ordered [[code, val], ...] pairs.
+   * Returns the created entity record.
+   */
+  addEntity(dxfPairs, opts = {}) {
+    const pairs = cloneDxfPairs(dxfPairs);
+    const type = String(getDxfValue(pairs, 0) || '').toUpperCase();
+    if (!type) throw new LispError('entmake: missing DXF group 0 (entity type)');
+
+    // Strip any incoming -1 / 5 / 330 so fresh ones are assigned (unless restoring snapshot)
+    const clean = pairs.filter(([c]) => c !== -1 && c !== 5);
+    const id = opts.id ?? this._allocId();
+    const handle = opts.handle ?? this._allocHandle();
+
+    // Ensure group 0 uppercase
+    const p0 = clean.find(p => p[0] === 0);
+    if (p0) p0[1] = type; else clean.unshift([0, type]);
+
+    // Ensure handle (5) right after 0
+    clean.splice(1, 0, [5, handle]);
+
+    // Ensure layer (8)
+    let layer = getDxfValue(clean, 8);
+    if (!layer) {
+      layer = this.getSysvar('CLAYER') || '0';
+      clean.push([8, layer]);
+    } else {
+      // Auto-create layer if DXF import or entmake names a new layer
+      this.ensureLayer(layer);
+    }
+
+    // Ensure space (67 / 410)
+    const curSpace = opts.space || (this.getSysvar('TILEMODE') === 1 ? 'Model' : (this.getSysvar('CTAB') || 'Layout1'));
+    const has67 = clean.some(p => p[0] === 67);
+    const has410 = clean.some(p => p[0] === 410);
+    const inPaper = curSpace.toUpperCase() !== 'MODEL';
+    if (!has67) clean.push([67, inPaper ? 1 : 0]);
+    if (!has410) clean.push([410, curSpace]);
+
+    // Type-specific DXF defaults so AutoLISP commands reading standard groups never see missing required groups
+    this._ensureTypeDefaults(type, clean);
+
+    const record = {
+      id,
+      handle,
+      deleted: false,
+      drawOrder: opts.drawOrder ?? this.nextDrawOrder++,
+      space: getDxfValue(clean, 410) || curSpace,
+      dxf: clean,
+      xdata: opts.xdata ? new Map(opts.xdata) : new Map(),
+      dynamicProps: opts.dynamicProps ? opts.dynamicProps.map(p => ({ ...p })) : null,
+      effectiveName: opts.effectiveName || null,
+      subentities: opts.subentities ? [...opts.subentities] : null,
+      parentId: opts.parentId ?? null,
+      vpFrozenLayers: opts.vpFrozenLayers ? new Set(opts.vpFrozenLayers) : (type === 'VIEWPORT' ? new Set() : null)
+    };
+
+    // If entity is created inside active Block Editor (or explicitly inBlockDef), attach to block definition
+    if (opts.inBlockDef) {
+      record.inBlockDef = true;
+    } else if (this.isInBlockEditor() && !opts.forceModelSpace) {
+      record.inBlockDef = true;
+      this.blockEditor.block.entities.push(record);
+    } else {
+      this.entities.push(record);
+    }
+    this.entityMap.set(id, record);
+    this.handleMap.set(handle, record);
+    this.modified = true;
+    return record;
+  }
+
+  _ensureTypeDefaults(type, pairs) {
+    const has = c => pairs.some(p => p[0] === c);
+    if (type === 'LINE') {
+      if (!has(10)) pairs.push([10, [0, 0, 0]]);
+      if (!has(11)) pairs.push([11, [0, 0, 0]]);
+      if (!has(210)) pairs.push([210, [0, 0, 1]]);
+    } else if (type === 'CIRCLE') {
+      if (!has(10)) pairs.push([10, [0, 0, 0]]);
+      if (!has(40)) pairs.push([40, 1.0]);
+      if (!has(210)) pairs.push([210, [0, 0, 1]]);
+    } else if (type === 'ARC') {
+      if (!has(10)) pairs.push([10, [0, 0, 0]]);
+      if (!has(40)) pairs.push([40, 1.0]);
+      if (!has(50)) pairs.push([50, 0.0]);
+      if (!has(51)) pairs.push([51, Math.PI]);
+      if (!has(210)) pairs.push([210, [0, 0, 1]]);
+    } else if (type === 'LWPOLYLINE') {
+      if (!has(70)) pairs.push([70, 0]);
+      if (!has(43)) pairs.push([43, 0.0]);
+      if (!has(38)) pairs.push([38, 0.0]);
+      if (!has(210)) pairs.push([210, [0, 0, 1]]);
+      const vcount = pairs.filter(p => p[0] === 10).length;
+      if (!has(90)) pairs.push([90, vcount]);
+    } else if (type === 'TEXT') {
+      if (!has(10)) pairs.push([10, [0, 0, 0]]);
+      if (!has(11)) pairs.push([11, [0, 0, 0]]);
+      if (!has(40)) pairs.push([40, this.getSysvar('TEXTSIZE') || 2.5]);
+      if (!has(1)) pairs.push([1, '']);
+      if (!has(50)) pairs.push([50, 0.0]);
+      if (!has(41)) pairs.push([41, 1.0]);
+      if (!has(7)) pairs.push([7, this.getSysvar('TEXTSTYLE') || 'Standard']);
+      if (!has(71)) pairs.push([71, 0]);
+      if (!has(72)) pairs.push([72, 0]);
+      if (!has(73)) pairs.push([73, 0]);
+      if (!has(210)) pairs.push([210, [0, 0, 1]]);
+    } else if (type === 'MTEXT') {
+      if (!has(10)) pairs.push([10, [0, 0, 0]]);
+      if (!has(40)) pairs.push([40, this.getSysvar('TEXTSIZE') || 2.5]);
+      if (!has(41)) pairs.push([41, 0.0]);
+      if (!has(71)) pairs.push([71, 1]);
+      if (!has(72)) pairs.push([72, 5]);
+      if (!has(1)) pairs.push([1, '']);
+      if (!has(7)) pairs.push([7, this.getSysvar('TEXTSTYLE') || 'Standard']);
+      if (!has(50)) pairs.push([50, 0.0]);
+      if (!has(90)) pairs.push([90, 0]);
+      if (!has(45)) pairs.push([45, 1.5]);
+      if (!has(210)) pairs.push([210, [0, 0, 1]]);
+    } else if (type === 'INSERT') {
+      if (!has(2)) pairs.push([2, '']);
+      if (!has(10)) pairs.push([10, [0, 0, 0]]);
+      if (!has(41)) pairs.push([41, 1.0]);
+      if (!has(42)) pairs.push([42, 1.0]);
+      if (!has(43)) pairs.push([43, 1.0]);
+      if (!has(50)) pairs.push([50, 0.0]);
+      if (!has(66)) pairs.push([66, 0]);
+      if (!has(210)) pairs.push([210, [0, 0, 1]]);
+    } else if (type === 'VIEWPORT') {
+      if (!has(10)) pairs.push([10, [5, 5, 0]]);
+      if (!has(40)) pairs.push([40, 10.0]);
+      if (!has(41)) pairs.push([41, 8.0]);
+      if (!has(69)) pairs.push([69, 2]);
+      if (!has(90)) pairs.push([90, 0]); // bit 16384 = DisplayLocked
+      if (!has(12)) pairs.push([12, [0, 0, 0]]);
+      if (!has(45)) pairs.push([45, 100.0]);
+    } else if (type === 'MULTILEADER') {
+      if (!has(304)) pairs.push([304, '']);
+      if (!has(40)) pairs.push([40, this.getSysvar('TEXTSIZE') || 2.5]);
+      if (!has(42)) pairs.push([42, 0.0]); // text rotation
+      if (!has(10)) pairs.push([10, [0, 0, 0]]); // arrow tip
+      if (!has(12)) pairs.push([12, [10, 10, 0]]); // text location
+      if (!has(292)) pairs.push([292, 0]); // background fill
+    } else if (type === 'DIMENSION') {
+      if (!has(1)) pairs.push([1, '']);
+      if (!has(42)) {
+        const p13 = getDxfValue(pairs, 13);
+        const p14 = getDxfValue(pairs, 14);
+        pairs.push([42, (p13 && p14) ? dist3(p13, p14) : 0.0]);
+      }
+      if (!has(70)) pairs.push([70, 1]); // aligned
+    } else if (type === 'HATCH') {
+      if (!has(2)) pairs.push([2, 'SOLID']);
+      if (!has(70)) pairs.push([70, getDxfValue(pairs, 2) === 'SOLID' ? 1 : 0]);
+      if (!has(41)) pairs.push([41, 1.0]);
+      if (!has(52)) pairs.push([52, 0.0]);
+      if (!has(71)) pairs.push([71, 0]); // associative
+    }
+  }
+
+  getEntityById(id) {
+    return this.entityMap.get(Number(id)) || null;
+  }
+
+  getEntityByHandle(handle) {
+    return this.handleMap.get(String(handle).toUpperCase()) || null;
+  }
+
+  getActiveEntities() {
+    return this.entities.filter(e => !e.deleted);
+  }
+
+  getTopLevelEntities() {
+    return this.entities.filter(e => !e.deleted && !e.parentId);
+  }
+
+  entnext(afterId = null) {
+    if (afterId === null || afterId === undefined) {
+      for (const e of this.entities) {
+        if (!e.deleted && !e.parentId) return e;
+      }
+      return null;
+    }
+    const cur = this.entityMap.get(Number(afterId));
+    if (!cur) return null;
+    // Block header entity (from tblobjname "BLOCK" name) -> traverse block definition entities!
+    if (cur.isTableRecord && cur.tableType === 'BLOCK') {
+      if (cur.entities && cur.entities.length > 0) {
+        for (const be of cur.entities) {
+          if (!be.deleted) return be;
+        }
+      }
+      return null;
+    }
+    // Entity inside a block definition -> advance to next entity in the same block definition (ends with nil at ENDBLK)
+    if (cur.inBlockDef) {
+      for (const blk of this.tables.BLOCK.values()) {
+        const bidx = blk.entities.indexOf(cur);
+        if (bidx >= 0) {
+          for (let k = bidx + 1; k < blk.entities.length; k++) {
+            if (!blk.entities[k].deleted) return blk.entities[k];
+          }
+          return null;
+        }
+      }
+      return null;
+    }
+    // If cur has subentities (INSERT with ATTRIB or POLYLINE with VERTEX), step into first subentity!
+    if (cur.subentities && cur.subentities.length > 0) {
+      for (const sid of cur.subentities) {
+        const sub = this.entityMap.get(sid);
+        if (sub && !sub.deleted) return sub;
+      }
+    }
+    // If cur is a subentity, step to next sibling subentity, else next top-level after parent!
+    if (cur.parentId) {
+      const parent = this.entityMap.get(cur.parentId);
+      if (parent && parent.subentities) {
+        const sidx = parent.subentities.indexOf(cur.id);
+        for (let k = sidx + 1; k < parent.subentities.length; k++) {
+          const sib = this.entityMap.get(parent.subentities[k]);
+          if (sib && !sib.deleted) return sib;
+        }
+        // After SEQEND, continue with top-level entity after parent
+        const pidx = this.entities.indexOf(parent);
+        for (let i = pidx + 1; i < this.entities.length; i++) {
+          const e = this.entities[i];
+          if (!e.deleted && !e.parentId) return e;
+        }
+        return null;
+      }
+    }
+    const idx = this.entities.indexOf(cur);
+    if (idx < 0) return null;
+    for (let i = idx + 1; i < this.entities.length; i++) {
+      const e = this.entities[i];
+      if (!e.deleted && !e.parentId) return e;
+    }
+    return null;
+  }
+
+  isInBlockEditor() {
+    return !!(this.blockEditor && this.blockEditor.active);
+  }
+
+  _evalInsertWorld(insEnt) {
+    return evaluateInsertToWorldDxf(this, insEnt);
+  }
+
+  getBlockEditorEntities() {
+    if (!this.isInBlockEditor()) return [];
+    return (this.blockEditor.block.entities || []).filter(e => e && !e.deleted);
+  }
+
+  enterBlockEditor(blockName) {
+    const blk = this.tables.BLOCK.get(String(blockName || '').toUpperCase());
+    if (!blk || blk.isLayout) return null;
+    const savedEntities = (blk.entities || []).map(e => ({
+      id: e.id, handle: e.handle, deleted: e.deleted, dxf: cloneDxfPairs(e.dxf),
+      xdata: [...e.xdata.entries()].map(([k, v]) => [k, cloneDxfPairs(v)])
+    }));
+    const savedEvalGraph = cloneEvalGraph(blk.evalGraph);
+    const evalGraph = cloneEvalGraph(blk.evalGraph) || createEmptyEvalGraph();
+    this.blockEditor = {
+      active: true,
+      blockName: blk.name,
+      block: blk,
+      savedEntities,
+      savedEvalGraph,
+      evalGraph,
+      paramEntityMap: new Map() // entityId -> param object
+    };
+    this.sysvars.set('BLOCKEDITOR', 1);
+    return this.blockEditor;
+  }
+
+  addBlockEditorParamEntity(dxfType, paramObj, location = [0, 0, 0]) {
+    if (!this.isInBlockEditor()) return null;
+    const rec = this.addEntity([
+      [0, dxfType],
+      [8, '0'],
+      [10, location],
+      [300, paramObj.name || '']
+    ], { inBlockDef: true });
+    rec.isBlockParamEntity = true;
+    rec.paramName = paramObj.name;
+    this.blockEditor.block.entities.push(rec);
+    this.blockEditor.paramEntityMap.set(rec.id, paramObj);
+    return rec;
+  }
+
+  saveBlockEditor(targetBlockName = null) {
+    if (!this.isInBlockEditor()) return null;
+    const be = this.blockEditor;
+    const srcBlk = be.block;
+    const cleanEnts = (srcBlk.entities || []).filter(e => e && !e.deleted && !e.isBlockParamEntity);
+    const graph = cloneEvalGraph(be.evalGraph);
+    const isDynamic = !!(graph && graph.parameters && graph.parameters.length > 0);
+    const visStates = graph?.visibility?.states?.map(s => s.name) || null;
+
+    const curUnits = this.getSysvar('INSUNITS') ?? 0;
+    let dstBlk = srcBlk;
+    if (targetBlockName && targetBlockName.toUpperCase() !== srcBlk.name.toUpperCase()) {
+      const clonedEnts = cleanEnts.map(e => this.addEntity(cloneDxfPairs(e.dxf), { inBlockDef: true, xdata: e.xdata }));
+      dstBlk = this.ensureBlock(targetBlockName, {
+        basePoint: [...(srcBlk.basePoint || [0, 0, 0])],
+        entities: clonedEnts,
+        isDynamic,
+        evalGraph: graph,
+        visibilityStates: visStates,
+        insunits: curUnits
+      });
+    } else {
+      srcBlk.entities = cleanEnts;
+      srcBlk.isDynamic = isDynamic;
+      srcBlk.evalGraph = graph;
+      srcBlk.visibilityStates = visStates;
+      srcBlk.insunits = curUnits;
+    }
+
+    // Re-add parameter helper entities while still in Block Editor until BCLOSE
+    if (dstBlk === srcBlk) {
+      for (const [eid, pObj] of be.paramEntityMap.entries()) {
+        const pe = this.entityMap.get(eid);
+        if (pe && !pe.deleted) srcBlk.entities.push(pe);
+      }
+    }
+
+    // Refresh saved rollback state
+    be.savedEntities = cleanEnts.map(e => ({
+      id: e.id, handle: e.handle, deleted: e.deleted, dxf: cloneDxfPairs(e.dxf),
+      xdata: [...e.xdata.entries()].map(([k, v]) => [k, cloneDxfPairs(v)])
+    }));
+    be.savedEvalGraph = cloneEvalGraph(graph);
+
+    // Refresh dynamicProps on all existing INSERT references of dstBlk
+    for (const ent of this.entities) {
+      if (ent.deleted || getDxfValue(ent.dxf, 0) !== 'INSERT') continue;
+      const bn = (ent.effectiveName || getDxfValue(ent.dxf, 2) || '').toUpperCase();
+      if (bn === dstBlk.name.toUpperCase()) {
+        ent.effectiveName = dstBlk.name;
+        ent.dynamicProps = dstBlk.isDynamic ? buildDynamicPropsForBlock(dstBlk, ent.dynamicProps) : null;
+      }
+    }
+    this.modified = true;
+    return dstBlk;
+  }
+
+  closeBlockEditor(discard = false) {
+    if (!this.isInBlockEditor()) {
+      this.sysvars.set('BLOCKEDITOR', 0);
+      return;
+    }
+    const be = this.blockEditor;
+    const blk = be.block;
+    if (discard) {
+      blk.entities = be.savedEntities.map(s => {
+        const rec = {
+          id: s.id, handle: s.handle, deleted: s.deleted, inBlockDef: true,
+          dxf: cloneDxfPairs(s.dxf),
+          xdata: new Map(s.xdata.map(([k, v]) => [k, cloneDxfPairs(v)]))
+        };
+        this.entityMap.set(rec.id, rec);
+        this.handleMap.set(rec.handle, rec);
+        return rec;
+      });
+      blk.evalGraph = cloneEvalGraph(be.savedEvalGraph);
+      blk.isDynamic = !!(blk.evalGraph && blk.evalGraph.parameters && blk.evalGraph.parameters.length > 0);
+      blk.visibilityStates = blk.evalGraph?.visibility?.states?.map(s => s.name) || null;
+    } else {
+      // Strip temporary Block Editor *PARAMETER* helper entities on exit
+      blk.entities = (blk.entities || []).filter(e => e && !e.deleted && !e.isBlockParamEntity);
+    }
+    this.blockEditor = null;
+    this.sysvars.set('BLOCKEDITOR', 0);
+  }
+
+  entlast() {
+    if (this.isInBlockEditor()) {
+      const list = this.blockEditor.block.entities || [];
+      for (let i = list.length - 1; i >= 0; i--) {
+        if (list[i] && !list[i].deleted) return list[i];
+      }
+      return null;
+    }
+    for (let i = this.entities.length - 1; i >= 0; i--) {
+      const e = this.entities[i];
+      if (!e.deleted && !e.parentId) return e;
+    }
+    return null;
+  }
+
+  entdel(id, ignoreLock = false) {
+    const rec = this.entityMap.get(Number(id));
+    if (!rec || rec.isTableRecord || rec.isDict) return null;
+    if (!ignoreLock && !rec.deleted) {
+      const layer = getDxfValue(rec.dxf, 8);
+      if (this.isLayerLocked(layer)) return null;
+    }
+    rec.deleted = !rec.deleted;
+    if (rec.subentities) {
+      for (const sid of rec.subentities) {
+        const sub = this.entityMap.get(sid);
+        if (sub) sub.deleted = rec.deleted;
+      }
+    }
+    this.modified = true;
+    return rec;
+  }
+
+  /**
+   * Convert an entity or table record to an AutoLISP DXF association list (for entget).
+   */
+  entgetLisp(id, appList = null) {
+    const rec = this.entityMap.get(Number(id));
+    if (!rec || rec.deleted) return NIL;
+
+    if (rec.isDict) {
+      const pairs = [cons(makeInt(-1), makeEname(rec.id)), cons(makeInt(0), makeStr('DICTIONARY')), cons(makeInt(5), makeStr(rec.handle))];
+      for (const entry of rec.entries.values()) {
+        pairs.push(cons(makeInt(3), makeStr(entry.key)));
+        pairs.push(cons(makeInt(350), makeEname(entry.enameId)));
+      }
+      return arrayToList(pairs);
+    }
+
+    const pairs = [cons(makeInt(-1), makeEname(rec.id))];
+    for (const [code, val] of rec.dxf) {
+      if (code === -1) continue;
+      if (Array.isArray(val)) {
+        // AutoLISP DXF points are proper lists (10 x y z) or (10 x y) where car=10, cdr=(x y z)
+        pairs.push(cons(makeInt(code), arrayToList(val.map(n => makeReal(n)))));
+      } else {
+        pairs.push(cons(makeInt(code), dxfValToLisp(code, val)));
+      }
+    }
+
+    // Include requested Xdata (-3 ((app1 (1000 . "val") ...) ...))
+    if (appList && rec.xdata && rec.xdata.size > 0) {
+      const xdOut = [];
+      for (const [appName, xdPairs] of rec.xdata.entries()) {
+        const match = appList.some(pat => pat === '*' || pat.toUpperCase() === appName.toUpperCase());
+        if (match) {
+          const appItems = [makeStr(appName), ...xdPairs.map(([c, v]) => cons(makeInt(c), dxfValToLisp(c, v)))];
+          xdOut.push(arrayToList(appItems));
+        }
+      }
+      if (xdOut.length > 0) {
+        pairs.push(cons(makeInt(-3), arrayToList(xdOut)));
+      }
+    }
+
+    return arrayToList(pairs);
+  }
+
+  /**
+   * Apply AutoLISP (entmod elist) to update entity DXF pairs and/or Xdata.
+   * Respects locked layers (returns null on locked entity, matching AutoCAD!).
+   */
+  entmodLisp(elist) {
+    const items = listToArray(elist);
+    let targetId = null;
+    const newPairs = [];
+    let newXdata = null;
+
+    for (const item of items) {
+      if (!item || item.tag !== 'CONS' || !isNum(item.car)) continue;
+      const code = item.car.value;
+      if (code === -1) {
+        if (item.cdr && item.cdr.tag === 'ENAME') targetId = item.cdr.id;
+        continue;
+      }
+      if (code === -3) {
+        newXdata = item.cdr;
+        continue;
+      }
+      newPairs.push([code, lispToDxfVal(item.cdr)]);
+    }
+
+    if (targetId === null) return null;
+    const rec = this.entityMap.get(targetId);
+    if (!rec || rec.deleted) return null;
+
+    // Locked layer check for graphical entities
+    if (!rec.isTableRecord && !rec.isDict) {
+      const curLayer = getDxfValue(rec.dxf, 8);
+      if (this.isLayerLocked(curLayer)) return null;
+    }
+
+    // If only Xdata (-3) and (-1 . ename) were passed (like RC:tag in TXTMRG.lsp!), preserve existing DXF pairs!
+    if (newPairs.length > 0) {
+      const hasGroup0 = newPairs.some(([c]) => c === 0);
+      let filtered;
+      if (!hasGroup0) {
+        // Partial entmod (e.g. (entmod (list (cons -1 ent) (cons 8 lyr))) in MTEXT2MLEADER):
+        // update only the provided DXF group codes in-place and preserve all other existing pairs!
+        filtered = cloneDxfPairs(rec.dxf);
+        for (const [c, v] of newPairs) {
+          if (c === 5) continue;
+          const idx = filtered.findIndex(([ec]) => ec === c);
+          if (idx >= 0) filtered[idx][1] = v;
+          else filtered.push([c, v]);
+        }
+      } else {
+        // Full entmod list (from (entget ent)): preserve handle (5)
+        const old5 = rec.handle;
+        filtered = newPairs.filter(([c]) => c !== 5);
+        filtered.splice(1, 0, [5, old5]);
+      }
+
+      // If layer changed, ensure target layer exists
+      const newLyr = getDxfValue(filtered, 8);
+      if (newLyr && !rec.isTableRecord) {
+        this.ensureLayer(newLyr);
+      }
+
+      // If table record renamed via group 2
+      if (rec.isTableRecord && rec.tableType) {
+        const newName = getDxfValue(filtered, 2);
+        if (newName && newName.toUpperCase() !== rec.name.toUpperCase()) {
+          const tbl = this.tables[rec.tableType];
+          tbl.delete(rec.name.toUpperCase());
+          rec.name = newName;
+          tbl.set(newName.toUpperCase(), rec);
+        }
+      }
+
+      rec.dxf = filtered;
+      const sp = getDxfValue(filtered, 410);
+      if (sp) rec.space = sp;
+    }
+
+    if (newXdata && !isNil(newXdata)) {
+      const appLists = listToArray(newXdata);
+      for (const appEntry of appLists) {
+        const parts = listToArray(appEntry);
+        if (parts.length === 0 || parts[0].tag !== 'STR') continue;
+        const appName = parts[0].value;
+        if (!this.tables.APPID.has(appName.toUpperCase())) {
+          throw new LispError(`Unregistered application ID in Xdata: ${appName}`);
+        }
+        const pairs = [];
+        for (let k = 1; k < parts.length; k++) {
+          const p = parts[k];
+          if (p && p.tag === 'CONS' && isNum(p.car)) {
+            pairs.push([p.car.value, lispToDxfVal(p.cdr)]);
+          }
+        }
+        rec.xdata.set(appName, pairs);
+      }
+    }
+
+    this.modified = true;
+    return rec;
+  }
+
+  /**
+   * Create a new entity from AutoLISP (entmake elist) / (entmakex elist).
+   */
+  entmakeLisp(elist) {
+    const items = listToArray(elist);
+    const pairs = [];
+    let xdataNode = null;
+    for (const item of items) {
+      if (!item || item.tag !== 'CONS' || !isNum(item.car)) continue;
+      const code = item.car.value;
+      if (code === -1 || code === 5) continue;
+      if (code === -3) { xdataNode = item.cdr; continue; }
+      pairs.push([code, lispToDxfVal(item.cdr)]);
+    }
+    const type = String(getDxfValue(pairs, 0) || '').toUpperCase();
+    if (!type) return null;
+
+    // Support entmake on DICTIONARY and XRECORD non-graphical objects
+    if (type === 'DICTIONARY') {
+      const id = this._createDictionary(getDxfValue(pairs, 2) || 'DICT');
+      const d = this.dictionaries.get(id);
+      d.dxf = [[0, 'DICTIONARY'], [5, d.handle], ...pairs.filter(([c]) => c !== 0 && c !== 5)];
+      return d;
+    }
+    if (type === 'XRECORD') {
+      const id = this._allocId();
+      const handle = this._allocHandle();
+      const rec = {
+        id, handle, isNonGraphical: true, deleted: false,
+        dxf: [[0, 'XRECORD'], [5, handle], ...pairs.filter(([c]) => c !== 0 && c !== 5)],
+        xdata: new Map()
+      };
+      this.entityMap.set(id, rec);
+      this.handleMap.set(handle, rec);
+      this.modified = true;
+      return rec;
+    }
+
+    // Support entmake on LAYER table record
+    if (type === 'LAYER') {
+      const name = getDxfValue(pairs, 2);
+      if (!name) return null;
+      return this.ensureLayer(name, {
+        flags: getDxfValue(pairs, 70) ?? 0,
+        color: getDxfValue(pairs, 62) ?? 7,
+        linetype: getDxfValue(pairs, 6) ?? 'Continuous',
+        plottable: getDxfValue(pairs, 290) ?? 1,
+        lineweight: getDxfValue(pairs, 370) ?? -3
+      });
+    }
+    if (type === 'BLOCK') {
+      const name = getDxfValue(pairs, 2);
+      if (!name) return null;
+      this._pendingBlock = this.ensureBlock(name, {
+        flags: getDxfValue(pairs, 70) ?? 0,
+        basePoint: getDxfValue(pairs, 10) || [0, 0, 0],
+        entities: []
+      });
+      return this._pendingBlock;
+    }
+    if (type === 'ENDBLK') {
+      const blk = this._pendingBlock;
+      this._pendingBlock = null;
+      return blk || { id: 0, handle: '0', dxf: [[0, 'ENDBLK']] };
+    }
+    if (this._pendingBlock) {
+      const rec = this.addEntity(pairs, { inBlockDef: true });
+      this._pendingBlock.entities.push(rec);
+      return rec;
+    }
+
+    // Handle SEQEND / ATTRIB / VERTEX subentities attached to open INSERT or POLYLINE
+    if (type === 'POLYLINE') {
+      const rec = this.addEntity(pairs);
+      rec.subentities = [];
+      this._pendingComplex = rec;
+      return rec;
+    }
+    if (type === 'INSERT' && (getDxfValue(pairs, 66) === 1)) {
+      const rec = this.addEntity(pairs);
+      rec.subentities = [];
+      this._pendingComplex = rec;
+      return rec;
+    }
+    if ((type === 'VERTEX' || type === 'ATTRIB') && this._pendingComplex) {
+      const sub = this.addEntity(pairs, { parentId: this._pendingComplex.id });
+      this._pendingComplex.subentities.push(sub.id);
+      return sub;
+    }
+    if (type === 'SEQEND' && this._pendingComplex) {
+      const sub = this.addEntity(pairs, { parentId: this._pendingComplex.id });
+      this._pendingComplex.subentities.push(sub.id);
+      this._pendingComplex = null;
+      return sub;
+    }
+
+    const rec = this.addEntity(pairs);
+    if (xdataNode && !isNil(xdataNode)) {
+      this.entmodLisp(arrayToList([cons(makeInt(-1), makeEname(rec.id)), cons(makeInt(-3), xdataNode)]));
+    }
+    return rec;
+  }
+
+  /**
+   * Clone an existing entity (including subentities & xdata) into the database.
+   */
+  cloneEntity(srcId, { dx = 0, dy = 0, dz = 0, space = null } = {}) {
+    const src = this.entityMap.get(Number(srcId));
+    if (!src || src.deleted || src.isTableRecord || src.isDict) return null;
+    const newPairs = cloneDxfPairs(src.dxf);
+    if (dx !== 0 || dy !== 0 || dz !== 0) {
+      this._translateDxfPairs(newPairs, dx, dy, dz);
+    }
+    if (space) {
+      const p410 = newPairs.find(p => p[0] === 410);
+      if (p410) p410[1] = space; else newPairs.push([410, space]);
+      const p67 = newPairs.find(p => p[0] === 67);
+      if (p67) p67[1] = space.toUpperCase() === 'MODEL' ? 0 : 1;
+    }
+    const copy = this.addEntity(newPairs, {
+      space: space || src.space,
+      xdata: src.xdata,
+      dynamicProps: src.dynamicProps,
+      effectiveName: src.effectiveName,
+      vpFrozenLayers: src.vpFrozenLayers
+    });
+    if (src.subentities && src.subentities.length > 0) {
+      copy.subentities = [];
+      for (const sid of src.subentities) {
+        const sub = this.entityMap.get(sid);
+        if (!sub || sub.deleted) continue;
+        const sp = cloneDxfPairs(sub.dxf);
+        if (dx !== 0 || dy !== 0 || dz !== 0) this._translateDxfPairs(sp, dx, dy, dz);
+        const subCopy = this.addEntity(sp, { parentId: copy.id, space: copy.space });
+        copy.subentities.push(subCopy.id);
+      }
+    }
+    return copy;
+  }
+
+  _translateDxfPairs(pairs, dx, dy, dz) {
+    const type = getDxfValue(pairs, 0);
+    for (const pair of pairs) {
+      const c = pair[0];
+      const v = pair[1];
+      if (!Array.isArray(v)) continue;
+      // Coordinate group codes (exclude normal 210, direction 11 on RAY/XLINE/ELLIPSE/MTEXT)
+      const isDir11 = c === 11 && (type === 'RAY' || type === 'XLINE' || type === 'ELLIPSE' || type === 'MTEXT');
+      if (c === 10 || (c === 11 && !isDir11) || c === 12 || c === 13 || c === 14 || c === 15 || c === 16) {
+        pair[1] = v.length === 2 ? [v[0] + dx, v[1] + dy] : [v[0] + dx, v[1] + dy, (v[2] || 0) + dz];
+      }
+    }
+  }
+
+  /**
+   * Apply a 4x4 affine transformation matrix [[m00..m03], [m10..m13], [m20..m23], [0,0,0,1]]
+   * to an entity (and its subentities), updating points, directions, angles, radii, and scales.
+   */
+  transformEntityByMatrix(ent, mat) {
+    if (!ent || ent.deleted) return;
+    const applyPt = (p) => {
+      const x = p[0], y = p[1], z = p[2] || 0;
+      const nx = mat[0][0] * x + mat[0][1] * y + mat[0][2] * z + mat[0][3];
+      const ny = mat[1][0] * x + mat[1][1] * y + mat[1][2] * z + mat[1][3];
+      const nz = mat[2][0] * x + mat[2][1] * y + mat[2][2] * z + mat[2][3];
+      return p.length === 2 ? [nx, ny] : [nx, ny, nz];
+    };
+    const applyVec = (v) => {
+      const x = v[0], y = v[1], z = v[2] || 0;
+      return [
+        mat[0][0] * x + mat[0][1] * y + mat[0][2] * z,
+        mat[1][0] * x + mat[1][1] * y + mat[1][2] * z,
+        mat[2][0] * x + mat[2][1] * y + mat[2][2] * z
+      ];
+    };
+    const sx = Math.hypot(mat[0][0], mat[1][0], mat[2][0]) || 1;
+    const rot = Math.atan2(mat[1][0], mat[0][0]);
+    const det2 = mat[0][0] * mat[1][1] - mat[0][1] * mat[1][0];
+    const reflected = det2 < 0;
+
+    const transformPairs = (pairs) => {
+      const type = getDxfValue(pairs, 0);
+      for (const pair of pairs) {
+        const c = pair[0], v = pair[1];
+        if (Array.isArray(v)) {
+          const isDir11 = c === 11 && (type === 'RAY' || type === 'XLINE' || type === 'ELLIPSE' || type === 'MTEXT');
+          if (isDir11) pair[1] = applyVec(v);
+          else if (c === 10 || c === 11 || c === 12 || c === 13 || c === 14 || c === 15 || c === 16) pair[1] = applyPt(v);
+        } else if (typeof v === 'number') {
+          if (c === 40 && (type === 'CIRCLE' || type === 'ARC' || type === 'TEXT' || type === 'MTEXT' || type === 'ATTRIB')) {
+            pair[1] = v * sx;
+          } else if (c === 42 && (type === 'LWPOLYLINE' || type === 'VERTEX') && reflected) {
+            pair[1] = -v;
+          } else if ((c === 41 || c === 42 || c === 43) && type === 'INSERT') {
+            pair[1] = v * sx;
+          } else if (c === 50 && (type === 'TEXT' || type === 'MTEXT' || type === 'INSERT' || type === 'ATTRIB')) {
+            pair[1] = v + rot;
+          }
+        }
+      }
+      if (type === 'ARC') {
+        const saP = pairs.find(p => p[0] === 50);
+        const eaP = pairs.find(p => p[0] === 51);
+        if (saP && eaP) {
+          const d0 = applyVec([Math.cos(saP[1]), Math.sin(saP[1]), 0]);
+          const d1 = applyVec([Math.cos(eaP[1]), Math.sin(eaP[1]), 0]);
+          const a0 = Math.atan2(d0[1], d0[0]);
+          const a1 = Math.atan2(d1[1], d1[0]);
+          if (reflected) { saP[1] = a1; eaP[1] = a0; }
+          else { saP[1] = a0; eaP[1] = a1; }
+        }
+      }
+    };
+
+    transformPairs(ent.dxf);
+    if (ent.subentities) {
+      for (const sid of ent.subentities) {
+        const sub = this.entityMap.get(sid);
+        if (sub && !sub.deleted) transformPairs(sub.dxf);
+      }
+    }
+    this.modified = true;
+  }
+
+  /**
+   * Mirror an entity across 2D line p1 -> p2, returning the new mirrored entity (or replacing in place if deleteSrc).
+   */
+  mirrorEntity(srcId, p1, p2, deleteSrc = false) {
+    const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+    const len2 = dx * dx + dy * dy;
+    if (len2 < 1e-15) return null;
+    const ux = dx / Math.sqrt(len2), uy = dy / Math.sqrt(len2);
+    // 2D reflection matrix across line through p1 along unit vector (ux, uy):
+    // R = [[2*ux^2 - 1, 2*ux*uy], [2*ux*uy, 2*uy^2 - 1]], t = p1 - R*p1
+    const r00 = 2 * ux * ux - 1;
+    const r01 = 2 * ux * uy;
+    const r10 = r01;
+    const r11 = 2 * uy * uy - 1;
+    const tx = p1[0] - (r00 * p1[0] + r01 * p1[1]);
+    const ty = p1[1] - (r10 * p1[0] + r11 * p1[1]);
+    const mat = [
+      [r00, r01, 0, tx],
+      [r10, r11, 0, ty],
+      [0,   0,   1, 0],
+      [0,   0,   0, 1]
+    ];
+    const target = deleteSrc ? this.entityMap.get(Number(srcId)) : this.cloneEntity(srcId);
+    if (!target) return null;
+    this.transformEntityByMatrix(target, mat);
+    return target;
+  }
+
+  // ---- Undo Snapshots ----
+
+  takeSnapshot() {
+    const snapEntities = this.entities.map(e => ({
+      id: e.id,
+      handle: e.handle,
+      deleted: e.deleted,
+      drawOrder: e.drawOrder,
+      space: e.space,
+      dxf: cloneDxfPairs(e.dxf),
+      xdata: [...e.xdata.entries()].map(([k, v]) => [k, cloneDxfPairs(v)]),
+      dynamicProps: e.dynamicProps ? e.dynamicProps.map(p => ({ ...p })) : null,
+      effectiveName: e.effectiveName,
+      subentities: e.subentities ? [...e.subentities] : null,
+      parentId: e.parentId,
+      vpFrozenLayers: e.vpFrozenLayers ? [...e.vpFrozenLayers] : null
+    }));
+    const snapLayers = [...this.tables.LAYER.values()].map(l => ({
+      id: l.id, handle: l.handle, name: l.name, dxf: cloneDxfPairs(l.dxf)
+    }));
+    const snapBlocks = [...this.tables.BLOCK.values()].map(b => ({
+      id: b.id, handle: b.handle, name: b.name,
+      basePoint: [...(b.basePoint || [0, 0, 0])],
+      isLayout: b.isLayout, layoutName: b.layoutName,
+      isXref: b.isXref, isOverlay: b.isOverlay, isUnloaded: b.isUnloaded,
+      xrefPath: b.xrefPath, xrefState: b.xrefState,
+      isDynamic: b.isDynamic, evalGraph: cloneEvalGraph(b.evalGraph),
+      visibilityStates: b.visibilityStates ? [...b.visibilityStates] : null,
+      comments: b.comments || '',
+      dxf: cloneDxfPairs(b.dxf),
+      entities: (b.entities || []).map(be => ({
+        id: be.id, handle: be.handle, deleted: be.deleted, dxf: cloneDxfPairs(be.dxf),
+        xdata: [...(be.xdata?.entries() || [])].map(([k, v]) => [k, cloneDxfPairs(v)])
+      }))
+    }));
+    const snapSysvars = new Map();
+    for (const [k, v] of this.sysvars.entries()) {
+      snapSysvars.set(k, Array.isArray(v) ? [...v] : v);
+    }
+    return {
+      nextId: this.nextId,
+      nextHandle: this.nextHandle,
+      nextDrawOrder: this.nextDrawOrder,
+      entities: snapEntities,
+      layers: snapLayers,
+      blocks: snapBlocks,
+      sysvars: snapSysvars,
+      modified: this.modified
+    };
+  }
+
+  restoreSnapshot(snap) {
+    this.nextId = snap.nextId;
+    this.nextHandle = snap.nextHandle;
+    this.nextDrawOrder = snap.nextDrawOrder;
+    this.modified = snap.modified;
+
+    // Remove graphical entities from entityMap/handleMap and restore
+    for (const e of this.entities) {
+      this.entityMap.delete(e.id);
+      this.handleMap.delete(e.handle);
+    }
+    this.entities = snap.entities.map(s => {
+      const rec = {
+        id: s.id, handle: s.handle, deleted: s.deleted, drawOrder: s.drawOrder, space: s.space,
+        dxf: cloneDxfPairs(s.dxf),
+        xdata: new Map(s.xdata.map(([k, v]) => [k, cloneDxfPairs(v)])),
+        dynamicProps: s.dynamicProps ? s.dynamicProps.map(p => ({ ...p })) : null,
+        effectiveName: s.effectiveName,
+        subentities: s.subentities ? [...s.subentities] : null,
+        parentId: s.parentId,
+        vpFrozenLayers: s.vpFrozenLayers ? new Set(s.vpFrozenLayers) : null
+      };
+      this.entityMap.set(rec.id, rec);
+      this.handleMap.set(rec.handle, rec);
+      return rec;
+    });
+
+    this.tables.LAYER.clear();
+    for (const l of snap.layers) {
+      const rec = {
+        id: l.id, handle: l.handle, isTableRecord: true, tableType: 'LAYER',
+        name: l.name, dxf: cloneDxfPairs(l.dxf), xdata: new Map()
+      };
+      this.tables.LAYER.set(l.name.toUpperCase(), rec);
+      this.entityMap.set(rec.id, rec);
+      this.handleMap.set(rec.handle, rec);
+    }
+
+    if (Array.isArray(snap.blocks)) {
+      this.tables.BLOCK.clear();
+      for (const b of snap.blocks) {
+        const blkEnts = b.entities.map(be => {
+          const er = {
+            id: be.id, handle: be.handle, deleted: be.deleted, inBlockDef: true,
+            dxf: cloneDxfPairs(be.dxf),
+            xdata: new Map(be.xdata.map(([k, v]) => [k, cloneDxfPairs(v)]))
+          };
+          this.entityMap.set(er.id, er);
+          this.handleMap.set(er.handle, er);
+          return er;
+        });
+        const rec = {
+          id: b.id, handle: b.handle, isTableRecord: true, tableType: 'BLOCK',
+          name: b.name, basePoint: [...b.basePoint], isLayout: b.isLayout, layoutName: b.layoutName,
+          isXref: b.isXref, isOverlay: b.isOverlay, isUnloaded: b.isUnloaded,
+          xrefPath: b.xrefPath, xrefState: b.xrefState,
+          isDynamic: b.isDynamic, evalGraph: cloneEvalGraph(b.evalGraph),
+          visibilityStates: b.visibilityStates ? [...b.visibilityStates] : null,
+          comments: b.comments, entities: blkEnts, dxf: cloneDxfPairs(b.dxf), xdata: new Map()
+        };
+        this.tables.BLOCK.set(b.name.toUpperCase(), rec);
+        this.entityMap.set(rec.id, rec);
+        this.handleMap.set(rec.handle, rec);
+      }
+    }
+
+    this.sysvars = new Map();
+    for (const [k, v] of snap.sysvars.entries()) {
+      this.sysvars.set(k, Array.isArray(v) ? [...v] : v);
+    }
+  }
+
+  beginUndoGroup() {
+    this.undoGroups.push(this.takeSnapshot());
+    this.undoDepth++;
+  }
+
+  endUndoGroup() {
+    if (this.undoDepth > 0) {
+      const snap = this.undoGroups.pop();
+      this.undoHistory.push(snap);
+      this.undoDepth--;
+    } else {
+      // Match AutoCAD vla-EndUndoMark (no-op at depth 0), while recording unmatched EndUndo calls for auditing
+      this.unmatchedEndUndoCount++;
+    }
+  }
+
+  markUndo() {
+    this.undoMarks.push(this.takeSnapshot());
+  }
+
+  undoToMark() {
+    const snap = this.undoMarks.pop() || this.undoHistory.pop() || this.undoGroups.pop();
+    if (snap) this.restoreSnapshot(snap);
+  }
+
+  undoLast() {
+    const snap = this.undoHistory.pop() || this.undoGroups.pop();
+    if (snap) this.restoreSnapshot(snap);
+  }
+
+  /**
+   * Compute structured before/after diff between two database snapshots (for UI highlights & assertions).
+   */
+  static diffSnapshots(before, after) {
+    const bMap = new Map(before.entities.filter(e => !e.deleted && !e.parentId).map(e => [e.id, e]));
+    const aMap = new Map(after.entities.filter(e => !e.deleted && !e.parentId).map(e => [e.id, e]));
+    const added = [];
+    const deleted = [];
+    const modified = [];
+
+    for (const [id, ent] of aMap.entries()) {
+      if (!bMap.has(id)) {
+        added.push({ id, handle: ent.handle, type: getDxfValue(ent.dxf, 0), layer: getDxfValue(ent.dxf, 8) });
+      } else {
+        const old = bMap.get(id);
+        const sameDxf = JSON.stringify(old.dxf) === JSON.stringify(ent.dxf);
+        const sameOrder = old.drawOrder === ent.drawOrder;
+        const sameVp = JSON.stringify(old.vpFrozenLayers) === JSON.stringify(ent.vpFrozenLayers);
+        const sameXd = JSON.stringify(old.xdata) === JSON.stringify(ent.xdata);
+        if (!sameDxf || !sameOrder || !sameVp || !sameXd) {
+          modified.push({
+            id, handle: ent.handle,
+            type: getDxfValue(ent.dxf, 0),
+            layer: getDxfValue(ent.dxf, 8),
+            drawOrderChanged: !sameOrder,
+            dxfChanged: !sameDxf
+          });
+        }
+      }
+    }
+    for (const [id, ent] of bMap.entries()) {
+      if (!aMap.has(id)) {
+        deleted.push({ id, handle: ent.handle, type: getDxfValue(ent.dxf, 0), layer: getDxfValue(ent.dxf, 8) });
+      }
+    }
+
+    const layerChanges = [];
+    const bLay = new Map(before.layers.map(l => [l.name.toUpperCase(), l]));
+    const aLay = new Map(after.layers.map(l => [l.name.toUpperCase(), l]));
+    for (const [k, l] of aLay.entries()) {
+      if (!bLay.has(k)) layerChanges.push({ name: l.name, change: 'added' });
+      else if (JSON.stringify(bLay.get(k).dxf) !== JSON.stringify(l.dxf)) layerChanges.push({ name: l.name, change: 'modified' });
+    }
+    for (const [k, l] of bLay.entries()) {
+      if (!aLay.has(k)) layerChanges.push({ name: l.name, change: 'deleted' });
+    }
+
+    const sysvarChanges = [];
+    const trackVars = ['CMDECHO', 'OSMODE', 'CLAYER', 'SELECTIONCYCLING', 'PEDITACCEPT', 'FILEDIA', 'EXPERT', 'DIMTIH', 'DIMTOH', 'DYNPROMPT', 'PICKFIRST', 'COPYMODE', 'CTAB', 'TILEMODE'];
+    for (const k of trackVars) {
+      const bv = before.sysvars.get(k);
+      const av = after.sysvars.get(k);
+      if (JSON.stringify(bv) !== JSON.stringify(av)) {
+        sysvarChanges.push({ name: k, before: bv, after: av });
+      }
+    }
+
+    return { added, deleted, modified, layerChanges, sysvarChanges };
+  }
+
+  /**
+   * Serialize lightweight visual scene for Canvas rendering (works in Web Worker postMessage!).
+   */
+  toRenderScene() {
+    const layers = {};
+    for (const l of this.tables.LAYER.values()) {
+      const flags = getDxfValue(l.dxf, 70) || 0;
+      const color = getDxfValue(l.dxf, 62) ?? 7;
+      layers[l.name] = {
+        name: l.name,
+        color: Math.abs(color),
+        off: color < 0,
+        frozen: (flags & 1) === 1,
+        locked: (flags & 4) === 4,
+        plottable: (getDxfValue(l.dxf, 290) ?? 1) !== 0,
+        linetype: getDxfValue(l.dxf, 6) || 'Continuous'
+      };
+    }
+
+    const blocks = {};
+    for (const b of this.tables.BLOCK.values()) {
+      if (b.isLayout) continue;
+      blocks[b.name] = {
+        name: b.name,
+        basePoint: b.basePoint,
+        isXref: b.isXref,
+        xrefPath: b.xrefPath,
+        xrefState: b.xrefState,
+        isDynamic: b.isDynamic,
+        visibilityStates: b.visibilityStates ? [...b.visibilityStates] : null,
+        evalGraph: cloneEvalGraph(b.evalGraph),
+        entities: b.entities.filter(e => !e.deleted && !e.isBlockParamEntity).map(e => ({ id: e.id, handle: e.handle, dxf: cloneDxfPairs(e.dxf) }))
+      };
+    }
+
+    const activeEnts = this.entities
+      .filter(e => !e.deleted && !e.parentId)
+      .sort((a, b) => a.drawOrder - b.drawOrder)
+      .map(e => {
+        const isInsert = getDxfValue(e.dxf, 0) === 'INSERT';
+        const blk = isInsert ? this.tables.BLOCK.get((e.effectiveName || getDxfValue(e.dxf, 2) || '').toUpperCase()) : null;
+        const evalRes = (isInsert && blk && blk.isDynamic) ? evaluateInsertToWorldDxf(this, e) : null;
+        return {
+          id: e.id,
+          handle: e.handle,
+          space: e.space,
+          drawOrder: e.drawOrder,
+          dxf: cloneDxfPairs(e.dxf),
+          effectiveName: e.effectiveName,
+          dynamicProps: e.dynamicProps ? e.dynamicProps.map(p => ({ ...p })) : (blk?.isDynamic ? buildDynamicPropsForBlock(blk) : null),
+          evaluatedEntities: evalRes ? evalRes.entities : null,
+          grips: evalRes ? evalRes.grips : null,
+          subentities: e.subentities ? e.subentities.map(sid => {
+            const s = this.entityMap.get(sid);
+            return s && !s.deleted ? { id: s.id, dxf: cloneDxfPairs(s.dxf) } : null;
+          }).filter(Boolean) : null
+        };
+      });
+
+    return {
+      space: this.getSysvar('TILEMODE') === 1 ? 'Model' : (this.getSysvar('CTAB') || 'Layout1'),
+      clayer: this.getSysvar('CLAYER'),
+      ucs: this.getUcs(),
+      selectedIds: [...this.impliedSelection],
+      layouts: [...this.layouts.keys()],
+      layers,
+      blocks,
+      entities: activeEnts
+    };
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "generatedAt": "2026-12-23T21:30:22.245Z",
+  "totalPatches": 8,
+  "verifiedPatches": 8,
+  "allVerified": true,
+  "note": "Patches are stored strictly in lab/autolisp/patches/ and applied in memory only. Tracked repo source files under public/ remain completely unmodified.",
+  "patches": [
+    {
+      "command": "CAPP",
+      "patchFile": "lab/autolisp/patches/CAPP.patch",
+      "verified": true,
+      "targets": [
+        {
+          "file": "public/downloads/autolisp/commands/CAPP.lsp",
+          "scope": "single",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "LISP DEFECT (Finding #2): CAPP dropped appended text on TEXT target (\"first line note\") and deleted source"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        },
+        {
+          "file": "public/downloads/autolisp/EASYTEXT.lsp",
+          "scope": "suite",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "LISP DEFECT (Finding #2): CAPP dropped appended text on TEXT target (\"first line note\") and deleted source"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        }
+      ]
+    },
+    {
+      "command": "CHORD",
+      "patchFile": "lab/autolisp/patches/CHORD.patch",
+      "verified": true,
+      "targets": [
+        {
+          "file": "public/downloads/autolisp/commands/CHORD.lsp",
+          "scope": "single",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "LISP DEFECT (Finding #3): CHORD deleted closed polyline instead of skipping it because (= (vlax-get obj 'Closed) :vlax-true) evaluates (= -1 :vlax-true) -> nil"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        },
+        {
+          "file": "public/downloads/autolisp/EASYEDIT.lsp",
+          "scope": "suite",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "LISP DEFECT (Finding #3): CHORD deleted closed polyline instead of skipping it because (= (vlax-get obj 'Closed) :vlax-true) evaluates (= -1 :vlax-true) -> nil"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        }
+      ]
+    },
+    {
+      "command": "LQSELA",
+      "patchFile": "lab/autolisp/patches/LQSELA.patch",
+      "verified": true,
+      "targets": [
+        {
+          "file": "public/downloads/autolisp/commands/LQSELA.lsp",
+          "scope": "single",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "LISP DEFECT (Finding #4): LQSELA selected entity on locked layer C-LOCKED (ES:layer-visible-p omits bit 4 check)"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        },
+        {
+          "file": "public/downloads/autolisp/EASYSELECT.lsp",
+          "scope": "suite",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "LISP DEFECT (Finding #4): LQSELA selected entity on locked layer C-LOCKED (ES:layer-visible-p omits bit 4 check)"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        }
+      ]
+    },
+    {
+      "command": "PLOUTLINE",
+      "patchFile": "lab/autolisp/patches/PLOUTLINE.patch",
+      "verified": true,
+      "targets": [
+        {
+          "file": "public/downloads/autolisp/commands/PLOUTLINE.lsp",
+          "scope": "single",
+          "hunks": 3,
+          "before": {
+            "status": "FAIL",
+            "unmatchedEndUndoCount": 1,
+            "undoDepth": 0,
+            "reason": "unmatchedEndUndoCount=1 on cancel before vla-StartUndoMark"
+          },
+          "after": {
+            "status": "PASS",
+            "unmatchedEndUndoCount": 0,
+            "undoDepth": 0,
+            "reason": "Clean cancel (unmatchedEndUndoCount=0, undoDepth=0)"
+          },
+          "flipped": true
+        },
+        {
+          "file": "public/downloads/autolisp/EASYEDIT.lsp",
+          "scope": "suite",
+          "hunks": 3,
+          "before": {
+            "status": "FAIL",
+            "unmatchedEndUndoCount": 1,
+            "undoDepth": 0,
+            "reason": "unmatchedEndUndoCount=1 on cancel before vla-StartUndoMark"
+          },
+          "after": {
+            "status": "PASS",
+            "unmatchedEndUndoCount": 0,
+            "undoDepth": 0,
+            "reason": "Clean cancel (unmatchedEndUndoCount=0, undoDepth=0)"
+          },
+          "flipped": true
+        }
+      ]
+    },
+    {
+      "command": "PSFR",
+      "patchFile": "lab/autolisp/patches/PSFR.patch",
+      "verified": true,
+      "targets": [
+        {
+          "file": "public/downloads/autolisp/commands/PSFR.lsp",
+          "scope": "single",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "ERROR: Automation Error. On locked layer (setting TEXTSTRING) (public/downloads/autolisp/commands/PSFR.lsp:81)"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        },
+        {
+          "file": "public/downloads/autolisp/EASYTEXT.lsp",
+          "scope": "suite",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "ERROR: Automation Error. On locked layer (setting TEXTSTRING) (public/downloads/autolisp/EASYTEXT.lsp:2881)"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        }
+      ]
+    },
+    {
+      "command": "RADLEN",
+      "patchFile": "lab/autolisp/patches/RADLEN.patch",
+      "verified": true,
+      "targets": [
+        {
+          "file": "public/downloads/autolisp/commands/RADLEN.lsp",
+          "scope": "single",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "[RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)] Scenario \"RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)\" crashed: bad argument type: numberp: nil (rtos)"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        },
+        {
+          "file": "public/downloads/autolisp/EASYANNO.lsp",
+          "scope": "suite",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "[RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)] Scenario \"RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)\" crashed: bad argument type: numberp: nil (rtos)"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        }
+      ]
+    },
+    {
+      "command": "SUPERBREAK",
+      "patchFile": "lab/autolisp/patches/SUPERBREAK.patch",
+      "verified": true,
+      "targets": [
+        {
+          "file": "public/downloads/autolisp/commands/SUPERBREAK.lsp",
+          "scope": "single",
+          "hunks": 4,
+          "before": {
+            "status": "FAIL",
+            "reason": "LISP DEFECT (Finding #1): expected 4 corner+intersection broken curb segments, got 2 because (boundp '*bac:piece-collector*) is nil when bound to '()"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        },
+        {
+          "file": "public/downloads/autolisp/EASYEDIT.lsp",
+          "scope": "suite",
+          "hunks": 4,
+          "before": {
+            "status": "FAIL",
+            "reason": "LISP DEFECT (Finding #1): expected 4 corner+intersection broken curb segments, got 2 because (boundp '*bac:piece-collector*) is nil when bound to '()"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        }
+      ]
+    },
+    {
+      "command": "TXTMRG",
+      "patchFile": "lab/autolisp/patches/TXTMRG.patch",
+      "verified": true,
+      "targets": [
+        {
+          "file": "public/downloads/autolisp/commands/TXTMRG.lsp",
+          "scope": "single",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "[TXTMRG preserves sources when *txtmrg:delete* is nil] Keep mode must not delete sources"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        },
+        {
+          "file": "public/downloads/autolisp/EASYTEXT.lsp",
+          "scope": "suite",
+          "hunks": 1,
+          "before": {
+            "status": "FAIL",
+            "reason": "[TXTMRG preserves sources when *txtmrg:delete* is nil] Keep mode must not delete sources"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "All calibrated assertions & scenarios passed"
+          },
+          "flipped": true
+        }
+      ]
+    }
+  ]
+}

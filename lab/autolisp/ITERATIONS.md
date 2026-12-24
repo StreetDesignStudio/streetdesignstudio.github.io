@@ -1,0 +1,236 @@
+# SDS AutoLISP Test Lab — Browser QA & Improvement Log
+
+Each pass exercises the live lab in a real browser as a first-time CAD user across **1440 px**, **768 px**, and **390 px** (light and dark themes), records the 10 worst faults in function, truthfulness, and visual polish, fixes them, and reruns the full CLI test suite and mutation suite.
+
+---
+
+## Improvement Pass 1
+
+### Before (Observed in Live Browser Audit)
+- **Console errors:** `TypeError: Cannot read properties of undefined (reading '0')` at `ui/canvas.mjs:735` (and standalone HTML line 13182) on every drawing load and post-run render.
+- **Overflow:** 0 px horizontal overflow across 1440 / 768 / 390 px on all four pages.
+- **10 Worst Faults Identified:**
+  1. **[Blocker / Canvas]** `ui/canvas.mjs:735` read `ucs.origin` / `ucs.xDir` / `ucs.yDir` instead of `database.getUcs()`'s `{ org, xdir, ydir }`, crashing every canvas render and leaving Before/After, Drafting Desk, Test Wall Replay, and Standalone canvases blank (`0 entities`).
+  2. **[Truthfulness]** Passing commands (`TEXTFLIP`, `RADTAG`) showed false red `FAIL` banners in Command Bench because the post-run canvas render threw inside the `try` block after the engine returned `PASS`.
+  3. **[Interactive / DCL]** `LAYCB` interactive mode hung before opening its HTML DCL modal (because `handlePrompt` called `canvas.setScene` first, crashing before `showDclModal()`), and the Stop button failed to release disabled controls.
+  4. **[Drafting Desk]** Layers (`0 layers`) and Active Layout dropdowns stayed blank and canvas click-to-inspect Properties could not function due to the initial canvas render exception.
+  5. **[Debugger]** Breakpoint hit on `BQSELA` line 40 crashed inside `onDebugPaused` -> `updateScene()` before enabling `Step into` / `Continue` or populating Variable Watch and Call Stack; reloading the same file also cleared user breakpoints.
+  6. **[Standalone Parity]** Standalone HTML inherited the `canvas.mjs` bug, left its status banner stale on error, and omitted tabbed Layers & Properties panels in its Drafting Desk mode.
+  7. **[Test Wall Clarity]** `All Files (143)` displayed bare filenames (`CAD-TOOLS.lsp`, `DYNBUILD.lsp`) twice without distinguishing `(current)` vs `(pre-migration)`.
+  8. **[Mobile / Tablet Usability]** On Test Wall (`<= 1040px`), clicking a cell updated the detail panel ~2,700–5,600 px further down with no scroll or jump-back affordance.
+  9. **[Mobile Usability]** On Command Bench (`390px`), all 11 group filter chips expanded vertically and pushed the Before/After canvases down to `y=1697px`.
+  10. **[Visual Polish]** `<button class="sds-nav-link">` in Standalone HTML inherited faint default button tinting when inactive; layout `<select>` elements rendered visually empty before drawing load; canvases lacked a CAD scale bar like LineLab.
+
+### Fixes Applied
+1. Fixed `ui/canvas.mjs` `_drawGrid()` to accept `ucs.org || ucs.origin`, `ucs.xdir || ucs.xDir`, and `ucs.ydir || ucs.yDir`, and added a crisp bottom-right graphic scale bar (`_drawScaleBar`) matching SDS LineLab/BlockLab conventions.
+2. Isolated post-run canvas rendering in `bench.html` so a canvas warning can never overwrite an engine `PASS`/`FAIL`/`UNSUPPORTED` verdict.
+3. Guarded `canvas.setScene` inside `ui/shared-ui.mjs` `handlePrompt()` so DCL modals always launch cleanly, and tightened `LabClient.stop()` + UI Stop handlers in `bench.html` and `desk.html` to immediately release prompts, paused debugger state, and Run buttons.
+4. Pre-populated `Model` in layout dropdowns across `bench.html` and `desk.html`.
+5. Fixed `desk.html` `onDebugPaused` (updates ribbon badge to `Paused · line N`, safely repaints canvas, enables Step/Continue, populates Watch & Stack) and preserved breakpoints when re-running the currently loaded `.lsp` file.
+6. Added full tabbed **Layers**, **Properties** (click-entity DXF inspector), and **Code & Debug** panels inside the Standalone single-file HTML Drafting Desk (`scripts/build-packages.mjs`).
+7. Disambiguated `CAD-TOOLS.lsp (current)` / `(pre-migration)` and `DYNBUILD.lsp (current)` / `(pre-migration)` in `wall.html` `All Files (143)` view.
+8. Added smooth auto-scroll to `#drillPanel` and an `↑ Back to grid` button on viewports `<= 1040px` in `wall.html`.
+9. Converted the 11 group filter chips on `bench.html` (`<= 768px`) to a compact single-row horizontal scroll strip and tightened mobile catalog height to keep canvases high above the fold.
+10. Set explicit `background: transparent; cursor: pointer;` on `.sds-nav-link` in `ui/sds-lab.css` for crisp contrast on button tabs.
+
+### After Pass 1 (CLI Verification)
+- Full corpus test suite (`node lab/autolisp/run.mjs --all`): **143 files** (`126 PASS`, `7 FAIL`, `10 UNSUPPORTED`, `0 NOT_RUN`), **130 single commands** (`121 PASS`, `4 FAIL`, `5 UNSUPPORTED`), **0 suite parity diffs**.
+- Mutation suite (`node lab/autolisp/tests/mutation-suite.mjs`): **30/30 (100%) caught**.
+- Standalone HTML & 4 skill packages rebuilt and passed zero-URL offline audit & CLI smoke test.
+
+---
+
+## Improvement Pass 2
+
+### Before (Observed in Live Browser Audit After Pass 1 Fixes)
+- **Console errors:** 0 on Overview, Command Bench, Test Wall, and initial load of Drafting Desk & Standalone HTML; clicking any Layer Freeze/Thaw button threw `TypeError: session.db.setDxfField is not a function` in `desk.html` and `standalone.html`.
+- **Overflow:** 0 px overflow on Overview, Drafting Desk, Test Wall, and Standalone HTML at all three widths; **+132.67 px horizontal overflow** on Command Bench at `390x844`.
+- **10 Worst Faults Identified:**
+  1. **[Critical / Layers]** `worker.mjs` `SET_LAYER_PROP` called nonexistent `session.db.setDxfField(...)`, breaking Layer Freeze/Thaw, On/Off, and Lock/Unlock in both Drafting Desk and Standalone HTML.
+  2. **[Critical / CAD UX]** Drafting Desk initial load appeared blank (showing only UCS axes + scale bar) until the user manually clicked **Extents**, because initial `zoomExtents` ran before ResizeObserver settled.
+  3. **[High / Geometry Framing]** `canvas.mjs` `_entityBounds()` used full-circle `center ± radius` bounds for `ARC` entities, so a `R=250'` roadway curve at `y=24` stretched bounds up to `y=524` (`200 ft` scale bar), shrinking `street-plan.dxf` and `curves-and-intersections.dxf` into a tiny corner.
+  4. **[High / Mobile Overflow]** Command Bench overflowed horizontally to `522.67px` at `390x844` because mobile grid tracks used `1fr` (`minmax(auto, 1fr)`) instead of `minmax(0, 1fr)` and `.run-toolbar .sds-select` expanded to long option labels.
+  5. **[Medium / Standalone Desk]** Inline `style="display:flex"` on `#saPaneDebug` overrode `[hidden]`, keeping Debug controls visible beneath Layers; Standalone Desk also lacked Space switcher, Street Plan default, and full click-to-inspect Properties.
+  6. **[Medium / Canvas Text Framing]** `TEXT` / `MTEXT` bounding boxes lacked padding for multiline/flipped text, clipping `"second line note"` on the left edge of `TEXTFLIP` canvases.
+  7. **[Medium / HUD Accuracy]** Switching Active Layout to `Layout1` in Drafting Desk drew Paper Space viewports accurately, but the bottom-left HUD label stayed `"Model"` until the pointer moved.
+  8. **[Medium / Standalone Test Wall Parity]** Standalone Test Wall lacked the `Commands (130)` / `All Files (143)` switcher, exact single-command summary counts, and an explicit `"Replay live in browser"` button in a detail card.
+  9. **[Low / Mobile Above-the-Fold]** On `390x844` Command Bench, the expanded catalog and card pushed the Before/After canvases below the first screenfold.
+  10. **[Low / Visual Polish]** `.sds-nav-link` background transition briefly flashed low-contrast colors during mode swaps, and oversized ARC bounds made curves in `curves-and-intersections.dxf` appear as specks.
+
+### Fixes Applied
+1. Replaced `session.db.setDxfField` in `ui/worker.mjs` `SET_LAYER_PROP` with a direct DXF pair updater supporting `frozen`, `locked`, `off`, and `current`.
+2. Added `_userNavigated` tracking in `ui/canvas.mjs` so `resize()` automatically calls `zoomExtents(true)` as initial layout settles, plus a `requestAnimationFrame` refit in `desk.html` `initDrawing()`.
+3. Replaced circle-box `ARC` bounds in `ui/canvas.mjs` `_entityBounds()` with exact mathematical swept-arc bounds (start point, end point, and only cardinal angles `0°, 90°, 180°, 270°` actually swept by the arc).
+4. Changed mobile grid columns in `bench.html` to `minmax(0, 1fr)`, constrained `.run-toolbar .sds-select` to `max-width: 100%; min-width: 0`, and enforced `min-width: 0; max-width: 100%` on catalog/workbench containers.
+5. Added `[hidden] { display: none !important; }` globally in `ui/sds-lab.css` and added Fixture selector, Space switcher (`Model`/`Layout1`/`Sheet-01`), Street Plan default, and richer entity Properties table to Standalone Drafting Desk (`scripts/build-packages.mjs`).
+6. Added generous horizontal/vertical padding to `TEXT`/`MTEXT` bounds in `ui/canvas.mjs` `_entityBounds()` so flipped or rotated labels never clip.
+7. Updated `desk.html` `updateScene()` to refresh `#deskHud` space text immediately on every layout switch.
+8. Added `Commands (130)` / `All Files (143)` toggle, aligned summary metrics, and interactive detail card + `"Replay live in browser"` button to Standalone Test Wall.
+9. Added a collapsible mobile `"Browse commands"` bar on `bench.html` (`<= 768px`) that starts collapsed on phones so the active command and Before/After canvases sit right near the top of the screen.
+10. Removed background color transition flash on `.sds-nav-link` for crisp, instantaneous tab switching.
+
+### After Pass 2 (CLI Verification)
+- Full corpus test suite (`node lab/autolisp/run.mjs --all`): **143 files** (`126 PASS`, `7 FAIL`, `10 UNSUPPORTED`, `0 NOT_RUN`), **130 single commands** (`121 PASS`, `4 FAIL`, `5 UNSUPPORTED`), **0 suite parity diffs**.
+- Mutation suite (`node lab/autolisp/tests/mutation-suite.mjs`): **30/30 (100%) caught**.
+- Standalone HTML & 4 skill packages rebuilt and passed zero-URL offline audit & CLI smoke test.
+
+---
+
+## Improvement Pass 3
+
+### Before (Observed in Live Browser Audit After Pass 2 Fixes)
+- **Console errors:** **0** across Overview, Command Bench, Drafting Desk (including Layer Freeze/Thaw), Test Wall, and Standalone HTML.
+- **Network 404s:** **0** everywhere; **0 external network requests** in Standalone HTML.
+- **Serious functional faults:** **0** (interactive prompts, DCL modals, Stop button, Layer Freeze/Thaw, Layout switching + HUD sync, Properties inspection, Breakpoints/Step/Continue/Watch/Stack, Live Test Wall Replay, and Standalone offline mode all passed).
+- **Remaining Framing & Responsive Polish Items Identified:**
+  1. **`ui/canvas.mjs` radian vs. degree double-conversion on `ARC`, `INSERT`, `TEXT`:** `DrawingDatabase` stores DXF group `50` and `51` angles in radians (matching AutoCAD `entget`), but `canvas.mjs` multiplied them by `π/180` a second time — shrinking `curves-and-intersections.dxf` quarter-circle arcs into tiny dots, misplacing `street-plan.dxf` `ARC 12F` (`R=250'`) into the upper-right quadrant (squishing Street Plan into the lower-left), and keeping CA MUTCD pavement arrow inserts vertical instead of rotated `-90°` along the travel lane.
+  2. **`ui/canvas.mjs` backward-text (`71 & 2`) bounds:** `"second line note"` in `text-and-leaders.dxf` extends leftward from its insertion point (`71 = 2`), so left-only positive-X bounds clipped it at the left viewport edge.
+  3. **`bench.html` `390x844` horizontal overflow (`+132.67 px`):** Flex-item `<select id="selFixture">` without an explicit clamped width on desktop/mobile expanded to the length of its longest `<option>` text.
+
+### Fixes Applied
+1. Updated `ui/canvas.mjs` (`_entityBounds`, `_computeSnap`, and `_drawEntity`) to read group `50`/`51` directly in radians for `ARC`, `INSERT`, and `TEXT`/`MTEXT` — rendering full quarter-circle arcs, true roadway curb returns, full-viewport Street Plan framing, and accurately oriented CA MUTCD pavement arrows.
+2. Updated `ui/canvas.mjs` `_entityBounds()` for `TEXT`/`MTEXT` to transform all 4 rotated/flipped corners (respecting DXF `71` backward bit `2` and upside-down bit `4`), eliminating left-edge clipping on `TEXTFLIP`.
+3. Clamped `.run-toolbar .sds-select` width (`width: 250px; flex: 0 1 250px` on desktop, `width: 100%; flex: 1 1 100%` on mobile `<= 640px`) plus `max-width: 100%; overflow: hidden` on `.cmd-card` in `bench.html`.
+4. Rebuilt Standalone HTML and all 4 skill packages (`node lab/autolisp/scripts/build-packages.mjs`).
+
+### After Pass 3 (Final Verification)
+- **Console errors:** **0** across all 5 entry points (`index.html`, `bench.html`, `desk.html`, `wall.html`, `sds-autolisp-lab-standalone.html`).
+- **Network 404s:** **0** across all pages; **0 external network requests** in Standalone HTML.
+- **Horizontal overflow:** **0 px** at `1440x900`, `768x1024`, and `390x844` across all pages (including `bench.html` `374.67 <= 390`).
+- **Visual framing:** `TEXTFLIP` shows unclipped `"second line note"`, `RADTAG` renders all 3 quarter-circle arcs with 3 green radius labels (`R=15'`, `R=25'`, `R=20'`), `desk.html` opens directly on a full-viewport Street Plan with horizontal CA MUTCD arrows and `R=250'` roadway curve, and `wall.html` live replay renders `SUPERBREAK` before/after curves cleanly with honest `FAIL` diagnosis.
+- **Remaining serious faults:** **None.**
+- **CLI verification:** 143/143 files accounted (`126 PASS`, `7 FAIL`, `10 UNSUPPORTED`, `0 NOT_RUN`), 130 single commands (`121 PASS`, `4 FAIL`, `5 UNSUPPORTED`, `0 NOT_RUN`), 0 suite parity diffs, **30/30 (100%)** mutation catch rate.
+
+---
+
+## Improvement Pass 4 — Mega Refinement, Universal AutoLISP Engine & Robustness Stress Tests
+
+### Engine & Architecture Refinements
+1. **Universal AutoLISP / Visual LISP Library Expansion (`~300+` functions):** Added `atoms-family`, `defun-q-list-ref`/`set`, `acad_strlsort`, `acad_colordlg`, `cvunit`, geometric `osnap`, `getorient`, `getcname`, `getcfg`/`setcfg`, `dictadd`/`dictremove`/`dictrename` + `entmake` `DICTIONARY`/`XRECORD`, `nentselp` (with 4×4 matrix), `ssnamex`, `read-char`/`write-char`, `vl-file-copy`/`rename`/`systime`, `vl-consp`, `vl-list*`, `vl-list-length`, `vl-symbolp`/`vl-symbol-value`, `vl-string-elt`/`mismatch`/`position`, `vl-member-if`/`if-not`, `vl-bt`, `vl-bb-ref`/`set`, isolated in-memory `vl-registry-*`, `vlax-ldata-*`, `vlax-2d-point`, `vlax-tmatrix`, `vlax-list->safearray`, `vlax-dump-object`, `vlax-curve-getSecondDeriv`/`isPlanar`/`isPeriodic`/`getClosestPointToProjection`, and DCL image tile primitives.
+2. **ActiveX Entity Creation & Transforms:** Added all 16 `vla-Add*` methods on ModelSpace/PaperSpace/Block (`AddLine`, `AddCircle`, `AddArc`, `AddLightWeightPolyline`, `AddPolyline`, `AddPoint`, `AddEllipse`, `AddSpline`, `AddText`, `AddMText`, `AddMLeader`, `AddDimAligned`, `AddDimRotated`, `AddRay`, `AddXline`, `AddHatch`) plus `vla-TransformBy` (4×4 affine matrix), `vla-Rotate`, `vla-ScaleEntity`, `vla-Mirror`, `vla-ArrayRectangular`, `vla-ArrayPolar`, `vla-GetBulge`/`SetBulge`, `vla-GetWidth`/`SetWidth`, `vla-AddVertex`, `vla-Highlight`, `vla-PurgeAll`, and `vla-SendCommand`.
+3. **Native AutoCAD Commands (`86+` state machines):** Added `ARC`, `RECTANG`, `POLYGON`, `ELLIPSE`, `SPLINE`, `POINT`, `TEXT`/`DTEXT`, `MTEXT`, `DONUT`, `XLINE`, `RAY`, `SOLID`, `HATCH`, `BOUNDARY`, `DIMLINEAR`, `DIMRADIUS`, `DIMDIAMETER`, `DIMANGULAR`, `LEADER`, `MVIEW`, `MIRROR`, `OFFSET`, `TRIM`, `FILLET`, `CHAMFER`, `STRETCH`, `LENGTHEN`, `DIVIDE`, `MEASURE`, `ARRAY`, `ALIGN`, `CHANGE`, `MATCHPROP`, `PASTECLIP`, `PASTEORIG`, `PURGE`, `LAYOUT`, `TEXTTOFRONT`, `HATCHTOBACK`, `OVERKILL`, `BURST`, and `FLATTEN`.
+4. **Authentic AutoCAD ASCII DXF Round-Trip:** Upgraded `dxf.mjs` to emit angles in degrees on export and convert degrees -> radians on import (matching Autodesk DXF specification) with full XData (`1001`–`1071`), `APPID`, and header variables; regenerated all 4 fixtures.
+5. **Bugs Caught & Fixed by Torture Tests:**
+   - Fixed `selection.mjs` recursive list unwrapping so XData filters `(-3 ("MYAPP"))` match accurately, and added exact geometric circle-vs-box / circle-vs-fence checks for `_C` and `_F`.
+   - Fixed `geometry.mjs` `extractLwPolyVerts` header pre-scan so polyline constant width (`43`) applies regardless of DXF pair order.
+   - Fixed `builtins.mjs` `GRREAD`/`GRDRAW` live browser protocol (`type`/`point`/`key` + `kind: 'LINE'`) for real-time interactive drag previews.
+   - Hardened `vl-catch-all-apply` to never swallow `StepLimitError`.
+   - Strengthened `RADLEN` calibrated test spec to assert exact hand-calculated arc lengths (`23.56`, `31.42`, `39.27` ft) across both `ARC` and bulged `LWPOLYLINE`.
+6. **Online Live Authoring Workbench (`desk.html` + Standalone HTML):** Added `Edit / Write .LSP`, `New .LSP` template, `Load & Run`, `Save .LSP`, line-numbered syntax error banners, and `ArrowUp`/`ArrowDown`/`Tab` command-line autocomplete + command history.
+
+### Verification Results After Pass 4
+- **Full Corpus (`run.mjs --all`):** 143 files (`126 PASS`, `7 FAIL`, `10 UNSUPPORTED`, `0 NOT_RUN`), 130 single commands (`121 PASS`, `4 FAIL`, `5 UNSUPPORTED`), **0 suite parity diffs**.
+- **Engine Conformance & Torture Suite (`tests/engine-conformance.mjs`):** **50/50 (100%) PASS** (including 500-entity creation/DXF export in ~53 ms and 1,000-entity DXF round-trip in ~52 ms).
+- **Universal Edge-Case Matrix (`tests/edge-case-matrix.mjs`):** **605/605 (100%) PASS** across all 121 passing SDS commands × 5 checks (empty drawing, cancel prompt 1, cancel prompt 2, locked-layer safety, rotated 30° + translated UCS).
+- **Expanded Mutation Suite (`tests/mutation-suite.mjs`):** **52/52 (100%) CAUGHT** across all 8 suites.
+- **Browser QA Stress Pass 4:** **0 console errors**, **0 network 404s**, **0 px overflow** at `1440×900` and `390×844`, live `MYTOOL` authoring (`vla-AddCircle` + `vla-AddText`), malformed syntax line reporting, infinite-loop step-limit protection (`250001 steps`), keyboard autocomplete/history, `RADTAG` & `TXTMRG` visual verification, Test Wall 8-KPI display, and Standalone HTML live editor (`0 external network requests`) all passed.
+
+---
+
+## Improvement Pass 5 — Round 2 Hardening, Native Desk Commands, System Dark, Mobile Header & Proof Surfaces
+
+### Before Pass 5 (Round 2 Engine/Test/UI Overhaul + Live Browser Audit)
+Following the independent Round 2 review, the engine, test suite, mutator, patch verification, and UI were substantially hardened before running Browser QA Pass 5 across `1440×900`, `768×1024`, and `390×844` in dark and light themes:
+- **Engine & Conformance Hardening:** Fixed `wcmatch` comma-OR with per-clause `~`; enforced 32-bit signed integer wrap-around (`+ - * / 1+ 1- abs`), strict `if`/`setq`/`while`/`repeat` arity, and Autodesk `vl-sort` equal-element deduplication (`vl-sort-i` retains duplicates); removed silent no-ops (`BLOCK.RELOAD`, `-XREF _Reload/_Unload/_Attach/_Overlay/_Bind`, `vla-SendCommand`, `vla-Close`, `BOUNDARY`, `DISCARD`, `slide_image`); modeled real `ZOOM E/A/O/W/C`, `PLAN`, `QSAVE` VFS write, `PEDIT` in-place join, `EXTEND` 2-vertex `LWPOLYLINE`, partial `entmod` merge, and unified `read-line`/`read-char` cursors; added **159 official Autodesk AutoLISP Reference cases** (`209/209 PASS` total).
+- **Real Proof & Seeded Random Mutation Testing:** Replaced hand-picked `30/30` / `52/52` metrics with a deterministic seeded random one-token mutator (`seed=20261223`, up to 8 mutations/command, **372/888 = 41.9%**, **0 zero-catch commands** across 115 passing commands vs. baseline `256/940 = 27.2%` with 26 zero-catch commands) and generated `MUTATION-REVIEW.md`; strengthened all weak specs with exact entity handle/coordinate/layer/view assertions; upgraded `run.mjs` edge cases (`236/236 PASS`, `0 FAIL`, `224` explicit documented exemptions) to never ignore `UNSUPPORTED`/`ERROR`/`STEP_LIMIT`; upgraded suite parity to full-database + selection + 15-sysvar + output comparison (**0 diffs**); ensured `DYNBUILD`/`DYNTEST`/`DYNONE` never pass on `0 processed` (`UNSUPPORTED: COMMAND:-BEDIT`); discovered **3 new SDS LISP defects** (`PSFR`, `RADLEN`, `TXTMRG` — 8 total in `FINDINGS.md`) and created **8 verified unified `.patch` files** in `lab/autolisp/patches/` (**16/16** single & suite targets flipped `FAIL → PASS`).
+- **UI Upgrades Audited in Pass 5:** Interactive native AutoCAD commands in Drafting Desk (`LINE`, `PLINE`, `CIRCLE`, `ARC`, `RECTANG`, `MOVE`, `COPY`, `ROTATE`, `SCALE`, `MIRROR`, `OFFSET`, `FILLET`, `CHAMFER`, `TRIM`, `EXTEND`, `ERASE`, `ZOOM`, `UCS`, `LAYER`, `UNDO`, etc.); automatic system dark-theme preference on first load; single-row `48px` phone header with accessible Menu drawer (`390×844`); Command Bench drop-zone moved below Before/After drawings (both canvases fit cleanly above `y=772px` at `1440×900` with zero scrolling); per-`PASS` proof details and seeded random mutation rates across all views.
+
+### 7 NEW Faults Caught in Pass 5 Live Browser Audit
+1. **[Critical / Native Commands]** Completing any native CAD command (`LINE`, `CIRCLE`, `RECTANG`, `UNDO`, `BEDIT`) in `desk.html` or `standalone.html` threw `TypeError: session.db.diffSnapshots is not a function` (`engine/interactive-commands.mjs` called instance method instead of static `DrawingDatabase.diffSnapshots`).
+2. **[High / Mutation Rate & Per-Command Proof]** `scripts/build-web-data.mjs` read `randomMut.catchRatePercent` and `randomMut.byCommand` instead of `randomMut.catchRatePct` and `randomMut.perCommand`, rendering `372/888 (undefined%)` on Overview/Test Wall/Standalone and omitting per-command `mut X/8` pills next to `PASS`.
+3. **[High / Truthfulness in Guided Replay]** `ui/worker.mjs` `RUN_GUIDED_SPEC` only executed the primary spec scenario and skipped `spec.extraScenarios`, causing `RADLEN` (Finding #7 `vl-sort` duplicate crash) and `TXTMRG` (Finding #8 Keep-mode deletion bug) to report false `PASS` on browser "Run sample test" / "Replay live in browser" despite failing in CLI `run.mjs`.
+4. **[Medium / Test Wall KPI]** `scripts/build-web-data.mjs` read `results.counts.edgeCases` instead of top-level `results.edgeCaseTotals`, leaving Test Wall's `Edge-case checks (0 fail)` KPI tile blank (`—`).
+5. **[Low / Desk Log Formatting]** `desk.html` command log concatenated error messages onto the previous `Command: <NAME>` line (`LINEError:`) without a separating newline.
+6. **[Low / Dark Theme Contrast]** ACI color 7 ("White/Black") layer swatches in `desk.html` were hardcoded to `#00242E`, making layers `0`, `C-CURB`, and `C-ANNO-TEXT` look black-on-dark in dark mode; `standalone.html` hardcoded all layer swatches to `#00574A`.
+7. **[Low / Dark Theme Visual Polish]** `#cmdIllBox` on `bench.html` used a stark `#E9EFEF` white container in dark mode.
+
+### Fixes Applied After Pass 5
+1. Updated `lab/autolisp/engine/interactive-commands.mjs` to import `DrawingDatabase` and call static `DrawingDatabase.diffSnapshots(beforeSnap, afterSnap)`.
+2. Fixed `lab/autolisp/scripts/build-web-data.mjs` to map `randomMut.catchRatePct`, `Object.entries(randomMut.perCommand)`, and `results.edgeCaseTotals`.
+3. Upgraded `lab/autolisp/ui/worker.mjs` `RUN_GUIDED_SPEC` to execute every `extraScenario` in `spec.extraScenarios` and surface the failing scenario's exact error, before/after canvas, and diff whenever any scenario fails.
+4. Added smart newline guarding to `appendLog()` in `desk.html`.
+5. Switched ACI color 7 layer swatches to adaptive `var(--ink)` (light on dark, dark on light) with `--border-strong` outlines in both `desk.html` and `standalone.html`.
+6. Styled `:root[data-theme="dark"] .cmd-ill-box` in `bench.html` to `var(--surface-alt)` with subtle image brightness normalization.
+7. Rebuilt `web-bundle.json`, `sds-autolisp-lab-standalone.html`, and all 4 shareable skill packages.
+
+---
+
+## Improvement Pass 6 — Full Live Verification & Final Polish
+
+### Observed in Pass 6 Live Browser Audit (`1440×900`, `768×1024`, `390×844` · Dark & Light)
+- **Console errors:** **0** across all 5 pages (`index.html`, `bench.html`, `desk.html`, `wall.html`, `sds-autolisp-lab-standalone.html`).
+- **Network 404s:** **0** everywhere; `sds-autolisp-lab-standalone.html` issued **0 external network requests**.
+- **Horizontal overflow:** **0 px** at `1440×900`, `768×1024`, and `390×844` across all 5 pages.
+- **Mobile single-row header (`390×844`):** Measured **`48px`** height across all 5 pages (down from `160–200px`), with accessible Menu drawer opening/closing cleanly on click and `Escape`.
+- **Command Bench above-the-fold (`1440×900`):** Both `#cvBefore` and `#cvAfter` (`y: 501..771px`) and `#dropZone` (`y: 793px`, below the drawings) fit completely above `y=900px` without scrolling.
+- **All 7 Pass 5 Fixes Verified:**
+  1. Interactive `LINE`, `CIRCLE` (with live orange circle rubber-band + `R=` HUD), inline `RECTANG 5,5 25,20`, `UNDO` (`-1 deleted`), and `BEDIT` (`[UNSUPPORTED]`) all completed cleanly in `desk.html` and `standalone.html`.
+  2. Seeded random mutation rate renders **`372/888 (41.9%)`** (`0 zero-catch`) across Overview, Test Wall, and Standalone, and per-command mutation rates (`mut 2/8`, `Seeded mutations: 8/8 (100%)`) appear beside every `PASS`.
+  3. `RADLEN` and `TXTMRG` live guided tests and Test Wall replays now honestly return **`FAIL`** with exact line-level defect evidence and verified `.patch` paths.
+  4. Test Wall `Edge-case checks (0 fail)` KPI displays **`236/236`**.
+  5. Command logs separate commands and status lines cleanly.
+  6. ACI color 7 layer swatches adapt cleanly across dark and light modes.
+  7. Command Bench dark-mode illustration frame matches dark surface palette.
+- **Deep Interaction Checks Passed:** Keyboard `Tab` `:focus-visible` outlines, `LAYCB` interactive DCL modal (`C-CURB` → `OK` → `PASS`), `Export DXF` download (`drafting-desk.dxf`, `11.1 kB`), and crisp light-theme contrast across all views.
+
+### Final Minor Polish Applied After Pass 6
+1. Widened `.sa-wall-grid` minimum card track in `sds-autolisp-lab-standalone.html` (`130px → 168px`) with ellipsis overflow so long names (`CURVETOSTRAIGHT`) and per-command proof metadata never clip.
+2. Added leading newlines on `UNDO` output (`interactive-commands.mjs`) and standalone Drafting Desk `Result:` line (`scripts/build-packages.mjs`) so no log line ever concatenates onto `Command: <NAME>`.
+3. Rebuilt `web-bundle.json`, `sds-autolisp-lab-standalone.html`, and all 4 skill packages, and re-ran the full CLI suite (`run.mjs --all`, `engine-conformance.mjs`, `random-mutator.mjs`, `verify-patches.mjs`).
+
+### Final Round 2 Verified Counts
+- **Files (143):** `119 PASS`, `11 FAIL`, `13 UNSUPPORTED`, `0 NOT_RUN` (Round 1: `126 PASS`, `7 FAIL`, `10 UNSUPPORTED`).
+- **Single Commands (130):** `115 PASS`, `7 FAIL` (`CAPP`, `CHORD`, `LQSELA`, `PSFR`, `RADLEN`, `SUPERBREAK`, `TXTMRG`), `8 UNSUPPORTED` (`CB`, `RB`, `DSTTREE`, `DYNROTBLOCK`, `EXPLAYALL`, `XRL`, `XRLA`, `XRESETLAYERS`), `0 NOT_RUN`.
+- **All Commands & Aliases (260):** `233 PASS`, `7 FAIL`, `20 UNSUPPORTED`, `0 NOT_RUN`.
+- **Edge Cases:** `236/236 PASS (0 FAIL)` across `empty` (103), `cancel` (60), `locked` (47), and `rotated-ucs` (26), plus `224` documented exemptions.
+- **Full Suite Parity Diffs:** `0`.
+- **Autodesk Reference Conformance Suite:** `209/209 PASS, 0 FAIL` (159 Autodesk Reference cases with URLs + 50 engine torture cases).
+- **Seeded Random One-Token Mutations (`seed=20261223`):** `372/888 (41.9%)`, **`0` zero-catch commands** (up from `256/940 = 27.2%` with 26 zero-catch commands).
+- **Verified LISP Defect Patches (`lab/autolisp/patches/`):** `8/8 VERIFIED` (`16/16` single & suite targets flipped `FAIL → PASS`).
+- **Remaining Serious Browser Faults:** **None.**
+
+
+
+---
+
+## Improvement Pass 7 — Round 4 Readiness Board, Live Dynamic Grips & Round 3 UI Overhaul (QA Pass 1)
+
+### Major Capabilities Shipped
+- **Real Binary DWG & DXF Codec (`engine/dwg-codec.mjs`, `vendor/acad-ts.min.js` MIT):** Reads 122/122 repo `*DYN*.dwg` files (121/122 with native `ACAD_ENHANCEDBLOCK` evaluation graphs) and `DYNAMIC-SOURCE.dwg` (49/49 `DYN_FAMILIES` XRecords), writes real `AC1015` binary DWGs cross-verified with GNU LibreDWG WASM (error code 0).
+- **All 13 Driver Files Running End-to-End (`0 UNSUPPORTED` across all 143 tracked `.lsp` files):** Real ObjectDBX multi-database `CopyObjects` & `vla-WBlock`, full binary/text `ADODB.Stream` + sandboxed `startapp`, real `-XREF` Attach/Reload/VISRETAIN/dependent layers, real `EXPORTLAYOUT` viewport flattening (scale, twist, clip, VP-frozen layers), and real Block Editor (`BEDIT`, `BPARAMETER`, `BACTIONTOOL`, `-BVSTATE`, `BVSHOW`, `BVHIDE`, `BSAVE`, `BCLOSE`).
+- **Real AutoCAD Route:** Built Calibration Pack (`calibration-pack/` + `scripts/import-autocad-calibration.mjs`) and Autodesk Design Automation Adapter (`da-adapter/`, 4/4 PASS on local loopback mock).
+- **UI Overhaul Across All 3 Views (`index.html`, `bench.html`, `desk.html`, `wall.html`):**
+  - **13-File Readiness Board** placed first in all 3 views with separate `PASS (emulator)` and `PASS (AutoCAD)` (`NOT RUN`) columns; clicking any row opens its source DWG/drawing, runs the command live, shows before/after, output files, and live dynamic grips.
+  - **Live Dynamic Block Grips & Visibility Bar:** Canvas renders evaluated dynamic geometry and interactive cyan grips (Visibility ▼, Rotation ○, Linear ▷, Flip ◇) paired with a live Visibility dropdown and sliders.
+  - **Command Bench as main page (`index.html`):** `"Open in drawing"` carries drawing, command, and output into `desk.html?handoff=1`; `"Test results"` links to `wall.html`.
+  - **Plain CAD language** on main pages (removed `mut 2/8`, `zero-catch`, `XORs DXF 71 bit 4`, `seeded random mutations` from `index.html` and `desk.html`), auto-zoom to changed entities, one-line plain run summary, and **Drafting Desk docked command-line active prompt routing**.
+
+### Faults Found in Live Browser Audit (Pass 7 / QA Pass 1 — `1440×900`, `768×1024`, `390×844`, Light & Dark)
+1. **[CRITICAL]** `worker.mjs` Row #10 (`CAD-TOOLS` / `DYNEXPORT`) passed `'ARROW_EXPORT_OUT'` instead of a clean block prefix and checked for `ARROW_EXPORT_OUT.DWG` instead of `DYNBLK-ARROW-LT-DYNAMIC.dwg`, causing a false `FAIL` banner even though a valid 16 KB binary DWG was written.
+2. **[HIGH]** `desk.html` expanded Readiness Board pushed `#deskCmdIn` to `y = 1062 px` (below the `900 px` fold at `1440×900`).
+3. **[MEDIUM]** `wall.html` KPI labeled `"Real LISP defects caught"` next to `13` double-counted suite wrappers and pre-migration copies (13 failing files cover 9 distinct LISP bugs).
+4. **[MEDIUM]** Hidden `1×1 px` `<input type="file">` controls captured Tab focus invisibly on `index.html` and `desk.html`.
+5. **[LOW]** `#selFixture` retained stale fixture label after launching a Readiness Board workflow.
+6. **[LOW]** Compact replay canvas scale bar (`500 ft`) crowded narrow Before/After replay boxes on `wall.html`.
+7. **[LOW]** Minor grammar/log glitches (`"1 edges"` instead of `"1 edge"` on `wall.html`; blank Enter echoed literal `<Enter>` in `#deskLog`).
+
+---
+
+## Improvement Pass 8 & 9 — Pass 7 Fixes Verified Live (QA Pass 2 & Pass 3)
+
+### Fixes Applied
+1. Fixed `worker.mjs` `CAD-TOOLS` driver row to pass clean prefix `'SDS-'` and verify the real `DYNBLK-ARROW-LT-DYNAMIC.dwg` binary DWG + CSV manifest (`PASS`, clean `"SDS-DYNBLK-ARROW-LT-DYN"` naming).
+2. Converted `desk.html` desktop layout (`>= 1021px`) to a true `100vh` flex viewport with compact Readiness Board (`max-height: 136px`) so the Readiness Board, CAD canvas (`380.5px` expanded / `516.5px` collapsed), and docked `#deskCmdIn` (`bottom = 893px <= 900px`) all fit completely above the fold at `1440×900`.
+3. Renamed `wall.html` KPI to `"Files w/ LISP defects (9 bugs)"` for complete truthfulness.
+4. Wrapped `<input type="file">` inside `<label class="sds-btn sds-btn-sm sds-file-btn">` with `.sds-file-btn:focus-within` visible focus ring across `index.html`, `bench.html`, and `desk.html`.
+5. Synced `#selFixture` dropdown to `"Workflow: <sourceDwg>"` when running Readiness Board rows.
+6. Adapted `_drawScaleBar` max width in `canvas.mjs` to viewport width (`min(110, w * 0.34)`).
+7. Fixed singular/plural `"1 edge"` / `"1 check"` in `shared-ui.mjs` and clean newline formatting in `desk.html` `#deskLog`.
+
+### Verified Clean in Live Browser Audits (Pass 8 & Pass 9)
+- **Console errors:** `0` across `index.html`, `desk.html`, and `wall.html`.
+- **Network 404s:** `0` across all pages.
+- **Horizontal overflow:** `0 px` across all 3 pages at `1440×900`, `768×1024`, and `390×844` (Light & Dark themes).
+- **Mobile header height (`390×844`):** `48 px` single-row header with Menu toggle & Escape close.
+- **Live interactions verified:** `CAD-TOOLS` (`DYNEXPORT` PASS + real binary DWG + live Visibility dropdown + cyan grips), `DYNROTBLOCK` (`+90°` live rotation), `DYNBUILD` (`With patch` `DYNSWAP` + `LANE WORD` visibility), `EXPLAYALL` (2 downloadable layout DWGs), custom `.lsp`/`.dxf` upload + `"Open in drawing"` handoff, docked `LINE` prompt typing (`0,0` -> `25,15` -> Enter, 0 `"Unknown command"`), and keyboard Tab focus rings.
+- **Remaining Serious Faults:** **None.**

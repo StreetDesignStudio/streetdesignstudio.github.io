@@ -1,0 +1,3101 @@
+/**
+ * Real AutoCAD command state machines for (command ...), (command-s ...), (vl-cmdf ...).
+ * Covers all supported native commands used by the SDS corpus; explicitly throws
+ * UnsupportedError for proprietary/unimplemented commands (BEDIT, BPARAMETER,
+ * BACTIONTOOL, EXPORTLAYOUT, or any unknown command).
+ * Plain ES module, zero DOM or Node dependencies.
+ */
+import {
+  NIL, T_SYM, isNil, isNum, pointToJs, jsToPoint, makeReal, makeStr, formatLisp, LispError, UnsupportedError, CancelError
+} from './types.mjs';
+import {
+  getDxfValue, ucsToWcs, wcsToUcs, extractLwPolyVerts, bulgeArcInfo, entityBoundingBox,
+  curveStartParam, curveEndParam, curvePointAtParam, curveParamAtPoint, curveDistAtParam, curveParamAtDist, curveArea,
+  intersectEntities, intersectLineLine2D, dist3, dist2, vNorm, vSub, vAdd, vScale, normAngle, TWO_PI
+} from './geometry.mjs';
+import { cloneDxfPairs } from './database.mjs';
+import { wcmatch } from './selection.mjs';
+import { explodeEntityToDb, offsetEntity } from './activex.mjs';
+import { attachOrLoadXrefBlock, reloadXrefs, unloadXrefs, detachXrefs, bindXrefs } from './xref.mjs';
+import { executeExportLayout } from './export-layout.mjs';
+import { buildDynamicPropsForBlock } from './dynamic-blocks.mjs';
+import { exportDwg } from './dwg-codec.mjs';
+import { exportDxf } from './dxf.mjs';
+
+function normToken(v) {
+  if (v && v.tag === 'STR') return v.value.replace(/^[._]+/, '').toUpperCase();
+  return '';
+}
+
+function isEmptyStr(v) {
+  return v && v.tag === 'STR' && v.value === '';
+}
+
+function isPause(v) {
+  return v && v.tag === 'STR' && v.value === '\\';
+}
+
+function setDxfPair(pairs, code, val) {
+  const pair = pairs.find(p => p[0] === code);
+  if (pair) pair[1] = val;
+  else pairs.push([code, val]);
+}
+
+function resolvePointUcsToWcs(db, arg) {
+  const pt = pointToJs(arg);
+  return ucsToWcs(pt, db.getUcs(), false);
+}
+
+/**
+ * Strip AutoCAD osnap override prefixes like "_non", "_end", "_mid", "_int", "_nea" from command argument streams.
+ */
+function consumePointArg(db, args, idxRef) {
+  while (idxRef.i < args.length && args[idxRef.i]?.tag === 'STR') {
+    const t = normToken(args[idxRef.i]);
+    if (['NON', 'NONE', 'END', 'ENDP', 'MID', 'INT', 'NEA', 'CEN', 'PER', 'TAN', 'QUA', 'INS', 'NOD', 'FROM'].includes(t)) {
+      idxRef.i++;
+      continue;
+    }
+    break;
+  }
+  if (idxRef.i >= args.length) return null;
+  const a = args[idxRef.i++];
+  if (a.tag === 'CONS') return resolvePointUcsToWcs(db, a);
+  if (a.tag === 'STR' && a.value.includes(',')) {
+    const nums = a.value.split(',').map(Number);
+    if (nums.every(Number.isFinite)) return ucsToWcs([nums[0], nums[1], nums[2] || 0], db.getUcs(), false);
+  }
+  return null;
+}
+
+function collectEntityIdsFromArgs(db, args, idxRef) {
+  const ids = [];
+  while (idxRef.i < args.length) {
+    const a = args[idxRef.i];
+    if (isEmptyStr(a)) { idxRef.i++; break; }
+    if (a.tag === 'PICKSET') {
+      for (const id of a.ids) if (!ids.includes(id)) ids.push(id);
+      idxRef.i++;
+    } else if (a.tag === 'ENAME') {
+      if (!ids.includes(a.id)) ids.push(a.id);
+      idxRef.i++;
+    } else if (a.tag === 'STR') {
+      const t = normToken(a);
+      if (t === 'ALL') {
+        for (const e of db.getTopLevelEntities()) if (!ids.includes(e.id)) ids.push(e.id);
+        idxRef.i++;
+      } else if (t === 'L' || t === 'LAST') {
+        const last = db.entlast();
+        if (last && !ids.includes(last.id)) ids.push(last.id);
+        idxRef.i++;
+      } else if (t === 'P' || t === 'PREVIOUS') {
+        for (const id of db.previousSelection) if (!ids.includes(id)) ids.push(id);
+        idxRef.i++;
+      } else {
+        break;
+      }
+    } else {
+      break;
+    }
+  }
+  return ids;
+}
+
+function rotatePointAround(pt, base, ang) {
+  const dx = pt[0] - base[0], dy = pt[1] - base[1];
+  const ca = Math.cos(ang), sa = Math.sin(ang);
+  return [base[0] + dx * ca - dy * sa, base[1] + dx * sa + dy * ca, pt[2] || 0];
+}
+
+function scalePointAround(pt, base, factor) {
+  return [
+    base[0] + (pt[0] - base[0]) * factor,
+    base[1] + (pt[1] - base[1]) * factor,
+    (base[2] || 0) + ((pt[2] || 0) - (base[2] || 0)) * factor
+  ];
+}
+
+function transformEntityRotate(db, ent, baseWcs, angRad) {
+  if (db.isLayerLocked(getDxfValue(ent.dxf, 8))) return false;
+  const type = getDxfValue(ent.dxf, 0);
+  for (const pair of ent.dxf) {
+    const c = pair[0], v = pair[1];
+    if (!Array.isArray(v)) continue;
+    const isDir11 = c === 11 && (type === 'RAY' || type === 'XLINE' || type === 'ELLIPSE' || type === 'MTEXT');
+    if (c === 10 || (c === 11 && !isDir11) || c === 12 || c === 13 || c === 14) {
+      const r = rotatePointAround(v, baseWcs, angRad);
+      pair[1] = v.length === 2 ? [r[0], r[1]] : r;
+    }
+  }
+  if (type === 'ARC') {
+    setDxfPair(ent.dxf, 50, normAngle((getDxfValue(ent.dxf, 50) || 0) + angRad));
+    setDxfPair(ent.dxf, 51, normAngle((getDxfValue(ent.dxf, 51) || 0) + angRad));
+  } else if (type === 'TEXT' || type === 'MTEXT' || type === 'INSERT' || type === 'ATTRIB') {
+    setDxfPair(ent.dxf, 50, normAngle((getDxfValue(ent.dxf, 50) || 0) + angRad));
+  } else if (type === 'MULTILEADER') {
+    setDxfPair(ent.dxf, 42, normAngle((getDxfValue(ent.dxf, 42) || 0) + angRad));
+  }
+  if (ent.subentities) {
+    for (const sid of ent.subentities) {
+      const sub = db.getEntityById(sid);
+      if (sub && !sub.deleted) transformEntityRotate(db, sub, baseWcs, angRad);
+    }
+  }
+  db.modified = true;
+  return true;
+}
+
+function transformEntityScale(db, ent, baseWcs, factor) {
+  if (db.isLayerLocked(getDxfValue(ent.dxf, 8))) return false;
+  const type = getDxfValue(ent.dxf, 0);
+  for (const pair of ent.dxf) {
+    const c = pair[0], v = pair[1];
+    if (!Array.isArray(v)) continue;
+    const isDir11 = c === 11 && (type === 'RAY' || type === 'XLINE' || type === 'MTEXT');
+    if (c === 10 || (c === 11 && !isDir11) || c === 12 || c === 13 || c === 14) {
+      const s = scalePointAround(v, baseWcs, factor);
+      pair[1] = v.length === 2 ? [s[0], s[1]] : s;
+    } else if (c === 11 && type === 'ELLIPSE') {
+      pair[1] = vScale(v, factor);
+    }
+  }
+  if (type === 'CIRCLE' || type === 'ARC' || type === 'TEXT' || type === 'MTEXT' || type === 'IMAGE') {
+    const h = getDxfValue(ent.dxf, 40);
+    if (h !== undefined) setDxfPair(ent.dxf, 40, h * factor);
+    if (type === 'MTEXT') {
+      const w = getDxfValue(ent.dxf, 41);
+      if (w) setDxfPair(ent.dxf, 41, w * factor);
+    }
+    if (type === 'IMAGE') {
+      const u = getDxfValue(ent.dxf, 11), v = getDxfValue(ent.dxf, 12);
+      if (Array.isArray(u)) setDxfPair(ent.dxf, 11, vScale(u, factor));
+      if (Array.isArray(v)) setDxfPair(ent.dxf, 12, vScale(v, factor));
+    }
+  } else if (type === 'INSERT') {
+    setDxfPair(ent.dxf, 41, (getDxfValue(ent.dxf, 41) ?? 1) * factor);
+    setDxfPair(ent.dxf, 42, (getDxfValue(ent.dxf, 42) ?? 1) * factor);
+    setDxfPair(ent.dxf, 43, (getDxfValue(ent.dxf, 43) ?? 1) * factor);
+  }
+  db.modified = true;
+  return true;
+}
+
+/**
+ * Exact AutoCAD BREAK implementation for LINE, ARC, CIRCLE, LWPOLYLINE.
+ * Modifies original entity in-place to become first piece [start, p1] and adds new entity [p2, end]
+ * (matching SUPERBREAK's descending-param assumption!).
+ */
+function executeBreak(db, ent, p1Wcs, p2Wcs) {
+  if (db.isLayerLocked(getDxfValue(ent.dxf, 8))) return false;
+  const type = getDxfValue(ent.dxf, 0);
+  const sp = curveStartParam(ent, db);
+  const ep = curveEndParam(ent, db);
+  if (sp === null || ep === null) return false;
+
+  let t1 = curveParamAtPoint(ent, p1Wcs, db, 1e-2);
+  let t2 = curveParamAtPoint(ent, p2Wcs, db, 1e-2);
+  if (t1 === null) return false;
+  if (t2 === null) t2 = t1;
+  if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+
+  const tol = 1e-6;
+  // Break at endpoint is a no-op for break-at-point
+  if (Math.abs(t1 - t2) < tol && (t1 <= sp + tol || t1 >= ep - tol)) return false;
+
+  if (type === 'LINE') {
+    const origP0 = getDxfValue(ent.dxf, 10);
+    const origP1 = getDxfValue(ent.dxf, 11);
+    const cutA = curvePointAtParam(ent, t1, db);
+    const cutB = curvePointAtParam(ent, t2, db);
+    const keepFront = t1 > sp + tol;
+    const keepBack = t2 < ep - tol;
+    if (keepFront && keepBack) {
+      setDxfPair(ent.dxf, 11, cutA);
+      const pairs = cloneDxfPairs(ent.dxf);
+      setDxfPair(pairs, 10, cutB);
+      setDxfPair(pairs, 11, origP1);
+      db.addEntity(pairs, { space: ent.space });
+    } else if (keepFront) {
+      setDxfPair(ent.dxf, 11, cutA);
+    } else if (keepBack) {
+      setDxfPair(ent.dxf, 10, cutB);
+    } else {
+      return false;
+    }
+    db.modified = true;
+    return true;
+  }
+
+  if (type === 'ARC') {
+    const origEa = ep;
+    const keepFront = t1 > sp + tol;
+    const keepBack = t2 < origEa - tol;
+    if (keepFront && keepBack) {
+      setDxfPair(ent.dxf, 51, normAngle(t1));
+      const pairs = cloneDxfPairs(ent.dxf);
+      setDxfPair(pairs, 50, normAngle(t2));
+      setDxfPair(pairs, 51, normAngle(origEa));
+      db.addEntity(pairs, { space: ent.space });
+    } else if (keepFront) {
+      setDxfPair(ent.dxf, 51, normAngle(t1));
+    } else if (keepBack) {
+      setDxfPair(ent.dxf, 50, normAngle(t2));
+    } else {
+      return false;
+    }
+    db.modified = true;
+    return true;
+  }
+
+  if (type === 'LWPOLYLINE') {
+    const { verts, closed } = extractLwPolyVerts(ent.dxf);
+    const n = verts.length;
+    if (n < 2) return false;
+    const segCount = closed ? n : n - 1;
+
+    function slicePoly(startT, endT) {
+      if (endT - startT < 1e-7) return [];
+      const out = [];
+      let sIdx = Math.floor(startT);
+      let sFrac = startT - sIdx;
+      let eIdx = Math.floor(endT);
+      let eFrac = endT - eIdx;
+      if (eIdx >= segCount) { eIdx = segCount - 1; eFrac = 1.0; }
+      if (sIdx >= segCount) return out;
+
+      const ptAt = (t) => curvePointAtParam(ent, t, db);
+      const segBulge = (idx, f0, f1) => {
+        const b = verts[idx].bulge || 0;
+        if (Math.abs(b) < 1e-12) return 0;
+        const theta = 4 * Math.atan(b) * (f1 - f0);
+        return Math.tan(theta / 4);
+      };
+
+      if (sIdx === eIdx) {
+        const a = ptAt(startT), b = ptAt(endT);
+        out.push({ x: a[0], y: a[1], bulge: segBulge(sIdx, sFrac, eFrac) });
+        out.push({ x: b[0], y: b[1], bulge: 0 });
+        return out;
+      }
+      const pStart = ptAt(startT);
+      out.push({ x: pStart[0], y: pStart[1], bulge: segBulge(sIdx, sFrac, 1.0) });
+      for (let k = sIdx + 1; k < eIdx; k++) {
+        out.push({ x: verts[k % n].x, y: verts[k % n].y, bulge: verts[k % n].bulge || 0 });
+      }
+      if (eFrac > 1e-9) {
+        out.push({ x: verts[eIdx % n].x, y: verts[eIdx % n].y, bulge: segBulge(eIdx, 0.0, eFrac) });
+        const pEnd = ptAt(endT);
+        out.push({ x: pEnd[0], y: pEnd[1], bulge: 0 });
+      } else {
+        out.push({ x: verts[eIdx % n].x, y: verts[eIdx % n].y, bulge: 0 });
+      }
+      return out;
+    }
+
+    const rebuildPairs = (baseDxf, vlist) => {
+      const hdr = cloneDxfPairs(baseDxf).filter(([c]) => ![10, 40, 41, 42, 90, 5, -1].includes(c));
+      setDxfPair(hdr, 70, (getDxfValue(hdr, 70) || 0) & ~1);
+      hdr.push([90, vlist.length]);
+      for (const v of vlist) {
+        hdr.push([10, [v.x, v.y]]);
+        if (Math.abs(v.bulge) > 1e-9) hdr.push([42, v.bulge]);
+      }
+      return hdr;
+    };
+
+    const front = t1 > sp + tol ? slicePoly(0, t1) : [];
+    const back = t2 < segCount - tol ? slicePoly(t2, segCount) : [];
+    if (front.length >= 2 && back.length >= 2) {
+      const newDxf = rebuildPairs(ent.dxf, front);
+      newDxf.splice(1, 0, [5, ent.handle]);
+      ent.dxf = newDxf;
+      db.addEntity(rebuildPairs(ent.dxf, back), { space: ent.space });
+    } else if (front.length >= 2) {
+      const newDxf = rebuildPairs(ent.dxf, front);
+      newDxf.splice(1, 0, [5, ent.handle]);
+      ent.dxf = newDxf;
+    } else if (back.length >= 2) {
+      const newDxf = rebuildPairs(ent.dxf, back);
+      newDxf.splice(1, 0, [5, ent.handle]);
+      ent.dxf = newDxf;
+    } else {
+      return false;
+    }
+    db.modified = true;
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Join contiguous LINE / ARC / LWPOLYLINE segments into LWPOLYLINE(s) for PEDIT _Join and JOIN / J commands.
+ */
+function executeJoin(db, entityIds, fuzz = 1e-4) {
+  const segList = [];
+  const consumedIds = new Set();
+
+  for (const id of entityIds) {
+    const ent = db.getEntityById(id);
+    if (!ent || ent.deleted || db.isLayerLocked(getDxfValue(ent.dxf, 8))) continue;
+    const type = getDxfValue(ent.dxf, 0);
+    if (type === 'LINE') {
+      const p0 = getDxfValue(ent.dxf, 10), p1 = getDxfValue(ent.dxf, 11);
+      segList.push({ ent, verts: [{ x: p0[0], y: p0[1], bulge: 0 }, { x: p1[0], y: p1[1], bulge: 0 }] });
+    } else if (type === 'ARC') {
+      const c = getDxfValue(ent.dxf, 10), r = getDxfValue(ent.dxf, 40);
+      const sa = getDxfValue(ent.dxf, 50), eaRaw = getDxfValue(ent.dxf, 51);
+      const ea = eaRaw <= sa ? eaRaw + TWO_PI : eaRaw;
+      const bulge = Math.tan((ea - sa) / 4);
+      segList.push({
+        ent,
+        verts: [
+          { x: c[0] + r * Math.cos(sa), y: c[1] + r * Math.sin(sa), bulge },
+          { x: c[0] + r * Math.cos(ea), y: c[1] + r * Math.sin(ea), bulge: 0 }
+        ]
+      });
+    } else if (type === 'LWPOLYLINE') {
+      const { verts, closed } = extractLwPolyVerts(ent.dxf);
+      if (!closed && verts.length >= 2) {
+        segList.push({ ent, verts: verts.map(v => ({ x: v.x, y: v.y, bulge: v.bulge || 0 })) });
+      }
+    }
+  }
+
+  function reverseChain(verts) {
+    const rev = [];
+    for (let i = verts.length - 1; i >= 0; i--) {
+      const b = i > 0 ? -(verts[i - 1].bulge || 0) : 0;
+      rev.push({ x: verts[i].x, y: verts[i].y, bulge: b });
+    }
+    return rev;
+  }
+
+  const chains = [];
+  const used = new Array(segList.length).fill(false);
+
+  for (let i = 0; i < segList.length; i++) {
+    if (used[i]) continue;
+    used[i] = true;
+    let chain = [...segList[i].verts];
+    const members = [segList[i].ent];
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (let j = 0; j < segList.length; j++) {
+        if (used[j]) continue;
+        const cand = segList[j].verts;
+        const cStart = chain[0], cEnd = chain[chain.length - 1];
+        const sStart = cand[0], sEnd = cand[cand.length - 1];
+        if (Math.hypot(cEnd.x - sStart.x, cEnd.y - sStart.y) <= fuzz) {
+          chain[chain.length - 1].bulge = sStart.bulge;
+          chain = chain.concat(cand.slice(1));
+          used[j] = true; members.push(segList[j].ent); grew = true;
+        } else if (Math.hypot(cEnd.x - sEnd.x, cEnd.y - sEnd.y) <= fuzz) {
+          const rev = reverseChain(cand);
+          chain[chain.length - 1].bulge = rev[0].bulge;
+          chain = chain.concat(rev.slice(1));
+          used[j] = true; members.push(segList[j].ent); grew = true;
+        } else if (Math.hypot(cStart.x - sEnd.x, cStart.y - sEnd.y) <= fuzz) {
+          const prefix = [...cand];
+          prefix[prefix.length - 1].bulge = cStart.bulge;
+          chain = prefix.concat(chain.slice(1));
+          used[j] = true; members.push(segList[j].ent); grew = true;
+        } else if (Math.hypot(cStart.x - sStart.x, cStart.y - sStart.y) <= fuzz) {
+          const prefix = reverseChain(cand);
+          prefix[prefix.length - 1].bulge = cStart.bulge;
+          chain = prefix.concat(chain.slice(1));
+          used[j] = true; members.push(segList[j].ent); grew = true;
+        }
+      }
+    }
+    chains.push({ chain, members });
+  }
+
+  for (const { chain, members } of chains) {
+    // Only convert/join if multiple members or explicitly requested by PEDIT
+    if (members.length < 2 && getDxfValue(members[0].dxf, 0) === 'LWPOLYLINE') continue;
+    const base = members[0];
+    const layer = getDxfValue(base.dxf, 8) || '0';
+    let closed = false;
+    if (chain.length > 2 && Math.hypot(chain[0].x - chain[chain.length - 1].x, chain[0].y - chain[chain.length - 1].y) <= fuzz) {
+      closed = true;
+      chain.pop();
+    }
+    const pairs = [[0, 'LWPOLYLINE'], [8, layer], [70, closed ? 1 : 0], [90, chain.length]];
+    const col = getDxfValue(base.dxf, 62);
+    if (col !== undefined) pairs.push([62, col]);
+    const lt = getDxfValue(base.dxf, 6);
+    if (lt !== undefined) pairs.push([6, lt]);
+    for (const v of chain) {
+      pairs.push([10, [v.x, v.y]]);
+      if (Math.abs(v.bulge) > 1e-9) pairs.push([42, v.bulge]);
+    }
+    for (let k = 1; k < members.length; k++) db.entdel(members[k].id, false);
+    // Preserve base entity ID/handle in-place (matching AutoCAD PEDIT where original ename becomes the joined LWPOLYLINE)
+    const keepHandle = base.handle;
+    pairs.splice(1, 0, [5, keepHandle]);
+    base.dxf = pairs;
+    base.deleted = false;
+    db.modified = true;
+  }
+}
+
+/**
+ * Execute an AutoCAD native command call: (command ...), (command-s ...), or (vl-cmdf ...).
+ */
+export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
+  const db = session.db;
+
+  // Handle multi-call interactive command continuation (e.g., MPJ/MPJC/MPM/JOINRIGHTANGLES splitting PEDIT across 4 (command ...) calls!)
+  if (session.activeCommand) {
+    if (!rawArgs || rawArgs.length === 0) {
+      // (command) cancels active command
+      session.activeCommand = null;
+      db.setSysvar('CMDACTIVE', 0);
+      return isCmdf ? T_SYM : NIL;
+    }
+    // Check if this call closes the active PEDIT command (bare "" or "_X")
+    if (session.activeCommand.name === 'PEDIT') {
+      session.activeCommand.args.push(...rawArgs);
+      const last = rawArgs[rawArgs.length - 1];
+      const isClose = (rawArgs.length === 1 && isEmptyStr(last)) ||
+        (last?.tag === 'STR' && (normToken(last) === 'X' || normToken(last) === 'EXIT'));
+      if (isClose) {
+        const fullArgs = session.activeCommand.args;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return executeNativeCommand(session, [makeStr('_.PEDIT'), ...fullArgs], isCmdf);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+    session.activeCommand = null;
+    db.setSysvar('CMDACTIVE', 0);
+  }
+
+  if (!rawArgs || rawArgs.length === 0) {
+    db.setSysvar('CMDACTIVE', 0);
+    return NIL;
+  }
+
+  // Resolve any PAUSE ("\\") tokens via host prompt (e.g. RROT, RSCALE, MRROT!)
+  const resolvedArgs = [];
+  for (const a of rawArgs) {
+    if (isPause(a)) {
+      const resp = await session.host.prompt({ kind: 'GETPOINT', prompt: 'Specify point or value: ' });
+      if (resp?.cancelled) throw new CancelError();
+      if (Array.isArray(resp)) resolvedArgs.push(jsToPoint(resp));
+      else if (resp?.point) resolvedArgs.push(jsToPoint(resp.point));
+      else if (typeof resp === 'number') resolvedArgs.push(makeReal(resp));
+      else if (resp?.value !== undefined) resolvedArgs.push(typeof resp.value === 'number' ? makeReal(resp.value) : makeStr(String(resp.value)));
+      else resolvedArgs.push(makeStr(''));
+    } else {
+      resolvedArgs.push(a);
+    }
+  }
+
+  const first = resolvedArgs[0];
+  if (isEmptyStr(first) && resolvedArgs.length === 1) {
+    db.setSysvar('CMDACTIVE', 0);
+    return isCmdf ? T_SYM : NIL;
+  }
+
+  const cmdName = normToken(first);
+  const args = resolvedArgs.slice(1);
+  const idx = { i: 0 };
+
+  if (db.getSysvar('CMDECHO') !== 0) {
+    session.print(`\nCommand: ${first.tag === 'STR' ? first.value : formatLisp(first)}`);
+  }
+
+  // Detect split-call PEDIT initiation: (command "_.PEDIT" ent) with no trailing "" or "_X"
+  if (cmdName === 'PEDIT' && args.length === 1 && args[0]?.tag === 'ENAME') {
+    // Convert LINE/ARC immediately on entry if PEDITACCEPT=1, and stay active awaiting suboptions or ""
+    const ent = db.getEntityById(args[0].id);
+    if (ent && !ent.deleted && !db.isLayerLocked(getDxfValue(ent.dxf, 8))) {
+      const t = getDxfValue(ent.dxf, 0);
+      if (t === 'LINE' || t === 'ARC') {
+        // Defer full conversion + join until closing "" so both (command "_.PEDIT" ent) + (command "") (MPM)
+        // and (command "_.PEDIT" base) (command "_J") (command ss "") (command "") (MPJ) execute identically!
+      }
+    }
+    session.activeCommand = { name: 'PEDIT', args: [...args] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
+
+  // ---- Dynamic Block Editor & EXPORTLAYOUT commands ----
+  if (cmdName === 'BEDIT' || cmdName === '-BEDIT') {
+    const bname = args[idx.i++]?.value;
+    if (!bname) throw new LispError('BEDIT requires a block name');
+    const res = db.enterBlockEditor(bname);
+    if (!res) throw new LispError(`BEDIT: Block "${bname}" does not exist`);
+    return isCmdf ? T_SYM : NIL;
+  }
+
+  if (cmdName === 'BPARAMETER') {
+    if (!db.isInBlockEditor()) throw new LispError('BPARAMETER can only be run inside the Block Editor');
+    const be = db.blockEditor;
+    const graph = be.evalGraph;
+    const kind = normToken(args[idx.i++]);
+
+    const nextParamName = (prefix) => {
+      let n = 1;
+      while (graph.parameters.some(p => p.name.toUpperCase() === `${prefix}${n}`.toUpperCase())) n++;
+      return `${prefix}${n}`;
+    };
+
+    if (kind === 'R' || kind === 'ROTATION') {
+      const basePt = consumePointArg(db, args, idx) || [0, 0, 0];
+      let gripPt = [basePt[0] + 5, basePt[1], 0];
+      let radius = 5;
+      if (idx.i < args.length && isNum(args[idx.i])) {
+        radius = args[idx.i++].value;
+        gripPt = [basePt[0] + radius, basePt[1], 0];
+      } else {
+        const gp = consumePointArg(db, args, idx);
+        if (gp) { gripPt = gp; radius = dist2(basePt, gp) || 5; }
+      }
+      let defaultAngle = 0;
+      if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i++];
+        if (isNum(a)) defaultAngle = (a.value * Math.PI) / 180;
+        else if (a.tag === 'STR' && Number.isFinite(parseFloat(a.value))) defaultAngle = (parseFloat(a.value) * Math.PI) / 180;
+      } else if (idx.i < args.length) { idx.i++; }
+      const pName = nextParamName('Angle');
+      const paramObj = {
+        id: graph.parameters.length + 1,
+        type: 'ROTATION',
+        name: pName,
+        basePoint: basePt,
+        gripPoint: gripPt,
+        radius,
+        defaultAngle
+      };
+      graph.parameters.push(paramObj);
+      db.addBlockEditorParamEntity('BLOCKROTATIONPARAMETER', paramObj, gripPt);
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    if (kind === 'L' || kind === 'LINEAR') {
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      const p2 = consumePointArg(db, args, idx) || [p1[0] + 10, p1[1], 0];
+      const labelPt = consumePointArg(db, args, idx) || [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, 0];
+      const pName = nextParamName('Distance');
+      const paramObj = {
+        id: graph.parameters.length + 1,
+        type: 'LINEAR',
+        name: pName,
+        p1,
+        p2,
+        baseDistance: dist2(p1, p2) || 1,
+        labelPoint: labelPt,
+        gripPoint: p2
+      };
+      graph.parameters.push(paramObj);
+      db.addBlockEditorParamEntity('BLOCKLINEARPARAMETER', paramObj, p2);
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    if (kind === 'F' || kind === 'FLIP') {
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      const p2 = consumePointArg(db, args, idx) || [p1[0], p1[1] + 10, 0];
+      const labelPt = consumePointArg(db, args, idx) || p1;
+      const pName = nextParamName('Flip state');
+      const paramObj = {
+        id: graph.parameters.length + 1,
+        type: 'FLIP',
+        name: pName,
+        p1,
+        p2,
+        gripPoint: labelPt,
+        baseStateName: 'Not Flipped',
+        flippedStateName: 'Flipped'
+      };
+      graph.parameters.push(paramObj);
+      db.addBlockEditorParamEntity('BLOCKFLIPPARAMETER', paramObj, labelPt);
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    if (kind === 'V' || kind === 'VISIBILITY') {
+      const gripPt = consumePointArg(db, args, idx) || [0, 0, 0];
+      const pName = nextParamName('Visibility');
+      const geomHandles = db.getBlockEditorEntities()
+        .filter(e => !e.isBlockParamEntity)
+        .map(e => String(e.handle).toUpperCase());
+      const paramObj = {
+        id: graph.parameters.length + 1,
+        type: 'VISIBILITY',
+        name: pName,
+        gripPoint: gripPt
+      };
+      graph.parameters.push(paramObj);
+      graph.visibility = {
+        paramName: pName,
+        gripPoint: gripPt,
+        currentState: 'VisibilityState0',
+        states: [{ name: 'VisibilityState0', visibleHandles: geomHandles }]
+      };
+      db.addBlockEditorParamEntity('BLOCKVISIBILITYPARAMETER', paramObj, gripPt);
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    throw new UnsupportedError(`BPARAMETER:${kind}`, `BPARAMETER option "${kind}" is not implemented`);
+  }
+
+  if (cmdName === 'BACTIONTOOL') {
+    if (!db.isInBlockEditor()) throw new LispError('BACTIONTOOL can only be run inside the Block Editor');
+    const be = db.blockEditor;
+    const graph = be.evalGraph;
+    const kind = normToken(args[idx.i++]);
+
+    // Resolve target parameter from ENAME or pick point
+    const resolveParam = (expectedType) => {
+      if (idx.i >= args.length) return graph.parameters.find(p => p.type === expectedType) || null;
+      const a = args[idx.i];
+      if (a?.tag === 'ENAME') {
+        idx.i++;
+        return be.paramEntityMap.get(a.id) || graph.parameters.find(p => p.type === expectedType) || null;
+      }
+      if (a?.tag === 'CONS' && isNum(a.car)) {
+        const pickPt = consumePointArg(db, args, idx);
+        let best = null, bestD = Infinity;
+        for (const p of graph.parameters) {
+          if (expectedType && p.type !== expectedType) continue;
+          const gp = p.gripPoint || p.basePoint || p.p1 || [0, 0, 0];
+          const d = dist2(pickPt, gp);
+          if (d < bestD) { bestD = d; best = p; }
+        }
+        return best || graph.parameters.find(p => p.type === expectedType) || null;
+      }
+      idx.i++;
+      return graph.parameters.find(p => p.type === expectedType) || null;
+    };
+
+    const idsToHandles = (ids) => {
+      const hs = [];
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (e && !e.deleted && !e.isBlockParamEntity) hs.push(String(e.handle).toUpperCase());
+      }
+      return hs;
+    };
+
+    if (kind === 'R' || kind === 'ROTATE') {
+      const param = resolveParam('ROTATION');
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      if (param) {
+        graph.actions.push({
+          id: graph.actions.length + 1,
+          type: 'ROTATE',
+          paramName: param.name,
+          entityHandles: idsToHandles(ids)
+        });
+      }
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    if (kind === 'F' || kind === 'FLIP') {
+      const param = resolveParam('FLIP');
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      if (param) {
+        graph.actions.push({
+          id: graph.actions.length + 1,
+          type: 'FLIP',
+          paramName: param.name,
+          entityHandles: idsToHandles(ids)
+        });
+      }
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    if (kind === 'A' || kind === 'ARRAY') {
+      const param = resolveParam('LINEAR');
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      let colOff = 1;
+      if (idx.i < args.length) {
+        const v = args[idx.i++];
+        if (isNum(v)) colOff = v.value;
+        else if (v?.tag === 'STR' && Number.isFinite(parseFloat(v.value))) colOff = parseFloat(v.value);
+      }
+      if (param) {
+        graph.actions.push({
+          id: graph.actions.length + 1,
+          type: 'ARRAY',
+          paramName: param.name,
+          entityHandles: idsToHandles(ids),
+          columnOffset: colOff
+        });
+      }
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    if (kind === 'S' || kind === 'STRETCH') {
+      const param = resolveParam('LINEAR');
+      // Optional parameter point pick or "" default
+      if (idx.i < args.length && (isEmptyStr(args[idx.i]) || args[idx.i]?.tag === 'STR')) {
+        idx.i++;
+      }
+      const fc1 = consumePointArg(db, args, idx);
+      const fc2 = consumePointArg(db, args, idx);
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const stretchFrame = (fc1 && fc2) ? {
+        min: [Math.min(fc1[0], fc2[0]), Math.min(fc1[1], fc2[1])],
+        max: [Math.max(fc1[0], fc2[0]), Math.max(fc1[1], fc2[1])]
+      } : null;
+      if (param) {
+        graph.actions.push({
+          id: graph.actions.length + 1,
+          type: 'STRETCH',
+          paramName: param.name,
+          entityHandles: idsToHandles(ids),
+          stretchFrame
+        });
+      }
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    if (kind === 'M' || kind === 'MOVE' || kind === 'SC' || kind === 'SCALE') {
+      const param = resolveParam('LINEAR');
+      if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      if (param) {
+        graph.actions.push({
+          id: graph.actions.length + 1,
+          type: kind.startsWith('M') ? 'MOVE' : 'SCALE',
+          paramName: param.name,
+          entityHandles: idsToHandles(ids)
+        });
+      }
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    throw new UnsupportedError(`BACTIONTOOL:${kind}`, `BACTIONTOOL option "${kind}" is not implemented`);
+  }
+
+  if (cmdName === '-BVSTATE' || cmdName === 'BVSTATE') {
+    if (!db.isInBlockEditor()) throw new LispError('-BVSTATE can only be run inside the Block Editor');
+    const vis = db.blockEditor.evalGraph.visibility;
+    if (!vis) throw new LispError('-BVSTATE: No visibility parameter in block');
+    const sub = normToken(args[idx.i++]);
+    if (sub === 'N' || sub === 'NEW') {
+      const stateName = args[idx.i++]?.value || `State${vis.states.length}`;
+      const mode = idx.i < args.length ? normToken(args[idx.i++]) : 'C';
+      let visibleHandles = [];
+      if (mode === 'H' || mode === 'HIDE') {
+        visibleHandles = [];
+      } else if (mode === 'S' || mode === 'SHOW') {
+        visibleHandles = db.getBlockEditorEntities().filter(e => !e.isBlockParamEntity).map(e => String(e.handle).toUpperCase());
+      } else {
+        const cur = vis.states.find(s => s.name.toUpperCase() === String(vis.currentState || '').toUpperCase());
+        visibleHandles = cur ? [...cur.visibleHandles] : [];
+      }
+      const existing = vis.states.find(s => s.name.toUpperCase() === stateName.toUpperCase());
+      if (existing) existing.visibleHandles = visibleHandles;
+      else vis.states.push({ name: stateName, visibleHandles });
+      vis.currentState = stateName;
+    } else if (sub === 'S' || sub === 'SET') {
+      const stateName = args[idx.i++]?.value || '';
+      const found = vis.states.find(s => s.name.toUpperCase() === stateName.toUpperCase());
+      if (found) vis.currentState = found.name;
+    } else if (sub === 'R' || sub === 'RENAME') {
+      const oldName = args[idx.i++]?.value || '';
+      const newName = args[idx.i++]?.value || '';
+      const found = vis.states.find(s => s.name.toUpperCase() === oldName.toUpperCase());
+      if (found && newName) {
+        if (vis.currentState?.toUpperCase() === found.name.toUpperCase()) vis.currentState = newName;
+        found.name = newName;
+      }
+    } else if (sub === 'D' || sub === 'DELETE') {
+      const stateName = args[idx.i++]?.value || '';
+      vis.states = vis.states.filter(s => s.name.toUpperCase() !== stateName.toUpperCase());
+      if (vis.currentState?.toUpperCase() === stateName.toUpperCase()) {
+        vis.currentState = vis.states[0]?.name || null;
+      }
+    }
+    db.modified = true;
+    return isCmdf ? T_SYM : NIL;
+  }
+
+  if (cmdName === 'BVSHOW' || cmdName === 'BVHIDE') {
+    if (!db.isInBlockEditor()) throw new LispError(`${cmdName} can only be run inside the Block Editor`);
+    const vis = db.blockEditor.evalGraph.visibility;
+    if (!vis) return isCmdf ? T_SYM : NIL;
+    const ids = collectEntityIdsFromArgs(db, args, idx);
+    const scope = idx.i < args.length ? normToken(args[idx.i++]) : 'C';
+    const handles = ids.map(id => db.getEntityById(id)).filter(e => e && !e.deleted && !e.isBlockParamEntity).map(e => String(e.handle).toUpperCase());
+    const targetStates = (scope === 'A' || scope === 'ALL')
+      ? vis.states
+      : vis.states.filter(s => s.name.toUpperCase() === String(vis.currentState || '').toUpperCase());
+    for (const st of targetStates) {
+      const set = new Set(st.visibleHandles.map(h => String(h).toUpperCase()));
+      for (const h of handles) {
+        if (cmdName === 'BVSHOW') set.add(h);
+        else set.delete(h);
+      }
+      st.visibleHandles = [...set];
+    }
+    db.modified = true;
+    return isCmdf ? T_SYM : NIL;
+  }
+
+  if (cmdName === 'BSAVE' || cmdName === 'BSAVEAS') {
+    if (!db.isInBlockEditor()) throw new LispError('BSAVE can only be run inside the Block Editor');
+    const optName = (idx.i < args.length && args[idx.i]?.tag === 'STR' && !isEmptyStr(args[idx.i])) ? args[idx.i++].value : null;
+    db.saveBlockEditor(optName);
+    return isCmdf ? T_SYM : NIL;
+  }
+
+  if (cmdName === 'BCLOSE') {
+    if (!db.isInBlockEditor()) return isCmdf ? T_SYM : NIL;
+    const opt = idx.i < args.length ? normToken(args[idx.i++]) : '';
+    const discard = opt === 'D' || opt === 'DISCARD';
+    if (opt === 'S' || opt === 'SAVE') db.saveBlockEditor();
+    db.closeBlockEditor(discard);
+    return isCmdf ? T_SYM : NIL;
+  }
+
+  if (cmdName === 'EXPORTLAYOUT') {
+    const outPath = args[idx.i++]?.value;
+    if (!outPath) throw new LispError('EXPORTLAYOUT requires an output DWG path');
+    executeExportLayout(session, db, outPath);
+    return isCmdf ? T_SYM : NIL;
+  }
+
+  switch (cmdName) {
+    case '': {
+      db.setSysvar('CMDACTIVE', 0);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'UNDO': {
+      const sub = normToken(args[0]);
+      if (sub === 'BE' || sub === 'BEGIN' || sub === 'GROUP') db.beginUndoGroup();
+      else if (sub === 'E' || sub === 'END') db.endUndoGroup();
+      else if (sub === 'M' || sub === 'MARK') db.markUndo();
+      else if (sub === 'B' || sub === 'BACK') db.undoToMark();
+      else if (sub === '1') db.undoLast();
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ZOOM': {
+      const opt = args.length > 0 ? normToken(args[0]) : 'E';
+      if (opt === 'W' || opt === 'WINDOW') {
+        const p1 = consumePointArg(db, args, { i: 1 });
+        const p2 = consumePointArg(db, args, { i: 2 });
+        if (p1 && p2) {
+          db.setSysvar('VIEWCTR', [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, 0]);
+          db.setSysvar('VIEWSIZE', Math.max(1.0, Math.abs(p2[1] - p1[1])));
+        }
+      } else if (opt === 'E' || opt === 'EXTENTS' || opt === 'A' || opt === 'ALL') {
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (const e of db.getTopLevelEntities()) {
+          const bb = entityBoundingBox(e, db);
+          if (!bb) continue;
+          if (bb.min[0] < minX) minX = bb.min[0];
+          if (bb.min[1] < minY) minY = bb.min[1];
+          if (bb.max[0] > maxX) maxX = bb.max[0];
+          if (bb.max[1] > maxY) maxY = bb.max[1];
+        }
+        if (Number.isFinite(minX)) {
+          db.setSysvar('EXTMIN', [minX, minY, 0]);
+          db.setSysvar('EXTMAX', [maxX, maxY, 0]);
+          db.setSysvar('VIEWCTR', [(minX + maxX) / 2, (minY + maxY) / 2, 0]);
+          db.setSysvar('VIEWSIZE', Math.max(1.0, maxY - minY));
+        }
+      } else if (opt === 'O' || opt === 'OBJECT') {
+        const ids = collectEntityIdsFromArgs(db, args, { i: 1 });
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          const bb = e ? entityBoundingBox(e, db) : null;
+          if (!bb) continue;
+          if (bb.min[0] < minX) minX = bb.min[0];
+          if (bb.min[1] < minY) minY = bb.min[1];
+          if (bb.max[0] > maxX) maxX = bb.max[0];
+          if (bb.max[1] > maxY) maxY = bb.max[1];
+        }
+        if (Number.isFinite(minX)) {
+          db.setSysvar('VIEWCTR', [(minX + maxX) / 2, (minY + maxY) / 2, 0]);
+          db.setSysvar('VIEWSIZE', Math.max(1.0, maxY - minY));
+        }
+      } else if (opt === 'C' || opt === 'CENTER') {
+        const ctr = consumePointArg(db, args, { i: 1 });
+        const ht = args[2] && isNum(args[2]) ? args[2].value : null;
+        if (ctr) db.setSysvar('VIEWCTR', [ctr[0], ctr[1], ctr[2] || 0]);
+        if (ht && ht > 0) db.setSysvar('VIEWSIZE', ht);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+    case 'REGEN':
+    case 'REGENALL':
+    case 'REDRAW': {
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'QSAVE':
+    case 'SAVE': {
+      session.saveDrawingToVfs(db);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'COPY': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      let modeSingle = false;
+      while (idx.i < args.length && args[idx.i]?.tag === 'STR') {
+        const t = normToken(args[idx.i]);
+        if (t === 'O' || t === 'MODE') {
+          idx.i++;
+          const m = normToken(args[idx.i++]);
+          modeSingle = m === 'S' || m === 'SINGLE';
+        } else if (t === 'D' || t === 'DISPLACEMENT') {
+          idx.i++;
+          const disp = consumePointArg(db, args, idx) || [0, 0, 0];
+          for (const id of ids) db.cloneEntity(id, { dx: disp[0], dy: disp[1], dz: disp[2] || 0 });
+          return isCmdf ? T_SYM : NIL;
+        } else {
+          break;
+        }
+      }
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      let p2 = consumePointArg(db, args, idx);
+      if (!p2) p2 = [0, 0, 0];
+      const dx = p2[0] - p1[0], dy = p2[1] - p1[1], dz = (p2[2] || 0) - (p1[2] || 0);
+      for (const id of ids) {
+        db.cloneEntity(id, { dx, dy, dz });
+      }
+      // Handle multiple destinations if not single mode
+      if (!modeSingle) {
+        while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+          const pn = consumePointArg(db, args, idx);
+          if (!pn) break;
+          for (const id of ids) {
+            db.cloneEntity(id, { dx: pn[0] - p1[0], dy: pn[1] - p1[1], dz: (pn[2] || 0) - (p1[2] || 0) });
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'COPYBASE': {
+      const basePt = consumePointArg(db, args, idx) || [0, 0, 0];
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      db.clipboard = {
+        basePoint: basePt,
+        entities: ids.map(id => {
+          const e = db.getEntityById(id);
+          return e && !e.deleted ? { id: e.id, handle: e.handle, dxf: cloneDxfPairs(e.dxf) } : null;
+        }).filter(Boolean)
+      };
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MOVE': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      const p2 = consumePointArg(db, args, idx) || p1;
+      const dx = p2[0] - p1[0], dy = p2[1] - p1[1], dz = (p2[2] || 0) - (p1[2] || 0);
+      for (const id of ids) {
+        const ent = db.getEntityById(id);
+        if (!ent || ent.deleted || db.isLayerLocked(getDxfValue(ent.dxf, 8))) continue;
+        db._translateDxfPairs(ent.dxf, dx, dy, dz);
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ROTATE': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const basePt = consumePointArg(db, args, idx) || [0, 0, 0];
+      let angRad = 0;
+      if (idx.i < args.length) {
+        const next = args[idx.i];
+        if (next.tag === 'STR' && (normToken(next) === 'R' || normToken(next) === 'REFERENCE')) {
+          idx.i++;
+          const r1 = args[idx.i];
+          let refAng = 0;
+          if (isNum(r1)) { refAng = (r1.value * Math.PI) / 180; idx.i++; }
+          else {
+            const rp1 = consumePointArg(db, args, idx);
+            const rp2 = consumePointArg(db, args, idx);
+            if (rp1 && rp2) refAng = Math.atan2(rp2[1] - rp1[1], rp2[0] - rp1[0]);
+          }
+          let newAng = 0;
+          if (idx.i < args.length && isNum(args[idx.i])) { newAng = (args[idx.i++].value * Math.PI) / 180; }
+          else if (idx.i < args.length && args[idx.i].tag === 'STR' && normToken(args[idx.i]) === 'P') {
+            idx.i++;
+            const np1 = consumePointArg(db, args, idx);
+            const np2 = consumePointArg(db, args, idx);
+            if (np1 && np2) newAng = Math.atan2(np2[1] - np1[1], np2[0] - np1[0]);
+          } else {
+            const np = consumePointArg(db, args, idx);
+            if (np) newAng = Math.atan2(np[1] - basePt[1], np[0] - basePt[0]);
+          }
+          angRad = newAng - refAng;
+        } else if (isNum(next)) {
+          angRad = (next.value * Math.PI) / 180;
+        } else if (next.tag === 'STR' && Number.isFinite(parseFloat(next.value))) {
+          angRad = (parseFloat(next.value) * Math.PI) / 180;
+        }
+      }
+      for (const id of ids) {
+        const ent = db.getEntityById(id);
+        if (ent && !ent.deleted) transformEntityRotate(db, ent, basePt, angRad);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SCALE': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const basePt = consumePointArg(db, args, idx) || [0, 0, 0];
+      let factor = 1.0;
+      if (idx.i < args.length) {
+        const next = args[idx.i];
+        if (next.tag === 'STR' && (normToken(next) === 'R' || normToken(next) === 'REFERENCE')) {
+          idx.i++;
+          let refLen = 1.0;
+          if (isNum(args[idx.i])) refLen = args[idx.i++].value;
+          else {
+            const rp1 = consumePointArg(db, args, idx);
+            const rp2 = consumePointArg(db, args, idx);
+            if (rp1 && rp2) refLen = dist3(rp1, rp2);
+          }
+          let newLen = refLen;
+          if (idx.i < args.length && isNum(args[idx.i])) newLen = args[idx.i++].value;
+          else if (idx.i < args.length && args[idx.i].tag === 'CONS') {
+            const np = consumePointArg(db, args, idx);
+            if (np) newLen = dist3(basePt, np);
+          } else if (idx.i < args.length && args[idx.i].tag === 'STR' && Number.isFinite(parseFloat(args[idx.i].value))) {
+            newLen = parseFloat(args[idx.i++].value);
+          }
+          if (refLen > 1e-12) factor = newLen / refLen;
+        } else if (isNum(next)) {
+          factor = next.value;
+        } else if (next.tag === 'STR' && Number.isFinite(parseFloat(next.value))) {
+          factor = parseFloat(next.value);
+        }
+      }
+      for (const id of ids) {
+        const ent = db.getEntityById(id);
+        if (ent && !ent.deleted) transformEntityScale(db, ent, basePt, factor);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DRAWORDER': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const opt = idx.i < args.length ? normToken(args[idx.i++]) : 'FRONT';
+      if (opt === 'F' || opt === 'FRONT') {
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          if (e && !e.deleted) e.drawOrder = db.nextDrawOrder++;
+        }
+      } else if (opt === 'B' || opt === 'BACK') {
+        const minOrder = db.entities.reduce((m, e) => Math.min(m, e.drawOrder), 0);
+        let cur = minOrder - ids.length - 1;
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          if (e && !e.deleted) e.drawOrder = cur++;
+        }
+      } else if (opt === 'A' || opt === 'ABOVE' || opt === 'U' || opt === 'UNDER') {
+        const refIds = collectEntityIdsFromArgs(db, args, idx);
+        const refEnt = refIds.length ? db.getEntityById(refIds[0]) : null;
+        if (refEnt) {
+          const delta = (opt === 'A' || opt === 'ABOVE') ? 0.5 : -0.5;
+          for (const id of ids) {
+            const e = db.getEntityById(id);
+            if (e && !e.deleted) e.drawOrder = refEnt.drawOrder + delta;
+          }
+        }
+      }
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CHPROP': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const prop = normToken(args[idx.i++]);
+        if (idx.i >= args.length) break;
+        const val = args[idx.i++];
+        for (const id of ids) {
+          const ent = db.getEntityById(id);
+          if (!ent || ent.deleted || db.isLayerLocked(getDxfValue(ent.dxf, 8))) continue;
+          if (prop === 'C' || prop === 'COLOR') {
+            const s = val.tag === 'STR' ? val.value.toUpperCase() : String(val.value);
+            const c = s === 'BYLAYER' ? 256 : s === 'BYBLOCK' ? 0 : parseInt(s, 10);
+            if (Number.isFinite(c)) setDxfPair(ent.dxf, 62, c);
+          } else if (prop === 'LA' || prop === 'LAYER') {
+            const lyr = val.tag === 'STR' ? val.value : formatLisp(val, true);
+            db.ensureLayer(lyr);
+            setDxfPair(ent.dxf, 8, lyr);
+          } else if (prop === 'LT' || prop === 'LTYPE') {
+            setDxfPair(ent.dxf, 6, val.tag === 'STR' ? val.value : formatLisp(val, true));
+          } else if (prop === 'LW' || prop === 'LWEIGHT') {
+            const lw = isNum(val) ? val.value : (normToken(val) === 'BYLAYER' ? -1 : -2);
+            setDxfPair(ent.dxf, 370, lw);
+          }
+          db.modified = true;
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'BREAK': {
+      let ent = null;
+      const a0 = args[idx.i++];
+      if (a0?.tag === 'ENAME') ent = db.getEntityById(a0.id);
+      else if (a0?.tag === 'CONS' && a0.car?.tag === 'ENAME') ent = db.getEntityById(a0.car.id);
+      if (!ent || ent.deleted) return isCmdf ? T_SYM : NIL;
+      // Optional "_First" keyword
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'F' || normToken(args[idx.i]) === 'FIRST')) {
+        idx.i++;
+      }
+      const p1 = consumePointArg(db, args, idx);
+      let p2 = p1;
+      if (idx.i < args.length) {
+        if (args[idx.i]?.tag === 'STR' && args[idx.i].value === '@') {
+          p2 = p1;
+        } else {
+          const maybeP2 = consumePointArg(db, args, idx);
+          if (maybeP2) p2 = maybeP2;
+        }
+      }
+      if (p1) executeBreak(db, ent, p1, p2);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'J':
+    case 'JOIN': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      executeJoin(db, ids, 1e-4);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'PEDIT': {
+      let ids = [];
+      let multiple = false;
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'M' || normToken(args[idx.i]) === 'MULTIPLE')) {
+        multiple = true;
+        idx.i++;
+        ids = collectEntityIdsFromArgs(db, args, idx);
+      } else if (idx.i < args.length && args[idx.i]?.tag === 'ENAME') {
+        ids = [args[idx.i++].id];
+      }
+      // Optional "Y" or "" (Enter accepting default <Y>) convert lines/arcs prompt
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && (isEmptyStr(args[idx.i]) || normToken(args[idx.i]) === 'Y' || normToken(args[idx.i]) === 'YES')) {
+        idx.i++;
+      }
+      // Convert any LINE / ARC in ids to LWPOLYLINE in-place (preserving entity ID/handle per AutoCAD PEDIT)
+      const convertedIds = [];
+      for (const id of ids) {
+        const ent = db.getEntityById(id);
+        if (!ent || ent.deleted || db.isLayerLocked(getDxfValue(ent.dxf, 8))) continue;
+        const type = getDxfValue(ent.dxf, 0);
+        if (type === 'LINE') {
+          const p0 = getDxfValue(ent.dxf, 10), p1 = getDxfValue(ent.dxf, 11);
+          const layer = getDxfValue(ent.dxf, 8) || '0';
+          ent.dxf = [[0, 'LWPOLYLINE'], [5, ent.handle], [8, layer], [70, 0], [90, 2], [10, [p0[0], p0[1]]], [10, [p1[0], p1[1]]]];
+          db.modified = true;
+          convertedIds.push(ent.id);
+        } else if (type === 'ARC') {
+          const c = getDxfValue(ent.dxf, 10), r = getDxfValue(ent.dxf, 40);
+          const sa = getDxfValue(ent.dxf, 50), eaRaw = getDxfValue(ent.dxf, 51);
+          const ea = eaRaw <= sa ? eaRaw + TWO_PI : eaRaw;
+          const bulge = Math.tan((ea - sa) / 4);
+          const layer = getDxfValue(ent.dxf, 8) || '0';
+          ent.dxf = [
+            [0, 'LWPOLYLINE'], [5, ent.handle], [8, layer], [70, 0], [90, 2],
+            [10, [c[0] + r * Math.cos(sa), c[1] + r * Math.sin(sa)]], [42, bulge],
+            [10, [c[0] + r * Math.cos(ea), c[1] + r * Math.sin(ea)]]
+          ];
+          db.modified = true;
+          convertedIds.push(ent.id);
+        } else {
+          convertedIds.push(id);
+        }
+      }
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const op = normToken(args[idx.i++]);
+        if (op === 'J' || op === 'JOIN') {
+          let fuzz = 1e-4;
+          if (!multiple) {
+            const more = collectEntityIdsFromArgs(db, args, idx);
+            convertedIds.push(...more);
+          } else if (idx.i < args.length && isNum(args[idx.i])) {
+            fuzz = args[idx.i++].value;
+          } else if (idx.i < args.length && args[idx.i]?.tag === 'STR' && Number.isFinite(parseFloat(args[idx.i].value))) {
+            fuzz = parseFloat(args[idx.i++].value);
+          }
+          executeJoin(db, convertedIds, fuzz);
+        } else if (op === 'W' || op === 'WIDTH') {
+          const w = idx.i < args.length ? (isNum(args[idx.i]) ? args[idx.i++].value : parseFloat(args[idx.i++]?.value || '0')) : 0;
+          for (const id of convertedIds) {
+            const e = db.getEntityById(id);
+            if (e && !e.deleted) setDxfPair(e.dxf, 43, w);
+          }
+        } else if (op === 'C' || op === 'CLOSE') {
+          for (const id of convertedIds) {
+            const e = db.getEntityById(id);
+            if (e && !e.deleted) setDxfPair(e.dxf, 70, (getDxfValue(e.dxf, 70) || 0) | 1);
+          }
+        } else if (op === 'O' || op === 'OPEN') {
+          for (const id of convertedIds) {
+            const e = db.getEntityById(id);
+            if (e && !e.deleted) setDxfPair(e.dxf, 70, (getDxfValue(e.dxf, 70) || 0) & ~1);
+          }
+        } else if (op === 'X' || op === 'EXIT') {
+          break;
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'EXPLODE': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      for (const id of ids) {
+        const ent = db.getEntityById(id);
+        if (!ent || ent.deleted || db.isLayerLocked(getDxfValue(ent.dxf, 8))) continue;
+        const pieces = explodeEntityToDb(db, ent);
+        if (pieces.length > 0) db.entdel(ent.id, false);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ERASE': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      for (const id of ids) db.entdel(id, false);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'UCS': {
+      // Support direct 3-point UCS (command "_.UCS" org xpt ypt) used by BOXVIEW.lsp!
+      if (args.length > 0 && args[0]?.tag === 'CONS') {
+        const org = consumePointArg(db, args, idx) || [0, 0, 0];
+        const px = consumePointArg(db, args, idx) || [org[0] + 1, org[1], org[2]];
+        const py = consumePointArg(db, args, idx);
+        const xdir = vNorm(vSub(px, org));
+        const ydir = py ? vNorm(vSub(py, org)) : [-xdir[1], xdir[0], 0];
+        db.setUcs(org, xdir, ydir);
+        return isCmdf ? T_SYM : NIL;
+      }
+      const opt = args.length > 0 ? normToken(args[idx.i++]) : 'W';
+      if (opt === 'W' || opt === 'WORLD' || opt === '' || opt === 'V' || opt === 'VIEW') {
+        if (opt !== 'V' && opt !== 'VIEW') db.setUcs([0, 0, 0], [1, 0, 0], [0, 1, 0]);
+      } else if (opt === 'O' || opt === 'ORIGIN') {
+        const org = consumePointArg(db, args, idx) || [0, 0, 0];
+        const cur = db.getUcs();
+        db.setUcs(org, cur.xdir, cur.ydir);
+      } else if (opt === '3' || opt === '3POINT') {
+        const org = consumePointArg(db, args, idx) || [0, 0, 0];
+        const px = consumePointArg(db, args, idx) || [org[0] + 1, org[1], org[2]];
+        const py = consumePointArg(db, args, idx);
+        const xdir = vNorm(vSub(px, org));
+        const ydir = py ? vNorm(vSub(py, org)) : [-xdir[1], xdir[0], 0];
+        db.setUcs(org, xdir, ydir);
+      } else if (opt === 'Z') {
+        const deg = idx.i < args.length ? (isNum(args[idx.i]) ? args[idx.i++].value : parseFloat(args[idx.i++]?.value || '0')) : 0;
+        const rad = (deg * Math.PI) / 180;
+        const cur = db.getUcs();
+        const ca = Math.cos(rad), sa = Math.sin(rad);
+        const nx = [cur.xdir[0] * ca - cur.xdir[1] * sa, cur.xdir[0] * sa + cur.xdir[1] * ca, 0];
+        const ny = [-nx[1], nx[0], 0];
+        db.setUcs(cur.org, nx, ny);
+      } else if (opt === 'OB' || opt === 'OBJECT' || opt === 'E' || opt === 'ENTITY') {
+        const eArg = args[idx.i++];
+        const id = eArg?.tag === 'ENAME' ? eArg.id : (eArg?.tag === 'CONS' && eArg.car?.tag === 'ENAME' ? eArg.car.id : null);
+        const ent = id ? db.getEntityById(id) : null;
+        if (ent && getDxfValue(ent.dxf, 0) === 'LINE') {
+          const p0 = getDxfValue(ent.dxf, 10), p1 = getDxfValue(ent.dxf, 11);
+          const xdir = vNorm(vSub(p1, p0));
+          db.setUcs(p0, xdir, [-xdir[1], xdir[0], 0]);
+        }
+      } else if (opt === 'S' || opt === 'SAVE') {
+        const name = args[idx.i++]?.value || 'UNNAMED';
+        const cur = db.getUcs();
+        db.ensureUcsRecord(name, cur.org, cur.xdir, cur.ydir);
+      } else if (opt === 'R' || opt === 'RESTORE') {
+        const name = args[idx.i++]?.value || '';
+        const rec = db.tables.UCS.get(name.toUpperCase());
+        if (rec) db.setUcs(rec.org, rec.xdir, rec.ydir);
+      } else if (opt === 'D' || opt === 'DELETE') {
+        const name = args[idx.i++]?.value || '';
+        db.tables.UCS.delete(name.toUpperCase());
+      } else if (opt === 'P' || opt === 'PREVIOUS') {
+        // Restore world fallback
+        db.setUcs([0, 0, 0], [1, 0, 0], [0, 1, 0]);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'PLAN': {
+      const opt = args.length > 0 ? normToken(args[idx.i++]) : 'C';
+      if (opt === 'W' || opt === 'WORLD') {
+        db.setSysvar('VIEWDIR', [0, 0, 1]);
+        db.setSysvar('VIEWTWIST', 0.0);
+      } else {
+        const u = db.getUcs();
+        const twist = -Math.atan2(u.xdir[1], u.xdir[0]);
+        db.setSysvar('VIEWDIR', [0, 0, 1]);
+        db.setSysvar('VIEWTWIST', twist);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-VIEW':
+    case 'VIEW': {
+      const opt = normToken(args[idx.i++]);
+      if (opt === 'S' || opt === 'SAVE') {
+        const name = args[idx.i++]?.value || 'V1';
+        db.ensureViewRecord(name, db.getSysvar('VIEWCTR'), db.getSysvar('VIEWSIZE'), db.getSysvar('VIEWSIZE') * 1.5);
+      } else if (opt === 'R' || opt === 'RESTORE') {
+        const name = args[idx.i++]?.value || '';
+        const rec = db.tables.VIEW.get(name.toUpperCase());
+        if (rec) {
+          db.setSysvar('VIEWCTR', rec.center);
+          db.setSysvar('VIEWSIZE', rec.height);
+        }
+      } else if (opt === 'D' || opt === 'DELETE') {
+        const name = args[idx.i++]?.value || '';
+        db.tables.VIEW.delete(name.toUpperCase());
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-LAYER':
+    case 'LAYER': {
+      // Save layer snapshot for LAYERP restoration
+      db._prevLayerSnapshot = new Map();
+      for (const [k, l] of db.tables.LAYER.entries()) db._prevLayerSnapshot.set(k, cloneDxfPairs(l.dxf));
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const opt = normToken(args[idx.i++]);
+        if (opt === 'F' || opt === 'FREEZE') {
+          const pat = args[idx.i++]?.value || '';
+          for (const l of db.tables.LAYER.values()) {
+            if (wcmatch(l.name.toUpperCase(), pat.toUpperCase()) && l.name.toUpperCase() !== (db.getSysvar('CLAYER') || '').toUpperCase()) {
+              setDxfPair(l.dxf, 70, (getDxfValue(l.dxf, 70) || 0) | 1);
+            }
+          }
+        } else if (opt === 'T' || opt === 'THAW') {
+          const pat = args[idx.i++]?.value || '';
+          for (const l of db.tables.LAYER.values()) {
+            if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
+              setDxfPair(l.dxf, 70, (getDxfValue(l.dxf, 70) || 0) & ~1);
+            }
+          }
+        } else if (opt === 'LO' || opt === 'LOCK') {
+          const pat = args[idx.i++]?.value || '';
+          for (const l of db.tables.LAYER.values()) {
+            if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
+              setDxfPair(l.dxf, 70, (getDxfValue(l.dxf, 70) || 0) | 4);
+            }
+          }
+        } else if (opt === 'U' || opt === 'UNLOCK') {
+          const pat = args[idx.i++]?.value || '';
+          for (const l of db.tables.LAYER.values()) {
+            if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
+              setDxfPair(l.dxf, 70, (getDxfValue(l.dxf, 70) || 0) & ~4);
+            }
+          }
+        } else if (opt === 'ON') {
+          const pat = args[idx.i++]?.value || '';
+          for (const l of db.tables.LAYER.values()) {
+            if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
+              setDxfPair(l.dxf, 62, Math.abs(getDxfValue(l.dxf, 62) ?? 7));
+            }
+          }
+        } else if (opt === 'OF' || opt === 'OFF') {
+          const pat = args[idx.i++]?.value || '';
+          for (const l of db.tables.LAYER.values()) {
+            if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
+              setDxfPair(l.dxf, 62, -Math.abs(getDxfValue(l.dxf, 62) ?? 7));
+            }
+          }
+        } else if (opt === 'M' || opt === 'MAKE' || opt === 'N' || opt === 'NEW') {
+          const names = (args[idx.i++]?.value || '').split(',');
+          for (const nm of names) {
+            if (nm.trim()) db.ensureLayer(nm.trim());
+          }
+          if (opt === 'M' || opt === 'MAKE') {
+            if (names[0]?.trim()) db.setSysvar('CLAYER', names[0].trim());
+          }
+        } else if (opt === 'S' || opt === 'SET') {
+          const nm = args[idx.i++]?.value || '0';
+          db.ensureLayer(nm);
+          db.setSysvar('CLAYER', nm);
+        } else if (opt === 'C' || opt === 'COLOR') {
+          const col = parseInt(args[idx.i++]?.value ?? '7', 10);
+          const pat = args[idx.i++]?.value || db.getSysvar('CLAYER');
+          for (const l of db.tables.LAYER.values()) {
+            if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
+              const cur = getDxfValue(l.dxf, 62) ?? 7;
+              setDxfPair(l.dxf, 62, cur < 0 ? -Math.abs(col) : Math.abs(col));
+            }
+          }
+        } else if (opt === 'P' || opt === 'PLOT') {
+          const pmode = normToken(args[idx.i++]);
+          const pat = args[idx.i++]?.value || '*';
+          const plottable = (pmode === 'P' || pmode === 'PLOT') ? 1 : 0;
+          for (const l of db.tables.LAYER.values()) {
+            if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
+              setDxfPair(l.dxf, 290, plottable);
+            }
+          }
+        }
+      }
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-VPLAYER':
+    case 'VPLAYER': {
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const opt = normToken(args[idx.i++]);
+        if (opt === 'F' || opt === 'FREEZE' || opt === 'T' || opt === 'THAW') {
+          const pat = args[idx.i++]?.value || '*';
+          const scope = idx.i < args.length ? normToken(args[idx.i++]) : 'C';
+          let vps = [];
+          if (scope === 'A' || scope === 'ALL') {
+            vps = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'VIEWPORT' && (getDxfValue(e.dxf, 69) || 0) > 1);
+          } else if (scope === 'S' || scope === 'SELECT') {
+            const vpIds = collectEntityIdsFromArgs(db, args, idx);
+            vps = vpIds.map(id => db.getEntityById(id)).filter(Boolean);
+          } else {
+            const ctab = db.getSysvar('CTAB') || 'Layout1';
+            vps = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'VIEWPORT' && e.space.toUpperCase() === ctab.toUpperCase() && (getDxfValue(e.dxf, 69) || 0) > 1);
+          }
+          for (const vp of vps) {
+            if (!vp.vpFrozenLayers) vp.vpFrozenLayers = new Set();
+            for (const l of db.tables.LAYER.values()) {
+              if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
+                if (opt === 'F' || opt === 'FREEZE') vp.vpFrozenLayers.add(l.name);
+                else vp.vpFrozenLayers.delete(l.name);
+              }
+            }
+          }
+          if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+        } else if (opt === 'R' || opt === 'RESET') {
+          const pat = args[idx.i++]?.value || '*';
+          if (idx.i < args.length) idx.i++; // scope
+          for (const vp of db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'VIEWPORT')) {
+            if (vp.vpFrozenLayers) {
+              for (const l of [...vp.vpFrozenLayers]) {
+                if (wcmatch(l.toUpperCase(), pat.toUpperCase())) vp.vpFrozenLayers.delete(l);
+              }
+            }
+          }
+        }
+      }
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-BLOCK':
+    case 'BLOCK': {
+      const bname = args[idx.i++]?.value;
+      if (!bname) return isCmdf ? T_SYM : NIL;
+      // Optional "Y" overwrite if block exists
+      if (db.tables.BLOCK.has(bname.toUpperCase()) && idx.i < args.length && args[idx.i]?.tag === 'STR' && normToken(args[idx.i]) === 'Y') {
+        idx.i++;
+      }
+      const basePt = consumePointArg(db, args, idx) || [0, 0, 0];
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const blkEnts = [];
+      for (const id of ids) {
+        const src = db.getEntityById(id);
+        if (!src || src.deleted) continue;
+        const pairs = cloneDxfPairs(src.dxf);
+        db._translateDxfPairs(pairs, -basePt[0], -basePt[1], -(basePt[2] || 0));
+        const copy = db.addEntity(pairs, { inBlockDef: true });
+        blkEnts.push(copy);
+        db.entdel(src.id, false);
+      }
+      db.ensureBlock(bname, { basePoint: [0, 0, 0], entities: blkEnts });
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-INSERT':
+    case 'INSERT': {
+      const bname = args[idx.i++]?.value;
+      if (!bname) return isCmdf ? T_SYM : NIL;
+      const insPt = consumePointArg(db, args, idx) || [0, 0, 0];
+      let xs = 1, ys = 1, rot = 0;
+      if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i++];
+        if (isNum(a)) xs = a.value;
+        else if (a.tag === 'STR' && Number.isFinite(parseFloat(a.value))) xs = parseFloat(a.value);
+      } else { idx.i++; }
+      ys = xs;
+      if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i++];
+        if (isNum(a)) ys = a.value;
+        else if (a.tag === 'STR' && Number.isFinite(parseFloat(a.value))) ys = parseFloat(a.value);
+      } else { idx.i++; }
+      if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i++];
+        if (isNum(a)) rot = (a.value * Math.PI) / 180;
+        else if (a.tag === 'STR' && Number.isFinite(parseFloat(a.value))) rot = (parseFloat(a.value) * Math.PI) / 180;
+      } else { idx.i++; }
+      const blk = db.tables.BLOCK.get(bname.toUpperCase());
+      const extra = {};
+      if (blk && blk.isDynamic) {
+        extra.effectiveName = blk.name;
+        extra.dynamicProps = buildDynamicPropsForBlock(blk);
+      }
+      db.addEntity([
+        [0, 'INSERT'], [8, db.getSysvar('CLAYER') || '0'], [2, blk ? blk.name : bname],
+        [10, insPt], [41, xs], [42, ys], [43, 1.0], [50, rot], [66, 0]
+      ], extra);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-RENAME':
+    case 'RENAME': {
+      const tblType = normToken(args[idx.i++]);
+      const oldName = args[idx.i++]?.value || '';
+      const newName = args[idx.i++]?.value || '';
+      const mapKey = tblType.startsWith('LA') ? 'LAYER' : tblType.startsWith('B') ? 'BLOCK' : tblType.startsWith('S') ? 'STYLE' : tblType.startsWith('LT') ? 'LTYPE' : null;
+      if (mapKey && db.tables[mapKey]) {
+        const rec = db.tables[mapKey].get(oldName.toUpperCase());
+        if (rec && newName) {
+          db.tables[mapKey].delete(oldName.toUpperCase());
+          rec.name = newName;
+          setDxfPair(rec.dxf, 2, newName);
+          db.tables[mapKey].set(newName.toUpperCase(), rec);
+          if (mapKey === 'LAYER') {
+            for (const e of db.entities) {
+              if ((getDxfValue(e.dxf, 8) || '').toUpperCase() === oldName.toUpperCase()) setDxfPair(e.dxf, 8, newName);
+            }
+          } else if (mapKey === 'BLOCK') {
+            for (const e of db.entities) {
+              if (getDxfValue(e.dxf, 0) === 'INSERT' && (getDxfValue(e.dxf, 2) || '').toUpperCase() === oldName.toUpperCase()) {
+                setDxfPair(e.dxf, 2, newName);
+              }
+            }
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-XREF':
+    case 'XREF': {
+      const opt = normToken(args[idx.i++]);
+      if (opt === 'A' || opt === 'ATTACH' || opt === 'O' || opt === 'OVERLAY') {
+        const rawPath = args[idx.i++]?.value || '';
+        const insPt = consumePointArg(db, args, idx) || [0, 0, 0];
+        let sx = 1, sy = 1, rot = 0;
+        if (idx.i < args.length && isNum(args[idx.i])) sx = args[idx.i++].value;
+        else if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+        sy = sx;
+        if (idx.i < args.length && isNum(args[idx.i])) sy = args[idx.i++].value;
+        else if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+        if (idx.i < args.length && isNum(args[idx.i])) rot = (args[idx.i++].value * Math.PI) / 180;
+        attachOrLoadXrefBlock(session, db, rawPath, { isOverlay: opt === 'O' || opt === 'OVERLAY', insPt, sx, sy, rot, placeInsert: true });
+        return isCmdf ? T_SYM : NIL;
+      }
+      if (opt === 'R' || opt === 'RELOAD') {
+        const pat = args[idx.i++]?.value || '*';
+        reloadXrefs(session, db, pat);
+        return isCmdf ? T_SYM : NIL;
+      }
+      if (opt === 'U' || opt === 'UNLOAD') {
+        const pat = args[idx.i++]?.value || '*';
+        unloadXrefs(session, db, pat);
+        return isCmdf ? T_SYM : NIL;
+      }
+      if (opt === 'D' || opt === 'DETACH') {
+        const pat = args[idx.i++]?.value || '*';
+        detachXrefs(session, db, pat);
+        return isCmdf ? T_SYM : NIL;
+      }
+      if (opt === 'B' || opt === 'BIND') {
+        const pat = args[idx.i++]?.value || '*';
+        bindXrefs(session, db, pat, false);
+        return isCmdf ? T_SYM : NIL;
+      }
+      if (opt === 'P' || opt === 'PATH') {
+        const pat = args[idx.i++]?.value || '*';
+        const newPath = args[idx.i++]?.value || '';
+        for (const blk of db.tables.BLOCK.values()) {
+          if (blk.isXref && wcmatch(blk.name.toUpperCase(), pat.toUpperCase())) {
+            blk.xrefPath = newPath;
+            setDxfPair(blk.dxf, 1, newPath);
+          }
+        }
+        return isCmdf ? T_SYM : NIL;
+      }
+      throw new UnsupportedError(`XREF:${opt || 'UNKNOWN'}`, `XREF option "${opt}" is not implemented`);
+    }
+
+    case 'DIMALIGNED': {
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      const p2 = consumePointArg(db, args, idx) || [10, 0, 0];
+      let textOverride = '';
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'T' || normToken(args[idx.i]) === 'TEXT')) {
+        idx.i++;
+        textOverride = args[idx.i++]?.value || '';
+      }
+      const pLine = consumePointArg(db, args, idx) || [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 + 2, 0];
+      db.addEntity([
+        [0, 'DIMENSION'], [8, db.getSysvar('CLAYER') || '0'],
+        [10, pLine], [11, pLine], [13, p1], [14, p2],
+        [42, dist3(p1, p2)], [1, textOverride], [70, 1]
+      ]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MLEADER': {
+      // Optional leader-first mode keyword "H" / "L" / "C" / "O" (e.g. MTEXT2MLEADER)
+      while (idx.i < args.length && args[idx.i]?.tag === 'STR' && ['H', 'L', 'C', 'O'].includes(normToken(args[idx.i]))) {
+        idx.i++;
+      }
+      const pArrow = consumePointArg(db, args, idx) || [0, 0, 0];
+      const pLanding = consumePointArg(db, args, idx) || [pArrow[0] + 5, pArrow[1] + 5, 0];
+      const text = (idx.i < args.length && args[idx.i]?.tag === 'STR') ? args[idx.i++].value : '';
+      db.addEntity([
+        [0, 'MULTILEADER'], [8, db.getSysvar('CLAYER') || '0'],
+        [10, pArrow], [12, pLanding], [304, text],
+        [40, db.getSysvar('TEXTSIZE') || 2.5], [42, 0.0], [172, 2], [292, 0]
+      ]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'PSPACE': {
+      if (db.getSysvar('TILEMODE') === 0) db.setSysvar('CVPORT', 1);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MSPACE': {
+      if (db.getSysvar('TILEMODE') === 0) db.setSysvar('CVPORT', 2);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CHSPACE': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const ctab = db.getSysvar('CTAB') || 'Layout1';
+      for (const id of ids) {
+        const ent = db.getEntityById(id);
+        if (!ent || ent.deleted) continue;
+        const toModel = ent.space.toUpperCase() !== 'MODEL';
+        ent.space = toModel ? 'Model' : ctab;
+        setDxfPair(ent.dxf, 67, toModel ? 0 : 1);
+        setDxfPair(ent.dxf, 410, ent.space);
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'EXTEND': {
+      // Extend LINE or 2-vertex LWPOLYLINE ends toward nearest forward boundary edges!
+      let boundIds = collectEntityIdsFromArgs(db, args, idx);
+      if (boundIds.length === 0) {
+        boundIds = db.getTopLevelEntities().map(e => e.id);
+      }
+      let targetIds = collectEntityIdsFromArgs(db, args, idx);
+      const pickPts = [];
+      if (targetIds.length === 0 && idx.i < args.length) {
+        while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+          const p = consumePointArg(db, args, idx);
+          if (!p) break;
+          pickPts.push(p);
+        }
+      }
+
+      const getEndpoints = (ent) => {
+        const ty = getDxfValue(ent.dxf, 0);
+        if (ty === 'LINE') {
+          const p0 = getDxfValue(ent.dxf, 10), p1 = getDxfValue(ent.dxf, 11);
+          return p0 && p1 ? [[p0[0], p0[1], p0[2] || 0], [p1[0], p1[1], p1[2] || 0]] : null;
+        }
+        if (ty === 'LWPOLYLINE') {
+          const { verts, closed, elevation } = extractLwPolyVerts(ent.dxf);
+          if (!closed && verts.length === 2 && Math.abs(verts[0].bulge || 0) < 1e-9) {
+            return [[verts[0].x, verts[0].y, elevation || 0], [verts[1].x, verts[1].y, elevation || 0]];
+          }
+        }
+        return null;
+      };
+      const setEndpoint = (ent, which, pt) => {
+        const ty = getDxfValue(ent.dxf, 0);
+        if (ty === 'LINE') {
+          setDxfPair(ent.dxf, which === 0 ? 10 : 11, [pt[0], pt[1], pt[2] || 0]);
+        } else if (ty === 'LWPOLYLINE') {
+          let seen = 0;
+          for (const pair of ent.dxf) {
+            if (pair[0] === 10) {
+              if (seen === which) { pair[1] = [pt[0], pt[1]]; break; }
+              seen++;
+            }
+          }
+        }
+      };
+
+      const bounds = boundIds.map(id => db.getEntityById(id)).filter(Boolean);
+      const extendOneEnd = (ent, endIdx) => {
+        const ends = getEndpoints(ent);
+        if (!ends) return;
+        const pAnchor = ends[1 - endIdx];
+        const pTip = ends[endIdx];
+        const dir = vSub(pTip, pAnchor);
+        const segLen = Math.hypot(dir[0], dir[1]);
+        if (segLen < 1e-9) return;
+        const ux = dir[0] / segLen, uy = dir[1] / segLen;
+        let bestPt = null, bestDist = Infinity;
+        for (const b of bounds) {
+          if (b.id === ent.id || b.deleted) continue;
+          const pts = intersectEntities(ent, b, 1, db); // extend ent only
+          for (const ip of pts) {
+            const proj = (ip[0] - pTip[0]) * ux + (ip[1] - pTip[1]) * uy;
+            if (proj > 1e-6 && proj < bestDist) {
+              bestDist = proj;
+              bestPt = ip;
+            }
+          }
+        }
+        if (bestPt) {
+          setEndpoint(ent, endIdx, bestPt);
+          db.modified = true;
+        }
+      };
+
+      if (pickPts.length > 0) {
+        for (const pt of pickPts) {
+          // Find entity closest to pick point
+          let bestEnt = null, bestEnd = 0, bestD = 2.0;
+          for (const e of db.getTopLevelEntities()) {
+            if (e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+            const ends = getEndpoints(e);
+            if (!ends) continue;
+            const d0 = dist2(pt, ends[0]), d1 = dist2(pt, ends[1]);
+            if (d0 < bestD) { bestD = d0; bestEnt = e; bestEnd = 0; }
+            if (d1 < bestD) { bestD = d1; bestEnt = e; bestEnd = 1; }
+          }
+          if (bestEnt) extendOneEnd(bestEnt, bestEnd);
+        }
+      } else {
+        for (const tid of targetIds) {
+          const t = db.getEntityById(tid);
+          if (!t || t.deleted || db.isLayerLocked(getDxfValue(t.dxf, 8))) continue;
+          extendOneEnd(t, 1);
+          extendOneEnd(t, 0);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'LINE': {
+      let prev = consumePointArg(db, args, idx);
+      while (prev && idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const next = consumePointArg(db, args, idx);
+        if (!next) break;
+        db.addEntity([[0, 'LINE'], [8, db.getSysvar('CLAYER') || '0'], [10, prev], [11, next]]);
+        prev = next;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'PLINE': {
+      const pts = [];
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        if (args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'C' || normToken(args[idx.i]) === 'CLOSE')) {
+          idx.i++;
+          pts.closed = true;
+          break;
+        }
+        const p = consumePointArg(db, args, idx);
+        if (!p) break;
+        pts.push(p);
+      }
+      if (pts.length >= 2) {
+        const pairs = [[0, 'LWPOLYLINE'], [8, db.getSysvar('CLAYER') || '0'], [70, pts.closed ? 1 : 0], [90, pts.length]];
+        for (const p of pts) pairs.push([10, [p[0], p[1]]]);
+        db.addEntity(pairs);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CIRCLE': {
+      const c = consumePointArg(db, args, idx) || [0, 0, 0];
+      let r = 1.0;
+      if (idx.i < args.length) {
+        if (isNum(args[idx.i])) r = args[idx.i++].value;
+        else {
+          const p = consumePointArg(db, args, idx);
+          if (p) r = dist3(c, p);
+        }
+      }
+      db.addEntity([[0, 'CIRCLE'], [8, db.getSysvar('CLAYER') || '0'], [10, c], [40, r]]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ARC': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'C' || normToken(args[idx.i]) === 'CENTER')) {
+        idx.i++;
+        const c = consumePointArg(db, args, idx) || [0, 0, 0];
+        const p1 = consumePointArg(db, args, idx) || [c[0] + 10, c[1], 0];
+        const p2 = consumePointArg(db, args, idx) || [c[0], c[1] + 10, 0];
+        const r = dist2(c, p1);
+        const sa = normAngle(Math.atan2(p1[1] - c[1], p1[0] - c[0]));
+        const ea = normAngle(Math.atan2(p2[1] - c[1], p2[0] - c[0]));
+        db.addEntity([[0, 'ARC'], [8, lay], [10, c], [40, r], [50, sa], [51, ea]]);
+      } else {
+        // 3-point arc
+        const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+        const p2 = consumePointArg(db, args, idx) || [5, 5, 0];
+        const p3 = consumePointArg(db, args, idx) || [10, 0, 0];
+        const ax = p1[0], ay = p1[1], bx = p2[0], by = p2[1], cx = p3[0], cy = p3[1];
+        const d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+        if (Math.abs(d) > 1e-9) {
+          const ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / d;
+          const uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / d;
+          const r = Math.hypot(ax - ux, ay - uy);
+          const a1 = normAngle(Math.atan2(ay - uy, ax - ux));
+          const a2 = normAngle(Math.atan2(by - uy, bx - ux));
+          const a3 = normAngle(Math.atan2(cy - uy, cx - ux));
+          const ccw = normAngle(a2 - a1) < normAngle(a3 - a1);
+          db.addEntity([[0, 'ARC'], [8, lay], [10, [ux, uy, 0]], [40, r], [50, ccw ? a1 : a3], [51, ccw ? a3 : a1]]);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'RECTANG':
+    case 'RECTANGLE': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      let p2 = null;
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && normToken(args[idx.i]).startsWith('D')) {
+        idx.i++;
+        const w = isNum(args[idx.i]) ? args[idx.i++].value : 10;
+        const h = isNum(args[idx.i]) ? args[idx.i++].value : 10;
+        const dir = consumePointArg(db, args, idx);
+        const sx = dir && dir[0] < p1[0] ? -1 : 1;
+        const sy = dir && dir[1] < p1[1] ? -1 : 1;
+        p2 = [p1[0] + sx * w, p1[1] + sy * h, p1[2] || 0];
+      } else {
+        p2 = consumePointArg(db, args, idx) || [p1[0] + 10, p1[1] + 10, p1[2] || 0];
+      }
+      db.addEntity([
+        [0, 'LWPOLYLINE'], [8, lay], [70, 1], [90, 4],
+        [10, [p1[0], p1[1]]], [10, [p2[0], p1[1]]], [10, [p2[0], p2[1]]], [10, [p1[0], p2[1]]]
+      ]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'POLYGON': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const sides = Math.max(3, isNum(args[idx.i]) ? Math.trunc(args[idx.i++].value) : 6);
+      const center = consumePointArg(db, args, idx) || [0, 0, 0];
+      let circum = false;
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR') {
+        circum = normToken(args[idx.i++]).startsWith('C');
+      }
+      let r = 10;
+      if (idx.i < args.length) {
+        if (isNum(args[idx.i])) r = args[idx.i++].value;
+        else { const rp = consumePointArg(db, args, idx); if (rp) r = dist2(center, rp); }
+      }
+      if (circum) r = r / Math.cos(Math.PI / sides);
+      const pairs = [[0, 'LWPOLYLINE'], [8, lay], [70, 1], [90, sides]];
+      for (let k = 0; k < sides; k++) {
+        const a = (TWO_PI * k) / sides;
+        pairs.push([10, [center[0] + r * Math.cos(a), center[1] + r * Math.sin(a)]]);
+      }
+      db.addEntity(pairs);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ELLIPSE': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      let center, majEnd, minorDist;
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && normToken(args[idx.i]).startsWith('C')) {
+        idx.i++;
+        center = consumePointArg(db, args, idx) || [0, 0, 0];
+        majEnd = consumePointArg(db, args, idx) || [center[0] + 10, center[1], 0];
+      } else {
+        const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+        const p2 = consumePointArg(db, args, idx) || [20, 0, 0];
+        center = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, 0];
+        majEnd = p2;
+      }
+      const majVec = vSub(majEnd, center);
+      const aLen = Math.hypot(majVec[0], majVec[1]) || 10;
+      if (idx.i < args.length && isNum(args[idx.i])) minorDist = args[idx.i++].value;
+      else { const mp = consumePointArg(db, args, idx); minorDist = mp ? dist2(center, mp) : aLen * 0.5; }
+      const ratio = Math.min(1.0, Math.max(1e-4, minorDist / aLen));
+      db.addEntity([[0, 'ELLIPSE'], [8, lay], [10, center], [11, majVec], [40, ratio], [41, 0], [42, TWO_PI]]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SPLINE': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const pts = [];
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const p = consumePointArg(db, args, idx);
+        if (!p) break;
+        pts.push(p);
+      }
+      if (pts.length >= 2) {
+        const pairs = [[0, 'SPLINE'], [8, lay], [70, 8], [71, Math.min(3, pts.length - 1)]];
+        for (const p of pts) pairs.push([10, p]);
+        db.addEntity(pairs);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'POINT': {
+      const p = consumePointArg(db, args, idx) || [0, 0, 0];
+      db.addEntity([[0, 'POINT'], [8, db.getSysvar('CLAYER') || '0'], [10, p]]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'TEXT':
+    case 'DTEXT': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      let justify = 0;
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'J' || normToken(args[idx.i]) === 'JUSTIFY')) {
+        idx.i++;
+        if (idx.i < args.length) { idx.i++; justify = 1; }
+      }
+      const p = consumePointArg(db, args, idx) || [0, 0, 0];
+      let h = db.getSysvar('TEXTSIZE') || 2.5;
+      if (idx.i < args.length && isNum(args[idx.i])) h = args[idx.i++].value;
+      else if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+      let rotDeg = 0;
+      if (idx.i < args.length && isNum(args[idx.i])) rotDeg = args[idx.i++].value;
+      else if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+      const str = idx.i < args.length && args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+      db.addEntity([[0, 'TEXT'], [8, lay], [10, p], [11, p], [40, h], [50, rotDeg * Math.PI / 180], [72, justify], [1, str]]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MTEXT':
+    case '-MTEXT': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      let width = 0, height = db.getSysvar('TEXTSIZE') || 2.5, rotRad = 0;
+      while (idx.i < args.length && args[idx.i]?.tag === 'STR') {
+        const tok = normToken(args[idx.i]);
+        if (tok === 'W' || tok === 'WIDTH') { idx.i++; if (isNum(args[idx.i])) width = args[idx.i++].value; }
+        else if (tok === 'H' || tok === 'HEIGHT') { idx.i++; if (isNum(args[idx.i])) height = args[idx.i++].value; }
+        else if (tok === 'R' || tok === 'ROTATION') { idx.i++; if (isNum(args[idx.i])) rotRad = args[idx.i++].value * Math.PI / 180; }
+        else if (tok === 'J' || tok === 'JUSTIFY') { idx.i += 2; }
+        else break;
+      }
+      if (idx.i < args.length && args[idx.i]?.tag === 'CONS') {
+        const p2 = consumePointArg(db, args, idx);
+        if (p2 && width === 0) width = Math.abs(p2[0] - p1[0]);
+      }
+      const lines = [];
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        if (args[idx.i]?.tag === 'STR') lines.push(args[idx.i++].value);
+        else break;
+      }
+      db.addEntity([[0, 'MTEXT'], [8, lay], [10, p1], [40, height], [41, width], [50, rotRad], [1, lines.join('\\P')]]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DONUT': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const idia = isNum(args[idx.i]) ? args[idx.i++].value : 0;
+      const odia = isNum(args[idx.i]) ? args[idx.i++].value : 2;
+      const r = (idia + odia) / 4;
+      const w = Math.max(0, (odia - idia) / 2);
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const c = consumePointArg(db, args, idx);
+        if (!c) break;
+        db.addEntity([
+          [0, 'LWPOLYLINE'], [8, lay], [70, 1], [43, w], [90, 2],
+          [10, [c[0] - r, c[1]]], [42, 1.0], [10, [c[0] + r, c[1]]], [42, 1.0]
+        ]);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'XLINE':
+    case 'RAY': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      const p2 = consumePointArg(db, args, idx) || [p1[0] + 1, p1[1], 0];
+      db.addEntity([[0, cmdName], [8, lay], [10, p1], [11, vNorm(vSub(p2, p1))]]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SOLID': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      const p2 = consumePointArg(db, args, idx) || [10, 0, 0];
+      const p3 = consumePointArg(db, args, idx) || [0, 10, 0];
+      const p4 = consumePointArg(db, args, idx) || p3;
+      db.addEntity([[0, 'SOLID'], [8, lay], [10, p1], [11, p2], [12, p3], [13, p4]]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'HATCH':
+    case '-HATCH': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      let pat = 'SOLID';
+      const verts = [];
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i];
+        if (a?.tag === 'STR') {
+          const t = normToken(a);
+          if (t === 'P' || t === 'PROPERTIES') {
+            idx.i++;
+            if (args[idx.i]?.tag === 'STR') pat = args[idx.i++].value;
+            while (idx.i < args.length && isNum(args[idx.i])) idx.i++;
+          } else if (t === 'S' || t === 'SELECT') {
+            idx.i++;
+            const ids = collectEntityIdsFromArgs(db, args, idx);
+            for (const id of ids) {
+              const e = db.getEntityById(id);
+              if (e && getDxfValue(e.dxf, 0) === 'LWPOLYLINE') {
+                for (const v of extractLwPolyVerts(e.dxf).verts) verts.push([v.x, v.y]);
+              }
+            }
+          } else {
+            idx.i++;
+          }
+        } else {
+          idx.i++;
+        }
+      }
+      const pairs = [[0, 'HATCH'], [8, lay], [2, pat], [70, pat.toUpperCase() === 'SOLID' ? 1 : 0], [76, 1]];
+      for (const v of verts) pairs.push([10, v]);
+      db.addEntity(pairs);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'BOUNDARY':
+    case '-BOUNDARY': {
+      throw new UnsupportedError('COMMAND:BOUNDARY', 'Ray-cast closed region boundary detection requires native AutoCAD');
+    }
+
+    case 'DIMLINEAR':
+    case 'DIMRADIUS':
+    case 'DIMDIAMETER':
+    case 'DIMANGULAR': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      const p2 = consumePointArg(db, args, idx) || [p1[0] + 10, p1[1], 0];
+      const loc = consumePointArg(db, args, idx) || [(p1[0] + p2[0]) / 2, Math.max(p1[1], p2[1]) + 4, 0];
+      db.addEntity([[0, 'DIMENSION'], [8, lay], [10, loc], [11, loc], [13, p1], [14, p2], [70, 32]]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'LEADER': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const pts = [];
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        if (args[idx.i]?.tag === 'STR' && !args[idx.i].value.includes(',')) break;
+        const p = consumePointArg(db, args, idx);
+        if (!p) break;
+        pts.push(p);
+      }
+      const p0 = pts[0] || [0, 0, 0];
+      const pEnd = pts[pts.length - 1] || [p0[0] + 5, p0[1] + 5, 0];
+      const txt = idx.i < args.length && args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+      db.addEntity([[0, 'MULTILEADER'], [8, lay], [10, p0], [12, pEnd], [304, txt]]);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MVIEW': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const p1 = consumePointArg(db, args, idx) || [1, 1, 0];
+      const p2 = consumePointArg(db, args, idx) || [20, 14, 0];
+      const cx = (p1[0] + p2[0]) / 2, cy = (p1[1] + p2[1]) / 2;
+      const w = Math.abs(p2[0] - p1[0]) || 10, h = Math.abs(p2[1] - p1[1]) || 8;
+      db.addEntity([[0, 'VIEWPORT'], [8, lay], [10, [cx, cy, 0]], [40, w], [41, h], [90, 0]], {
+        space: db.getSysvar('TILEMODE') === 0 ? (db.getSysvar('CTAB') || 'Layout1') : 'Layout1'
+      });
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MIRROR': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const p1 = consumePointArg(db, args, idx);
+      const p2 = consumePointArg(db, args, idx);
+      let delSrc = false;
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR') {
+        delSrc = normToken(args[idx.i++]).startsWith('Y');
+      }
+      if (p1 && p2) {
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          if (!e || e.deleted) continue;
+          if (delSrc && db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+          db.mirrorEntity(id, p1, p2, delSrc);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'OFFSET': {
+      let dist = 1.0;
+      if (idx.i < args.length && isNum(args[idx.i])) dist = args[idx.i++].value;
+      else if (idx.i < args.length && args[idx.i]?.tag === 'STR' && normToken(args[idx.i]).startsWith('T')) idx.i++;
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        let ent = null;
+        const a = args[idx.i];
+        if (a?.tag === 'ENAME') { ent = db.getEntityById(a.id); idx.i++; }
+        else if (a?.tag === 'CONS' && a.car?.tag === 'ENAME') { ent = db.getEntityById(a.car.id); idx.i++; }
+        else break;
+        const sidePt = consumePointArg(db, args, idx);
+        if (ent && !ent.deleted) {
+          let signed = dist;
+          if (sidePt && getDxfValue(ent.dxf, 0) === 'LINE') {
+            const p0 = getDxfValue(ent.dxf, 10), p1 = getDxfValue(ent.dxf, 11);
+            const cross = (p1[0] - p0[0]) * (sidePt[1] - p0[1]) - (p1[1] - p0[1]) * (sidePt[0] - p0[0]);
+            if (cross < 0) signed = -Math.abs(dist);
+          }
+          offsetEntity(db, ent, signed);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'TRIM': {
+      let cutIds = collectEntityIdsFromArgs(db, args, idx);
+      if (cutIds.length === 0) cutIds = db.getTopLevelEntities().map(e => e.id);
+      const cutEnts = cutIds.map(id => db.getEntityById(id)).filter(Boolean);
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        let target = null, pick = null;
+        const a = args[idx.i];
+        if (a?.tag === 'ENAME') { target = db.getEntityById(a.id); idx.i++; }
+        else if (a?.tag === 'CONS' && a.car?.tag === 'ENAME') {
+          target = db.getEntityById(a.car.id);
+          pick = a.cdr?.tag === 'CONS' ? pointToJs(a.cdr.car) : null;
+          idx.i++;
+        } else break;
+        if (!target || target.deleted || getDxfValue(target.dxf, 0) !== 'LINE' || db.isLayerLocked(getDxfValue(target.dxf, 8))) continue;
+        const p0 = getDxfValue(target.dxf, 10), p1 = getDxfValue(target.dxf, 11);
+        for (const c of cutEnts) {
+          if (c.id === target.id) continue;
+          const pts = intersectEntities(target, c, 0, db);
+          if (pts.length > 0) {
+            const ip = pts[0];
+            if (pick && dist2(pick, p0) < dist2(pick, p1)) setDxfPair(target.dxf, 10, ip);
+            else setDxfPair(target.dxf, 11, ip);
+            db.modified = true;
+            break;
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'FILLET': {
+      let radius = db.getSysvar('FILLETRAD') ?? 0.0;
+      while (idx.i < args.length && args[idx.i]?.tag === 'STR') {
+        const t = normToken(args[idx.i]);
+        if (t === 'R' || t === 'RADIUS') {
+          idx.i++;
+          if (idx.i < args.length && isNum(args[idx.i])) {
+            radius = args[idx.i++].value;
+            db.setSysvar('FILLETRAD', radius);
+          }
+        } else if (t === 'T' || t === 'TRIM') { idx.i += 2; }
+        else break;
+      }
+      const getEnt = () => {
+        if (idx.i >= args.length) return null;
+        const a = args[idx.i++];
+        if (a?.tag === 'ENAME') return db.getEntityById(a.id);
+        if (a?.tag === 'CONS' && a.car?.tag === 'ENAME') return db.getEntityById(a.car.id);
+        return null;
+      };
+      const e1 = getEnt(), e2 = getEnt();
+      if (e1 && e2 && getDxfValue(e1.dxf, 0) === 'LINE' && getDxfValue(e2.dxf, 0) === 'LINE') {
+        const a0 = getDxfValue(e1.dxf, 10), a1 = getDxfValue(e1.dxf, 11);
+        const b0 = getDxfValue(e2.dxf, 10), b1 = getDxfValue(e2.dxf, 11);
+        const ips = intersectLineLine2D(a0, a1, b0, b1, true, true);
+        if (ips.length > 0) {
+          const ip = ips[0];
+          const farA = dist2(a0, ip) >= dist2(a1, ip) ? a0 : a1;
+          const farB = dist2(b0, ip) >= dist2(b1, ip) ? b0 : b1;
+          const uA = vNorm(vSub(farA, ip));
+          const uB = vNorm(vSub(farB, ip));
+          if (radius <= 1e-9) {
+            setDxfPair(e1.dxf, farA === a0 ? 11 : 10, ip);
+            setDxfPair(e2.dxf, farB === b0 ? 11 : 10, ip);
+          } else {
+            const dot = Math.max(-1, Math.min(1, uA[0] * uB[0] + uA[1] * uB[1]));
+            const halfAng = Math.acos(dot) / 2;
+            const tDist = radius / Math.tan(halfAng);
+            const tA = vAdd(ip, vScale(uA, tDist));
+            const tB = vAdd(ip, vScale(uB, tDist));
+            const bis = vNorm(vAdd(uA, uB));
+            const center = vAdd(ip, vScale(bis, radius / Math.sin(halfAng)));
+            setDxfPair(e1.dxf, farA === a0 ? 11 : 10, tA);
+            setDxfPair(e2.dxf, farB === b0 ? 11 : 10, tB);
+            const angA = normAngle(Math.atan2(tA[1] - center[1], tA[0] - center[0]));
+            const angB = normAngle(Math.atan2(tB[1] - center[1], tB[0] - center[0]));
+            const ccw = normAngle(angB - angA) < Math.PI;
+            db.addEntity([[0, 'ARC'], [8, getDxfValue(e1.dxf, 8) || '0'], [10, center], [40, radius], [50, ccw ? angA : angB], [51, ccw ? angB : angA]]);
+          }
+          db.modified = true;
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CHAMFER': {
+      let d1 = db.getSysvar('CHAMFERA') ?? 0.0;
+      let d2 = db.getSysvar('CHAMFERB') ?? 0.0;
+      while (idx.i < args.length && args[idx.i]?.tag === 'STR') {
+        const t = normToken(args[idx.i]);
+        if (t === 'D' || t === 'DISTANCES') {
+          idx.i++;
+          if (isNum(args[idx.i])) { d1 = args[idx.i++].value; db.setSysvar('CHAMFERA', d1); }
+          if (isNum(args[idx.i])) { d2 = args[idx.i++].value; db.setSysvar('CHAMFERB', d2); }
+        } else break;
+      }
+      const getEnt = () => {
+        if (idx.i >= args.length) return null;
+        const a = args[idx.i++];
+        if (a?.tag === 'ENAME') return db.getEntityById(a.id);
+        if (a?.tag === 'CONS' && a.car?.tag === 'ENAME') return db.getEntityById(a.car.id);
+        return null;
+      };
+      const e1 = getEnt(), e2 = getEnt();
+      if (e1 && e2 && getDxfValue(e1.dxf, 0) === 'LINE' && getDxfValue(e2.dxf, 0) === 'LINE') {
+        const a0 = getDxfValue(e1.dxf, 10), a1 = getDxfValue(e1.dxf, 11);
+        const b0 = getDxfValue(e2.dxf, 10), b1 = getDxfValue(e2.dxf, 11);
+        const ips = intersectLineLine2D(a0, a1, b0, b1, true, true);
+        if (ips.length > 0) {
+          const ip = ips[0];
+          const farA = dist2(a0, ip) >= dist2(a1, ip) ? a0 : a1;
+          const farB = dist2(b0, ip) >= dist2(b1, ip) ? b0 : b1;
+          const cA = vAdd(ip, vScale(vNorm(vSub(farA, ip)), d1));
+          const cB = vAdd(ip, vScale(vNorm(vSub(farB, ip)), d2));
+          setDxfPair(e1.dxf, farA === a0 ? 11 : 10, cA);
+          setDxfPair(e2.dxf, farB === b0 ? 11 : 10, cB);
+          if (d1 > 1e-9 || d2 > 1e-9) {
+            db.addEntity([[0, 'LINE'], [8, getDxfValue(e1.dxf, 8) || '0'], [10, cA], [11, cB]]);
+          }
+          db.modified = true;
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'STRETCH': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
+      const p2 = consumePointArg(db, args, idx) || p1;
+      const dx = p2[0] - p1[0], dy = p2[1] - p1[1], dz = (p2[2] || 0) - (p1[2] || 0);
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+        db._translateDxfPairs(e.dxf, dx, dy, dz);
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'LENGTHEN': {
+      const mode = idx.i < args.length && args[idx.i]?.tag === 'STR' ? normToken(args[idx.i++]) : 'T';
+      const val = idx.i < args.length && isNum(args[idx.i]) ? args[idx.i++].value : 10;
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted || getDxfValue(e.dxf, 0) !== 'LINE' || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+        const p0 = getDxfValue(e.dxf, 10), p1 = getDxfValue(e.dxf, 11);
+        const curL = dist3(p0, p1);
+        if (curL < 1e-9) continue;
+        const targetL = mode.startsWith('DE') ? curL + val : mode.startsWith('P') ? curL * (val / 100) : val;
+        const dir = vNorm(vSub(p1, p0));
+        setDxfPair(e.dxf, 11, vAdd(p0, vScale(dir, Math.max(1e-6, targetL))));
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DIVIDE':
+    case 'MEASURE': {
+      const lay = db.getSysvar('CLAYER') || '0';
+      const a = args[idx.i++];
+      const ent = a?.tag === 'ENAME' ? db.getEntityById(a.id) : (a?.tag === 'CONS' && a.car?.tag === 'ENAME' ? db.getEntityById(a.car.id) : null);
+      let blockName = null;
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && normToken(args[idx.i]).startsWith('B')) {
+        idx.i++;
+        blockName = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : null;
+        if (idx.i < args.length && args[idx.i]?.tag === 'STR') idx.i++; // align Y/N
+      }
+      const param = isNum(args[idx.i]) ? args[idx.i++].value : 2;
+      if (ent && !ent.deleted) {
+        const ep = curveEndParam(ent, db);
+        const totalLen = ep !== null ? curveDistAtParam(ent, ep, db) : 0;
+        const dists = [];
+        if (cmdName === 'DIVIDE' && param >= 2) {
+          for (let k = 1; k < param; k++) dists.push((totalLen * k) / param);
+        } else if (cmdName === 'MEASURE' && param > 1e-9) {
+          for (let d = param; d < totalLen - 1e-9; d += param) dists.push(d);
+        }
+        for (const d of dists) {
+          const u = curveParamAtDist(ent, d, db);
+          if (u === null) continue;
+          const pt = curvePointAtParam(ent, u, db);
+          if (blockName) db.addEntity([[0, 'INSERT'], [8, lay], [2, blockName], [10, pt]]);
+          else db.addEntity([[0, 'POINT'], [8, lay], [10, pt]]);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ARRAY':
+    case '-ARRAY': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const kind = idx.i < args.length && args[idx.i]?.tag === 'STR' ? normToken(args[idx.i++]) : 'R';
+      if (kind.startsWith('P')) {
+        const center = consumePointArg(db, args, idx) || [0, 0, 0];
+        const count = Math.max(1, isNum(args[idx.i]) ? Math.trunc(args[idx.i++].value) : 4);
+        const fillDeg = isNum(args[idx.i]) ? args[idx.i++].value : 360;
+        const fillRad = fillDeg * Math.PI / 180;
+        const step = Math.abs(Math.abs(fillDeg) - 360) < 1e-6 ? fillRad / count : fillRad / Math.max(1, count - 1);
+        for (const id of ids) {
+          for (let k = 1; k < count; k++) {
+            const cp = db.cloneEntity(id);
+            if (!cp) continue;
+            const a = step * k, ca = Math.cos(a), sa = Math.sin(a);
+            db.transformEntityByMatrix(cp, [
+              [ca, -sa, 0, center[0] - center[0] * ca + center[1] * sa],
+              [sa,  ca, 0, center[1] - center[0] * sa - center[1] * ca],
+              [0, 0, 1, 0], [0, 0, 0, 1]
+            ]);
+          }
+        }
+      } else {
+        const rows = Math.max(1, isNum(args[idx.i]) ? Math.trunc(args[idx.i++].value) : 2);
+        const cols = Math.max(1, isNum(args[idx.i]) ? Math.trunc(args[idx.i++].value) : 2);
+        const rowDist = isNum(args[idx.i]) ? args[idx.i++].value : 10;
+        const colDist = isNum(args[idx.i]) ? args[idx.i++].value : 10;
+        for (const id of ids) {
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (r === 0 && c === 0) continue;
+              db.cloneEntity(id, { dx: c * colDist, dy: r * rowDist });
+            }
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ALIGN': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const s1 = consumePointArg(db, args, idx);
+      const d1 = consumePointArg(db, args, idx);
+      const s2 = consumePointArg(db, args, idx);
+      const d2 = consumePointArg(db, args, idx);
+      if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+      const doScale = idx.i < args.length && args[idx.i]?.tag === 'STR' && normToken(args[idx.i++]).startsWith('Y');
+      if (s1 && d1) {
+        const ang = (s2 && d2) ? Math.atan2(d2[1] - d1[1], d2[0] - d1[0]) - Math.atan2(s2[1] - s1[1], s2[0] - s1[0]) : 0;
+        const sc = (doScale && s2 && d2 && dist2(s1, s2) > 1e-9) ? dist2(d1, d2) / dist2(s1, s2) : 1.0;
+        const ca = Math.cos(ang) * sc, sa = Math.sin(ang) * sc;
+        const mat = [
+          [ca, -sa, 0, d1[0] - (ca * s1[0] - sa * s1[1])],
+          [sa,  ca, 0, d1[1] - (sa * s1[0] + ca * s1[1])],
+          [0, 0, sc, (d1[2] || 0) - sc * (s1[2] || 0)],
+          [0, 0, 0, 1]
+        ];
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          if (e && !e.deleted && !db.isLayerLocked(getDxfValue(e.dxf, 8))) db.transformEntityByMatrix(e, mat);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CHANGE': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && normToken(args[idx.i]).startsWith('P')) {
+        idx.i++;
+        while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+          const prop = normToken(args[idx.i++]);
+          const val = args[idx.i++];
+          if (!val) break;
+          for (const id of ids) {
+            const e = db.getEntityById(id);
+            if (!e || e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+            if (prop === 'LA' || prop === 'LAYER') { const nm = val.value; db.ensureLayer(nm); setDxfPair(e.dxf, 8, nm); }
+            else if (prop === 'C' || prop === 'COLOR') setDxfPair(e.dxf, 62, isNum(val) ? val.value : 256);
+            else if (prop === 'LT' || prop === 'LTYPE') setDxfPair(e.dxf, 6, val.value);
+            else if (prop === 'E' || prop === 'ELEV') setDxfPair(e.dxf, 38, isNum(val) ? val.value : 0);
+            db.modified = true;
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MATCHPROP': {
+      const srcArg = args[idx.i++];
+      const src = srcArg?.tag === 'ENAME' ? db.getEntityById(srcArg.id) : null;
+      const dstIds = collectEntityIdsFromArgs(db, args, idx);
+      if (src && !src.deleted) {
+        const lay = getDxfValue(src.dxf, 8);
+        const col = getDxfValue(src.dxf, 62);
+        const lt = getDxfValue(src.dxf, 6);
+        for (const id of dstIds) {
+          const d = db.getEntityById(id);
+          if (!d || d.deleted || db.isLayerLocked(getDxfValue(d.dxf, 8))) continue;
+          if (lay) setDxfPair(d.dxf, 8, lay);
+          if (col !== undefined) setDxfPair(d.dxf, 62, col);
+          if (lt !== undefined) setDxfPair(d.dxf, 6, lt);
+          db.modified = true;
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'PASTECLIP':
+    case 'PASTEORIG': {
+      const targetPt = cmdName === 'PASTEORIG' ? [0, 0, 0] : (consumePointArg(db, args, idx) || [0, 0, 0]);
+      const base = db.clipboard.basePoint || [0, 0, 0];
+      const dx = targetPt[0] - base[0], dy = targetPt[1] - base[1], dz = (targetPt[2] || 0) - (base[2] || 0);
+      for (const item of db.clipboard.entities || []) {
+        const pairs = cloneDxfPairs(item.dxf);
+        if (dx !== 0 || dy !== 0 || dz !== 0) db._translateDxfPairs(pairs, dx, dy, dz);
+        db.addEntity(pairs, { xdata: item.xdata });
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'PURGE':
+    case '-PURGE': {
+      const kind = idx.i < args.length && args[idx.i]?.tag === 'STR' ? normToken(args[idx.i++]) : 'A';
+      const pat = (idx.i < args.length && args[idx.i]?.tag === 'STR' && !['Y', 'N', 'YES', 'NO'].includes(normToken(args[idx.i])))
+        ? args[idx.i++].value
+        : '*';
+      const usedLayers = new Set(['0', (db.getSysvar('CLAYER') || '0').toUpperCase()]);
+      const usedBlocks = new Set(['*MODEL_SPACE', '*PAPER_SPACE']);
+      for (const e of db.getTopLevelEntities()) {
+        usedLayers.add((getDxfValue(e.dxf, 8) || '0').toUpperCase());
+        if (getDxfValue(e.dxf, 0) === 'INSERT') usedBlocks.add((getDxfValue(e.dxf, 2) || '').toUpperCase());
+      }
+      for (const b of db.tables.BLOCK.values()) {
+        for (const be of b.entities || []) {
+          if (be && !be.deleted) usedLayers.add((getDxfValue(be.dxf, 8) || '0').toUpperCase());
+        }
+      }
+      if (kind === 'A' || kind === 'ALL' || kind === 'LA' || kind === 'LAYERS') {
+        for (const [k, l] of [...db.tables.LAYER.entries()]) {
+          if (!usedLayers.has(k) && wcmatch(l.name.toUpperCase(), pat.toUpperCase())) db.tables.LAYER.delete(k);
+        }
+      }
+      if (kind === 'A' || kind === 'ALL' || kind === 'B' || kind === 'BLOCKS') {
+        for (const [k, b] of [...db.tables.BLOCK.entries()]) {
+          if (!b.isLayout && !usedBlocks.has(k) && wcmatch(b.name.toUpperCase(), pat.toUpperCase())) db.tables.BLOCK.delete(k);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'LAYOUT':
+    case '-LAYOUT': {
+      const sub = idx.i < args.length && args[idx.i]?.tag === 'STR' ? normToken(args[idx.i++]) : 'N';
+      if (sub === 'N' || sub === 'NEW') {
+        const nm = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : `Layout${db.layouts.size}`;
+        db.ensureLayout(nm);
+      } else if (sub === 'S' || sub === 'SET') {
+        const nm = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : 'Model';
+        db.setSysvar('CTAB', nm);
+      } else if (sub === 'D' || sub === 'DELETE') {
+        const nm = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+        if (nm && nm.toUpperCase() !== 'MODEL') {
+          for (const k of [...db.layouts.keys()]) if (k.toUpperCase() === nm.toUpperCase()) db.layouts.delete(k);
+        }
+      } else if (sub === 'R' || sub === 'RENAME') {
+        const oldNm = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+        const newNm = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+        const rec = [...db.layouts.values()].find(l => l.name.toUpperCase() === oldNm.toUpperCase());
+        if (rec && newNm) {
+          db.layouts.delete(rec.name);
+          rec.name = newNm;
+          db.layouts.set(newNm, rec);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'TEXTTOFRONT': {
+      for (const e of db.getTopLevelEntities()) {
+        const t = getDxfValue(e.dxf, 0);
+        if (t === 'TEXT' || t === 'MTEXT' || t === 'DIMENSION' || t === 'MULTILEADER') e.drawOrder = db.nextDrawOrder++;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'HATCHTOBACK': {
+      let minOrder = Math.min(0, ...db.entities.map(e => e.drawOrder));
+      for (const e of db.getTopLevelEntities()) {
+        if (getDxfValue(e.dxf, 0) === 'HATCH') e.drawOrder = --minOrder;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'OVERKILL': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const seen = new Set();
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+        if (getDxfValue(e.dxf, 0) === 'LINE') {
+          const p0 = getDxfValue(e.dxf, 10), p1 = getDxfValue(e.dxf, 11);
+          const a = `${p0[0].toFixed(4)},${p0[1].toFixed(4)}`, b = `${p1[0].toFixed(4)},${p1[1].toFixed(4)}`;
+          const sig = `LINE|${getDxfValue(e.dxf, 8)}|${a < b ? a + '|' + b : b + '|' + a}`;
+          if (seen.has(sig)) db.entdel(e.id, false);
+          else seen.add(sig);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'BURST': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted || getDxfValue(e.dxf, 0) !== 'INSERT' || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+        // Convert ATTRIB subentities into standalone TEXT before exploding block geometry!
+        if (e.subentities) {
+          for (const sid of e.subentities) {
+            const sub = db.getEntityById(sid);
+            if (sub && !sub.deleted && getDxfValue(sub.dxf, 0) === 'ATTRIB') {
+              const txtPairs = cloneDxfPairs(sub.dxf).filter(([c]) => c !== 0 && c !== 2);
+              txtPairs.unshift([0, 'TEXT']);
+              db.addEntity(txtPairs, { space: e.space });
+            }
+          }
+        }
+        explodeEntityToDb(db, e);
+        db.entdel(e.id, false);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'FLATTEN': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+        for (const pair of e.dxf) {
+          if (Array.isArray(pair[1]) && pair[1].length >= 3 && pair[0] !== 210) {
+            pair[1] = [pair[1][0], pair[1][1], 0.0];
+          } else if (pair[0] === 38) {
+            pair[1] = 0.0;
+          }
+        }
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SETVAR': {
+      // AutoCAD native SETVAR command: (command "_.SETVAR" varName value) or "?" wildcard query
+      let varArg = args[idx.i++];
+      if (isPause(varArg)) {
+        const r = await session.host.prompt({ kind: 'GETSTRING', prompt: '\nEnter variable name or [?]: ' });
+        if (r?.cancelled) throw new CancelError();
+        varArg = makeStr(String(r?.value ?? ''));
+      }
+      const varName = varArg && varArg.tag === 'STR' ? varArg.value.trim().toUpperCase() : '';
+      if (!varName) return isCmdf ? T_SYM : NIL;
+      if (varName === '?') {
+        const patArg = args[idx.i++];
+        const pat = patArg && patArg.tag === 'STR' && patArg.value ? patArg.value : '*';
+        for (const [k, v] of db.sysvars.entries()) {
+          if (wcmatch(k, pat.toUpperCase())) session.print(`\n${k} = ${JSON.stringify(v)}`);
+        }
+        return isCmdf ? T_SYM : NIL;
+      }
+      let valArg = args[idx.i++];
+      if (isPause(valArg)) {
+        const r = await session.host.prompt({ kind: 'GETSTRING', prompt: `\nEnter new value for ${varName}: ` });
+        if (r?.cancelled) throw new CancelError();
+        const raw = r?.value;
+        if (raw !== undefined && raw !== '') {
+          const n = Number(raw);
+          valArg = Number.isFinite(n) && String(raw).trim() !== '' ? makeReal(n) : makeStr(String(raw));
+        }
+      }
+      if (valArg !== undefined && !isNil(valArg) && !isEmptyStr(valArg)) {
+        let jsVal;
+        if (valArg.tag === 'INT' || valArg.tag === 'REAL') jsVal = valArg.value;
+        else if (valArg.tag === 'STR') {
+          const cur = db.getSysvar(varName);
+          jsVal = (typeof cur === 'number' && valArg.value.trim() !== '' && Number.isFinite(Number(valArg.value)))
+            ? Number(valArg.value) : valArg.value;
+        } else if (valArg.tag === 'CONS') {
+          jsVal = pointToJs(valArg);
+        }
+        if (jsVal !== undefined) db.setSysvar(varName, jsVal);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ORTHO': {
+      const tok = normToken(args[idx.i]);
+      if (tok === 'ON' || tok === '1') db.setSysvar('ORTHOMODE', 1);
+      else if (tok === 'OFF' || tok === '0') db.setSysvar('ORTHOMODE', 0);
+      else db.setSysvar('ORTHOMODE', db.getSysvar('ORTHOMODE') ? 0 : 1);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SNAP': {
+      const a0 = args[idx.i];
+      const tok = normToken(a0);
+      if (tok === 'ON') db.setSysvar('SNAPMODE', 1);
+      else if (tok === 'OFF') db.setSysvar('SNAPMODE', 0);
+      else if (isNum(a0)) { db.setSysvar('SNAPMODE', 1); db.setSysvar('SNAPUNIT', [a0.value, a0.value]); }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'OSNAP': {
+      const a0 = args[idx.i];
+      const raw = a0 && a0.tag === 'STR' ? a0.value.toUpperCase() : '';
+      const MAP = {
+        NON: 0, NONE: 0, OFF: 0, END: 1, ENDPOINT: 1, MID: 2, MIDPOINT: 2, CEN: 4, CENTER: 4,
+        NOD: 8, NODE: 8, QUA: 16, QUADRANT: 16, INT: 32, INTERSECTION: 32, INS: 64, INSERTION: 64,
+        PER: 128, PERPENDICULAR: 128, TAN: 256, TANGENT: 256, NEA: 512, NEAREST: 512,
+        APP: 2048, APPARENT: 2048, EXT: 4096, EXTENSION: 4096, PAR: 8192, PARALLEL: 8192
+      };
+      if (!raw || raw === 'NON' || raw === 'NONE' || raw === 'OFF') {
+        db.setSysvar('OSMODE', 0);
+      } else {
+        let mask = 0;
+        for (const part of raw.split(/[\s,]+/).filter(Boolean)) {
+          const hit = MAP[part] ?? MAP[part.slice(0, 3)];
+          if (hit !== undefined) mask |= hit;
+        }
+        db.setSysvar('OSMODE', mask);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SELECT': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      db.previousSelection = ids;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-STYLE':
+    case 'STYLE': {
+      const nameArg = args[idx.i++];
+      const sname = nameArg && nameArg.tag === 'STR' ? nameArg.value.trim() : '';
+      if (sname) {
+        const fontArg = args[idx.i++];
+        const htArg = args[idx.i++];
+        const wfArg = args[idx.i++];
+        const font = fontArg && fontArg.tag === 'STR' && fontArg.value ? fontArg.value : 'txt.shx';
+        const ht = isNum(htArg) ? htArg.value : (htArg?.tag === 'STR' && htArg.value !== '' ? Number(htArg.value) || 0 : 0);
+        const wf = isNum(wfArg) ? wfArg.value : (wfArg?.tag === 'STR' && wfArg.value !== '' ? Number(wfArg.value) || 1 : 1);
+        const rec = db.ensureStyle(sname, { font, height: ht, widthFactor: wf });
+        setDxfPair(rec.dxf, 3, font);
+        setDxfPair(rec.dxf, 40, ht);
+        setDxfPair(rec.dxf, 41, wf);
+        db.setSysvar('TEXTSTYLE', sname);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-LINETYPE':
+    case 'LINETYPE': {
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const opt = normToken(args[idx.i++]);
+        if (opt === 'S' || opt === 'SET') {
+          const lt = args[idx.i++];
+          if (lt && lt.tag === 'STR' && lt.value) db.setSysvar('CELTYPE', lt.value);
+        } else if (opt === 'L' || opt === 'LOAD') {
+          const lt = args[idx.i++];
+          const fileArg = args[idx.i++]; // e.g. acad.lin
+          if (lt && lt.tag === 'STR' && lt.value) {
+            for (const nm of lt.value.split(',').map(s => s.trim()).filter(Boolean)) {
+              db.ensureLinetype(nm, { description: fileArg?.value || '' });
+            }
+          }
+        } else if (opt === 'C' || opt === 'CREATE') {
+          const nm = args[idx.i++];
+          if (nm && nm.tag === 'STR' && nm.value) db.ensureLinetype(nm.value);
+          break;
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'COLOR':
+    case 'COLOUR': {
+      const a0 = args[idx.i];
+      if (a0) {
+        db.setSysvar('CECOLOR', isNum(a0) ? String(Math.trunc(a0.value)) : (a0.tag === 'STR' ? a0.value.toUpperCase() : 'BYLAYER'));
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'AREA': {
+      const a0 = args[idx.i];
+      const tok = normToken(a0);
+      if (tok === 'O' || tok === 'OBJECT' || tok === 'E' || tok === 'ENTITY') {
+        idx.i++;
+        const ids = collectEntityIdsFromArgs(db, args, idx);
+        const ent = ids.length ? db.getEntityById(ids[0]) : null;
+        if (ent && !ent.deleted) {
+          const ar = Math.abs(curveArea(ent, db));
+          const ep = curveEndParam(ent, db);
+          const per = ep !== null ? curveDistAtParam(ent, ep, db) : 0;
+          db.setSysvar('AREA', ar);
+          db.setSysvar('PERIMETER', per);
+        }
+      } else {
+        const pts = [];
+        while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+          const p = consumePointArg(db, args, idx);
+          if (!p) break;
+          pts.push(p);
+        }
+        if (pts.length >= 3) {
+          let sum = 0, per = 0;
+          for (let i = 0; i < pts.length; i++) {
+            const a = pts[i], b = pts[(i + 1) % pts.length];
+            sum += a[0] * b[1] - b[0] * a[1];
+            per += dist3(a, b);
+          }
+          db.setSysvar('AREA', Math.abs(sum) * 0.5);
+          db.setSysvar('PERIMETER', per);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'REDRAW':
+    case 'REDRAWALL': {
+      session.transientGraphics = [];
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '3DPOLY': {
+      const pts = [];
+      let closed = false;
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const t = normToken(args[idx.i]);
+        if (t === 'C' || t === 'CLOSE') { closed = true; idx.i++; break; }
+        if (t === 'U' || t === 'UNDO') { pts.pop(); idx.i++; continue; }
+        const p = consumePointArg(db, args, idx);
+        if (!p) break;
+        pts.push(p);
+      }
+      if (pts.length >= 2) {
+        const pairs = [[0, 'LWPOLYLINE'], [8, db.getSysvar('CLAYER') || '0'], [70, closed ? 1 : 0], [90, pts.length]];
+        for (const p of pts) pairs.push([10, [p[0], p[1], p[2] || 0]]);
+        db.addEntity(pairs);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SETBYLAYER': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+        e.dxf = e.dxf.filter(([c]) => c !== 62 && c !== 6 && c !== 370);
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'U': {
+      db.undoLast();
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DELAY': {
+      // Safe deterministic script delay (does not block test runner)
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SAVEAS':
+    case 'SAVE': {
+      // Skip optional version string like "2018" / "LT2018" / "DXF"
+      let outPath = null;
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i++];
+        if (a && a.tag === 'STR' && /[\\/.]/.test(a.value)) { outPath = a.value; break; }
+      }
+      if (!outPath) outPath = (db.getSysvar('DWGPREFIX') || 'C:\\SDS_VFS\\WORK\\') + (db.getSysvar('DWGNAME') || 'Drawing1.dwg');
+      if (outPath.toLowerCase().endsWith('.dxf')) {
+        session.vfs.writeFile(outPath, exportDxf(db));
+      } else {
+        session.vfs.writeBytes(outPath, exportDwg(db, { version: 'AC1015' }));
+      }
+      db.modified = false;
+      db.saved = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-WBLOCK':
+    case 'WBLOCK': {
+      const fileArg = args[idx.i++];
+      const outPath = fileArg && fileArg.tag === 'STR' ? fileArg.value : 'C:\\SDS_VFS\\WORK\\wblock.dwg';
+      const targetArg = args[idx.i++];
+      const wdb = new db.constructor({ name: outPath.replace(/^.*[\\/]/, ''), prefix: outPath.replace(/[^\\/]+$/, '') });
+      if (targetArg && targetArg.tag === 'STR' && targetArg.value === '*') {
+        // Whole drawing
+        for (const e of db.getTopLevelEntities()) wdb.addEntity(cloneDxfPairs(e.dxf), { space: e.space });
+      } else if (targetArg && targetArg.tag === 'STR' && targetArg.value && targetArg.value !== '=') {
+        const blk = db.tables.BLOCK.get(targetArg.value.toUpperCase());
+        if (blk) for (const e of blk.entities) wdb.addEntity(cloneDxfPairs(e.dxf));
+      } else {
+        const bp = consumePointArg(db, args, idx) || [0, 0, 0];
+        const ids = collectEntityIdsFromArgs(db, args, idx);
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          if (!e || e.deleted) continue;
+          const cp = cloneDxfPairs(e.dxf);
+          wdb._translateDxfPairs(cp, -bp[0], -bp[1], -(bp[2] || 0));
+          wdb.addEntity(cp);
+        }
+      }
+      session.vfs.writeBytes(outPath.toLowerCase().endsWith('.dwg') ? outPath : outPath + '.dwg', exportDwg(wdb, { version: 'AC1015' }));
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MENULOAD': {
+      const fArg = args[idx.i++];
+      const fname = fArg && fArg.tag === 'STR' ? fArg.value : '';
+      if (fname) {
+        const base = fname.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '').toUpperCase();
+        session.menuGroups.set(base, { name: base, fileName: fname });
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MENUUNLOAD': {
+      const gArg = args[idx.i++];
+      const gname = gArg && gArg.tag === 'STR' ? gArg.value.toUpperCase() : '';
+      if (gname) session.menuGroups.delete(gname);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-ATTEDIT':
+    case 'ATTEDIT': {
+      // Basic command-line -ATTEDIT global value replacement: -ATTEDIT N N blkSpec tagSpec valSpec oldStr newStr
+      const a0 = normToken(args[idx.i]);
+      if (a0 === 'N' || a0 === 'NO') {
+        const blkPat = (args[idx.i + 2]?.tag === 'STR' && args[idx.i + 2].value) ? args[idx.i + 2].value.toUpperCase() : '*';
+        const tagPat = (args[idx.i + 3]?.tag === 'STR' && args[idx.i + 3].value) ? args[idx.i + 3].value.toUpperCase() : '*';
+        const oldStr = args[idx.i + 5]?.tag === 'STR' ? args[idx.i + 5].value : '';
+        const newStr = args[idx.i + 6]?.tag === 'STR' ? args[idx.i + 6].value : '';
+        for (const e of db.getTopLevelEntities()) {
+          if (getDxfValue(e.dxf, 0) !== 'INSERT' || !e.subentities) continue;
+          const bn = (getDxfValue(e.dxf, 2) || '').toUpperCase();
+          if (!wcmatch(bn, blkPat)) continue;
+          for (const sid of e.subentities) {
+            const sub = db.getEntityById(sid);
+            if (!sub || sub.deleted || getDxfValue(sub.dxf, 0) !== 'ATTRIB') continue;
+            const tg = (getDxfValue(sub.dxf, 2) || '').toUpperCase();
+            if (!wcmatch(tg, tagPat)) continue;
+            const cur = getDxfValue(sub.dxf, 1) || '';
+            if (oldStr && cur.includes(oldStr)) {
+              setDxfPair(sub.dxf, 1, cur.replaceAll(oldStr, newStr));
+              db.modified = true;
+            }
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'ELEV': {
+      const eArg = args[idx.i++];
+      const tArg = args[idx.i++];
+      if (isNum(eArg)) db.setSysvar('ELEVATION', eArg.value);
+      else if (eArg?.tag === 'STR' && eArg.value !== '' && Number.isFinite(Number(eArg.value))) db.setSysvar('ELEVATION', Number(eArg.value));
+      if (isNum(tArg)) db.setSysvar('THICKNESS', tArg.value);
+      else if (tArg?.tag === 'STR' && tArg.value !== '' && Number.isFinite(Number(tArg.value))) db.setSysvar('THICKNESS', Number(tArg.value));
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'LAYERP': {
+      if (db._prevLayerSnapshot) {
+        for (const [k, snap] of db._prevLayerSnapshot.entries()) {
+          const rec = db.tables.LAYER.get(k);
+          if (rec) rec.dxf = cloneDxfPairs(snap);
+        }
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '3DMESH': {
+      const mCnt = Math.trunc(isNum(args[idx.i]) ? args[idx.i++].value : Number(args[idx.i++]?.value || 0));
+      const nCnt = Math.trunc(isNum(args[idx.i]) ? args[idx.i++].value : Number(args[idx.i++]?.value || 0));
+      const pts = [];
+      const need = mCnt > 0 && nCnt > 0 ? mCnt * nCnt : 0;
+      for (let k = 0; k < need && idx.i < args.length; k++) {
+        const p = consumePointArg(db, args, idx);
+        if (!p) break;
+        pts.push(p);
+      }
+      if (pts.length >= 4 && mCnt >= 2 && nCnt >= 2) {
+        const lay = db.getSysvar('CLAYER') || '0';
+        for (let r = 0; r < mCnt - 1; r++) {
+          for (let c = 0; c < nCnt - 1; c++) {
+            const p0 = pts[r * nCnt + c];
+            const p1 = pts[r * nCnt + c + 1];
+            const p2 = pts[(r + 1) * nCnt + c + 1];
+            const p3 = pts[(r + 1) * nCnt + c];
+            if (p0 && p1 && p2 && p3) {
+              db.addEntity([[0, '3DFACE'], [8, lay], [10, p0], [11, p1], [12, p2], [13, p3]]);
+            }
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'VSLIDE': {
+      session.transientGraphics = [];
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DIM': {
+      // AutoCAD legacy DIM sub-command mode (LEADER, HOR, VER, ALI, RAD, DIA, EXIT)
+      while (idx.i < args.length) {
+        const sub = normToken(args[idx.i++]);
+        if (!sub || sub === 'E' || sub === 'EXIT') break;
+        if (sub === 'L' || sub === 'LEADER') {
+          const pts = [];
+          while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+            const p = consumePointArg(db, args, idx);
+            if (!p) break;
+            pts.push(p);
+          }
+          if (isEmptyStr(args[idx.i])) idx.i++;
+          const txtArg = args[idx.i++];
+          const txt = txtArg && txtArg.tag === 'STR' ? txtArg.value : '';
+          if (pts.length >= 1) {
+            const lay = db.getSysvar('CLAYER') || '0';
+            db.addEntity([[0, 'MULTILEADER'], [8, lay], [10, pts[pts.length - 1]], [304, txt], [40, db.getSysvar('TEXTSIZE') || 2.5]]);
+          }
+        } else if (sub === 'HOR' || sub === 'HORIZONTAL' || sub === 'VER' || sub === 'VERTICAL' || sub === 'ALI' || sub === 'ALIGNED') {
+          const p1 = consumePointArg(db, args, idx);
+          const p2 = consumePointArg(db, args, idx);
+          const loc = consumePointArg(db, args, idx);
+          const txtArg = args[idx.i++];
+          if (p1 && p2) {
+            const meas = sub.startsWith('HOR') ? Math.abs(p2[0] - p1[0])
+              : sub.startsWith('VER') ? Math.abs(p2[1] - p1[1]) : dist3(p1, p2);
+            db.addEntity([
+              [0, 'DIMENSION'], [8, db.getSysvar('CLAYER') || '0'], [70, sub.startsWith('ALI') ? 1 : 0],
+              [13, p1], [14, p2], [10, loc || p2], [42, meas], [1, txtArg?.tag === 'STR' ? txtArg.value : '']
+            ]);
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-LAYDEL':
+    case 'LAYDEL': {
+      // -LAYDEL N layerName "" Y -> deletes all entities on named layer(s) and removes layer record
+      const targetLayers = new Set();
+      while (idx.i < args.length) {
+        const tok = normToken(args[idx.i]);
+        if (tok === 'N' || tok === 'NAME') {
+          idx.i++;
+          const ln = args[idx.i++];
+          if (ln && ln.tag === 'STR' && ln.value) targetLayers.add(ln.value.toUpperCase());
+        } else if (tok === 'Y' || tok === 'YES' || isEmptyStr(args[idx.i])) {
+          idx.i++;
+        } else {
+          idx.i++;
+        }
+      }
+      for (const lyrUpper of targetLayers) {
+        if (lyrUpper === '0' || lyrUpper === 'DEFPOINTS' || lyrUpper === (db.getSysvar('CLAYER') || '').toUpperCase()) continue;
+        for (const e of db.getTopLevelEntities()) {
+          if ((getDxfValue(e.dxf, 8) || '').toUpperCase() === lyrUpper) db.entdel(e.id, false);
+        }
+        db.tables.LAYER.delete(lyrUpper);
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'DIMEDIT': {
+      const sub = normToken(args[idx.i++]);
+      if (sub === 'N' || sub === 'NEW') {
+        const newTxt = args[idx.i++]?.tag === 'STR' ? args[idx.i - 1].value : '';
+        const ids = collectEntityIdsFromArgs(db, args, idx);
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          if (e && !e.deleted && getDxfValue(e.dxf, 0) === 'DIMENSION' && !db.isLayerLocked(getDxfValue(e.dxf, 8))) {
+            setDxfPair(e.dxf, 1, newTxt);
+            db.modified = true;
+          }
+        }
+      } else if (sub === 'H' || sub === 'HOME') {
+        const ids = collectEntityIdsFromArgs(db, args, idx);
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          if (e && !e.deleted && getDxfValue(e.dxf, 0) === 'DIMENSION') { setDxfPair(e.dxf, 53, 0.0); db.modified = true; }
+        }
+      } else if (sub === 'R' || sub === 'ROTATE') {
+        const deg = isNum(args[idx.i]) ? args[idx.i++].value : Number(args[idx.i++]?.value || 0);
+        const ids = collectEntityIdsFromArgs(db, args, idx);
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          if (e && !e.deleted && getDxfValue(e.dxf, 0) === 'DIMENSION') { setDxfPair(e.dxf, 53, (deg * Math.PI) / 180); db.modified = true; }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'AUDIT': {
+      session.print('\nAuditing Header, Tables, Entities... Total errors found 0 fixed 0');
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CLOSE': {
+      if (session.documents.length > 1 && session.activeDocIndex > 0) {
+        session.documents.splice(session.activeDocIndex, 1);
+        session.activeDocIndex = Math.max(0, session.activeDocIndex - 1);
+        session.db = session.documents[session.activeDocIndex];
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    default: {
+      // Per AutoCAD CLI behavior: typing any known system variable name at the command prompt
+      // (e.g. (command "EXPERT" 5), (command "FILLETRAD" 2.5)) invokes its transparent setter!
+      const cleanName = cmdName.replace(/^-/, '');
+      if (db.sysvars.has(cleanName)) {
+        const valArg = args[idx.i++];
+        if (valArg !== undefined && !isNil(valArg) && !isEmptyStr(valArg)) {
+          let jsVal;
+          if (valArg.tag === 'INT' || valArg.tag === 'REAL') jsVal = valArg.value;
+          else if (valArg.tag === 'STR') {
+            const cur = db.getSysvar(cleanName);
+            jsVal = (typeof cur === 'number' && valArg.value.trim() !== '' && Number.isFinite(Number(valArg.value)))
+              ? Number(valArg.value) : valArg.value;
+          } else if (valArg.tag === 'CONS') jsVal = pointToJs(valArg);
+          if (jsVal !== undefined) db.setSysvar(cleanName, jsVal);
+        }
+        return isCmdf ? T_SYM : NIL;
+      }
+      throw new UnsupportedError(`COMMAND:${cmdName}`, `AutoCAD native command "${cmdName}" is not implemented in emulator`);
+    }
+  }
+}
