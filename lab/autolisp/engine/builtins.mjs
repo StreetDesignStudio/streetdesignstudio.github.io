@@ -1446,10 +1446,11 @@ export function registerCoreBuiltins(env, session) {
       if (ig.bits & 1) throw new LispError('Null input disallowed by initget');
       return NIL;
     }
-    if (typeof resp === 'string' || resp.keyword !== undefined) {
-      const kw = matchKeyword(resp.keyword ?? resp, ig.keywords);
+    const strResp = typeof resp === 'string' ? resp : (resp.keyword ?? (typeof resp.value === 'string' ? resp.value : undefined));
+    if (strResp !== undefined) {
+      const kw = matchKeyword(strResp, ig.keywords);
       if (kw) return makeStr(kw);
-      if (ig.bits & 128) return makeStr(String(resp.keyword ?? resp));
+      if (ig.bits & 128) return makeStr(String(strResp));
       return NIL;
     }
     const pt = Array.isArray(resp) ? resp : resp.point;
@@ -1479,15 +1480,22 @@ export function registerCoreBuiltins(env, session) {
   def('GETKWORD', async ([promptArg]) => {
     const ig = consumeInitget();
     const prompt = promptArg?.tag === 'STR' ? promptArg.value : '';
-    if (prompt) session.print(prompt);
-    const resp = await session.host.prompt({ kind: 'GETKWORD', prompt, initget: ig });
-    if (resp?.cancelled) throw new CancelError();
-    const raw = typeof resp === 'string' ? resp : (resp?.value ?? resp?.keyword ?? resp?.string ?? '');
-    if (!raw) return NIL;
-    const matched = matchKeyword(raw, ig.keywords);
-    if (matched) return makeStr(matched);
-    if ((ig.bits & 128) !== 0) return makeStr(raw);
-    return makeStr(raw);
+    for (let attempt = 0; attempt < 8; attempt++) {
+      if (prompt) session.print(prompt);
+      const resp = await session.host.prompt({ kind: 'GETKWORD', prompt, initget: ig });
+      if (resp?.cancelled) throw new CancelError();
+      const raw = typeof resp === 'string' ? resp : (resp?.value ?? resp?.keyword ?? resp?.string ?? '');
+      if (!raw || resp?.empty) {
+        if ((ig.bits & 1) !== 0 && attempt < 7) { session.print('\nInvalid option keyword.\n'); continue; }
+        return NIL;
+      }
+      const matched = matchKeyword(raw, ig.keywords);
+      if (matched) return makeStr(matched);
+      if ((ig.bits & 128) !== 0) return makeStr(String(raw));
+      if (attempt < 7 && ig.keywords.length > 0) { session.print('\nInvalid option keyword.\n'); continue; }
+      return makeStr(String(raw));
+    }
+    return NIL;
   });
 
   def('GETSTRING', async (args) => {
@@ -2264,6 +2272,49 @@ export function registerCoreBuiltins(env, session) {
   });
 
   // Nested entity pick with 4x4 transform matrix
+  const resolveNestedPick = (ent, wpt, tol, depth = 0) => {
+    if (!ent || ent.deleted || depth > 16) return null;
+    const etype = getDxfValue(ent.dxf, 0);
+    if (etype !== 'INSERT') return { entId: ent.id, parents: ent.parentId ? [ent.parentId] : [] };
+    // Check ATTRIB subentities attached to this INSERT first
+    if (Array.isArray(ent.subentities)) {
+      for (const sid of ent.subentities) {
+        const sub = session.db.getEntityById(sid);
+        if (sub && !sub.deleted && getDxfValue(sub.dxf, 0) === 'ATTRIB' && entityNearPoint(sub, wpt, tol, session.db)) {
+          return { entId: sub.id, parents: [ent.id] };
+        }
+      }
+    }
+    const bname = String(getDxfValue(ent.dxf, 2) || '').toUpperCase();
+    const blk = session.db.tables.BLOCK.get(bname);
+    if (!blk || !Array.isArray(blk.entities) || blk.entities.length === 0) return { entId: ent.id, parents: [] };
+    const ins = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const sx = getDxfValue(ent.dxf, 41) ?? 1, sy = getDxfValue(ent.dxf, 42) ?? 1, sz = getDxfValue(ent.dxf, 43) ?? 1;
+    const rot = getDxfValue(ent.dxf, 50) ?? 0;
+    const ca = Math.cos(rot), sa = Math.sin(rot);
+    const bp = blk.basePoint || [0, 0, 0];
+    const dx = (wpt[0] || 0) - (ins[0] || 0);
+    const dy = (wpt[1] || 0) - (ins[1] || 0);
+    const dz = (wpt[2] || 0) - (ins[2] || 0);
+    const rx = ca * dx + sa * dy;
+    const ry = -sa * dx + ca * dy;
+    const lpt = [
+      (Math.abs(sx) > 1e-12 ? rx / sx : rx) + (bp[0] || 0),
+      (Math.abs(sy) > 1e-12 ? ry / sy : ry) + (bp[1] || 0),
+      (Math.abs(sz) > 1e-12 ? dz / sz : dz) + (bp[2] || 0)
+    ];
+    const localTol = tol / Math.max(1e-6, Math.min(Math.abs(sx) || 1, Math.abs(sy) || 1));
+    for (const child of blk.entities) {
+      if (!child || child.deleted) continue;
+      if (entityNearPoint(child, lpt, localTol, session.db)) {
+        const deeper = resolveNestedPick(child, lpt, localTol, depth + 1);
+        if (deeper) return { entId: deeper.entId, parents: [...deeper.parents, ent.id] };
+        return { entId: child.id, parents: [ent.id] };
+      }
+    }
+    return { entId: ent.id, parents: [] };
+  };
+
   def('NENTSELP', async (args) => {
     let promptStr = '\nSelect object: ';
     let pickPt = null;
@@ -2278,8 +2329,13 @@ export function registerCoreBuiltins(env, session) {
     let respParents = null;
     let pt = pickPt || [0, 0, 0];
     if (pickPt) {
-      const hit = session.db.getTopLevelEntities().find(e => entityNearPoint(e, pickPt, 2.0, session.db));
-      if (hit) entId = hit.id;
+      const wpt = ucsToWcs(pickPt, session.db.getUcs(), false);
+      const hit = session.db.getTopLevelEntities().find(e => entityNearPoint(e, wpt, 2.0, session.db));
+      if (hit) {
+        const resolved = resolveNestedPick(hit, wpt, 2.0, 0);
+        entId = resolved ? resolved.entId : hit.id;
+        if (resolved && resolved.parents.length) respParents = resolved.parents;
+      }
     } else {
       const resp = await session.host.prompt({ kind: 'NENTSEL', prompt: promptStr });
       if (!resp || resp.cancelled) throw new CancelError('Function cancelled');
@@ -2776,12 +2832,49 @@ export function registerCoreBuiltins(env, session) {
     if (!s || s.tag !== 'SYM') return NIL;
     return session.blackboard.has(s.name) ? session.blackboard.get(s.name) : NIL;
   });
-  def('VL-PROPAGATE', ([s]) => (s && s.tag === 'SYM') ? env.get(s.name) : NIL);
+  def('VL-PROPAGATE', ([s]) => {
+    if (!s || s.tag !== 'SYM') return NIL;
+    const v = env.get(s.name);
+    session.blackboard.set(s.name.toUpperCase(), v);
+    return v;
+  });
   def('VL-DOC-SET', ([s, v]) => {
     if (!s || s.tag !== 'SYM') return NIL;
     return env.set(s.name, v ?? NIL);
   });
   def('VL-DOC-REF', ([s]) => (s && s.tag === 'SYM') ? env.get(s.name) : NIL);
+
+  // Express Tools filename utilities (acet-filename-*)
+  def('ACET-FILENAME-EXT-REMOVE', ([p]) => {
+    if (!p || p.tag !== 'STR') return NIL;
+    const s = p.value;
+    const lastSep = Math.max(s.lastIndexOf('\\'), s.lastIndexOf('/'));
+    const lastDot = s.lastIndexOf('.');
+    return makeStr(lastDot > lastSep ? s.slice(0, lastDot) : s);
+  });
+  def('ACET-FILENAME-PATH-REMOVE', ([p]) => {
+    if (!p || p.tag !== 'STR') return NIL;
+    const s = p.value;
+    const lastSep = Math.max(s.lastIndexOf('\\'), s.lastIndexOf('/'));
+    return makeStr(lastSep >= 0 ? s.slice(lastSep + 1) : s);
+  });
+  def('ACET-FILENAME-DIRECTORY', ([p]) => {
+    if (!p || p.tag !== 'STR') return NIL;
+    const s = p.value;
+    const lastSep = Math.max(s.lastIndexOf('\\'), s.lastIndexOf('/'));
+    return makeStr(lastSep >= 0 ? s.slice(0, lastSep) : '');
+  });
+  def('ACET-FILENAME-EXTENSION', ([p]) => {
+    if (!p || p.tag !== 'STR') return NIL;
+    const s = p.value;
+    const lastSep = Math.max(s.lastIndexOf('\\'), s.lastIndexOf('/'));
+    const lastDot = s.lastIndexOf('.');
+    return lastDot > lastSep ? makeStr(s.slice(lastDot)) : NIL;
+  });
+  def('ACET-FILENAME-VALID', ([p]) => {
+    if (!p || p.tag !== 'STR' || !p.value) return NIL;
+    return /[<>"|?*]/.test(p.value) ? NIL : T_SYM;
+  });
 
   // Express Tools selection-set utilities
   def('ACET-SS-NEW', ([ename]) => {
@@ -3182,6 +3275,187 @@ export function registerCoreBuiltins(env, session) {
     if (!Number.isFinite(minX)) return NIL;
     return arrayToList([jsToPoint([minX, minY, minZ]), jsToPoint([maxX, maxY, maxZ])]);
   });
+  def('ACET-GEOM-SS-EXTENTS-FAST', (args) => env.get('ACET-GEOM-SS-EXTENTS').fn(args));
+  def('ACET-GEOM-SELF-INTERSECT', ([ptsList, allFlag]) => {
+    const pts = isNil(ptsList) ? [] : listToArray(ptsList).map(pointToJs);
+    if (pts.length < 4) return NIL;
+    const nSeg = pts.length - 1;
+    const isClosed = dist2(pts[0], pts[pts.length - 1]) < 1e-6;
+    const hits = [];
+    for (let i = 0; i < nSeg; i++) {
+      for (let j = i + 2; j < nSeg; j++) {
+        if (isClosed && i === 0 && j === nSeg - 1) continue;
+        const res = intersectLineLine2D(pts[i], pts[i + 1], pts[j], pts[j + 1], false, false);
+        if (res.length) {
+          const p = res[0];
+          // Ignore tiny numerical touches at shared vertices
+          if (dist2(p, pts[i]) < 1e-7 || dist2(p, pts[i + 1]) < 1e-7) continue;
+          hits.push(jsToPoint([p[0], p[1], 0]));
+          if (!isTruthy(allFlag)) return hits[0];
+        }
+      }
+    }
+    return hits.length ? arrayToList(hits) : NIL;
+  });
+  def('ACET-GEOM-INTERSECTWITH', ([e1Arg, e2Arg, extArg]) => {
+    const resolveEnt = (a) => {
+      if (!a || isNil(a)) return null;
+      if (a.tag === 'ENAME') return session.db.getEntityById(a.id);
+      if (a.tag === 'VLA_OBJ' && a.kind === 'ENTITY') return session.db.getEntityById(a.ref);
+      return null;
+    };
+    const ent1 = resolveEnt(e1Arg), ent2 = resolveEnt(e2Arg);
+    if (!ent1 || !ent2 || ent1.deleted || ent2.deleted) return NIL;
+    const mode = isNum(extArg) ? Math.trunc(extArg.value) : 0;
+    const pts = intersectEntities(ent1, ent2, mode, session.db);
+    return pts && pts.length ? arrayToList(pts.map(p => jsToPoint(p))) : NIL;
+  });
+  def('ACET-GEOM-ZOOM-FOR-SELECT', ([ptsList]) => {
+    const pts = isNil(ptsList) ? [] : listToArray(ptsList).map(pointToJs);
+    if (pts.length === 0) return NIL;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const p of pts) {
+      if (p[0] < minX) minX = p[0];
+      if (p[1] < minY) minY = p[1];
+      if (p[0] > maxX) maxX = p[0];
+      if (p[1] > maxY) maxY = p[1];
+    }
+    session.db.setSysvar('VIEWCTR', [(minX + maxX) / 2, (minY + maxY) / 2, 0]);
+    session.db.setSysvar('VIEWSIZE', Math.max(1.0, (maxY - minY) * 1.15, (maxX - minX) * 0.8));
+    return T_SYM;
+  });
+  def('ACET-UCS-SET-Z', ([zArg]) => {
+    const zRaw = isNil(zArg) ? [0, 0, 1] : pointToJs(zArg);
+    const len = Math.hypot(zRaw[0], zRaw[1], zRaw[2] || 0);
+    if (len < 1e-12) return NIL;
+    const z = [zRaw[0] / len, zRaw[1] / len, (zRaw[2] || 0) / len];
+    // AutoCAD Arbitrary Axis Algorithm (AAA)
+    const ref = (Math.abs(z[0]) < 1 / 64 && Math.abs(z[1]) < 1 / 64) ? [0, 1, 0] : [0, 0, 1];
+    const cx = ref[1] * z[2] - ref[2] * z[1];
+    const cy = ref[2] * z[0] - ref[0] * z[2];
+    const cz = ref[0] * z[1] - ref[1] * z[0];
+    const cl = Math.hypot(cx, cy, cz) || 1;
+    const xdir = [cx / cl, cy / cl, cz / cl];
+    const ydir = [
+      z[1] * xdir[2] - z[2] * xdir[1],
+      z[2] * xdir[0] - z[0] * xdir[2],
+      z[0] * xdir[1] - z[1] * xdir[0]
+    ];
+    const curOrg = session.db.getSysvar('UCSORG') || [0, 0, 0];
+    session.db.setUcs(curOrg, xdir, ydir);
+    return T_SYM;
+  });
+  def('ACET-LAYERP-MARK', ([flag]) => {
+    if (!session._layerpStack) session._layerpStack = [];
+    if (isTruthy(flag)) {
+      const snap = new Map();
+      for (const [k, l] of session.db.tables.LAYER.entries()) {
+        snap.set(k, { flags: getDxfValue(l.dxf, 70) || 0, color: getDxfValue(l.dxf, 62) ?? 7 });
+      }
+      session._layerpStack.push(snap);
+    } else if (session._layerpStack.length > 0) {
+      session._layerpStack.pop();
+    }
+    return T_SYM;
+  });
+  def('ACET-GETVAR', ([spec]) => {
+    if (!session._acetVars) session._acetVars = new Map();
+    const name = spec?.tag === 'CONS' ? (spec.car?.tag === 'STR' ? spec.car.value : '') : (spec?.tag === 'STR' ? spec.value : '');
+    if (!name) return NIL;
+    const k = name.toUpperCase();
+    return session._acetVars.has(k) ? session._acetVars.get(k) : NIL;
+  });
+  def('ACET-SETVAR', ([spec, valArg]) => {
+    if (!session._acetVars) session._acetVars = new Map();
+    let name = '', val = NIL;
+    if (spec?.tag === 'CONS') {
+      const arr = listToArray(spec);
+      name = arr[0]?.tag === 'STR' ? arr[0].value : '';
+      val = arr[1] ?? NIL;
+    } else if (spec?.tag === 'STR') {
+      name = spec.value;
+      val = valArg ?? NIL;
+    }
+    if (!name) return NIL;
+    session._acetVars.set(name.toUpperCase(), val);
+    return val;
+  });
+  def('ACET-XDATA-GET', ([spec, appArg]) => {
+    let ename = null, appName = '', keyName = null;
+    if (spec?.tag === 'CONS') {
+      const arr = listToArray(spec);
+      ename = arr[0];
+      appName = arr[1]?.tag === 'STR' ? arr[1].value : '';
+      keyName = arr[2]?.tag === 'STR' ? arr[2].value : null;
+    } else {
+      ename = spec;
+      appName = appArg?.tag === 'STR' ? appArg.value : '';
+    }
+    if (!ename || ename.tag !== 'ENAME' || !appName) return NIL;
+    const rec = session.db.getEntityById(ename.id);
+    if (!rec || !rec.xdata) return NIL;
+    const pairs = rec.xdata.get(appName.toUpperCase());
+    if (!pairs || !pairs.length) return NIL;
+    const toVal = (v) => Array.isArray(v) ? jsToPoint(v) : (typeof v === 'number' ? (Number.isInteger(v) ? makeInt(v) : makeReal(v)) : makeStr(String(v)));
+    if (keyName) {
+      for (let i = 0; i < pairs.length - 1; i++) {
+        if (pairs[i][0] === 1000 && String(pairs[i][1]).toUpperCase() === keyName.toUpperCase()) {
+          return toVal(pairs[i + 1][1]);
+        }
+      }
+      return NIL;
+    }
+    return arrayToList(pairs.map(([c, v]) => cons(makeInt(c), toVal(v))));
+  });
+  def('ACET-SS-REMOVE-DUPS', ([ss, fuzzArg]) => {
+    if (!ss || ss.tag !== 'PICKSET') return NIL;
+    const fuzz = isNum(fuzzArg) && fuzzArg.value > 0 ? fuzzArg.value : 1e-4;
+    const q = (v) => Math.round(v / fuzz);
+    const seen = new Set();
+    const uniq = [], dups = [];
+    for (const id of ss.ids) {
+      const e = session.db.getEntityById(id);
+      if (!e || e.deleted) continue;
+      const t = getDxfValue(e.dxf, 0), lay = (getDxfValue(e.dxf, 8) || '0').toUpperCase();
+      let sig = `${t}|${lay}`;
+      if (t === 'LINE') {
+        const a = getDxfValue(e.dxf, 10) || [0, 0, 0], b = getDxfValue(e.dxf, 11) || [0, 0, 0];
+        const s1 = `${q(a[0])},${q(a[1])},${q(a[2] || 0)}`, s2 = `${q(b[0])},${q(b[1])},${q(b[2] || 0)}`;
+        sig += '|' + (s1 < s2 ? `${s1}|${s2}` : `${s2}|${s1}`);
+      } else if (t === 'CIRCLE' || t === 'POINT') {
+        const c = getDxfValue(e.dxf, 10) || [0, 0, 0], r = getDxfValue(e.dxf, 40) || 0;
+        sig += `|${q(c[0])},${q(c[1])},${q(c[2] || 0)}|${q(r)}`;
+      } else {
+        const bb = entityBoundingBox(e, session.db);
+        sig += bb ? `|${q(bb.min[0])},${q(bb.min[1])},${q(bb.max[0])},${q(bb.max[1])}` : `|id:${id}`;
+      }
+      if (seen.has(sig)) dups.push(id);
+      else { seen.add(sig); uniq.push(id); }
+    }
+    return arrayToList([uniq.length ? makePickset(uniq) : NIL, dups.length ? makePickset(dups) : NIL]);
+  });
+  def('ACET-TABLE-NAME-LIST', ([spec]) => {
+    let tblName = '', exclMask = 0;
+    if (spec?.tag === 'STR') tblName = spec.value.toUpperCase();
+    else if (spec?.tag === 'CONS') {
+      const arr = listToArray(spec);
+      tblName = arr[0]?.tag === 'STR' ? arr[0].value.toUpperCase() : '';
+      if (arr[1] && isNum(arr[1])) exclMask = Math.trunc(arr[1].value);
+    }
+    const tbl = session.db.tables[tblName];
+    if (!tbl) return NIL;
+    const names = [];
+    for (const rec of tbl.values()) {
+      const flags = getDxfValue(rec.dxf, 70) || 0;
+      if (exclMask && (flags & exclMask) !== 0) continue;
+      names.push(makeStr(rec.name));
+    }
+    return names.length ? arrayToList(names) : NIL;
+  });
+  def('ACET-SPINNER', () => {
+    session._acetSpinnerIdx = ((session._acetSpinnerIdx || 0) + 1) % 4;
+    return NIL;
+  });
   def('ACET-GEOM-LIST-EXTENTS', ([ptsList]) => {
     const pts = isNil(ptsList) ? [] : listToArray(ptsList).map(pointToJs);
     if (pts.length === 0) return NIL;
@@ -3555,9 +3829,12 @@ export function registerCoreBuiltins(env, session) {
     for (const p of pairs) {
       if (!p || p.tag !== 'CONS' || !isNum(p.car)) continue;
       const code = p.car.value;
-      if (code === 10 || code === 12) {
+      if (code === 10) {
         const pt = pointToJs(p.cdr);
         session.db.setSysvar('VIEWCTR', [pt[0], pt[1], pt[2] || 0]);
+      } else if (code === 12) {
+        const pt = pointToJs(p.cdr);
+        session.db.setSysvar('TARGET', [pt[0], pt[1], pt[2] || 0]);
       } else if (code === 40 && isNum(p.cdr)) {
         session.db.setSysvar('VIEWSIZE', p.cdr.value);
       } else if (code === 11) {

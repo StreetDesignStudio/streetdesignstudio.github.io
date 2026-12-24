@@ -174,6 +174,11 @@ export function executeExportLayout(session, srcDb, outPath) {
     };
     const clipPoly = Array.isArray(vp.clipPolygon) && vp.clipPolygon.length >= 3 ? vp.clipPolygon : null;
     const vpFrozenUpper = new Set([...(vp.vpFrozenLayers || [])].map(s => String(s).toUpperCase()));
+    for (const [code, val] of vp.dxf) {
+      if ((code === 331 || code === 341) && val) {
+        vpFrozenUpper.add(String(val).toUpperCase());
+      }
+    }
 
     for (const me of modelEnts) {
       const lyr = getDxfValue(me.dxf, 8) || '0';

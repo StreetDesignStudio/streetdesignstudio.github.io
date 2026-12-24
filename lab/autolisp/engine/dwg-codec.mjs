@@ -601,6 +601,11 @@ export function importDwg(bytesOrAb, dbOpts = {}) {
       const extra = { space: spaceName, handle: h || undefined };
       if (e.constructor?.name === 'Viewport' && e.frozenLayers) {
         extra.vpFrozenLayers = new Set([...e.frozenLayers].map(fl => fl?.name || String(fl)).filter(Boolean));
+        for (const flName of extra.vpFrozenLayers) {
+          if (!pairs.some(p => p[0] === 331 && String(p[1]).toUpperCase() === flName.toUpperCase())) {
+            pairs.push([331, flName]);
+          }
+        }
       }
       if (e.constructor?.name === 'Insert') {
         const bname = e.block?.name || '';
@@ -1012,6 +1017,31 @@ function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null, appIdMap = 
     if (txt) o.text = String(txt);
     return applyCommon(o);
   }
+  if (type === 'VIEWPORT') {
+    const o = new acad.Viewport();
+    const c = getDxfValue(ent.dxf, 10) || [5, 5, 0];
+    const vc = getDxfValue(ent.dxf, 12) || [0, 0, 0];
+    const vt = getDxfValue(ent.dxf, 17) || [0, 0, 0];
+    o.center = new acad.XYZ(c[0], c[1], c[2] || 0);
+    o.width = Number(getDxfValue(ent.dxf, 40)) || 10;
+    o.height = Number(getDxfValue(ent.dxf, 41)) || 8;
+    const vpId = Number(getDxfValue(ent.dxf, 69)) || 2;
+    o.id = vpId;
+    o.status = Number(getDxfValue(ent.dxf, 90)) || 32864;
+    o.viewCenter = acad.XY ? new acad.XY(vc[0], vc[1]) : new acad.XYZ(vc[0], vc[1], 0);
+    o.viewTarget = new acad.XYZ(vt[0], vt[1], vt[2] || 0);
+    o.viewHeight = Number(getDxfValue(ent.dxf, 45)) || 100;
+    o.twistAngle = Number(getDxfValue(ent.dxf, 51)) || 0;
+    const flNames = new Set([...(ent.vpFrozenLayers || [])].map(s => String(s).toUpperCase()));
+    for (const [code, val] of ent.dxf) {
+      if ((code === 331 || code === 341) && val) flNames.add(String(val).toUpperCase());
+    }
+    for (const flUpper of flNames) {
+      const lObj = layerMap.get(flUpper);
+      if (lObj) o.frozenLayers.push(lObj);
+    }
+    return applyCommon(o);
+  }
   return null;
 }
 
@@ -1178,6 +1208,29 @@ export function exportDwg(db, { version = 'AC1015' } = {}) {
     if (ae) {
       doc.modelSpace.entities.add(ae);
       attachInsertAttributes(ent, ae);
+    }
+  }
+
+  // 3b. Paper space entities (Layout1 -> doc.paperSpace; preserve VIEWPORTs & frozenLayers)
+  if (doc.paperSpace?.entities) {
+    const psEnts = db.getTopLevelEntities().filter(ent => ent.space.toUpperCase() !== 'MODEL');
+    const hasUserVp = psEnts.some(ent => getDxfValue(ent.dxf, 0) === 'VIEWPORT' && (Number(getDxfValue(ent.dxf, 69)) || 0) > 1);
+    const hasMasterVp = psEnts.some(ent => getDxfValue(ent.dxf, 0) === 'VIEWPORT' && Number(getDxfValue(ent.dxf, 69)) === 1);
+    if (hasUserVp && !hasMasterVp) {
+      const mvp = new acad.Viewport();
+      mvp.id = 1;
+      mvp.center = new acad.XYZ(0, 0, 0);
+      mvp.width = 12;
+      mvp.height = 9;
+      mvp.status = 32864;
+      doc.paperSpace.entities.add(mvp);
+    }
+    for (const ent of psEnts) {
+      const ae = dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap, appIdMap);
+      if (ae) {
+        doc.paperSpace.entities.add(ae);
+        attachInsertAttributes(ent, ae);
+      }
     }
   }
 

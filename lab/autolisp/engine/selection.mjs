@@ -428,10 +428,27 @@ export function entityHitByFence(ent, pts, db) {
   }
   const segs = getLinearSegments(ent);
   if (segs) {
+    const segsTouchOrOverlap = (p0, p1, a, b) => {
+      if (intersectLineLine2D(p0, p1, a, b).length > 0) return true;
+      // Collinear overlapping segments (cross product ~ 0 and bounding intervals overlap)
+      const dx = p1[0] - p0[0], dy = p1[1] - p0[1];
+      const len = Math.hypot(dx, dy);
+      if (len < 1e-12) return false;
+      const cA = Math.abs((a[0] - p0[0]) * dy - (a[1] - p0[1]) * dx) / len;
+      const cB = Math.abs((b[0] - p0[0]) * dy - (b[1] - p0[1]) * dx) / len;
+      if (cA <= 1e-7 && cB <= 1e-7) {
+        const minX1 = Math.min(p0[0], p1[0]) - 1e-7, maxX1 = Math.max(p0[0], p1[0]) + 1e-7;
+        const minY1 = Math.min(p0[1], p1[1]) - 1e-7, maxY1 = Math.max(p0[1], p1[1]) + 1e-7;
+        const minX2 = Math.min(a[0], b[0]), maxX2 = Math.max(a[0], b[0]);
+        const minY2 = Math.min(a[1], b[1]), maxY2 = Math.max(a[1], b[1]);
+        if (maxX1 >= minX2 && maxX2 >= minX1 && maxY1 >= minY2 && maxY2 >= minY1) return true;
+      }
+      return false;
+    };
     for (let s = 0; s < pts.length - 1; s++) {
       const p0 = pts[s], p1 = pts[s + 1];
       for (const [a, b] of segs) {
-        if (intersectLineLine2D(p0, p1, a, b).length > 0) return true;
+        if (segsTouchOrOverlap(p0, p1, a, b)) return true;
       }
     }
     return false;

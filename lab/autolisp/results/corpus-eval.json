@@ -1,53 +1,53 @@
 {
-  "generatedAt": "2026-12-24T22:02:22.957Z",
-  "label": "iter-837-hour24-17640",
-  "durationMs": 677247,
+  "generatedAt": "2026-12-24T22:55:16.344Z",
+  "label": "iter-1037-hour25-17801",
+  "durationMs": 446500,
   "overall": {
-    "total": 17640,
-    "parsed": 17446,
+    "total": 17801,
+    "parsed": 17605,
     "parsedPct": 98.9,
-    "loaded": 16168,
+    "loaded": 16322,
     "loadedPct": 91.7,
-    "filesWithCommands": 13039,
-    "commandsRun": 9125,
-    "commandsRunPctOfWithCmds": 70,
-    "outcomesProven": 7919,
+    "filesWithCommands": 13175,
+    "commandsRun": 9246,
+    "commandsRunPctOfWithCmds": 70.2,
+    "outcomesProven": 8012,
+    "outcomesProvenPctOfWithCmds": 60.8,
+    "outcomesProvenPctOfTotal": 45
+  },
+  "dev80": {
+    "total": 14230,
+    "parsed": 14076,
+    "parsedPct": 98.9,
+    "loaded": 13051,
+    "loadedPct": 91.7,
+    "filesWithCommands": 10540,
+    "commandsRun": 7396,
+    "commandsRunPctOfWithCmds": 70.2,
+    "outcomesProven": 6395,
     "outcomesProvenPctOfWithCmds": 60.7,
     "outcomesProvenPctOfTotal": 44.9
   },
-  "dev80": {
-    "total": 14098,
-    "parsed": 13946,
-    "parsedPct": 98.9,
-    "loaded": 12926,
-    "loadedPct": 91.7,
-    "filesWithCommands": 10430,
-    "commandsRun": 7298,
-    "commandsRunPctOfWithCmds": 70,
-    "outcomesProven": 6321,
-    "outcomesProvenPctOfWithCmds": 60.6,
-    "outcomesProvenPctOfTotal": 44.8
-  },
   "heldOut20": {
-    "total": 3542,
-    "parsed": 3500,
+    "total": 3571,
+    "parsed": 3529,
     "parsedPct": 98.8,
-    "loaded": 3242,
-    "loadedPct": 91.5,
-    "filesWithCommands": 2609,
-    "commandsRun": 1827,
-    "commandsRunPctOfWithCmds": 70,
-    "outcomesProven": 1598,
-    "outcomesProvenPctOfWithCmds": 61.2,
-    "outcomesProvenPctOfTotal": 45.1
+    "loaded": 3271,
+    "loadedPct": 91.6,
+    "filesWithCommands": 2635,
+    "commandsRun": 1850,
+    "commandsRunPctOfWithCmds": 70.2,
+    "outcomesProven": 1617,
+    "outcomesProvenPctOfWithCmds": 61.4,
+    "outcomesProvenPctOfTotal": 45.3
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1159,
-    "CMD_UNSUPPORTED": 2196,
+    "CMD_ERROR": 1163,
+    "CMD_UNSUPPORTED": 2207,
     "LOAD_LISP_ERROR": 356,
-    "LOAD_UNSUPPORTED": 595,
-    "CMD_STEP_LIMIT": 323,
-    "PARSE_ERROR": 152,
+    "LOAD_UNSUPPORTED": 600,
+    "CMD_STEP_LIMIT": 324,
+    "PARSE_ERROR": 154,
     "LOAD_STEP_LIMIT": 43,
     "LOAD_EXIT": 26,
     "CMD_OK": 3
@@ -154,12 +154,12 @@
       "weightedScore": 27
     },
     {
-      "key": "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented)",
-      "files": 25,
-      "weightedScore": 25
+      "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
+      "files": 26,
+      "weightedScore": 26
     },
     {
-      "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
+      "key": "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented)",
       "files": 25,
       "weightedScore": 25
     },
@@ -216,5 +216,5 @@
     "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented) (57 dev files)",
     "FUNCTION:#SCL (AutoLISP function \"#SCL\" is not defined/implemented) (51 dev files)"
   ],
-  "sandboxExternalCallsBlocked": 65
+  "sandboxExternalCallsBlocked": 67
 }

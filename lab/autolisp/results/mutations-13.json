@@ -1,6 +1,6 @@
 {
   "seed": 20261223,
-  "generatedAt": "2026-12-24T21:47:33.807Z",
+  "generatedAt": "2026-12-24T23:10:22.765Z",
   "totals": {
     "caught": 86,
     "total": 104,
@@ -532,7 +532,7 @@
           "before": "(null xlist)",
           "after": "(not (null xlist))",
           "caught": true,
-          "reason": "FAIL: Open dirty target xref XREF_A must be saved first"
+          "reason": "FAIL: STEP_LIMIT: Execution stopped: exceeded step limit (500000) (public/downloads/autolisp/commands/XRL.lsp:35)"
         },
         {
           "id": "XRL#4",

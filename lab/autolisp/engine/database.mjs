@@ -326,6 +326,8 @@ export class DrawingDatabase {
       DIMSAH: 0,
       DIMTOL: 0,
       DIMANNO: 0,
+      DIMJOGANG: Math.PI / 4,
+      DIMARCSYM: 0,
       LAYOUTREGENCTL: 2,
       LAYOUTCREATEVIEWPORT: 1,
       OSNAPHATCH: 0,

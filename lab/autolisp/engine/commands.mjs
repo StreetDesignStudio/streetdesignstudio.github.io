@@ -2131,6 +2131,12 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case '-VPLAYER':
     case 'VPLAYER': {
+      const syncVpFrozenDxf = (vp) => {
+        vp.dxf = vp.dxf.filter(p => p[0] !== 331);
+        if (vp.vpFrozenLayers) {
+          for (const nm of vp.vpFrozenLayers) vp.dxf.push([331, nm]);
+        }
+      };
       let endedWithEmpty = false;
       while (idx.i < args.length) {
         if (isEmptyStr(args[idx.i])) { endedWithEmpty = true; idx.i++; break; }
@@ -2149,6 +2155,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             vps = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'VIEWPORT' && e.space.toUpperCase() === ctab.toUpperCase() && (getDxfValue(e.dxf, 69) || 0) > 1);
           }
           for (const vp of vps) {
+            if (db.isLayerLocked(getDxfValue(vp.dxf, 8))) continue;
             if (!vp.vpFrozenLayers) vp.vpFrozenLayers = new Set();
             for (const l of db.tables.LAYER.values()) {
               if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
@@ -2156,6 +2163,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
                 else vp.vpFrozenLayers.delete(l.name);
               }
             }
+            syncVpFrozenDxf(vp);
           }
           if (idx.i < args.length && isEmptyStr(args[idx.i])) { endedWithEmpty = true; idx.i++; }
         } else if (opt === 'N' || opt === 'NEWFRZ') {
@@ -2164,7 +2172,9 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             const lyr = db.ensureLayer(nm);
             setDxfPair(lyr.dxf, 70, (getDxfValue(lyr.dxf, 70) || 0) | 2);
             for (const vp of db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'VIEWPORT' && (getDxfValue(e.dxf, 69) || 0) > 1)) {
+              if (db.isLayerLocked(getDxfValue(vp.dxf, 8))) continue;
               (vp.vpFrozenLayers ||= new Set()).add(lyr.name);
+              syncVpFrozenDxf(vp);
             }
           }
         } else if (opt === 'V' || opt === 'VPVISDFLT') {
@@ -2180,10 +2190,12 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           const pat = args[idx.i++]?.value || '*';
           if (idx.i < args.length) idx.i++; // scope
           for (const vp of db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'VIEWPORT')) {
+            if (db.isLayerLocked(getDxfValue(vp.dxf, 8))) continue;
             if (vp.vpFrozenLayers) {
               for (const l of [...vp.vpFrozenLayers]) {
                 if (wcmatch(l.toUpperCase(), pat.toUpperCase())) vp.vpFrozenLayers.delete(l);
               }
+              syncVpFrozenDxf(vp);
             }
           }
         }
@@ -9225,6 +9237,9 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
               ? Number(valArg.value) : valArg.value;
           } else if (valArg.tag === 'CONS') jsVal = pointToJs(valArg);
           if (jsVal !== undefined) db.setSysvar(cleanName, jsVal);
+        }
+        if (idx.i < args.length && args[idx.i]?.tag === 'STR' && !isEmptyStr(args[idx.i])) {
+          return executeNativeCommand(session, args.slice(idx.i), isCmdf);
         }
         return isCmdf ? T_SYM : NIL;
       }

@@ -1103,7 +1103,13 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'ISDYNAMICBLOCK') return boolVal(!!blk.isDynamic);
     if (prop === 'EXPLODABLE') return boolVal(blk.explodable !== false);
     if (prop === 'BLOCKSCALING') return makeInt(blk.blockScaling ?? 0);
-    if (prop === 'COUNT') return makeInt(blk.entities.length);
+    if (prop === 'COUNT') {
+      if (blk.isLayout) {
+        const sp = blk.layoutName || (blk.name.toUpperCase() === '*MODEL_SPACE' ? 'Model' : 'Layout1');
+        return makeInt(db.getTopLevelEntities().filter(e => e.space.toUpperCase() === sp.toUpperCase()).length);
+      }
+      return makeInt(blk.entities.length);
+    }
     if (prop === 'COMMENTS') return makeStr(blk.comments || '');
     if (prop === 'HANDLE') return makeStr(blk.handle);
     if (prop === 'OBJECTID' || prop === 'OBJECTID32') return makeInt(blk.id || 0);
@@ -7672,7 +7678,10 @@ function extractMatrix4Arg(arg) {
 
 function addEntToContainer(db, space, targetBlkDef, pairs, docRef) {
   const inBlk = !!targetBlkDef && !targetBlkDef.isLayout;
-  const rec = db.addEntity(pairs, { space: space || 'Model', inBlockDef: inBlk });
+  const effSpace = (targetBlkDef && targetBlkDef.isLayout && targetBlkDef.layoutName)
+    ? targetBlkDef.layoutName
+    : (space || 'Model');
+  const rec = db.addEntity(pairs, { space: effSpace, inBlockDef: inBlk });
   if (inBlk) targetBlkDef.entities.push(rec);
   return makeVlaObject('ENTITY', rec.id, { docRef });
 }
