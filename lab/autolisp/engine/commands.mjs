@@ -6,8 +6,9 @@
  * Plain ES module, zero DOM or Node dependencies.
  */
 import {
-  NIL, T_SYM, isNil, isNum, pointToJs, jsToPoint, makeReal, makeStr, formatLisp, LispError, UnsupportedError, CancelError
+  NIL, T_SYM, isNil, isNum, pointToJs, jsToPoint, makeReal, makeStr, arrayToList, formatLisp, LispError, UnsupportedError, CancelError
 } from './types.mjs';
+import { fireReactors } from './reactors.mjs';
 import {
   getDxfValue, ucsToWcs, wcsToUcs, extractLwPolyVerts, bulgeArcInfo, entityBoundingBox,
   curveStartParam, curveEndParam, curvePointAtParam, curveParamAtPoint, curveDistAtParam, curveParamAtDist, curveArea,
@@ -339,8 +340,11 @@ function executeBreak(db, ent, p1Wcs, p2Wcs) {
 function executeJoin(db, entityIds, fuzz = 1e-4) {
   const segList = [];
   const consumedIds = new Set();
+  const seenIds = new Set();
 
   for (const id of entityIds) {
+    if (seenIds.has(id)) continue;
+    seenIds.add(id);
     const ent = db.getEntityById(id);
     if (!ent || ent.deleted || db.isLayerLocked(getDxfValue(ent.dxf, 8))) continue;
     const type = getDxfValue(ent.dxf, 0);
@@ -450,6 +454,29 @@ function executeJoin(db, entityIds, fuzz = 1e-4) {
  * Execute an AutoCAD native command call: (command ...), (command-s ...), or (vl-cmdf ...).
  */
 export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
+  const firstRaw = rawArgs?.[0];
+  const isTopCmd = !session.pendingVplayer && !session.activeCommand && firstRaw?.tag === 'STR' && firstRaw.value !== '' && firstRaw.value !== '\\';
+  const topName = isTopCmd ? normToken(firstRaw).replace(/^-/, '') : '';
+  const hasCmdReactors = isTopCmd && session.reactors?.some(r => r.enabled && (r.reactorType === ':VLR-COMMAND-REACTOR' || r.reactorType === ':VLR-EDITOR-REACTOR'));
+  if (hasCmdReactors) {
+    await fireReactors(session, ':VLR-COMMAND-REACTOR', ':VLR-COMMANDWILLSTART', arrayToList([makeStr(topName)]));
+  }
+  try {
+    const result = await executeNativeCommandImpl(session, rawArgs, isCmdf);
+    if (hasCmdReactors && !session.activeCommand && !session.pendingVplayer) {
+      await fireReactors(session, ':VLR-COMMAND-REACTOR', ':VLR-COMMANDENDED', arrayToList([makeStr(topName)]));
+    }
+    return result;
+  } catch (err) {
+    if (hasCmdReactors) {
+      const ev = err instanceof CancelError ? ':VLR-COMMANDCANCELLED' : ':VLR-COMMANDFAILED';
+      await fireReactors(session, ':VLR-COMMAND-REACTOR', ev, arrayToList([makeStr(topName)]));
+    }
+    throw err;
+  }
+}
+
+async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
   const db = session.db;
 
   if (session.pendingVplayer) {
@@ -1209,6 +1236,11 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       const ids = collectEntityIdsFromArgs(db, args, idx);
       const basePt = consumePointArg(db, args, idx) || [0, 0, 0];
       let angRad = 0;
+      let copyMode = false;
+      while (idx.i < args.length && args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'C' || normToken(args[idx.i]) === 'COPY')) {
+        copyMode = true;
+        idx.i++;
+      }
       if (idx.i < args.length) {
         const next = args[idx.i];
         if (next.tag === 'STR' && (normToken(next) === 'R' || normToken(next) === 'REFERENCE')) {
@@ -1241,7 +1273,9 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       }
       for (const id of ids) {
         const ent = db.getEntityById(id);
-        if (ent && !ent.deleted) transformEntityRotate(db, ent, basePt, angRad);
+        if (!ent || ent.deleted) continue;
+        const target = copyMode ? db.cloneEntity(id) : ent;
+        if (target) transformEntityRotate(db, target, basePt, angRad);
       }
       return isCmdf ? T_SYM : NIL;
     }
@@ -1250,6 +1284,11 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       const ids = collectEntityIdsFromArgs(db, args, idx);
       const basePt = consumePointArg(db, args, idx) || [0, 0, 0];
       let factor = 1.0;
+      let copyMode = false;
+      while (idx.i < args.length && args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'C' || normToken(args[idx.i]) === 'COPY')) {
+        copyMode = true;
+        idx.i++;
+      }
       if (idx.i < args.length) {
         const next = args[idx.i];
         if (next.tag === 'STR' && (normToken(next) === 'R' || normToken(next) === 'REFERENCE')) {
@@ -1278,7 +1317,9 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       }
       for (const id of ids) {
         const ent = db.getEntityById(id);
-        if (ent && !ent.deleted) transformEntityScale(db, ent, basePt, factor);
+        if (!ent || ent.deleted) continue;
+        const target = copyMode ? db.cloneEntity(id) : ent;
+        if (target) transformEntityScale(db, target, basePt, factor);
       }
       return isCmdf ? T_SYM : NIL;
     }
@@ -1583,6 +1624,8 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case '-LA':
+    case 'LA':
     case '-LAYER':
     case 'LAYER': {
       // Save layer snapshot for LAYERP restoration
@@ -1922,10 +1965,46 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     case 'CHSPACE': {
       const ids = collectEntityIdsFromArgs(db, args, idx);
       const ctab = db.getSysvar('CTAB') || 'Layout1';
+      const findViewportForLayout = (layoutName) => {
+        const up = String(layoutName || '').toUpperCase();
+        return db.getTopLevelEntities().find(e =>
+          e.space.toUpperCase() === up &&
+          getDxfValue(e.dxf, 0) === 'VIEWPORT' &&
+          (getDxfValue(e.dxf, 69) || 0) > 1
+        ) || null;
+      };
       for (const id of ids) {
         const ent = db.getEntityById(id);
-        if (!ent || ent.deleted) continue;
+        if (!ent || ent.deleted || db.isLayerLocked(getDxfValue(ent.dxf, 8))) continue;
         const toModel = ent.space.toUpperCase() !== 'MODEL';
+        const layName = toModel ? ent.space : ctab;
+        const vp = findViewportForLayout(layName);
+        if (vp) {
+          const pCtr = getDxfValue(vp.dxf, 10) || [0, 0, 0];
+          const vpH = Math.max(1e-9, getDxfValue(vp.dxf, 41) || 8);
+          const mCtr = getDxfValue(vp.dxf, 12) || [0, 0, 0];
+          const mTarget = getDxfValue(vp.dxf, 17) || [0, 0, 0];
+          const effMCtr = [mCtr[0] + mTarget[0], mCtr[1] + mTarget[1], (mCtr[2] || 0) + (mTarget[2] || 0)];
+          const mH = Math.max(1e-9, getDxfValue(vp.dxf, 45) || vpH);
+          const scale = vpH / mH;
+          const twist = getDxfValue(vp.dxf, 51) || 0;
+          let mat;
+          if (toModel) {
+            // Paper -> Model: effMCtr + (1/scale) * R(-twist) * (p - pCtr)
+            const invS = 1 / scale;
+            const ca = Math.cos(-twist) * invS, sa = Math.sin(-twist) * invS;
+            const tx = effMCtr[0] - (ca * pCtr[0] - sa * pCtr[1]);
+            const ty = effMCtr[1] - (sa * pCtr[0] + ca * pCtr[1]);
+            mat = [[ca, -sa, 0, tx], [sa, ca, 0, ty], [0, 0, invS, 0], [0, 0, 0, 1]];
+          } else {
+            // Model -> Paper: pCtr + scale * R(twist) * (m - effMCtr)
+            const ca = Math.cos(twist) * scale, sa = Math.sin(twist) * scale;
+            const tx = pCtr[0] - (ca * effMCtr[0] - sa * effMCtr[1]);
+            const ty = pCtr[1] - (sa * effMCtr[0] + ca * effMCtr[1]);
+            mat = [[ca, -sa, 0, tx], [sa, ca, 0, ty], [0, 0, scale, 0], [0, 0, 0, 1]];
+          }
+          db.transformEntityByMatrix(ent, mat);
+        }
         ent.space = toModel ? 'Model' : ctab;
         setDxfPair(ent.dxf, 67, toModel ? 0 : 1);
         setDxfPair(ent.dxf, 410, ent.space);
@@ -2634,11 +2713,18 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
         else break;
         const sidePt = consumePointArg(db, args, idx);
         if (ent && !ent.deleted) {
+          const et = getDxfValue(ent.dxf, 0);
           let signed = dist;
-          if (sidePt && getDxfValue(ent.dxf, 0) === 'LINE') {
+          if (sidePt && et === 'LINE') {
             const p0 = getDxfValue(ent.dxf, 10), p1 = getDxfValue(ent.dxf, 11);
             const cross = (p1[0] - p0[0]) * (sidePt[1] - p0[1]) - (p1[1] - p0[1]) * (sidePt[0] - p0[0]);
             if (cross < 0) signed = -Math.abs(dist);
+          } else if (sidePt && (et === 'CIRCLE' || et === 'ARC')) {
+            const cen = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+            const rad = getDxfValue(ent.dxf, 40) || 0;
+            const dSide = dist2(sidePt, cen);
+            if (dSide < rad) signed = -Math.abs(dist);
+            else signed = Math.abs(dist);
           }
           offsetEntity(db, ent, signed);
         }
@@ -2772,14 +2858,51 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     }
 
     case 'STRETCH': {
-      const ids = collectEntityIdsFromArgs(db, args, idx);
+      let stretchBox = null;
+      let ids = [];
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'C' || normToken(args[idx.i]) === 'CROSSING')) {
+        idx.i++;
+        const c1 = consumePointArg(db, args, idx);
+        const c2 = consumePointArg(db, args, idx);
+        if (c1 && c2) {
+          stretchBox = {
+            minX: Math.min(c1[0], c2[0]) - 1e-6, maxX: Math.max(c1[0], c2[0]) + 1e-6,
+            minY: Math.min(c1[1], c2[1]) - 1e-6, maxY: Math.max(c1[1], c2[1]) + 1e-6
+          };
+          for (const e of db.getTopLevelEntities()) {
+            if (entityInBox(e, db, c1, c2, true)) ids.push(e.id);
+          }
+        }
+        if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+      } else {
+        ids = collectEntityIdsFromArgs(db, args, idx);
+      }
       const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
       const p2 = consumePointArg(db, args, idx) || p1;
       const dx = p2[0] - p1[0], dy = p2[1] - p1[1], dz = (p2[2] || 0) - (p1[2] || 0);
+      const inBox = (pt) => !stretchBox || (pt[0] >= stretchBox.minX && pt[0] <= stretchBox.maxX && pt[1] >= stretchBox.minY && pt[1] <= stretchBox.maxY);
       for (const id of ids) {
         const e = db.getEntityById(id);
         if (!e || e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
-        db._translateDxfPairs(e.dxf, dx, dy, dz);
+        if (!stretchBox) {
+          db._translateDxfPairs(e.dxf, dx, dy, dz);
+        } else {
+          const et = getDxfValue(e.dxf, 0);
+          if (et === 'LINE' || et === 'LWPOLYLINE' || et === 'SOLID' || et === '3DFACE') {
+            for (const pair of e.dxf) {
+              const c = pair[0], v = pair[1];
+              if (!Array.isArray(v)) continue;
+              if (c === 10 || c === 11 || c === 12 || c === 13) {
+                if (inBox(v)) {
+                  pair[1] = v.length === 2 ? [v[0] + dx, v[1] + dy] : [v[0] + dx, v[1] + dy, (v[2] || 0) + dz];
+                }
+              }
+            }
+          } else {
+            const p10 = getDxfValue(e.dxf, 10);
+            if (p10 && inBox(p10)) db._translateDxfPairs(e.dxf, dx, dy, dz);
+          }
+        }
         db.modified = true;
       }
       return isCmdf ? T_SYM : NIL;
@@ -3358,6 +3481,7 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case 'SAVEASR12':
     case 'SAVEAS':
     case 'SAVE': {
       // Skip optional version string like "2018" / "LT2018" / "DXF"
@@ -4643,6 +4767,83 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case '-ATTEXT':
+    case 'ATTEXT': {
+      // AutoCAD -ATTEXT: [Objects <ss> ""] <Cdf|Sdf|Dxf> <templateFile> <outputFile>
+      let selectedIds = null;
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'O' || normToken(args[idx.i]) === 'OBJECTS')) {
+        idx.i++;
+        selectedIds = new Set(collectEntityIdsFromArgs(db, args, idx));
+      }
+      const fmtTok = idx.i < args.length && args[idx.i]?.tag === 'STR' ? normToken(args[idx.i++]) : 'C';
+      const fmt = fmtTok.startsWith('S') ? 'S' : fmtTok.startsWith('D') ? 'D' : 'C';
+      const tplArg = idx.i < args.length && args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+      const outArg = idx.i < args.length && args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+      const outPath = outArg || ((db.getSysvar('DWGPREFIX') || 'C:\\SDS_VFS\\WORK\\') + 'attext.txt');
+      // Parse template fields: <NAME> <C|N><WWW><DDD>
+      const fields = [];
+      const tplResolved = tplArg ? (session.vfs.exists(tplArg) ? session.vfs.normalize(tplArg) : session.vfs.findFile(tplArg)) : null;
+      if (tplResolved) {
+        const tplText = session.vfs.readFile(tplResolved) || '';
+        for (const rawLine of tplText.split(/\r?\n/)) {
+          const line = rawLine.trim();
+          if (!line) continue;
+          const m = line.match(/^(\S+)\s+([CN])(\d{3})(\d{3})$/i);
+          if (m) {
+            fields.push({ name: m[1].toUpperCase(), kind: m[2].toUpperCase(), width: parseInt(m[3], 10), dec: parseInt(m[4], 10) });
+          }
+        }
+      }
+      if (fields.length === 0) {
+        fields.push({ name: 'BL:NAME', kind: 'C', width: 20, dec: 0 }, { name: 'BL:X', kind: 'N', width: 10, dec: 3 }, { name: 'BL:Y', kind: 'N', width: 10, dec: 3 });
+      }
+      const rows = [];
+      let recNum = 0;
+      for (const e of db.getTopLevelEntities()) {
+        if (getDxfValue(e.dxf, 0) !== 'INSERT') continue;
+        if (selectedIds && !selectedIds.has(e.id)) continue;
+        recNum++;
+        const pt = getDxfValue(e.dxf, 10) || [0, 0, 0];
+        const attrs = new Map();
+        for (const sid of (e.subentities || [])) {
+          const sub = db.getEntityById(sid);
+          if (sub && !sub.deleted && getDxfValue(sub.dxf, 0) === 'ATTRIB') {
+            const tag = String(getDxfValue(sub.dxf, 2) || '').toUpperCase();
+            attrs.set(tag, String(getDxfValue(sub.dxf, 1) ?? ''));
+          }
+        }
+        const vals = fields.map(f => {
+          let raw = '';
+          if (f.name === 'BL:NAME') raw = e.effectiveName || getDxfValue(e.dxf, 2) || '';
+          else if (f.name === 'BL:LAYER') raw = getDxfValue(e.dxf, 8) || '0';
+          else if (f.name === 'BL:X') raw = pt[0] || 0;
+          else if (f.name === 'BL:Y') raw = pt[1] || 0;
+          else if (f.name === 'BL:Z') raw = pt[2] || 0;
+          else if (f.name === 'BL:XSCALE') raw = getDxfValue(e.dxf, 41) ?? 1;
+          else if (f.name === 'BL:YSCALE') raw = getDxfValue(e.dxf, 42) ?? 1;
+          else if (f.name === 'BL:ZSCALE') raw = getDxfValue(e.dxf, 43) ?? 1;
+          else if (f.name === 'BL:ORIENT') raw = ((getDxfValue(e.dxf, 50) || 0) * 180) / Math.PI;
+          else if (f.name === 'BL:NUMBER') raw = recNum;
+          else if (f.name === 'BL:LEVEL') raw = 1;
+          else if (f.name === 'BL:HANDLE') raw = e.handle || '';
+          else raw = attrs.get(f.name) ?? (f.kind === 'N' ? 0 : '');
+
+          if (f.kind === 'N') {
+            const n = Number(raw);
+            const s = (Number.isFinite(n) ? n : 0).toFixed(f.dec);
+            return fmt === 'S' ? s.padStart(f.width, ' ').slice(-f.width) : s;
+          } else {
+            const s = String(raw);
+            return fmt === 'S' ? s.padEnd(f.width, ' ').slice(0, f.width) : `'${s.replace(/'/g, "''")}'`;
+          }
+        });
+        rows.push(fmt === 'S' ? vals.join('') : vals.join(','));
+      }
+      session.vfs.writeFile(outPath, rows.join('\n') + (rows.length ? '\n' : ''));
+      session.print(`\n${rows.length} records in extract file.`);
+      return isCmdf ? T_SYM : NIL;
+    }
+
     case 'REGION': {
       const ids = collectEntityIdsFromArgs(db, args, idx);
       const lay = db.getSysvar('CLAYER') || '0';
@@ -5492,6 +5693,38 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     case 'PAGESETUP':
     case '-PAGESETUP': {
       while (idx.i < args.length && !isEmptyStr(args[idx.i])) idx.i++;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-PSETUPIN':
+    case 'PSETUPIN': {
+      const fArg = args[idx.i++];
+      const srcPath = fArg && fArg.tag === 'STR' ? fArg.value : '';
+      const setupNames = [];
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i++];
+        if (a && a.tag === 'STR' && a.value) setupNames.push(a.value);
+      }
+      const targetNames = setupNames.length ? setupNames : ['*'];
+      db.plotConfigurations ||= new Map();
+      // If template exists in VFS, import its layouts/plot setups; otherwise register requested setup names
+      const resolved = srcPath ? (session.vfs.exists(srcPath) ? session.vfs.normalize(srcPath) : session.vfs.findFile(srcPath)) : null;
+      if (resolved) {
+        try {
+          const srcDb = importDrawing(session.vfs.readBytes(resolved), { name: resolved.split(/[\\/]/).pop() });
+          for (const [k, pc] of (srcDb.plotConfigurations || new Map()).entries()) {
+            if (targetNames.some(p => wcmatch(k.toUpperCase(), p.toUpperCase()))) {
+              db.plotConfigurations.set(k, { ...pc });
+            }
+          }
+        } catch {}
+      }
+      for (const nm of targetNames) {
+        if (nm !== '*' && !/[*?]/.test(nm) && !db.plotConfigurations.has(nm.toUpperCase())) {
+          db.plotConfigurations.set(nm.toUpperCase(), { name: nm, configName: 'DWG To PDF.pc3', canonicalMediaName: 'ANSI_D', styleSheet: 'monochrome.ctb', modelType: false });
+        }
+      }
+      db.modified = true;
       return isCmdf ? T_SYM : NIL;
     }
 

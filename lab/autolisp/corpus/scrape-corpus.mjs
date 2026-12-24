@@ -644,6 +644,83 @@ async function collectFromGitHub() {
       { q: 'autocad "load_dialog" in:readme', sort: 'stars', page: 1 },
       { q: 'autocad "vla-insertblock" in:readme', sort: 'stars', page: 1 },
       { q: 'autocad "tblsearch" in:readme', sort: 'updated', page: 1 }
+    ],
+    31: [
+      { q: 'autolisp survey OR surveying OR topo OR gis OR coordinate', sort: 'stars', page: 1 },
+      { q: 'autolisp architecture OR architectural OR bim OR floorplan', sort: 'stars', page: 1 },
+      { q: 'autolisp structural OR steel OR rebar OR concrete OR beam', sort: 'stars', page: 1 },
+      { q: 'autolisp electrical OR hvac OR plumbing OR mep OR piping', sort: 'stars', page: 1 },
+      { q: 'autocad lisp civil OR road OR drainage OR sewer OR profile', sort: 'stars', page: 1 },
+      { q: 'autolisp license:apache-2.0', sort: 'stars', page: 2 },
+      { q: 'autolisp license:mit', sort: 'stars', page: 4 },
+      { q: 'autocad lisp license:mit', sort: 'stars', page: 4 },
+      { q: 'autolisp in:name,description,topics', sort: 'created', page: 6 }
+    ],
+    32: [
+      { q: 'autocad lisp in:name,description,topics', sort: 'created', page: 6 },
+      { q: 'autolisp in:name,description,topics', sort: 'created', page: 7 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'created', page: 7 },
+      { q: 'autocad "vlax-get-acad-object" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "vla-get-layers" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "entdel" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "acet-" in:readme', sort: 'stars', page: 1 },
+      { q: 'draftsight OR nanCAD OR progecad lisp in:name,description', sort: 'stars', page: 1 },
+      { q: 'autolisp license:gpl-3.0', sort: 'updated', page: 1 }
+    ],
+    33: [
+      { q: 'autolisp "vlax-curve-get" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp "entmakex" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp "objectdbx" OR "axdbdocument" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp "start_dialog" OR "load_dialog" in:readme', sort: 'updated', page: 1 },
+      { q: 'autocad lisp topo OR topografia OR curvas OR parcelas', sort: 'stars', page: 1 },
+      { q: 'autocad lisp planimetria OR catastro OR urbanismo OR obra', sort: 'stars', page: 1 },
+      { q: 'autocad lisp geodezja OR konstrukcja OR architektura', sort: 'stars', page: 1 },
+      { q: 'autocad lisp harita OR mimari OR insaat OR statik', sort: 'stars', page: 1 },
+      { q: 'autolisp in:name,description,topics', sort: 'created', page: 8 }
+    ],
+    34: [
+      { q: 'autocad lisp in:name,description,topics', sort: 'created', page: 8 },
+      { q: 'autolisp in:name,description,topics', sort: 'created', page: 9 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'created', page: 9 },
+      { q: 'autolisp license:mit', sort: 'stars', page: 5 },
+      { q: 'autocad lisp license:mit', sort: 'stars', page: 5 },
+      { q: 'autolisp license:apache-2.0', sort: 'stars', page: 3 },
+      { q: 'autolisp license:bsd-3-clause', sort: 'stars', page: 1 },
+      { q: 'autolisp license:unlicense', sort: 'stars', page: 1 },
+      { q: 'autocad "vl-filename" OR "vl-directory-files" in:readme', sort: 'stars', page: 1 }
+    ],
+    35: [
+      { q: 'autolisp in:name,description,topics', sort: 'created', page: 10 },
+      { q: 'autocad lisp in:name,description,topics', sort: 'created', page: 10 },
+      { q: 'autolisp license:mit', sort: 'updated', page: 4 },
+      { q: 'autocad lisp license:mit', sort: 'updated', page: 4 },
+      { q: 'autolisp license:gpl-2.0', sort: 'stars', page: 1 },
+      { q: 'autocad lisp license:gpl-2.0', sort: 'stars', page: 1 },
+      { q: 'autocad "acet-ss-" OR "acet-geom-" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "vlr-" OR "vlax-ldata" in:readme', sort: 'stars', page: 1 },
+      { q: 'lisp cad dwg dxf in:name,description', sort: 'updated', page: 1 }
+    ],
+    36: [
+      { q: 'autolisp license:mit', sort: 'stars', page: 6 },
+      { q: 'autocad lisp license:mit', sort: 'stars', page: 6 },
+      { q: 'autolisp license:mit', sort: 'updated', page: 5 },
+      { q: 'autocad lisp license:mit', sort: 'updated', page: 5 },
+      { q: 'autolisp "getpoint" OR "getdist" in:readme', sort: 'stars', page: 1 },
+      { q: 'autolisp "entmod" OR "entdel" in:readme', sort: 'updated', page: 1 },
+      { q: 'autolisp "vla-addpolyline" OR "vla-addtext" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad lisp block OR attribute OR layer in:description', sort: 'updated', page: 1 },
+      { q: 'autocad lisp polyline OR hatch OR dimension in:description', sort: 'updated', page: 1 }
+    ],
+    37: [
+      { q: 'autolisp license:apache-2.0', sort: 'updated', page: 2 },
+      { q: 'autocad lisp license:apache-2.0', sort: 'updated', page: 2 },
+      { q: 'autolisp license:bsd-2-clause', sort: 'stars', page: 1 },
+      { q: 'autolisp license:isc', sort: 'stars', page: 1 },
+      { q: 'autocad "sssetfirst" OR "ssnamex" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "vlax-curve-getpointatdist" OR "vlax-curve-getclosestpointto" in:readme', sort: 'stars', page: 1 },
+      { q: 'autocad "dictsearch" OR "namedobjdict" in:readme', sort: 'stars', page: 1 },
+      { q: 'bricscad OR zwcad OR gstarcad lisp in:description', sort: 'stars', page: 1 },
+      { q: 'autolisp automation OR workflow OR productivity in:description', sort: 'updated', page: 1 }
     ]
   };
   const queries = waveQueries[WAVE] || waveQueries[1];

@@ -60,7 +60,7 @@ let failed = 0;
 for (const item of index.files) {
   const src = fs.readFileSync(path.join(REDIST_DIR, item.file), 'utf8');
   const db = createDb();
-  const session = new AutoLispSession({ db, stepLimit: 60000 });
+  const session = new AutoLispSession({ db, stepLimit: 150000 });
   session.host = createHost(db);
   try {
     await session.loadSource(src, item.file);

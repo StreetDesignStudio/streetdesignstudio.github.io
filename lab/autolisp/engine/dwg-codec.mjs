@@ -454,8 +454,8 @@ export function importDwg(bytesOrAb, dbOpts = {}) {
       blkEnts.push(rec);
     }
 
-    const bFlags = Number(br.flags ?? br.blockFlags ?? br.blockEntity?.flags ?? 0);
-    const xrefPath = String(br.blockEntity?.xrefPath || '');
+    const bFlags = (Number(br.flags ?? br.blockFlags ?? 0) | Number(br.blockEntity?.flags ?? 0));
+    const xrefPath = String(br.blockEntity?.xRefPath || br.blockEntity?.xrefPath || '');
     const isXref = !!xrefPath || (bFlags & 4) === 4 || (bFlags & 8) === 8;
     const evalGraph = extractEvalGraphFromBlockRecord(br) || sdsEvalMeta.get(uname) || null;
     if (evalGraph && sdsEvalMeta.has(uname)) {
@@ -650,7 +650,11 @@ function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null) {
     if (constWidth) o.constantWidth = constWidth;
     if (elevation) o.elevation = elevation;
     for (const v of verts) {
-      o.vertices.push(new acad.LwPolylineVertex(new acad.XY(v.x, v.y), v.startWidth || 0, v.endWidth || 0, v.bulge || 0));
+      const vx = new acad.LwPolylineVertex(new acad.XY(v.x, v.y));
+      if (v.startWidth) vx.startWidth = Number(v.startWidth);
+      if (v.endWidth) vx.endWidth = Number(v.endWidth);
+      if (v.bulge) vx.bulge = Number(v.bulge);
+      o.vertices.push(vx);
     }
     return applyCommon(o);
   }
@@ -672,6 +676,19 @@ function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null) {
     o.insertPoint = new acad.XYZ(p0[0], p0[1], p0[2] || 0);
     o.height = Number(getDxfValue(ent.dxf, 40)) || 2.5;
     o.rectangleWidth = Number(getDxfValue(ent.dxf, 41)) || 0;
+    o.value = String(getDxfValue(ent.dxf, 1) ?? '');
+    o.rotation = Number(getDxfValue(ent.dxf, 50)) || 0;
+    return applyCommon(o);
+  }
+  if (type === 'ATTDEF') {
+    const o = new acad.AttributeDefinition();
+    const p0 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const p1 = getDxfValue(ent.dxf, 11) || p0;
+    o.insertPoint = new acad.XYZ(p0[0], p0[1], p0[2] || 0);
+    o.alignmentPoint = new acad.XYZ(p1[0], p1[1], p1[2] || 0);
+    o.height = Number(getDxfValue(ent.dxf, 40)) || 2.5;
+    o.tag = String(getDxfValue(ent.dxf, 2) ?? '');
+    o.prompt = String(getDxfValue(ent.dxf, 3) ?? '');
     o.value = String(getDxfValue(ent.dxf, 1) ?? '');
     o.rotation = Number(getDxfValue(ent.dxf, 50)) || 0;
     return applyCommon(o);
@@ -799,6 +816,7 @@ export function exportDwg(db, { version = 'AC1015' } = {}) {
     const col = getDxfValue(lrec.dxf, 62) ?? 7;
     const ltName = getDxfValue(lrec.dxf, 6) || 'Continuous';
     lObj.flags = flags;
+    lObj.layerFlags = flags;
     lObj.isOn = col >= 0;
     lObj.color = new acad.Color(Math.abs(col) || 7);
     lObj.plotFlag = (getDxfValue(lrec.dxf, 290) ?? 1) !== 0;
@@ -822,7 +840,12 @@ export function exportDwg(db, { version = 'AC1015' } = {}) {
     if (blk.basePoint && br.blockEntity) {
       br.blockEntity.basePoint = new acad.XYZ(blk.basePoint[0] || 0, blk.basePoint[1] || 0, blk.basePoint[2] || 0);
     }
+    const blkFlags = getDxfValue(blk.dxf, 70) || (blk.isXref ? (4 | (blk.isOverlay ? 8 : 0)) : 0);
+    if (blkFlags && br.blockEntity) {
+      br.blockEntity.flags = blkFlags;
+    }
     if (blk.xrefPath && br.blockEntity) {
+      br.blockEntity.xRefPath = blk.xrefPath;
       br.blockEntity.xrefPath = blk.xrefPath;
     }
     if (blk.comments && br.blockEntity) {
@@ -853,6 +876,38 @@ export function exportDwg(db, { version = 'AC1015' } = {}) {
     }
   }
 
+  // Helper to attach ATTRIB subentities to an exported Insert and register handles with doc
+  const attachInsertAttributes = (ent, ae) => {
+    if (!ent.subentities || !ent.subentities.length || !ae || !ae.attributes) return;
+    let added = 0;
+    for (const sid of ent.subentities) {
+      const sub = db.entityMap.get(sid);
+      if (!sub || sub.deleted || getDxfValue(sub.dxf, 0) !== 'ATTRIB') continue;
+      const att = new acad.AttributeEntity();
+      const ap0 = getDxfValue(sub.dxf, 10) || [0, 0, 0];
+      const ap1 = getDxfValue(sub.dxf, 11) || ap0;
+      att.insertPoint = new acad.XYZ(ap0[0], ap0[1], ap0[2] || 0);
+      att.alignmentPoint = new acad.XYZ(ap1[0], ap1[1], ap1[2] || 0);
+      att.height = Number(getDxfValue(sub.dxf, 40)) || 2.5;
+      att.tag = String(getDxfValue(sub.dxf, 2) ?? '');
+      att.value = String(getDxfValue(sub.dxf, 1) ?? '');
+      att.rotation = Number(getDxfValue(sub.dxf, 50)) || 0;
+      const alName = getDxfValue(sub.dxf, 8) || '0';
+      const alObj = layerMap.get(alName.toUpperCase()) || layerMap.get('0');
+      if (alObj) att.layer = alObj;
+      att.owner = ae;
+      ae.attributes.push(att);
+      if (typeof doc._addCadObject === 'function') doc._addCadObject(att);
+      added++;
+    }
+    if (added > 0 && acad.Seqend) {
+      const sq = new acad.Seqend(ae);
+      sq.owner = ae;
+      ae.attributes.seqend = sq;
+      if (typeof doc._addCadObject === 'function') doc._addCadObject(sq);
+    }
+  };
+
   // Pass 2: populate block definition entities (mapping local handles inside evalGraph if needed)
   for (const blk of db.tables.BLOCK.values()) {
     if (blk.isLayout) continue;
@@ -861,7 +916,10 @@ export function exportDwg(db, { version = 'AC1015' } = {}) {
     for (const be of blk.entities || []) {
       if (!be || be.deleted) continue;
       const ae = dxfEntityToAcad(be, doc, layerMap, blockMap, ltMap);
-      if (ae) br.entities.add(ae);
+      if (ae) {
+        br.entities.add(ae);
+        attachInsertAttributes(be, ae);
+      }
     }
   }
 
@@ -869,7 +927,10 @@ export function exportDwg(db, { version = 'AC1015' } = {}) {
   for (const ent of db.getTopLevelEntities()) {
     if (ent.space.toUpperCase() !== 'MODEL') continue;
     const ae = dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap);
-    if (ae) doc.modelSpace.entities.add(ae);
+    if (ae) {
+      doc.modelSpace.entities.add(ae);
+      attachInsertAttributes(ent, ae);
+    }
   }
 
   // 4. Named Object Dictionary custom sub-dictionaries & XRecords

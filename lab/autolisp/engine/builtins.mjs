@@ -12,7 +12,7 @@ import {
 } from './types.mjs';
 import {
   getDxfValue, dist3, dist2, ucsToWcs, wcsToUcs, ocsToWcs, wcsToOcs,
-  intersectLineLine2D, entityBoundingBox, normAngle, extractLwPolyVerts, curveClosestPointTo,
+  intersectLineLine2D, intersectEntities, entityBoundingBox, normAngle, extractLwPolyVerts, curveClosestPointTo,
   curveStartParam, curveEndParam, curvePointAtParam, curveDistAtParam, curveArea
 } from './geometry.mjs';
 import {
@@ -20,6 +20,7 @@ import {
 } from './selection.mjs';
 import { filenameDirectory, filenameBase, filenameExtension } from './vfs.mjs';
 import { executeNativeCommand } from './commands.mjs';
+import { fireReactors } from './reactors.mjs';
 import { readOne } from './reader.mjs';
 
 function makeRealOrInt(val, isFloat) {
@@ -785,14 +786,21 @@ export function registerCoreBuiltins(env, session) {
     }
     return NIL;
   });
-  def('SETVAR', ([name, val]) => {
+  def('SETVAR', async ([name, val]) => {
     const key = sysvarName(name, 'setvar');
     let jsVal;
     if (val.tag === 'STR') jsVal = val.value;
     else if (isNum(val)) jsVal = val.value;
     else if (val.tag === 'CONS') jsVal = pointToJs(val);
     else jsVal = '';
+    const hasSysReactors = session.reactors?.some(r => r.enabled && (r.reactorType === ':VLR-SYSVAR-REACTOR' || r.reactorType === ':VLR-EDITOR-REACTOR'));
+    if (hasSysReactors) {
+      await fireReactors(session, ':VLR-SYSVAR-REACTOR', ':VLR-SYSVARWILLCHANGE', arrayToList([makeStr(key)]));
+    }
     session.db.setSysvar(key, jsVal);
+    if (hasSysReactors) {
+      await fireReactors(session, ':VLR-SYSVAR-REACTOR', ':VLR-SYSVARCHANGED', arrayToList([makeStr(key), T_SYM]));
+    }
     return val;
   });
   def('GETENV', ([k]) => {
@@ -927,8 +935,9 @@ export function registerCoreBuiltins(env, session) {
   });
   def('SSDEL', ([en, ss]) => {
     if (!en || en.tag !== 'ENAME' || !ss || ss.tag !== 'PICKSET') throw new LispError('ssdel: bad argument type');
+    const beforeLen = ss.ids.length;
     ss.ids = ss.ids.filter(id => id !== en.id);
-    return ss;
+    return ss.ids.length < beforeLen ? ss : NIL;
   });
   def('SSLENGTH', ([ss]) => {
     if (!ss || ss.tag !== 'PICKSET') throw new LispError('sslength: bad argument type');
@@ -1220,10 +1229,12 @@ export function registerCoreBuiltins(env, session) {
     if (prompt) session.print(prompt);
     const resp = await session.host.prompt({ kind: 'GETKWORD', prompt, initget: ig });
     if (resp?.cancelled) throw new CancelError();
-    const raw = typeof resp === 'string' ? resp : (resp?.value ?? resp?.keyword ?? '');
+    const raw = typeof resp === 'string' ? resp : (resp?.value ?? resp?.keyword ?? resp?.string ?? '');
     if (!raw) return NIL;
     const matched = matchKeyword(raw, ig.keywords);
-    return makeStr(matched || raw);
+    if (matched) return makeStr(matched);
+    if ((ig.bits & 128) !== 0) return makeStr(raw);
+    return makeStr(raw);
   });
 
   def('GETSTRING', async (args) => {
@@ -1246,37 +1257,59 @@ export function registerCoreBuiltins(env, session) {
   def('GETINT', async ([promptArg]) => {
     const ig = consumeInitget();
     const prompt = promptArg?.tag === 'STR' ? promptArg.value : '';
-    if (prompt) session.print(prompt);
-    const resp = await session.host.prompt({ kind: 'GETINT', prompt, initget: ig });
-    if (resp?.cancelled) throw new CancelError();
-    if (resp === null || resp === undefined || resp.empty) return NIL;
-    const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword) : resp;
-    if (typeof raw === 'string') {
-      const kw = matchKeyword(raw, ig.keywords);
-      if (kw) return makeStr(kw);
-      const n = parseInt(raw, 10);
-      if (!Number.isNaN(n)) return makeInt(n);
-      return NIL;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      if (prompt) session.print(prompt);
+      const resp = await session.host.prompt({ kind: 'GETINT', prompt, initget: ig });
+      if (resp?.cancelled) throw new CancelError();
+      if (resp === null || resp === undefined || resp.empty) return NIL;
+      const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword ?? resp.string) : resp;
+      if (typeof raw === 'string') {
+        const kw = matchKeyword(raw, ig.keywords);
+        if (kw) return makeStr(kw);
+        const n = parseInt(raw, 10);
+        if (!Number.isNaN(n)) {
+          if ((ig.bits & 2) !== 0 && n === 0 && attempt < 7) { session.print('\nValue must be nonzero.\n'); continue; }
+          if ((ig.bits & 4) !== 0 && n < 0 && attempt < 7) { session.print('\nValue must not be negative.\n'); continue; }
+          return makeInt(n);
+        }
+        if ((ig.bits & 128) !== 0) return makeStr(raw);
+        return NIL;
+      }
+      const n = Math.trunc(Number(raw));
+      if ((ig.bits & 2) !== 0 && n === 0 && attempt < 7) { session.print('\nValue must be nonzero.\n'); continue; }
+      if ((ig.bits & 4) !== 0 && n < 0 && attempt < 7) { session.print('\nValue must not be negative.\n'); continue; }
+      return makeInt(n);
     }
-    return makeInt(raw);
+    return NIL;
   });
 
   def('GETREAL', async ([promptArg]) => {
     const ig = consumeInitget();
     const prompt = promptArg?.tag === 'STR' ? promptArg.value : '';
-    if (prompt) session.print(prompt);
-    const resp = await session.host.prompt({ kind: 'GETREAL', prompt, initget: ig });
-    if (resp?.cancelled) throw new CancelError();
-    if (resp === null || resp === undefined || resp.empty) return NIL;
-    const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword) : resp;
-    if (typeof raw === 'string') {
-      const kw = matchKeyword(raw, ig.keywords);
-      if (kw) return makeStr(kw);
-      const n = parseFloat(raw);
-      if (Number.isFinite(n)) return makeReal(n);
-      return NIL;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      if (prompt) session.print(prompt);
+      const resp = await session.host.prompt({ kind: 'GETREAL', prompt, initget: ig });
+      if (resp?.cancelled) throw new CancelError();
+      if (resp === null || resp === undefined || resp.empty) return NIL;
+      const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword ?? resp.string) : resp;
+      if (typeof raw === 'string') {
+        const kw = matchKeyword(raw, ig.keywords);
+        if (kw) return makeStr(kw);
+        const n = parseFloat(raw);
+        if (Number.isFinite(n)) {
+          if ((ig.bits & 2) !== 0 && n === 0 && attempt < 7) { session.print('\nValue must be nonzero.\n'); continue; }
+          if ((ig.bits & 4) !== 0 && n < 0 && attempt < 7) { session.print('\nValue must not be negative.\n'); continue; }
+          return makeReal(n);
+        }
+        if ((ig.bits & 128) !== 0) return makeStr(raw);
+        return NIL;
+      }
+      const n = Number(raw);
+      if ((ig.bits & 2) !== 0 && n === 0 && attempt < 7) { session.print('\nValue must be nonzero.\n'); continue; }
+      if ((ig.bits & 4) !== 0 && n < 0 && attempt < 7) { session.print('\nValue must not be negative.\n'); continue; }
+      return makeReal(n);
     }
-    return makeReal(raw);
+    return NIL;
   });
 
   def('GETDIST', async (args) => {
@@ -1289,20 +1322,35 @@ export function registerCoreBuiltins(env, session) {
       basePt = pointToJs(args[0]);
       if (args[1].tag === 'STR') prompt = args[1].value;
     }
-    if (prompt) session.print(prompt);
-    const resp = await session.host.prompt({ kind: 'GETDIST', prompt, basePt, initget: ig });
-    if (resp?.cancelled) throw new CancelError();
-    if (resp === null || resp === undefined || resp.empty) return NIL;
-    const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword ?? resp.point) : resp;
-    if (Array.isArray(raw) && basePt) return makeReal(dist3(basePt, raw));
-    if (typeof raw === 'string') {
-      const kw = matchKeyword(raw, ig.keywords);
-      if (kw) return makeStr(kw);
-      const n = parseDistof(raw);
-      if (n !== null) return makeReal(n);
-      return NIL;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      if (prompt) session.print(prompt);
+      const resp = await session.host.prompt({ kind: 'GETDIST', prompt, basePt, initget: ig });
+      if (resp?.cancelled) throw new CancelError();
+      if (resp === null || resp === undefined || resp.empty) return NIL;
+      const raw = typeof resp === 'object' ? (resp.value ?? resp.keyword ?? resp.string ?? resp.point) : resp;
+      if (Array.isArray(raw) && basePt) {
+        const d = dist3(basePt, raw);
+        if ((ig.bits & 2) !== 0 && d === 0 && attempt < 7) { session.print('\nValue must be nonzero.\n'); continue; }
+        return makeReal(d);
+      }
+      if (typeof raw === 'string') {
+        const kw = matchKeyword(raw, ig.keywords);
+        if (kw) return makeStr(kw);
+        const n = parseDistof(raw);
+        if (n !== null) {
+          if ((ig.bits & 2) !== 0 && n === 0 && attempt < 7) { session.print('\nValue must be nonzero.\n'); continue; }
+          if ((ig.bits & 4) !== 0 && n < 0 && attempt < 7) { session.print('\nValue must not be negative.\n'); continue; }
+          return makeReal(n);
+        }
+        if ((ig.bits & 128) !== 0) return makeStr(raw);
+        return NIL;
+      }
+      const n = Number(raw);
+      if ((ig.bits & 2) !== 0 && n === 0 && attempt < 7) { session.print('\nValue must be nonzero.\n'); continue; }
+      if ((ig.bits & 4) !== 0 && n < 0 && attempt < 7) { session.print('\nValue must not be negative.\n'); continue; }
+      return makeReal(n);
     }
-    return makeReal(raw);
+    return NIL;
   });
 
   def('GETANGLE', async (args) => {
@@ -1960,7 +2008,7 @@ export function registerCoreBuiltins(env, session) {
             consider([(a.x + b.x) / 2, (a.y + b.y) / 2, elevation]);
           }
         }
-        if (want('NEA')) {
+        if (want('NEA') || want('PER')) {
           const cp = curveClosestPointTo(ent, pt, false, session.db);
           if (cp) consider(cp.point);
         }
@@ -1968,6 +2016,17 @@ export function registerCoreBuiltins(env, session) {
         consider(getDxfValue(ent.dxf, 10));
       } else if (t === 'POINT' && want('NOD')) {
         consider(getDxfValue(ent.dxf, 10));
+      }
+    }
+    if (want('INT')) {
+      const curves = session.db.getTopLevelEntities().filter(e =>
+        ['LINE', 'CIRCLE', 'ARC', 'LWPOLYLINE', 'POLYLINE', 'ELLIPSE'].includes(getDxfValue(e.dxf, 0))
+      );
+      for (let i = 0; i < curves.length; i++) {
+        for (let j = i + 1; j < curves.length; j++) {
+          const pts = intersectEntities(curves[i], curves[j], 0, session.db);
+          for (const ip of pts) consider(ip);
+        }
       }
     }
     return bestPt ? jsToPoint(bestPt) : NIL;
@@ -2583,20 +2642,22 @@ export function registerCoreBuiltins(env, session) {
   };
   def('XDSIZE', ([elist]) => {
     if (isNil(elist)) return makeInt(0);
-    const items = listToArray(elist);
+    // Per Autodesk AutoLISP Reference: (xdsize '(-3 ("APP" (1000 . "val")))) accepts the (-3 ...) list directly
+    // (as returned by (assoc -3 (entget e '("*")))), or an entity list containing (-3 ...).
+    const xdNodes = (elist.tag === 'CONS' && isNum(elist.car) && elist.car.value === -3)
+      ? [elist]
+      : listToArray(elist).filter(it => it && it.tag === 'CONS' && isNum(it.car) && it.car.value === -3);
     let total = 0;
-    for (const it of items) {
-      if (it && it.tag === 'CONS' && isNum(it.car) && it.car.value === -3) {
-        for (const appEntry of listToArray(it.cdr)) {
-          const parts = listToArray(appEntry);
-          if (parts.length && parts[0].tag === 'STR') {
-            const pairs = [[1001, parts[0].value]];
-            for (let k = 1; k < parts.length; k++) {
-              const p = parts[k];
-              if (p && p.tag === 'CONS' && isNum(p.car)) pairs.push([p.car.value, p.cdr.tag === 'STR' ? p.cdr.value : (isNum(p.cdr) ? p.cdr.value : '')]);
-            }
-            total += calcXdataPairsBytes(pairs);
+    for (const it of xdNodes) {
+      for (const appEntry of listToArray(it.cdr)) {
+        const parts = listToArray(appEntry);
+        if (parts.length && parts[0].tag === 'STR') {
+          const pairs = [[1001, parts[0].value]];
+          for (let k = 1; k < parts.length; k++) {
+            const p = parts[k];
+            if (p && p.tag === 'CONS' && isNum(p.car)) pairs.push([p.car.value, p.cdr.tag === 'STR' ? p.cdr.value : (isNum(p.cdr) ? p.cdr.value : '')]);
           }
+          total += calcXdataPairsBytes(pairs);
         }
       }
     }

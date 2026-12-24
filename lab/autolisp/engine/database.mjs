@@ -1508,7 +1508,7 @@ export class DrawingDatabase {
       return rec;
     }
 
-    // Support entmake on LAYER table record
+    // Support entmake on LAYER, STYLE, and LTYPE table records
     if (type === 'LAYER') {
       const name = getDxfValue(pairs, 2);
       if (!name) return null;
@@ -1518,6 +1518,35 @@ export class DrawingDatabase {
         linetype: getDxfValue(pairs, 6) ?? 'Continuous',
         plottable: getDxfValue(pairs, 290) ?? 1,
         lineweight: getDxfValue(pairs, 370) ?? -3
+      });
+    }
+    if (type === 'STYLE') {
+      const name = getDxfValue(pairs, 2);
+      if (!name) return null;
+      const st = this.ensureStyle(name, {
+        font: getDxfValue(pairs, 3) || 'txt.shx',
+        height: getDxfValue(pairs, 40) ?? 0.0,
+        width: getDxfValue(pairs, 41) ?? 1.0,
+        oblique: getDxfValue(pairs, 50) ?? 0.0
+      });
+      const setCode = (code, v) => {
+        if (v === undefined) return;
+        const p = st.dxf.find(x => x[0] === code);
+        if (p) p[1] = v; else st.dxf.push([code, v]);
+      };
+      setCode(70, getDxfValue(pairs, 70));
+      setCode(71, getDxfValue(pairs, 71));
+      setCode(42, getDxfValue(pairs, 42));
+      setCode(4, getDxfValue(pairs, 4));
+      return st;
+    }
+    if (type === 'LTYPE') {
+      const name = getDxfValue(pairs, 2);
+      if (!name) return null;
+      const pat = pairs.filter(([c]) => c === 49).map(([, v]) => Number(v) || 0);
+      return this.ensureLinetype(name, {
+        description: getDxfValue(pairs, 3) || '',
+        pattern: pat
       });
     }
     if (type === 'BLOCK') {

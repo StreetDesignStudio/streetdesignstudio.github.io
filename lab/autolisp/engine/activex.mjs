@@ -127,6 +127,9 @@ export const ACTIVEX_CONSTANTS = {
   'ACSPLINELEADER': makeInt(2),
   'ACATTACHMENTHORIZONTAL': makeInt(0),
   'ACATTACHMENTVERTICAL': makeInt(1),
+  'ACINSERTANGLE': makeInt(0),
+  'ACHORIZONTALANGLE': makeInt(1),
+  'ACALWAYSRIGHTREADINGANGLE': makeInt(2),
   'ACHATCHPATTERNTYPEPREDEFINED': makeInt(1),
   'ACATTRIBUTEMODENORMAL': makeInt(0),
   'ACATTRIBUTEMODEINVISIBLE': makeInt(1),
@@ -1012,6 +1015,14 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'TYPE') return makeStr('File');
     throw new UnsupportedError(`VLAX-GET-PROPERTY:${prop}`, `FSO File.${prop}`);
   }
+  if (obj.kind === 'FSO_TEXTSTREAM') {
+    const ts = obj.ref;
+    if (prop === 'ATENDOFSTREAM') return boolVal(ts.pos >= ts.lines.length);
+    if (prop === 'ATENDOFLINE') return boolVal(ts.pos >= ts.lines.length);
+    if (prop === 'LINE') return makeInt(ts.pos + 1);
+    if (prop === 'COLUMN') return makeInt(1);
+    throw new UnsupportedError(`VLAX-GET-PROPERTY:${prop}`, `FSO TextStream.${prop}`);
+  }
 
   // Entity VLA-OBJECT
   if (obj.kind === 'ENTITY') {
@@ -1168,7 +1179,13 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
           const m = getDxfValue(ent.dxf, 42);
           if (m !== undefined) return makeReal(m);
           const p13 = getDxfValue(ent.dxf, 13), p14 = getDxfValue(ent.dxf, 14);
-          return makeReal(p13 && p14 ? dist3(p13, p14) : 0.0);
+          if (!p13 || !p14) return makeReal(0.0);
+          const dType = (getDxfValue(ent.dxf, 70) || 0) & 7;
+          if (dType === 0) {
+            const rot = getDxfValue(ent.dxf, 50) || 0.0;
+            return makeReal(Math.abs((p14[0] - p13[0]) * Math.cos(rot) + (p14[1] - p13[1]) * Math.sin(rot)));
+          }
+          return makeReal(dist3(p13, p14));
         }
         return makeReal(0.0);
       case 'HEIGHT':
@@ -1237,6 +1254,8 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
         return makeInt((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.textJustify : ent.mlProps?.textJustify) ?? 1);
       case 'TEXTALIGNMENTTYPE':
         return makeInt((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.textAlignmentType : (ent.mlProps?.textAlignmentType ?? getDxfValue(ent.dxf, 171))) ?? 0);
+      case 'TEXTANGLETYPE':
+        return makeInt((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.textAngleType : (ent.mlProps?.textAngleType ?? getDxfValue(ent.dxf, 175))) ?? 1);
       case 'TEXTATTACHMENTDIRECTION':
         return makeInt((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.textAttachmentDirection : (ent.mlProps?.textAttachmentDirection ?? getDxfValue(ent.dxf, 271))) ?? 0);
       case 'TEXTTOPATTACHMENTTYPE':
@@ -2281,6 +2300,11 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
         (ent.mlProps ||= {}).textAlignmentType = Math.trunc(numVal(val));
         setDxfPair(ent.dxf, 171, Math.trunc(numVal(val)));
         return NIL;
+      case 'TEXTANGLETYPE':
+        if (type === 'MLEADERSTYLE') { (ent.mleaderStyle ||= {}).textAngleType = Math.trunc(numVal(val)); return NIL; }
+        (ent.mlProps ||= {}).textAngleType = Math.trunc(numVal(val));
+        setDxfPair(ent.dxf, 175, Math.trunc(numVal(val)));
+        return NIL;
       case 'TEXTATTACHMENTDIRECTION':
         if (type === 'MLEADERSTYLE') { (ent.mleaderStyle ||= {}).textAttachmentDirection = Math.trunc(numVal(val)); return NIL; }
         (ent.mlProps ||= {}).textAttachmentDirection = Math.trunc(numVal(val));
@@ -2832,10 +2856,31 @@ function extractPtArg(v) {
   return pointToJs(v);
 }
 
+const READONLY_VLA_PROPS = new Set([
+  'LENGTH', 'AREA', 'ARCLENGTH', 'CIRCUMFERENCE', 'HANDLE', 'OBJECTID', 'OBJECTID32',
+  'OBJECTNAME', 'OWNERID', 'OWNERID32', 'DOCUMENT', 'APPLICATION', 'COUNT',
+  'HASATTRIBUTES', 'HASEXTENSIONDICTIONARY', 'ISDYNAMICBLOCK', 'EFFECTIVENAME',
+  'NUMBEROFVERTICES', 'NUMBEROFLOOPS', 'MEASUREMENT', 'DELTA', 'CENTROID', 'PERIMETER',
+  'PATH', 'FULLNAME', 'READONLY', 'SAVED', 'BLOCKS', 'LAYERS', 'LAYOUTS', 'MODELSPACE',
+  'PAPERSPACE', 'DICTIONARIES', 'SELECTIONSETS', 'TEXTSTYLES', 'LINETYPES', 'DIMSTYLES',
+  'GROUPS', 'VIEWS', 'VIEWPORTS', 'PLOTCONFIGURATIONS', 'DATABASE', 'UTILITY', 'PREFERENCES',
+  'ISXREF', 'ISLAYOUT', 'MODELTYPE', 'TOTALANGLE', 'CHORDLENGTH', 'DOCUMENTS', 'MENUGROUPS',
+  'MENUBAR', 'HYPERLINKS', 'VERSION', 'HWND', 'PICKFIRSTSELECTIONSET', 'ACTIVESELECTIONSET'
+]);
+
 export function vlaPropertyAvailable(session, obj, propName, checkWritable = false) {
   if (!obj || obj.tag !== 'VLA-OBJECT' || obj.released) return false;
   try {
     vlaGetProperty(session, obj, propName, true);
+    if (!checkWritable) return true;
+    const p = String(propName).toUpperCase();
+    if (READONLY_VLA_PROPS.has(p)) return false;
+    if (p === 'ANGLE' && obj.kind === 'ENTITY') {
+      const db = resolveDoc(session, obj);
+      const ent = db.getEntityById(obj.ref);
+      const t = ent && getDxfValue(ent.dxf, 0);
+      if (t === 'LINE' || t === 'ARC') return false;
+    }
     return true;
   } catch {
     return false;
@@ -2938,7 +2983,72 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       const b = strVal(args[1]).replace(/^[\\/]+/, '');
       return makeStr(a ? `${a}\\${b}` : b);
     }
+    if (m === 'CREATETEXTFILE') {
+      const fpath = session.vfs.normalize(strVal(args[0]));
+      const overwrite = args.length > 1 ? isVlaTrue(args[1]) : true;
+      if (!overwrite && session.vfs.exists(fpath)) throw new LispError(`File already exists: ${fpath}`);
+      session.vfs.writeFile(fpath, '');
+      return makeVlaObject('FSO_TEXTSTREAM', { path: fpath, mode: 2, buf: '', lines: [], pos: 0, closed: false });
+    }
+    if (m === 'OPENTEXTFILE') {
+      const fpath = session.vfs.normalize(strVal(args[0]));
+      const mode = args.length > 1 ? Math.trunc(numVal(args[1])) : 1; // 1=ForReading, 2=ForWriting, 8=ForAppending
+      const create = args.length > 2 ? isVlaTrue(args[2]) : false;
+      if (!session.vfs.exists(fpath)) {
+        if (mode === 1 && !create) throw new LispError(`File not found: ${fpath}`);
+        session.vfs.writeFile(fpath, '');
+      }
+      const existing = mode === 2 ? '' : (session.vfs.readFile(fpath) || '');
+      const lines = existing ? existing.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n') : [];
+      return makeVlaObject('FSO_TEXTSTREAM', { path: fpath, mode, buf: mode === 8 ? existing : '', lines, pos: 0, closed: false });
+    }
     throw new UnsupportedError(`FSO.${m}`, `Scripting.FileSystemObject.${m}`);
+  }
+  if (obj.kind === 'FSO_TEXTSTREAM') {
+    const ts = obj.ref;
+    if (m === 'WRITE') {
+      ts.buf += strVal(args[0] ?? makeStr(''));
+      session.vfs.writeFile(ts.path, ts.buf);
+      return NIL;
+    }
+    if (m === 'WRITELINE') {
+      ts.buf += (args.length > 0 ? strVal(args[0]) : '') + '\n';
+      session.vfs.writeFile(ts.path, ts.buf);
+      return NIL;
+    }
+    if (m === 'WRITEBLANKLINES') {
+      const cnt = Math.max(0, Math.trunc(numVal(args[0] ?? makeInt(1))));
+      ts.buf += '\n'.repeat(cnt);
+      session.vfs.writeFile(ts.path, ts.buf);
+      return NIL;
+    }
+    if (m === 'READLINE') {
+      if (ts.pos >= ts.lines.length) throw new LispError('Input past end of file');
+      return makeStr(ts.lines[ts.pos++]);
+    }
+    if (m === 'READALL') {
+      const rem = ts.lines.slice(ts.pos).join('\n');
+      ts.pos = ts.lines.length;
+      return makeStr(rem);
+    }
+    if (m === 'READ') {
+      const cnt = Math.max(0, Math.trunc(numVal(args[0] ?? makeInt(1))));
+      const rem = ts.lines.slice(ts.pos).join('\n');
+      ts.pos = ts.lines.length;
+      return makeStr(rem.slice(0, cnt));
+    }
+    if (m === 'SKIPLINE') {
+      if (ts.pos < ts.lines.length) ts.pos++;
+      return NIL;
+    }
+    if (m === 'CLOSE') {
+      if ((ts.mode === 2 || ts.mode === 8) && !ts.closed) {
+        session.vfs.writeFile(ts.path, ts.buf);
+      }
+      ts.closed = true;
+      return NIL;
+    }
+    throw new UnsupportedError(`FSO_TEXTSTREAM.${m}`, `TextStream.${m}`);
   }
 
   // ADODB.Stream
@@ -3169,6 +3279,35 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       const total = db.entities.filter(e => !e.deleted).length;
       session.print(`\nAuditing Header\nAuditing Tables\nAuditing Entities Pass 1\nPass 1 ${total} objects audited\nTotal errors found 0 fixed ${fixErrs ? 0 : 0}\n`);
       return NIL;
+    }
+    if (m === 'HANDLETOOBJECT') {
+      const h = strVal(args[0]).toUpperCase();
+      const rec = db.handleMap?.get(h);
+      if (rec) {
+        if (rec.isDict) return makeVlaObject('DICTIONARY', rec.id, obj.docRef);
+        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'LAYER') return makeVlaObject('LAYER', rec.name, obj.docRef);
+        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'BLOCK') return makeVlaObject('BLOCK', rec.name, obj.docRef);
+        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'STYLE') return makeVlaObject('STYLE', rec.name, obj.docRef);
+        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'LTYPE') return makeVlaObject('LTYPE', rec.name, obj.docRef);
+        return makeVlaObject('ENTITY', rec.id, obj.docRef);
+      }
+      for (const l of db.tables.LAYER.values()) if ((l.handle || '').toUpperCase() === h) return makeVlaObject('LAYER', l.name, obj.docRef);
+      for (const b of db.tables.BLOCK.values()) if ((b.handle || '').toUpperCase() === h) return makeVlaObject('BLOCK', b.name, obj.docRef);
+      throw new LispError(`Automation Error. Invalid handle: ${h}`);
+    }
+    if (m === 'OBJECTIDTOOBJECT' || m === 'OBJECTIDTOOBJECT32') {
+      const oid = Math.trunc(numVal(args[0]));
+      const rec = db.entityMap?.get(oid);
+      if (rec) {
+        if (rec.isDict) return makeVlaObject('DICTIONARY', rec.id, obj.docRef);
+        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'LAYER') return makeVlaObject('LAYER', rec.name, obj.docRef);
+        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'BLOCK') return makeVlaObject('BLOCK', rec.name, obj.docRef);
+        return makeVlaObject('ENTITY', rec.id, obj.docRef);
+      }
+      for (const b of db.tables.BLOCK.values()) if (b.id === oid) return makeVlaObject('BLOCK', b.name, obj.docRef);
+      for (const l of db.tables.LAYER.values()) if (l.id === oid) return makeVlaObject('LAYER', l.name, obj.docRef);
+      if (db.dictionaries?.has(oid)) return makeVlaObject('DICTIONARY', oid, obj.docRef);
+      throw new LispError(`Automation Error. Invalid ObjectID: ${oid}`);
     }
     if (m === 'GETVARIABLE') {
       const varName = strVal(args[0]);
@@ -4964,6 +5103,23 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         db.modified = true;
         return NIL;
       }
+      case 'SETTEXTROTATION':
+      case 'SETCELLTEXTROTATION': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        assertUnlocked(db, ent, m);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), rot = Math.trunc(numVal(args[2]));
+        const td = (ent.tableData ||= { cells: {} });
+        if (!td.cells[r]) td.cells[r] = {};
+        td.cells[r][c] = { ...(td.cells[r][c] || {}), textRotation: rot };
+        db.modified = true;
+        return NIL;
+      }
+      case 'GETTEXTROTATION':
+      case 'GETCELLTEXTROTATION': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        return makeInt(ent.tableData?.cells?.[r]?.[c]?.textRotation ?? 0);
+      }
       case 'GETCELLTEXTHEIGHT': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
         const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
@@ -5334,10 +5490,15 @@ function tryAddEntityOnContainer(db, space, targetBlkDef, m, args, docRef) {
       const p1 = flat.length >= 6 ? [flat[flat.length - 3], flat[flat.length - 2], flat[flat.length - 1]] : [p0[0] + 5, p0[1] + 5, 0];
       return addEntToContainer(db, space, targetBlkDef, [[0, 'MULTILEADER'], [8, lay], [10, p0], [12, p1], [304, '']], docRef);
     }
-    case 'ADDDIMALIGNED':
+    case 'ADDDIMALIGNED': {
+      const p1 = extractPtArg(args[0]), p2 = extractPtArg(args[1]), loc = extractPtArg(args[2]);
+      return addEntToContainer(db, space, targetBlkDef, [[0, 'DIMENSION'], [8, lay], [10, loc], [11, loc], [13, p1], [14, p2], [42, dist3(p1, p2)], [70, 33]], docRef);
+    }
     case 'ADDDIMROTATED': {
       const p1 = extractPtArg(args[0]), p2 = extractPtArg(args[1]), loc = extractPtArg(args[2]);
-      return addEntToContainer(db, space, targetBlkDef, [[0, 'DIMENSION'], [8, lay], [10, loc], [11, loc], [13, p1], [14, p2], [70, m === 'ADDDIMALIGNED' ? 33 : 32]], docRef);
+      const rot = args[3] !== undefined ? numVal(args[3]) : 0.0;
+      const meas = Math.abs((p2[0] - p1[0]) * Math.cos(rot) + (p2[1] - p1[1]) * Math.sin(rot));
+      return addEntToContainer(db, space, targetBlkDef, [[0, 'DIMENSION'], [8, lay], [10, loc], [11, loc], [13, p1], [14, p2], [50, rot], [42, meas], [70, 32]], docRef);
     }
     case 'ADDRAY': {
       const p1 = extractPtArg(args[0]), p2 = extractPtArg(args[1]);
@@ -5962,9 +6123,52 @@ export function registerActiveXBuiltins(env, session) {
     else pt = [numVal(args[0]), numVal(args[1]), args[2] ? numVal(args[2]) : 0.0];
     return makeVariant(8197, makeSafearray(5, [3], pt));
   });
+  const coerceVariantVal = (val, targetType) => {
+    const v = val ?? NIL;
+    if (targetType === 0 || targetType === 1) return NIL;
+    if (targetType === 2 || targetType === 3) {
+      if (v.tag === 'INT' || v.tag === 'REAL') return makeInt(Math.trunc(v.value));
+      if (v.tag === 'STR') return makeInt(parseInt(v.value, 10) || 0);
+      if (v.tag === 'SYM' && (v.name === ':VLAX-TRUE' || v.name === 'T')) return makeInt(-1);
+      return makeInt(0);
+    }
+    if (targetType === 4 || targetType === 5) {
+      if (v.tag === 'INT' || v.tag === 'REAL') return makeReal(Number(v.value));
+      if (v.tag === 'STR') return makeReal(parseFloat(v.value) || 0.0);
+      if (v.tag === 'SYM' && (v.name === ':VLAX-TRUE' || v.name === 'T')) return makeReal(-1.0);
+      return makeReal(0.0);
+    }
+    if (targetType === 8) {
+      if (v.tag === 'STR') return v;
+      if (v.tag === 'INT' || v.tag === 'REAL') return makeStr(String(v.value));
+      if (isNil(v)) return makeStr('');
+      if (v.tag === 'SYM') return makeStr(v.name === ':VLAX-TRUE' ? 'True' : v.name === ':VLAX-FALSE' ? 'False' : v.name);
+      return makeStr(formatLisp(v));
+    }
+    if (targetType === 11) {
+      if (v.tag === 'SYM' && v.name === ':VLAX-FALSE') return VLAX_FALSE;
+      if (v.tag === 'SYM' && v.name === ':VLAX-TRUE') return VLAX_TRUE;
+      if (v.tag === 'INT' || v.tag === 'REAL') return v.value !== 0 ? VLAX_TRUE : VLAX_FALSE;
+      if (v.tag === 'STR') return (v.value && v.value.toLowerCase() !== 'false' && v.value !== '0') ? VLAX_TRUE : VLAX_FALSE;
+      return isNil(v) ? VLAX_FALSE : VLAX_TRUE;
+    }
+    return v;
+  };
+  const inferVariantType = (v) => {
+    if (!v || isNil(v)) return 0; // vlax-vbEmpty
+    if (v.tag === 'SAFEARRAY') return 8192 | v.vtype;
+    if (v.tag === 'INT') return 3; // vlax-vbLong
+    if (v.tag === 'REAL') return 5; // vlax-vbDouble
+    if (v.tag === 'STR') return 8; // vlax-vbString
+    if (v.tag === 'VLA-OBJECT') return 9; // vlax-vbObject
+    if (v.tag === 'SYM' && (v.name === ':VLAX-TRUE' || v.name === ':VLAX-FALSE' || v.name === 'T')) return 11; // vlax-vbBoolean
+    return 5;
+  };
   def('VLAX-MAKE-VARIANT', ([val, vtype]) => {
-    const t = vtype ? numVal(vtype) : (val?.tag === 'SAFEARRAY' ? (8192 | val.vtype) : (val?.tag === 'STR' ? 8 : 5));
-    return makeVariant(t, val ?? NIL);
+    const hasExplicit = vtype !== undefined && !isNil(vtype);
+    const t = hasExplicit ? Math.trunc(numVal(vtype)) : inferVariantType(val);
+    const coerced = hasExplicit ? coerceVariantVal(val, t) : (val ?? NIL);
+    return makeVariant(t, coerced);
   });
   def('VLAX-VARIANT-TYPE', ([v]) => makeInt(v?.tag === 'VARIANT' ? v.vtype : 0));
   def('VLAX-VARIANT-VALUE', ([v]) => {
@@ -6093,9 +6297,41 @@ export function registerActiveXBuiltins(env, session) {
   def('VLAX-METHOD-APPLICABLE-P', ([obj, method]) => {
     if (!obj || obj.tag !== 'VLA-OBJECT' || obj.released) return NIL;
     const m = (method.tag === 'STR' ? method.value : method.name).toUpperCase();
-    const common = new Set(['DELETE', 'COPY', 'MOVE', 'GETBOUNDINGBOX', 'INTERSECTWITH', 'OFFSET', 'EXPLODE', 'UPDATE']);
-    if (obj.kind === 'ENTITY') return common.has(m) ? T_SYM : NIL;
-    return NIL;
+    const entCommon = new Set([
+      'DELETE', 'ERASE', 'COPY', 'MOVE', 'ROTATE', 'SCALEENTITY', 'MIRROR', 'TRANSFORMBY',
+      'ARRAYPOLAR', 'ARRAYRECTANGULAR', 'GETBOUNDINGBOX', 'INTERSECTWITH', 'OFFSET',
+      'EXPLODE', 'UPDATE', 'HIGHLIGHT', 'GETXDATA', 'SETXDATA', 'GETEXTENSIONDICTIONARY'
+    ]);
+    if (obj.kind === 'ENTITY') {
+      if (entCommon.has(m)) return T_SYM;
+      const ent = resolveDoc(session, obj).getEntityById(obj.ref);
+      const t = ent && getDxfValue(ent.dxf, 0);
+      if (t === 'INSERT' && new Set(['GETATTRIBUTES', 'GETCONSTANTATTRIBUTES', 'GETDYNAMICBLOCKPROPERTIES', 'CONVERTTOMTEXT']).has(m)) return T_SYM;
+      if (t === 'LWPOLYLINE' && new Set(['GETBULGE', 'SETBULGE', 'ADDVERTEX', 'GETWIDTH', 'SETWIDTH']).has(m)) return T_SYM;
+      if (t === 'ACAD_TABLE' && new Set(['SETTEXT', 'GETTEXT', 'INSERTROWS', 'DELETEROWS', 'INSERTCOLUMNS', 'DELETECOLUMNS', 'MERGECELLS', 'UNMERGECELLS', 'SETCOLUMNWIDTH', 'GETCOLUMNWIDTH', 'SETROWHEIGHT', 'GETROWHEIGHT', 'SETTEXTROTATION', 'GETTEXTROTATION', 'SETCELLALIGNMENT', 'GETCELLALIGNMENT', 'SETCELLTEXTHEIGHT', 'GETCELLTEXTHEIGHT', 'HITTEST']).has(m)) return T_SYM;
+      if (t === 'HATCH' && new Set(['APPENDOUTERLOOP', 'APPENDINNERLOOP', 'EVALUATE']).has(m)) return T_SYM;
+      if (t === 'VIEWPORT' && new Set(['DISPLAY']).has(m)) return T_SYM;
+      return NIL;
+    }
+    const byKind = {
+      APPLICATION: new Set(['ZOOMEXTENTS', 'ZOOMALL', 'ZOOMWINDOW', 'ZOOMCENTER', 'ZOOMSCALED', 'GETINTERFACEOBJECT', 'UPDATE']),
+      DOCUMENT: new Set(['STARTUNDOMARK', 'ENDUNDOMARK', 'REGEN', 'PURGEALL', 'AUDITINFO', 'SAVE', 'SAVEAS', 'CLOSE', 'ACTIVATE', 'COPYOBJECTS', 'WBLOCK', 'GETVARIABLE', 'SETVARIABLE', 'HANDLETOOBJECT', 'OBJECTIDTOOBJECT', 'GETEXTENSIONDICTIONARY']),
+      MODELSPACE: new Set(['ITEM', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDTABLE', 'INSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION']),
+      PAPERSPACE: new Set(['ITEM', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDPVIEWPORT', 'INSERTBLOCK', 'ADDTABLE']),
+      BLOCK: new Set(['ITEM', 'DELETE', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDATTRIBUTE', 'INSERTBLOCK']),
+      LAYERS: new Set(['ITEM', 'ADD', 'GETEXTENSIONDICTIONARY']),
+      BLOCKS: new Set(['ITEM', 'ADD']),
+      LAYOUTS: new Set(['ITEM', 'ADD']),
+      DICTIONARIES: new Set(['ITEM', 'ADD']),
+      DICTIONARY: new Set(['ITEM', 'ADDXRECORD', 'ADDOBJECT', 'REMOVE', 'RENAME', 'DELETE', 'GETNAME', 'GETOBJECT']),
+      SELECTIONSETS: new Set(['ITEM', 'ADD']),
+      SELECTIONSET: new Set(['ITEM', 'SELECT', 'SELECTATPOINT', 'SELECTBYPOLYGON', 'ADDITEMS', 'REMOVEITEMS', 'CLEAR', 'DELETE', 'ERASE', 'HIGHLIGHT']),
+      VIEWPORTS: new Set(['ITEM', 'ADD']),
+      VIEWPORT_REC: new Set(['SPLIT', 'SETVIEW']),
+      VIEWS: new Set(['ITEM', 'ADD']),
+      DOCUMENTS: new Set(['ITEM', 'ADD', 'OPEN', 'CLOSE'])
+    };
+    return byKind[obj.kind]?.has(m) ? T_SYM : NIL;
   });
 
   // vlax-curve-* family (per Autodesk Reference: return nil when entity is not a valid curve)
@@ -6211,8 +6447,9 @@ export function registerActiveXBuiltins(env, session) {
     return makeSafearray(vt, [data.length], data);
   });
   def('VLAX-VARIANT-CHANGE-TYPE', ([v, targetType]) => {
-    if (!v || v.tag !== 'VARIANT') return makeVariant(intVal(targetType), v);
-    return makeVariant(intVal(targetType), v.value);
+    const tt = intVal(targetType);
+    const inner = v?.tag === 'VARIANT' ? v.value : v;
+    return makeVariant(tt, coerceVariantVal(inner, tt));
   });
   def('VLAX-WRITE-ENABLED-P', ([obj]) => {
     if (!obj || obj.tag !== 'VLA-OBJECT') return NIL;

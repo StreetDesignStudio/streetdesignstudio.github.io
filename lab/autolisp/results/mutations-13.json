@@ -1,6 +1,6 @@
 {
   "seed": 20261223,
-  "generatedAt": "2026-12-24T11:08:39.405Z",
+  "generatedAt": "2026-12-24T12:15:03.108Z",
   "totals": {
     "caught": 86,
     "total": 104,
@@ -1051,7 +1051,7 @@
           "before": "and",
           "after": "OR",
           "caught": true,
-          "reason": "FAIL: DYNSWAP: sss:set-prop must NOT overwrite non-matching Angle1 property (expected 1.25, got ONLY)"
+          "reason": "FAIL: DYNSWAP: sss:set-prop must NOT overwrite non-matching Angle1 property (expected 1.25, got 0)"
         },
         {
           "id": "DYNBUILD-PRE#7",

@@ -396,6 +396,9 @@ export class DclManager {
         }
       }
       const actionKey = response.actionKey || (response.accept === false ? 'cancel' : 'accept');
+      if (response.value !== undefined && actionKey) {
+        this.setTile(actionKey, response.value);
+      }
       const tile = this.active.tiles.get(actionKey);
       const actionExpr = tile?.action || (actionKey !== 'accept' && actionKey !== 'cancel' ? this.active.defaultAction : null);
       if (actionExpr) {

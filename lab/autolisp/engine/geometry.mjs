@@ -224,13 +224,17 @@ export function getAllDxfValues(pairs, code) {
 // ---- B-Spline (De Boor) Evaluator for SPLINE entities ----
 
 function extractSplineData(ent) {
-  const degree = getDxfValue(ent.dxf, 71) || 3;
+  const rawDegree = getDxfValue(ent.dxf, 71) || 3;
   const knots = getAllDxfValues(ent.dxf, 40);
-  const ctrlPts = getAllDxfValues(ent.dxf, 10).map(p => [p[0], p[1], p[2] || 0]);
+  let ctrlPts = getAllDxfValues(ent.dxf, 10).map(p => [p[0], p[1], p[2] || 0]);
+  if (ctrlPts.length === 0) {
+    ctrlPts = getAllDxfValues(ent.dxf, 11).map(p => [p[0], p[1], p[2] || 0]);
+  }
+  const degree = ctrlPts.length > 1 ? Math.max(1, Math.min(rawDegree, ctrlPts.length - 1)) : 1;
   const weights = getAllDxfValues(ent.dxf, 41);
   const flags = getDxfValue(ent.dxf, 70) || 0;
   const closed = (flags & 1) === 1;
-  // Fallback uniform clamped knot vector if missing
+  // Fallback uniform clamped knot vector if missing or undersized
   let kvec = knots;
   if (kvec.length < ctrlPts.length + degree + 1 && ctrlPts.length > degree) {
     const m = ctrlPts.length + degree;

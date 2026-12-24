@@ -219,3 +219,35 @@ export function registerReactorBuiltins(env, session) {
     return NIL;
   });
 }
+
+/**
+ * Fire enabled Visual LISP reactors of `reactorType` (e.g. ':VLR-COMMAND-REACTOR')
+ * listening for `eventKw` (e.g. ':VLR-COMMANDWILLSTART'), with re-entrancy guard.
+ */
+export async function fireReactors(session, reactorType, eventKw, paramsList = NIL) {
+  if (!session?.reactors?.length || !session.evaluator || session._inReactor) return;
+  const rType = String(reactorType).toUpperCase();
+  const evKw = String(eventKw).toUpperCase();
+  const matches = session.reactors.filter(r =>
+    r.enabled &&
+    (r.reactorType === rType || r.reactorType === ':VLR-EDITOR-REACTOR') &&
+    r.callbacks.some(([k]) => k === evKw)
+  );
+  if (matches.length === 0) return;
+  session._inReactor = true;
+  try {
+    for (const r of matches) {
+      for (const [k, cb] of r.callbacks) {
+        if (k !== evKw) continue;
+        try {
+          const fn = session.evaluator.resolveCallable(cb);
+          if (fn) await session.evaluator.applyFn(fn, [r, paramsList], `VLR:${evKw}`);
+        } catch {
+          // Reactor callback errors must not corrupt host command execution
+        }
+      }
+    }
+  } finally {
+    session._inReactor = false;
+  }
+}
