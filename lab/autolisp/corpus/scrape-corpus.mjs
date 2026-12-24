@@ -1422,6 +1422,15 @@ async function collectFromBloggerFeeds() {
         'https://rkmcswain.blogspot.com/feeds/posts/default?alt=json&max-results=150&start-index=1',
         'https://rkmcswain.blogspot.com/feeds/posts/default?alt=json&max-results=150&start-index=151'
       ]
+    },
+    {
+      key: 'cadlispblog',
+      host: 'cad-lisp.blogspot.com',
+      repo: 'cad-lisp-blog',
+      author: 'CAD-LISP Blog',
+      feeds: [
+        'https://cad-lisp.blogspot.com/feeds/posts/default?alt=json&max-results=150&start-index=1'
+      ]
     }
   ];
   const decodeHtml = (s) => s

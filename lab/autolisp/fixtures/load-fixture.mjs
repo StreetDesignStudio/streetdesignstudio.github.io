@@ -15,6 +15,15 @@ export function hydrateFixtureDb(dxfText, opts = {}) {
   }
   for (const ent of db.entities) {
     if (getDxfValue(ent.dxf, 0) === 'INSERT' && getDxfValue(ent.dxf, 2) === '*U1') {
+      if (dynBlk && !db.tables.BLOCK.has('*U1')) {
+        db.ensureBlock('*U1', {
+          flags: 1,
+          basePoint: dynBlk.basePoint || [0, 0, 0],
+          isDynamic: true,
+          visibilityStates: dynBlk.visibilityStates,
+          entities: dynBlk.entities || []
+        });
+      }
       ent.effectiveName = 'DYN-SIGN';
       ent.dynamicProps = [
         { name: 'Visibility1', value: 'NO PARKING', allowedValues: ['NO PARKING', 'BIKE LANE'], unitsType: 0 }

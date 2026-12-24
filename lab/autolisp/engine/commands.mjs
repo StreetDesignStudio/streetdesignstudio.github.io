@@ -14,13 +14,14 @@ import {
   intersectEntities, intersectLineLine2D, dist3, dist2, vNorm, vSub, vAdd, vScale, normAngle, TWO_PI
 } from './geometry.mjs';
 import { cloneDxfPairs } from './database.mjs';
-import { wcmatch } from './selection.mjs';
+import { wcmatch, entityInPolygon, entityInBox, entityHitByFence } from './selection.mjs';
 import { explodeEntityToDb, offsetEntity } from './activex.mjs';
 import { attachOrLoadXrefBlock, reloadXrefs, unloadXrefs, detachXrefs, bindXrefs } from './xref.mjs';
 import { executeExportLayout } from './export-layout.mjs';
 import { buildDynamicPropsForBlock } from './dynamic-blocks.mjs';
 import { exportDwg } from './dwg-codec.mjs';
-import { exportDxf } from './dxf.mjs';
+import { exportDxf, importDxf } from './dxf.mjs';
+import { importDrawing } from './dwg-codec.mjs';
 
 function normToken(v) {
   if (v && v.tag === 'STR') return v.value.replace(/^['._]+/, '').toUpperCase();
@@ -466,19 +467,40 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     }
   }
 
+  // Resolve any PAUSE ("\\") tokens via host prompt FIRST so (while (> (getvar "CMDACTIVE") 0) (command pause)) works!
+  const resolvedArgs = [];
+  for (const a of (rawArgs || [])) {
+    if (isPause(a)) {
+      const resp = await session.host.prompt({ kind: 'GETPOINT', prompt: 'Specify point or value: ' });
+      if (resp?.cancelled) {
+        session.activeCommand = null;
+        session.pendingVplayer = false;
+        db.setSysvar('CMDACTIVE', 0);
+        throw new CancelError();
+      }
+      if (Array.isArray(resp)) resolvedArgs.push(jsToPoint(resp));
+      else if (resp?.point) resolvedArgs.push(jsToPoint(resp.point));
+      else if (typeof resp === 'number') resolvedArgs.push(makeReal(resp));
+      else if (resp?.value !== undefined) resolvedArgs.push(typeof resp.value === 'number' ? makeReal(resp.value) : makeStr(String(resp.value)));
+      else resolvedArgs.push(makeStr(''));
+    } else {
+      resolvedArgs.push(a);
+    }
+  }
+
   // Handle multi-call interactive command continuation (e.g., MPJ/MPJC/MPM/JOINRIGHTANGLES splitting PEDIT across 4 (command ...) calls!)
   if (session.activeCommand) {
-    if (!rawArgs || rawArgs.length === 0 || (rawArgs.length === 1 && isNil(rawArgs[0]))) {
+    if (resolvedArgs.length === 0 || (resolvedArgs.length === 1 && isNil(resolvedArgs[0]))) {
       // (command) or (command nil) cancels active command
       session.activeCommand = null;
       db.setSysvar('CMDACTIVE', 0);
       return isCmdf ? T_SYM : NIL;
     }
-    // Check if this call closes the active multi-call command (PEDIT / 3DPOLY / PLINE / LINE)
+    // Check if this call closes the active multi-call command (PEDIT / 3DPOLY / PLINE / LINE / SPLINE)
     if (session.activeCommand.name === 'PEDIT') {
-      session.activeCommand.args.push(...rawArgs);
-      const last = rawArgs[rawArgs.length - 1];
-      const isClose = (rawArgs.length === 1 && isEmptyStr(last)) ||
+      session.activeCommand.args.push(...resolvedArgs);
+      const last = resolvedArgs[resolvedArgs.length - 1];
+      const isClose = (resolvedArgs.length === 1 && isEmptyStr(last)) ||
         (last?.tag === 'STR' && (normToken(last) === 'X' || normToken(last) === 'EXIT'));
       if (isClose) {
         const fullArgs = session.activeCommand.args;
@@ -488,10 +510,10 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       }
       return isCmdf ? T_SYM : NIL;
     }
-    if (session.activeCommand.name === '3DPOLY' || session.activeCommand.name === 'PLINE' || session.activeCommand.name === 'LINE') {
+    if (session.activeCommand.name === '3DPOLY' || session.activeCommand.name === 'PLINE' || session.activeCommand.name === 'LINE' || session.activeCommand.name === 'SPLINE') {
       const cmdNm = session.activeCommand.name;
-      session.activeCommand.args.push(...rawArgs);
-      const last = rawArgs[rawArgs.length - 1];
+      session.activeCommand.args.push(...resolvedArgs);
+      const last = resolvedArgs[resolvedArgs.length - 1];
       const isClose = isEmptyStr(last) || (last?.tag === 'STR' && (normToken(last) === 'C' || normToken(last) === 'CLOSE'));
       if (isClose) {
         const fullArgs = session.activeCommand.args;
@@ -501,29 +523,74 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       }
       return isCmdf ? T_SYM : NIL;
     }
+    if (session.activeCommand.name === '-LAYER') {
+      const LAYER_OPTS = new Set(['M', 'MAKE', 'N', 'NEW', 'S', 'SET', 'C', 'COLOR', 'L', 'LTYPE', 'LT', 'ON', 'OFF', 'F', 'FREEZE', 'T', 'THAW', 'LO', 'LOCK', 'U', 'UNLOCK', 'P', 'PLOT', 'LW', 'LWEIGHT', 'D', 'DESCRIPTION', 'TR', 'TRANSPARENCY', 'R', 'RENAME', '?']);
+      const firstTok = normToken(resolvedArgs[0]);
+      if (resolvedArgs.length === 1 && isEmptyStr(resolvedArgs[0])) {
+        const fullArgs = session.activeCommand.args;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return fullArgs.length > 0 ? executeNativeCommand(session, [makeStr('_.-LAYER'), ...fullArgs, makeStr('')], isCmdf) : (isCmdf ? T_SYM : NIL);
+      }
+      if (LAYER_OPTS.has(firstTok)) {
+        session.activeCommand.args.push(...resolvedArgs);
+        if (isEmptyStr(resolvedArgs[resolvedArgs.length - 1])) {
+          const fullArgs = session.activeCommand.args;
+          session.activeCommand = null;
+          db.setSysvar('CMDACTIVE', 0);
+          return executeNativeCommand(session, [makeStr('_.-LAYER'), ...fullArgs], isCmdf);
+        }
+        return isCmdf ? T_SYM : NIL;
+      }
+      // Non-layer command arrived without closing "": flush accumulated -LAYER options first, then run new command!
+      const fullArgs = session.activeCommand.args;
+      session.activeCommand = null;
+      db.setSysvar('CMDACTIVE', 0);
+      if (fullArgs.length > 0) {
+        await executeNativeCommand(session, [makeStr('_.-LAYER'), ...fullArgs, makeStr('')], isCmdf);
+      }
+      return executeNativeCommand(session, resolvedArgs, isCmdf);
+    }
+    if (session.activeCommand.name === 'XLINE' || session.activeCommand.name === 'OFFSET') {
+      const cmdNm = session.activeCommand.name;
+      session.activeCommand.args.push(...resolvedArgs);
+      if (isEmptyStr(resolvedArgs[resolvedArgs.length - 1])) {
+        const fullArgs = session.activeCommand.args;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return executeNativeCommand(session, [makeStr(`_.${cmdNm}`), ...fullArgs], isCmdf);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+    if (session.activeCommand.name === 'SELECT') {
+      const ac = session.activeCommand;
+      const firstTok = normToken(resolvedArgs[0]);
+      if (!ac.inPoly && (firstTok === 'WP' || firstTok === 'CP' || firstTok === 'F' || firstTok === 'FENCE')) {
+        ac.inPoly = true;
+        ac.args.push(...resolvedArgs);
+        if (resolvedArgs.length > 1 && isEmptyStr(resolvedArgs[resolvedArgs.length - 1])) ac.inPoly = false;
+        return isCmdf ? T_SYM : NIL;
+      }
+      ac.args.push(...resolvedArgs);
+      if (isEmptyStr(resolvedArgs[resolvedArgs.length - 1])) {
+        if (ac.inPoly) {
+          ac.inPoly = false;
+          return isCmdf ? T_SYM : NIL;
+        }
+        const fullArgs = ac.args;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return executeNativeCommand(session, [makeStr('_.SELECT'), ...fullArgs], isCmdf);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
     session.activeCommand = null;
     db.setSysvar('CMDACTIVE', 0);
   }
 
-  if (!rawArgs || rawArgs.length === 0) {
+  if (resolvedArgs.length === 0) {
     db.setSysvar('CMDACTIVE', 0);
     return NIL;
-  }
-
-  // Resolve any PAUSE ("\\") tokens via host prompt (e.g. RROT, RSCALE, MRROT!)
-  const resolvedArgs = [];
-  for (const a of rawArgs) {
-    if (isPause(a)) {
-      const resp = await session.host.prompt({ kind: 'GETPOINT', prompt: 'Specify point or value: ' });
-      if (resp?.cancelled) throw new CancelError();
-      if (Array.isArray(resp)) resolvedArgs.push(jsToPoint(resp));
-      else if (resp?.point) resolvedArgs.push(jsToPoint(resp.point));
-      else if (typeof resp === 'number') resolvedArgs.push(makeReal(resp));
-      else if (resp?.value !== undefined) resolvedArgs.push(typeof resp.value === 'number' ? makeReal(resp.value) : makeStr(String(resp.value)));
-      else resolvedArgs.push(makeStr(''));
-    } else {
-      resolvedArgs.push(a);
-    }
   }
 
   const first = resolvedArgs[0];
@@ -553,8 +620,28 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
-  if ((cmdName === '3DPOLY' || cmdName === 'PLINE' || cmdName === 'LINE') && args.length === 0) {
+  if ((cmdName === '3DPOLY' || cmdName === 'PLINE' || cmdName === 'LINE' || cmdName === 'SPLINE') && args.length === 0) {
     session.activeCommand = { name: cmdName, args: [] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
+  if ((cmdName === 'LAYER' || cmdName === '-LAYER') && args.length === 0) {
+    session.activeCommand = { name: '-LAYER', args: [] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
+  if (cmdName === 'XLINE' && (args.length === 0 || (args.length === 1 && args[0]?.tag === 'STR' && ['H', 'HOR', 'V', 'VER'].includes(normToken(args[0]))))) {
+    session.activeCommand = { name: 'XLINE', args: [...args] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
+  if (cmdName === 'OFFSET' && args.length === 1 && (isNum(args[0]) || (args[0]?.tag === 'STR' && !isEmptyStr(args[0])))) {
+    session.activeCommand = { name: 'OFFSET', args: [...args] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
+  if (cmdName === 'SELECT' && args.length === 0) {
+    session.activeCommand = { name: 'SELECT', args: [], inPoly: false };
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
@@ -1034,6 +1121,73 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
           return e && !e.deleted ? { id: e.id, handle: e.handle, dxf: cloneDxfPairs(e.dxf) } : null;
         }).filter(Boolean)
       };
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CUTBASE': {
+      const basePt = consumePointArg(db, args, idx) || [0, 0, 0];
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const copied = [];
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted) continue;
+        copied.push({ id: e.id, handle: e.handle, dxf: cloneDxfPairs(e.dxf) });
+        if (!db.isLayerLocked(getDxfValue(e.dxf, 8))) db.entdel(e.id, false);
+      }
+      db.clipboard = { basePoint: basePt, entities: copied };
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'QTEXT': {
+      const opt = normToken(args[idx.i++]);
+      if (opt === 'ON') db.setSysvar('QTEXTMODE', 1);
+      else if (opt === 'OFF') db.setSysvar('QTEXTMODE', 0);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'VPOINT': {
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'R' || normToken(args[idx.i]) === 'ROTATE')) {
+        idx.i++;
+        const az = (isNum(args[idx.i]) ? args[idx.i++].value : 270) * Math.PI / 180;
+        const el = (isNum(args[idx.i]) ? args[idx.i++].value : 90) * Math.PI / 180;
+        db.setSysvar('VIEWDIR', [Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)]);
+      } else {
+        const pt = consumePointArg(db, args, idx);
+        if (pt) db.setSysvar('VIEWDIR', [pt[0], pt[1], pt[2] || 0]);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'OPEN': {
+      const pathArg = args[idx.i++];
+      const fpath = pathArg && pathArg.tag === 'STR' ? pathArg.value.trim() : '';
+      if (fpath) {
+        const found = session.vfs.findFile(fpath);
+        if (found) {
+          const rawBytes = session.vfs.readBytes(found);
+          const newDb = rawBytes instanceof Uint8Array
+            ? importDrawing(rawBytes, { name: found.split(/[\\/]/).pop() })
+            : importDxf(session.vfs.readFile(found) || '', { name: found.split(/[\\/]/).pop() });
+          session.documents.push(newDb);
+          session.activeDocIndex = session.documents.length - 1;
+          session.db = newDb;
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'LAYWALK': {
+      const keep = new Set();
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i++];
+        if (a?.tag === 'STR' && a.value) keep.add(a.value.toUpperCase());
+      }
+      if (keep.size > 0) {
+        for (const [k, lyr] of db.tables.LAYER.entries()) {
+          const c = Math.abs(getDxfValue(lyr.dxf, 62) ?? 7) || 7;
+          setDxfPair(lyr.dxf, 62, keep.has(k) ? c : -c);
+        }
+      }
       return isCmdf ? T_SYM : NIL;
     }
 
@@ -2140,9 +2294,57 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     case 'XLINE':
     case 'RAY': {
       const lay = db.getSysvar('CLAYER') || '0';
+      if (cmdName === 'XLINE' && idx.i < args.length && args[idx.i]?.tag === 'STR') {
+        const opt = normToken(args[idx.i]);
+        if (opt === 'H' || opt === 'HOR' || opt === 'V' || opt === 'VER') {
+          idx.i++;
+          const dir = (opt === 'H' || opt === 'HOR') ? [1, 0, 0] : [0, 1, 0];
+          let added = 0;
+          while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+            const p = consumePointArg(db, args, idx);
+            if (!p) break;
+            db.addEntity([[0, 'XLINE'], [8, lay], [10, p], [11, dir]]);
+            added++;
+          }
+          if (added === 0) db.addEntity([[0, 'XLINE'], [8, lay], [10, [0, 0, 0]], [11, dir]]);
+          return isCmdf ? T_SYM : NIL;
+        }
+        if (opt === 'A' || opt === 'ANG') {
+          idx.i++;
+          const deg = (idx.i < args.length && isNum(args[idx.i])) ? args[idx.i++].value : 0;
+          const rad = (deg * Math.PI) / 180;
+          const dir = [Math.cos(rad), Math.sin(rad), 0];
+          let added = 0;
+          while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+            const p = consumePointArg(db, args, idx);
+            if (!p) break;
+            db.addEntity([[0, 'XLINE'], [8, lay], [10, p], [11, dir]]);
+            added++;
+          }
+          if (added === 0) db.addEntity([[0, 'XLINE'], [8, lay], [10, [0, 0, 0]], [11, dir]]);
+          return isCmdf ? T_SYM : NIL;
+        }
+        if (opt === 'B' || opt === 'BISECT') {
+          idx.i++;
+          const pv = consumePointArg(db, args, idx) || [0, 0, 0];
+          const p1 = consumePointArg(db, args, idx) || [pv[0] + 1, pv[1], 0];
+          const p2 = consumePointArg(db, args, idx) || [pv[0], pv[1] + 1, 0];
+          const u1 = vNorm(vSub(p1, pv));
+          const u2 = vNorm(vSub(p2, pv));
+          const dir = vNorm(vAdd(u1, u2));
+          db.addEntity([[0, 'XLINE'], [8, lay], [10, pv], [11, dir]]);
+          return isCmdf ? T_SYM : NIL;
+        }
+      }
       const p1 = consumePointArg(db, args, idx) || [0, 0, 0];
-      const p2 = consumePointArg(db, args, idx) || [p1[0] + 1, p1[1], 0];
-      db.addEntity([[0, cmdName], [8, lay], [10, p1], [11, vNorm(vSub(p2, p1))]]);
+      let added = 0;
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const p2 = consumePointArg(db, args, idx);
+        if (!p2) break;
+        db.addEntity([[0, cmdName], [8, lay], [10, p1], [11, vNorm(vSub(p2, p1))]]);
+        added++;
+      }
+      if (added === 0) db.addEntity([[0, cmdName], [8, lay], [10, p1], [11, [1, 0, 0]]]);
       return isCmdf ? T_SYM : NIL;
     }
 
@@ -2966,7 +3168,48 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     }
 
     case 'SELECT': {
-      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const ids = [];
+      const addId = (id) => { if (!ids.includes(id)) ids.push(id); };
+      while (idx.i < args.length) {
+        const cur = args[idx.i];
+        if (isEmptyStr(cur)) { idx.i++; break; }
+        const tok = cur?.tag === 'STR' ? normToken(cur) : '';
+        if (tok === 'WP' || tok === 'CP' || tok === 'F' || tok === 'FENCE') {
+          idx.i++;
+          const pts = [];
+          while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+            const p = consumePointArg(db, args, idx);
+            if (!p) break;
+            pts.push(p);
+          }
+          if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+          if (pts.length >= 2) {
+            const curSpace = db.getSysvar('TILEMODE') === 1 ? 'Model' : (db.getSysvar('CTAB') || 'Layout1');
+            for (const e of db.getTopLevelEntities()) {
+              if (e.deleted || e.space !== curSpace || !db.isLayerVisible(getDxfValue(e.dxf, 8))) continue;
+              const hit = (tok === 'F' || tok === 'FENCE')
+                ? entityHitByFence(e, pts, db)
+                : entityInPolygon(e, pts, tok === 'CP', db);
+              if (hit) addId(e.id);
+            }
+          }
+        } else if (tok === 'W' || tok === 'C') {
+          idx.i++;
+          const p1 = consumePointArg(db, args, idx);
+          const p2 = consumePointArg(db, args, idx);
+          if (p1 && p2) {
+            const curSpace = db.getSysvar('TILEMODE') === 1 ? 'Model' : (db.getSysvar('CTAB') || 'Layout1');
+            for (const e of db.getTopLevelEntities()) {
+              if (e.deleted || e.space !== curSpace || !db.isLayerVisible(getDxfValue(e.dxf, 8))) continue;
+              if (entityInBox(e, p1, p2, tok === 'C', db)) addId(e.id);
+            }
+          }
+        } else {
+          const prevI = idx.i;
+          for (const id of collectEntityIdsFromArgs(db, args, idx)) addId(id);
+          if (idx.i === prevI) idx.i++;
+        }
+      }
       db.previousSelection = ids;
       return isCmdf ? T_SYM : NIL;
     }
@@ -2978,6 +3221,7 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case '-STYL':
     case '-STYLE':
     case 'STYLE': {
       const nameArg = args[idx.i++];
@@ -2998,6 +3242,7 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case 'LT':
     case '-LINETYPE':
     case 'LINETYPE': {
       while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
@@ -5247,6 +5492,14 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     case 'PAGESETUP':
     case '-PAGESETUP': {
       while (idx.i < args.length && !isEmptyStr(args[idx.i])) idx.i++;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'LTS':
+    case 'LTSCALE': {
+      const v = args[idx.i++];
+      if (isNum(v) && v.value > 0) db.setSysvar('LTSCALE', v.value);
+      else if (v && v.tag === 'STR' && Number.isFinite(Number(v.value)) && Number(v.value) > 0) db.setSysvar('LTSCALE', Number(v.value));
       return isCmdf ? T_SYM : NIL;
     }
 

@@ -315,9 +315,12 @@ export class DrawingDatabase {
       ATTMODE: 1,
       FILLMODE: 1,
       QTEXTMODE: 0,
+      EPDFSHX: 0,
+      PDFSHX: 1,
       PLINEWID: 0.0,
       PLINEGEN: 0,
       LWDISPLAY: 0,
+      LWDEFAULT: 25,
       DRAWORDERCTL: 3,
       INSNAME: '',
       WIPEOUTFRAME: 1,
@@ -1304,13 +1307,24 @@ export class DrawingDatabase {
     }
 
     // Include requested Xdata (-3 ((app1 (1000 . "val") ...) ...))
-    if (appList && rec.xdata && rec.xdata.size > 0) {
+    if (appList) {
       const xdOut = [];
-      for (const [appName, xdPairs] of rec.xdata.entries()) {
-        const match = appList.some(pat => pat === '*' || pat.toUpperCase() === appName.toUpperCase());
-        if (match) {
-          const appItems = [makeStr(appName), ...xdPairs.map(([c, v]) => cons(makeInt(c), dxfValToLisp(c, v)))];
-          xdOut.push(arrayToList(appItems));
+      let hasAcad = false;
+      if (rec.xdata && rec.xdata.size > 0) {
+        for (const [appName, xdPairs] of rec.xdata.entries()) {
+          if (appName.toUpperCase() === 'ACAD') hasAcad = true;
+          const match = appList.some(pat => pat === '*' || pat.toUpperCase() === appName.toUpperCase());
+          if (match) {
+            const appItems = [makeStr(appName), ...xdPairs.map(([c, v]) => cons(makeInt(c), dxfValToLisp(c, v)))];
+            xdOut.push(arrayToList(appItems));
+          }
+        }
+      }
+      if (!hasAcad && !rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'VIEWPORT') {
+        const wantAcad = appList.some(pat => pat === '*' || pat.toUpperCase() === 'ACAD');
+        if (wantAcad) {
+          const vpPairs = this.getViewportAcadXdata(rec);
+          xdOut.push(arrayToList([makeStr('ACAD'), ...vpPairs.map(([c, v]) => cons(makeInt(c), dxfValToLisp(c, v)))]));
         }
       }
       if (xdOut.length > 0) {
@@ -1319,6 +1333,39 @@ export class DrawingDatabase {
     }
 
     return arrayToList(pairs);
+  }
+
+  /**
+   * Build authentic AutoCAD "ACAD" MVIEW XData for a Paper Space VIEWPORT,
+   * exposing its per-viewport frozen layers (DXF 1003) inside the inner { ... } list.
+   */
+  getViewportAcadXdata(rec) {
+    const frozen = [...(rec.vpFrozenLayers || [])];
+    return [
+      [1000, 'MVIEW'],
+      [1002, '{'],
+      [1070, 16],
+      [1002, '{'],
+      ...frozen.map(name => [1003, name]),
+      [1002, '}'],
+      [1002, '}']
+    ];
+  }
+
+  syncViewportFrozenFromXdata(rec) {
+    if (!rec || rec.isTableRecord || getDxfValue(rec.dxf, 0) !== 'VIEWPORT') return;
+    let acadPairs = null;
+    for (const [k, v] of (rec.xdata || new Map()).entries()) {
+      if (k.toUpperCase() === 'ACAD') { acadPairs = v; break; }
+    }
+    if (!acadPairs) return;
+    const next = new Set();
+    for (const [code, val] of acadPairs) {
+      if (code === 1003 && typeof val === 'string' && val.trim()) {
+        next.add(val.trim().toUpperCase());
+      }
+    }
+    rec.vpFrozenLayers = next;
   }
 
   /**
@@ -1415,6 +1462,7 @@ export class DrawingDatabase {
           }
         }
         rec.xdata.set(appName, pairs);
+        if (appName.toUpperCase() === 'ACAD') this.syncViewportFrozenFromXdata(rec);
       }
     }
 
@@ -1473,10 +1521,19 @@ export class DrawingDatabase {
       });
     }
     if (type === 'BLOCK') {
-      const name = getDxfValue(pairs, 2);
+      let name = getDxfValue(pairs, 2);
       if (!name) return null;
+      const flags = getDxfValue(pairs, 70) ?? 0;
+      // Per Autodesk AutoLISP Reference: (entmake '((0 . "BLOCK") (2 . "*U") (70 . 1) ...))
+      // auto-generates a unique sequential anonymous block name (*U1, *U2, ...).
+      if (String(name).toUpperCase() === '*U' || ((flags & 1) !== 0 && /^\*[A-Z]$/i.test(String(name)))) {
+        const prefix = String(name).toUpperCase();
+        let n = 1;
+        while (this.tables.BLOCK.has(`${prefix}${n}`)) n++;
+        name = `${prefix}${n}`;
+      }
       this._pendingBlock = this.ensureBlock(name, {
-        flags: getDxfValue(pairs, 70) ?? 0,
+        flags,
         basePoint: getDxfValue(pairs, 10) || [0, 0, 0],
         entities: []
       });
@@ -1485,7 +1542,8 @@ export class DrawingDatabase {
     if (type === 'ENDBLK') {
       const blk = this._pendingBlock;
       this._pendingBlock = null;
-      return blk || { id: 0, handle: '0', dxf: [[0, 'ENDBLK']] };
+      if (blk) return { ...blk, endblkName: blk.name };
+      return { id: 0, handle: '0', dxf: [[0, 'ENDBLK']], endblkName: '' };
     }
     if (this._pendingBlock) {
       const rec = this.addEntity(pairs, { inBlockDef: true });

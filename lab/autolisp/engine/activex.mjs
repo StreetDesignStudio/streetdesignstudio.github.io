@@ -25,6 +25,7 @@ export const ACTIVEX_CONSTANTS = {
   ':VLAX-TRUE': VLAX_TRUE,
   ':VLAX-FALSE': VLAX_FALSE,
   ':VLAX-NULL': VLAX_NULL,
+  'VLAX-VBEMPTY': makeInt(0),
   'VLAX-VBDEMPTY': makeInt(0),
   'VLAX-VBNULL': makeInt(1),
   'VLAX-VBINTEGER': makeInt(2),
@@ -36,6 +37,7 @@ export const ACTIVEX_CONSTANTS = {
   'VLAX-VBBOOLEAN': makeInt(11),
   'VLAX-VBVARIANT': makeInt(12),
   'VLAX-VBBYTE': makeInt(17),
+  'VLAX-VBARRAY': makeInt(8192),
   'ACEXTENDNONE': makeInt(0),
   'ACEXTENDTHISENTITY': makeInt(1),
   'ACEXTENDOTHERENTITY': makeInt(2),
@@ -49,11 +51,82 @@ export const ACTIVEX_CONSTANTS = {
   'ACWHITE': makeInt(7),
   'ACBYBLOCK': makeInt(0),
   'ACBYLAYER': makeInt(256),
+  'ACCOLORMETHODBYLAYER': makeInt(192),
+  'ACCOLORMETHODBYBLOCK': makeInt(193),
+  'ACCOLORMETHODBYRGB': makeInt(194),
+  'ACCOLORMETHODBYACI': makeInt(195),
   'ACLNWTBYLAYER': makeInt(-1),
   'ACLNWTBYBLOCK': makeInt(-2),
   'ACLNWTBYLWDEFAULT': makeInt(-3),
   'ACALLVIEWPORTS': makeInt(1),
   'ACACTIVEVIEWPORT': makeInt(0),
+  'ACVIEWPORT2HORIZONTAL': makeInt(0),
+  'ACVIEWPORT2VERTICAL': makeInt(1),
+  'ACVIEWPORT3LEFT': makeInt(2),
+  'ACVIEWPORT3RIGHT': makeInt(3),
+  'ACVIEWPORT3HORIZONTAL': makeInt(4),
+  'ACVIEWPORT3VERTICAL': makeInt(5),
+  'ACVIEWPORT3ABOVE': makeInt(6),
+  'ACVIEWPORT3BELOW': makeInt(7),
+  'ACVIEWPORT4': makeInt(8),
+  'ACATTACHMENTPOINTTOPLEFT': makeInt(1),
+  'ACATTACHMENTPOINTTOPCENTER': makeInt(2),
+  'ACATTACHMENTPOINTTOPRIGHT': makeInt(3),
+  'ACATTACHMENTPOINTMIDDLELEFT': makeInt(4),
+  'ACATTACHMENTPOINTMIDDLECENTER': makeInt(5),
+  'ACATTACHMENTPOINTMIDDLERIGHT': makeInt(6),
+  'ACATTACHMENTPOINTBOTTOMLEFT': makeInt(7),
+  'ACATTACHMENTPOINTBOTTOMCENTER': makeInt(8),
+  'ACATTACHMENTPOINTBOTTOMRIGHT': makeInt(9),
+  'ACALIGNMENTLEFT': makeInt(0),
+  'ACALIGNMENTCENTER': makeInt(1),
+  'ACALIGNMENTRIGHT': makeInt(2),
+  'ACALIGNMENTALIGNED': makeInt(3),
+  'ACALIGNMENTMIDDLE': makeInt(4),
+  'ACALIGNMENTFIT': makeInt(5),
+  'ACALIGNMENTTOPLEFT': makeInt(6),
+  'ACALIGNMENTTOPCENTER': makeInt(7),
+  'ACALIGNMENTTOPRIGHT': makeInt(8),
+  'ACALIGNMENTMIDDLELEFT': makeInt(9),
+  'ACALIGNMENTMIDDLECENTER': makeInt(10),
+  'ACALIGNMENTMIDDLERIGHT': makeInt(11),
+  'ACALIGNMENTBOTTOMLEFT': makeInt(12),
+  'ACALIGNMENTBOTTOMCENTER': makeInt(13),
+  'ACALIGNMENTBOTTOMRIGHT': makeInt(14),
+  'ACLEFTALIGNMENT': makeInt(0),
+  'ACCENTERALIGNMENT': makeInt(1),
+  'ACRIGHTALIGNMENT': makeInt(2),
+  'ACTOPLEFT': makeInt(1),
+  'ACTOPCENTER': makeInt(2),
+  'ACTOPRIGHT': makeInt(3),
+  'ACMIDDLELEFT': makeInt(4),
+  'ACMIDDLECENTER': makeInt(5),
+  'ACMIDDLERIGHT': makeInt(6),
+  'ACBOTTOMLEFT': makeInt(7),
+  'ACBOTTOMCENTER': makeInt(8),
+  'ACBOTTOMRIGHT': makeInt(9),
+  'ACDATAROW': makeInt(1),
+  'ACTITLEROW': makeInt(2),
+  'ACHEADERROW': makeInt(4),
+  'ACLINESPACINGSTYLEATLEAST': makeInt(1),
+  'ACLINESPACINGSTYLEEXACTLY': makeInt(2),
+  'ACLEFTTORIGHT': makeInt(1),
+  'ACRIGHTTOLEFT': makeInt(2),
+  'ACTOPTOBOTTOM': makeInt(3),
+  'ACBOTTOMTOTOP': makeInt(4),
+  'ACBYSTYLE': makeInt(5),
+  'ACSELECTIONSETWINDOW': makeInt(0),
+  'ACSELECTIONSETCROSSING': makeInt(1),
+  'ACSELECTIONSETFENCE': makeInt(2),
+  'ACSELECTIONSETPREVIOUS': makeInt(3),
+  'ACSELECTIONSETLAST': makeInt(4),
+  'ACSELECTIONSETALL': makeInt(5),
+  'ACSELECTIONSETWINDOWPOLYGON': makeInt(6),
+  'ACSELECTIONSETCROSSINGPOLYGON': makeInt(7),
+  'ACSTRAIGHTLEADER': makeInt(1),
+  'ACSPLINELEADER': makeInt(2),
+  'ACATTACHMENTHORIZONTAL': makeInt(0),
+  'ACATTACHMENTVERTICAL': makeInt(1),
   'ACHATCHPATTERNTYPEPREDEFINED': makeInt(1),
   'ACATTRIBUTEMODENORMAL': makeInt(0),
   'ACATTRIBUTEMODEINVISIBLE': makeInt(1),
@@ -90,7 +163,7 @@ function setDxfPair(pairs, code, val) {
 function getDocRefFromObj(obj, fallback = 0) {
   if (!obj) return fallback;
   if (obj.kind === 'DOCUMENT' || obj.kind === 'DBX_DOC' || obj.kind === 'BLOCKS' || obj.kind === 'LAYERS' ||
-      obj.kind === 'LAYOUTS' || obj.kind === 'VIEWS' || obj.kind === 'UCSS' || obj.kind === 'SELECTIONSETS' ||
+      obj.kind === 'LAYOUTS' || obj.kind === 'VIEWS' || obj.kind === 'VIEWPORTS' || obj.kind === 'UCSS' || obj.kind === 'SELECTIONSETS' ||
       obj.kind === 'MODELSPACE' || obj.kind === 'PAPERSPACE') {
     return obj.ref;
   }
@@ -299,8 +372,12 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'PREFERENCES') return makeVlaObject('PREFERENCES', 0);
     if (prop === 'VERSION') return makeStr(db.getSysvar('ACADVER'));
     if (prop === 'NAME') return makeStr('AutoCAD');
+    if (prop === 'CAPTION') return makeStr('AutoCAD');
+    if (prop === 'PATH') return makeStr('C:\\SDS_VFS\\ACAD');
+    if (prop === 'FULLNAME') return makeStr('C:\\SDS_VFS\\ACAD\\acad.exe');
     if (prop === 'WINDOWSTATE') return makeInt(session.windowState ?? 3);
     if (prop === 'VISIBLE') return boolVal(true);
+    if (prop === 'DOCUMENT') throw new LispError('ActiveX Server returned the error: unknown name: Document');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Application.${prop}`);
   }
 
@@ -542,6 +619,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'LAYERS') return makeVlaObject('LAYERS', obj.ref);
     if (prop === 'LAYOUTS') return makeVlaObject('LAYOUTS', obj.ref);
     if (prop === 'VIEWS') return makeVlaObject('VIEWS', obj.ref);
+    if (prop === 'VIEWPORTS') return makeVlaObject('VIEWPORTS', obj.ref);
     if (prop === 'USERCOORDINATESYSTEMS') return makeVlaObject('UCSS', obj.ref);
     if (prop === 'SELECTIONSETS') return makeVlaObject('SELECTIONSETS', obj.ref);
     if (prop === 'ACTIVESELECTIONSET') return makeVlaObject('SELECTIONSET', '__ACTIVE__', { docRef: obj.ref });
@@ -572,6 +650,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'FULLNAME') return makeStr((db.getSysvar('DWGPREFIX') || '') + (db.getSysvar('DWGNAME') || ''));
     if (prop === 'PATH') return makeStr(db.getSysvar('DWGPREFIX') || '');
     if (prop === 'SAVED') return boolVal(!db.modified);
+    if (prop === 'ACTIVE') return boolVal(db === session.db);
     if (prop === 'READONLY') return boolVal(false);
     if (prop === 'ACTIVELAYOUT') {
       const cur = db.getSysvar('CTAB') || 'Model';
@@ -592,7 +671,10 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
       return makeVlaObject('LINETYPE', rec ? rec.name : 'Continuous', { docRef: obj.ref });
     }
     if (prop === 'ACTIVEVIEWPORT') {
-      return makeVlaObject('ACTIVEVPORT', obj.ref, { docRef: obj.ref });
+      if (!db.vports || db.vports.length === 0) {
+        db.vports = [{ name: '*Active', center: db.getSysvar('VIEWCTR') || [0, 0, 0], height: db.getSysvar('VIEWSIZE') || 200.0, width: (db.getSysvar('VIEWSIZE') || 200.0) * 1.5, direction: db.getSysvar('VIEWDIR') || [0, 0, 1], target: [0, 0, 0], lowerLeft: [0, 0], upperRight: [1, 1] }];
+      }
+      return makeVlaObject('ACTIVEVPORT', db.activeVportIdx || 0, { docRef: obj.ref });
     }
     if (prop === 'ACTIVEPVIEWPORT') {
       const ctab = db.getSysvar('CTAB') || 'Layout1';
@@ -613,17 +695,27 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
   }
 
   // Active Model-Space Viewport (AcadViewport)
+  if (obj.kind === 'VIEWPORTS') {
+    if (!db.vports || db.vports.length === 0) {
+      db.vports = [{ name: '*Active', center: db.getSysvar('VIEWCTR') || [0, 0, 0], height: db.getSysvar('VIEWSIZE') || 200.0, width: (db.getSysvar('VIEWSIZE') || 200.0) * 1.5, direction: db.getSysvar('VIEWDIR') || [0, 0, 1], target: [0, 0, 0], lowerLeft: [0, 0], upperRight: [1, 1] }];
+    }
+    if (prop === 'COUNT') return makeInt(db.vports.length);
+    throw new UnsupportedError(`VLA-GET-${prop}`, `Viewports.${prop}`);
+  }
   if (obj.kind === 'ACTIVEVPORT') {
-    if (prop === 'NAME') return makeStr('*Active');
-    if (prop === 'CENTER') return ptVal(db.getSysvar('VIEWCTR') || [0, 0, 0]);
-    if (prop === 'HEIGHT') return makeReal(db.getSysvar('VIEWSIZE') || 200.0);
-    if (prop === 'WIDTH') return makeReal((db.getSysvar('VIEWSIZE') || 200.0) * 1.5);
+    const vpRec = (db.vports && db.vports[obj.ref]) || null;
+    if (prop === 'NAME') return makeStr(vpRec?.name || '*Active');
+    if (prop === 'CENTER') return ptVal(vpRec?.center || db.getSysvar('VIEWCTR') || [0, 0, 0]);
+    if (prop === 'HEIGHT') return makeReal(vpRec?.height ?? (db.getSysvar('VIEWSIZE') || 200.0));
+    if (prop === 'WIDTH') return makeReal(vpRec?.width ?? ((db.getSysvar('VIEWSIZE') || 200.0) * 1.5));
     if (prop === 'GRIDON') return boolVal(!!(db.getSysvar('GRIDMODE') || 0));
     if (prop === 'SNAPON') return boolVal(!!(db.getSysvar('SNAPMODE') || 0));
     if (prop === 'ORTHOON') return boolVal(!!(db.getSysvar('ORTHOMODE') || 0));
     if (prop === 'UCSICONON') return boolVal(true);
-    if (prop === 'DIRECTION') return ptVal([0, 0, 1]);
-    if (prop === 'TARGET') return ptVal([0, 0, 0]);
+    if (prop === 'DIRECTION') return ptVal(vpRec?.direction || db.getSysvar('VIEWDIR') || [0, 0, 1]);
+    if (prop === 'TARGET') return ptVal(vpRec?.target || [0, 0, 0]);
+    if (prop === 'LOWERLEFTCORNER') return rawMode ? arrayToList((vpRec?.lowerLeft || [0, 0]).map(makeReal)) : makeVariant(8197, makeSafearray(5, [2], vpRec?.lowerLeft || [0, 0]));
+    if (prop === 'UPPERRIGHTCORNER') return rawMode ? arrayToList((vpRec?.upperRight || [1, 1]).map(makeReal)) : makeVariant(8197, makeSafearray(5, [2], vpRec?.upperRight || [1, 1]));
     throw new UnsupportedError(`VLA-GET-${prop}`, `ActiveViewport.${prop}`);
   }
 
@@ -865,6 +957,9 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'NAME') return makeStr(vw.name);
     if (prop === 'HEIGHT') return makeReal(vw.height ?? 10);
     if (prop === 'WIDTH') return makeReal(vw.width ?? 10);
+    if (prop === 'CENTER') return ptVal(vw.center || [0, 0, 0]);
+    if (prop === 'TARGET') return ptVal(vw.target || [0, 0, 0]);
+    if (prop === 'DIRECTION') return ptVal(vw.direction || [0, 0, 1]);
     throw new UnsupportedError(`VLA-GET-${prop}`, `View.${prop}`);
   }
 
@@ -1140,6 +1235,14 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
         return makeInt(getDxfValue(ent.dxf, 73) ?? 0);
       case 'TEXTJUSTIFY':
         return makeInt((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.textJustify : ent.mlProps?.textJustify) ?? 1);
+      case 'TEXTALIGNMENTTYPE':
+        return makeInt((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.textAlignmentType : (ent.mlProps?.textAlignmentType ?? getDxfValue(ent.dxf, 171))) ?? 0);
+      case 'TEXTATTACHMENTDIRECTION':
+        return makeInt((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.textAttachmentDirection : (ent.mlProps?.textAttachmentDirection ?? getDxfValue(ent.dxf, 271))) ?? 0);
+      case 'TEXTTOPATTACHMENTTYPE':
+        return makeInt((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.textTopAttachmentType : ent.mlProps?.textTopAttachmentType) ?? 9);
+      case 'TEXTBOTTOMATTACHMENTTYPE':
+        return makeInt((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.textBottomAttachmentType : ent.mlProps?.textBottomAttachmentType) ?? 9);
       case 'BLOCK':
         return makeStr((type === 'MLEADERSTYLE' ? ent.mleaderStyle?.block : ent.mlProps?.block) ?? '');
       case 'BLOCKCONNECTIONTYPE':
@@ -1482,8 +1585,10 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
           const c = ent.regionData?.centroid || [0, 0];
           return rawMode ? arrayToList([makeReal(c[0]), makeReal(c[1])]) : makeVariant(8197, makeSafearray(5, [2], [c[0], c[1]]));
         }
-        throw new UnsupportedError(`VLA-GET-${prop}`, `${getEntityObjectName(ent)}.${prop}`);
+        throw new LispError(`ActiveX Server returned the error: unknown name: Centroid`);
       }
+      case 'COLORINDEX':
+        throw new LispError(`ActiveX Server returned the error: unknown name: ColorIndex`);
       case 'COLUMNWIDTH': {
         if (type === 'ACAD_TABLE') {
           const col = extraArgs.length > 0 ? Math.trunc(numVal(extraArgs[0])) : 0;
@@ -1816,6 +1921,18 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       if (rec) db.setUcs(rec.org, rec.xdir, rec.ydir);
       return NIL;
     }
+    if (prop === 'ACTIVEVIEWPORT') {
+      if (val?.tag === 'VLA-OBJECT' && val.kind === 'ACTIVEVPORT') {
+        db.activeVportIdx = typeof val.ref === 'number' ? val.ref : 0;
+        const vpRec = db.vports?.[db.activeVportIdx];
+        if (vpRec) {
+          if (vpRec.center) db.setSysvar('VIEWCTR', vpRec.center);
+          if (vpRec.height) db.setSysvar('VIEWSIZE', vpRec.height);
+          if (vpRec.direction) db.setSysvar('VIEWDIR', vpRec.direction);
+        }
+      }
+      return NIL;
+    }
     if (prop === 'WINDOWSTATE') {
       session.windowState = Math.trunc(numVal(val));
       return NIL;
@@ -1830,13 +1947,31 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
   }
 
   if (obj.kind === 'ACTIVEVPORT') {
-    if (prop === 'CENTER') { db.setSysvar('VIEWCTR', extractPtArg(val)); return NIL; }
-    if (prop === 'HEIGHT') { db.setSysvar('VIEWSIZE', numVal(val)); return NIL; }
+    if (!db.vports || db.vports.length === 0) {
+      db.vports = [{ name: '*Active', center: db.getSysvar('VIEWCTR') || [0, 0, 0], height: db.getSysvar('VIEWSIZE') || 200.0, width: (db.getSysvar('VIEWSIZE') || 200.0) * 1.5, direction: db.getSysvar('VIEWDIR') || [0, 0, 1], target: [0, 0, 0], lowerLeft: [0, 0], upperRight: [1, 1] }];
+    }
+    const vpRec = db.vports[obj.ref] || db.vports[0];
+    if (prop === 'CENTER') { const p = extractPtArg(val); vpRec.center = p; db.setSysvar('VIEWCTR', p); return NIL; }
+    if (prop === 'HEIGHT') { const h = numVal(val); vpRec.height = h; db.setSysvar('VIEWSIZE', h); return NIL; }
+    if (prop === 'WIDTH') { vpRec.width = numVal(val); return NIL; }
+    if (prop === 'DIRECTION') { const d = extractPtArg(val); vpRec.direction = d; db.setSysvar('VIEWDIR', d); return NIL; }
+    if (prop === 'TARGET') { vpRec.target = extractPtArg(val); return NIL; }
     if (prop === 'GRIDON') { db.setSysvar('GRIDMODE', isVlaTrue(val) ? 1 : 0); return NIL; }
     if (prop === 'SNAPON') { db.setSysvar('SNAPMODE', isVlaTrue(val) ? 1 : 0); return NIL; }
     if (prop === 'ORTHOON') { db.setSysvar('ORTHOMODE', isVlaTrue(val) ? 1 : 0); return NIL; }
     if (prop === 'UCSICONON') return NIL;
     throw new UnsupportedError(`VLA-PUT-${prop}`, `ActiveViewport.${prop}`);
+  }
+
+  if (obj.kind === 'VIEW') {
+    const vw = db.tables.VIEW.get(String(obj.ref).toUpperCase());
+    if (!vw) throw new LispError(`View not found: ${obj.ref}`);
+    if (prop === 'HEIGHT') { vw.height = numVal(val); return NIL; }
+    if (prop === 'WIDTH') { vw.width = numVal(val); return NIL; }
+    if (prop === 'CENTER') { vw.center = extractPtArg(val); return NIL; }
+    if (prop === 'TARGET') { vw.target = extractPtArg(val); return NIL; }
+    if (prop === 'DIRECTION') { vw.direction = extractPtArg(val); return NIL; }
+    throw new UnsupportedError(`VLA-PUT-${prop}`, `View.${prop}`);
   }
 
   if (obj.kind === 'PLOT') {
@@ -2141,6 +2276,27 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
         if (type === 'MLEADERSTYLE') { (ent.mleaderStyle ||= {}).textJustify = Math.trunc(numVal(val)); return NIL; }
         (ent.mlProps ||= {}).textJustify = Math.trunc(numVal(val));
         return NIL;
+      case 'TEXTALIGNMENTTYPE':
+        if (type === 'MLEADERSTYLE') { (ent.mleaderStyle ||= {}).textAlignmentType = Math.trunc(numVal(val)); return NIL; }
+        (ent.mlProps ||= {}).textAlignmentType = Math.trunc(numVal(val));
+        setDxfPair(ent.dxf, 171, Math.trunc(numVal(val)));
+        return NIL;
+      case 'TEXTATTACHMENTDIRECTION':
+        if (type === 'MLEADERSTYLE') { (ent.mleaderStyle ||= {}).textAttachmentDirection = Math.trunc(numVal(val)); return NIL; }
+        (ent.mlProps ||= {}).textAttachmentDirection = Math.trunc(numVal(val));
+        setDxfPair(ent.dxf, 271, Math.trunc(numVal(val)));
+        return NIL;
+      case 'TEXTTOPATTACHMENTTYPE':
+        if (type === 'MLEADERSTYLE') { (ent.mleaderStyle ||= {}).textTopAttachmentType = Math.trunc(numVal(val)); return NIL; }
+        (ent.mlProps ||= {}).textTopAttachmentType = Math.trunc(numVal(val));
+        return NIL;
+      case 'TEXTBOTTOMATTACHMENTTYPE':
+        if (type === 'MLEADERSTYLE') { (ent.mleaderStyle ||= {}).textBottomAttachmentType = Math.trunc(numVal(val)); return NIL; }
+        (ent.mlProps ||= {}).textBottomAttachmentType = Math.trunc(numVal(val));
+        return NIL;
+      case 'COLORINDEX':
+      case 'ANGLE':
+        throw new LispError(`ActiveX Server returned the error: unknown name: ${prop}`);
       case 'BLOCK':
         if (type === 'MLEADERSTYLE') { (ent.mleaderStyle ||= {}).block = strVal(val); return NIL; }
         (ent.mlProps ||= {}).block = strVal(val);
@@ -3199,6 +3355,75 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
     throw new UnsupportedError(`VLA-${m}`, `Document.${m}`);
   }
 
+  if (obj.kind === 'ACTIVEVPORT') {
+    if (m === 'SPLIT') {
+      const mode = Math.trunc(numVal(args[0]));
+      const paneBoxes = {
+        0: [[[0, 0.5], [1, 1]], [[0, 0], [1, 0.5]]],
+        1: [[[0, 0], [0.5, 1]], [[0.5, 0], [1, 1]]],
+        2: [[[0, 0], [0.5, 1]], [[0.5, 0.5], [1, 1]], [[0.5, 0], [1, 0.5]]],
+        3: [[[0, 0.5], [0.5, 1]], [[0, 0], [0.5, 0.5]], [[0.5, 0], [1, 1]]],
+        4: [[[0, 0.67], [1, 1]], [[0, 0.33], [1, 0.67]], [[0, 0], [1, 0.33]]],
+        5: [[[0, 0], [0.33, 1]], [[0.33, 0], [0.67, 1]], [[0.67, 0], [1, 1]]],
+        6: [[[0, 0.5], [1, 1]], [[0, 0], [0.5, 0.5]], [[0.5, 0], [1, 0.5]]],
+        7: [[[0, 0.5], [0.5, 1]], [[0.5, 0.5], [1, 1]], [[0, 0], [1, 0.5]]],
+        8: [[[0, 0.5], [0.5, 1]], [[0.5, 0.5], [1, 1]], [[0, 0], [0.5, 0.5]], [[0.5, 0], [1, 0.5]]]
+      };
+      const boxes = paneBoxes[mode] || paneBoxes[8];
+      const baseC = db.getSysvar('VIEWCTR') || [0, 0, 0];
+      const baseH = db.getSysvar('VIEWSIZE') || 200.0;
+      const baseD = db.getSysvar('VIEWDIR') || [0, 0, 1];
+      db.vports = boxes.map(([ll, ur]) => ({
+        name: '*Active', center: [...baseC], height: baseH, width: baseH * 1.5, direction: [...baseD], target: [0, 0, 0],
+        lowerLeft: ll, upperRight: ur
+      }));
+      db.activeVportIdx = 0;
+      db.activeViewportSplit = { mode, panes: boxes.length };
+      db.modified = true;
+      return NIL;
+    }
+    if (m === 'SETVIEW') {
+      const vwArg = args[0];
+      const vwName = vwArg?.tag === 'VLA-OBJECT' && vwArg.kind === 'VIEW' ? String(vwArg.ref) : strVal(vwArg);
+      const vw = db.tables.VIEW.get(vwName.toUpperCase());
+      if (vw) {
+        if (!db.vports || db.vports.length === 0) db.vports = [{ name: '*Active', center: [0, 0, 0], height: 200, width: 300, direction: [0, 0, 1], target: [0, 0, 0], lowerLeft: [0, 0], upperRight: [1, 1] }];
+        const vpRec = db.vports[obj.ref] || db.vports[0];
+        if (vw.center) { vpRec.center = [...vw.center]; db.setSysvar('VIEWCTR', vpRec.center); }
+        if (vw.height) { vpRec.height = vw.height; db.setSysvar('VIEWSIZE', vpRec.height); }
+        if (vw.width) vpRec.width = vw.width;
+        if (vw.target) vpRec.target = [...vw.target];
+        if (vw.direction) { vpRec.direction = [...vw.direction]; db.setSysvar('VIEWDIR', vpRec.direction); }
+      }
+      return NIL;
+    }
+    throw new UnsupportedError(`VLA-${m}`, `ActiveViewport.${m}`);
+  }
+
+  if (obj.kind === 'VIEWPORTS') {
+    if (!db.vports || db.vports.length === 0) {
+      db.vports = [{ name: '*Active', center: db.getSysvar('VIEWCTR') || [0, 0, 0], height: db.getSysvar('VIEWSIZE') || 200.0, width: (db.getSysvar('VIEWSIZE') || 200.0) * 1.5, direction: db.getSysvar('VIEWDIR') || [0, 0, 1], target: [0, 0, 0], lowerLeft: [0, 0], upperRight: [1, 1] }];
+    }
+    if (m === 'ITEM') {
+      const key = args[0];
+      if (isNum(key)) {
+        const i = Math.trunc(key.value);
+        if (i < 0 || i >= db.vports.length) throw new LispError(`Viewport index out of range: ${i}`);
+        return makeVlaObject('ACTIVEVPORT', i, { docRef: obj.ref });
+      }
+      const nm = strVal(key).toUpperCase();
+      const idx = db.vports.findIndex(v => v.name.toUpperCase() === nm);
+      if (idx < 0) throw new LispError(`Viewport not found: ${nm}`);
+      return makeVlaObject('ACTIVEVPORT', idx, { docRef: obj.ref });
+    }
+    if (m === 'ADD') {
+      const nm = strVal(args[0]) || '*Active';
+      db.vports.push({ name: nm, center: [0, 0, 0], height: 200, width: 300, direction: [0, 0, 1], target: [0, 0, 0], lowerLeft: [0, 0], upperRight: [1, 1] });
+      return makeVlaObject('ACTIVEVPORT', db.vports.length - 1, { docRef: obj.ref });
+    }
+    throw new UnsupportedError(`VLA-${m}`, `Viewports.${m}`);
+  }
+
   // AcadObject.GetExtensionDictionary on any symbol table collection or table record
   const EXT_DICT_KINDS_M = new Set(['DOCUMENT', 'DBX_DOC', 'LAYERS', 'BLOCKS', 'LAYOUTS', 'LINETYPES', 'TEXTSTYLES', 'DIMSTYLES', 'VIEWS', 'UCSS', 'GROUPS', 'DICTIONARIES', 'MODELSPACE', 'PAPERSPACE', 'LAYER', 'BLOCK', 'LAYOUT', 'LINETYPE', 'TEXTSTYLE', 'DIMSTYLE', 'GROUP', 'DICTIONARY']);
   if (m === 'GETEXTENSIONDICTIONARY' && EXT_DICT_KINDS_M.has(obj.kind)) {
@@ -3273,6 +3498,11 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
   }
 
   if (obj.kind === 'VIEWS') {
+    if (m === 'ADD') {
+      const nm = strVal(args[0]);
+      const rec = db.ensureViewRecord(nm, [0, 0, 0], 100, 150);
+      return makeVlaObject('VIEW', rec.name, { docRef: obj.ref });
+    }
     if (m === 'ITEM') {
       const key = args[0];
       const vals = [...db.tables.VIEW.values()];
@@ -4607,13 +4837,16 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
             ent.xdata.get(curApp).push([code, jsV]);
           }
         }
+        db.syncViewportFrozenFromXdata(ent);
         db.modified = true;
         return NIL;
       }
       case 'GETXDATA': {
         const appFilter = args[0] && args[0].tag === 'STR' ? args[0].value : '';
         const tOut = [], vOut = [];
+        let hasAcad = false;
         for (const [appName, pairs] of ent.xdata.entries()) {
+          if (appName.toUpperCase() === 'ACAD') hasAcad = true;
           if (appFilter && appName.toUpperCase() !== appFilter.toUpperCase()) continue;
           tOut.push(1001);
           vOut.push(makeVariant(8, makeStr(appName)));
@@ -4622,6 +4855,17 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
             if (typeof val === 'string') vOut.push(makeVariant(8, makeStr(val)));
             else if (typeof val === 'number') vOut.push(Number.isInteger(val) ? makeVariant(3, makeInt(val)) : makeVariant(5, makeReal(val)));
             else if (Array.isArray(val)) vOut.push(makeVariant(8197, makeSafearray(5, [val.length], val)));
+            else vOut.push(makeVariant(8, makeStr(String(val ?? ''))));
+          }
+        }
+        if (!hasAcad && type === 'VIEWPORT' && (!appFilter || appFilter.toUpperCase() === 'ACAD')) {
+          const vpPairs = db.getViewportAcadXdata(ent);
+          tOut.push(1001);
+          vOut.push(makeVariant(8, makeStr('ACAD')));
+          for (const [code, val] of vpPairs) {
+            tOut.push(code);
+            if (typeof val === 'string') vOut.push(makeVariant(8, makeStr(val)));
+            else if (typeof val === 'number') vOut.push(makeVariant(3, makeInt(val)));
             else vOut.push(makeVariant(8, makeStr(String(val ?? ''))));
           }
         }
@@ -5479,6 +5723,12 @@ export function getCollectionItems(session, colObj) {
       return [...db.layouts.values()].map(l => makeVlaObject('LAYOUT', l.name, { docRef: colObj.ref }));
     case 'VIEWS':
       return [...db.tables.VIEW.values()].map(v => makeVlaObject('VIEW', v.name, { docRef: colObj.ref }));
+    case 'VIEWPORTS': {
+      if (!db.vports || db.vports.length === 0) {
+        db.vports = [{ name: '*Active', center: db.getSysvar('VIEWCTR') || [0, 0, 0], height: db.getSysvar('VIEWSIZE') || 200.0, width: (db.getSysvar('VIEWSIZE') || 200.0) * 1.5, direction: db.getSysvar('VIEWDIR') || [0, 0, 1], target: [0, 0, 0], lowerLeft: [0, 0], upperRight: [1, 1] }];
+      }
+      return db.vports.map((_, idx) => makeVlaObject('ACTIVEVPORT', idx, { docRef: colObj.ref }));
+    }
     case 'UCSS':
       return [...db.tables.UCS.values()].map(u => makeVlaObject('UCS', u.name, { docRef: colObj.ref }));
     case 'MENUGROUPS':

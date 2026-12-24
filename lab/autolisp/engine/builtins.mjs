@@ -26,45 +26,163 @@ function makeRealOrInt(val, isFloat) {
   return isFloat ? makeReal(val) : makeInt(val);
 }
 
+function gcdInt(a, b) {
+  a = Math.abs(Math.trunc(a));
+  b = Math.abs(Math.trunc(b));
+  while (b !== 0) { const t = a % b; a = b; b = t; }
+  return a || 1;
+}
+
+function formatFraction(absVal, prec) {
+  const denom = 1 << Math.max(0, Math.min(8, prec));
+  const scaled = Math.round(absVal * denom);
+  const whole = Math.floor(scaled / denom);
+  const rem = scaled % denom;
+  if (rem === 0) return String(whole);
+  const g = gcdInt(rem, denom);
+  const num = rem / g, den = denom / g;
+  return whole > 0 ? `${whole} ${num}/${den}` : `${num}/${den}`;
+}
+
 /**
- * AutoLISP (rtos number [mode [precision]])
+ * AutoLISP (rtos number [mode [precision]]) — all 5 official AutoCAD linear modes:
+ * 1=Scientific, 2=Decimal, 3=Engineering, 4=Architectural, 5=Fractional.
  */
 function formatRtos(val, mode = 2, prec = 4) {
   const n = Number(val);
   const p = Math.max(0, Math.min(12, Math.trunc(prec)));
+  const sign = n < 0 ? '-' : '';
+  const abs = Math.abs(n);
   if (mode === 1) return n.toExponential(p).toUpperCase();
-  if (mode === 3 || mode === 4) {
-    // Engineering / Architectural feet-inches
-    const sign = n < 0 ? '-' : '';
-    const abs = Math.abs(n);
+  if (mode === 3) {
+    // Engineering feet-decimal inches
     const feet = Math.floor(abs / 12);
     const inches = abs - feet * 12;
     return `${sign}${feet}'-${inches.toFixed(p)}"`;
   }
-  // Mode 2 (Decimal): strip trailing zeros only if DIMZIN bit 8; default standard AutoCAD shows exact prec or clean
+  if (mode === 4) {
+    // Architectural feet-fractional inches (binary denominator 2^prec)
+    const denom = 1 << Math.max(0, Math.min(8, p));
+    const totalTicks = Math.round(abs * denom);
+    const totalInches = Math.floor(totalTicks / denom);
+    const remTicks = totalTicks % denom;
+    const feet = Math.floor(totalInches / 12);
+    const remInches = totalInches % 12;
+    let inchStr;
+    if (remTicks === 0) {
+      inchStr = `${remInches}"`;
+    } else {
+      const g = gcdInt(remTicks, denom);
+      const frac = `${remTicks / g}/${denom / g}`;
+      inchStr = remInches > 0 ? `${remInches} ${frac}"` : `${frac}"`;
+    }
+    return `${sign}${feet}'-${inchStr}`;
+  }
+  if (mode === 5) {
+    return `${sign}${formatFraction(abs, p)}`;
+  }
+  // Mode 2 (Decimal)
   const s = n.toFixed(p);
   return s === '-0' || /^-0\.0+$/.test(s) ? s.slice(1) : s;
 }
 
-/**
- * AutoLISP (angtos angle [mode [precision]])
- */
-function formatAngtos(rad, mode = 0, prec = 4) {
-  const deg = (rad * 180) / Math.PI;
-  if (mode === 3) return rad.toFixed(prec); // Radians
-  if (mode === 2) return ((rad * 200) / Math.PI).toFixed(prec) + 'g'; // Grads
-  if (mode === 1) {
-    const d = Math.floor(Math.abs(deg));
-    const mFull = (Math.abs(deg) - d) * 60;
-    const m = Math.floor(mFull);
-    const s = ((mFull - m) * 60).toFixed(Math.max(0, prec - 4));
-    return `${deg < 0 ? '-' : ''}${d}d${m}'${s}"`;
+function formatDms(absDeg, prec) {
+  const d = Math.floor(absDeg + 1e-12);
+  const mFull = Math.max(0, (absDeg - d) * 60);
+  const m = Math.floor(mFull + 1e-12);
+  const s = Math.max(0, (mFull - m) * 60);
+  if (prec <= 0) return `${Math.round(absDeg)}d`;
+  if (prec <= 2) {
+    const mRnd = Math.round(mFull);
+    if (mRnd >= 60) return `${d + 1}d0'`;
+    return `${d}d${mRnd}'`;
   }
-  return deg.toFixed(prec);
+  const secPrec = Math.max(0, Math.min(8, prec - 4));
+  const sStr = s.toFixed(secPrec);
+  return `${d}d${m}'${sStr}"`;
 }
 
 /**
- * AutoLISP (distof string [mode])
+ * AutoLISP (angtos angle [mode [precision]]) — all 5 official AutoCAD angular modes:
+ * 0=Decimal degrees, 1=DMS, 2=Grads, 3=Radians, 4=Surveyor's units.
+ */
+function formatAngtos(rad, mode = 0, prec = 4) {
+  const p = Math.max(0, Math.min(12, Math.trunc(prec)));
+  const deg = (rad * 180) / Math.PI;
+  if (mode === 3) return Number(rad).toFixed(p); // Radians
+  if (mode === 2) return ((rad * 200) / Math.PI).toFixed(p) + 'g'; // Grads
+  if (mode === 1) {
+    return `${deg < 0 ? '-' : ''}${formatDms(Math.abs(deg), p)}`;
+  }
+  if (mode === 4) {
+    // Surveyor's bearings: 0° = East, 90° = North, 180° = West, 270° = South
+    const norm = ((deg % 360) + 360) % 360;
+    const eps = 1e-7;
+    if (Math.abs(norm) < eps || Math.abs(norm - 360) < eps) return 'E';
+    if (Math.abs(norm - 90) < eps) return 'N';
+    if (Math.abs(norm - 180) < eps) return 'W';
+    if (Math.abs(norm - 270) < eps) return 'S';
+    if (norm < 90) return `N ${formatDms(90 - norm, p)} E`;
+    if (norm < 180) return `N ${formatDms(norm - 90, p)} W`;
+    if (norm < 270) return `S ${formatDms(270 - norm, p)} W`;
+    return `S ${formatDms(norm - 270, p)} E`;
+  }
+  return deg.toFixed(p);
+}
+
+/**
+ * AutoLISP (angtof string [mode]) — parses all 5 AutoCAD angular formats + explicit unit suffixes.
+ */
+function parseAngtof(str, mode = 0) {
+  const s = String(str || '').trim();
+  if (!s) return null;
+  // Surveyor's units: N, S, E, W or N/S <deg/dms> E/W
+  const u = s.toUpperCase();
+  if (u === 'E') return 0.0;
+  if (u === 'N') return Math.PI / 2;
+  if (u === 'W') return Math.PI;
+  if (u === 'S') return (3 * Math.PI) / 2;
+  const surv = u.match(/^([NS])\s*([0-9.]+)(?:D(?:\s*([0-9.]+)')?(?:\s*([0-9.]+)")?)?\s*([EW])$/);
+  if (surv) {
+    const ns = surv[1], ew = surv[5];
+    const deg = (parseFloat(surv[2]) || 0) + (parseFloat(surv[3]) || 0) / 60 + (parseFloat(surv[4]) || 0) / 3600;
+    if (deg < 0 || deg > 90 + 1e-9) return null;
+    let acDeg;
+    if (ns === 'N' && ew === 'E') acDeg = 90 - deg;
+    else if (ns === 'N' && ew === 'W') acDeg = 90 + deg;
+    else if (ns === 'S' && ew === 'W') acDeg = 270 - deg;
+    else acDeg = 270 + deg;
+    return (acDeg * Math.PI) / 180;
+  }
+  // Explicit suffix overrides: r (radians), g (grads)
+  if (/^[+-]?(?:\d+\.?\d*|\.\d+)[rR]$/.test(s)) {
+    const v = parseFloat(s.slice(0, -1));
+    return Number.isFinite(v) ? v : null;
+  }
+  if (/^[+-]?(?:\d+\.?\d*|\.\d+)[gG]$/.test(s)) {
+    const v = parseFloat(s.slice(0, -1));
+    return Number.isFinite(v) ? (v * Math.PI) / 200 : null;
+  }
+  // DMS format: e.g. 45d30'15" or -12d30' or 90d
+  const dms = s.match(/^([+-]?)(\d+(?:\.\d+)?)[dD](?:(\d+(?:\.\d+)?)'(?:(\d+(?:\.\d+)?)"?)?)?$/);
+  if (dms) {
+    const sign = dms[1] === '-' ? -1 : 1;
+    const deg = (parseFloat(dms[2]) || 0) + (parseFloat(dms[3]) || 0) / 60 + (parseFloat(dms[4]) || 0) / 3600;
+    return sign * (deg * Math.PI) / 180;
+  }
+  // Plain numeric interpreted according to mode (0/1=deg, 2=grads, 3=radians, 4=deg)
+  if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) {
+    const v = parseFloat(s);
+    if (!Number.isFinite(v)) return null;
+    if (mode === 3) return v;
+    if (mode === 2) return (v * Math.PI) / 200;
+    return (v * Math.PI) / 180;
+  }
+  return null;
+}
+
+/**
+ * AutoLISP (distof string [mode]) — parses Decimal, Scientific, Engineering, Architectural & Fractional strings.
  */
 function parseDistof(str) {
   const s = String(str || '').trim();
@@ -73,12 +191,32 @@ function parseDistof(str) {
     const v = parseFloat(s);
     return Number.isFinite(v) ? v : null;
   }
-  // Architectural feet-inches e.g. 12'-6.5" or 12'
-  const m = s.match(/^([+-]?)(\d+(?:\.\d+)?)'(?:-?(\d+(?:\.\d+)?)"?)?$/);
-  if (m) {
-    const sign = m[1] === '-' ? -1 : 1;
-    const ft = parseFloat(m[2]) || 0;
-    const inch = parseFloat(m[3]) || 0;
+  // Standalone fraction or mixed number (with optional trailing "), e.g. "3/8", "6 3/4", "-6 1/2\""
+  const frac = s.match(/^([+-]?)(?:(\d+)\s+)?(\d+)\/(\d+)"?$/);
+  if (frac) {
+    const den = parseFloat(frac[4]);
+    if (!den) return null;
+    const sign = frac[1] === '-' ? -1 : 1;
+    return sign * ((parseFloat(frac[2]) || 0) + (parseFloat(frac[3]) || 0) / den);
+  }
+  // Plain inches with quote: e.g. 6.5"
+  const inchOnly = s.match(/^([+-]?\d+(?:\.\d+)?)"$/);
+  if (inchOnly) return parseFloat(inchOnly[1]);
+  // Architectural / Engineering feet-inches: e.g. 12'-6 1/2", 12'-6.5", 12'-1/2", 12'
+  const arch = s.match(/^([+-]?)(\d+(?:\.\d+)?)'(?:-?\s*(?:(\d+(?:\.\d+)?)(?:\s+(\d+)\/(\d+))?|(\d+)\/(\d+))?"?)?$/);
+  if (arch) {
+    const sign = arch[1] === '-' ? -1 : 1;
+    const ft = parseFloat(arch[2]) || 0;
+    let inch = parseFloat(arch[3]) || 0;
+    if (arch[4] && arch[5]) {
+      const den = parseFloat(arch[5]);
+      if (!den) return null;
+      inch += (parseFloat(arch[4]) || 0) / den;
+    } else if (arch[6] && arch[7]) {
+      const den = parseFloat(arch[7]);
+      if (!den) return null;
+      inch += (parseFloat(arch[6]) || 0) / den;
+    }
     return sign * (ft * 12 + inch);
   }
   return null;
@@ -91,8 +229,8 @@ function evalDiesel(expr, db) {
   let s = String(expr || '');
   if (s.startsWith('M=') || s.startsWith('m=')) s = s.slice(2);
   // Evaluate innermost $(fn,args...) recursively
-  for (let guard = 0; guard < 20; guard++) {
-    const m = s.match(/\$\(([a-zA-Z0-9_-]+),([^()$]*)\)/);
+  for (let guard = 0; guard < 32; guard++) {
+    const m = s.match(/\$\(([a-zA-Z0-9_+\-*/=<>!]+),([^()$]*)\)/);
     if (!m) break;
     const fn = m[1].toLowerCase();
     const parts = m[2].split(',');
@@ -116,6 +254,32 @@ function evalDiesel(expr, db) {
         .replace(/HH/g, pad2(d.getHours()))
         .replace(/MM/g, pad2(d.getMinutes()))
         .replace(/SS/g, pad2(d.getSeconds()));
+    } else if (fn === '+') {
+      rep = String(parts.reduce((acc, x) => acc + (parseFloat(x) || 0), 0));
+    } else if (fn === '-') {
+      rep = String(parts.slice(1).reduce((acc, x) => acc - (parseFloat(x) || 0), parseFloat(parts[0]) || 0));
+    } else if (fn === '*') {
+      rep = String(parts.reduce((acc, x) => acc * (parseFloat(x) || 0), 1));
+    } else if (fn === '/') {
+      rep = String(parts.slice(1).reduce((acc, x) => { const d = parseFloat(x); return d ? acc / d : acc; }, parseFloat(parts[0]) || 0));
+    } else if (fn === 'eq') {
+      rep = parts[0]?.trim() === parts[1]?.trim() ? '1' : '0';
+    } else if (fn === 'if') {
+      const cond = parseFloat(parts[0]);
+      rep = (Number.isFinite(cond) ? cond !== 0 : Boolean(parts[0]?.trim())) ? (parts[1] ?? '') : (parts[2] ?? '');
+    } else if (fn === 'upper') {
+      rep = (parts[0] ?? '').toUpperCase();
+    } else if (fn === 'lower') {
+      rep = (parts[0] ?? '').toLowerCase();
+    } else if (fn === 'strlen') {
+      rep = String((parts[0] ?? '').length);
+    } else if (fn === 'substr') {
+      const src = parts[0] ?? '';
+      const st = Math.max(1, parseInt(parts[1], 10) || 1) - 1;
+      const ln = parts[2] !== undefined ? parseInt(parts[2], 10) : undefined;
+      rep = ln !== undefined ? src.slice(st, st + Math.max(0, ln)) : src.slice(st);
+    } else if (fn === 'rtos') {
+      rep = formatRtos(parseFloat(parts[0]) || 0, parseInt(parts[1], 10) || 2, parseInt(parts[2], 10) || 4);
     } else {
       rep = '';
     }
@@ -412,10 +576,11 @@ export function registerCoreBuiltins(env, session) {
     return NIL;
   });
   def('SUBST', ([newItem, oldItem, lst]) => {
-    // Per Autodesk AutoLISP Reference: subst walks proper list elements recursively and
-    // NEVER replaces the terminating NIL cdr of a proper list when oldItem is NIL.
-    // E.g. (subst '(1 . "EQ") nil '((0 . "LINE") (8 . "0"))) => ((0 . "LINE") (8 . "0"))
-    // while (subst 'X nil '(1 nil 3)) => (1 X 3).
+    // Per Autodesk AutoLISP Reference: subst on empty list nil ALWAYS returns nil,
+    // even when oldItem is nil (e.g. (subst '(50 . 0.0) nil nil) => nil).
+    if (isNil(lst)) return NIL;
+    // subst walks proper list elements recursively and NEVER replaces the terminating NIL cdr
+    // of a proper list when oldItem is NIL.
     const ni = newItem ?? NIL;
     const oi = oldItem ?? NIL;
     function sub(node) {
@@ -515,9 +680,10 @@ export function registerCoreBuiltins(env, session) {
     const v = parseDistof(strVal(s, 'distof'));
     return v === null ? NIL : makeReal(v);
   });
-  def('ANGTOF', ([s]) => {
-    const v = parseFloat(strVal(s, 'angtof'));
-    return Number.isFinite(v) ? makeReal((v * Math.PI) / 180) : NIL;
+  def('ANGTOF', ([s, mode]) => {
+    const m = mode !== undefined ? intVal(mode) : (session.db.getSysvar('AUNITS') ?? 0);
+    const v = parseAngtof(strVal(s, 'angtof'), m);
+    return v === null ? NIL : makeReal(v);
   });
   def('WCMATCH', ([s, pat]) => wcmatch(strVal(s, 'wcmatch'), strVal(pat, 'wcmatch')) ? T_SYM : NIL);
 
@@ -658,7 +824,9 @@ export function registerCoreBuiltins(env, session) {
   def('ENTMAKE', ([elist]) => {
     if (isNil(elist)) return NIL;
     const rec = session.db.entmakeLisp(elist);
-    return rec ? elist : NIL;
+    if (!rec) return NIL;
+    if (typeof rec.endblkName === 'string') return makeStr(rec.endblkName);
+    return elist;
   });
   def('ENTMAKEX', ([elist]) => {
     if (isNil(elist)) return NIL;
@@ -2274,6 +2442,12 @@ export function registerCoreBuiltins(env, session) {
   def('ACET-UI-PICKDIR', ([_msg, startDir]) => {
     const d = startDir && startDir.tag === 'STR' && startDir.value ? startDir.value : 'C:\\SDS_VFS\\WORK';
     return makeStr(d);
+  });
+  def('ACET-UI-MESSAGE', ([msg, caption]) => {
+    const text = msg && msg.tag === 'STR' ? msg.value : formatLisp(msg || NIL);
+    const cap = caption && caption.tag === 'STR' && caption.value ? `[${caption.value}] ` : '';
+    session.print(`\n${cap}${text}`);
+    return makeInt(1); // IDOK
   });
   def('ACET-AUTOLOAD2', ([specs]) => {
     if (isNil(specs)) return NIL;
