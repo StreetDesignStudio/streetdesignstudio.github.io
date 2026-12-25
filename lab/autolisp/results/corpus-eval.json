@@ -1,53 +1,53 @@
 {
-  "generatedAt": "2026-12-24T23:38:33.859Z",
-  "label": "iter-1237-hour26-17919",
-  "durationMs": 397596,
+  "generatedAt": "2026-12-25T00:34:44.014Z",
+  "label": "iter-1537-hour27-18066",
+  "durationMs": 816741,
   "overall": {
-    "total": 17919,
-    "parsed": 17722,
+    "total": 18066,
+    "parsed": 17864,
     "parsedPct": 98.9,
-    "loaded": 16413,
+    "loaded": 16545,
     "loadedPct": 91.6,
-    "filesWithCommands": 13250,
-    "commandsRun": 9304,
-    "commandsRunPctOfWithCmds": 70.2,
-    "outcomesProven": 8061,
-    "outcomesProvenPctOfWithCmds": 60.8,
+    "filesWithCommands": 13360,
+    "commandsRun": 9395,
+    "commandsRunPctOfWithCmds": 70.3,
+    "outcomesProven": 8132,
+    "outcomesProvenPctOfWithCmds": 60.9,
     "outcomesProvenPctOfTotal": 45
   },
   "dev80": {
-    "total": 14330,
-    "parsed": 14175,
+    "total": 14449,
+    "parsed": 14291,
     "parsedPct": 98.9,
-    "loaded": 13130,
+    "loaded": 13238,
     "loadedPct": 91.6,
-    "filesWithCommands": 10606,
-    "commandsRun": 7445,
-    "commandsRunPctOfWithCmds": 70.2,
-    "outcomesProven": 6435,
+    "filesWithCommands": 10696,
+    "commandsRun": 7516,
+    "commandsRunPctOfWithCmds": 70.3,
+    "outcomesProven": 6489,
     "outcomesProvenPctOfWithCmds": 60.7,
     "outcomesProvenPctOfTotal": 44.9
   },
   "heldOut20": {
-    "total": 3589,
-    "parsed": 3547,
+    "total": 3617,
+    "parsed": 3573,
     "parsedPct": 98.8,
-    "loaded": 3283,
-    "loadedPct": 91.5,
-    "filesWithCommands": 2644,
-    "commandsRun": 1859,
-    "commandsRunPctOfWithCmds": 70.3,
-    "outcomesProven": 1626,
-    "outcomesProvenPctOfWithCmds": 61.5,
-    "outcomesProvenPctOfTotal": 45.3
+    "loaded": 3307,
+    "loadedPct": 91.4,
+    "filesWithCommands": 2664,
+    "commandsRun": 1879,
+    "commandsRunPctOfWithCmds": 70.5,
+    "outcomesProven": 1643,
+    "outcomesProvenPctOfWithCmds": 61.7,
+    "outcomesProvenPctOfTotal": 45.4
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1175,
-    "CMD_UNSUPPORTED": 2227,
-    "LOAD_LISP_ERROR": 359,
-    "LOAD_UNSUPPORTED": 608,
+    "CMD_ERROR": 1186,
+    "CMD_UNSUPPORTED": 2234,
+    "LOAD_LISP_ERROR": 361,
+    "LOAD_UNSUPPORTED": 614,
     "CMD_STEP_LIMIT": 313,
-    "PARSE_ERROR": 155,
+    "PARSE_ERROR": 158,
     "LOAD_STEP_LIMIT": 52,
     "LOAD_EXIT": 26,
     "CMD_OK": 3
@@ -134,12 +134,12 @@
       "weightedScore": 34
     },
     {
-      "key": "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented)",
-      "files": 28,
-      "weightedScore": 28
+      "key": "FUNCTION:CMD (AutoLISP function \"CMD\" is not defined/implemented)",
+      "files": 29,
+      "weightedScore": 29
     },
     {
-      "key": "FUNCTION:CMD (AutoLISP function \"CMD\" is not defined/implemented)",
+      "key": "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented)",
       "files": 28,
       "weightedScore": 28
     },
@@ -185,13 +185,13 @@
     },
     {
       "key": "FUNCTION:DTR (AutoLISP function \"DTR\" is not defined/implemented)",
-      "files": 18,
-      "weightedScore": 18
+      "files": 19,
+      "weightedScore": 19
     },
     {
       "key": "FUNCTION:FBOUNDP (AutoLISP function \"FBOUNDP\" is not defined/implemented)",
-      "files": 18,
-      "weightedScore": 18
+      "files": 19,
+      "weightedScore": 19
     },
     {
       "key": "FUNCTION:AGL:CHILDPICKER (AutoLISP function \"AGL:CHILDPICKER\" is not defined/implemented)",
@@ -216,5 +216,5 @@
     "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented) (57 dev files)",
     "FUNCTION:#SCL (AutoLISP function \"#SCL\" is not defined/implemented) (51 dev files)"
   ],
-  "sandboxExternalCallsBlocked": 68
+  "sandboxExternalCallsBlocked": 70
 }

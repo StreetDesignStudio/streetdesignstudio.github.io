@@ -1173,6 +1173,11 @@ export function entityBoundingBox(ent, db = null) {
         add(curvePointAtParam(ent, sp + (ep - sp) * (i / 64), db));
       }
     }
+  } else if (t === 'REGION' && Array.isArray(ent.regionData?.rings) && ent.regionData.rings.length > 0) {
+    for (const r of ent.regionData.rings) {
+      const pts = Array.isArray(r) ? r : r?.pts;
+      if (pts) for (const pt of pts) add([pt[0], pt[1], pt[2] || 0]);
+    }
   } else {
     const p = getDxfValue(ent.dxf, 10);
     if (Array.isArray(p)) add(p);
@@ -1301,4 +1306,413 @@ export function curveClosestPointToProjection(ent, pt, normal, extend = false, d
     else { lo = u1; if (d2 < bestD2) { bestD2 = d2; bestU = u2; bestPt = q2; } }
   }
   return bestPt ? { point: bestPt, param: bestU, dist: Math.sqrt(bestD2) } : null;
+}
+
+// =========================================================================
+// 2D Planar Region Polygonization & Exact Arrangement Boolean Operations
+// (Supports AcadRegion vla-Boolean and 2D REGION UNION / SUBTRACT / INTERSECT)
+// =========================================================================
+
+export function entityToPolygonRing(ent, db = null) {
+  if (!ent || ent.deleted) return null;
+  const t = getDxfValue(ent.dxf, 0);
+  if (t === 'CIRCLE') {
+    const c = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const r = Number(getDxfValue(ent.dxf, 40) || 0);
+    if (r <= 1e-9) return null;
+    const N = 64, pts = [];
+    for (let i = 0; i < N; i++) {
+      const a = (TWO_PI * i) / N;
+      pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]);
+    }
+    return pts;
+  }
+  if (t === 'LWPOLYLINE' || t === 'POLYLINE') {
+    const { segs } = getPolylineSegments(ent, db);
+    if (!segs || segs.length === 0) return null;
+    const pts = [];
+    for (const s of segs) {
+      if (s.isArc) {
+        const steps = 16;
+        for (let i = 0; i < steps; i++) {
+          const ang = s.startAngle + s.sweep * (i / steps);
+          pts.push([s.center[0] + s.radius * Math.cos(ang), s.center[1] + s.radius * Math.sin(ang)]);
+        }
+      } else {
+        pts.push([s.w0[0], s.w0[1]]);
+      }
+    }
+    return pts.length >= 3 ? pts : null;
+  }
+  if (t === 'ELLIPSE' || t === 'SPLINE') {
+    const sp = curveStartParam(ent, db), ep = curveEndParam(ent, db);
+    if (sp === null || ep === null || ep <= sp) return null;
+    const N = 64, pts = [];
+    for (let i = 0; i < N; i++) {
+      const p = curvePointAtParam(ent, sp + ((ep - sp) * i) / N, db);
+      if (p) pts.push([p[0], p[1]]);
+    }
+    return pts.length >= 3 ? pts : null;
+  }
+  return null;
+}
+
+function ringSignedArea2D(pts) {
+  let a2 = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length];
+    a2 += x0 * y1 - x1 * y0;
+  }
+  return a2 / 2;
+}
+
+function ringGreenIntegrals(pts, signOverride = null) {
+  if (!pts || pts.length < 3) return null;
+  let a2 = 0, cx6 = 0, cy6 = 0, ix12 = 0, iy12 = 0, ixy24 = 0, perim = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length];
+    const cr = x0 * y1 - x1 * y0;
+    a2 += cr;
+    cx6 += (x0 + x1) * cr;
+    cy6 += (y0 + y1) * cr;
+    ix12 += (y0 * y0 + y0 * y1 + y1 * y1) * cr;
+    iy12 += (x0 * x0 + x0 * x1 + x1 * x1) * cr;
+    ixy24 += (x0 * y1 + 2 * x0 * y0 + 2 * x1 * y1 + x1 * y0) * cr;
+    perim += Math.hypot(x1 - x0, y1 - y0);
+  }
+  if (Math.abs(a2) < 1e-12) return null;
+  const sgn = signOverride !== null ? (a2 >= 0 ? signOverride : -signOverride) : 1;
+  return {
+    area: (sgn * a2) / 2,
+    mx: (sgn * cx6) / 6,
+    my: (sgn * cy6) / 6,
+    ix: (sgn * ix12) / 12,
+    iy: (sgn * iy12) / 12,
+    ixy: (sgn * ixy24) / 24,
+    perim
+  };
+}
+
+export function computeRegionPropsFromRings(rings) {
+  let totalArea = 0, mx = 0, my = 0, totIx = 0, totIy = 0, totIxy = 0, totalPerim = 0;
+  const normRings = [];
+  for (const r of (rings || [])) {
+    const pts = Array.isArray(r) ? r : r?.pts;
+    if (!pts || pts.length < 3) continue;
+    const sa = ringSignedArea2D(pts);
+    if (Math.abs(sa) < 1e-10) continue;
+    const sign = Array.isArray(r) ? (sa >= 0 ? 1 : -1) : (r.sign ?? (sa >= 0 ? 1 : -1));
+    const g = ringGreenIntegrals(pts, sign);
+    if (!g) continue;
+    totalArea += g.area;
+    mx += g.mx;
+    my += g.my;
+    totIx += g.ix;
+    totIy += g.iy;
+    totIxy += g.ixy;
+    totalPerim += g.perim;
+    normRings.push({ pts: pts.map(p => [p[0], p[1]]), sign });
+  }
+  totalArea = Math.max(0, totalArea);
+  const centroid = totalArea > 1e-12 ? [mx / totalArea, my / totalArea] : [0, 0];
+  const ixc = Math.max(0, totIx - totalArea * centroid[1] * centroid[1]);
+  const iyc = Math.max(0, totIy - totalArea * centroid[0] * centroid[0]);
+  const ixyc = totIxy - totalArea * centroid[0] * centroid[1];
+  const avg = (ixc + iyc) / 2;
+  const diff = (ixc - iyc) / 2;
+  const rad = Math.hypot(diff, ixyc);
+  const I1 = Math.max(0, avg + rad);
+  const I2 = Math.max(0, avg - rad);
+  const theta = Math.abs(ixyc) < 1e-12 && Math.abs(diff) < 1e-12 ? 0 : 0.5 * Math.atan2(-2 * ixyc, ixc - iyc);
+  const ux = Math.cos(theta), uy = Math.sin(theta);
+  const radiiOfGyration = totalArea > 1e-12
+    ? [Math.sqrt(Math.max(0, totIx / totalArea)), Math.sqrt(Math.max(0, totIy / totalArea))]
+    : [0, 0];
+  return {
+    area: totalArea,
+    perimeter: totalPerim,
+    centroid,
+    momentOfInertia: [totIx, totIy],
+    productOfInertia: totIxy,
+    principalMoments: [I1, I2],
+    principalDirections: [ux, uy, -uy, ux],
+    radiiOfGyration,
+    rings: normRings
+  };
+}
+
+function pointInRingsEvenOdd(pt, rings) {
+  let inside = false;
+  for (const r of rings) {
+    const pts = Array.isArray(r) ? r : r.pts;
+    if (pts && pts.length >= 3 && pointInPolygon2D(pt, pts)) inside = !inside;
+  }
+  return inside;
+}
+
+function interiorPointOfSimplePolygon(poly) {
+  const n = poly.length;
+  if (n < 3) return null;
+  // Find leftmost (then lowest) vertex -> strictly convex corner of simple CCW polygon
+  let idx = 0;
+  for (let i = 1; i < n; i++) {
+    if (poly[i][0] < poly[idx][0] - 1e-9 || (Math.abs(poly[i][0] - poly[idx][0]) <= 1e-9 && poly[i][1] < poly[idx][1])) {
+      idx = i;
+    }
+  }
+  const prev = poly[(idx - 1 + n) % n];
+  const cur = poly[idx];
+  const next = poly[(idx + 1) % n];
+  const triSign = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const ptInTri = (p, a, b, c) => {
+    const s1 = triSign(a, b, p), s2 = triSign(b, c, p), s3 = triSign(c, a, p);
+    return (s1 >= -1e-9 && s2 >= -1e-9 && s3 >= -1e-9) || (s1 <= 1e-9 && s2 <= 1e-9 && s3 <= 1e-9);
+  };
+  let closestInside = null, bestD2 = Infinity;
+  for (let i = 0; i < n; i++) {
+    if (i === idx || i === (idx - 1 + n) % n || i === (idx + 1) % n) continue;
+    const v = poly[i];
+    if (ptInTri(v, prev, cur, next)) {
+      const d2 = (v[0] - cur[0]) ** 2 + (v[1] - cur[1]) ** 2;
+      if (d2 > 1e-12 && d2 < bestD2) { bestD2 = d2; closestInside = v; }
+    }
+  }
+  if (closestInside) {
+    return [(cur[0] + closestInside[0]) / 2, (cur[1] + closestInside[1]) / 2];
+  }
+  return [(prev[0] + cur[0] + next[0]) / 3, (prev[1] + cur[1] + next[1]) / 3];
+}
+
+/**
+ * Exact 2D planar arrangement boolean engine for 2D AcadRegion entities.
+ * op: 'UNION' | 'INTERSECT' | 'SUBTRACT'
+ */
+export function computeRegionBoolean2D(ringsA, ringsB, op) {
+  const segs = [];
+  const pushRings = (rings) => {
+    for (const r of (rings || [])) {
+      const pts = Array.isArray(r) ? r : r?.pts;
+      if (!pts || pts.length < 3) continue;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 1e-7) segs.push([a, b]);
+      }
+    }
+  };
+  pushRings(ringsA);
+  pushRings(ringsB);
+  if (segs.length === 0) return computeRegionPropsFromRings([]);
+
+  // 1. Collect split parameters on every segment from all pairwise intersections & collinear overlaps
+  const params = segs.map(() => [0, 1]);
+  const projT = (p, a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const len2 = dx * dx + dy * dy;
+    if (len2 < 1e-16) return -1;
+    const t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2;
+    if (t < -1e-6 || t > 1 + 1e-6) return -1;
+    const qx = a[0] + t * dx, qy = a[1] + t * dy;
+    return Math.hypot(p[0] - qx, p[1] - qy) < 1e-5 ? Math.max(0, Math.min(1, t)) : -1;
+  };
+  for (let i = 0; i < segs.length; i++) {
+    const [a0, a1] = segs[i];
+    for (let j = i + 1; j < segs.length; j++) {
+      const [b0, b1] = segs[j];
+      // Bounding box reject
+      if (Math.max(a0[0], a1[0]) + 1e-5 < Math.min(b0[0], b1[0]) ||
+          Math.max(b0[0], b1[0]) + 1e-5 < Math.min(a0[0], a1[0]) ||
+          Math.max(a0[1], a1[1]) + 1e-5 < Math.min(b0[1], b1[1]) ||
+          Math.max(b0[1], b1[1]) + 1e-5 < Math.min(a0[1], a1[1])) continue;
+      const dxa = a1[0] - a0[0], dya = a1[1] - a0[1];
+      const dxb = b1[0] - b0[0], dyb = b1[1] - b0[1];
+      const denom = dxa * dyb - dya * dxb;
+      if (Math.abs(denom) > 1e-10) {
+        const t = ((b0[0] - a0[0]) * dyb - (b0[1] - a0[1]) * dxb) / denom;
+        const u = ((b0[0] - a0[0]) * dya - (b0[1] - a0[1]) * dxa) / denom;
+        if (t >= -1e-6 && t <= 1 + 1e-6 && u >= -1e-6 && u <= 1 + 1e-6) {
+          params[i].push(Math.max(0, Math.min(1, t)));
+          params[j].push(Math.max(0, Math.min(1, u)));
+        }
+      } else {
+        // Collinear / parallel: split at endpoints lying on the other segment
+        for (const p of [b0, b1]) { const t = projT(p, a0, a1); if (t > 1e-6 && t < 1 - 1e-6) params[i].push(t); }
+        for (const p of [a0, a1]) { const u = projT(p, b0, b1); if (u > 1e-6 && u < 1 - 1e-6) params[j].push(u); }
+      }
+    }
+  }
+
+  // 2. Snap vertices and build deduplicated undirected edges
+  const snapKey = (p) => `${Math.round(p[0] * 1e5)},${Math.round(p[1] * 1e5)}`;
+  const verts = [];
+  const vertMap = new Map();
+  const getVid = (p) => {
+    const k = snapKey(p);
+    let id = vertMap.get(k);
+    if (id === undefined) { id = verts.length; verts.push([p[0], p[1]]); vertMap.set(k, id); }
+    return id;
+  };
+  const edgeSet = new Set();
+  const adj = [];
+  const addUndirected = (u, v) => {
+    if (u === v) return;
+    const ek = u < v ? `${u}:${v}` : `${v}:${u}`;
+    if (edgeSet.has(ek)) return;
+    edgeSet.add(ek);
+    while (adj.length <= Math.max(u, v)) adj.push([]);
+    adj[u].push({ to: v, ang: Math.atan2(verts[v][1] - verts[u][1], verts[v][0] - verts[u][0]) });
+    adj[v].push({ to: u, ang: Math.atan2(verts[u][1] - verts[v][1], verts[u][0] - verts[v][0]) });
+  };
+  for (let i = 0; i < segs.length; i++) {
+    const ts = params[i].sort((a, b) => a - b);
+    const [a, b] = segs[i];
+    let prevVid = getVid(a);
+    for (let k = 1; k < ts.length; k++) {
+      if (ts[k] - ts[k - 1] < 1e-7) continue;
+      const p = [a[0] + ts[k] * (b[0] - a[0]), a[1] + ts[k] * (b[1] - a[1])];
+      const curVid = getVid(p);
+      addUndirected(prevVid, curVid);
+      prevVid = curVid;
+    }
+  }
+  for (const list of adj) list.sort((e1, e2) => e1.ang - e2.ang);
+
+  // 3. Trace all bounded minimal planar faces (CCW, positive area)
+  const usedHalf = new Set();
+  const halfKey = (u, v) => `${u}->${v}`;
+  const allFaces = [];
+  for (let u = 0; u < adj.length; u++) {
+    for (const e of adj[u]) {
+      if (usedHalf.has(halfKey(u, e.to))) continue;
+      const cycle = [];
+      let cur = u, nxt = e.to;
+      let guard = 0;
+      while (guard++ < 4096) {
+        const hk = halfKey(cur, nxt);
+        if (usedHalf.has(hk)) break;
+        usedHalf.add(hk);
+        cycle.push(cur);
+        const list = adj[nxt];
+        const revIdx = list.findIndex(x => x.to === cur);
+        if (revIdx < 0) break;
+        const nextEdge = list[(revIdx - 1 + list.length) % list.length];
+        cur = nxt;
+        nxt = nextEdge.to;
+        if (cur === u && nxt === e.to) break;
+      }
+      if (cycle.length < 3) continue;
+      const poly = cycle.map(id => verts[id]);
+      const sa = ringSignedArea2D(poly);
+      if (sa <= 1e-8) continue;
+      const sample = interiorPointOfSimplePolygon(poly);
+      if (!sample) continue;
+      allFaces.push({ cycle, poly, area: sa, sample, parent: null, children: [], keep: false });
+    }
+  }
+
+  // 3b. Build strict nesting tree (handles disconnected holes & arbitrary island-in-hole nesting)
+  allFaces.sort((a, b) => b.area - a.area);
+  for (let i = 0; i < allFaces.length; i++) {
+    const f = allFaces[i];
+    let bestParent = null;
+    for (let j = i - 1; j >= 0; j--) {
+      const p = allFaces[j];
+      if (p.area <= f.area + 1e-8) continue;
+      if (pointInPolygon2D(f.sample, p.poly)) {
+        bestParent = p; // smallest-area containing face because sorted descending
+        break;
+      }
+    }
+    f.parent = bestParent;
+    if (bestParent) bestParent.children.push(f);
+  }
+
+  // 3c. Evaluate boolean predicate at a point strictly inside each face and outside its children
+  for (const f of allFaces) {
+    let pt = f.sample;
+    if (f.children.length > 0) {
+      // Find leftmost convex corner of f and step inward toward f.sample until outside every child face
+      let idx = 0;
+      for (let i = 1; i < f.poly.length; i++) {
+        if (f.poly[i][0] < f.poly[idx][0] - 1e-9 || (Math.abs(f.poly[i][0] - f.poly[idx][0]) <= 1e-9 && f.poly[i][1] < f.poly[idx][1])) idx = i;
+      }
+      const corner = f.poly[idx];
+      let t = 0.5;
+      for (let step = 0; step < 24; step++) {
+        const cand = [corner[0] + t * (f.sample[0] - corner[0]), corner[1] + t * (f.sample[1] - corner[1])];
+        if (pointInPolygon2D(cand, f.poly) && !f.children.some(ch => pointInPolygon2D(cand, ch.poly))) {
+          pt = cand;
+          break;
+        }
+        t *= 0.5;
+      }
+    }
+    const inA = pointInRingsEvenOdd(pt, ringsA);
+    const inB = pointInRingsEvenOdd(pt, ringsB);
+    f.keep = op === 'UNION' ? (inA || inB) : (op === 'INTERSECT' ? (inA && inB) : (inA && !inB));
+  }
+
+  // 4. Telescoping boundary emission:
+  //    +1 (CCW) if f.keep && !parent.keep; -1 (CW hole) if !f.keep && parent.keep.
+  //    Opposite shared edges cancel out -> surviving edges form exact outer CCW & hole CW loops!
+  const boundaryEdges = new Map();
+  const addBoundaryEdge = (u, v) => {
+    const rev = halfKey(v, u);
+    if (boundaryEdges.has(rev)) boundaryEdges.delete(rev);
+    else boundaryEdges.set(halfKey(u, v), [u, v]);
+  };
+  for (const f of allFaces) {
+    const pKeep = !!(f.parent && f.parent.keep);
+    if (f.keep && !pKeep) {
+      const cyc = f.cycle;
+      for (let i = 0; i < cyc.length; i++) addBoundaryEdge(cyc[i], cyc[(i + 1) % cyc.length]);
+    } else if (!f.keep && pKeep) {
+      const cyc = f.cycle;
+      for (let i = 0; i < cyc.length; i++) addBoundaryEdge(cyc[(i + 1) % cyc.length], cyc[i]);
+    }
+  }
+  const outByVert = new Map();
+  for (const [u, v] of boundaryEdges.values()) {
+    if (!outByVert.has(u)) outByVert.set(u, []);
+    outByVert.get(u).push(v);
+  }
+  const resultRings = [];
+  const visitedB = new Set();
+  for (const [hk, [startU, startV]] of boundaryEdges.entries()) {
+    if (visitedB.has(hk)) continue;
+    const loop = [verts[startU]];
+    visitedB.add(hk);
+    let cur = startV, guard = 0;
+    while (cur !== startU && guard++ < 4096) {
+      loop.push(verts[cur]);
+      const outs = outByVert.get(cur) || [];
+      let picked = null;
+      for (const nv of outs) {
+        const nhk = halfKey(cur, nv);
+        if (!visitedB.has(nhk)) { picked = nv; visitedB.add(nhk); break; }
+      }
+      if (picked === null) break;
+      cur = picked;
+    }
+    if (loop.length >= 3) {
+      // Remove redundant collinear intermediate vertices along straight merged edges (matching AutoCAD UNION/SUBTRACT)
+      const simplified = [];
+      const m = loop.length;
+      for (let i = 0; i < m; i++) {
+        const prev = loop[(i - 1 + m) % m];
+        const cur = loop[i];
+        const next = loop[(i + 1) % m];
+        const ux = cur[0] - prev[0], uy = cur[1] - prev[1];
+        const vx = next[0] - cur[0], vy = next[1] - cur[1];
+        const cross = ux * vy - uy * vx;
+        const dot = ux * vx + uy * vy;
+        const uLen = Math.hypot(ux, uy), vLen = Math.hypot(vx, vy);
+        if (uLen > 1e-9 && vLen > 1e-9 && Math.abs(cross) <= 1e-7 * uLen * vLen && dot > 0) continue;
+        simplified.push(cur);
+      }
+      const cleanLoop = simplified.length >= 3 ? simplified : loop;
+      const sa = ringSignedArea2D(cleanLoop);
+      if (Math.abs(sa) > 1e-8) resultRings.push({ pts: cleanLoop, sign: sa >= 0 ? 1 : -1 });
+    }
+  }
+  return computeRegionPropsFromRings(resultRings);
 }

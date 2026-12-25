@@ -205,6 +205,14 @@ export class AutoLispSession {
   }
 
   async loadSource(source, file = '<buffer>') {
+    // Stage loaded .lsp source in isolated virtual support search directory (per AutoCAD load-path semantics)
+    // without polluting C:\SDS_VFS\LISP (user folder scanned by routines like LISPY).
+    if (file && file !== '<buffer>' && !String(file).startsWith('<')) {
+      const base = String(file).replace(/^.*[\\/]/, '');
+      if (base && !this.vfs.findFile(base)) {
+        this.vfs.writeFile('C:\\SDS_VFS\\SUPPORT\\' + base, String(source));
+      }
+    }
     return this.evaluator.evalSource(source, file);
   }
 

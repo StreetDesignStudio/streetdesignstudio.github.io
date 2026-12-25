@@ -1,22 +1,23 @@
-# AutoLISP Test Lab — Resume State (Hour 26 Complete)
+# SDS AutoLISP Test Lab — Resume State (Hour 27 Complete)
 
-- **Branch:** `antigravity/autolisp-test-lab` (local commit `"lab: hour 26, 13 of 13"`, prior commit `f15ad17`; non-interactive `git push` remains `blocked` by Git Credential Manager auth — never bypass; keep hourly local commits).
-- **Separate LISP Fixes Worktree (DO NOT TOUCH):** `%USERPROFILE%\SDS-AUTOLISP-LAB\.worktrees\lisp-fixes` (`antigravity/autolisp-lisp-fixes`, commit `2079fe5`, recorded in `lab/autolisp/results/lisp-fixes-ready.json`).
+- **UTC:** `2026-12-25T00:38Z`
+- **Branch:** `antigravity/autolisp-test-lab` (local-only; `push: blocked` because non-interactive Git credentials are not configured — never bypass)
+- **Second Worktree (DO NOT TOUCH):** `%USERPROFILE%\SDS-AUTOLISP-LAB\.worktrees\lisp-fixes` (`antigravity/autolisp-lisp-fixes` @ `2079fe5`, recorded in `lab/autolisp/results/lisp-fixes-ready.json`)
 
-## Verified State at Hour 26 (`2026-12-24T23:41Z`)
-- **143 Tracked SDS Files (`run.mjs --all`):** `130 PASS`, `13 FAIL` (9 genuine repo LISP defects), `0 UNSUPPORTED`, `0 NOT_RUN`; `312/312` full suite parity PASS (`0` diffs).
-- **13 Driver Files:** `11/13 PASS` unmodified, `13/13 PASS` with `patches/DYNBUILD.patch` (`9/9` patches `FAIL -> PASS`); `86/104 (82.7%)` 13-file mutations caught; `4/4` Design Automation loopback mock PASS; `405/405` real binary repo DWGs lossless AC1015 round-trip (`0` errors, `5,738` entities).
-- **Autodesk Conformance & Torture Suite:** **`1,700/1,700 PASS, 0 FAIL`** (`+200` deep cases in Hour 26; **`1,237` cumulative deep iterations**, `dupCases=0`) plus 7 real engine bugs fixed (`NENTSELP` recursive nested `INSERT`/`ATTRIB`, `AcadLayout.Block.Count` & PaperSpace routing, `vla-AddRegion` multi-`LINE` closed loop chaining, `ssget "_F"` collinear overlap, `GETKWORD` bit-1 retry, `GETPOINT` bit-128 string, `SETVIEW` `VIEWCTR`/`TARGET` separation) and 12 new Express Tools `acet-*` functions (`83+` total), chained sysvar-as-command, and `DIMJOGANG`/`DIMARCSYM` (`57/57` `DIM*`).
-- **Universal Edge-Case Matrix:** **`615/615 PASS, 0 FAIL`** (`123 × 5`).
-- **Redistributable Permissive Open-Source Benchmarks:** **`1,000/1,000 PASS, 0 FAIL`** across **`265` distinct** genuinely third-party MIT/Apache-2.0/BSD/Unlicense/CC0-1.0/0BSD repos (`0` SDS mirrors; `check-public-safety.mjs` = `0 violations`).
-- **Online Open-Source AutoLISP Corpus (`iter-1237-hour26-17919`):**
-  - **`17,919` unique genuinely third-party `.lsp` files** (`+118` in Hour 26; `0` SDS mirrors) across 16 public hostnames (`30,619` attempted, `100` malware excluded, `68` external calls safely blocked & recorded; 19 purified `Common Lisp` AutoLISP repos incl. `KART35/xyParts` queued for `00:23Z` GitHub Core reset).
-  - **ALL (`17,919`):** `Parsed=17,722 (98.9%) | Loaded=16,413 (91.6%) | CmdsRun=9,304/13,250 (70.2%) | OutcomesProven=8,061/13,250 (60.8%)`.
-  - **DEV 80% (`14,330`):** `Parsed=14,175 (98.9%) | Loaded=13,130 (91.6%) | CmdsRun=7,445/10,606 (70.2%) | OutcomesProven=6,435/10,606 (60.7%)`.
-  - **UNTOUCHED HELD-OUT 20% (`3,589`) — NEW ALL-TIME HIGH:** `Parsed=3,547 (98.8%) | Loaded=3,283 (91.5%) | CmdsRun=1,859/2,644 (70.3%, +0.1%) | OutcomesProven=1,626/2,644 (61.5%, +0.1% — beats DEV by +0.8%)`.
-- **Packages & Browser QA Pass 26:** Rebuilt `data/web-bundle.json` (1857 KB), `packages/sds-autolisp-lab-standalone.html` (5073 KB), and 4 skill ZIPs (1647 KB each, offline CLI smoke PASS); `130/130` + `13/13` worker parity = `0` mismatches; Browser QA Pass 26 (`final_step_701.png`, host-verified on `http://127.0.0.1:4173`) = `0` console/page/network/external errors, `0 px` overflow (`1440×900` Light & `390×844` Dark, `48 px` mobile header), Test Wall `17919 files` (`91.6% load · 60.8% proven · 61.5% held-out`) / `1700/1700`, Drafting Desk live Hour 26 output `(2.25 1 "LINE" 24 99)`, Command Bench `DYNROTBLOCK` `Angle1 0° -> 90°`, Standalone HTML visually verified.
+## Verified State at Hour 27
+- **Autodesk Reference Conformance Suite:** **`2,000 / 2,000 PASS, 0 FAIL`** (`1,537` cumulative deep iterations, `dupCases = 0`, `407/407 = 100%` non-binary/non-VBA/non-hardware official Autodesk AutoLISP/VLISP stdlib).
+- **143 Tracked SDS `.lsp` Files:** **`130 PASS / 13 FAIL` (9 genuine repo LISP defects) / `0 UNSUPPORTED` / `0 NOT_RUN`** (`242 PASS / 18 FAIL` commands, `99 PASS / 3 FAIL` aliases, `312/312` full suite parity PASS with `0` diffs).
+- **13 Core Driver Files:** **`11/13 PASS` (`13/13 PASS` with `patches/DYNBUILD.patch`)** in emulator, **`0/13 (NOT RUN)`** in real AutoCAD; `86/104 (82.7%)` 13-driver mutation catch rate; `4/4 PASS` Design Automation loopback mock; `405/405` real binary repo DWGs lossless AC1015 round-trip.
+- **Universal Edge-Case Matrix:** **`615 / 615 PASS, 0 FAIL`** (`123 × 5`); **Patch Verification:** **`9 / 9 FAIL -> PASS`**.
+- **Redistributable Open-Source Benchmarks:** **`1,050 / 1,050 PASS, 0 FAIL`** across **`268` distinct** permissive third-party repos (`0` SDS mirrors, `0` public-safety violations).
+- **Online Open-Source AutoLISP Corpus (`iter-1537-hour27-18066`):**
+  - **Unique Files:** **`18,066`** (`DEV 80% = 14,449`, `UNTOUCHED HELD-OUT 20% = 3,617`, `30,869` attempted, `4,613` duplicates skipped, `100` malware excluded, `70` external calls safely blocked).
+  - **ALL (`18,066`):** `Parsed = 17,864 (98.9%) | Loaded = 16,545 (91.6%) | CmdsRun = 9,395/13,360 (70.3%) | OutcomesProven = 8,132/13,360 (60.9%)`.
+  - **DEV 80% (`14,449`):** `Parsed = 14,291 (98.9%) | Loaded = 13,238 (91.6%) | CmdsRun = 7,516/10,696 (70.3%) | OutcomesProven = 6,489/10,696 (60.7%)`.
+  - **UNTOUCHED HELD-OUT 20% (`3,617`) — NEW ALL-TIME RECORD:** `Parsed = 3,573 (98.8%) | Loaded = 3,307 (91.4%) | CmdsRun = 1,879/2,664 (70.5%) | OutcomesProven = 1,643/2,664 (61.7%)`.
+- **Packages, Worker Parity & Browser QA Pass 27:** `web-bundle.json` (`1857 KB`), `sds-autolisp-lab-standalone.html` (`5104 KB`), 4 skill ZIPs (`1657–1658 KB`, offline CLI smoke PASS); browser worker parity `130/130` + `13/13` = `0` mismatches; Browser QA Pass 27 (`1440×900` Light & `390×844` Dark) = `0` console/page/network errors, `0 px` overflow.
 
-## Exact Next Steps for Hour 27
-1. Run additional polite GitHub Repo Search discovery (pages 7–10 of `autolisp`/`autocad` + date-sliced `language:"Common Lisp"` queries, `0` Core quota) to expand the purified queue to 60+ high-signal AutoLISP repos.
-2. Right at the `00:23:16Z` GitHub Core reset, harvest all 60 fresh Core calls (starting with `KART35/xyParts`, `LayerCycleManager`, `Slope-Analysis`, `Ecoland-Code`, `LarinPV_lsp_autocad`, etc.) to **shatter `18,000+` unique `.lsp` files**.
-3. Expand Autodesk conformance suite **Iterations 1,238–1,337 (`1,700 -> 1,800/1,800 PASS`)**, hunt & fix any subtle engine discrepancies uncovered, promote additional new permissive benchmarks (`1,000 -> 1,050/1,050` if fresh permissive repos yield clean candidates), run full `eval-corpus.mjs` + 7-suite regression + worker parity, rebuild packages, run **Browser QA Pass 27**, and commit Hour 27 (`"lab: hour 27, 13 of 13"`).
+## Exact Next Step (Hour 28)
+1. **International / Multilingual AutoLISP Corpus Discovery & Harvest:** Run polite GitHub Search queries covering non-English CAD AutoLISP communities (`cad lisp`, `插件 lsp`, `autocad lsp`, `dwg lisp`, `cad插件`, `autolisp` in Chinese/Russian/Spanish/German/French/Portuguese/Turkish/Polish/Vietnamese + Gist/SourceForge/public CAD author sites) to grow unique files from `18,066` toward `18,300+`.
+2. **DEV-80% Runtime `LispError` Deep Mining (`!heldOut` ONLY):** Profile the top runtime `LispError` patterns across the 14,449 DEV-80% scripts (`bad argument type`, edge-case `ActiveX`/`entmod`/`ssget`/`command` inputs, DCL runtime edge cases) and fix every genuine Autodesk Reference semantic mismatch without touching or peeking at `heldOut: true`.
+3. **Conformance Expansion (`2,000 -> 2,100/2,100 PASS`) & Benchmarks (`1,050 -> 1,100/1,100 PASS`):** Add Batches 45–48 (`DeepIter1538`–`DeepIter1637`), promote `+50` clean permissive DEV-80% benchmarks, run full 7-suite regression + `eval-corpus.mjs`, rebuild packages + verify worker parity, run Browser QA Pass 28, run `check-public-safety.mjs` (`0 violations`), and commit `"lab: hour 28, 13 of 13"`.

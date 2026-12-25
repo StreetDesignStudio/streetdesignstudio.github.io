@@ -13,7 +13,8 @@ import {
   getDxfValue, curveStartParam, curveEndParam, curveIsClosed, curvePointAtParam, curveFirstDeriv,
   curveDistAtParam, curveParamAtDist, curveClosestPointTo, curveClosestPointToProjection, curveParamAtPoint, curveArea, curveAreaCentroid,
   intersectEntities, entityBoundingBox, extractLwPolyVerts, bulgeArcInfo, vSub, vAdd, vScale, vNorm, dist3,
-  normAngle, ucsToWcs, wcsToUcs, ocsToWcs, wcsToOcs
+  normAngle, ucsToWcs, wcsToUcs, ocsToWcs, wcsToOcs,
+  entityToPolygonRing, computeRegionPropsFromRings, computeRegionBoolean2D
 } from './geometry.mjs';
 import { DrawingDatabase, cloneDxfPairs } from './database.mjs';
 import { exportDxf } from './dxf.mjs';
@@ -166,6 +167,10 @@ export const ACTIVEX_CONSTANTS = {
   'ACBLOCKCONTENT': makeInt(1),
   'ACNONECONTENT': makeInt(0),
   'ACNORM': makeInt(0),
+  // AcBooleanType constants (Autodesk ActiveX Reference)
+  'ACUNION': makeInt(0),
+  'ACINTERSECT': makeInt(1),
+  'ACSUBTRACT': makeInt(2),
   // AcLineWeight constants (Autodesk ActiveX Reference)
   'ACLNWTBYLAYER': makeInt(-1),
   'ACLNWTBYBLOCK': makeInt(-2),
@@ -2218,10 +2223,15 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
         return boolVal(!!ent.dimProps?.dimLine1Suppress);
       case 'DIMLINE2SUPPRESS':
         return boolVal(!!ent.dimProps?.dimLine2Suppress);
-      case 'PERIMETER':
+      case 'PERIMETER': {
         if (type === 'REGION') return makeReal(ent.regionData?.perimeter ?? 0.0);
         if (type === 'HATCH') return makeReal(ent.hatchPerimeter ?? 0.0);
+        if (type === 'LWPOLYLINE' || type === 'POLYLINE' || type === 'CIRCLE' || type === 'ELLIPSE' || type === 'ARC' || type === 'LINE') {
+          const ep = curveEndParam(ent, db);
+          return makeReal(ep !== null ? (curveDistAtParam(ent, ep, db) || 0.0) : 0.0);
+        }
         throw new UnsupportedError(`VLA-GET-${prop}`, `${getEntityObjectName(ent)}.${prop}`);
+      }
       case 'MVERTEXCOUNT':
         if (type === 'POLYLINE') return makeInt(getDxfValue(ent.dxf, 71) ?? 0);
         throw new UnsupportedError(`VLA-GET-${prop}`, `${getEntityObjectName(ent)}.${prop}`);
@@ -5717,6 +5727,13 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       const key = strVal(args[0]);
       const cls = args[1] ? strVal(args[1]) : 'AcDbXrecord';
       const dxfType = cls.replace(/^AcDb/i, '').toUpperCase();
+      if (dxfType === 'SORTENTSTABLE') {
+        const existingEntry = dict.entries.get(key.toUpperCase());
+        const existingId = typeof existingEntry === 'object' && existingEntry !== null ? existingEntry.enameId : existingEntry;
+        if (existingId !== undefined && db.getEntityById(existingId)) {
+          return makeVlaObject('ENTITY', existingId, { docRef: obj.meta?.docRef ?? 0 });
+        }
+      }
       if (dxfType === 'DICTIONARY') {
         const subId = db._createDictionary(key);
         db._dictSet(dict.id, key, subId);
@@ -7979,6 +7996,28 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         db.modified = true;
         return NIL;
       }
+      case 'BOOLEAN': {
+        if (type !== 'REGION') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        assertUnlocked(db, ent, 'Boolean');
+        const opNum = Math.trunc(numVal(args[0]));
+        const opName = opNum === 0 ? 'UNION' : (opNum === 1 ? 'INTERSECT' : (opNum === 2 ? 'SUBTRACT' : null));
+        if (!opName) throw new LispError(`Boolean: invalid operation ${opNum} (expected 0=acUnion, 1=acIntersect, 2=acSubtract)`);
+        const otherObj = args[1];
+        if (!otherObj || otherObj.tag !== 'VLA-OBJECT' || otherObj.kind !== 'ENTITY') {
+          throw new LispError('Boolean: second argument must be an AcadRegion VLA-OBJECT');
+        }
+        const otherEnt = db.getEntityById(otherObj.ref);
+        if (!otherEnt || otherEnt.deleted || getDxfValue(otherEnt.dxf, 0) !== 'REGION') {
+          throw new UnsupportedError('VLA-BOOLEAN', 'Only 2D AcadRegion boolean operations are modeled in emulator');
+        }
+        const ringsA = ent.regionData?.rings || [];
+        const ringsB = otherEnt.regionData?.rings || [];
+        ent.regionData = computeRegionBoolean2D(ringsA, ringsB, opName);
+        if (ent.regionData.centroid) setDxfPair(ent.dxf, 10, [ent.regionData.centroid[0], ent.regionData.centroid[1], 0]);
+        db.entdel(otherEnt.id, false);
+        db.modified = true;
+        return NIL;
+      }
       case 'UPDATE':
         return NIL;
       case 'EVALUATE': {
@@ -8340,6 +8379,7 @@ function tryAddEntityOnContainer(session, db, space, targetBlkDef, m, args, docR
         return { ix: (sgn * ix) / 12, iy: (sgn * iy) / 12, ixy: (sgn * ixy) / 24 };
       };
       const openLineSegs = [];
+      const regionRings = [];
       for (const o of objs) {
         if (!o || o.tag !== 'VLA-OBJECT' || o.kind !== 'ENTITY') continue;
         const srcEnt = db.getEntityById(o.ref);
@@ -8352,6 +8392,8 @@ function tryAddEntityOnContainer(session, db, space, targetBlkDef, m, args, docR
           totalPerim += Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
           continue;
         }
+        const polyRing = entityToPolygonRing(srcEnt, db);
+        if (polyRing && polyRing.length >= 3) regionRings.push({ pts: polyRing, sign: 1 });
         const a = Math.abs(curveArea(srcEnt, db) || 0);
         totalArea += a;
         const ep = curveEndParam(srcEnt, db);
@@ -8432,6 +8474,7 @@ function tryAddEntityOnContainer(session, db, space, targetBlkDef, m, args, docR
               wSum += aLoop;
               const pi = polyInertia(ring);
               if (pi) { totIx += pi.ix; totIy += pi.iy; totIxy += pi.ixy; }
+              regionRings.push({ pts: ring.map(p => [p[0], p[1]]), sign: 1 });
             }
           }
         }
@@ -8458,7 +8501,8 @@ function tryAddEntityOnContainer(session, db, space, targetBlkDef, m, args, docR
         productOfInertia: totIxy,
         principalMoments: [I1, I2],
         principalDirections: [ux, uy, -uy, ux],
-        radiiOfGyration
+        radiiOfGyration,
+        rings: regionRings
       };
       created.push(regObj);
       return makeVariant(8201, makeSafearray(9, [created.length], created));
@@ -8941,6 +8985,23 @@ export function explodeEntityToDb(db, ent) {
     return created;
   }
 
+  if (type === 'REGION' && Array.isArray(ent.regionData?.rings) && ent.regionData.rings.length > 0) {
+    const base = [[8, layer]];
+    if (color !== undefined) base.push([62, color]);
+    if (ltype !== undefined) base.push([6, ltype]);
+    for (const r of ent.regionData.rings) {
+      const pts = Array.isArray(r) ? r : r?.pts;
+      if (!pts || pts.length < 3) continue;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 1e-7) {
+          created.push(db.addEntity([[0, 'LINE'], ...base, [10, [a[0], a[1], 0]], [11, [b[0], b[1], 0]]], { space: ent.space }));
+        }
+      }
+    }
+    return created;
+  }
+
   return [];
 }
 
@@ -9417,6 +9478,7 @@ export function registerActiveXBuiltins(env, session) {
       if (t === 'POLYLINE' && new Set(['GETBULGE', 'SETBULGE', 'GETWIDTH', 'SETWIDTH', 'APPENDVERTEX']).has(m)) return T_SYM;
       if (t === 'ACAD_TABLE' && new Set(['SETTEXT', 'GETTEXT', 'INSERTROWS', 'DELETEROWS', 'INSERTCOLUMNS', 'DELETECOLUMNS', 'MERGECELLS', 'UNMERGECELLS', 'ISMERGEDCELL', 'SETCOLUMNWIDTH', 'GETCOLUMNWIDTH', 'SETROWHEIGHT', 'GETROWHEIGHT', 'SETTEXTROTATION', 'GETTEXTROTATION', 'SETCELLALIGNMENT', 'GETCELLALIGNMENT', 'SETCELLTEXTHEIGHT', 'GETCELLTEXTHEIGHT', 'SETCELLTEXTSTYLE', 'GETCELLTEXTSTYLE', 'SETCELLVALUE', 'GETCELLVALUE', 'GETCELLTYPE', 'HITTEST']).has(m)) return T_SYM;
       if (t === 'HATCH' && new Set(['APPENDOUTERLOOP', 'APPENDINNERLOOP', 'INSERTLOOPAT', 'GETLOOPAT', 'EVALUATE']).has(m)) return T_SYM;
+      if (t === 'REGION' && m === 'BOOLEAN') return T_SYM;
       if (t === 'VIEWPORT' && new Set(['DISPLAY']).has(m)) return T_SYM;
       if (new Set(['TEXT', 'MTEXT', 'ATTRIB', 'ATTDEF', 'MULTILEADER', 'DIMENSION']).has(t) && m === 'FIELDCODE') return T_SYM;
       if (t === '3DFACE' && (m === 'GETINVISIBLEEDGE' || m === 'SETINVISIBLEEDGE')) return T_SYM;
@@ -9429,9 +9491,9 @@ export function registerActiveXBuiltins(env, session) {
     const byKind = {
       APPLICATION: new Set(['ZOOMEXTENTS', 'ZOOMALL', 'ZOOMWINDOW', 'ZOOMCENTER', 'ZOOMSCALED', 'GETINTERFACEOBJECT', 'UPDATE', 'QUIT']),
       DOCUMENT: new Set(['STARTUNDOMARK', 'ENDUNDOMARK', 'REGEN', 'PURGEALL', 'AUDITINFO', 'SAVE', 'SAVEAS', 'CLOSE', 'ACTIVATE', 'COPYOBJECTS', 'WBLOCK', 'GETVARIABLE', 'SETVARIABLE', 'HANDLETOOBJECT', 'OBJECTIDTOOBJECT', 'GETEXTENSIONDICTIONARY']),
-      MODELSPACE: new Set(['ITEM', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDTABLE', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
-      PAPERSPACE: new Set(['ITEM', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDPVIEWPORT', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDTABLE', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
-      BLOCK: new Set(['ITEM', 'DELETE', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDATTRIBUTE', 'INSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDHATCH', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
+      MODELSPACE: new Set(['ITEM', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDTABLE', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
+      PAPERSPACE: new Set(['ITEM', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDPVIEWPORT', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDTABLE', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
+      BLOCK: new Set(['ITEM', 'DELETE', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDATTRIBUTE', 'ADDTABLE', 'INSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDHATCH', 'ADDREGION', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
       REGAPPS: new Set(['ITEM', 'ADD']),
       MATERIALS: new Set(['ITEM', 'ADD']),
       LAYERS: new Set(['ITEM', 'ADD', 'GETEXTENSIONDICTIONARY']),

@@ -8,16 +8,17 @@ export class VirtualFileSystem {
   constructor({ clockMs = null } = {}) {
     this.clockMs = clockMs; // optional deterministic timestamp function/number
     this.files = new Map(); // normalized lowercase path -> { path, content, mtimeMs }
-    this.dirs = new Set(['c:\\', 'c:\\sds_vfs', 'c:\\sds_vfs\\temp', 'c:\\sds_vfs\\work', 'c:\\sds_vfs\\lisp']);
+    this.dirs = new Set(['c:\\', 'c:\\sds_vfs', 'c:\\sds_vfs\\temp', 'c:\\sds_vfs\\work', 'c:\\sds_vfs\\lisp', 'c:\\sds_vfs\\support']);
     this.dirNames = new Map([
       ['c:\\sds_vfs', 'SDS_VFS'],
       ['c:\\sds_vfs\\temp', 'TEMP'],
       ['c:\\sds_vfs\\work', 'WORK'],
-      ['c:\\sds_vfs\\lisp', 'LISP']
+      ['c:\\sds_vfs\\lisp', 'LISP'],
+      ['c:\\sds_vfs\\support', 'SUPPORT']
     ]);
     this.openHandles = new Map(); // id -> { path, mode, lines, cursor, buffer, closed }
     this.nextHandleId = 1;
-    this.searchPaths = ['C:\\SDS_VFS\\WORK', 'C:\\SDS_VFS\\LISP', 'C:\\SDS_VFS\\TEMP'];
+    this.searchPaths = ['C:\\SDS_VFS\\WORK', 'C:\\SDS_VFS\\LISP', 'C:\\SDS_VFS\\SUPPORT', 'C:\\SDS_VFS\\TEMP'];
   }
 
   nowMs() {

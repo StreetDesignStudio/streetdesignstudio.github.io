@@ -11,7 +11,8 @@ import { fireReactors } from './reactors.mjs';
 import {
   getDxfValue, ucsToWcs, wcsToUcs, extractLwPolyVerts, bulgeArcInfo, entityBoundingBox,
   curveStartParam, curveEndParam, curveIsClosed, curvePointAtParam, curveFirstDeriv, curveParamAtPoint, curveDistAtParam, curveParamAtDist, curveClosestPointTo, curveArea,
-  intersectEntities, intersectLineLine2D, dist3, dist2, vNorm, vSub, vAdd, vScale, normAngle, TWO_PI
+  intersectEntities, intersectLineLine2D, dist3, dist2, vNorm, vSub, vAdd, vScale, normAngle, TWO_PI,
+  entityToPolygonRing, computeRegionPropsFromRings, computeRegionBoolean2D
 } from './geometry.mjs';
 import { cloneDxfPairs } from './database.mjs';
 import { wcmatch, entityInPolygon, entityInBox, entityHitByFence } from './selection.mjs';
@@ -635,7 +636,9 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     if (session.activeCommand.name === 'PEDIT') {
       session.activeCommand.args.push(...resolvedArgs);
       const last = resolvedArgs[resolvedArgs.length - 1];
+      const isMulti = session.activeCommand.args[0]?.tag === 'STR' && (normToken(session.activeCommand.args[0]) === 'M' || normToken(session.activeCommand.args[0]) === 'MULTIPLE');
       const isClose = (resolvedArgs.length === 1 && isEmptyStr(last)) ||
+        (isMulti && isEmptyStr(last) && session.activeCommand.args.filter(isEmptyStr).length >= 2) ||
         (last?.tag === 'STR' && (normToken(last) === 'X' || normToken(last) === 'EXIT'));
       if (isClose) {
         const fullArgs = session.activeCommand.args;
@@ -688,7 +691,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       return executeNativeCommand(session, resolvedArgs, isCmdf);
     }
-    if (session.activeCommand.name === 'XLINE' || session.activeCommand.name === 'OFFSET') {
+    if (session.activeCommand.name === 'XLINE' || session.activeCommand.name === 'OFFSET' || session.activeCommand.name === 'REGION' || session.activeCommand.name === 'UNION' || session.activeCommand.name === 'INTERSECT') {
       const cmdNm = session.activeCommand.name;
       session.activeCommand.args.push(...resolvedArgs);
       if (isEmptyStr(resolvedArgs[resolvedArgs.length - 1])) {
@@ -696,6 +699,17 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         session.activeCommand = null;
         db.setSysvar('CMDACTIVE', 0);
         return executeNativeCommand(session, [makeStr(`_.${cmdNm}`), ...fullArgs], isCmdf);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+    if (session.activeCommand.name === 'SUBTRACT') {
+      session.activeCommand.args.push(...resolvedArgs);
+      const empties = session.activeCommand.args.filter(isEmptyStr).length;
+      if (empties >= 2) {
+        const fullArgs = session.activeCommand.args;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return executeNativeCommand(session, [makeStr('_.SUBTRACT'), ...fullArgs], isCmdf);
       }
       return isCmdf ? T_SYM : NIL;
     }
@@ -756,15 +770,22 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
   }
 
   // Detect split-call PEDIT / 3DPOLY / PLINE / LINE initiation (e.g. (command "_3dpoly") (command p1) ... (command ""))
-  if (cmdName === 'PEDIT' && args.length === 1 && args[0]?.tag === 'ENAME') {
-    const ent = db.getEntityById(args[0].id);
-    if (ent && !ent.deleted && !db.isLayerLocked(getDxfValue(ent.dxf, 8))) {
-      const t = getDxfValue(ent.dxf, 0);
-      if (t === 'LINE' || t === 'ARC') {
-        // Defer full conversion + join until closing ""
+  if (cmdName === 'PEDIT' && args.length === 1 && (args[0]?.tag === 'ENAME' || (args[0]?.tag === 'STR' && (normToken(args[0]) === 'M' || normToken(args[0]) === 'MULTIPLE')))) {
+    if (args[0]?.tag === 'ENAME') {
+      const ent = db.getEntityById(args[0].id);
+      if (ent && !ent.deleted && !db.isLayerLocked(getDxfValue(ent.dxf, 8))) {
+        const t = getDxfValue(ent.dxf, 0);
+        if (t === 'LINE' || t === 'ARC') {
+          // Defer full conversion + join until closing ""
+        }
       }
     }
     session.activeCommand = { name: 'PEDIT', args: [...args] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
+  if ((cmdName === 'REGION' || cmdName === 'UNION' || cmdName === 'INTERSECT' || cmdName === 'SUBTRACT') && args.length === 0) {
+    session.activeCommand = { name: cmdName, args: [] };
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
@@ -3881,6 +3902,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case 'BOUNDARY':
     case '-BOUNDARY':
+    case 'BO':
+    case '-BO':
     case 'BPOLY':
     case '-BPOLY': {
       // Real 2D planar graph face-tracing closed boundary detector around interior seed point(s).
@@ -7820,17 +7843,79 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       for (const id of ids) {
         const e = db.getEntityById(id);
         if (!e || e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
-        const ep = curveEndParam(e, db);
-        const area = curveArea(e, db);
-        const perim = ep !== null ? curveDistAtParam(e, ep, db) : 0;
-        const bb = entityBoundingBox(e, db);
-        const centroid = bb ? [(bb.min[0] + bb.max[0]) / 2, (bb.min[1] + bb.max[1]) / 2, 0] : [0, 0, 0];
-        const reg = db.addEntity([[0, 'REGION'], [8, getDxfValue(e.dxf, 8) || lay], [10, centroid]], { space: e.space });
-        reg.regionData = { area: Math.abs(area || 0), perimeter: perim || 0, centroid };
+        const ring = entityToPolygonRing(e, db);
+        let rData;
+        if (ring && ring.length >= 3) {
+          rData = computeRegionPropsFromRings([{ pts: ring, sign: 1 }]);
+        } else {
+          const ep = curveEndParam(e, db);
+          const area = curveArea(e, db);
+          const perim = ep !== null ? curveDistAtParam(e, ep, db) : 0;
+          const bb = entityBoundingBox(e, db);
+          const centroid = bb ? [(bb.min[0] + bb.max[0]) / 2, (bb.min[1] + bb.max[1]) / 2] : [0, 0];
+          rData = { area: Math.abs(area || 0), perimeter: perim || 0, centroid, rings: [] };
+        }
+        const reg = db.addEntity([[0, 'REGION'], [8, getDxfValue(e.dxf, 8) || lay], [10, [rData.centroid[0], rData.centroid[1], 0]]], { space: e.space });
+        reg.regionData = rData;
         if (Number(db.getSysvar('DELOBJ') ?? 3) > 0) db.entdel(e.id, false);
         created++;
       }
       session.print(`\n${created} Region(s) created.`);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'UNION':
+    case 'INTERSECT':
+    case 'SUBTRACT': {
+      // Exact 2D planar REGION boolean operations; any 3D solid or non-REGION invocation stays honest UNSUPPORTED
+      if (cmdName === 'SUBTRACT') {
+        const baseIds = collectEntityIdsFromArgs(db, args, idx);
+        const subIds = collectEntityIdsFromArgs(db, args, idx);
+        const baseRegs = baseIds.map(id => db.getEntityById(id)).filter(e => e && !e.deleted);
+        const subRegs = subIds.map(id => db.getEntityById(id)).filter(e => e && !e.deleted);
+        if (baseRegs.length === 0 || baseRegs.some(e => getDxfValue(e.dxf, 0) !== 'REGION') || subRegs.some(e => getDxfValue(e.dxf, 0) !== 'REGION')) {
+          throw new UnsupportedError('COMMAND:SUBTRACT', 'AutoCAD native command "SUBTRACT" for 3D solids is not implemented in emulator (only 2D REGIONs are modeled)');
+        }
+        const target = baseRegs[0];
+        const baseSet = new Set(baseRegs.map(e => e.id));
+        const filteredSubs = subRegs.filter(e => !baseSet.has(e.id));
+        if (!db.isLayerLocked(getDxfValue(target.dxf, 8))) {
+          let accRings = target.regionData?.rings || [];
+          for (let k = 1; k < baseRegs.length; k++) {
+            const merged = computeRegionBoolean2D(accRings, baseRegs[k].regionData?.rings || [], 'UNION');
+            accRings = merged.rings;
+            db.entdel(baseRegs[k].id, false);
+          }
+          for (const sr of filteredSubs) {
+            const diff = computeRegionBoolean2D(accRings, sr.regionData?.rings || [], 'SUBTRACT');
+            accRings = diff.rings;
+            db.entdel(sr.id, false);
+          }
+          target.regionData = computeRegionPropsFromRings(accRings);
+          const p10 = target.dxf.find(p => p[0] === 10);
+          if (p10) p10[1] = [target.regionData.centroid[0], target.regionData.centroid[1], 0];
+          db.modified = true;
+        }
+        return isCmdf ? T_SYM : NIL;
+      }
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const regs = ids.map(id => db.getEntityById(id)).filter(e => e && !e.deleted);
+      if (regs.length === 0 || regs.some(e => getDxfValue(e.dxf, 0) !== 'REGION')) {
+        throw new UnsupportedError(`COMMAND:${cmdName}`, `AutoCAD native command "${cmdName}" for 3D solids is not implemented in emulator (only 2D REGIONs are modeled)`);
+      }
+      const target = regs[0];
+      if (!db.isLayerLocked(getDxfValue(target.dxf, 8))) {
+        let accRings = target.regionData?.rings || [];
+        for (let k = 1; k < regs.length; k++) {
+          const res = computeRegionBoolean2D(accRings, regs[k].regionData?.rings || [], cmdName);
+          accRings = res.rings;
+          db.entdel(regs[k].id, false);
+        }
+        target.regionData = computeRegionPropsFromRings(accRings);
+        const p10 = target.dxf.find(p => p[0] === 10);
+        if (p10) p10[1] = [target.regionData.centroid[0], target.regionData.centroid[1], 0];
+        db.modified = true;
+      }
       return isCmdf ? T_SYM : NIL;
     }
 
