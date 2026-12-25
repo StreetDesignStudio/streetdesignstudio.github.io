@@ -1,26 +1,29 @@
-# SDS AutoLISP Test Lab — Resume Checkpoint (Hour 50 / Transition to SDS Public LISP Library)
+# SDS AutoLISP Test Lab & Public LISP Library — Resume Checkpoint (Hour 51 / Public Library READY)
 
 - **Branch:** `antigravity/autolisp-test-lab` (merged `origin/main` `a4684544` at `cb1a2d00`; `core.autocrlf = false`; local commits ONLY — never invoke `git push`)
 - **Bundle:** `lab-hour.bundle` at repository root (listed in `.git/info/exclude`, generated from `origin/main..antigravity/autolisp-test-lab`)
-- **Hour 50 (Wave 16 — `3,000/3,000` Conformance Milestone & `DUP_SWITCH_CASES=0` Audit):**
-  - `activex.mjs`: Added 64-bit `parseObjId` helper (`"98"`, `"0x62"`, `vla-GetObjectIdString` across `ObjectIdToObject(32)`, `SetBlockTableRecordId(2/32)`, `SetFieldId(2/32)`, `Set/GetBlockAttributeValue(32)`); added strict `isVlaClassMismatch` guard (`/^VLA-(?!SENDCOMMAND\b)/i`) so external COM hosts (`COM:Shell.Application`, `COM:Excel.Application`) stay strictly `UnsupportedError` (never misclassified as COM `DISP_E_UNKNOWNNAME`); registered 32 `AcadPreferences` props; eliminated 4 duplicate switch cases (`SETBLOCKATTRIBUTEVALUE`, `GETBLOCKATTRIBUTEVALUE`, `SETCELLFORMAT`, `GETCELLFORMAT`).
-  - `builtins.mjs`: Added `getpropertyvalue`/`setpropertyvalue` support on `LAYER`, `STYLE`, `LTYPE`, and `BLOCK` table records (`Description`, `IsFrozen`, `IsLocked`, `IsOff`, `IsPlottable`, `PlotStyleName`, `FileName`, `BigFontFile`, `TextSize`, `XScale`, `ObliquingAngle`, `PatternLength`, `IsAnonymous`, `IsLayout`, `IsFromExternalReference`, `PathName`, `Explodable`, `Units`).
-  - `commands.mjs`, `database.mjs`, `evaluator.mjs`: Added 0-arg split-call `LAYER`/`-LAYER`/`-OSNAP`, honest `EXPORT`/`-EXPORT` for `.dwg`/`.dxf` (throwing `UnsupportedError` on `.iges`/`.sat`/`.stl`), tightened 3-call `-PLOT`, eliminated 5 dead duplicate switch cases (`DUP_SWITCH_CASES=0`), synced `undoDepth` in `undoToMark`/`undoLast`, and handled nested 0-arg `(command)` cleanly.
-  - **Full `18,251`-File Corpus Evaluation (`iter-round5-h50-18251`, `810.8s`, EXIT 0, ZERO OOM):**
-    - **ALL (`18,251`):** `Parsed=18,048 (98.9%) | Loaded=16,821 (92.2%) | CmdsRun=10,037/13,580 (73.9%) | OutcomesProven=8,987/13,580 (66.2%)`
-    - **DEV 80% (`14,596`):** `Parsed=14,437 (98.9%) | Loaded=13,461 (92.2%) | CmdsRun=8,050/10,874 (74.0%) | OutcomesProven=7,194/10,874 (66.2%)`
-    - **UNTOUCHED HELD-OUT 20% (`3,655`):** `Parsed=3,611 (98.8%) | Loaded=3,360 (91.9%) | CmdsRun=1,987/2,706 (73.4%) | OutcomesProven=1,793/2,706 (66.3% > DEV 66.2%)`
-- **Verification Snapshot:**
-  - Autodesk Conformance: `3,000/3,000 PASS, 0 FAIL` (Batches 88 & 89: `DeepIter2498`–`DeepIter2537`)
-  - SDS 143 Corpus: `142/143 PASS`, `1` expected FAIL (`pre-root-migration/DYNBUILD.lsp`), `0 UNSUPPORTED`, `130/130` single commands PASS, `0` suite parity diffs
-  - Universal Edge-Case Matrix: `650/650 PASS, 0 FAIL`
-  - ZIP Byte-for-Byte Parity: `147/147` entries across `10` ZIPs, `0` mismatches (`core.autocrlf = false`)
-  - Calibration Pack Verification: `PASS` (`0 SECURELOAD`, `FILEDIA` save/restore, `13/13` real command runs, `6/6` strict importer rejections, `PASS (AutoCAD)` strictly `NOT RUN`)
-  - Redistributable Benchmarks: `1,280/1,280 PASS, 0 FAIL` across `304` distinct repos (`0` public-safety violations)
-  - Design Automation Local Mock: `4/4 PASS`
-- **Exact Next Step (Hour 51+ — SDS Public LISP Library Build Brief, 2026-12-25):**
-  1. Save the new build brief to `lab/sds-lisp-library/BRIEF.md`.
-  2. Answer Part 4 open scoring question once: measure 20% held-out rate with and without files proven ONLY by a changed `previousSelection`.
-  3. Fix multi-source scraper (`GitLab` pagination + `?license=true`, `Lee Mac` robots-compliant HTML metadata catalog as `LINK`-only without fetching `/lisp/`, deeper GitHub & open archive passes) and run until two full passes add `< 1%` new unique files.
-  4. Run strict per-file licence & safety audit (fetch & verify real licence files for all HOST candidates, downgrade contradicting headers / missing licences / secrets to `LINK`, enrich `lab/autolisp/corpus/manifest.json` with all required fields + real per-file `emulatorStatus` / `emulatorReason`).
-  5. Build reproducible static library under `lab/sds-lisp-library/` (SDS look, `< 1 MB` initial load via sharded JSON, SDS first, 13 task groups, near-duplicate folding, unmodified `HOST` files + licence files + separate permissive vs GPL-family task ZIPs, zero `LINK` code/comments, honest labels & takedown notice), pass all automated tests + mobile/desktop light/dark browser QA, and write `lab/sds-lisp-library/READY.json`.
+- **SDS Public LISP Library (`lab/sds-lisp-library/READY.json`) — COMPLETE & VERIFIED:**
+  - **Brief saved:** `lab/sds-lisp-library/BRIEF.md`
+  - **Part 1 — Multi-Source Collection (`collection-report.json`):**
+    - Converged cleanly across 3 full passes (`18,251 → 18,452` Pass 1 [`+1.101%`], `→ 18,464` Pass 2 [`+0.065%`], `→ 18,467` Pass 3 [`+0.016%`]; **two consecutive full passes `< 1.0%`**).
+    - **Lee Mac (`www.lee-mac.com`):** Diagnosed `robots.txt` `Disallow: /lisp/`; respected strictly with `0` `/lisp/` fetches, politely indexing all **`164`** standalone programs from allowed HTML pages as `LINK`-only metadata (`emulatorStatus: "NOT RUN"`).
+    - **GitLab (`gitlab.com`):** Upgraded to full pagination + `?license=true`; discovered `205` projects (`24` files already in manifest from `58` earlier projects), then respected GitLab's unauthenticated `HTTP 429` (`Retry-After: 3600`) without sign-in or bypass.
+    - **SourceForge (`sourceforge.net`):** Added `16` AutoLISP projects via `/directory/` + `/rest/p/` (`LINK`-only for archive/package distributions, zero binary downloads).
+    - **Codeberg & Bitbucket & Forums:** Honestly skipped & documented (`codeberg.org`: `robots.txt` disallows `/api/` & `/explore/*?*`, HTTP `429`, JS anti-bot gate; `bitbucket.org`: global `/2.0/repositories` HTTP `404`; `theswamp.org` / `cadtutor.net`: login wall / `ai-train=no`; `cadcorner.ca`: timeout; `cadtips.cadalyst.com`: HTTP `404`).
+  - **Part 2 — Strict Per-File Licence & Safety Audit (`licence-audit-report.json`):**
+    - Checked all `536` candidate HOST repositories against real upstream `LICENSE`/`COPYING` files (`532` confirmed and saved unmodified under `lab/sds-lisp-library/licences/`, `4` rejected).
+    - Audited every individual file for contradicting headers, third-party AutoLISP attributions (`250` Lee Mac, `113` Autodesk, `31` gileCAD, `261` differing author/company headers, `54` all-rights-reserved/multi-language notices), Windows/Unix user paths (`70`), personal emails (`47`), secrets, and malware.
+    - Final forensic check on all `4,739` `HOST` files: `0` rights notices, `0` unmatched corporate copyrights, `0` forum copies.
+    - Enriched canonical `lab/autolisp/corpus/manifest.json` (preserving all existing fields + adding `licence`, `licenceClass`, `licenceReason`, `licenceFile`, `copyrightLine`, `sourceCommit`, `emulatorStatus`, `emulatorReason`): **`4,739` `HOST`** (`4,018` permissive + `721` GPL-family) and **`13,728` `LINK`**.
+    - 4-way parallel emulator evaluation populated all `18,467` community entries: **`9,005` `PASS`**, **`2,696` `FAIL`**, **`3,333` `UNSUPPORTED`**, **`3,433` `NOT RUN`** (`180` uncached robots/archive + `3,253` helper libraries with 0 `C:*` commands).
+  - **Part 3 — Static Public Library (`lab/sds-lisp-library/index.html`):**
+    - Reproducible static builder (`scripts/build-library.mjs`): **`18,597` total files listed** (`130` SDS first with `SDS` badge + `18,467` community -> `15,043` folded rows with `3,424` near-duplicates folded into expandable version lists), 13 task categories, neutral one-line descriptions (zero `LINK` code/comments anywhere), unmodified `HOST` files + licence files, `37` downloadable task ZIPs with `LICENCES.txt` (strictly separating SDS, permissive, and GPL-family packs).
+    - **Initial load:** **`493.6 KB` (`0.482 MB < 1 MB`)**; total library footprint: **`80.08 MB`**.
+    - **Automated tests (`tests/verify-library.mjs`):** **`9/9 PASS`** + `check-public-safety.mjs` (`0` violations).
+    - **Live Browser QA (`1440×900` Light & `390×844` Dark):** `0` console errors, `0` page errors, `0` failed requests, `0 px` horizontal overflow, `47.6 px` single-row phone header, `.sr-only` hidden cleanly, honest labels (`Emulator: passed`, `AutoCAD: not run`), visible third-party notice + GitHub Issues removal link.
+  - **Part 4 — Open Question on Hour 39 `previousSelection` Scoring (`part4-prevsel-scoring.json`):**
+    - Held-out split (`3,655` files, `2,706` with `C:*` commands):
+      - **With `previousSelection` proof:** **`1,793 / 2,706` (`66.26%`)**
+      - **Without files proven only by `previousSelection`:** **`1,768 / 2,706` (`65.34%`)**
+      - **Proven solely by changed `previousSelection`:** **`25` files (`0.92` pp)**
+- **Next Step:** Hand off to Claude for final licence recheck and publishing via `lab/sds-lisp-library/READY.json`.
