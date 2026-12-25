@@ -215,9 +215,13 @@ export class Evaluator {
             const isCmdf = head.name === 'VL-CMDF';
             const argExprs = listToArray(tail);
             if (this._nestedCmdBuf) {
-              for (const ae of argExprs) {
-                const v = await this.evalNode(ae);
-                if (!isNil(v)) this._nestedCmdBuf.push(v);
+              if (argExprs.length === 0) {
+                this._nestedCmdBuf.push(NIL);
+              } else {
+                for (const ae of argExprs) {
+                  const v = await this.evalNode(ae);
+                  if (!isNil(v)) this._nestedCmdBuf.push(v);
+                }
               }
               return isCmdf ? T_SYM : NIL;
             }

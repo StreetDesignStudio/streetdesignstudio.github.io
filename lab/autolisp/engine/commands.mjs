@@ -967,6 +967,12 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       if (LAYER_OPTS.has(firstTok)) {
         const ended = isEmptyStr(resolvedArgs[resolvedArgs.length - 1]);
+        if (!ended && resolvedArgs.length === 1 && firstTok !== '?') {
+          session.activeCommand.args.push(...resolvedArgs);
+          session.activeCommand.pendingOption = true;
+          db.setSysvar('CMDACTIVE', 1);
+          return isCmdf ? T_SYM : NIL;
+        }
         const fullArgs = [...session.activeCommand.args, ...resolvedArgs];
         session.activeCommand = null;
         db.setSysvar('CMDACTIVE', 0);
@@ -985,6 +991,11 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         await executeNativeCommand(session, [makeStr('_.-LAYER'), ...fullArgs, makeStr('')], isCmdf);
       }
       return executeNativeCommand(session, resolvedArgs, isCmdf);
+    }
+    if (session.activeCommand.name === '-OSNAP') {
+      session.activeCommand = null;
+      db.setSysvar('CMDACTIVE', 0);
+      return executeNativeCommand(session, [makeStr('_.-OSNAP'), ...resolvedArgs], isCmdf);
     }
     if (session.activeCommand.name === 'XLINE' || session.activeCommand.name === 'OFFSET' || session.activeCommand.name === 'REGION' || session.activeCommand.name === 'UNION' || session.activeCommand.name === 'INTERSECT') {
       const cmdNm = session.activeCommand.name;
@@ -1033,7 +1044,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       ac.args.push(...resolvedArgs);
       const hasOutFile = ac.args.some(a => a?.tag === 'STR' && /\.(pdf|plt|dwf|png|jpg|eps)$/i.test(a.value));
       const lastTok = normToken(resolvedArgs[resolvedArgs.length - 1]);
-      if (hasOutFile || isEmptyStr(resolvedArgs[resolvedArgs.length - 1]) || (ac.args.length >= 16 && (lastTok === 'Y' || lastTok === 'YES' || lastTok === 'N' || lastTok === 'NO'))) {
+      if (hasOutFile || (ac.args.length >= 16 && (isEmptyStr(resolvedArgs[resolvedArgs.length - 1]) || lastTok === 'Y' || lastTok === 'YES' || lastTok === 'N' || lastTok === 'NO'))) {
         const fullArgs = ac.args;
         session.activeCommand = null;
         db.setSysvar('CMDACTIVE', 0);
@@ -2760,8 +2771,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         db.setSysvar('CMDACTIVE', 1);
         return isCmdf ? T_SYM : NIL;
       }
-      // If -LAYER / LAYER was invoked without a trailing "", keep -LAYER active for subsequent (command "OFF" lay) calls!
-      if (args.length > 0 && !closedByEmpty && !isEmptyStr(args[args.length - 1])) {
+      // If -LAYER / LAYER was invoked without a trailing "" (including 0-arg (command "LAYER")), keep -LAYER active for subsequent calls!
+      if (!closedByEmpty && (args.length === 0 || !isEmptyStr(args[args.length - 1]))) {
         session.activeCommand = { name: '-LAYER', args: [] };
         db.setSysvar('CMDACTIVE', 1);
       }
@@ -3406,6 +3417,9 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           }
           db.setSysvar('OSMODE', mask);
         }
+      } else {
+        session.activeCommand = { name: '-OSNAP', args: [] };
+        db.setSysvar('CMDACTIVE', 1);
       }
       return isCmdf ? T_SYM : NIL;
     }
@@ -6712,28 +6726,6 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
-    case 'OSNAP': {
-      const a0 = args[idx.i];
-      const raw = a0 && a0.tag === 'STR' ? a0.value.toUpperCase() : '';
-      const MAP = {
-        NON: 0, NONE: 0, OFF: 0, END: 1, ENDPOINT: 1, MID: 2, MIDPOINT: 2, CEN: 4, CENTER: 4,
-        NOD: 8, NODE: 8, QUA: 16, QUADRANT: 16, INT: 32, INTERSECTION: 32, INS: 64, INSERTION: 64,
-        PER: 128, PERPENDICULAR: 128, TAN: 256, TANGENT: 256, NEA: 512, NEAREST: 512,
-        APP: 2048, APPARENT: 2048, EXT: 4096, EXTENSION: 4096, PAR: 8192, PARALLEL: 8192
-      };
-      if (!raw || raw === 'NON' || raw === 'NONE' || raw === 'OFF') {
-        db.setSysvar('OSMODE', 0);
-      } else {
-        let mask = 0;
-        for (const part of raw.split(/[\s,]+/).filter(Boolean)) {
-          const hit = MAP[part] ?? MAP[part.slice(0, 3)];
-          if (hit !== undefined) mask |= hit;
-        }
-        db.setSysvar('OSMODE', mask);
-      }
-      return isCmdf ? T_SYM : NIL;
-    }
-
     case 'SELECT': {
       const ids = [];
       let removeMode = false;
@@ -6964,15 +6956,6 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           if (nm && nm.tag === 'STR' && nm.value) db.ensureLinetype(nm.value);
           break;
         }
-      }
-      return isCmdf ? T_SYM : NIL;
-    }
-
-    case 'COLOR':
-    case 'COLOUR': {
-      const a0 = args[idx.i];
-      if (a0) {
-        db.setSysvar('CECOLOR', isNum(a0) ? String(Math.trunc(a0.value)) : (a0.tag === 'STR' ? a0.value.toUpperCase() : 'BYLAYER'));
       }
       return isCmdf ? T_SYM : NIL;
     }
@@ -7254,23 +7237,6 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         }
       }
       session.vfs.writeBytes(outPath, exportDwg(wdb, { version: 'AC1015' }));
-      return isCmdf ? T_SYM : NIL;
-    }
-
-    case 'MENULOAD': {
-      const fArg = args[idx.i++];
-      const fname = fArg && fArg.tag === 'STR' ? fArg.value : '';
-      if (fname) {
-        const base = fname.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '').toUpperCase();
-        session.menuGroups.set(base, { name: base, fileName: fname });
-      }
-      return isCmdf ? T_SYM : NIL;
-    }
-
-    case 'MENUUNLOAD': {
-      const gArg = args[idx.i++];
-      const gname = gArg && gArg.tag === 'STR' ? gArg.value.toUpperCase() : '';
-      if (gname) session.menuGroups.delete(gname);
       return isCmdf ? T_SYM : NIL;
     }
 
@@ -10521,6 +10487,33 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     }
 
     case '-DXFOUT':
+    case 'EXPORT':
+    case '-EXPORT': {
+      const pathArg = args[idx.i++];
+      const rawPath = (pathArg && pathArg.tag === 'STR' && pathArg.value.trim()) ? pathArg.value.trim() : '';
+      if (!rawPath) return isCmdf ? T_SYM : NIL;
+      const extM = rawPath.match(/\.([a-z0-9]+)$/i);
+      const ext = extM ? extM[1].toLowerCase() : '';
+      if (ext !== 'dwg' && ext !== 'dxf') {
+        throw new UnsupportedError(`COMMAND:${cmdName}`, `EXPORT to ".${ext || 'unknown'}" binary format is not implemented in emulator (only .dwg and .dxf are modeled)`);
+      }
+      let targetDb = db;
+      const selIds = collectEntityIdsFromArgs(db, args, idx);
+      if (selIds.length > 0) {
+        const baseName = rawPath.replace(/^.*[\\/]/, '');
+        const pref = rawPath.slice(0, rawPath.length - baseName.length);
+        const subDb = new db.constructor({ name: baseName, prefix: pref, titled: true, clockMs: session.clockMs });
+        for (const id of selIds) {
+          const e = db.getEntityById(id);
+          if (e && !e.deleted) subDb.addEntity(cloneDxfPairs(e.dxf), { space: 'Model' });
+        }
+        targetDb = subDb;
+      }
+      if (ext === 'dwg') session.vfs.writeBytes(rawPath, exportDwg(targetDb, { version: 'AC1015' }));
+      else session.vfs.writeFile(rawPath, exportDxf(targetDb));
+      return isCmdf ? T_SYM : NIL;
+    }
+
     case 'DXFOUT': {
       const outArg = args[idx.i++];
       const outPathRaw = (outArg && outArg.tag === 'STR' && outArg.value.trim()) ? outArg.value.trim() : 'C:\\SDS_VFS\\WORK\\export.dxf';

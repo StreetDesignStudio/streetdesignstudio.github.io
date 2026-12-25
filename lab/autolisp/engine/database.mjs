@@ -2731,7 +2731,11 @@ export class DrawingDatabase {
   }
 
   undoToMark() {
-    const snap = this.undoMarks.pop() || this.undoHistory.pop() || this.undoGroups.pop();
+    let snap = this.undoMarks.pop() || this.undoHistory.pop();
+    if (!snap && this.undoGroups.length > 0) {
+      snap = this.undoGroups.pop();
+      if (this.undoDepth > 0) this.undoDepth--;
+    }
     if (snap) {
       (this.redoHistory ||= []).push(this.takeSnapshot());
       this.restoreSnapshot(snap);
@@ -2739,7 +2743,11 @@ export class DrawingDatabase {
   }
 
   undoLast() {
-    const snap = this.undoHistory.pop() || this.undoGroups.pop();
+    let snap = this.undoHistory.pop();
+    if (!snap && this.undoGroups.length > 0) {
+      snap = this.undoGroups.pop();
+      if (this.undoDepth > 0) this.undoDepth--;
+    }
     if (snap) {
       (this.redoHistory ||= []).push(this.takeSnapshot());
       this.restoreSnapshot(snap);

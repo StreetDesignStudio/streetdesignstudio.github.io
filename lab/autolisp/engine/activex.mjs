@@ -823,14 +823,36 @@ const IMPLEMENTED_VLA_PROPS = new Set([
   'ATTRIBUTES', 'AVAILABLESPACE', 'DATECREATED', 'DATELASTACCESSED', 'DATELASTMODIFIED', 'DRIVE', 'DRIVELETTER',
   'DRIVETYPE', 'FILES', 'FILESYSTEM', 'FREESPACE', 'ISREADY', 'ISROOTFOLDER', 'PARENTFOLDER', 'ROOTFOLDER',
   'SERIALNUMBER', 'SHARENAME', 'SHORTNAME', 'SHORTPATH', 'SIZE', 'SUBFOLDERS', 'TOTALSIZE', 'VOLUMENAME',
-  'COMPAREMODE', 'ITEM', 'MASK', 'MODE', 'BACKGROUNDCOLOR'
+  'COMPAREMODE', 'ITEM', 'MASK', 'MODE', 'BACKGROUNDCOLOR',
+  'DISPLAY', 'PROFILES', 'DRAFTING', 'OPENSAVE', 'OUTPUT', 'SELECTION', 'SYSTEM', 'USER', 'FILES',
+  'ACTIVEPROFILE', 'SUPPORTPATH', 'MODELCROSSHAIRCOLOR', 'LAYOUTCROSSHAIRCOLOR',
+  'GRAPHICSWINMODELBACKGRNDCOLOR', 'GRAPHICSWINLAYOUTBACKGRNDCOLOR', 'TEXTWINBACKGRNDCOLOR', 'TEXTWINTEXTCOLOR',
+  'AUTOSNAPMARKERCOLOR', 'AUTOTRACKINGVECCOLOR', 'AUTOSNAPMARKERSIZE', 'PRINTERSTYLESHEETPATH',
+  'PRINTERCONFIGPATH', 'PRINTERDESCPATH', 'TEMPLATEDWGPATH', 'TOOLPALETTEPATH', 'DEFAULTOUTPUTDEVICE',
+  'SAVEASTYPE', 'LAYOUTDISPLAYPAPER', 'LAYOUTDISPLAYMARGINS', 'LAYOUTSHOWPLOTSETUP',
+  'LAYOUTCREATEVIEWPORT', 'DISPLAYLAYOUTTABS'
 ]);
+
+const isVlaClassMismatch = (err) => (
+  err instanceof UnsupportedError && /^VLA-(?!SENDCOMMAND\b)/i.test(String(err.feature || ''))
+);
+
+const parseObjId = (v) => {
+  const raw = v?.tag === 'VARIANT' ? v.value : v;
+  if (raw?.tag === 'STR') {
+    const s = raw.value.trim();
+    if (/^0x[0-9a-f]+$/i.test(s)) return parseInt(s, 16);
+    const n = Number(s);
+    if (Number.isFinite(n)) return Math.trunc(n);
+  }
+  return Math.trunc(numVal(raw));
+};
 
 export function vlaGetProperty(session, obj, propName, rawMode = false, extraArgs = []) {
   try {
     return vlaGetPropertyImpl(session, obj, propName, rawMode, extraArgs);
   } catch (err) {
-    if (err instanceof UnsupportedError && IMPLEMENTED_VLA_PROPS.has(String(propName).toUpperCase())) {
+    if (isVlaClassMismatch(err) && IMPLEMENTED_VLA_PROPS.has(String(propName).toUpperCase())) {
       throw new LispError(`ActiveX Server returned the error: unknown name: ${propName}`);
     }
     throw err;
@@ -2730,7 +2752,7 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
   try {
     return vlaPutPropertyImpl(session, obj, propName, val, extraArgs);
   } catch (err) {
-    if (err instanceof UnsupportedError && IMPLEMENTED_VLA_PROPS.has(String(propName).toUpperCase())) {
+    if (isVlaClassMismatch(err) && IMPLEMENTED_VLA_PROPS.has(String(propName).toUpperCase())) {
       throw new LispError(`ActiveX Server returned the error: unknown name: ${propName}`);
     }
     throw err;
@@ -4762,7 +4784,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
   try {
     return vlaInvokeMethodImpl(session, obj, methodName, args, rawMode);
   } catch (err) {
-    if (err instanceof UnsupportedError && IMPLEMENTED_VLA_METHODS.has(String(methodName).toUpperCase())) {
+    if (isVlaClassMismatch(err) && IMPLEMENTED_VLA_METHODS.has(String(methodName).toUpperCase())) {
       throw new LispError(`ActiveX Server returned the error: unknown name: ${methodName}`);
     }
     throw err;
@@ -5413,7 +5435,7 @@ function vlaInvokeMethodImpl(session, obj, methodName, args, rawMode = false) {
       throw new LispError(`Automation Error. Invalid handle: ${h}`);
     }
     if (m === 'OBJECTIDTOOBJECT' || m === 'OBJECTIDTOOBJECT32') {
-      const oid = Math.trunc(numVal(args[0]));
+      const oid = parseObjId(args[0]);
       const docOpt = { docRef: obj.ref };
       const rec = db.entityMap?.get(oid) || db.getEntityById(oid);
       if (rec) return wrapDbRecordAsVla(rec, docOpt);
@@ -7631,16 +7653,32 @@ function vlaInvokeMethodImpl(session, obj, methodName, args, rawMode = false) {
         const found = lines.find(l => l.index === lineIdx);
         return makeInt(found ? (found.leaderIndex ?? 0) : 0);
       }
-      case 'SETBLOCKATTRIBUTEVALUE': {
+      case 'SETBLOCKATTRIBUTEVALUE':
+      case 'SETBLOCKATTRIBUTEVALUE32': {
         assertUnlocked(db, ent, 'SetBlockAttributeValue');
-        const attId = String(isNum(args[0]) ? Math.trunc(args[0].value) : strVal(args[0]));
-        const val = strVal(args[1]);
+        if (type === 'ACAD_TABLE') {
+          const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), aid = String(parseObjId(args[2])), val = comStrVal(args[3]);
+          const td = (ent.tableData ||= { cells: {} });
+          if (!td.cells[r]) td.cells[r] = {};
+          td.cells[r][c] = { ...(td.cells[r][c] || {}), blockAttrs: { ...(td.cells[r][c]?.blockAttrs || {}), [aid]: val } };
+          db.modified = true;
+          return NIL;
+        }
+        if (type !== 'MULTILEADER') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const attId = String(parseObjId(args[0]));
+        const val = comStrVal(args[1]);
         ((ent.mlProps ||= {}).blockAtts ||= {})[attId] = val;
         db.modified = true;
         return NIL;
       }
-      case 'GETBLOCKATTRIBUTEVALUE': {
-        const attId = String(isNum(args[0]) ? Math.trunc(args[0].value) : strVal(args[0]));
+      case 'GETBLOCKATTRIBUTEVALUE':
+      case 'GETBLOCKATTRIBUTEVALUE32': {
+        if (type === 'ACAD_TABLE') {
+          const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), aid = String(parseObjId(args[2]));
+          return makeStr(ent.tableData?.cells?.[r]?.[c]?.blockAttrs?.[aid] || '');
+        }
+        if (type !== 'MULTILEADER') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const attId = String(parseObjId(args[0]));
         return makeStr(ent.mlProps?.blockAtts?.[attId] ?? '');
       }
       case 'SETDOGLEGDRECTION':
@@ -8450,19 +8488,23 @@ function vlaInvokeMethodImpl(session, obj, methodName, args, rawMode = false) {
         const r = Math.trunc(numVal(args[0]));
         return makeInt(ent.tableData?.rowTypes?.[r] ?? (r === 0 ? 2 : 1));
       }
+      case 'SETDATAFORMAT':
       case 'SETCELLFORMAT': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
-        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), fmt = strVal(args[2]);
-        const td = ent.tableData;
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const fmt = strVal(args.length >= 4 ? args[3] : args[2]);
+        const td = (ent.tableData ||= { cells: {} });
         if (!td.cells[r]) td.cells[r] = {};
-        td.cells[r][c] = { ...(td.cells[r][c] || {}), format: fmt };
+        td.cells[r][c] = { ...(td.cells[r][c] || {}), format: fmt, dataFormat: fmt };
         db.modified = true;
         return NIL;
       }
+      case 'GETDATAFORMAT':
       case 'GETCELLFORMAT': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
         const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
-        return makeStr(ent.tableData?.cells?.[r]?.[c]?.format || '');
+        const cell = ent.tableData?.cells?.[r]?.[c];
+        return makeStr(cell?.dataFormat ?? cell?.format ?? '');
       }
       case 'SETCELLTYPE': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
@@ -8701,7 +8743,7 @@ function vlaInvokeMethodImpl(session, obj, methodName, args, rawMode = false) {
       case 'SETFIELDID32': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
         const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
-        const fid = Math.trunc(numVal(args.length >= 4 ? args[3] : args[2]));
+        const fid = parseObjId(args.length >= 4 ? args[3] : args[2]);
         const td = (ent.tableData ||= { cells: {} });
         if (!td.cells[r]) td.cells[r] = {};
         td.cells[r][c] = { ...(td.cells[r][c] || {}), fieldId: fid };
@@ -8850,7 +8892,7 @@ function vlaInvokeMethodImpl(session, obj, methodName, args, rawMode = false) {
       case 'SETBLOCKTABLERECORDID32': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
         const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
-        const bid = Math.trunc(numVal(m === 'SETBLOCKTABLERECORDID2' && args.length >= 4 ? args[3] : args[2]));
+        const bid = parseObjId(m === 'SETBLOCKTABLERECORDID2' && args.length >= 4 ? args[3] : args[2]);
         const td = (ent.tableData ||= { cells: {} });
         if (!td.cells[r]) td.cells[r] = {};
         td.cells[r][c] = { ...(td.cells[r][c] || {}), blockId: bid, cellType: 2 };
@@ -8883,39 +8925,6 @@ function vlaInvokeMethodImpl(session, obj, methodName, args, rawMode = false) {
         if (args[2]?.tag === 'SYM') session.evaluator.setSymbol(args[2].name, makeInt(cell.dataType ?? 4));
         if (args[3]?.tag === 'SYM') session.evaluator.setSymbol(args[3].name, makeInt(cell.unitType ?? 0));
         return NIL;
-      }
-      case 'SETDATAFORMAT':
-      case 'SETCELLFORMAT': {
-        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
-        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
-        const fmt = strVal(args.length >= 4 ? args[3] : args[2]);
-        const td = (ent.tableData ||= { cells: {} });
-        if (!td.cells[r]) td.cells[r] = {};
-        td.cells[r][c] = { ...(td.cells[r][c] || {}), dataFormat: fmt };
-        db.modified = true;
-        return NIL;
-      }
-      case 'GETDATAFORMAT':
-      case 'GETCELLFORMAT': {
-        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
-        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
-        return makeStr(ent.tableData?.cells?.[r]?.[c]?.dataFormat ?? '');
-      }
-      case 'SETBLOCKATTRIBUTEVALUE':
-      case 'SETBLOCKATTRIBUTEVALUE32': {
-        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
-        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), aid = String(Math.trunc(numVal(args[2]))), val = strVal(args[3]);
-        const td = (ent.tableData ||= { cells: {} });
-        if (!td.cells[r]) td.cells[r] = {};
-        td.cells[r][c] = { ...(td.cells[r][c] || {}), blockAttrs: { ...(td.cells[r][c]?.blockAttrs || {}), [aid]: val } };
-        db.modified = true;
-        return NIL;
-      }
-      case 'GETBLOCKATTRIBUTEVALUE':
-      case 'GETBLOCKATTRIBUTEVALUE32': {
-        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
-        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), aid = String(Math.trunc(numVal(args[2])));
-        return makeStr(ent.tableData?.cells?.[r]?.[c]?.blockAttrs?.[aid] || '');
       }
       case 'MOVETOTOP':
       case 'MOVETOBOTTOM':

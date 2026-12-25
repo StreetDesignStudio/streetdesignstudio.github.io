@@ -4363,7 +4363,7 @@ export function registerCoreBuiltins(env, session) {
   });
 
   // Modern AutoCAD 2012+ Object Property API: getpropertyvalue / setpropertyvalue / ispropertyreadonly / dumpallproperties
-  const READONLY_PROPS = new Set(['HANDLE', 'CLASSNAME', 'OBJECTID', 'AREA', 'LENGTH', 'CIRCUMFERENCE', 'DIAMETER', 'ARCLENGTH', 'TOTALANGLE', 'MEASUREMENT', 'BLOCKTABLERECORD', 'ISDYNAMICBLOCK']);
+  const READONLY_PROPS = new Set(['HANDLE', 'CLASSNAME', 'OBJECTID', 'AREA', 'LENGTH', 'CIRCUMFERENCE', 'DIAMETER', 'ARCLENGTH', 'TOTALANGLE', 'MEASUREMENT', 'BLOCKTABLERECORD', 'ISDYNAMICBLOCK', 'ISANONYMOUS', 'ISLAYOUT', 'ISFROMEXTERNALREFERENCE']);
   const resolveObjPropRead = (ent, propPath) => {
     const db = session.db;
     const type = ent.isTableRecord ? ent.tableType : getDxfValue(ent.dxf, 0);
@@ -4412,6 +4412,80 @@ export function registerCoreBuiltins(env, session) {
       case 'DIMSE2': {
         if (type === 'DIMSTYLE') return makeInt(getDxfValue(ent.dxf, 76) ?? (db.getSysvar('DIMSE2') ?? 0));
         return makeInt(ent.dimProps?.dimse2 ?? (db.getSysvar('DIMSE2') ?? 0));
+      }
+      case 'DESCRIPTION':
+      case 'COMMENTS': {
+        if (type === 'LAYER') return makeStr(ent.description || '');
+        if (type === 'BLOCK') return makeStr(ent.comments || '');
+        if (type === 'LTYPE') return makeStr(getDxfValue(ent.dxf, 3) || '');
+        throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+      }
+      case 'ISFROZEN': {
+        if (type !== 'LAYER') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeInt(((getDxfValue(ent.dxf, 70) || 0) & 1) ? 1 : 0);
+      }
+      case 'ISLOCKED': {
+        if (type !== 'LAYER') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeInt(((getDxfValue(ent.dxf, 70) || 0) & 4) ? 1 : 0);
+      }
+      case 'ISOFF': {
+        if (type !== 'LAYER') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeInt((getDxfValue(ent.dxf, 62) ?? 7) < 0 ? 1 : 0);
+      }
+      case 'ISPLOTTABLE': {
+        if (type !== 'LAYER') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeInt((getDxfValue(ent.dxf, 290) ?? 1) !== 0 ? 1 : 0);
+      }
+      case 'PLOTSTYLENAME': return makeStr(ent.plotStyleName || getDxfValue(ent.dxf, 390) || 'Color_7');
+      case 'FILENAME':
+      case 'FONTFILE': {
+        if (type !== 'STYLE') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeStr(getDxfValue(ent.dxf, 3) || 'txt.shx');
+      }
+      case 'BIGFONTFILE': {
+        if (type !== 'STYLE') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeStr(getDxfValue(ent.dxf, 4) || '');
+      }
+      case 'TEXTSIZE': {
+        if (type !== 'STYLE') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeReal(getDxfValue(ent.dxf, 40) ?? 0.0);
+      }
+      case 'XSCALE': {
+        if (type !== 'STYLE') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeReal(getDxfValue(ent.dxf, 41) ?? 1.0);
+      }
+      case 'OBLIQUINGANGLE':
+      case 'OBLIQUEANGLE': {
+        if (type !== 'STYLE') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeReal(getDxfValue(ent.dxf, 50) ?? 0.0);
+      }
+      case 'PATTERNLENGTH': {
+        if (type !== 'LTYPE') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeReal(getDxfValue(ent.dxf, 40) ?? 0.0);
+      }
+      case 'ISANONYMOUS': {
+        if (type !== 'BLOCK') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeInt((((getDxfValue(ent.dxf, 70) || 0) & 1) || String(ent.name || '').startsWith('*')) ? 1 : 0);
+      }
+      case 'ISLAYOUT': {
+        if (type !== 'BLOCK') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeInt(ent.isLayout ? 1 : 0);
+      }
+      case 'ISFROMEXTERNALREFERENCE': {
+        if (type !== 'BLOCK') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeInt((ent.isXref || ((getDxfValue(ent.dxf, 70) || 0) & 4)) ? 1 : 0);
+      }
+      case 'PATHNAME': {
+        if (type !== 'BLOCK') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeStr(ent.xrefPath || getDxfValue(ent.dxf, 1) || '');
+      }
+      case 'EXPLODABLE': {
+        if (type !== 'BLOCK') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeInt(ent.explodable === false ? 0 : 1);
+      }
+      case 'UNITS': {
+        if (type !== 'BLOCK') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeInt(ent.units ?? (db.getSysvar('INSUNITS') ?? 0));
       }
       case 'LAYER':
       case 'LAYERID': return makeStr(getDxfValue(ent.dxf, 8) || '0');
@@ -4626,6 +4700,79 @@ export function registerCoreBuiltins(env, session) {
       case 'TAG': {
         if (type !== 'ATTRIB' && type !== 'ATTDEF') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
         setPair(2, strVal(val));
+        break;
+      }
+      case 'DESCRIPTION':
+      case 'COMMENTS': {
+        const s = strVal(val);
+        if (type === 'LAYER') ent.description = s;
+        else if (type === 'BLOCK') ent.comments = s;
+        else if (type === 'LTYPE') setPair(3, s);
+        else throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        break;
+      }
+      case 'ISFROZEN': {
+        if (type !== 'LAYER') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        const on = isNum(val) ? val.value !== 0 : isTruthy(val);
+        const fl = getDxfValue(ent.dxf, 70) || 0;
+        setPair(70, on ? (fl | 1) : (fl & ~1));
+        break;
+      }
+      case 'ISLOCKED': {
+        if (type !== 'LAYER') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        const on = isNum(val) ? val.value !== 0 : isTruthy(val);
+        const fl = getDxfValue(ent.dxf, 70) || 0;
+        setPair(70, on ? (fl | 4) : (fl & ~4));
+        break;
+      }
+      case 'ISOFF': {
+        if (type !== 'LAYER') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        const off = isNum(val) ? val.value !== 0 : isTruthy(val);
+        const c = Math.abs(getDxfValue(ent.dxf, 62) ?? 7) || 7;
+        setPair(62, off ? -c : c);
+        break;
+      }
+      case 'ISPLOTTABLE': {
+        if (type !== 'LAYER') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        const on = isNum(val) ? val.value !== 0 : isTruthy(val);
+        setPair(290, on ? 1 : 0);
+        break;
+      }
+      case 'FILENAME':
+      case 'FONTFILE': {
+        if (type !== 'STYLE') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        setPair(3, strVal(val));
+        break;
+      }
+      case 'BIGFONTFILE': {
+        if (type !== 'STYLE') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        setPair(4, strVal(val));
+        break;
+      }
+      case 'TEXTSIZE': {
+        if (type !== 'STYLE') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        setPair(40, numVal(val));
+        break;
+      }
+      case 'XSCALE': {
+        if (type !== 'STYLE') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        setPair(41, numVal(val));
+        break;
+      }
+      case 'OBLIQUINGANGLE':
+      case 'OBLIQUEANGLE': {
+        if (type !== 'STYLE') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        setPair(50, numVal(val));
+        break;
+      }
+      case 'EXPLODABLE': {
+        if (type !== 'BLOCK') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        ent.explodable = isNum(val) ? val.value !== 0 : isTruthy(val);
+        break;
+      }
+      case 'UNITS': {
+        if (type !== 'BLOCK') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        ent.units = Math.trunc(numVal(val));
         break;
       }
       case 'DIMENSIONTEXT':
