@@ -2876,7 +2876,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case '-INSERT':
     case 'INSERT': {
-      let rawName = args[idx.i++]?.value;
+      const rawArg = args[idx.i++];
+      let rawName = rawArg?.tag === 'STR' ? rawArg.value : (isNum(rawArg) ? String(rawArg.value) : '');
       if (!rawName) return isCmdf ? T_SYM : NIL;
       let explodeOnInsert = false;
       if (rawName.startsWith('*')) {
@@ -6490,15 +6491,18 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case 'LAYOUT':
     case '-LAYOUT': {
+      const argToName = (a) => a?.tag === 'STR' ? a.value : (isNum(a) ? String(a.value) : '');
       const sub = idx.i < args.length && args[idx.i]?.tag === 'STR' ? normToken(args[idx.i++]) : 'N';
       if (sub === 'N' || sub === 'NEW') {
-        const nm = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : `Layout${db.layouts.size}`;
+        const nm = argToName(args[idx.i]) ? argToName(args[idx.i++]) : `Layout${db.layouts.size}`;
         db.ensureLayout(nm);
       } else if (sub === 'S' || sub === 'SET') {
-        const nm = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : 'Model';
-        db.setSysvar('CTAB', nm);
+        const nm = argToName(args[idx.i]) ? argToName(args[idx.i++]) : 'Model';
+        const foundLay = [...db.layouts.values()].find(l => l.name.toUpperCase() === nm.toUpperCase());
+        if (foundLay) db.setSysvar('CTAB', foundLay.name);
+        else session.print(`\nLayout "${nm}" not found.`);
       } else if (sub === 'D' || sub === 'DELETE') {
-        const nm = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+        const nm = argToName(args[idx.i]) ? argToName(args[idx.i++]) : '';
         if (nm && nm.toUpperCase() !== 'MODEL') {
           for (const k of [...db.layouts.keys()]) if (k.toUpperCase() === nm.toUpperCase()) db.layouts.delete(k);
           for (const e of db.entities) {
@@ -6506,8 +6510,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           }
         }
       } else if (sub === 'R' || sub === 'RENAME') {
-        const oldNm = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
-        const newNm = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+        const oldNm = argToName(args[idx.i]) ? argToName(args[idx.i++]) : '';
+        const newNm = argToName(args[idx.i]) ? argToName(args[idx.i++]) : '';
         const rec = [...db.layouts.values()].find(l => l.name.toUpperCase() === oldNm.toUpperCase());
         if (rec && newNm && rec.name.toUpperCase() !== 'MODEL') {
           const oldUpper = rec.name.toUpperCase();
@@ -6556,7 +6560,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     }
 
     case 'HATCHTOBACK': {
-      let minOrder = Math.min(0, ...db.entities.map(e => e.drawOrder));
+      let minOrder = 0;
+      for (const e of db.entities) if (e.drawOrder < minOrder) minOrder = e.drawOrder;
       for (const e of db.getTopLevelEntities()) {
         if (getDxfValue(e.dxf, 0) === 'HATCH') e.drawOrder = --minOrder;
       }
@@ -8511,29 +8516,6 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       return chainIfNextCmd();
     }
 
-    case 'SHADEMODE':
-    case 'VSCURRENT': {
-      const tok = idx.i < args.length ? normToken(args[idx.i++]) : '';
-      const modeMap = {
-        '2': ['2dWireframe', 3], '2D': ['2dWireframe', 3], '2DWIREFRAME': ['2dWireframe', 3],
-        '3': ['Wireframe', 3], '3D': ['Wireframe', 3], '3DWIREFRAME': ['Wireframe', 3], 'W': ['Wireframe', 3], 'WIREFRAME': ['Wireframe', 3],
-        'H': ['Hidden', 2], 'HIDDEN': ['Hidden', 2], '3DHIDDEN': ['Hidden', 2],
-        'F': ['Flat', 0], 'FLAT': ['Flat', 0], 'G': ['Gouraud', 1], 'GOURAUD': ['Gouraud', 1],
-        'L': ['Flat+Edges', 0], 'O': ['Gouraud+Edges', 1],
-        'C': ['Conceptual', 1], 'CONCEPTUAL': ['Conceptual', 1],
-        'R': ['Realistic', 1], 'REALISTIC': ['Realistic', 1],
-        'S': ['Shaded', 1], 'SHADED': ['Shaded', 1],
-        'E': ['Shaded with edges', 0], 'X': ['X-Ray', 1], 'X-RAY': ['X-Ray', 1]
-      };
-      const entry = modeMap[tok];
-      if (entry) {
-        db.sysvars.set('VSCURRENT', entry[0]);
-        db.setSysvar('SHADEDGE', entry[1]);
-        db.modified = true;
-      }
-      return isCmdf ? T_SYM : NIL;
-    }
-
     case '-REVCLOUD':
     case 'REVCLOUD': {
       const lay = db.getSysvar('CLAYER') || '0';
@@ -10223,9 +10205,26 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case 'SHADEMODE':
     case 'VSCURRENT': {
-      const vs = (idx.i < args.length && args[idx.i]?.tag === 'STR' && args[idx.i].value) ? args[idx.i++].value : '2DWireframe';
-      db.setSysvar('VSSTYLE', vs);
+      const rawVs = (idx.i < args.length && args[idx.i]?.tag === 'STR' && args[idx.i].value) ? args[idx.i++].value : '2DWireframe';
+      const tok = rawVs.replace(/^['._]+/, '').toUpperCase();
+      const modeMap = {
+        '2': ['2dWireframe', 3], '2D': ['2dWireframe', 3], '2DWIREFRAME': ['2dWireframe', 3],
+        '3': ['Wireframe', 3], '3D': ['Wireframe', 3], '3DWIREFRAME': ['Wireframe', 3], 'W': ['Wireframe', 3], 'WIREFRAME': ['Wireframe', 3],
+        'H': ['Hidden', 2], 'HIDDEN': ['Hidden', 2], '3DHIDDEN': ['Hidden', 2],
+        'F': ['Flat', 0], 'FLAT': ['Flat', 0], 'G': ['Gouraud', 1], 'GOURAUD': ['Gouraud', 1],
+        'L': ['Flat+Edges', 0], 'O': ['Gouraud+Edges', 1],
+        'C': ['Conceptual', 1], 'CONCEPTUAL': ['Conceptual', 1],
+        'R': ['Realistic', 1], 'REALISTIC': ['Realistic', 1],
+        'S': ['Shaded', 1], 'SHADED': ['Shaded', 1],
+        'E': ['Shaded with edges', 0], 'X': ['X-Ray', 1], 'X-RAY': ['X-Ray', 1]
+      };
+      const entry = modeMap[tok];
+      db.setSysvar('VSSTYLE', rawVs);
+      db.sysvars.set('VSCURRENT', entry ? entry[0] : rawVs);
+      if (entry) db.setSysvar('SHADEDGE', entry[1]);
+      db.modified = true;
       return isCmdf ? T_SYM : NIL;
     }
 

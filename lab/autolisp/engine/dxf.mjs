@@ -109,7 +109,10 @@ function collapsePointTriples(rawPairs, entityType) {
 }
 
 export function importDxf(text, dbOpts = {}) {
-  const db = new DrawingDatabase(dbOpts);
+  const effectiveOpts = (dbOpts.titled === undefined && dbOpts.name && !/^drawing\d*\.dwg$/i.test(String(dbOpts.name)))
+    ? { ...dbOpts, titled: true }
+    : dbOpts;
+  const db = new DrawingDatabase(effectiveOpts);
   const lines = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
   const pairs = [];
   for (let i = 0; i + 1 < lines.length; i += 2) {

@@ -469,7 +469,10 @@ export function importDwg(bytesOrAb, dbOpts = {}) {
     if (e?.message) warnings.push(e.message);
   });
 
-  const db = new DrawingDatabase(dbOpts);
+  const effectiveOpts = (dbOpts.titled === undefined && dbOpts.name && !/^drawing\d*\.dwg$/i.test(String(dbOpts.name)))
+    ? { ...dbOpts, titled: true }
+    : dbOpts;
+  const db = new DrawingDatabase(effectiveOpts);
   db.dwgSourceVersion = doc.header?.version ?? null;
   db.dwgImportWarnings = warnings;
 

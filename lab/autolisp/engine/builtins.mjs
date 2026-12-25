@@ -501,13 +501,25 @@ export function registerCoreBuiltins(env, session) {
   });
   def('MIN', (args) => {
     if (args.length === 0) return makeInt(0);
-    const isFloat = args.some(a => a.tag === 'REAL');
-    return makeRealOrInt(Math.min(...args.map(a => numVal(a, 'min'))), isFloat);
+    let isFloat = false;
+    let best = Infinity;
+    for (let i = 0; i < args.length; i++) {
+      if (args[i]?.tag === 'REAL') isFloat = true;
+      const v = numVal(args[i], 'min');
+      if (v < best) best = v;
+    }
+    return makeRealOrInt(best, isFloat);
   });
   def('MAX', (args) => {
     if (args.length === 0) return makeInt(0);
-    const isFloat = args.some(a => a.tag === 'REAL');
-    return makeRealOrInt(Math.max(...args.map(a => numVal(a, 'max'))), isFloat);
+    let isFloat = false;
+    let best = -Infinity;
+    for (let i = 0; i < args.length; i++) {
+      if (args[i]?.tag === 'REAL') isFloat = true;
+      const v = numVal(args[i], 'max');
+      if (v > best) best = v;
+    }
+    return makeRealOrInt(best, isFloat);
   });
   def('MINUSP', ([a]) => numVal(a) < 0 ? T_SYM : NIL);
   def('ZEROP', ([a]) => numVal(a) === 0 ? T_SYM : NIL);
@@ -664,10 +676,12 @@ export function registerCoreBuiltins(env, session) {
         if (a.tag !== 'CONS') { tail = a; break; }
         const { items, tail: t } = listToArrayAllowImproper(a);
         if (out.length + items.length > 500000) throw new LispError('append: list length limit exceeded');
-        out.push(...items);
+        for (let j = 0; j < items.length; j++) out.push(items[j]);
         tail = t ?? NIL;
       } else {
-        out.push(...listToArray(a));
+        const items = listToArray(a);
+        if (out.length + items.length > 500000) throw new LispError('append: list length limit exceeded');
+        for (let j = 0; j < items.length; j++) out.push(items[j]);
       }
     }
     let res = tail;
@@ -732,7 +746,8 @@ export function registerCoreBuiltins(env, session) {
     const f = session.evaluator.resolveCallable(fn);
     const arrs = lists.map(l => isNil(l) ? [] : listToArray(l));
     if (arrs.length === 0) return NIL;
-    const len = Math.min(...arrs.map(a => a.length));
+    let len = arrs[0].length;
+    for (let i = 1; i < arrs.length; i++) if (arrs[i].length < len) len = arrs[i].length;
     const out = [];
     for (let i = 0; i < len; i++) {
       out.push(await session.evaluator.applyFn(f, arrs.map(a => a[i]), 'MAPCAR'));
@@ -2165,7 +2180,8 @@ export function registerCoreBuiltins(env, session) {
   def('VL-SOME', async ([pred, ...lists]) => {
     const f = pred.tag === 'SYM' ? env.get(pred.name) : pred;
     const arrs = lists.map(l => isNil(l) ? [] : listToArray(l));
-    const len = Math.min(...arrs.map(a => a.length));
+    let len = arrs[0].length;
+    for (let i = 1; i < arrs.length; i++) if (arrs[i].length < len) len = arrs[i].length;
     for (let i = 0; i < len; i++) {
       const r = await session.evaluator.applyFn(f, arrs.map(a => a[i]), 'VL-SOME');
       if (isTruthy(r)) return r;
@@ -2175,7 +2191,8 @@ export function registerCoreBuiltins(env, session) {
   def('VL-EVERY', async ([pred, ...lists]) => {
     const f = pred.tag === 'SYM' ? env.get(pred.name) : pred;
     const arrs = lists.map(l => isNil(l) ? [] : listToArray(l));
-    const len = Math.min(...arrs.map(a => a.length));
+    let len = arrs[0].length;
+    for (let i = 1; i < arrs.length; i++) if (arrs[i].length < len) len = arrs[i].length;
     for (let i = 0; i < len; i++) {
       const r = await session.evaluator.applyFn(f, arrs.map(a => a[i]), 'VL-EVERY');
       if (isNil(r)) return NIL;
@@ -2671,9 +2688,21 @@ export function registerCoreBuiltins(env, session) {
   });
   def('VL-EXIT-WITH-VALUE', ([val]) => val ?? NIL);
   // Official Autodesk Express Tools error/sysvar/undo helpers
+  const restoreAcetErrorRecord = (rec) => {
+    if (!rec) return;
+    for (const [nm, val] of rec.saved) {
+      try { session.db.setSysvar(nm, val); } catch { /* ignore read-only */ }
+    }
+    if (rec.undoStarted && session.db.undoDepth > 0) session.db.endUndoGroup();
+    if (rec.prevError !== undefined) {
+      session.evaluator.env.set('*ERROR*', rec.prevError);
+      session.evaluator.errorFrameDepth = rec.prevErrDepth ?? -1;
+    }
+  };
   def('ACET-ERROR-INIT', ([specList]) => {
     const saved = [];
     let undoStarted = false;
+    let customErrExpr = null;
     if (specList && !isNil(specList) && specList.tag === 'CONS') {
       const items = listToArray(specList);
       const svList = items[0];
@@ -2694,16 +2723,34 @@ export function registerCoreBuiltins(env, session) {
         session.db.beginUndoGroup();
         undoStarted = true;
       }
+      if (items[2] && !isNil(items[2])) customErrExpr = items[2];
     }
-    session.acetErrorStack.push({ saved, undoStarted });
+    const prevError = session.evaluator.env.get('*ERROR*');
+    const prevErrDepth = session.evaluator.errorFrameDepth;
+    const rec = { saved, undoStarted, customErrExpr, prevError, prevErrDepth };
+    session.acetErrorStack.push(rec);
+    const acetErrHandler = {
+      tag: 'SUBR',
+      name: 'ACET-ERROR-HANDLER',
+      special: false,
+      fn: async ([msg]) => {
+        const idx = session.acetErrorStack.lastIndexOf(rec);
+        if (idx >= 0) session.acetErrorStack.splice(idx, 1);
+        if (rec.customErrExpr) {
+          try { await session.evaluator.evalNode(rec.customErrExpr); } catch { /* ignore cleanup error */ }
+        }
+        restoreAcetErrorRecord(rec);
+        const m = msg?.tag === 'STR' ? msg.value : '';
+        if (m && !/cancel|quit|exit/i.test(m)) session.print(`\n; error: ${m}`);
+        return NIL;
+      }
+    };
+    session.evaluator.setSymbol('*ERROR*', acetErrHandler);
     return T_SYM;
   });
   def('ACET-ERROR-RESTORE', () => {
     const rec = session.acetErrorStack.pop();
-    if (rec) {
-      for (const [nm, val] of rec.saved) session.db.setSysvar(nm, val);
-      if (rec.undoStarted && session.db.undoDepth > 0) session.db.endUndoGroup();
-    }
+    restoreAcetErrorRecord(rec);
     return NIL;
   });
   def('ACET-UCS-GET', ([nameArg]) => {
@@ -2965,14 +3012,19 @@ export function registerCoreBuiltins(env, session) {
     return makePickset([...new Set(ids)]);
   });
   def('ACET-SS-UNION', (args) => {
-    const ids = [];
+    const ids = new Set();
     for (const a of args) {
-      if (a && a.tag === 'PICKSET') ids.push(...a.ids);
-      else if (a && a.tag === 'CONS') {
-        for (const item of listToArray(a)) if (item && item.tag === 'PICKSET') ids.push(...item.ids);
+      if (a && a.tag === 'PICKSET') {
+        for (let i = 0; i < a.ids.length; i++) ids.add(a.ids[i]);
+      } else if (a && a.tag === 'CONS') {
+        for (const item of listToArray(a)) {
+          if (item && item.tag === 'PICKSET') {
+            for (let i = 0; i < item.ids.length; i++) ids.add(item.ids[i]);
+          }
+        }
       }
     }
-    return makePickset([...new Set(ids)]);
+    return makePickset([...ids]);
   });
   def('ACET-SS-INTERSECTION', (args) => {
     const sets = [];
@@ -4311,10 +4363,10 @@ export function registerCoreBuiltins(env, session) {
   });
 
   // Modern AutoCAD 2012+ Object Property API: getpropertyvalue / setpropertyvalue / ispropertyreadonly / dumpallproperties
-  const READONLY_PROPS = new Set(['HANDLE', 'CLASSNAME', 'OBJECTID', 'AREA', 'LENGTH', 'CIRCUMFERENCE', 'DIAMETER', 'ARCLENGTH', 'TOTALANGLE', 'MEASUREMENT']);
+  const READONLY_PROPS = new Set(['HANDLE', 'CLASSNAME', 'OBJECTID', 'AREA', 'LENGTH', 'CIRCUMFERENCE', 'DIAMETER', 'ARCLENGTH', 'TOTALANGLE', 'MEASUREMENT', 'BLOCKTABLERECORD', 'ISDYNAMICBLOCK']);
   const resolveObjPropRead = (ent, propPath) => {
     const db = session.db;
-    const type = getDxfValue(ent.dxf, 0);
+    const type = ent.isTableRecord ? ent.tableType : getDxfValue(ent.dxf, 0);
     const parts = propPath.toUpperCase().split('/');
     const p0 = parts[0];
     const axis = parts[1];
@@ -4326,6 +4378,41 @@ export function registerCoreBuiltins(env, session) {
       return jsToPoint(pt);
     };
     switch (p0) {
+      case 'BLOCKTABLERECORD': {
+        if (type !== 'INSERT') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        const bname = String(getDxfValue(ent.dxf, 2) || '');
+        const blkRec = db.tables.BLOCK.get(bname.toUpperCase());
+        if (!blkRec) throw new LispError(`getpropertyvalue: block record "${bname}" not found`);
+        if (axis === 'NAME') return makeStr(blkRec.name || bname);
+        if (axis === 'ORIGIN') return jsToPoint(blkRec.basePoint || getDxfValue(blkRec.dxf, 10) || [0, 0, 0]);
+        return makeEname(blkRec.id);
+      }
+      case 'ORIGIN': {
+        if (type === 'BLOCK') return pickAxis(ent.basePoint || getDxfValue(ent.dxf, 10) || [0, 0, 0]);
+        if (type === 'UCS') return pickAxis(ent.org || getDxfValue(ent.dxf, 10) || [0, 0, 0]);
+        return pickAxis(getDxfValue(ent.dxf, 10) || [0, 0, 0]);
+      }
+      case 'ISDYNAMICBLOCK': {
+        if (type === 'BLOCK') return makeInt(ent.isDynamic ? 1 : 0);
+        if (type === 'INSERT') {
+          const bname = String(ent.effectiveName || getDxfValue(ent.dxf, 2) || '');
+          const blkRec = db.tables.BLOCK.get(bname.toUpperCase());
+          return makeInt((ent.dynamicProps?.length > 0 || blkRec?.isDynamic) ? 1 : 0);
+        }
+        throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+      }
+      case 'TAG': {
+        if (type !== 'ATTRIB' && type !== 'ATTDEF') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeStr(getDxfValue(ent.dxf, 2) || '');
+      }
+      case 'DIMSE1': {
+        if (type === 'DIMSTYLE') return makeInt(getDxfValue(ent.dxf, 75) ?? (db.getSysvar('DIMSE1') ?? 0));
+        return makeInt(ent.dimProps?.dimse1 ?? (db.getSysvar('DIMSE1') ?? 0));
+      }
+      case 'DIMSE2': {
+        if (type === 'DIMSTYLE') return makeInt(getDxfValue(ent.dxf, 76) ?? (db.getSysvar('DIMSE2') ?? 0));
+        return makeInt(ent.dimProps?.dimse2 ?? (db.getSysvar('DIMSE2') ?? 0));
+      }
       case 'LAYER':
       case 'LAYERID': return makeStr(getDxfValue(ent.dxf, 8) || '0');
       case 'COLOR': return makeStr(String(getDxfValue(ent.dxf, 62) ?? 'ByLayer'));
@@ -4417,6 +4504,24 @@ export function registerCoreBuiltins(env, session) {
       case 'NAME': return makeStr(ent.effectiveName || getDxfValue(ent.dxf, 2) || '');
       case 'SCALEFACTORS': return pickAxis([getDxfValue(ent.dxf, 41) ?? 1, getDxfValue(ent.dxf, 42) ?? 1, getDxfValue(ent.dxf, 43) ?? 1]);
       case 'NORMAL': return pickAxis(getDxfValue(ent.dxf, 210) || [0, 0, 1]);
+      case 'VISIBILITYEDGE1':
+      case 'VISIBILITYEDGE2':
+      case 'VISIBILITYEDGE3':
+      case 'VISIBILITYEDGE4': {
+        if (type !== '3DFACE') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        const bit = 1 << (parseInt(p0.slice(-1), 10) - 1);
+        return makeInt(((getDxfValue(ent.dxf, 70) || 0) & bit) === 0 ? 1 : 0);
+      }
+      case 'VERTEX1':
+      case 'VERTEX2':
+      case 'VERTEX3':
+      case 'VERTEX4': {
+        if (type !== '3DFACE' && type !== 'SOLID' && type !== 'TRACE') {
+          throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        }
+        const code = 9 + parseInt(p0.slice(-1), 10);
+        return pickAxis(getDxfValue(ent.dxf, code) || [0, 0, 0]);
+      }
       default:
         throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
     }
@@ -4432,7 +4537,7 @@ export function registerCoreBuiltins(env, session) {
     const db = session.db;
     const ent = db.getEntityById(ename.id);
     if (!ent || ent.deleted) throw new LispError('setpropertyvalue: erased entity');
-    if (db.isLayerLocked(getDxfValue(ent.dxf, 8))) throw new LispError('setpropertyvalue: entity is on a locked layer');
+    if (!ent.isTableRecord && db.isLayerLocked(getDxfValue(ent.dxf, 8))) throw new LispError('setpropertyvalue: entity is on a locked layer');
     const propPath = strVal(propName, 'setpropertyvalue');
     const parts = propPath.toUpperCase().split('/');
     const p0 = parts[0], axis = parts[1];
@@ -4449,7 +4554,7 @@ export function registerCoreBuiltins(env, session) {
       else { const np = pointToJs(val); cur[0] = np[0]; cur[1] = np[1]; cur[2] = np[2] || 0; }
       setPair(code, cur);
     };
-    const type = getDxfValue(ent.dxf, 0);
+    const type = ent.isTableRecord ? ent.tableType : getDxfValue(ent.dxf, 0);
     switch (p0) {
       case 'LAYER': setPair(8, strVal(val)); break;
       case 'COLOR': setPair(62, isNum(val) ? Math.trunc(val.value) : (strVal(val).toUpperCase() === 'BYLAYER' ? 256 : parseInt(strVal(val), 10) || 7)); break;
@@ -4506,6 +4611,23 @@ export function registerCoreBuiltins(env, session) {
       case 'DIMTFILLCLR': (ent.dimProps ||= {}).dimtfillclr = Math.trunc(numVal(val)); break;
       case 'DIMTXT': (ent.dimProps ||= {}).dimtxt = numVal(val); break;
       case 'DIMSCALE': (ent.dimProps ||= {}).dimscale = numVal(val); break;
+      case 'DIMSE1': {
+        const v = Math.trunc(numVal(val)) ? 1 : 0;
+        if (type === 'DIMSTYLE') setPair(75, v);
+        else (ent.dimProps ||= {}).dimse1 = v;
+        break;
+      }
+      case 'DIMSE2': {
+        const v = Math.trunc(numVal(val)) ? 1 : 0;
+        if (type === 'DIMSTYLE') setPair(76, v);
+        else (ent.dimProps ||= {}).dimse2 = v;
+        break;
+      }
+      case 'TAG': {
+        if (type !== 'ATTRIB' && type !== 'ATTDEF') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        setPair(2, strVal(val));
+        break;
+      }
       case 'DIMENSIONTEXT':
       case 'TEXTOVERRIDE': setPair(1, strVal(val)); break;
       case 'DIMSTYLENAME': setPair(3, strVal(val)); break;
@@ -4516,6 +4638,28 @@ export function registerCoreBuiltins(env, session) {
         break;
       }
       case 'ELEVATION': setPair(38, numVal(val)); break;
+      case 'VISIBILITYEDGE1':
+      case 'VISIBILITYEDGE2':
+      case 'VISIBILITYEDGE3':
+      case 'VISIBILITYEDGE4': {
+        if (type !== '3DFACE') throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        const bit = 1 << (parseInt(p0.slice(-1), 10) - 1);
+        const fl = getDxfValue(ent.dxf, 70) || 0;
+        const vis = isNum(val) ? val.value !== 0 : isTruthy(val);
+        setPair(70, vis ? (fl & ~bit) : (fl | bit));
+        break;
+      }
+      case 'VERTEX1':
+      case 'VERTEX2':
+      case 'VERTEX3':
+      case 'VERTEX4': {
+        if (type !== '3DFACE' && type !== 'SOLID' && type !== 'TRACE') {
+          throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
+        }
+        const code = 9 + parseInt(p0.slice(-1), 10);
+        setPtAxis(code);
+        break;
+      }
       default:
         throw new LispError(`setpropertyvalue: property "${propPath}" cannot be set on ${type}`);
     }
@@ -4667,5 +4811,116 @@ export function registerCoreBuiltins(env, session) {
       return e && !e.deleted && !session.db.isLayerLocked(getDxfValue(e.dxf, 8) || '0');
     });
     return unlocked.length > 0 ? makePickset(unlocked) : NIL;
+  });
+  def('AI_UNDO_OFF', () => {
+    session.aiUndoCtlStack ||= [];
+    session.aiUndoCtlStack.push(session.db.getSysvar('UNDOCTL') ?? 53);
+    session.db.sysvars.set('UNDOCTL', 0);
+    return NIL;
+  });
+  def('AI_UNDO_ON', () => {
+    session.aiUndoCtlStack ||= [];
+    const prev = session.aiUndoCtlStack.length > 0 ? session.aiUndoCtlStack.pop() : 53;
+    session.db.sysvars.set('UNDOCTL', prev & ~8);
+    return NIL;
+  });
+  def('AI_RTOS', ([val]) => {
+    const n = numVal(val, 'ai_rtos');
+    const lunits = session.db.getSysvar('LUNITS') ?? 2;
+    const luprec = session.db.getSysvar('LUPREC') ?? 4;
+    const dimzin = session.db.getSysvar('DIMZIN') ?? 0;
+    return makeStr(formatRtos(n, lunits, luprec, dimzin));
+  });
+  def('AI_ACADAPP', () => T_SYM);
+  def('AI_ASELECT', async () => {
+    if (session.db.impliedSelection && session.db.impliedSelection.length > 0) {
+      const ids = [...session.db.impliedSelection];
+      session.db.impliedSelection = [];
+      return makePickset(ids);
+    }
+    const ssgetFn = env.get('SSGET');
+    return ssgetFn ? session.evaluator.applyFn(ssgetFn, [], 'SSGET') : NIL;
+  });
+  def('AI_SELECT', async () => {
+    const ssgetFn = env.get('SSGET');
+    return ssgetFn ? session.evaluator.applyFn(ssgetFn, [], 'SSGET') : NIL;
+  });
+  def('AI_TILEDVP', ([n, flg]) => {
+    const tm = session.db.getSysvar('TILEMODE') ?? 1;
+    const cv = session.db.getSysvar('CVPORT') ?? 2;
+    if (tm === 0 && cv === 1) {
+      if (flg && isTruthy(flg)) session.print('\nCannot perform operation in Paper space.');
+      return NIL;
+    }
+    return T_SYM;
+  });
+  def('AI_TABLE', ([tblName, bitArg]) => {
+    const tbl = strVal(tblName, 'ai_table').toUpperCase();
+    const mask = (bitArg && !isNil(bitArg)) ? intVal(bitArg, 'ai_table') : 0;
+    const map = session.db.tables[tbl];
+    if (!map) return NIL;
+    const out = [];
+    for (const rec of map.values()) {
+      const nm = getDxfValue(rec.dxf, 2) || rec.name || '';
+      const fl = Number(getDxfValue(rec.dxf, 70) || 0);
+      if ((fl & mask) === 0 && nm) out.push(makeStr(nm));
+    }
+    return out.length > 0 ? arrayToList(out) : NIL;
+  });
+  def('AI_ERRMSG', ([msg]) => {
+    if (msg && !isNil(msg)) session.print(`\n${strVal(msg, 'ai_errmsg')}`);
+    return NIL;
+  });
+
+  // Official Autodesk acadapp.arx DBMOD stack helpers (acad-push-dbmod / acad-pop-dbmod)
+  def('ACAD-PUSH-DBMOD', () => {
+    session.dbmodStack ||= [];
+    session.dbmodStack.push(session.db.modified ? 1 : 0);
+    return T_SYM;
+  });
+  def('ACAD-POP-DBMOD', () => {
+    session.dbmodStack ||= [];
+    if (session.dbmodStack.length === 0) return NIL;
+    const saved = session.dbmodStack.pop();
+    session.db.modified = saved !== 0;
+    return T_SYM;
+  });
+
+  // Official Autodesk Express Tools (acetutil) selection, string, and geometry helpers
+  def('ACET-SS-CLEAR-PREV', () => {
+    session.db.previousSelection = [];
+    return NIL;
+  });
+  def('ACET-STR-EQUAL', ([s1, s2]) => (
+    strVal(s1, 'acet-str-equal').toUpperCase() === strVal(s2, 'acet-str-equal').toUpperCase() ? T_SYM : NIL
+  ));
+  def('ACET-GEOM-ELLIPSE-TO-PLINE', ([entArg]) => {
+    const db = session.db;
+    let ent = null;
+    if (entArg && entArg.tag === 'ENAME') ent = db.getEntityById(entArg.id);
+    if (!ent || ent.deleted || getDxfValue(ent.dxf, 0) !== 'ELLIPSE') return NIL;
+    const sp = curveStartParam(ent, db);
+    const ep = curveEndParam(ent, db);
+    if (sp === null || ep === null) return NIL;
+    const closed = Math.abs((ep - sp) - TWO_PI) < 1e-4;
+    const segs = 16;
+    const dxf = [
+      [0, 'LWPOLYLINE'],
+      [8, getDxfValue(ent.dxf, 8) || '0'],
+      [90, closed ? segs : segs + 1],
+      [70, closed ? 1 : 0]
+    ];
+    const col = getDxfValue(ent.dxf, 62);
+    if (col !== undefined) dxf.push([62, col]);
+    const lt = getDxfValue(ent.dxf, 6);
+    if (lt) dxf.push([6, lt]);
+    const count = closed ? segs : segs + 1;
+    for (let i = 0; i < count; i++) {
+      const u = sp + ((ep - sp) * i) / segs;
+      const p = curvePointAtParam(ent, u, db);
+      dxf.push([10, [p[0], p[1]]]);
+    }
+    const pl = db.addEntity(dxf, { space: ent.space });
+    return pl ? makeEname(pl.id) : NIL;
   });
 }

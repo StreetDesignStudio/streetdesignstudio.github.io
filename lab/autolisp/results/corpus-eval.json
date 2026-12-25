@@ -1,51 +1,51 @@
 {
-  "generatedAt": "2026-12-25T18:04:21.945Z",
-  "label": "iter-round5-h47b-18251",
-  "durationMs": 882659,
+  "generatedAt": "2026-12-25T20:00:16.204Z",
+  "label": "iter-round5-h49-18251",
+  "durationMs": 972212,
   "overall": {
     "total": 18251,
     "parsed": 18048,
     "parsedPct": 98.9,
     "loaded": 16821,
     "loadedPct": 92.2,
-    "filesWithCommands": 13579,
-    "commandsRun": 10022,
-    "commandsRunPctOfWithCmds": 73.8,
-    "outcomesProven": 8972,
-    "outcomesProvenPctOfWithCmds": 66.1,
-    "outcomesProvenPctOfTotal": 49.2
+    "filesWithCommands": 13580,
+    "commandsRun": 10047,
+    "commandsRunPctOfWithCmds": 74,
+    "outcomesProven": 8990,
+    "outcomesProvenPctOfWithCmds": 66.2,
+    "outcomesProvenPctOfTotal": 49.3
   },
   "dev80": {
     "total": 14596,
     "parsed": 14437,
     "parsedPct": 98.9,
-    "loaded": 13462,
+    "loaded": 13461,
     "loadedPct": 92.2,
     "filesWithCommands": 10874,
-    "commandsRun": 8039,
-    "commandsRunPctOfWithCmds": 73.9,
-    "outcomesProven": 7183,
-    "outcomesProvenPctOfWithCmds": 66.1,
-    "outcomesProvenPctOfTotal": 49.2
+    "commandsRun": 8059,
+    "commandsRunPctOfWithCmds": 74.1,
+    "outcomesProven": 7197,
+    "outcomesProvenPctOfWithCmds": 66.2,
+    "outcomesProvenPctOfTotal": 49.3
   },
   "heldOut20": {
     "total": 3655,
     "parsed": 3611,
     "parsedPct": 98.8,
-    "loaded": 3359,
+    "loaded": 3360,
     "loadedPct": 91.9,
-    "filesWithCommands": 2705,
-    "commandsRun": 1983,
-    "commandsRunPctOfWithCmds": 73.3,
-    "outcomesProven": 1789,
-    "outcomesProvenPctOfWithCmds": 66.1,
-    "outcomesProvenPctOfTotal": 48.9
+    "filesWithCommands": 2706,
+    "commandsRun": 1988,
+    "commandsRunPctOfWithCmds": 73.5,
+    "outcomesProven": 1793,
+    "outcomesProvenPctOfWithCmds": 66.3,
+    "outcomesProvenPctOfTotal": 49.1
   },
   "devErrorKinds": {
-    "CMD_ERROR": 998,
-    "CMD_UNSUPPORTED": 2260,
-    "LOAD_LISP_ERROR": 328,
-    "LOAD_UNSUPPORTED": 611,
+    "CMD_ERROR": 1014,
+    "CMD_UNSUPPORTED": 2216,
+    "LOAD_LISP_ERROR": 333,
+    "LOAD_UNSUPPORTED": 607,
     "PARSE_ERROR": 159,
     "LOAD_CANCEL": 6,
     "CMD_STEP_LIMIT": 85,
@@ -108,11 +108,6 @@
       "key": "FUNCTION:ACADVAR (AutoLISP function \"ACADVAR\" is not defined/implemented)",
       "files": 48,
       "weightedScore": 48
-    },
-    {
-      "key": "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator)",
-      "files": 22,
-      "weightedScore": 44
     },
     {
       "key": "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented)",
@@ -201,6 +196,11 @@
     },
     {
       "key": "FUNCTION:AGL:CHILDPICKER (AutoLISP function \"AGL:CHILDPICKER\" is not defined/implemented)",
+      "files": 18,
+      "weightedScore": 18
+    },
+    {
+      "key": "FUNCTION:TT:PROJECTCURRENT (AutoLISP function \"TT:PROJECTCURRENT\" is not defined/implemented)",
       "files": 18,
       "weightedScore": 18
     }

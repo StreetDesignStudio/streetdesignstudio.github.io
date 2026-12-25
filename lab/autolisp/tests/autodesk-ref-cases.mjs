@@ -46827,8 +46827,13 @@ B") 2)
 
   test('Ref:DeepIter2467', 'Genuinely unimplemented ActiveX properties (e.g. 3DSolid Volume) remain honest UNSUPPORTED', async () => {
     const sess = new AutoLispSession();
-    const res = await sess.loadSource('(vl-load-com) (setq ln (vla-AddLine (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))) (vlax-3d-point \'(0 0 0)) (vlax-3d-point \'(5 0 0)))) (vla-get-Volume ln)', 'test');
-    assert(res.status === 'UNSUPPORTED', `Expected UNSUPPORTED, got ${res.status}`);
+    let caught = null;
+    try {
+      await sess.loadSource('(vl-load-com) (setq ln (vla-AddLine (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))) (vlax-3d-point \'(0 0 0)) (vlax-3d-point \'(5 0 0)))) (vla-get-Volume ln)', 'test');
+    } catch (err) {
+      caught = err;
+    }
+    assert(caught && caught.name === 'UnsupportedError' && /VOLUME/i.test(caught.message), `Expected UnsupportedError for VOLUME, got ${caught}`);
   }, ref('GUID-ITER2467-UNIMPLEMENTED-PROP-STILL-UNSUPPORTED', 'Unimplemented ActiveX properties stay UNSUPPORTED'));
 
   test('Ref:DeepIter2468', 'AcadApplication Width, Height, WindowLeft, and WindowTop support get and put round-trip', async () => {
@@ -46908,4 +46913,339 @@ B") 2)
     `);
     assert(r.formatted === '(2 "Hidden" 3 "2dWireframe" "Conceptual")', `Got ${r.formatted}`);
   }, ref('GUID-ITER2473-SHADEMODE-VSCURRENT', 'SHADEMODE and VSCURRENT commands & sysvars'));
+
+  // Batch 86b (Hour 48 Wave 14b): 3DFACE getpropertyvalue/setpropertyvalue VisibilityEdge1..4 & Vertex1..4, COM unknown-name on implemented ActiveX methods called on incompatible classes
+  test('Ref:DeepIter2474', 'getpropertyvalue and setpropertyvalue support 3DFACE VisibilityEdge1..4 and Vertex1..4 (including /X /Y /Z)', async () => {
+    const r = await evalStr(`
+      (setq f (entmakex '((0 . "3DFACE") (8 . "0") (10 0 0 0) (11 10 0 0) (12 10 10 0) (13 0 10 0) (70 . 0))))
+      (setq v1a (getpropertyvalue f "VisibilityEdge1"))
+      (setpropertyvalue f "VisibilityEdge1" 0)
+      (setpropertyvalue f "VisibilityEdge3" 0)
+      (setpropertyvalue f "Vertex2/Z" 5.5)
+      (list
+        v1a
+        (getpropertyvalue f "VisibilityEdge1")
+        (getpropertyvalue f "VisibilityEdge2")
+        (getpropertyvalue f "VisibilityEdge3")
+        (cdr (assoc 70 (entget f)))
+        (equal (getpropertyvalue f "Vertex2/Z") 5.5 1e-6)
+      )
+    `);
+    assert(r.formatted === '(1 0 1 0 5 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2474-3DFACE-VISIBILITYEDGE-VERTEX', '3DFACE VisibilityEdge1..4 and Vertex1..4 property access'));
+
+  test('Ref:DeepIter2475', 'vl-catch-all-apply catches COM unknown-name error for implemented ActiveX methods called on incompatible classes', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq ln (vla-AddLine ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0))))
+      (list
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-GetAttributes (list ln)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-GetBulge (list ln 0)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-GetInvisibleEdge (list ln 0)))
+      )
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2475-COM-METHOD-UNKNOWN-NAME-CATCH', 'Implemented ActiveX methods on wrong class raise catchable COM unknown-name error'));
+
+  test('Ref:DeepIter2476', 'Genuinely unimplemented ActiveX methods (e.g. RunMacro / AddCylinder) remain honest UNSUPPORTED', async () => {
+    const sess = new AutoLispSession();
+    let caught = null;
+    try {
+      await sess.loadSource('(vl-load-com) (vla-RunMacro (vlax-get-acad-object) "Foo")', 'test');
+    } catch (err) {
+      caught = err;
+    }
+    assert(caught && caught.name === 'UnsupportedError' && /RUNMACRO/i.test(caught.message), `Expected UnsupportedError for RUNMACRO, got ${caught}`);
+  }, ref('GUID-ITER2476-UNIMPLEMENTED-METHOD-STILL-UNSUPPORTED', 'Unimplemented ActiveX methods stay UNSUPPORTED'));
+
+  // Batch 87 (Hour 49 Wave 15): acad-push-dbmod/acad-pop-dbmod, acet-error-init *error* auto-restore,
+  // official ai_utils.lsp (ai_undo_off/on, ai_rtos, ai_acadapp, ai_aselect, ai_tiledvp, ai_table, ai_errmsg),
+  // numeric -INSERT/LAYOUT coercion + LAYOUT _Set missing layout message, stack-safe min/max/append/mapcar,
+  // complete IMPLEMENTED_VLA_PROPS/METHODS COM unknown-name fidelity, named DXF/DWG DWGTITLED=1 default
+  test('Ref:DeepIter2477', 'acad-push-dbmod and acad-pop-dbmod save and restore DBMOD across temporary edits', async () => {
+    const sess = new AutoLispSession();
+    sess.db.modified = false;
+    const r = await sess.loadSource(`
+      (setq d0 (getvar "DBMOD"))
+      (setq p1 (acad-push-dbmod))
+      (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0)))
+      (setq d1 (getvar "DBMOD"))
+      (setq p2 (acad-pop-dbmod))
+      (setq d2 (getvar "DBMOD"))
+      (setq p3 (acad-pop-dbmod))
+      (list d0 p1 d1 p2 d2 p3)
+    `, 'dbmod-stack.lsp');
+    assert(formatLisp(r) === '(0 T 1 T 0 nil)', `Got ${formatLisp(r)}`);
+  }, ref('GUID-ITER2477-ACAD-PUSH-POP-DBMOD', 'acad-push-dbmod and acad-pop-dbmod restore DBMOD'));
+
+  test('Ref:DeepIter2478', 'acet-error-init installs *error* handler that restores sysvars, closes UNDO group, runs cleanup expr, and restores prior *error*', async () => {
+    const sess = new AutoLispSession();
+    await sess.loadSource(`
+      (setq *cleanup-ran* nil)
+      (defun c:TESTACETERR ()
+        (acet-error-init (list (list "CMDECHO" 0 "OSMODE" 0) T '(setq *cleanup-ran* 'YES)))
+        (setvar "CMDECHO" 0)
+        (exit)
+      )
+    `, 'acet-err-test.lsp');
+    const beforeCmd = sess.db.getSysvar('CMDECHO');
+    const beforeOsm = sess.db.getSysvar('OSMODE');
+    const res = await sess.runCommand('TESTACETERR');
+    assert(res.status === 'OK', `Got ${res.status} ${res.error?.message}`);
+    assert(sess.db.getSysvar('CMDECHO') === beforeCmd, `CMDECHO not restored: ${sess.db.getSysvar('CMDECHO')}`);
+    assert(sess.db.getSysvar('OSMODE') === beforeOsm, `OSMODE not restored: ${sess.db.getSysvar('OSMODE')}`);
+    assert(sess.db.undoDepth === 0, `UNDO not balanced: ${sess.db.undoDepth}`);
+    const cleaned = formatLisp(await sess.loadSource('*cleanup-ran*', 'chk.lsp'));
+    assert(cleaned === 'YES', `Cleanup expr did not run: ${cleaned}`);
+  }, ref('GUID-ITER2478-ACET-ERROR-INIT-HANDLER', 'acet-error-init *error* restores sysvars, UNDO, and runs cleanup'));
+
+  test('Ref:DeepIter2479', 'acet-error-restore cleanly restores sysvars, UNDO depth, and previous *error* on normal exit', async () => {
+    const r = await evalStr(`
+      (setq oldOsm (getvar "OSMODE"))
+      (acet-error-init (list (list "CMDECHO" 0 "OSMODE" 123) T))
+      (setq midOsm (getvar "OSMODE") midUndo (logand (getvar "UNDOCTL") 8))
+      (acet-error-restore)
+      (list midOsm midUndo (= (getvar "OSMODE") oldOsm) (= (logand (getvar "UNDOCTL") 8) 0))
+    `);
+    assert(r.formatted === '(123 8 T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2479-ACET-ERROR-RESTORE', 'acet-error-restore balances UNDO and restores sysvars'));
+
+  test('Ref:DeepIter2480', 'ai_undo_off and ai_undo_on disable and restore UNDOCTL (Autodesk ai_utils.lsp / CHTEXT.LSP)', async () => {
+    const r = await evalStr(`
+      (setq u0 (getvar "UNDOCTL"))
+      (ai_undo_off)
+      (setq u1 (getvar "UNDOCTL"))
+      (ai_undo_on)
+      (setq u2 (getvar "UNDOCTL"))
+      (list (> u0 0) (= u1 0) (= u2 u0))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2480-AI-UNDO-OFF-ON', 'ai_undo_off and ai_undo_on save and restore UNDOCTL'));
+
+  test('Ref:DeepIter2481', 'ai_rtos formats numbers using current LUNITS, LUPREC, and DIMZIN (Autodesk ai_utils.lsp)', async () => {
+    const r = await evalStr(`
+      (setvar "LUNITS" 2)
+      (setvar "LUPREC" 3)
+      (setvar "DIMZIN" 0)
+      (setq s1 (ai_rtos 12.5))
+      (setvar "DIMZIN" 8)
+      (setq s2 (ai_rtos 12.5))
+      (list s1 s2)
+    `);
+    assert(r.formatted === '("12.500" "12.5")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2481-AI-RTOS', 'ai_rtos uses LUNITS, LUPREC, DIMZIN'));
+
+  test('Ref:DeepIter2482', 'ai_acadapp returns T and ai_tiledvp detects paper space vs model space (Autodesk ai_utils.lsp)', async () => {
+    const sess = new AutoLispSession();
+    const r = await sess.loadSource(`
+      (setq okApp (ai_acadapp))
+      (setvar "TILEMODE" 1)
+      (setq inModel (ai_tiledvp 1 T))
+      (command "_.LAYOUT" "_New" "Sheet2482")
+      (setvar "CTAB" "Sheet2482")
+      (setvar "CVPORT" 1)
+      (setq inPaper (ai_tiledvp 1 T))
+      (list okApp inModel inPaper)
+    `, 'ai-tiledvp.lsp');
+    assert(formatLisp(r) === '(T T nil)', `Got ${formatLisp(r)}`);
+    assert(/Paper space/i.test(sess.transcript), `Expected paper space message, got: ${sess.transcript}`);
+  }, ref('GUID-ITER2482-AI-ACADAPP-TILEDVP', 'ai_acadapp and ai_tiledvp paper-space check'));
+
+  test('Ref:DeepIter2483', 'ai_table enumerates table record names and filters by DXF 70 exclusion bitmask', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_New" "L2483" "_Freeze" "L2483" "")
+      (setq allLayers (ai_table "LAYER" 0))
+      (setq thawedLayers (ai_table "LAYER" 1))
+      (list (not (null (member "L2483" allLayers)))
+            (null (member "L2483" thawedLayers))
+            (not (null (member "0" thawedLayers))))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2483-AI-TABLE', 'ai_table enumerates and filters table records by DXF 70 bitmask'));
+
+  test('Ref:DeepIter2484', 'ai_aselect consumes pickfirst implied selection without prompting', async () => {
+    const r = await evalStr(`
+      (setq e1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0))))
+      (setq ss0 (ssadd e1))
+      (sssetfirst nil ss0)
+      (setq got (ai_aselect))
+      (list (= (sslength got) 1) (equal (ssname got 0) e1))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2484-AI-ASELECT', 'ai_aselect returns pickfirst selection set'));
+
+  test('Ref:DeepIter2485', '-INSERT and LAYOUT _Set accept numeric names cleanly, and LAYOUT _Set prints not-found without throwing', async () => {
+    const sess = new AutoLispSession();
+    const r = await sess.loadSource(`
+      (command "_.LAYOUT" "_New" 1)
+      (command "_.LAYOUT" "_Set" 1)
+      (setq c1 (getvar "CTAB"))
+      (command "_.LAYOUT" "_Set" "NoSuchLayout2485")
+      (setq c2 (getvar "CTAB"))
+      (command "_.-INSERT" 999 '(0 0 0) 1 1 0)
+      (setq badSetvar (vl-catch-all-error-p (vl-catch-all-apply 'setvar (list "CTAB" "NoSuchLayout2485"))))
+      (list c1 c2 badSetvar)
+    `, 'num-layout-insert.lsp');
+    assert(formatLisp(r) === '("1" "1" T)', `Got ${formatLisp(r)}`);
+    assert(/NoSuchLayout2485.*not found/i.test(sess.transcript), `Expected not found msg, got: ${sess.transcript}`);
+  }, ref('GUID-ITER2485-NUMERIC-INSERT-LAYOUT-SET', '-INSERT and LAYOUT _Set numeric coercion & missing layout handling'));
+
+  test('Ref:DeepIter2486', 'Stack-safe min, max, append, and mapcar handle 70,000+ element lists without JS RangeError', async () => {
+    const sess = new AutoLispSession({ stepLimit: 600000 });
+    const r = await sess.loadSource(`
+      (setq a '(1 2 3 4 5 6 7 8 9 10))
+      (repeat 13 (setq a (append a a)))
+      (setq n (length a))
+      (list n (apply 'min a) (apply 'max a))
+    `, 'stack-safe-lists.lsp');
+    assert(formatLisp(r) === '(81920 1 10)', `Got ${formatLisp(r)}`);
+  }, ref('GUID-ITER2486-STACK-SAFE-MIN-MAX-APPEND', 'min, max, append handle 81,920-item lists without JS stack overflow'));
+
+  test('Ref:DeepIter2487', 'Complete IMPLEMENTED_VLA_PROPS raises catchable COM unknown-name error for implemented properties on incompatible classes', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq ms (vla-get-ModelSpace doc))
+      (setq ln (vla-AddLine ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0))))
+      (setq lay (vla-get-ActiveLayout doc))
+      (list
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-get-Coordinate (list ln 0)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-get-Plot (list lay)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-get-VisibilityEdge1 (list ln)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-get-Blocks (list ln)))
+      )
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2487-VLA-PROPS-COM-UNKNOWN-NAME', 'Implemented ActiveX properties on wrong class raise catchable COM unknown-name error'));
+
+  test('Ref:DeepIter2488', 'Complete IMPLEMENTED_VLA_METHODS raises catchable COM error on wrong class while SendCommand/AddBox/WidthFactor remain UNSUPPORTED', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq ln (vla-AddLine ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0))))
+      (list
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-Reload (list ln)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-ZoomExtents (list ln)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-GetValue (list ln 0 0)))
+      )
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+    for (const [code, rx] of [
+      ['(vl-load-com) (vla-SendCommand (vla-get-ActiveDocument (vlax-get-acad-object)) "LINE ")', /SENDCOMMAND/i],
+      ['(vl-load-com) (vla-AddBox (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))) (vlax-3d-point \'(0 0 0)) 1 1 1)', /ADDBOX/i],
+      ['(vl-load-com) (vla-put-WidthFactor (vla-AddMText (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))) (vlax-3d-point \'(0 0 0)) 10 "Hi") 0.8)', /WIDTHFACTOR/i]
+    ]) {
+      const s = new AutoLispSession();
+      let caught = null;
+      try { await s.loadSource(code, 'unsup.lsp'); } catch (e) { caught = e; }
+      assert(caught && caught.name === 'UnsupportedError' && rx.test(caught.message), `Expected UnsupportedError matching ${rx}, got ${caught}`);
+    }
+  }, ref('GUID-ITER2488-VLA-METHODS-COM-VS-UNSUPPORTED', 'Implemented ActiveX methods vs honestly UNSUPPORTED methods'));
+
+  test('Ref:DeepIter2489', 'importDxf sets DWGTITLED=1 automatically for named DXF files and 0 when unnamed or titled:false', async () => {
+    const db0 = new DrawingDatabase();
+    const dxfText = exportDxf(db0);
+    const namedDb = importDxf(dxfText, { name: 'street-plan.dxf' });
+    const defaultDb = importDxf(dxfText);
+    const untitledDb = importDxf(dxfText, { name: 'street-plan.dxf', titled: false });
+    assert(namedDb.getSysvar('DWGTITLED') === 1, `Expected 1, got ${namedDb.getSysvar('DWGTITLED')}`);
+    assert(defaultDb.getSysvar('DWGTITLED') === 0, `Expected 0, got ${defaultDb.getSysvar('DWGTITLED')}`);
+    assert(untitledDb.getSysvar('DWGTITLED') === 0, `Expected 0, got ${untitledDb.getSysvar('DWGTITLED')}`);
+  }, ref('GUID-ITER2489-IMPORTDXF-DWGTITLED', 'importDxf sets DWGTITLED=1 for named files'));
+
+  test('Ref:DeepIter2490', 'importDrawing (DWG) sets DWGTITLED=1 automatically for named DWG files', async () => {
+    const db0 = new DrawingDatabase({ name: 'roadway.dwg', titled: true });
+    db0.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [10, 0, 0]]]);
+    const bytes = exportDwg(db0, { version: 'AC1015' });
+    const namedDb = importDrawing(bytes, { name: 'roadway.dwg' });
+    const defaultDb = importDrawing(bytes);
+    assert(namedDb.getSysvar('DWGTITLED') === 1, `Expected 1, got ${namedDb.getSysvar('DWGTITLED')}`);
+    assert(defaultDb.getSysvar('DWGTITLED') === 0, `Expected 0, got ${defaultDb.getSysvar('DWGTITLED')}`);
+  }, ref('GUID-ITER2490-IMPORTDWG-DWGTITLED', 'importDrawing sets DWGTITLED=1 for named DWG files'));
+
+  test('Ref:DeepIter2491', 'HATCHTOBACK moves HATCH entities behind LINE entities safely via iterative min-order scan', async () => {
+    const sess = new AutoLispSession();
+    await sess.loadSource(`
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (setq h (entmakex '((0 . "HATCH") (8 . "0") (2 . "SOLID") (70 . 1) (91 . 1) (92 . 2) (72 . 0) (73 . 1) (93 . 4)
+                          (10 0.0 0.0) (10 5.0 0.0) (10 5.0 5.0) (10 0.0 5.0) (97 . 0))))
+      (command "_.HATCHTOBACK")
+    `, 'hatchtoback.lsp');
+    const ents = sess.db.getTopLevelEntities();
+    const ln = ents.find(e => getDxfValue(e.dxf, 0) === 'LINE');
+    const h = ents.find(e => getDxfValue(e.dxf, 0) === 'HATCH');
+    assert(h.drawOrder < ln.drawOrder, `Expected HATCH drawOrder (${h.drawOrder}) < LINE drawOrder (${ln.drawOrder})`);
+  }, ref('GUID-ITER2491-HATCHTOBACK-SAFE', 'HATCHTOBACK places hatch behind lines'));
+
+  test('Ref:DeepIter2492', 'ai_errmsg prints error message to transcript and returns nil (Autodesk ai_utils.lsp)', async () => {
+    const sess = new AutoLispSession();
+    const r = await sess.loadSource('(ai_errmsg "Invalid selection.")', 'ai-errmsg.lsp');
+    assert(formatLisp(r) === 'nil', `Got ${formatLisp(r)}`);
+    assert(/Invalid selection\./.test(sess.transcript), `Got transcript: ${sess.transcript}`);
+  }, ref('GUID-ITER2492-AI-ERRMSG', 'ai_errmsg prints message and returns nil'));
+
+  // Batch 87b (Hour 49 Wave 15b): getpropertyvalue/setpropertyvalue BlockTableRecord/Name/Origin/IsDynamicBlock/Tag/Dimse1/Dimse2,
+  // official Express Tools acet-ss-clear-prev, acet-str-equal, acet-geom-ellipse-to-pline
+  test('Ref:DeepIter2493', 'getpropertyvalue resolves BlockTableRecord, BlockTableRecord/Name, Origin, and IsDynamicBlock on INSERT & BLOCK', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) blks (vla-get-Blocks doc) ms (vla-get-ModelSpace doc))
+      (setq b (vla-Add blks (vlax-3d-point '(5 10 0)) "BLK2493"))
+      (vla-AddLine b (vlax-3d-point '(0 0 0)) (vlax-3d-point '(4 0 0)))
+      (setq ins (vlax-vla-object->ename (vla-InsertBlock ms (vlax-3d-point '(20 30 0)) "BLK2493" 1 1 1 0)))
+      (setq btr (getpropertyvalue ins "BlockTableRecord"))
+      (list
+        (= (type btr) 'ENAME)
+        (getpropertyvalue ins "BlockTableRecord/Name")
+        (equal (getpropertyvalue btr "Origin") '(5.0 10.0 0.0) 1e-6)
+        (getpropertyvalue ins "IsDynamicBlock")
+      )
+    `);
+    assert(r.formatted === '(T "BLK2493" T 0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2493-GETPROP-BLOCKTABLERECORD', 'getpropertyvalue BlockTableRecord, Name, Origin, IsDynamicBlock'));
+
+  test('Ref:DeepIter2494', 'getpropertyvalue/setpropertyvalue support Dimse1 & Dimse2 on DIMSTYLE table records and Tag on ATTRIB/ATTDEF', async () => {
+    const r = await evalStr(`
+      (setq ds (tblobjname "DIMSTYLE" "Standard"))
+      (setpropertyvalue ds "dimse1" 1)
+      (setpropertyvalue ds "dimse2" 1)
+      (setq att (entmakex '((0 . "ATTDEF") (8 . "0") (10 0 0 0) (40 2.0) (1 . "V1") (2 . "OLDTAG") (3 . "P:") (70 . 0))))
+      (setq t0 (getpropertyvalue att "Tag"))
+      (setpropertyvalue att "Tag" "NEWTAG")
+      (list (getpropertyvalue ds "dimse1") (getpropertyvalue ds "dimse2") t0 (getpropertyvalue att "Tag"))
+    `);
+    assert(r.formatted === '(1 1 "OLDTAG" "NEWTAG")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2494-GETSETPROP-DIMSE-TAG', 'getpropertyvalue/setpropertyvalue Dimse1/Dimse2 on DIMSTYLE and Tag on ATTDEF'));
+
+  test('Ref:DeepIter2495', 'acet-ss-clear-prev clears the Previous selection set so (ssget "_P") returns nil', async () => {
+    const r = await evalStr(`
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (ssget "_X" '((0 . "LINE")))
+      (setq before (not (null (ssget "_P"))))
+      (acet-ss-clear-prev)
+      (setq after (ssget "_P"))
+      (list before after)
+    `);
+    assert(r.formatted === '(T nil)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2495-ACET-SS-CLEAR-PREV', 'acet-ss-clear-prev clears Previous selection set'));
+
+  test('Ref:DeepIter2496', 'acet-str-equal performs case-insensitive string comparison (Express Tools)', async () => {
+    const r = await evalStr(`
+      (list (acet-str-equal "Road" "ROAD") (acet-str-equal "abc" "xyz") (acet-str-equal "" ""))
+    `);
+    assert(r.formatted === '(T nil T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2496-ACET-STR-EQUAL', 'acet-str-equal case-insensitive comparison'));
+
+  test('Ref:DeepIter2497', 'acet-geom-ellipse-to-pline converts closed ELLIPSE into closed LWPOLYLINE with matching layer and area', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq el (entmakex '((0 . "ELLIPSE") (8 . "0") (10 0.0 0.0 0.0) (11 10.0 0.0 0.0) (40 . 0.5) (41 . 0.0) (42 . 6.283185307179586))))
+      (setq pl (acet-geom-ellipse-to-pline el))
+      (setq d (entget pl))
+      (setq area (vlax-curve-getArea pl))
+      (list (= (cdr (assoc 0 d)) "LWPOLYLINE") (= (cdr (assoc 70 d)) 1) (> area 145.0) (< area 160.0))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2497-ACET-GEOM-ELLIPSE-TO-PLINE', 'acet-geom-ellipse-to-pline converts ELLIPSE to LWPOLYLINE'));
 }
