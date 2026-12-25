@@ -536,6 +536,11 @@ function executeJoin(db, entityIds, fuzz = 1e-4, { mergeCollinearLines = false }
  * Execute an AutoCAD native command call: (command ...), (command-s ...), or (vl-cmdf ...).
  */
 export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
+  session._cmdDepth = (session._cmdDepth || 0) + 1;
+  if (session._cmdDepth > 32) {
+    session._cmdDepth--;
+    throw new LispError('Command nesting limit exceeded (max 32 nested command calls)');
+  }
   const db = session.db;
   const firstRaw = rawArgs?.[0];
   const isTopCmd = !session.pendingVplayer && !session.activeCommand && firstRaw?.tag === 'STR' && firstRaw.value !== '' && firstRaw.value !== '\\';
@@ -546,10 +551,10 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
   const preSnap = captureAutoUndo ? db.takeSnapshot() : null;
   const preMod = db.modified;
   if (captureAutoUndo) db.modified = false;
-  if (hasCmdReactors) {
-    await fireReactors(session, ':VLR-COMMAND-REACTOR', ':VLR-COMMANDWILLSTART', arrayToList([makeStr(topName)]));
-  }
   try {
+    if (hasCmdReactors) {
+      await fireReactors(session, ':VLR-COMMAND-REACTOR', ':VLR-COMMANDWILLSTART', arrayToList([makeStr(topName)]));
+    }
     const result = await executeNativeCommandImpl(session, rawArgs, isCmdf);
     if (captureAutoUndo) {
       if (db.modified && db.undoDepth === 0 && !session.activeCommand) {
@@ -571,6 +576,8 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
       await fireReactors(session, ':VLR-COMMAND-REACTOR', ev, arrayToList([makeStr(topName)]));
     }
     throw err;
+  } finally {
+    session._cmdDepth = Math.max(0, (session._cmdDepth || 1) - 1);
   }
 }
 

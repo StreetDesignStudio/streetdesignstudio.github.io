@@ -503,6 +503,11 @@ export class Evaluator {
     }
 
     if (fn.tag === 'USUBR') {
+      if (this.callStack.length >= 768) {
+        throw new LispError(`Maximum call stack depth exceeded (768) in ${fn.name || fnName}`, {
+          file: callLoc?.file || '<eval>', line: callLoc?.line || 0, stack: this._stackCopy()
+        });
+      }
       const frame = { name: fn.name || fnName, file: fn.file || callLoc?.file || '<eval>', line: fn.line || callLoc?.line || 0 };
       const prevErrDepth = this.errorFrameDepth;
       this.callStack.push(frame);

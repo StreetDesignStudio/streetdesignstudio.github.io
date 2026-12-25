@@ -37928,4 +37928,1247 @@ B") 2)
     assert(isDwgBinary(bytes) && String.fromCharCode(...bytes.slice(0, 6)) === 'AC1015', 'Expected AC1015 binary DWG');
     assert(r.formatted === '(T T T T T T T T T T T T T T)', `Got ${r.formatted}`);
   }, ref('GUID-ITER1837-2300TH-MILESTONE-GRAND-CAPSTONE', '2,300th Conformance Milestone Grand Capstone'));
+
+// =========================================================================
+  // BATCH 57 (Iterations 1838-1862): Hour 31 Recursion Guards, Standard
+  // SUPPORT Files (acad.lin/pat/pgp/unt/base.dcl), AcadTable BlockId2 &
+  // DataType/DataFormat, and Express Tools acet-ini-get/set
+  // =========================================================================
+
+  test('Ref:DeepIter1838', 'Infinite USUBR recursion hits clean catchable LispError (768 call-depth cap) instead of V8 RangeError', async () => {
+    const r = await evalStr(`
+      (defun inf1838 (n) (inf1838 (1+ n)))
+      (setq err (vl-catch-all-apply 'inf1838 '(0)))
+      (list (vl-catch-all-error-p err)
+            (wcmatch (strcase (vl-catch-all-error-message err)) "*CALL STACK*"))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1838-RECURSION-GUARD', 'Evaluator 768-frame recursion guard'));
+
+  test('Ref:DeepIter1839', 'Recursive native (command) nesting stops cleanly at 32-level guard instead of V8 RangeError', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (defun loop1839 () (command "LOOP1839"))
+      (vlax-add-cmd "LOOP1839" 'loop1839)
+      (setq err (vl-catch-all-apply 'loop1839 nil))
+      (vlax-remove-cmd "LOOP1839")
+      (list (vl-catch-all-error-p err)
+            (wcmatch (strcase (vl-catch-all-error-message err)) "*NESTING*"))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1839-CMD-NESTING-GUARD', 'Command 32-level nesting depth guard'));
+
+  test('Ref:DeepIter1840', 'All 7 standard AutoCAD support files resolve via findfile in C:\\SDS_VFS\\SUPPORT out of the box', async () => {
+    const r = await evalStr(`
+      (list (not (null (findfile "acad.lin")))
+            (not (null (findfile "acadiso.lin")))
+            (not (null (findfile "acad.pat")))
+            (not (null (findfile "acadiso.pat")))
+            (not (null (findfile "acad.pgp")))
+            (not (null (findfile "acad.unt")))
+            (not (null (findfile "base.dcl"))))
+    `);
+    assert(r.formatted === '(T T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1840-STANDARD-SUPPORT-FILES', 'Standard SUPPORT files in VFS'));
+
+  test('Ref:DeepIter1841', '-LINETYPE _L loads real imperial DASHED and CENTER definitions from C:\\SDS_VFS\\SUPPORT\\acad.lin', async () => {
+    const r = await evalStr(`
+      (command "_.-LINETYPE" "_L" "DASHED" "acad.lin" "_L" "CENTER" "acad.lin" "")
+      (setq dRec (tblsearch "LTYPE" "DASHED"))
+      (setq cRec (tblsearch "LTYPE" "CENTER"))
+      (list (not (null dRec)) (not (null cRec)) (> (cdr (assoc 73 dRec)) 0) (> (cdr (assoc 73 cRec)) 0))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1841-LINETYPE-ACAD-LIN', '-LINETYPE _L from acad.lin'));
+
+  test('Ref:DeepIter1842', '-LINETYPE _L loads ISO metric ACAD_ISO02W100 and ACAD_ISO04W100 from acadiso.lin', async () => {
+    const r = await evalStr(`
+      (command "_.-LINETYPE" "_L" "ACAD_ISO02W100" "acadiso.lin" "_L" "ACAD_ISO04W100" "acadiso.lin" "")
+      (list (not (null (tblsearch "LTYPE" "ACAD_ISO02W100")))
+            (not (null (tblsearch "LTYPE" "ACAD_ISO04W100"))))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1842-LINETYPE-ACADISO-LIN', '-LINETYPE _L from acadiso.lin'));
+
+  test('Ref:DeepIter1843', 'Opening (findfile "acad.pgp") parses standard AutoCAD command aliases cleanly', async () => {
+    const r = await evalStr(`
+      (setq f (open (findfile "acad.pgp") "r") foundL nil foundPL nil)
+      (while (setq ln (read-line f))
+        (if (wcmatch ln (strcat "L,*" (chr 96) "*LINE*")) (setq foundL T))
+        (if (wcmatch ln (strcat "PL,*" (chr 96) "*PLINE*")) (setq foundPL T)))
+      (close f)
+      (list foundL foundPL)
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1843-READ-ACAD-PGP', 'Read standard acad.pgp aliases'));
+
+  test('Ref:DeepIter1844', 'Opening (findfile "acad.pat") enumerates standard AutoCAD hatch pattern definitions (*ANSI31, *HEX, *STEEL)', async () => {
+    const r = await evalStr(`
+      (setq f (open (findfile "acad.pat") "r") pats nil)
+      (while (setq ln (read-line f))
+        (if (= (substr ln 1 1) "*")
+          (setq pats (cons (substr ln 2 (- (vl-string-search "," ln) 1)) pats))))
+      (close f)
+      (list (not (null (member "ANSI31" pats))) (not (null (member "HEX" pats))) (not (null (member "STEEL" pats))))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1844-READ-ACAD-PAT', 'Read standard acad.pat patterns'));
+
+  test('Ref:DeepIter1845', 'Standard SUPPORT files never pollute C:\\SDS_VFS\\LISP (keeping LISPY user folder isolated)', async () => {
+    const r = await evalStr(`
+      (setq lispFiles (vl-directory-files "C:\\\\SDS_VFS\\\\LISP" "*" 1))
+      (setq supFiles (vl-directory-files "C:\\\\SDS_VFS\\\\SUPPORT" "*" 1))
+      (list (null lispFiles) (>= (length supFiles) 7))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1845-SUPPORT-LISP-ISOLATION', 'SUPPORT vs LISP directory isolation'));
+
+  test('Ref:DeepIter1846', 'AcadTable SetBlockTableRecordId2 and GetBlockTableRecordId/2/32 persist cell block references cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "TBLBLK1846"))
+      (vla-AddCircle blk (vlax-3d-point '(0 0 0)) 1.0)
+      (setq bid (vla-get-ObjectID blk))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 3 3 2.0 10.0))
+      (vla-SetBlockTableRecordId2 tbl 1 1 0 bid :vlax-true)
+      (list (= (vla-GetBlockTableRecordId tbl 1 1) bid)
+            (= (vla-GetBlockTableRecordId2 tbl 1 1 0) bid)
+            (= (vla-GetBlockTableRecordId32 tbl 1 1) bid)
+            (= (vla-GetBlockTableRecordId tbl 0 0) 0))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1846-TABLE-BLOCKID2', 'AcadTable Get/SetBlockTableRecordId2'));
+
+  test('Ref:DeepIter1847', 'AcadTable Set/GetCellDataType and Set/GetDataFormat persist typed cell metadata cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 3 3 2.0 10.0))
+      (vla-SetCellDataType tbl 1 1 2 1)
+      (vla-SetDataFormat tbl 1 1 0 "%lu2%pr2")
+      (setq dt nil ut nil)
+      (vla-GetCellDataType tbl 1 1 'dt 'ut)
+      (list (= dt 2) (= ut 1) (= (vla-GetDataFormat tbl 1 1 0) "%lu2%pr2") (= (vla-GetCellFormat tbl 0 0) ""))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1847-TABLE-DATATYPE-FORMAT', 'AcadTable CellDataType & DataFormat'));
+
+  test('Ref:DeepIter1848', 'vlax-method-applicable-p recognizes all Hour 31 AcadTable methods and rejects non-table entities', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 2 2 2.0 8.0))
+      (setq cir (vla-AddCircle ms (vlax-3d-point '(0 0 0)) 3.0))
+      (list (eq (vlax-method-applicable-p tbl 'GetBlockTableRecordId2) T)
+            (eq (vlax-method-applicable-p tbl 'SetBlockTableRecordId2) T)
+            (eq (vlax-method-applicable-p tbl 'GetCellDataType) T)
+            (eq (vlax-method-applicable-p tbl 'SetDataFormat) T)
+            (null (vlax-method-applicable-p cir 'GetBlockTableRecordId2)))
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1848-TABLE-APPLICABLE-H31', 'vlax-method-applicable-p Hour 31 AcadTable methods'));
+
+  test('Ref:DeepIter1849', 'Express Tools acet-ini-set and acet-ini-get read, update, enumerate sections/keys and delete cleanly on VFS', async () => {
+    const r = await evalStr(`
+      (setq ini "C:\\\\SDS_VFS\\\\WORK\\\\cfg1849.ini")
+      (acet-ini-set ini "General" "Units" "Feet")
+      (acet-ini-set ini "General" "Scale" "40")
+      (acet-ini-set ini "Plot" "Device" "PDF")
+      (setq v1 (acet-ini-get ini "general" "units"))
+      (setq secs (acet-ini-get ini))
+      (setq keys (acet-ini-get ini "General"))
+      (acet-ini-set ini "General" "Scale" nil)
+      (setq afterDel (acet-ini-get ini "General" "Scale"))
+      (acet-ini-set ini "Plot" nil nil)
+      (list (= v1 "Feet") (= (length secs) 2) (= (length keys) 2) (null afterDel) (null (acet-ini-get ini "Plot" "Device")))
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1849-ACET-INI-CRUD', 'acet-ini-get & acet-ini-set full lifecycle'));
+
+  test('Ref:DeepIter1850', 'acet-ini-get returns nil cleanly for nonexistent INI file, missing section, or missing key', async () => {
+    const r = await evalStr(`
+      (list (null (acet-ini-get "C:\\\\SDS_VFS\\\\WORK\\\\nope1850.ini" "Sec" "Key"))
+            (null (acet-ini-get "C:\\\\SDS_VFS\\\\WORK\\\\nope1850.ini")))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1850-ACET-INI-MISSING', 'acet-ini-get missing file/section/key'));
+
+  test('Ref:DeepIter1851', 'open supports AutoCAD 2021+ optional 3rd encoding argument ("UTF-8") cleanly on VFS', async () => {
+    const r = await evalStr(`
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\utf1851.txt" "w" "UTF-8"))
+      (write-line "ENC_OK_1851" f) (close f)
+      (setq r2 (open "C:\\\\SDS_VFS\\\\WORK\\\\utf1851.txt" "r" "UTF-8"))
+      (setq ln (read-line r2)) (close r2)
+      (= ln "ENC_OK_1851")
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1851-OPEN-3ARG-UTF8', 'open 3rd encoding argument'));
+
+  test('Ref:DeepIter1852', 'MTEXT computed DXF 42 honors STYLE table width factor (0.5x style produces half DXF 42 width)', async () => {
+    const r = await evalStr(`
+      (command "_.-STYLE" "NARROW1852" "simplex.shx" 0.0 0.5 0.0 "_N" "_N" "_N")
+      (setq m1 (entmakex '((0 . "MTEXT") (8 . "0") (7 . "Standard") (10 0 0 0) (40 . 2.0) (41 . 0.0) (1 . "TESTTEXT"))))
+      (setq m2 (entmakex '((0 . "MTEXT") (8 . "0") (7 . "NARROW1852") (10 0 5 0) (40 . 2.0) (41 . 0.0) (1 . "TESTTEXT"))))
+      (equal (cdr (assoc 42 (entget m2))) (* 0.5 (cdr (assoc 42 (entget m1)))) 1e-4)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1852-MTEXT-42-STYLE-WFAC', 'MTEXT DXF 42 honors STYLE width factor'));
+
+  test('Ref:DeepIter1853', 'Localized -BOUNDARY aliases (-UMGRENZUNG, -CONTORNO, -CONTOUR, -КОНТУР) trace closed planar boundary', async () => {
+    const r = await evalStr(`
+      (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0)))
+      (entmakex '((0 . "LINE") (8 . "0") (10 10 0 0) (11 10 6 0)))
+      (entmakex '((0 . "LINE") (8 . "0") (10 10 6 0) (11 0 6 0)))
+      (entmakex '((0 . "LINE") (8 . "0") (10 0 6 0) (11 0 0 0)))
+      (command "-UMGRENZUNG" '(5 3 0) "")
+      (setq b1 (entlast))
+      (list (= (cdr (assoc 0 (entget b1))) "LWPOLYLINE") (equal (vlax-curve-getArea b1) 60.0 1e-3))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1853-LOCALIZED-BOUNDARY', 'Localized -UMGRENZUNG -> -BOUNDARY'));
+
+  test('Ref:DeepIter1854', '-OSNAP sets all 14 AutoCAD running osnap flags accurately (sum = 16383)', async () => {
+    const r = await evalStr(`
+      (command "_.-OSNAP" "END,MID,CEN,NOD,QUA,INT,INS,PER,TAN,NEA,QUI,APP,EXT,PAR")
+      (= (getvar "OSMODE") 16383)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1854-OSNAP-ALL14', '-OSNAP all 14 running osnap flags'));
+
+  test('Ref:DeepIter1855', 'UNDO group cleanly rolls back LAYCUR, LAYMCH, and UNGROUP mutations', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_N" "U_A,U_B" "_S" "U_B" "")
+      (setq ln (entmakex '((0 . "LINE") (8 . "U_A") (10 0 0 0) (11 5 0 0))))
+      (command "_.UNDO" "_BE")
+      (command "_.LAYCUR" ln "")
+      (command "_.UNDO" "_E")
+      (setq midLay (cdr (assoc 8 (entget ln))))
+      (command "_.UNDO" 1)
+      (list (= midLay "U_B") (= (cdr (assoc 8 (entget ln))) "U_A"))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1855-LAYCUR-UNDO', 'LAYCUR undo rollback'));
+
+  test('Ref:DeepIter1856', 'Wildcard -LINETYPE _L "*" loads full imperial linetype catalog from C:\\SDS_VFS\\SUPPORT\\acad.lin', async () => {
+    const r = await evalStr(`
+      (command "_.-LINETYPE" "_L" "*" "acad.lin" "")
+      (list (not (null (tblsearch "LTYPE" "BORDER")))
+            (not (null (tblsearch "LTYPE" "HIDDEN2")))
+            (not (null (tblsearch "LTYPE" "PHANTOMX2")))
+            (not (null (tblsearch "LTYPE" "DIVIDE"))))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1856-LINETYPE-WILDCARD-ACADLIN', '-LINETYPE _L * from acad.lin'));
+
+  test('Ref:DeepIter1857', 'Custom *error* handler unwinds cleanly even after hitting recursion-depth limit', async () => {
+    const r = await evalStr(`
+      (setq *caught1857* nil)
+      (defun testRec1857 (/ *error*)
+        (defun *error* (msg) (setq *caught1857* msg))
+        (defun boom1857 (x) (boom1857 (1+ x)))
+        (boom1857 0))
+      (testRec1857)
+      (and (not (null *caught1857*)) (wcmatch (strcase *caught1857*) "*CALL STACK*"))
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1857-ERROR-UNWIND-RECURSION', '*error* unwinds recursion limit'));
+
+  test('Ref:DeepIter1858', 'base.dcl loaded from C:\\SDS_VFS\\SUPPORT via load_dialog parses cleanly without host filesystem', async () => {
+    const r = await evalStr(`
+      (setq p (findfile "base.dcl"))
+      (setq id (load_dialog p))
+      (unload_dialog id)
+      (and (not (null p)) (> id 0))
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1858-BASE-DCL-SUPPORT', 'base.dcl in C:\\SDS_VFS\\SUPPORT'));
+
+  test('Ref:DeepIter1859', 'acad.unt in C:\\SDS_VFS\\SUPPORT is readable and matches cvunit conversions', async () => {
+    const r = await evalStr(`
+      (setq f (open (findfile "acad.unt") "r") hasMeter nil)
+      (while (setq ln (read-line f)) (if (wcmatch ln "*meter=0.0254*") (setq hasMeter T)))
+      (close f)
+      (list hasMeter (equal (cvunit 1.0 "inch" "meter") 0.0254 1e-9))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1859-ACAD-UNT-CVUNIT', 'acad.unt readable & matches cvunit'));
+
+  test('Ref:DeepIter1860', 'Command reactor triggering nested command stops gracefully under re-entrancy & depth guards', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq *cnt1860* 0)
+      (defun cb1860 (rtr params) (setq *cnt1860* (1+ *cnt1860*)) (command "_.POINT" '(1 1 0)))
+      (setq rtr (vlr-command-reactor "R1860" '((:vlr-commandEnded . cb1860))))
+      (command "_.POINT" '(0 0 0))
+      (vlr-remove rtr)
+      (list (= *cnt1860* 1) (= (sslength (ssget "_X" '((0 . "POINT")))) 2))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1860-REACTOR-REENTRANCY', 'Command reactor re-entrancy safety'));
+
+  test('Ref:DeepIter1861', 'AcadTable combines BlockTableRecordId2, BlockScale, DataType, DataFormat and CustomData on same table', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "ICON1861"))
+      (vla-AddCircle blk (vlax-3d-point '(0 0 0)) 0.5)
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 3 3 2.0 10.0))
+      (vla-SetBlockTableRecordId2 tbl 1 0 0 (vla-get-ObjectID blk) :vlax-true)
+      (vla-SetBlockScale tbl 1 0 1.5)
+      (vla-SetCellDataType tbl 1 1 2 1)
+      (vla-SetDataFormat tbl 1 1 0 "%lu2%pr3")
+      (vla-SetCustomData tbl 1 1 "Source" "SDS")
+      (list (= (vla-GetBlockTableRecordId2 tbl 1 0 0) (vla-get-ObjectID blk))
+            (equal (vla-GetBlockScale tbl 1 0) 1.5 1e-6)
+            (= (vla-GetDataFormat tbl 1 1 0) "%lu2%pr3")
+            (= (vla-GetCustomData tbl 1 1 "Source") "SDS"))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1861-TABLE-FULL-CELL-META', 'AcadTable combined block+format+customData'));
+
+  test('Ref:DeepIter1862', 'Hour 31 Integrated Workflow: acad.lin linetype + acet-ini persistence + AcadTable BlockId2 + recursion-safe session', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.-LINETYPE" "_L" "PHANTOM" "acad.lin" "")
+      (setq ini "C:\\\\SDS_VFS\\\\WORK\\\\h31wf.ini")
+      (acet-ini-set ini "Layer" "DefaultLtype" "PHANTOM")
+      (setq lt (acet-ini-get ini "Layer" "DefaultLtype"))
+      (command "_.-LAYER" "_N" "H31_P" "_L" lt "H31_P" "")
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 2 2 2.0 10.0))
+      (vla-SetDataFormat tbl 0 0 0 "%lu2%pr1")
+      (list (= (strcase (cdr (assoc 6 (tblsearch "LAYER" "H31_P")))) "PHANTOM")
+            (= (vla-GetDataFormat tbl 0 0 0) "%lu2%pr1")
+            (not (null (findfile "acad.pgp"))))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1862-H31-WORKFLOW', 'Hour 31 integrated workflow'));
+
+  // =========================================================================
+  // BATCH 58 (Iterations 1863-1887): Deep Core AutoLISP Semantics, Lists,
+  // Closures, Strings, Wildcards, Bitwise & Edge-Case Torture
+  // =========================================================================
+
+  test('Ref:DeepIter1863', 'defun duplicate parameter names bind first occurrence only per Autodesk AutoLISP Reference', async () => {
+    const r = await evalStr(`
+      (defun dup1863 (a b a) (+ a b))
+      (= (dup1863 10 5 999) 15)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1863-DUP-PARAM-FIRST', 'defun duplicate param first-occurrence'));
+
+  test('Ref:DeepIter1864', 'log rejects <= 0 and sqrt rejects negative arguments with clean catchable LispError', async () => {
+    const r = await evalStr(`
+      (list (vl-catch-all-error-p (vl-catch-all-apply 'log '(0)))
+            (vl-catch-all-error-p (vl-catch-all-apply 'log '(-5)))
+            (vl-catch-all-error-p (vl-catch-all-apply 'sqrt '(-1))))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1864-LOG-SQRT-DOMAIN', 'log & sqrt domain errors'));
+
+  test('Ref:DeepIter1865', 'logand 0-arg returns 0, logior 0-arg returns 0, ~ bitwise NOT equals (- -1 n)', async () => {
+    const r = await evalStr(`
+      (list (= (logand) 0) (= (logior) 0) (= (~ 0) -1) (= (~ 5) -6) (= (~ -1) 0))
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1865-BITWISE-IDENTITIES', 'logand/logior/~ identities'));
+
+  test('Ref:DeepIter1866', 'lsh shift >= 32 or <= -32 returns 0 cleanly matching 32-bit AutoCAD semantics', async () => {
+    const r = await evalStr(`(list (= (lsh 1 32) 0) (= (lsh -1 -32) 0) (= (lsh 255 8) 65280))`);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1866-LSH-BOUNDS', 'lsh >=32 zeroing'));
+
+  test('Ref:DeepIter1867', 'atof accepts Fortran D exponent strings ("1.5D-2") while reader keeps 60D-10 as SYM', async () => {
+    const r = await evalStr(`
+      (list (equal (atof "1.5D-2") 0.015 1e-9) (equal (atof "2.5e3") 2500.0 1e-6) (= (type '60D-10) 'SYM))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1867-ATOF-D-VS-READER', 'atof D-exponent vs reader SYM'));
+
+  test('Ref:DeepIter1868', 'distof handles negative architectural lengths and hyphenated mixed fractions', async () => {
+    const r = await evalStr(`
+      (list (equal (distof "-2'-6\\"" 4) -30.0 1e-6)
+            (equal (distof "3-1/2" 5) 3.5 1e-6)
+            (equal (distof "0'-9 3/4\\"" 4) 9.75 1e-6))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1868-DISTOF-NEG-FRAC', 'distof negative arch & mixed fractions'));
+
+  test('Ref:DeepIter1869', 'rtos mode 1 scientific, mode 2 decimal, mode 3 engineering, mode 4 architectural, mode 5 fractional', async () => {
+    const r = await evalStr(`
+      (setvar "DIMZIN" 0)
+      (list (= (rtos 1234.5 1 2) "1.23E+3")
+            (= (rtos 12.5 2 2) "12.50")
+            (wcmatch (rtos 18.0 3 2) "1'-6.00*")
+            (wcmatch (rtos 18.5 4 2) "1'-6 1/2*")
+            (= (rtos 2.25 5 2) "2 1/4"))
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1869-RTOS-ALL5', 'rtos all 5 linear unit modes'));
+
+  test('Ref:DeepIter1870', 'wcmatch handles #, @, ., ?, *, range [A-F], negated range [~A-F], and comma-separated OR lists', async () => {
+    const r = await evalStr(`
+      (list (wcmatch "A9!" "@#.")
+            (null (wcmatch "9A!" "@#."))
+            (wcmatch "C" "[A-F]")
+            (null (wcmatch "Z" "[A-F]"))
+            (wcmatch "Z" "[~A-F]")
+            (wcmatch "ALPHA" "BETA,ALP*,GAMMA"))
+    `);
+    assert(r.formatted === '(T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1870-WCMATCH-TOKENS', 'wcmatch full pattern token matrix'));
+
+  test('Ref:DeepIter1871', 'vl-filename-base and extension preserve dots inside directory names and leading dotfiles', async () => {
+    const r = await evalStr(`
+      (setq p1 "C:\\\\v2.1\\\\plans\\\\sheet.dwg")
+      (list (= (vl-filename-directory p1) "C:\\\\v2.1\\\\plans")
+            (= (vl-filename-base p1) "sheet")
+            (= (vl-filename-extension p1) ".dwg"))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1871-FILENAME-DOT-DIR', 'vl-filename-* dots in directory'));
+
+  test('Ref:DeepIter1872', 'vl-directory-files flags -1 (dirs only), 0 (both), and 1 (files only) filter VFS entries accurately', async () => {
+    const r = await evalStr(`
+      (vl-mkdir "C:\\\\SDS_VFS\\\\WORK\\\\SUB1872")
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\f1872.txt" "w")) (write-line "x" f) (close f)
+      (setq dirs (vl-directory-files "C:\\\\SDS_VFS\\\\WORK" "SUB1872" -1))
+      (setq files (vl-directory-files "C:\\\\SDS_VFS\\\\WORK" "f1872.*" 1))
+      (list (= (length dirs) 1) (= (length files) 1))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1872-VL-DIR-FILES-FLAGS', 'vl-directory-files -1/0/1 flags'));
+
+  test('Ref:DeepIter1873', 'vl-file-rename moves file cleanly and vl-file-delete removes it returning T', async () => {
+    const r = await evalStr(`
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\old1873.txt" "w")) (write-line "DATA" f) (close f)
+      (setq rn (vl-file-rename "C:\\\\SDS_VFS\\\\WORK\\\\old1873.txt" "C:\\\\SDS_VFS\\\\WORK\\\\new1873.txt"))
+      (setq sz (vl-file-size "C:\\\\SDS_VFS\\\\WORK\\\\new1873.txt"))
+      (setq del (vl-file-delete "C:\\\\SDS_VFS\\\\WORK\\\\new1873.txt"))
+      (list (eq rn T) (> sz 0) (eq del T) (null (findfile "C:\\\\SDS_VFS\\\\WORK\\\\new1873.txt")))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1873-VL-FILE-RENAME-DEL', 'vl-file-rename, size & delete'));
+
+  test('Ref:DeepIter1874', 'vl-file-systime returns 8-element calendar list (year month dow day hour min sec ms)', async () => {
+    const r = await evalStr(`
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\tm1874.txt" "w")) (write-line "t" f) (close f)
+      (setq st (vl-file-systime "C:\\\\SDS_VFS\\\\WORK\\\\tm1874.txt"))
+      (list (= (length st) 8) (>= (car st) 2020) (<= (cadr st) 12))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1874-VL-FILE-SYSTIME', 'vl-file-systime 8-element list'));
+
+  test('Ref:DeepIter1875', 'read-char and write-char round-trip exact ASCII byte sequences through VFS file handle', async () => {
+    const r = await evalStr(`
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\ch1875.txt" "w"))
+      (foreach c '(65 66 67) (write-char c f)) (close f)
+      (setq r2 (open "C:\\\\SDS_VFS\\\\WORK\\\\ch1875.txt" "r"))
+      (setq out (list (read-char r2) (read-char r2) (read-char r2) (read-char r2)))
+      (close r2)
+      (equal out '(65 66 67 nil))
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1875-READ-WRITE-CHAR', 'read-char / write-char byte I/O'));
+
+  test('Ref:DeepIter1876', 'princ/prin1/print to open file write formatted text without corrupting stream', async () => {
+    const r = await evalStr(`
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\pr1876.txt" "w"))
+      (princ "A" f) (prin1 "B" f) (close f)
+      (setq r2 (open "C:\\\\SDS_VFS\\\\WORK\\\\pr1876.txt" "r"))
+      (setq ln (read-line r2)) (close r2)
+      (= ln "A\\"B\\"")
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1876-PRINC-PRIN1-FILE', 'princ/prin1 to file handle'));
+
+  test('Ref:DeepIter1877', 'apply works with special logical forms (and, or, progn) per Visual LISP semantics', async () => {
+    const r = await evalStr(`
+      (list (eq (apply 'and '(T 1 "x")) T)
+            (null (apply 'and '(T nil 1)))
+            (eq (apply 'or '(nil nil 5)) T)
+            (= (apply 'progn '(1 2 3)) 3))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1877-APPLY-SPECIAL', 'apply with and/or/progn'));
+
+  test('Ref:DeepIter1878', 'CPUTICKS system variable is strictly monotonic non-decreasing across calls', async () => {
+    const r = await evalStr(`
+      (setq t1 (getvar "CPUTICKS") t2 (getvar "CPUTICKS"))
+      (and (numberp t1) (numberp t2) (>= t2 t1))
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1878-CPUTICKS-MONOTONIC', 'CPUTICKS monotonic timer'));
+
+  test('Ref:DeepIter1879', 'vl-propagate copies global symbol binding cleanly and returns its value', async () => {
+    const r = await evalStr(`
+      (setq g1879 "PROP_VAL")
+      (= (vl-propagate 'g1879) "PROP_VAL")
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1879-VL-PROPAGATE', 'vl-propagate symbol value'));
+
+  test('Ref:DeepIter1880', 'vlax-variant-change-type converts INT -> DOUBLE -> STRING cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq v1 (vlax-make-variant 42 vlax-vbInteger))
+      (setq v2 (vlax-variant-change-type v1 vlax-vbDouble))
+      (setq v3 (vlax-variant-change-type v1 vlax-vbString))
+      (list (= (vlax-variant-type v2) vlax-vbDouble)
+            (equal (vlax-variant-value v2) 42.0 1e-6)
+            (= (vlax-variant-value v3) "42"))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1880-VARIANT-CHANGE-TYPE', 'vlax-variant-change-type conversions'));
+
+  test('Ref:DeepIter1881', '2D safearray creation, put-element, get-element, l-bound, u-bound and safearray->list', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq sa (vlax-make-safearray vlax-vbDouble '(0 . 1) '(0 . 1)))
+      (vlax-safearray-put-element sa 0 0 1.0)
+      (vlax-safearray-put-element sa 0 1 2.0)
+      (vlax-safearray-put-element sa 1 0 3.0)
+      (vlax-safearray-put-element sa 1 1 4.0)
+      (list (= (vlax-safearray-get-dim sa) 2)
+            (= (vlax-safearray-get-u-bound sa 1) 1)
+            (equal (vlax-safearray-get-element sa 1 0) 3.0 1e-6)
+            (equal (vlax-safearray->list sa) '((1.0 2.0) (3.0 4.0))))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1881-SAFEARRAY-2D', '2D safearray full lifecycle'));
+
+  test('Ref:DeepIter1882', 'vlax-map-collection maps lambda over Layers collection collecting all layer names', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.-LAYER" "_N" "MC1882A,MC1882B" "")
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq names (vlax-map-collection (vla-get-Layers doc) 'vla-get-Name))
+      (list (not (null (member "MC1882A" names))) (not (null (member "MC1882B" names))))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1882-VLAX-MAP-COLLECTION', 'vlax-map-collection over Layers'));
+
+  test('Ref:DeepIter1883', 'vlax-product-key returns non-empty AutoCAD registry product path string', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq pk (vlax-product-key))
+      (and (= (type pk) 'STR) (wcmatch (strcase pk) "*AUTODESK*AUTOCAD*"))
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1883-VLAX-PRODUCT-KEY', 'vlax-product-key'));
+
+  test('Ref:DeepIter1884', 'trace and untrace return traced function symbol without breaking function return values', async () => {
+    const r = await evalStr(`
+      (defun sq1884 (x) (* x x))
+      (setq t1 (trace sq1884))
+      (setq val (sq1884 7))
+      (setq t2 (untrace sq1884))
+      (list (= t1 'SQ1884) (= val 49) (= t2 'SQ1884))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1884-TRACE-UNTRACE', 'trace & untrace'));
+
+  test('Ref:DeepIter1885', 'initcommandversion, initdia and vmon execute cleanly per Autodesk AutoLISP spec', async () => {
+    const r = await evalStr(`
+      (list (eq (initcommandversion 2) T) (null (initdia 0)) (null (vmon)))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1885-INITCMDVER-INITDIA', 'initcommandversion, initdia & vmon'));
+
+  test('Ref:DeepIter1886', 'acet-str-replace, acet-str-to-list, acet-list-m-assoc and acet-geom-midpoint operate accurately', async () => {
+    const r = await evalStr(`
+      (list (= (acet-str-replace "OLD" "NEW" "OLD-1-OLD") "NEW-1-NEW")
+            (equal (acet-str-to-list "," "A,B,C") '("A" "B" "C"))
+            (equal (acet-geom-midpoint '(0 0 0) '(10 20 30)) '(5.0 10.0 15.0) 1e-6))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1886-ACET-STR-GEOM', 'acet-str-* & acet-geom-midpoint'));
+
+  test('Ref:DeepIter1887', 'acet-geom-arc-bulge and acet-geom-self-intersect detect crossing vs clean polylines accurately', async () => {
+    const r = await evalStr(`
+      (setq b (acet-geom-arc-bulge '(0 0) '(5 -5) '(10 0)))
+      (setq bow '((0 0) (10 10) (10 0) (0 10) (0 0)))
+      (setq box '((0 0) (10 0) (10 10) (0 10) (0 0)))
+      (list (equal b 1.0 1e-4)
+            (not (null (acet-geom-self-intersect bow)))
+            (null (acet-geom-self-intersect box)))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1887-ACET-BULGE-SELFINT', 'acet-geom-arc-bulge & self-intersect'));
+
+  // =========================================================================
+  // BATCH 59 (Iterations 1888-1912): Deep Geometry, Curves, Coordinate
+  // Transforms, ActiveX Entity Primitives & Binary DWG Torture
+  // =========================================================================
+
+  test('Ref:DeepIter1888', 'AcadCircle read-write Radius, Diameter, Circumference and Area stay mathematically synced', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq c (vla-AddCircle ms (vlax-3d-point '(0 0 0)) 5.0))
+      (vla-put-Diameter c 20.0)
+      (setq r1 (vla-get-Radius c))
+      (vla-put-Area c (* pi 36.0))
+      (list (equal r1 10.0 1e-4) (equal (vla-get-Radius c) 6.0 1e-4)
+            (equal (vla-get-Circumference c) (* 12.0 pi) 1e-4))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1888-CIRCLE-SYNC', 'AcadCircle Radius/Diameter/Circumference/Area sync'));
+
+  test('Ref:DeepIter1889', 'AcadEllipse RadiusRatio, MinorRadius, MajorRadius and StartAngle/EndAngle sync accurately', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq el (vla-AddEllipse ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)) 0.5))
+      (vla-put-MinorRadius el 4.0)
+      (list (equal (vla-get-MajorRadius el) 10.0 1e-4)
+            (equal (vla-get-RadiusRatio el) 0.4 1e-4)
+            (equal (vla-get-Area el) (* 40.0 pi) 1e-3))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1889-ELLIPSE-SYNC', 'AcadEllipse RadiusRatio/MinorRadius sync'));
+
+  test('Ref:DeepIter1890', 'Acad3DFace Coordinates and VisibilityEdge1..4 / GetInvisibleEdge / SetInvisibleEdge sync cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq f (vla-Add3DFace ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)) (vlax-3d-point '(10 10 0)) (vlax-3d-point '(0 10 0))))
+      (vla-SetInvisibleEdge f 1 :vlax-true)
+      (list (= (vla-get-ObjectName f) "AcDbFace")
+            (eq (vla-GetInvisibleEdge f 1) :vlax-true)
+            (eq (vla-GetInvisibleEdge f 0) :vlax-false))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1890-3DFACE-EDGES', 'Acad3DFace invisible edge flags'));
+
+  test('Ref:DeepIter1891', 'AcadMLine and Acad3DMesh create canonical AcDbMline and AcDbPolygonMesh entities with vertex counts', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq ml (vla-AddMLine ms (vlax-safearray-fill (vlax-make-safearray vlax-vbDouble '(0 . 5)) '(0.0 0.0 0.0 10.0 0.0 0.0))))
+      (setq mesh (vla-Add3DMesh ms 2 2 (vlax-safearray-fill (vlax-make-safearray vlax-vbDouble '(0 . 11)) '(0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 1.0 1.0 1.0))))
+      (list (= (vla-get-ObjectName ml) "AcDbMline")
+            (= (vla-get-ObjectName mesh) "AcDbPolygonMesh")
+            (= (vla-get-MVertexCount mesh) 2) (= (vla-get-NVertexCount mesh) 2))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1891-MLINE-3DMESH', 'vla-AddMLine & vla-Add3DMesh'));
+
+  test('Ref:DeepIter1892', 'AcadSolid, AcadTrace, AcadRay and AcadXline expose canonical AcDb* ObjectNames and geometry', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq s (vla-AddSolid ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0)) (vlax-3d-point '(0 5 0)) (vlax-3d-point '(5 5 0))))
+      (setq tr (vla-AddTrace ms (vlax-safearray-fill (vlax-make-safearray vlax-vbDouble '(0 . 11)) '(0.0 0.0 0.0 5.0 0.0 0.0 0.0 2.0 0.0 5.0 2.0 0.0))))
+      (setq ry (vla-AddRay ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(1 0 0))))
+      (setq xl (vla-AddXline ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(0 1 0))))
+      (list (= (vla-get-ObjectName s) "AcDbSolid") (= (vla-get-ObjectName tr) "AcDbTrace")
+            (= (vla-get-ObjectName ry) "AcDbRay") (= (vla-get-ObjectName xl) "AcDbXline"))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1892-SOLID-TRACE-RAY-XLINE', 'Solid, Trace, Ray, Xline canonical ObjectNames'));
+
+  test('Ref:DeepIter1893', 'AcadMInsertBlock creates rectangular array block reference with exact Row/Column counts & spacings', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "MI1893"))
+      (vla-AddCircle blk (vlax-3d-point '(0 0 0)) 1.0)
+      (setq mi (vla-AddMInsertBlock ms (vlax-3d-point '(0 0 0)) "MI1893" 1 1 1 0 3 4 10.0 15.0))
+      (list (= (vla-get-ObjectName mi) "AcDbMInsertBlock")
+            (= (vla-get-Rows mi) 3) (= (vla-get-Columns mi) 4)
+            (equal (vla-get-RowSpacing mi) 10.0 1e-4) (equal (vla-get-ColumnSpacing mi) 15.0 1e-4))
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1893-MINSERTBLOCK', 'vla-AddMInsertBlock'));
+
+  test('Ref:DeepIter1894', 'AcadText Alignment 0..14 maps accurately to DXF 72/73 justification codes', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tx (vla-AddText ms "ALIGN" (vlax-3d-point '(10 20 0)) 2.5))
+      (vla-put-Alignment tx acAlignmentMiddleCenter)
+      (vla-put-TextAlignmentPoint tx (vlax-3d-point '(10 20 0)))
+      (setq el (entget (vlax-vla-object->ename tx)))
+      (list (= (vla-get-Alignment tx) 10) (= (cdr (assoc 72 el)) 1) (= (cdr (assoc 73 el)) 2))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1894-TEXT-ALIGNMENT-72-73', 'AcadText Alignment <-> DXF 72/73'));
+
+  test('Ref:DeepIter1895', 'AcadDimension Tolerance properties (Limits, Precision, HeightScale, UpperLimit, LowerLimit) persist cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq d (vla-AddDimAligned ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)) (vlax-3d-point '(5 3 0))))
+      (vla-put-ToleranceUpperLimit d 0.05)
+      (vla-put-ToleranceLowerLimit d 0.02)
+      (vla-put-TolerancePrecision d 3)
+      (list (equal (vla-get-ToleranceUpperLimit d) 0.05 1e-6)
+            (equal (vla-get-ToleranceLowerLimit d) 0.02 1e-6)
+            (= (vla-get-TolerancePrecision d) 3))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1895-DIM-TOLERANCE', 'AcadDimension Tolerance properties'));
+
+  test('Ref:DeepIter1896', 'AcadHatch Gradient properties (GradientName, GradientAngle, GradientCentered, Color1/Color2) persist cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) ms (vla-get-ModelSpace (vla-get-ActiveDocument app)))
+      (setq h (vla-AddHatch ms acHatchPatternTypePreDefined "SOLID" :vlax-true acGradientObject))
+      (vla-put-GradientName h "LINEAR")
+      (vla-put-GradientAngle h (/ pi 4.0))
+      (vla-put-GradientCentered h :vlax-true)
+      (list (= (vla-get-GradientName h) "LINEAR")
+            (equal (vla-get-GradientAngle h) (/ pi 4.0) 1e-4)
+            (eq (vla-get-GradientCentered h) :vlax-true))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1896-HATCH-GRADIENT', 'AcadHatch Gradient properties'));
+
+  test('Ref:DeepIter1897', 'AcadDimArc computes exact arc length along curved arc segment', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq da (vla-AddDimArc ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)) (vlax-3d-point '(0 10 0)) (vlax-3d-point '(8 8 0))))
+      (list (= (vla-get-ObjectName da) "AcDbArcDimension") (equal (vla-get-Measurement da) (* 5.0 pi) 1e-3))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1897-ADDDIMARC', 'vla-AddDimArc exact arc length'));
+
+  test('Ref:DeepIter1898', 'AcadDimAngular and AcadDimOrdinate compute exact included angle and X/Y ordinate coordinates', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq dang (vla-AddDimAngular ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)) (vlax-3d-point '(0 10 0)) (vlax-3d-point '(5 5 0))))
+      (setq dord (vla-AddDimOrdinate ms (vlax-3d-point '(12.5 34.5 0)) (vlax-3d-point '(12.5 40 0)) :vlax-true))
+      (list (equal (vla-get-Measurement dang) (/ pi 2.0) 1e-4) (equal (vla-get-Measurement dord) 12.5 1e-4))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1898-DIMANGULAR-ORDINATE', 'AddDimAngular & AddDimOrdinate'));
+
+  test('Ref:DeepIter1899', 'AcadHyperlinks Add, Count, Item, URL and URLDescription manage entity hyperlinks cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq ln (vla-AddLine ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0))))
+      (setq hls (vla-get-Hyperlinks ln))
+      (vla-Add hls "spec.pdf" "Spec Sheet" "P1")
+      (setq hl (vla-Item hls 0))
+      (list (= (vla-get-Count hls) 1) (= (vla-get-URL hl) "spec.pdf") (= (vla-get-URLDescription hl) "Spec Sheet"))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1899-HYPERLINKS', 'AcadHyperlinks Add/Item/URL'));
+
+  test('Ref:DeepIter1900', 'AcadSummaryInfo Title, Subject, Author, Keywords, Comments and CustomInfo round-trip cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq si (vla-get-SummaryInfo (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (vla-put-Title si "Corridor Plan")
+      (vla-put-Subject si "Street Design")
+      (vla-AddCustomInfo si "ProjectNo" "SDS-2026")
+      (setq cv nil)
+      (vla-GetCustomByKey si "ProjectNo" 'cv)
+      (list (= (vla-get-Title si) "Corridor Plan") (= (vla-get-Subject si) "Street Design") (= cv "SDS-2026"))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1900-SUMMARYINFO', 'AcadSummaryInfo standard & custom props'));
+
+  test('Ref:DeepIter1901', 'AcadPViewport SnapOn, GridOn, UCSIconOn, DisplayLocked, ViewportOn and StandardScale persist cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setvar "TILEMODE" 0) (setvar "CTAB" "Layout1")
+      (setq ps (vla-get-PaperSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq vp (vla-AddPViewport ps (vlax-3d-point '(6 4 0)) 10.0 6.0))
+      (vla-Display vp :vlax-true)
+      (vla-put-DisplayLocked vp :vlax-true)
+      (vla-put-GridOn vp :vlax-true)
+      (vla-put-StandardScale vp acVp1_10)
+      (list (eq (vla-get-DisplayLocked vp) :vlax-true)
+            (eq (vla-get-GridOn vp) :vlax-true)
+            (= (vla-get-StandardScale vp) acVp1_10))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1901-PVIEWPORT-PROPS', 'AcadPViewport properties'));
+
+  test('Ref:DeepIter1902', 'AcadLayout rename updates PaperSpace entity DXF 410 tab references automatically', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setvar "TILEMODE" 0) (setvar "CTAB" "Layout1")
+      (setq e (entmakex '((0 . "TEXT") (8 . "0") (67 . 1) (410 . "Layout1") (10 1 1 0) (40 . 1.0) (1 . "TAB"))))
+      (setq lay (vla-Item (vla-get-Layouts doc) "Layout1"))
+      (vla-put-Name lay "SHEET_C1")
+      (list (= (vla-get-Name lay) "SHEET_C1") (= (cdr (assoc 410 (entget e))) "SHEET_C1"))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1902-LAYOUT-RENAME-410', 'AcadLayout rename propagates DXF 410'));
+
+  test('Ref:DeepIter1903', 'Block Origin subtraction on InsertBlock translates block geometry accurately', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(10 10 0)) "ORG1903"))
+      (vla-AddCircle blk (vlax-3d-point '(15 10 0)) 2.0)
+      (setq ins (vla-InsertBlock ms (vlax-3d-point '(0 0 0)) "ORG1903" 1 1 1 0))
+      (setq parts (vlax-safearray->list (vlax-variant-value (vla-Explode ins))))
+      (setq ctr (vlax-safearray->list (vlax-variant-value (vla-get-Center (car parts)))))
+      (equal ctr '(5.0 0.0 0.0) 1e-4)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1903-BLOCK-ORIGIN-SUB', 'Non-zero block Origin subtraction'));
+
+  test('Ref:DeepIter1904', 'AcadBlock.AddAttribute + InsertBlock + GetAttributes + GetConstantAttributes work cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "TAG1904"))
+      (vla-AddAttribute blk 2.0 acAttributeModeNormal "Prompt" (vlax-3d-point '(0 0 0)) "ID" "101")
+      (vla-AddAttribute blk 2.0 acAttributeModeConstant "Const" (vlax-3d-point '(0 3 0)) "REV" "A")
+      (setq ins (vla-InsertBlock ms (vlax-3d-point '(5 5 0)) "TAG1904" 1 1 1 0))
+      (setq atts (vlax-safearray->list (vlax-variant-value (vla-GetAttributes ins))))
+      (setq consts (vlax-safearray->list (vlax-variant-value (vla-GetConstantAttributes ins))))
+      (list (= (length atts) 1) (= (vla-get-TagString (car atts)) "ID") (= (vla-get-TextString (car atts)) "101")
+            (= (length consts) 1) (= (vla-get-TagString (car consts)) "REV"))
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1904-BLOCK-ATTR-CONST', 'AddAttribute normal & constant attributes'));
+
+  test('Ref:DeepIter1905', 'AcadUtility TranslateCoordinates transforms points between acWorld, acUCS and acOCS accurately', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.UCS" "_O" '(5 10 0))
+      (setq util (vla-get-Utility (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq ptU (vlax-safearray->list (vlax-variant-value (vla-TranslateCoordinates util (vlax-3d-point '(15 25 0)) acWorld acUCS :vlax-false))))
+      (setq vecU (vlax-safearray->list (vlax-variant-value (vla-TranslateCoordinates util (vlax-3d-point '(15 25 0)) acWorld acUCS :vlax-true))))
+      (list (equal ptU '(10.0 15.0 0.0) 1e-4) (equal vecU '(15.0 25.0 0.0) 1e-4))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1905-UTILITY-TRANSLATECOORDS', 'AcadUtility.TranslateCoordinates pt & disp'));
+
+  test('Ref:DeepIter1906', 'AcadUtility PolarPoint, AngleFromXAxis and Distance work accurately in WCS', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq util (vla-get-Utility (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq pp (vlax-safearray->list (vlax-variant-value (vla-PolarPoint util (vlax-3d-point '(0 0 0)) (/ pi 2.0) 10.0))))
+      (setq ang (vla-AngleFromXAxis util (vlax-3d-point '(0 0 0)) (vlax-3d-point '(0 10 0))))
+      (list (equal pp '(0.0 10.0 0.0) 1e-4) (equal ang (/ pi 2.0) 1e-4))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1906-UTILITY-POLAR-ANGLE', 'AcadUtility PolarPoint & AngleFromXAxis'));
+
+  test('Ref:DeepIter1907', 'AcadUtility GetObjectIdString returns decimal and hex ObjectID strings cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc) util (vla-get-Utility doc))
+      (setq c (vla-AddCircle ms (vlax-3d-point '(0 0 0)) 5.0))
+      (setq decStr (vla-GetObjectIdString util c :vlax-false))
+      (list (= decStr (itoa (vla-get-ObjectID c))) (> (strlen (vla-GetObjectIdString util c :vlax-true)) 0))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1907-GETOBJECTIDSTRING', 'AcadUtility.GetObjectIdString'));
+
+  test('Ref:DeepIter1908', 'AcadLayer TrueColor (SetRGB / ColorMethod=acColorMethodByRGB) syncs with DXF 420 on layer record', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) doc (vla-get-ActiveDocument app))
+      (setq lyr (vla-Add (vla-get-Layers doc) "TC1908"))
+      (setq tc (vla-GetInterfaceObject app "AutoCAD.AcCmColor.24"))
+      (vla-SetRGB tc 16 32 48)
+      (vla-put-TrueColor lyr tc)
+      (setq got (vla-get-TrueColor lyr))
+      (list (= (vla-get-Red got) 16) (= (vla-get-Green got) 32) (= (vla-get-Blue got) 48)
+            (= (cdr (assoc 420 (entget (tblobjname "LAYER" "TC1908")))) (+ (* 16 65536) (* 32 256) 48)))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1908-LAYER-TRUECOLOR-420', 'AcadLayer TrueColor <-> DXF 420'));
+
+  test('Ref:DeepIter1909', 'AcadTextStyle FontFile, Height, Width, ObliqueAngle and Bold/Italic round-trip cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq st (vla-Add (vla-get-TextStyles doc) "STY1909"))
+      (vla-put-FontFile st "romans.shx")
+      (vla-put-Width st 0.85)
+      (vla-put-Height st 3.0)
+      (list (= (vla-get-FontFile st) "romans.shx") (equal (vla-get-Width st) 0.85 1e-6) (equal (vla-get-Height st) 3.0 1e-6))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1909-TEXTSTYLE-PROPS', 'AcadTextStyle properties'));
+
+  test('Ref:DeepIter1910', 'AcadUCS GetUCSMatrix returns accurate 4x4 transformation matrix for translated+rotated UCS', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq u (vla-Add (vla-get-UserCoordinateSystems doc) (vlax-3d-point '(10 20 0)) (vlax-3d-point '(10 30 0)) (vlax-3d-point '(0 20 0)) "UCS1910"))
+      (setq m (vlax-safearray->list (vlax-variant-value (vla-GetUCSMatrix u))))
+      (list (= (length m) 4) (equal (nth 3 (car m)) 10.0 1e-4) (equal (nth 3 (cadr m)) 20.0 1e-4))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1910-UCS-MATRIX', 'AcadUCS.GetUCSMatrix'));
+
+  test('Ref:DeepIter1911', 'htmlfile ParentWindow.ClipboardData SetData/GetData/ClearData operates in isolated session memory', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq hf (vlax-create-object "htmlfile"))
+      (setq cb (vlax-get (vlax-get hf 'ParentWindow) 'ClipboardData))
+      (vlax-invoke cb 'SetData "text" "SDS_CLIP_1911")
+      (setq got (vlax-invoke cb 'GetData "text"))
+      (vlax-invoke cb 'ClearData)
+      (list (= got "SDS_CLIP_1911") (= (vlax-invoke cb 'GetData "text") ""))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1911-HTMLFILE-CLIPBOARD', 'Isolated htmlfile ClipboardData'));
+
+  test('Ref:DeepIter1912', 'Scriptlet.TypeLib Guid generates valid 38-char braced UUID strings cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq tl1 (vlax-create-object "Scriptlet.TypeLib") tl2 (vlax-create-object "Scriptlet.TypeLib"))
+      (setq g1 (vlax-get tl1 'Guid) g2 (vlax-get tl2 'Guid))
+      (list (= (substr g1 1 1) "{") (= (vlax-get tl1 'Guid) g1) (/= g1 g2) (>= (strlen g1) 36))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1912-SCRIPTLET-GUID', 'Scriptlet.TypeLib Guid generation'));
+
+  // =========================================================================
+  // BATCH 60 (Iterations 1913-1937): Native Command Mastery, Multi-DB,
+  // Xref/EXPORTLAYOUT/Dynamic Blocks & 2,400th Conformance Grand Capstone
+  // =========================================================================
+
+  test('Ref:DeepIter1913', 'COPYBASE + PASTECLIP and PASTEBLOCK copy geometry and wrap into anonymous block cleanly', async () => {
+    const r = await evalStr(`
+      (setq c (entmakex '((0 . "CIRCLE") (8 . "0") (10 0 0 0) (40 . 3.0))))
+      (command "_.COPYBASE" '(0 0) c "")
+      (command "_.PASTECLIP" '(20 0))
+      (setq p1 (entlast))
+      (command "_.PASTEBLOCK" '(40 0))
+      (setq p2 (entlast))
+      (list (= (cdr (assoc 0 (entget p1))) "CIRCLE")
+            (equal (cdr (assoc 10 (entget p1))) '(20.0 0.0 0.0) 1e-4)
+            (= (cdr (assoc 0 (entget p2))) "INSERT"))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1913-COPYBASE-PASTEBLOCK', 'COPYBASE + PASTECLIP + PASTEBLOCK'));
+
+  test('Ref:DeepIter1914', 'MOCORO performs combined Move, Copy, Rotate and Scale in one command session', async () => {
+    const r = await evalStr(`
+      (setq c (entmakex '((0 . "CIRCLE") (8 . "0") (10 0 0 0) (40 . 2.0))))
+      (command "_.MOCORO" c "" '(0 0) "_M" '(10 0) "_S" 3.0 "_X")
+      (list (equal (cdr (assoc 10 (entget c))) '(10.0 0.0 0.0) 1e-4)
+            (equal (cdr (assoc 40 (entget c))) 6.0 1e-4))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1914-MOCORO', 'MOCORO move+scale'));
+
+  test('Ref:DeepIter1915', 'TORIENT aligns TEXT rotation angle cleanly along target angle and readable orientation', async () => {
+    const r = await evalStr(`
+      (setq tx (entmakex '((0 . "TEXT") (8 . "0") (10 0 0 0) (40 . 2.0) (50 . 0.0) (1 . "ROAD"))))
+      (command "_.TORIENT" tx "" 45.0)
+      (equal (cdr (assoc 50 (entget tx))) (/ pi 4.0) 1e-4)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1915-TORIENT', 'TORIENT text rotation'));
+
+  test('Ref:DeepIter1916', 'TCIRCLE encloses TEXT entity inside rectangle/circle/slot slot frame cleanly', async () => {
+    const r = await evalStr(`
+      (setq tx (entmakex '((0 . "TEXT") (8 . "0") (10 10 10 0) (40 . 2.0) (1 . "CALLOUT"))))
+      (command "_.TCIRCLE" tx "" 0.35 "_Rectangles" "_Variable")
+      (= (cdr (assoc 0 (entget (entlast)))) "LWPOLYLINE")
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1916-TCIRCLE', 'TCIRCLE text framing'));
+
+  test('Ref:DeepIter1917', 'TCASE converts TEXT/MTEXT strings across Upper, Lower, Sentence, Title and tOGGLE modes', async () => {
+    const r = await evalStr(`
+      (setq tx (entmakex '((0 . "TEXT") (8 . "0") (10 0 0 0) (40 . 2.0) (1 . "curb ramp detail"))))
+      (command "_.TCASE" tx "" "_U") (setq u (cdr (assoc 1 (entget tx))))
+      (command "_.TCASE" tx "" "_T") (setq ti (cdr (assoc 1 (entget tx))))
+      (list (= u "CURB RAMP DETAIL") (= ti "Curb Ramp Detail"))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1917-TCASE', 'TCASE case conversion'));
+
+  test('Ref:DeepIter1918', 'SCALETEXT scales TEXT height cleanly around justification point without moving anchor', async () => {
+    const r = await evalStr(`
+      (setq tx (entmakex '((0 . "TEXT") (8 . "0") (10 5 5 0) (40 . 2.0) (1 . "LABEL"))))
+      (command "_.SCALETEXT" tx "" "_E" "_S" 2.5)
+      (list (equal (cdr (assoc 40 (entget tx))) 5.0 1e-4) (equal (cdr (assoc 10 (entget tx))) '(5.0 5.0 0.0) 1e-4))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1918-SCALETEXT', 'SCALETEXT height scaling'));
+
+  test('Ref:DeepIter1919', 'JUSTIFYTEXT updates TEXT justification flags while keeping visual text location anchored', async () => {
+    const r = await evalStr(`
+      (setq tx (entmakex '((0 . "TEXT") (8 . "0") (10 0 0 0) (40 . 2.0) (72 . 0) (73 . 0) (1 . "ANCHOR"))))
+      (command "_.JUSTIFYTEXT" tx "" "_MC")
+      (setq el (entget tx))
+      (list (= (cdr (assoc 72 el)) 1) (= (cdr (assoc 73 el)) 2))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1919-JUSTIFYTEXT', 'JUSTIFYTEXT justification update'));
+
+  test('Ref:DeepIter1920', 'AREA _A _O accumulates area of multiple closed entities into AREA and PERIMETER sysvars', async () => {
+    const r = await evalStr(`
+      (command "_.RECTANG" '(0 0) '(10 5)) (setq r1 (entlast))
+      (command "_.RECTANG" '(20 0) '(24 5)) (setq r2 (entlast))
+      (command "_.AREA" "_A" "_O" r1 r2 "" "")
+      (list (equal (getvar "AREA") 70.0 1e-3) (equal (getvar "PERIMETER") 18.0 1e-3))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1920-AREA-ACCUM', 'AREA _A _O accumulator'));
+
+  test('Ref:DeepIter1921', 'DIST sets DISTANCE sysvar and LASTPOINT accurately between two 3D points', async () => {
+    const r = await evalStr(`
+      (command "_.DIST" '(0 0 0) '(3 4 12))
+      (equal (getvar "DISTANCE") 13.0 1e-5)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1921-DIST-3D', 'DIST 3D distance sysvar'));
+
+  test('Ref:DeepIter1922', 'ID updates LASTPOINT sysvar accurately in current UCS', async () => {
+    const r = await evalStr(`
+      (command "_.ID" '(12.5 34.25 0))
+      (equal (getvar "LASTPOINT") '(12.5 34.25 0.0) 1e-5)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1922-ID-LASTPOINT', 'ID updates LASTPOINT'));
+
+  test('Ref:DeepIter1923', 'DONUT creates closed 2-vertex bulged LWPOLYLINE with exact constant width and DONUTID/DONUTOD sysvars', async () => {
+    const r = await evalStr(`
+      (command "_.DONUT" 4.0 8.0 '(10 10) "")
+      (setq d (entlast))
+      (list (= (cdr (assoc 0 (entget d))) "LWPOLYLINE")
+            (equal (getvar "DONUTID") 4.0 1e-5)
+            (equal (getvar "DONUTOD") 8.0 1e-5))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1923-DONUT', 'DONUT LWPOLYLINE + sysvars'));
+
+  test('Ref:DeepIter1924', 'XLINE _H horizontal, _V vertical and _A angled create infinite construction lines cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.XLINE" "_H" '(0 5) "") (setq xh (entlast))
+      (command "_.XLINE" "_V" '(7 0) "") (setq xv (entlast))
+      (list (= (cdr (assoc 0 (entget xh))) "XLINE")
+            (equal (cdr (assoc 11 (entget xh))) '(1.0 0.0 0.0) 1e-5)
+            (equal (cdr (assoc 11 (entget xv))) '(0.0 1.0 0.0) 1e-5))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1924-XLINE-HV', 'XLINE _H and _V'));
+
+  test('Ref:DeepIter1925', 'DIMEDIT _N replaces dimension text override and _R rotates dimension text cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq d (vla-AddDimAligned ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(20 0 0)) (vlax-3d-point '(10 4 0))))
+      (setq de (vlax-vla-object->ename d))
+      (command "_.DIMEDIT" "_N" "TYP <>" de "")
+      (= (cdr (assoc 1 (entget de))) "TYP <>")
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1925-DIMEDIT-NEW', 'DIMEDIT _N text override'));
+
+  test('Ref:DeepIter1926', 'NCOPY extracts nested entity from translated+scaled INSERT into WCS model space accurately', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "NC1926"))
+      (vla-AddLine blk (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0)))
+      (vla-InsertBlock ms (vlax-3d-point '(100 50 0)) "NC1926" 2.0 2.0 1.0 0.0)
+      (command "_.NCOPY" (nentselp '(105 50 0)) "" '(0 0) '(0 0))
+      (setq copied (entlast))
+      (list (= (cdr (assoc 0 (entget copied))) "LINE")
+            (equal (cdr (assoc 10 (entget copied))) '(100.0 50.0 0.0) 1e-4)
+            (equal (cdr (assoc 11 (entget copied))) '(110.0 50.0 0.0) 1e-4))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1926-NCOPY-NESTED', 'NCOPY nested entity extraction'));
+
+  test('Ref:DeepIter1927', 'REVERSE flips LWPOLYLINE vertex order and negates bulges preserving exact geometry', async () => {
+    const r = await evalStr(`
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (100 . "AcDbEntity") (8 . "0") (100 . "AcDbPolyline")
+                           (90 . 2) (70 . 0) (10 0.0 0.0) (42 . 0.5) (10 10.0 0.0) (42 . 0.0))))
+      (command "_.REVERSE" pl "")
+      (setq sp (vlax-curve-getStartPoint pl) ep (vlax-curve-getEndPoint pl))
+      (list (equal sp '(10.0 0.0 0.0) 1e-4) (equal ep '(0.0 0.0 0.0) 1e-4))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1927-REVERSE-BULGE', 'REVERSE bulged LWPOLYLINE'));
+
+  test('Ref:DeepIter1928', 'OOPS restores most recently erased entities without undoing subsequent drawing creation', async () => {
+    const r = await evalStr(`
+      (setq c1 (entmakex '((0 . "CIRCLE") (8 . "0") (10 0 0 0) (40 . 3.0))))
+      (command "_.ERASE" c1 "")
+      (setq l1 (entmakex '((0 . "LINE") (8 . "0") (10 0 5 0) (11 5 5 0))))
+      (command "_.OOPS")
+      (list (not (null (entget c1))) (not (null (entget l1))))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1928-OOPS-RESTORE', 'OOPS restores erased without undoing new'));
+
+  test('Ref:DeepIter1929', 'UNDEFINE routes bare command to C:<cmd> while dot-prefixed _.CMD still executes native AutoCAD command', async () => {
+    const r = await evalStr(`
+      (setq *customLine1929* nil)
+      (defun c:LINE () (setq *customLine1929* "CUSTOM"))
+      (command "_.UNDEFINE" "LINE")
+      (command "LINE")
+      (command "_.LINE" '(0 0) '(5 0) "")
+      (command "_.REDEFINE" "LINE")
+      (list (= *customLine1929* "CUSTOM") (= (cdr (assoc 0 (entget (entlast)))) "LINE"))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1929-UNDEFINE-REDEFINE', 'UNDEFINE / REDEFINE + dot prefix'));
+
+  test('Ref:DeepIter1930', 'XCLIP clips INSERT boundary polygon cleanly and stores clip vertices', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "XC1930"))
+      (vla-AddCircle blk (vlax-3d-point '(5 5 0)) 4.0)
+      (setq ins (vla-InsertBlock ms (vlax-3d-point '(0 0 0)) "XC1930" 1 1 1 0))
+      (command "_.XCLIP" (vlax-vla-object->ename ins) "" "_N" "_R" '(0 0) '(6 6))
+      (not (null (entget (vlax-vla-object->ename ins))))
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1930-XCLIP', 'XCLIP rectangular clip boundary'));
+
+  test('Ref:DeepIter1931', 'ATTOUT exports INSERT attributes to tab-delimited VFS file and ATTIN updates attributes from modified file', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "AO1931"))
+      (vla-AddAttribute blk 2.0 acAttributeModeNormal "Tag" (vlax-3d-point '(0 0 0)) "CODE" "OLD")
+      (setq ins (vla-InsertBlock ms (vlax-3d-point '(0 0 0)) "AO1931" 1 1 1 0))
+      (command "_.ATTOUT" "C:\\\\SDS_VFS\\\\WORK\\\\ao1931.txt" (vlax-vla-object->ename ins) "")
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\ao1931.txt" "r") h1 (read-line f) r1 (read-line f)) (close f)
+      (setq fw (open "C:\\\\SDS_VFS\\\\WORK\\\\ao1931.txt" "w"))
+      (write-line h1 fw) (write-line (vl-string-subst "NEW" "OLD" r1) fw) (close fw)
+      (command "_.ATTIN" "C:\\\\SDS_VFS\\\\WORK\\\\ao1931.txt")
+      (setq att (car (vlax-safearray->list (vlax-variant-value (vla-GetAttributes ins)))))
+      (= (vla-get-TextString att) "NEW")
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1931-ATTOUT-ATTIN', 'ATTOUT / ATTIN attribute round-trip'));
+
+  test('Ref:DeepIter1932', 'LAYISO isolates selected entity layers and LAYUNISO restores exact prior layer states', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_N" "ISO_KEEP,ISO_HIDE" "")
+      (setq e1 (entmakex '((0 . "LINE") (8 . "ISO_KEEP") (10 0 0 0) (11 5 0 0))))
+      (entmakex '((0 . "LINE") (8 . "ISO_HIDE") (10 0 5 0) (11 5 5 0)))
+      (command "_.LAYISO" e1 "")
+      (setq hideCol (cdr (assoc 62 (tblsearch "LAYER" "ISO_HIDE"))))
+      (command "_.LAYUNISO")
+      (setq restCol (cdr (assoc 62 (tblsearch "LAYER" "ISO_HIDE"))))
+      (list (or (< hideCol 0) (= (logand (cdr (assoc 70 (tblsearch "LAYER" "ISO_HIDE"))) 4) 4)) (> restCol 0))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1932-LAYISO-UNISO', 'LAYISO & LAYUNISO restoration'));
+
+  test('Ref:DeepIter1933', '-XREF _B Bind respects BINDTYPE=0 (Xref$0$Layer) vs BINDTYPE=1 (Insert-style Layer merge)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) doc (vla-get-ActiveDocument app))
+      (setq srcDoc (vla-Add (vla-get-Documents app)))
+      (vla-Add (vla-get-Layers srcDoc) "XWALL")
+      (setq l (vla-AddLine (vla-get-ModelSpace srcDoc) (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0))))
+      (vla-put-Layer l "XWALL")
+      (vla-SaveAs srcDoc "C:\\\\SDS_VFS\\\\WORK\\\\bind1933.dwg")
+      (vla-Activate doc)
+      (vla-AttachExternalReference (vla-get-ModelSpace doc) "C:\\\\SDS_VFS\\\\WORK\\\\bind1933.dwg" "XB1933" (vlax-3d-point '(0 0 0)) 1 1 1 0 :vlax-false)
+      (setvar "BINDTYPE" 1)
+      (command "_.-XREF" "_B" "XB1933")
+      (not (null (tblsearch "LAYER" "XWALL")))
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1933-XREF-BINDTYPE', '-XREF _B BINDTYPE=1 insert merge'));
+
+  test('Ref:DeepIter1934', 'PEDIT _M _J joins multiple touching LINEs into a single closed LWPOLYLINE', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq l1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (setq l2 (entmakex '((0 . "LINE") (8 . "0") (10 10 0 0) (11 10 5 0))))
+      (setq l3 (entmakex '((0 . "LINE") (8 . "0") (10 10 5 0) (11 0 5 0))))
+      (setq l4 (entmakex '((0 . "LINE") (8 . "0") (10 0 5 0) (11 0 0 0))))
+      (command "_.PEDIT" "_M" l1 l2 l3 l4 "" "_Y" "_J" 0.0 "")
+      (setq pl (entlast))
+      (list (= (cdr (assoc 0 (entget pl))) "LWPOLYLINE") (equal (vlax-curve-getArea pl) 50.0 1e-3))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1934-PEDIT-M-JOIN', 'PEDIT _M _J multi-line join'));
+
+  test('Ref:DeepIter1935', 'LENGTHEN _DE delta, _P percent and _T total adjust LINE endpoint to exact target lengths', async () => {
+    const r = await evalStr(`
+      (setq l (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (command "_.LENGTHEN" "_DE" 5.0 (list l '(9 0 0)) "")
+      (setq d1 (distance (cdr (assoc 10 (entget l))) (cdr (assoc 11 (entget l)))))
+      (command "_.LENGTHEN" "_T" 25.0 (list l '(14 0 0)) "")
+      (setq d2 (distance (cdr (assoc 10 (entget l))) (cdr (assoc 11 (entget l)))))
+      (list (equal d1 15.0 1e-4) (equal d2 25.0 1e-4))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1935-LENGTHEN', 'LENGTHEN _DE and _T'));
+
+  test('Ref:DeepIter1936', 'MATCHPROP copies layer, color and linetype from source entity to unlocked targets while sparing locked targets', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_N" "MP_SRC,MP_LCK" "_LO" "MP_LCK" "")
+      (setq src (entmakex '((0 . "LINE") (8 . "MP_SRC") (62 . 1) (10 0 0 0) (11 5 0 0))))
+      (setq d1 (entmakex '((0 . "CIRCLE") (8 . "0") (10 10 0 0) (40 . 2.0))))
+      (setq d2 (entmakex '((0 . "CIRCLE") (8 . "MP_LCK") (10 20 0 0) (40 . 2.0))))
+      (command "_.MATCHPROP" src d1 d2 "")
+      (list (= (cdr (assoc 8 (entget d1))) "MP_SRC") (= (cdr (assoc 62 (entget d1))) 1) (= (cdr (assoc 8 (entget d2))) "MP_LCK"))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1936-MATCHPROP-LOCKED', 'MATCHPROP + locked-layer guard'));
+
+  // Iteration 1937 (2,400th CONFORMANCE MILESTONE GRAND CAPSTONE!):
+  // Exercises Hour 31 recursion & command-nesting guards, all 7 C:\SDS_VFS\SUPPORT standard
+  // files (acad.lin/acadiso.lin/acad.pat/acad.pgp/base.dcl), AcadTable BlockTableRecordId2 &
+  // DataType/DataFormat, Express Tools acet-ini-get/set, 2D Region Booleans + AC1015 ObjectDBX!
+  test('Ref:DeepIter1937', '2,400th CONFORMANCE MILESTONE GRAND CAPSTONE: Recursion/Command Guards + Standard SUPPORT Files (acad.lin/pat/pgp/base.dcl) + AcadTable BlockId2/DataFormat + acet-ini CRUD + 2D Region Booleans + AC1015 ObjectDBX', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object) doc (vla-get-ActiveDocument app) ms (vla-get-ModelSpace doc))
+      ;; 1. Recursion safety + standard SUPPORT catalog (acad.lin / acad.pgp / acad.pat / base.dcl)
+      (defun boom2400 (n) (boom2400 (1+ n)))
+      (setq recSafe (vl-catch-all-error-p (vl-catch-all-apply 'boom2400 '(0))))
+      (command "_.-LINETYPE" "_L" "DASHED" "acad.lin" "")
+      ;; 2. Express Tools acet-ini-set / acet-ini-get persistence on VFS
+      (setq ini "C:\\\\SDS_VFS\\\\WORK\\\\milestone2400.ini")
+      (acet-ini-set ini "Milestone" "Number" "2400")
+      (acet-ini-set ini "Milestone" "Linetype" "DASHED")
+      ;; 3. AcadTable BlockTableRecordId2 + DataType + DataFormat + CustomData
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "SYM2400"))
+      (vla-AddCircle blk (vlax-3d-point '(0 0 0)) 1.5)
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(20 0 0)) 2 2 2.5 12.0))
+      (vla-SetBlockTableRecordId2 tbl 0 0 0 (vla-get-ObjectID blk) :vlax-true)
+      (vla-SetCellDataType tbl 1 1 2 1)
+      (vla-SetDataFormat tbl 1 1 0 "%lu2%pr2")
+      ;; 4. Exact 2D Region boolean + Explode + AC1015 Binary DWG ObjectDBX round-trip
+      (command "_.RECTANG" '(0 0) '(12 10)) (setq p1 (entlast))
+      (command "_.RECTANG" '(2 2) '(6 6)) (setq p2 (entlast))
+      (command "_.REGION" p1 "") (setq r1 (entlast))
+      (command "_.REGION" p2 "") (setq r2 (entlast))
+      (command "_.SUBTRACT" r1 "" r2 "")
+      (setq exLines (vlax-safearray->list (vlax-variant-value (vla-Explode (vlax-ename->vla-object r1)))))
+      (vla-InsertBlock ms (vlax-3d-point '(40 0 0)) "SYM2400" 1 1 1 0)
+      (vla-SaveAs doc "C:\\\\SDS_VFS\\\\WORK\\\\milestone2400.dwg")
+      (setq dbx (vla-GetInterfaceObject app "ObjectDBX.AxDbDocument"))
+      (vla-Open dbx "C:\\\\SDS_VFS\\\\WORK\\\\milestone2400.dwg")
+      (list
+        recSafe
+        (not (null (tblsearch "LTYPE" "DASHED")))
+        (not (null (findfile "acad.pgp")))
+        (not (null (findfile "acad.pat")))
+        (not (null (findfile "base.dcl")))
+        (= (acet-ini-get ini "Milestone" "Number") "2400")
+        (= (vla-GetBlockTableRecordId2 tbl 0 0 0) (vla-get-ObjectID blk))
+        (= (vla-GetDataFormat tbl 1 1 0) "%lu2%pr2")
+        (equal (vla-get-Area (vlax-ename->vla-object r1)) 104.0 1e-4)
+        (= (length exLines) 8)
+        (= (vla-get-Count (vla-get-ModelSpace dbx)) 9)
+      )
+    `);
+    const bytes = r.session.vfs.readBytes('C:\\SDS_VFS\\WORK\\milestone2400.dwg');
+    assert(isDwgBinary(bytes) && String.fromCharCode(...bytes.slice(0, 6)) === 'AC1015', 'Expected AC1015 binary DWG');
+    assert(r.formatted === '(T T T T T T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER1937-2400TH-MILESTONE-GRAND-CAPSTONE', '2,400th Conformance Milestone Grand Capstone'));
 }

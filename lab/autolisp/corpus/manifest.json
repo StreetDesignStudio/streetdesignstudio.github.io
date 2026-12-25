@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T02:12:51.428Z",
+  "generatedAt": "2026-12-25T03:04:30.125Z",
   "splitSeed": 20261223,
   "policy": {
     "sourceTextOnly": true,
@@ -8,14 +8,14 @@
     "untrustedDataOnly": true
   },
   "summary": {
-    "totalCollectedRaw": 32383,
+    "totalCollectedRaw": 32691,
     "uniqueFiles": 18210,
     "devSplit80": 14564,
     "heldOutSplit20": 3646,
     "parsedCount": 18007,
-    "duplicatesSkipped": 5093,
-    "nonAutoLispSkipped": 8309,
-    "malwareExcluded": 100,
+    "duplicatesSkipped": 5270,
+    "nonAutoLispSkipped": 8420,
+    "malwareExcluded": 117,
     "byHost": {
       "github.com": 17753,
       "gitlab.com": 24,
@@ -35,19 +35,19 @@
     }
   },
   "stats": {
-    "attempted": 32383,
+    "attempted": 32691,
     "collected": 18210,
-    "duplicatesSkipped": 5093,
-    "nonAutoLispSkipped": 8309,
-    "malwareExcluded": 100,
+    "duplicatesSkipped": 5270,
+    "nonAutoLispSkipped": 8420,
+    "malwareExcluded": 117,
     "errors": 16,
     "sourcesQueried": {
       "github": {
-        "candidateRepos": 3642,
+        "candidateRepos": 3689,
         "collected": 17723
       },
       "gitlab": {
-        "candidateProjects": 49,
+        "candidateProjects": 582,
         "collected": 0
       },
       "codeberg": {

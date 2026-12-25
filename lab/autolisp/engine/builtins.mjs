@@ -3865,6 +3865,75 @@ export function registerCoreBuiltins(env, session) {
   def('ACET-AUTOLOAD', ([specs]) => registerAcetAutoload(specs, 'acet-autoload', true));
   def('ACET-AUTOLOAD2', ([specs]) => registerAcetAutoload(specs, 'acet-autoload2', false));
 
+  // Express Tools INI file parser/writer on isolated VFS (acet-ini-get / acet-ini-set)
+  const parseIniSections = (text) => {
+    const sections = new Map(); // upper -> { name, entries: Map<upperKey, { key, value }> }
+    let cur = null;
+    for (const rawLine of String(text || '').split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith(';') || line.startsWith('#')) continue;
+      const sm = line.match(/^\[([^\]]+)\]$/);
+      if (sm) {
+        const name = sm[1].trim();
+        const up = name.toUpperCase();
+        if (!sections.has(up)) sections.set(up, { name, entries: new Map() });
+        cur = sections.get(up);
+        continue;
+      }
+      const eq = line.indexOf('=');
+      if (eq > 0 && cur) {
+        const k = line.slice(0, eq).trim();
+        const v = line.slice(eq + 1).trim();
+        cur.entries.set(k.toUpperCase(), { key: k, value: v });
+      }
+    }
+    return sections;
+  };
+  def('ACET-INI-GET', ([fileArg, secArg, keyArg]) => {
+    if (!fileArg || fileArg.tag !== 'STR') return NIL;
+    const resolved = session.vfs.findFile(fileArg.value);
+    if (!resolved) return NIL;
+    const sections = parseIniSections(session.vfs.readFile(resolved));
+    if (!secArg || isNil(secArg)) {
+      const names = [...sections.values()].map(s => makeStr(s.name));
+      return names.length ? arrayToList(names) : NIL;
+    }
+    const sec = sections.get(strVal(secArg, 'acet-ini-get').toUpperCase());
+    if (!sec) return NIL;
+    if (!keyArg || isNil(keyArg)) {
+      const keys = [...sec.entries.values()].map(e => makeStr(e.key));
+      return keys.length ? arrayToList(keys) : NIL;
+    }
+    const entry = sec.entries.get(strVal(keyArg, 'acet-ini-get').toUpperCase());
+    return entry ? makeStr(entry.value) : NIL;
+  });
+  def('ACET-INI-SET', ([fileArg, secArg, keyArg, valArg]) => {
+    if (!fileArg || fileArg.tag !== 'STR' || !secArg || secArg.tag !== 'STR') return NIL;
+    const fpath = fileArg.value;
+    const resolved = session.vfs.findFile(fpath) || fpath;
+    const sections = session.vfs.exists(resolved) ? parseIniSections(session.vfs.readFile(resolved)) : new Map();
+    const secName = secArg.value.trim();
+    const secUp = secName.toUpperCase();
+    if (!keyArg || isNil(keyArg)) {
+      sections.delete(secUp);
+    } else {
+      if (!sections.has(secUp)) sections.set(secUp, { name: secName, entries: new Map() });
+      const sec = sections.get(secUp);
+      const kName = strVal(keyArg, 'acet-ini-set').trim();
+      const kUp = kName.toUpperCase();
+      if (!valArg || isNil(valArg)) sec.entries.delete(kUp);
+      else sec.entries.set(kUp, { key: kName, value: valArg.tag === 'STR' ? valArg.value : formatLisp(valArg) });
+    }
+    const outLines = [];
+    for (const sec of sections.values()) {
+      outLines.push(`[${sec.name}]`);
+      for (const e of sec.entries.values()) outLines.push(`${e.key}=${e.value}`);
+      outLines.push('');
+    }
+    session.vfs.writeFile(resolved, outLines.join('\n'));
+    return T_SYM;
+  });
+
   def('ACET-LOAD-EXPRESSTOOLS', () => T_SYM);
 
   // Express Tools drag-move helper: prompts for destination point, translates selection set, returns destination point or nil

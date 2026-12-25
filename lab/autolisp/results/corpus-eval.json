@@ -1,52 +1,52 @@
 {
-  "generatedAt": "2026-12-25T01:56:06.613Z",
-  "label": "iter-1737-hour29-18172",
-  "durationMs": 693963,
+  "generatedAt": "2026-12-25T03:13:37.251Z",
+  "label": "iter-1937-hour31-18210",
+  "durationMs": 264295,
   "overall": {
-    "total": 18172,
-    "parsed": 17969,
+    "total": 18210,
+    "parsed": 18007,
     "parsedPct": 98.9,
-    "loaded": 16670,
-    "loadedPct": 91.7,
-    "filesWithCommands": 13448,
-    "commandsRun": 9481,
+    "loaded": 16712,
+    "loadedPct": 91.8,
+    "filesWithCommands": 13478,
+    "commandsRun": 9503,
     "commandsRunPctOfWithCmds": 70.5,
-    "outcomesProven": 8206,
+    "outcomesProven": 8226,
     "outcomesProvenPctOfWithCmds": 61,
     "outcomesProvenPctOfTotal": 45.2
   },
   "dev80": {
-    "total": 14532,
-    "parsed": 14373,
+    "total": 14564,
+    "parsed": 14405,
     "parsedPct": 98.9,
-    "loaded": 13337,
+    "loaded": 13372,
     "loadedPct": 91.8,
-    "filesWithCommands": 10765,
-    "commandsRun": 7581,
+    "filesWithCommands": 10789,
+    "commandsRun": 7599,
     "commandsRunPctOfWithCmds": 70.4,
-    "outcomesProven": 6543,
+    "outcomesProven": 6560,
     "outcomesProvenPctOfWithCmds": 60.8,
     "outcomesProvenPctOfTotal": 45
   },
   "heldOut20": {
-    "total": 3640,
-    "parsed": 3596,
+    "total": 3646,
+    "parsed": 3602,
     "parsedPct": 98.8,
-    "loaded": 3333,
+    "loaded": 3340,
     "loadedPct": 91.6,
-    "filesWithCommands": 2683,
-    "commandsRun": 1900,
+    "filesWithCommands": 2689,
+    "commandsRun": 1904,
     "commandsRunPctOfWithCmds": 70.8,
-    "outcomesProven": 1663,
+    "outcomesProven": 1666,
     "outcomesProvenPctOfWithCmds": 62,
     "outcomesProvenPctOfTotal": 45.7
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1183,
-    "CMD_UNSUPPORTED": 2242,
-    "LOAD_LISP_ERROR": 344,
-    "LOAD_UNSUPPORTED": 615,
-    "CMD_STEP_LIMIT": 317,
+    "CMD_ERROR": 1199,
+    "CMD_UNSUPPORTED": 2248,
+    "LOAD_LISP_ERROR": 334,
+    "LOAD_UNSUPPORTED": 622,
+    "CMD_STEP_LIMIT": 303,
     "PARSE_ERROR": 159,
     "LOAD_STEP_LIMIT": 53,
     "LOAD_EXIT": 24,
@@ -144,14 +144,14 @@
       "weightedScore": 28
     },
     {
-      "key": "FUNCTION:DCL-FORM-CLOSE (AutoLISP function \"DCL-FORM-CLOSE\" is not defined/implemented)",
-      "files": 14,
+      "key": "FUNCTION:END_ROUTINE (AutoLISP function \"END_ROUTINE\" is not defined/implemented)",
+      "files": 28,
       "weightedScore": 28
     },
     {
-      "key": "FUNCTION:END_ROUTINE (AutoLISP function \"END_ROUTINE\" is not defined/implemented)",
-      "files": 27,
-      "weightedScore": 27
+      "key": "FUNCTION:DCL-FORM-CLOSE (AutoLISP function \"DCL-FORM-CLOSE\" is not defined/implemented)",
+      "files": 14,
+      "weightedScore": 28
     },
     {
       "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
@@ -216,5 +216,5 @@
     "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented) (57 dev files)",
     "FUNCTION:#SCL (AutoLISP function \"#SCL\" is not defined/implemented) (51 dev files)"
   ],
-  "sandboxExternalCallsBlocked": 70
+  "sandboxExternalCallsBlocked": 72
 }
