@@ -45365,4 +45365,402 @@ B") 2)
     `);
     assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
   }, ref('GUID-ITER2364-LAYER-OFF-CONFIRM', '-LAYER _OFF * current-layer Y/N confirmation'));
+
+  // BATCH 79b (Hour 41 Wave 7b: IAcadObject.Document/Application, Leader.Annotation, MLeader.TextFrameDisplay, UNDO prefixes, XATTACH, -XREF ?, QUIT)
+  test('Ref:DeepIter2365', 'Universal IAcadObject.Document and Application properties across ModelSpace, PaperSpace, collections, records, and entities', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq ms (vla-get-ModelSpace doc))
+      (setq ps (vla-get-PaperSpace doc))
+      (setq ln (vla-AddLine ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0))))
+      (setq ly (vla-Item (vla-get-Layers doc) "0"))
+      (list
+        (= (vla-get-Name (vla-get-Document ms)) (vla-get-Name doc))
+        (= (vla-get-Name (vla-get-Document ps)) (vla-get-Name doc))
+        (= (vla-get-Name (vla-get-Document (vla-get-Layers doc))) (vla-get-Name doc))
+        (= (vla-get-Name (vla-get-Document ly)) (vla-get-Name doc))
+        (= (vla-get-Name (vla-get-Document ln)) (vla-get-Name doc))
+        (= (vla-get-Name (vla-get-Application ms)) "AutoCAD")
+        (= (vla-get-Name (vla-get-Application ly)) "AutoCAD")
+      )
+    `);
+    assert(r.formatted === '(T T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2365-IACADOBJECT-DOC-APP', 'IAcadObject.Document & Application on all database objects'));
+
+  test('Ref:DeepIter2366', 'AcDbLeader.Annotation returns :vlax-null when unset and round-trips associated MTEXT VLA-OBJECT via DXF 340', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq mt (vla-AddMText ms (vlax-3d-point '(10 10 0)) 20.0 "NOTE7B"))
+      (setq ldrEnt (entmakex '((0 . "LEADER") (8 . "0") (10 0 0 0) (10 5 5 0) (10 10 10 0))))
+      (setq ldr (vlax-ename->vla-object ldrEnt))
+      (setq a0 (vla-get-Annotation ldr))
+      (vla-put-Annotation ldr mt)
+      (setq a1 (vla-get-Annotation ldr))
+      (list (= a0 :vlax-null) (= (vla-get-TextString a1) "NOTE7B") (= (vla-get-Handle a1) (vla-get-Handle mt)))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2366-LEADER-ANNOTATION', 'AcadLeader.Annotation get/put'));
+
+  test('Ref:DeepIter2367', 'AcDbMLeader.TextFrameDisplay toggles boolean frame flag cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq mlEnt (entmakex '((0 . "MULTILEADER") (8 . "0") (10 0 0 0) (12 5 5 0) (304 . "CALLOUT"))))
+      (setq ml (vlax-ename->vla-object mlEnt))
+      (setq f0 (vla-get-TextFrameDisplay ml))
+      (vla-put-TextFrameDisplay ml :vlax-true)
+      (setq f1 (vla-get-TextFrameDisplay ml))
+      (vla-put-TextFrameDisplay ml :vlax-false)
+      (setq f2 (vla-get-TextFrameDisplay ml))
+      (list (= f0 :vlax-false) (= f1 :vlax-true) (= f2 :vlax-false))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2367-MLEADER-TEXTFRAMEDISPLAY', 'AcadMLeader.TextFrameDisplay'));
+
+  test('Ref:DeepIter2368', 'UNDO recognizes all Autodesk unambiguous prefixes ("G"/"GR"/"BE"/"BEG" and "E"/"EN"/"END") cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.UNDO" "G")
+      (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0)))
+      (command "_.UNDO" "EN")
+      (command "_.UNDO" "BEG")
+      (entmakex '((0 . "CIRCLE") (8 . "0") (10 0 0 0) (40 . 2.0)))
+      (command "_.UNDO" "END")
+      (command "_.U")
+      (list (sslength (ssget "_X" '((0 . "LINE")))) (null (ssget "_X" '((0 . "CIRCLE")))))
+    `);
+    assert(r.formatted === '(1 T)', `Got ${r.formatted}`);
+    assert(r.session.db.undoDepth === 0, `undoDepth=${r.session.db.undoDepth}`);
+  }, ref('GUID-ITER2368-UNDO-PREFIXES', 'UNDO G/EN/BEG/END unambiguous option prefixes'));
+
+  test('Ref:DeepIter2369', 'XATTACH attaches external DWG as Xref or raster image as IMAGE, and -XREF ? lists xrefs without error', async () => {
+    const { DrawingDatabase } = await import('../engine/database.mjs');
+    const { exportDwg } = await import('../engine/dwg-codec.mjs');
+    const xdb = new DrawingDatabase({ name: 'x7b.dwg', titled: true });
+    xdb.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [8, 0, 0]]]);
+    const bytes = exportDwg(xdb, { version: 'AC1015' });
+    const r = await evalStr(`
+      (command "_.XATTACH" "C:\\\\SDS_VFS\\\\WORK\\\\x7b.dwg" '(0 0 0) 1 1 0)
+      (command "_.-XREF" "?" "*")
+      (command "_.XATTACH" "C:\\\\SDS_VFS\\\\WORK\\\\photo.png" '(10 10 0) 2 0)
+      (list
+        (not (null (tblsearch "BLOCK" "x7b")))
+        (sslength (ssget "_X" '((0 . "IMAGE"))))
+      )
+    `, {
+      vfsFiles: { 'C:\\SDS_VFS\\WORK\\x7b.dwg': bytes }
+    });
+    assert(r.formatted === '(T 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2369-XATTACH-XREF-LIST', 'XATTACH (DWG & raster) and -XREF ? listing'));
+
+  test('Ref:DeepIter2370', 'QUIT command closes secondary MDI document cleanly without aborting primary session', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq docs (vla-get-Documents (vlax-get-acad-object)))
+      (command "_.NEW" "")
+      (setq c1 (vla-get-Count docs))
+      (command "_.QUIT")
+      (setq c2 (vla-get-Count docs))
+      (list c1 c2)
+    `);
+    assert(r.formatted === '(2 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2370-QUIT-COMMAND', 'QUIT command MDI behavior'));
+
+  test('Ref:DeepIter2371', 'COPYBASE + PASTECLIP on a 2D REGION preserves exact Area and translates Centroid cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 4) (70 . 1) (10 0 0) (10 10 0) (10 10 5) (10 0 5))))
+      (command "_.REGION" pl "")
+      (setq reg (entlast))
+      (command "_.COPYBASE" '(0 0 0) reg "")
+      (command "_.PASTECLIP" '(20 30 0))
+      (setq reg2 (vlax-ename->vla-object (entlast)))
+      (setq cen (vlax-safearray->list (vlax-variant-value (vla-get-Centroid reg2))))
+      (list (equal (vla-get-Area reg2) 50.0 1e-4) (equal (car cen) 25.0 1e-4) (equal (cadr cen) 32.5 1e-4))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2371-COPYBASE-PASTECLIP-REGION', 'COPYBASE + PASTECLIP preserves REGION rings and translates centroid'));
+
+  // =========================================================================
+  // BATCH 80 (Hour 42 Wave 8: ACAD_SCALELIST + stateful -SCALELISTEDIT, -TOOLBAR, split PEDIT 0-arg, COM BSTR coercion, UCS putters, MenuGroup.Save, Table Get/SetCellStyle, -LAYER numeric pat safety, -XREF attach/~/French, SELECTALL, interactive BEDIT)
+  // =========================================================================
+  test('Ref:DeepIter2372', 'Stateful split-call -SCALELISTEDIT _Add/_Delete/_Reset/_Exit mutates ACAD_SCALELIST SCALE dictionary records', async () => {
+    const r = await evalStr(`
+      (command "_.-SCALELISTEDIT")
+      (setq mid (list (getvar "CMDACTIVE") (getvar "CMDNAMES")))
+      (command "_Add" "1:50" "1:50")
+      (command "_Add" "1:100" "1:100")
+      (command "_Exit")
+      (setq d1 (dictsearch (namedobjdict) "ACAD_SCALELIST"))
+      (setq names1 (mapcar '(lambda (p) (cdr (assoc 300 (entget (cdr p))))) (vl-remove-if-not '(lambda (x) (= (car x) 350)) d1)))
+      (command "_.-SCALELISTEDIT" "_Delete" "1:50" "_Exit")
+      (setq d2 (dictsearch (namedobjdict) "ACAD_SCALELIST"))
+      (setq names2 (mapcar '(lambda (p) (cdr (assoc 300 (entget (cdr p))))) (vl-remove-if-not '(lambda (x) (= (car x) 350)) d2)))
+      (list mid (getvar "CMDACTIVE") (not (null (member "1:50" names1))) (not (null (member "1:100" names1))) (null (member "1:50" names2)) (not (null (member "1:1" names2))))
+    `);
+    assert(r.formatted === '((1 "SCALELISTEDIT") 0 T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2372-SCALELISTEDIT-STATEFUL', 'Stateful split-call -SCALELISTEDIT over ACAD_SCALELIST'));
+
+  test('Ref:DeepIter2373', 'Split-call 0-arg (command "_.PEDIT") followed by "_Multiple", enames, and "" "_Yes" "_Join" "" "" joins lines cleanly', async () => {
+    const r = await evalStr(`
+      (setq l1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (setq l2 (entmakex '((0 . "LINE") (8 . "0") (10 10 0 0) (11 10 10 0))))
+      (command "_.PEDIT")
+      (setq mid (list (getvar "CMDACTIVE") (getvar "CMDNAMES")))
+      (command "_Multiple")
+      (command l1)
+      (command l2)
+      (command "" "_Yes" "_Join" "" "")
+      (setq ss (ssget "_X" '((0 . "LWPOLYLINE"))))
+      (list mid (getvar "CMDACTIVE") (sslength ss) (cdr (assoc 90 (entget (ssname ss 0)))))
+    `);
+    assert(r.formatted === '((1 "PEDIT") 0 1 3)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2373-SPLIT-PEDIT-0ARG', 'Split-call 0-arg PEDIT Multiple Join'));
+
+  test('Ref:DeepIter2374', 'COM BSTR numeric coercion works cleanly on EntityTransparency, AcadTable SetText/SetTextString, AddText, and AddMText', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq ln (vla-AddLine ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0))))
+      (vla-put-EntityTransparency ln 60)
+      (setq tx (vla-AddText ms 42 (vlax-3d-point '(0 5 0)) 2.5))
+      (setq mt (vla-AddMText ms (vlax-3d-point '(0 10 0)) 20.0 3.14))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 25 0)) 2 2 3.0 8.0))
+      (vla-SetText tbl 1 0 99)
+      (vla-SetTextString tbl 1 1 0 123)
+      (list (vla-get-EntityTransparency ln) (vla-get-TextString tx) (vla-get-TextString mt) (vla-GetText tbl 1 0) (vla-GetTextString tbl 1 1 0))
+    `);
+    assert(r.formatted === '("60" "42" "3.14" "99" "123")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2374-COM-BSTR-COERCE', 'COM BSTR numeric coercion on EntityTransparency/Table/Text'));
+
+  test('Ref:DeepIter2375', 'AcadUCS Origin/XVector/YVector/Name putters update UCS record and DXF 10/11/12 cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ucss (vla-get-UserCoordinateSystems (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq u (vla-Add ucss (vlax-3d-point '(0 0 0)) (vlax-3d-point '(1 0 0)) (vlax-3d-point '(0 1 0)) "U2375"))
+      (vla-put-Origin u (vlax-3d-point '(10 20 0)))
+      (vla-put-XVector u (vlax-3d-point '(0 1 0)))
+      (vla-put-YVector u (vlax-3d-point '(-1 0 0)))
+      (list
+        (equal (vlax-get u 'Origin) '(10.0 20.0 0.0) 1e-6)
+        (equal (vlax-get u 'XVector) '(0.0 1.0 0.0) 1e-6)
+        (equal (vlax-get u 'YVector) '(-1.0 0.0 0.0) 1e-6)
+      )
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2375-UCS-PUTTERS', 'AcadUCS Origin/XVector/YVector putters'));
+
+  test('Ref:DeepIter2376', 'AcadTable GetCellStyle and SetCellStyle round-trip default and custom cell styles and report applicable-p T', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 3 2 3.0 8.0))
+      (setq s0 (vla-GetCellStyle tbl 0 0))
+      (setq s2 (vla-GetCellStyle tbl 2 0))
+      (vla-SetCellStyle tbl 2 0 "CustomData")
+      (list s0 s2 (vla-GetCellStyle tbl 2 0) (vlax-method-applicable-p tbl 'GetCellStyle) (vlax-method-applicable-p tbl 'SetCellStyle))
+    `);
+    assert(r.formatted === '("Title" "Data" "CustomData" T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2376-TABLE-CELLSTYLE', 'AcadTable GetCellStyle & SetCellStyle'));
+
+  test('Ref:DeepIter2377', 'AcadMenuGroup.Save and SaveAs write CUIX file to VFS and -TOOLBAR toggles toolbar visibility cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq mg (vla-Item (vla-get-MenuGroups (vlax-get-acad-object)) "ACAD"))
+      (vla-SaveAs mg "C:\\\\SDS_VFS\\\\WORK\\\\custom80.cuix")
+      (vla-Save mg 1)
+      (command "_.-TOOLBAR" "Electrical Power" "_Hide")
+      (setq tb (vla-Item (vla-get-Toolbars mg) "Electrical Power"))
+      (setq v0 (vla-get-Visible tb))
+      (command "_.-TOOLBAR" "Electrical Power" "_Show")
+      (setq v1 (vla-get-Visible tb))
+      (list (not (null (findfile "C:\\\\SDS_VFS\\\\WORK\\\\custom80.cuix"))) (= v0 :vlax-false) (= v1 :vlax-true))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2377-MENUGROUP-TOOLBAR', 'AcadMenuGroup.Save/SaveAs and -TOOLBAR command'));
+
+  test('Ref:DeepIter2378', '-LAYER safely handles numeric layer names without throwing TypeError', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_M" 101 "_OFF" 101 "_N" "_ON" 101 "")
+      (list (getvar "CLAYER") (not (null (tblsearch "LAYER" "101"))))
+    `);
+    assert(r.formatted === '("101" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2378-LAYER-NUMERIC-NAME', '-LAYER numeric layer name safety'));
+
+  test('Ref:DeepIter2379', '-XREF empty default attaches via "~" file picker split-call and French Decharger unloads cleanly', async () => {
+    const { DrawingDatabase } = await import('../engine/database.mjs');
+    const { exportDwg } = await import('../engine/dwg-codec.mjs');
+    const xdb = new DrawingDatabase({ name: 'xf80.dwg', titled: true });
+    xdb.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [10, 0, 0]]]);
+    const bytes = exportDwg(xdb, { version: 'AC1015' });
+    const r = await evalStr(`
+      (command "_.-XREF" "" "~")
+      (command '(5.0 5.0 0.0) "" "" "")
+      (command "_.-XREF" "Decharger" "*")
+      (list (not (null (tblsearch "BLOCK" "xf80"))) (cdr (assoc 2 (entget (entlast)))))
+    `, {
+      vfsFiles: { 'C:\\SDS_VFS\\WORK\\xf80.dwg': bytes },
+      answers: [{ kind: 'GETFILED', path: 'C:\\SDS_VFS\\WORK\\xf80.dwg' }]
+    });
+    assert(r.formatted === '(T "xf80")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2379-XREF-SPLIT-DECHARGER', '-XREF default attach + ~ picker + French Decharger'));
+
+  test('Ref:DeepIter2380', 'SELECTALL populates implied and previous selection, DISPSILH sysvar works, and interactive BEDIT picks user block', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "B2380"))
+      (vla-AddLine blk (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0)))
+      (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0)))
+      (entmakex '((0 . "CIRCLE") (8 . "0") (10 5 5 0) (40 . 2.0)))
+      (command "_.SELECTALL")
+      (setq nAll (sslength (ssget "_I")))
+      (command "DISPSILH" 1)
+      (command "_.BEDIT")
+      (setq inBe (getvar "BLOCKEDITOR"))
+      (command "_.BCLOSE")
+      (list nAll (getvar "DISPSILH") inBe (getvar "BLOCKEDITOR"))
+    `);
+    assert(r.formatted === '(2 1 1 0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2380-SELECTALL-DISPSILH-BEDIT', 'SELECTALL, DISPSILH sysvar, and interactive BEDIT'));
+
+  // --- Hour 42 Wave 8b (Batch 80b: DeepIter2381-2385) ---
+  test('Ref:DeepIter2381', 'AcDbTable ClearTableStyleOverrides and RemoveAllOverrides clear cell overrides while preserving text', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 3 2 3.0 8.0))
+      (vla-SetText tbl 2 0 "KeepA")
+      (vla-SetText tbl 2 1 "KeepB")
+      (vla-SetCellStyle tbl 2 0 "CustomA")
+      (vla-SetCellStyle tbl 2 1 "CustomB")
+      (vla-RemoveAllOverrides tbl 2 0)
+      (setq s20 (vla-GetCellStyle tbl 2 0))
+      (setq s21Before (vla-GetCellStyle tbl 2 1))
+      (vla-ClearTableStyleOverrides tbl 0)
+      (setq s21After (vla-GetCellStyle tbl 2 1))
+      (list s20 s21Before s21After (vla-GetText tbl 2 0) (vla-GetText tbl 2 1)
+            (vlax-method-applicable-p tbl 'ClearTableStyleOverrides)
+            (vlax-method-applicable-p tbl 'RemoveAllOverrides))
+    `);
+    assert(r.formatted === '("Data" "CustomB" "Data" "KeepA" "KeepB" T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2381-TABLE-CLEAR-OVERRIDES', 'AcDbTable ClearTableStyleOverrides & RemoveAllOverrides'));
+
+  test('Ref:DeepIter2382', 'AcDbMLeader LeaderType get/put and acInvisibleLeader/acStraightLeader/acSplineLeader enum constants', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq ml (vla-AddMLeader ms '(0.0 0.0 0.0 5.0 5.0 0.0) 0))
+      (setq lt0 (vla-get-LeaderType ml))
+      (vla-put-LeaderType ml acSplineLeader)
+      (setq lt1 (vla-get-LeaderType ml))
+      (vla-put-LeaderType ml acInvisibleLeader)
+      (setq lt2 (vla-get-LeaderType ml))
+      (list acInvisibleLeader acStraightLeader acSplineLeader lt0 lt1 lt2)
+    `);
+    assert(r.formatted === '(0 1 2 1 2 0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2382-MLEADER-LEADERTYPE', 'AcDbMLeader LeaderType and AcMLeaderType constants'));
+
+  test('Ref:DeepIter2383', 'AcadApplication.Update refreshes display cleanly without throwing UnsupportedError', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object))
+      (vla-Update app)
+      T
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2383-APP-UPDATE', 'AcadApplication.Update method'));
+
+  test('Ref:DeepIter2384', 'vlax-for iterates over Scripting.Dictionary keys in insertion order', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq d (vlax-create-object "Scripting.Dictionary"))
+      (vlax-invoke d 'Add "alpha" 10)
+      (vlax-invoke d 'Add "beta" 20)
+      (vlax-invoke d 'Add "gamma" 30)
+      (setq ks nil)
+      (vlax-for k d (setq ks (cons (list k (vlax-invoke d 'Item k)) ks)))
+      (reverse ks)
+    `);
+    assert(r.formatted === '(("alpha" 10) ("beta" 20) ("gamma" 30))', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2384-VLAX-FOR-SCRIPT-DICT', 'vlax-for over Scripting.Dictionary'));
+
+  test('Ref:DeepIter2385', '-XREF PathType switches xref paths between Relative, None, and Full cleanly', async () => {
+    const { DrawingDatabase } = await import('../engine/database.mjs');
+    const { exportDwg } = await import('../engine/dwg-codec.mjs');
+    const xdb = new DrawingDatabase({ name: 'repath80.dwg', titled: true });
+    xdb.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [10, 0, 0]]]);
+    const bytes = exportDwg(xdb, { version: 'AC1015' });
+    const r = await evalStr(`
+      (command "_.-XREF" "_A" "C:\\\\SDS_VFS\\\\WORK\\\\repath80.dwg" '(0 0 0) 1 1 0)
+      (command "_.-XREF" "_T" "*" "_Relative")
+      (setq pRel (cdr (assoc 1 (tblsearch "BLOCK" "repath80"))))
+      (command "_.-XREF" "_T" "*" "_None")
+      (setq pNone (cdr (assoc 1 (tblsearch "BLOCK" "repath80"))))
+      (command "_.-XREF" "_T" "*" "_Full")
+      (setq pFull (cdr (assoc 1 (tblsearch "BLOCK" "repath80"))))
+      (list pRel pNone pFull)
+    `, {
+      vfsFiles: { 'C:\\SDS_VFS\\WORK\\repath80.dwg': bytes }
+    });
+    assert(r.formatted === '(".\\\\repath80.dwg" "repath80.dwg" "C:\\\\SDS_VFS\\\\WORK\\\\repath80.dwg")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2385-XREF-PATHTYPE', '-XREF PathType Relative/None/Full'));
+
+  // --- Hour 42 Wave 8c (Batch 80c: DeepIter2386-2389) ---
+  test('Ref:DeepIter2386', 'DRAWORDER initializes ACAD_SORTENTS AcDbSortentsTable in ModelSpace ExtensionDictionary without polluting empty drawings', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq l1 (vla-AddLine ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0))))
+      (setq l2 (vla-AddLine ms (vlax-3d-point '(0 5 0)) (vlax-3d-point '(5 5 0))))
+      (setq ext (vla-GetExtensionDictionary ms))
+      (setq beforeErr (vl-catch-all-error-p (vl-catch-all-apply 'vla-GetObject (list ext "ACAD_SORTENTS"))))
+      (command "_.DRAWORDER" (vlax-vla-object->ename l1) "" "_F")
+      (setq sent (vla-GetObject ext "ACAD_SORTENTS"))
+      (vlax-invoke sent 'MoveToTop (list l2))
+      (list beforeErr (vla-get-ObjectName sent) (vlax-method-applicable-p sent 'MoveToTop))
+    `);
+    assert(r.formatted === '(T "AcDbSortentsTable" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2386-MODELSPACE-ACAD-SORTENTS', 'DRAWORDER initializes ModelSpace ExtensionDictionary ACAD_SORTENTS'));
+
+  test('Ref:DeepIter2387', '(command "._insert" "NewName=file.dwg" nil) defines block from VFS without inserting a reference', async () => {
+    const { DrawingDatabase } = await import('../engine/database.mjs');
+    const { exportDwg } = await import('../engine/dwg-codec.mjs');
+    const bdb = new DrawingDatabase({ name: 'srcblk80.dwg', titled: true });
+    bdb.addEntity([[0, 'CIRCLE'], [8, '0'], [10, [0, 0, 0]], [40, 3.0]]);
+    const bytes = exportDwg(bdb, { version: 'AC1015' });
+    const r = await evalStr(`
+      (command "._insert" "Redef80=C:\\\\SDS_VFS\\\\WORK\\\\srcblk80.dwg" nil)
+      (list (not (null (tblsearch "BLOCK" "Redef80"))) (null (ssget "_X" '((0 . "INSERT")))))
+    `, {
+      vfsFiles: { 'C:\\SDS_VFS\\WORK\\srcblk80.dwg': bytes }
+    });
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2387-INSERT-REDEF-NIL-CANCEL', '-INSERT Name=File.dwg nil cancels cleanly after redefining block'));
+
+  test('Ref:DeepIter2388', 'ZOOM leading-dot ".5x" and fractional "1/2xp" scale VIEWSIZE accurately', async () => {
+    const r = await evalStr(`
+      (setvar "VIEWSIZE" 100.0)
+      (command "_.ZOOM" ".5x")
+      (setq s1 (getvar "VIEWSIZE"))
+      (command "_.ZOOM" "1/2xp")
+      (setq s2 (getvar "VIEWSIZE"))
+      (list (equal s1 200.0 1e-6) (equal s2 400.0 1e-6))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2388-ZOOM-DOT-FRACTION-SCALE', 'ZOOM .5x and 1/2xp scale factors'));
+
+  test('Ref:DeepIter2389', 'Model layout defaults to PlotType=1 (acExtents), PaperSpace Layout1 defaults to PlotType=5 (acLayout), and vla-CopyFrom propagates it', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq lays (vla-get-Layouts doc))
+      (setq lm (vla-Item lays "Model"))
+      (setq l1 (vla-Item lays "Layout1"))
+      (setq p0 (vla-get-PlotType lm) p1 (vla-get-PlotType l1))
+      (vla-CopyFrom l1 lm)
+      (list p0 p1 (vla-get-PlotType l1))
+    `);
+    assert(r.formatted === '(1 5 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2389-LAYOUT-PLOTTYPE-COPYFROM', 'Layout default PlotType and vla-CopyFrom'));
 }

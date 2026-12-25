@@ -1,10 +1,10 @@
 {
-  "hour": 40,
-  "time": "2026-12-25T11:57:00Z",
+  "hour": 41,
+  "time": "2026-12-25T12:35:00Z",
   "branch": "antigravity/autolisp-test-lab",
   "baseMainCommit": "a4684544",
-  "priorCommit": "7eea8c76",
-  "commit": "pending-hour-40",
+  "priorCommit": "5ff62947",
+  "commit": "pending-hour-41",
   "push": "local-only (no git push per user directive; Claude syncs committed files hourly)",
   "bundle": "lab-hour.bundle (origin/main..antigravity/autolisp-test-lab, listed in .git/info/exclude)",
   "round5Status": {
@@ -12,19 +12,19 @@
     "item2_tenSeedMutations": "verified on 10 newly drawn crypto-random seeds [939540, 281758, 717601, 299308, 535234, 328212, 899660, 218457, 812017, 570862] = 869/1040 (83.6%) avg, lowest EASYWORKFLOW 56/80 (70.0%), XRL 75/80 (93.8%), XRLA 64/80 (80.0%)",
     "item3_switchBase": "verified (origin/main a4684544 merged at cb1a2d00; 8 PR #232 patches retired; 17/17 merged main files PASS unpatched; 142/143 repo files PASS unpatched)",
     "item4_zipLineEndings": "verified (core.autocrlf=false; 147/147 .lsp entries across 10 ZIPs match git blobs and disk byte-for-byte with 0 mismatches)",
-    "item5_corpusLoop": "active (Hour 40 Wave 6/6b DEV-80% engine & OOM-hardening fixes raised ALL OutcomesProven to 8,777/13,511 [65.0%, +37 in H40, +387 since H35], DEV OutcomesProven to 7,020/10,817 [64.9%, +33 in H40], and strictly untouched 20% held-out to 1,757/2,694 [65.2%, +4 in H40, +67 since H35] across 18,251 files)",
-    "round4DoneJson": "updated and verified with 2,815/2,815 conformance and hardened calibration pack (autoCadStatus strictly NOT_RUN)"
+    "item5_corpusLoop": "active (Hour 41 Wave 7/7b DEV-80% engine fixes raised ALL OutcomesProven to 8,789/13,510 [65.1%, +12 in H41, +399 since H35], DEV OutcomesProven to 7,026/10,817 [65.0%, +6 in H41], and strictly untouched 20% held-out to 1,763/2,693 [65.5%, +6 files in H41, +73 since H35] across 18,251 files)",
+    "round4DoneJson": "updated and verified with 2,834/2,834 conformance and hardened calibration pack (autoCadStatus strictly NOT_RUN)"
   },
   "passingOf13": 12,
   "passingOf13WithLispPatches": 13,
   "unsupportedOf143": 0,
   "officialAutodeskStdlibCoverage": { "implemented": 407, "catalogTotal": 407, "pct": 100.0, "nonBinaryHardwareVbaPct": 100.0 },
-  "conformanceSuite": { "pass": 2815, "total": 2815, "fail": 0 },
+  "conformanceSuite": { "pass": 2834, "total": 2834, "fail": 0 },
   "edgeCaseMatrix": { "pass": 650, "total": 650, "fail": 0, "commands": 130, "checksPerCommand": 5 },
   "zipParity": { "entriesChecked": 147, "zipsChecked": 10, "mismatches": 0, "coreAutocrlf": false },
   "redistributableBenchmarks": { "pass": 1266, "total": 1266, "fail": 0, "distinctRepos": 306 },
   "repoRealDwgAudit": { "totalDwgs": 405, "importOk": 405, "ac1015RoundTripOk": 405, "entityClassesLossless": 17, "dynamicDwgFiles": 124, "dynamicBlocks": 201, "visibilityStates": 2231, "grips": 367, "errors": 0 },
-  "browserWorkerParity": { "guidedCommands": "130/130 (0 mismatches)", "driverRows": "13/13 (0 mismatches)", "qaPassesClean": 40 },
+  "browserWorkerParity": { "guidedCommands": "130/130 (0 mismatches)", "driverRows": "13/13 (0 mismatches)", "qaPassesClean": 41 },
   "mutations13TenSeed": {
     "freshCryptoRandomSeeds": {
       "seeds": [939540, 281758, 717601, 299308, 535234, 328212, 899660, 218457, 812017, 570862],
@@ -66,21 +66,21 @@
     "externalCallsBlocked": 74,
     "lastEvaluatedOnCount": 18251,
     "parsed": 18048,
-    "loaded": 16767,
-    "filesWithCommands": 13511,
+    "loaded": 16769,
+    "filesWithCommands": 13510,
     "commandsRun": 9887,
-    "outcomesProven": 8777,
+    "outcomesProven": 8789,
     "devRates": {
       "parsedPct": 98.9,
       "loadedPct": 91.9,
       "commandsRunPctOfWithCmds": 73.3,
-      "outcomesProvenPctOfWithCmds": 64.9
+      "outcomesProvenPctOfWithCmds": 65.0
     },
     "heldOutRate": {
       "parsed": "3611/3655 (98.8%)",
-      "loaded": "3350/3655 (91.7%)",
-      "commandsRun": "1958/2694 (72.7%)",
-      "outcomesProven": "1757/2694 (65.2%)"
+      "loaded": "3351/3655 (91.7%)",
+      "commandsRun": "1961/2693 (72.8%)",
+      "outcomesProven": "1763/2693 (65.5%)"
     },
     "topTenMissingFunctions": [
       "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (94 dev files)",
@@ -94,7 +94,7 @@
       "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented) (57 dev files)",
       "FUNCTION:#SCL (AutoLISP function \"#SCL\" is not defined/implemented) (51 dev files)"
     ],
-    "iterationsCompleted": 2352,
-    "nextStep": "Hour 41: diagnose next DEV-80% slice (i % 3 === 2) targeting top CMD_ERROR clusters (VLA-OBJECT: NIL, ActiveX safearray is empty, vlax-ename->vla-object, bad point value, divide by zero, read-line), LOAD_LISP_ERROR (330), CMD_STEP_LIMIT (71), and ran-but-unproven DEV files; implement genuine Autodesk-documented fixes + conformance Batch 79 (2,815 -> 2,835+ PASS), push untouched held-out past 65.5%, rebuild packages, Browser QA Pass 41, local commit + lab-hour.bundle"
+    "iterationsCompleted": 2371,
+    "nextStep": "Hour 42 (Wave 8): implement split-call -SCALELISTEDIT (DELETE/ADD), native -TOOLBAR wired to menuGroups, MULTIPLE command repeater, -XREF empty/French DECHARGER options, diagnose bad ssget filter list item / empty GetAttributes safearray / BEDIT no-arg / coordinate split-call gaps surfaced in Wave 7c DEV-80% scan, promote newly unlocked clean MIT/Apache/Unlicense DEV-80% files to redistributable/, add conformance Batch 80 (2,834 -> 2,850+ PASS), push untouched held-out toward 66.0%, rebuild packages, Browser QA Pass 42, local commit + lab-hour.bundle"
   }
 }

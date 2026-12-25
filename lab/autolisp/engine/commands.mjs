@@ -547,6 +547,56 @@ function executeJoin(db, entityIds, fuzz = 1e-4, { mergeCollinearLines = false }
   }
 }
 
+function applyScaleListEditOp(db, tok, args, idx) {
+  const dict = db.dictionaries.get(db.scaleListDictId);
+  if (!dict) return;
+  if (tok === 'R' || tok === 'RESET') {
+    if (idx.i < args.length && args[idx.i]?.tag === 'STR' && /^(Y|YES|N|NO)$/i.test(normToken(args[idx.i]))) {
+      const ans = normToken(args[idx.i++]);
+      if (ans === 'N' || ans === 'NO') return;
+    }
+    dict.entries.clear();
+    const s = db.addNonGraphical([[0, 'SCALE'], [300, '1:1'], [140, 1.0], [141, 1.0], [290, 1]]);
+    db._dictSet(db.scaleListDictId, 'A0', s.id);
+    db.setSysvar('CANNOSCALE', '1:1');
+    db.setSysvar('CANNOSCALEVALUE', 1.0);
+    db.modified = true;
+    return;
+  }
+  if (tok === 'A' || tok === 'ADD') {
+    const name = String(args[idx.i++]?.value ?? '').trim();
+    const ratioStr = String(args[idx.i++]?.value ?? '1:1').trim();
+    if (!name) return;
+    const parts = ratioStr.split(':');
+    const paper = Number.isFinite(parseFloat(parts[0])) && parseFloat(parts[0]) > 0 ? parseFloat(parts[0]) : 1.0;
+    const drawing = Number.isFinite(parseFloat(parts[1])) && parseFloat(parts[1]) > 0 ? parseFloat(parts[1]) : 1.0;
+    // Skip if scale name already exists
+    for (const ent of dict.entries.values()) {
+      const rec = db.entityMap.get(ent.enameId);
+      if (rec && !rec.deleted && String(getDxfValue(rec.dxf, 300) || '').toUpperCase() === name.toUpperCase()) return;
+    }
+    const key = `A${dict.entries.size}`;
+    const sRec = db.addNonGraphical([[0, 'SCALE'], [300, name], [140, paper], [141, drawing], [290, 0]]);
+    db._dictSet(db.scaleListDictId, key, sRec.id);
+    db.modified = true;
+    return;
+  }
+  if (tok === 'D' || tok === 'DELETE') {
+    const pat = String(args[idx.i++]?.value ?? '').trim();
+    if (!pat) return;
+    for (const [k, ent] of [...dict.entries.entries()]) {
+      const rec = db.entityMap.get(ent.enameId);
+      if (!rec || rec.deleted) continue;
+      const nm = String(getDxfValue(rec.dxf, 300) || '');
+      if (nm === '1:1') continue; // Current/default 1:1 scale is protected in AutoCAD
+      if (wcmatch(nm.toUpperCase(), pat.toUpperCase())) {
+        dict.entries.delete(k);
+        db.modified = true;
+      }
+    }
+  }
+}
+
 function syncCmdState(session) {
   const db = session.db;
   if (session.activeCommand) {
@@ -850,6 +900,37 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       return isCmdf ? T_SYM : NIL;
     }
+    if (session.activeCommand.name === '-SCALELISTEDIT') {
+      const ac = session.activeCommand;
+      const sIdx = { i: 0 };
+      let closed = false;
+      while (sIdx.i < resolvedArgs.length) {
+        const tok = normToken(resolvedArgs[sIdx.i++]);
+        if (!tok || tok === 'E' || tok === 'EXIT') { closed = true; break; }
+        applyScaleListEditOp(db, tok, resolvedArgs, sIdx);
+      }
+      if (closed) {
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+    if (session.activeCommand.name === '-XREF_ATTACH') {
+      const ac = session.activeCommand;
+      const xIdx = { i: 0 };
+      const insPt = consumePointArg(db, resolvedArgs, xIdx) || [0, 0, 0];
+      let sx = 1, sy = 1, rot = 0;
+      if (xIdx.i < resolvedArgs.length && isNum(resolvedArgs[xIdx.i])) sx = resolvedArgs[xIdx.i++].value;
+      else if (xIdx.i < resolvedArgs.length && isEmptyStr(resolvedArgs[xIdx.i])) xIdx.i++;
+      sy = sx;
+      if (xIdx.i < resolvedArgs.length && isNum(resolvedArgs[xIdx.i])) sy = resolvedArgs[xIdx.i++].value;
+      else if (xIdx.i < resolvedArgs.length && isEmptyStr(resolvedArgs[xIdx.i])) xIdx.i++;
+      if (xIdx.i < resolvedArgs.length && isNum(resolvedArgs[xIdx.i])) rot = (resolvedArgs[xIdx.i++].value * Math.PI) / 180;
+      attachOrLoadXrefBlock(session, db, ac.rawPath, { isOverlay: ac.isOverlay, insPt, sx, sy, rot, placeInsert: true });
+      session.activeCommand = null;
+      db.setSysvar('CMDACTIVE', 0);
+      return isCmdf ? T_SYM : NIL;
+    }
     if (session.activeCommand.name === 'COPYBASE') {
       const ac = session.activeCommand;
       const cIdx = { i: 0 };
@@ -858,7 +939,13 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         basePoint: ac.basePt,
         entities: ids.map(id => {
           const e = db.getEntityById(id);
-          return e && !e.deleted ? { id: e.id, handle: e.handle, dxf: cloneDxfPairs(e.dxf) } : null;
+          return e && !e.deleted ? {
+            id: e.id, handle: e.handle, dxf: cloneDxfPairs(e.dxf),
+            xdata: e.xdata && e.xdata.size > 0 ? new Map([...e.xdata.entries()].map(([k, v]) => [k, JSON.parse(JSON.stringify(v))])) : undefined,
+            regionData: e.regionData ? JSON.parse(JSON.stringify(e.regionData)) : undefined,
+            tableData: e.tableData ? JSON.parse(JSON.stringify(e.tableData)) : undefined,
+            mlProps: e.mlProps ? JSON.parse(JSON.stringify(e.mlProps)) : undefined
+          } : null;
         }).filter(Boolean)
       };
       session.activeCommand = null;
@@ -926,7 +1013,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     'PROLONGER': 'EXTEND', 'DECALER': 'OFFSET', 'DECOMPOS': 'EXPLODE', 'CONTOUR': 'BOUNDARY', '-CONTOUR': '-BOUNDARY',
     'RACCORD': 'FILLET', 'CHANFREIN': 'CHAMFER', 'JOINDRE': 'JOIN', 'AIRE': 'AREA', 'ATTACHER': 'XATTACH', 'TEXTE': 'TEXT',
     'ПЛОЩАДЬ': 'AREA', 'FLAECHE': 'AREA', 'FLÄCHE': 'AREA',
-    '-RECT': 'RECTANG', 'RECT': 'RECTANG', '-RECTANG': 'RECTANG', 'DIMLEADER': 'LEADER'
+    '-RECT': 'RECTANG', 'RECT': 'RECTANG', '-RECTANG': 'RECTANG', 'DIMLEADER': 'LEADER',
+    'BE': 'BEDIT', 'FILEOPEN': 'OPEN'
   };
   const rawCmdName = normToken(first).replace(/^\++/, '');
   const cmdName = LOCALIZED_COMMAND_ALIASES[rawCmdName] || rawCmdName;
@@ -949,7 +1037,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
   }
 
   // Detect split-call PEDIT / 3DPOLY / PLINE / LINE initiation (e.g. (command "_3dpoly") (command p1) ... (command ""))
-  if (cmdName === 'PEDIT' && args.length === 1 && (args[0]?.tag === 'ENAME' || (args[0]?.tag === 'STR' && (normToken(args[0]) === 'M' || normToken(args[0]) === 'MULTIPLE')))) {
+  if (cmdName === 'PEDIT' && (args.length === 0 || (args.length === 1 && (args[0]?.tag === 'ENAME' || (args[0]?.tag === 'STR' && (normToken(args[0]) === 'M' || normToken(args[0]) === 'MULTIPLE')))))) {
     if (args[0]?.tag === 'ENAME') {
       const ent = db.getEntityById(args[0].id);
       if (ent && !ent.deleted && !db.isLayerLocked(getDxfValue(ent.dxf, 8))) {
@@ -1023,7 +1111,12 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
   // ---- Dynamic Block Editor & EXPORTLAYOUT commands ----
   if (cmdName === 'BEDIT' || cmdName === '-BEDIT') {
-    const bname = args[idx.i++]?.value;
+    let bname = args[idx.i++]?.value;
+    if (!bname && cmdName === 'BEDIT') {
+      // Interactive BEDIT with no block name opens the first user block definition cleanly
+      const userBlk = [...db.tables.BLOCK.values()].find(b => !b.isLayout && !b.isXref && !b.name.startsWith('*'));
+      if (userBlk) bname = userBlk.name;
+    }
     if (!bname) throw new LispError('BEDIT requires a block name');
     const res = db.enterBlockEditor(bname);
     if (!res) throw new LispError(`BEDIT: Block "${bname}" does not exist`);
@@ -1378,11 +1471,17 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     case 'UNDO': {
       const a0 = args[0];
       const sub = normToken(a0);
-      if (sub === 'BE' || sub === 'BEGIN' || sub === 'GROUP') db.beginUndoGroup();
-      else if (sub === 'E' || sub === 'END') db.endUndoGroup();
-      else if (sub === 'M' || sub === 'MARK') db.markUndo();
-      else if (sub === 'B' || sub === 'BACK') db.undoToMark();
-      else if (isNum(a0) || /^\d+$/.test(sub)) {
+      if (sub === 'G' || sub === 'GR' || sub === 'GRO' || sub === 'GROU' || sub === 'GROUP' || sub === 'BE' || sub === 'BEG' || sub === 'BEGI' || sub === 'BEGIN') {
+        db.beginUndoGroup();
+      } else if (sub === 'E' || sub === 'EN' || sub === 'END') {
+        db.endUndoGroup();
+      } else if (sub === 'M' || sub === 'MA' || sub === 'MAR' || sub === 'MARK') {
+        db.markUndo();
+      } else if (sub === 'B' || sub === 'BA' || sub === 'BAC' || sub === 'BACK') {
+        db.undoToMark();
+      } else if (sub === 'A' || sub === 'AU' || sub === 'AUT' || sub === 'AUTO' || sub === 'C' || sub === 'CO' || sub === 'CON' || sub === 'CONT' || sub === 'CONTR' || sub === 'CONTRO' || sub === 'CONTROL') {
+        // UNDO Auto / Control mode options (kept enabled in emulator)
+      } else if (isNum(a0) || /^\d+$/.test(sub)) {
         const cnt = Math.max(1, Math.trunc(isNum(a0) ? a0.value : parseInt(sub, 10)));
         for (let k = 0; k < cnt; k++) db.undoLast();
       }
@@ -1457,14 +1556,14 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         const ht = args[2] && isNum(args[2]) ? args[2].value : null;
         if (ctr) db.setSysvar('VIEWCTR', [ctr[0], ctr[1], ctr[2] || 0]);
         if (ht && ht > 0) db.setSysvar('VIEWSIZE', ht);
-      } else if (opt === 'S' || opt === 'SCALE' || /^\d+(\.\d+)?(X|XP)?$/i.test(opt)) {
+      } else if (opt === 'S' || opt === 'SCALE' || /^(?:\d+(?:\.\d+)?|\.\d+)(?:\s*\/\s*(?:\d+(?:\.\d+)?|\.\d+))?(?:XP|X)?$/i.test(opt)) {
         pushPrev();
         const raw = (opt === 'S' || opt === 'SCALE') ? args[1] : args[0];
         const curSize = Number(db.getSysvar('VIEWSIZE') || 100);
         if (isNum(raw) && raw.value > 0) {
           db.setSysvar('VIEWSIZE', curSize / raw.value);
         } else if (raw?.tag === 'STR') {
-          const m = raw.value.trim().match(/^(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+(?:\.\d+)?))?\s*(XP|X)?$/i);
+          const m = raw.value.trim().match(/^(\d+(?:\.\d+)?|\.\d+)(?:\s*\/\s*(\d+(?:\.\d+)?|\.\d+))?\s*(XP|X)?$/i);
           if (m) {
             const f = m[2] ? (parseFloat(m[1]) / parseFloat(m[2])) : parseFloat(m[1]);
             if (Number.isFinite(f) && f > 0) db.setSysvar('VIEWSIZE', curSize / f);
@@ -1617,7 +1716,13 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         basePoint: basePt,
         entities: ids.map(id => {
           const e = db.getEntityById(id);
-          return e && !e.deleted ? { id: e.id, handle: e.handle, dxf: cloneDxfPairs(e.dxf) } : null;
+          return e && !e.deleted ? {
+            id: e.id, handle: e.handle, dxf: cloneDxfPairs(e.dxf),
+            xdata: e.xdata && e.xdata.size > 0 ? new Map([...e.xdata.entries()].map(([k, v]) => [k, JSON.parse(JSON.stringify(v))])) : undefined,
+            regionData: e.regionData ? JSON.parse(JSON.stringify(e.regionData)) : undefined,
+            tableData: e.tableData ? JSON.parse(JSON.stringify(e.tableData)) : undefined,
+            mlProps: e.mlProps ? JSON.parse(JSON.stringify(e.mlProps)) : undefined
+          } : null;
         }).filter(Boolean)
       };
       return isCmdf ? T_SYM : NIL;
@@ -1630,7 +1735,13 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       for (const id of ids) {
         const e = db.getEntityById(id);
         if (!e || e.deleted) continue;
-        copied.push({ id: e.id, handle: e.handle, dxf: cloneDxfPairs(e.dxf) });
+        copied.push({
+          id: e.id, handle: e.handle, dxf: cloneDxfPairs(e.dxf),
+          xdata: e.xdata && e.xdata.size > 0 ? new Map([...e.xdata.entries()].map(([k, v]) => [k, JSON.parse(JSON.stringify(v))])) : undefined,
+          regionRings: e.regionRings ? e.regionRings.map(r => r.map(p => [...p])) : undefined,
+          tableData: e.tableData ? JSON.parse(JSON.stringify(e.tableData)) : undefined,
+          mlProps: e.mlProps ? JSON.parse(JSON.stringify(e.mlProps)) : undefined
+        });
         if (!db.isLayerLocked(getDxfValue(e.dxf, 8))) db.entdel(e.id, false);
       }
       db.clipboard = { basePoint: basePt, entities: copied };
@@ -1845,6 +1956,21 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             const e = db.getEntityById(id);
             if (e && !e.deleted) e.drawOrder = refEnt.drawOrder + delta;
           }
+        }
+      }
+      if (ids.length > 0) {
+        const spaceKind = (db.getSysvar('TILEMODE') ?? 1) !== 0 ? 'MODELSPACE' : 'PAPERSPACE';
+        const extKey = `${spaceKind}:${session.activeDocIndex || 0}`;
+        if (!db.tableExtDicts) db.tableExtDicts = new Map();
+        let did = db.tableExtDicts.get(extKey);
+        if (did === undefined || !db.dictionaries.has(did)) {
+          did = db._createDictionary(`EXTDICT_${extKey}`);
+          db.tableExtDicts.set(extKey, did);
+        }
+        const extDict = db.dictionaries.get(did);
+        if (extDict && !extDict.entries.has('ACAD_SORTENTS')) {
+          const sortRec = db.addEntity([[0, 'SORTENTSTABLE'], [1, 'ACAD_SORTENTS']], { inBlockDef: true });
+          db._dictSet(did, 'ACAD_SORTENTS', sortRec.id);
         }
       }
       db.modified = true;
@@ -2249,43 +2375,47 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       for (const [k, l] of db.tables.LAYER.entries()) db._prevLayerSnapshot.set(k, cloneDxfPairs(l.dxf));
       while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
         const opt = normToken(args[idx.i++]);
+        const nextStrArg = (fallback = '') => {
+          const a = args[idx.i++];
+          return (a && a.value !== undefined && a.value !== null) ? String(a.value) : fallback;
+        };
         if (opt === 'F' || opt === 'FREEZE') {
-          const pat = args[idx.i++]?.value || '';
+          const pat = nextStrArg('');
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase()) && l.name.toUpperCase() !== (db.getSysvar('CLAYER') || '').toUpperCase()) {
               setDxfPair(l.dxf, 70, (getDxfValue(l.dxf, 70) || 0) | 1);
             }
           }
         } else if (opt === 'T' || opt === 'THAW') {
-          const pat = args[idx.i++]?.value || '';
+          const pat = nextStrArg('');
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
               setDxfPair(l.dxf, 70, (getDxfValue(l.dxf, 70) || 0) & ~1);
             }
           }
         } else if (opt === 'LO' || opt === 'LOCK') {
-          const pat = args[idx.i++]?.value || '';
+          const pat = nextStrArg('');
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
               setDxfPair(l.dxf, 70, (getDxfValue(l.dxf, 70) || 0) | 4);
             }
           }
         } else if (opt === 'U' || opt === 'UNLOCK') {
-          const pat = args[idx.i++]?.value || '';
+          const pat = nextStrArg('');
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
               setDxfPair(l.dxf, 70, (getDxfValue(l.dxf, 70) || 0) & ~4);
             }
           }
         } else if (opt === 'ON') {
-          const pat = args[idx.i++]?.value || '';
+          const pat = nextStrArg('');
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
               setDxfPair(l.dxf, 62, Math.abs(getDxfValue(l.dxf, 62) ?? 7));
             }
           }
         } else if (opt === 'OF' || opt === 'OFF') {
-          const pat = args[idx.i++]?.value || '';
+          const pat = nextStrArg('');
           const clayerUp = String(db.getSysvar('CLAYER') || '0').toUpperCase();
           const hitsCurrent = wcmatch(clayerUp, pat.toUpperCase());
           let turnOffCurrent = true;
@@ -2301,7 +2431,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             }
           }
         } else if (opt === 'M' || opt === 'MAKE' || opt === 'N' || opt === 'NEW') {
-          const names = (args[idx.i++]?.value || '').split(',');
+          const names = nextStrArg('').split(',');
           for (const nm of names) {
             if (nm.trim()) db.ensureLayer(nm.trim());
           }
@@ -2309,7 +2439,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             if (names[0]?.trim()) db.setSysvar('CLAYER', names[0].trim());
           }
         } else if (opt === 'S' || opt === 'SET') {
-          const nm = args[idx.i++]?.value || '0';
+          const nm = nextStrArg('0') || '0';
           db.ensureLayer(nm);
           db.setSysvar('CLAYER', nm);
         } else if (opt === 'C' || opt === 'COLOR') {
@@ -2318,7 +2448,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           let rgb420 = null;
           let col = 7;
           if (cTok === 'T' || cTok === 'TRUECOLOR') {
-            const rgbStr = String(args[idx.i++]?.value || '255,255,255');
+            const rgbStr = nextStrArg('255,255,255');
             const parts = rgbStr.split(',').map(x => Math.max(0, Math.min(255, parseInt(x.trim(), 10) || 0)));
             rgb420 = ((parts[0] || 0) << 16) | ((parts[1] || 0) << 8) | (parts[2] || 0);
           } else {
@@ -2327,7 +2457,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             else if (isNum(cArg)) col = Math.trunc(cArg.value);
             else col = parseInt(cArg?.value ?? '7', 10) || 7;
           }
-          const pat = args[idx.i++]?.value || db.getSysvar('CLAYER');
+          const pat = nextStrArg('') || String(db.getSysvar('CLAYER') || '0');
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
               if (rgb420 !== null) {
@@ -2340,8 +2470,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             }
           }
         } else if (opt === 'L' || opt === 'LTYPE' || opt === 'LT') {
-          const lt = args[idx.i++]?.value || 'Continuous';
-          const pat = args[idx.i++]?.value || db.getSysvar('CLAYER');
+          const lt = nextStrArg('Continuous') || 'Continuous';
+          const pat = nextStrArg('') || String(db.getSysvar('CLAYER') || '0');
           db.ensureLinetype(lt);
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) setDxfPair(l.dxf, 6, lt);
@@ -2349,26 +2479,26 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         } else if (opt === 'LW' || opt === 'LWEIGHT') {
           const lwArg = args[idx.i++];
           const lwVal = isNum(lwArg) ? Math.round(lwArg.value * 100) : (normToken(lwArg) === 'DEFAULT' ? -3 : Math.round((parseFloat(lwArg?.value) || 0) * 100));
-          const pat = args[idx.i++]?.value || db.getSysvar('CLAYER');
+          const pat = nextStrArg('') || String(db.getSysvar('CLAYER') || '0');
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) setDxfPair(l.dxf, 370, lwVal);
           }
         } else if (opt === 'TR' || opt === 'TRANSPARENCY') {
           const trArg = args[idx.i++];
           const pct = Math.max(0, Math.min(90, isNum(trArg) ? trArg.value : (parseFloat(trArg?.value) || 0)));
-          const pat = args[idx.i++]?.value || db.getSysvar('CLAYER');
+          const pat = nextStrArg('') || String(db.getSysvar('CLAYER') || '0');
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) l.transparency = pct;
           }
         } else if (opt === 'D' || opt === 'DESCRIPTION') {
-          const desc = args[idx.i++]?.value || '';
-          const pat = args[idx.i++]?.value || db.getSysvar('CLAYER');
+          const desc = nextStrArg('');
+          const pat = nextStrArg('') || String(db.getSysvar('CLAYER') || '0');
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) l.description = desc;
           }
         } else if (opt === 'P' || opt === 'PLOT') {
           const pmode = normToken(args[idx.i++]);
-          const pat = args[idx.i++]?.value || '*';
+          const pat = nextStrArg('*') || '*';
           const plottable = (pmode === 'P' || pmode === 'PLOT') ? 1 : 0;
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
@@ -2389,7 +2519,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         if (nextTok === 'Y' || nextTok === 'YES' || nextTok === 'N' || nextTok === 'NO') {
           idx.i++;
           if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
-          if (idx.i >= args.length) return isCmdf ? T_SYM : NIL;
+          if (idx.i >= args.length || isNil(args[idx.i])) return isCmdf ? T_SYM : NIL;
         }
         const nextTok2 = args[idx.i]?.tag === 'STR' ? normToken(args[idx.i]) : '';
         if (LAYER_OPTS_CHAIN.has(nextTok2)) {
@@ -2563,7 +2693,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           }
         }
       }
-      if (idx.i >= args.length) return isCmdf ? T_SYM : NIL;
+      if (idx.i >= args.length || isNil(args[idx.i])) return isCmdf ? T_SYM : NIL;
       const insPt = consumePointArg(db, args, idx) || [0, 0, 0];
       let xs = 1, ys = 1, rot = 0;
       if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
@@ -2753,9 +2883,30 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case '-XREF':
     case 'XREF': {
-      const opt = normToken(args[idx.i++]);
+      const rawOpt = args[idx.i++];
+      const optMap = {
+        '': 'ATTACH',
+        ATTACHER: 'ATTACH', SUPERPOSER: 'OVERLAY',
+        RECHARGER: 'RELOAD', NEULADEN: 'RELOAD', RECARGAR: 'RELOAD',
+        DECHARGER: 'UNLOAD', ENTLADEN: 'UNLOAD', DESCARGAR: 'UNLOAD',
+        DETACHER: 'DETACH', LOESEN: 'DETACH', DESENLAZAR: 'DETACH',
+        LIER: 'BIND', BINDEN: 'BIND', UNIR: 'BIND'
+      };
+      const rawTok = normToken(rawOpt);
+      const opt = optMap[rawTok] || rawTok;
       if (opt === 'A' || opt === 'ATTACH' || opt === 'O' || opt === 'OVERLAY') {
-        const rawPath = args[idx.i++]?.value || '';
+        let rawPath = String(args[idx.i++]?.value ?? '');
+        if (rawPath === '~') {
+          const resp = await session.host.prompt({ kind: 'GETFILED', title: 'Select Reference File', def: '', ext: 'dwg', flags: 0 });
+          rawPath = resp?.path || resp?.value || '';
+          if (!rawPath) return isCmdf ? T_SYM : NIL;
+        }
+        const isOverlay = opt === 'O' || opt === 'OVERLAY';
+        if (idx.i >= args.length && rawPath) {
+          session.activeCommand = { name: '-XREF_ATTACH', rawPath, isOverlay };
+          db.setSysvar('CMDACTIVE', 1);
+          return isCmdf ? T_SYM : NIL;
+        }
         const insPt = consumePointArg(db, args, idx) || [0, 0, 0];
         let sx = 1, sy = 1, rot = 0;
         if (idx.i < args.length && isNum(args[idx.i])) sx = args[idx.i++].value;
@@ -2764,33 +2915,33 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         if (idx.i < args.length && isNum(args[idx.i])) sy = args[idx.i++].value;
         else if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
         if (idx.i < args.length && isNum(args[idx.i])) rot = (args[idx.i++].value * Math.PI) / 180;
-        attachOrLoadXrefBlock(session, db, rawPath, { isOverlay: opt === 'O' || opt === 'OVERLAY', insPt, sx, sy, rot, placeInsert: true });
+        attachOrLoadXrefBlock(session, db, rawPath, { isOverlay, insPt, sx, sy, rot, placeInsert: true });
         return isCmdf ? T_SYM : NIL;
       }
       if (opt === 'R' || opt === 'RELOAD') {
-        const pat = args[idx.i++]?.value || '*';
+        const pat = String(args[idx.i++]?.value ?? '*') || '*';
         reloadXrefs(session, db, pat);
         return isCmdf ? T_SYM : NIL;
       }
       if (opt === 'U' || opt === 'UNLOAD') {
-        const pat = args[idx.i++]?.value || '*';
+        const pat = String(args[idx.i++]?.value ?? '*') || '*';
         unloadXrefs(session, db, pat);
         return isCmdf ? T_SYM : NIL;
       }
       if (opt === 'D' || opt === 'DETACH') {
-        const pat = args[idx.i++]?.value || '*';
+        const pat = String(args[idx.i++]?.value ?? '*') || '*';
         detachXrefs(session, db, pat);
         return isCmdf ? T_SYM : NIL;
       }
       if (opt === 'B' || opt === 'BIND') {
-        const pat = args[idx.i++]?.value || '*';
+        const pat = String(args[idx.i++]?.value ?? '*') || '*';
         const insertStyle = Number(db.getSysvar('BINDTYPE') || 0) === 1;
         bindXrefs(session, db, pat, insertStyle);
         return isCmdf ? T_SYM : NIL;
       }
       if (opt === 'P' || opt === 'PATH') {
-        const pat = args[idx.i++]?.value || '*';
-        const newPath = args[idx.i++]?.value || '';
+        const pat = String(args[idx.i++]?.value ?? '*') || '*';
+        const newPath = String(args[idx.i++]?.value ?? '');
         for (const blk of db.tables.BLOCK.values()) {
           if (blk.isXref && wcmatch(blk.name.toUpperCase(), pat.toUpperCase())) {
             blk.xrefPath = newPath;
@@ -2799,7 +2950,88 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         }
         return isCmdf ? T_SYM : NIL;
       }
+      if (opt === 'T' || opt === 'PT' || opt === 'PATHTYPE') {
+        const pat = String(args[idx.i++]?.value ?? '*').trim() || '*';
+        const mode = normToken(args[idx.i++]);
+        const dwgPrefix = String(db.getSysvar('DWGPREFIX') || 'C:\\SDS_VFS\\WORK\\');
+        const normPrefix = dwgPrefix.replace(/[/\\]+$/, '') + '\\';
+        for (const blk of db.tables.BLOCK.values()) {
+          if (!blk.isXref || !wcmatch(blk.name.toUpperCase(), pat.toUpperCase())) continue;
+          const curPath = String(blk.xrefPath || getDxfValue(blk.dxf, 1) || `${blk.name}.dwg`);
+          const baseName = curPath.replace(/^.*[\\/]/, '') || `${blk.name}.dwg`;
+          let updated = curPath;
+          if (mode === 'N' || mode === 'NONE' || mode === 'NOPATH') {
+            updated = baseName;
+          } else if (mode === 'R' || mode === 'RELATIVE') {
+            const normCur = curPath.replace(/\//g, '\\');
+            if (normCur.toUpperCase().startsWith(normPrefix.toUpperCase())) {
+              updated = '.\\' + normCur.slice(normPrefix.length);
+            } else if (!/^[a-zA-Z]:\\|^\\\\/.test(normCur)) {
+              updated = normCur.startsWith('.\\') ? normCur : '.\\' + normCur.replace(/^\.\\/, '');
+            } else {
+              updated = '.\\' + baseName;
+            }
+          } else if (mode === 'F' || mode === 'FULL' || mode === 'ABSOLUTE') {
+            const normCur = curPath.replace(/\//g, '\\');
+            if (/^[a-zA-Z]:\\|^\\\\/.test(normCur)) updated = normCur;
+            else updated = normPrefix + normCur.replace(/^\.\\/, '');
+          }
+          blk.xrefPath = updated;
+          setDxfPair(blk.dxf, 1, updated);
+          db.modified = true;
+        }
+        return isCmdf ? T_SYM : NIL;
+      }
+      if (opt === '?' || opt === 'LIST') {
+        const pat = String(args[idx.i++]?.value ?? '*').trim() || '*';
+        const xrefs = [...db.tables.BLOCK.values()].filter(b => b.isXref && wcmatch(b.name.toUpperCase(), pat.toUpperCase()));
+        for (const xr of xrefs) {
+          session.print(`\n${xr.name}  ${xr.isOverlay ? 'Overlay' : 'Attach'}  ${xr.xrefState || 'LOADED'}  ${xr.xrefPath || ''}`);
+        }
+        return isCmdf ? T_SYM : NIL;
+      }
       throw new UnsupportedError(`XREF:${opt || 'UNKNOWN'}`, `XREF option "${opt}" is not implemented`);
+    }
+
+    case '-XATTACH':
+    case 'XATTACH': {
+      const rawPath = args[idx.i++]?.value || '';
+      if (!rawPath) return isCmdf ? T_SYM : NIL;
+      const insPt = consumePointArg(db, args, idx) || [0, 0, 0];
+      let sx = 1, sy = 1, rot = 0;
+      if (idx.i < args.length && isNum(args[idx.i])) sx = args[idx.i++].value;
+      else if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+      sy = sx;
+      if (idx.i < args.length && isNum(args[idx.i])) sy = args[idx.i++].value;
+      else if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+      if (idx.i < args.length && isNum(args[idx.i])) rot = (args[idx.i++].value * Math.PI) / 180;
+      if (/\.(png|jpe?g|tiff?|bmp|gif|webp)$/i.test(rawPath)) {
+        // AutoCAD XATTACH on raster image path creates an IMAGE attachment
+        const nm = rawPath.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '') || 'Image';
+        const uVec = [Math.cos(rot) * sx, Math.sin(rot) * sx, 0];
+        const vVec = [-Math.sin(rot) * sy, Math.cos(rot) * sy, 0];
+        const img = db.addEntity([
+          [0, 'IMAGE'], [8, db.getSysvar('CLAYER') || '0'],
+          [1, nm], [10, insPt], [11, uVec], [12, vVec], [50, rot]
+        ]);
+        img.imagePath = rawPath;
+        db.modified = true;
+      } else {
+        attachOrLoadXrefBlock(session, db, rawPath, { isOverlay: false, insPt, sx, sy, rot, placeInsert: true });
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'QUIT':
+    case 'EXIT': {
+      // Close secondary MDI document if open; in primary doc, exit cleanly without killing host runtime
+      if (session.documents && session.documents.length > 1) {
+        const cur = session.activeDocIndex || 0;
+        session.documents.splice(cur, 1);
+        session.activeDocIndex = Math.max(0, Math.min(cur, session.documents.length - 1));
+        session.db = session.documents[session.activeDocIndex];
+      }
+      return isCmdf ? T_SYM : NIL;
     }
 
     case 'DIMALIGNED': {
@@ -5857,7 +6089,16 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       for (const item of db.clipboard.entities || []) {
         const pairs = cloneDxfPairs(item.dxf);
         if (dx !== 0 || dy !== 0 || dz !== 0) db._translateDxfPairs(pairs, dx, dy, dz);
-        db.addEntity(pairs, { xdata: item.xdata });
+        const added = db.addEntity(pairs, { xdata: item.xdata });
+        if (item.regionData) {
+          const rings = (item.regionData.rings || []).map(r => ({
+            pts: (r.pts || []).map(p => [p[0] + dx, p[1] + dy]),
+            sign: r.sign ?? 1
+          }));
+          added.regionData = rings.length > 0 ? computeRegionPropsFromRings(rings) : JSON.parse(JSON.stringify(item.regionData));
+        }
+        if (item.tableData) added.tableData = JSON.parse(JSON.stringify(item.tableData));
+        if (item.mlProps) added.mlProps = JSON.parse(JSON.stringify(item.mlProps));
       }
       return isCmdf ? T_SYM : NIL;
     }
@@ -7682,15 +7923,61 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case '-SCALELISTEDIT':
     case 'SCALELISTEDIT': {
-      // Consume options (_R _Y _E, _A, _D, _E) and reset/manage scale list cleanly
+      // Stateful -SCALELISTEDIT over ACAD_SCALELIST dictionary supporting both single-call and split-call (_Add/_Delete/_Reset/_Exit)
+      if (args.length === 0) {
+        session.activeCommand = { name: '-SCALELISTEDIT', args: [] };
+        db.setSysvar('CMDACTIVE', 1);
+        return isCmdf ? T_SYM : NIL;
+      }
+      let closed = false;
       while (idx.i < args.length) {
         const tok = normToken(args[idx.i++]);
-        if (tok === 'E' || tok === 'EXIT' || tok === '') break;
-        if (tok === 'R' || tok === 'RESET') {
-          db.setSysvar('CANNOSCALE', '1:1');
-          db.setSysvar('CANNOSCALEVALUE', 1.0);
+        if (!tok || tok === 'E' || tok === 'EXIT') { closed = true; break; }
+        applyScaleListEditOp(db, tok, args, idx);
+      }
+      if (!closed) {
+        session.activeCommand = { name: '-SCALELISTEDIT', args: [] };
+        db.setSysvar('CMDACTIVE', 1);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-TOOLBAR':
+    case 'TOOLBAR': {
+      const tbName = String(args[idx.i++]?.value ?? '').trim();
+      const action = normToken(args[idx.i++]);
+      if (!tbName) return isCmdf ? T_SYM : NIL;
+      const mg = session.menuGroups?.get('ACAD') || [...(session.menuGroups?.values() || [])][0];
+      if (mg) {
+        mg.toolbars ||= new Map();
+        const isAll = tbName.toUpperCase() === 'ALL';
+        const show = action === 'S' || action === 'SHOW' || action === 'T' || action === 'TOP' || action === 'B' || action === 'BOTTOM' || action === 'L' || action === 'LEFT' || action === 'R' || action === 'RIGHT' || action === 'F' || action === 'FLOAT';
+        const hide = action === 'H' || action === 'HIDE';
+        if (isAll) {
+          for (const tb of mg.toolbars.values()) {
+            if (show) tb.visible = true;
+            else if (hide) tb.visible = false;
+          }
+        } else {
+          let tb = mg.toolbars.get(tbName.toUpperCase());
+          if (!tb) {
+            tb = { name: tbName, visible: true, items: [], dockStatus: 4, left: 0, top: 0, floatingRows: 1 };
+            mg.toolbars.set(tbName.toUpperCase(), tb);
+          }
+          if (show) tb.visible = true;
+          else if (hide) tb.visible = false;
         }
       }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'SELECTALL': {
+      const curSpace = db.getSysvar('TILEMODE') === 1 ? 'Model' : (db.getSysvar('CTAB') || 'Layout1');
+      const ids = db.getTopLevelEntities()
+        .filter(e => !e.deleted && e.space.toUpperCase() === curSpace.toUpperCase() && !db.isLayerFrozen(getDxfValue(e.dxf, 8)))
+        .map(e => e.id);
+      db.impliedSelection = ids;
+      db.previousSelection = ids;
       return isCmdf ? T_SYM : NIL;
     }
 

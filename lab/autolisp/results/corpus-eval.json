@@ -1,55 +1,55 @@
 {
-  "generatedAt": "2026-12-25T11:53:06.628Z",
-  "label": "iter-round5-h40b-18251",
-  "durationMs": 465890,
+  "generatedAt": "2026-12-25T13:18:30.334Z",
+  "label": "iter-round5-h42b-18251",
+  "durationMs": 605854,
   "overall": {
     "total": 18251,
     "parsed": 18048,
     "parsedPct": 98.9,
-    "loaded": 16767,
+    "loaded": 16776,
     "loadedPct": 91.9,
-    "filesWithCommands": 13511,
-    "commandsRun": 9887,
-    "commandsRunPctOfWithCmds": 73.2,
-    "outcomesProven": 8777,
-    "outcomesProvenPctOfWithCmds": 65,
-    "outcomesProvenPctOfTotal": 48.1
+    "filesWithCommands": 13517,
+    "commandsRun": 9917,
+    "commandsRunPctOfWithCmds": 73.4,
+    "outcomesProven": 8861,
+    "outcomesProvenPctOfWithCmds": 65.6,
+    "outcomesProvenPctOfTotal": 48.6
   },
   "dev80": {
     "total": 14596,
     "parsed": 14437,
     "parsedPct": 98.9,
-    "loaded": 13417,
-    "loadedPct": 91.9,
-    "filesWithCommands": 10817,
-    "commandsRun": 7929,
-    "commandsRunPctOfWithCmds": 73.3,
-    "outcomesProven": 7020,
-    "outcomesProvenPctOfWithCmds": 64.9,
-    "outcomesProvenPctOfTotal": 48.1
+    "loaded": 13424,
+    "loadedPct": 92,
+    "filesWithCommands": 10823,
+    "commandsRun": 7953,
+    "commandsRunPctOfWithCmds": 73.5,
+    "outcomesProven": 7092,
+    "outcomesProvenPctOfWithCmds": 65.5,
+    "outcomesProvenPctOfTotal": 48.6
   },
   "heldOut20": {
     "total": 3655,
     "parsed": 3611,
     "parsedPct": 98.8,
-    "loaded": 3350,
+    "loaded": 3352,
     "loadedPct": 91.7,
     "filesWithCommands": 2694,
-    "commandsRun": 1958,
-    "commandsRunPctOfWithCmds": 72.7,
-    "outcomesProven": 1757,
-    "outcomesProvenPctOfWithCmds": 65.2,
-    "outcomesProvenPctOfTotal": 48.1
+    "commandsRun": 1964,
+    "commandsRunPctOfWithCmds": 72.9,
+    "outcomesProven": 1769,
+    "outcomesProvenPctOfWithCmds": 65.7,
+    "outcomesProvenPctOfTotal": 48.4
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1075,
-    "CMD_UNSUPPORTED": 2251,
-    "LOAD_LISP_ERROR": 330,
-    "LOAD_UNSUPPORTED": 616,
+    "CMD_ERROR": 1052,
+    "CMD_UNSUPPORTED": 2240,
+    "LOAD_LISP_ERROR": 326,
+    "LOAD_UNSUPPORTED": 613,
     "PARSE_ERROR": 159,
     "LOAD_CANCEL": 5,
     "LOAD_STEP_LIMIT": 45,
-    "CMD_STEP_LIMIT": 71,
+    "CMD_STEP_LIMIT": 78,
     "LOAD_EXIT": 24,
     "CMD_OK": 3
   },
@@ -110,6 +110,11 @@
       "weightedScore": 48
     },
     {
+      "key": "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator)",
+      "files": 22,
+      "weightedScore": 44
+    },
+    {
       "key": "FUNCTION:LOAD:DESCRIPTIONLOG (AutoLISP function \"LOAD:DESCRIPTIONLOG\" is not defined/implemented)",
       "files": 42,
       "weightedScore": 42
@@ -130,14 +135,9 @@
       "weightedScore": 38
     },
     {
-      "key": "COM:SHELL.APPLICATION (vla-GetInterfaceObject \"Shell.Application\" is not implemented in emulator)",
-      "files": 17,
-      "weightedScore": 34
-    },
-    {
       "key": "FUNCTION:CMD (AutoLISP function \"CMD\" is not defined/implemented)",
-      "files": 30,
-      "weightedScore": 30
+      "files": 32,
+      "weightedScore": 32
     },
     {
       "key": "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented)",
@@ -146,8 +146,8 @@
     },
     {
       "key": "FUNCTION:END_ROUTINE (AutoLISP function \"END_ROUTINE\" is not defined/implemented)",
-      "files": 28,
-      "weightedScore": 28
+      "files": 29,
+      "weightedScore": 29
     },
     {
       "key": "FUNCTION:DCL-FORM-CLOSE (AutoLISP function \"DCL-FORM-CLOSE\" is not defined/implemented)",

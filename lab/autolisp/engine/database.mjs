@@ -605,6 +605,7 @@ export class DrawingDatabase {
       TSTACKALIGN: 1,
       TSTACKSIZE: 70,
       WHIPARC: 0,
+      DISPSILH: 0,
       MTEXTFIXED: 2,
       TEXTFILL: 1,
       TEXTQLTY: 50,
@@ -1105,6 +1106,7 @@ export class DrawingDatabase {
       name: String(name),
       tabOrder: opts.tabOrder ?? this.layouts.size,
       blockName,
+      plotType: opts.plotType ?? (String(name).toUpperCase() === 'MODEL' ? 1 : 5),
       styleSheet: opts.styleSheet ?? 'monochrome.ctb',
       dxf: [[0, 'LAYOUT'], [5, handle], [1, String(name)], [71, opts.tabOrder ?? this.layouts.size]]
     };

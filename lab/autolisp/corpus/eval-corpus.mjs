@@ -23,6 +23,7 @@ import { parse } from '../engine/reader.mjs';
 import { AutoLispSession } from '../engine/session.mjs';
 import { UnsupportedError } from '../engine/types.mjs';
 import { DrawingDatabase } from '../engine/database.mjs';
+import { computeRegionPropsFromRings } from '../engine/geometry.mjs';
 import { exportDwg } from '../engine/dwg-codec.mjs';
 import { hydrateFixtureDb } from '../fixtures/load-fixture.mjs';
 
@@ -126,11 +127,23 @@ function createRichCorpusDb() {
   const hv2 = db.addEntity([[0, 'VERTEX'], [8, 'C-LANE'], [10, [25, 50, 0]], [42, 0.0]], { parentId: hpl.id });
   const hseq = db.addEntity([[0, 'SEQEND'], [8, 'C-LANE']], { parentId: hpl.id });
   hpl.subentities.push(hv1.id, hv2.id, hseq.id);
-  // Active default Layer "0" unlocked geometry + valid planar 2D REGION for general CAD scripts
+  // Active default Layer "0" unlocked geometry + crossing line + ARC_DIMENSION + frozen/off layers + valid planar 2D REGIONs
+  db.ensureLayer('C-FROZEN', { color: 8, frozen: true });
+  db.ensureLayer('C-OFF', { color: -7 });
   db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [20, 0, 0]]]);
+  db.addEntity([[0, 'LINE'], [8, 'C-CURB'], [10, [15, -5, 0]], [11, [15, 25, 0]]]);
+  db.addEntity([[0, 'ARC_DIMENSION'], [8, 'C-ANNO-TEXT'], [10, [40, 20, 0]], [13, [35, 10, 0]], [14, [45, 10, 0]], [15, [40, 10, 0]], [42, 15.708], [1, '']]);
   db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [90, 4], [70, 1], [10, [0, -15]], [10, [10, -15]], [10, [10, -5]], [10, [0, -5]]]);
-  const reg = db.addEntity([[0, 'REGION'], [8, 'C-CURB'], [10, [40, 70, 0]]]);
-  reg.regionRings = [[[40, 70], [50, 70], [50, 80], [40, 80]]];
+  const reg = db.addEntity([[0, 'REGION'], [8, 'C-CURB'], [10, [45, 75, 0]]]);
+  reg.regionData = computeRegionPropsFromRings([{ pts: [[40, 70], [50, 70], [50, 80], [40, 80]], sign: 1 }]);
+  const reg2 = db.addEntity([[0, 'REGION'], [8, 'C-CURB'], [10, [50, 80, 0]]]);
+  reg2.regionData = computeRegionPropsFromRings([{ pts: [[45, 75], [55, 75], [55, 85], [45, 85]], sign: 1 }]);
+  // Realistic saved street plan has ModelSpace ACAD_SORTENTS initialized in its extension dictionary
+  db.tableExtDicts = db.tableExtDicts || new Map();
+  const msExtId = db._createDictionary('EXTDICT_MODELSPACE:0');
+  db.tableExtDicts.set('MODELSPACE:0', msExtId);
+  const sortEnt = db.addEntity([[0, 'SORTENTSTABLE'], [1, 'ACAD_SORTENTS']], { inBlockDef: true });
+  db._dictSet(msExtId, 'ACAD_SORTENTS', sortEnt.id);
   return db;
 }
 
@@ -152,7 +165,7 @@ function createCorpusHost(db, vfs, session = null) {
 
   const recentPromptText = (reqPrompt) => {
     const raw = String(reqPrompt || '').trim();
-    const isGeneric = !raw || /^select (?:nested )?objects?:?$/i.test(raw);
+    const isGeneric = !raw || /^(?:select|pick)\s+(?:an?\s+|nested\s+)?objects?\s*:?$/i.test(raw);
     if (!isGeneric || !session?.transcript) return raw.toLowerCase();
     const lines = String(session.transcript)
       .split(/\r?\n/)
@@ -197,9 +210,10 @@ function createCorpusHost(db, vfs, session = null) {
           // printed a specific entity-class prompt (e.g. "Select texts:" / "Select blocks:"), pick that class.
           const distinctTypes = new Set(chosen.map(e => e.dxf[0]?.[1]));
           if (distinctTypes.size > 1) {
-            const sp = recentPromptText(req.prompt);
+            const sp = recentPromptText(`${req.prompt || ''} ${req.mode || ''}`);
             let narrowed = null;
-            if (/\b(?:mtext|mtexts)\b/i.test(sp) && !/\btexts?\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'MTEXT');
+            if (/\bregions?\b/i.test(sp) && !/\b(?:line|poly|text|block|arc|circle|dim|hatch)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'REGION');
+            else if (/\b(?:mtext|mtexts)\b/i.test(sp) && !/\btexts?\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'MTEXT');
             else if (/\b(?:text|texts|texto|textos|mtext|string|number|numbers)\b/i.test(sp) && !/\b(?:line|poly|block|arc|circle|dim|hatch)\b/i.test(sp)) narrowed = chosen.filter(e => ['TEXT', 'MTEXT'].includes(e.dxf[0]?.[1]));
             else if (/\b(?:block|blocks|insert|inserts|attrib|attributes|bloc|blocs|bloque|bloques)\b/i.test(sp) && !/\b(?:line|poly|text|arc|circle|dim|hatch)\b/i.test(sp)) {
               const attIns = chosen.filter(e => e.dxf[0]?.[1] === 'INSERT' && (e.dxf.find(([c]) => c === 66)?.[1] === 1 || (e.subentities && e.subentities.length > 0)));
@@ -344,6 +358,9 @@ function createCorpusHost(db, vfs, session = null) {
           if (/(?:\bnumber\b|\(#\)|\bcount\b|\bscale\b|\bheight\b|\boffset\b|\bstart(?:ing)?\s+num)/i.test(p)) {
             return { value: '1' };
           }
+          if (/\blayer(?:\s+name)?\b/i.test(p) && !/\bnew\s+layer/i.test(p)) {
+            return { value: 'C-CURB' };
+          }
           return { value: 'TEST_VALUE' };
         }
         case 'GETFILED': {
@@ -353,7 +370,7 @@ function createCorpusHost(db, vfs, session = null) {
           if ((req.flags & 1) === 0 && !vfs.exists(outPath)) {
             if (extLow === 'dwg') vfs.writeFile(outPath, XREF_BASE_DWG_BYTES);
             else if (extLow === 'dxf') vfs.writeFile(outPath, STREET_DXF_TEXT);
-            else if (extLow === 'csv') vfs.writeFile(outPath, 'Name,X,Y,Z,Layer\nP1,10.0,20.0,0.0,C-CURB\nP2,30.0,40.0,0.0,C-CURB\n');
+            else if (extLow === 'csv') vfs.writeFile(outPath, '1,10.0,20.0,0.0\n2,30.0,40.0,0.0\n3,50.0,20.0,0.0\n');
             else vfs.writeFile(outPath, 'Sample line 1\nSample line 2\n');
           }
           return { path: outPath };
@@ -524,35 +541,57 @@ export async function evaluateEntry(entry, repoSiblingsMap, opts = {}) {
       await cmdSession.loadSource(source, entryVfsPath);
     } catch { continue; }
 
+    const TRANSIENT_SYSVARS = new Set([
+      'CMDECHO', 'LASTPOINT', 'CMDNAMES', 'CMDACTIVE', 'DATE', 'CDATE',
+      'TDCREATE', 'TDUPDATE', 'TDUCREATE', 'TDUUPDATE', 'TDINDWG',
+      'TDUSRTIMER', 'MILLISECS', 'ERRNO', 'LASTPROMPT', 'UNDOCTL', 'DBMOD'
+    ]);
     const snapState = (sess) => {
       const db = sess.db;
       const layerSnap = [...db.tables.LAYER.entries()].map(([k, r]) => [k, r.dxf]);
       const styleSnap = [...db.tables.STYLE.entries()].map(([k, r]) => [k, r.dxf, r.fontInfo || null]);
+      const ltypeSnap = [...db.tables.LTYPE.entries()].map(([k, r]) => [k, r.dxf]);
+      const dimSnap = [...db.tables.DIMSTYLE.entries()].map(([k, r]) => [k, r.dxf, r.dimvars || null]);
+      const ucsSnap = [...db.tables.UCS.entries()].map(([k, r]) => [k, r.org, r.xdir, r.ydir, r.dxf]);
+      const viewSnap = [...db.tables.VIEW.entries()].map(([k, r]) => [k, r.center, r.height, r.width, r.dxf]);
+      const blockSnap = [...db.tables.BLOCK.entries()].map(([k, b]) => [
+        k, b.entities?.length || 0, b.xrefState || null, b.xrefPath || null, !!b.isDynamic,
+        !b.isLayout ? (b.entities || []).map(e => [e.deleted, e.dxf]) : null
+      ]);
+      const layoutSnap = [...db.layouts.entries()].map(([k, l]) => [
+        k, l.tabOrder, l.configName || null, l.canonicalMediaName || null,
+        l.styleSheet || null, l.plotType ?? null, l.plotRotation ?? null, l.dxf
+      ]);
       const tableCounts = [
         db.tables.LAYER.size, db.tables.BLOCK.size, db.tables.VIEW.size,
         db.tables.STYLE.size, db.tables.LTYPE.size, db.tables.DIMSTYLE.size,
         db.tables.UCS.size, db.tables.APPID.size, db.layouts.size, db.plotConfigurations?.size || 0,
         [...db.dictionaries.values()].reduce((a, d) => a + d.entries.size, 0)
       ];
-      const TRACKED_VARS = [
-        'CLAYER', 'OSMODE', 'ORTHOMODE', 'SNAPMODE', 'GRIDMODE', 'DIMSCALE', 'LTSCALE',
-        'TEXTSIZE', 'CECOLOR', 'CELTYPE', 'CELWEIGHT', 'TILEMODE', 'FILLETRAD', 'OFFSETDIST',
-        'INSUNITS', 'LUNITS', 'LUPREC', 'AUNITS', 'AUPREC', 'ANGBASE', 'ANGDIR', 'VISRETAIN',
-        'CTABLESTYLE', 'MIRRTEXT', 'PDMODE', 'PDSIZE', 'PLINEWID', 'FILEDIA', 'ATTDIA',
-        'ATTREQ', 'PICKFIRST', 'PICKADD', 'HPNAME', 'HPSCALE', 'HPANG', 'MEASUREMENT',
-        'LWDISPLAY', 'SORTENTS', 'PSLTSCALE', 'MSLTSCALE', 'ANNOALLVISIBLE', 'UCSFOLLOW',
-        'FIELDEVAL', 'HPISLANDDETECTIONMODE', 'TEXTEDITMODE', 'BLOCKCREATEMODE'
-      ];
-      const sysSnap = TRACKED_VARS.map(v => db.getSysvar(v));
+      const svIter = db.sysvars instanceof Map ? [...db.sysvars.entries()] : Object.entries(db.sysvars || {});
+      const sysSnap = svIter.filter(([k]) => !TRANSIENT_SYSVARS.has(k.toUpperCase())).sort((a, b) => a[0].localeCompare(b[0]));
+      const drawOrderSnap = db.getTopLevelEntities().map(e => [e.id, e.drawOrder]);
+      const vportsSnap = db.vports || null;
       const prefSnap = sess.preferences || null;
       const regSnap = sess.virtualRegistry ? [...sess.virtualRegistry.entries()].map(([k, m]) => [k, [...m.entries()]]) : [];
       const envSnap = sess.envVars ? [...sess.envVars.entries()] : [];
       const prevSel = db.previousSelection || [];
-      return JSON.stringify({ layerSnap, styleSnap, tableCounts, sysSnap, prefSnap, regSnap, envSnap, prevSel });
+      return JSON.stringify({
+        layerSnap, styleSnap, ltypeSnap, dimSnap, ucsSnap, viewSnap, blockSnap,
+        layoutSnap, tableCounts, sysSnap, drawOrderSnap, vportsSnap, prefSnap, regSnap, envSnap, prevSel
+      });
     };
+    const snapVfs = (vfs) => JSON.stringify(
+      vfs.listAllFiles().sort().map(f => {
+        const b = vfs.readBytes(f);
+        if (b instanceof Uint8Array) return [f, b.length, b[0] || 0, b[b.length - 1] || 0];
+        const s = vfs.readFile(f) || '';
+        return [f, s.length, s.slice(0, 24), s.slice(-24)];
+      })
+    );
 
     const beforeStateSnap = snapState(cmdSession);
-    const beforeVfs = cmdSession.vfs.listAllFiles().length;
+    const beforeVfs = snapVfs(cmdSession.vfs);
     const beforeSel = cmdSession.db.impliedSelection.length;
     const beforeUcs = JSON.stringify(cmdSession.db.getUcs());
     const beforeCtab = cmdSession.db.getSysvar('CTAB');
@@ -578,7 +617,7 @@ export async function evaluateEntry(entry, repoSiblingsMap, opts = {}) {
       const hasEntityDiff = (res.diff.added.length + res.diff.modified.length + res.diff.deleted.length) > 0;
       const hasTableOrPrefDiff = snapState(cmdSession) !== beforeStateSnap;
       const hasSelDiff = cmdSession.db.impliedSelection.length !== beforeSel && cmdSession.db.impliedSelection.length > 0;
-      const hasVfsDiff = cmdSession.vfs.listAllFiles().length !== beforeVfs;
+      const hasVfsDiff = snapVfs(cmdSession.vfs) !== beforeVfs;
       const hasStateDiff = JSON.stringify(cmdSession.db.getUcs()) !== beforeUcs || cmdSession.db.getSysvar('CTAB') !== beforeCtab;
       const hasOutput = (res.output || '').trim().length > 15 && !/\b(?:error|exception|not implemented)\b/i.test(res.output || '');
       if (undoBalanced && cmdechoRestored && (hasEntityDiff || hasTableOrPrefDiff || hasSelDiff || hasVfsDiff || hasStateDiff || hasOutput)) {
