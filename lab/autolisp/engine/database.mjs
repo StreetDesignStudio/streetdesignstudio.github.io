@@ -606,6 +606,9 @@ export class DrawingDatabase {
       TSTACKSIZE: 70,
       WHIPARC: 0,
       DISPSILH: 0,
+      PSVPSCALE: 0.0,
+      TSPACETYPE: 1,
+      TSPACEFAC: 1.0,
       MTEXTFIXED: 2,
       TEXTFILL: 1,
       TEXTQLTY: 50,
@@ -1910,6 +1913,17 @@ export class DrawingDatabase {
         pushDefault(39, 0.0);
         pushDefault(43, 0.0);
         pushDefault(210, [0.0, 0.0, 1.0]);
+      } else if (et === 'VERTEX') {
+        pushDefault(70, 0);
+        pushDefault(40, 0.0);
+        pushDefault(41, 0.0);
+        pushDefault(42, 0.0);
+        pushDefault(50, 0.0);
+      } else if (et === 'POLYLINE') {
+        pushDefault(70, 0);
+        pushDefault(40, 0.0);
+        pushDefault(41, 0.0);
+        pushDefault(210, [0.0, 0.0, 1.0]);
       } else if (et === 'SEQEND') {
         const parentEnt = rec.parentId ? this.entityMap.get(rec.parentId) : null;
         if (rec.parentId) {
@@ -2032,6 +2046,33 @@ export class DrawingDatabase {
     }
 
     return arrayToList(pairs);
+  }
+
+  /**
+   * Autodesk AutoLISP Reference (tblsearch / tblnext):
+   * Symbol table lookup returns the legacy DXF alist starting directly with
+   * (0 . tableType) and (2 . name) — omitting (-1 . ename), (5 . handle),
+   * (100 . subclass), (330 . owner), (102 . ...), (360 . ...), so classic
+   * AutoLISP idioms such as (cdadr (tblnext "BLOCK")) return the symbol name.
+   * Full entity data including -1/5/100/330 remains available via (entget (tblobjname ...)).
+   */
+  tblRecordLisp(id) {
+    const full = this.entgetLisp(id);
+    if (isNil(full)) return NIL;
+    const items = listToArray(full);
+    const SKIP = new Set([-1, 5, 100, 102, 330, 360]);
+    const filtered = items.filter(pair => {
+      if (!pair || pair.tag !== 'CONS' || !isNum(pair.car)) return true;
+      return !SKIP.has(pair.car.value);
+    });
+    const p0 = filtered.find(p => p.car?.value === 0);
+    const p2 = filtered.find(p => p.car?.value === 2);
+    const rest = filtered.filter(p => p !== p0 && p !== p2);
+    const ordered = [];
+    if (p0) ordered.push(p0);
+    if (p2) ordered.push(p2);
+    ordered.push(...rest);
+    return arrayToList(ordered);
   }
 
   /**

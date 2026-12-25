@@ -1,56 +1,56 @@
 {
-  "generatedAt": "2026-12-25T13:18:30.334Z",
-  "label": "iter-round5-h42b-18251",
-  "durationMs": 605854,
+  "generatedAt": "2026-12-25T14:02:42.898Z",
+  "label": "iter-round5-h43b-18251",
+  "durationMs": 604071,
   "overall": {
     "total": 18251,
     "parsed": 18048,
     "parsedPct": 98.9,
-    "loaded": 16776,
-    "loadedPct": 91.9,
-    "filesWithCommands": 13517,
-    "commandsRun": 9917,
-    "commandsRunPctOfWithCmds": 73.4,
-    "outcomesProven": 8861,
-    "outcomesProvenPctOfWithCmds": 65.6,
-    "outcomesProvenPctOfTotal": 48.6
+    "loaded": 16820,
+    "loadedPct": 92.2,
+    "filesWithCommands": 13558,
+    "commandsRun": 9968,
+    "commandsRunPctOfWithCmds": 73.5,
+    "outcomesProven": 8911,
+    "outcomesProvenPctOfWithCmds": 65.7,
+    "outcomesProvenPctOfTotal": 48.8
   },
   "dev80": {
     "total": 14596,
     "parsed": 14437,
     "parsedPct": 98.9,
-    "loaded": 13424,
-    "loadedPct": 92,
-    "filesWithCommands": 10823,
-    "commandsRun": 7953,
-    "commandsRunPctOfWithCmds": 73.5,
-    "outcomesProven": 7092,
-    "outcomesProvenPctOfWithCmds": 65.5,
-    "outcomesProvenPctOfTotal": 48.6
+    "loaded": 13463,
+    "loadedPct": 92.2,
+    "filesWithCommands": 10859,
+    "commandsRun": 7996,
+    "commandsRunPctOfWithCmds": 73.6,
+    "outcomesProven": 7135,
+    "outcomesProvenPctOfWithCmds": 65.7,
+    "outcomesProvenPctOfTotal": 48.9
   },
   "heldOut20": {
     "total": 3655,
     "parsed": 3611,
     "parsedPct": 98.8,
-    "loaded": 3352,
-    "loadedPct": 91.7,
-    "filesWithCommands": 2694,
-    "commandsRun": 1964,
-    "commandsRunPctOfWithCmds": 72.9,
-    "outcomesProven": 1769,
-    "outcomesProvenPctOfWithCmds": 65.7,
-    "outcomesProvenPctOfTotal": 48.4
+    "loaded": 3357,
+    "loadedPct": 91.8,
+    "filesWithCommands": 2699,
+    "commandsRun": 1972,
+    "commandsRunPctOfWithCmds": 73.1,
+    "outcomesProven": 1776,
+    "outcomesProvenPctOfWithCmds": 65.8,
+    "outcomesProvenPctOfTotal": 48.6
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1052,
+    "CMD_ERROR": 1037,
     "CMD_UNSUPPORTED": 2240,
     "LOAD_LISP_ERROR": 326,
     "LOAD_UNSUPPORTED": 613,
     "PARSE_ERROR": 159,
     "LOAD_CANCEL": 5,
-    "LOAD_STEP_LIMIT": 45,
-    "CMD_STEP_LIMIT": 78,
+    "CMD_STEP_LIMIT": 86,
     "LOAD_EXIT": 24,
+    "LOAD_STEP_LIMIT": 6,
     "CMD_OK": 3
   },
   "topMissingFunctionsDev80": [
@@ -175,14 +175,14 @@
       "weightedScore": 23
     },
     {
+      "key": "VLA-SENDCOMMAND (Asynchronous AutoCAD command-queue dispatch via vla-SendCommand requires native AutoCAD)",
+      "files": 11,
+      "weightedScore": 22
+    },
+    {
       "key": "FUNCTION:@:ADD-MENUS (AutoLISP function \"@:ADD-MENUS\" is not defined/implemented)",
       "files": 21,
       "weightedScore": 21
-    },
-    {
-      "key": "VLA-SENDCOMMAND (Asynchronous AutoCAD command-queue dispatch via vla-SendCommand requires native AutoCAD)",
-      "files": 10,
-      "weightedScore": 20
     },
     {
       "key": "FUNCTION:FBOUNDP (AutoLISP function \"FBOUNDP\" is not defined/implemented)",

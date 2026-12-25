@@ -2691,7 +2691,8 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       return NIL;
     }
     if (prop === 'COLOR') {
-      const c = Math.abs(numVal(val));
+      const rawC = (val?.tag === 'STR' && val.value.trim() !== '' && Number.isFinite(Number(val.value))) ? Number(val.value) : numVal(val);
+      const c = Math.abs(Math.trunc(rawC));
       setDxfPair(lyr.dxf, 62, col < 0 ? -c : c);
       return NIL;
     }
@@ -2704,7 +2705,8 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       return NIL;
     }
     if (prop === 'LINEWEIGHT') {
-      setDxfPair(lyr.dxf, 370, numVal(val));
+      const rawLw = (val?.tag === 'STR' && val.value.trim() !== '' && Number.isFinite(Number(val.value))) ? Number(val.value) : numVal(val);
+      setDxfPair(lyr.dxf, 370, Math.trunc(rawLw));
       return NIL;
     }
     if (prop === 'DESCRIPTION') {
@@ -6613,7 +6615,16 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       return NIL;
     }
     if (m === 'GETCANONICALMEDIANAMES') {
-      const names = ['ANSI_A_(8.50_x_11.00_Inches)', 'ANSI_B_(11.00_x_17.00_Inches)', 'ANSI_D_(22.00_x_34.00_Inches)', 'ARCH_D_(24.00_x_36.00_Inches)'];
+      const names = [
+        'ANSI_A_(8.50_x_11.00_Inches)', 'ANSI_B_(11.00_x_17.00_Inches)',
+        'ANSI_D_(22.00_x_34.00_Inches)', 'ARCH_D_(24.00_x_36.00_Inches)',
+        'ISO_A4_(210.00_x_297.00_MM)', 'ISO_A3_(420.00_x_297.00_MM)',
+        'ISO_A2_(594.00_x_420.00_MM)', 'ISO_A1_(841.00_x_594.00_MM)',
+        'ISO_A0_(1189.00_x_841.00_MM)',
+        'ISO_full_bleed_A4_(210.00_x_297.00_MM)', 'ISO_full_bleed_A3_(420.00_x_297.00_MM)',
+        'ISO_full_bleed_A2_(594.00_x_420.00_MM)', 'ISO_full_bleed_A1_(841.00_x_594.00_MM)',
+        'ISO_full_bleed_A0_(1189.00_x_841.00_MM)'
+      ];
       return rawMode ? arrayToList(names.map(makeStr)) : makeVariant(8200, makeSafearray(8, [names.length], names.map(makeStr)));
     }
     if (m === 'GETLOCALEMEDIANAME') {
@@ -6933,7 +6944,16 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       return NIL;
     }
     if (m === 'GETCANONICALMEDIANAMES') {
-      const names = ['ANSI_A_(8.50_x_11.00_Inches)', 'ANSI_B_(11.00_x_17.00_Inches)', 'ANSI_D_(22.00_x_34.00_Inches)', 'ARCH_D_(24.00_x_36.00_Inches)'];
+      const names = [
+        'ANSI_A_(8.50_x_11.00_Inches)', 'ANSI_B_(11.00_x_17.00_Inches)',
+        'ANSI_D_(22.00_x_34.00_Inches)', 'ARCH_D_(24.00_x_36.00_Inches)',
+        'ISO_A4_(210.00_x_297.00_MM)', 'ISO_A3_(420.00_x_297.00_MM)',
+        'ISO_A2_(594.00_x_420.00_MM)', 'ISO_A1_(841.00_x_594.00_MM)',
+        'ISO_A0_(1189.00_x_841.00_MM)',
+        'ISO_full_bleed_A4_(210.00_x_297.00_MM)', 'ISO_full_bleed_A3_(420.00_x_297.00_MM)',
+        'ISO_full_bleed_A2_(594.00_x_420.00_MM)', 'ISO_full_bleed_A1_(841.00_x_594.00_MM)',
+        'ISO_full_bleed_A0_(1189.00_x_841.00_MM)'
+      ];
       return rawMode ? arrayToList(names.map(makeStr)) : makeVariant(8200, makeSafearray(8, [names.length], names.map(makeStr)));
     }
     if (m === 'GETLOCALEMEDIANAME') {
@@ -8601,7 +8621,8 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       }
       case 'SETCOLUMNWIDTH': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
-        const c = Math.trunc(numVal(args[0])), w = numVal(args[1]);
+        const c = Math.trunc(numVal(args[0]));
+        const w = (args[1]?.tag === 'STR' && args[1].value.trim() !== '' && Number.isFinite(Number(args[1].value))) ? Number(args[1].value) : numVal(args[1]);
         ent.tableData.colWidths[c] = w;
         db.modified = true;
         return NIL;
@@ -8613,7 +8634,8 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       }
       case 'SETROWHEIGHT': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
-        const r = Math.trunc(numVal(args[0])), h = numVal(args[1]);
+        const r = Math.trunc(numVal(args[0]));
+        const h = (args[1]?.tag === 'STR' && args[1].value.trim() !== '' && Number.isFinite(Number(args[1].value))) ? Number(args[1].value) : numVal(args[1]);
         ent.tableData.rowHeights[r] = h;
         db.modified = true;
         return NIL;
@@ -10395,7 +10417,34 @@ export function registerActiveXBuiltins(env, session) {
   env.setGlobal('MAKE-SAFEARRAY', env.get('VLAX-MAKE-SAFEARRAY'));
 
   // Dynamic ActiveX property / method dispatchers
-  def('VLAX-GET', ([obj, prop, ...rest]) => vlaGetProperty(session, obj, prop.tag === 'STR' ? prop.value : prop.name, true, rest));
+  // Autodesk Visual LISP Reference: vlax-get and vlax-invoke always unwrap COM
+  // VARIANT / SAFEARRAY results into plain AutoLISP lists/atoms, whereas
+  // vlax-get-property / vlax-invoke-method / vla-* preserve COM Variants/Safearrays.
+  const unwrapComRawValue = (v) => {
+    if (!v || isNil(v)) return NIL;
+    if (v.tag === 'VARIANT') {
+      // Visual LISP preserves binary byte arrays (VT_ARRAY | VT_UI1 = 8209, e.g. ADODB.Stream.Read) as Variants
+      if (v.vtype === 8209 || (v.value?.tag === 'SAFEARRAY' && (v.value.vtype === 17 || v.value.vt === 17))) return v;
+      return unwrapComRawValue(v.value);
+    }
+    if (v.tag === 'SAFEARRAY') {
+      if (v.vtype === 17 || v.vt === 17) return v;
+      if (v.dims.length === 2) {
+        const [rows, cols] = v.dims;
+        const outRows = [];
+        for (let r = 0; r < rows; r++) {
+          const row = [];
+          for (let c = 0; c < cols; c++) row.push(unwrapComRawValue(wrapSaElem(v, v.data[r * cols + c])));
+          outRows.push(arrayToList(row));
+        }
+        return arrayToList(outRows);
+      }
+      if (v.data.length === 0) return NIL;
+      return arrayToList(v.data.map(x => unwrapComRawValue(wrapSaElem(v, x))));
+    }
+    return v;
+  };
+  def('VLAX-GET', ([obj, prop, ...rest]) => unwrapComRawValue(vlaGetProperty(session, obj, prop.tag === 'STR' ? prop.value : prop.name, true, rest)));
   def('VLAX-GET-PROPERTY', ([obj, prop, ...rest]) => vlaGetProperty(session, obj, prop.tag === 'STR' ? prop.value : prop.name, false, rest));
   def('VLAX-PUT', async ([obj, prop, ...rest]) => {
     const p = prop.tag === 'STR' ? prop.value : prop.name;
@@ -10417,7 +10466,7 @@ export function registerActiveXBuiltins(env, session) {
     const m = method.tag === 'STR' ? method.value : method.name;
     const r = await vlaInvokeMethod(session, obj, m, rest, true);
     if (obj?.kind === 'ENTITY' && /^(DELETE|ERASE)$/i.test(m) && session.reactors?.length) await fireObjectReactors(session, obj.ref, ':VLR-ERASED');
-    return r;
+    return unwrapComRawValue(r);
   });
   def('VLAX-INVOKE-METHOD', async ([obj, method, ...rest]) => {
     const m = method.tag === 'STR' ? method.value : method.name;

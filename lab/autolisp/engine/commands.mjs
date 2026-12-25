@@ -802,6 +802,12 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     }
     if (session.activeCommand.name === '-LAYER') {
       const LAYER_OPTS = new Set(['M', 'MAKE', 'N', 'NEW', 'S', 'SET', 'C', 'COLOR', 'L', 'LTYPE', 'LT', 'ON', 'OFF', 'OF', 'F', 'FREEZE', 'T', 'THAW', 'LO', 'LOCK', 'U', 'UNLOCK', 'P', 'PLOT', 'LW', 'LWEIGHT', 'D', 'DESCRIPTION', 'TR', 'TRANSPARENCY', 'R', 'RENAME', '?']);
+      if (session.activeCommand.pendingOption) {
+        const fullArgs = [...session.activeCommand.args, ...resolvedArgs];
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return executeNativeCommand(session, [makeStr('_.-LAYER'), ...fullArgs], isCmdf);
+      }
       const firstTok = normToken(resolvedArgs[0]);
       if (resolvedArgs.length === 1 && isEmptyStr(resolvedArgs[0])) {
         const fullArgs = session.activeCommand.args;
@@ -2373,13 +2379,16 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       // Save layer snapshot for LAYERP restoration
       db._prevLayerSnapshot = new Map();
       for (const [k, l] of db.tables.LAYER.entries()) db._prevLayerSnapshot.set(k, cloneDxfPairs(l.dxf));
+      let pendingLayerSlice = null;
       while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const optStart = idx.i;
         const opt = normToken(args[idx.i++]);
         const nextStrArg = (fallback = '') => {
           const a = args[idx.i++];
           return (a && a.value !== undefined && a.value !== null) ? String(a.value) : fallback;
         };
         if (opt === 'F' || opt === 'FREEZE') {
+          if (idx.i >= args.length) { pendingLayerSlice = args.slice(optStart); break; }
           const pat = nextStrArg('');
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase()) && l.name.toUpperCase() !== (db.getSysvar('CLAYER') || '').toUpperCase()) {
@@ -2443,16 +2452,20 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           db.ensureLayer(nm);
           db.setSysvar('CLAYER', nm);
         } else if (opt === 'C' || opt === 'COLOR') {
+          if (idx.i >= args.length) { pendingLayerSlice = args.slice(optStart); break; }
           const cArg = args[idx.i++];
           const cTok = cArg?.tag === 'STR' ? normToken(cArg) : '';
           let rgb420 = null;
           let col = 7;
           if (cTok === 'T' || cTok === 'TRUECOLOR') {
+            if (idx.i >= args.length) { pendingLayerSlice = args.slice(optStart); break; }
             const rgbStr = nextStrArg('255,255,255');
+            if (idx.i >= args.length) { pendingLayerSlice = args.slice(optStart); break; }
             const parts = rgbStr.split(',').map(x => Math.max(0, Math.min(255, parseInt(x.trim(), 10) || 0)));
             rgb420 = ((parts[0] || 0) << 16) | ((parts[1] || 0) << 8) | (parts[2] || 0);
           } else {
-            const named = { RED: 1, YELLOW: 2, GREEN: 3, CYAN: 4, BLUE: 5, MAGENTA: 6, WHITE: 7 };
+            if (idx.i >= args.length) { pendingLayerSlice = args.slice(optStart); break; }
+            const named = { RED: 1, YELLOW: 2, GREEN: 3, CYAN: 4, BLUE: 5, MAGENTA: 6, WHITE: 7, BYLAYER: 7 };
             if (cTok in named) col = named[cTok];
             else if (isNum(cArg)) col = Math.trunc(cArg.value);
             else col = parseInt(cArg?.value ?? '7', 10) || 7;
@@ -2526,6 +2539,11 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           return executeNativeCommand(session, [makeStr('_.-LAYER'), ...args.slice(idx.i)], isCmdf);
         }
         return executeNativeCommand(session, args.slice(idx.i), isCmdf);
+      }
+      if (pendingLayerSlice && pendingLayerSlice.length > 0) {
+        session.activeCommand = { name: '-LAYER', args: pendingLayerSlice, pendingOption: true };
+        db.setSysvar('CMDACTIVE', 1);
+        return isCmdf ? T_SYM : NIL;
       }
       // If -LAYER / LAYER was invoked without a trailing "", keep -LAYER active for subsequent (command "OFF" lay) calls!
       if (args.length > 0 && !closedByEmpty && !isEmptyStr(args[args.length - 1])) {
@@ -5812,7 +5830,11 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           alignBlock = !tok.startsWith('N');
         }
       }
-      const param = isNum(args[idx.i]) ? args[idx.i++].value : 2;
+      let param = 2;
+      if (idx.i < args.length) {
+        if (isNum(args[idx.i])) param = args[idx.i++].value;
+        else if (args[idx.i]?.tag === 'STR' && Number.isFinite(parseFloat(args[idx.i].value))) param = parseFloat(args[idx.i++].value);
+      }
       if (ent && !ent.deleted) {
         const sp = curveStartParam(ent, db);
         const ep = curveEndParam(ent, db);
@@ -10053,28 +10075,34 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
               if (v.ew > 0) pairs.push([41, v.ew]);
               if (Math.abs(v.bulge) > 1e-9) pairs.push([42, v.bulge]);
             }
-            db.addEntity(pairs, { space: e.space });
-            db.entdel(e.id, false);
+            // AutoCAD CONVERTPOLY converts in-place, preserving handle and ENAME
+            for (const sid of (e.subentities || [])) {
+              const s = db.getEntityById(sid);
+              if (s) s.deleted = true;
+            }
+            e.subentities = undefined;
+            e.dxf = [[0, 'LWPOLYLINE'], [5, e.handle], ...pairs.slice(1)];
+            db.modified = true;
           }
         } else if ((mode === 'H' || mode === 'HEAVY') && t === 'LWPOLYLINE') {
           const { verts, closed, elevation } = extractLwPolyVerts(e.dxf);
           const cw = getDxfValue(e.dxf, 43) || 0;
           if (verts.length >= 2) {
-            const pHeader = [[0, 'POLYLINE'], [8, lay], ...extras, [66, 1], [70, closed ? 1 : 0], [10, [0, 0, elevation || 0]]];
+            const pHeader = [[0, 'POLYLINE'], [5, e.handle], [8, lay], ...extras, [66, 1], [70, closed ? 1 : 0], [10, [0, 0, elevation || 0]]];
             if (cw > 0) pHeader.push([40, cw], [41, cw]);
-            const poly = db.addEntity(pHeader, { space: e.space });
-            poly.subentities = [];
+            e.dxf = pHeader;
+            e.subentities = [];
             for (const v of verts) {
-              const vp = [[0, 'VERTEX'], [8, lay], [10, [v.x, v.y, elevation || 0]]];
+              const vp = [[0, 'VERTEX'], [8, lay], [70, 0], [10, [v.x, v.y, elevation || 0]]];
               if (v.startWidth > 0) vp.push([40, v.startWidth]);
               if (v.endWidth > 0) vp.push([41, v.endWidth]);
               if (Math.abs(v.bulge) > 1e-9) vp.push([42, v.bulge]);
-              const ve = db.addEntity(vp, { parentId: poly.id, space: e.space });
-              poly.subentities.push(ve.id);
+              const ve = db.addEntity(vp, { parentId: e.id, space: e.space });
+              e.subentities.push(ve.id);
             }
-            const sq = db.addEntity([[0, 'SEQEND'], [8, lay]], { parentId: poly.id, space: e.space });
-            poly.subentities.push(sq.id);
-            db.entdel(e.id, false);
+            const sq = db.addEntity([[0, 'SEQEND'], [8, lay]], { parentId: e.id, space: e.space });
+            e.subentities.push(sq.id);
+            db.modified = true;
           }
         }
       }
@@ -10655,8 +10683,19 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           if (valArg.tag === 'INT' || valArg.tag === 'REAL') jsVal = valArg.value;
           else if (valArg.tag === 'STR') {
             const cur = db.getSysvar(cleanName);
-            jsVal = (typeof cur === 'number' && valArg.value.trim() !== '' && Number.isFinite(Number(valArg.value)))
-              ? Number(valArg.value) : valArg.value;
+            const rawStr = valArg.value.trim();
+            if (typeof cur === 'number' && rawStr !== '') {
+              const fracM = rawStr.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)$/);
+              if (fracM && Number(fracM[2]) !== 0) {
+                jsVal = Number(fracM[1]) / Number(fracM[2]);
+              } else if (Number.isFinite(Number(rawStr))) {
+                jsVal = Number(rawStr);
+              } else {
+                jsVal = valArg.value;
+              }
+            } else {
+              jsVal = valArg.value;
+            }
           } else if (valArg.tag === 'CONS') jsVal = pointToJs(valArg);
           if (jsVal !== undefined) db.setSysvar(cleanName, jsVal);
         }

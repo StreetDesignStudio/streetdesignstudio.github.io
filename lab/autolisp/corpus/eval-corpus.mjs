@@ -225,7 +225,10 @@ function createCorpusHost(db, vfs, session = null) {
             else if (/\b(?:mleader|mleaders|multileader|multileaders)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'MULTILEADER');
             else if (/\b(?:circle|circles)\b/i.test(sp) && !/\b(?:line|poly|text|block|arc)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'CIRCLE');
             else if (/\b(?:arc|arcs)\b/i.test(sp) && !/\b(?:line|poly|text|block|circle)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'ARC');
-            else if (/\b(?:polyline|polylines|pline|plines|lwpolyline|2dpol|3dpol)\b/i.test(sp) && !/\b(?:text|block|hatch|dim)\b/i.test(sp)) narrowed = chosen.filter(e => ['LWPOLYLINE', 'POLYLINE', 'ARC', 'CIRCLE', 'ELLIPSE'].includes(e.dxf[0]?.[1]));
+            else if (/\b(?:viewport|viewports|vport|vports)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'VIEWPORT');
+            else if (/\btables?\b/i.test(sp) && !/\b(?:line|poly|text|block|arc|circle)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'ACAD_TABLE');
+            else if (/\b(?:2dpol|3dpol|arcs,\s*circles|curves?)\b/i.test(sp) && !/\b(?:text|block|hatch|dim)\b/i.test(sp)) narrowed = chosen.filter(e => ['LWPOLYLINE', 'POLYLINE', 'ARC', 'CIRCLE', 'ELLIPSE', 'LINE'].includes(e.dxf[0]?.[1]));
+            else if (/\b(?:polyline|polylines|pline|plines|lwpolyline)\b/i.test(sp) && !/\b(?:line|text|block|arc|circle)\b/i.test(sp)) narrowed = chosen.filter(e => ['LWPOLYLINE', 'POLYLINE'].includes(e.dxf[0]?.[1]));
             else if (/\b(?:point|points)\b/i.test(sp) && !/\b(?:base\s*point|pick\s*point|line|poly|text|block)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'POINT');
             if (narrowed && narrowed.length > 0) chosen = narrowed;
           }
@@ -241,6 +244,8 @@ function createCorpusHost(db, vfs, session = null) {
           promptRepeatCounts.set(normKey, rep + 1);
           let picked;
           if (/dim|dimension/i.test(p)) picked = pickOf('DIM', e => e.dxf[0]?.[1] === 'DIMENSION', lines);
+          else if (/\b(?:viewport|vport|mview)\b/i.test(p)) picked = pickOf('VIEWPORT', e => e.dxf[0]?.[1] === 'VIEWPORT', lines);
+          else if (/\btable\b/i.test(p)) picked = pickOf('TABLE', e => e.dxf[0]?.[1] === 'ACAD_TABLE', lines);
           else if (/mleader|multileader|leader/i.test(p)) picked = pickOf('MLEADER', e => e.dxf[0]?.[1] === 'MULTILEADER', lines);
           else if (/arc/i.test(p)) picked = pickOf('ARC', e => e.dxf[0]?.[1] === 'ARC', lines);
           else if (/circ/i.test(p)) picked = pickOf('CIRCLE', e => e.dxf[0]?.[1] === 'CIRCLE', lines);
@@ -305,9 +310,14 @@ function createCorpusHost(db, vfs, session = null) {
           return { point: pts[(promptCount - 1) % pts.length] };
         }
         case 'GETDIST':
-        case 'GETREAL':
+        case 'GETREAL': {
           lastPromptKind = req.kind;
+          const p = recentPromptText(req.prompt);
+          if (/\b(?:offset|width|thickness|gap|margin|spacing|fillet|chamfer|radius|clearance|tolerance|fuzz)\b/i.test(p)) {
+            return { value: 2.0 };
+          }
           return { value: 10.0 };
+        }
         case 'GETINT':
           lastPromptKind = req.kind;
           return { value: 2 };
@@ -491,10 +501,10 @@ export async function evaluateEntry(entry, repoSiblingsMap, opts = {}) {
     return out;
   }
 
-  // 2. LOADED (strict sandbox, 100k step / 1.5s wall-clock budget)
+  // 2. LOADED (strict sandbox, 500k step / 1.5s wall-clock budget matching command budget)
   const db0 = createRichCorpusDb();
   db0.maxEntities = 4000;
-  const session = new AutoLispSession({ db: db0, stepLimit: 100000, timeoutMs: 1500 });
+  const session = new AutoLispSession({ db: db0, stepLimit: 500000, timeoutMs: 1500 });
   stageSiblings(session.vfs);
   session.host = createCorpusHost(session.db, session.vfs, session);
 

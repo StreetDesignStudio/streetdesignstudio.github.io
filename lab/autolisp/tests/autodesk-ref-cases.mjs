@@ -45763,4 +45763,244 @@ B") 2)
     `);
     assert(r.formatted === '(1 5 1)', `Got ${r.formatted}`);
   }, ref('GUID-ITER2389-LAYOUT-PLOTTYPE-COPYFROM', 'Layout default PlotType and vla-CopyFrom'));
+
+  // --- Hour 43 Wave 9 (Batch 81: DeepIter2390-2395) ---
+  test('Ref:DeepIter2390', 'tblnext and tblsearch return canonical Autodesk symbol-table alists starting with (0 . type) (2 . name) without -1/5/100', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_M" "L2390" "")
+      (setq tn (tblnext "LAYER" T))
+      (setq ts (tblsearch "LAYER" "L2390"))
+      (setq te (entget (tblobjname "LAYER" "L2390")))
+      (list
+        (car tn)
+        (cdadr tn)
+        (cdadr ts)
+        (null (assoc -1 ts))
+        (null (assoc 5 ts))
+        (not (null (assoc -1 te)))
+        (not (null (assoc 5 te)))
+      )
+    `);
+    assert(r.formatted === '((0 . "LAYER") "0" "L2390" T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2390-TBLNEXT-CDADR-FORMAT', 'Autodesk tblnext/tblsearch canonical (0 .)(2 .) format vs entget tblobjname'));
+
+  test('Ref:DeepIter2391', '(cdadr (tblnext "BLOCK")) iterates block names cleanly and (logand 4 (cdr (assoc 70 (tblsearch "BLOCK" blk)))) never hits nil', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq b (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "B2391"))
+      (vla-AddLine b (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0)))
+      (setq blk nil names nil okFlags T)
+      (while (setq blk (cdadr (tblnext "BLOCK" (not blk))))
+        (setq names (cons blk names))
+        (if (not (numberp (logand 4 (cdr (assoc 70 (tblsearch "BLOCK" blk))))))
+          (setq okFlags nil)
+        )
+      )
+      (list (not (null (member "B2391" names))) okFlags)
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2391-TBLNEXT-BLOCK-CDADR-70', 'tblnext BLOCK cdadr loop with assoc 70 logand'));
+
+  test('Ref:DeepIter2392', 'Heavy POLYLINE and VERTEX entget emit canonical DXF 70/40/41/42/50 defaults for logand bitmask checks', async () => {
+    const r = await evalStr(`
+      (entmake '((0 . "POLYLINE") (8 . "0") (66 . 1) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "VERTEX") (8 . "0") (10 0.0 0.0 0.0)))
+      (entmake '((0 . "VERTEX") (8 . "0") (10 10.0 0.0 0.0)))
+      (entmake '((0 . "SEQEND") (8 . "0")))
+      (setq pl (entlast))
+      (setq v1 (entnext pl))
+      (list
+        (logand 1 (cdr (assoc 70 (entget pl))))
+        (logand 16 (cdr (assoc 70 (entget v1))))
+        (cdr (assoc 42 (entget v1)))
+      )
+    `);
+    assert(r.formatted === '(0 0 0.0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2392-POLYLINE-VERTEX-DXF70', 'Heavy POLYLINE and VERTEX canonical DXF 70/42 defaults'));
+
+  test('Ref:DeepIter2393', 'Layout and PlotConfiguration GetCanonicalMediaNames include ISO A0-A4 and ISO full-bleed paper sizes', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq lay (vla-get-ActiveLayout doc))
+      (setq media (vlax-safearray->list (vlax-variant-value (vla-GetCanonicalMediaNames lay))))
+      (list
+        (not (null (vl-some '(lambda (m) (vl-string-search "A3" m)) media)))
+        (not (null (vl-some '(lambda (m) (vl-string-search "A4" m)) media)))
+        (not (null (vl-some '(lambda (m) (vl-string-search "A0" m)) media)))
+        (not (null (vl-some '(lambda (m) (vl-string-search "ANSI_D" m)) media)))
+      )
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2393-CANONICAL-MEDIA-ISO', 'GetCanonicalMediaNames includes ISO A0-A4 and ANSI sizes'));
+
+  test('Ref:DeepIter2394', 'VIEWPORT ACAD MVIEW XData supports vla-GetXData / vla-SetXData frozen-layer insertion and vla-Display toggle', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq ps (vla-get-PaperSpace doc))
+      (setq vp (vla-AddPViewport ps (vlax-3d-point '(5 5 0)) 8.0 6.0))
+      (vla-GetXData vp "ACAD" 'typ 'val)
+      (setq tList (vlax-safearray->list typ) vList (vlax-safearray->list val))
+      (setq typ2 (reverse (cons 1002 (cons 1002 (cons 1003 (cddr (reverse tList)))))))
+      (setq val2 (reverse (cons (vlax-make-variant "}") (cons (vlax-make-variant "}") (cons (vlax-make-variant "C-CURB") (cddr (reverse vList)))))))
+      (vla-SetXData vp
+        (vlax-safearray-fill (vlax-make-safearray vlax-vbInteger (cons 0 (1- (length typ2)))) typ2)
+        (vlax-safearray-fill (vlax-make-safearray vlax-vbVariant (cons 0 (1- (length val2)))) val2))
+      (vla-Display vp :vlax-false)
+      (vla-Display vp :vlax-true)
+      (vla-GetXData vp "ACAD" 'typ3 'val3)
+      (list (member 1003 (vlax-safearray->list typ3)) (not (null (member "C-CURB" (mapcar 'vlax-variant-value (vlax-safearray->list val3))))))
+    `);
+    assert(r.formatted === '((1003 1002 1002) T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2394-VIEWPORT-MVIEW-XDATA-FREEZE', 'VIEWPORT ACAD MVIEW XData vpfreeze round-trip'));
+
+  test('Ref:DeepIter2395', 'DIVIDE accepts numeric string segment count cleanly on curves', async () => {
+    const r = await evalStr(`
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 20.0 0.0 0.0))))
+      (command "_.DIVIDE" ln "4")
+      (sslength (ssget "_X" '((0 . "POINT"))))
+    `);
+    assert(r.formatted === '3', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2395-DIVIDE-STRING-COUNT', 'DIVIDE accepts numeric string count'));
+
+  // --- Hour 43 Wave 9b (Batch 81b: DeepIter2396-2399) ---
+  test('Ref:DeepIter2396', 'acet-ss-filter supports Express Tools multi-stage filter lists (LAYERUNLOCKED, CURRENTUCS, sub-filters) and 3-arg tuple return', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_M" "L_LCK96" "_LO" "L_LCK96" "")
+      (setvar "CLAYER" "0")
+      (setq l1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (setq l2 (entmakex '((0 . "LINE") (8 . "L_LCK96") (10 0 5 0) (11 10 5 0))))
+      (setq c1 (entmakex '((0 . "CIRCLE") (8 . "0") (10 5 5 0) (40 . 2.0))))
+      (setq ss (ssget "_X"))
+      (setq flt (list (list '((0 . "LINE")) "1 bad" "%1 bad") (list "LAYERUNLOCKED") (list "CURRENTUCS")))
+      (setq res (acet-ss-filter (list ss flt T)))
+      (list (sslength (car res)) (cadr res) (not (null (ssmemb l1 (car res)))))
+    `);
+    assert(r.formatted === '(1 2 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2396-ACET-SS-FILTER-MULTISTAGE', 'Express Tools acet-ss-filter multi-stage filter & 3-arg tuple'));
+
+  test('Ref:DeepIter2397', 'PSVPSCALE sysvar accepts command-line rational fraction strings like "1/300"', async () => {
+    const r = await evalStr(`
+      (setq s0 (getvar "PSVPSCALE"))
+      (command "PSVPSCALE" "1/300")
+      (setq s1 (getvar "PSVPSCALE"))
+      (list (equal s0 0.0 1e-9) (equal s1 (/ 1.0 300.0) 1e-9))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2397-PSVPSCALE-FRACTION', 'PSVPSCALE sysvar and rational fraction command parsing'));
+
+  test('Ref:DeepIter2398', 'AcadTable SetRowHeight and SetColumnWidth accept COM numeric string coercion cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 2 2 3.0 8.0))
+      (vlax-invoke-method tbl 'SetRowHeight 1 "0.5")
+      (vlax-invoke-method tbl 'SetColumnWidth 0 "12.5")
+      (list (equal (vla-GetRowHeight tbl 1) 0.5 1e-6) (equal (vla-GetColumnWidth tbl 0) 12.5 1e-6))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2398-TABLE-COM-NUMERIC-STR', 'AcadTable SetRowHeight/SetColumnWidth COM string-to-double coercion'));
+
+  test('Ref:DeepIter2399', 'tblnext across STYLE, LTYPE, DIMSTYLE, UCS, VIEW, APPID returns canonical (0 . type) (2 . name) without -1/5', async () => {
+    const r = await evalStr(`
+      (list
+        (cdadr (tblnext "STYLE" T))
+        (cdadr (tblnext "LTYPE" T))
+        (cdadr (tblnext "DIMSTYLE" T))
+        (cdadr (tblnext "APPID" T))
+        (null (assoc -1 (tblnext "STYLE" T)))
+        (null (assoc 5 (tblnext "LTYPE" T)))
+      )
+    `);
+    assert(r.formatted === '("Standard" "Continuous" "Standard" "ACAD" T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2399-TBLNEXT-ALL-TABLES-CDADR', 'tblnext canonical (0 .)(2 .) across all symbol tables'));
+
+  // --- Hour 43 Wave 9c (Batch 81c: DeepIter2400-2404) ---
+  test('Ref:DeepIter2400', 'vlax-invoke and vlax-get always unwrap COM Variant/Safearray returns into plain AutoLISP lists while vla-* preserves Variants', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object))
+            ms (vla-get-ModelSpace doc))
+      (setq c (vla-AddCircle ms (vlax-3d-point '(0 0 0)) 5.0))
+      (setq regsRaw (vlax-invoke ms 'AddRegion (list c)))
+      (setq regsVla (vla-AddRegion ms (vlax-safearray-fill (vlax-make-safearray vlax-vbObject '(0 . 0)) (list c))))
+      (setq offsRaw (vlax-invoke c 'Offset 2.0))
+      (setq ucs (vla-Add (vla-get-UserCoordinateSystems doc) (vlax-3d-point '(1 2 0)) (vlax-3d-point '(2 2 0)) (vlax-3d-point '(1 3 0)) "U2400"))
+      (setq mat (vlax-invoke ucs 'GetUCSMatrix))
+      (list
+        (listp regsRaw)
+        (= (vla-get-ObjectName (car regsRaw)) "AcDbRegion")
+        (= (type regsVla) 'VARIANT)
+        (listp offsRaw)
+        (= (vla-get-ObjectName (car offsRaw)) "AcDbCircle")
+        (= (length mat) 4)
+      )
+    `);
+    assert(r.formatted === '(T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2400-VLAX-INVOKE-RAW-UNWRAP', 'vlax-invoke unwraps Variant/Safearray to plain AutoLISP lists'));
+
+  test('Ref:DeepIter2401', 'CONVERTPOLY converts heavy POLYLINE <-> LWPOLYLINE in-place preserving ENAME and Handle', async () => {
+    const r = await evalStr(`
+      (entmake '((0 . "POLYLINE") (8 . "0") (66 . 1) (70 . 0) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "VERTEX") (8 . "0") (70 . 0) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "VERTEX") (8 . "0") (70 . 0) (10 10.0 0.0 0.0)))
+      (entmake '((0 . "SEQEND") (8 . "0")))
+      (setq en (entlast))
+      (setq h0 (cdr (assoc 5 (entget en))))
+      (vl-cmdf "_.CONVERTPOLY" "_L" en "")
+      (setq edL (entget en))
+      (vl-cmdf "_.CONVERTPOLY" "_H" en "")
+      (setq edH (entget en))
+      (list
+        (cdr (assoc 0 edL))
+        (= (cdr (assoc 5 edL)) h0)
+        (cdr (assoc 0 edH))
+        (= (cdr (assoc 5 edH)) h0)
+        (cdr (assoc 0 (entget (entnext en))))
+      )
+    `);
+    assert(r.formatted === '("LWPOLYLINE" T "POLYLINE" T "VERTEX")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2401-CONVERTPOLY-INPLACE', 'CONVERTPOLY preserves handle and ENAME in-place'));
+
+  test('Ref:DeepIter2402', 'Split-call -LAYER _Color across multiple (command) calls applies color and truecolor cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_M" "L2402A" "_M" "L2402B" "")
+      (command "_.LAYER" "_Color")
+      (command "1")
+      (command "L2402A" "")
+      (command "_.LAYER" "_Color")
+      (command "_T" "10,20,30")
+      (command "L2402B" "")
+      (list
+        (cdr (assoc 62 (tblsearch "LAYER" "L2402A")))
+        (cdr (assoc 420 (tblsearch "LAYER" "L2402B")))
+      )
+    `);
+    assert(r.formatted === '(1 660510)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2402-LAYER-SPLIT-COLOR', 'Split-call -LAYER _Color across separate (command) calls'));
+
+  test('Ref:DeepIter2403', 'AcadLayer Color and Lineweight accept COM numeric strings while rejecting non-numeric strings', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq lyrs (vla-get-Layers (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq l (vla-Add lyrs "L2403"))
+      (vla-put-Color l "5")
+      (vla-put-Lineweight l "25")
+      (setq badErr (vl-catch-all-error-p (vl-catch-all-apply 'vla-put-Color (list l "notacolor"))))
+      (list (vla-get-Color l) (vla-get-Lineweight l) badErr)
+    `);
+    assert(r.formatted === '(5 25 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2403-LAYER-COM-NUMSTR', 'AcadLayer Color & Lineweight COM numeric string coercion'));
+
+  test('Ref:DeepIter2404', 'Official AutoCAD TSPACETYPE and TSPACEFAC sysvars get and set cleanly', async () => {
+    const r = await evalStr(`
+      (setq t0 (getvar "TSPACETYPE") f0 (getvar "TSPACEFAC"))
+      (setvar "TSPACETYPE" 2)
+      (setvar "TSPACEFAC" 1.5)
+      (list t0 f0 (getvar "TSPACETYPE") (getvar "TSPACEFAC"))
+    `);
+    assert(r.formatted === '(1 1.0 2 1.5)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2404-TSPACETYPE-TSPACEFAC', 'TSPACETYPE and TSPACEFAC system variables'));
 }

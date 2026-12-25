@@ -994,7 +994,7 @@ export function registerCoreBuiltins(env, session) {
     if (typeof val === 'string') return makeStr(val);
     if (Array.isArray(val)) return jsToPoint(val, val.length === 2);
     if (typeof val === 'number') {
-      const realVars = new Set(['TEXTSIZE', 'DIMSCALE', 'LTSCALE', 'ANGBASE', 'VIEWSIZE', 'VIEWTWIST', 'CDATE', 'DATE', 'TDINDWG', 'TDCREATE', 'CPUTICKS', 'TDUSRTIMER', 'ELEVATION', 'THICKNESS', 'AREA', 'PERIMETER', 'DISTANCE', 'LASTANGLE', 'FILLETRAD', 'OFFSETDIST', 'CHAMFERA', 'CHAMFERB', 'DIMTXT', 'DIMASZ', 'DIMEXO', 'DIMEXE', 'DIMGAP', 'DIMLFAC', 'DIMRND', 'DIMALTF', 'DIMDLI', 'DIMDLE', 'DIMCEN', 'DIMTP', 'DIMTM', 'DIMTSZ', 'DIMTVP', 'DIMTFAC', 'DIMALTRND', 'FACETRES', 'CANNOSCALEVALUE', 'PLINEWID', 'CMLSCALE', 'REVCLOUDMINARCLENGTH', 'REVCLOUDMAXARCLENGTH', 'PDSIZE', 'DONUTID', 'DONUTOD', 'HPSCALE', 'HPANG', 'HPGAPTOL', 'CELTSCALE', 'SNAPANG', 'POLARANG', 'USERR1', 'USERR2', 'USERR3', 'USERR4', 'USERR5']);
+      const realVars = new Set(['TEXTSIZE', 'DIMSCALE', 'LTSCALE', 'ANGBASE', 'VIEWSIZE', 'VIEWTWIST', 'CDATE', 'DATE', 'TDINDWG', 'TDCREATE', 'CPUTICKS', 'TDUSRTIMER', 'ELEVATION', 'THICKNESS', 'AREA', 'PERIMETER', 'DISTANCE', 'LASTANGLE', 'FILLETRAD', 'OFFSETDIST', 'CHAMFERA', 'CHAMFERB', 'DIMTXT', 'DIMASZ', 'DIMEXO', 'DIMEXE', 'DIMGAP', 'DIMLFAC', 'DIMRND', 'DIMALTF', 'DIMDLI', 'DIMDLE', 'DIMCEN', 'DIMTP', 'DIMTM', 'DIMTSZ', 'DIMTVP', 'DIMTFAC', 'DIMALTRND', 'FACETRES', 'CANNOSCALEVALUE', 'PLINEWID', 'CMLSCALE', 'REVCLOUDMINARCLENGTH', 'REVCLOUDMAXARCLENGTH', 'PDSIZE', 'DONUTID', 'DONUTOD', 'HPSCALE', 'HPANG', 'HPGAPTOL', 'CELTSCALE', 'SNAPANG', 'POLARANG', 'PSVPSCALE', 'TSPACEFAC', 'USERR1', 'USERR2', 'USERR3', 'USERR4', 'USERR5']);
       return (realVars.has(key) || !Number.isInteger(val)) ? makeReal(val) : makeInt(val);
     }
     return NIL;
@@ -1153,7 +1153,7 @@ export function registerCoreBuiltins(env, session) {
       const keys = [...tbl.keys()];
       session.db.tableIterators.set(t, { keys, index: keys.indexOf(key) + 1 });
     }
-    return session.db.entgetLisp(rec.id);
+    return session.db.tblRecordLisp(rec.id);
   });
   def('TBLNEXT', ([tblName, rewind]) => {
     const t = strVal(tblName, 'tblnext').toUpperCase();
@@ -1166,7 +1166,7 @@ export function registerCoreBuiltins(env, session) {
     }
     if (it.index >= it.keys.length) return NIL;
     const rec = tbl.get(it.keys[it.index++]);
-    return rec ? session.db.entgetLisp(rec.id) : NIL;
+    return rec ? session.db.tblRecordLisp(rec.id) : NIL;
   });
   def('TBLOBJNAME', ([tblName, symName]) => {
     const t = strVal(tblName, 'tblobjname').toUpperCase();
@@ -3550,15 +3550,52 @@ export function registerCoreBuiltins(env, session) {
   });
   def('ACET-SS-FILTER', ([argList]) => {
     const parts = isNil(argList) ? [] : listToArray(argList);
-    const ss = parts[0], flt = parts[1];
+    const ss = parts[0], flt = parts[1], retTuple = isTruthy(parts[2]);
     if (!ss || ss.tag !== 'PICKSET') return NIL;
-    const pred = isNil(flt) ? () => true : compileFilter(flt, session.db);
+    // Detect Express Tools multi-stage filter list: elements are sublists like
+    // (dxfFilterList msg1 msg2) or ("LAYERUNLOCKED") or ("CURRENTUCS")
+    let preds = [];
+    if (!isNil(flt) && flt.tag === 'CONS') {
+      const fltItems = listToArray(flt);
+      const isStandardDxfFilter = fltItems.every(it => it && it.tag === 'CONS' && isNum(it.car));
+      if (isStandardDxfFilter) {
+        preds.push(compileFilter(flt, session.db));
+      } else {
+        const zdir = session.db.getUcs().zdir || [0, 0, 1];
+        const curTab = String(session.db.getSysvar('CTAB') || 'Model').toUpperCase();
+        for (const stage of fltItems) {
+          if (!stage || stage.tag !== 'CONS') continue;
+          const head = stage.car;
+          if (head?.tag === 'STR') {
+            const kw = head.value.toUpperCase();
+            if (kw === 'LAYERUNLOCKED') {
+              preds.push(e => !session.db.isLayerLocked(getDxfValue(e.dxf, 8) || '0'));
+            } else if (kw === 'LAYERON' || kw === 'LAYERTHAWED' || kw === 'LAYERVISIBLE') {
+              preds.push(e => session.db.isLayerVisible(getDxfValue(e.dxf, 8) || '0'));
+            } else if (kw === 'CURRENTUCS') {
+              preds.push(e => {
+                const n = getDxfValue(e.dxf, 210) || [0, 0, 1];
+                return Math.abs(n[0] * zdir[0] + n[1] * zdir[1] + n[2] * zdir[2]) > 1 - 1e-4;
+              });
+            } else if (kw === 'CURRENTSPACE' || kw === 'CURSPACE') {
+              preds.push(e => String(e.space || 'Model').toUpperCase() === curTab);
+            }
+          } else if (head?.tag === 'CONS') {
+            preds.push(compileFilter(head, session.db));
+          }
+        }
+      }
+    }
     const matched = [];
     for (const id of ss.ids) {
       const e = session.db.getEntityById(id);
-      if (e && !e.deleted && pred(e)) matched.push(id);
+      if (e && !e.deleted && preds.every(p => p(e))) matched.push(id);
     }
-    return matched.length ? makePickset(matched) : NIL;
+    const outSs = matched.length ? makePickset(matched) : NIL;
+    if (retTuple) {
+      return outSs === NIL ? NIL : arrayToList([outSs, makeInt(ss.ids.length - matched.length)]);
+    }
+    return outSs;
   });
   def('ACET-GEOM-SS-EXTENTS', ([ss, _shrink]) => {
     if (!ss || ss.tag !== 'PICKSET' || ss.ids.length === 0) return NIL;
