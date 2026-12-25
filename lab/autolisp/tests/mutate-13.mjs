@@ -264,6 +264,44 @@ for (const t of TARGETS_13) {
             verify: (res) => {
               if (!res.output.includes('is not on the EASYWORKFLOW menu')) throw new Error(`Expected invalid menu warning: ${res.output}`);
             }
+          },
+          {
+            name: 'blank-menu-exit-and-all-suite-aliases',
+            fixture: 'empty-model.dxf',
+            answers: () => [{ value: '' }],
+            verify: (res) => {
+              if (res.output.includes('is not on the EASYWORKFLOW menu')) throw new Error('Blank Enter must exit cleanly');
+            }
+          },
+          {
+            name: 'suite-alias-ela-explayall',
+            fixture: 'empty-model.dxf',
+            command: 'ELA',
+            setup: (s, db) => {
+              db.setSysvar('DWGNAME', 'alias.dwg');
+              db.addEntity([[0, 'TEXT'], [8, '0'], [10, [1, 1, 0]], [40, 1], [1, 'AL']], { space: 'Layout1' });
+            },
+            answers: () => [],
+            verify: (res, s) => {
+              if (!s.vfs.exists('C:\\SDS_VFS\\WORK\\Layouts\\alias-Layout1.dwg')) throw new Error('ELA alias failed to export layout');
+            }
+          },
+          {
+            name: 'suite-alias-reloadlisp',
+            fixture: 'empty-model.dxf',
+            command: 'RELOADLISP',
+            setup: (s) => {
+              s.vfs.mkdir('C:\\SDS_VFS\\LISP_AL');
+              s.envVars.set('LISPY_FOLDER', 'C:\\SDS_VFS\\LISP_AL');
+              s.envVars.set('LISPY_HOURS', '4.0');
+              s.envVars.set('LISPY_SUBFOLDERS', '0');
+              s.envVars.set('LISPY_SAVE', '0');
+              s.vfs.writeFile('C:\\SDS_VFS\\LISP_AL\\a.lsp', '(setq *al-ok* 7)\n', s.vfs.nowMs() - 60000);
+            },
+            answers: () => [],
+            verify: (res, s) => {
+              if (s.evaluator.getSymbol('*AL-OK*').value !== 7) throw new Error('RELOADLISP alias failed to load a.lsp');
+            }
           }
         ]
       };

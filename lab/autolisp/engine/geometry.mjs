@@ -807,6 +807,58 @@ export function curveArea(ent, db) {
       }
       return Math.abs(area2 / 2);
     }
+    case 'HATCH': {
+      // Parse DXF boundary polyline loops (92/93/10/42) with exact shoelace + bulge segment areas
+      const dxf = ent.dxf || [];
+      const loops = [];
+      let curLoop = null;
+      let expectedVerts = 0;
+      for (let i = 0; i < dxf.length; i++) {
+        const [c, v] = dxf[i];
+        if (c === 92) {
+          if (curLoop && curLoop.verts.length >= 2) loops.push(curLoop);
+          curLoop = { flag: Number(v) || 0, verts: [] };
+          expectedVerts = 0;
+        } else if (c === 93 && curLoop) {
+          expectedVerts = Number(v) || 0;
+        } else if (c === 10 && curLoop && Array.isArray(v) && (expectedVerts === 0 || curLoop.verts.length < expectedVerts)) {
+          curLoop.verts.push({ x: Number(v[0]) || 0, y: Number(v[1]) || 0, bulge: 0 });
+        } else if (c === 42 && curLoop && curLoop.verts.length > 0) {
+          curLoop.verts[curLoop.verts.length - 1].bulge = Number(v) || 0;
+        }
+      }
+      if (curLoop && curLoop.verts.length >= 2) loops.push(curLoop);
+      if (loops.length === 0) {
+        const pts = dxf.filter(([c, v]) => c === 10 && Array.isArray(v)).map(([, v]) => ({ x: Number(v[0]) || 0, y: Number(v[1]) || 0, bulge: 0 }));
+        if (pts.length >= 3) loops.push({ flag: 1, verts: pts });
+      }
+      const loopArea = (verts) => {
+        const n = verts.length;
+        if (n < 2) return 0;
+        let a2 = 0;
+        for (let i = 0; i < n; i++) {
+          const a = verts[i], b = verts[(i + 1) % n];
+          a2 += a.x * b.y - b.x * a.y;
+        }
+        let area = a2 / 2;
+        for (let i = 0; i < n; i++) {
+          const a = verts[i], b = verts[(i + 1) % n];
+          if (Math.abs(a.bulge || 0) > 1e-9) {
+            const info = bulgeArcInfo([a.x, a.y], [b.x, b.y], a.bulge);
+            if (info) area += 0.5 * info.radius * info.radius * (info.sweep - Math.sin(info.sweep));
+          }
+        }
+        return Math.abs(area);
+      };
+      if (loops.length === 0) return 0;
+      let total = loopArea(loops[0].verts);
+      for (let li = 1; li < loops.length; li++) {
+        const la = loopArea(loops[li].verts);
+        if ((loops[li].flag & 1) !== 0 && (loops[li].flag & 16) === 0) total += la;
+        else total = Math.max(0, total - la);
+      }
+      return total;
+    }
     default: return 0;
   }
 }

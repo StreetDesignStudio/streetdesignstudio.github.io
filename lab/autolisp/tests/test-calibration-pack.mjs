@@ -65,7 +65,14 @@ async function initSessionWithCal(db) {
 }
 
 const mainDb = new DrawingDatabase({ name: 'cal-host.dwg', prefix: 'C:\\SDS_VFS\\CAL_WORK\\', clockMs: FIXED_CLOCK_MS });
+mainDb.setSysvar('FILEDIA', 1);
+mainDb.setSysvar('CMDECHO', 1);
 const s = await initSessionWithCal(mainDb);
+
+// 2a-pre. Verify cal:begin-session saves FILEDIA=1 and switches FILEDIA=0 during batch run
+await s.loadSource('(cal:begin-session)', 'begin.lsp');
+assert(mainDb.getSysvar('FILEDIA') === 0, `Expected FILEDIA=0 after cal:begin-session, got ${mainDb.getSysvar('FILEDIA')}`);
+assert(s.vfs.readFile('C:\\SDS_VFS\\CAL_WORK\\orig-filedia.txt')?.trim() === '1', 'orig-filedia.txt must persist original FILEDIA=1');
 
 // 2a. Verify default initialization writes NOT_RUN for all 13 rows!
 await s.loadSource('(cal:init-all-13)', 'init.lsp');
@@ -196,6 +203,29 @@ for (const [id, jsonTxt] of persistedRows.entries()) {
   s.vfs.writeFile(`C:\\SDS_VFS\\CAL_OUT\\rows\\row-${id < 10 ? '0' : ''}${id}.json`, jsonTxt);
 }
 await evalExpr(s, '(cal:write-results)');
+assert(mainDb.getSysvar('FILEDIA') === 1, `cal:write-results must restore FILEDIA to 1, got ${mainDb.getSysvar('FILEDIA')}`);
+assert(mainDb.getSysvar('CMDECHO') === 1, `cal:write-results must restore CMDECHO to 1, got ${mainDb.getSysvar('CMDECHO')}`);
+
+// 2b. Verify FILEDIA is ALSO restored after a runtime error via cal:error-handler (and across a reopened drawing reading orig-filedia.txt)
+const errDb = new DrawingDatabase({ name: 'cal-err.dwg', prefix: 'C:\\SDS_VFS\\CAL_WORK\\', clockMs: FIXED_CLOCK_MS });
+errDb.setSysvar('FILEDIA', 1);
+const errSess = await initSessionWithCal(errDb);
+await evalExpr(errSess, '(cal:begin-session)');
+assert(errDb.getSysvar('FILEDIA') === 0, 'FILEDIA must be 0 inside error-test calibration session');
+await errSess.loadSource('(defun c:CAL_BOOM () (/ 1 0))', 'boom.lsp');
+await errSess.runCommand('CAL_BOOM', []);
+assert(errDb.getSysvar('FILEDIA') === 1, `cal:error-handler must restore FILEDIA=1 after error, got ${errDb.getSysvar('FILEDIA')}`);
+
+// 2c. Verify second drawing opened while FILEDIA is already 0 still restores original 1 from orig-filedia.txt
+const openDb = new DrawingDatabase({ name: 'cal-open2.dwg', prefix: 'C:\\SDS_VFS\\CAL_WORK\\', clockMs: FIXED_CLOCK_MS });
+openDb.setSysvar('FILEDIA', 0);
+const openSess = await initSessionWithCal(openDb);
+openSess.vfs.writeFile('C:\\SDS_VFS\\CAL_WORK\\orig-filedia.txt', '1\n');
+await evalExpr(openSess, '(cal:begin-session)');
+await evalExpr(openSess, '(cal:restore-env)');
+assert(openDb.getSysvar('FILEDIA') === 1, `Second opened drawing must restore original FILEDIA=1 from orig-filedia.txt, got ${openDb.getSysvar('FILEDIA')}`);
+console.log('FILEDIA save/restore check: PASS (normal exit + error handler + multi-drawing restore; 0 SECURELOAD writes).');
+
 const rawResultsJson = s.vfs.readFile('C:\\SDS_VFS\\CAL_OUT\\results.json');
 const parsed = JSON.parse(rawResultsJson);
 assert(parsed.results.length === 13, `Expected 13 rows in results.json, got ${parsed.results.length}`);

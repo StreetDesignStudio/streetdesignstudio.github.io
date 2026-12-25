@@ -250,6 +250,9 @@ export class AutoLispSession {
     const prefix = targetDb.getSysvar('DWGPREFIX') || 'C:\\SDS_VFS\\WORK\\';
     const name = targetDb.getSysvar('DWGNAME') || 'Drawing1.dwg';
     const outPath = (prefix.endsWith('\\') || prefix.endsWith('/') ? prefix : prefix + '\\') + name;
+    if (this.vfs.isReadOnly(outPath)) {
+      throw new LispError(`Automation Error. File is read-only: ${outPath}`);
+    }
     if (outPath.toLowerCase().endsWith('.dwg')) {
       this.vfs.writeBytes(outPath, exportDwg(targetDb, { version: 'AC1015' }));
     } else {

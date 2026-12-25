@@ -43929,4 +43929,130 @@ B") 2)
     const res = await s.loadSource(s.vfs.readFile('C:\\SDS_VFS\\WORK\\cap\\run\\main.lsp'), 'C:\\SDS_VFS\\WORK\\cap\\run\\main.lsp');
     assert(formatLisp(res) === '(T T T)', `Got ${formatLisp(res)}`);
   }, ref('GUID-ITER2262-BATCH73-CAPSTONE', 'Batch 73 End-to-End Engine Semantics Capstone'));
+
+  // === BATCH 74 (Part 1: DeepIter2263 - DeepIter2272): vla-Save Read-Only Guard & HATCH DXF-91/92/93/42 Area Math ===
+  test('Ref:DeepIter2263', 'vla-Save on read-only DWG throws Automation Error and preserves read-only bytes', async () => {
+    const s = new AutoLispSession();
+    s.db.setSysvar('DWGNAME', 'RO_TEST.dwg');
+    s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\RO_TEST.dwg', new Uint8Array([1, 2, 3]), null, { readOnly: true });
+    const r = await s.loadSource(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq err (vl-catch-all-apply 'vla-Save (list doc)))
+      (list (vl-catch-all-error-p err) (not (null (vl-string-search "read-only" (vl-catch-all-error-message err)))))
+    `, 'ro-save.lsp');
+    assert(formatLisp(r) === '(T T)', `Got ${formatLisp(r)}`);
+    assert(s.vfs.readBytes('C:\\SDS_VFS\\WORK\\RO_TEST.dwg').length === 3, 'Read-only bytes must remain intact');
+  }, ref('GUID-ITER2263-VLA-SAVE-READONLY', 'vla-Save refuses read-only DWG target'));
+
+  test('Ref:DeepIter2264', 'QSAVE on read-only DWG throws read-only error cleanly inside vl-catch-all-apply', async () => {
+    const s = new AutoLispSession();
+    s.db.setSysvar('DWGNAME', 'RO_Q.dwg');
+    s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\RO_Q.dwg', new Uint8Array([9, 8]), null, { readOnly: true });
+    const r = await s.loadSource(`
+      (setq err (vl-catch-all-apply '(lambda () (command "_.QSAVE")) nil))
+      (vl-catch-all-error-p err)
+    `, 'ro-qsave.lsp');
+    assert(formatLisp(r) === 'T', `Got ${formatLisp(r)}`);
+  }, ref('GUID-ITER2264-QSAVE-READONLY', 'QSAVE refuses read-only DWG target'));
+
+  test('Ref:DeepIter2265', 'HATCH created via entmakex with DXF 91/92/93 polyline loop computes exact rectangular vla-get-Area', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq h (entmakex '((0 . "HATCH") (8 . "0") (2 . "SOLID") (70 . 1) (91 . 1) (92 . 2) (72 . 0) (73 . 1) (93 . 4)
+                          (10 0.0 0.0) (10 12.0 0.0) (10 12.0 5.0) (10 0.0 5.0) (97 . 0))))
+      (equal (vla-get-Area (vlax-ename->vla-object h)) 60.0 1e-6)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2265-HATCH-ENTMAKEX-RECT-AREA', 'HATCH DXF 91/92/93 exact rectangular Area'));
+
+  test('Ref:DeepIter2266', 'HATCH with outer boundary loop + interior island loop subtracts island area via vla-get-Area', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq h (entmakex '((0 . "HATCH") (8 . "0") (2 . "ANSI31") (70 . 0) (91 . 2)
+                          (92 . 3) (72 . 0) (73 . 1) (93 . 4)
+                          (10 0.0 0.0) (10 10.0 0.0) (10 10.0 10.0) (10 0.0 10.0) (97 . 0)
+                          (92 . 18) (72 . 0) (73 . 1) (93 . 4)
+                          (10 2.0 2.0) (10 6.0 2.0) (10 6.0 5.0) (10 2.0 5.0) (97 . 0))))
+      (equal (vla-get-Area (vlax-ename->vla-object h)) 88.0 1e-6)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2266-HATCH-ISLAND-SUBTRACT-AREA', 'HATCH outer minus interior island loop Area'));
+
+  test('Ref:DeepIter2267', 'HATCH with bulged stadium polyline boundary computes exact pi*r^2 + rect vla-get-Area', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq h (entmakex '((0 . "HATCH") (8 . "0") (2 . "SOLID") (70 . 1) (91 . 1) (92 . 2) (72 . 1) (73 . 1) (93 . 2)
+                          (10 -5.0 0.0) (42 . 1.0) (10 5.0 0.0) (42 . 1.0) (97 . 0))))
+      (equal (vla-get-Area (vlax-ename->vla-object h)) (* pi 25.0) 1e-4)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2267-HATCH-BULGE-CIRCLE-AREA', 'HATCH bulged polyline loop exact Area'));
+
+  test('Ref:DeepIter2268', 'HATCH with two disjoint outer loops (flag 1, no island bit 16) sums both loop areas', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq h (entmakex '((0 . "HATCH") (8 . "0") (2 . "SOLID") (70 . 1) (91 . 2)
+                          (92 . 3) (72 . 0) (73 . 1) (93 . 4)
+                          (10 0.0 0.0) (10 4.0 0.0) (10 4.0 5.0) (10 0.0 5.0) (97 . 0)
+                          (92 . 3) (72 . 0) (73 . 1) (93 . 4)
+                          (10 10.0 0.0) (10 13.0 0.0) (10 13.0 6.0) (10 10.0 6.0) (97 . 0))))
+      (equal (vla-get-Area (vlax-ename->vla-object h)) 38.0 1e-6)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2268-HATCH-DISJOINT-OUTER-AREA', 'HATCH disjoint outer loops sum Area'));
+
+  test('Ref:DeepIter2269', 'HATCH with zero boundary loops returns 0.0 area cleanly without throwing', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq h (entmakex '((0 . "HATCH") (8 . "0") (2 . "SOLID") (70 . 1))))
+      (equal (vla-get-Area (vlax-ename->vla-object h)) 0.0 1e-6)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2269-HATCH-EMPTY-ZERO-AREA', 'HATCH with zero loops returns 0.0 Area'));
+
+  test('Ref:DeepIter2270', 'HATCH DXF export -> import round-trips boundary loop vertices & exact vla-get-Area', async () => {
+    const s = new AutoLispSession();
+    await s.loadSource(`
+      (entmakex '((0 . "HATCH") (8 . "0") (2 . "SOLID") (70 . 1) (91 . 1) (92 . 2) (72 . 0) (73 . 1) (93 . 4)
+                  (10 0.0 0.0) (10 8.0 0.0) (10 8.0 7.0) (10 0.0 7.0) (97 . 0)))
+    `, 'h-mk.lsp');
+    const dxfOut = s.exportDxf();
+    const s2 = new AutoLispSession({ dxf: dxfOut });
+    const r = await s2.loadSource(`
+      (vl-load-com)
+      (setq ss (ssget "_X" '((0 . "HATCH"))))
+      (equal (vla-get-Area (vlax-ename->vla-object (ssname ss 0))) 56.0 1e-6)
+    `, 'h-rd.lsp');
+    assert(formatLisp(r) === 'T', `Got ${formatLisp(r)}`);
+  }, ref('GUID-ITER2270-HATCH-DXF-ROUNDTRIP-AREA', 'HATCH boundary loop Area survives DXF round-trip'));
+
+  test('Ref:DeepIter2271', 'vla-Save on writable non-active MDI document updates VFS bytes and clears modified flag', async () => {
+    const s = new AutoLispSession();
+    const d2 = new DrawingDatabase({ name: 'MDI_SUB.dwg', prefix: 'C:\\SDS_VFS\\WORK\\', titled: true });
+    d2.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [20, 0, 0]]]);
+    d2.modified = true;
+    s.addDocument(d2);
+    const r = await s.loadSource(`
+      (vl-load-com)
+      (setq docs (vla-get-Documents (vlax-get-acad-object)))
+      (setq sub (vla-Item docs 1))
+      (setq beforeSaved (= (vla-get-Saved sub) :vlax-false))
+      (vla-Save sub)
+      (setq afterSaved (= (vla-get-Saved sub) :vlax-true))
+      (list beforeSaved afterSaved)
+    `, 'mdi-save.lsp');
+    assert(formatLisp(r) === '(T T)', `Got ${formatLisp(r)}`);
+    assert(s.vfs.exists('C:\\SDS_VFS\\WORK\\MDI_SUB.dwg'), 'Saved MDI_SUB.dwg must exist in VFS');
+  }, ref('GUID-ITER2271-VLA-SAVE-MDI-WRITABLE', 'vla-Save on writable non-active MDI document'));
+
+  test('Ref:DeepIter2272', 'HATCH clockwise-wound boundary polygon computes identical positive vla-get-Area', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq h (entmakex '((0 . "HATCH") (8 . "0") (2 . "SOLID") (70 . 1) (91 . 1) (92 . 2) (72 . 0) (73 . 1) (93 . 4)
+                          (10 0.0 0.0) (10 0.0 9.0) (10 6.0 9.0) (10 6.0 0.0) (97 . 0))))
+      (equal (vla-get-Area (vlax-ename->vla-object h)) 54.0 1e-6)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2272-HATCH-CW-AREA', 'HATCH clockwise polygon returns positive Area'));
 }
