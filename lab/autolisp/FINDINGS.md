@@ -1,8 +1,12 @@
 # Findings: Defects & Behavioral Differences in SDS AutoLISP Corpus
 
-This log records genuine defects, bugs, edge-case hazards, and single-file vs. suite-copy behavioral differences observed while testing all 143 tracked `.lsp` files in `StreetDesignStudio/streetdesignstudio.github.io` (baseline commit `e44aeb9`).
+This log records genuine defects, bugs, edge-case hazards, and single-file vs. suite-copy behavioral differences observed while testing all 143 tracked `.lsp` files in `StreetDesignStudio/streetdesignstudio.github.io` (initial baseline `e44aeb9`; live `origin/main` merged at `a4684544`).
 
-**Policy:** Source `.lsp` files under `public/`, `build-kit/`, `data/`, and `pipeline/` are never edited by this lab. Every finding below cites the exact file, line number, input, expected behavior, actual behavior, and proposed fix.
+**Resolution status on `origin/main` (`a4684544`):**
+- **Findings #1–#8** (`SUPERBREAK`, `CAPP`, `CHORD`, `LQSELA`, `PLOUTLINE`, `PSFR`, `RADLEN`, `TXTMRG`): **FIXED & MERGED on `main` (PR #232)**. All 16 single-file and suite targets now **PASS unpatched**; their 8 lab patches have been retired.
+- **Findings #9–#10** (`DYNBUILD.lsp`): **FIXED & MERGED on `main` (PR #233)** in `build-kit/dynamic/DYNBUILD.lsp`, which now **PASSES 49/49 families unpatched** (`DYNTEST`, `DYNONE`, `DYNBUILD`, `DYNSWAP`). The untouched historical snapshot `data/reference/pre-root-migration-20261130/DYNBUILD.lsp` still exhibits both defects unpatched and retains `lab/autolisp/patches/DYNBUILD.patch` (`FAIL -> PASS`).
+
+**Policy:** Source `.lsp` files under `public/`, `build-kit/`, `data/`, and `pipeline/` are never edited by this lab. Every finding below cites the exact file, line number, input, expected behavior, actual behavior, and resolution.
 
 ---
 
@@ -153,19 +157,13 @@ This log records genuine defects, bugs, edge-case hazards, and single-file vs. s
 
 ---
 
-## Verified Patch Index
+## Verified Patch & Merged-Fix Index
 
-All 8 patches live in `lab/autolisp/patches/` and are verified in memory against both single command files and suite copies by `node lab/autolisp/tests/verify-patches.mjs` (16/16 targets flip `FAIL -> PASS`; tracked source files remain unmodified):
+Verified by `node lab/autolisp/tests/verify-patches.mjs` (`1/1` active patch `FAIL -> PASS` + `17/17` merged `origin/main` targets PASS unpatched):
 
-- `lab/autolisp/patches/SUPERBREAK.patch` (Finding #1)
-- `lab/autolisp/patches/CAPP.patch` (Finding #2)
-- `lab/autolisp/patches/CHORD.patch` (Finding #3)
-- `lab/autolisp/patches/LQSELA.patch` (Finding #4)
-- `lab/autolisp/patches/PLOUTLINE.patch` (Finding #5)
-- `lab/autolisp/patches/PSFR.patch` (Finding #6)
-- `lab/autolisp/patches/RADLEN.patch` (Finding #7)
-- `lab/autolisp/patches/TXTMRG.patch` (Finding #8)
-- `lab/autolisp/patches/DYNBUILD.patch` (Finding #9)
+- **Active patch (historical snapshot):** `lab/autolisp/patches/DYNBUILD.patch` — applies to `data/reference/pre-root-migration-20261130/DYNBUILD.lsp` (Findings #9 & #10)
+- **Retired patches (merged to `origin/main` in PR #232 & PR #233 — all 17 live files now PASS unpatched):**
+  - `SUPERBREAK` (Finding #1), `CAPP` (Finding #2), `CHORD` (Finding #3), `LQSELA` (Finding #4), `PLOUTLINE` (Finding #5), `PSFR` (Finding #6), `RADLEN` (Finding #7), `TXTMRG` (Finding #8), and live `build-kit/dynamic/DYNBUILD.lsp` (Findings #9 & #10)
 
 ---
 

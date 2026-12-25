@@ -486,6 +486,18 @@ export function importDwg(bytesOrAb, dbOpts = {}) {
     if (typeof doc.header.retainXRefDependentVisibilitySettings === 'boolean') {
       db.sysvars.set('VISRETAIN', doc.header.retainXRefDependentVisibilitySettings ? 1 : 0);
     }
+    if (doc.header.modelSpaceInsertionBase) {
+      const b = doc.header.modelSpaceInsertionBase;
+      db.sysvars.set('INSBASE', [Number(b.x) || 0, Number(b.y) || 0, Number(b.z) || 0]);
+    }
+    if (doc.header.modelSpaceLimitsMin) {
+      const mn = doc.header.modelSpaceLimitsMin;
+      db.sysvars.set('LIMMIN', [Number(mn.x) || 0, Number(mn.y) || 0]);
+    }
+    if (doc.header.modelSpaceLimitsMax) {
+      const mx = doc.header.modelSpaceLimitsMax;
+      db.sysvars.set('LIMMAX', [Number(mx.x) || 0, Number(mx.y) || 0]);
+    }
   }
 
   // 2. Layers, Linetypes, Styles, AppIds
@@ -722,11 +734,13 @@ function dxfEntityToAcad(ent, doc, layerMap, blockMap, ltMap = null, appIdMap = 
   const lyrObj = layerMap.get(lyrName.toUpperCase()) || layerMap.get('0');
   const col = getDxfValue(ent.dxf, 62);
   const ltName = getDxfValue(ent.dxf, 6);
+  const lw = getDxfValue(ent.dxf, 370);
 
   const applyCommon = (obj) => {
     if (lyrObj) obj.layer = lyrObj;
     if (col !== undefined && col !== 256) obj.color = new acad.Color(Math.abs(col));
     if (ltName && ltMap && ltMap.has(ltName.toUpperCase())) obj.lineType = ltMap.get(ltName.toUpperCase());
+    if (typeof lw === 'number') obj.lineWeight = lw;
     if (ent.xdata && ent.xdata.size > 0 && obj.extendedData && appIdMap) {
       for (const [appName, pairs] of ent.xdata.entries()) {
         if (!Array.isArray(pairs) || pairs.length === 0) continue;
@@ -1055,6 +1069,20 @@ export function exportDwg(db, { version = 'AC1015' } = {}) {
   doc.header.textHeight = Number(db.getSysvar('TEXTSIZE')) || 2.5;
   doc.header.lineTypeScale = Number(db.getSysvar('LTSCALE')) || 1.0;
   doc.header.dimensionScaleFactor = Number(db.getSysvar('DIMSCALE')) || 1.0;
+  const insUnits = Number(db.getSysvar('INSUNITS'));
+  if (Number.isFinite(insUnits)) doc.header.insUnits = insUnits;
+  const insBase = db.getSysvar('INSBASE');
+  if (Array.isArray(insBase)) {
+    doc.header.modelSpaceInsertionBase = { x: Number(insBase[0]) || 0, y: Number(insBase[1]) || 0, z: Number(insBase[2]) || 0 };
+  }
+  const limMin = db.getSysvar('LIMMIN');
+  if (Array.isArray(limMin)) {
+    doc.header.modelSpaceLimitsMin = { x: Number(limMin[0]) || 0, y: Number(limMin[1]) || 0 };
+  }
+  const limMax = db.getSysvar('LIMMAX');
+  if (Array.isArray(limMax)) {
+    doc.header.modelSpaceLimitsMax = { x: Number(limMax[0]) || 0, y: Number(limMax[1]) || 0 };
+  }
 
   // 0. Linetypes & AppIds
   const appIdMap = new Map();

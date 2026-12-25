@@ -148,9 +148,9 @@ const DRIVER_META_13 = [
   { id: 8, key: 'XRLA', file: 'public/downloads/autolisp/commands/XRLA.lsp', title: 'XRLA — Reload all xrefs safely', commands: ['XRLA'], sourceDwg: 'Host + BASE_OK.dwg', feature: 'Read-only detection, missing-path skip & disk reload' },
   { id: 9, key: 'EASYWORKFLOW', file: 'public/downloads/autolisp/EASYWORKFLOW.lsp', title: 'EASYWORKFLOW — Workflow suite (21 commands)', commands: ['DSTTREE', 'EXPLAYALL', 'XRESETLAYERS', 'XRL', 'XRLA'], sourceDwg: 'Combined workflow suite', feature: 'All 21 suite commands matching single-file behavior' },
   { id: 10, key: 'CAD-TOOLS', file: 'build-kit/dynamic/CAD-TOOLS.lsp', title: 'CAD-TOOLS — Dynamic block DWG exporter', commands: ['DYNEXPORT'], sourceDwg: 'DYNBLK-ARROW-LT.dwg', feature: 'ActiveX WBLOCK writing standalone binary DWG' },
-  { id: 11, key: 'DYNBUILD', file: 'build-kit/dynamic/DYNBUILD.lsp', title: 'DYNBUILD — Dynamic block library builder', commands: ['DYNTEST', 'DYNBUILD', 'DYNONE', 'DYNSWAP'], sourceDwg: 'DYNAMIC-SOURCE.dwg + DYNAMIC-FAMILY-MAP.csv', feature: '49-family Block Editor builder & plan swapper (2 LISP bugs caught; 49/49 PASS with patch)' },
+  { id: 11, key: 'DYNBUILD', file: 'build-kit/dynamic/DYNBUILD.lsp', title: 'DYNBUILD — Dynamic block library builder', commands: ['DYNTEST', 'DYNBUILD', 'DYNONE', 'DYNSWAP'], sourceDwg: 'DYNAMIC-SOURCE.dwg + DYNAMIC-FAMILY-MAP.csv', feature: '49-family Block Editor builder & plan swapper (PR #233 merged on main; 49/49 PASS unpatched)' },
   { id: 12, key: 'CAD-TOOLS-PRE', file: 'data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp', title: 'CAD-TOOLS (pre-migration copy)', commands: ['DYNEXPORT'], sourceDwg: 'DYNBLK-ARROW-LT.dwg', feature: 'Pre-migration binary DWG WBLOCK exporter' },
-  { id: 13, key: 'DYNBUILD-PRE', file: 'data/reference/pre-root-migration-20261130/DYNBUILD.lsp', title: 'DYNBUILD (pre-migration copy)', commands: ['DYNTEST', 'DYNBUILD', 'DYNONE', 'DYNSWAP'], sourceDwg: 'DYNAMIC-SOURCE.dwg + DYNAMIC-FAMILY-MAP.csv', feature: 'Pre-migration library builder (same 2 LISP bugs caught; 49/49 PASS with patch)' }
+  { id: 13, key: 'DYNBUILD-PRE', file: 'data/reference/pre-root-migration-20261130/DYNBUILD.lsp', title: 'DYNBUILD (pre-migration copy)', commands: ['DYNTEST', 'DYNBUILD', 'DYNONE', 'DYNSWAP'], sourceDwg: 'DYNAMIC-SOURCE.dwg + DYNAMIC-FAMILY-MAP.csv', feature: 'Historical pre-migration snapshot (2 unpatched LISP bugs caught; 49/49 PASS with patch)' }
 ];
 
 const driverSources = {};
@@ -168,17 +168,18 @@ const readiness13 = DRIVER_META_13.map(dm => {
   const rr = readinessMap.get(dm.file);
   const mr = mut13?.perFile?.[dm.file];
   const emuStatus = rr?.emulatorStatus || fr?.status || 'NOT_RUN';
-  const hasLispDefect = dm.key === 'DYNBUILD' || dm.key === 'DYNBUILD-PRE';
+  const hasLispDefect = emuStatus === 'FAIL' && dm.key === 'DYNBUILD-PRE';
   return {
     ...dm,
     emulatorStatus: emuStatus,
-    emulatorNote: hasLispDefect ? '2 LISP defects caught · 49/49 PASS with patch' : (rr?.reason || 'Verified end-to-end'),
+    emulatorNote: hasLispDefect ? '2 unpatched LISP defects in pre-migration snapshot · 49/49 PASS with patch' : (rr?.reason || 'Verified end-to-end'),
     autocadStatus: rr?.autocadStatus || 'NOT_RUN',
     hasLispDefect,
     patchFile: hasLispDefect ? 'lab/autolisp/patches/DYNBUILD.patch' : null,
     mutationsCaught: mr?.caught ?? null,
     mutationsTotal: mr?.total ?? null,
     mutationPct: mr?.catchRatePct ?? null,
+    mutationSeeds: mut13?.seedCount ?? 1,
     proofLevel: mr ? proofLevelForPct(mr.catchRatePct) : null
   };
 });
@@ -322,7 +323,14 @@ const bundle = {
   sources,
   driverSources,
   readiness13,
-  mutations13: mut13 ? { seed: mut13.seed, totals: mut13.totals } : null,
+  mutations13: mut13 ? {
+    seeds: mut13.seeds,
+    seedCount: mut13.seedCount,
+    averagePct: mut13.totals?.averagePct ?? mut13.totals?.catchRatePct,
+    lowestFile: mut13.totals?.lowestFile || null,
+    targetMet: mut13.targetMet,
+    totals: mut13.totals
+  } : null,
   results,
   commandResults,
   mutations,

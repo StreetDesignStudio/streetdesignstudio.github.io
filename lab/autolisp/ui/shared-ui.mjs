@@ -261,14 +261,18 @@ export function renderReadinessBoard(container, bundle, {
   const rows = bundle.readiness13;
   const passCount = rows.filter(r => r.emulatorStatus === 'PASS').length;
   const defectCount = rows.filter(r => r.hasLispDefect).length;
-  const mut13 = bundle.mutations13?.totals;
+  const mut13Meta = bundle.mutations13;
+  const mut13 = mut13Meta?.totals;
 
   const kpiParts = [
-    `<span class="sds-badge pass">Emulator: ${passCount}/13 pass${defectCount ? ` (+${defectCount} LISP bugs caught)` : ''}</span>`,
+    `<span class="sds-badge pass">Emulator: ${passCount}/13 pass${defectCount ? ` (+${defectCount} historical LISP bug)` : ''}</span>`,
     `<span class="sds-badge not_run">AutoCAD: 0/13 (NOT RUN)</span>`
   ];
   if (technical && mut13) {
-    kpiParts.push(`<span class="sds-badge strong">13-file mutation catch: ${mut13.caught}/${mut13.total} (${mut13.catchRatePct}%)</span>`);
+    const lf = mut13Meta?.lowestFile || mut13?.lowestFile;
+    const lowStr = lf ? ` · low ${lf.key} ${lf.catchRatePct}%` : '';
+    const seedPrefix = mut13Meta?.seedCount > 1 ? `${mut13Meta.seedCount}-seed avg ` : '';
+    kpiParts.push(`<span class="sds-badge strong">13-file ${seedPrefix}${mut13.catchRatePct}% (${mut13.caught}/${mut13.total}${lowStr})</span>`);
   }
 
   container.innerHTML = `

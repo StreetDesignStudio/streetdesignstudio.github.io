@@ -296,8 +296,8 @@ export function adodbInvokeMethod(session, streamObj, method, args, rawMode = fa
       const n = args.length > 0 && isNum(args[0]) ? args[0].value : -1;
       const bytes = stm.read(n);
       const nums = Array.from(bytes);
-      // Note: ADODB.Stream.Read returns a VARIANT wrapping a Byte SAFEARRAY (even via vlax-invoke in AutoLISP:
-      // see DSTTREE.lsp line 191: (vlax-safearray->list (vlax-variant-value (vlax-invoke stm 'Read -1))))!
+      // Per Microsoft ADODB.Stream.Read spec: returns VT_NULL when 0 bytes remain (EOS / empty file)
+      if (nums.length === 0) return makeVariant(1, NIL);
       return makeVariant(8209, makeSafearray(17, [nums.length], nums));
     }
     case 'WRITE':

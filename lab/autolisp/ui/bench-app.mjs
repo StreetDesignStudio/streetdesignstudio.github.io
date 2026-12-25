@@ -125,7 +125,7 @@ export async function bootCommandBench() {
     const payload = currentDrawingPayload();
     const res = await client.call('INIT_DRAWING', {
       ...payload,
-      stepLimit: Number(document.getElementById('inStepLimit').value) || 250000
+      stepLimit: Number(document.getElementById('inStepLimit').value) || 500000
     });
     cvBefore.setSpaceOverride(null);
     cvAfter.setSpaceOverride(null);
@@ -454,7 +454,7 @@ export async function bootCommandBench() {
     setVerdict('', `Running ${cmd}…`, mode === 'interactive' ? 'Follow the prompts below or click directly on the After drawing.' : 'Running on the sample drawing…');
 
     try {
-      await client.call('SET_STEP_LIMIT', { stepLimit: Number(document.getElementById('inStepLimit').value) || 250000 });
+      await client.call('SET_STEP_LIMIT', { stepLimit: Number(document.getElementById('inStepLimit').value) || 500000 });
       const payload = currentDrawingPayload();
       const msgType = mode === 'guided' && !customLsp && !payload.dwgBase64 ? 'RUN_GUIDED_SPEC' : 'RUN_INTERACTIVE';
       const fixtures = msgType === 'RUN_GUIDED_SPEC'

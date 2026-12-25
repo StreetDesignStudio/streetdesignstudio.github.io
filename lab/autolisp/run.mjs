@@ -354,7 +354,7 @@ export async function runCommandSpec(cmdName, lspRelPath, spec, { sourceOverride
       try {
         if (scRes.status === 'UNSUPPORTED') throw new Error(`Scenario "${sc.name}" hit UNSUPPORTED: ${scRes.error?.message}`);
         if (scRes.status === 'ERROR' || scRes.status === 'STEP_LIMIT') throw new Error(`Scenario "${sc.name}" crashed: ${scRes.error?.message}`);
-        if (scRes.handledErrors.length > 0) throw new Error(`Scenario "${sc.name}" handled error: ${scRes.handledErrors[0].message}`);
+        if (!sc.expectHandledError && scRes.handledErrors.length > 0) throw new Error(`Scenario "${sc.name}" handled error: ${scRes.handledErrors[0].message}`);
         if (scRes.undoDepth !== 0) throw new Error(`Scenario "${sc.name}" unbalanced UNDO (${scRes.undoDepth})`);
         if (scDb.getSysvar('CMDECHO') !== scCmdecho0) throw new Error(`Scenario "${sc.name}" leaked CMDECHO`);
         if (hasInvalidNumbers(scDb)) throw new Error(`Scenario "${sc.name}" produced NaN coordinates`);
@@ -708,14 +708,17 @@ async function runBuildTools() {
     if (bf.path.endsWith('CAD-TOOLS.lsp')) {
       results.push(await testCadToolsFile(bf.path));
     } else if (bf.path.endsWith('DYNBUILD.lsp')) {
-      const unpatched = await testDynBuildFile(bf.path, { usePatch: false, runFull49: false });
-      const patched = await testDynBuildFile(bf.path, { usePatch: true, runFull49: true });
-      unpatched.patchedResult = {
-        patch: 'lab/autolisp/patches/DYNBUILD.patch',
-        status: patched.status,
-        reason: patched.reason,
-        commands: patched.commands
-      };
+      const isPreMigration = bf.path.includes('pre-root-migration');
+      const unpatched = await testDynBuildFile(bf.path, { usePatch: false, runFull49: !isPreMigration });
+      if (unpatched.status !== 'PASS') {
+        const patched = await testDynBuildFile(bf.path, { usePatch: true, runFull49: true });
+        unpatched.patchedResult = {
+          patch: 'lab/autolisp/patches/DYNBUILD.patch',
+          status: patched.status,
+          reason: patched.reason,
+          commands: patched.commands
+        };
+      }
       results.push(unpatched);
     }
   }

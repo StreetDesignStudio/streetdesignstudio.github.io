@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
- * Seeded One-Token Mutator dedicated to the Round 4 13 Driver Files.
- * Tests up to 10 diverse single-token mutations per driver file (up to 8 per single command,
- * 10 for CAD-TOOLS.lsp and patched DYNBUILD.lsp), targeting >= 80% caught across the 13.
+ * Multi-Seed One-Token Mutator dedicated to the 13 Driver Files (Round 5 Item #2).
+ * Evaluates all 13 driver files across TEN FRESH SEEDS (default: 101..1010, or --seeds=...),
+ * testing up to 8 diverse single-token mutations per file per seed (1,040 mutant runs across 10 seeds).
+ * Reports per-seed rates, 10-seed average (target >= 80.0%), and lowest file (target >= 65.0%).
+ * Runs build-kit/dynamic/DYNBUILD.lsp UNPATCHED (PR #233 merged to main); applies DYNBUILD patch
+ * ONLY to the historical pre-root-migration-20261130/DYNBUILD.lsp snapshot.
  * Never edits any tracked LISP source file; runs all mutations in memory.
  * Writes: lab/autolisp/results/mutations-13.json
  */
@@ -200,25 +203,34 @@ const TARGETS_13 = [
   { id: 8, key: 'XRLA', file: 'public/downloads/autolisp/commands/XRLA.lsp', mode: 'single', limit: 8 },
   { id: 9, key: 'EASYWORKFLOW', file: 'public/downloads/autolisp/EASYWORKFLOW.lsp', mode: 'suite-wf', limit: 8 },
   { id: 10, key: 'CAD-TOOLS', file: 'build-kit/dynamic/CAD-TOOLS.lsp', mode: 'cad-tools', limit: 8 },
-  { id: 11, key: 'DYNBUILD', file: 'build-kit/dynamic/DYNBUILD.lsp', mode: 'dynbuild', limit: 8 },
+  { id: 11, key: 'DYNBUILD', file: 'build-kit/dynamic/DYNBUILD.lsp', mode: 'dynbuild-live', limit: 8 },
   { id: 12, key: 'CAD-TOOLS-PRE', file: 'data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp', mode: 'cad-tools', limit: 8 },
-  { id: 13, key: 'DYNBUILD-PRE', file: 'data/reference/pre-root-migration-20261130/DYNBUILD.lsp', mode: 'dynbuild', limit: 8 }
+  { id: 13, key: 'DYNBUILD-PRE', file: 'data/reference/pre-root-migration-20261130/DYNBUILD.lsp', mode: 'dynbuild-pre', limit: 8 }
 ];
 
-const SEED = 20261223;
+const DEFAULT_SEEDS = [101, 202, 303, 404, 505, 606, 707, 808, 909, 1010];
+const seedArg = process.argv.find(a => a.startsWith('--seeds='));
+const noWrite = process.argv.includes('--no-write');
+const SEEDS = seedArg
+  ? seedArg.slice('--seeds='.length).split(',').map(s => Number(s.trim())).filter(Number.isFinite)
+  : DEFAULT_SEEDS;
+
+const catalog = JSON.parse(fs.readFileSync(path.join(LAB_ROOT, 'data/catalog.json'), 'utf8'));
+const wfCmds = catalog.filter(c => c.suite === 'EASYWORKFLOW').map(c => c.command);
+
 const perFile = {};
-let totalMut = 0, totalCaught = 0;
+const perSeedTotals = SEEDS.map(s => ({ seed: s, caught: 0, total: 0, catchRatePct: 0 }));
+
+// Memoize mutant outcomes per (file, start, end, rep) so duplicate picks across 10 seeds execute once cleanly!
+let grandCaught = 0, grandTotal = 0;
 
 for (const t of TARGETS_13) {
   let src = readRepoFile(t.file);
-  if (t.mode === 'dynbuild') src = applyDynbuildPatch(src); // Mutate patched DYNBUILD so baseline passes 100%
+  if (t.mode === 'dynbuild-pre') src = applyDynbuildPatch(src);
 
-  // Strict baseline guard: refuse to inflate mutation score if unmutated baseline does not PASS!
   const runTarget = async (code) => {
     if (t.mode === 'single') return await runCommandSpec(t.key, t.file, ALL_SPECS[t.key], { sourceOverride: code });
     if (t.mode === 'suite-wf') {
-      const catalog = JSON.parse(fs.readFileSync(path.join(LAB_ROOT, 'data/catalog.json'), 'utf8'));
-      const wfCmds = catalog.filter(c => c.suite === 'EASYWORKFLOW').map(c => c.command);
       for (const subCmd of wfCmds) {
         if (!ALL_SPECS[subCmd]) continue;
         const r = await runCommandSpec(subCmd, t.file, ALL_SPECS[subCmd], { sourceOverride: code });
@@ -227,7 +239,9 @@ for (const t of TARGETS_13) {
       return { status: 'PASS', reason: 'all EASYWORKFLOW commands passed' };
     }
     if (t.mode === 'cad-tools') return await testCadToolsFile(t.file, { sourceOverride: code });
-    if (t.mode === 'dynbuild') return await testDynBuildFile(t.file, { sourceOverride: code, usePatch: false, runFull49: false });
+    if (t.mode === 'dynbuild-live' || t.mode === 'dynbuild-pre') {
+      return await testDynBuildFile(t.file, { sourceOverride: code, usePatch: false, runFull49: false });
+    }
     throw new Error(`Unknown mode ${t.mode}`);
   };
 
@@ -237,43 +251,87 @@ for (const t of TARGETS_13) {
   }
 
   const candidates = findMutationCandidates(src);
-  const chosen = selectMutations(candidates, mulberry32(hashKey(SEED, t.key)), t.limit);
-  let caught = 0;
-  const muts = [];
+  const cache = new Map();
+  let fileCaught = 0, fileTotal = 0;
+  const bySeed = [];
 
-  for (let i = 0; i < chosen.length; i++) {
-    const m = chosen[i];
-    const rep = m.replacement !== undefined ? m.replacement : m.after;
-    const mutated = src.slice(0, m.start) + rep + src.slice(m.end);
-    let isCaught = false, reason = '';
-    try {
-      const r = await runTarget(mutated);
-      if (r.status !== 'PASS') { isCaught = true; reason = `${r.status}: ${(r.reason || '').slice(0, 120)}`; }
-      else reason = 'SURVIVED';
-    } catch (err) {
-      isCaught = true;
-      reason = `THREW: ${err.message.slice(0, 120)}`;
+  for (let si = 0; si < SEEDS.length; si++) {
+    const seed = SEEDS[si];
+    const chosen = selectMutations(candidates, mulberry32(hashKey(seed, t.key)), t.limit);
+    let sc = 0;
+    for (const m of chosen) {
+      const rep = m.replacement !== undefined ? m.replacement : m.after;
+      const ck = `${m.start}:${m.end}:${rep}`;
+      let outcome = cache.get(ck);
+      if (!outcome) {
+        const mutated = src.slice(0, m.start) + rep + src.slice(m.end);
+        let isCaught = false, reason = '';
+        try {
+          const r = await runTarget(mutated);
+          if (r.status !== 'PASS') { isCaught = true; reason = `${r.status}: ${(r.reason || '').slice(0, 120)}`; }
+          else reason = 'SURVIVED';
+        } catch (err) {
+          isCaught = true;
+          reason = `THREW: ${err.message.slice(0, 120)}`;
+        }
+        outcome = { isCaught, reason };
+        cache.set(ck, outcome);
+      }
+      if (outcome.isCaught) sc++;
     }
-    if (isCaught) caught++;
-    muts.push({ id: `${t.key}#${i + 1}`, kind: m.kind, line: m.line, before: m.before, after: m.after, caught: isCaught, reason });
+    fileCaught += sc;
+    fileTotal += chosen.length;
+    perSeedTotals[si].caught += sc;
+    perSeedTotals[si].total += chosen.length;
+    bySeed.push({ seed, caught: sc, total: chosen.length, catchRatePct: chosen.length ? Math.round((sc / chosen.length) * 1000) / 10 : 0 });
   }
 
-  totalMut += muts.length;
-  totalCaught += caught;
-  const pct = muts.length ? Math.round((caught / muts.length) * 1000) / 10 : 0;
-  perFile[t.file] = { id: t.id, key: t.key, file: t.file, caught, total: muts.length, catchRatePct: pct, mutations: muts };
-  console.log(`[${String(t.id).padStart(2)}/13] ${t.key.padEnd(14)} ${caught}/${muts.length} (${pct}%)`);
-  for (const s of muts.filter(x => !x.caught)) {
-    console.log(`       SURVIVOR L${s.line} [${s.kind}]: ${s.before} -> ${s.after}`);
-  }
+  grandCaught += fileCaught;
+  grandTotal += fileTotal;
+  const avgPct = fileTotal ? Math.round((fileCaught / fileTotal) * 1000) / 10 : 0;
+  const minSeedPct = Math.min(...bySeed.map(x => x.catchRatePct));
+  const maxSeedPct = Math.max(...bySeed.map(x => x.catchRatePct));
+  perFile[t.file] = {
+    id: t.id, key: t.key, file: t.file,
+    caught: fileCaught, total: fileTotal, catchRatePct: avgPct,
+    minSeedPct, maxSeedPct, uniqueMutantsTested: cache.size, candidatePool: candidates.length,
+    bySeed
+  };
+  console.log(`[${String(t.id).padStart(2)}/13] ${t.key.padEnd(14)} ${String(fileCaught).padStart(2)}/${fileTotal} (${String(avgPct).padStart(5)}%)  [seed range: ${minSeedPct}%..${maxSeedPct}%, unique=${cache.size}/${candidates.length}]`);
 }
 
-const overallPct = totalMut ? Math.round((totalCaught / totalMut) * 1000) / 10 : 0;
+for (const ps of perSeedTotals) {
+  ps.catchRatePct = ps.total ? Math.round((ps.caught / ps.total) * 1000) / 10 : 0;
+}
+const overallAvgPct = grandTotal ? Math.round((grandCaught / grandTotal) * 1000) / 10 : 0;
+const fileRows = Object.values(perFile);
+const lowestFile = fileRows.reduce((best, r) => (r.catchRatePct < best.catchRatePct ? r : best), fileRows[0]);
+const meetsTarget = overallAvgPct >= 80.0 && lowestFile.catchRatePct >= 65.0;
+
 const report = {
-  seed: SEED,
+  seeds: SEEDS,
+  seedCount: SEEDS.length,
   generatedAt: new Date().toISOString(),
-  totals: { caught: totalCaught, total: totalMut, catchRatePct: overallPct },
+  target: { averagePct: 80.0, lowestFilePct: 65.0 },
+  meetsTarget,
+  totals: {
+    caught: grandCaught,
+    total: grandTotal,
+    catchRatePct: overallAvgPct,
+    averagePct: overallAvgPct,
+    lowestFile: { key: lowestFile.key, file: lowestFile.file, catchRatePct: lowestFile.catchRatePct, caught: lowestFile.caught, total: lowestFile.total }
+  },
+  perSeed: perSeedTotals,
   perFile
 };
-fs.writeFileSync(path.join(LAB_ROOT, 'results/mutations-13.json'), JSON.stringify(report, null, 2) + '\n');
-console.log(`\n=== 13-FILE MUTATION TOTAL: ${totalCaught}/${totalMut} (${overallPct}%) ===`);
+
+if (!noWrite) {
+  fs.writeFileSync(path.join(LAB_ROOT, 'results/mutations-13.json'), JSON.stringify(report, null, 2) + '\n');
+}
+console.log(`\n=== 13-FILE 10-SEED MUTATION SUMMARY ===`);
+console.log(`Seeds (${SEEDS.length}): ${SEEDS.join(', ')}`);
+console.log(`Per-seed rates: ${perSeedTotals.map(s => `${s.seed}=${s.catchRatePct}%`).join(' | ')}`);
+console.log(`10-Seed Average: ${grandCaught}/${grandTotal} (${overallAvgPct}%) [target >= 80.0%]`);
+console.log(`Lowest File:     ${lowestFile.key} (${lowestFile.caught}/${lowestFile.total} = ${lowestFile.catchRatePct}%) [target >= 65.0%]`);
+console.log(`Gate:            ${meetsTarget ? 'PASS' : 'FAIL'}`);
+if (!meetsTarget) process.exit(1);

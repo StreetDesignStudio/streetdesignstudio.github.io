@@ -7,6 +7,7 @@
  * Plain ES module, zero DOM or Node dependencies.
  */
 import { DrawingDatabase, cloneDxfPairs } from './database.mjs';
+import { LispError } from './types.mjs';
 import { getDxfValue, extractLwPolyVerts, entityBoundingBox, pointInPolygon2D } from './geometry.mjs';
 import { exportDwg } from './dwg-codec.mjs';
 import { cloneEvalGraph } from './dynamic-blocks.mjs';
@@ -250,7 +251,11 @@ export function executeExportLayout(session, srcDb, outPath) {
     }
   }
 
-  // Write real binary DWG (AC1015) into VFS!
+  // Write real binary DWG (AC1015) into VFS (respecting read-only target files)!
+  const existing = session.vfs.files.get(session.vfs.key(outPath));
+  if (existing?.readOnly) {
+    throw new LispError(`EXPORTLAYOUT: cannot overwrite read-only file: ${outPath}`);
+  }
   const dwgBytes = exportDwg(outDb, { version: 'AC1015' });
   const savedPath = session.vfs.writeBytes(outPath, dwgBytes);
   outDb.modified = false;

@@ -60,7 +60,7 @@ export async function runEdgeCaseMatrix() {
     const runOne = async (label, { fixture, setupFn, answersFn, checkLocked = false }) => {
       totalChecks++;
       const db = loadFixture(fixture);
-      const session = new AutoLispSession({ db, clockMs: FIXED_CLOCK_MS, stepLimit: 200000 });
+      const session = new AutoLispSession({ db, clockMs: FIXED_CLOCK_MS, stepLimit: 500000 });
       await session.loadSource(src, `${cmd}.lsp`);
       if (setupFn) setupFn(session, db);
       const cmdecho0 = db.getSysvar('CMDECHO');

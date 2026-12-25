@@ -4814,12 +4814,18 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
     }
     if (m === 'SAVEAS') {
       const fpath = strVal(args[0]);
-      if (/\.dxf$/i.test(fpath)) {
-        session.vfs.writeFile(fpath, exportDxf(db));
+      const norm = session.vfs.normalize(fpath);
+      if (/\.dxf$/i.test(norm)) {
+        session.vfs.writeFile(norm, exportDxf(db));
       } else {
         const dwgBytes = exportDwg(db, { version: 'AC1015' });
-        session.vfs.writeBytes(fpath, dwgBytes);
+        session.vfs.writeBytes(norm, dwgBytes);
       }
+      const base = norm.split('\\').pop();
+      const pref = norm.slice(0, norm.length - base.length);
+      if (base) db.setSysvar('DWGNAME', base);
+      if (pref) db.setSysvar('DWGPREFIX', pref);
+      db.setSysvar('DWGTITLED', 1);
       db.modified = false;
       db.saved = true;
       return NIL;

@@ -45,7 +45,7 @@ export function createLabWorkerController(postMsg) {
   let session = null;
   let currentDxfText = '';
   let currentFixtureName = 'street-plan.dxf';
-  let stepLimit = 250000;
+  let stepLimit = 500000;
   let loadedFiles = new Map(); // filename -> source
 
   // Interactive prompt promise resolvers
@@ -195,7 +195,7 @@ export function createLabWorkerController(postMsg) {
     try {
       switch (msg.type) {
         case 'INIT_DRAWING': {
-          if (msg.stepLimit) stepLimit = Math.max(1000, Number(msg.stepLimit) || 250000);
+          if (msg.stepLimit) stepLimit = Math.max(1000, Number(msg.stepLimit) || 500000);
           createFreshSession(msg.dxf || '', msg.name || 'street-plan.dxf', msg.dwgBase64 || null);
           loadedFiles.clear();
           emit({
@@ -210,7 +210,7 @@ export function createLabWorkerController(postMsg) {
         }
 
         case 'SET_STEP_LIMIT': {
-          stepLimit = Math.max(1000, Number(msg.stepLimit) || 250000);
+          stepLimit = Math.max(1000, Number(msg.stepLimit) || 500000);
           if (session) session.evaluator.stepLimit = stepLimit;
           emit({ type: 'RESULT', reqId, ok: true, stepLimit });
           break;
@@ -403,7 +403,7 @@ export function createLabWorkerController(postMsg) {
                 break;
               } else if (exRes.status === 'STEP_LIMIT' || exRes.status === 'ERROR') {
                 exFail = `Scenario "${extra.name}" crashed: ${exRes.error?.message || exRes.status}`;
-              } else if (exRes.handledErrors.length > 0) {
+              } else if (exRes.handledErrors.length > 0 && !extra.expectHandledError) {
                 exFail = `Scenario "${extra.name}" raised handled error: ${exRes.handledErrors[0].message}`;
               } else if (exRes.undoDepth !== 0) {
                 exFail = `Scenario "${extra.name}" left unbalanced UNDO (${exRes.undoDepth})`;

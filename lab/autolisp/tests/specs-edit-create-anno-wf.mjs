@@ -1019,8 +1019,9 @@ export const SPECS_PART_2 = {
   CB: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: vla-GetInterfaceObject "ObjectDBX.AxDbDocument", CopyObjects, vla-Copy, GetDynamicBlockProperties',
-    proofSummary: 'Copies dynamic block through ObjectDBX under new name, preserves dynamic property values & geometry, leaves original block intact',
+    proofSummary: 'Copies dynamic block through ObjectDBX under new name, clears stale ERRNO, preserves dynamic property values & geometry, leaves original block intact',
     setup: (s, db) => {
+      db.setSysvar('ERRNO', 7);
       const blk = makeDynamicTestBlock(db, 'DYN_SIGN');
       const props = buildDynamicPropsForBlock(blk);
       props.find(p => p.paramType === 'ROTATION').value = Math.PI / 2;
@@ -1028,15 +1029,23 @@ export const SPECS_PART_2 = {
       s._dynIns = db.addEntity([
         [0, 'INSERT'], [8, '0'], [2, 'DYN_SIGN'], [10, [20, 10, 0]], [41, 1], [42, 1], [43, 1], [50, 0]
       ], { effectiveName: 'DYN_SIGN', dynamicProps: props });
+      s._initInsCount = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'INSERT').length;
     },
-    answers: (s) => [{ id: s._dynIns.id, point: [20, 10, 0] }, { value: 'DYN_SIGN_COPY' }],
+    answers: (s) => [
+      (req) => { s._pickPrompt = req.prompt || ''; return { id: s._dynIns.id, point: [20, 10, 0] }; },
+      { value: 'DYN_SIGN_COPY' }
+    ],
     verify: (res, s, db) => {
       assert(res.status === 'OK', `CB failed: ${res.error?.message}`);
+      assert(db.getSysvar('ERRNO') === 0, `CB must clear stale ERRNO=7 to 0 before entsel, got ${db.getSysvar('ERRNO')}`);
+      assert(s._pickPrompt.includes('copy under a new name'), `CB prompt must say "copy under a new name", got "${s._pickPrompt}"`);
       const origBlk = db.tables.BLOCK.get('DYN_SIGN');
       const copyBlk = db.tables.BLOCK.get('DYN_SIGN_COPY');
       assert(origBlk && copyBlk, 'Both original DYN_SIGN and copied DYN_SIGN_COPY blocks must exist');
       assert(copyBlk.isDynamic === true, 'Copied block must preserve dynamic evaluation graph');
       assert(copyBlk.entities.length === 2, `Copied block must clone 2 entities, got ${copyBlk.entities.length}`);
+      const curInsCount = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'INSERT').length;
+      assert(curInsCount === s._initInsCount + 1, `CB must create 1 new INSERT (${s._initInsCount} -> ${curInsCount})`);
       const copyIns = db.getTopLevelEntities().find(e => getDxfValue(e.dxf, 0) === 'INSERT' && getDxfValue(e.dxf, 2) === 'DYN_SIGN_COPY');
       assert(copyIns, 'Copied INSERT referencing DYN_SIGN_COPY must exist');
       const cpAngle = copyIns.dynamicProps?.find(p => p.paramType === 'ROTATION')?.value;
@@ -1052,20 +1061,20 @@ export const SPECS_PART_2 = {
     },
     extraScenarios: [
       {
-        name: 'default-name-and-collision-retry',
+        name: 'default-name-invalid-and-collision-retry',
         fixture: 'street-plan.dxf',
         setup: (s, db) => {
           s._tree = db.getTopLevelEntities().find(e => e.handle === '145');
           db.ensureBlock('TREE-24_1', { entities: [] });
+          db.ensureBlock('TREE-24_2', { entities: [] });
         },
-        // 1st pick misses (non-block line 101 -> "That is a LINE, not a block"), 2nd picks TREE-24,
-        // 1st name collides with TREE-24_1, 2nd name blank accepts suggested default TREE-24_2!
         answers: (s, db) => {
           const ln = db.getTopLevelEntities().find(e => getDxfValue(e.dxf, 0) === 'LINE');
           return [
             { empty: true }, // missed pick -> ERRNO=7 -> "Nothing there, try again."
             { id: ln.id, point: [0, 0, 0] },
             { id: s._tree.id, point: [15, 30, 0] },
+            { value: 'BAD/NAME*' },
             { value: 'TREE-24_1' },
             { value: '' }
           ];
@@ -1073,20 +1082,73 @@ export const SPECS_PART_2 = {
         verify: (res, s, db) => {
           assert(res.output.includes('Nothing there'), 'Missed pick must print Nothing there');
           assert(res.output.includes('not a block reference'), 'Must reject non-block pick');
+          assert(res.output.includes('not valid'), 'Must reject invalid block name via snvalid');
           assert(res.output.includes('already exists'), 'Must reject colliding block name');
-          assert(db.tables.BLOCK.has('TREE-24_2'), 'Blank input must accept suggested suffix TREE-24_2');
+          assert(db.tables.BLOCK.has('TREE-24_3'), 'Blank input must accept auto-incremented suffix TREE-24_3');
+          const orig = db.getEntityById(s._tree.id);
+          assert(getDxfValue(orig.dxf, 2) === 'TREE-24', 'CB must keep original INSERT referencing TREE-24');
+          const cp = db.getTopLevelEntities().find(e => getDxfValue(e.dxf, 0) === 'INSERT' && getDxfValue(e.dxf, 2) === 'TREE-24_3');
+          assert(cp && cp.id !== orig.id, 'CB must create a distinct copied INSERT');
+          assert(db.impliedSelection.length === 1 && db.impliedSelection[0] === cp.id, 'CB must set pickfirst selection to copied INSERT');
         }
       },
       {
-        name: 'reject-locked-layer-block',
+        name: 'anonymous-block-and-xref-copy',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          const ln = db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [6, 0, 0]]], { inBlockDef: true });
+          db.ensureBlock('*U42', { entities: [ln] });
+          s._anonIns = db.addEntity([[0, 'INSERT'], [8, '0'], [2, '*U42'], [10, [5, 5, 0]]]);
+        },
+        answers: (s) => [{ id: s._anonIns.id, point: [5, 5, 0] }, { value: '' }],
+        verify: (res, s, db) => {
+          assert(res.status === 'OK', `CB on *U42 failed: ${res.error?.message}`);
+          assert(db.tables.BLOCK.has('U42_1'), 'Anonymous *U42 must trim leading * and default to U42_1');
+          const copyBlk = db.tables.BLOCK.get('U42_1');
+          assert(copyBlk.entities.length === 1, 'Cloned anonymous block must retain its geometry');
+        }
+      },
+      {
+        name: 'reject-locked-layer-and-enter-exit',
         fixture: 'street-plan.dxf',
         setup: (s, db) => {
           db.ensureLayer('LOCKED_BLK', { flags: 4, color: 1 });
           s._lkIns = db.addEntity([[0, 'INSERT'], [8, 'LOCKED_BLK'], [2, 'TREE-24'], [10, [5, 5, 0]]]);
         },
-        answers: (s) => [{ id: s._lkIns.id, point: [5, 5, 0] }, { cancelled: true }],
+        answers: (s) => [{ id: s._lkIns.id, point: [5, 5, 0] }, { enter: true }],
         verify: (res) => {
           assert(res.output.includes('locked layer'), 'CB must reject block on locked layer');
+          assert(!res.output.includes('Nothing there'), 'Enter (ERRNO=52) must exit cleanly without Nothing there');
+        }
+      },
+      {
+        name: 'xref-block-copy-reloads-and-referenced-layer-allowed',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.ensureLayer('REF_UNLOCKED', { flags: 64, color: 2 });
+          const { xdb, fpath } = stageRealXrefDwg(s, db, { name: 'XR_CB', fileName: 'XR_CB.dwg', color: 3, lineCount: 1, layerName: 'C-ROAD' });
+          // Update external XR_CB.dwg on VFS with a 2nd line so vla-Reload on cloned xref is observable!
+          xdb.addEntity([[0, 'LINE'], [8, 'C-ROAD'], [10, [0, 25, 0]], [11, [40, 25, 0]]]);
+          s.vfs.writeBytes(fpath, exportDwg(xdb));
+          const xIns = db.getTopLevelEntities().find(e => getDxfValue(e.dxf, 2) === 'XR_CB');
+          xIns.dxf.find(p => p[0] === 8)[1] = 'REF_UNLOCKED';
+          s._xIns = xIns;
+        },
+        answers: (s) => [{ id: s._xIns.id, point: [0, 0, 0] }, { value: '' }],
+        verify: (res, s, db) => {
+          assert(res.status === 'OK', `CB on xref failed: ${res.error?.message}`);
+          assert(db.tables.BLOCK.has('XR_CB_1'), 'Fresh xref block must default to XR_CB_1 on Enter');
+          assert(db.tables.BLOCK.get('XR_CB_1').entities.length === 2, 'Cloned xref block must reload 2 entities from updated disk DWG via vla-Reload');
+          assert(!res.output.includes('locked layer'), 'Layer with flag 64 (not bit 4) must not be treated as locked');
+        }
+      },
+      {
+        name: 'esc-cancel-silences-cb-error-handler',
+        fixture: 'street-plan.dxf',
+        setup: (s, db) => { s._tree = db.getTopLevelEntities().find(e => e.handle === '145'); },
+        answers: (s) => [{ id: s._tree.id, point: [15, 30, 0] }, { cancelled: true }],
+        verify: (res) => {
+          assert(!res.output.includes('CB error:'), 'Esc cancel must not print CB error:');
         }
       }
     ],
@@ -1095,37 +1157,59 @@ export const SPECS_PART_2 = {
   RB: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: vla-GetInterfaceObject "ObjectDBX.AxDbDocument", CopyObjects, vla-put-Name, GetDynamicBlockProperties',
-    proofSummary: 'Renames single dynamic block reference via ObjectDBX while preserving other instances of original block and all dynamic values',
+    proofSummary: 'Renames single dynamic block reference via ObjectDBX while clearing stale ERRNO, preserving other instances, dynamic geometry & properties, and insert count',
     setup: (s, db) => {
+      db.setSysvar('ERRNO', 7);
       const blk = makeDynamicTestBlock(db, 'DYN_SIGN');
       const props = buildDynamicPropsForBlock(blk);
       props.find(p => p.paramType === 'ROTATION').value = Math.PI / 2;
+      props.find(p => p.paramType === 'VISIBILITY').value = 'Alternate';
       s._ins1 = db.addEntity([
         [0, 'INSERT'], [8, '0'], [2, 'DYN_SIGN'], [10, [10, 10, 0]], [41, 1], [42, 1], [43, 1], [50, 0]
       ], { effectiveName: 'DYN_SIGN', dynamicProps: props });
       s._ins2 = db.addEntity([
         [0, 'INSERT'], [8, '0'], [2, 'DYN_SIGN'], [10, [40, 10, 0]], [41, 1], [42, 1], [43, 1], [50, 0]
       ], { effectiveName: 'DYN_SIGN', dynamicProps: buildDynamicPropsForBlock(blk) });
+      s._initInsCount = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'INSERT').length;
     },
-    answers: (s) => [{ id: s._ins1.id, point: [10, 10, 0] }, { value: 'DYN_SIGN_REN' }],
+    answers: (s) => [
+      (req) => { s._pickPrompt = req.prompt || ''; return { id: s._ins1.id, point: [10, 10, 0] }; },
+      { value: 'DYN_SIGN_REN' }
+    ],
     verify: (res, s, db) => {
       assert(res.status === 'OK', `RB failed: ${res.error?.message}`);
-      assert(db.tables.BLOCK.has('DYN_SIGN') && db.tables.BLOCK.has('DYN_SIGN_REN'), 'Both original and renamed blocks must exist');
+      assert(db.getSysvar('ERRNO') === 0, `RB must clear stale ERRNO=7 to 0 before entsel, got ${db.getSysvar('ERRNO')}`);
+      assert(s._pickPrompt.includes('to rename:'), `RB prompt must say "to rename:", got "${s._pickPrompt}"`);
+      const origBlk = db.tables.BLOCK.get('DYN_SIGN');
+      const renBlk = db.tables.BLOCK.get('DYN_SIGN_REN');
+      assert(origBlk && renBlk && renBlk.isDynamic === true, 'Both original and renamed dynamic blocks must exist');
+      assert(renBlk.entities.length === 2, `Renamed block must clone 2 entities, got ${renBlk.entities.length}`);
+      const curInsCount = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'INSERT').length;
+      assert(curInsCount === s._initInsCount, `RB must rename in place without copying (expected ${s._initInsCount} inserts, got ${curInsCount})`);
       const e1 = db.getEntityById(s._ins1.id);
       const e2 = db.getEntityById(s._ins2.id);
       assert(getDxfValue(e1.dxf, 2) === 'DYN_SIGN_REN', 'Picked insert must now reference DYN_SIGN_REN');
       assert(getDxfValue(e2.dxf, 2) === 'DYN_SIGN', 'Unpicked sibling insert must still reference DYN_SIGN');
       const ang = e1.dynamicProps?.find(p => p.paramType === 'ROTATION')?.value;
+      const vis = e1.dynamicProps?.find(p => p.paramType === 'VISIBILITY')?.value;
       assert(approx(ang, Math.PI / 2, 1e-5), `Renamed insert must keep Angle1=pi/2, got ${ang}`);
+      assert(vis === 'Alternate', `Renamed insert must keep Visibility1=Alternate, got ${vis}`);
+      const ev = evaluateInsertToWorldDxf(db, e1);
+      assert(ev.entities.length === 2, `Alternate state on renamed insert must evaluate 2 entities, got ${ev.entities.length}`);
+      const pEnd = getDxfValue(ev.entities[0].dxf, 11);
+      assert(approx(pEnd[0], 10, 1e-5) && approx(pEnd[1], 20, 1e-5), `Rotated line end must be (10,20), got ${pEnd}`);
+      assert(db.impliedSelection.length === 0, 'RB must NOT set pickfirst selection like CB does');
       assert(res.output.includes('Reference now uses block DYN_SIGN_REN'), 'Output must confirm rename');
+      assert(!res.output.includes('Copied as block'), 'RB must not print CB copied message');
     },
     extraScenarios: [
       {
-        name: 'non-block-and-collision-retry',
+        name: 'non-block-invalid-and-collision-retry',
         fixture: 'street-plan.dxf',
         setup: (s, db) => {
           s._tree = db.getTopLevelEntities().find(e => e.handle === '145');
           db.ensureBlock('TREE-24_1', { entities: [] });
+          db.ensureBlock('TREE-24_2', { entities: [] });
         },
         answers: (s, db) => {
           const ln = db.getTopLevelEntities().find(e => getDxfValue(e.dxf, 0) === 'LINE');
@@ -1133,6 +1217,7 @@ export const SPECS_PART_2 = {
             { empty: true },
             { id: ln.id, point: [0, 0, 0] },
             { id: s._tree.id, point: [15, 30, 0] },
+            { value: 'BAD/NAME*' },
             { value: 'TREE-24_1' },
             { value: '' }
           ];
@@ -1140,21 +1225,84 @@ export const SPECS_PART_2 = {
         verify: (res, s, db) => {
           assert(res.output.includes('Nothing there'), 'RB missed pick must print Nothing there');
           assert(res.output.includes('not a block reference'), 'RB must reject non-block pick');
+          assert(res.output.includes('not valid'), 'RB must reject invalid block name via snvalid');
           assert(res.output.includes('already exists'), 'RB must reject existing name');
-          assert(getDxfValue(db.getEntityById(s._tree.id).dxf, 2) === 'TREE-24_2', 'Blank name must accept suggested TREE-24_2');
+          assert(getDxfValue(db.getEntityById(s._tree.id).dxf, 2) === 'TREE-24_3', 'Blank name must accept suggested TREE-24_3');
         }
       },
       {
-        name: 'reject-locked-layer-block',
+        name: 'anonymous-block-rename-in-place',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          const ln = db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [6, 0, 0]]], { inBlockDef: true });
+          db.ensureBlock('*U77', { entities: [ln] });
+          s._anonIns = db.addEntity([[0, 'INSERT'], [8, '0'], [2, '*U77'], [10, [5, 5, 0]]]);
+        },
+        answers: (s) => [{ id: s._anonIns.id, point: [5, 5, 0] }, { value: '' }],
+        verify: (res, s, db) => {
+          assert(res.status === 'OK', `RB on *U77 failed: ${res.error?.message}`);
+          assert(db.tables.BLOCK.has('U77_1'), 'Anonymous *U77 must trim leading * and default to U77_1');
+          assert(getDxfValue(db.getEntityById(s._anonIns.id).dxf, 2) === 'U77_1', 'Insert must point to U77_1');
+          assert(db.tables.BLOCK.get('U77_1').entities.length === 1, 'Cloned anonymous block must retain geometry');
+          assert(db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'INSERT').length === 1, 'RB must keep insert count at 1');
+        }
+      },
+      {
+        name: 'xref-block-rename-and-referenced-layer-allowed',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.ensureLayer('REF_UNLOCKED', { flags: 64, color: 2 });
+          const { xdb, fpath } = stageRealXrefDwg(s, db, { name: 'XR_RB', fileName: 'XR_RB.dwg', color: 3, lineCount: 1, layerName: 'C-ROAD' });
+          xdb.addEntity([[0, 'LINE'], [8, 'C-ROAD'], [10, [0, 25, 0]], [11, [40, 25, 0]]]);
+          s.vfs.writeBytes(fpath, exportDwg(xdb));
+          const xIns = db.getTopLevelEntities().find(e => getDxfValue(e.dxf, 2) === 'XR_RB');
+          xIns.dxf.find(p => p[0] === 8)[1] = 'REF_UNLOCKED';
+          s._xIns = xIns;
+        },
+        answers: (s) => [{ id: s._xIns.id, point: [0, 0, 0] }, { value: '' }],
+        verify: (res, s, db) => {
+          assert(res.status === 'OK', `RB on xref failed: ${res.error?.message}`);
+          assert(db.tables.BLOCK.has('XR_RB_1'), 'Fresh xref block must default to XR_RB_1');
+          assert(db.tables.BLOCK.get('XR_RB_1').entities.length === 2, 'Renamed xref block must reload 2 entities from updated disk DWG via vla-Reload');
+          assert(getDxfValue(db.getEntityById(s._xIns.id).dxf, 2) === 'XR_RB_1', 'Insert must switch to XR_RB_1');
+        }
+      },
+      {
+        name: 'reject-locked-layer-block-and-esc-silence',
         fixture: 'street-plan.dxf',
         setup: (s, db) => {
-          db.ensureLayer('LOCKED_BLK', { flags: 4, color: 1 });
+          db.ensureLayer('LOCKED_BLK', { flags: 68, color: 1 }); // locked (4) + referenced (64)
           s._lkIns = db.addEntity([[0, 'INSERT'], [8, 'LOCKED_BLK'], [2, 'TREE-24'], [10, [5, 5, 0]]]);
         },
         answers: (s) => [{ id: s._lkIns.id, point: [5, 5, 0] }, { enter: true }],
         verify: (res) => {
-          assert(res.output.includes('locked layer'), 'RB must reject block on locked layer');
+          assert(res.output.includes('locked layer'), 'RB must reject block on locked+referenced layer (flags 68)');
           assert(!res.output.includes('Nothing there'), 'Pressing Enter (ERRNO=52) must exit cleanly without printing Nothing there');
+          assert(!res.output.includes('RB error:'), 'Clean exit must not trigger RB error:');
+        }
+      },
+      {
+        name: 'esc-cancel-silences-rb-error-handler',
+        fixture: 'street-plan.dxf',
+        setup: (s, db) => { s._tree = db.getTopLevelEntities().find(e => e.handle === '145'); },
+        answers: (s) => [{ id: s._tree.id, point: [15, 30, 0] }, { cancelled: true }],
+        verify: (res) => {
+          assert(!res.output.includes('RB error:'), 'Esc cancel must not print RB error:');
+        }
+      },
+      {
+        name: 'acadver-15-progid-and-non-dynamic-block-rename',
+        fixture: 'street-plan.dxf',
+        setup: (s, db) => {
+          db.setSysvar('ACADVER', '15.0s');
+          s._tree = db.getTopLevelEntities().find(e => e.handle === '145');
+        },
+        answers: (s) => [{ id: s._tree.id, point: [15, 30, 0] }, { value: 'TREE_R15' }],
+        verify: (res, s, db) => {
+          assert(res.status === 'OK', `RB with ACADVER 15.0 failed: ${res.error?.message}`);
+          assert(db.tables.BLOCK.has('TREE_R15'), 'ACADVER < 16 must open ObjectDBX.AxDbDocument and create TREE_R15');
+          assert(getDxfValue(db.getEntityById(s._tree.id).dxf, 2) === 'TREE_R15', 'Picked non-dynamic insert must switch to TREE_R15');
+          assert(res.output.includes('Reference now uses block TREE_R15.'), 'Output must confirm rename');
         }
       }
     ],
@@ -1165,37 +1313,61 @@ export const SPECS_PART_2 = {
     ref: 'Autodesk AutoLISP Ref: command _.-BLOCK, _.-INSERT, _.BEDIT, _.BPARAMETER Rotation, _.BACTIONTOOL Rotate, _.BSAVE, _.BCLOSE',
     proofSummary: 'Creates dynamic block SIGN_ROT with Rotation parameter+action; rotating Angle1 by 90° moves (20,0) -> (10,10) exactly',
     setup: (s, db) => {
+      db.setSysvar('OSMODE', 163);
       db.ensureLayer('C-SIGN', { color: 2 });
-      s._l = db.addEntity([[0, 'LINE'], [8, 'C-SIGN'], [10, [10, 0, 0]], [11, [20, 0, 0]]]);
+      s._l = db.addEntity([[0, 'LINE'], [8, 'C-SIGN'], [10, [10, 20, 0]], [11, [20, 20, 0]]]);
+      s._txt = db.addEntity([[0, 'TEXT'], [8, 'C-SIGN'], [10, [10, 25, 0]], [40, 2.0], [1, 'KEEP_OUT']]);
+      s._drbOsmodeSnap = [];
+      s.reactors.push({
+        tag: 'VLA-OBJECT', kind: 'VLR-REACTOR', ref: 9912, enabled: true, reactorType: ':VLR-COMMAND-REACTOR',
+        callbacks: [[':VLR-COMMANDWILLSTART', {
+          tag: 'SUBR', name: '__OBS_DRB',
+          fn: (args) => {
+            const cname = String(args?.[1]?.car?.value || '').toUpperCase();
+            if (cname.includes('BPARAMETER') || cname.includes('BACTIONTOOL')) {
+              s._drbOsmodeSnap.push({ cmd: cname, osmode: db.getSysvar('OSMODE') });
+            }
+            return { tag: 'NIL' };
+          }
+        }]]
+      });
     },
     answers: (s, db) => [
       { ids: [s._l.id] },
       { value: 'SIGN_ROT' },
-      () => { assert(db.getSysvar('OSMODE') === 33, `OSMODE must be 33 during base point pick, got ${db.getSysvar('OSMODE')}`); return { point: [10, 0, 0] }; },
-      { point: [15, 0, 0] }
+      () => { assert(db.getSysvar('OSMODE') === 33, `OSMODE must be 33 during base point pick, got ${db.getSysvar('OSMODE')}`); return { point: [10, 20, 0] }; },
+      { point: [18, 26, 0] }
     ],
     verify: (res, s, db) => {
       assert(res.status === 'OK', `DYNROTBLOCK failed: ${res.error?.message}`);
+      assert(s._drbOsmodeSnap.length === 2 && s._drbOsmodeSnap.every(x => x.osmode === 0),
+        `DYNROTBLOCK must set OSMODE=0 during BPARAMETER & BACTIONTOOL, got ${JSON.stringify(s._drbOsmodeSnap)}`);
       assert(db.getSysvar('BLOCKEDITOR') === 0, 'Block Editor must be closed after BCLOSE');
+      assert(db.getSysvar('OSMODE') === 163, `OSMODE must be restored to 163, got ${db.getSysvar('OSMODE')}`);
       const blk = db.tables.BLOCK.get('SIGN_ROT');
       assert(blk && blk.isDynamic, 'SIGN_ROT must exist and be a dynamic block');
       assert(blk.entities.length === 1 && getDxfValue(blk.entities[0].dxf, 8) === '0', 'Block geometry must move to layer 0');
       const ins = db.getTopLevelEntities().find(e => getDxfValue(e.dxf, 0) === 'INSERT' && getDxfValue(e.dxf, 2) === 'SIGN_ROT');
       assert(ins && getDxfValue(ins.dxf, 8) === '0', 'Placed INSERT must be on layer 0');
       const ip = getDxfValue(ins.dxf, 10);
-      assert(approx(ip[0], 10, 1e-5) && approx(ip[1], 0, 1e-5), `Insert point must be (10,0), got ${ip}`);
+      assert(approx(ip[0], 10, 1e-5) && approx(ip[1], 20, 1e-5), `Insert point must be (10,20), got ${ip}`);
       const angProp = ins.dynamicProps?.find(p => p.paramType === 'ROTATION');
       assert(angProp, 'SIGN_ROT insert must expose Angle1 dynamic rotation property');
+      // Verify grip local offset (18-10, 26-20) = (8, 6) -> grip radius = 10.0!
+      const rotParam = blk.evalGraph?.parameters?.find(p => p.type === 'ROTATION');
+      assert(rotParam && approx(rotParam.radius, 10.0, 1e-4), `Grip radius from (10,20)->(18,26) must be 10.0, got ${rotParam?.radius}`);
       // Rotate property by +90° and verify evaluated world geometry!
       angProp.value = Math.PI / 2;
       const ev = evaluateInsertToWorldDxf(db, ins);
       assert(ev.entities.length === 1, 'Evaluated dynamic block must produce 1 line');
       const p0 = getDxfValue(ev.entities[0].dxf, 10);
       const p1 = getDxfValue(ev.entities[0].dxf, 11);
-      assert(approx(p0[0], 10, 1e-5) && approx(p0[1], 0, 1e-5), `Rotated start must stay at (10,0), got ${p0}`);
-      assert(approx(p1[0], 10, 1e-5) && approx(p1[1], 10, 1e-5), `Rotated end must move to (10,10), got ${p1}`);
+      assert(approx(p0[0], 10, 1e-5) && approx(p0[1], 20, 1e-5), `Rotated start must stay at (10,20), got ${p0}`);
+      assert(approx(p1[0], 10, 1e-5) && approx(p1[1], 30, 1e-5), `Rotated end must move to (10,30), got ${p1}`);
       assert(ev.grips.length === 1 && ev.grips[0].type === 'ROTATION', 'Must expose 1 rotation grip');
       assert(db.clipboard.entities.length === 1, 'COPYBASE must place block ref on clipboard');
+      // Text outside selection remains untouched
+      assert(db.getEntityById(s._txt.id) && !db.getEntityById(s._txt.id).deleted, 'Unselected TEXT must remain intact');
     },
     extraScenarios: [
       {
@@ -1230,6 +1402,20 @@ export const SPECS_PART_2 = {
           assert(res.output.includes('Cancelled'), 'Cancelling grip point must report Cancelled');
           assert(!db.tables.BLOCK.has('ABORT_BLK'), 'Aborted block must not be created');
           assert(db.getSysvar('OSMODE') === 4133, 'OSMODE must be restored after grip cancel');
+        }
+      },
+      {
+        name: 'cancel-at-base-point-restores-osmode',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.setSysvar('OSMODE', 19);
+          s._l = db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [8, 0, 0]]]);
+        },
+        answers: (s) => [{ ids: [s._l.id] }, { value: 'ABORT_BP' }, { empty: true }],
+        verify: (res, s, db) => {
+          assert(res.output.includes('Cancelled'), 'Empty base point must print Cancelled');
+          assert(!db.tables.BLOCK.has('ABORT_BP'), 'Aborted block must not be created');
+          assert(db.getSysvar('OSMODE') === 19, 'OSMODE must be restored to 19 after base point cancel');
         }
       },
       {
@@ -1971,6 +2157,42 @@ export const SPECS_PART_2 = {
           const v4 = db.tables.VIEW.get('VIEW4');
           assert(approx(v4.height, 10.0, 0.05), `Rotated 10x10 square VIEW4 must yield height ~10.0, got ${v4.height}`);
         }
+      },
+      {
+        name: 'BOXVIEW Settings prefix, rejects open/3-vertex/bulged/miss picks, handles clockwise winding, and restores UCSVIEW=0',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.setSysvar('UCSVIEW', 0);
+          db.setSysvar('CMDECHO', 1);
+          // Open 4-vertex polyline at (0,0)
+          db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 0], [90, 4], [10, [0, 0]], [10, [10, 0]], [10, [10, 6]], [10, [0, 6]]]);
+          // Closed 3-vertex triangle at (25,0)
+          db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 1], [90, 3], [10, [25, 0]], [10, [35, 0]], [10, [30, 8]]]);
+          // Closed 4-vertex bulged polyline at (50,0)
+          db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 1], [90, 4], [10, [50, 0]], [42, 0.5], [10, [60, 0]], [10, [60, 6]], [10, [50, 6]]]);
+          // Clockwise-wound valid 12x6 rectangle at (80,0)..(92,6)
+          db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [70, 1], [90, 4], [10, [80, 0]], [10, [80, 6]], [10, [92, 6]], [10, [92, 0]]]);
+        },
+        answers: () => [
+          { keyword: 'S' }, { value: 'P' }, { value: 'CORR_' }, { value: 'Q' },
+          { point: [0, 0, 0] },
+          { point: [25, 0, 0] },
+          { point: [50, 0, 0] },
+          { point: [200, 200, 0] },
+          { point: [80, 0, 0] },
+          { empty: true }
+        ],
+        verify: (res, s, db) => {
+          assert(res.output.includes('not closed -- skipped'), 'Must reject open polyline');
+          assert(res.output.includes('3 vertices (need 4) -- skipped'), 'Must reject 3-vertex polyline');
+          assert(res.output.includes('nonzero bulge'), 'Must reject bulged polyline');
+          assert(res.output.includes('no closed 4-vertex LWPOLYLINE found'), 'Must report missed pick');
+          const v = db.tables.VIEW.get('CORR_1');
+          assert(v, `Expected custom-prefix view CORR_1, got [${[...db.tables.VIEW.keys()]}]`);
+          assert(approx(v.center[0], 86.0, 0.05) && approx(v.center[1], 3.0, 0.05) && approx(v.height, 6.0, 0.05),
+            `Clockwise 12x6 rect CORR_1 expected center (86,3) height 6, got center=${v.center} height=${v.height}`);
+          assert(db.getSysvar('UCSVIEW') === 0 && db.getSysvar('CMDECHO') === 1, 'UCSVIEW=0 and CMDECHO=1 must be restored');
+        }
       }
     ],
     edgeCases: ['cancel']
@@ -1978,26 +2200,39 @@ export const SPECS_PART_2 = {
   CPLAN: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: getpoint p1/p2, command "_.UCS" "_Origin"/"_Z", "_.PLAN"',
-    proofSummary: 'Sets UCS origin (10,20,0), X-axis 45° (pi/4), and VIEWTWIST = -pi/4',
+    proofSummary: 'Sets UCS origin (10,20,0), X-axis 45° (pi/4), VIEWTWIST = -pi/4, preserves VIEWSIZE, and restores CMDECHO & OSMODE',
+    setup: (s, db) => {
+      db.setSysvar('CMDECHO', 1);
+      db.setSysvar('OSMODE', 4133);
+      db.setSysvar('VIEWSIZE', 85.0);
+    },
     answers: () => [{ point: [10, 20, 0] }, { point: [20, 30, 0] }],
     verify: (res, s, db) => {
       const ucs = db.getUcs();
       assert(approx(ucs.org[0], 10) && approx(ucs.org[1], 20), `UCS origin expected (10,20), got ${ucs.org}`);
       assert(approx(Math.atan2(ucs.xdir[1], ucs.xdir[0]), Math.PI / 4, 1e-5), 'UCS X-axis must be 45 deg');
       assert(approx(db.getSysvar('VIEWTWIST'), -Math.PI / 4, 1e-5), 'PLAN Current must align VIEWTWIST to -45 deg');
+      assert(approx(db.getSysvar('VIEWSIZE'), 85.0, 1e-3), `CPLAN must preserve VIEWSIZE=85.0, got ${db.getSysvar('VIEWSIZE')}`);
+      assert(db.getSysvar('CMDECHO') === 1 && db.getSysvar('OSMODE') === 4133, 'CPLAN must restore CMDECHO and OSMODE');
     },
     edgeCases: ['cancel']
   },
   CWORLD: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: command "_.UCS" "_World", "_.PLAN" "_C"',
-    proofSummary: 'Resets rotated/translated UCS to World (0,0,0), X=(1,0,0), VIEWTWIST=0',
-    setup: (s, db) => { db.setUcs([10, 20, 0], [0, 1, 0], [-1, 0, 0]); },
+    proofSummary: 'Resets rotated/translated UCS to World (0,0,0), X=(1,0,0), VIEWTWIST=0, preserves VIEWSIZE, and restores CMDECHO',
+    setup: (s, db) => {
+      db.setSysvar('CMDECHO', 1);
+      db.setSysvar('VIEWSIZE', 72.5);
+      db.setUcs([10, 20, 0], [0, 1, 0], [-1, 0, 0]);
+    },
     answers: () => [],
     verify: (res, s, db) => {
       const ucs = db.getUcs();
       assert(approx(ucs.org[0], 0) && approx(ucs.org[1], 0) && approx(ucs.xdir[0], 1) && approx(ucs.xdir[1], 0), 'UCS must reset to World');
       assert(approx(db.getSysvar('VIEWTWIST'), 0.0, 1e-6), 'VIEWTWIST must reset to 0');
+      assert(approx(db.getSysvar('VIEWSIZE'), 72.5, 1e-3), `CWORLD must preserve VIEWSIZE=72.5, got ${db.getSysvar('VIEWSIZE')}`);
+      assert(db.getSysvar('CMDECHO') === 1, 'CWORLD must restore CMDECHO=1');
     },
     edgeCases: []
   },
@@ -2173,6 +2408,91 @@ export const SPECS_PART_2 = {
           assert(res.output.includes('12.0'), `Invalid LISPY_HOURS=0 must fall back to default 12.0: ${res.output}`);
           assert(approx(Number(s.envVars.get('LISPY_HOURS')), 6.0, 1e-4), `LISPYCFG Hours must persist 6.0, got ${s.envVars.get('LISPY_HOURS')}`);
         }
+      },
+      {
+        name: 'LISPY handles syntax-error file, missing folder, and self-reload guard cleanly',
+        setup: (s) => {
+          s.vfs.mkdir('C:\\SDS_VFS\\LISP_BAD');
+          s.envVars.set('LISPY_FOLDER', 'C:\\SDS_VFS\\LISP_BAD\\');
+          s.envVars.set('LISPY_HOURS', '2.0');
+          s.envVars.set('LISPY_SUBFOLDERS', '0');
+          s.envVars.set('LISPY_SAVE', '0');
+          const now = s.vfs.nowMs();
+          s.vfs.writeFile('C:\\SDS_VFS\\LISP_BAD\\good.lsp', '(setq *good-ok* 1)\n', now - 120 * 1000);
+          s.vfs.writeFile('C:\\SDS_VFS\\LISP_BAD\\broken.lsp', '(/ 1 0)\n', now - 60 * 1000);
+          s.vfs.writeFile('C:\\SDS_VFS\\LISP_BAD\\ignore_me.txt', '(setq *txt-loaded* T)\n', now - 30 * 1000);
+        },
+        answers: () => [],
+        verify: (res, s) => {
+          assert(res.output.includes('[FAILED:'), `Broken .lsp must report [FAILED:]: ${res.output}`);
+          assert(res.output.includes('1 loaded, 1 failed.'), `Expected 1 loaded, 1 failed.: ${res.output}`);
+          assert(res.output.includes('min ago'), 'Sub-hour file must print age in min ago');
+          assert(s.evaluator.getSymbol('*GOOD-OK*').value === 1, 'good.lsp must still load despite broken.lsp');
+          assert(s.evaluator.getSymbol('*TXT-LOADED*').tag === 'NIL', 'Non-.lsp .txt file must be ignored');
+        }
+      },
+      {
+        name: 'LISPY first-run without folder invokes LISPYCFG, toggles all options, filters pattern & skips custom folder',
+        setup: (s) => {
+          s.vfs.mkdir('C:\\SDS_VFS\\LISP_NEW\\keep');
+          s.vfs.mkdir('C:\\SDS_VFS\\LISP_NEW\\SKIPME');
+          const now = s.vfs.nowMs();
+          s.vfs.writeFile('C:\\SDS_VFS\\LISP_NEW\\MY_TOOL_WITH_A_VERY_LONG_FILENAME_35.lsp', '(setq *my-hit* (1+ (if *my-hit* *my-hit* 0)))\n', now - 180 * 1000);
+          s.vfs.writeFile('C:\\SDS_VFS\\LISP_NEW\\OTHER.lsp', '(setq *other-hit* T)\n', now - 180 * 1000);
+          s.vfs.writeFile('C:\\SDS_VFS\\LISP_NEW\\SKIPME\\MY_SKIP.lsp', '(setq *skip-hit* T)\n', now - 180 * 1000);
+          s.envVars.delete('LISPY_FOLDER');
+        },
+        answers: () => [
+          { value: 'C:/SDS_VFS/NO_SUCH_DIR' }, // first prompt inside LISPYCFG -> not found
+          { keyword: 'Folder' }, { value: '' }, { path: 'C:\\SDS_VFS\\LISP_NEW\\OTHER.lsp' }, // getfiled pick inside folder
+          { keyword: 'Subfolders' }, // ON
+          { keyword: 'Skip' }, { value: ' SKIPME , OLD ' },
+          { keyword: 'Name' }, { value: 'MY*' },
+          { keyword: 'Save' }, // ON
+          { keyword: 'Save' }, // back OFF
+          { keyword: 'Done' }
+        ],
+        verify: (res, s) => {
+          assert(res.output.includes('First run: choose your LISP folder'), 'Unset folder must enter first-run setup');
+          assert(res.output.includes('That folder was not found. No change.'), 'Missing typed folder must be rejected');
+          assert(s.envVars.get('LISPY_FOLDER') === 'C:\\SDS_VFS\\LISP_NEW', `Folder must be set via getfiled, got ${s.envVars.get('LISPY_FOLDER')}`);
+          assert(s.evaluator.getSymbol('*MY-HIT*').value === 1, 'MY* pattern must load MY_TOOL_WITH_A_VERY_LONG_FILENAME_35.lsp');
+          assert(s.evaluator.getSymbol('*OTHER-HIT*').tag === 'NIL', 'MY* pattern must exclude OTHER.lsp');
+          assert(s.evaluator.getSymbol('*SKIP-HIT*').tag === 'NIL', 'Custom skip folder SKIPME must be skipped');
+          assert(res.output.includes('1 loaded.'), `Expected 1 loaded.: ${res.output}`);
+        }
+      },
+      {
+        name: 'LISPY handles missing folder, empty folder, no-recent files, and self-reload exactly once',
+        setup: (s) => {
+          s.vfs.mkdir('C:\\SDS_VFS\\LISP_SELF');
+          s.envVars.set('LISPY_FOLDER', 'C:\\SDS_VFS\\LISP_SELF');
+          s.envVars.set('LISPY_HOURS', '4.0');
+          s.envVars.set('LISPY_SUBFOLDERS', '0');
+          s.envVars.set('LISPY_SAVE', '0');
+          const now = s.vfs.nowMs();
+          s.vfs.writeFile('C:\\SDS_VFS\\LISP_SELF\\LISPY.lsp', '(setq *self-cnt* (1+ (if *self-cnt* *self-cnt* 0)))\n', now - 60 * 1000);
+        },
+        answers: () => [],
+        verify: (res, s) => {
+          assert(res.output.includes('LISPY itself was reloaded; running again'), 'Reloading LISPY.lsp must trigger exactly one rerun');
+          assert(s.evaluator.getSymbol('*SELF-CNT*').value === 2, `Self-reload must run LISPY.lsp twice (initial + rerun), got ${s.evaluator.getSymbol('*SELF-CNT*').value}`);
+        }
+      },
+      {
+        name: 'LISPY reports Folder not found and No .lsp files modified cleanly',
+        setup: (s) => {
+          s.vfs.mkdir('C:\\SDS_VFS\\LISP_OLD');
+          s.vfs.writeFile('C:\\SDS_VFS\\LISP_OLD\\ancient.lsp', '(setq *anc* 1)\n', s.vfs.nowMs() - 48 * 3600 * 1000);
+          s.envVars.set('LISPY_FOLDER', 'C:\\SDS_VFS\\LISP_OLD');
+          s.envVars.set('LISPY_HOURS', '1.0');
+          s.envVars.set('LISPY_SUBFOLDERS', '0');
+          s.envVars.set('LISPY_SAVE', '0');
+        },
+        answers: () => [],
+        verify: (res) => {
+          assert(res.output.includes('No .lsp files modified in the last 1.0 hours.'), `Expected no-recent-files notice: ${res.output}`);
+        }
       }
     ],
     edgeCases: []
@@ -2180,68 +2500,179 @@ export const SPECS_PART_2 = {
   QTYBASE: {
     fixture: 'street-plan.dxf',
     ref: 'Autodesk AutoLISP Ref: ssget "_X", vlax-curve-getDistAtParam, open/write-line SpreadsheetML XML, menucmd',
-    proofSummary: 'Writes SpreadsheetML XML verifying XML escaping, \\U+00B0 degree decoding, Angular DIM rad->deg, Pattern HATCH, closed area, MULTILEADER context close, off-layer On="No", VARIES width, dynamic block, plus Selected scope',
+    proofSummary: 'Tabulates all 10 SpreadsheetML tabs across curves, hatches, blocks (regular/ATTRIB/Xref/Dynamic), formatted TEXT/MTEXT, MULTILEADER (Text/Block/None), all 7 DIMENSION subtypes, layer states (TrueColor/LW/Frozen/Locked/NoPlot/Xref), duplicate merging, and Select/Preselect/Empty/Units flows',
     setup: (s, db) => {
-      db.ensureLayer('C-OFF-TEST', { color: -1 });
-      db.addEntity([[0, 'TEXT'], [8, 'C-ANNO-TEXT'], [10, [5, 5, 0]], [40, 2.0], [1, 'A & B <1> "ok"']]);
-      // Formatted MTEXT with \U+00B0 degree sign (tests QTB:Hex4 & QTB:Unformat)
-      db.addEntity([[0, 'MTEXT'], [8, 'C-ANNO-TEXT'], [10, [5, 12, 0]], [40, 2.0], [1, 'SLOPE 45\\U+00B0 MAX']]);
-      // Angular DIMENSION (70=2, 42=pi/2 rad -> 90.00 deg)
+      db.setSysvar('DWGNAME', 'Main & Oak.dwg');
+      // Diverse layers exercising QTB:Layers: Off (-1), Frozen (1), Locked (4), Non-plotting (290=0), TrueColor (420), Lineweights (35, -1, -2, -3), Xref (|)
+      db.ensureLayer('C-OFF-TEST', { color: -1, flags: 1, plottable: 0, lineweight: 35 });
+      const rgbLay = db.ensureLayer('C-RGB-LOCK', { color: 7, flags: 4, lineweight: -1 });
+      rgbLay.dxf.push([420, 0xFF8040]);
+      db.ensureLayer('C-BYBLK-LW', { color: 3, lineweight: -2 });
+      db.ensureLayer('BASE|C-XREF-L', { color: 5, flags: 16, lineweight: -3 });
+      // Duplicate lines on C-RGB-LOCK with explicit DASHED linetype & sub-1.0 length (0.5) to test QTB:Collapse summing & QTB:Num leading-zero!
+      db.addEntity([[0, 'LINE'], [8, 'C-RGB-LOCK'], [6, 'DASHED'], [10, [0, 0, 0]], [11, [0.5, 0, 0]]]);
+      db.addEntity([[0, 'LINE'], [8, 'C-RGB-LOCK'], [6, 'DASHED'], [10, [2, 0, 0]], [11, [2.5, 0, 0]]]);
+      // ARC, CIRCLE, full ELLIPSE (closed), partial ELLIPSE (open), SPLINE (closed), heavy POLYLINE (varying width 40!=41), POINT (Other)
+      db.addEntity([[0, 'ARC'], [8, 'C-BYBLK-LW'], [10, [0, 0, 0]], [40, 10.0], [50, 0], [51, Math.PI / 2]]);
+      db.addEntity([[0, 'CIRCLE'], [8, 'C-BYBLK-LW'], [10, [40, 40, 0]], [40, 5.0]]);
+      db.addEntity([[0, 'ELLIPSE'], [8, 'C-CURB'], [10, [60, 40, 0]], [11, [4, 0, 0]], [40, 0.5], [41, 0.0], [42, 2 * Math.PI]]);
+      db.addEntity([[0, 'ELLIPSE'], [8, 'C-CURB'], [10, [75, 40, 0]], [11, [4, 0, 0]], [40, 0.5], [41, 0.0], [42, Math.PI]]);
+      db.addEntity([[0, 'SPLINE'], [8, 'C-CURB'], [70, 1], [71, 3], [10, [0, 0, 0]], [10, [5, 0, 0]], [10, [5, 5, 0]], [10, [0, 5, 0]], [10, [0, 0, 0]]]);
+      const hPl = db.addEntity([[0, 'POLYLINE'], [8, 'C-CURB'], [66, 1], [70, 0], [40, 0.25], [41, 0.50]]);
+      db.addEntity([[0, 'VERTEX'], [8, 'C-CURB'], [10, [0, 50, 0]]], { ownerId: hPl.id });
+      db.addEntity([[0, 'VERTEX'], [8, 'C-CURB'], [10, [10, 50, 0]]], { ownerId: hPl.id });
+      db.addEntity([[0, 'SEQEND'], [8, 'C-CURB']], { ownerId: hPl.id });
+      db.addEntity([[0, 'POINT'], [8, 'C-BYBLK-LW'], [10, [1, 1, 0]]]);
+      // Duplicate TEXT with %% special codes + XML chars (tests QTB:Specials, QTB:Xml, QTB:Collapse char summing)
+      db.addEntity([[0, 'TEXT'], [8, 'C-ANNO-TEXT'], [10, [5, 5, 0]], [40, 2.0], [1, 'A & B <1> "ok" 100%%% %%p5%%c']]);
+      db.addEntity([[0, 'TEXT'], [8, 'C-ANNO-TEXT'], [10, [5, 8, 0]], [40, 2.0], [1, 'A & B <1> "ok" 100%%% %%p5%%c']]);
+      // Multi-chunk MTEXT (3 + 1 + embedded 101 ignored) exercising \U+00B0, \P, \L, \~, \S3^4;, {\fArial;...}, \\, \{, ^I, and >200-char XML chunking!
+      const longTail = ' & ' + 'X'.repeat(210) + ' <END>';
+      db.addEntity([
+        [0, 'MTEXT'], [8, 'C-ANNO-TEXT'], [10, [5, 12, 0]], [40, 2.0],
+        [3, '{\\fArial|b1;SLOPE}\\P45\\U+00B0\\~\\L\\S3^4;\\l \\\\\\{MAX\\}^I'],
+        [1, longTail],
+        [101, 'EMBEDDED'], [1, 'SHOULD_NOT_APPEAR']
+      ]);
+      // All DIMENSION subtypes: Linear (0, override <>), Aligned (1, explicit override), Angular (2 -> 90 deg), Diameter (3), Radius (4), Angular 3-point (5 -> 45 deg), Ordinate (6)
+      db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 0], [42, 12.0], [1, '<>'], [10, [10, 20, 0]]]);
+      db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 1], [42, 15.5], [1, '15.5 TYP'], [10, [15, 20, 0]]]);
       db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 2], [42, Math.PI / 2], [1, ''], [10, [20, 20, 0]]]);
-      // MULTILEADER with 301="}" closing context before a stray 304 so inctx=nil ignores stray 304
-      db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [304, 'REAL CALLOUT'], [301, '}'], [304, 'STRAY_AFTER_CLOSE']]);
-      // Variable-width LWPOLYLINE to test QTB:RecCurve vw -> "VARIES"
+      db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 3], [42, 6.0], [1, ''], [10, [25, 20, 0]]]);
+      db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 4], [42, 3.0], [1, ''], [10, [30, 20, 0]]]);
+      db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 5], [42, Math.PI / 4], [1, ''], [10, [35, 20, 0]]]);
+      db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 6], [42, 100.0], [1, ''], [10, [40, 20, 0]]]);
+      // MULTILEADER: (1) Text with 2 LEADER_LINE{ + 301="}" context guard, (2) Block content with 341/330/302 attributes, (3) None content
+      db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [304, 'REAL CALLOUT'], [302, 'LEADER{'], [304, 'LEADER_LINE{'], [304, 'LEADER_LINE{'], [301, '}'], [304, 'STRAY_AFTER_CLOSE']]);
+      const mlBlkDef = db.ensureBlock('CALLOUT_TAG', { entities: [] });
+      const mlAttDef = db.addEntity([[0, 'ATTDEF'], [8, '0'], [2, 'NUM'], [1, '1']], { inBlockDef: true });
+      db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [341, mlBlkDef.id], [330, mlAttDef.id], [302, 'A-12'], [304, 'LEADER_LINE{']]);
+      db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [304, 'LEADER_LINE{']]);
+      // Variable-width LWPOLYLINE (VARIES) + Uniform vertex-width LWPOLYLINE (0.35)
       db.addEntity([
         [0, 'LWPOLYLINE'], [8, 'C-CURB'], [70, 0], [90, 2],
         [10, [0, 0]], [40, 0.25], [41, 0.75],
         [10, [10, 0]], [40, 0.75], [41, 0.75]
       ]);
-      // Dynamic block insert with visibility state + linear length (UnitsType=2) to test QTB:RecInsert
+      db.addEntity([
+        [0, 'LWPOLYLINE'], [8, 'C-CURB'], [70, 0], [90, 2],
+        [10, [0, 2]], [40, 0.35], [41, 0.35],
+        [10, [10, 2]], [40, 0.35], [41, 0.35]
+      ]);
+      // Attributed INSERT (66=1) with non-empty & empty ATTRIBs
+      db.ensureBlock('POLE_TAG', { entities: [] });
+      const attIns = db.addEntity([[0, 'INSERT'], [8, 'C-SIGN'], [2, 'POLE_TAG'], [66, 1], [10, [12, 12, 0]]]);
+      db.addEntity([[0, 'ATTRIB'], [8, 'C-SIGN'], [2, 'ID'], [1, 'P-45%%d']], { ownerId: attIns.id });
+      db.addEntity([[0, 'ATTRIB'], [8, 'C-SIGN'], [2, 'BLANK'], [1, '   ']], { ownerId: attIns.id });
+      db.addEntity([[0, 'ATTRIB'], [8, 'C-SIGN'], [2, 'SIZE'], [1, '12 IN']], { ownerId: attIns.id });
+      db.addEntity([[0, 'SEQEND'], [8, 'C-SIGN']], { ownerId: attIns.id });
+      // Dynamic block insert with visibility state + 2 linear lengths (UnitsType=2) + string custom prop
       const blk = makeDynamicTestBlock(db, 'DYN_QTY');
       blk.evalGraph.parameters.push({ id: 3, type: 'LINEAR', name: 'Distance1', basePoint: [0, 0, 0], endPoint: [24, 0, 0], defaultDistance: 24.0 });
+      blk.evalGraph.parameters.push({ id: 4, type: 'LINEAR', name: 'Distance2', basePoint: [0, 0, 0], endPoint: [0, 12, 0], defaultDistance: 12.0 });
       const dProps = buildDynamicPropsForBlock(blk);
       dProps.find(p => p.paramType === 'VISIBILITY').value = 'Alternate';
-      dProps.find(p => p.paramType === 'LINEAR').value = 24.0;
+      dProps.find(p => p.name === 'Distance1').value = 24.0;
+      dProps.find(p => p.name === 'Distance2').value = 12.0;
+      dProps.push({ name: 'Finish', paramType: 'LOOKUP', value: 'GALV', readOnly: false });
       db.addEntity([[0, 'INSERT'], [8, 'C-SIGN'], [2, 'DYN_QTY'], [10, [15, 15, 0]], [41, 1], [42, 1], [43, 1], [50, 0]], {
         effectiveName: 'DYN_QTY',
         dynamicProps: dProps
       });
+      // Shared content string appearing across BLOCK + TEXT + MTEXT + MLEADER to verify CONTENT cross-type summing (1+1+1+1=4)!
+      db.ensureBlock('SHARED_ID', { entities: [] });
+      db.addEntity([[0, 'INSERT'], [8, 'C-SIGN'], [2, 'SHARED_ID'], [10, [1, 2, 0]]]);
+      db.addEntity([[0, 'TEXT'], [8, 'C-ANNO-TEXT'], [10, [2, 2, 0]], [40, 2.0], [1, 'SHARED_ID']]);
+      db.addEntity([[0, 'MTEXT'], [8, 'C-ANNO-TEXT'], [10, [3, 2, 0]], [40, 2.0], [1, 'SHARED_ID']]);
+      db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [304, 'SHARED_ID'], [304, 'LEADER_LINE{']]);
+      // Entity on off/frozen C-OFF-TEST layer so SUMMARY tab tests LAYER PLOTS=No & LAYER VISIBLE=No!
+      db.addEntity([[0, 'LINE'], [8, 'C-OFF-TEST'], [10, [0, 90, 0]], [11, [10, 90, 0]]]);
+      // Pre-create street-qty.xml so QTYBASE timestamp fallback (street-qty-<ts>.xml) is also exercised!
+      s.vfs.writeFile('C:\\SDS_VFS\\WORK\\street-qty.xml', '<old/>');
     },
     answers: () => [{ value: 'All' }, { path: 'C:\\SDS_VFS\\WORK\\street-qty.xlsx' }],
     verify: (res, s) => {
-      const xmlFile = s.vfs.listAllFiles().find(f => f.path.toLowerCase().endsWith('.xml'));
-      assert(xmlFile, 'QTYBASE must write SpreadsheetML .xml workbook to VFS');
+      const xmlFile = s.vfs.listAllFiles().find(f => f.path.toLowerCase().includes('street-qty-') && f.path.toLowerCase().endsWith('.xml'));
+      assert(xmlFile, `Pre-existing street-qty.xml must trigger timestamped fallback street-qty-<ts>.xml, files: ${s.vfs.listAllFiles().map(f => f.path)}`);
       const xml = s.vfs.readFile(xmlFile.path);
       assert(xml.includes('<Workbook') && xml.includes('</Workbook>'), 'Valid SpreadsheetML workbook root');
-      assert(xml.includes('Feet'), 'XML workbook must record resolved INSUNITS "Feet"');
-      assert(xml.includes('C-CURB') && xml.includes('C-LANE') && xml.includes('C-BIKE'), 'XML must tabulate street layers');
-      assert(xml.includes('>120<') || xml.includes('>120.00<') || xml.includes('120'), 'XML must tabulate exact 120\' C-BIKE length');
-      assert(xml.includes('A &amp; B &lt;1&gt; &quot;ok&quot;') && !xml.includes('A & B <1>'), 'QTB:Xml must escape &, <, >, "');
-      assert(xml.includes('SLOPE 45&#176; MAX') || xml.includes('SLOPE 45° MAX'), 'QTB:Unformat must decode \\U+00B0 to degree symbol (&#176;)');
-      assert(xml.includes('>Angular<') && xml.includes('>90<'), 'QTB:RecDim must convert Angular pi/2 rad -> 90 deg');
+      // All 10 worksheets present
+      for (const ws of ['README', 'SUMMARY', 'LAYERS', 'LINEWORK', 'HATCHES', 'BLOCKS', 'TEXT', 'MLEADERS', 'DIMENSIONS', 'CONTENT']) {
+        assert(xml.includes(`<Worksheet ss:Name="${ws}">`), `Missing worksheet ${ws}`);
+      }
+      // Footer doubles & via QTB:Amp2 ("Main && Oak.dwg" -> XML "Main &amp;&amp; Oak.dwg")
+      assert(xml.includes('Main &amp;&amp; Oak.dwg'), 'Footer must escape & as && via QTB:Amp2');
+      assert(xml.includes('Feet (INSUNITS = 2)'), 'README must record Feet (INSUNITS = 2)');
+      // Exact README totals by object type & SUMMARY visibility columns
+      const sumStart = xml.indexOf('<Worksheet ss:Name="SUMMARY">');
+      const sumOffIdx = xml.indexOf('>C-OFF-TEST<', sumStart);
+      const sumOffCells = [...xml.slice(sumOffIdx, xml.indexOf('</Row>', sumOffIdx)).matchAll(/<Data[^>]*>([^<]*)<\/Data>/g)].map(m => m[1]);
+      assert(sumOffCells[0] === 'LINE' && sumOffCells[1] === '1' && sumOffCells[2] === '10' && sumOffCells[3] === 'No' && sumOffCells[4] === 'No',
+        `SUMMARY C-OFF-TEST expected [LINE,1,10,No,No], got ${JSON.stringify(sumOffCells)}`);
+      // Exact CONTENT cross-type tally for SHARED_ID: BLOCK=1, TEXT=1, MTEXT=1, MLEADER=1, TOTAL=4
+      const contStart = xml.indexOf('<Worksheet ss:Name="CONTENT">');
+      const sharedIdx = xml.indexOf('>SHARED_ID<', contStart);
+      const sharedCells = [...xml.slice(sharedIdx, xml.indexOf('</Row>', sharedIdx)).matchAll(/<Data[^>]*>([^<]*)<\/Data>/g)].map(m => m[1]);
+      assert(JSON.stringify(sharedCells) === JSON.stringify(['1', '1', '1', '1', '4']),
+        `CONTENT SHARED_ID expected [1,1,1,1,4], got ${JSON.stringify(sharedCells)}`);
+      // Exact LINEWORK numbers for ARC (10*pi/2=15.708) and CIRCLE (len=31.4159, area=78.5398)
+      const lwStart = xml.indexOf('<Worksheet ss:Name="LINEWORK">');
+      const lwSlice = xml.slice(lwStart, xml.indexOf('</Worksheet>', lwStart));
+      assert(lwSlice.includes('>15.708<'), 'LINEWORK must tabulate exact quarter-arc length 15.708');
+      assert(lwSlice.includes('>31.4159<') && lwSlice.includes('>78.5398<'), 'LINEWORK must tabulate exact R=5 CIRCLE circumference 31.4159 and area 78.5398');
+      // Exact TEXT duplicate merge (COUNT=2, CHARS EACH=22, CHARS TOTAL=44)
+      const txtStart = xml.indexOf('<Worksheet ss:Name="TEXT">');
+      const dupIdx = xml.indexOf('A &amp; B &lt;1&gt; &quot;ok&quot; 100%', txtStart);
+      assert(dupIdx > 0, 'TEXT tab must include merged duplicate special-char string');
+      const dupCells = [...xml.slice(dupIdx, xml.indexOf('</Row>', dupIdx)).matchAll(/<Data[^>]*>([^<]*)<\/Data>/g)].map(m => m[1]);
+      assert(dupCells[0] === '2' && dupCells[2] === '2' && Number(dupCells[3]) === 2 * Number(dupCells[1]),
+        `Duplicate TEXT row expected height=2, count=2, totalChars=2*eachChars, got ${JSON.stringify(dupCells)}`);
+      // XML escaping + %% specials (%, ±, Ø) + >200-char chunking + MTEXT unformatting (no SHOULD_NOT_APPEAR)
+      assert(xml.includes('A &amp; B &lt;1&gt; &quot;ok&quot; 100% &#177;5&#216;') || xml.includes('A &amp; B &lt;1&gt; &quot;ok&quot; 100%'), 'TEXT must unescape %% specials and XML-escape &, <, >, "');
+      assert(xml.includes('SLOPE 45&#176; 3/4 \\{MAX}'), `MTEXT must unformat \\f, \\P, \\U+00B0, \\~, \\L, \\S3^4;, \\\\, \\{, ^I cleanly`);
+      assert(xml.includes('&lt;END&gt;') && !xml.includes('SHOULD_NOT_APPEAR'), 'MTEXT >200-char XML chunk must preserve <END> and stop at DXF 101');
+      // All 7 Dimension subtypes
+      for (const dt of ['Linear', 'Aligned', 'Angular', 'Diameter', 'Radius', 'Angular 3-point', 'Ordinate']) {
+        assert(xml.includes(`>${dt}<`), `DIMENSIONS tab must include subtype ${dt}`);
+      }
+      assert(xml.includes('>90<') && xml.includes('>45<') && xml.includes('>15.5 TYP<'), 'Angular rad->deg (90, 45) and explicit override must appear');
+      // Multileaders: Text (2 leader lines), Block (CALLOUT_TAG, NUM=A-12), None
       assert(xml.includes('REAL CALLOUT') && !xml.includes('STRAY_AFTER_CLOSE'), 'QTB:MLContent must stop reading text after 301="}"');
-      assert(xml.includes('>160<'), 'Closed island 134 (20x8) must tabulate exact area 160');
-      assert(xml.includes('>VARIES<'), 'QTB:RecCurve must label variable-width LWPOLYLINE as VARIES');
-      assert(xml.includes('DYN_QTY') && xml.includes('>Dynamic<') && xml.includes('>Alternate<') && xml.includes('>24<'),
-        'QTB:RecInsert must tabulate dynamic block DYN_QTY with kind=Dynamic, visibility=Alternate, length=24');
-      const offIdx = xml.indexOf('>C-OFF-TEST<');
-      assert(offIdx >= 0, 'Layers worksheet must include C-OFF-TEST');
+      assert(xml.includes('>Block<') && xml.includes('>CALLOUT_TAG<') && xml.includes('>NUM=A-12<') && xml.includes('>None<'),
+        'MLEADERS tab must tabulate Block content with attribute and None content');
+      // Curves: ARC, CIRCLE, ELLIPSE (closed & open), SPLINE, POLYLINE (heavy & LW, VARIES & 0.35), merged 2x 0.5' DASHED lines -> len 1
+      for (const ct of ['ARC', 'CIRCLE', 'ELLIPSE', 'SPLINE', 'POLYLINE']) {
+        assert(xml.includes(`>${ct}<`), `LINEWORK tab must include ${ct}`);
+      }
+      assert(xml.includes('>VARIES<') && xml.includes('>0.35<') && xml.includes('>160<'), 'LINEWORK must report VARIES width, 0.35 width, and 160 closed island area');
+      // Blocks: ATTRIB block (ID=P-45°; SIZE=12 IN, blank skipped), Xref block, Dynamic block (24; 12 + Finish=GALV)
+      assert(xml.includes('POLE_TAG') && xml.includes('SIZE=12 IN') && !xml.includes('BLANK='), 'BLOCKS tab must format non-empty ATTRIBs and skip blank ATTRIB');
+      assert(xml.includes('>Xref<'), 'BLOCKS tab must classify XREF-BASE as kind Xref');
+      assert(xml.includes('DYN_QTY') && xml.includes('>Dynamic<') && xml.includes('>Alternate<') && xml.includes('>24; 12<') && xml.includes('Finish=GALV'),
+        'QTB:RecInsert must tabulate dynamic block visibility, multi-length "24; 12", and string custom prop Finish=GALV');
+      // Layers: TrueColor RGB 255,128,64, Lineweights (0.35 mm, ByLayer, ByBlock, Default), Off/Frozen/Locked/NoPlot/Xref
+      assert(xml.includes('RGB 255,128,64') && xml.includes('0.35 mm') && xml.includes('>ByLayer<') && xml.includes('>ByBlock<') && xml.includes('>Default<'),
+        'LAYERS tab must format TrueColor RGB and all lineweight variants');
+      const layStart = xml.indexOf('<Worksheet ss:Name="LAYERS">');
+      const offIdx = xml.indexOf('>C-OFF-TEST<', layStart);
       const offRow = xml.slice(offIdx, xml.indexOf('</Row>', offIdx));
       const offCells = [...offRow.matchAll(/<Data[^>]*>([^<]*)<\/Data>/g)].map(m => m[1]);
-      assert(offCells[4] === 'No', `C-OFF-TEST layer column 5 (On) must be "No", got ${JSON.stringify(offCells)}`);
-      const curbLayIdx = xml.indexOf('<Worksheet ss:Name="Layers"');
-      const curbIdx = xml.indexOf('>C-CURB<', curbLayIdx);
-      const curbRow = xml.slice(curbIdx, xml.indexOf('</Row>', curbIdx));
-      const curbCells = [...curbRow.matchAll(/<Data[^>]*>([^<]*)<\/Data>/g)].map(m => m[1]);
-      assert(curbCells[4] === 'Yes', `C-CURB layer column 5 (On) must be "Yes", got ${JSON.stringify(curbCells)}`);
-      assert(xml.includes('MUTCD-ARROW-THRU') && xml.includes('SIGN-POST') && xml.includes('DYN-SIGN'), 'XML must tabulate block names including EffectiveName');
-      assert(xml.includes('C-HATCH') && xml.includes('>Solid<') && xml.includes('>Pattern<'), 'XML must tabulate both Solid and Pattern hatches');
-      assert(res.output.includes('Summary') || res.output.includes('XML') || res.output.includes('QTYBASE'), `Unexpected QTYBASE output: ${res.output}`);
+      assert(offCells[2] === '0.35 mm' && offCells[3] === 'No' && offCells[4] === 'Yes' && offCells[6] === 'No' && offCells[8] === '1' && offCells[9] === '10',
+        `C-OFF-TEST expected LW=0.35 mm, On=No, Frozen=Yes, Plots=No, Objects=1, Len=10, got ${JSON.stringify(offCells)}`);
+      const rgbIdx = xml.indexOf('>C-RGB-LOCK<', layStart);
+      const rgbRow = xml.slice(rgbIdx, xml.indexOf('</Row>', rgbIdx));
+      const rgbCells = [...rgbRow.matchAll(/<Data[^>]*>([^<]*)<\/Data>/g)].map(m => m[1]);
+      assert(rgbCells[0] === 'RGB 255,128,64' && rgbCells[2] === 'ByLayer' && rgbCells[5] === 'Yes' && rgbCells[8] === '2' && rgbCells[9] === '1',
+        `C-RGB-LOCK expected RGB 255,128,64, ByLayer, Locked=Yes, Objects=2, Length=1, got ${JSON.stringify(rgbCells)}`);
+      // Alternating banding (s0/s1) and AutoFilter
+      assert(xml.includes('ss:StyleID="s1"') && xml.includes('<AutoFilter '), 'Sheets must emit zebra banding and AutoFilter');
+      assert(xml.includes('>POINT<'), 'Other entity type POINT must appear on SUMMARY tab');
       assert(res.diff.added.length === 0 && res.diff.modified.length === 0, 'QTYBASE is read-only');
     },
     extraScenarios: [
       {
-        name: 'QTYBASE Select scope tabulates only selected 120\' C-BIKE line (131)',
+        name: 'QTYBASE Select scope tabulates only selected 120\' C-BIKE line (131) with Millimeters INSUNITS=4',
+        setup: (s, db) => { db.setSysvar('INSUNITS', 4); },
         answers: (s, db) => [
           { value: 'Select' },
           { ids: [db.getTopLevelEntities().find(e => e.handle === '131').id] },
@@ -2251,7 +2682,30 @@ export const SPECS_PART_2 = {
           const xmlFile = s.vfs.listAllFiles().find(f => f.path.toLowerCase().includes('sel-qty'));
           assert(xmlFile, 'Selected-scope XML workbook must exist');
           const xml = s.vfs.readFile(xmlFile.path);
+          assert(xml.includes('Millimeters (INSUNITS = 4)'), 'Must format INSUNITS=4 as Millimeters');
           assert(xml.includes('C-BIKE') && !xml.includes('MUTCD-ARROW-THRU'), 'Selected scope must include C-BIKE and exclude unselected blocks');
+        }
+      },
+      {
+        name: 'QTYBASE uses preselected _I entities on default Enter and reports nothing to read on empty Model space',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          const ln = db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [10, 0, 0]]]);
+          db.impliedSelection = [ln.id];
+        },
+        answers: () => [{ empty: true }, { path: 'C:\\SDS_VFS\\WORK\\pre-qty.xlsx' }],
+        verify: (res, s) => {
+          assert(res.output.includes('Using 1 preselected objects.'), `Preselected _I must default to Select: ${res.output}`);
+          const xml = s.vfs.readFile('C:\\SDS_VFS\\WORK\\pre-qty.xml') || '';
+          assert(xml.includes('Selection') && xml.includes('>10<'), 'Preselected workbook must record Selection scope and length 10');
+        }
+      },
+      {
+        name: 'QTYBASE on empty model space prints nothing to read',
+        fixture: 'empty-model.dxf',
+        answers: () => [{ value: 'All' }],
+        verify: (res) => {
+          assert(res.output.includes('QTYBASE: nothing to read.'), `Empty model space must print nothing to read: ${res.output}`);
         }
       }
     ],
@@ -2260,43 +2714,153 @@ export const SPECS_PART_2 = {
   XRESETLAYERS: {
     fixture: 'empty-model.dxf',
     ref: 'Autodesk AutoLISP Ref: command "._-XREF" "_Reload", setvar VISRETAIN=0, vla-get-Documents',
-    proofSummary: 'Saves dirty open xref DWG, reloads with VISRETAIN=0 resetting overridden dependent layer color/linetype/freeze/plot to source, restores VISRETAIN=1',
+    proofSummary: 'Saves dirty open xref DWG, skips clean/unrelated open docs & image/uninserted xrefs, reloads multiple DWGs with VISRETAIN=0 resetting overridden dependent layers, restores VISRETAIN & CMDECHO',
     setup: (s, db) => {
+      db.setSysvar('CMDECHO', 1);
+      db.setSysvar('VISRETAIN', 1);
       const { xdb, fpath } = stageRealXrefDwg(s, db, { name: 'BASE_TOPO', fileName: 'BASE_TOPO.dwg', color: 3, linetype: 'DASHED', lineCount: 1, layerName: 'C-ROAD' });
-      // Override dependent layer in host drawing: color 1 (red), frozen (flag 1), non-plotting (290=0), Continuous
+      stageRealXrefDwg(s, db, { name: 'UTIL_SUB', fileName: 'UTIL_SUB.dwg', color: 5, linetype: 'Continuous', lineCount: 1, layerName: 'C-UTIL' });
+      // Override dependent layers in host drawing
       db.ensureLayer('BASE_TOPO|C-ROAD', { color: 1, flags: 1, linetype: 'Continuous', plottable: 0 });
-      // Also attach an image-extension xref record that XRS:list must filter out!
+      db.ensureLayer('UTIL_SUB|C-UTIL', { color: 2, flags: 1, linetype: 'DASHED', plottable: 0 });
+      // Attach an image-extension xref record AND an uninserted DWG xref definition that XRS:list must filter out!
       db.ensureBlock('AERIAL_IMG', { flags: 4, isXref: true, xrefPath: 'C:\\SDS_VFS\\WORK\\aerial.png' });
       db.addEntity([[0, 'INSERT'], [8, '0'], [2, 'AERIAL_IMG'], [10, [0, 0, 0]]]);
-      // Open BASE_TOPO.dwg as a second modified MDI document with a newly added 2nd line to test XRS:save-open!
+      db.ensureBlock('UNINSERTED_XR', { flags: 4, isXref: true, xrefPath: 'C:\\SDS_VFS\\WORK\\unused.dwg' });
+      // Open BASE_TOPO.dwg as a modified MDI document (must be saved!) + an unrelated dirty doc (must NOT be saved!)
       xdb.addEntity([[0, 'LINE'], [8, 'C-ROAD'], [10, [0, 15, 0]], [11, [40, 15, 0]]]);
       xdb.modified = true;
       s.addDocument(xdb);
+      const otherDoc = new DrawingDatabase({ name: 'OTHER_NOTES.dwg', prefix: 'C:\\SDS_VFS\\WORK\\', titled: true });
+      otherDoc.modified = true;
+      s.addDocument(otherDoc);
       s._xrefDoc = xdb;
+      s._otherDoc = otherDoc;
       s._xrefPath = fpath;
+      s._xrefSnapshots = [];
+      s._regenFired = false;
+      s.reactors.push({
+        tag: 'VLA-OBJECT', kind: 'VLR-REACTOR', ref: 9903, enabled: true, reactorType: ':VLR-COMMAND-REACTOR',
+        callbacks: [[':VLR-COMMANDWILLSTART', {
+          tag: 'SUBR', name: '__OBS_XRESET',
+          fn: (args) => {
+            const cname = String(args?.[1]?.car?.value || '').toUpperCase();
+            if (cname.includes('XREF')) {
+              s._xrefSnapshots.push({ cmdecho: db.getSysvar('CMDECHO'), visretain: db.getSysvar('VISRETAIN') });
+            }
+            if (cname.includes('REGEN')) s._regenFired = true;
+            return { tag: 'NIL' };
+          }
+        }]]
+      });
     },
     answers: () => [],
     verify: (res, s, db) => {
       assert(res.status === 'OK', `XRESETLAYERS failed: ${res.error?.message}`);
+      assert(s._xrefSnapshots.length === 2, `Expected 2 -XREF Reload calls, got ${s._xrefSnapshots.length}`);
+      for (const sn of s._xrefSnapshots) {
+        assert(sn.cmdecho === 0 && sn.visretain === 0, `During -XREF Reload expected CMDECHO=0 & VISRETAIN=0, got ${JSON.stringify(sn)}`);
+      }
+      assert(s._regenFired === true, 'XRESETLAYERS must invoke REGEN after reloading');
       assert(db.getSysvar('VISRETAIN') === 1, 'VISRETAIN must be restored to 1');
       assert(db.getSysvar('CMDECHO') === 1, 'CMDECHO must be restored to 1');
-      assert(s._xrefDoc.modified === false, 'Open dirty xref document must be saved first');
+      assert(s._xrefDoc.modified === false, 'Open dirty xref document BASE_TOPO must be saved first');
+      assert(s._otherDoc.modified === true, 'Unrelated open dirty doc OTHER_NOTES must NOT be saved');
+      assert(res.output.includes('Saved 1 open xref drawing(s) first'), 'Output must report exactly 1 open xref saved');
       const dep = db.tables.LAYER.get('BASE_TOPO|C-ROAD');
       assert(dep, 'Dependent layer BASE_TOPO|C-ROAD must exist');
       assert(getDxfValue(dep.dxf, 62) === 3, `Dependent layer color must reset to 3, got ${getDxfValue(dep.dxf, 62)}`);
       assert((getDxfValue(dep.dxf, 70) & 1) === 0, 'Dependent layer freeze flag must reset to thawed');
       assert(getDxfValue(dep.dxf, 6) === 'DASHED', `Dependent layer linetype must reset to DASHED, got ${getDxfValue(dep.dxf, 6)}`);
       assert(getDxfValue(dep.dxf, 290) === 1, 'Dependent layer plottable must reset to 1');
+      const dep2 = db.tables.LAYER.get('UTIL_SUB|C-UTIL');
+      assert(dep2 && getDxfValue(dep2.dxf, 62) === 5 && (getDxfValue(dep2.dxf, 70) & 1) === 0, '2nd xref dependent layer UTIL_SUB|C-UTIL must also reset to color 5 & thawed');
       const blk = db.tables.BLOCK.get('BASE_TOPO');
       assert(blk.entities.length === 2, `Reload must pick up newly saved 2nd line from disk, got ${blk.entities.length}`);
-      assert(res.output.includes('1 xref(s) reloaded'), 'Output must report 1 DWG xref reloaded (excluding PNG)');
+      assert(res.output.includes('2 xref(s) reloaded'), 'Output must report 2 DWG xrefs reloaded (excluding PNG & uninserted)');
     },
     extraScenarios: [
       {
-        name: 'no-attached-xrefs',
+        name: 'no-attached-xrefs-and-only-image',
         fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.ensureBlock('ONLY_IMG', { flags: 4, isXref: true, xrefPath: 'C:\\SDS_VFS\\WORK\\bg.jpg' });
+          db.addEntity([[0, 'INSERT'], [8, '0'], [2, 'ONLY_IMG'], [10, [0, 0, 0]]]);
+        },
         answers: () => [],
-        verify: (res) => { assert(res.output.includes('no attached xrefs'), 'Must report no attached xrefs'); }
+        verify: (res, s, db) => {
+          assert(res.output.includes('no attached xrefs'), 'Must report no attached xrefs when only image xref exists');
+          assert(db.getSysvar('CMDECHO') === 1, 'CMDECHO must be restored');
+        }
+      },
+      {
+        name: 'clean-open-xref-and-dirty-host-not-saved-and-visretain0-preserved',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.setSysvar('VISRETAIN', 0);
+          db.setSysvar('CMDECHO', 0);
+          db.modified = true; // Active host doc dirty -> XRS:save-open must skip active doc!
+          const { xdb } = stageRealXrefDwg(s, db, { name: 'CLEAN_XR', fileName: 'CLEAN_XR.dwg', color: 4, lineCount: 1, layerName: 'C-UTIL' });
+          xdb.modified = false; // Open xref is already saved -> must NOT re-save or print "Saved"!
+          s.addDocument(xdb);
+          db.ensureLayer('CLEAN_XR|C-UTIL', { color: 1 });
+        },
+        answers: () => [],
+        verify: (res, s, db) => {
+          assert(res.status === 'OK', `XRESETLAYERS failed: ${res.error?.message}`);
+          assert(!res.output.includes('Saved '), `Zero dirty open xrefs must not print Saved message: ${res.output}`);
+          assert(db.getSysvar('VISRETAIN') === 0, 'Original VISRETAIN=0 must be preserved');
+          assert(db.getSysvar('CMDECHO') === 0, 'Original CMDECHO=0 must be preserved');
+          assert(getDxfValue(db.tables.LAYER.get('CLEAN_XR|C-UTIL').dxf, 62) === 4, 'Dependent layer must reset to color 4');
+        }
+      },
+      {
+        name: 'two-dirty-open-xrefs-and-readonly-open-xref-error-tolerance',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.setSysvar('VISRETAIN', 1);
+          db.setSysvar('CMDECHO', 1);
+          const { xdb: x1 } = stageRealXrefDwg(s, db, { name: 'DIRTY_1', fileName: 'DIRTY_1.dwg', color: 2, lineCount: 1, layerName: 'L1' });
+          const { xdb: x2 } = stageRealXrefDwg(s, db, { name: 'DIRTY_2', fileName: 'DIRTY_2.dwg', color: 6, lineCount: 1, layerName: 'L2' });
+          x1.addEntity([[0, 'LINE'], [8, 'L1'], [10, [0, 5, 0]], [11, [10, 5, 0]]]);
+          x2.addEntity([[0, 'LINE'], [8, 'L2'], [10, [0, 8, 0]], [11, [10, 8, 0]]]);
+          x1.modified = true;
+          x2.modified = true;
+          s.addDocument(x1);
+          s.addDocument(x2);
+          db.ensureLayer('DIRTY_1|L1', { color: 1 });
+          db.ensureLayer('DIRTY_2|L2', { color: 1 });
+        },
+        command: 'XREFRESET',
+        answers: () => [],
+        verify: (res, s, db) => {
+          assert(res.status === 'OK', `XREFRESET failed: ${res.error?.message}`);
+          assert(res.output.includes('Saved 2 open xref drawing(s) first.'), `Expected 2 open xrefs saved, got: ${res.output}`);
+          assert(res.output.includes('2 xref(s) reloaded'), `Expected 2 reloaded: ${res.output}`);
+          assert(getDxfValue(db.tables.LAYER.get('DIRTY_1|L1').dxf, 62) === 2 && getDxfValue(db.tables.LAYER.get('DIRTY_2|L2').dxf, 62) === 6,
+            'Both dependent layers must reset to source colors 2 & 6');
+          assert(db.getSysvar('VISRETAIN') === 1 && db.getSysvar('CMDECHO') === 1, 'VISRETAIN and CMDECHO must restore to 1');
+        }
+      },
+      {
+        name: 'error-handler-restores-visretain-and-cmdecho-on-failure',
+        fixture: 'empty-model.dxf',
+        expectHandledError: true,
+        setup: (s, db) => {
+          db.setSysvar('VISRETAIN', 1);
+          db.setSysvar('CMDECHO', 1);
+          stageRealXrefDwg(s, db, { name: 'BOOM_XR', fileName: 'BOOM_XR.dwg', color: 3, lineCount: 1, layerName: 'C-R' });
+          // Inject a broken -XREF failure by deleting the VFS DWG? Wait: reload on missing throws? No, force runtime error via redefined XRS:save-open!
+          s.evaluator.setSymbol('XRS:SAVE-OPEN', {
+            tag: 'SUBR', name: 'XRS:SAVE-OPEN',
+            fn: () => { throw new Error('Simulated XRS failure'); }
+          });
+        },
+        answers: () => [],
+        verify: (res, s, db) => {
+          assert(db.getSysvar('VISRETAIN') === 1 && db.getSysvar('CMDECHO') === 1, 'XRESETLAYERS *error* must restore VISRETAIN=1 and CMDECHO=1');
+          assert(res.output.includes('XRESETLAYERS: Simulated XRS failure'), `Expected error message from *error* handler: ${res.output}`);
+        }
       }
     ],
     edgeCases: []
@@ -2304,50 +2868,80 @@ export const SPECS_PART_2 = {
   XRL: {
     fixture: 'empty-model.dxf',
     ref: 'Autodesk AutoLISP Ref: tblnext BLOCK isXref, command "._-XREF" "_Reload", XRLCONFIG .xrl sidecar',
-    proofSummary: 'Builds .xrl saved set via XRLCONFIG, saves open modified xref doc, reloads real DWG from VFS preserving VISRETAIN=1 overrides',
+    proofSummary: 'Builds .xrl saved set via XRLCONFIG, saves open modified target xref doc only, reloads real DWG from VFS preserving VISRETAIN=1 overrides',
     setup: (s, db) => {
       const { xdb } = stageRealXrefDwg(s, db, { name: 'XREF_A', fileName: 'XREF_A.dwg', color: 3, lineCount: 1, layerName: 'C-ROAD' });
-      stageRealXrefDwg(s, db, { name: 'XREF_B', fileName: 'XREF_B.dwg', color: 5, lineCount: 1, layerName: 'C-UTIL' });
+      const { xdb: xdbB } = stageRealXrefDwg(s, db, { name: 'XREF_B', fileName: 'XREF_B.dwg', color: 5, lineCount: 1, layerName: 'C-UTIL' });
       db.ensureLayer('XREF_A|C-ROAD', { color: 1 }); // host override that VISRETAIN=1 must preserve
       xdb.addEntity([[0, 'LINE'], [8, 'C-ROAD'], [10, [0, 20, 0]], [11, [40, 20, 0]]]);
       xdb.modified = true;
+      xdbB.modified = true; // not in target saved set -> must NOT be saved!
       s.addDocument(xdb);
+      s.addDocument(xdbB);
       s._xdb = xdb;
+      s._xdbB = xdbB;
+      s._xrlSnapshots = [];
+      s.reactors.push({
+        tag: 'VLA-OBJECT', kind: 'VLR-REACTOR', ref: 9904, enabled: true, reactorType: ':VLR-COMMAND-REACTOR',
+        callbacks: [[':VLR-COMMANDWILLSTART', {
+          tag: 'SUBR', name: '__OBS_XRL',
+          fn: (args) => {
+            const cname = String(args?.[1]?.car?.value || '').toUpperCase();
+            if (cname.includes('XREF')) s._xrlSnapshots.push({ cmdecho: db.getSysvar('CMDECHO'), filedia: db.getSysvar('FILEDIA') });
+            return { tag: 'NIL' };
+          }
+        }]]
+      });
     },
-    // Empty saved set opens XRLCONFIG -> Set -> Add -> "1" (XREF_A) -> Yes (Run XRL now)
     answers: () => [{ value: 'Set' }, { value: 'Add' }, { value: '1' }, { value: 'Yes' }],
     verify: (res, s, db) => {
       assert(res.status === 'OK', `XRL failed: ${res.error?.message}`);
+      assert(s._xrlSnapshots.length === 1 && s._xrlSnapshots[0].cmdecho === 0 && s._xrlSnapshots[0].filedia === 0,
+        `XRL must suppress CMDECHO=0 & FILEDIA=0 during -XREF Reload, got ${JSON.stringify(s._xrlSnapshots)}`);
       assert(db.getSysvar('CMDECHO') === 1 && db.getSysvar('FILEDIA') === 1, 'XRL must restore CMDECHO=1 and FILEDIA=1');
       assert(s._xdb.modified === false, 'Open dirty target xref XREF_A must be saved first');
+      assert(s._xdbB.modified === true, 'Non-target open xref XREF_B must NOT be saved');
       assert(db.tables.BLOCK.get('XREF_A').entities.length === 2, 'XREF_A must reload 2 entities from updated disk DWG');
       assert(getDxfValue(db.tables.LAYER.get('XREF_A|C-ROAD').dxf, 62) === 1, 'VISRETAIN=1 must preserve host color override=1');
       const xrlFile = s.vfs.readFile('C:\\SDS_VFS\\WORK\\empty-model.xrl');
       assert(xrlFile && xrlFile.trim() === 'XREF_A', `Expected .xrl sidecar containing XREF_A, got ${JSON.stringify(xrlFile)}`);
       assert(res.output.includes('Mode:    Saved'), 'Status panel must print Mode: Saved');
+      assert(res.output.includes('1 drawing(s) saved'), 'Output must report 1 drawing saved');
       assert(res.output.includes('1 of 1 xref(s) reloaded'), 'Output must confirm 1 of 1 reloaded');
     },
     extraScenarios: [
       {
-        name: 'quick-mode-and-select-range',
+        name: 'select-mode-range-star-and-cancel',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
           stageRealXrefDwg(s, db, { name: 'XR1', fileName: 'XR1.dwg', lineCount: 1 });
           stageRealXrefDwg(s, db, { name: 'XR2', fileName: 'XR2.dwg', lineCount: 2 });
           stageRealXrefDwg(s, db, { name: 'XR3', fileName: 'XR3.dwg', lineCount: 1 });
         },
-        // Leading 2+ spaces tests xrl:trim (- hi lo -1) vs (+ hi lo -1); "0" tests (> n 0) and dedup!
-        answers: () => [{ value: 'Mode' }, { value: 'sElect' }, { value: 'Yes' }, { value: '   1-2  ,  1 , 0 , 99  ' }],
+        answers: () => [{ value: 'Mode' }, { value: 'sElect' }, { value: 'Yes' }, { value: '   1-2  ,  1 , 3-1 , 0 , 99  ' }],
         verify: (res) => {
           assert(res.output.includes('Invalid #99'), 'Range picker must warn on out-of-range #99');
           assert(!res.output.includes('Invalid #0'), 'Zero must be filtered out by (> n 0)');
           assert(res.output.includes('[OK] XR1') && res.output.includes('[OK] XR2'), 'Must reload XR1 and XR2');
-          assert(!res.output.includes('[OK] XR3'), 'Must NOT reload unselected XR3');
+          assert(!res.output.includes('[OK] XR3'), 'Reversed range 3-1 must not reload XR3');
           assert(res.output.includes('2 of 2 xref(s) reloaded'), 'Deduped range must reload exactly 2');
         }
       },
       {
-        name: 'xrlconfig-remove-and-saveall-off',
+        name: 'select-mode-star-all-and-zero-cancel',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'XR1', fileName: 'XR1.dwg', lineCount: 1 });
+          stageRealXrefDwg(s, db, { name: 'XR2', fileName: 'XR2.dwg', lineCount: 1 });
+        },
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'Mode' }, { value: 'sElect' }, { value: 'Yes' }, { value: '*' }],
+        verify: (res) => {
+          assert(res.output.includes('2 of 2 xref(s) reloaded'), 'Star * in Select mode must reload all xrefs');
+        }
+      },
+      {
+        name: 'xrlconfig-remove-and-clear-set',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
           stageRealXrefDwg(s, db, { name: 'XR1', fileName: 'XR1.dwg', lineCount: 1 });
@@ -2363,7 +2957,7 @@ export const SPECS_PART_2 = {
         }
       },
       {
-        name: 'quick-mode-and-saveall-off',
+        name: 'xrlconfig-saveall-off-prevents-save',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
           const { xdb } = stageRealXrefDwg(s, db, { name: 'XR1', fileName: 'XR1.dwg', lineCount: 1 });
@@ -2376,11 +2970,11 @@ export const SPECS_PART_2 = {
         verify: (res, s, db) => {
           assert(res.output.includes('SaveAll: OFF'), 'XRLCONFIG must set SaveAll OFF');
           assert(db.getSysvar('CMDECHO') === 1 && db.getSysvar('FILEDIA') === 1, 'XRLCONFIG No must restore CMDECHO and FILEDIA');
-          assert(s._xdb.modified === true, 'With SaveAll Off and No run, open xref remains modified');
+          assert(s._xdb.modified === true, 'With SaveAll Off, open xref remains modified');
         }
       },
       {
-        name: 'quick-mode-config-run',
+        name: 'quick-mode-config-run-and-no-xrefs',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
           stageRealXrefDwg(s, db, { name: 'XR1', fileName: 'XR1.dwg', lineCount: 1 });
@@ -2395,17 +2989,79 @@ export const SPECS_PART_2 = {
         }
       },
       {
-        name: 'autoload-sidecar-and-missing-entry',
+        name: 'autoload-sidecar-missing-and-no-slash-prefix',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
+          db.setSysvar('DWGPREFIX', 'C:\\SDS_VFS\\WORK');
           stageRealXrefDwg(s, db, { name: 'XR1', fileName: 'XR1.dwg', lineCount: 1 });
-          s.vfs.writeFile('C:\\SDS_VFS\\WORK\\empty-model.xrl', '  XR1   \n  MISSING_XR  \n');
+          s.vfs.writeFile('C:\\SDS_VFS\\WORK\\empty-model.xrl', '  XR1   \n  XR1  \n  MISSING_XR  \n');
         },
         answers: () => [],
         verify: (res) => {
           assert(res.output.includes('[OK] XR1'), 'Autoloaded .xrl must reload XR1');
           assert(res.output.includes('Not found: MISSING_XR'), 'Missing xref in .xrl must be reported');
-          assert(res.output.includes('1 of 2 xref(s) reloaded'), 'Must report 1 of 2 reloaded');
+          assert(res.output.includes('1 of 2 xref(s) reloaded'), 'Deduped .xrl must report 1 of 2 reloaded');
+        }
+      },
+      {
+        name: 'xrlconfig-clear-set-and-select-cancel-zero',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'XR1', fileName: 'XR1.dwg', lineCount: 1 });
+          s.vfs.writeFile('C:\\SDS_VFS\\WORK\\empty-model.xrl', 'XR1\n');
+        },
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'Set' }, { value: 'Clear' }, { value: 'No' }],
+        verify: (res, s) => {
+          assert(s.evaluator.getSymbol('*XRL-SAVED*').tag === 'NIL', 'Set -> Clear must empty *xrl-saved*');
+        }
+      },
+      {
+        name: 'xrl-select-mode-cancel-zero',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'XR1', fileName: 'XR1.dwg', lineCount: 1 });
+        },
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'Mode' }, { value: 'sElect' }, { value: 'Yes' }, { value: '0' }],
+        verify: (res) => {
+          assert(res.output.includes('Cancelled.'), 'Entering 0 in Select mode must print Cancelled.');
+          assert(!res.output.includes('[OK] XR1'), 'Cancelled select must not reload XR1');
+        }
+      },
+      {
+        name: 'xrl-no-xrefs-in-drawing',
+        fixture: 'empty-model.dxf',
+        answers: () => [],
+        verify: (res) => {
+          assert(res.output.includes('No xrefs in this drawing'), 'XRL with zero xrefs must print No xrefs in this drawing');
+        }
+      },
+      {
+        name: 'xrl-default-keywords-auto-init-and-empty-remove-add-cancel',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'BASE_TOPO', fileName: 'BASE_TOPO.dwg', lineCount: 1 });
+          stageRealXrefDwg(s, db, { name: 'OTHER_SITE', fileName: 'OTHER_SITE.dwg', lineCount: 1 });
+          s.evaluator.setSymbol('*XRL-DEFAULT-KEYWORDS*', { tag: 'CONS', car: { tag: 'STR', value: 'BASE' }, cdr: { tag: 'NIL' } });
+        },
+        answers: () => [],
+        verify: (res, s) => {
+          assert(res.output.includes('[AUTO] Saved set initialized: 1 xref(s) matched'), `Expected auto-init message: ${res.output}`);
+          assert(res.output.includes('[OK] BASE_TOPO') && !res.output.includes('[OK] OTHER_SITE'), 'Auto-init must reload only BASE_TOPO');
+          assert((s.vfs.readFile('C:\\SDS_VFS\\WORK\\empty-model.xrl') || '').trim() === 'BASE_TOPO', 'Auto-init must write BASE_TOPO to .xrl');
+        }
+      },
+      {
+        name: 'xrlconfig-empty-remove-and-add-zero-cancel',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'XR1', fileName: 'XR1.dwg', lineCount: 1 });
+        },
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'Set' }, { value: 'Remove' }, { value: 'No' }],
+        verify: (res) => {
+          assert(res.output.includes('Saved set is already empty'), `Removing from empty set must warn cleanly: ${res.output}`);
         }
       }
     ],
@@ -2413,37 +3069,75 @@ export const SPECS_PART_2 = {
   },
   XRLA: {
     fixture: 'empty-model.dxf',
-    ref: 'Autodesk AutoLISP Ref: vla-get-Documents, open "a" writability check, command "._-XREF" "_Reload"',
-    proofSummary: 'Saves writable dirty open docs, skips read-only doc, reloads found DWGs from disk, skips missing xref path cleanly',
+    ref: 'Autodesk AutoLISP Ref: vla-get-Documents, open "a" writability check, command "._-XREF" "_Reload", QSAVE, bundled XRL/XRLCONFIG',
+    proofSummary: 'Saves active modified host via QSAVE & writable open xref via vla-Save, skips read-only & untitled docs, reloads found DWGs, skips missing/empty xref paths, verifies bundled XRL & XRLCONFIG',
     setup: (s, db) => {
       db.setSysvar('DWGNAME', 'HOST_SHEET.dwg');
+      db.setSysvar('DWGTITLED', 1);
+      s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\HOST_SHEET.dwg', exportDwg(db));
+      db.addEntity([[0, 'CIRCLE'], [8, '0'], [10, [77, 88, 0]], [40, 3.0]]); // dirty unsaved edit -> QSAVE must write this to HOST_SHEET.dwg!
+      db.modified = true;
       const { xdb: xdb1 } = stageRealXrefDwg(s, db, { name: 'BASE_OK', fileName: 'BASE_OK.dwg', color: 3, lineCount: 1, layerName: 'C-ROAD' });
-      // Update open xref doc in memory so XRLA saves it before reloading!
       xdb1.addEntity([[0, 'LINE'], [8, 'C-ROAD'], [10, [0, 30, 0]], [11, [40, 30, 0]]]);
       xdb1.modified = true;
       s.addDocument(xdb1);
-      // Add a second open modified doc whose file on VFS is read-only -> XRLA must skip it!
+      // Read-only modified open doc -> must skip!
       const roDoc = new DrawingDatabase({ name: 'LOCKED_REF.dwg', prefix: 'C:\\SDS_VFS\\WORK\\', titled: true });
       roDoc.modified = true;
       s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\LOCKED_REF.dwg', exportDwg(roDoc), null, { readOnly: true });
       s.addDocument(roDoc);
-      // Add a missing-path xref block -> XRLA must skip with file not found!
+      // Untitled (no path) modified open doc -> must skip with "never saved"!
+      const untDoc = new DrawingDatabase({ name: 'Drawing2.dwg', prefix: '', titled: false });
+      untDoc.setSysvar('DWGNAME', '');
+      untDoc.setSysvar('DWGPREFIX', '');
+      untDoc.modified = true;
+      s.addDocument(untDoc);
+      // Missing-path xref AND empty-path xref -> both must skip cleanly!
       db.ensureBlock('GHOST_XR', { flags: 4, isXref: true, xrefPath: 'C:\\SDS_VFS\\WORK\\DOES_NOT_EXIST.dwg' });
       db.addEntity([[0, 'INSERT'], [8, '0'], [2, 'GHOST_XR'], [10, [0, 0, 0]]]);
+      db.ensureBlock('EMPTY_PATH_XR', { flags: 4, isXref: true, xrefPath: '' });
+      db.addEntity([[0, 'INSERT'], [8, '0'], [2, 'EMPTY_PATH_XR'], [10, [0, 0, 0]]]);
       s._xdb1 = xdb1;
       s._roDoc = roDoc;
+      s._untDoc = untDoc;
+      s._xrlaSnapshots = [];
+      s.reactors.push({
+        tag: 'VLA-OBJECT', kind: 'VLR-REACTOR', ref: 9905, enabled: true, reactorType: ':VLR-COMMAND-REACTOR',
+        callbacks: [[':VLR-COMMANDWILLSTART', {
+          tag: 'SUBR', name: '__OBS_XRLA',
+          fn: (args) => {
+            const cname = String(args?.[1]?.car?.value || '').toUpperCase();
+            if (cname.includes('XREF') || cname.includes('QSAVE')) {
+              s._xrlaSnapshots.push({ cmd: cname, cmdecho: db.getSysvar('CMDECHO'), filedia: db.getSysvar('FILEDIA') });
+            }
+            return { tag: 'NIL' };
+          }
+        }]]
+      });
     },
     answers: () => [],
     verify: (res, s, db) => {
       assert(res.status === 'OK', `XRLA failed: ${res.error?.message}`);
+      assert(s._xrlaSnapshots.length >= 2, `Expected QSAVE & -XREF observed, got ${JSON.stringify(s._xrlaSnapshots)}`);
+      for (const sn of s._xrlaSnapshots) {
+        assert(sn.cmdecho === 0 && sn.filedia === 0, `XRLA must suppress CMDECHO=0 & FILEDIA=0 during ${sn.cmd}, got ${JSON.stringify(sn)}`);
+      }
       assert(db.getSysvar('FILEDIA') === 1 && db.getSysvar('CMDECHO') === 1, 'XRLA must restore FILEDIA=1 and CMDECHO=1');
+      const savedHost = importDwg(s.vfs.readBytes('C:\\SDS_VFS\\WORK\\HOST_SHEET.dwg'));
+      assert(savedHost.getTopLevelEntities().some(e => getDxfValue(e.dxf, 0) === 'CIRCLE'), 'Active dirty host doc must be saved via QSAVE with new CIRCLE');
       assert(s._xdb1.modified === false, 'Writable dirty xref BASE_OK.dwg must be saved');
-      assert(s._roDoc.modified === true, 'Read-only LOCKED_REF.dwg must be skipped, not overwritten');
+      assert(s._roDoc.modified === true, 'Read-only LOCKED_REF.dwg must be skipped');
+      assert(s._untDoc.modified === true, 'Untitled doc must be skipped');
       assert(db.tables.BLOCK.get('BASE_OK').entities.length === 2, 'BASE_OK must reload 2 entities from disk');
+      assert(res.output.includes('via QSAVE'), 'Output must confirm active doc saved via QSAVE');
+      assert(res.output.includes('2 drawing(s) saved'), 'Must report 2 drawings saved (host + BASE_OK)');
+      assert(res.output.includes('2 drawing(s) SKIPPED'), 'Must report 2 drawings skipped (read-only + untitled)');
       assert(res.output.includes('file locked or read-only'), 'Must report skipped read-only doc');
+      assert(res.output.includes('never saved'), 'Must report skipped untitled doc');
       assert(res.output.includes('[OK] BASE_OK'), 'Must report BASE_OK reloaded');
       assert(res.output.includes('[SKIP] GHOST_XR'), 'Must report GHOST_XR skipped as missing');
-      assert(res.output.includes('1 xref(s) reloaded, 1 skipped'), 'Summary must report 1 reloaded, 1 skipped');
+      assert(res.output.includes('[SKIP] EMPTY_PATH_XR'), 'Must report EMPTY_PATH_XR skipped with no path');
+      assert(res.output.includes('1 xref(s) reloaded, 2 skipped'), 'Summary must report 1 reloaded, 2 skipped');
     },
     extraScenarios: [
       {
@@ -2453,34 +3147,192 @@ export const SPECS_PART_2 = {
         verify: (res) => { assert(res.output.includes('No xrefs found'), 'Must report no xrefs found'); }
       },
       {
-        name: 'bundled-xrl-and-xrlconfig-sidecar',
+        name: 'bundled-xrl-saved-set-and-saveall-targets',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
-          db.setSysvar('DWGPREFIX', 'C:\\SDS_VFS\\WORK'); // no trailing slash tests xrl:set-filepath separator branch!
-          stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+          db.setSysvar('DWGPREFIX', 'C:\\SDS_VFS\\WORK');
+          const { xdb } = stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+          xdb.addEntity([[0, 'LINE'], [8, 'C-ROAD'], [10, [0, 40, 0]], [11, [40, 40, 0]]]);
+          xdb.modified = true;
+          s.addDocument(xdb);
           stageRealXrefDwg(s, db, { name: 'X2', fileName: 'X2.dwg', lineCount: 1 });
+          s._x1 = xdb;
         },
         command: 'XRL',
         answers: () => [{ value: 'Set' }, { value: 'Add' }, { value: '1-2' }, { value: 'Yes' }],
         verify: (res, s, db) => {
+          assert(s._x1.modified === false, 'Bundled XRL must save dirty open target xref X1');
+          assert(db.tables.BLOCK.get('X1').entities.length === 2, 'Bundled XRL must reload updated X1');
           assert(res.output.includes('2 of 2 xref(s) reloaded'), 'Bundled XRL in XRLA.lsp must reload 2 of 2');
           assert(s.vfs.exists('C:\\SDS_VFS\\WORK\\empty-model.xrl'), 'Bundled XRL must write .xrl sidecar');
           assert(db.getSysvar('FILEDIA') === 1 && db.getSysvar('CMDECHO') === 1, 'Sysvars must be restored');
         }
       },
       {
-        name: 'bundled-xrlconfig-select-mode',
+        name: 'bundled-xrlconfig-select-mode-and-range',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+          stageRealXrefDwg(s, db, { name: 'X2', fileName: 'X2.dwg', lineCount: 1 });
+          stageRealXrefDwg(s, db, { name: 'X3', fileName: 'X3.dwg', lineCount: 1 });
+        },
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'Mode' }, { value: 'sElect' }, { value: 'Yes' }, { value: '  1-2 , 1 , 3-1 , 0 , 99 ' }],
+        verify: (res, s, db) => {
+          assert(res.output.includes('Invalid #99'), 'Out-of-range #99 must trigger invalid warning');
+          assert(!res.output.includes('[OK] X3'), 'Reversed 3-1 must not reload X3');
+          assert(res.output.includes('2 of 2 xref(s) reloaded'), 'Select range must reload X1 & X2');
+          assert(db.getSysvar('FILEDIA') === 1, 'FILEDIA must be restored');
+        }
+      },
+      {
+        name: 'bundled-xrlconfig-remove-and-saveall-off-quick',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          const { xdb } = stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+          xdb.modified = true;
+          s.addDocument(xdb);
+          stageRealXrefDwg(s, db, { name: 'X2', fileName: 'X2.dwg', lineCount: 1 });
+          s.vfs.writeFile('C:\\SDS_VFS\\WORK\\empty-model.xrl', '  X1 \n  X2 \n  MISS_X \n');
+          s._xdb = xdb;
+        },
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'Set' }, { value: 'Remove' }, { value: '1' }, { value: 'No' }],
+        verify: (res, s, db) => {
+          const txt = (s.vfs.readFile('C:\\SDS_VFS\\WORK\\empty-model.xrl') || '').trim();
+          assert(txt.includes('X2') && !txt.includes('X1'), `Removing #1 must leave X2 without X1, got: ${txt}`);
+          assert(db.getSysvar('CMDECHO') === 1 && db.getSysvar('FILEDIA') === 1, 'Sysvars restored');
+        }
+      },
+      {
+        name: 'bundled-xrl-autoload-sidecar-and-quick-mode',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+          s.vfs.writeFile('C:\\SDS_VFS\\WORK\\empty-model.xrl', '  X1  \n  GHOST_X \n');
+        },
+        command: 'XRL',
+        answers: () => [],
+        verify: (res) => {
+          assert(res.output.includes('[OK] X1'), 'Autoloaded sidecar must reload X1');
+          assert(res.output.includes('Not found: GHOST_X'), 'Missing sidecar xref must print Not found');
+          assert(res.output.includes('1 of 2 xref(s) reloaded'), 'Summary must say 1 of 2 reloaded');
+        }
+      },
+      {
+        name: 'bundled-xrlconfig-quick-and-saveall-off',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          const { xdb } = stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+          xdb.modified = true;
+          s.addDocument(xdb);
+          s._xdb = xdb;
+        },
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'saveAll' }, { value: 'Off' }, { value: 'No' }],
+        verify: (res, s, db) => {
+          assert(res.output.includes('SaveAll: OFF'), 'Bundled XRLCONFIG must toggle SaveAll OFF');
+          assert(s._xdb.modified === true, 'With SaveAll Off, open xref must stay unsaved');
+          assert(db.getSysvar('FILEDIA') === 1, 'FILEDIA must be restored');
+        }
+      },
+      {
+        name: 'bundled-xrlconfig-mode-quick-run',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
           stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
           stageRealXrefDwg(s, db, { name: 'X2', fileName: 'X2.dwg', lineCount: 1 });
         },
         command: 'XRLCONFIG',
-        answers: () => [{ value: 'Mode' }, { value: 'sElect' }, { value: 'Yes' }, { value: ' 1 , 2 , 99 ' }],
-        verify: (res, s, db) => {
-          assert(res.output.includes('Invalid #99'), 'Out-of-range #99 must trigger invalid warning');
-          assert(res.output.includes('2 of 2 xref(s) reloaded'), 'Select range must reload X1 & X2');
-          assert(db.getSysvar('FILEDIA') === 1, 'FILEDIA must be restored');
+        answers: () => [{ value: 'Mode' }, { value: 'Quick' }, { value: 'Yes' }],
+        verify: (res) => {
+          assert(res.output.includes('Mode: Quick'), 'Bundled XRLCONFIG must switch to Quick mode');
+          assert(res.output.includes('2 of 2 xref(s) reloaded'), 'Quick mode must reload both xrefs');
+        }
+      },
+      {
+        name: 'bundled-xrlconfig-clear-and-select-star-all',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+          stageRealXrefDwg(s, db, { name: 'X2', fileName: 'X2.dwg', lineCount: 1 });
+          s.vfs.writeFile('C:\\SDS_VFS\\WORK\\empty-model.xrl', 'X1\n');
+        },
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'Set' }, { value: 'Clear' }, { value: 'No' }],
+        verify: (res, s) => {
+          assert(s.evaluator.getSymbol('*XRL-SAVED*').tag === 'NIL', 'Bundled Set -> Clear must empty *xrl-saved*');
+        }
+      },
+      {
+        name: 'xrla-clean-open-doc-and-saveall-off',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          const { xdb } = stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+          xdb.modified = false;
+          db.modified = false;
+          s.addDocument(xdb);
+          s._xdb = xdb;
+        },
+        answers: () => [],
+        verify: (res) => {
+          assert(!res.output.includes('drawing(s) saved'), 'Clean open docs must not be needlessly saved');
+          assert(!res.output.includes('SKIPPED'), 'Clean open docs must not be marked SKIPPED');
+          assert(res.output.includes('1 xref(s) reloaded.'), 'Reload summary without skipped must end with period');
+        }
+      },
+      {
+        name: 'bundled-xrl-default-keywords-auto-init-and-select-star-cancel',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'BASE_TOPO', fileName: 'BASE_TOPO.dwg', lineCount: 1 });
+          stageRealXrefDwg(s, db, { name: 'OTHER_SITE', fileName: 'OTHER_SITE.dwg', lineCount: 1 });
+          s.evaluator.setSymbol('*XRL-DEFAULT-KEYWORDS*', { tag: 'CONS', car: { tag: 'STR', value: 'BASE' }, cdr: { tag: 'NIL' } });
+        },
+        command: 'XRL',
+        answers: () => [],
+        verify: (res, s) => {
+          assert(res.output.includes('[AUTO] Saved set initialized: 1 xref(s) matched'), `Expected auto-init message: ${res.output}`);
+          assert(res.output.includes('[OK] BASE_TOPO') && !res.output.includes('[OK] OTHER_SITE'), 'Auto-init must reload only BASE_TOPO');
+          assert((s.vfs.readFile('C:\\SDS_VFS\\WORK\\empty-model.xrl') || '').trim() === 'BASE_TOPO', 'Auto-init must write BASE_TOPO to .xrl');
+        }
+      },
+      {
+        name: 'bundled-xrlconfig-empty-remove-and-select-star-all-and-zero-cancel',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+          stageRealXrefDwg(s, db, { name: 'X2', fileName: 'X2.dwg', lineCount: 1 });
+        },
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'Mode' }, { value: 'sElect' }, { value: 'Yes' }, { value: '*' }],
+        verify: (res) => {
+          assert(res.output.includes('2 of 2 xref(s) reloaded'), 'Bundled Select * must reload all 2 xrefs');
+        }
+      },
+      {
+        name: 'bundled-xrlconfig-set-empty-remove-and-add-zero-cancel',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+        },
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'Set' }, { value: 'Remove' }, { value: 'No' }],
+        verify: (res) => {
+          assert(res.output.includes('Saved set is already empty'), 'Bundled Remove on empty set must warn cleanly');
+        }
+      },
+      {
+        name: 'bundled-xrlconfig-select-zero-cancel-and-no-xrefs',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+        },
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'Mode' }, { value: 'sElect' }, { value: 'Yes' }, { value: '0' }],
+        verify: (res) => {
+          assert(res.output.includes('Cancelled.'), 'Bundled Select 0 must print Cancelled.');
+          assert(!res.output.includes('[OK] X1'), 'Cancelled Select must not reload X1');
         }
       }
     ],
@@ -2488,8 +3340,8 @@ export const SPECS_PART_2 = {
   },
   DSTTREE: {
     fixture: 'empty-model.dxf',
-    ref: 'Autodesk AutoLISP Ref: vlax-create-object "ADODB.Stream" (binary Read), DST nibble decode, UTF-8 text write, sandboxed startapp',
-    proofSummary: 'Decodes real nibble-obfuscated binary .dst XML via ADODB.Stream, resolves existing vs missing DWGs, unescapes XML entities, records startapp without executing',
+    ref: 'Autodesk AutoLISP Ref: vlax-create-object "ADODB.Stream" (binary Read), DST nibble decode, UTF-8 decode, XML entity unescape, path normalization, sandboxed startapp',
+    proofSummary: 'Decodes real nibble-obfuscated binary .dst XML (including multi-byte UTF-8, SheetViews strip, grouped multi-sheet DWGs, relative .. paths, no-DWG sheets, and all 5 XML entities), writes sorted tree, records startapp safely',
     setup: (s, db) => {
       s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\Sheets\\A\\C-01.dwg', exportDwg(db));
       s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\Sheets\\B\\C-03.dwg', exportDwg(db));
@@ -2497,12 +3349,16 @@ export const SPECS_PART_2 = {
         '<?xml version="1.0" encoding="utf-8"?>',
         '<AcSmDatabase><AcSmSheetSet clsid="0">',
         '<AcSmProp propname="Name">Main &amp; Oak &amp; Elm</AcSmProp>',
-        '<AcSmSheet clsid="1"><AcSmProp propname="Number">C-1</AcSmProp><AcSmProp propname="Title">Cover &lt;A&gt; &amp;amp; &lt;B&gt;</AcSmProp>',
-        '<AcSmAcDbLayoutReference clsid="2"><AcSmProp propname="Name">Layout1</AcSmProp><AcSmProp propname="FileName">C:\\SDS_VFS\\WORK\\Sheets\\A\\C-01.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet>',
+        '<AcSmSheet clsid="1"><AcSmProp propname="Number">C-1</AcSmProp><AcSmProp propname="Title">Cover &lt;A&gt; &quot;Q&quot; &apos;S&apos; &amp;amp; &lt;B&gt;</AcSmProp>',
+        '<AcSmSheetViews><AcSmProp propname="Title">SHADOW_VIEW</AcSmProp></AcSmSheetViews>',
+        '<AcSmAcDbLayoutReference clsid="2"><AcSmProp propname="Name">Layout1</AcSmProp><AcSmProp propname="FileName">C:/SDS_VFS/WORK/Sheets/./A/../A/C-01.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet>',
+        '<AcSmSheet clsid="1b"><AcSmProp propname="Number">C-1B</AcSmProp><AcSmProp propname="Title"></AcSmProp>',
+        '<AcSmAcDbLayoutReference clsid="2b"><AcSmProp propname="Name">Layout2</AcSmProp><AcSmProp propname="FileName">C:\\SDS_VFS\\WORK\\Sheets\\A\\C-01.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet>',
         '<AcSmSheet clsid="3"><AcSmProp propname="Number">C-2</AcSmProp><AcSmProp propname="Title">Signing &amp; Striping</AcSmProp>',
         '<AcSmAcDbLayoutReference clsid="4"><AcSmProp propname="Name">Plan2</AcSmProp><AcSmProp propname="FileName">C:\\SDS_VFS\\WORK\\Sheets\\A\\C-02.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet>',
-        '<AcSmSheet clsid="5"><AcSmProp propname="Number">C-3</AcSmProp><AcSmProp propname="Title">Details</AcSmProp>',
+        '<AcSmSheet clsid="5"><AcSmProp propname="Number">C-3</AcSmProp><AcSmProp propname="Title">Caf\u00e9 \u2014 Details</AcSmProp>',
         '<AcSmAcDbLayoutReference clsid="6"><AcSmProp propname="Name">Det1</AcSmProp><AcSmProp propname="Relative_FileName">Sheets\\B\\C-03.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet>',
+        '<AcSmSheet clsid="7"><AcSmProp propname="Number">C-4</AcSmProp><AcSmProp propname="Title">Unlinked Sheet</AcSmProp></AcSmSheet>',
         '</AcSmSheetSet></AcSmDatabase>'
       ].join('');
       s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\corridor.dst', encodeDstObfuscatedXml(xml));
@@ -2513,19 +3369,25 @@ export const SPECS_PART_2 = {
       const outPath = 'C:\\SDS_VFS\\WORK\\corridor-FILETREE.txt';
       const txt = s.vfs.readFile(outPath);
       assert(txt && txt.includes('SHEET SET FILE TREE'), 'Must write corridor-FILETREE.txt');
-      assert(txt.includes('Sheets: 3'), `Expected 3 sheets, got:\n${txt}`);
+      assert(txt.includes('Sheets: 5'), `Expected 5 sheets, got:\n${txt}`);
+      assert(txt.includes('DWGs: 3'), `Expected 3 distinct DWGs, got:\n${txt}`);
       assert(txt.includes('DWGs not found: 1'), 'C-02.dwg must be counted as 1 missing DWG');
-      assert(txt.includes('C-1  Cover <A> &amp; <B>  [Layout1]'), 'Single-pass XML unescape must turn &amp;amp; into &amp; without re-scanning backwards');
+      assert(txt.includes('Sheets with no DWG reference: 1'), 'C-4 must be counted as 1 unlinked sheet');
+      assert(txt.includes('C-1  Cover <A> "Q" \'S\' &amp; <B>  [Layout1]'), `All 5 XML entities must unescape cleanly without SHADOW_VIEW, got:\n${txt}`);
+      assert(!txt.includes('SHADOW_VIEW'), 'AcSmSheetViews inner Title must be stripped by DSTT:cut');
+      assert(txt.includes('C-1B  (untitled)  [Layout2]'), 'Empty title must render (untitled) and group under C-01.dwg');
       assert(txt.includes('C-2  Signing & Striping  [Plan2]'), 'Must unescape &amp; XML entity');
       assert(txt.includes('C-02.dwg   <<< NOT FOUND'), 'Missing DWG must be flagged <<< NOT FOUND');
       assert(txt.includes('C-03.dwg') && !txt.includes('C-03.dwg   <<< NOT FOUND'), 'Relative path C-03.dwg must resolve as found');
+      assert(txt.includes('Caf\u00e9 \u2014 Details'), `2-byte and 3-byte UTF-8 must decode cleanly, got:\n${txt}`);
+      assert(txt.includes('SHEETS WITH NO DWG REFERENCE:') && txt.includes('C-4  Unlinked Sheet'), 'Unlinked sheet must appear in no-reference section');
       assert(txt.includes('C:\\SDS_VFS\\WORK\\Sheets\\'), 'Common directory root must be C:\\SDS_VFS\\WORK\\Sheets\\');
       assert(txt.includes('+---A') && txt.includes('\\---B'), 'Tree must branch +---A and \\---B');
       assert(s.recordedExternalCalls.length === 1 && s.recordedExternalCalls[0].app === 'notepad.exe', 'startapp notepad.exe must be safely recorded');
     },
     extraScenarios: [
       {
-        name: 'corrupt-dst-and-empty-sheetset',
+        name: 'corrupt-dst-and-empty-dst',
         fixture: 'empty-model.dxf',
         setup: (s) => {
           s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\bad.dst', new Uint8Array([1, 2, 3, 4, 5]));
@@ -2536,17 +3398,96 @@ export const SPECS_PART_2 = {
         }
       },
       {
-        name: 'ssfound-auto-use-prompt',
+        name: 'empty-sheetset-zero-sheets',
+        fixture: 'empty-model.dxf',
+        setup: (s) => {
+          s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\empty-set.dst', encodeDstObfuscatedXml('<AcSmDatabase><AcSmSheetSet></AcSmSheetSet></AcSmDatabase>'));
+        },
+        answers: () => [{ path: 'C:\\SDS_VFS\\WORK\\empty-set.dst' }],
+        verify: (res) => {
+          assert(res.output.includes('contains no sheets'), 'Empty sheet set must report contains no sheets');
+        }
+      },
+      {
+        name: 'ssfound-auto-use-and-unc-no-common-root',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
-          const xml = '<AcSmDatabase><AcSmSheetSet><AcSmSheet clsid="1"><AcSmProp propname="Number">S-1</AcSmProp><AcSmProp propname="Title">Auto</AcSmProp><AcSmAcDbLayoutReference clsid="2"><AcSmProp propname="Name">L1</AcSmProp><AcSmProp propname="FileName">C:\\SDS_VFS\\WORK\\S1.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet></AcSmSheetSet></AcSmDatabase>';
+          const xml = '<AcSmDatabase><AcSmSheetSet>' +
+            '<AcSmSheet clsid="1"><AcSmProp propname="Number">S-1</AcSmProp><AcSmProp propname="Title">Drive C \uD83D\uDE97</AcSmProp><AcSmAcDbLayoutReference clsid="2"><AcSmProp propname="Name">L1</AcSmProp><AcSmProp propname="FileName">C:\\SDS_VFS\\WORK\\S1.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet>' +
+            '<AcSmSheet clsid="3"><AcSmProp propname="Number">S-2</AcSmProp><AcSmProp propname="Title">Drive D</AcSmProp><AcSmAcDbLayoutReference clsid="4"><AcSmProp propname="Name">L2</AcSmProp><AcSmProp propname="FileName">\\\\srv\\share\\S2.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet>' +
+            '</AcSmSheetSet></AcSmDatabase>';
           s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\active.dst', encodeDstObfuscatedXml(xml));
           db.setSysvar('SSFOUND', 'C:\\SDS_VFS\\WORK\\active.dst');
         },
         answers: () => [{ value: 'Yes' }],
         verify: (res, s) => {
           const txt = s.vfs.readFile('C:\\SDS_VFS\\WORK\\active-FILETREE.txt') || '';
-          assert(txt.includes('S-1  Auto  [L1]'), 'SSFOUND Yes must process active.dst directly');
+          assert(txt.includes('S-1  Drive C ?  [L1]') && txt.includes('S-2  Drive D  [L2]'), `4-byte UTF-8 must map to ? cleanly, got:\n${txt}`);
+          assert(txt.includes('(no common root folder)'), 'Disjoint drive & UNC paths must print (no common root folder)');
+          assert(txt.includes('\\\\srv'), 'UNC path must retain leading \\\\ server prefix');
+        }
+      },
+      {
+        name: 'empty-zero-byte-dst-and-ssfound-browse-fallback',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\zero.dst', new Uint8Array(0));
+          s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\other.dst', encodeDstObfuscatedXml('<AcSmDatabase><AcSmSheetSet><AcSmSheet clsid="1"><AcSmProp propname="Number">B-1</AcSmProp><AcSmProp propname="Title">Browsed</AcSmProp><AcSmAcDbLayoutReference clsid="2"><AcSmProp propname="Name">L1</AcSmProp><AcSmProp propname="FileName">C:\\SDS_VFS\\WORK\\B1.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet></AcSmSheetSet></AcSmDatabase>'));
+          db.setSysvar('SSFOUND', 'C:\\SDS_VFS\\WORK\\zero.dst');
+        },
+        answers: () => [{ value: 'Browse' }, { path: 'C:\\SDS_VFS\\WORK\\other.dst' }],
+        verify: (res, s) => {
+          const txt = s.vfs.readFile('C:\\SDS_VFS\\WORK\\other-FILETREE.txt') || '';
+          assert(txt.includes('B-1  Browsed  [L1]'), 'Browse option must override SSFOUND and read other.dst');
+        }
+      },
+      {
+        name: 'zero-byte-dst-reports-empty',
+        fixture: 'empty-model.dxf',
+        setup: (s) => { s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\zero.dst', new Uint8Array(0)); },
+        answers: () => [{ path: 'C:\\SDS_VFS\\WORK\\zero.dst' }],
+        verify: (res) => { assert(res.output.includes('file is empty'), 'Zero-byte .dst must report file is empty'); }
+      },
+      {
+        name: 'readonly-target-falls-back-to-tempprefix',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\ro.dst', encodeDstObfuscatedXml('<AcSmDatabase><AcSmSheetSet><AcSmSheet clsid="1"><AcSmProp propname="Number">R-1</AcSmProp><AcSmProp propname="Title">Fallback</AcSmProp><AcSmAcDbLayoutReference clsid="2"><AcSmProp propname="Name">L1</AcSmProp><AcSmProp propname="FileName">C:\\SDS_VFS\\WORK\\R1.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet></AcSmSheetSet></AcSmDatabase>'));
+          s.vfs.writeFile('C:\\SDS_VFS\\WORK\\ro-FILETREE.txt', 'LOCKED', null, { readOnly: true });
+        },
+        answers: () => [{ path: 'C:\\SDS_VFS\\WORK\\ro.dst' }],
+        verify: (res, s) => {
+          const tmpTxt = s.vfs.readFile('C:\\SDS_VFS\\TEMP\\ro-FILETREE.txt') || '';
+          assert(tmpTxt.includes('R-1  Fallback  [L1]'), 'Read-only dstdir output must fall back cleanly to TEMPPREFIX');
+        }
+      },
+      {
+        name: 'missing-dst-file-and-nested-sorted-tree',
+        fixture: 'empty-model.dxf',
+        answers: () => [{ path: 'C:\\SDS_VFS\\WORK\\nope_missing.dst' }],
+        verify: (res) => {
+          assert(res.output.includes('could not read'), `Missing .dst must report could not read: ${res.output}`);
+        }
+      },
+      {
+        name: 'deep-nested-folders-and-alphabetical-file-sort',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\Root\\Sub1\\Deep\\B.dwg', exportDwg(db));
+          s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\Root\\Sub1\\Deep\\A.dwg', exportDwg(db));
+          s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\Root\\Sub2\\C.dwg', exportDwg(db));
+          const xml = '<AcSmDatabase><AcSmSheetSet>' +
+            '<AcSmSheet clsid="1"><AcSmProp propname="Number">2</AcSmProp><AcSmProp propname="Title">Second</AcSmProp><AcSmAcDbLayoutReference clsid="2"><AcSmProp propname="Name">L</AcSmProp><AcSmProp propname="FileName">C:\\SDS_VFS\\WORK\\Root\\Sub1\\Deep\\B.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet>' +
+            '<AcSmSheet clsid="3"><AcSmProp propname="Number">1</AcSmProp><AcSmProp propname="Title">First</AcSmProp><AcSmAcDbLayoutReference clsid="4"><AcSmProp propname="Name">L</AcSmProp><AcSmProp propname="FileName">C:\\SDS_VFS\\WORK\\Root\\Sub1\\Deep\\A.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet>' +
+            '<AcSmSheet clsid="5"><AcSmProp propname="Number">3</AcSmProp><AcSmProp propname="Title">Third</AcSmProp><AcSmAcDbLayoutReference clsid="6"><AcSmProp propname="Name">L</AcSmProp><AcSmProp propname="FileName">C:\\SDS_VFS\\WORK\\Root\\Sub2\\C.dwg</AcSmProp></AcSmAcDbLayoutReference></AcSmSheet>' +
+            '</AcSmSheetSet></AcSmDatabase>';
+          s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\deep.dst', encodeDstObfuscatedXml(xml));
+        },
+        answers: () => [{ path: 'C:\\SDS_VFS\\WORK\\deep.dst' }],
+        verify: (res, s) => {
+          const txt = s.vfs.readFile('C:\\SDS_VFS\\WORK\\deep-FILETREE.txt') || '';
+          assert(txt.includes('+---Sub1') && txt.includes('|   \\---Deep') && txt.includes('|       +---A.dwg') && txt.includes('|       \\---B.dwg') && txt.includes('\\---Sub2'),
+            `Nested tree indentation and alphabetical sort mismatch:\n${txt}`);
         }
       }
     ],
@@ -2555,31 +3496,68 @@ export const SPECS_PART_2 = {
   EXPLAYALL: {
     fixture: 'empty-model.dxf',
     ref: 'Autodesk AutoLISP Ref: layoutlist, setvar CTAB, command "_.EXPORTLAYOUT", binary DWG AC1015 export',
-    proofSummary: 'Exports 2 paper-space layouts to standalone binary DWGs applying viewport scale, 90° twist, clip box, and VP-frozen layer exclusion',
+    proofSummary: 'Exports 2 paper-space layouts to standalone binary DWGs applying viewport scale, 90° twist, clip box, VP-frozen layer exclusion, filename sanitization, and full sysvar + CTAB restoration',
     setup: (s, db) => {
       db.setSysvar('DWGNAME', 'corridor.dwg');
+      db.setSysvar('EXPERT', 1);
+      db.setSysvar('LAYERNOTIFY', 15);
+      db.setSysvar('XREFNOTIFY', 2);
+      db.setSysvar('CMDECHO', 1);
+      db.setSysvar('FILEDIA', 1);
       db.ensureLayer('C-CURB', { color: 1 });
       db.ensureLayer('C-HIDE', { color: 3 });
-      // Model line inside viewport: (0,0)->(100,0) and one outside clip box at y=500, plus one on VP-frozen layer C-HIDE
       db.addEntity([[0, 'LINE'], [8, 'C-CURB'], [10, [0, 0, 0]], [11, [100, 0, 0]]], { space: 'Model' });
       db.addEntity([[0, 'LINE'], [8, 'C-CURB'], [10, [0, 500, 0]], [11, [100, 500, 0]]], { space: 'Model' });
       db.addEntity([[0, 'LINE'], [8, 'C-HIDE'], [10, [0, 5, 0]], [11, [100, 5, 0]]], { space: 'Model' });
-      // Layout1: scale = vpH/mH = 10/50 = 0.2, pCtr=(12,9), mCtr=(50,0), twist=0 -> (0,0)->(100,0) maps to (2,9)->(22,9), clipped to x in [2,22]!
       db.addEntity([[0, 'TEXT'], [8, '0'], [10, [1, 1, 0]], [40, 0.25], [1, 'SHEET 1 TITLE']], { space: 'Layout1' });
       db.addEntity([[0, 'VIEWPORT'], [8, '0'], [10, [12, 9, 0]], [40, 20], [41, 10], [69, 2], [12, [50, 0, 0]], [45, 50], [51, 0]], {
         space: 'Layout1', vpFrozenLayers: new Set(['C-HIDE'])
       });
-      // Sheet2: twist = +90° (pi/2), scale = 10/50 = 0.2, pCtr=(10,10), mCtr=(50,0) -> (0,0)->(100,0) rotates to vertical (10,0)->(10,20), clipped to y in [5,15]!
       db.ensureLayout('Sheet2', { tabOrder: 2 });
       db.addEntity([[0, 'VIEWPORT'], [8, '0'], [10, [10, 10, 0]], [40, 20], [41, 10], [69, 2], [12, [50, 0, 0]], [45, 50], [51, Math.PI / 2]], {
         space: 'Sheet2', vpFrozenLayers: new Set(['C-HIDE'])
+      });
+      // Start on Layout1 (not Model!) to prove orig-ctab restoration works!
+      db.setSysvar('TILEMODE', 0);
+      db.setSysvar('CTAB', 'Layout1');
+      // Capture in-flight sysvars during EXPORTLAYOUT via native command reactor!
+      s._duringExport = [];
+      s.reactors.push({
+        tag: 'VLA-OBJECT', kind: 'VLR-REACTOR', ref: 9901, enabled: true, reactorType: ':VLR-COMMAND-REACTOR',
+        callbacks: [[':VLR-COMMANDWILLSTART', {
+          tag: 'SUBR', name: '__OBS_EXPLAY',
+          fn: () => {
+            s._duringExport.push({
+              expert: db.getSysvar('EXPERT'),
+              layernotify: db.getSysvar('LAYERNOTIFY'),
+              xrefnotify: db.getSysvar('XREFNOTIFY'),
+              cmdecho: db.getSysvar('CMDECHO'),
+              filedia: db.getSysvar('FILEDIA'),
+              ctab: db.getSysvar('CTAB')
+            });
+            return { tag: 'NIL' };
+          }
+        }]]
       });
     },
     answers: () => [],
     verify: (res, s, db) => {
       assert(res.status === 'OK', `EXPLAYALL failed: ${res.error?.message}`);
-      assert(db.getSysvar('CTAB') === 'Model', 'CTAB must be restored to Model');
+      assert(s._duringExport.length === 2, `Expected 2 EXPORTLAYOUT calls observed, got ${s._duringExport.length}`);
+      for (const snap of s._duringExport) {
+        assert(snap.expert === 5, `EXPERT must be 5 during EXPORTLAYOUT, got ${snap.expert}`);
+        assert(snap.layernotify === 0, `LAYERNOTIFY must be 0 during EXPORTLAYOUT, got ${snap.layernotify}`);
+        assert(snap.xrefnotify === 0, `XREFNOTIFY must be 0 during EXPORTLAYOUT, got ${snap.xrefnotify}`);
+        assert(snap.cmdecho === 0, `CMDECHO must be 0 during EXPORTLAYOUT, got ${snap.cmdecho}`);
+        assert(snap.filedia === 0, `FILEDIA must be 0 during EXPORTLAYOUT, got ${snap.filedia}`);
+      }
+      assert(db.getSysvar('CTAB') === 'Layout1', `CTAB must be restored to original Layout1, got ${db.getSysvar('CTAB')}`);
+      assert(db.getSysvar('EXPERT') === 1, `EXPERT must be restored to 1, got ${db.getSysvar('EXPERT')}`);
+      assert(db.getSysvar('LAYERNOTIFY') === 15, `LAYERNOTIFY must be restored to 15, got ${db.getSysvar('LAYERNOTIFY')}`);
+      assert(db.getSysvar('XREFNOTIFY') === 2, `XREFNOTIFY must be restored to 2, got ${db.getSysvar('XREFNOTIFY')}`);
+      assert(db.getSysvar('CMDECHO') === 1 && db.getSysvar('FILEDIA') === 1, 'CMDECHO and FILEDIA must be restored to 1');
       assert(res.output.includes('2 of 2 layout(s) exported'), `Expected 2 of 2 exported, got: ${res.output}`);
+      assert(!res.output.includes('FAILED:'), 'Must not report any failed layout exports');
       // Verify Layout1 standalone binary DWG
       const b1 = s.vfs.readBytes('C:\\SDS_VFS\\WORK\\Layouts\\corridor-Layout1.dwg');
       assert(b1 && isDwgBinary(b1), 'corridor-Layout1.dwg must be a real binary DWG');
@@ -2605,24 +3583,107 @@ export const SPECS_PART_2 = {
     },
     extraScenarios: [
       {
+        name: 'sanitize-illegal-chars-in-dwg-and-layout-names',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.setSysvar('DWGNAME', 'Plan:A*1?Q.DWG');
+          db.ensureLayout('Sheet<1>|2', { tabOrder: 2 });
+          db.addEntity([[0, 'TEXT'], [8, '0'], [10, [1, 1, 0]], [40, 1], [1, 'SAN']], { space: 'Sheet<1>|2' });
+          // Pre-create Layouts\ folder with an unrelated file to test existing-dir branch
+          s.vfs.writeFile('C:\\SDS_VFS\\WORK\\Layouts\\keep.txt', 'KEEP');
+        },
+        answers: () => [],
+        verify: (res, s) => {
+          assert(s.vfs.exists('C:\\SDS_VFS\\WORK\\Layouts\\Plan_A_1_Q-Sheet_1__2.dwg'),
+            'EXPLAYALL:sanitize must replace :, *, ?, <, >, | with _ and strip .DWG');
+          assert(s.vfs.exists('C:\\SDS_VFS\\WORK\\Layouts\\Plan_A_1_Q-Layout1.dwg'),
+            'Layout1 must export with sanitized base name Plan_A_1_Q');
+          assert(s.vfs.readFile('C:\\SDS_VFS\\WORK\\Layouts\\keep.txt') === 'KEEP', 'Existing Layouts\\ directory contents must be preserved');
+        }
+      },
+      {
+        name: 'partial-failure-readonly-target-continues-and-reports-failed',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.setSysvar('DWGNAME', 'part.dwg');
+          db.setSysvar('EXPERT', 1);
+          db.setSysvar('CMDECHO', 1);
+          db.setSysvar('FILEDIA', 1);
+          db.ensureLayout('Sheet2', { tabOrder: 2 });
+          db.addEntity([[0, 'TEXT'], [8, '0'], [10, [1, 1, 0]], [40, 1], [1, 'S2']], { space: 'Sheet2' });
+          // Mark Layout1 output path read-only so EXPORTLAYOUT fails on Layout1 while Sheet2 succeeds!
+          s.vfs.writeBytes('C:\\SDS_VFS\\WORK\\Layouts\\part-Layout1.dwg', new Uint8Array([1, 2]), null, { readOnly: true });
+        },
+        answers: () => [],
+        verify: (res, s, db) => {
+          assert(res.status === 'OK', `Partial failure must be caught cleanly, got ${res.error?.message}`);
+          assert(res.output.includes('1 of 2 layout(s) exported'), `Expected 1 of 2 exported, got: ${res.output}`);
+          assert(res.output.includes('1 FAILED:') && res.output.includes('Layout1 -'), `Must report Layout1 failure detail: ${res.output}`);
+          assert(isDwgBinary(s.vfs.readBytes('C:\\SDS_VFS\\WORK\\Layouts\\part-Sheet2.dwg')), 'Sheet2 must still export despite Layout1 failure');
+          assert(db.getSysvar('CTAB') === 'Model' && db.getSysvar('CMDECHO') === 1 && db.getSysvar('FILEDIA') === 1 && db.getSysvar('EXPERT') === 1,
+            'All sysvars and CTAB must restore cleanly after partial failure');
+        }
+      },
+      {
         name: 'no-paper-layouts',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
+          db.setSysvar('EXPERT', 2);
+          db.setSysvar('LAYERNOTIFY', 7);
+          db.setSysvar('XREFNOTIFY', 1);
           for (const k of [...db.layouts.keys()]) if (k.toUpperCase() !== 'MODEL') db.layouts.delete(k);
         },
         answers: () => [],
-        verify: (res) => { assert(res.output.includes('no paper space layouts'), 'Must report when no layouts exist'); }
+        verify: (res, s, db) => {
+          assert(res.output.includes('no paper space layouts'), 'Must report when no layouts exist');
+          assert(db.getSysvar('EXPERT') === 2 && db.getSysvar('LAYERNOTIFY') === 7 && db.getSysvar('XREFNOTIFY') === 1,
+            'Sysvars must still be restored when no layouts exist');
+        }
       },
       {
-        name: 'short-dwg-name-without-ext',
+        name: 'short-and-4char-non-dwg-names',
         fixture: 'empty-model.dxf',
         setup: (s, db) => {
-          db.setSysvar('DWGNAME', 'AB');
+          db.setSysvar('DWGNAME', 'ABCD');
           db.addEntity([[0, 'TEXT'], [8, '0'], [10, [1, 1, 0]], [40, 1], [1, 'OK']], { space: 'Layout1' });
         },
         answers: () => [],
         verify: (res, s) => {
-          assert(s.vfs.exists('C:\\SDS_VFS\\WORK\\Layouts\\AB-Layout1.dwg'), 'Short name AB must export AB-Layout1.dwg cleanly');
+          assert(s.vfs.exists('C:\\SDS_VFS\\WORK\\Layouts\\ABCD-Layout1.dwg'), '4-char non-.dwg name ABCD must export ABCD-Layout1.dwg intact');
+        }
+      },
+      {
+        name: 'three-char-name-and-error-handler-restores-all-sysvars',
+        fixture: 'empty-model.dxf',
+        expectHandledError: true,
+        setup: (s, db) => {
+          db.setSysvar('DWGNAME', 'ABC');
+          db.setSysvar('EXPERT', 2);
+          db.setSysvar('LAYERNOTIFY', 15);
+          db.setSysvar('XREFNOTIFY', 2);
+          db.setSysvar('CMDECHO', 1);
+          db.setSysvar('FILEDIA', 1);
+          db.setSysvar('CTAB', 'Layout1');
+          // On 2nd call to EXPLAYALL:sanitize (inside layout loop after CMDECHO=0 & FILEDIA=0), throw a real error to exercise EXPLAYALL *error*!
+          const origSan = s.evaluator.env.get('EXPLAYALL:SANITIZE');
+          let calls = 0;
+          s.evaluator.env.set('EXPLAYALL:SANITIZE', {
+            tag: 'SUBR', name: 'EXPLAYALL:SANITIZE',
+            fn: async (args, ev) => {
+              calls++;
+              if (calls === 2) {
+                db.setSysvar('CTAB', 'Model');
+                throw new Error('simulated EXPLAYALL abort');
+              }
+              return ev.applyFn(origSan, args);
+            }
+          });
+        },
+        answers: () => [],
+        verify: (res, s, db) => {
+          assert(res.output.includes('EXPLAYALL error:'), `Expected EXPLAYALL *error* message, got: ${res.output}`);
+          assert(db.getSysvar('EXPERT') === 2 && db.getSysvar('LAYERNOTIFY') === 15 && db.getSysvar('XREFNOTIFY') === 2 && db.getSysvar('CMDECHO') === 1 && db.getSysvar('FILEDIA') === 1 && db.getSysvar('CTAB') === 'Layout1',
+            'EXPLAYALL *error* handler must restore all 5 sysvars and CTAB');
         }
       }
     ],

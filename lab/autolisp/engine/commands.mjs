@@ -970,6 +970,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         name: pName,
         gripPoint: gripPt
       };
+      graph.parameters = graph.parameters.filter(p => p.type !== 'VISIBILITY');
       graph.parameters.push(paramObj);
       graph.visibility = {
         paramName: pName,

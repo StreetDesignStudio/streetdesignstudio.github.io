@@ -170,7 +170,7 @@ export async function verifyAllPatches() {
     ['TXTMRG', 'public/downloads/autolisp/commands/TXTMRG.lsp'],
     ['TXTMRG', 'public/downloads/autolisp/EASYTEXT.lsp'],
     ['CHORD', 'public/downloads/autolisp/commands/CHORD.lsp'],
-    ['CHORD', 'public/downloads/autolisp/EASYANNO.lsp'],
+    ['CHORD', 'public/downloads/autolisp/EASYEDIT.lsp'],
     ['LQSELA', 'public/downloads/autolisp/commands/LQSELA.lsp'],
     ['LQSELA', 'public/downloads/autolisp/EASYSELECT.lsp'],
     ['SUPERBREAK', 'public/downloads/autolisp/commands/SUPERBREAK.lsp'],
@@ -178,7 +178,7 @@ export async function verifyAllPatches() {
     ['PLOUTLINE', 'public/downloads/autolisp/commands/PLOUTLINE.lsp'],
     ['PLOUTLINE', 'public/downloads/autolisp/EASYEDIT.lsp'],
     ['PSFR', 'public/downloads/autolisp/commands/PSFR.lsp'],
-    ['PSFR', 'public/downloads/autolisp/EASYWORKFLOW.lsp'],
+    ['PSFR', 'public/downloads/autolisp/EASYTEXT.lsp'],
     ['RADLEN', 'public/downloads/autolisp/commands/RADLEN.lsp'],
     ['RADLEN', 'public/downloads/autolisp/EASYANNO.lsp']
   ];

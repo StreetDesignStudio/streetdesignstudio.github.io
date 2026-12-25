@@ -1,106 +1,24 @@
 {
-  "generatedAt": "2026-12-25T03:48:20.751Z",
-  "totalPatches": 9,
-  "verifiedPatches": 9,
+  "generatedAt": "2026-12-25T05:13:40.510Z",
+  "totalPatches": 1,
+  "verifiedPatches": 1,
+  "retiredMergedVerified": 17,
+  "retiredMergedTotal": 17,
   "allVerified": true,
-  "note": "Patches are stored strictly in lab/autolisp/patches/ and applied in memory only. Tracked repo source files under public/ remain completely unmodified.",
+  "note": "PR #232 (8 commands + suite copies) and PR #233 (build-kit/dynamic/DYNBUILD.lsp) are merged to main and pass unpatched. Only the historical pre-migration DYNBUILD.lsp copy retains a lab patch.",
   "patches": [
-    {
-      "command": "CAPP",
-      "patchFile": "lab/autolisp/patches/CAPP.patch",
-      "verified": true,
-      "targets": [
-        {
-          "file": "public/downloads/autolisp/commands/CAPP.lsp",
-          "scope": "single",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "LISP DEFECT (Finding #2): CAPP dropped appended text on TEXT target (\"first line note\") and deleted source"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        },
-        {
-          "file": "public/downloads/autolisp/EASYTEXT.lsp",
-          "scope": "suite",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "LISP DEFECT (Finding #2): CAPP dropped appended text on TEXT target (\"first line note\") and deleted source"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        }
-      ]
-    },
-    {
-      "command": "CHORD",
-      "patchFile": "lab/autolisp/patches/CHORD.patch",
-      "verified": true,
-      "targets": [
-        {
-          "file": "public/downloads/autolisp/commands/CHORD.lsp",
-          "scope": "single",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "LISP DEFECT (Finding #3): CHORD deleted closed polyline instead of skipping it because (= (vlax-get obj 'Closed) :vlax-true) evaluates (= -1 :vlax-true) -> nil"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        },
-        {
-          "file": "public/downloads/autolisp/EASYEDIT.lsp",
-          "scope": "suite",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "LISP DEFECT (Finding #3): CHORD deleted closed polyline instead of skipping it because (= (vlax-get obj 'Closed) :vlax-true) evaluates (= -1 :vlax-true) -> nil"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        }
-      ]
-    },
     {
       "command": "DYNBUILD",
       "patchFile": "lab/autolisp/patches/DYNBUILD.patch",
       "verified": true,
       "targets": [
         {
-          "file": "build-kit/dynamic/DYNBUILD.lsp",
-          "scope": "single",
-          "hunks": 2,
-          "before": {
-            "status": "FAIL",
-            "reason": "DYNTEST: DYNTEST expected 4 PASS / 0 FAIL, got 2 PASS / 2 FAIL (  FAIL CROSSWALK CONTINENTAL  visibility 0/0  properties: ;   FAIL LANE WORD  visibility 0/15  properties: ); DYNONE: DYNONE expected PASS LANE WORD 15/15, got:\n---- DYNBUILD v6  2026-12-23 09:29  AutoCAD 24.3s (LMS Tech)\nfamily LANE WORD (15 states)\n    STEP rotation stopped: bad argument type: numberp: nil (*)\n    STEP visibility stopped: bad argument type: numberp: nil (*)\n  FAIL LANE WORD  visibility 0/15  properties: \n1 families built, 0 stopped. Check the PASS / FAIL lines above, then SAVE and send the drawing.\n; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode; DYNSWAP: DYNSWAP must set visibility state to \"BIKE\", got \"ONLY\""
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "DYNTEST: PASS; DYNONE: PASS; DYNBUILD: PASS; DYNSWAP: PASS"
-          },
-          "flipped": true
-        },
-        {
           "file": "data/reference/pre-root-migration-20261130/DYNBUILD.lsp",
           "scope": "suite",
           "hunks": 2,
           "before": {
             "status": "FAIL",
-            "reason": "DYNTEST: DYNTEST expected 4 PASS / 0 FAIL, got 2 PASS / 2 FAIL (  FAIL CROSSWALK CONTINENTAL  visibility 0/0  properties: ;   FAIL LANE WORD  visibility 0/15  properties: ); DYNONE: DYNONE expected PASS LANE WORD 15/15, got:\n---- DYNBUILD v6  2026-12-23 09:29  AutoCAD 24.3s (LMS Tech)\nfamily LANE WORD (15 states)\n    STEP rotation stopped: bad argument type: numberp: nil (*)\n    STEP visibility stopped: bad argument type: numberp: nil (*)\n  FAIL LANE WORD  visibility 0/15  properties: \n1 families built, 0 stopped. Check the PASS / FAIL lines above, then SAVE and send the drawing.\n; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode; DYNSWAP: DYNSWAP must set visibility state to \"BIKE\", got \"ONLY\""
+            "reason": "DYNTEST: DYNTEST expected 4 PASS / 0 FAIL, got 2 PASS / 2 FAIL (  FAIL CROSSWALK CONTINENTAL  visibility 0/0  properties: ;   FAIL LANE WORD  visibility 0/15  properties: ); DYNONE: DYNONE expected PASS LANE WORD 15/15, got:\n---- DYNBUILD v6  2026-12-23 09:29  AutoCAD 24.3s (LMS Tech)\nfamily LANE WORD (15 states)\n    STEP rotation stopped: bad argument type: numberp: nil (*)\n    STEP visibility stopped: bad argument type: numberp: nil (*)\n  FAIL LANE WORD  visibility 0/15  properties: \n1 families built, 0 stopped. Check the PASS / FAIL lines above, then SAVE and send the drawing.\n; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode; DYNSWAP: Flip row must set visibility Type 2-L/R"
           },
           "after": {
             "status": "PASS",
@@ -109,224 +27,110 @@
           "flipped": true
         }
       ]
+    }
+  ],
+  "retiredMergedChecks": [
+    {
+      "command": "CAPP",
+      "file": "public/downloads/autolisp/commands/CAPP.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
     },
     {
-      "command": "LQSELA",
-      "patchFile": "lab/autolisp/patches/LQSELA.patch",
-      "verified": true,
-      "targets": [
-        {
-          "file": "public/downloads/autolisp/commands/LQSELA.lsp",
-          "scope": "single",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "LISP DEFECT (Finding #4): LQSELA selected entity on locked layer C-LOCKED (ES:layer-visible-p omits bit 4 check)"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        },
-        {
-          "file": "public/downloads/autolisp/EASYSELECT.lsp",
-          "scope": "suite",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "LISP DEFECT (Finding #4): LQSELA selected entity on locked layer C-LOCKED (ES:layer-visible-p omits bit 4 check)"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        }
-      ]
-    },
-    {
-      "command": "PLOUTLINE",
-      "patchFile": "lab/autolisp/patches/PLOUTLINE.patch",
-      "verified": true,
-      "targets": [
-        {
-          "file": "public/downloads/autolisp/commands/PLOUTLINE.lsp",
-          "scope": "single",
-          "hunks": 3,
-          "before": {
-            "status": "FAIL",
-            "unmatchedEndUndoCount": 1,
-            "undoDepth": 0,
-            "reason": "unmatchedEndUndoCount=1 on cancel before vla-StartUndoMark"
-          },
-          "after": {
-            "status": "PASS",
-            "unmatchedEndUndoCount": 0,
-            "undoDepth": 0,
-            "reason": "Clean cancel (unmatchedEndUndoCount=0, undoDepth=0)"
-          },
-          "flipped": true
-        },
-        {
-          "file": "public/downloads/autolisp/EASYEDIT.lsp",
-          "scope": "suite",
-          "hunks": 3,
-          "before": {
-            "status": "FAIL",
-            "unmatchedEndUndoCount": 1,
-            "undoDepth": 0,
-            "reason": "unmatchedEndUndoCount=1 on cancel before vla-StartUndoMark"
-          },
-          "after": {
-            "status": "PASS",
-            "unmatchedEndUndoCount": 0,
-            "undoDepth": 0,
-            "reason": "Clean cancel (unmatchedEndUndoCount=0, undoDepth=0)"
-          },
-          "flipped": true
-        }
-      ]
-    },
-    {
-      "command": "PSFR",
-      "patchFile": "lab/autolisp/patches/PSFR.patch",
-      "verified": true,
-      "targets": [
-        {
-          "file": "public/downloads/autolisp/commands/PSFR.lsp",
-          "scope": "single",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "ERROR: Automation Error. On locked layer (setting TEXTSTRING) (public/downloads/autolisp/commands/PSFR.lsp:81)"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        },
-        {
-          "file": "public/downloads/autolisp/EASYTEXT.lsp",
-          "scope": "suite",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "ERROR: Automation Error. On locked layer (setting TEXTSTRING) (public/downloads/autolisp/EASYTEXT.lsp:2881)"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        }
-      ]
-    },
-    {
-      "command": "RADLEN",
-      "patchFile": "lab/autolisp/patches/RADLEN.patch",
-      "verified": true,
-      "targets": [
-        {
-          "file": "public/downloads/autolisp/commands/RADLEN.lsp",
-          "scope": "single",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "[RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)] Scenario \"RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)\" crashed: bad argument type: numberp: nil (rtos)"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        },
-        {
-          "file": "public/downloads/autolisp/EASYANNO.lsp",
-          "scope": "suite",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "[RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)] Scenario \"RADLEN with 4 identical R=20 90° curb returns (reproduces vl-sort duplicate bug Finding #7)\" crashed: bad argument type: numberp: nil (rtos)"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        }
-      ]
-    },
-    {
-      "command": "SUPERBREAK",
-      "patchFile": "lab/autolisp/patches/SUPERBREAK.patch",
-      "verified": true,
-      "targets": [
-        {
-          "file": "public/downloads/autolisp/commands/SUPERBREAK.lsp",
-          "scope": "single",
-          "hunks": 4,
-          "before": {
-            "status": "FAIL",
-            "reason": "LISP DEFECT (Finding #1): expected 4 corner+intersection broken curb segments, got 2 because (boundp '*bac:piece-collector*) is nil when bound to '()"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        },
-        {
-          "file": "public/downloads/autolisp/EASYEDIT.lsp",
-          "scope": "suite",
-          "hunks": 4,
-          "before": {
-            "status": "FAIL",
-            "reason": "LISP DEFECT (Finding #1): expected 4 corner+intersection broken curb segments, got 2 because (boundp '*bac:piece-collector*) is nil when bound to '()"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        }
-      ]
+      "command": "CAPP",
+      "file": "public/downloads/autolisp/EASYTEXT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
     },
     {
       "command": "TXTMRG",
-      "patchFile": "lab/autolisp/patches/TXTMRG.patch",
-      "verified": true,
-      "targets": [
-        {
-          "file": "public/downloads/autolisp/commands/TXTMRG.lsp",
-          "scope": "single",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "[TXTMRG preserves sources when *txtmrg:delete* is nil] Keep mode must not delete sources"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        },
-        {
-          "file": "public/downloads/autolisp/EASYTEXT.lsp",
-          "scope": "suite",
-          "hunks": 1,
-          "before": {
-            "status": "FAIL",
-            "reason": "[TXTMRG preserves sources when *txtmrg:delete* is nil] Keep mode must not delete sources"
-          },
-          "after": {
-            "status": "PASS",
-            "reason": "All calibrated assertions & scenarios passed"
-          },
-          "flipped": true
-        }
-      ]
+      "file": "public/downloads/autolisp/commands/TXTMRG.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "TXTMRG",
+      "file": "public/downloads/autolisp/EASYTEXT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "CHORD",
+      "file": "public/downloads/autolisp/commands/CHORD.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "CHORD",
+      "file": "public/downloads/autolisp/EASYEDIT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "LQSELA",
+      "file": "public/downloads/autolisp/commands/LQSELA.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "LQSELA",
+      "file": "public/downloads/autolisp/EASYSELECT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "SUPERBREAK",
+      "file": "public/downloads/autolisp/commands/SUPERBREAK.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "SUPERBREAK",
+      "file": "public/downloads/autolisp/EASYEDIT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "PLOUTLINE",
+      "file": "public/downloads/autolisp/commands/PLOUTLINE.lsp",
+      "status": "PASS",
+      "reason": "Unpatched main PASS (main + clean cancel)"
+    },
+    {
+      "command": "PLOUTLINE",
+      "file": "public/downloads/autolisp/EASYEDIT.lsp",
+      "status": "PASS",
+      "reason": "Unpatched main PASS (main + clean cancel)"
+    },
+    {
+      "command": "PSFR",
+      "file": "public/downloads/autolisp/commands/PSFR.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "PSFR",
+      "file": "public/downloads/autolisp/EASYTEXT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "RADLEN",
+      "file": "public/downloads/autolisp/commands/RADLEN.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "RADLEN",
+      "file": "public/downloads/autolisp/EASYANNO.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "DYNBUILD",
+      "file": "build-kit/dynamic/DYNBUILD.lsp",
+      "status": "PASS",
+      "reason": "DYNTEST: PASS; DYNONE: PASS; DYNBUILD: PASS; DYNSWAP: PASS"
     }
   ]
 }
