@@ -182,7 +182,7 @@ export function getPolylineSegments(ent, db) {
     const closed = (flags & 1) === 1;
     const normal = getDxfValue(ent.dxf, 210) || [0, 0, 1];
     const verts = [];
-    if (ent.subentities) {
+    if (ent.subentities && db) {
       for (const subId of ent.subentities) {
         const sub = db.getEntityById(subId);
         if (!sub || sub.deleted) continue;

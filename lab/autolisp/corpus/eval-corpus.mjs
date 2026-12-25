@@ -109,6 +109,16 @@ function createRichCorpusDb() {
   db.addEntity([[0, 'TEXT'], [8, 'C-ANNO-TEXT'], [10, [85.2, 10.2, 0]], [40, 2.0], [1, '103.25']]);
   db.addEntity([[0, 'RAY'], [8, 'C-LANE'], [10, [0, 55, 0]], [11, [1, 0, 0]]]);
   db.addEntity([[0, 'XLINE'], [8, 'C-LANE'], [10, [0, 60, 0]], [11, [1, 0, 0]]]);
+  db.addEntity([[0, '3DFACE'], [8, 'C-CURB'], [10, [0, 70, 0]], [11, [10, 70, 0]], [12, [10, 80, 0]], [13, [0, 80, 0]]]);
+  db.addEntity([[0, 'SOLID'], [8, 'C-CURB'], [10, [15, 70, 0]], [11, [25, 70, 0]], [12, [15, 80, 0]], [13, [25, 80, 0]]]);
+  db.addEntity([[0, 'LEADER'], [8, 'C-ANNO-TEXT'], [71, 1], [72, 0], [10, [30, 70, 0]], [10, [36, 76, 0]], [10, [42, 76, 0]]]);
+  const tbl = db.addEntity([[0, 'ACAD_TABLE'], [8, 'C-ANNO-TEXT'], [10, [50, 70, 0]], [91, 3], [92, 2]]);
+  tbl.tableData = {
+    rows: 3, cols: 2, defaultRowHeight: 4.0, defaultColWidth: 12.0,
+    rowHeights: [4.0, 4.0, 4.0], colWidths: [12.0, 12.0],
+    cells: { 0: { 0: { text: 'SCHEDULE' } }, 1: { 0: { text: 'ITEM' }, 1: { text: 'QTY' } }, 2: { 0: { text: 'SIGN' }, 1: { text: '2' } } },
+    merges: [], styleName: 'Standard', horzCellMargin: 0.06, vertCellMargin: 0.06
+  };
   // Classic heavy 2D POLYLINE with VERTEX subentities and SEQEND
   const hpl = db.addEntity([[0, 'POLYLINE'], [8, 'C-LANE'], [66, 1], [70, 0], [10, [0, 0, 0]]]);
   hpl.subentities = [];
@@ -136,7 +146,7 @@ function createCorpusHost(db, vfs, session = null) {
 
   const recentPromptText = (reqPrompt) => {
     const raw = String(reqPrompt || '').trim();
-    const isGeneric = !raw || /^select (?:nested )?object:?$/i.test(raw);
+    const isGeneric = !raw || /^select (?:nested )?objects?:?$/i.test(raw);
     if (!isGeneric || !session?.transcript) return raw.toLowerCase();
     const lines = String(session.transcript)
       .split(/\r?\n/)
@@ -176,7 +186,29 @@ function createCorpusHost(db, vfs, session = null) {
             ? req.eligibleIds.map(id => db.getEntityById(id)).filter(Boolean)
             : all;
           const openEligible = eligible.filter(e => !db.isLayerLocked(e.dxf.find(([c]) => c === 8)?.[1] || '0'));
-          const chosen = openEligible.length ? openEligible : eligible;
+          let chosen = openEligible.length ? openEligible : eligible;
+          // Realistic CAD user: if (ssget) was unfiltered (multiple entity classes eligible) and the command
+          // printed a specific entity-class prompt (e.g. "Select texts:" / "Select blocks:"), pick that class.
+          const distinctTypes = new Set(chosen.map(e => e.dxf[0]?.[1]));
+          if (distinctTypes.size > 1) {
+            const sp = recentPromptText(req.prompt);
+            let narrowed = null;
+            if (/\b(?:mtext|mtexts)\b/i.test(sp) && !/\btexts?\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'MTEXT');
+            else if (/\b(?:text|texts|texto|textos|mtext|string|number|numbers)\b/i.test(sp) && !/\b(?:line|poly|block|arc|circle|dim|hatch)\b/i.test(sp)) narrowed = chosen.filter(e => ['TEXT', 'MTEXT'].includes(e.dxf[0]?.[1]));
+            else if (/\b(?:block|blocks|insert|inserts|attrib|attributes|bloc|blocs|bloque|bloques)\b/i.test(sp) && !/\b(?:line|poly|text|arc|circle|dim|hatch)\b/i.test(sp)) {
+              const attIns = chosen.filter(e => e.dxf[0]?.[1] === 'INSERT' && (e.dxf.find(([c]) => c === 66)?.[1] === 1 || (e.subentities && e.subentities.length > 0)));
+              const anyIns = chosen.filter(e => e.dxf[0]?.[1] === 'INSERT');
+              narrowed = (/\battrib|attribute/i.test(sp) && attIns.length) ? attIns : anyIns;
+            }
+            else if (/\b(?:hatch|hatches)\b/i.test(sp) && !/\b(?:line|poly|text|block|arc|circle)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'HATCH');
+            else if (/\b(?:dim|dims|dimension|dimensions)\b/i.test(sp) && !/\b(?:line|poly|text|block|arc|circle)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'DIMENSION');
+            else if (/\b(?:mleader|mleaders|multileader|multileaders)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'MULTILEADER');
+            else if (/\b(?:circle|circles)\b/i.test(sp) && !/\b(?:line|poly|text|block|arc)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'CIRCLE');
+            else if (/\b(?:arc|arcs)\b/i.test(sp) && !/\b(?:line|poly|text|block|circle)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'ARC');
+            else if (/\b(?:polyline|polylines|pline|plines|lwpolyline|2dpol|3dpol)\b/i.test(sp) && !/\b(?:text|block|hatch|dim)\b/i.test(sp)) narrowed = chosen.filter(e => ['LWPOLYLINE', 'POLYLINE', 'ARC', 'CIRCLE', 'ELLIPSE'].includes(e.dxf[0]?.[1]));
+            else if (/\b(?:point|points)\b/i.test(sp) && !/\b(?:base\s*point|pick\s*point|line|poly|text|block)\b/i.test(sp)) narrowed = chosen.filter(e => e.dxf[0]?.[1] === 'POINT');
+            if (narrowed && narrowed.length > 0) chosen = narrowed;
+          }
           const ids = chosen.map(e => e.id);
           return ids.length ? { ids } : { empty: true };
         }
@@ -196,7 +228,9 @@ function createCorpusHost(db, vfs, session = null) {
           else if (/point|pt\b/i.test(p) && !/base\s*point|pick\s*point/i.test(p)) picked = pickOf('POINT', e => e.dxf[0]?.[1] === 'POINT', lines);
           else if (/mtext/i.test(p)) picked = pickOf('MTEXT', e => e.dxf[0]?.[1] === 'MTEXT', lines);
           else if (/(?:text|texto|note|string|number|\bselect\s+(?:a\s+)?label\b)/i.test(p) && !/\bto\s+label\b/i.test(p)) picked = pickOf('TEXT', e => ['TEXT', 'MTEXT'].includes(e.dxf[0]?.[1]), lines);
-          else if (/block|insert|attrib|bloque/i.test(p)) picked = pickOf('INSERT', e => e.dxf[0]?.[1] === 'INSERT', lines);
+          else if (/block|insert|attrib|bloque|bloc/i.test(p)) {
+            picked = pickOf('INSERT_ATT', e => e.dxf[0]?.[1] === 'INSERT' && (e.dxf.find(([c]) => c === 66)?.[1] === 1 || (e.subentities && e.subentities.length > 0)), pool.filter(e => e.dxf[0]?.[1] === 'INSERT'));
+          }
           else if (/closed/i.test(p)) picked = pickOf('CLOSED_POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 1) === 1), lines);
           else if (/poly|pline|curve|lwpoly/i.test(p)) picked = pickOf('POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE', lines);
           else picked = pickOf('LINE', e => e.dxf[0]?.[1] === 'LINE', pool);
@@ -473,7 +507,7 @@ async function evaluateEntry(entry, repoSiblingsMap) {
       const tableCounts = [
         db.tables.LAYER.size, db.tables.BLOCK.size, db.tables.VIEW.size,
         db.tables.STYLE.size, db.tables.LTYPE.size, db.tables.DIMSTYLE.size,
-        db.tables.UCS.size, db.layouts.size, db.plotConfigurations?.size || 0,
+        db.tables.UCS.size, db.tables.APPID.size, db.layouts.size, db.plotConfigurations?.size || 0,
         [...db.dictionaries.values()].reduce((a, d) => a + d.entries.size, 0)
       ];
       const TRACKED_VARS = [
@@ -482,11 +516,15 @@ async function evaluateEntry(entry, repoSiblingsMap) {
         'INSUNITS', 'LUNITS', 'LUPREC', 'AUNITS', 'AUPREC', 'ANGBASE', 'ANGDIR', 'VISRETAIN',
         'CTABLESTYLE', 'MIRRTEXT', 'PDMODE', 'PDSIZE', 'PLINEWID', 'FILEDIA', 'ATTDIA',
         'ATTREQ', 'PICKFIRST', 'PICKADD', 'HPNAME', 'HPSCALE', 'HPANG', 'MEASUREMENT',
-        'LWDISPLAY', 'SORTENTS', 'PSLTSCALE', 'MSLTSCALE', 'ANNOALLVISIBLE', 'UCSFOLLOW'
+        'LWDISPLAY', 'SORTENTS', 'PSLTSCALE', 'MSLTSCALE', 'ANNOALLVISIBLE', 'UCSFOLLOW',
+        'FIELDEVAL', 'HPISLANDDETECTIONMODE', 'TEXTEDITMODE', 'BLOCKCREATEMODE'
       ];
       const sysSnap = TRACKED_VARS.map(v => db.getSysvar(v));
       const prefSnap = sess.preferences || null;
-      return JSON.stringify({ layerSnap, tableCounts, sysSnap, prefSnap });
+      const regSnap = sess.virtualRegistry ? [...sess.virtualRegistry.entries()].map(([k, m]) => [k, [...m.entries()]]) : [];
+      const envSnap = sess.envVars ? [...sess.envVars.entries()] : [];
+      const prevSel = db.previousSelection || [];
+      return JSON.stringify({ layerSnap, tableCounts, sysSnap, prefSnap, regSnap, envSnap, prevSel });
     };
 
     const beforeStateSnap = snapState(cmdSession);

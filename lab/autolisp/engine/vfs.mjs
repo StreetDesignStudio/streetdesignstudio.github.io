@@ -264,10 +264,14 @@ export class VirtualFileSystem {
       '(princ)',
       ''
     ].join('\n'));
-    // Standard AutoCAD Support fonts, font map, and plot styles (for findfile lookups in VFS)
+    // Standard AutoCAD Support fonts, font map, DCL resources, and plot styles (for findfile lookups in VFS)
+    put('acad.dcl', '// Standard AutoCAD Dialog Control Language Definitions\nok_only : retirement_button { key = "accept"; label = "OK"; is_default = true; is_cancel = true; }\n');
     put('acad.fmp', 'simplex;simplex.shx\ntxt;txt.shx\nromans;romans.shx\n');
-    for (const shx of ['txt.shx', 'romans.shx', 'simplex.shx', 'monotxt.shx', 'isocp.shx']) {
+    for (const shx of ['txt.shx', 'romans.shx', 'simplex.shx', 'monotxt.shx', 'isocp.shx', 'gbcbig.shx']) {
       put(shx, 'AutoCAD-86 shapes 1.0\r\n');
+    }
+    for (const ttf of ['simsun.ttc', 'simsun.ttf', 'arial.ttf', 'times.ttf']) {
+      put(ttf, new Uint8Array([0x00, 0x01, 0x00, 0x00]));
     }
     put('monochrome.ctb', '; AutoCAD Color-dependent Plot Style Table (monochrome)\n');
     put('acad.ctb', '; AutoCAD Color-dependent Plot Style Table (acad)\n');

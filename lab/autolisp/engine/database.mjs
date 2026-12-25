@@ -253,6 +253,17 @@ export class DrawingDatabase {
       '3DOSMODE': 11,
       SOLIDHIST: 1,
       PAPERUPDATE: 0,
+      FIELDEVAL: 31,
+      WSAUTOSAVE: 0,
+      TIMEZONE: -8000,
+      PARAMETERCOPYMODE: 1,
+      HPISLANDDETECTIONMODE: 1,
+      NAVVCUBESIZE: 4,
+      VIEWUPDATEAUTO: 1,
+      GEOMAPMODE: 0,
+      BLOCKCREATEMODE: 0,
+      TEXTEDITMODE: 0,
+      SAVEFILEPATH: 'C:\\SDS_VFS\\TEMP\\',
       RECOVERYMODE: 2,
       LAYLOCKFADECTL: 50,
       PUBLISHALLSHEETS: 1,
@@ -448,6 +459,7 @@ export class DrawingDatabase {
       SAVETIME: 10,
       MIRRTEXT: 0,
       ATTMODE: 1,
+      OLEFRAME: 2,
       FILLMODE: 1,
       QTEXTMODE: 0,
       EPDFSHX: 0,
@@ -1411,6 +1423,17 @@ export class DrawingDatabase {
     if (!cur) return null;
     // Block header entity (from tblobjname "BLOCK" name) -> traverse block definition entities!
     if (cur.isTableRecord && cur.tableType === 'BLOCK') {
+      if (cur.isLayout) {
+        const bUpper = String(cur.name || '').toUpperCase();
+        const wantSpace = bUpper === '*MODEL_SPACE' ? 'MODEL' : (() => {
+          const lay = [...this.layouts.values()].find(l => String(l.blockName || '').toUpperCase() === bUpper);
+          return lay ? lay.name : null;
+        })();
+        for (const e of this.entities) {
+          if (!e.deleted && !e.parentId && !e.inBlockDef && (!wantSpace || String(e.space || 'MODEL').toUpperCase() === String(wantSpace).toUpperCase())) return e;
+        }
+        return null;
+      }
       if (cur.entities && cur.entities.length > 0) {
         for (const be of cur.entities) {
           if (!be.deleted) return be;
@@ -1726,9 +1749,34 @@ export class DrawingDatabase {
     let emittedBase = false;
     let emittedSub = false;
 
+    const has330InDxf = rec.dxf.some(([c]) => c === 330);
+    let computedOwnerId = null;
+    if (!rec.isTableRecord && !rec.isDict && !has330InDxf) {
+      if (rec.parentId) {
+        computedOwnerId = rec.parentId;
+      } else if (rec.inBlockDef) {
+        for (const blk of this.tables.BLOCK.values()) {
+          if (blk.entities && blk.entities.includes(rec)) { computedOwnerId = blk.id; break; }
+        }
+      } else {
+        const sp = String(rec.space || 'MODEL').toUpperCase();
+        if (sp === 'MODEL') {
+          computedOwnerId = this.tables.BLOCK.get('*MODEL_SPACE')?.id || null;
+        } else {
+          const lay = [...this.layouts.values()].find(l => String(l.name).toUpperCase() === sp);
+          const bn = lay?.blockName ? String(lay.blockName).toUpperCase() : '*PAPER_SPACE';
+          computedOwnerId = this.tables.BLOCK.get(bn)?.id || this.tables.BLOCK.get('*PAPER_SPACE')?.id || null;
+        }
+      }
+    }
+    let emittedOwner330 = !computedOwnerId;
     const pairs = [cons(makeInt(-1), makeEname(rec.id))];
     for (const [code, val] of rec.dxf) {
       if (code === -1) continue;
+      if (!emittedOwner330 && code !== 0 && code !== 5 && code !== 330) {
+        pairs.push(cons(makeInt(330), makeEname(computedOwnerId)));
+        emittedOwner330 = true;
+      }
       if (markers) {
         if (!emittedBase && code !== 0 && code !== 5 && code !== 330 && code !== 102) {
           pairs.push(cons(makeInt(100), makeStr(markers[0])));
@@ -1746,19 +1794,32 @@ export class DrawingDatabase {
         pairs.push(cons(makeInt(code), dxfValToLisp(code, val)));
       }
     }
+    if (!emittedOwner330) {
+      pairs.push(cons(makeInt(330), makeEname(computedOwnerId)));
+      emittedOwner330 = true;
+    }
     if (markers) {
       if (!emittedBase) pairs.push(cons(makeInt(100), makeStr(markers[0])));
       if (!emittedSub && markers.length > 1) {
         for (let mi = 1; mi < markers.length; mi++) pairs.push(cons(makeInt(100), makeStr(markers[mi])));
       }
     }
-    if (rec.isTableRecord && rec.tableType === 'BLOCK' && Array.isArray(rec.entities)) {
-      const firstEnt = rec.entities.find(be => be && !be.deleted);
+    if (rec.isTableRecord && rec.tableType === 'BLOCK') {
+      let firstEnt = Array.isArray(rec.entities) ? rec.entities.find(be => be && !be.deleted) : null;
+      if (!firstEnt && rec.isLayout) {
+        const bUpper = String(rec.name || '').toUpperCase();
+        const wantSpace = bUpper === '*MODEL_SPACE' ? 'MODEL' : (() => {
+          const lay = [...this.layouts.values()].find(l => String(l.blockName || '').toUpperCase() === bUpper);
+          return lay ? lay.name : null;
+        })();
+        firstEnt = this.entities.find(e => !e.deleted && !e.parentId && !e.inBlockDef && (!wantSpace || String(e.space || 'MODEL').toUpperCase() === String(wantSpace).toUpperCase())) || null;
+      }
       if (firstEnt) pairs.push(cons(makeInt(-2), makeEname(firstEnt.id)));
     }
     // Autodesk DXF Reference: emit canonical default group codes always returned by AutoCAD (entget)
     // when omitted in compact DXF fixtures or minimal entmake lists
     const presentCodes = new Set(rec.dxf.map(([c]) => c));
+    if (computedOwnerId) presentCodes.add(330);
     const pushDefault = (code, val) => {
       if (presentCodes.has(code)) return;
       presentCodes.add(code);
@@ -1853,6 +1914,8 @@ export class DrawingDatabase {
         pushDefault(76, 1);
         pushDefault(52, 0.0);
         pushDefault(41, 1.0);
+        pushDefault(43, 0.0);
+        pushDefault(44, 0.0);
         pushDefault(77, 0);
         pushDefault(78, 0);
         if (!presentCodes.has(98)) {

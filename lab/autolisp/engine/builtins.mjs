@@ -985,13 +985,16 @@ export function registerCoreBuiltins(env, session) {
     const key = sysvarName(name, 'setvar');
     const pt2dVars = new Set(['LIMMIN', 'LIMMAX', 'PLIMMIN', 'PLIMMAX', 'GRIDUNIT', 'SNAPUNIT', 'SNAPBASE', 'SCREENSIZE', 'VSMIN', 'VSMAX']);
     let jsVal;
+    if (!val || isNil(val)) {
+      throw new LispError(`AutoCAD variable setting rejected: "${key}" nil`);
+    }
     if (val.tag === 'STR') jsVal = val.value;
     else if (isNum(val)) jsVal = val.value;
     else if (val.tag === 'CONS') {
       const pt = pointToJs(val);
       jsVal = pt2dVars.has(key) ? [pt[0] || 0, pt[1] || 0] : pt;
     }
-    else jsVal = '';
+    else throw new LispError(`AutoCAD variable setting rejected: "${key}" ${formatLisp(val)}`);
     const hasSysReactors = session.reactors?.some(r => r.enabled && (r.reactorType === ':VLR-SYSVAR-REACTOR' || r.reactorType === ':VLR-EDITOR-REACTOR'));
     if (hasSysReactors) {
       await fireReactors(session, ':VLR-SYSVAR-REACTOR', ':VLR-SYSVARWILLCHANGE', arrayToList([makeStr(key)]));

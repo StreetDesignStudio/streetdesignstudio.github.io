@@ -127,6 +127,12 @@ export const ACTIVEX_CONSTANTS = {
   'ACTABLETOPTOBOTTOM': makeInt(0),
   'ACTABLEBOTTOMTOTOP': makeInt(1),
   'ACGRIDLINEALL': makeInt(63),
+  'ACCELLMARGINTOP': makeInt(1),
+  'ACCELLMARGINLEFT': makeInt(2),
+  'ACCELLMARGINBOTTOM': makeInt(4),
+  'ACCELLMARGINRIGHT': makeInt(8),
+  'ACCELLMARGINHORZSPACING': makeInt(16),
+  'ACCELLMARGINVERTSPACING': makeInt(32),
   'ACLINESPACINGSTYLEATLEAST': makeInt(1),
   'ACLINESPACINGSTYLEEXACTLY': makeInt(2),
   'ACLEFTTORIGHT': makeInt(1),
@@ -645,6 +651,24 @@ function assertUnlocked(db, ent, prop) {
   }
 }
 
+function wrapDbRecordAsVla(rec, docMeta = { docRef: 0 }) {
+  if (!rec) return null;
+  if (rec.isDict) return makeVlaObject('DICTIONARY', rec.id, docMeta);
+  const tblType = rec.isTableRecord ? (rec.tableType || getDxfValue(rec.dxf, 0)) : null;
+  if (tblType === 'LAYER') return makeVlaObject('LAYER', rec.name, docMeta);
+  if (tblType === 'BLOCK') return makeVlaObject('BLOCK', rec.name, docMeta);
+  if (tblType === 'STYLE') return makeVlaObject('TEXTSTYLE', rec.name, docMeta);
+  if (tblType === 'LTYPE') return makeVlaObject('LINETYPE', rec.name, docMeta);
+  if (tblType === 'DIMSTYLE') return makeVlaObject('DIMSTYLE', rec.name, docMeta);
+  if (tblType === 'UCS') return makeVlaObject('UCS', rec.name, docMeta);
+  if (tblType === 'VIEW') return makeVlaObject('VIEW', rec.name, docMeta);
+  if (tblType === 'APPID') return makeVlaObject('REGAPP', rec.name, docMeta);
+  const et = getDxfValue(rec.dxf, 0);
+  if (et === 'LAYOUT') return makeVlaObject('LAYOUT', rec.name || getDxfValue(rec.dxf, 1) || '', docMeta);
+  if (et === 'GROUP') return makeVlaObject('GROUP', rec.id, docMeta);
+  return makeVlaObject('ENTITY', rec.id, docMeta);
+}
+
 function getEntityObjectName(ent) {
   const t = getDxfValue(ent.dxf, 0);
   if (t === 'INSERT' && ((getDxfValue(ent.dxf, 70) || 1) > 1 || (getDxfValue(ent.dxf, 71) || 1) > 1)) {
@@ -792,10 +816,12 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'ITALIC') return boolVal(!!rec.italic);
     if (prop === 'HANDLE') return makeStr(rec.handle || '');
     if (prop === 'OBJECTID' || prop === 'OBJECTID32') return makeInt(rec.id || 0);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbTextStyleTableRecord');
     throw new UnsupportedError(`VLA-GET-${prop}`, `TextStyle.${prop}`);
   }
   if (obj.kind === 'LINETYPES') {
     if (prop === 'COUNT') return makeInt(db.tables.LTYPE.size);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbLinetypeTable');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Linetypes.${prop}`);
   }
   if (obj.kind === 'LINETYPE') {
@@ -805,10 +831,16 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'DESCRIPTION') return makeStr(getDxfValue(rec.dxf, 3) || '');
     if (prop === 'HANDLE') return makeStr(rec.handle || '');
     if (prop === 'OBJECTID' || prop === 'OBJECTID32') return makeInt(rec.id || 0);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbLinetypeTableRecord');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Linetype.${prop}`);
   }
   if (obj.kind === 'DICTIONARIES') {
     if (prop === 'COUNT') return makeInt(db.dictionaries.size);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbDictionary');
+    if (prop === 'OBJECTID' || prop === 'OBJECTID32') return makeInt(db.namedObjDictId || 0);
+    if (prop === 'HANDLE') return makeStr(db.namedObjDictHandle || 'C');
+    if (prop === 'DOCUMENT') return makeVlaObject('DOCUMENT', obj.ref ?? 0);
+    if (prop === 'APPLICATION') return makeVlaObject('APPLICATION', 'ACAD');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Dictionaries.${prop}`);
   }
   if (obj.kind === 'REGAPPS') {
@@ -990,6 +1022,10 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
   }
   if (obj.kind === 'VBS_MATCHES') {
     if (prop === 'COUNT') return makeInt(obj.ref.length);
+    if (prop === 'ITEM') {
+      const i = extraArgs.length > 0 ? Math.trunc(numVal(extraArgs[0])) : 0;
+      return obj.ref[i] ? makeVlaObject('VBS_MATCH', obj.ref[i]) : NIL;
+    }
     throw new UnsupportedError(`VLA-GET-${prop}`, `MatchCollection.${prop}`);
   }
   if (obj.kind === 'VBS_MATCH') {
@@ -1001,6 +1037,10 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
   }
   if (obj.kind === 'VBS_SUBMATCHES') {
     if (prop === 'COUNT') return makeInt(obj.ref.length);
+    if (prop === 'ITEM') {
+      const i = extraArgs.length > 0 ? Math.trunc(numVal(extraArgs[0])) : 0;
+      return makeStr(obj.ref[i] ?? '');
+    }
     throw new UnsupportedError(`VLA-GET-${prop}`, `SubMatches.${prop}`);
   }
 
@@ -1424,6 +1464,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
 
   if (obj.kind === 'DICTIONARY') {
     const dict = db.dictionaries.get(obj.ref);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbDictionary');
     if (prop === 'NAME') return makeStr(dict ? dict.name : String(obj.ref));
     if (prop === 'COUNT') return makeInt(dict ? dict.entries.size : 0);
     if (prop === 'OBJECTID' || prop === 'OBJECTID32') return makeInt(dict ? dict.id : 0);
@@ -1511,16 +1552,11 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
   if (obj.kind === 'ENTITY') {
     const ent = db.getEntityById(obj.ref);
     if (!ent || ent.deleted) throw new LispError('Object was erased');
-    // Redirect table records & dictionaries if wrapped via vlax-ename->vla-object
+    // Redirect table records, dictionaries, layouts & groups if wrapped as ENTITY
     const effDocRef = obj.meta?.docRef ?? session.activeDocIndex ?? 0;
-    if (ent.isDict) {
-      return vlaGetProperty(session, makeVlaObject('DICTIONARY', ent.id, { docRef: effDocRef }), prop, rawMode, extraArgs);
-    }
-    if (ent.isTableRecord && ent.tableType === 'LAYER') {
-      return vlaGetProperty(session, makeVlaObject('LAYER', ent.name, { docRef: effDocRef }), prop, rawMode);
-    }
-    if (ent.isTableRecord && ent.tableType === 'BLOCK') {
-      return vlaGetProperty(session, makeVlaObject('BLOCK', ent.name, { docRef: effDocRef }), prop, rawMode);
+    const wrapped = wrapDbRecordAsVla(ent, { docRef: effDocRef });
+    if (wrapped && wrapped.kind !== 'ENTITY') {
+      return vlaGetProperty(session, wrapped, prop, rawMode, extraArgs);
     }
     const type = getDxfValue(ent.dxf, 0);
 
@@ -1938,7 +1974,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
       case 'IMAGEFILE':
         return makeStr(ent.imagePath || getDxfValue(ent.dxf, 1) || '');
       case 'ORIGIN':
-        if (type === 'IMAGE' || type === 'HATCH' || type === 'RAY' || type === 'XLINE') {
+        if (type === 'IMAGE' || type === 'WIPEOUT' || type === 'HATCH' || type === 'RAY' || type === 'XLINE') {
           return ptVal(getDxfValue(ent.dxf, 10) || [0, 0, 0]);
         }
         throw new UnsupportedError(`VLA-GET-${prop}`, `${getEntityObjectName(ent)}.${prop}`);
@@ -3127,14 +3163,9 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
   if (obj.kind === 'ENTITY') {
     const ent = db.getEntityById(obj.ref);
     if (!ent || ent.deleted) throw new LispError('Object was erased');
-    if (ent.isDict) {
-      return vlaPutProperty(session, makeVlaObject('DICTIONARY', ent.id, { docRef: obj.meta?.docRef ?? 0 }), prop, val, extraArgs);
-    }
-    if (ent.isTableRecord && ent.tableType === 'LAYER') {
-      return vlaPutProperty(session, makeVlaObject('LAYER', ent.name), prop, val);
-    }
-    if (ent.isTableRecord && ent.tableType === 'BLOCK') {
-      return vlaPutProperty(session, makeVlaObject('BLOCK', ent.name), prop, val);
+    const wrappedPut = wrapDbRecordAsVla(ent, { docRef: obj.meta?.docRef ?? session.activeDocIndex ?? 0 });
+    if (wrappedPut && wrappedPut.kind !== 'ENTITY') {
+      return vlaPutProperty(session, wrappedPut, prop, val, extraArgs);
     }
     assertUnlocked(db, ent, prop);
     const type = getDxfValue(ent.dxf, 0);
@@ -3956,7 +3987,7 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
         setDxfPair(ent.dxf, 1, ent.imagePath);
         return NIL;
       case 'ORIGIN':
-        if (type === 'IMAGE' || type === 'HATCH' || type === 'RAY' || type === 'XLINE') {
+        if (type === 'IMAGE' || type === 'WIPEOUT' || type === 'HATCH' || type === 'RAY' || type === 'XLINE') {
           setDxfPair(ent.dxf, 10, extractPtArg(val));
           return NIL;
         }
@@ -4854,14 +4885,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       const h = strVal(args[0]).toUpperCase();
       const docOpt = { docRef: obj.ref };
       const rec = db.handleMap?.get(h);
-      if (rec) {
-        if (rec.isDict) return makeVlaObject('DICTIONARY', rec.id, docOpt);
-        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'LAYER') return makeVlaObject('LAYER', rec.name, docOpt);
-        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'BLOCK') return makeVlaObject('BLOCK', rec.name, docOpt);
-        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'STYLE') return makeVlaObject('TEXTSTYLE', rec.name, docOpt);
-        if (rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'LTYPE') return makeVlaObject('LINETYPE', rec.name, docOpt);
-        return makeVlaObject('ENTITY', rec.id, docOpt);
-      }
+      if (rec) return wrapDbRecordAsVla(rec, docOpt);
       for (const l of db.tables.LAYER.values()) if ((l.handle || '').toUpperCase() === h) return makeVlaObject('LAYER', l.name, docOpt);
       for (const b of db.tables.BLOCK.values()) if ((b.handle || '').toUpperCase() === h) return makeVlaObject('BLOCK', b.name, docOpt);
       for (const s of db.tables.STYLE.values()) if ((s.handle || '').toUpperCase() === h) return makeVlaObject('TEXTSTYLE', s.name, docOpt);
@@ -4872,14 +4896,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       const oid = Math.trunc(numVal(args[0]));
       const docOpt = { docRef: obj.ref };
       const rec = db.entityMap?.get(oid) || db.getEntityById(oid);
-      if (rec) {
-        if (rec.isDict) return makeVlaObject('DICTIONARY', rec.id, docOpt);
-        if (rec.isTableRecord && (rec.tableType === 'LAYER' || getDxfValue(rec.dxf, 0) === 'LAYER')) return makeVlaObject('LAYER', rec.name, docOpt);
-        if (rec.isTableRecord && (rec.tableType === 'BLOCK' || getDxfValue(rec.dxf, 0) === 'BLOCK')) return makeVlaObject('BLOCK', rec.name, docOpt);
-        if (rec.isTableRecord && (rec.tableType === 'STYLE' || getDxfValue(rec.dxf, 0) === 'STYLE')) return makeVlaObject('TEXTSTYLE', rec.name, docOpt);
-        if (rec.isTableRecord && (rec.tableType === 'LTYPE' || getDxfValue(rec.dxf, 0) === 'LTYPE')) return makeVlaObject('LINETYPE', rec.name, docOpt);
-        return makeVlaObject('ENTITY', rec.id, docOpt);
-      }
+      if (rec) return wrapDbRecordAsVla(rec, docOpt);
       for (const b of db.tables.BLOCK.values()) if (b.id === oid) return makeVlaObject('BLOCK', b.name, docOpt);
       for (const l of db.tables.LAYER.values()) if (l.id === oid) return makeVlaObject('LAYER', l.name, docOpt);
       for (const s of db.tables.STYLE.values()) if (s.id === oid) return makeVlaObject('TEXTSTYLE', s.name, docOpt);
@@ -6787,8 +6804,9 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
   if (obj.kind === 'ENTITY') {
     const ent = db.getEntityById(obj.ref);
     if (!ent || ent.deleted) throw new LispError('Object was erased');
-    if (ent.isDict) {
-      return vlaInvokeMethod(session, makeVlaObject('DICTIONARY', ent.id, { docRef: obj.meta?.docRef ?? 0 }), methodName, args, rawMode);
+    const wrappedInv = wrapDbRecordAsVla(ent, { docRef: obj.meta?.docRef ?? session.activeDocIndex ?? 0 });
+    if (wrappedInv && wrappedInv.kind !== 'ENTITY') {
+      return vlaInvokeMethod(session, wrappedInv, methodName, args, rawMode);
     }
     const type = getDxfValue(ent.dxf, 0);
 
@@ -7775,6 +7793,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         db.modified = true;
         return NIL;
       }
+      case 'SETROTATION':
       case 'SETTEXTROTATION':
       case 'SETCELLTEXTROTATION': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
@@ -7786,6 +7805,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         db.modified = true;
         return NIL;
       }
+      case 'GETROTATION':
       case 'GETTEXTROTATION':
       case 'GETCELLTEXTROTATION': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
@@ -7988,14 +8008,26 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       }
       case 'GETCELLBACKGROUNDCOLOR':
       case 'GETBACKGROUNDCOLOR': {
-        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        if (type !== 'ACAD_TABLE' && type !== 'TABLESTYLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        if (type === 'TABLESTYLE') {
+          const rowTypes = Math.trunc(numVal(args[0]));
+          const bg = ent.tableStyle?.bgColors?.[rowTypes] || { colorMethod: 192, colorIndex: 256, red: 0, green: 0, blue: 0, colorName: '', bookName: '' };
+          return makeVlaObject('ACCMCOLOR', { ...bg });
+        }
         const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
         const bg = ent.tableData?.cells?.[r]?.[c]?.bgColor || { colorMethod: 192, colorIndex: 256, red: 0, green: 0, blue: 0, colorName: '', bookName: '' };
         return makeVlaObject('ACCMCOLOR', { ...bg });
       }
       case 'SETCELLBACKGROUNDCOLORNONE':
       case 'SETBACKGROUNDCOLORNONE': {
-        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        if (type !== 'ACAD_TABLE' && type !== 'TABLESTYLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        if (type === 'TABLESTYLE') {
+          const rowTypes = Math.trunc(numVal(args[0])), isNone = isVlaTrue(args[1]);
+          const ts = (ent.tableStyle ||= {});
+          (ts.bgColorNone ||= {})[rowTypes] = isNone;
+          db.modified = true;
+          return NIL;
+        }
         const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), isNone = isVlaTrue(args[2]);
         const td = (ent.tableData ||= { cells: {} });
         if (!td.cells[r]) td.cells[r] = {};
@@ -8005,7 +8037,12 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       }
       case 'GETCELLBACKGROUNDCOLORNONE':
       case 'GETBACKGROUNDCOLORNONE': {
-        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        if (type !== 'ACAD_TABLE' && type !== 'TABLESTYLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        if (type === 'TABLESTYLE') {
+          const rowTypes = Math.trunc(numVal(args[0]));
+          const isNone = ent.tableStyle?.bgColorNone?.[rowTypes] ?? true;
+          return rawMode ? makeInt(isNone ? -1 : 0) : (isNone ? VLAX_TRUE : VLAX_FALSE);
+        }
         const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
         const isNone = ent.tableData?.cells?.[r]?.[c]?.bgColorNone ?? true;
         return rawMode ? makeInt(isNone ? -1 : 0) : (isNone ? VLAX_TRUE : VLAX_FALSE);
@@ -8457,6 +8494,47 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         ent.tableData.merges = ent.tableData.merges.filter(mg => !(mg.r1 === r1 && mg.r2 === r2 && mg.c1 === c1 && mg.c2 === c2));
         db.modified = true;
         return NIL;
+      }
+      case 'DELETECELLCONTENT': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        assertUnlocked(db, ent, 'DeleteCellContent');
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        if (ent.tableData?.cells?.[r]?.[c]) {
+          ent.tableData.cells[r][c].text = '';
+          delete ent.tableData.cells[r][c].value;
+          delete ent.tableData.cells[r][c].blockId;
+        }
+        db.modified = true;
+        return NIL;
+      }
+      case 'ENABLEMERGEALL': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        assertUnlocked(db, ent, 'EnableMergeAll');
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), en = isVlaTrue(args[2]);
+        const td = ent.tableData;
+        if (!td.cells[r]) td.cells[r] = {};
+        td.cells[r][c] = { ...(td.cells[r][c] || {}), mergeAll: en };
+        db.modified = true;
+        return NIL;
+      }
+      case 'SETMARGIN': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        assertUnlocked(db, ent, 'SetMargin');
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), marginType = Math.trunc(numVal(args[2])), val = numVal(args[3]);
+        const td = ent.tableData;
+        if (!td.cells[r]) td.cells[r] = {};
+        const cell = td.cells[r][c] || (td.cells[r][c] = {});
+        cell.margins ||= {};
+        cell.margins[marginType] = val;
+        db.modified = true;
+        return NIL;
+      }
+      case 'GETMARGIN': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), marginType = Math.trunc(numVal(args[2]));
+        const v = ent.tableData?.cells?.[r]?.[c]?.margins?.[marginType];
+        const fallback = (marginType === 2 || marginType === 8 || marginType === 16) ? (ent.tableData?.horzCellMargin ?? 0.06) : (ent.tableData?.vertCellMargin ?? 0.06);
+        return makeReal(v ?? fallback);
       }
       case 'BOOLEAN': {
         if (type !== 'REGION') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
@@ -9575,6 +9653,8 @@ export function getCollectionItems(session, colObj) {
     }
     case 'VBS_MATCHES':
       return colObj.ref.map(m => makeVlaObject('VBS_MATCH', m));
+    case 'VBS_SUBMATCHES':
+      return colObj.ref.map(s => makeStr(s ?? ''));
     case 'SELECTIONSETS':
       return [...session.namedSelectionSets.keys()].map(name => makeVlaObject('SELECTIONSET', name, { docRef: colObj.ref }));
     case 'SELECTIONSET': {
@@ -9649,10 +9729,7 @@ export function registerActiveXBuiltins(env, session) {
     const rec = session.db.getEntityById(en.id);
     if (!rec) throw new LispError('vlax-ename->vla-object: invalid entity');
     const docMeta = { docRef: session.activeDocIndex || 0 };
-    if (rec.isDict) return makeVlaObject('DICTIONARY', rec.id, docMeta);
-    if (rec.isTableRecord && rec.tableType === 'LAYER') return makeVlaObject('LAYER', rec.name, docMeta);
-    if (rec.isTableRecord && rec.tableType === 'BLOCK') return makeVlaObject('BLOCK', rec.name, docMeta);
-    return makeVlaObject('ENTITY', rec.id, docMeta);
+    return wrapDbRecordAsVla(rec, docMeta);
   });
   def('VLAX-VLA-OBJECT->ENAME', ([obj]) => {
     if (!obj || obj.tag !== 'VLA-OBJECT') throw new LispError('vlax-vla-object->ename: bad argument type');

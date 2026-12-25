@@ -135,9 +135,9 @@ function findNearestEntityToPoint(db, ptWcs) {
   let best = null, bestD = Infinity;
   for (const e of db.getTopLevelEntities()) {
     if (e.deleted) continue;
-    const cp = curveClosestPointTo(e, ptWcs);
-    if (cp) {
-      const d = dist2(ptWcs, cp);
+    const cp = curveClosestPointTo(e, ptWcs, false, db);
+    if (cp && cp.point) {
+      const d = dist2(ptWcs, cp.point);
       if (d < bestD) { bestD = d; best = e; }
     }
   }
@@ -786,6 +786,21 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       return isCmdf ? T_SYM : NIL;
     }
+    if (session.activeCommand.name === '-LAYMRG' || session.activeCommand.name === '-LAYDEL') {
+      const ac = session.activeCommand;
+      const cmdNm = ac.name;
+      ac.args.push(...resolvedArgs);
+      const lastTok = normToken(resolvedArgs[resolvedArgs.length - 1]);
+      const hasEmpty = ac.args.some(isEmptyStr);
+      const done = hasEmpty && (lastTok === 'Y' || lastTok === 'YES' || lastTok === 'N' || lastTok === 'NO' || (resolvedArgs.length === 1 && isEmptyStr(resolvedArgs[0])));
+      if (done) {
+        const fullArgs = ac.args;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return executeNativeCommand(session, [makeStr(`_.${cmdNm}`), ...fullArgs], isCmdf);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
     if (session.activeCommand.name === 'SELECT') {
       const ac = session.activeCommand;
       const firstTok = normToken(resolvedArgs[0]);
@@ -845,9 +860,11 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     'LIGNE': 'LINE', 'CERCLE': 'CIRCLE', 'POLYLIGN': 'PLINE', 'DEPLACER': 'MOVE', 'COPIER': 'COPY',
     'ROTATION': 'ROTATE', 'MIROIR': 'MIRROR', 'ECHELLE': 'SCALE', 'EFFACER': 'ERASE', 'AJUSTER': 'TRIM',
     'PROLONGER': 'EXTEND', 'DECALER': 'OFFSET', 'DECOMPOS': 'EXPLODE', 'CONTOUR': 'BOUNDARY', '-CONTOUR': '-BOUNDARY',
-    'RACCORD': 'FILLET', 'CHANFREIN': 'CHAMFER', 'JOINDRE': 'JOIN'
+    'RACCORD': 'FILLET', 'CHANFREIN': 'CHAMFER', 'JOINDRE': 'JOIN', 'AIRE': 'AREA', 'ATTACHER': 'XATTACH',
+    'ПЛОЩАДЬ': 'AREA', 'FLAECHE': 'AREA', 'FLÄCHE': 'AREA',
+    '-RECT': 'RECTANG', 'RECT': 'RECTANG', '-RECTANG': 'RECTANG', 'DIMLEADER': 'LEADER'
   };
-  const rawCmdName = normToken(first);
+  const rawCmdName = normToken(first).replace(/^\++/, '');
   const cmdName = LOCALIZED_COMMAND_ALIASES[rawCmdName] || rawCmdName;
   const args = resolvedArgs.slice(1);
   const idx = { i: 0 };
@@ -889,6 +906,23 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
   }
   if ((cmdName === '3DPOLY' || cmdName === 'PLINE' || cmdName === 'LINE' || cmdName === 'SPLINE' || cmdName === 'LEADER' || cmdName === 'QLEADER') && args.length === 0) {
     session.activeCommand = { name: cmdName, args: [] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
+  if ((cmdName === 'PLINE' || cmdName === '3DPOLY' || cmdName === 'LINE' || cmdName === 'SPLINE') && args.length >= 1) {
+    const lastArg = args[args.length - 1];
+    const lastTok = normToken(lastArg);
+    const hasCloseOrEnd = isEmptyStr(lastArg) || lastTok === 'C' || lastTok === 'CLOSE';
+    const ptCount = args.filter(a => a?.tag === 'CONS' && isNum(a.car)).length;
+    const endsWithPendingOpt = cmdName === 'PLINE' && lastArg?.tag === 'STR' && ['A', 'ARC', 'L', 'LINE', 'W', 'WIDTH', 'H', 'HALFWIDTH', 'S', 'SECOND', 'R', 'RADIUS', 'D', 'DIRECTION', 'CE', 'CENTER'].includes(lastTok);
+    if (!hasCloseOrEnd && (ptCount < 2 || endsWithPendingOpt)) {
+      session.activeCommand = { name: cmdName, args: [...args] };
+      db.setSysvar('CMDACTIVE', 1);
+      return isCmdf ? T_SYM : NIL;
+    }
+  }
+  if ((cmdName === '-LAYMRG' || cmdName === 'LAYMRG' || cmdName === '-LAYDEL' || cmdName === 'LAYDEL') && args.length === 0) {
+    session.activeCommand = { name: cmdName.startsWith('-') ? cmdName : `-${cmdName}`, args: [] };
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
@@ -6395,6 +6429,23 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case 'ATTDISP': {
+      const tok = idx.i < args.length ? normToken(args[idx.i++]) : '';
+      if (tok === 'ON') db.setSysvar('ATTMODE', 2);
+      else if (tok === 'OF' || tok === 'OFF') db.setSysvar('ATTMODE', 0);
+      else if (tok === 'N' || tok === 'NORMAL') db.setSysvar('ATTMODE', 1);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'OLEFRAME': {
+      if (idx.i < args.length) {
+        const a = args[idx.i++];
+        const v = isNum(a) ? Math.trunc(a.value) : parseInt(String(a?.value || ''), 10);
+        if (!Number.isNaN(v) && v >= 0 && v <= 2) db.setSysvar('OLEFRAME', v);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
     case 'SETBYLAYER':
     case '-SETBYLAYER': {
       const ids = collectEntityIdsFromArgs(db, args, idx);
@@ -6459,9 +6510,9 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     case 'SAVEASR12':
     case 'SAVEAS':
     case 'SAVE': {
-      // Skip optional version string like "2018" / "LT2018" / "DXF"
+      // Skip optional version string like "" (default), "2018", "LT2018", "DXF" before file path
       let outPath = null;
-      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+      while (idx.i < args.length) {
         const a = args[idx.i++];
         if (a && a.tag === 'STR' && /[\\/.]/.test(a.value)) { outPath = a.value; break; }
       }

@@ -44539,4 +44539,392 @@ B") 2)
     `, 'dcl2309.lsp');
     assert(formatLisp(r) === '1', `Got ${formatLisp(r)}`);
   }, ref('GUID-ITER2309-DCL-CUSTOM-ISDEFAULT-BTN', 'DCL custom is_default button exits dialog with status 1'));
+
+  // =========================================================================
+  // Batch 76 (Hour 38 Wave 4: VBScript.RegExp MatchCollection/SubMatches
+  // Item & vlax-for, Dictionary.ObjectName, AcDbWipeout.Origin, AcDbTableStyle
+  // SetBackgroundColorNone/GetBackgroundColorNone, AcDbTable SetRotation/GetRotation,
+  // HATCH DXF 43/44 base point defaults, ATTDISP, OLEFRAME, -RECT & AIRE aliases)
+  // =========================================================================
+  test('Ref:DeepIter2310', 'VBScript.RegExp MatchCollection supports vlax-get-property Item index lookup', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq rx (vlax-create-object "VBScript.RegExp"))
+      (vlax-put-property rx 'Pattern "([0-9]+\\.[0-9]+)")
+      (vlax-put-property rx 'Global :vlax-true)
+      (setq ms (vlax-invoke-method rx 'Execute "RZ=12.50m and 7.25m"))
+      (list (vlax-get-property ms 'Count)
+            (vlax-get-property (vlax-get-property ms 'Item 0) 'Value)
+            (vlax-get-property (vlax-get-property ms 'Item 1) 'Value))
+    `);
+    assert(r.formatted === '(2 "12.50" "7.25")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2310-VBS-MATCHES-ITEM', 'VBScript.RegExp MatchCollection.Item property'));
+
+  test('Ref:DeepIter2311', 'VBScript.RegExp SubMatches iterates via vlax-for and supports Item property', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq rx (vlax-create-object "VBScript.RegExp"))
+      (vlax-put-property rx 'Pattern "([A-Z]+)-([0-9]+)")
+      (setq ms (vlax-invoke-method rx 'Execute "CIR-42"))
+      (setq sm (vlax-get-property (vlax-get-property ms 'Item 0) 'SubMatches))
+      (setq out nil)
+      (vlax-for s sm (setq out (cons s out)))
+      (list (reverse out) (vlax-get-property sm 'Item 0) (vlax-get-property sm 'Item 1))
+    `);
+    assert(r.formatted === '(("CIR" "42") "CIR" "42")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2311-VBS-SUBMATCHES-VLAXFOR', 'VBScript.RegExp SubMatches vlax-for and Item'));
+
+  test('Ref:DeepIter2312', 'AcadDictionary.ObjectName returns "AcDbDictionary" via vla-get-ObjectName', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq d (vla-Item (vla-get-Dictionaries doc) "ACAD_GROUP"))
+      (vla-get-ObjectName d)
+    `);
+    assert(r.formatted === '"AcDbDictionary"', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2312-DICT-OBJECTNAME', 'AcadDictionary.ObjectName returns AcDbDictionary'));
+
+  test('Ref:DeepIter2313', 'AcDbWipeout supports vla-get-Origin and vla-put-Origin on DXF 10', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq w (entmakex '((0 . "WIPEOUT") (8 . "0") (10 1.0 2.0 0.0) (11 10.0 0.0 0.0) (12 0.0 10.0 0.0))))
+      (setq obj (vlax-ename->vla-object w))
+      (setq p0 (vlax-get obj 'Origin))
+      (vla-put-Origin obj (vlax-3d-point '(5.0 6.0 0.0)))
+      (setq p1 (vlax-get obj 'Origin))
+      (list (equal p0 '(1.0 2.0 0.0) 1e-6) (equal p1 '(5.0 6.0 0.0) 1e-6))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2313-WIPEOUT-ORIGIN', 'AcDbWipeout Origin get/put'));
+
+  test('Ref:DeepIter2314', 'AcDbTableStyle supports SetBackgroundColorNone and GetBackgroundColorNone per row type', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq dict (vla-Item (vla-get-Dictionaries doc) "ACAD_TABLESTYLE"))
+      (setq ts (vla-AddObject dict "TS2314" "AcDbTableStyle"))
+      (vla-SetBackgroundColorNone ts acDataRow :vlax-true)
+      (vla-SetBackgroundColorNone ts acTitleRow :vlax-false)
+      (list (= (vla-GetBackgroundColorNone ts acDataRow) :vlax-true)
+            (= (vla-GetBackgroundColorNone ts acTitleRow) :vlax-false))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2314-TABLESTYLE-BGCOLORNONE', 'AcDbTableStyle SetBackgroundColorNone/GetBackgroundColorNone'));
+
+  test('Ref:DeepIter2315', 'AcDbTable supports SetRotation and GetRotation aliases on table cells', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 2 2 3.0 8.0))
+      (vla-SetRotation tbl 1 0 1)
+      (vla-GetRotation tbl 1 0)
+    `);
+    assert(r.formatted === '1', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2315-TABLE-SETROTATION', 'AcDbTable SetRotation/GetRotation cell method'));
+
+  test('Ref:DeepIter2316', 'HATCH entget emits DXF 43 and 44 pattern base point defaults (0.0, 0.0)', async () => {
+    const r = await evalStr(`
+      (setq h (entmakex '((0 . "HATCH") (8 . "0") (2 . "ANSI31") (70 . 0))))
+      (setq ed (entget h))
+      (list (cdr (assoc 43 ed)) (cdr (assoc 44 ed)))
+    `);
+    assert(r.formatted === '(0.0 0.0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2316-HATCH-DXF-43-44', 'HATCH entget DXF 43/44 defaults'));
+
+  test('Ref:DeepIter2317', 'ATTDISP command sets ATTMODE sysvar (ON=2, OFF=0, NORMAL=1)', async () => {
+    const r = await evalStr(`
+      (command "_.ATTDISP" "_ON") (setq a (getvar "ATTMODE"))
+      (command "_.ATTDISP" "_OFF") (setq b (getvar "ATTMODE"))
+      (command "_.ATTDISP" "_N") (setq c (getvar "ATTMODE"))
+      (list a b c)
+    `);
+    assert(r.formatted === '(2 0 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2317-ATTDISP-CMD', 'ATTDISP command sets ATTMODE 2/0/1'));
+
+  test('Ref:DeepIter2318', 'OLEFRAME command sets OLEFRAME sysvar (0/1/2)', async () => {
+    const r = await evalStr(`
+      (command "_.OLEFRAME" 0) (setq a (getvar "OLEFRAME"))
+      (command "_.OLEFRAME" 1) (setq b (getvar "OLEFRAME"))
+      (list a b)
+    `);
+    assert(r.formatted === '(0 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2318-OLEFRAME-CMD', 'OLEFRAME command sets OLEFRAME sysvar'));
+
+  test('Ref:DeepIter2319', '-RECT and AIRE (French AREA) command aliases execute cleanly', async () => {
+    const r = await evalStr(`
+      (command "-RECT" '(0 0) '(5 4))
+      (setq rc (entlast))
+      (command "AIRE" "O" rc)
+      (list (cdr (assoc 0 (entget rc))) (equal (getvar "AREA") 20.0 1e-6))
+    `);
+    assert(r.formatted === '("LWPOLYLINE" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2319-RECT-AIRE-ALIASES', '-RECT and French AIRE command aliases'));
+
+  test('Ref:DeepIter2320', 'CreateTableStyle full end-to-end sequence including SetBackgroundColorNone, SetGridLineWeight, SetGridVisibility, SetTextHeight, SetTextStyle, TABLESTYLE', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq dict (vla-Item (vla-get-Dictionaries doc) "ACAD_TABLESTYLE"))
+      (setq ts (vla-AddObject dict "TS2320" "AcDbTableStyle"))
+      (vla-put-Name ts "TS2320")
+      (vla-put-FlowDirection ts acTableTopToBottom)
+      (vla-SetAlignment ts (+ acDataRow acTitleRow) acMiddleCenter)
+      (setq col (vlax-create-object (strcat "AutoCAD.AcCmColor." (substr (getvar "ACADVER") 1 2))))
+      (vla-SetRGB col 40 40 40)
+      (vla-SetBackgroundColor ts (+ acHeaderRow acTitleRow) col)
+      (vla-SetBackgroundColorNone ts acDataRow :vlax-true)
+      (vla-SetGridLineWeight ts acHorzBottom acTitleRow acLnWt025)
+      (vla-SetGridVisibility ts acHorzInside (+ acDataRow acHeaderRow) :vlax-true)
+      (vla-SetTextHeight ts acTitleRow 1.5)
+      (vla-SetTextStyle ts (+ acDataRow acHeaderRow acTitleRow) "Standard")
+      (command "_.TABLESTYLE" "_S" "TS2320" "")
+      (vlax-release-object col)
+      (list (vla-get-Name ts) (getvar "CTABLESTYLE") (= (vla-GetBackgroundColorNone ts acDataRow) :vlax-true))
+    `);
+    assert(r.formatted === '("TS2320" "TS2320" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2320-CREATETABLESTYLE-FULL', 'Full CreateTableStyle ActiveX workflow end-to-end'));
+
+  test('Ref:DeepIter2321', 'Single-argument (sssetfirst nil) clears implied selection cleanly like AutoCAD', async () => {
+    const r = await evalStr(`
+      (setq e (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0))))
+      (setq ss (ssadd e))
+      (sssetfirst nil ss)
+      (setq before (sslength (cadr (ssgetfirst))))
+      (sssetfirst nil)
+      (setq after (cadr (ssgetfirst)))
+      (list before after)
+    `);
+    assert(r.formatted === '(1 nil)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2321-SSSETFIRST-1ARG', '1-arg (sssetfirst nil) clears implied selection'));
+
+  test('Ref:DeepIter2322', 'AcadDictionaries, AcadLinetypes, AcadLinetype, and AcadTextStyle expose ObjectName matching AutoCAD ActiveX', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (list
+        (vla-get-ObjectName (vla-get-Dictionaries doc))
+        (vla-get-ObjectName (vla-get-Linetypes doc))
+        (vla-get-ObjectName (vla-Item (vla-get-Linetypes doc) "Continuous"))
+        (vla-get-ObjectName (vla-Item (vla-get-TextStyles doc) "Standard"))
+      )
+    `);
+    assert(r.formatted === '("AcDbDictionary" "AcDbLinetypeTable" "AcDbLinetypeTableRecord" "AcDbTextStyleTableRecord")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2322-COLLECTION-OBJECTNAME', 'Dictionaries/Linetypes/Linetype/TextStyle ObjectName properties'));
+
+  // =========================================================================
+  // BATCH 77 (Hour 39 Wave 5): findNearestEntityToPoint + heavy POLYLINE,
+  // partial split-call PLINE/-LAYMRG/-LAYDEL, DXF 330 & layout -2 pointers,
+  // setvar nil rejection, 11 sysvars, AcDbTable DeleteCellContent/EnableMergeAll/SetMargin, VFS fonts
+  // =========================================================================
+  test('Ref:DeepIter2323', 'TRIM pick-by-point finds nearest line even when heavyweight POLYLINE/VERTEX/SEQEND exists in drawing', async () => {
+    const r = await evalStr(`
+      (entmake '((0 . "POLYLINE") (8 . "0") (66 . 1) (70 . 0) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "VERTEX") (8 . "0") (10 0.0 50.0 0.0)))
+      (entmake '((0 . "VERTEX") (8 . "0") (10 20.0 50.0 0.0)))
+      (entmake '((0 . "SEQEND")))
+      (setq cut (entmakex '((0 . "LINE") (8 . "0") (10 5.0 -5.0 0.0) (11 5.0 5.0 0.0))))
+      (setq tgt (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 10.0 0.0 0.0))))
+      (command "_.TRIM" cut "" '(8.0 0.0 0.0) "")
+      (equal (cdr (assoc 11 (entget tgt))) '(5.0 0.0 0.0) 1e-4)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2323-TRIM-HEAVY-POLY', 'TRIM pick-by-point with heavy POLYLINE present'));
+
+  test('Ref:DeepIter2324', 'Partial split-call (command "_.PLINE" p1 "A") followed by 3-pt arc "S" creates bulged LWPOLYLINE', async () => {
+    const r = await evalStr(`
+      (command "_.PLINE" '(0.0 0.0) "A")
+      (command "W" "0.0" "0.2" "S" '(5.0 5.0) '(10.0 0.0))
+      (command "W" "0.0" "0.0" "")
+      (setq pl (entlast) ed (entget pl))
+      (list (cdr (assoc 0 ed)) (< (cdr (assoc 42 ed)) -0.5))
+    `);
+    assert(r.formatted === '("LWPOLYLINE" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2324-SPLIT-PLINE-ARC', 'Split-call PLINE starting with point and Arc option'));
+
+  test('Ref:DeepIter2325', 'Partial split-call (command "_.PLINE" p1) (command p2) (command p3) (command "C") creates closed 3-vertex LWPOLYLINE', async () => {
+    const r = await evalStr(`
+      (command "_.PLINE" '(0.0 0.0))
+      (command '(10.0 0.0))
+      (command '(10.0 6.0))
+      (command "C")
+      (setq ed (entget (entlast)))
+      (list (cdr (assoc 0 ed)) (cdr (assoc 90 ed)) (logand (cdr (assoc 70 ed)) 1))
+    `);
+    assert(r.formatted === '("LWPOLYLINE" 3 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2325-SPLIT-PLINE-CLOSE', 'Split-call PLINE starting with 1 point and closing with C'));
+
+  test('Ref:DeepIter2326', 'Split-call (command "-LAYMRG") (command "N" src) (command "" "N" dst "Y") merges layers cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_N" "SRC2326" "_N" "DST2326" "")
+      (setq e (entmakex '((0 . "LINE") (8 . "SRC2326") (10 0 0 0) (11 5 0 0))))
+      (command "-LAYMRG")
+      (command "N" "SRC2326")
+      (command "" "N" "DST2326" "Y")
+      (list (cdr (assoc 8 (entget e))) (null (tblsearch "LAYER" "SRC2326")))
+    `);
+    assert(r.formatted === '("DST2326" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2326-SPLIT-LAYMRG', 'Split-call -LAYMRG multi-command sequence'));
+
+  test('Ref:DeepIter2327', 'Split-call (command "-LAYDEL") (command "N" lay) (command "" "Y") deletes layer and its entities', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_N" "DEL2327" "")
+      (setq e (entmakex '((0 . "CIRCLE") (8 . "DEL2327") (10 0 0 0) (40 . 2.0))))
+      (command "-LAYDEL")
+      (command "N" "DEL2327")
+      (command "" "Y")
+      (list (null (entget e)) (null (tblsearch "LAYER" "DEL2327")))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2327-SPLIT-LAYDEL', 'Split-call -LAYDEL multi-command sequence'));
+
+  test('Ref:DeepIter2328', 'Leading + command prefix (+SAVEAS with default-format "") and DIMLEADER alias execute cleanly', async () => {
+    const r = await evalStr(`
+      (command "DIMLEADER" '(0 0 0) '(5 5 0) '(10 5 0) "" "" "NOTE2328" "")
+      (setq ld (entlast))
+      (command "+SAVEAS" "" "C:\\\\SDS_VFS\\\\WORK\\\\plus2328.dxf")
+      (list (cdr (assoc 0 (entget ld))) (not (null (findfile "C:\\\\SDS_VFS\\\\WORK\\\\plus2328.dxf"))))
+    `);
+    assert(r.formatted === '("MULTILEADER" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2328-PLUS-DIMLEADER', '+SAVEAS prefix and DIMLEADER alias'));
+
+  test('Ref:DeepIter2329', '(entget e) emits authentic DXF 330 owner ENAME for Model Space, block-def, and subentity records', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "OWN2329"))
+      (setq bLine (vla-AddLine blk (vlax-3d-point '(0 0 0)) (vlax-3d-point '(2 0 0))))
+      (setq mLine (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0))))
+      (setq mOwner (cdr (assoc 330 (entget mLine))))
+      (setq bOwner (cdr (assoc 330 (entget (vlax-vla-object->ename bLine)))))
+      (list
+        (strcase (cdr (assoc 2 (entget mOwner))))
+        (strcase (cdr (assoc 2 (entget bOwner))))
+        (not (null (cdr (assoc 5 (entget mOwner)))))
+      )
+    `);
+    assert(r.formatted === '("*MODEL_SPACE" "OWN2329" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2329-DXF-330-OWNER', 'DXF 330 owner BlockTableRecord ENAME in entget'));
+
+  test('Ref:DeepIter2330', '(tblsearch "BLOCK" "*Model_Space") emits (-2 . firstEntity) and (entnext) traverses from layout block record', async () => {
+    const r = await evalStr(`
+      (setq e1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0))))
+      (setq msRec (tblsearch "BLOCK" "*Model_Space"))
+      (setq firstByMinus2 (cdr (assoc -2 msRec)))
+      (setq firstByNext (entnext (tblobjname "BLOCK" "*Model_Space")))
+      (list (equal firstByMinus2 e1) (equal firstByNext e1))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2330-LAYOUT-BLOCK-MINUS2', 'Layout BLOCK table record -2 pointer and entnext traversal'));
+
+  test('Ref:DeepIter2331', '(setvar "CMDECHO" nil) throws variable setting rejected without corrupting CMDECHO', async () => {
+    const r = await evalStr(`
+      (setvar "CMDECHO" 1)
+      (setq err (vl-catch-all-apply 'setvar '("CMDECHO" nil)))
+      (list (vl-catch-all-error-p err) (getvar "CMDECHO"))
+    `);
+    assert(r.formatted === '(T 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2331-SETVAR-NIL-REJECT', 'setvar rejects nil cleanly without corrupting sysvar'));
+
+  test('Ref:DeepIter2332', 'Official Autodesk sysvars FIELDEVAL, HPISLANDDETECTIONMODE, SAVEFILEPATH, TEXTEDITMODE, BLOCKCREATEMODE get/set & command form', async () => {
+    const r = await evalStr(`
+      (command "HPISLANDDETECTIONMODE" 0)
+      (setvar "FIELDEVAL" 15)
+      (list
+        (getvar "HPISLANDDETECTIONMODE")
+        (getvar "FIELDEVAL")
+        (getvar "PARAMETERCOPYMODE")
+        (getvar "NAVVCUBESIZE")
+        (getvar "VIEWUPDATEAUTO")
+        (getvar "GEOMAPMODE")
+        (getvar "BLOCKCREATEMODE")
+        (getvar "TEXTEDITMODE")
+        (wcmatch (strcase (getvar "SAVEFILEPATH")) "*TEMP*")
+      )
+    `);
+    assert(r.formatted === '(0 15 1 4 1 0 0 0 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2332-SYSVARS-WAVE5', '11 official Autodesk sysvars get/set and command form'));
+
+  test('Ref:DeepIter2333', 'AcDbTable DeleteCellContent clears text and value in target cell only', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 2 2 3.0 8.0))
+      (vla-SetText tbl 1 0 "KEEP")
+      (vla-SetText tbl 1 1 "CLEARME")
+      (vla-DeleteCellContent tbl 1 1)
+      (list (vla-GetText tbl 1 0) (vla-GetText tbl 1 1))
+    `);
+    assert(r.formatted === '("KEEP" "")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2333-TABLE-DELETECELLCONTENT', 'AcDbTable DeleteCellContent method'));
+
+  test('Ref:DeepIter2334', 'AcDbTable EnableMergeAll and SetMargin/GetMargin with AcCellMargin constants', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 2 2 3.0 8.0))
+      (vla-EnableMergeAll tbl 0 0 :vlax-true)
+      (vla-SetMargin tbl 1 0 acCellMarginTop 0.25)
+      (vla-SetMargin tbl 1 0 acCellMarginLeft 0.5)
+      (list
+        acCellMarginTop acCellMarginLeft acCellMarginBottom acCellMarginRight
+        (equal (vla-GetMargin tbl 1 0 acCellMarginTop) 0.25 1e-6)
+        (equal (vla-GetMargin tbl 1 0 acCellMarginLeft) 0.5 1e-6)
+      )
+    `);
+    assert(r.formatted === '(1 2 4 8 T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2334-TABLE-MARGIN-MERGEALL', 'AcDbTable EnableMergeAll and SetMargin/GetMargin'));
+
+  test('Ref:DeepIter2335', 'Standard Support VFS resources (acad.dcl, simsun.ttc, simsun.ttf, arial.ttf, gbcbig.shx) resolve via findfile', async () => {
+    const r = await evalStr(`
+      (list
+        (not (null (findfile "acad.dcl")))
+        (not (null (findfile "simsun.ttc")))
+        (not (null (findfile "simsun.ttf")))
+        (not (null (findfile "arial.ttf")))
+        (not (null (findfile "gbcbig.shx")))
+      )
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2335-VFS-SUPPORT-FONTS', 'Standard Support VFS fonts and acad.dcl findfile'));
+
+  test('Ref:DeepIter2336', 'entmod cleanly round-trips an entity list containing DXF 330 owner ENAME', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_N" "MOD2336" "")
+      (setq e (entmakex '((0 . "CIRCLE") (8 . "0") (10 1 2 0) (40 . 3.0))))
+      (setq ed (entget e))
+      (entmod (subst '(8 . "MOD2336") (assoc 8 ed) ed))
+      (setq ed2 (entget e))
+      (list (cdr (assoc 8 ed2)) (strcase (cdr (assoc 2 (entget (cdr (assoc 330 ed2)))))))
+    `);
+    assert(r.formatted === '("MOD2336" "*MODEL_SPACE")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2336-ENTMOD-WITH-330', 'entmod preserves owner when DXF 330 is present'));
+
+  test('Ref:DeepIter2337', 'vlax-ename->vla-object on (tblobjname "STYLE" ...) returns true AcadTextStyle supporting SetFont and GetFont', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq styObj (vlax-ename->vla-object (tblobjname "STYLE" "Standard")))
+      (vla-SetFont styObj "SimSun" :vlax-true :vlax-false 134 2)
+      (vla-GetFont styObj 'tf 'b 'it 'cs 'pf)
+      (list (vla-get-ObjectName styObj) tf (= b :vlax-true) (= it :vlax-false) cs pf)
+    `);
+    assert(r.formatted === '("AcDbTextStyleTableRecord" "SimSun" T T 134 2)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2337-ENAME-TO-TEXTSTYLE', 'vlax-ename->vla-object on STYLE table record + SetFont/GetFont'));
+
+  test('Ref:DeepIter2338', 'vlax-ename->vla-object maps LTYPE, DIMSTYLE, UCS, VIEW, and APPID table records symmetrically with vlax-vla-object->ename', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (regapp "APP2338")
+      (setq lt (vlax-ename->vla-object (tblobjname "LTYPE" "Continuous")))
+      (setq ds (vlax-ename->vla-object (tblobjname "DIMSTYLE" "Standard")))
+      (setq ap (vlax-ename->vla-object (tblobjname "APPID" "APP2338")))
+      (list
+        (vla-get-ObjectName lt)
+        (vla-get-Name ds)
+        (vla-get-Name ap)
+        (equal (vlax-vla-object->ename lt) (tblobjname "LTYPE" "Continuous"))
+        (equal (vlax-vla-object->ename ds) (tblobjname "DIMSTYLE" "Standard"))
+      )
+    `);
+    assert(r.formatted === '("AcDbLinetypeTableRecord" "Standard" "APP2338" T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2338-ENAME-TO-ALL-TABLES', 'vlax-ename->vla-object across all AutoCAD symbol tables'));
 }
