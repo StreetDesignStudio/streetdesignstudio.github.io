@@ -7,7 +7,7 @@
  */
 import {
   NIL, cons, arrayToList, listToArray, makeInt, makeReal, makeStr, makeEname,
-  dxfValToLisp, lispToDxfVal, isNil, isNum, LispError
+  dxfValToLisp, lispToDxfVal, isNil, isNum, LispError, StepLimitError
 } from './types.mjs';
 import { getDxfValue, getAllDxfValues, vNorm, vCross, dist3, normAngle } from './geometry.mjs';
 import { wcmatch } from './selection.mjs';
@@ -583,6 +583,28 @@ export class DrawingDatabase {
       DIMDSEP: '.',
       MTEXTCOLUMN: 2,
       MTEXTED: 'Internal',
+      MTJIGSTRING: 'abc',
+      CTRANSPARENCY: 'ByLayer',
+      DIMMZF: 100.0,
+      SECUREREMOTEACCESS: 1,
+      DRAGP1: 5000,
+      DRAGP2: 10,
+      PDFIMPORTFILTER: 15,
+      PDFIMPORTMODE: 15,
+      PDFIMPORTLAYERS: 0,
+      DTEXTED: 2,
+      LAYEREVAL: 0,
+      VTDURATION: 750,
+      VTFPS: 7,
+      REVCLOUDLAYER: '',
+      REVCLOUDSCALEMODE: 0,
+      MYDOCUMENTS: 'C:\\SDS_VFS\\HOME\\Documents',
+      BACKGROUNDCOLOR: 0,
+      MIRRHATCH: 0,
+      SKETCHINC: 0.1,
+      TSTACKALIGN: 1,
+      TSTACKSIZE: 70,
+      WHIPARC: 0,
       MTEXTFIXED: 2,
       TEXTFILL: 1,
       TEXTQLTY: 50,
@@ -1163,6 +1185,10 @@ export class DrawingDatabase {
    * Returns the created entity record.
    */
   addEntity(dxfPairs, opts = {}) {
+    const maxEnts = this.maxEntities || 50000;
+    if (this.entities.length >= maxEnts) {
+      throw new StepLimitError(maxEnts, { file: '<db>', line: 0, stack: [] });
+    }
     const pairs = cloneDxfPairs(dxfPairs);
     const type = String(getDxfValue(pairs, 0) || '').toUpperCase();
     if (!type) throw new LispError('entmake: missing DXF group 0 (entity type)');

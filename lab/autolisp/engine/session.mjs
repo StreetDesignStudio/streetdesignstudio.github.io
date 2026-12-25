@@ -41,6 +41,7 @@ export class AutoLispSession {
     vfs = null,
     host = null,
     stepLimit = 500000,
+    timeoutMs = 0,
     clockMs = null,
     envVars = {},
     onPrint = null,
@@ -77,6 +78,17 @@ export class AutoLispSession {
       PROCESSOR_ARCHITECTURE: 'AMD64',
       ACAD: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT',
       PRINTERSTYLESHEETDIR: 'C:\\SDS_VFS\\SUPPORT\\Plotters\\Plot Styles',
+      PRINTERCONFIGDIR: 'C:\\SDS_VFS\\SUPPORT\\Plotters',
+      PRINTERDESCDIR: 'C:\\SDS_VFS\\SUPPORT\\Plotters\\PMP Files',
+      PROGRAMW6432: 'C:\\SDS_VFS\\PROGRAMFILES',
+      ACADLOG: 'C:\\SDS_VFS\\TEMP',
+      CMDHISTLINES: '400',
+      SHOWFULLPATHINTITLE: '1',
+      TEMPLATEPATH: 'C:\\SDS_VFS\\TEMPLATES',
+      AUTOSAVEPATH: 'C:\\SDS_VFS\\TEMP\\',
+      DEFAULTFORMATFORSAVE: '64',
+      'LAYOUT AUTOSNAP COLOR': '2',
+      'MODEL AUTOSNAP COLOR': '2',
       MAXHATCH: '100000',
       MAXARRAY: '100000',
       AUTOSNAPSIZE: '5'
@@ -225,7 +237,7 @@ export class AutoLispSession {
     this.onPrint = onPrint;
     this.onGraphics = onGraphics;
 
-    this.evaluator = new Evaluator(this, { stepLimit });
+    this.evaluator = new Evaluator(this, { stepLimit, timeoutMs });
     registerCoreBuiltins(this.evaluator.env, this);
     registerActiveXBuiltins(this.evaluator.env, this);
     registerReactorBuiltins(this.evaluator.env, this);
@@ -233,7 +245,7 @@ export class AutoLispSession {
 
   print(text) {
     const s = String(text);
-    this.transcript += s;
+    if (this.transcript.length < 2000000) this.transcript += s;
     if (this.onPrint) this.onPrint(s);
   }
 
@@ -276,6 +288,8 @@ export class AutoLispSession {
         this.vfs.writeFile('C:\\SDS_VFS\\SUPPORT\\' + base, String(source));
       }
     }
+    if (this.evaluator.timeoutMs > 0) this.evaluator.deadlineMs = Date.now() + this.evaluator.timeoutMs;
+    else this.evaluator.deadlineMs = 0;
     return this.evaluator.evalSource(source, file);
   }
 
@@ -287,6 +301,8 @@ export class AutoLispSession {
       this.host = new ScriptedHost(answers);
     }
     this.evaluator.resetStats();
+    if (this.evaluator.timeoutMs > 0) this.evaluator.deadlineMs = Date.now() + this.evaluator.timeoutMs;
+    else this.evaluator.deadlineMs = 0;
     this.unsupportedEncountered = [];
     this.handledErrors = [];
     this.transientGraphics = [];

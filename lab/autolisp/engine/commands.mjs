@@ -547,6 +547,20 @@ function executeJoin(db, entityIds, fuzz = 1e-4, { mergeCollinearLines = false }
   }
 }
 
+function syncCmdState(session) {
+  const db = session.db;
+  if (session.activeCommand) {
+    db.setSysvar('CMDACTIVE', 1);
+    db.setSysvar('CMDNAMES', String(session.activeCommand.name || '').replace(/^-/, '').toUpperCase());
+  } else if (session.pendingVplayer) {
+    db.setSysvar('CMDACTIVE', 1);
+    db.setSysvar('CMDNAMES', 'VPLAYER');
+  } else {
+    db.setSysvar('CMDACTIVE', 0);
+    db.setSysvar('CMDNAMES', '');
+  }
+}
+
 /**
  * Execute an AutoCAD native command call: (command ...), (command-s ...), or (vl-cmdf ...).
  */
@@ -573,8 +587,9 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     const result = await executeNativeCommandImpl(session, rawArgs, isCmdf);
     if (captureAutoUndo) {
       if (db.modified && db.undoDepth === 0 && !session.activeCommand) {
+        const histCap = db.entities.length > 500 ? 8 : 48;
         db.undoHistory.push(preSnap);
-        if (db.undoHistory.length > 48) db.undoHistory.shift();
+        while (db.undoHistory.length > histCap) db.undoHistory.shift();
         db.redoHistory = [];
       } else if (preMod) {
         db.modified = true;
@@ -592,6 +607,7 @@ export async function executeNativeCommand(session, rawArgs, isCmdf = false) {
     }
     throw err;
   } finally {
+    syncCmdState(session);
     session._cmdDepth = Math.max(0, (session._cmdDepth || 1) - 1);
   }
 }
@@ -786,6 +802,39 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       return isCmdf ? T_SYM : NIL;
     }
+    if (session.activeCommand.name === 'COPY') {
+      const ac = session.activeCommand;
+      const cIdx = { i: 0 };
+      let closed = false;
+      while (cIdx.i < resolvedArgs.length) {
+        const a = resolvedArgs[cIdx.i];
+        if (isEmptyStr(a)) { closed = true; cIdx.i++; break; }
+        const pn = consumePointArg(db, resolvedArgs, cIdx);
+        if (!pn) { cIdx.i++; continue; }
+        for (const id of ac.ids) {
+          db.cloneEntity(id, { dx: pn[0] - ac.basePt[0], dy: pn[1] - ac.basePt[1], dz: (pn[2] || 0) - (ac.basePt[2] || 0) });
+        }
+        if (ac.modeSingle) { closed = true; break; }
+      }
+      if (closed) {
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+    if (session.activeCommand.name === '-PLOT') {
+      const ac = session.activeCommand;
+      ac.args.push(...resolvedArgs);
+      const hasOutFile = ac.args.some(a => a?.tag === 'STR' && /\.(pdf|plt|dwf|png|jpg|eps)$/i.test(a.value));
+      const lastTok = normToken(resolvedArgs[resolvedArgs.length - 1]);
+      if (hasOutFile || isEmptyStr(resolvedArgs[resolvedArgs.length - 1]) || (ac.args.length >= 16 && (lastTok === 'Y' || lastTok === 'YES' || lastTok === 'N' || lastTok === 'NO'))) {
+        const fullArgs = ac.args;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return executeNativeCommand(session, [makeStr('_.-PLOT'), ...fullArgs], isCmdf);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
     if (session.activeCommand.name === '-LAYMRG' || session.activeCommand.name === '-LAYDEL') {
       const ac = session.activeCommand;
       const cmdNm = ac.name;
@@ -799,6 +848,21 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         db.setSysvar('CMDACTIVE', 0);
         return executeNativeCommand(session, [makeStr(`_.${cmdNm}`), ...fullArgs], isCmdf);
       }
+      return isCmdf ? T_SYM : NIL;
+    }
+    if (session.activeCommand.name === 'COPYBASE') {
+      const ac = session.activeCommand;
+      const cIdx = { i: 0 };
+      const ids = collectEntityIdsFromArgs(db, resolvedArgs, cIdx);
+      db.clipboard = {
+        basePoint: ac.basePt,
+        entities: ids.map(id => {
+          const e = db.getEntityById(id);
+          return e && !e.deleted ? { id: e.id, handle: e.handle, dxf: cloneDxfPairs(e.dxf) } : null;
+        }).filter(Boolean)
+      };
+      session.activeCommand = null;
+      db.setSysvar('CMDACTIVE', 0);
       return isCmdf ? T_SYM : NIL;
     }
     if (session.activeCommand.name === 'SELECT') {
@@ -860,7 +924,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     'LIGNE': 'LINE', 'CERCLE': 'CIRCLE', 'POLYLIGN': 'PLINE', 'DEPLACER': 'MOVE', 'COPIER': 'COPY',
     'ROTATION': 'ROTATE', 'MIROIR': 'MIRROR', 'ECHELLE': 'SCALE', 'EFFACER': 'ERASE', 'AJUSTER': 'TRIM',
     'PROLONGER': 'EXTEND', 'DECALER': 'OFFSET', 'DECOMPOS': 'EXPLODE', 'CONTOUR': 'BOUNDARY', '-CONTOUR': '-BOUNDARY',
-    'RACCORD': 'FILLET', 'CHANFREIN': 'CHAMFER', 'JOINDRE': 'JOIN', 'AIRE': 'AREA', 'ATTACHER': 'XATTACH',
+    'RACCORD': 'FILLET', 'CHANFREIN': 'CHAMFER', 'JOINDRE': 'JOIN', 'AIRE': 'AREA', 'ATTACHER': 'XATTACH', 'TEXTE': 'TEXT',
     'ПЛОЩАДЬ': 'AREA', 'FLAECHE': 'AREA', 'FLÄCHE': 'AREA',
     '-RECT': 'RECTANG', 'RECT': 'RECTANG', '-RECTANG': 'RECTANG', 'DIMLEADER': 'LEADER'
   };
@@ -912,9 +976,14 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
   if ((cmdName === 'PLINE' || cmdName === '3DPOLY' || cmdName === 'LINE' || cmdName === 'SPLINE') && args.length >= 1) {
     const lastArg = args[args.length - 1];
     const lastTok = normToken(lastArg);
-    const hasCloseOrEnd = isEmptyStr(lastArg) || lastTok === 'C' || lastTok === 'CLOSE';
+    const trailingEmptyIsWidthEnd = cmdName === 'PLINE' && isEmptyStr(lastArg) && args.length >= 3 &&
+      args[args.length - 3]?.tag === 'STR' && ['W', 'WIDTH', 'H', 'HALFWIDTH'].includes(normToken(args[args.length - 3]));
+    const hasCloseOrEnd = (!trailingEmptyIsWidthEnd && isEmptyStr(lastArg)) || lastTok === 'C' || lastTok === 'CLOSE';
     const ptCount = args.filter(a => a?.tag === 'CONS' && isNum(a.car)).length;
-    const endsWithPendingOpt = cmdName === 'PLINE' && lastArg?.tag === 'STR' && ['A', 'ARC', 'L', 'LINE', 'W', 'WIDTH', 'H', 'HALFWIDTH', 'S', 'SECOND', 'R', 'RADIUS', 'D', 'DIRECTION', 'CE', 'CENTER'].includes(lastTok);
+    const endsWithPendingOpt = cmdName === 'PLINE' && (
+      trailingEmptyIsWidthEnd ||
+      (lastArg?.tag === 'STR' && ['A', 'ARC', 'L', 'LINE', 'W', 'WIDTH', 'H', 'HALFWIDTH', 'S', 'SECOND', 'R', 'RADIUS', 'D', 'DIRECTION', 'CE', 'CENTER'].includes(lastTok))
+    );
     if (!hasCloseOrEnd && (ptCount < 2 || endsWithPendingOpt)) {
       session.activeCommand = { name: cmdName, args: [...args] };
       db.setSysvar('CMDACTIVE', 1);
@@ -1511,6 +1580,12 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         for (const id of ids) db.cloneEntity(id, { dx: p1[0], dy: p1[1], dz: p1[2] || 0 });
         return isCmdf ? T_SYM : NIL;
       }
+      // Split-call COPY (e.g. (command "copy" ss "" "m" "non" p1) followed by (command "non" p2) ... (command))
+      if (idx.i >= args.length && ids.length > 0) {
+        session.activeCommand = { name: 'COPY', ids, basePt: p1, modeSingle };
+        db.setSysvar('CMDACTIVE', 1);
+        return isCmdf ? T_SYM : NIL;
+      }
       let p2 = consumePointArg(db, args, idx);
       if (!p2) p2 = [0, 0, 0];
       const dx = p2[0] - p1[0], dy = p2[1] - p1[1], dz = (p2[2] || 0) - (p1[2] || 0);
@@ -1532,6 +1607,11 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case 'COPYBASE': {
       const basePt = consumePointArg(db, args, idx) || [0, 0, 0];
+      if (idx.i >= args.length) {
+        session.activeCommand = { name: 'COPYBASE', basePt };
+        db.setSysvar('CMDACTIVE', 1);
+        return isCmdf ? T_SYM : NIL;
+      }
       const ids = collectEntityIdsFromArgs(db, args, idx);
       db.clipboard = {
         basePoint: basePt,
@@ -2206,8 +2286,17 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           }
         } else if (opt === 'OF' || opt === 'OFF') {
           const pat = args[idx.i++]?.value || '';
+          const clayerUp = String(db.getSysvar('CLAYER') || '0').toUpperCase();
+          const hitsCurrent = wcmatch(clayerUp, pat.toUpperCase());
+          let turnOffCurrent = true;
+          if (hitsCurrent && idx.i < args.length) {
+            const nxt = args[idx.i]?.tag === 'STR' ? normToken(args[idx.i]) : '';
+            if (nxt === 'Y' || nxt === 'YES') { turnOffCurrent = true; idx.i++; }
+            else if (nxt === 'N' || nxt === 'NO') { turnOffCurrent = false; idx.i++; }
+          }
           for (const l of db.tables.LAYER.values()) {
             if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
+              if (l.name.toUpperCase() === clayerUp && !turnOffCurrent) continue;
               setDxfPair(l.dxf, 62, -Math.abs(getDxfValue(l.dxf, 62) ?? 7));
             }
           }
@@ -2289,8 +2378,27 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         }
       }
       db.modified = true;
+      let closedByEmpty = false;
+      if (idx.i < args.length && isEmptyStr(args[idx.i])) {
+        closedByEmpty = true;
+        idx.i++;
+      }
+      if (closedByEmpty && idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const LAYER_OPTS_CHAIN = new Set(['M', 'MAKE', 'N', 'NEW', 'S', 'SET', 'C', 'COLOR', 'L', 'LTYPE', 'LT', 'ON', 'OFF', 'OF', 'F', 'FREEZE', 'T', 'THAW', 'LO', 'LOCK', 'U', 'UNLOCK', 'P', 'PLOT', 'LW', 'LWEIGHT', 'D', 'DESCRIPTION', 'TR', 'TRANSPARENCY', 'R', 'RENAME', '?']);
+        const nextTok = args[idx.i]?.tag === 'STR' ? normToken(args[idx.i]) : '';
+        if (nextTok === 'Y' || nextTok === 'YES' || nextTok === 'N' || nextTok === 'NO') {
+          idx.i++;
+          if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+          if (idx.i >= args.length) return isCmdf ? T_SYM : NIL;
+        }
+        const nextTok2 = args[idx.i]?.tag === 'STR' ? normToken(args[idx.i]) : '';
+        if (LAYER_OPTS_CHAIN.has(nextTok2)) {
+          return executeNativeCommand(session, [makeStr('_.-LAYER'), ...args.slice(idx.i)], isCmdf);
+        }
+        return executeNativeCommand(session, args.slice(idx.i), isCmdf);
+      }
       // If -LAYER / LAYER was invoked without a trailing "", keep -LAYER active for subsequent (command "OFF" lay) calls!
-      if (args.length > 0 && !isEmptyStr(args[args.length - 1])) {
+      if (args.length > 0 && !closedByEmpty && !isEmptyStr(args[args.length - 1])) {
         session.activeCommand = { name: '-LAYER', args: [] };
         db.setSysvar('CMDACTIVE', 1);
       }
@@ -2433,6 +2541,26 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           }
           db.ensureBlock(bname, { basePoint: [0, 0, 0], entities: importedEnts });
           if (idx.i < args.length && args[idx.i]?.tag === 'STR' && (normToken(args[idx.i]) === 'Y' || normToken(args[idx.i]) === 'YES')) idx.i++;
+        }
+      } else if (!db.tables.BLOCK.has(bname.toUpperCase())) {
+        // Autodesk -INSERT Reference: path to an external .dwg/.dxf drawing imports it as a block named after its basename
+        const extFound = session.vfs.exists(rawName)
+          ? session.vfs.normalize(rawName)
+          : (session.vfs.findFile(rawName) || (!/\.(dwg|dxf)$/i.test(rawName) ? (session.vfs.findFile(`${rawName}.dwg`) || session.vfs.findFile(`${rawName}.dxf`)) : null));
+        if (extFound && /\.(dwg|dxf)$/i.test(extFound)) {
+          bname = extFound.replace(/^.*[\\/]/, '').replace(/\.(dwg|dxf)$/i, '');
+          if (!db.tables.BLOCK.has(bname.toUpperCase())) {
+            const rawBytes = session.vfs.readBytes(extFound);
+            const extDb = rawBytes instanceof Uint8Array
+              ? importDrawing(rawBytes, { name: extFound.split(/[\\/]/).pop() })
+              : importDxf(session.vfs.readFile(extFound) || '', { name: extFound.split(/[\\/]/).pop() });
+            const importedEnts = [];
+            for (const e of extDb.getTopLevelEntities()) {
+              if ((e.space || 'Model').toUpperCase() !== 'MODEL') continue;
+              importedEnts.push(db.addEntity(cloneDxfPairs(e.dxf), { inBlockDef: true }));
+            }
+            db.ensureBlock(bname, { basePoint: [0, 0, 0], entities: importedEnts });
+          }
         }
       }
       if (idx.i >= args.length) return isCmdf ? T_SYM : NIL;
@@ -3206,8 +3334,10 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           if (tok === 'C' || tok === 'CLOSE' || tok === 'CL') { idx.i++; closed = true; break; }
           if (tok === 'W' || tok === 'WIDTH') {
             idx.i++;
-            curSw = readNumOpt();
-            curEw = (idx.i < args.length && (isNum(args[idx.i]) || (args[idx.i]?.tag === 'STR' && Number.isFinite(parseFloat(args[idx.i].value))))) ? readNumOpt() : curSw;
+            if (idx.i < args.length && isEmptyStr(args[idx.i])) { idx.i++; }
+            else curSw = readNumOpt();
+            if (idx.i < args.length && isEmptyStr(args[idx.i])) { idx.i++; curEw = curSw; }
+            else curEw = (idx.i < args.length && (isNum(args[idx.i]) || (args[idx.i]?.tag === 'STR' && Number.isFinite(parseFloat(args[idx.i].value))))) ? readNumOpt() : curSw;
             db.setSysvar('PLINEWID', curEw);
             verts[verts.length - 1].sw = curSw;
             verts[verts.length - 1].ew = curEw;
@@ -3215,8 +3345,10 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           }
           if (tok === 'H' || tok === 'HALFWIDTH') {
             idx.i++;
-            curSw = readNumOpt() * 2;
-            curEw = (idx.i < args.length && (isNum(args[idx.i]) || (args[idx.i]?.tag === 'STR' && Number.isFinite(parseFloat(args[idx.i].value))))) ? readNumOpt() * 2 : curSw;
+            if (idx.i < args.length && isEmptyStr(args[idx.i])) { idx.i++; }
+            else curSw = readNumOpt() * 2;
+            if (idx.i < args.length && isEmptyStr(args[idx.i])) { idx.i++; curEw = curSw; }
+            else curEw = (idx.i < args.length && (isNum(args[idx.i]) || (args[idx.i]?.tag === 'STR' && Number.isFinite(parseFloat(args[idx.i].value))))) ? readNumOpt() * 2 : curSw;
             db.setSysvar('PLINEWID', curEw);
             verts[verts.length - 1].sw = curSw;
             verts[verts.length - 1].ew = curEw;
@@ -7150,6 +7282,14 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         if (/\.pc3$/i.test(s) && lay) lay.configName = s;
         else if (/\.(ctb|stb)$/i.test(s) && lay) lay.styleSheet = s;
         else if (/\.(pdf|plt|dwf|png|jpg|eps)$/i.test(s)) outFile = s;
+      }
+      // Split-call detailed -PLOT awaiting plot-to-file path / confirmation in follow-up (command ...) call
+      const isDetailed = strArgs.length > 0 && /^(?:_?Y|_?YES)$/i.test(strArgs[0]);
+      const usesFilePlotter = strArgs.some(s => /(?:PDF|DWF|PNG|JPG|EPS|PLT)\.pc3$/i.test(s));
+      if (isDetailed && usesFilePlotter && !outFile && strArgs.length >= 4 && strArgs.length < 16) {
+        session.activeCommand = { name: '-PLOT', args: [...args] };
+        db.setSysvar('CMDACTIVE', 1);
+        return isCmdf ? T_SYM : NIL;
       }
       if (!outFile) {
         const base = (db.getSysvar('DWGNAME') || 'Drawing1').replace(/\.[^.]+$/, '');

@@ -36,8 +36,11 @@ function approx(a, b, tol = 1e-6) {
   return Math.abs(a - b) <= tol;
 }
 
-async function evalStr(code, { db = null, stepLimit = 100000, answers = [] } = {}) {
+async function evalStr(code, { db = null, stepLimit = 100000, answers = [], vfsFiles = null } = {}) {
   const session = new AutoLispSession({ db: db || new DrawingDatabase({ clockMs: FIXED_CLOCK_MS }), stepLimit, clockMs: FIXED_CLOCK_MS });
+  if (vfsFiles) {
+    for (const [p, content] of Object.entries(vfsFiles)) session.vfs.writeFile(p, content);
+  }
   if (answers.length) {
     const { ScriptedHost } = await import('../engine/session.mjs');
     session.host = new ScriptedHost(answers);

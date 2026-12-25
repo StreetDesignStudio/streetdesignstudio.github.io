@@ -17,7 +17,7 @@ import {
   entityToPolygonRing, computeRegionPropsFromRings, computeRegionBoolean2D
 } from './geometry.mjs';
 import { DrawingDatabase, cloneDxfPairs } from './database.mjs';
-import { exportDxf } from './dxf.mjs';
+import { exportDxf, importDxf } from './dxf.mjs';
 import { importDrawing, exportDwg } from './dwg-codec.mjs';
 import { cloneEvalGraph, buildDynamicPropsForBlock, evaluateDynamicBlockLocal } from './dynamic-blocks.mjs';
 import { adodbGetProperty, adodbPutProperty, adodbInvokeMethod, AdodbStream } from './adodb.mjs';
@@ -58,6 +58,8 @@ export const ACTIVEX_CONSTANTS = {
   'ACCOLORMETHODBYLAYER': makeInt(192),
   'ACCOLORMETHODBYBLOCK': makeInt(193),
   'ACCOLORMETHODBYRGB': makeInt(194),
+  'ACFIT': makeInt(0),
+  'ACCONTROLVERTICES': makeInt(1),
   'ACCOLORMETHODBYACI': makeInt(195),
   'ACLNWTBYLAYER': makeInt(-1),
   'ACLNWTBYBLOCK': makeInt(-2),
@@ -800,23 +802,28 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
 
   if (obj.kind === 'TEXTSTYLES') {
     if (prop === 'COUNT') return makeInt(db.tables.STYLE.size);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbTextStyleTable');
     throw new UnsupportedError(`VLA-GET-${prop}`, `TextStyles.${prop}`);
   }
   if (obj.kind === 'TEXTSTYLE') {
     const rec = db.tables.STYLE.get(String(obj.ref).toUpperCase());
     if (!rec) throw new LispError(`TextStyle not found: ${obj.ref}`);
     if (prop === 'NAME') return makeStr(rec.name);
-    if (prop === 'FONTFILE') return makeStr(getDxfValue(rec.dxf, 3) || 'txt.shx');
-    if (prop === 'BIGFONTFILE') return makeStr(getDxfValue(rec.dxf, 4) || '');
+    if (prop === 'FONTFILE') return makeStr(getDxfValue(rec.dxf, 3) ?? 'txt.shx');
+    if (prop === 'BIGFONTFILE') return makeStr(getDxfValue(rec.dxf, 4) ?? '');
     if (prop === 'HEIGHT') return makeReal(getDxfValue(rec.dxf, 40) ?? 0);
+    if (prop === 'LASTHEIGHT') return makeReal(rec.lastHeight ?? getDxfValue(rec.dxf, 42) ?? 0.2);
     if (prop === 'WIDTH') return makeReal(getDxfValue(rec.dxf, 41) ?? 1);
     if (prop === 'OBLIQUEANGLE') return makeReal(getDxfValue(rec.dxf, 50) ?? 0);
     if (prop === 'TEXTGENERATIONFLAG') return makeInt(getDxfValue(rec.dxf, 71) ?? 0);
-    if (prop === 'BOLD') return boolVal(!!rec.bold);
-    if (prop === 'ITALIC') return boolVal(!!rec.italic);
+    if (prop === 'BOLD') return boolVal(!!(rec.fontInfo?.bold ?? rec.bold));
+    if (prop === 'ITALIC') return boolVal(!!(rec.fontInfo?.italic ?? rec.italic));
+    if (prop === 'ANNOTATIVE') return boolVal(!!rec.annotative);
     if (prop === 'HANDLE') return makeStr(rec.handle || '');
     if (prop === 'OBJECTID' || prop === 'OBJECTID32') return makeInt(rec.id || 0);
     if (prop === 'OBJECTNAME') return makeStr('AcDbTextStyleTableRecord');
+    if (prop === 'DOCUMENT') return makeVlaObject('DOCUMENT', obj.meta?.docRef ?? 0);
+    if (prop === 'APPLICATION') return makeVlaObject('APPLICATION', 'ACAD');
     throw new UnsupportedError(`VLA-GET-${prop}`, `TextStyle.${prop}`);
   }
   if (obj.kind === 'LINETYPES') {
@@ -1197,6 +1204,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
       db.vports = [{ name: '*Active', center: db.getSysvar('VIEWCTR') || [0, 0, 0], height: db.getSysvar('VIEWSIZE') || 200.0, width: (db.getSysvar('VIEWSIZE') || 200.0) * 1.5, direction: db.getSysvar('VIEWDIR') || [0, 0, 1], target: [0, 0, 0], lowerLeft: [0, 0], upperRight: [1, 1] }];
     }
     if (prop === 'COUNT') return makeInt(db.vports.length);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbViewportTable');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Viewports.${prop}`);
   }
   if (obj.kind === 'ACTIVEVPORT') {
@@ -1257,6 +1265,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'ORIGIN') return ptVal([0, 0, 0]);
     if (prop === 'HANDLE') return makeStr(db.tables.BLOCK.get('*MODEL_SPACE')?.handle || '1F');
     if (prop === 'OBJECTID' || prop === 'OBJECTID32') return makeInt(db.tables.BLOCK.get('*MODEL_SPACE')?.id || 0);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbBlockTableRecord');
     throw new UnsupportedError(`VLA-GET-${prop}`, `ModelSpace.${prop}`);
   }
   if (obj.kind === 'PAPERSPACE') {
@@ -1272,39 +1281,48 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'ORIGIN') return ptVal([0, 0, 0]);
     if (prop === 'HANDLE') return makeStr(db.tables.BLOCK.get('*PAPER_SPACE')?.handle || '1B');
     if (prop === 'OBJECTID' || prop === 'OBJECTID32') return makeInt(db.tables.BLOCK.get('*PAPER_SPACE')?.id || 0);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbBlockTableRecord');
     throw new UnsupportedError(`VLA-GET-${prop}`, `PaperSpace.${prop}`);
   }
   if (obj.kind === 'BLOCKS') {
     if (prop === 'COUNT') return makeInt(db.tables.BLOCK.size);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbBlockTable');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Blocks.${prop}`);
   }
   if (obj.kind === 'LAYERS') {
     if (prop === 'COUNT') return makeInt(db.tables.LAYER.size);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbLayerTable');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Layers.${prop}`);
   }
   if (obj.kind === 'LAYOUTS') {
     if (prop === 'COUNT') return makeInt(db.layouts.size);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbDictionary');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Layouts.${prop}`);
   }
   if (obj.kind === 'VIEWS') {
     if (prop === 'COUNT') return makeInt(db.tables.VIEW.size);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbViewTable');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Views.${prop}`);
   }
   if (obj.kind === 'UCSS') {
     if (prop === 'COUNT') return makeInt(db.tables.UCS.size);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbUCSTable');
     throw new UnsupportedError(`VLA-GET-${prop}`, `UCSs.${prop}`);
   }
   if (obj.kind === 'SELECTIONSETS') {
     if (prop === 'COUNT') return makeInt(session.namedSelectionSets.size);
+    if (prop === 'OBJECTNAME') return makeStr('AcadSelectionSets');
     throw new UnsupportedError(`VLA-GET-${prop}`, `SelectionSets.${prop}`);
   }
   if (obj.kind === 'GROUPS') {
     const gDict = db.dictionaries.get(db.groupDictId);
     if (prop === 'COUNT') return makeInt(gDict ? gDict.entries.size : 0);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbDictionary');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Groups.${prop}`);
   }
   if (obj.kind === 'DIMSTYLES') {
     if (prop === 'COUNT') return makeInt(db.tables.DIMSTYLE.size);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbDimStyleTable');
     throw new UnsupportedError(`VLA-GET-${prop}`, `DimStyles.${prop}`);
   }
 
@@ -1414,6 +1432,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'HANDLE') return makeStr(lyr.handle);
     if (prop === 'OBJECTID' || prop === 'OBJECTID32') return makeInt(lyr.id);
     if (prop === 'OWNERID' || prop === 'OWNERID32') return makeInt(0);
+    if (prop === 'OBJECTNAME') return makeStr('AcDbLayerTableRecord');
     if (prop === 'ENTITYTRANSPARENCY') throw new LispError('ActiveX Server returned the error: unknown name: EntityTransparency');
     if (prop === 'TRUECOLOR') {
       const rgb = getDxfValue(lyr.dxf, 420);
@@ -1436,6 +1455,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'OBJECTID' || prop === 'OBJECTID32') return makeInt(lay.id || 0);
     if (prop === 'OWNERID' || prop === 'OWNERID32') return makeInt(0);
     if (prop === 'HANDLE') return makeStr(lay.handle || '');
+    if (prop === 'OBJECTNAME') return makeStr('AcDbLayout');
     if (prop === 'MODELTYPE') return boolVal(lay.name.toUpperCase() === 'MODEL');
     if (prop === 'TABORDER') return makeInt(lay.tabOrder);
     if (prop === 'PLOTORIGIN') return rawMode ? arrayToList((lay.plotOrigin || [0, 0]).map(makeReal)) : makeVariant(8197, makeSafearray(5, [2], (lay.plotOrigin || [0, 0]).map(makeReal)));
@@ -1632,6 +1652,9 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
         return ptVal(getDxfValue(ent.dxf, 13) || [0, 0, 0]);
       case 'FITTOLERANCE':
         return makeReal(getDxfValue(ent.dxf, 44) ?? 0.0);
+      case 'SPLINEMETHOD':
+        if (type !== 'SPLINE') throw new UnsupportedError('VLA-GET-SPLINEMETHOD', `${getEntityObjectName(ent)}.SplineMethod`);
+        return makeInt(ent.splineMethod ?? (ent.dxf.some(p => p[0] === 11) ? 0 : 1));
       case 'ISRATIONAL':
         return boolVal(((getDxfValue(ent.dxf, 70) || 0) & 4) !== 0);
       case 'ISPERIODIC':
@@ -2198,6 +2221,8 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
         return boolVal((getDxfValue(ent.dxf, 280) ?? 0) !== 0 || (((getDxfValue(ent.dxf, 70) || 0) & 16) !== 0));
       case 'MTEXTATTRIBUTE':
         return boolVal(!!ent.mtextAttribute);
+      case 'MTEXTATTRIBUTECONTENT':
+        return makeStr(getDxfValue(ent.dxf, 1) || '');
       case 'OBLIQUEANGLE':
         return makeReal(getDxfValue(ent.dxf, 51) ?? 0.0);
       case 'SCALEFACTOR':
@@ -2716,6 +2741,9 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       if (parts.length && session.vfs) session.vfs.searchPaths = parts;
       session.db.setSysvar('ACADPREFIX', sp);
     }
+    if (secKey === 'display' && key.toUpperCase() === 'HISTORYLINES' && session.envVars) {
+      session.envVars.set('CMDHISTLINES', String(Math.trunc(Number(session.preferences[secKey][key]) || 400)));
+    }
     return NIL;
   }
 
@@ -3034,11 +3062,13 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
     if (prop === 'FONTFILE') { setDxfPair(rec.dxf, 3, strVal(val)); return NIL; }
     if (prop === 'BIGFONTFILE') { setDxfPair(rec.dxf, 4, strVal(val)); return NIL; }
     if (prop === 'HEIGHT') { setDxfPair(rec.dxf, 40, numVal(val)); return NIL; }
+    if (prop === 'LASTHEIGHT') { rec.lastHeight = numVal(val); setDxfPair(rec.dxf, 42, rec.lastHeight); return NIL; }
     if (prop === 'WIDTH') { setDxfPair(rec.dxf, 41, numVal(val)); return NIL; }
     if (prop === 'OBLIQUEANGLE') { setDxfPair(rec.dxf, 50, numVal(val)); return NIL; }
     if (prop === 'TEXTGENERATIONFLAG') { setDxfPair(rec.dxf, 71, Math.trunc(numVal(val))); return NIL; }
-    if (prop === 'BOLD') { rec.bold = isVlaTrue(val); return NIL; }
-    if (prop === 'ITALIC') { rec.italic = isVlaTrue(val); return NIL; }
+    if (prop === 'BOLD') { rec.bold = isVlaTrue(val); if (rec.fontInfo) rec.fontInfo.bold = rec.bold; return NIL; }
+    if (prop === 'ITALIC') { rec.italic = isVlaTrue(val); if (rec.fontInfo) rec.fontInfo.italic = rec.italic; return NIL; }
+    if (prop === 'ANNOTATIVE') { rec.annotative = isVlaTrue(val); return NIL; }
     throw new UnsupportedError(`VLA-PUT-${prop}`, `TextStyle.${prop}`);
   }
 
@@ -3214,6 +3244,10 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
         return NIL;
       case 'FITTOLERANCE':
         setDxfPair(ent.dxf, 44, numVal(val));
+        return NIL;
+      case 'SPLINEMETHOD':
+        if (type !== 'SPLINE') throw new UnsupportedError('VLA-PUT-SPLINEMETHOD', `${getEntityObjectName(ent)}.SplineMethod`);
+        ent.splineMethod = Math.trunc(numVal(val)) === 1 ? 1 : 0;
         return NIL;
       case 'LAYER': {
         const lyr = strVal(val);
@@ -3803,6 +3837,10 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       }
       case 'MTEXTATTRIBUTE':
         ent.mtextAttribute = isVlaTrue(val);
+        return NIL;
+      case 'MTEXTATTRIBUTECONTENT':
+        ent.mtextAttribute = true;
+        setDxfPair(ent.dxf, 1, strVal(val));
         return NIL;
       case 'ATTACHMENTPOINT':
         setDxfPair(ent.dxf, 71, Math.trunc(numVal(val)));
@@ -5539,14 +5577,24 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
     if (!rec) throw new LispError(`TextStyle not found: ${obj.ref}`);
     if (m === 'SETFONT') {
       if (args[0]) {
-        setDxfPair(rec.dxf, 3, strVal(args[0]));
-        rec.fontInfo = {
-          typeFace: strVal(args[0]),
-          bold: args[1] ? isVlaTrue(args[1]) : false,
-          italic: args[2] ? isVlaTrue(args[2]) : false,
-          charSet: args[3] ? Math.trunc(numVal(args[3])) : 0,
-          pitchAndFamily: args[4] ? Math.trunc(numVal(args[4])) : 34
-        };
+        const typeFace = strVal(args[0]);
+        const bold = args[1] ? isVlaTrue(args[1]) : false;
+        const italic = args[2] ? isVlaTrue(args[2]) : false;
+        const charSet = args[3] ? Math.trunc(numVal(args[3])) : 0;
+        const pitchAndFamily = args[4] ? Math.trunc(numVal(args[4])) : 34;
+        const curFont = String(getDxfValue(rec.dxf, 3) || '');
+        // Autodesk ActiveX Reference: SetFont binds a TrueType typeface descriptor (ACAD XData 1000/1071)
+        // and does NOT overwrite DXF 3 with an extensionless typeface name; preserve existing .ttf/.ttc or clear .shx to "".
+        if (!/\.(?:ttf|ttc|otf)$/i.test(curFont)) {
+          setDxfPair(rec.dxf, 3, '');
+        }
+        rec.bold = bold;
+        rec.italic = italic;
+        rec.fontInfo = { typeFace, bold, italic, charSet, pitchAndFamily };
+        const flags1071 = (bold ? 0x02000000 : 0) | (italic ? 0x01000000 : 0) | ((charSet & 0xff) << 8) | (pitchAndFamily & 0xff);
+        if (!rec.xdata) rec.xdata = new Map();
+        rec.xdata.set('ACAD', [[1000, typeFace], [1071, flags1071]]);
+        db.modified = true;
       }
       return NIL;
     }
@@ -5557,6 +5605,15 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       if (args[2]?.tag === 'SYM') session.evaluator.setSymbol(args[2].name, fi.italic ? VLAX_TRUE : VLAX_FALSE);
       if (args[3]?.tag === 'SYM') session.evaluator.setSymbol(args[3].name, makeInt(fi.charSet));
       if (args[4]?.tag === 'SYM') session.evaluator.setSymbol(args[4].name, makeInt(fi.pitchAndFamily));
+      return NIL;
+    }
+    if (m === 'DELETE') {
+      const k = rec.name.toUpperCase();
+      if (k === 'STANDARD' || k === String(db.getSysvar('TEXTSTYLE') || '').toUpperCase()) {
+        throw new LispError(`Cannot delete text style "${rec.name}"`);
+      }
+      db.tables.STYLE.delete(k);
+      db.modified = true;
       return NIL;
     }
     throw new UnsupportedError(`VLA-${m}`, `TextStyle.${m}`);
@@ -6106,7 +6163,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       return makeVlaObject('ENTITY', e.id, { docRef: obj.meta?.docRef ?? 0 });
     }
     if (m === 'INSERTBLOCK') {
-      return insertBlockHelper(db, blk.isLayout ? (blk.layoutName || 'Model') : null, blk, args, obj.meta?.docRef ?? 0);
+      return insertBlockHelper(session, db, blk.isLayout ? (blk.layoutName || 'Model') : null, blk, args, obj.meta?.docRef ?? 0);
     }
     const addedBlk = tryAddEntityOnContainer(session, db, blk.isLayout ? (blk.layoutName || 'Model') : null, blk, m, args, obj.meta?.docRef ?? 0);
     if (addedBlk) return addedBlk;
@@ -6122,7 +6179,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       return makeVlaObject('ENTITY', list[idx].id, { docRef: obj.ref });
     }
     if (m === 'INSERTBLOCK') {
-      return insertBlockHelper(db, space, null, args, obj.ref);
+      return insertBlockHelper(session, db, space, null, args, obj.ref);
     }
     if (m === 'ATTACHEXTERNALREFERENCE') {
       const pathName = strVal(args[0]);
@@ -8536,6 +8593,48 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         const fallback = (marginType === 2 || marginType === 8 || marginType === 16) ? (ent.tableData?.horzCellMargin ?? 0.06) : (ent.tableData?.vertCellMargin ?? 0.06);
         return makeReal(v ?? fallback);
       }
+      case 'GETCONTENTTYPE': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const cell = ent.tableData?.cells?.[r]?.[c];
+        if (!cell) return makeInt(0);
+        if (cell.blockId) return makeInt(2); // acCellContentTypeBlock
+        const txt = String(cell.text ?? '');
+        if (cell.fieldId || /%<\\Ac/i.test(txt)) return makeInt(4); // acCellContentTypeField
+        if (txt.length > 0 || cell.value !== undefined) return makeInt(1); // acCellContentTypeValue
+        return makeInt(0);
+      }
+      case 'GETDATATYPE2': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const cell = ent.tableData?.cells?.[r]?.[c];
+        const raw = cell?.value;
+        const dt = cell?.dataType ?? (raw?.tag === 'INT' ? 1 : raw?.tag === 'REAL' ? 2 : 4);
+        const ut = cell?.unitType ?? 0;
+        const dtSym = args.length >= 5 ? args[3] : args[2];
+        const utSym = args.length >= 5 ? args[4] : args[3];
+        if (dtSym?.tag === 'SYM') session.evaluator.setSymbol(dtSym.name, makeInt(dt));
+        if (utSym?.tag === 'SYM') session.evaluator.setSymbol(utSym.name, makeInt(ut));
+        return NIL;
+      }
+      case 'GETHASFORMULA': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const txt = String(ent.tableData?.cells?.[r]?.[c]?.text ?? '').trim();
+        return txt.startsWith('=') ? VLAX_TRUE : VLAX_FALSE;
+      }
+      case 'ISEMPTY': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const cell = ent.tableData?.cells?.[r]?.[c];
+        const empty = !cell || ((!cell.text || cell.text === '') && cell.value === undefined && !cell.blockId);
+        return empty ? VLAX_TRUE : VLAX_FALSE;
+      }
+      case 'UPDATEMTEXTATTRIBUTE': {
+        if (type !== 'ATTRIB' && type !== 'ATTDEF') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        db.modified = true;
+        return NIL;
+      }
       case 'BOOLEAN': {
         if (type !== 'REGION') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
         assertUnlocked(db, ent, 'Boolean');
@@ -9128,14 +9227,37 @@ function tryAddEntityOnContainer(session, db, space, targetBlkDef, m, args, docR
   }
 }
 
-function insertBlockHelper(db, space, targetBlkDef, args, docRef = 0) {
+function insertBlockHelper(session, db, space, targetBlkDef, args, docRef = 0) {
   const insPt = extractPtArg(args[0]);
-  const bname = strVal(args[1]);
+  const rawName = strVal(args[1]);
   const xs = args[2] ? numVal(args[2]) : 1.0;
   const ys = args[3] ? numVal(args[3]) : 1.0;
   const zs = args[4] ? numVal(args[4]) : 1.0;
   const rot = args[5] ? numVal(args[5]) : 0.0;
-  const blk = db.tables.BLOCK.get(bname.toUpperCase());
+  let bname = rawName;
+  let blk = db.tables.BLOCK.get(bname.toUpperCase());
+  // Autodesk InsertBlock Reference: Name can be a block name OR an external .dwg/.dxf drawing path
+  if (!blk && session?.vfs) {
+    const cand = session.vfs.exists(rawName)
+      ? session.vfs.normalize(rawName)
+      : (session.vfs.findFile(rawName) || (!/\.(dwg|dxf)$/i.test(rawName) ? (session.vfs.findFile(`${rawName}.dwg`) || session.vfs.findFile(`${rawName}.dxf`)) : null));
+    if (cand && /\.(dwg|dxf)$/i.test(cand)) {
+      bname = cand.replace(/^.*[\\/]/, '').replace(/\.(dwg|dxf)$/i, '');
+      blk = db.tables.BLOCK.get(bname.toUpperCase());
+      if (!blk) {
+        const rawBytes = session.vfs.readBytes(cand);
+        const extDb = rawBytes instanceof Uint8Array
+          ? importDrawing(rawBytes, { name: cand.split(/[\\/]/).pop() })
+          : importDxf(session.vfs.readFile(cand) || '', { name: cand.split(/[\\/]/).pop() });
+        const importedEnts = [];
+        for (const e of extDb.getTopLevelEntities()) {
+          if ((e.space || 'Model').toUpperCase() !== 'MODEL') continue;
+          importedEnts.push(db.addEntity(cloneDxfPairs(e.dxf), { inBlockDef: true }));
+        }
+        blk = db.ensureBlock(bname, { basePoint: [0, 0, 0], entities: importedEnts });
+      }
+    }
+  }
   const attdefs = (blk && !blk.isLayout && blk.entities)
     ? blk.entities.filter(e => e && !e.deleted && getDxfValue(e.dxf, 0) === 'ATTDEF' && ((getDxfValue(e.dxf, 70) || 0) & 2) === 0)
     : [];
@@ -10105,7 +10227,8 @@ export function registerActiveXBuiltins(env, session) {
       if (t === 'SPLINE' && new Set(['GETFITPOINT', 'SETFITPOINT', 'ADDFITPOINT', 'DELETEFITPOINT', 'GETCONTROLPOINT', 'SETCONTROLPOINT', 'GETWEIGHT', 'SETWEIGHT', 'REVERSE', 'ELEVATEORDER', 'PURGEFITDATA']).has(m)) return T_SYM;
       if (t === 'LWPOLYLINE' && new Set(['GETBULGE', 'SETBULGE', 'ADDVERTEX', 'GETWIDTH', 'SETWIDTH']).has(m)) return T_SYM;
       if (t === 'POLYLINE' && new Set(['GETBULGE', 'SETBULGE', 'GETWIDTH', 'SETWIDTH', 'APPENDVERTEX']).has(m)) return T_SYM;
-      if (t === 'ACAD_TABLE' && new Set(['SETTEXT', 'GETTEXT', 'INSERTROWS', 'DELETEROWS', 'INSERTCOLUMNS', 'DELETECOLUMNS', 'MERGECELLS', 'UNMERGECELLS', 'ISMERGEDCELL', 'SETCOLUMNWIDTH', 'GETCOLUMNWIDTH', 'SETROWHEIGHT', 'GETROWHEIGHT', 'SETTEXTROTATION', 'GETTEXTROTATION', 'SETCELLALIGNMENT', 'GETCELLALIGNMENT', 'SETCELLTEXTHEIGHT', 'GETCELLTEXTHEIGHT', 'SETCELLTEXTSTYLE', 'GETCELLTEXTSTYLE', 'SETCELLVALUE', 'GETCELLVALUE', 'GETCELLTYPE', 'HITTEST', 'SETCELLCONTENTCOLOR', 'GETCELLCONTENTCOLOR', 'SETCELLGRIDCOLOR', 'GETCELLGRIDCOLOR', 'SETGRIDCOLOR', 'GETGRIDCOLOR', 'SETGRIDCOLOR2', 'GETGRIDCOLOR2', 'SETCELLGRIDLINEWEIGHT', 'GETCELLGRIDLINEWEIGHT', 'SETGRIDLINEWEIGHT', 'GETGRIDLINEWEIGHT', 'SETGRIDLINEWEIGHT2', 'GETGRIDLINEWEIGHT2', 'SETCELLBACKGROUNDCOLOR', 'GETCELLBACKGROUNDCOLOR', 'SETBACKGROUNDCOLOR', 'GETBACKGROUNDCOLOR', 'SETCELLBACKGROUNDCOLORNONE', 'GETCELLBACKGROUNDCOLORNONE', 'SETBACKGROUNDCOLORNONE', 'GETBACKGROUNDCOLORNONE', 'SETGRIDVISIBILITY', 'GETGRIDVISIBILITY', 'SETGRIDVISIBILITY2', 'GETGRIDVISIBILITY2', 'SETCELLGRIDVISIBILITY', 'GETCELLGRIDVISIBILITY', 'SETBLOCKSCALE', 'GETBLOCKSCALE', 'SETCUSTOMDATA', 'GETCUSTOMDATA', 'GETFIELDID', 'GETFIELDID2', 'SETFIELDID', 'SETFIELDID2', 'SETBLOCKTABLERECORDID', 'SETBLOCKTABLERECORDID2', 'SETBLOCKTABLERECORDID32', 'GETBLOCKTABLERECORDID', 'GETBLOCKTABLERECORDID2', 'GETBLOCKTABLERECORDID32', 'SETCELLDATATYPE', 'GETCELLDATATYPE', 'SETDATATYPE', 'GETDATATYPE', 'SETDATAFORMAT', 'GETDATAFORMAT', 'SETCELLFORMAT', 'GETCELLFORMAT']).has(m)) return T_SYM;
+      if (t === 'ACAD_TABLE' && new Set(['SETTEXT', 'GETTEXT', 'INSERTROWS', 'DELETEROWS', 'INSERTCOLUMNS', 'DELETECOLUMNS', 'MERGECELLS', 'UNMERGECELLS', 'ISMERGEDCELL', 'SETCOLUMNWIDTH', 'GETCOLUMNWIDTH', 'SETROWHEIGHT', 'GETROWHEIGHT', 'SETTEXTROTATION', 'GETTEXTROTATION', 'SETROTATION', 'GETROTATION', 'SETCELLALIGNMENT', 'GETCELLALIGNMENT', 'SETCELLTEXTHEIGHT', 'GETCELLTEXTHEIGHT', 'SETCELLTEXTSTYLE', 'GETCELLTEXTSTYLE', 'SETCELLVALUE', 'GETCELLVALUE', 'GETCELLTYPE', 'GETCELLSTATE', 'GETCONTENTTYPE', 'GETHASFORMULA', 'ISEMPTY', 'DELETECELLCONTENT', 'ENABLEMERGEALL', 'SETMARGIN', 'GETMARGIN', 'GETTEXTSTYLE2', 'SETTEXTSTYLE2', 'GETTEXTHEIGHT2', 'SETTEXTHEIGHT2', 'GETTEXTSTRING', 'SETTEXTSTRING', 'RECOMPUTETABLEBLOCK', 'HITTEST', 'SETCELLCONTENTCOLOR', 'GETCELLCONTENTCOLOR', 'SETCELLGRIDCOLOR', 'GETCELLGRIDCOLOR', 'SETGRIDCOLOR', 'GETGRIDCOLOR', 'SETGRIDCOLOR2', 'GETGRIDCOLOR2', 'SETCELLGRIDLINEWEIGHT', 'GETCELLGRIDLINEWEIGHT', 'SETGRIDLINEWEIGHT', 'GETGRIDLINEWEIGHT', 'SETGRIDLINEWEIGHT2', 'GETGRIDLINEWEIGHT2', 'SETCELLBACKGROUNDCOLOR', 'GETCELLBACKGROUNDCOLOR', 'SETBACKGROUNDCOLOR', 'GETBACKGROUNDCOLOR', 'SETCELLBACKGROUNDCOLORNONE', 'GETCELLBACKGROUNDCOLORNONE', 'SETBACKGROUNDCOLORNONE', 'GETBACKGROUNDCOLORNONE', 'SETGRIDVISIBILITY', 'GETGRIDVISIBILITY', 'SETGRIDVISIBILITY2', 'GETGRIDVISIBILITY2', 'SETCELLGRIDVISIBILITY', 'GETCELLGRIDVISIBILITY', 'SETBLOCKSCALE', 'GETBLOCKSCALE', 'SETCUSTOMDATA', 'GETCUSTOMDATA', 'GETFIELDID', 'GETFIELDID2', 'SETFIELDID', 'SETFIELDID2', 'SETBLOCKTABLERECORDID', 'SETBLOCKTABLERECORDID2', 'SETBLOCKTABLERECORDID32', 'GETBLOCKTABLERECORDID', 'GETBLOCKTABLERECORDID2', 'GETBLOCKTABLERECORDID32', 'SETCELLDATATYPE', 'GETCELLDATATYPE', 'SETDATATYPE', 'GETDATATYPE', 'GETDATATYPE2', 'SETDATAFORMAT', 'GETDATAFORMAT', 'SETCELLFORMAT', 'GETCELLFORMAT']).has(m)) return T_SYM;
+      if ((t === 'ATTRIB' || t === 'ATTDEF') && m === 'UPDATEMTEXTATTRIBUTE') return T_SYM;
       if (t === 'SORTENTSTABLE' && new Set(['MOVETOTOP', 'MOVETOBOTTOM', 'MOVEABOVE', 'MOVEBELOW', 'SWAPORDER', 'GETFULLDRAWORDER']).has(m)) return T_SYM;
       if (t === 'HATCH' && new Set(['APPENDOUTERLOOP', 'APPENDINNERLOOP', 'INSERTLOOPAT', 'GETLOOPAT', 'EVALUATE']).has(m)) return T_SYM;
       if (t === 'REGION' && m === 'BOOLEAN') return T_SYM;
@@ -10130,6 +10253,7 @@ export function registerActiveXBuiltins(env, session) {
       BLOCKS: new Set(['ITEM', 'ADD']),
       LAYOUTS: new Set(['ITEM', 'ADD']),
       TEXTSTYLES: new Set(['ITEM', 'ADD']),
+      TEXTSTYLE: new Set(['GETFONT', 'SETFONT', 'DELETE', 'GETXDATA', 'SETXDATA']),
       LINETYPES: new Set(['ITEM', 'ADD', 'LOAD']),
       DIMSTYLES: new Set(['ITEM', 'ADD']),
       UCSS: new Set(['ITEM', 'ADD']),

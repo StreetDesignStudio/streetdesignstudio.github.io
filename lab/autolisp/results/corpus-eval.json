@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-25T11:16:01.312Z",
-  "label": "iter-round5-h39b-18251",
-  "durationMs": 469687,
+  "generatedAt": "2026-12-25T11:53:06.628Z",
+  "label": "iter-round5-h40b-18251",
+  "durationMs": 465890,
   "overall": {
     "total": 18251,
     "parsed": 18048,
     "parsedPct": 98.9,
-    "loaded": 16762,
-    "loadedPct": 91.8,
-    "filesWithCommands": 13510,
-    "commandsRun": 9845,
-    "commandsRunPctOfWithCmds": 72.9,
-    "outcomesProven": 8740,
-    "outcomesProvenPctOfWithCmds": 64.7,
-    "outcomesProvenPctOfTotal": 47.9
+    "loaded": 16767,
+    "loadedPct": 91.9,
+    "filesWithCommands": 13511,
+    "commandsRun": 9887,
+    "commandsRunPctOfWithCmds": 73.2,
+    "outcomesProven": 8777,
+    "outcomesProvenPctOfWithCmds": 65,
+    "outcomesProvenPctOfTotal": 48.1
   },
   "dev80": {
     "total": 14596,
     "parsed": 14437,
     "parsedPct": 98.9,
-    "loaded": 13412,
+    "loaded": 13417,
     "loadedPct": 91.9,
-    "filesWithCommands": 10816,
-    "commandsRun": 7892,
-    "commandsRunPctOfWithCmds": 73,
-    "outcomesProven": 6987,
-    "outcomesProvenPctOfWithCmds": 64.6,
-    "outcomesProvenPctOfTotal": 47.9
+    "filesWithCommands": 10817,
+    "commandsRun": 7929,
+    "commandsRunPctOfWithCmds": 73.3,
+    "outcomesProven": 7020,
+    "outcomesProvenPctOfWithCmds": 64.9,
+    "outcomesProvenPctOfTotal": 48.1
   },
   "heldOut20": {
     "total": 3655,
@@ -35,21 +35,21 @@
     "loaded": 3350,
     "loadedPct": 91.7,
     "filesWithCommands": 2694,
-    "commandsRun": 1953,
-    "commandsRunPctOfWithCmds": 72.5,
-    "outcomesProven": 1753,
-    "outcomesProvenPctOfWithCmds": 65.1,
-    "outcomesProvenPctOfTotal": 48
+    "commandsRun": 1958,
+    "commandsRunPctOfWithCmds": 72.7,
+    "outcomesProven": 1757,
+    "outcomesProvenPctOfWithCmds": 65.2,
+    "outcomesProvenPctOfTotal": 48.1
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1059,
-    "CMD_UNSUPPORTED": 2275,
+    "CMD_ERROR": 1075,
+    "CMD_UNSUPPORTED": 2251,
     "LOAD_LISP_ERROR": 330,
     "LOAD_UNSUPPORTED": 616,
     "PARSE_ERROR": 159,
     "LOAD_CANCEL": 5,
-    "LOAD_STEP_LIMIT": 50,
-    "CMD_STEP_LIMIT": 124,
+    "LOAD_STEP_LIMIT": 45,
+    "CMD_STEP_LIMIT": 71,
     "LOAD_EXIT": 24,
     "CMD_OK": 3
   },
@@ -107,16 +107,6 @@
     {
       "key": "FUNCTION:ACADVAR (AutoLISP function \"ACADVAR\" is not defined/implemented)",
       "files": 48,
-      "weightedScore": 48
-    },
-    {
-      "key": "VLA-GET-ANNOTATIVE",
-      "files": 24,
-      "weightedScore": 48
-    },
-    {
-      "key": "VLA-GET-ANNOTATIVE (TextStyle.ANNOTATIVE)",
-      "files": 24,
       "weightedScore": 48
     },
     {
@@ -201,6 +191,16 @@
     },
     {
       "key": "FUNCTION:DTR (AutoLISP function \"DTR\" is not defined/implemented)",
+      "files": 18,
+      "weightedScore": 18
+    },
+    {
+      "key": "COMMAND:EXTRUDE (AutoCAD native command \"EXTRUDE\" is not implemented in emulator)",
+      "files": 18,
+      "weightedScore": 18
+    },
+    {
+      "key": "FUNCTION:AGL:CHILDPICKER (AutoLISP function \"AGL:CHILDPICKER\" is not defined/implemented)",
       "files": 18,
       "weightedScore": 18
     }

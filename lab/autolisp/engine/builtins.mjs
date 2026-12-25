@@ -642,8 +642,16 @@ export function registerCoreBuiltins(env, session) {
   def('NTH', ([idx, lst]) => {
     const n = intVal(idx, 'nth');
     if (n < 0 || isNil(lst)) return NIL;
-    const arr = listToArray(lst);
-    return n < arr.length ? arr[n] : NIL;
+    // Autodesk AutoLISP Reference: nth walks cdr n times and takes car, so (nth 0 '(100 . "AcDb")) => 100
+    let cur = lst;
+    for (let i = 0; i < n; i++) {
+      if (isNil(cur)) return NIL;
+      if (cur.tag !== 'CONS') throw new LispError(`bad list (improper dotted list): ${formatLisp(cur)}`);
+      cur = cur.cdr;
+    }
+    if (isNil(cur)) return NIL;
+    if (cur.tag !== 'CONS') throw new LispError(`bad list (improper dotted list): ${formatLisp(cur)}`);
+    return cur.car;
   });
   def('APPEND', (args) => {
     const nonNil = args.filter(a => !isNil(a));
@@ -655,6 +663,7 @@ export function registerCoreBuiltins(env, session) {
       if (i === nonNil.length - 1) {
         if (a.tag !== 'CONS') { tail = a; break; }
         const { items, tail: t } = listToArrayAllowImproper(a);
+        if (out.length + items.length > 500000) throw new LispError('append: list length limit exceeded');
         out.push(...items);
         tail = t ?? NIL;
       } else {
@@ -758,7 +767,16 @@ export function registerCoreBuiltins(env, session) {
   });
 
   // ---- Strings & Conversions ----
-  def('STRCAT', (args) => makeStr(args.map(a => strVal(a, 'strcat')).join('')));
+  def('STRCAT', (args) => {
+    let total = 0;
+    const parts = args.map(a => {
+      const s = strVal(a, 'strcat');
+      total += s.length;
+      if (total > 16000000) throw new LispError('strcat: string length limit exceeded');
+      return s;
+    });
+    return makeStr(parts.join(''));
+  });
   def('STRLEN', (args) => makeInt(args.reduce((acc, a) => acc + strVal(a, 'strlen').length, 0)));
   def('SUBSTR', ([s, start, len]) => {
     const str = strVal(s, 'substr');
@@ -1013,6 +1031,10 @@ export function registerCoreBuiltins(env, session) {
     const key = strVal(k, 'setenv').toUpperCase();
     const val = strVal(v, 'setenv');
     session.envVars.set(key, val);
+    if (key === 'CMDHISTLINES' && session.preferences?.display) {
+      const parsed = parseInt(val, 10);
+      if (Number.isFinite(parsed) && parsed > 0) session.preferences.display.historyLines = parsed;
+    }
     return makeStr(val);
   });
   def('MENUCMD', ([expr]) => makeStr(evalDiesel(strVal(expr, 'menucmd'), session.db, session)));
@@ -1194,7 +1216,8 @@ export function registerCoreBuiltins(env, session) {
   });
   def('SSNAME', ([ss, idx]) => {
     if (!ss || ss.tag !== 'PICKSET') throw new LispError('ssname: bad argument type');
-    const i = intVal(idx, 'ssname');
+    // Autodesk AutoLISP Reference: ssname accepts Integer or Real index (supports >32,767 selection sets)
+    const i = Math.trunc(numVal(idx, 'ssname'));
     if (i < 0 || i >= ss.ids.length) return NIL;
     return makeEname(ss.ids[i]);
   });
@@ -2402,7 +2425,7 @@ export function registerCoreBuiltins(env, session) {
     const mid = Number.isInteger(ss.methodId) ? ss.methodId : 0;
     const makeEntry = (id) => arrayToList([makeInt(mid), makeEname(id), makeInt(0)]);
     if (idx !== undefined && !isNil(idx)) {
-      const i = intVal(idx, 'ssnamex');
+      const i = Math.trunc(numVal(idx, 'ssnamex'));
       if (i < 0 || i >= ss.ids.length) return NIL;
       return makeEntry(ss.ids[i]);
     }

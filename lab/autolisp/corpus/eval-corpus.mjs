@@ -126,6 +126,11 @@ function createRichCorpusDb() {
   const hv2 = db.addEntity([[0, 'VERTEX'], [8, 'C-LANE'], [10, [25, 50, 0]], [42, 0.0]], { parentId: hpl.id });
   const hseq = db.addEntity([[0, 'SEQEND'], [8, 'C-LANE']], { parentId: hpl.id });
   hpl.subentities.push(hv1.id, hv2.id, hseq.id);
+  // Active default Layer "0" unlocked geometry + valid planar 2D REGION for general CAD scripts
+  db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [20, 0, 0]]]);
+  db.addEntity([[0, 'LWPOLYLINE'], [8, '0'], [90, 4], [70, 1], [10, [0, -15]], [10, [10, -15]], [10, [10, -5]], [10, [0, -5]]]);
+  const reg = db.addEntity([[0, 'REGION'], [8, 'C-CURB'], [10, [40, 70, 0]]]);
+  reg.regionRings = [[[40, 70], [50, 70], [50, 80], [40, 80]]];
   return db;
 }
 
@@ -136,6 +141,7 @@ function createRichCorpusDb() {
  */
 function createCorpusHost(db, vfs, session = null) {
   let promptCount = 0;
+  let grreadCount = 0;
   const maxPrompts = 18;
   const classPickCounts = new Map();
   const promptRepeatCounts = new Map();
@@ -232,9 +238,15 @@ function createCorpusHost(db, vfs, session = null) {
             picked = pickOf('INSERT_ATT', e => e.dxf[0]?.[1] === 'INSERT' && (e.dxf.find(([c]) => c === 66)?.[1] === 1 || (e.subentities && e.subentities.length > 0)), pool.filter(e => e.dxf[0]?.[1] === 'INSERT'));
           }
           else if (/closed/i.test(p)) picked = pickOf('CLOSED_POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 1) === 1), lines);
+          else if (/region|solid/i.test(p)) picked = pickOf('REGION', e => e.dxf[0]?.[1] === 'REGION', lines);
           else if (/poly|pline|curve|lwpoly/i.test(p)) picked = pickOf('POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE', lines);
           else picked = pickOf('LINE', e => e.dxf[0]?.[1] === 'LINE', pool);
-          const target = picked?.ent;
+          let target = picked?.ent;
+          // Realistic user: NENTSEL on an attribute prompt clicks the ATTRIB subentity directly
+          if (req.kind === 'NENTSEL' && target && target.dxf[0]?.[1] === 'INSERT' && /attrib|attribute/i.test(p) && Array.isArray(target.subentities)) {
+            const subAtt = target.subentities.map(id => db.getEntityById(id)).find(e => e && !e.deleted && e.dxf[0]?.[1] === 'ATTRIB');
+            if (subAtt) target = subAtt;
+          }
           // Realistic user: in a repeated (while (entsel ...)) loop with identical prompt, press Enter after picking unique entities (cap 3)
           if (rep >= Math.min(picked?.poolLen || 1, 3) && rep >= 2) {
             return { enter: true };
@@ -335,15 +347,24 @@ function createCorpusHost(db, vfs, session = null) {
           return { value: 'TEST_VALUE' };
         }
         case 'GETFILED': {
-          const ext = req.ext || 'txt';
+          const ext = String(req.ext || 'txt').split(';')[0].replace(/^\*\./, '').trim() || 'txt';
+          const extLow = ext.toLowerCase();
           const outPath = `C:\\SDS_VFS\\WORK\\corpus-sample.${ext}`;
           if ((req.flags & 1) === 0 && !vfs.exists(outPath)) {
-            vfs.writeFile(outPath, 'Sample line 1\nSample line 2\n');
+            if (extLow === 'dwg') vfs.writeFile(outPath, XREF_BASE_DWG_BYTES);
+            else if (extLow === 'dxf') vfs.writeFile(outPath, STREET_DXF_TEXT);
+            else if (extLow === 'csv') vfs.writeFile(outPath, 'Name,X,Y,Z,Layer\nP1,10.0,20.0,0.0,C-CURB\nP2,30.0,40.0,0.0,C-CURB\n');
+            else vfs.writeFile(outPath, 'Sample line 1\nSample line 2\n');
           }
           return { path: outPath };
         }
-        case 'GRREAD':
-          return promptCount <= 2 ? [5, [20, 10, 0]] : [3, [30, 15, 0]];
+        case 'GRREAD': {
+          grreadCount++;
+          if (grreadCount === 1) return [5, [20, 10, 0]];
+          if (grreadCount === 2) return [3, [30, 15, 0]];
+          if (grreadCount === 3) return [3, [40, 20, 0]];
+          return [2, 13];
+        }
         case 'ACAD_COLORDLG':
           return { value: 1 };
         case 'DCL_DIALOG': {
@@ -397,7 +418,7 @@ function normalizeUnsupportedKey(err) {
   return msg.slice(0, 80).toUpperCase();
 }
 
-async function evaluateEntry(entry, repoSiblingsMap) {
+export async function evaluateEntry(entry, repoSiblingsMap, opts = {}) {
   const fullPath = path.join(CACHE_DIR, entry.cacheFile);
   if (!fs.existsSync(fullPath)) {
     return { id: entry.id, heldOut: entry.heldOut, parsed: false, loaded: false, commandsRun: false, outcomesProven: false, missing: [] };
@@ -453,9 +474,10 @@ async function evaluateEntry(entry, repoSiblingsMap) {
     return out;
   }
 
-  // 2. LOADED (strict sandbox, 60k step budget)
+  // 2. LOADED (strict sandbox, 100k step / 1.5s wall-clock budget)
   const db0 = createRichCorpusDb();
-  const session = new AutoLispSession({ db: db0, stepLimit: 60000 });
+  db0.maxEntities = 4000;
+  const session = new AutoLispSession({ db: db0, stepLimit: 100000, timeoutMs: 1500 });
   stageSiblings(session.vfs);
   session.host = createCorpusHost(session.db, session.vfs, session);
 
@@ -494,7 +516,8 @@ async function evaluateEntry(entry, repoSiblingsMap) {
   // 3. COMMANDS RUN & 4. OUTCOMES PROVEN
   for (const cmd of cmds) {
     const cmdDb = createRichCorpusDb();
-    const cmdSession = new AutoLispSession({ db: cmdDb, stepLimit: 80000 });
+    cmdDb.maxEntities = 4000;
+    const cmdSession = new AutoLispSession({ db: cmdDb, stepLimit: 500000, timeoutMs: 2000 });
     stageSiblings(cmdSession.vfs);
     cmdSession.host = createCorpusHost(cmdSession.db, cmdSession.vfs, cmdSession);
     try {
@@ -504,6 +527,7 @@ async function evaluateEntry(entry, repoSiblingsMap) {
     const snapState = (sess) => {
       const db = sess.db;
       const layerSnap = [...db.tables.LAYER.entries()].map(([k, r]) => [k, r.dxf]);
+      const styleSnap = [...db.tables.STYLE.entries()].map(([k, r]) => [k, r.dxf, r.fontInfo || null]);
       const tableCounts = [
         db.tables.LAYER.size, db.tables.BLOCK.size, db.tables.VIEW.size,
         db.tables.STYLE.size, db.tables.LTYPE.size, db.tables.DIMSTYLE.size,
@@ -524,7 +548,7 @@ async function evaluateEntry(entry, repoSiblingsMap) {
       const regSnap = sess.virtualRegistry ? [...sess.virtualRegistry.entries()].map(([k, m]) => [k, [...m.entries()]]) : [];
       const envSnap = sess.envVars ? [...sess.envVars.entries()] : [];
       const prevSel = db.previousSelection || [];
-      return JSON.stringify({ layerSnap, tableCounts, sysSnap, prefSnap, regSnap, envSnap, prevSel });
+      return JSON.stringify({ layerSnap, styleSnap, tableCounts, sysSnap, prefSnap, regSnap, envSnap, prevSel });
     };
 
     const beforeStateSnap = snapState(cmdSession);
@@ -559,6 +583,19 @@ async function evaluateEntry(entry, repoSiblingsMap) {
       const hasOutput = (res.output || '').trim().length > 15 && !/\b(?:error|exception|not implemented)\b/i.test(res.output || '');
       if (undoBalanced && cmdechoRestored && (hasEntityDiff || hasTableOrPrefDiff || hasSelDiff || hasVfsDiff || hasStateDiff || hasOutput)) {
         out.provenCommands++;
+      } else if (opts.diag) {
+        out.unprovenReasons = out.unprovenReasons || [];
+        out.unprovenReasons.push({
+          cmd,
+          undoBalanced,
+          undoDepth: cmdSession.db.undoDepth,
+          cmdechoRestored,
+          cmdechoBefore: beforeCmdecho,
+          cmdechoAfter: cmdSession.db.getSysvar('CMDECHO'),
+          outLen: (res.output || '').trim().length,
+          outSnippet: (res.output || '').trim().replace(/\s+/g, ' ').slice(0, 120),
+          activeCmd: cmdSession.activeCommand ? cmdSession.activeCommand.name : null
+        });
       }
     } else if (res.status === 'UNSUPPORTED' && res.error) {
       out.unsupportedKeys.push(normalizeUnsupportedKey(res.error));
@@ -693,4 +730,6 @@ async function main() {
   }
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(e => { console.error(e); process.exit(1); });
+}

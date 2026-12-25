@@ -44927,4 +44927,442 @@ B") 2)
     `);
     assert(r.formatted === '("AcDbLinetypeTableRecord" "Standard" "APP2338" T T)', `Got ${r.formatted}`);
   }, ref('GUID-ITER2338-ENAME-TO-ALL-TABLES', 'vlax-ename->vla-object across all AutoCAD symbol tables'));
+
+  // =========================================================================
+  // BATCH 78 (Hour 40 Wave 6): AcadTextStyle Annotative/LastHeight/Delete,
+  // full ObjectName coverage across all collections & records, IAcadTable2
+  // GetContentType/GetDataType2/GetHasFormula/IsEmpty, MTextAttributeContent,
+  // split-call COPY and split-call -PLOT
+  // =========================================================================
+  test('Ref:DeepIter2339', 'AcadTextStyle Annotative, LastHeight, Document, Application, and Delete (protecting Standard)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq ts (vla-Add (vla-get-TextStyles doc) "STY2339"))
+      (vla-put-Annotative ts :vlax-true)
+      (vla-put-LastHeight ts 3.5)
+      (setq a1 (vla-get-Annotative ts) lh (vla-get-LastHeight ts) docNm (vla-get-Name (vla-get-Document ts)))
+      (vla-Delete ts)
+      (setq stdErr (vl-catch-all-apply 'vla-Delete (list (vla-Item (vla-get-TextStyles doc) "Standard"))))
+      (list (= a1 :vlax-true) (equal lh 3.5 1e-6) (> (strlen docNm) 0) (null (tblsearch "STYLE" "STY2339")) (vl-catch-all-error-p stdErr))
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2339-TEXTSTYLE-ANNOTATIVE-DELETE', 'AcadTextStyle Annotative, LastHeight, Document, and Delete'));
+
+  test('Ref:DeepIter2340', 'ObjectName exposed consistently across ModelSpace, PaperSpace, Layer, Layout, and all symbol table collections', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (list
+        (vla-get-ObjectName (vla-get-ModelSpace doc))
+        (vla-get-ObjectName (vla-get-PaperSpace doc))
+        (vla-get-ObjectName (vla-get-Blocks doc))
+        (vla-get-ObjectName (vla-get-Layers doc))
+        (vla-get-ObjectName (vla-Item (vla-get-Layers doc) "0"))
+        (vla-get-ObjectName (vla-get-Layouts doc))
+        (vla-get-ObjectName (vla-get-ActiveLayout doc))
+        (vla-get-ObjectName (vla-get-TextStyles doc))
+        (vla-get-ObjectName (vla-get-DimStyles doc))
+        (vla-get-ObjectName (vla-get-Views doc))
+        (vla-get-ObjectName (vla-get-UserCoordinateSystems doc))
+        (vla-get-ObjectName (vla-get-Groups doc))
+        (vla-get-ObjectName (vla-get-Viewports doc))
+      )
+    `);
+    assert(r.formatted === '("AcDbBlockTableRecord" "AcDbBlockTableRecord" "AcDbBlockTable" "AcDbLayerTable" "AcDbLayerTableRecord" "AcDbDictionary" "AcDbLayout" "AcDbTextStyleTable" "AcDbDimStyleTable" "AcDbViewTable" "AcDbUCSTable" "AcDbDictionary" "AcDbViewportTable")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2340-ALL-OBJECTNAMES', 'Consistent ObjectName across all AutoCAD collections & records'));
+
+  test('Ref:DeepIter2341', 'AcDbTable GetContentType (empty=0, value=1, field=4) and IsEmpty', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 2 3 3.0 8.0))
+      (vla-SetText tbl 1 0 "PLAIN")
+      (vla-SetText tbl 1 1 "%<\\\\AcVar Date>%")
+      (list
+        (vla-GetContentType tbl 1 2)
+        (vla-GetContentType tbl 1 0)
+        (vla-GetContentType tbl 1 1)
+        (= (vla-IsEmpty tbl 1 2) :vlax-true)
+        (= (vla-IsEmpty tbl 1 0) :vlax-false)
+      )
+    `);
+    assert(r.formatted === '(0 1 4 T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2341-TABLE-CONTENTTYPE-ISEMPTY', 'AcDbTable GetContentType and IsEmpty'));
+
+  test('Ref:DeepIter2342', 'AcDbTable GetDataType2 sets output symbols and GetHasFormula detects "=" formulas', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 2 3 3.0 8.0))
+      (vla-SetCellValue tbl 1 0 42)
+      (vla-SetText tbl 1 1 "=SUM(A1:A2)")
+      (vla-SetText tbl 1 2 "LABEL")
+      (vla-GetDataType2 tbl 1 0 0 'dt0 'ut0)
+      (vla-GetDataType2 tbl 1 2 0 'dt2 'ut2)
+      (list
+        dt0 ut0 dt2 ut2
+        (= (vla-GetHasFormula tbl 1 1 0) :vlax-true)
+        (= (vla-GetHasFormula tbl 1 2 0) :vlax-false)
+      )
+    `);
+    assert(r.formatted === '(1 0 4 0 T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2342-TABLE-DATATYPE2-FORMULA', 'AcDbTable GetDataType2 and GetHasFormula'));
+
+  test('Ref:DeepIter2343', 'AcDbAttribute MTextAttributeContent get/put and UpdateMTextAttribute method', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq blk (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "MATT2343"))
+      (vla-AddAttribute blk 2.0 0 "Note?" (vlax-3d-point '(0 0 0)) "NOTE" "L1")
+      (setq ins (vla-InsertBlock (vla-get-ModelSpace doc) (vlax-3d-point '(0 0 0)) "MATT2343" 1.0 1.0 1.0 0.0))
+      (setq att (car (vlax-invoke ins 'GetAttributes)))
+      (vla-put-MTextAttributeContent att "Line1\\\\PLine2")
+      (vla-UpdateMTextAttribute att)
+      (list
+        (= (vla-get-MTextAttribute att) :vlax-true)
+        (vla-get-MTextAttributeContent att)
+        (vla-get-TextString att)
+      )
+    `);
+    assert(r.formatted === '(T "Line1\\\\PLine2" "Line1\\\\PLine2")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2343-ATTRIB-MTEXTCONTENT', 'AcDbAttribute MTextAttributeContent and UpdateMTextAttribute'));
+
+  test('Ref:DeepIter2344', 'vlax-method-applicable-p returns T for TextStyle, IAcadTable2, and UpdateMTextAttribute methods', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq sty (vla-Item (vla-get-TextStyles doc) "Standard"))
+      (setq tbl (vla-AddTable (vla-get-ModelSpace doc) (vlax-3d-point '(0 0 0)) 2 2 3.0 8.0))
+      (list
+        (vlax-method-applicable-p sty 'GetFont)
+        (vlax-method-applicable-p sty 'SetFont)
+        (vlax-method-applicable-p sty 'Delete)
+        (vlax-method-applicable-p tbl 'GetContentType)
+        (vlax-method-applicable-p tbl 'GetDataType2)
+        (vlax-method-applicable-p tbl 'GetHasFormula)
+        (vlax-method-applicable-p tbl 'IsEmpty)
+        (vlax-method-applicable-p tbl 'DeleteCellContent)
+      )
+    `);
+    assert(r.formatted === '(T T T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2344-METHOD-APPLICABLE-WAVE6', 'vlax-method-applicable-p for TextStyle & IAcadTable2'));
+
+  test('Ref:DeepIter2345', 'Split-call (command "_.COPY" ss "" "_M" "_NON" p1) followed by loop of target points and (command) copies cleanly', async () => {
+    const r = await evalStr(`
+      (setq c (entmakex '((0 . "CIRCLE") (8 . "0") (10 0.0 0.0 0.0) (40 . 1.0))))
+      (command "_.COPY" c "" "_M" "_NON" '(0.0 0.0 0.0))
+      (setq activeDuring (getvar "CMDACTIVE"))
+      (command "_NON" '(10.0 0.0 0.0))
+      (command "_NON" '(20.0 0.0 0.0))
+      (command "_NON" '(30.0 0.0 0.0))
+      (command)
+      (setq ss (ssget "_X" '((0 . "CIRCLE"))))
+      (list activeDuring (getvar "CMDACTIVE") (sslength ss))
+    `);
+    assert(r.formatted === '(1 0 4)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2345-SPLIT-COPY-MULTI', 'Split-call COPY Multiple across separate command calls'));
+
+  test('Ref:DeepIter2346', 'Split-call (command "_.COPY" ss "" "_O" "_S" p1) followed by single destination closes CMDACTIVE automatically', async () => {
+    const r = await evalStr(`
+      (setq c (entmakex '((0 . "CIRCLE") (8 . "0") (10 0.0 0.0 0.0) (40 . 2.0))))
+      (command "_.COPY" c "" "_O" "_S" '(0.0 0.0 0.0))
+      (command '(15.0 5.0 0.0))
+      (list (getvar "CMDACTIVE") (sslength (ssget "_X" '((0 . "CIRCLE")))) (equal (cdr (assoc 10 (entget (entlast)))) '(15.0 5.0 0.0) 1e-4))
+    `);
+    assert(r.formatted === '(0 2 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2346-SPLIT-COPY-SINGLE', 'Split-call COPY Single mode auto-closes after 1 copy'));
+
+  test('Ref:DeepIter2347', 'Split-call detailed -PLOT across two (command ...) calls writes VFS PDF output cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.-PLOT" "_Y" "Model" "DWG To PDF.pc3" "ISO A3 (420.00 x 297.00 MM)" "_M" "_L" "_N" "_E" "_F" "_C" "_Y" "monochrome.ctb" "_Y" "_A")
+      (setq act (getvar "CMDACTIVE"))
+      (command "C:\\\\SDS_VFS\\\\WORK\\\\split2347.pdf" "_N" "_Y")
+      (list act (getvar "CMDACTIVE") (not (null (findfile "C:\\\\SDS_VFS\\\\WORK\\\\split2347.pdf"))))
+    `);
+    assert(r.formatted === '(1 0 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2347-SPLIT-PLOT', 'Split-call detailed -PLOT writes VFS PDF output'));
+
+  test('Ref:DeepIter2348', 'AcadTextStyle vla-SetFont synchronizes vla-get-Bold and vla-get-Italic properties', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq sty (vla-Item (vla-get-TextStyles (vla-get-ActiveDocument (vlax-get-acad-object))) "Standard"))
+      (vla-SetFont sty "Arial" :vlax-true :vlax-true 0 34)
+      (list (= (vla-get-Bold sty) :vlax-true) (= (vla-get-Italic sty) :vlax-true))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2348-SETFONT-BOLD-ITALIC-SYNC', 'AcadTextStyle SetFont syncs Bold/Italic getters'));
+
+  test('Ref:DeepIter2349', 'AcDbTable IsEmpty returns :vlax-true again after vla-DeleteCellContent clears the cell', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 2 2 3.0 8.0))
+      (vla-SetText tbl 1 0 "TEMP")
+      (setq b1 (vla-IsEmpty tbl 1 0))
+      (vla-DeleteCellContent tbl 1 0)
+      (setq b2 (vla-IsEmpty tbl 1 0))
+      (list (= b1 :vlax-false) (= b2 :vlax-true))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2349-TABLE-ISEMPTY-AFTER-DELETE', 'AcDbTable IsEmpty after DeleteCellContent'));
+
+  test('Ref:DeepIter2350', 'Layout ObjectName returns "AcDbLayout" both via ActiveLayout and via vlax-ename->vla-object', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq lay (vla-get-ActiveLayout doc))
+      (setq en (vlax-vla-object->ename lay))
+      (list (vla-get-ObjectName lay) (vla-get-ObjectName (vlax-ename->vla-object en)))
+    `);
+    assert(r.formatted === '("AcDbLayout" "AcDbLayout")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2350-LAYOUT-OBJECTNAME-ROUNDTRIP', 'Layout ObjectName via ActiveLayout and ename round-trip'));
+
+  test('Ref:DeepIter2351', 'Autodesk ssname and ssnamex accept Real indices (0.0, 1.0) for >32,767 selection-set compatibility', async () => {
+    const r = await evalStr(`
+      (setq e1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0))))
+      (setq e2 (entmakex '((0 . "CIRCLE") (8 . "0") (10 2 2 0) (40 . 1.0))))
+      (setq ss (ssadd e2 (ssadd e1)))
+      (list
+        (equal (ssname ss 0.0) e1)
+        (equal (ssname ss 1.0) e2)
+        (equal (cadr (ssnamex ss 1.0)) e2)
+        (null (ssname ss 2.0))
+      )
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2351-SSNAME-REAL-INDEX', 'ssname and ssnamex accept real index arguments'));
+
+  test('Ref:DeepIter2352', 'AcadTextStyle vla-SetFont preserves .ttc/.ttf FontFile (DXF 3), clears .shx to "", and writes ACAD XData 1000/1071', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq s1 (vla-Add (vla-get-TextStyles doc) "TTF_STY"))
+      (vla-put-FontFile s1 "C:\\\\SDS_VFS\\\\SUPPORT\\\\simsun.ttc")
+      (vla-SetFont s1 "SimSun" :vlax-false :vlax-false 134 22)
+      (setq s2 (vla-Add (vla-get-TextStyles doc) "SHX_TO_TTF"))
+      (vla-put-FontFile s2 "txt.shx")
+      (vla-SetFont s2 "Arial" :vlax-true :vlax-false 0 34)
+      (setq xd1 (assoc -3 (entget (vlax-vla-object->ename s1) '("ACAD"))))
+      (list
+        (vla-get-FontFile s1)
+        (vla-get-FontFile s2)
+        (cdr (assoc 1000 (cdadr xd1)))
+        (cdr (assoc 1071 (cdadr xd1)))
+      )
+    `);
+    assert(r.formatted === '("C:\\\\SDS_VFS\\\\SUPPORT\\\\simsun.ttc" "" "SimSun" 34326)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2352-SETFONT-DXF3-XDATA', 'AcadTextStyle SetFont DXF 3 + ACAD XData 1000/1071 semantics'));
+
+  // =========================================================================
+  // BATCH 79 (Hour 41 Wave 7: nth dotted pairs, CMDNAMES sync, PLINE W "", -LAYER chaining, split COPYBASE, external DWG INSERT/InsertBlock, getenv/HistoryLines sync, SplineMethod, 22 sysvars)
+  // =========================================================================
+  test('Ref:DeepIter2353', 'nth walks cdr n times and accepts dotted pairs like (nth 0 \'(100 . "AcDbBlockReference"))', async () => {
+    const r = await evalStr(`
+      (setq err1 (vl-catch-all-apply 'nth (list 1 '(100 . "AcDb"))))
+      (list
+        (nth 0 '(100 . "AcDbBlockReference"))
+        (nth 1 '(a b . c))
+        (vl-catch-all-error-p err1)
+        (null (nth 5 '(a b)))
+        (null (nth 0 nil))
+      )
+    `);
+    assert(r.formatted === '(100 B T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2353-NTH-DOTTED-PAIR', 'nth dotted-pair semantics per Autodesk AutoLISP Reference'));
+
+  test('Ref:DeepIter2354', 'CMDNAMES stays synchronized with CMDACTIVE across split-call PLINE, COPY, COPYBASE, and -LAYER', async () => {
+    const r = await evalStr(`
+      (command "_.PLINE" '(0 0))
+      (setq n1 (getvar "CMDNAMES") a1 (getvar "CMDACTIVE"))
+      (command '(10 0) "")
+      (setq n2 (getvar "CMDNAMES") a2 (getvar "CMDACTIVE"))
+      (command "_.-LAYER" "_M" "L2354")
+      (setq n3 (getvar "CMDNAMES") a3 (getvar "CMDACTIVE"))
+      (command "")
+      (setq n4 (getvar "CMDNAMES") a4 (getvar "CMDACTIVE"))
+      (list n1 a1 n2 a2 n3 a3 n4 a4)
+    `);
+    assert(r.formatted === '("PLINE" 1 "" 0 "LAYER" 1 "" 0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2354-CMDNAMES-SYNC', 'CMDNAMES and CMDACTIVE live synchronization'));
+
+  test('Ref:DeepIter2355', 'PLINE W/H default-width "" consumes empty token without prematurely terminating polyline', async () => {
+    const r = await evalStr(`
+      (command "_.PLINE" '(0 0) "_W" "0.25" "" '(10 0) '(10 5) "")
+      (setq e1 (entlast))
+      (command "_.PLINE" '(0 10) "_W" "0" "")
+      (setq activeMid (list (getvar "CMDACTIVE") (getvar "CMDNAMES")))
+      (command '(10 10) '(10 20) "_C")
+      (setq e2 (entlast))
+      (list
+        (cdr (assoc 90 (entget e1)))
+        (equal (cdr (assoc 40 (entget e1))) 0.25 1e-4)
+        activeMid
+        (getvar "CMDACTIVE")
+        (cdr (assoc 90 (entget e2)))
+        (logand 1 (cdr (assoc 70 (entget e2))))
+      )
+    `);
+    assert(r.formatted === '(3 T (1 "PLINE") 0 3 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2355-PLINE-WIDTH-EMPTY', 'PLINE width option empty default ending width'));
+
+  test('Ref:DeepIter2356', 'Multi-command chaining in single (command "-LAYER" "M" "L" "" "PLINE" p1 "W" 0 "" p2 "") works cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_M" "WALLS79" "" "_.PLINE" '(0 0) "_W" "0.5" "" '(10 0) '(10 5) "")
+      (setq e (entlast))
+      (list
+        (getvar "CLAYER")
+        (cdr (assoc 0 (entget e)))
+        (cdr (assoc 8 (entget e)))
+        (cdr (assoc 90 (entget e)))
+        (getvar "CMDACTIVE")
+      )
+    `);
+    assert(r.formatted === '("WALLS79" "LWPOLYLINE" "WALLS79" 3 0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2356-LAYER-CHAIN-PLINE', 'Multi-command chaining after -LAYER closing empty string'));
+
+  test('Ref:DeepIter2357', 'Split-call COPYBASE captures entities across separate (command ...) calls and PASTECLIP shifts them', async () => {
+    const r = await evalStr(`
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 5.0 0.0 0.0))))
+      (command "_.COPYBASE" '(0.0 0.0 0.0))
+      (setq mid (list (getvar "CMDACTIVE") (getvar "CMDNAMES")))
+      (command ln "")
+      (setq after (list (getvar "CMDACTIVE") (getvar "CMDNAMES")))
+      (command "_.PASTECLIP" '(10.0 20.0 0.0))
+      (list mid after (sslength (ssget "_X" '((0 . "LINE")))) (equal (cdr (assoc 10 (entget (entlast)))) '(10.0 20.0 0.0) 1e-4))
+    `);
+    assert(r.formatted === '((1 "COPYBASE") (0 "") 2 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2357-SPLIT-COPYBASE', 'Split-call COPYBASE + PASTECLIP'));
+
+  test('Ref:DeepIter2358', '-INSERT external binary .dwg path imports block definition under basename and inserts cleanly', async () => {
+    const { DrawingDatabase } = await import('../engine/database.mjs');
+    const { exportDwg } = await import('../engine/dwg-codec.mjs');
+    const extDb = new DrawingDatabase({ name: 'ext79.dwg', titled: true });
+    extDb.addEntity([[0, 'CIRCLE'], [8, '0'], [10, [0, 0, 0]], [40, 3.0]]);
+    const bytes = exportDwg(extDb, { version: 'AC1015' });
+    const r = await evalStr(`
+      (command "_.-INSERT" "C:\\\\SDS_VFS\\\\WORK\\\\ext79.dwg" '(10.0 20.0 0.0) 1.0 1.0 0.0)
+      (setq ins (entlast))
+      (list
+        (cdr (assoc 0 (entget ins)))
+        (strcase (cdr (assoc 2 (entget ins))))
+        (not (null (tblsearch "BLOCK" "ext79")))
+      )
+    `, {
+      vfsFiles: { 'C:\\SDS_VFS\\WORK\\ext79.dwg': bytes }
+    });
+    assert(r.formatted === '("INSERT" "EXT79" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2358-INSERT-EXT-DWG', '-INSERT external DWG file path as block'));
+
+  test('Ref:DeepIter2359', 'vla-InsertBlock with external .dwg path registers block in Blocks collection so vla-Item succeeds', async () => {
+    const { DrawingDatabase } = await import('../engine/database.mjs');
+    const { exportDwg } = await import('../engine/dwg-codec.mjs');
+    const extDb = new DrawingDatabase({ name: 'ext79b.dwg', titled: true });
+    extDb.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [4, 0, 0]]]);
+    const bytes = exportDwg(extDb, { version: 'AC1015' });
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq ms (vla-get-ModelSpace doc))
+      (setq ins (vla-InsertBlock ms (vlax-3d-point '(5 5 0)) "C:\\\\SDS_VFS\\\\WORK\\\\ext79b.dwg" 1.0 1.0 1.0 0.0))
+      (setq blk (vla-Item (vla-get-Blocks doc) (vla-get-Name ins)))
+      (list (strcase (vla-get-Name ins)) (vla-get-Count blk))
+    `, {
+      vfsFiles: { 'C:\\SDS_VFS\\WORK\\ext79b.dwg': bytes }
+    });
+    assert(r.formatted === '("EXT79B" 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2359-VLA-INSERTBLOCK-EXT-DWG', 'vla-InsertBlock external DWG path'));
+
+  test('Ref:DeepIter2360', 'Standard AutoCAD getenv defaults and bidirectional CmdHistLines <-> Preferences.Display.HistoryLines sync', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq disp (vla-get-Display (vla-get-Preferences (vlax-get-acad-object))))
+      (setq h0 (getenv "CmdHistLines"))
+      (vla-put-HistoryLines disp 600)
+      (setq h1 (getenv "CmdHistLines"))
+      (setenv "CmdHistLines" "850")
+      (setq h2 (vla-get-HistoryLines disp))
+      (list
+        h0 h1 h2
+        (getenv "Layout AutoSnap Color")
+        (getenv "Model AutoSnap Color")
+        (not (null (getenv "PrinterConfigDir")))
+        (not (null (getenv "ACADLOG")))
+      )
+    `);
+    assert(r.formatted === '("400" "600" 850 "2" "2" T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2360-GETENV-HISTORYLINES', 'Standard AutoCAD getenv keys and HistoryLines sync'));
+
+  test('Ref:DeepIter2361', 'AcadSpline SplineMethod property (acFit=0 / acControlVertices=1) get/put and enum constants', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq pts (vlax-make-safearray vlax-vbDouble '(0 . 8)))
+      (vlax-safearray-fill pts '(0.0 0.0 0.0 5.0 5.0 0.0 10.0 0.0 0.0))
+      (setq sp (vla-AddSpline ms pts (vlax-3d-point '(1 0 0)) (vlax-3d-point '(1 0 0))))
+      (setq m0 (vla-get-SplineMethod sp))
+      (vla-put-SplineMethod sp acControlVertices)
+      (setq m1 (vla-get-SplineMethod sp))
+      (list acFit acControlVertices m0 m1)
+    `);
+    assert(r.formatted === '(0 1 0 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2361-SPLINEMETHOD', 'AcadSpline.SplineMethod and acFit/acControlVertices constants'));
+
+  test('Ref:DeepIter2362', 'French localized TEXTE command draws TEXT entity and 22 newly added Autodesk sysvars round-trip cleanly', async () => {
+    const r = await evalStr(`
+      (command "TEXTE" '(1.0 2.0 0.0) 2.5 0.0 "BONJOUR")
+      (setq e (entlast))
+      (setvar "MTJIGSTRING" "XYZ")
+      (setvar "MIRRHATCH" 1)
+      (setvar "LAYEREVAL" 1)
+      (list
+        (cdr (assoc 0 (entget e)))
+        (cdr (assoc 1 (entget e)))
+        (getvar "MTJIGSTRING")
+        (getvar "MIRRHATCH")
+        (getvar "LAYEREVAL")
+        (getvar "CTRANSPARENCY")
+        (getvar "TSTACKSIZE")
+        (getvar "DTEXTED")
+      )
+    `);
+    assert(r.formatted === '("TEXT" "BONJOUR" "XYZ" 1 1 "ByLayer" 70 2)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2362-TEXTE-SYSVARS', 'Localized TEXTE and 22 Autodesk sysvars'));
+
+  test('Ref:DeepIter2363', 'Classic (while (= (getvar "CMDNAMES") "PLINE") (command pause)) interactive loop draws closed polygon with exact area', async () => {
+    const r = await evalStr(`
+      (command "_.LAYER" "_M" "POLY79" "" "_.PLINE" '(0.0 0.0) "_W" "0" "")
+      (while (= (getvar "CMDNAMES") "PLINE")
+        (command pause)
+      )
+      (command "_.AREA" "_E" "_L")
+      (list
+        (getvar "CMDACTIVE")
+        (getvar "CMDNAMES")
+        (cdr (assoc 8 (entget (entlast))))
+        (equal (getvar "AREA") 50.0 1e-4)
+      )
+    `, {
+      answers: [
+        { point: [10.0, 0.0, 0.0] },
+        { point: [10.0, 5.0, 0.0] },
+        { point: [0.0, 5.0, 0.0] },
+        { value: '_C' }
+      ]
+    });
+    assert(r.formatted === '(0 "" "POLY79" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2363-WHILE-CMDNAMES-PLINE-PAUSE', 'Classic while CMDNAMES=PLINE + command pause interactive loop'));
+
+  test('Ref:DeepIter2364', '-LAYER _OFF * honors current-layer Y/N confirmation cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_N" "L2364" "")
+      (command "_.-LAYER" "_OFF" "*" "_N" "")
+      (setq c0 (cdr (assoc 62 (tblsearch "LAYER" "0"))))
+      (setq c1 (cdr (assoc 62 (tblsearch "LAYER" "L2364"))))
+      (command "_.-LAYER" "_OFF" "*" "_Y" "")
+      (setq c2 (cdr (assoc 62 (tblsearch "LAYER" "0"))))
+      (list (> c0 0) (< c1 0) (< c2 0))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2364-LAYER-OFF-CONFIRM', '-LAYER _OFF * current-layer Y/N confirmation'));
 }

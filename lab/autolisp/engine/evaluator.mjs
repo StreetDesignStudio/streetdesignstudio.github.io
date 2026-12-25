@@ -73,10 +73,12 @@ export class DynamicEnv {
 }
 
 export class Evaluator {
-  constructor(session, { stepLimit = 500000 } = {}) {
+  constructor(session, { stepLimit = 500000, timeoutMs = 0 } = {}) {
     this.session = session;
     this.env = new DynamicEnv();
     this.stepLimit = stepLimit;
+    this.timeoutMs = timeoutMs;
+    this.deadlineMs = 0;
     this.steps = 0;
     this.aborted = false;
     this.callStack = []; // [{ name, file, line }]
@@ -170,7 +172,7 @@ export class Evaluator {
 
   async evalNode(node) {
     if (this.aborted) throw new CancelError('Execution stopped by user');
-    if (++this.steps > this.stepLimit) {
+    if (++this.steps > this.stepLimit || ((this.steps & 2047) === 0 && this.deadlineMs > 0 && Date.now() > this.deadlineMs)) {
       const loc = this._locOf(node);
       throw new StepLimitError(this.stepLimit, { file: loc.file, line: loc.line, stack: this._stackCopy() });
     }
