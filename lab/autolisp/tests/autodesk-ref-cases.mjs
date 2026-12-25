@@ -36745,7 +36745,7 @@ B") 2)
     const r = await evalStr(`
       (setq m1 (entmakex '((0 . "MTEXT") (8 . "0") (10 0 0 0) (40 . 2.0) (41 . 0.0) (1 . "{\\\\fArial|b1;\\\\H2x;ABCD}"))))
       (setq m2 (entmakex '((0 . "MTEXT") (8 . "0") (10 0 0 0) (40 . 2.0) (41 . 5.0) (1 . "LONG SENTENCE THAT WRAPS"))))
-      (list (equal (cdr (assoc 42 (entget m1))) (* 4 2.0 0.65) 1e-4)
+      (list (equal (cdr (assoc 42 (entget m1))) (* 4 2.0 0.667) 1e-4)
             (<= (cdr (assoc 42 (entget m2))) 5.0001)
             (> (cdr (assoc 43 (entget m2))) 8.0))
     `);

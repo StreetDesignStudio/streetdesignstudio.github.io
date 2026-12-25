@@ -1651,12 +1651,23 @@ export class DrawingDatabase {
           .replace(/[{}]/g, '');
         const h = Number(getDxfValue(rec.dxf, 40) || 2.5);
         const refW = Number(getDxfValue(rec.dxf, 41) || 0);
+        const stName = String(getDxfValue(rec.dxf, 7) || this.getSysvar('TEXTSTYLE') || 'Standard').toUpperCase();
+        const stRec = this.tables.STYLE?.get(stName);
+        const wfac = stRec ? (Number(getDxfValue(stRec.dxf, 41)) || 1.0) : 1.0;
+        const measureLine = (str) => {
+          let w = 0;
+          for (const ch of str) {
+            if ('iIl1.,;:\'!| '.includes(ch)) w += h * 0.42 * wfac;
+            else if ('mMwW@%'.includes(ch)) w += h * 0.85 * wfac;
+            else w += h * 0.667 * wfac;
+          }
+          return w;
+        };
         const rawLines = cleanTxt.split('\n');
-        const charW = h * 0.65;
         let maxW = 0;
         let totalLines = 0;
         for (const ln of rawLines) {
-          const lw = ln.length * charW;
+          const lw = measureLine(ln);
           if (refW > 1e-6 && lw > refW) {
             const wrapped = Math.max(1, Math.ceil(lw / refW));
             totalLines += wrapped;
