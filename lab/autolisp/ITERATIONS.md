@@ -678,3 +678,29 @@ Following the independent Round 2 review, the engine, test suite, mutator, patch
 - `edge-case-matrix.mjs`: **`615/615 PASS`**; `verify-patches.mjs`: **`9/9 FAIL -> PASS`**; `mutate-13.mjs`: **`86/104 (82.7%)`**; `test-redistributable.mjs`: **`950/950 PASS`** (`264` distinct repos); `da-adapter/test-mock.mjs`: **`4/4 PASS`**; 405 real binary DWGs: **`405/405 OK`**; `check-public-safety.mjs`: **`0` violations**.
 - **Packages & Worker Parity:** Rebuilt `web-bundle.json` (1857 KB), `packages/sds-autolisp-lab-standalone.html` (5058 KB), and all 4 skill ZIPs (1639–1640 KB, offline CLI smoke PASS); browser worker guided-run parity = **`130/130` + `13/13` (`0` mismatches)**.
 - **Browser QA Pass 25 (`final_step_684.png`, host-verified on `http://127.0.0.1:4173`):** `0` console/page/network/external errors, `0 px` overflow (`1440×900` Light & `390×844` Dark, `48 px` single-row mobile header), Test Wall `17801 files` (`60.8% proven · 61.4% held-out`) / `1500/1500` / 13 Readiness rows, Drafting Desk `TOOLPALETTESCLOSE` + `PROPERTIES` + `AcadRegion` `PrincipalMoments` + `acet-explode` + `acet-filename-ext-remove` -> `(0 1 (864.0 216.0) 4 "C:\\work\\plan")`, Command Bench `DYNROTBLOCK` live `Angle1 0° -> 90°`, Standalone HTML clean with 13 Readiness rows.
+
+---
+
+## Pass 27 (Hour 26: 1,700/1,700 Conformance, 1,000/1,000 Redistributable Benchmarks, 17,919 Corpus Files & All-Time-High 61.5% Held-Out)
+
+- **UTC:** `2026-12-24T23:41Z` | **Branch:** `antigravity/autolisp-test-lab` (prior commit `f15ad17`).
+- **Engine Upgrades & Real Bug Fixes (7 Subtle Autodesk Reference Bugs Fixed + 12 Express Tools Functions Added):**
+  - `lab/autolisp/engine/builtins.mjs`: Added 12 official Express Tools `acet-*` functions (`acet-geom-self-intersect`, `acet-geom-arc-bulge`, `acet-ucs-set-z`, `acet-layerp-mark`, `acet-geom-intersectwith`, `acet-geom-ss-extents-fast`, `acet-geom-zoom-for-select`, `acet-getvar`, `acet-setvar`, `acet-xdata-get`, `acet-ss-remove-dups`, `acet-table-name-list`, `acet-spinner` -> `83+` total); fixed `NENTSELP` point-pick to recursively descend into rotated/scaled nested `INSERT` blocks and `ATTRIB` subentities returning exact leaf entity, 4×4 model-to-world matrix, and innermost-to-outermost parent stack; fixed `GETKWORD` `initget` bit 1 empty-input retry loop; fixed `GETPOINT` `{ value: string }` handling under `initget` bit 128; fixed `SETVIEW` DXF `10` (`VIEWCTR`) vs DXF `12` (`TARGET`) separation.
+  - `lab/autolisp/engine/activex.mjs`: Fixed `AcadLayout.Block.Count` (`obj.kind === 'BLOCK'` when `blk.isLayout`) to count entities in `blk.layoutName` instead of `blk.entities.length` (`0`), and fixed `addEntToContainer` to route entities added to layout blocks into `targetBlkDef.layoutName`; upgraded `vla-AddRegion` to chain connected open `LINE` segments into closed polygon loops for exact `Area`, `Centroid`, and Green's theorem inertia (`MomentOfInertia`, `ProductOfInertia`, `PrincipalMoments`, `PrincipalDirections`, `RadiiOfGyration`).
+  - `lab/autolisp/engine/commands.mjs`: Added chained sysvar-as-command dispatch (e.g., `(command "DIMTXT" 2.25 "DIMARCSYM" 1 "OSMODE" 0 "_.LINE" ...)`) with an empty-Enter guard verified against real-world `VisForward.lsp`.
+  - `lab/autolisp/engine/selection.mjs`: Fixed `entityHitByFence` (`ssget "_F"`) to detect collinear overlapping segments.
+  - `lab/autolisp/engine/database.mjs`: Added `DIMJOGANG` and `DIMARCSYM` (`57/57` standard `DIM*` sysvars present).
+- **Conformance & Regression Verification (`+200` Deep Cases -> `1,700/1,700 PASS`, `1,237` Cumulative Deep Iterations):**
+  - `engine-conformance.mjs`: **`1,700/1,700 PASS, 0 FAIL`** (`dupCases=0`; Batches 25–32 `DeepIter1038`–`DeepIter1237`).
+  - `run.mjs --all`: **`130 PASS / 13 FAIL / 0 UNSUPPORTED`** (`242 PASS / 18 FAIL` commands, `99 PASS / 3 FAIL` aliases, `312/312` full suite parity); `edge-case-matrix.mjs`: **`615/615 PASS`**; `verify-patches.mjs`: **`9/9 PASS`**; `mutate-13.mjs`: **`86/104 (82.7%)`**; `da-adapter/test-mock.mjs`: **`4/4 PASS`**.
+- **Historic `1,000/1,000` Redistributable Third-Party Benchmark Milestone:**
+  - Promoted `+50` clean DEV-80%, email-free, genuinely third-party permissive `.lsp` files (`950 -> 1,000/1,000 PASS, 0 FAIL` across **`265` distinct** repos, `0` SDS mirrors, `check-public-safety.mjs` = `0 violations`).
+- **Online Corpus Scrape & Full Evaluation (`iter-1237-hour26-17919`):**
+  - Scrubbed 234+ non-AutoLISP false positives from discovery cache, mined pages 4–8 of `language:"Common Lisp"` AutoLISP repos, and harvested **`+118` unique `.lsp` files (`17,801 -> 17,919`)**.
+  - **ALL (`17,919`):** `Parsed=17,722 (98.9%) | Loaded=16,413 (91.6%) | CmdsRun=9,304/13,250 (70.2%) | OutcomesProven=8,061/13,250 (60.8%)`.
+  - **DEV 80% (`14,330`):** `Parsed=14,175 (98.9%) | Loaded=13,130 (91.6%) | CmdsRun=7,445/10,606 (70.2%) | OutcomesProven=6,435/10,606 (60.7%)`.
+  - **UNTOUCHED HELD-OUT 20% (`3,589`) — ALL-TIME HIGH:** `Parsed=3,547 (98.8%) | Loaded=3,283 (91.5%) | CmdsRun=1,859/2,644 (70.3%, +0.1%) | OutcomesProven=1,626/2,644 (61.5%, +0.1% — beats DEV by +0.8%)`.
+- **Packages, Worker Parity & Browser QA Pass 26 (`final_step_701.png`, host-verified on `http://127.0.0.1:4173`):**
+  - Rebuilt `data/web-bundle.json` (`1857 KB`), `packages/sds-autolisp-lab-standalone.html` (`5073 KB`), and 4 skill ZIPs (`1647 KB` each, offline CLI smoke PASS); worker parity `130/130` + `13/13` = `0` mismatches.
+  - Browser QA Pass 26: `0` console/page/network/external errors, `0 px` overflow (`1440×900` Light & `390×844` Dark, `48 px` mobile header), Test Wall `17919 files` (`91.6% load · 60.8% proven · 61.5% held-out`) / `1700/1700` / 13 Readiness rows, Drafting Desk live Hour 26 chained-sysvar + nested `nentselp` + multi-LINE `vla-AddRegion` + `acet-geom-arc-bulge` eval `(2.25 1 "LINE" 24 99)`, Command Bench `DYNROTBLOCK` `Angle1 0° -> 90°`, Standalone HTML visually verified in `final_step_701.png`.
+

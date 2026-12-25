@@ -5,7 +5,7 @@
  * Plain ES module, zero DOM or Node dependencies.
  */
 import {
-  NIL, T_SYM, isNil, isNum, pointToJs, jsToPoint, makeReal, makeStr, makePickset, arrayToList, formatLisp, LispError, UnsupportedError, CancelError
+  NIL, T_SYM, isNil, isNum, pointToJs, jsToPoint, makeReal, makeStr, makePickset, makeVlaObject, arrayToList, formatLisp, LispError, UnsupportedError, CancelError
 } from './types.mjs';
 import { fireReactors } from './reactors.mjs';
 import {
@@ -15,7 +15,7 @@ import {
 } from './geometry.mjs';
 import { cloneDxfPairs } from './database.mjs';
 import { wcmatch, entityInPolygon, entityInBox, entityHitByFence } from './selection.mjs';
-import { explodeEntityToDb, offsetEntity, deepCopyBlockAcrossDbs, deepCopyEntityAcrossDbs } from './activex.mjs';
+import { explodeEntityToDb, offsetEntity, deepCopyBlockAcrossDbs, deepCopyEntityAcrossDbs, vlaGetProperty } from './activex.mjs';
 import { attachOrLoadXrefBlock, reloadXrefs, unloadXrefs, detachXrefs, bindXrefs } from './xref.mjs';
 import { executeExportLayout } from './export-layout.mjs';
 import { buildDynamicPropsForBlock } from './dynamic-blocks.mjs';
@@ -1315,6 +1315,9 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           idx.i++;
           const m = normToken(args[idx.i++]);
           modeSingle = m === 'S' || m === 'SINGLE';
+        } else if (t === 'M' || t === 'MULTIPLE') {
+          idx.i++;
+          modeSingle = false;
         } else if (t === 'D' || t === 'DISPLACEMENT') {
           idx.i++;
           const disp = consumePointArg(db, args, idx) || [0, 0, 0];
@@ -6694,8 +6697,55 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     case 'UPDATEFIELD': {
       const ids = collectEntityIdsFromArgs(db, args, idx);
       const targets = ids.length ? ids.map(id => db.getEntityById(id)).filter(Boolean) : db.getTopLevelEntities();
+      const formatFieldVal = (val, fmt) => {
+        if (val && (val.tag === 'REAL' || val.tag === 'INT')) {
+          const prMatch = fmt && /%pr(\d+)/i.exec(fmt);
+          if (prMatch) return Number(val.value).toFixed(parseInt(prMatch[1], 10));
+          return String(val.value);
+        }
+        if (val && val.tag === 'STR') return val.value;
+        if (typeof val === 'number') {
+          const prMatch = fmt && /%pr(\d+)/i.exec(fmt);
+          if (prMatch) return val.toFixed(parseInt(prMatch[1], 10));
+          return String(val);
+        }
+        return val == null ? '' : String(val);
+      };
+      const evalFieldExpr = (raw) => {
+        if (!raw || !raw.includes('%<\\')) return raw;
+        let out = raw;
+        // %<\AcObjProp Object(%<\_ObjId N>%).Prop \f "...">%
+        out = out.replace(/%<\\AcObjProp(?:\.\d+)?\s+Object\(%<\\_ObjId\s+(\d+)>%\)\.([A-Za-z0-9_]+)(?:\s+\\f\s+"([^"]*)")?\s*>%/gi, (full, idStr, propName, fmt) => {
+          const tgt = db.getEntityById(parseInt(idStr, 10));
+          if (!tgt || tgt.deleted) return '####';
+          try {
+            const v = vlaGetProperty(session, makeVlaObject('ENTITY', tgt.id), propName);
+            return formatFieldVal(v, fmt);
+          } catch (_) {
+            return full;
+          }
+        });
+        // %<\AcVar NAME \f "...">%
+        out = out.replace(/%<\\AcVar\s+([A-Za-z0-9_]+)(?:\s+\\f\s+"([^"]*)")?\s*>%/gi, (full, varName, fmt) => {
+          const v = db.getSysvar(varName.toUpperCase());
+          return v !== undefined ? formatFieldVal(v, fmt) : full;
+        });
+        return out;
+      };
       for (const e of targets) {
         if (!e || e.deleted) continue;
+        const t = getDxfValue(e.dxf, 0);
+        const code = t === 'MULTILEADER' ? 304 : 1;
+        const cur = getDxfValue(e.dxf, code);
+        const raw = e.fieldCode ?? (typeof cur === 'string' && cur.includes('%<\\') ? cur : null);
+        if (raw) {
+          e.fieldCode = raw;
+          const evaluated = evalFieldExpr(raw);
+          const pair = e.dxf.find(p => p[0] === code);
+          if (pair) pair[1] = evaluated;
+          else e.dxf.push([code, evaluated]);
+          db.modified = true;
+        }
         e.fieldsUpdated = true;
       }
       return isCmdf ? T_SYM : NIL;
@@ -9228,7 +9278,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       const cleanName = cmdName.replace(/^-/, '');
       if (db.sysvars.has(cleanName)) {
         const valArg = args[idx.i++];
-        if (valArg !== undefined && !isNil(valArg) && !isEmptyStr(valArg)) {
+        const valWasEmpty = valArg === undefined || isNil(valArg) || isEmptyStr(valArg);
+        if (!valWasEmpty) {
           let jsVal;
           if (valArg.tag === 'INT' || valArg.tag === 'REAL') jsVal = valArg.value;
           else if (valArg.tag === 'STR') {
@@ -9239,7 +9290,12 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           if (jsVal !== undefined) db.setSysvar(cleanName, jsVal);
         }
         if (idx.i < args.length && args[idx.i]?.tag === 'STR' && !isEmptyStr(args[idx.i])) {
-          return executeNativeCommand(session, args.slice(idx.i), isCmdf);
+          const nextRaw = args[idx.i].value.trim();
+          const nextClean = nextRaw.replace(/^['._-]+/, '').toUpperCase();
+          const nextIsWord = nextRaw.length > 0 && !/\s/.test(nextRaw) && !/^[+-]?\d+(\.\d+)?$/.test(nextRaw);
+          if (!valWasEmpty || (nextIsWord && db.sysvars.has(nextClean))) {
+            return executeNativeCommand(session, args.slice(idx.i), isCmdf);
+          }
         }
         return isCmdf ? T_SYM : NIL;
       }

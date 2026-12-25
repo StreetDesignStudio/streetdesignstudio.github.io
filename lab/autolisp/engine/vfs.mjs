@@ -164,17 +164,27 @@ export class VirtualFileSystem {
     return this.files.delete(this.key(p));
   }
 
-  copyFile(src, dst, append = false) {
+  copyFile(src, dst, append = false, overwrite = false) {
     const rec = this.files.get(this.key(src));
     if (!rec) return null;
-    if (rec.isBinary && rec.bytes && !append) {
+    if (!append && !overwrite && this.exists(dst)) return null;
+    if (rec.isBinary && rec.bytes) {
+      if (append && this.exists(dst)) {
+        const prevBytes = this.readBytes(dst) || new Uint8Array(0);
+        const merged = new Uint8Array(prevBytes.length + rec.bytes.length);
+        merged.set(prevBytes, 0);
+        merged.set(rec.bytes, prevBytes.length);
+        this.writeBytes(dst, merged);
+        return rec.bytes.length;
+      }
       this.writeBytes(dst, rec.bytes);
       return rec.bytes.length;
     }
+    const srcText = this.readFile(src) || '';
     const prev = append ? (this.readFile(dst) || '') : '';
-    const content = prev + (this.readFile(src) || '');
+    const content = prev + srcText;
     this.writeFile(dst, content);
-    return content.length;
+    return srcText.length;
   }
 
   renameFile(src, dst) {

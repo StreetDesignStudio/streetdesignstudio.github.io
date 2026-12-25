@@ -1,54 +1,54 @@
 {
-  "generatedAt": "2026-12-24T22:55:16.344Z",
-  "label": "iter-1037-hour25-17801",
-  "durationMs": 446500,
+  "generatedAt": "2026-12-24T23:38:33.859Z",
+  "label": "iter-1237-hour26-17919",
+  "durationMs": 397596,
   "overall": {
-    "total": 17801,
-    "parsed": 17605,
+    "total": 17919,
+    "parsed": 17722,
     "parsedPct": 98.9,
-    "loaded": 16322,
-    "loadedPct": 91.7,
-    "filesWithCommands": 13175,
-    "commandsRun": 9246,
+    "loaded": 16413,
+    "loadedPct": 91.6,
+    "filesWithCommands": 13250,
+    "commandsRun": 9304,
     "commandsRunPctOfWithCmds": 70.2,
-    "outcomesProven": 8012,
+    "outcomesProven": 8061,
     "outcomesProvenPctOfWithCmds": 60.8,
     "outcomesProvenPctOfTotal": 45
   },
   "dev80": {
-    "total": 14230,
-    "parsed": 14076,
+    "total": 14330,
+    "parsed": 14175,
     "parsedPct": 98.9,
-    "loaded": 13051,
-    "loadedPct": 91.7,
-    "filesWithCommands": 10540,
-    "commandsRun": 7396,
+    "loaded": 13130,
+    "loadedPct": 91.6,
+    "filesWithCommands": 10606,
+    "commandsRun": 7445,
     "commandsRunPctOfWithCmds": 70.2,
-    "outcomesProven": 6395,
+    "outcomesProven": 6435,
     "outcomesProvenPctOfWithCmds": 60.7,
     "outcomesProvenPctOfTotal": 44.9
   },
   "heldOut20": {
-    "total": 3571,
-    "parsed": 3529,
+    "total": 3589,
+    "parsed": 3547,
     "parsedPct": 98.8,
-    "loaded": 3271,
-    "loadedPct": 91.6,
-    "filesWithCommands": 2635,
-    "commandsRun": 1850,
-    "commandsRunPctOfWithCmds": 70.2,
-    "outcomesProven": 1617,
-    "outcomesProvenPctOfWithCmds": 61.4,
+    "loaded": 3283,
+    "loadedPct": 91.5,
+    "filesWithCommands": 2644,
+    "commandsRun": 1859,
+    "commandsRunPctOfWithCmds": 70.3,
+    "outcomesProven": 1626,
+    "outcomesProvenPctOfWithCmds": 61.5,
     "outcomesProvenPctOfTotal": 45.3
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1163,
-    "CMD_UNSUPPORTED": 2207,
-    "LOAD_LISP_ERROR": 356,
-    "LOAD_UNSUPPORTED": 600,
-    "CMD_STEP_LIMIT": 324,
-    "PARSE_ERROR": 154,
-    "LOAD_STEP_LIMIT": 43,
+    "CMD_ERROR": 1175,
+    "CMD_UNSUPPORTED": 2227,
+    "LOAD_LISP_ERROR": 359,
+    "LOAD_UNSUPPORTED": 608,
+    "CMD_STEP_LIMIT": 313,
+    "PARSE_ERROR": 155,
+    "LOAD_STEP_LIMIT": 52,
     "LOAD_EXIT": 26,
     "CMD_OK": 3
   },
@@ -59,6 +59,11 @@
       "weightedScore": 94
     },
     {
+      "key": "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator)",
+      "files": 45,
+      "weightedScore": 90
+    },
+    {
       "key": "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented)",
       "files": 89,
       "weightedScore": 89
@@ -66,11 +71,6 @@
     {
       "key": "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator)",
       "files": 88,
-      "weightedScore": 88
-    },
-    {
-      "key": "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator)",
-      "files": 44,
       "weightedScore": 88
     },
     {
@@ -169,6 +169,11 @@
       "weightedScore": 24
     },
     {
+      "key": "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator)",
+      "files": 21,
+      "weightedScore": 21
+    },
+    {
       "key": "FUNCTION:@:ADD-MENUS (AutoLISP function \"@:ADD-MENUS\" is not defined/implemented)",
       "files": 21,
       "weightedScore": 21
@@ -189,11 +194,6 @@
       "weightedScore": 18
     },
     {
-      "key": "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator)",
-      "files": 18,
-      "weightedScore": 18
-    },
-    {
       "key": "FUNCTION:AGL:CHILDPICKER (AutoLISP function \"AGL:CHILDPICKER\" is not defined/implemented)",
       "files": 18,
       "weightedScore": 18
@@ -206,9 +206,9 @@
   ],
   "topTenMissingFunctions": [
     "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (94 dev files)",
+    "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (45 dev files)",
     "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (89 dev files)",
     "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator) (88 dev files)",
-    "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (44 dev files)",
     "FUNCTION:@:DEFINE-CONFIG (AutoLISP function \"@:DEFINE-CONFIG\" is not defined/implemented) (72 dev files)",
     "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented) (71 dev files)",
     "COMMAND:MAPCLEAN (AutoCAD native command \"MAPCLEAN\" is not implemented in emulator) (69 dev files)",
@@ -216,5 +216,5 @@
     "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented) (57 dev files)",
     "FUNCTION:#SCL (AutoLISP function \"#SCL\" is not defined/implemented) (51 dev files)"
   ],
-  "sandboxExternalCallsBlocked": 67
+  "sandboxExternalCallsBlocked": 68
 }

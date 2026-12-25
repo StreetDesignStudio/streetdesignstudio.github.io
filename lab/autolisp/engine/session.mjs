@@ -132,6 +132,9 @@ export class AutoLispSession {
         displayScrollBars: false,
         historyLines: 400,
         layoutCreateViewport: true,
+        layoutDisplayPaper: true,
+        layoutDisplayMargins: true,
+        layoutShowPlotSetup: false,
         displayLayoutTabs: true,
         autoTrackingVecColor: 16777215
       },

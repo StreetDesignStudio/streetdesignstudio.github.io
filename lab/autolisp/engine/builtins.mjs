@@ -2154,7 +2154,7 @@ export function registerCoreBuiltins(env, session) {
     ext && ext.tag === 'STR' ? ext.value : '.tmp'
   )));
   def('VL-FILE-COPY', ([src, dst, append]) => {
-    const n = session.vfs.copyFile(strVal(src, 'vl-file-copy'), strVal(dst, 'vl-file-copy'), isTruthy(append));
+    const n = session.vfs.copyFile(strVal(src, 'vl-file-copy'), strVal(dst, 'vl-file-copy'), isTruthy(append), false);
     return n === null ? NIL : makeInt(n);
   });
   def('VL-FILE-RENAME', ([src, dst]) => session.vfs.renameFile(strVal(src), strVal(dst)) ? T_SYM : NIL);
@@ -3146,6 +3146,131 @@ export function registerCoreBuiltins(env, session) {
     const info = bulgeArcInfo(p1, p2, b);
     return info?.center ? jsToPoint([info.center[0], info.center[1], p1[2] || 0]) : NIL;
   });
+  def('ACET-GEOM-ARC-BULGE', ([p1Arg, p2Arg, p3Arg]) => {
+    // Three-point arc p1 (start) -> p2 (mid-arc) -> p3 (end) signed bulge = tan(includedAngle / 4)
+    const p1 = pointToJs(p1Arg), p2 = pointToJs(p2Arg), p3 = pointToJs(p3Arg);
+    const ax = p1[0] - p2[0], ay = p1[1] - p2[1];
+    const bx = p3[0] - p2[0], by = p3[1] - p2[1];
+    const cross = ax * by - ay * bx; // >0 => p1->p2->p3 is CW (negative bulge), <0 => CCW (positive bulge)
+    if (Math.abs(cross) < 1e-12) return makeReal(0.0);
+    const dot = ax * bx + ay * by;
+    const theta = Math.atan2(Math.abs(cross), dot); // interior angle at p2 in (0, pi)
+    const included = 2 * (Math.PI - theta);
+    const sign = cross > 0 ? -1 : 1;
+    return makeReal(sign * Math.tan(included / 4));
+  });
+  def('ACET-VIEWPORT-FROZEN-LAYER-LIST', ([vpArg]) => {
+    const ent = (vpArg && vpArg.tag === 'ENAME') ? session.db.getEntityById(vpArg.id)
+      : (vpArg && vpArg.tag === 'VLA-OBJECT' && vpArg.kind === 'ENTITY') ? session.db.getEntityById(vpArg.ref)
+      : null;
+    if (!ent || getDxfValue(ent.dxf, 0) !== 'VIEWPORT') return NIL;
+    const names = [];
+    const seen = new Set();
+    const pushName = (nm) => {
+      const s = String(nm || '').trim();
+      if (!s) return;
+      const u = s.toUpperCase();
+      if (!seen.has(u)) { seen.add(u); names.push(s); }
+    };
+    if (ent.vpFrozenLayers) for (const l of ent.vpFrozenLayers) pushName(l);
+    for (const [c, v] of ent.dxf) {
+      if ((c === 331 || c === 341) && v) {
+        const lyr = typeof v === 'string'
+          ? (session.db.getEntityByHandle(v) || session.db.tables.LAYER.get(v.toUpperCase()))
+          : session.db.getEntityById(v);
+        if (lyr?.name) pushName(lyr.name);
+        else if (typeof v === 'string' && session.db.tables.LAYER.has(v.toUpperCase())) pushName(v);
+      }
+    }
+    if (ent.xdata && ent.xdata.has('ACAD')) {
+      for (const [c, v] of ent.xdata.get('ACAD')) {
+        if (c === 1003 && typeof v === 'string') pushName(v);
+      }
+    }
+    return names.length ? arrayToList(names.map(makeStr)) : NIL;
+  });
+  def('ACET-FILE-CWD', () => makeStr((session.db.getSysvar('DWGPREFIX') || 'C:\\SDS_VFS\\WORK\\').replace(/[\\/]+$/, '')));
+  def('ACET-TCASE', ([targetArg, modeArg]) => {
+    const m = (modeArg && !isNil(modeArg) ? strVal(modeArg, 'acet-tcase') : 'Title').trim().toUpperCase();
+    const convertCase = (s) => {
+      if (m.startsWith('U')) return s.toUpperCase();
+      if (m.startsWith('L')) return s.toLowerCase();
+      if (m.startsWith('S')) {
+        const low = s.toLowerCase();
+        return low.replace(/(^|[.!?]\s+)([a-z])/g, (_, pre, ch) => pre + ch.toUpperCase());
+      }
+      if (m.startsWith('TO')) {
+        return [...s].map(ch => ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase()).join('');
+      }
+      return s.toLowerCase().replace(/(^|[\s\-_/])([a-z])/g, (_, pre, ch) => pre + ch.toUpperCase());
+    };
+    if (targetArg?.tag === 'PICKSET' || targetArg?.tag === 'ENAME') {
+      const ids = targetArg.tag === 'PICKSET' ? targetArg.ids : [targetArg.id];
+      let changed = 0;
+      for (const id of ids) {
+        const ent = session.db.getEntityById(id);
+        if (!ent || ent.deleted) continue;
+        if (session.db.isLayerLocked(getDxfValue(ent.dxf, 8))) continue;
+        const t = getDxfValue(ent.dxf, 0);
+        if (t === 'TEXT' || t === 'MTEXT' || t === 'ATTRIB' || t === 'ATTDEF' || t === 'DIMENSION') {
+          const p = ent.dxf.find(pair => pair[0] === 1);
+          if (p && typeof p[1] === 'string') {
+            p[1] = convertCase(p[1]);
+            changed++;
+            session.db.modified = true;
+          }
+        }
+      }
+      return makeInt(changed);
+    }
+    return makeStr(convertCase(strVal(targetArg, 'acet-tcase')));
+  });
+  def('ACET-UI-SINGLE-SELECT', async ([filterArg, lockedArg]) => {
+    const excludeLocked = isTruthy(lockedArg);
+    const resp = await session.host.prompt({ kind: 'ENTSEL', prompt: '\nSelect object: ' });
+    if (resp?.cancelled) throw new CancelError('Function cancelled');
+    if (!resp || resp.empty || resp.enter) return NIL;
+    const id = resp.entityId ?? resp.id ?? null;
+    if (!id) return NIL;
+    const ent = session.db.getEntityById(id);
+    if (!ent || ent.deleted) return NIL;
+    if (excludeLocked && session.db.isLayerLocked(getDxfValue(ent.dxf, 8))) return NIL;
+    if (filterArg && !isNil(filterArg)) {
+      const fn = compileFilter(filterArg);
+      if (!fn(ent)) return NIL;
+    }
+    return makeEname(ent.id);
+  });
+  def('ACET-UI-FENCE-SELECT', async ([ptsArg, filterArg]) => {
+    let pts = (!ptsArg || isNil(ptsArg)) ? null : listToArray(ptsArg).map(p => ucsToWcs(pointToJs(p), session.db.getUcs(), false));
+    if (!pts || pts.length < 2) {
+      const r1 = await session.host.prompt({ kind: 'GETPOINT', prompt: '\nFirst fence point: ' });
+      const r2 = await session.host.prompt({ kind: 'GETPOINT', prompt: '\nNext fence point: ' });
+      if (!r1?.point || !r2?.point) return NIL;
+      pts = [ucsToWcs(r1.point, session.db.getUcs(), false), ucsToWcs(r2.point, session.db.getUcs(), false)];
+    }
+    const fn = compileFilter(filterArg && !isNil(filterArg) ? filterArg : NIL);
+    const curSpace = session.db.getSysvar('CTAB') || 'Model';
+    const hits = session.db.getTopLevelEntities().filter(e =>
+      e.space.toUpperCase() === curSpace.toUpperCase() &&
+      session.db.isLayerVisible(getDxfValue(e.dxf, 8)) &&
+      entityHitByFence(e, pts, session.db) && fn(e)
+    );
+    return hits.length ? makePickset(hits.map(e => e.id)) : NIL;
+  });
+  def('ACET-UI-POLYGON-SELECT', async ([ptsArg, modeArg, filterArg]) => {
+    const pts = (!ptsArg || isNil(ptsArg)) ? [] : listToArray(ptsArg).map(p => ucsToWcs(pointToJs(p), session.db.getUcs(), false));
+    if (pts.length < 3) return NIL;
+    const crossing = modeArg && !isNil(modeArg) && String(modeArg.value || '').toUpperCase().startsWith('C');
+    const fn = compileFilter(filterArg && !isNil(filterArg) ? filterArg : NIL);
+    const curSpace = session.db.getSysvar('CTAB') || 'Model';
+    const hits = session.db.getTopLevelEntities().filter(e =>
+      e.space.toUpperCase() === curSpace.toUpperCase() &&
+      session.db.isLayerVisible(getDxfValue(e.dxf, 8)) &&
+      entityInPolygon(e, pts, crossing, session.db) && fn(e)
+    );
+    return hits.length ? makePickset(hits.map(e => e.id)) : NIL;
+  });
   def('ACET-GEOM-POINT-INSIDE', ([ptArg, polyListArg]) => {
     const pt = pointToJs(ptArg);
     const verts = isNil(polyListArg) ? [] : listToArray(polyListArg).map(pointToJs);
@@ -3839,7 +3964,7 @@ export function registerCoreBuiltins(env, session) {
         session.db.setSysvar('VIEWSIZE', p.cdr.value);
       } else if (code === 11) {
         session.db.setSysvar('VIEWDIR', pointToJs(p.cdr));
-      } else if (code === 50 && isNum(p.cdr)) {
+      } else if ((code === 50 || code === 51) && isNum(p.cdr)) {
         session.db.setSysvar('VIEWTWIST', p.cdr.value);
       }
     }
