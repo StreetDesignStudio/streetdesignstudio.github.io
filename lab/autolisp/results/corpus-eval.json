@@ -1,55 +1,55 @@
 {
-  "generatedAt": "2026-12-25T00:34:44.014Z",
-  "label": "iter-1537-hour27-18066",
-  "durationMs": 816741,
+  "generatedAt": "2026-12-25T01:56:06.613Z",
+  "label": "iter-1737-hour29-18172",
+  "durationMs": 693963,
   "overall": {
-    "total": 18066,
-    "parsed": 17864,
+    "total": 18172,
+    "parsed": 17969,
     "parsedPct": 98.9,
-    "loaded": 16545,
-    "loadedPct": 91.6,
-    "filesWithCommands": 13360,
-    "commandsRun": 9395,
-    "commandsRunPctOfWithCmds": 70.3,
-    "outcomesProven": 8132,
-    "outcomesProvenPctOfWithCmds": 60.9,
-    "outcomesProvenPctOfTotal": 45
+    "loaded": 16670,
+    "loadedPct": 91.7,
+    "filesWithCommands": 13448,
+    "commandsRun": 9481,
+    "commandsRunPctOfWithCmds": 70.5,
+    "outcomesProven": 8206,
+    "outcomesProvenPctOfWithCmds": 61,
+    "outcomesProvenPctOfTotal": 45.2
   },
   "dev80": {
-    "total": 14449,
-    "parsed": 14291,
+    "total": 14532,
+    "parsed": 14373,
     "parsedPct": 98.9,
-    "loaded": 13238,
-    "loadedPct": 91.6,
-    "filesWithCommands": 10696,
-    "commandsRun": 7516,
-    "commandsRunPctOfWithCmds": 70.3,
-    "outcomesProven": 6489,
-    "outcomesProvenPctOfWithCmds": 60.7,
-    "outcomesProvenPctOfTotal": 44.9
+    "loaded": 13337,
+    "loadedPct": 91.8,
+    "filesWithCommands": 10765,
+    "commandsRun": 7581,
+    "commandsRunPctOfWithCmds": 70.4,
+    "outcomesProven": 6543,
+    "outcomesProvenPctOfWithCmds": 60.8,
+    "outcomesProvenPctOfTotal": 45
   },
   "heldOut20": {
-    "total": 3617,
-    "parsed": 3573,
+    "total": 3640,
+    "parsed": 3596,
     "parsedPct": 98.8,
-    "loaded": 3307,
-    "loadedPct": 91.4,
-    "filesWithCommands": 2664,
-    "commandsRun": 1879,
-    "commandsRunPctOfWithCmds": 70.5,
-    "outcomesProven": 1643,
-    "outcomesProvenPctOfWithCmds": 61.7,
-    "outcomesProvenPctOfTotal": 45.4
+    "loaded": 3333,
+    "loadedPct": 91.6,
+    "filesWithCommands": 2683,
+    "commandsRun": 1900,
+    "commandsRunPctOfWithCmds": 70.8,
+    "outcomesProven": 1663,
+    "outcomesProvenPctOfWithCmds": 62,
+    "outcomesProvenPctOfTotal": 45.7
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1186,
-    "CMD_UNSUPPORTED": 2234,
-    "LOAD_LISP_ERROR": 361,
-    "LOAD_UNSUPPORTED": 614,
-    "CMD_STEP_LIMIT": 313,
-    "PARSE_ERROR": 158,
-    "LOAD_STEP_LIMIT": 52,
-    "LOAD_EXIT": 26,
+    "CMD_ERROR": 1183,
+    "CMD_UNSUPPORTED": 2242,
+    "LOAD_LISP_ERROR": 344,
+    "LOAD_UNSUPPORTED": 615,
+    "CMD_STEP_LIMIT": 317,
+    "PARSE_ERROR": 159,
+    "LOAD_STEP_LIMIT": 53,
+    "LOAD_EXIT": 24,
     "CMD_OK": 3
   },
   "topMissingFunctionsDev80": [
@@ -170,8 +170,8 @@
     },
     {
       "key": "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator)",
-      "files": 21,
-      "weightedScore": 21
+      "files": 22,
+      "weightedScore": 22
     },
     {
       "key": "FUNCTION:@:ADD-MENUS (AutoLISP function \"@:ADD-MENUS\" is not defined/implemented)",
@@ -194,12 +194,12 @@
       "weightedScore": 19
     },
     {
-      "key": "FUNCTION:AGL:CHILDPICKER (AutoLISP function \"AGL:CHILDPICKER\" is not defined/implemented)",
+      "key": "COMMAND:EXTRUDE (AutoCAD native command \"EXTRUDE\" is not implemented in emulator)",
       "files": 18,
       "weightedScore": 18
     },
     {
-      "key": "FUNCTION:TT:PROJECTCURRENT (AutoLISP function \"TT:PROJECTCURRENT\" is not defined/implemented)",
+      "key": "FUNCTION:AGL:CHILDPICKER (AutoLISP function \"AGL:CHILDPICKER\" is not defined/implemented)",
       "files": 18,
       "weightedScore": 18
     }

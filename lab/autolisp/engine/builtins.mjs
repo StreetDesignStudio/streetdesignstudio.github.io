@@ -3271,6 +3271,76 @@ export function registerCoreBuiltins(env, session) {
     );
     return hits.length ? makePickset(hits.map(e => e.id)) : NIL;
   });
+  def('ACET-SYS-BEEP', () => NIL);
+  def('ACET-SYS-COMMAND', async ([cmdListArg]) => {
+    const tokens = (!cmdListArg || isNil(cmdListArg)) ? [] : listToArray(cmdListArg);
+    if (tokens.length === 0) return NIL;
+    return executeNativeCommand(session, tokens, false);
+  });
+  def('ACET-SS-FILTER-CURRENT-UCS', ([ssArg]) => {
+    if (!ssArg || ssArg.tag !== 'PICKSET') return NIL;
+    const zdir = session.db.getUcs().zdir || [0, 0, 1];
+    const kept = [];
+    for (const id of ssArg.ids) {
+      const ent = session.db.getEntityById(id);
+      if (!ent || ent.deleted) continue;
+      const n = getDxfValue(ent.dxf, 210) || [0, 0, 1];
+      const dot = Math.abs(n[0] * zdir[0] + n[1] * zdir[1] + n[2] * zdir[2]);
+      if (dot > 1 - 1e-4) kept.push(id);
+    }
+    return kept.length ? makePickset(kept) : NIL;
+  });
+  const makeAcetTextMask = (entArg, offsetArg, kind, colorArg) => {
+    const id = entArg?.tag === 'ENAME' ? entArg.id : (entArg?.tag === 'VLA-OBJECT' && entArg.kind === 'ENTITY' ? entArg.ref : null);
+    if (!id) return NIL;
+    const ent = session.db.getEntityById(id);
+    if (!ent || ent.deleted) return NIL;
+    const bb = entityBoundingBox(ent, session.db);
+    if (!bb) return NIL;
+    const h = Number(getDxfValue(ent.dxf, 40) || 2.5);
+    const pad = (isNum(offsetArg) ? offsetArg.value : 0.35) * h;
+    const x0 = bb.min[0] - pad, y0 = bb.min[1] - pad, x1 = bb.max[0] + pad, y1 = bb.max[1] + pad;
+    const lay = getDxfValue(ent.dxf, 8) || '0';
+    let maskEnt;
+    if (kind === 'WIPEOUT') {
+      maskEnt = session.db.addEntity([
+        [0, 'WIPEOUT'], [8, lay], [10, [x0, y0, 0]], [11, [x1 - x0, 0, 0]], [12, [0, y1 - y0, 0]],
+        [14, [0, 0]], [14, [1, 0]], [14, [1, 1]], [14, [0, 1]]
+      ], { space: ent.space });
+    } else if (kind === '3DFACE') {
+      maskEnt = session.db.addEntity([
+        [0, '3DFACE'], [8, lay], [10, [x0, y0, 0]], [11, [x1, y0, 0]], [12, [x1, y1, 0]], [13, [x0, y1, 0]], [70, 15]
+      ], { space: ent.space });
+    } else {
+      const col = isNum(colorArg) ? Math.trunc(colorArg.value) : 255;
+      maskEnt = session.db.addEntity([
+        [0, 'SOLID'], [8, lay], [62, col], [10, [x0, y0, 0]], [11, [x1, y0, 0]], [12, [x0, y1, 0]], [13, [x1, y1, 0]]
+      ], { space: ent.space });
+    }
+    maskEnt.textMaskTargetId = ent.id;
+    ent.textMaskId = maskEnt.id;
+    return makeEname(maskEnt.id);
+  };
+  def('ACET-TEXTMASK-MAKE-WIPEOUT', ([e, off]) => makeAcetTextMask(e, off, 'WIPEOUT', null));
+  def('ACET-TEXTMASK-MAKE-SOLID', ([e, off, col]) => makeAcetTextMask(e, off, 'SOLID', col));
+  def('ACET-TEXTMASK-MAKE-3DFACE', ([e, off]) => makeAcetTextMask(e, off, '3DFACE', null));
+  def('ACET-TEXTMASK-UNMASK', ([e]) => {
+    const id = e?.tag === 'ENAME' ? e.id : (e?.tag === 'VLA-OBJECT' && e.kind === 'ENTITY' ? e.ref : null);
+    if (!id) return NIL;
+    const ent = session.db.getEntityById(id);
+    if (!ent || ent.deleted) return NIL;
+    let removed = false;
+    if (ent.textMaskId) {
+      session.db.entdel(ent.textMaskId, false);
+      ent.textMaskId = null;
+      removed = true;
+    }
+    if (getDxfValue(ent.dxf, 0) === 'MTEXT') {
+      const p90 = ent.dxf.find(p => p[0] === 90);
+      if (p90 && (p90[1] & 1)) { p90[1] &= ~1; removed = true; }
+    }
+    return removed ? T_SYM : NIL;
+  });
   def('ACET-GEOM-POINT-INSIDE', ([ptArg, polyListArg]) => {
     const pt = pointToJs(ptArg);
     const verts = isNil(polyListArg) ? [] : listToArray(polyListArg).map(pointToJs);
@@ -3750,27 +3820,50 @@ export function registerCoreBuiltins(env, session) {
     session.db.modified = true;
     return T_SYM;
   });
-  def('ACET-AUTOLOAD2', ([specs]) => {
+  const registerAcetAutoload = (specs, fnName, defaultCmdPrefix) => {
     if (isNil(specs)) return NIL;
-    for (const entry of listToArray(specs)) {
-      const parts = listToArray(entry);
-      if (parts.length < 2) continue;
-      const fname = strVal(parts[0], 'acet-autoload2');
+    const rawList = listToArray(specs);
+    if (rawList.length === 0) return NIL;
+    // Express Tools acet-autoload / acet-autoload2 accept EITHER a single spec
+    // '("FILE.LSP" (fn a b) ...) OR a list of specs '(("FILE.LSP" "cmd1" ...))
+    const entries = rawList[0]?.tag === 'STR' ? [rawList] : rawList.map(e => listToArray(e));
+    for (const parts of entries) {
+      if (parts.length < 2 || parts[0]?.tag !== 'STR') continue;
+      const fname = parts[0].value;
       for (let i = 1; i < parts.length; i++) {
-        const cname = strVal(parts[i], 'acet-autoload2').toUpperCase();
-        const symName = cname.startsWith('C:') ? cname : `C:${cname}`;
-        env.setGlobal(symName, makeSubr(symName, async () => {
-          const found = session.vfs.findFile(fname) || session.vfs.findFile(fname + '.lsp');
-          if (!found) throw new LispError(`acet-autoload2 failed: "${fname}" not found in virtual filesystem`);
-          await session.loadSource(session.vfs.readFile(found), found);
-          const loadedFn = env.get(symName);
-          if (loadedFn && loadedFn.tag === 'USUBR') return session.evaluator.applyFn(loadedFn, [], symName);
-          return NIL;
-        }));
+        const item = parts[i];
+        let symName = null;
+        if (item?.tag === 'STR') {
+          const up = item.value.toUpperCase();
+          symName = (defaultCmdPrefix && !up.startsWith('C:')) ? `C:${up}` : up;
+        } else if (item?.tag === 'SYM') {
+          symName = item.name.toUpperCase();
+        } else if (item?.tag === 'CONS' && item.car?.tag === 'SYM') {
+          symName = item.car.name.toUpperCase();
+        }
+        if (!symName) continue;
+        // Preserve already-defined built-in/user functions (Express Tools does not clobber built-ins!)
+        const existing = env.get(symName);
+        if (existing && !isNil(existing)) continue;
+        env.setGlobal(symName, {
+          tag: 'SUBR',
+          name: symName,
+          special: false,
+          fn: async (callArgs) => {
+            const found = session.vfs.findFile(fname) || session.vfs.findFile(fname + '.lsp');
+            if (!found) throw new LispError(`${fnName} failed: "${fname}" not found in virtual filesystem`);
+            await session.loadSource(session.vfs.readFile(found), found);
+            const loadedFn = env.get(symName);
+            if (loadedFn && loadedFn.tag === 'USUBR') return session.evaluator.applyFn(loadedFn, callArgs, symName);
+            return NIL;
+          }
+        });
       }
     }
     return T_SYM;
-  });
+  };
+  def('ACET-AUTOLOAD', ([specs]) => registerAcetAutoload(specs, 'acet-autoload', true));
+  def('ACET-AUTOLOAD2', ([specs]) => registerAcetAutoload(specs, 'acet-autoload2', false));
 
   def('ACET-LOAD-EXPRESSTOOLS', () => T_SYM);
 

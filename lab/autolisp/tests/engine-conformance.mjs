@@ -66,8 +66,8 @@ test('Reader', 'String escapes: \\n \\t \\" \\\\ octal \\010 and \\U+00B0 degree
   assert(r.val.value === '(a)\n\t"\\\b°', `Unexpected escape decode: ${JSON.stringify(r.val.value)}`);
 });
 test('Reader', 'Dotted pairs, improper lists, negative/scientific reals, int32 promotion', async () => {
-  const r = await evalStr('(list (cdr \'(10 . 25)) (cddr \'(1 2 . 3)) -.5 1.25e-3 2D+2 3000000000)');
-  assert(r.formatted === '(25 3 -0.5 0.00125 200.0 3000000000.0)', `Got ${r.formatted}`);
+  const r = await evalStr('(list (cdr \'(10 . 25)) (cddr \'(1 2 . 3)) -.5 1.25e-3 2E+2 3000000000 (type \'60D-10))');
+  assert(r.formatted === '(25 3 -0.5 0.00125 200.0 3000000000.0 SYM)', `Got ${r.formatted}`);
 });
 test('Reader', 'Unterminated string raises LispError with exact line number', async () => {
   let caught = null;

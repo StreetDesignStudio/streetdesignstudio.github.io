@@ -142,8 +142,8 @@ export function tokenize(source, file = '<eval>') {
       } else {
         tokens.push({ type: 'INT', value: num | 0, raw, line: startLine, col: startCol });
       }
-    } else if (/^[+-]?(?:\d+\.\d*|\.\d+)(?:[eEdD][+-]?\d+)?$|^[+-]?\d+[eEdD][+-]?\d+$/.test(raw)) {
-      tokens.push({ type: 'REAL', value: parseFloat(raw.replace(/[dD]/, 'e')), raw, line: startLine, col: startCol });
+    } else if (/^[+-]?(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?$|^[+-]?\d+[eE][+-]?\d+$/.test(raw)) {
+      tokens.push({ type: 'REAL', value: parseFloat(raw), raw, line: startLine, col: startCol });
     } else {
       tokens.push({ type: 'SYM', value: raw.toUpperCase(), raw, line: startLine, col: startCol });
     }

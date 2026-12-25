@@ -308,6 +308,21 @@ export class DrawingDatabase {
       TRACEWID: 0.05,
       VERNUM: 'T.53.0.0',
       _VERNUM: 'T.53.0.0',
+      REMEMBERFOLDERS: 1,
+      ROLLOVERTIPS: 1,
+      WHIPTHREAD: 1,
+      NAVBARDISPLAY: 1,
+      GRIDDISPLAY: 3,
+      GRIDMAJOR: 5,
+      GRIDSTYLE: 0,
+      LENSLENGTH: 50.0,
+      TEXTALLCAPS: 0,
+      ZOOMWHEEL: 0,
+      POPUPS: 1,
+      MBUTTONPAN: 1,
+      MEASUREINIT: 0,
+      ONLINEUSERNAME: '',
+      CMDLNTEXT: 'Command:',
       OPMSTATE: 0,
       HPORIGINMODE: 0,
       HPORIGIN: [0.0, 0.0],
@@ -1623,6 +1638,40 @@ export class DrawingDatabase {
       const firstEnt = rec.entities.find(be => be && !be.deleted);
       if (firstEnt) pairs.push(cons(makeInt(-2), makeEname(firstEnt.id)));
     }
+    // Autodesk DXF Reference: MTEXT entget always includes read-only computed DXF 42 (actual width) and 43 (actual height)
+    if (!rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'MTEXT') {
+      const has42 = rec.dxf.some(([c]) => c === 42);
+      const has43 = rec.dxf.some(([c]) => c === 43);
+      if (!has42 || !has43) {
+        const rawTxt = rec.dxf.filter(([c]) => c === 3 || c === 1).map(([, v]) => String(v || '')).join('');
+        const cleanTxt = rawTxt
+          .replace(/\\P/gi, '\n')
+          .replace(/\\[A-Za-z][^;]*;/g, '')
+          .replace(/\\[LlOo~]/g, '')
+          .replace(/[{}]/g, '');
+        const h = Number(getDxfValue(rec.dxf, 40) || 2.5);
+        const refW = Number(getDxfValue(rec.dxf, 41) || 0);
+        const rawLines = cleanTxt.split('\n');
+        const charW = h * 0.65;
+        let maxW = 0;
+        let totalLines = 0;
+        for (const ln of rawLines) {
+          const lw = ln.length * charW;
+          if (refW > 1e-6 && lw > refW) {
+            const wrapped = Math.max(1, Math.ceil(lw / refW));
+            totalLines += wrapped;
+            maxW = Math.max(maxW, refW);
+          } else {
+            totalLines += 1;
+            maxW = Math.max(maxW, lw);
+          }
+        }
+        const actualW = Math.max(0, maxW);
+        const actualH = totalLines <= 1 ? h : h * (1 + (totalLines - 1) * (5 / 3));
+        if (!has42) pairs.push(cons(makeInt(42), makeReal(actualW)));
+        if (!has43) pairs.push(cons(makeInt(43), makeReal(actualH)));
+      }
+    }
 
     // Include requested Xdata (-3 ((app1 (1000 . "val") ...) ...))
     if (appList) {
@@ -1739,6 +1788,15 @@ export class DrawingDatabase {
         const old5 = rec.handle;
         filtered = newPairs.filter(([c]) => c !== 5);
         filtered.splice(1, 0, [5, old5]);
+      }
+
+      // MTEXT DXF 42/43 are read-only computed extents in AutoCAD: strip stale 42/43 when text/size/width changes
+      if (!rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'MTEXT') {
+        const oldTxt = rec.dxf.filter(([c]) => c === 3 || c === 1).map(([, v]) => String(v || '')).join('');
+        const newTxt = filtered.filter(([c]) => c === 3 || c === 1).map(([, v]) => String(v || '')).join('');
+        if (oldTxt !== newTxt || getDxfValue(rec.dxf, 40) !== getDxfValue(filtered, 40) || getDxfValue(rec.dxf, 41) !== getDxfValue(filtered, 41)) {
+          filtered = filtered.filter(([c]) => c !== 42 && c !== 43);
+        }
       }
 
       // If layer changed, ensure target layer exists

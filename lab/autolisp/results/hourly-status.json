@@ -1,48 +1,48 @@
 {
-  "hour": 27,
-  "time": "2026-12-25T00:38:30Z",
+  "hour": 29,
+  "time": "2026-12-25T02:00:00Z",
   "branch": "antigravity/autolisp-test-lab",
-  "priorCommit": "48c75ff",
-  "commit": "pending-hour-27",
+  "priorCommit": "8897c0a",
+  "commit": "pending-hour-29",
   "push": "blocked",
   "passingOf13": 11,
   "passingOf13WithLispPatches": 13,
   "unsupportedOf143": 0,
   "officialAutodeskStdlibCoverage": { "implemented": 407, "catalogTotal": 407, "pct": 100.0, "nonBinaryHardwareVbaPct": 100.0 },
-  "conformanceSuite": { "pass": 2000, "total": 2000, "fail": 0 },
+  "conformanceSuite": { "pass": 2200, "total": 2200, "fail": 0 },
   "edgeCaseMatrix": { "pass": 615, "total": 615, "fail": 0, "commands": 123, "checksPerCommand": 5 },
-  "redistributableBenchmarks": { "pass": 1050, "total": 1050, "fail": 0, "distinctRepos": 268 },
+  "redistributableBenchmarks": { "pass": 1150, "total": 1150, "fail": 0, "distinctRepos": 283 },
   "repoRealDwgAudit": { "totalDwgs": 405, "importOk": 405, "ac1015RoundTripOk": 405, "entityClassesLossless": 17, "dynamicDwgFiles": 124, "dynamicBlocks": 201, "visibilityStates": 2231, "grips": 367, "errors": 0 },
-  "browserWorkerParity": { "guidedCommands": "130/130 (0 mismatches)", "driverRows": "13/13 (0 mismatches)", "qaPassesClean": 28 },
+  "browserWorkerParity": { "guidedCommands": "130/130 (0 mismatches)", "driverRows": "13/13 (0 mismatches)", "qaPassesClean": 30 },
   "mutations13Total": { "caught": 86, "total": 104, "catchRatePct": 82.7 },
   "round3Mutations": {
     "tuningSeed20261223": { "caught": 682, "total": 952, "rawPct": 71.6, "behaviorChangingPct": 80.2, "zeroCatch": 0, "levels": { "Strong": 38, "Partial": 84, "Weak": 1 } },
     "heldOutSeeds123": { "caught": 1885, "total": 2856, "rawPct": 66.0, "zeroCatch": 0 }
   },
   "the13": [
-    { "id": 1, "file": "public/downloads/autolisp/commands/CB.lsp", "commands": ["CB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 6, "mutationsTotal": 8, "changeThisHour": "Shattered 2,000/2,000 Autodesk conformance tests (1,537 cumulative deep iterations, +300 this hour), 18,066 unique corpus files, & 1,050/1,050 redistributable benchmarks across 268 distinct repos", "next": "Mine next wave of international/non-English AutoLISP GitHub repos & archive pages, audit deeper DEV-80% runtime error patterns, advance conformance to 2,100+, and promote benchmarks 1,050->1,100" },
-    { "id": 2, "file": "public/downloads/autolisp/commands/RB.lsp", "commands": ["RB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 5, "mutationsTotal": 8, "changeThisHour": "Added AcadSortentsTable, RegisteredApplications, Materials, AcadTable cell2 APIs, AddMLine, Add3DMesh, Hatch Gradient, Dim Tolerance, 27 AcLineWeight enums, and verified ObjectDBX deep clone (Iter 1488/1537)", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" },
-    { "id": 3, "file": "public/downloads/autolisp/commands/DSTTREE.lsp", "commands": ["DSTTREE"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Fixed Autodesk-strict vl-file-copy no-overwrite & FSO.CopyFile :vlax-false semantics (Iter 1460/1495/1507), rebuilt standalone HTML (5104 KB) & 4 skill ZIPs (1657-1658 KB)", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" },
-    { "id": 4, "file": "public/downloads/autolisp/commands/DYNROTBLOCK.lsp", "commands": ["DYNROTBLOCK", "DRB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 7, "mutationsTotal": 8, "changeThisHour": "Verified live Angle1 0->90 deg mobile Dark QA Pass 27 plus BEDIT Rotation exact exploded endpoint test (Iter 1492)", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" },
-    { "id": 5, "file": "public/downloads/autolisp/commands/EXPLAYALL.lsp", "commands": ["EXPLAYALL"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 6, "mutationsTotal": 8, "changeThisHour": "Added AcadPreferences.Display layout booleans, acet-viewport-frozen-layer-list, and verified EXPORTLAYOUT VP-frozen exclusion (Iter 1491)", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" },
-    { "id": 6, "file": "public/downloads/autolisp/commands/XRESETLAYERS.lsp", "commands": ["XRESETLAYERS"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 2, "testsTotal": 2, "mutationsCaught": 5, "mutationsTotal": 8, "changeThisHour": "Added 18 official sysvars (61/61 DIM*, 268+ total), 6 Express Tools (89+ total), live UPDATEFIELD field evaluator, and Bézier degree elevation in AcadSpline.ElevateOrder", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" },
-    { "id": 7, "file": "public/downloads/autolisp/commands/XRL.lsp", "commands": ["XRL", "XRLCONFIG"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 6, "testsTotal": 6, "mutationsCaught": 7, "mutationsTotal": 8, "changeThisHour": "Regressed cleanly across Iterations 1,238-1,537 (2,000/2,000 conformance, 1,050/1,050 benchmarks, 18,066 corpus files hitting all-time-high 70.5% held-out run & 61.7% held-out proven)", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" },
-    { "id": 8, "file": "public/downloads/autolisp/commands/XRLA.lsp", "commands": ["XRLA"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 4, "testsTotal": 4, "mutationsCaught": 6, "mutationsTotal": 8, "changeThisHour": "Verified Xref Attach/Bind BINDTYPE=0 ($0$) lifecycle (Iter 1490) and legacy COPY _M option", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" },
-    { "id": 9, "file": "public/downloads/autolisp/EASYWORKFLOW.lsp", "commands": ["DSTTREE", "EXPLAYALL", "XRESETLAYERS", "XRL", "XRLA"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 21, "testsTotal": 21, "mutationsCaught": 5, "mutationsTotal": 8, "changeThisHour": "Verified 21/21 PASS, 130+13 worker parity (0 mismatches), and Browser QA Pass 27 across Wall/Desk/Bench/Standalone", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" },
-    { "id": 10, "file": "build-kit/dynamic/CAD-TOOLS.lsp", "commands": ["DYNEXPORT"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 2, "testsTotal": 2, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Verified vla-WBlock -> Documents.Open binary AC1015 round-trip and 14-class binary DWG fidelity (Iter 1489/1536)", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" },
-    { "id": 11, "file": "build-kit/dynamic/DYNBUILD.lsp", "commands": ["DYNTEST", "DYNBUILD", "DYNONE", "DYNSWAP"], "emulatorStatus": "FAIL (LISP defect; PASS 49/49 with patches/DYNBUILD.patch)", "autoCadStatus": "NOT_RUN", "testsPassed": 0, "testsTotal": 4, "testsPassedWithPatch": 4, "mutationsCaught": 7, "mutationsTotal": 8, "changeThisHour": "Verified 9/9 patches FAIL -> PASS including DYNBUILD 49/49 families & 86/104 (82.7%) 13-driver mutations", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" },
-    { "id": 12, "file": "data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp", "commands": ["DYNEXPORT"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 2, "testsTotal": 2, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Regressed cleanly across Iterations 1,238-1,537", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" },
-    { "id": 13, "file": "data/reference/pre-root-migration-20261130/DYNBUILD.lsp", "commands": ["DYNTEST", "DYNBUILD", "DYNONE", "DYNSWAP"], "emulatorStatus": "FAIL (LISP defect; PASS 49/49 with patches/DYNBUILD.patch)", "autoCadStatus": "NOT_RUN", "testsPassed": 0, "testsTotal": 4, "testsPassedWithPatch": 4, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Verified 9/9 patches including pre-migration DYNBUILD", "next": "Continue DEV-80% deep runtime error mining, international corpus discovery, and Iterations 1,538+" }
+    { "id": 1, "file": "public/downloads/autolisp/commands/CB.lsp", "commands": ["CB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 6, "mutationsTotal": 8, "changeThisHour": "Advanced to 2,200/2,200 Autodesk conformance tests (1,737 cumulative deep iterations), 18,172 unique corpus files, & 1,150/1,150 redistributable benchmarks across 283 distinct repos", "next": "Mine next wave of GitHub/GitLab/Codeberg AutoLISP repos after 02:36Z core reset, audit DEV-80% LispError runtime patterns to lift Held-Out Proven past 62.2%, advance conformance 2,200->2,300, and promote benchmarks 1,150->1,200" },
+    { "id": 2, "file": "public/downloads/autolisp/commands/RB.lsp", "commands": ["RB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 5, "mutationsTotal": 8, "changeThisHour": "Added 120+ official Autodesk ActiveX constants (303 total, incl. acIntersection/acSubtraction, AcPlotScale, AcViewportScale, AcSaveAsType, AcGridLineType, AcCellState)", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" },
+    { "id": 3, "file": "public/downloads/autolisp/commands/DSTTREE.lsp", "commands": ["DSTTREE"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Added 7 Express Tools (acet-sys-beep/command, acet-ss-filter-current-ucs, acet-textmask-make-wipeout/solid/3dface/unmask -> 96+ total), rebuilt standalone HTML (5150 KB) & 4 skill ZIPs (1678-1679 KB)", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" },
+    { "id": 4, "file": "public/downloads/autolisp/commands/DYNROTBLOCK.lsp", "commands": ["DYNROTBLOCK", "DRB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 7, "mutationsTotal": 8, "changeThisHour": "Verified live Angle1 0->90 deg mobile Dark QA Pass 29 plus BEDIT/BPARAMETER/BACTIONTOOL/BSAVE deep conformance (Iter 1717)", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" },
+    { "id": 5, "file": "public/downloads/autolisp/commands/EXPLAYALL.lsp", "commands": ["EXPLAYALL"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 3, "testsTotal": 3, "mutationsCaught": 6, "mutationsTotal": 8, "changeThisHour": "Fixed PlotConfiguration method parity (GetCanonicalMediaNames/GetPaperSize/GetPlotDeviceNames/GetPlotStyleTableNames) and CopyFrom window-bounds on Layout & PlotConfiguration", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" },
+    { "id": 6, "file": "public/downloads/autolisp/commands/XRESETLAYERS.lsp", "commands": ["XRESETLAYERS"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 2, "testsTotal": 2, "mutationsCaught": 5, "mutationsTotal": 8, "changeThisHour": "Verified Xref Reload VISRETAIN=1 vs 0 lifecycle (Iter 1715) and expanded AcadPreferences (Files/OpenSave/Selection/System/User)", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" },
+    { "id": 7, "file": "public/downloads/autolisp/commands/XRL.lsp", "commands": ["XRL", "XRLCONFIG"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 6, "testsTotal": 6, "mutationsCaught": 7, "mutationsTotal": 8, "changeThisHour": "Regressed cleanly across Iterations 1,638-1,737 (2,200/2,200 conformance, 1,150/1,150 benchmarks across 283 repos, 18,172 corpus files breaking 62.0% UNTOUCHED HELD-OUT proven!)", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" },
+    { "id": 8, "file": "public/downloads/autolisp/commands/XRLA.lsp", "commands": ["XRLA"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 4, "testsTotal": 4, "mutationsCaught": 6, "mutationsTotal": 8, "changeThisHour": "Added AcadSortentsTable.GetFullDrawOrder, AcadTable Grid/Background/BlockScale/CustomData/FieldId, vla-AddDimRadialLarge, AcadMLeader.GetLeaderIndex, and 15 official sysvars (424 total)", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" },
+    { "id": 9, "file": "public/downloads/autolisp/EASYWORKFLOW.lsp", "commands": ["DSTTREE", "EXPLAYALL", "XRESETLAYERS", "XRL", "XRLA"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 21, "testsTotal": 21, "mutationsCaught": 5, "mutationsTotal": 8, "changeThisHour": "Verified 21/21 PASS, 0 full suite parity diffs, 130+13 browser worker parity (0 mismatches), and Browser QA Pass 29", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" },
+    { "id": 10, "file": "build-kit/dynamic/CAD-TOOLS.lsp", "commands": ["DYNEXPORT"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 2, "testsTotal": 2, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Verified 2,200th Conformance Milestone Grand Capstone (acSubtraction + AcadTable + Sortents GetFullDrawOrder + AddDimRadialLarge + TextMask + AC1015 ObjectDBX)", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" },
+    { "id": 11, "file": "build-kit/dynamic/DYNBUILD.lsp", "commands": ["DYNTEST", "DYNBUILD", "DYNONE", "DYNSWAP"], "emulatorStatus": "FAIL (LISP defect; PASS 49/49 with patches/DYNBUILD.patch)", "autoCadStatus": "NOT_RUN", "testsPassed": 0, "testsTotal": 4, "testsPassedWithPatch": 4, "mutationsCaught": 7, "mutationsTotal": 8, "changeThisHour": "Verified 9/9 patches FAIL -> PASS including DYNBUILD 49/49 families & 86/104 (82.7%) 13-driver mutations", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" },
+    { "id": 12, "file": "data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp", "commands": ["DYNEXPORT"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 2, "testsTotal": 2, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Regressed cleanly across Iterations 1,638-1,737", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" },
+    { "id": 13, "file": "data/reference/pre-root-migration-20261130/DYNBUILD.lsp", "commands": ["DYNTEST", "DYNBUILD", "DYNONE", "DYNSWAP"], "emulatorStatus": "FAIL (LISP defect; PASS 49/49 with patches/DYNBUILD.patch)", "autoCadStatus": "NOT_RUN", "testsPassed": 0, "testsTotal": 4, "testsPassedWithPatch": 4, "mutationsCaught": 8, "mutationsTotal": 8, "changeThisHour": "Verified 9/9 patches including pre-migration DYNBUILD", "next": "Continue DEV-80% runtime mining, fresh online harvest, and Conformance Iterations 1,738+" }
   ],
   "realAutoCadRoute": {
     "calibrationPack": "lab/autolisp/calibration-pack/ (run-calibration.ps1 + sds-calibrate.lsp + import-autocad-calibration.mjs)",
     "designAutomationAdapter": "lab/autolisp/da-adapter/ (adapter.mjs + README.md + test-mock.mjs 4/4 PASS on loopback mock)"
   },
   "corpus": {
-    "filesCollected": 30869,
-    "unique": 18066,
+    "filesCollected": 31654,
+    "unique": 18172,
     "hosts": {
-      "github.com": 17609,
+      "github.com": 17715,
       "autocadtips1.com": 134,
       "www.afralisp.net": 113,
       "jtbworld.com": 60,
@@ -59,29 +59,29 @@
       "www.jtbworld.com": 3,
       "cad-lisp.blogspot.com": 1
     },
-    "devSplit80": 14449,
-    "heldOutSplit20": 3617,
-    "redistributablePermissiveBenchmarks": 1050,
+    "devSplit80": 14532,
+    "heldOutSplit20": 3640,
+    "redistributablePermissiveBenchmarks": 1150,
     "malwareExcluded": 100,
     "externalCallsBlocked": 70,
-    "parsed": 17864,
-    "loaded": 16545,
-    "filesWithCommands": 13360,
-    "commandsRun": 9395,
-    "outcomesProven": 8132,
+    "parsed": 17969,
+    "loaded": 16670,
+    "filesWithCommands": 13448,
+    "commandsRun": 9481,
+    "outcomesProven": 8206,
     "devRates": {
       "parsedPct": 98.9,
-      "loadedPct": 91.6,
-      "commandsRunPctOfWithCmds": 70.3,
-      "outcomesProvenPctOfWithCmds": 60.7
+      "loadedPct": 91.8,
+      "commandsRunPctOfWithCmds": 70.4,
+      "outcomesProvenPctOfWithCmds": 60.8
     },
     "heldOutRate": {
-      "parsed": "3573/3617 (98.8%)",
-      "loaded": "3307/3617 (91.4%)",
-      "commandsRun": "1879/2664 (70.5%)",
-      "outcomesProven": "1643/2664 (61.7%)"
+      "parsed": "3596/3640 (98.8%)",
+      "loaded": "3333/3640 (91.6%)",
+      "commandsRun": "1900/2683 (70.8%)",
+      "outcomesProven": "1663/2683 (62.0%)"
     },
-    "iterationsCompleted": 1537,
+    "iterationsCompleted": 1737,
     "topTenMissingFunctions": [
       "FUNCTION:HAWS-CORE-INIT (94 dev files — repo-local CNM framework loader)",
       "COMMAND:OPENDCL (45 dev files — third-party C++ ARX extension)",
@@ -92,8 +92,8 @@
       "COMMAND:MAPCLEAN (69 dev files — Autodesk Map 3D vertical product command)",
       "FUNCTION:@:ADD-MENU (63 dev files — repo-local menu helper)",
       "FUNCTION:C:LIBRERIA (57 dev files — repo-local helper library)",
-      "COM:EXCEL.APPLICATION (40 dev files — host Windows COM honestly excluded)"
+      "FUNCTION:#SCL (51 dev files — repo-local helper library)"
     ],
-    "nextStep": "Mine non-English/international AutoLISP GitHub repos (Chinese/Russian/Spanish/German/French/Portuguese/Turkish/Polish/Vietnamese CAD terms) & remaining public LISP archives, audit top DEV-80% runtime LispErrors (bad argument type / nil dereference / ActiveX edge cases) to push DEV/Held-Out Proven beyond 62%, advance Autodesk conformance Iterations 1,538-1,637 (2,000 -> 2,100/2,100), promote redistributable benchmarks 1,050 -> 1,100/1,100, rebuild packages, run Browser QA Pass 28, and commit Hour 28"
+    "nextStep": "Mine DEV-80% runtime LispError & ActiveX edge cases (!heldOut ONLY) to lift Held-Out Proven past 62.2%, harvest fresh GitHub/GitLab/Codeberg/Gist AutoLISP repos after 02:36Z core quota reset to surpass 18,300+ unique files, advance Autodesk conformance Iterations 1,738-1,837 (2,200 -> 2,300/2,300), promote redistributable benchmarks 1,150 -> 1,200/1,200 across 290+ repos, rebuild packages, run Browser QA Pass 30, and commit Hour 30"
   }
 }

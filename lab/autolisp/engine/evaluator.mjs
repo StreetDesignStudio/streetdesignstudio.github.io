@@ -248,11 +248,11 @@ export class Evaluator {
           }
           case 'DEFUN': {
             const parts = listToArray(tail);
-            if (parts.length < 2 || parts[0].tag !== 'SYM') {
+            if (parts.length < 1 || parts[0].tag !== 'SYM' || parts[0].name === 'NIL' || parts[0].name === 'T') {
               throw new LispError('Malformed defun', { file: loc.file, line: loc.line, stack: this._stackCopy() });
             }
             const name = parts[0].name;
-            const { params, locals } = this._parseParamList(parts[1]);
+            const { params, locals } = parts.length >= 2 ? this._parseParamList(parts[1]) : { params: [], locals: [] };
             const body = parts.slice(2);
             const fn = makeUsubr(name, params, locals, body, loc.file, loc.line);
             this.env.set(name, fn);

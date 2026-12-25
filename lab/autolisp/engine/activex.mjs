@@ -170,11 +170,132 @@ export const ACTIVEX_CONSTANTS = {
   // AcBooleanType constants (Autodesk ActiveX Reference)
   'ACUNION': makeInt(0),
   'ACINTERSECT': makeInt(1),
+  'ACINTERSECTION': makeInt(1),
   'ACSUBTRACT': makeInt(2),
-  // AcLineWeight constants (Autodesk ActiveX Reference)
-  'ACLNWTBYLAYER': makeInt(-1),
-  'ACLNWTBYBLOCK': makeInt(-2),
-  'ACLNWTBYLWDEFAULT': makeInt(-3),
+  'ACSUBTRACTION': makeInt(2),
+  // AcCoordinateSystem constants (Autodesk ActiveX Reference)
+  'ACWORLD': makeInt(0),
+  'ACUCS': makeInt(1),
+  'ACDISPLAYDCS': makeInt(2),
+  'ACPAPERSPACEDCS': makeInt(3),
+  'ACOCS': makeInt(4),
+  // AcPlotPaperUnits constants (Autodesk ActiveX Reference)
+  'ACINCHES': makeInt(0),
+  'ACMILLIMETERS': makeInt(1),
+  'ACPIXELS': makeInt(2),
+  // AcPlotType constants (Autodesk ActiveX Reference)
+  'ACDISPLAY': makeInt(0),
+  'ACEXTENTS': makeInt(1),
+  'ACLIMITS': makeInt(2),
+  'ACVIEW': makeInt(3),
+  'ACWINDOW': makeInt(4),
+  'ACLAYOUT': makeInt(5),
+  // AcPlotScale constants (Autodesk ActiveX Reference)
+  'ACSCALETOFIT': makeInt(0),
+  'AC1_128IN_1FT': makeInt(1),
+  'AC1_64IN_1FT': makeInt(2),
+  'AC1_32IN_1FT': makeInt(3),
+  'AC1_16IN_1FT': makeInt(4),
+  'AC3_32IN_1FT': makeInt(5),
+  'AC1_8IN_1FT': makeInt(6),
+  'AC3_16IN_1FT': makeInt(7),
+  'AC1_4IN_1FT': makeInt(8),
+  'AC3_8IN_1FT': makeInt(9),
+  'AC1_2IN_1FT': makeInt(10),
+  'AC3_4IN_1FT': makeInt(11),
+  'AC1IN_1FT': makeInt(12),
+  'AC3IN_1FT': makeInt(13),
+  'AC6IN_1FT': makeInt(14),
+  'AC1FT_1FT': makeInt(15),
+  'AC1_1': makeInt(16),
+  'AC1_2': makeInt(17),
+  'AC1_4': makeInt(18),
+  'AC1_8': makeInt(19),
+  'AC1_10': makeInt(20),
+  'AC1_16': makeInt(21),
+  'AC1_20': makeInt(22),
+  'AC1_30': makeInt(23),
+  'AC1_40': makeInt(24),
+  'AC1_50': makeInt(25),
+  'AC1_100': makeInt(26),
+  'AC2_1': makeInt(27),
+  'AC4_1': makeInt(28),
+  'AC8_1': makeInt(29),
+  'AC10_1': makeInt(30),
+  'AC100_1': makeInt(31),
+  // AcViewportScale constants (Autodesk ActiveX Reference)
+  'ACVPSCALETOFIT': makeInt(0),
+  'ACVPCUSTOMSCALE': makeInt(1),
+  'ACVP1_1': makeInt(2),
+  'ACVP1_2': makeInt(3),
+  'ACVP1_4': makeInt(4),
+  'ACVP1_5': makeInt(5),
+  'ACVP1_8': makeInt(6),
+  'ACVP1_10': makeInt(7),
+  'ACVP1_16': makeInt(8),
+  'ACVP1_20': makeInt(9),
+  'ACVP1_30': makeInt(10),
+  'ACVP1_40': makeInt(11),
+  'ACVP1_50': makeInt(12),
+  'ACVP1_100': makeInt(13),
+  'ACVP2_1': makeInt(14),
+  'ACVP4_1': makeInt(15),
+  'ACVP8_1': makeInt(16),
+  'ACVP10_1': makeInt(17),
+  'ACVP100_1': makeInt(18),
+  // AcZoomScaleType constants (Autodesk ActiveX Reference)
+  'ACZOOMSCALEDABSOLUTE': makeInt(0),
+  'ACZOOMSCALEDRELATIVE': makeInt(1),
+  'ACZOOMSCALEDRELATIVEPSPACE': makeInt(2),
+  // AcCellType & AcCellState constants (Autodesk ActiveX Reference)
+  'ACUNKNOWNCELL': makeInt(0),
+  'ACTEXTCELL': makeInt(1),
+  'ACBLOCKCELL': makeInt(2),
+  'ACCELLSTATENONE': makeInt(0),
+  'ACCELLSTATECONTENTLOCKED': makeInt(1),
+  'ACCELLSTATECONTENTREADONLY': makeInt(2),
+  'ACCELLSTATEFORMATLOCKED': makeInt(4),
+  'ACCELLSTATEFORMATREADONLY': makeInt(8),
+  'ACCELLSTATELINKED': makeInt(16),
+  'ACCELLSTATECONTENTMODIFIED': makeInt(32),
+  'ACCELLSTATEFORMATMODIFIED': makeInt(64),
+  // AcGridLineType constants (Autodesk ActiveX Reference)
+  'ACHORZTOP': makeInt(1),
+  'ACHORZINSIDE': makeInt(2),
+  'ACHORZBOTTOM': makeInt(4),
+  'ACVERTLEFT': makeInt(8),
+  'ACVERTINSIDE': makeInt(16),
+  'ACVERTRIGHT': makeInt(32),
+  // AcLeaderType, AcMenuFileType, AcWindowState constants (Autodesk ActiveX Reference)
+  'ACLINENOARROW': makeInt(0),
+  'ACSPLINENOARROW': makeInt(1),
+  'ACLINEWITHARROW': makeInt(2),
+  'ACSPLINEWITHARROW': makeInt(3),
+  'ACMENUFILECOMPILED': makeInt(0),
+  'ACMENUFILESOURCE': makeInt(1),
+  'ACMIN': makeInt(1),
+  'ACMAX': makeInt(2),
+  // AcSaveAsType constants (Autodesk ActiveX Reference)
+  'ACR12_DXF': makeInt(1),
+  'AC2000_DWG': makeInt(12),
+  'AC2000_DXF': makeInt(13),
+  'AC2000_TEMPLATE': makeInt(14),
+  'AC2004_DWG': makeInt(24),
+  'AC2004_DXF': makeInt(25),
+  'AC2004_TEMPLATE': makeInt(26),
+  'AC2007_DWG': makeInt(36),
+  'AC2007_DXF': makeInt(37),
+  'AC2007_TEMPLATE': makeInt(38),
+  'AC2010_DWG': makeInt(48),
+  'AC2010_DXF': makeInt(49),
+  'AC2010_TEMPLATE': makeInt(50),
+  'AC2013_DWG': makeInt(60),
+  'AC2013_DXF': makeInt(61),
+  'AC2013_TEMPLATE': makeInt(62),
+  'AC2018_DWG': makeInt(64),
+  'AC2018_DXF': makeInt(65),
+  'AC2018_TEMPLATE': makeInt(66),
+  // AcLineWeight constants (Autodesk ActiveX Reference; ByLayer/ByBlock/ByLwDefault declared above)
   'ACLNWT000': makeInt(0),
   'ACLNWT005': makeInt(5),
   'ACLNWT009': makeInt(9),
@@ -946,6 +1067,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'PLOTCONFIGURATIONS') return makeVlaObject('PLOTCONFIGURATIONS', obj.ref);
     if (prop === 'LAYERSTATEMANAGER') return makeVlaObject('LAYERSTATEMANAGER', { docRef: obj.ref }, { docRef: obj.ref });
     if (prop === 'SUMMARYINFO') return makeVlaObject('SUMMARYINFO', obj.ref);
+    if (prop === 'GEODATAOBJECT') return VLAX_NULL;
     if (prop === 'HWND') return makeInt(1001);
     if (prop === 'UNDORECORDING') return boolVal((db.getSysvar('UNDOCTL') & 1) !== 0);
     if (prop === 'MSPACE') return boolVal(db.getSysvar('TILEMODE') === 0 && (db.getSysvar('CVPORT') || 1) > 1);
@@ -6121,6 +6243,10 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
           if (srcRec[k] !== undefined) lay[k] = srcRec[k];
         }
         if (srcRec.plotOrigin) lay.plotOrigin = [...srcRec.plotOrigin];
+        if (srcRec.plotWindowMin) lay.plotWindowMin = [...srcRec.plotWindowMin];
+        if (srcRec.plotWindowMax) lay.plotWindowMax = [...srcRec.plotWindowMax];
+        if (srcRec.paperWidth !== undefined) lay.paperWidth = srcRec.paperWidth;
+        if (srcRec.paperHeight !== undefined) lay.paperHeight = srcRec.paperHeight;
         db.modified = true;
       }
       return NIL;
@@ -6448,6 +6574,11 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         for (const k of ['configName', 'canonicalMediaName', 'styleSheet', 'paperUnits', 'plotRotation', 'plotType', 'centerPlot', 'standardScale', 'useStandardScale', 'plotWithPlotStyles', 'plotWithLineweights', 'plotHidden', 'showPlotStyles', 'scaleLineweights', 'plotViewportBorders', 'plotViewportsFirst', 'plotPaperSpaceLast', 'plotWithTransparency', 'viewToPlot', 'customScaleNum', 'customScaleDen']) {
           if (srcRec[k] !== undefined) pc[k] = srcRec[k];
         }
+        if (srcRec.plotOrigin) pc.plotOrigin = [...srcRec.plotOrigin];
+        if (srcRec.plotWindowMin) pc.plotWindowMin = [...srcRec.plotWindowMin];
+        if (srcRec.plotWindowMax) pc.plotWindowMax = [...srcRec.plotWindowMax];
+        if (srcRec.paperWidth !== undefined) pc.paperWidth = srcRec.paperWidth;
+        if (srcRec.paperHeight !== undefined) pc.paperHeight = srcRec.paperHeight;
         db.modified = true;
       }
       return NIL;
@@ -6469,6 +6600,27 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       if (args[0]?.tag === 'SYM') session.evaluator.setSymbol(args[0].name, makeSafearray(5, [2], p1));
       if (args[1]?.tag === 'SYM') session.evaluator.setSymbol(args[1].name, makeSafearray(5, [2], p2));
       return NIL;
+    }
+    if (m === 'GETPAPERSIZE') {
+      const w = pc.paperWidth ?? 11.0, h = pc.paperHeight ?? 8.5;
+      if (args[0]?.tag === 'SYM') session.evaluator.setSymbol(args[0].name, makeReal(w));
+      if (args[1]?.tag === 'SYM') session.evaluator.setSymbol(args[1].name, makeReal(h));
+      return NIL;
+    }
+    if (m === 'GETCANONICALMEDIANAMES') {
+      const names = ['ANSI_A_(8.50_x_11.00_Inches)', 'ANSI_B_(11.00_x_17.00_Inches)', 'ANSI_D_(22.00_x_34.00_Inches)', 'ARCH_D_(24.00_x_36.00_Inches)'];
+      return rawMode ? arrayToList(names.map(makeStr)) : makeVariant(8200, makeSafearray(8, [names.length], names.map(makeStr)));
+    }
+    if (m === 'GETLOCALEMEDIANAME') {
+      return makeStr(strVal(args[0]).replace(/_/g, ' '));
+    }
+    if (m === 'GETPLOTDEVICENAMES') {
+      const devs = ['None', 'DWG To PDF.pc3', 'AutoCAD PDF (General Documentation).pc3'];
+      return rawMode ? arrayToList(devs.map(makeStr)) : makeVariant(8200, makeSafearray(8, [devs.length], devs.map(makeStr)));
+    }
+    if (m === 'GETPLOTSTYLETABLENAMES' || m === 'GETPLOTSTYLENAMES') {
+      const tbls = ['acad.ctb', 'monochrome.ctb', 'grayscale.ctb', 'acad.stb'];
+      return rawMode ? arrayToList(tbls.map(makeStr)) : makeVariant(8200, makeSafearray(8, [tbls.length], tbls.map(makeStr)));
     }
     if (m === 'REFRESHPLOTDEVICEINFO') return NIL;
     throw new UnsupportedError(`VLA-${m}`, `PlotConfiguration.${m}`);
@@ -6752,6 +6904,12 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         const idxs = [...new Set(lines.map(l => l.leaderIndex ?? 0))];
         if (rawMode) return arrayToList(idxs.map(makeInt));
         return makeVariant(8195, makeSafearray(3, [idxs.length], idxs));
+      }
+      case 'GETLEADERINDEX': {
+        const lines = getMLeaderLines(ent);
+        const lineIdx = Math.trunc(numVal(args[0]));
+        const found = lines.find(l => l.index === lineIdx);
+        return makeInt(found ? (found.leaderIndex ?? 0) : 0);
       }
       case 'SETBLOCKATTRIBUTEVALUE': {
         assertUnlocked(db, ent, 'SetBlockAttributeValue');
@@ -7674,13 +7832,138 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         const cc = ent.tableData?.cells?.[r]?.[c]?.contentColor || { colorMethod: 192, colorIndex: 256, red: 0, green: 0, blue: 0, colorName: '', bookName: '' };
         return makeVlaObject('ACCMCOLOR', { ...cc });
       }
-      case 'SETCELLGRIDCOLOR': {
+      case 'SETCELLGRIDCOLOR':
+      case 'SETGRIDCOLOR':
+      case 'SETGRIDCOLOR2': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
         const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), mask = Math.trunc(numVal(args[2]));
         const colObj = args[3]?.tag === 'VLA-OBJECT' && args[3].kind === 'ACCMCOLOR' ? { ...args[3].ref } : { colorMethod: 192, colorIndex: 256, red: 0, green: 0, blue: 0, colorName: '', bookName: '' };
         const td = (ent.tableData ||= { cells: {} });
         if (!td.cells[r]) td.cells[r] = {};
         td.cells[r][c] = { ...(td.cells[r][c] || {}), gridColors: { ...(td.cells[r][c]?.gridColors || {}), [mask]: colObj } };
+        db.modified = true;
+        return NIL;
+      }
+      case 'GETCELLGRIDCOLOR':
+      case 'GETGRIDCOLOR':
+      case 'GETGRIDCOLOR2': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), mask = Math.trunc(numVal(args[2]));
+        const gc = ent.tableData?.cells?.[r]?.[c]?.gridColors?.[mask] || { colorMethod: 192, colorIndex: 256, red: 0, green: 0, blue: 0, colorName: '', bookName: '' };
+        return makeVlaObject('ACCMCOLOR', { ...gc });
+      }
+      case 'SETCELLGRIDLINEWEIGHT':
+      case 'SETGRIDLINEWEIGHT':
+      case 'SETGRIDLINEWEIGHT2': {
+        if (type !== 'ACAD_TABLE' && type !== 'TABLESTYLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        if (type === 'TABLESTYLE') { db.modified = true; return NIL; }
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), mask = Math.trunc(numVal(args[2])), lw = Math.trunc(numVal(args[3]));
+        const td = (ent.tableData ||= { cells: {} });
+        if (!td.cells[r]) td.cells[r] = {};
+        td.cells[r][c] = { ...(td.cells[r][c] || {}), gridLineWeights: { ...(td.cells[r][c]?.gridLineWeights || {}), [mask]: lw } };
+        db.modified = true;
+        return NIL;
+      }
+      case 'GETCELLGRIDLINEWEIGHT':
+      case 'GETGRIDLINEWEIGHT':
+      case 'GETGRIDLINEWEIGHT2': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), mask = Math.trunc(numVal(args[2]));
+        const lw = ent.tableData?.cells?.[r]?.[c]?.gridLineWeights?.[mask];
+        return makeInt(lw !== undefined ? lw : -1);
+      }
+      case 'SETCELLBACKGROUNDCOLOR':
+      case 'SETBACKGROUNDCOLOR': {
+        if (type !== 'ACAD_TABLE' && type !== 'TABLESTYLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        if (type === 'TABLESTYLE') { db.modified = true; return NIL; }
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const colObj = args[2]?.tag === 'VLA-OBJECT' && args[2].kind === 'ACCMCOLOR' ? { ...args[2].ref } : { colorMethod: 192, colorIndex: 256, red: 0, green: 0, blue: 0, colorName: '', bookName: '' };
+        const td = (ent.tableData ||= { cells: {} });
+        if (!td.cells[r]) td.cells[r] = {};
+        td.cells[r][c] = { ...(td.cells[r][c] || {}), bgColor: colObj, bgColorNone: false };
+        db.modified = true;
+        return NIL;
+      }
+      case 'GETCELLBACKGROUNDCOLOR':
+      case 'GETBACKGROUNDCOLOR': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const bg = ent.tableData?.cells?.[r]?.[c]?.bgColor || { colorMethod: 192, colorIndex: 256, red: 0, green: 0, blue: 0, colorName: '', bookName: '' };
+        return makeVlaObject('ACCMCOLOR', { ...bg });
+      }
+      case 'SETCELLBACKGROUNDCOLORNONE':
+      case 'SETBACKGROUNDCOLORNONE': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), isNone = isVlaTrue(args[2]);
+        const td = (ent.tableData ||= { cells: {} });
+        if (!td.cells[r]) td.cells[r] = {};
+        td.cells[r][c] = { ...(td.cells[r][c] || {}), bgColorNone: isNone };
+        db.modified = true;
+        return NIL;
+      }
+      case 'GETCELLBACKGROUNDCOLORNONE':
+      case 'GETBACKGROUNDCOLORNONE': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const isNone = ent.tableData?.cells?.[r]?.[c]?.bgColorNone ?? true;
+        return rawMode ? makeInt(isNone ? -1 : 0) : (isNone ? VLAX_TRUE : VLAX_FALSE);
+      }
+      case 'SETBLOCKSCALE': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const sc = numVal(args.length >= 4 ? args[3] : args[2]);
+        const td = (ent.tableData ||= { cells: {} });
+        if (!td.cells[r]) td.cells[r] = {};
+        td.cells[r][c] = { ...(td.cells[r][c] || {}), blockScale: sc };
+        db.modified = true;
+        return NIL;
+      }
+      case 'GETBLOCKSCALE': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        return makeReal(ent.tableData?.cells?.[r]?.[c]?.blockScale ?? 1.0);
+      }
+      case 'SETCUSTOMDATA': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), key = strVal(args[2]);
+        const raw = args[3];
+        const unwrapped = raw?.tag === 'VARIANT' ? raw.value : raw;
+        const td = (ent.tableData ||= { cells: {} });
+        if (!td.cells[r]) td.cells[r] = {};
+        td.cells[r][c] = { ...(td.cells[r][c] || {}), customData: { ...(td.cells[r][c]?.customData || {}), [key]: unwrapped ?? NIL } };
+        db.modified = true;
+        return NIL;
+      }
+      case 'GETCUSTOMDATA': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), key = strVal(args[2]);
+        const val = ent.tableData?.cells?.[r]?.[c]?.customData?.[key] ?? NIL;
+        if (args[3]?.tag === 'SYM') {
+          session.evaluator.setSymbol(args[3].name, val);
+          return NIL;
+        }
+        return val;
+      }
+      case 'GETFIELDID':
+      case 'GETFIELDID2':
+      case 'GETFIELDID32': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const cell = ent.tableData?.cells?.[r]?.[c];
+        if (cell?.fieldId !== undefined) return makeInt(cell.fieldId);
+        const txt = String(cell?.text || '');
+        const fm = txt.match(/_ObjId\s+(\d+)/i);
+        return makeInt(fm ? Number(fm[1]) : 0);
+      }
+      case 'SETFIELDID':
+      case 'SETFIELDID2':
+      case 'SETFIELDID32': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const fid = Math.trunc(numVal(args.length >= 4 ? args[3] : args[2]));
+        const td = (ent.tableData ||= { cells: {} });
+        if (!td.cells[r]) td.cells[r] = {};
+        td.cells[r][c] = { ...(td.cells[r][c] || {}), fieldId: fid };
         db.modified = true;
         return NIL;
       }
@@ -7837,15 +8120,46 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         db.modified = true;
         return NIL;
       }
+      case 'GETFULLDRAWORDER': {
+        if (type !== 'SORTENTSTABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const hasOutSym = args[0]?.tag === 'SYM' && !args[0].name.startsWith(':') && args[0].name !== 'T' && args[0].name !== 'NIL';
+        const honorArg = hasOutSym ? args[1] : args[0];
+        const honorSortents = honorArg !== undefined ? isVlaTrue(honorArg) : true;
+        let ordered = db.entities.filter(e => !e.deleted && !e.inBlockDef);
+        if (!honorSortents) ordered = [...ordered].sort((a, b) => a.id - b.id);
+        const docRef = obj.meta?.docRef ?? 0;
+        const objs = ordered.map(e => makeVlaObject('ENTITY', e.id, { docRef }));
+        const outVal = rawMode ? arrayToList(objs) : makeVariant(8201, makeSafearray(9, [objs.length], objs));
+        if (hasOutSym) {
+          session.evaluator.setSymbol(args[0].name, outVal);
+          return NIL;
+        }
+        return outVal;
+      }
       case 'SETCOLOR':
       case 'SETGRIDVISIBILITY':
       case 'SETGRIDVISIBILITY2':
       case 'SETCELLGRIDVISIBILITY':
-      case 'SETGRIDLINEWEIGHT':
-      case 'SETCELLBACKGROUNDCOLOR':
       case 'RECOMPUTETABLEBLOCK': {
-        if (type === 'TABLESTYLE' || type === 'ACAD_TABLE') { db.modified = true; return NIL; }
+        if (type === 'TABLESTYLE' || type === 'ACAD_TABLE') {
+          if (type === 'ACAD_TABLE' && m.includes('GRIDVISIBILITY') && args.length >= 4) {
+            const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), mask = Math.trunc(numVal(args[2])), vis = isVlaTrue(args[3]);
+            const td = (ent.tableData ||= { cells: {} });
+            if (!td.cells[r]) td.cells[r] = {};
+            td.cells[r][c] = { ...(td.cells[r][c] || {}), gridVisibility: { ...(td.cells[r][c]?.gridVisibility || {}), [mask]: vis } };
+          }
+          db.modified = true;
+          return NIL;
+        }
         throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+      }
+      case 'GETGRIDVISIBILITY':
+      case 'GETGRIDVISIBILITY2':
+      case 'GETCELLGRIDVISIBILITY': {
+        if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1])), mask = Math.trunc(numVal(args[2]));
+        const vis = ent.tableData?.cells?.[r]?.[c]?.gridVisibility?.[mask] ?? true;
+        return rawMode ? makeInt(vis ? -1 : 0) : (vis ? VLAX_TRUE : VLAX_FALSE);
       }
       case 'SETCOLUMNWIDTH': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
@@ -8316,6 +8630,19 @@ function tryAddEntityOnContainer(session, db, space, targetBlkDef, m, args, docR
       return addEntToContainer(db, space, targetBlkDef, [
         [0, 'DIMENSION'], [8, lay], [10, p1], [15, p2], [40, ldrLen], [42, dist3(p1, p2)], [70, m === 'ADDDIMRADIAL' ? 36 : 35], [1, '']
       ], docRef);
+    }
+    case 'ADDDIMRADIALLARGE': {
+      const center = extractPtArg(args[0]), chordPt = extractPtArg(args[1]);
+      const overrideCtr = args[2] ? extractPtArg(args[2]) : center;
+      const jogPt = args[3] ? extractPtArg(args[3]) : chordPt;
+      const jogAng = args[4] ? numVal(args[4]) : Math.PI / 4;
+      const vlaDim = addEntToContainer(db, space, targetBlkDef, [
+        [0, 'DIMENSION'], [8, lay], [10, center], [15, chordPt], [13, overrideCtr], [14, jogPt],
+        [40, jogAng], [42, dist3(center, chordPt)], [70, 36], [1, '']
+      ], docRef);
+      const entRef = db.getEntityById(vlaDim.ref);
+      if (entRef) entRef.dimSubType = 'RADIAL_LARGE';
+      return vlaDim;
     }
     case 'ADDDIMANGULAR':
     case 'ADDDIM3POINTANGULAR': {
@@ -9476,13 +9803,14 @@ export function registerActiveXBuiltins(env, session) {
       if (t === 'SPLINE' && new Set(['GETFITPOINT', 'SETFITPOINT', 'ADDFITPOINT', 'DELETEFITPOINT', 'GETCONTROLPOINT', 'SETCONTROLPOINT', 'GETWEIGHT', 'SETWEIGHT', 'REVERSE', 'ELEVATEORDER', 'PURGEFITDATA']).has(m)) return T_SYM;
       if (t === 'LWPOLYLINE' && new Set(['GETBULGE', 'SETBULGE', 'ADDVERTEX', 'GETWIDTH', 'SETWIDTH']).has(m)) return T_SYM;
       if (t === 'POLYLINE' && new Set(['GETBULGE', 'SETBULGE', 'GETWIDTH', 'SETWIDTH', 'APPENDVERTEX']).has(m)) return T_SYM;
-      if (t === 'ACAD_TABLE' && new Set(['SETTEXT', 'GETTEXT', 'INSERTROWS', 'DELETEROWS', 'INSERTCOLUMNS', 'DELETECOLUMNS', 'MERGECELLS', 'UNMERGECELLS', 'ISMERGEDCELL', 'SETCOLUMNWIDTH', 'GETCOLUMNWIDTH', 'SETROWHEIGHT', 'GETROWHEIGHT', 'SETTEXTROTATION', 'GETTEXTROTATION', 'SETCELLALIGNMENT', 'GETCELLALIGNMENT', 'SETCELLTEXTHEIGHT', 'GETCELLTEXTHEIGHT', 'SETCELLTEXTSTYLE', 'GETCELLTEXTSTYLE', 'SETCELLVALUE', 'GETCELLVALUE', 'GETCELLTYPE', 'HITTEST']).has(m)) return T_SYM;
+      if (t === 'ACAD_TABLE' && new Set(['SETTEXT', 'GETTEXT', 'INSERTROWS', 'DELETEROWS', 'INSERTCOLUMNS', 'DELETECOLUMNS', 'MERGECELLS', 'UNMERGECELLS', 'ISMERGEDCELL', 'SETCOLUMNWIDTH', 'GETCOLUMNWIDTH', 'SETROWHEIGHT', 'GETROWHEIGHT', 'SETTEXTROTATION', 'GETTEXTROTATION', 'SETCELLALIGNMENT', 'GETCELLALIGNMENT', 'SETCELLTEXTHEIGHT', 'GETCELLTEXTHEIGHT', 'SETCELLTEXTSTYLE', 'GETCELLTEXTSTYLE', 'SETCELLVALUE', 'GETCELLVALUE', 'GETCELLTYPE', 'HITTEST', 'SETCELLCONTENTCOLOR', 'GETCELLCONTENTCOLOR', 'SETCELLGRIDCOLOR', 'GETCELLGRIDCOLOR', 'SETGRIDCOLOR', 'GETGRIDCOLOR', 'SETGRIDCOLOR2', 'GETGRIDCOLOR2', 'SETCELLGRIDLINEWEIGHT', 'GETCELLGRIDLINEWEIGHT', 'SETGRIDLINEWEIGHT', 'GETGRIDLINEWEIGHT', 'SETGRIDLINEWEIGHT2', 'GETGRIDLINEWEIGHT2', 'SETCELLBACKGROUNDCOLOR', 'GETCELLBACKGROUNDCOLOR', 'SETBACKGROUNDCOLOR', 'GETBACKGROUNDCOLOR', 'SETCELLBACKGROUNDCOLORNONE', 'GETCELLBACKGROUNDCOLORNONE', 'SETBACKGROUNDCOLORNONE', 'GETBACKGROUNDCOLORNONE', 'SETGRIDVISIBILITY', 'GETGRIDVISIBILITY', 'SETGRIDVISIBILITY2', 'GETGRIDVISIBILITY2', 'SETCELLGRIDVISIBILITY', 'GETCELLGRIDVISIBILITY', 'SETBLOCKSCALE', 'GETBLOCKSCALE', 'SETCUSTOMDATA', 'GETCUSTOMDATA', 'GETFIELDID', 'GETFIELDID2', 'SETFIELDID', 'SETFIELDID2']).has(m)) return T_SYM;
+      if (t === 'SORTENTSTABLE' && new Set(['MOVETOTOP', 'MOVETOBOTTOM', 'MOVEABOVE', 'MOVEBELOW', 'SWAPORDER', 'GETFULLDRAWORDER']).has(m)) return T_SYM;
       if (t === 'HATCH' && new Set(['APPENDOUTERLOOP', 'APPENDINNERLOOP', 'INSERTLOOPAT', 'GETLOOPAT', 'EVALUATE']).has(m)) return T_SYM;
       if (t === 'REGION' && m === 'BOOLEAN') return T_SYM;
       if (t === 'VIEWPORT' && new Set(['DISPLAY']).has(m)) return T_SYM;
       if (new Set(['TEXT', 'MTEXT', 'ATTRIB', 'ATTDEF', 'MULTILEADER', 'DIMENSION']).has(t) && m === 'FIELDCODE') return T_SYM;
       if (t === '3DFACE' && (m === 'GETINVISIBLEEDGE' || m === 'SETINVISIBLEEDGE')) return T_SYM;
-      if (t === 'MULTILEADER' && new Set(['GETLEADERLINEVERTICES', 'SETLEADERLINEVERTICES', 'ADDLEADERLINE', 'ADDLEADERLINEEX', 'REMOVELEADERLINE', 'GETLEADERLINEINDEXES', 'GETLEADERINDEXES', 'GETDOGLEGDIRECTION', 'SETDOGLEGDIRECTION', 'GETBLOCKATTRIBUTEVALUE', 'SETBLOCKATTRIBUTEVALUE']).has(m)) return T_SYM;
+      if (t === 'MULTILEADER' && new Set(['GETLEADERLINEVERTICES', 'SETLEADERLINEVERTICES', 'ADDLEADERLINE', 'ADDLEADERLINEEX', 'REMOVELEADERLINE', 'GETLEADERLINEINDEXES', 'GETLEADERINDEXES', 'GETLEADERINDEX', 'GETDOGLEGDIRECTION', 'SETDOGLEGDIRECTION', 'GETBLOCKATTRIBUTEVALUE', 'SETBLOCKATTRIBUTEVALUE']).has(m)) return T_SYM;
       return NIL;
     }
     if ((m === 'GETXDATA' || m === 'SETXDATA') && new Set(['BLOCK', 'LAYER', 'TEXTSTYLE', 'LINETYPE', 'DIMSTYLE', 'VIEW', 'UCS', 'LAYOUT', 'GROUP', 'DICTIONARY']).has(obj.kind)) {
@@ -9491,9 +9819,9 @@ export function registerActiveXBuiltins(env, session) {
     const byKind = {
       APPLICATION: new Set(['ZOOMEXTENTS', 'ZOOMALL', 'ZOOMWINDOW', 'ZOOMCENTER', 'ZOOMSCALED', 'GETINTERFACEOBJECT', 'UPDATE', 'QUIT']),
       DOCUMENT: new Set(['STARTUNDOMARK', 'ENDUNDOMARK', 'REGEN', 'PURGEALL', 'AUDITINFO', 'SAVE', 'SAVEAS', 'CLOSE', 'ACTIVATE', 'COPYOBJECTS', 'WBLOCK', 'GETVARIABLE', 'SETVARIABLE', 'HANDLETOOBJECT', 'OBJECTIDTOOBJECT', 'GETEXTENSIONDICTIONARY']),
-      MODELSPACE: new Set(['ITEM', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDTABLE', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
-      PAPERSPACE: new Set(['ITEM', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDPVIEWPORT', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDTABLE', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
-      BLOCK: new Set(['ITEM', 'DELETE', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDATTRIBUTE', 'ADDTABLE', 'INSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDHATCH', 'ADDREGION', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
+      MODELSPACE: new Set(['ITEM', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDTABLE', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMRADIALLARGE', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
+      PAPERSPACE: new Set(['ITEM', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDPVIEWPORT', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDTABLE', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMRADIALLARGE', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
+      BLOCK: new Set(['ITEM', 'DELETE', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDATTRIBUTE', 'ADDTABLE', 'INSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDHATCH', 'ADDREGION', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMRADIALLARGE', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
       REGAPPS: new Set(['ITEM', 'ADD']),
       MATERIALS: new Set(['ITEM', 'ADD']),
       LAYERS: new Set(['ITEM', 'ADD', 'GETEXTENSIONDICTIONARY']),

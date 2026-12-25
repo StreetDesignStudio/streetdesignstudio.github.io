@@ -119,7 +119,16 @@ export class AutoLispSession {
         menuFile: 'C:\\SDS_VFS\\SUPPORT\\acad.cuix',
         enterpriseMenuFile: '',
         customDictionary: 'C:\\SDS_VFS\\SUPPORT\\sample.cus',
-        mainDictionary: 'enu'
+        mainDictionary: 'enu',
+        altFontFile: 'simplex.shx',
+        textEditor: 'Internal',
+        postScriptPrologFile: '',
+        tempXrefPath: 'C:\\SDS_VFS\\TEMP\\',
+        textureMapPath: 'C:\\SDS_VFS\\TEXTURES',
+        colorBookPath: 'C:\\SDS_VFS\\SUPPORT\\Color',
+        pageSetupOverridesTemplateFile: '',
+        driversPath: 'C:\\SDS_VFS\\DRV',
+        helpFilePath: 'C:\\SDS_VFS\\HELP'
       },
       display: {
         graphicsWinModelBackgrndColor: 0,
@@ -138,10 +147,43 @@ export class AutoLispSession {
         displayLayoutTabs: true,
         autoTrackingVecColor: 16777215
       },
-      openSave: { autoSaveInterval: 10, saveAsType: 64, createBackup: true },
+      openSave: {
+        autoSaveInterval: 10,
+        saveAsType: 64,
+        createBackup: true,
+        incrementalSavePercent: 50,
+        fullCRCValidation: false,
+        logFileOn: false,
+        savePreviewThumbnail: true,
+        proxyImage: 1,
+        showProxyDialogBox: true,
+        tempFileExtension: 'ac$',
+        xrefDemandLoad: 2,
+        MRUNumber: 9
+      },
       profiles: { activeProfile: '<<Unnamed Profile>>', allProfiles: ['<<Unnamed Profile>>'] },
-      selection: { pickFirst: true, pickAdd: true, gripSize: 5 },
-      system: { singleDocumentMode: false, beepOnError: false },
+      selection: {
+        pickFirst: true,
+        pickAdd: true,
+        gripSize: 5,
+        gripColorSelected: 1,
+        gripColorUnselected: 150,
+        pickAuto: true,
+        pickBoxSize: 5,
+        pickDrag: false,
+        pickGroup: true,
+        displayGrips: true,
+        displayGripsWithinBlocks: false
+      },
+      system: {
+        singleDocumentMode: false,
+        beepOnError: false,
+        displayOLEScale: true,
+        loadAcadLspInAllDocuments: false,
+        showWarningMessages: true,
+        storeSQLIndex: true,
+        tablesReadOnly: false
+      },
       drafting: {
         autoSnapApertureSize: 10,
         autoSnapMarkerSize: 5,
@@ -155,7 +197,19 @@ export class AutoLispSession {
         alignmentPointAcquisition: 0
       },
       output: { defaultOutputDevice: 'DWG To PDF.pc3', defaultPlotStyleTable: 'acad.ctb', useLastPlotSettings: false },
-      user: { shortcutMenuDisplay: true }
+      user: {
+        shortcutMenuDisplay: true,
+        hyperlinkDisplayCursor: true,
+        keyboardAccelerator: 1,
+        keyboardPriority: 2,
+        scmCommandMode: 2,
+        scmDefaultMode: 1,
+        scmEditMode: 2,
+        scmTimeMode: false,
+        scmTimeValue: 250,
+        adcInsertUnitsDefaultSource: 1,
+        adcInsertUnitsDefaultTarget: 1
+      }
     };
     this.initget = { bits: 0, keywords: '' };
     this.transcript = '';

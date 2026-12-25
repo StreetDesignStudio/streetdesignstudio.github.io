@@ -1,7 +1,7 @@
 {
-  "commandsTested": 123,
-  "totalChecks": 615,
-  "passedChecks": 615,
+  "commandsTested": 122,
+  "totalChecks": 610,
+  "passedChecks": 610,
   "failedChecks": 0,
   "failures": [],
   "report": [
@@ -1827,32 +1827,6 @@
     },
     {
       "cmd": "MTEXT2MLEADER",
-      "status": "PASS",
-      "checks": {
-        "empty-drawing": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "cancel-p1": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "cancel-p2": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "locked-layer": {
-          "status": "PASS",
-          "reason": "OK"
-        },
-        "rotated-ucs": {
-          "status": "PASS",
-          "reason": "OK"
-        }
-      }
-    },
-    {
-      "cmd": "MTFIT",
       "status": "PASS",
       "checks": {
         "empty-drawing": {

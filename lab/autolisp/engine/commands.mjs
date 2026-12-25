@@ -750,7 +750,32 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     return isCmdf ? T_SYM : NIL;
   }
 
-  const cmdName = normToken(first);
+  const LOCALIZED_COMMAND_ALIASES = {
+    // German AutoCAD localized 2D commands -> canonical English
+    '-UMGRENZUNG': '-BOUNDARY', 'UMGRENZUNG': 'BOUNDARY', 'LINIE': 'LINE', 'KREIS': 'CIRCLE', 'BOGEN': 'ARC',
+    'POLYLINIE': 'PLINE', 'RECHTECK': 'RECTANG', 'VERSCHIEBEN': 'MOVE', 'KOPIEREN': 'COPY', 'DREHEN': 'ROTATE',
+    'SPIEGELN': 'MIRROR', 'SKALIEREN': 'SCALE', 'LÖSCHEN': 'ERASE', 'LOESCHEN': 'ERASE', 'STUTZEN': 'TRIM',
+    'DEHNEN': 'EXTEND', 'VERSETZEN': 'OFFSET', 'SCHRAFFUR': 'HATCH', '-SCHRAFFUR': '-HATCH', 'EXPLODIEREN': 'EXPLODE',
+    'URSPRUNG': 'EXPLODE', 'ABRUNDEN': 'FILLET', 'FASE': 'CHAMFER', 'VERBINDEN': 'JOIN',
+    // Russian AutoCAD localized 2D commands -> canonical English
+    'ОТРЕЗОК': 'LINE', 'КРУГ': 'CIRCLE', 'ДУГА': 'ARC', 'ПОЛИЛИНИЯ': 'PLINE', 'ПРЯМОУГ': 'RECTANG',
+    'ПЕРЕНЕСТИ': 'MOVE', 'КОПИРОВАТЬ': 'COPY', 'ПОВЕРНУТЬ': 'ROTATE', 'ЗЕРКАЛО': 'MIRROR', 'МАСШТАБ': 'SCALE',
+    'СТЕРЕТЬ': 'ERASE', 'ОБРЕЗАТЬ': 'TRIM', 'УДЛИНИТЬ': 'EXTEND', 'СМЕСТИТЬ': 'OFFSET', 'ОБЛАСТЬ': 'REGION',
+    'ОБЪЕДИНЕНИЕ': 'UNION', 'ВЫЧИТАНИЕ': 'SUBTRACT', 'ПЕРЕСЕЧЕНИЕ': 'INTERSECT', 'РАСЧЛЕНИТЬ': 'EXPLODE',
+    'СОПРЯЖЕНИЕ': 'FILLET', 'ФАСКА': 'CHAMFER', 'ШТРИХ': 'HATCH', '-ШТРИХ': '-HATCH', 'КОНТУР': 'BOUNDARY', '-КОНТУР': '-BOUNDARY',
+    // Spanish AutoCAD localized 2D commands -> canonical English
+    'LINEA': 'LINE', 'CIRCULO': 'CIRCLE', 'ARCO': 'ARC', 'POL': 'PLINE', 'POLILINEA': 'PLINE',
+    'DESPLAZA': 'MOVE', 'COPIA': 'COPY', 'GIRA': 'ROTATE', 'SIMETRIA': 'MIRROR', 'ESCALA': 'SCALE',
+    'BORRA': 'ERASE', 'RECORTA': 'TRIM', 'ALARGA': 'EXTEND', 'DESFASE': 'OFFSET', 'DESCOMP': 'EXPLODE',
+    'CONTORNO': 'BOUNDARY', '-CONTORNO': '-BOUNDARY', 'EMPALME': 'FILLET', 'CHAFLAN': 'CHAMFER', 'UNIR': 'JOIN',
+    // French AutoCAD localized 2D commands -> canonical English
+    'LIGNE': 'LINE', 'CERCLE': 'CIRCLE', 'POLYLIGN': 'PLINE', 'DEPLACER': 'MOVE', 'COPIER': 'COPY',
+    'ROTATION': 'ROTATE', 'MIROIR': 'MIRROR', 'ECHELLE': 'SCALE', 'EFFACER': 'ERASE', 'AJUSTER': 'TRIM',
+    'PROLONGER': 'EXTEND', 'DECALER': 'OFFSET', 'DECOMPOS': 'EXPLODE', 'CONTOUR': 'BOUNDARY', '-CONTOUR': '-BOUNDARY',
+    'RACCORD': 'FILLET', 'CHANFREIN': 'CHAMFER', 'JOINDRE': 'JOIN'
+  };
+  const rawCmdName = normToken(first);
+  const cmdName = LOCALIZED_COMMAND_ALIASES[rawCmdName] || rawCmdName;
   const args = resolvedArgs.slice(1);
   const idx = { i: 0 };
 
@@ -2577,6 +2602,181 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case 'MSPACE': {
       if (db.getSysvar('TILEMODE') === 0) db.setSysvar('CVPORT', 2);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MODEL': {
+      db.setSysvar('TILEMODE', 1);
+      db.setSysvar('CTAB', 'Model');
+      db.setSysvar('CVPORT', 2);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-COLOR':
+    case 'COLOR':
+    case 'COLOUR': {
+      if (idx.i < args.length) {
+        const tok = normToken(args[idx.i]);
+        if (tok === 'T' || tok === 'TRUECOLOR') {
+          idx.i++;
+          const rgb = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '255,255,255';
+          db.setSysvar('CECOLOR', `RGB:${rgb}`);
+        } else if (tok === 'CO' || tok === 'COLORBOOK') {
+          idx.i++;
+          const book = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+          const cname = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+          db.setSysvar('CECOLOR', `${book}$${cname}`);
+        } else {
+          const raw = args[idx.i++];
+          const val = raw?.tag === 'STR' ? raw.value.trim() : (isNum(raw) ? String(Math.trunc(raw.value)) : 'BYLAYER');
+          if (val) db.setSysvar('CECOLOR', val.toUpperCase() === 'BYLAYER' ? 'BYLAYER' : (val.toUpperCase() === 'BYBLOCK' ? 'BYBLOCK' : val));
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'GRID': {
+      if (idx.i < args.length) {
+        const a = args[idx.i++];
+        if (isNum(a)) {
+          db.setSysvar('GRIDUNIT', [a.value, a.value]);
+          db.setSysvar('GRIDMODE', 1);
+        } else if (a?.tag === 'STR') {
+          const t = normToken(a);
+          if (t === 'ON') db.setSysvar('GRIDMODE', 1);
+          else if (t === 'OFF') db.setSysvar('GRIDMODE', 0);
+          else if (t === 'S' || t === 'SNAP') db.setSysvar('GRIDUNIT', [0, 0]);
+          else if (t === 'M' || t === 'MAJOR') {
+            const v = args[idx.i++];
+            if (isNum(v)) db.setSysvar('GRIDMAJOR', Math.max(1, Math.trunc(v.value)));
+          } else if (t === 'L' || t === 'LIMITS') {
+            const v = normToken(args[idx.i++]);
+            db.setSysvar('GRIDDISPLAY', v === 'Y' || v === 'YES' ? 2 : 0);
+          } else if (Number.isFinite(Number(a.value))) {
+            const n = Number(a.value);
+            db.setSysvar('GRIDUNIT', [n, n]);
+            db.setSysvar('GRIDMODE', 1);
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-OSNAP':
+    case 'OSNAP': {
+      const OSNAP_BITS = {
+        NON: 0, NONE: 0, OFF: 0,
+        END: 1, ENDP: 1, ENDPOINT: 1,
+        MID: 2, MIDPOINT: 2,
+        CEN: 4, CENTER: 4,
+        NOD: 8, NODE: 8,
+        QUA: 16, QUADRANT: 16,
+        INT: 32, INTERSECTION: 32,
+        INS: 64, INSERTION: 64,
+        PER: 128, PERPENDICULAR: 128,
+        TAN: 256, TANGENT: 256,
+        NEA: 512, NEAREST: 512,
+        QUI: 1024, QUICK: 1024,
+        APP: 2048, APPINT: 2048,
+        EXT: 4096, EXTENSION: 4096,
+        PAR: 8192, PARALLEL: 8192
+      };
+      if (idx.i < args.length) {
+        const raw = args[idx.i++];
+        if (isNum(raw)) {
+          db.setSysvar('OSMODE', Math.trunc(raw.value));
+        } else if (raw?.tag === 'STR') {
+          let mask = 0;
+          for (const part of raw.value.split(/[,\s]+/)) {
+            const k = part.replace(/^_+/, '').toUpperCase();
+            if (k && OSNAP_BITS[k] !== undefined) mask |= OSNAP_BITS[k];
+          }
+          db.setSysvar('OSMODE', mask);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CUILOAD':
+    case 'MENULOAD': {
+      const fname = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+      if (fname) {
+        const base = fname.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '').toUpperCase();
+        if (base && !session.menuGroups.has(base)) {
+          session.menuGroups.set(base, { name: base, fileName: fname, toolbars: new Map(), menus: new Map() });
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'CUIUNLOAD':
+    case 'MENUUNLOAD': {
+      const gname = args[idx.i]?.tag === 'STR' ? args[idx.i++].value.toUpperCase() : '';
+      if (gname) session.menuGroups.delete(gname);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'UNGROUP': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const gDict = db.dictionaries.get(db.groupDictId);
+      if (gDict && ids.length > 0) {
+        const idSet = new Set(ids);
+        for (const [k, entry] of [...gDict.entries.entries()]) {
+          const ge = db.getEntityById(entry.enameId);
+          const members = ge?.groupMembers || (ge?.dxf || []).filter(p => p[0] === 340).map(p => p[1]);
+          if (members.some(mid => idSet.has(mid))) {
+            if (ge) ge.deleted = true;
+            gDict.entries.delete(k);
+            db.modified = true;
+          }
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'LAYCUR': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      const curLay = db.getSysvar('CLAYER') || '0';
+      for (const id of ids) {
+        const e = db.getEntityById(id);
+        if (!e || e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+        const p8 = e.dxf.find(p => p[0] === 8);
+        if (p8) p8[1] = curLay;
+        else e.dxf.push([8, curLay]);
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'LAYMCH': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      let destLay = null;
+      if (idx.i < args.length) {
+        const tok = args[idx.i];
+        if (tok?.tag === 'STR' && (normToken(tok) === 'N' || normToken(tok) === 'NAME')) {
+          idx.i++;
+          destLay = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : null;
+        } else if (tok?.tag === 'ENAME') {
+          idx.i++;
+          const de = db.getEntityById(tok.id);
+          if (de && !de.deleted) destLay = getDxfValue(de.dxf, 8) || '0';
+        } else if (tok?.tag === 'CONS' && tok.car?.tag === 'ENAME') {
+          idx.i++;
+          const de = db.getEntityById(tok.car.id);
+          if (de && !de.deleted) destLay = getDxfValue(de.dxf, 8) || '0';
+        }
+      }
+      if (destLay && db.tables.LAYER.has(destLay.toUpperCase())) {
+        const canonical = db.tables.LAYER.get(destLay.toUpperCase()).name;
+        for (const id of ids) {
+          const e = db.getEntityById(id);
+          if (!e || e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+          const p8 = e.dxf.find(p => p[0] === 8);
+          if (p8) p8[1] = canonical;
+          else e.dxf.push([8, canonical]);
+          db.modified = true;
+        }
+      }
       return isCmdf ? T_SYM : NIL;
     }
 
