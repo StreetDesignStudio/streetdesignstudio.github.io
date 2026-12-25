@@ -113,9 +113,9 @@ function createRichCorpusDb() {
   db.addEntity([[0, 'MTEXT'], [8, 'C-ANNO-TEXT'], [10, [45, 25, 0]], [40, 2.5], [41, 20.0], [71, 1], [1, 'SECONDARY NOTE']]);
   db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [10, [50, 10, 0]], [12, [60, 18, 0]], [304, 'CALLOUT 2']]);
   db.addEntity([[0, 'LWPOLYLINE'], [8, 'C-CURB'], [90, 4], [70, 1], [10, [10, 10]], [10, [30, 10]], [10, [30, 25]], [10, [10, 25]]]);
-  db.addEntity([[0, 'POINT'], [8, 'C-CURB'], [10, [75, 10, 0]]]);
+  db.addEntity([[0, 'POINT'], [8, 'C-CURB'], [10, [75, 10, 50.0]]]);
   db.addEntity([[0, 'TEXT'], [8, 'C-ANNO-TEXT'], [10, [75.2, 10.2, 0]], [40, 2.0], [1, '102.50']]);
-  db.addEntity([[0, 'POINT'], [8, 'C-CURB'], [10, [85, 10, 0]]]);
+  db.addEntity([[0, 'POINT'], [8, 'C-CURB'], [10, [85, 10, 55.0]]]);
   db.addEntity([[0, 'TEXT'], [8, 'C-ANNO-TEXT'], [10, [85.2, 10.2, 0]], [40, 2.0], [1, '103.25']]);
   db.addEntity([[0, 'RAY'], [8, 'C-LANE'], [10, [0, 55, 0]], [11, [1, 0, 0]]]);
   db.addEntity([[0, 'XLINE'], [8, 'C-LANE'], [10, [0, 60, 0]], [11, [1, 0, 0]]]);
@@ -280,37 +280,47 @@ function createCorpusHost(db, vfs, session = null) {
         case 'ENTSEL':
         case 'NENTSEL': {
           if (promptCount > 12) return { enter: true };
+          const rawOwnPrompt = String(req.prompt || '').trim().toLowerCase();
           const p = recentPromptText(req.prompt);
-          const normKey = `${req.kind}:${p.slice(0, 60)}`;
+          const normKey = `${req.kind}:${(rawOwnPrompt || p).slice(0, 60)}`;
           const rep = promptRepeatCounts.get(normKey) || 0;
           promptRepeatCounts.set(normKey, rep + 1);
-          let picked;
-          if (/dim|dimension/i.test(p)) picked = pickOf('DIM', e => e.dxf[0]?.[1] === 'DIMENSION', lines);
-          else if (/\b(?:viewport|vport|mview)\b/i.test(p)) picked = pickOf('VIEWPORT', e => e.dxf[0]?.[1] === 'VIEWPORT', lines);
-          else if (/\btable\b/i.test(p)) picked = pickOf('TABLE', e => e.dxf[0]?.[1] === 'ACAD_TABLE', lines);
-          else if (/mleader|multileader|leader/i.test(p)) picked = pickOf('MLEADER', e => e.dxf[0]?.[1] === 'MULTILEADER', lines);
-          else if (/arc/i.test(p)) picked = pickOf('ARC', e => e.dxf[0]?.[1] === 'ARC', lines);
-          else if (/circ/i.test(p)) picked = pickOf('CIRCLE', e => e.dxf[0]?.[1] === 'CIRCLE', lines);
-          else if (/hatch/i.test(p)) picked = pickOf('HATCH', e => e.dxf[0]?.[1] === 'HATCH', lines);
-          else if (/point|pt\b/i.test(p) && !/base\s*point|pick\s*point/i.test(p)) picked = pickOf('POINT', e => e.dxf[0]?.[1] === 'POINT', lines);
-          else if (/mtext/i.test(p)) picked = pickOf('MTEXT', e => e.dxf[0]?.[1] === 'MTEXT', lines);
-          else if (/(?:text|texto|note|string|number|\bselect\s+(?:a\s+)?label\b)/i.test(p) && !/\bto\s+label\b/i.test(p)) {
-            const pureText = pool.filter(e => e.dxf[0]?.[1] === 'TEXT');
-            const mtext = pool.filter(e => e.dxf[0]?.[1] === 'MTEXT');
-            const orderedText = [...pureText, ...mtext];
-            picked = pickOf('TEXT', () => false, orderedText.length ? orderedText : lines);
-          }
-          else if (/\b(?:block|blocks|insert|inserts|attrib|attributes|bloque|bloques|bloc|blocs)\b/i.test(p)) {
-            const attIns = pool.filter(e => e.dxf[0]?.[1] === 'INSERT' && (e.dxf.find(([c]) => c === 66)?.[1] === 1 || (e.subentities && e.subentities.length > 0)));
-            const otherIns = pool.filter(e => e.dxf[0]?.[1] === 'INSERT' && !attIns.includes(e));
-            const insPool = (/\battrib/i.test(p) && attIns.length) ? attIns : [...attIns, ...otherIns];
-            picked = pickOf(/\battrib/i.test(p) ? 'INSERT_ATT' : 'INSERT', () => false, insPool.length ? insPool : lines);
-          }
-          else if (/closed|\barea\b|\bpolygon\b/i.test(p)) picked = pickOf('CLOSED_POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 1) === 1), pool.filter(e => e.dxf[0]?.[1] === 'CIRCLE'));
-          else if (/region|solid/i.test(p)) picked = pickOf('REGION', e => e.dxf[0]?.[1] === 'REGION', lines);
-          else if (/3d\s*poly|3dpoly/i.test(p)) picked = pickOf('3DPOLY', e => e.dxf[0]?.[1] === 'POLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 8) === 8), lines);
-          else if (/poly|pline|curve|lwpoly/i.test(p)) picked = pickOf('POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE', lines);
-          else picked = pickOf('LINE', e => e.dxf[0]?.[1] === 'LINE', pool);
+          const matchEntsel = (txt) => {
+            if (!txt) return null;
+            const noParen = txt.replace(/\([^)]*\)|\[[^\]]*\]/g, ' ');
+            if (/\b(?:dim|dimension|dimensions)\b/i.test(noParen)) return pickOf('DIM', e => e.dxf[0]?.[1] === 'DIMENSION', lines);
+            if (/\b(?:viewport|vport|mview)\b/i.test(noParen)) return pickOf('VIEWPORT', e => e.dxf[0]?.[1] === 'VIEWPORT', lines);
+            if (/\btable\b/i.test(noParen)) return pickOf('TABLE', e => e.dxf[0]?.[1] === 'ACAD_TABLE', lines);
+            if (/mleader|multileader|leader/i.test(noParen)) return pickOf('MLEADER', e => e.dxf[0]?.[1] === 'MULTILEADER', lines);
+            if (/\b(?:select\s+(?:a\s+|the\s+|1st\s+|first\s+|next\s+)?points?|point\s+object)\b/i.test(noParen)) return pickOf('POINT', e => e.dxf[0]?.[1] === 'POINT', lines);
+            if (/\barcs?\b/i.test(noParen)) return pickOf('ARC', e => e.dxf[0]?.[1] === 'ARC', lines);
+            if (/\bcirc(?:le|les|ulo|ulos)?\b/i.test(noParen)) return pickOf('CIRCLE', e => e.dxf[0]?.[1] === 'CIRCLE', lines);
+            if (/\bhatch(?:es)?\b/i.test(noParen)) return pickOf('HATCH', e => e.dxf[0]?.[1] === 'HATCH', lines);
+            if (/\bmtexts?\b/i.test(noParen)) return pickOf('MTEXT', e => e.dxf[0]?.[1] === 'MTEXT', lines);
+            if (/(?:text|texto|note|string|number|\bselect\s+(?:a\s+)?label\b)/i.test(noParen) && !/\bto\s+label\b/i.test(noParen)) {
+              const pureText = pool.filter(e => e.dxf[0]?.[1] === 'TEXT');
+              const mtext = pool.filter(e => e.dxf[0]?.[1] === 'MTEXT');
+              const wantNum = /\b(?:number|num|value|elev|elevation|z\s*ref(?:erence)?|height|coord|numeric|sum|avg|average|qty|quantity)\b/i.test(txt);
+              const isNumTxt = e => /^[-+]?\d+(?:\.\d+)?$/.test(String(e.dxf.find(([c]) => c === 1)?.[1] || '').trim());
+              const orderedText = wantNum
+                ? [...pureText.filter(isNumTxt), ...pureText.filter(e => !isNumTxt(e)), ...mtext]
+                : [...pureText, ...mtext];
+              return pickOf('TEXT', () => false, orderedText.length ? orderedText : lines);
+            }
+            if (/\b(?:block|blocks|insert|inserts|attrib|attributes|bloque|bloques|bloc|blocs)\b/i.test(noParen)) {
+              const attIns = pool.filter(e => e.dxf[0]?.[1] === 'INSERT' && (e.dxf.find(([c]) => c === 66)?.[1] === 1 || (e.subentities && e.subentities.length > 0)));
+              const otherIns = pool.filter(e => e.dxf[0]?.[1] === 'INSERT' && !attIns.includes(e));
+              const insPool = (/\battrib/i.test(txt) && attIns.length) ? attIns : [...attIns, ...otherIns];
+              return pickOf(/\battrib/i.test(txt) ? 'INSERT_ATT' : 'INSERT', () => false, insPool.length ? insPool : lines);
+            }
+            if (/\b(?:point|points|pt)\b/i.test(noParen) && !/\b(?:base|pick|start(?:ing)?|end|insert(?:ion)?|origin|center|ref(?:erence)?|first|second|next)\s*(?:point|pt)\b/i.test(noParen)) return pickOf('POINT', e => e.dxf[0]?.[1] === 'POINT', lines);
+            if (/closed|\barea\b|\bpolygon\b/i.test(noParen)) return pickOf('CLOSED_POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 1) === 1), pool.filter(e => e.dxf[0]?.[1] === 'CIRCLE'));
+            if (/region|solid/i.test(noParen)) return pickOf('REGION', e => e.dxf[0]?.[1] === 'REGION', lines);
+            if (/3d\s*poly|3dpoly/i.test(noParen)) return pickOf('3DPOLY', e => e.dxf[0]?.[1] === 'POLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 8) === 8), lines);
+            if (/poly|pline|curve|lwpoly/i.test(noParen)) return pickOf('POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE', lines);
+            return null;
+          };
+          const picked = matchEntsel(rawOwnPrompt) || matchEntsel(p) || pickOf('LINE', e => e.dxf[0]?.[1] === 'LINE', pool);
           let target = picked?.ent;
           // Realistic user: NENTSEL on a nested block prompt picks the nested entity inside SIGN-ASSEMBLY -> SIGN-HEAD
           if (req.kind === 'NENTSEL' && /nested/i.test(p) && db._corpusNestedPick) {
@@ -441,8 +451,15 @@ function createCorpusHost(db, vfs, session = null) {
           if (/(?:<\s*[yn]\s*>|\(\s*y\s*\/\s*n\s*\)|\[\s*yes\s*\/\s*no\s*\]|yes\s*\/\s*no|\by\/n\b)/i.test(p)) {
             return { value: 'Y' };
           }
-          if (/(?:\bnumber\b|\(#\)|\bcount\b|\bscale\b|\bheight\b|\boffset\b|\bstart(?:ing)?\s+num)/i.test(p)) {
+          if (/(?:\bnumber\b|\(#\)|\bcount\b|\bscale\b|\bheight\b|\bwidth\b|\bthickness\b|\blength\b|\bdepth\b|\bdiameter\b|\bradius\b|\bspacing\b|\bdistance\b|\boffset\b|\belevation\b|\bangle\b|\bstart(?:ing)?\s+num)/i.test(p)) {
+            // If the command supplies a bracketed numeric <default> (e.g. Height <0'-3"> : ), return its literal value so both (distof s) and (if (= s "") ...) succeed
+            const defM = p.match(/<\s*([-+]?\d[^<>]{0,24}?)\s*>/);
+            if (defM) return { value: defM[1].trim() };
+            if (/\bthickness\b/i.test(p)) return { value: '0.25' };
             return { value: '1' };
+          }
+          if (/\b(?:single\s+)?(?:uppercase\s+)?letter\b/i.test(p)) {
+            return { value: 'A' };
           }
           if (/\blayers?(?:\s+names?)?\b/i.test(p) && !/\bnew\s+layer/i.test(p)) {
             return { value: 'C-CURB' };

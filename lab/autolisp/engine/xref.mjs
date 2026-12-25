@@ -330,7 +330,7 @@ export function bindXrefs(session, db, pattern = '*', insertStyle = false) {
     blk.xrefPath = '';
     blk.xrefState = 'BOUND';
     setDxfPair(blk.dxf, 70, 0);
-    setDxfPair(blk.dxf, 1, '');
+    blk.dxf = blk.dxf.filter(([c]) => c !== 1);
     count++;
     db.modified = true;
   }

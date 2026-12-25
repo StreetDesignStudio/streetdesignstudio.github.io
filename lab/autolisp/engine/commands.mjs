@@ -787,6 +787,25 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       db.setSysvar('CMDACTIVE', 0);
       return isCmdf ? T_SYM : NIL;
     }
+    // Transparent command execution (leading apostrophe e.g. "'_ZOOM", "'_PAN", "'_SETVAR", "'_OSNAP", "'_CAL", "'_VIEW") preserves activeCommand
+    if (resolvedArgs[0]?.tag === 'STR' && resolvedArgs[0].value.startsWith("'")) {
+      const tName = normToken(resolvedArgs[0]);
+      const TRANSPARENT_CMDS = new Set([
+        'ZOOM', 'PAN', 'VIEW', '-VIEW', 'REDRAW', 'REDRAWALL', 'SETVAR', 'OSNAP', '-OSNAP',
+        'ORTHO', 'GRID', 'SNAP', 'CAL', 'DIST', 'ID', 'HELP', 'GRAPHSCR', 'TEXTSCR'
+      ]);
+      if (TRANSPARENT_CMDS.has(tName)) {
+        const saved = session.activeCommand;
+        session.activeCommand = null;
+        try {
+          await executeNativeCommand(session, [makeStr(tName), ...resolvedArgs.slice(1)], isCmdf);
+        } finally {
+          session.activeCommand = saved;
+          db.setSysvar('CMDACTIVE', 1);
+        }
+        return isCmdf ? T_SYM : NIL;
+      }
+    }
     // Check if this call closes the active multi-call command (PEDIT / 3DPOLY / PLINE / LINE / SPLINE)
     if (session.activeCommand.name === 'PEDIT') {
       session.activeCommand.args.push(...resolvedArgs);
@@ -864,7 +883,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       return isCmdf ? T_SYM : NIL;
     }
-    if (session.activeCommand.name === '3DPOLY' || session.activeCommand.name === 'PLINE' || session.activeCommand.name === 'LINE' || session.activeCommand.name === 'SPLINE' || session.activeCommand.name === 'LEADER' || session.activeCommand.name === 'QLEADER') {
+    if (session.activeCommand.name === '3DPOLY' || session.activeCommand.name === 'PLINE' || session.activeCommand.name === 'LINE' || session.activeCommand.name === 'SPLINE' || session.activeCommand.name === 'LEADER' || session.activeCommand.name === 'QLEADER' || session.activeCommand.name === 'MLINE' || session.activeCommand.name === 'RAY') {
       const cmdNm = session.activeCommand.name;
       session.activeCommand.args.push(...resolvedArgs);
       const last = resolvedArgs[resolvedArgs.length - 1];
@@ -1229,12 +1248,12 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
-  if ((cmdName === '3DPOLY' || cmdName === 'PLINE' || cmdName === 'LINE' || cmdName === 'SPLINE' || cmdName === 'LEADER' || cmdName === 'QLEADER') && args.length === 0) {
+  if ((cmdName === '3DPOLY' || cmdName === 'PLINE' || cmdName === 'LINE' || cmdName === 'SPLINE' || cmdName === 'LEADER' || cmdName === 'QLEADER' || cmdName === 'MLINE' || cmdName === 'RAY') && args.length === 0) {
     session.activeCommand = { name: cmdName, args: [] };
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
-  if ((cmdName === 'PLINE' || cmdName === '3DPOLY' || cmdName === 'LINE' || cmdName === 'SPLINE') && args.length >= 1) {
+  if ((cmdName === 'PLINE' || cmdName === '3DPOLY' || cmdName === 'LINE' || cmdName === 'SPLINE' || cmdName === 'MLINE') && args.length >= 1) {
     const lastArg = args[args.length - 1];
     const lastTok = normToken(lastArg);
     const trailingEmptyIsWidthEnd = cmdName === 'PLINE' && isEmptyStr(lastArg) && args.length >= 3 &&
@@ -1246,7 +1265,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       trailingEmptyIsWidthEnd ||
       (lastArg?.tag === 'STR' && ['A', 'ARC', 'L', 'LINE', 'W', 'WIDTH', 'H', 'HALFWIDTH', 'S', 'SECOND', 'R', 'RADIUS', 'D', 'DIRECTION', 'CE', 'CENTER'].includes(lastTok))
     );
-    if (!hasCloseOrEnd && (cmdName === 'PLINE' || ptCount < 2 || endsWithPendingOpt)) {
+    if (!hasCloseOrEnd && (cmdName === 'PLINE' || cmdName === '3DPOLY' || cmdName === 'MLINE' || ptCount < 2 || endsWithPendingOpt)) {
       session.activeCommand = { name: cmdName, args: [...args] };
       db.setSysvar('CMDACTIVE', 1);
       return isCmdf ? T_SYM : NIL;
@@ -1267,7 +1286,12 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
-  if (cmdName === 'XLINE' && (args.length === 0 || (args.length === 1 && args[0]?.tag === 'STR' && ['H', 'HOR', 'V', 'VER'].includes(normToken(args[0]))))) {
+  if (cmdName === 'XLINE' && (
+    args.length === 0 ||
+    (args.length === 1 && args[0]?.tag === 'STR' && ['H', 'HOR', 'V', 'VER', 'A', 'ANG', 'B', 'BISECT', 'O', 'OFFSET'].includes(normToken(args[0]))) ||
+    (args.length === 2 && args[0]?.tag === 'STR' && ['A', 'ANG', 'O', 'OFFSET'].includes(normToken(args[0])) && !isEmptyStr(args[1])) ||
+    (args.length === 1 && args[0]?.tag === 'CONS' && isNum(args[0].car))
+  )) {
     session.activeCommand = { name: 'XLINE', args: [...args] };
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
@@ -7049,12 +7073,25 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         pts.push(p);
       }
       if (pts.length >= 2) {
-        const pairs = [[0, 'LWPOLYLINE'], [8, db.getSysvar('CLAYER') || '0'], [70, closed ? 1 : 0], [90, pts.length]];
-        for (const p of pts) pairs.push([10, [p[0], p[1], p[2] || 0]]);
-        db.addEntity(pairs);
+        const lay = db.getSysvar('CLAYER') || '0';
+        const p3d = db.addEntity([[0, 'POLYLINE'], [8, lay], [66, 1], [70, 8 | (closed ? 1 : 0)], [10, [0, 0, 0]]]);
+        p3d.subentities = [];
+        for (const p of pts) {
+          const ve = db.addEntity([[0, 'VERTEX'], [8, lay], [70, 32], [10, [p[0], p[1], p[2] || 0]]], { parentId: p3d.id, space: p3d.space });
+          p3d.subentities.push(ve.id);
+        }
+        const sq = db.addEntity([[0, 'SEQEND'], [8, lay]], { parentId: p3d.id, space: p3d.space });
+        p3d.subentities.push(sq.id);
       }
       if (idx.i < args.length && (isEmptyStr(args[idx.i]) || isNil(args[idx.i]))) idx.i++;
       return chainIfNextCmd();
+    }
+
+    case 'HANDLES': {
+      // Legacy AutoCAD HANDLES command (handles are permanently ON since R13)
+      if (idx.i < args.length) idx.i++;
+      session.print('\nHandles are enabled.');
+      return isCmdf ? T_SYM : NIL;
     }
 
     case 'TABLESTYLE':
@@ -8429,6 +8466,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     case 'MLINE': {
       const lay = db.getSysvar('CLAYER') || '0';
       const pts = [];
+      let closed = false;
       while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
         const a = args[idx.i];
         if (a?.tag === 'STR') {
@@ -8454,7 +8492,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             if (stv?.tag === 'STR' && stv.value) db.setSysvar('CMLSTYLE', stv.value);
             continue;
           }
-          if (tok === 'C' || tok === 'CLOSE') { idx.i++; break; }
+          if (tok === 'C' || tok === 'CLOSE') { closed = true; idx.i++; break; }
         }
         const p = consumePointArg(db, args, idx);
         if (p) pts.push(p);
@@ -8464,13 +8502,36 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         const pairs = [
           [0, 'MLINE'], [8, lay], [2, db.getSysvar('CMLSTYLE') || 'STANDARD'],
           [40, db.getSysvar('CMLSCALE') || 1.0], [70, db.getSysvar('CMLJUST') || 0],
-          [10, pts[0]], [72, pts.length]
+          [71, closed ? 3 : 1], [10, pts[0]], [72, pts.length]
         ];
         for (const p of pts) pairs.push([11, p]);
         db.addEntity(pairs);
       }
       if (idx.i < args.length && (isEmptyStr(args[idx.i]) || isNil(args[idx.i]))) idx.i++;
       return chainIfNextCmd();
+    }
+
+    case 'SHADEMODE':
+    case 'VSCURRENT': {
+      const tok = idx.i < args.length ? normToken(args[idx.i++]) : '';
+      const modeMap = {
+        '2': ['2dWireframe', 3], '2D': ['2dWireframe', 3], '2DWIREFRAME': ['2dWireframe', 3],
+        '3': ['Wireframe', 3], '3D': ['Wireframe', 3], '3DWIREFRAME': ['Wireframe', 3], 'W': ['Wireframe', 3], 'WIREFRAME': ['Wireframe', 3],
+        'H': ['Hidden', 2], 'HIDDEN': ['Hidden', 2], '3DHIDDEN': ['Hidden', 2],
+        'F': ['Flat', 0], 'FLAT': ['Flat', 0], 'G': ['Gouraud', 1], 'GOURAUD': ['Gouraud', 1],
+        'L': ['Flat+Edges', 0], 'O': ['Gouraud+Edges', 1],
+        'C': ['Conceptual', 1], 'CONCEPTUAL': ['Conceptual', 1],
+        'R': ['Realistic', 1], 'REALISTIC': ['Realistic', 1],
+        'S': ['Shaded', 1], 'SHADED': ['Shaded', 1],
+        'E': ['Shaded with edges', 0], 'X': ['X-Ray', 1], 'X-RAY': ['X-Ray', 1]
+      };
+      const entry = modeMap[tok];
+      if (entry) {
+        db.sysvars.set('VSCURRENT', entry[0]);
+        db.setSysvar('SHADEDGE', entry[1]);
+        db.modified = true;
+      }
+      return isCmdf ? T_SYM : NIL;
     }
 
     case '-REVCLOUD':

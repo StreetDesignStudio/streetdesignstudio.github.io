@@ -463,6 +463,9 @@ export class DrawingDatabase {
       OLEQUALITY: 3,
       OLEHIDE: 0,
       OLESTARTUP: 0,
+      SHADEDGE: 3,
+      SHADEDIF: 70,
+      VSCURRENT: '2dWireframe',
       FILLMODE: 1,
       QTEXTMODE: 0,
       EPDFSHX: 0,
@@ -1014,8 +1017,11 @@ export class DrawingDatabase {
     const basePt = opts.basePoint || [0, 0, 0];
     const dxf = [
       [0, 'BLOCK'], [5, handle], [2, String(name)], [70, flags],
-      [10, basePt], [1, opts.xrefPath || '']
+      [10, basePt]
     ];
+    if (opts.isXref || opts.xrefPath || (flags & 4) === 4 || (flags & 8) === 8) {
+      dxf.push([1, opts.xrefPath || '']);
+    }
     rec = {
       id, handle, isTableRecord: true, tableType: 'BLOCK',
       name: String(name),
@@ -1813,6 +1819,7 @@ export class DrawingDatabase {
     const pairs = [cons(makeInt(-1), makeEname(rec.id))];
     for (const [code, val] of rec.dxf) {
       if (code === -1) continue;
+      if (rec.isTableRecord && rec.tableType === 'BLOCK' && code === 1 && !rec.isXref && !rec.xrefPath && !String(val || '').trim()) continue;
       if (!emittedOwner330 && code !== 0 && code !== 5 && code !== 330) {
         pairs.push(cons(makeInt(330), makeEname(computedOwnerId)));
         emittedOwner330 = true;

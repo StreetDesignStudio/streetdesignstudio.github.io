@@ -747,7 +747,54 @@ function isEntityDynamicBlock(db, ent) {
  * rawMode = true (vlax-get) converts booleans to -1/0 and points/safearrays to plain AutoLISP lists.
  * rawMode = false (vla-get-* / vlax-get-property) returns :vlax-true/:vlax-false and Variants.
  */
+// Official AutoCAD ActiveX properties genuinely implemented on at least one class in this emulator.
+// When an AutoLISP routine invokes one of these on an incompatible object class (e.g. vla-get-IsXRef on an INSERT,
+// vla-get-Transparency on a LAYER, vla-get-MVertexCount on a LINE, or vla-put-Plottable on a LAYOUT),
+// real AutoCAD raises COM DISP_E_UNKNOWNNAME (catchable by vl-catch-all-apply), NOT "unimplemented in emulator".
+const IMPLEMENTED_VLA_PROPS = new Set([
+  'APPLICATION', 'DOCUMENT', 'OBJECTNAME', 'HANDLE', 'OBJECTID', 'OWNERID', 'HASEXTENSIONDICTIONARY',
+  'NAME', 'EFFECTIVENAME', 'ISXREF', 'ISLAYOUT', 'ISDYNAMICBLOCK', 'PATH', 'COMMENTS', 'UNITS', 'BLOCK',
+  'LAYER', 'COLOR', 'TRUECOLOR', 'LINETYPE', 'LINETYPESCALE', 'LINEWEIGHT', 'VISIBLE', 'PLOTSTYLENAME',
+  'ENTITYTRANSPARENCY', 'MATERIAL', 'HYPERLINKS', 'LAYERON', 'FREEZE', 'LOCK', 'PLOTTABLE', 'DESCRIPTION',
+  'USED', 'VIEWPORTDEFAULT', 'TRANSPARENCY', 'CLIPPINGENABLED', 'BRIGHTNESS', 'CONTRAST', 'FADE', 'IMAGEFILE',
+  'IMAGEWIDTH', 'IMAGEHEIGHT', 'SHOWROTATION', 'ORIGIN', 'CENTER', 'RADIUS', 'DIAMETER', 'CIRCUMFERENCE',
+  'AREA', 'LENGTH', 'PERIMETER', 'CENTROID', 'MOMENTOFINERTIA', 'PRODUCTOFINERTIA', 'PRINCIPALMOMENTS',
+  'PRINCIPALDIRECTIONS', 'RADIIOFGYRATION', 'RADIOFGYRATION', 'CLOSED', 'ELEVATION', 'THICKNESS', 'NORMAL',
+  'STARTPOINT', 'ENDPOINT', 'DELTA', 'ANGLE', 'STARTANGLE', 'ENDANGLE', 'TOTALANGLE', 'ARCLENGTH',
+  'MAJORAXIS', 'MINORAXIS', 'MAJORRADIUS', 'MINORRADIUS', 'RADIUSRATIO', 'STARTPARAMETER', 'ENDPARAMETER',
+  'COORDINATES', 'CONTROLPOINTS', 'FITPOINTS', 'DEGREE', 'NUMBEROFCONTROLPOINTS', 'NUMBEROFFITPOINTS',
+  'ISRATIONAL', 'ISPERIODIC', 'ISPLANAR', 'MVERTEXCOUNT', 'NVERTEXCOUNT', 'CONSTANTWIDTH',
+  'INSERTIONPOINT', 'TEXTALIGNMENTPOINT', 'TEXTSTRING', 'HEIGHT', 'WIDTH', 'ROTATION', 'SCALEFACTOR',
+  'OBLIQUEANGLE', 'STYLENAME', 'ALIGNMENT', 'HORIZONTALALIGNMENT', 'VERTICALALIGNMENT', 'ATTACHMENTPOINT',
+  'DRAWINGDIRECTION', 'LINESPACINGFACTOR', 'LINESPACINGSTYLE', 'BACKGROUNDFILL', 'TEXTBACKGROUNDFILL',
+  'TEXTGENERATIONFLAG', 'UPSIDEDOWN', 'BACKWARDS', 'TAGSTRING', 'PROMPTSTRING', 'FIELDLENGTH', 'INVISIBLE',
+  'CONSTANT', 'PRESET', 'VERIFY', 'LOCKPOSITION', 'MTEXTATTRIBUTE', 'MTEXTATTRIBUTECONTENT',
+  'XSCALEFACTOR', 'YSCALEFACTOR', 'ZSCALEFACTOR', 'XEFFECTIVESCALEFACTOR', 'YEFFECTIVESCALEFACTOR',
+  'ZEFFECTIVESCALEFACTOR', 'HASATTRIBUTES', 'ROWS', 'COLUMNS', 'ROWSPACING', 'COLUMNSPACING',
+  'MEASUREMENT', 'TEXTOVERRIDE', 'TEXTPOSITION', 'TEXTROTATION', 'EXTLINE1POINT', 'EXTLINE2POINT',
+  'ARROWHEAD1TYPE', 'ARROWHEAD2TYPE', 'ARROWHEADSIZE', 'TEXTHEIGHT', 'TEXTSTYLE', 'DIMLINE1SUPPRESS',
+  'DIMLINE2SUPPRESS', 'LEADERTYPE', 'LEADERCOUNT', 'CONTENTTYPE', 'CONTENTBLOCKNAME', 'DOGLEGLENGTH',
+  'PATTERNNAME', 'PATTERNTYPE', 'PATTERNSCALE', 'PATTERNANGLE', 'ASSOCIATIVEHATCH', 'HATCHSTYLE', 'NUMBEROFLOOPS',
+  'CUSTOMSCALE', 'STANDARDSCALE', 'TWISTANGLE', 'DISPLAYLOCKED', 'VIEWPORTON', 'TARGET', 'DIRECTION',
+  'TABORDER', 'CONFIGNAME', 'CANONICALMEDIANAME', 'STYLESHEET', 'PAPERUNITS', 'PLOTROTATION', 'PLOTTYPE',
+  'CENTERPLOT', 'PLOTORIGIN', 'USESTANDARDSCALE', 'PLOTWITHPLOTSTYLES', 'PLOTWITHLINEWEIGHTS', 'PLOTHIDDEN',
+  'SHOWPLOTSTYLES', 'SCALELINEWEIGHTS', 'PLOTVIEWPORTBORDERS', 'PLOTVIEWPORTSFIRST', 'PLOTPAPERSPACELAST',
+  'PLOTWITHTRANSPARENCY', 'VIEWTOPLOT', 'MLINESCALE', 'JUSTIFICATION', 'FONTFILE', 'BIGFONTFILE', 'LASTHEIGHT',
+  'WINDOWSTATE', 'WINDOWLEFT', 'WINDOWTOP', 'COUNT', 'FULLNAME', 'SAVED', 'READONLY', 'ACTIVE', 'ACTIVEDOCUMENT'
+]);
+
 export function vlaGetProperty(session, obj, propName, rawMode = false, extraArgs = []) {
+  try {
+    return vlaGetPropertyImpl(session, obj, propName, rawMode, extraArgs);
+  } catch (err) {
+    if (err instanceof UnsupportedError && IMPLEMENTED_VLA_PROPS.has(String(propName).toUpperCase())) {
+      throw new LispError(`ActiveX Server returned the error: unknown name: ${propName}`);
+    }
+    throw err;
+  }
+}
+
+function vlaGetPropertyImpl(session, obj, propName, rawMode = false, extraArgs = []) {
   if (!obj || obj.tag !== 'VLA-OBJECT') {
     throw new LispError(`bad argument type: VLA-OBJECT: ${obj?.tag || obj}`);
   }
@@ -803,6 +850,10 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'FULLNAME') return makeStr('C:\\SDS_VFS\\ACAD\\acad.exe');
     if (prop === 'VISIBLE') return boolVal(session.appVisible !== false);
     if (prop === 'WINDOWSTATE') return makeInt(session.windowState ?? 3);
+    if (prop === 'WIDTH') return makeInt(session.appWindow?.width ?? 1440);
+    if (prop === 'HEIGHT') return makeInt(session.appWindow?.height ?? 900);
+    if (prop === 'WINDOWLEFT') return makeInt(session.appWindow?.left ?? 0);
+    if (prop === 'WINDOWTOP') return makeInt(session.appWindow?.top ?? 0);
     if (prop === 'HWND') return makeInt(1000);
     if (prop === 'DOCUMENT') throw new LispError('ActiveX Server returned the error: unknown name: Document');
     throw new UnsupportedError(`VLA-GET-${prop}`, `Application.${prop}`);
@@ -2633,6 +2684,17 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
 }
 
 export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
+  try {
+    return vlaPutPropertyImpl(session, obj, propName, val, extraArgs);
+  } catch (err) {
+    if (err instanceof UnsupportedError && IMPLEMENTED_VLA_PROPS.has(String(propName).toUpperCase())) {
+      throw new LispError(`ActiveX Server returned the error: unknown name: ${propName}`);
+    }
+    throw err;
+  }
+}
+
+function vlaPutPropertyImpl(session, obj, propName, val, extraArgs = []) {
   if (!obj || obj.tag !== 'VLA-OBJECT') {
     throw new LispError(`bad argument type: VLA-OBJECT: ${obj?.tag || obj}`);
   }
@@ -2650,6 +2712,10 @@ export function vlaPutProperty(session, obj, propName, val, extraArgs = []) {
       return NIL;
     }
     if (prop === 'WINDOWSTATE') { session.windowState = Math.trunc(numVal(val)); return NIL; }
+    if (prop === 'WIDTH') { (session.appWindow ||= { width: 1440, height: 900, left: 0, top: 0 }).width = Math.max(100, Math.trunc(numVal(val))); return NIL; }
+    if (prop === 'HEIGHT') { (session.appWindow ||= { width: 1440, height: 900, left: 0, top: 0 }).height = Math.max(100, Math.trunc(numVal(val))); return NIL; }
+    if (prop === 'WINDOWLEFT') { (session.appWindow ||= { width: 1440, height: 900, left: 0, top: 0 }).left = Math.trunc(numVal(val)); return NIL; }
+    if (prop === 'WINDOWTOP') { (session.appWindow ||= { width: 1440, height: 900, left: 0, top: 0 }).top = Math.trunc(numVal(val)); return NIL; }
     if (prop === 'VISIBLE') { session.appVisible = isVlaTrue(val); return NIL; }
     throw new UnsupportedError(`VLA-PUT-${prop}`, `Application.${prop}`);
   }
@@ -7228,6 +7294,11 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         db.modified = true;
         return NIL;
       }
+      case 'SYNCMODELVIEW': {
+        if (type !== 'VIEWPORT') throw new LispError(`SyncModelView not available on ${type}`);
+        db.modified = true;
+        return NIL;
+      }
       case 'COPY': {
         const copy = db.cloneEntity(ent.id);
         return makeVlaObject('ENTITY', copy.id, { docRef: obj.meta?.docRef ?? 0 });
@@ -8616,6 +8687,18 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         td.cells[r][c] = { ...(td.cells[r][c] || {}), cellState: st };
         db.modified = true;
         return NIL;
+      }
+      case 'ISCONTENTEDITABLE': {
+        if (type !== 'ACAD_TABLE') throw new LispError(`IsContentEditable not available on ${type}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const st = ent.tableData?.cells?.[r]?.[c]?.cellState ?? 0;
+        return boolVal((st & 1) === 0);
+      }
+      case 'ISFORMATEDITABLE': {
+        if (type !== 'ACAD_TABLE') throw new LispError(`IsFormatEditable not available on ${type}`);
+        const r = Math.trunc(numVal(args[0])), c = Math.trunc(numVal(args[1]));
+        const st = ent.tableData?.cells?.[r]?.[c]?.cellState ?? 0;
+        return boolVal((st & 4) === 0);
       }
       case 'GETVALUE': {
         if (type !== 'ACAD_TABLE') throw new UnsupportedError(`VLA-${m}`, `${getEntityObjectName(ent)}.${m}`);
@@ -10681,12 +10764,12 @@ export function registerActiveXBuiltins(env, session) {
       if (t === 'SPLINE' && new Set(['GETFITPOINT', 'SETFITPOINT', 'ADDFITPOINT', 'DELETEFITPOINT', 'GETCONTROLPOINT', 'SETCONTROLPOINT', 'GETWEIGHT', 'SETWEIGHT', 'REVERSE', 'ELEVATEORDER', 'PURGEFITDATA']).has(m)) return T_SYM;
       if (t === 'LWPOLYLINE' && new Set(['GETBULGE', 'SETBULGE', 'ADDVERTEX', 'GETWIDTH', 'SETWIDTH']).has(m)) return T_SYM;
       if (t === 'POLYLINE' && new Set(['GETBULGE', 'SETBULGE', 'GETWIDTH', 'SETWIDTH', 'APPENDVERTEX']).has(m)) return T_SYM;
-      if (t === 'ACAD_TABLE' && new Set(['SETTEXT', 'GETTEXT', 'INSERTROWS', 'DELETEROWS', 'INSERTCOLUMNS', 'DELETECOLUMNS', 'MERGECELLS', 'UNMERGECELLS', 'ISMERGEDCELL', 'SETCOLUMNWIDTH', 'GETCOLUMNWIDTH', 'SETROWHEIGHT', 'GETROWHEIGHT', 'SETTEXTROTATION', 'GETTEXTROTATION', 'SETROTATION', 'GETROTATION', 'SETCELLALIGNMENT', 'GETCELLALIGNMENT', 'SETCELLTEXTHEIGHT', 'GETCELLTEXTHEIGHT', 'SETCELLTEXTSTYLE', 'GETCELLTEXTSTYLE', 'SETCELLVALUE', 'GETCELLVALUE', 'GETCELLTYPE', 'GETCELLSTATE', 'GETCELLSTYLE', 'SETCELLSTYLE', 'CLEARTABLESTYLEOVERRIDES', 'REMOVEALLOVERRIDES', 'GETCONTENTTYPE', 'GETHASFORMULA', 'ISEMPTY', 'DELETECELLCONTENT', 'ENABLEMERGEALL', 'SETMARGIN', 'GETMARGIN', 'GETTEXTSTYLE2', 'SETTEXTSTYLE2', 'GETTEXTHEIGHT2', 'SETTEXTHEIGHT2', 'GETTEXTSTRING', 'SETTEXTSTRING', 'RECOMPUTETABLEBLOCK', 'HITTEST', 'SETCELLCONTENTCOLOR', 'GETCELLCONTENTCOLOR', 'SETCELLGRIDCOLOR', 'GETCELLGRIDCOLOR', 'SETGRIDCOLOR', 'GETGRIDCOLOR', 'SETGRIDCOLOR2', 'GETGRIDCOLOR2', 'SETCELLGRIDLINEWEIGHT', 'GETCELLGRIDLINEWEIGHT', 'SETGRIDLINEWEIGHT', 'GETGRIDLINEWEIGHT', 'SETGRIDLINEWEIGHT2', 'GETGRIDLINEWEIGHT2', 'SETCELLBACKGROUNDCOLOR', 'GETCELLBACKGROUNDCOLOR', 'SETBACKGROUNDCOLOR', 'GETBACKGROUNDCOLOR', 'SETCELLBACKGROUNDCOLORNONE', 'GETCELLBACKGROUNDCOLORNONE', 'SETBACKGROUNDCOLORNONE', 'GETBACKGROUNDCOLORNONE', 'SETGRIDVISIBILITY', 'GETGRIDVISIBILITY', 'SETGRIDVISIBILITY2', 'GETGRIDVISIBILITY2', 'SETCELLGRIDVISIBILITY', 'GETCELLGRIDVISIBILITY', 'SETBLOCKSCALE', 'GETBLOCKSCALE', 'SETCUSTOMDATA', 'GETCUSTOMDATA', 'GETFIELDID', 'GETFIELDID2', 'SETFIELDID', 'SETFIELDID2', 'SETBLOCKTABLERECORDID', 'SETBLOCKTABLERECORDID2', 'SETBLOCKTABLERECORDID32', 'GETBLOCKTABLERECORDID', 'GETBLOCKTABLERECORDID2', 'GETBLOCKTABLERECORDID32', 'SETCELLDATATYPE', 'GETCELLDATATYPE', 'SETDATATYPE', 'GETDATATYPE', 'GETDATATYPE2', 'SETDATAFORMAT', 'GETDATAFORMAT', 'SETCELLFORMAT', 'GETCELLFORMAT']).has(m)) return T_SYM;
+      if (t === 'ACAD_TABLE' && new Set(['SETTEXT', 'GETTEXT', 'INSERTROWS', 'DELETEROWS', 'INSERTCOLUMNS', 'DELETECOLUMNS', 'MERGECELLS', 'UNMERGECELLS', 'ISMERGEDCELL', 'SETCOLUMNWIDTH', 'GETCOLUMNWIDTH', 'SETROWHEIGHT', 'GETROWHEIGHT', 'SETTEXTROTATION', 'GETTEXTROTATION', 'SETROTATION', 'GETROTATION', 'SETCELLALIGNMENT', 'GETCELLALIGNMENT', 'SETCELLTEXTHEIGHT', 'GETCELLTEXTHEIGHT', 'SETCELLTEXTSTYLE', 'GETCELLTEXTSTYLE', 'SETCELLVALUE', 'GETCELLVALUE', 'GETCELLTYPE', 'GETCELLSTATE', 'SETCELLSTATE', 'ISCONTENTEDITABLE', 'ISFORMATEDITABLE', 'GETCELLSTYLE', 'SETCELLSTYLE', 'CLEARTABLESTYLEOVERRIDES', 'REMOVEALLOVERRIDES', 'GETCONTENTTYPE', 'GETHASFORMULA', 'ISEMPTY', 'DELETECELLCONTENT', 'ENABLEMERGEALL', 'SETMARGIN', 'GETMARGIN', 'GETTEXTSTYLE2', 'SETTEXTSTYLE2', 'GETTEXTHEIGHT2', 'SETTEXTHEIGHT2', 'GETTEXTSTRING', 'SETTEXTSTRING', 'RECOMPUTETABLEBLOCK', 'HITTEST', 'SETCELLCONTENTCOLOR', 'GETCELLCONTENTCOLOR', 'SETCELLGRIDCOLOR', 'GETCELLGRIDCOLOR', 'SETGRIDCOLOR', 'GETGRIDCOLOR', 'SETGRIDCOLOR2', 'GETGRIDCOLOR2', 'SETCELLGRIDLINEWEIGHT', 'GETCELLGRIDLINEWEIGHT', 'SETGRIDLINEWEIGHT', 'GETGRIDLINEWEIGHT', 'SETGRIDLINEWEIGHT2', 'GETGRIDLINEWEIGHT2', 'SETCELLBACKGROUNDCOLOR', 'GETCELLBACKGROUNDCOLOR', 'SETBACKGROUNDCOLOR', 'GETBACKGROUNDCOLOR', 'SETCELLBACKGROUNDCOLORNONE', 'GETCELLBACKGROUNDCOLORNONE', 'SETBACKGROUNDCOLORNONE', 'GETBACKGROUNDCOLORNONE', 'SETGRIDVISIBILITY', 'GETGRIDVISIBILITY', 'SETGRIDVISIBILITY2', 'GETGRIDVISIBILITY2', 'SETCELLGRIDVISIBILITY', 'GETCELLGRIDVISIBILITY', 'SETBLOCKSCALE', 'GETBLOCKSCALE', 'SETCUSTOMDATA', 'GETCUSTOMDATA', 'GETFIELDID', 'GETFIELDID2', 'SETFIELDID', 'SETFIELDID2', 'SETBLOCKTABLERECORDID', 'SETBLOCKTABLERECORDID2', 'SETBLOCKTABLERECORDID32', 'GETBLOCKTABLERECORDID', 'GETBLOCKTABLERECORDID2', 'GETBLOCKTABLERECORDID32', 'SETCELLDATATYPE', 'GETCELLDATATYPE', 'SETDATATYPE', 'GETDATATYPE', 'GETDATATYPE2', 'SETDATAFORMAT', 'GETDATAFORMAT', 'SETCELLFORMAT', 'GETCELLFORMAT']).has(m)) return T_SYM;
       if ((t === 'ATTRIB' || t === 'ATTDEF') && m === 'UPDATEMTEXTATTRIBUTE') return T_SYM;
       if (t === 'SORTENTSTABLE' && new Set(['MOVETOTOP', 'MOVETOBOTTOM', 'MOVEABOVE', 'MOVEBELOW', 'SWAPORDER', 'GETFULLDRAWORDER']).has(m)) return T_SYM;
       if (t === 'HATCH' && new Set(['APPENDOUTERLOOP', 'APPENDINNERLOOP', 'INSERTLOOPAT', 'GETLOOPAT', 'EVALUATE']).has(m)) return T_SYM;
       if (t === 'REGION' && m === 'BOOLEAN') return T_SYM;
-      if (t === 'VIEWPORT' && new Set(['DISPLAY']).has(m)) return T_SYM;
+      if (t === 'VIEWPORT' && new Set(['DISPLAY', 'SYNCMODELVIEW']).has(m)) return T_SYM;
       if (new Set(['TEXT', 'MTEXT', 'ATTRIB', 'ATTDEF', 'MULTILEADER', 'DIMENSION']).has(t) && m === 'FIELDCODE') return T_SYM;
       if (t === '3DFACE' && (m === 'GETINVISIBLEEDGE' || m === 'SETINVISIBLEEDGE')) return T_SYM;
       if (t === 'MULTILEADER' && new Set(['GETLEADERLINEVERTICES', 'SETLEADERLINEVERTICES', 'ADDLEADERLINE', 'ADDLEADERLINEEX', 'REMOVELEADERLINE', 'GETLEADERLINEINDEXES', 'GETLEADERINDEXES', 'GETLEADERINDEX', 'GETDOGLEGDIRECTION', 'SETDOGLEGDIRECTION', 'GETBLOCKATTRIBUTEVALUE', 'SETBLOCKATTRIBUTEVALUE']).has(m)) return T_SYM;
@@ -10720,7 +10803,7 @@ export function registerActiveXBuiltins(env, session) {
       DICTIONARY: new Set(['ITEM', 'ADDXRECORD', 'ADDOBJECT', 'REMOVE', 'RENAME', 'REPLACE', 'DELETE', 'GETNAME', 'GETOBJECT']),
       LAYERSTATEMANAGER: new Set(['SETDATABASE', 'SAVE', 'RESTORE', 'DELETE', 'RENAME', 'EXPORT', 'IMPORT', 'MASK', 'GETLAYERSTATENAMES', 'HASLAYERSTATE', 'LAYERSTATEDESCRIPTION']),
       SELECTIONSETS: new Set(['ITEM', 'ADD']),
-      SELECTIONSET: new Set(['ITEM', 'SELECT', 'SELECTATPOINT', 'SELECTBYPOLYGON', 'ADDITEMS', 'REMOVEITEMS', 'CLEAR', 'DELETE', 'ERASE', 'HIGHLIGHT']),
+      SELECTIONSET: new Set(['ITEM', 'SELECT', 'SELECTATPOINT', 'SELECTBYPOLYGON', 'SELECTONSCREEN', 'ADDITEMS', 'REMOVEITEMS', 'CLEAR', 'DELETE', 'ERASE', 'HIGHLIGHT']),
       VIEWPORTS: new Set(['ITEM', 'ADD']),
       VIEWPORT_REC: new Set(['SPLIT', 'SETVIEW']),
       VIEWS: new Set(['ITEM', 'ADD']),

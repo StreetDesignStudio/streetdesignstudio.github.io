@@ -4594,4 +4594,78 @@ export function registerCoreBuiltins(env, session) {
     if (Array.isArray(val)) return jsToPoint(val);
     return Number.isInteger(val) && Math.abs(val) <= 2147483647 ? makeInt(val) : makeReal(val);
   });
+
+  // Official Autodesk ai_utils.lsp utility functions shipped with AutoCAD
+  def('AI_SYSVAR', ([vars]) => {
+    session.aiSysvarStack ||= [];
+    if (isNil(vars)) {
+      while (session.aiSysvarStack.length > 0) {
+        const [k, oldJs] = session.aiSysvarStack.pop();
+        try { session.db.setSysvar(k, oldJs); } catch { /* ignore read-only */ }
+      }
+      return NIL;
+    }
+    for (const pair of listToArray(vars)) {
+      if (!pair || pair.tag !== 'CONS') continue;
+      const name = strVal(pair.car, 'ai_sysvar').toUpperCase();
+      const oldJs = session.db.getSysvar(name);
+      if (oldJs !== undefined) session.aiSysvarStack.push([name, oldJs]);
+      try {
+        const raw = pair.cdr;
+        const jsVal = raw?.tag === 'INT' || raw?.tag === 'REAL' ? raw.value
+          : raw?.tag === 'STR' ? raw.value
+          : raw?.tag === 'CONS' ? pointToJs(raw)
+          : isNil(raw) ? 0 : raw?.value;
+        session.db.setSysvar(name, jsVal);
+      } catch { /* ignore read-only */ }
+    }
+    return NIL;
+  });
+  def('AI_UNDO_PUSH', () => {
+    session.aiUndoDepth = (session.aiUndoDepth || 0) + 1;
+    session.db.beginUndoGroup();
+    return NIL;
+  });
+  def('AI_UNDO_POP', () => {
+    if ((session.aiUndoDepth || 0) > 0) {
+      session.aiUndoDepth--;
+      session.db.endUndoGroup();
+    }
+    return NIL;
+  });
+  def('AI_STRLTRIM', ([s]) => isNil(s) ? makeStr('') : makeStr(strVal(s, 'ai_strltrim').replace(/^[ \t]+/, '')));
+  def('AI_STRRTRIM', ([s]) => isNil(s) ? makeStr('') : makeStr(strVal(s, 'ai_strrtrim').replace(/[ \t]+$/, '')));
+  def('AI_STRTRIM', ([s]) => isNil(s) ? makeStr('') : makeStr(strVal(s, 'ai_strtrim').replace(/^[ \t]+|[ \t]+$/g, '')));
+  def('AI_BEEP', () => NIL);
+  def('AI_RETURN', ([v]) => v ?? NIL);
+  def('AI_NOTRANS', () => {
+    if ((session.db.getSysvar('CMDACTIVE') || 0) > 0) {
+      session.print('\nThis command may not be invoked transparently.');
+      return NIL;
+    }
+    return T_SYM;
+  });
+  def('AI_ABORT', ([app, msg]) => {
+    if (msg && !isNil(msg)) {
+      const prefix = app && !isNil(app) ? `${strVal(app, 'ai_abort')}: ` : '';
+      session.print(`\n${prefix}${strVal(msg, 'ai_abort')}`);
+    }
+    while ((session.aiSysvarStack || []).length > 0) {
+      const [k, oldJs] = session.aiSysvarStack.pop();
+      try { session.db.setSysvar(k, oldJs); } catch { /* ignore */ }
+    }
+    while ((session.aiUndoDepth || 0) > 0) {
+      session.aiUndoDepth--;
+      session.db.endUndoGroup();
+    }
+    return NIL;
+  });
+  def('AI_SSGET', ([ss]) => {
+    if (!ss || ss.tag !== 'PICKSET') return NIL;
+    const unlocked = ss.ids.filter(id => {
+      const e = session.db.getEntityById(id);
+      return e && !e.deleted && !session.db.isLayerLocked(getDxfValue(e.dxf, 8) || '0');
+    });
+    return unlocked.length > 0 ? makePickset(unlocked) : NIL;
+  });
 }

@@ -978,9 +978,9 @@ export function registerAutodeskRefCases(test, evalStr) {
       (entmod (append (entget e) '((62 . 1))))
       (command "_.SELECT" e "")
       (command "_.SETBYLAYER" "_P" "")
-      (list (cdr (assoc 0 (entget e))) (cdr (assoc 62 (entget e))) (sslength (ssget "_P")))
+      (list (cdr (assoc 0 (entget e))) (cdr (assoc 70 (entget e))) (cdr (assoc 62 (entget e))) (sslength (ssget "_P")))
     `);
-    assert(r.formatted === '("LWPOLYLINE" nil 1)', `Got ${r.formatted}`);
+    assert(r.formatted === '("POLYLINE" 9 nil 1)', `Got ${r.formatted}`);
   }, ref('GUID-SELECT-3DPOLY-SETBYLAYER', 'SELECT / 3DPOLY / SETBYLAYER'));
 
   test('Ref:CorpusIter2', 'Native MENULOAD, MENUUNLOAD, menugroup, and Application.MenuGroups synchronize', async () => {
@@ -1400,7 +1400,7 @@ export function registerAutodeskRefCases(test, evalStr) {
       (acet-error-restore)
       (list gotClip ceIn (getvar "CMDECHO") p3 spConv)
     `);
-    assert(r.formatted === '("SDS-CLIP-42" 0 1 "LWPOLYLINE" "LWPOLYLINE")', `Got ${r.formatted}`);
+    assert(r.formatted === '("SDS-CLIP-42" 0 1 "POLYLINE" "LWPOLYLINE")', `Got ${r.formatted}`);
     assert(r.db.undoDepth === 0, 'acet-error-restore must balance undoDepth to 0');
   }, ref('GUID-SPLINEDIT-3DPOLY-ACET', 'htmlfile / 3DPOLY / SPLINEDIT / acet-error-init'));
 
@@ -44471,17 +44471,19 @@ B") 2)
     assert(r.formatted === '("TS2303" "TS2303")', `Got ${r.formatted}`);
   }, ref('GUID-ITER2303-CREATETABLESTYLE-E2E', 'Full ActiveX AcDbTableStyle creation + TABLESTYLE command'));
 
-  test('Ref:DeepIter2304', 'Multi-call 3DPOLY across separate (command) calls creates polyline with all vertices', async () => {
+  test('Ref:DeepIter2304', 'Multi-call 3DPOLY across separate (command) calls creates true 3D POLYLINE with all 3D VERTEX subentities', async () => {
     const r = await evalStr(`
       (command "_.3DPOLY")
       (command '(0.0 0.0 1.0))
       (command '(10.0 0.0 2.0))
       (command '(10.0 10.0 3.0))
       (command "")
-      (setq e (entlast))
-      (list (cdr (assoc 0 (entget e))) (cdr (assoc 90 (entget e))))
+      (setq e (entlast) v (entnext e) cnt 0 zSum 0.0)
+      (while (and v (= (cdr (assoc 0 (entget v))) "VERTEX"))
+        (setq cnt (1+ cnt) zSum (+ zSum (caddr (cdr (assoc 10 (entget v))))) v (entnext v)))
+      (list (cdr (assoc 0 (entget e))) (cdr (assoc 70 (entget e))) cnt (equal zSum 6.0 1e-6))
     `);
-    assert(r.formatted === '("LWPOLYLINE" 3)', `Got ${r.formatted}`);
+    assert(r.formatted === '("POLYLINE" 8 3 T)', `Got ${r.formatted}`);
   }, ref('GUID-ITER2304-3DPOLY-MULTICALL', 'Multi-call 3DPOLY across separate (command) calls'));
 
   test('Ref:DeepIter2305', 'HATCH merge idiom using (member (assoc 92 ...) ...) -> (assoc 75 ...) -> (assoc 98 ...) succeeds cleanly', async () => {
@@ -46654,4 +46656,256 @@ B") 2)
     `);
     assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
   }, ref('GUID-ITER2453-DIM-DXF11-ALL', 'All dimension commands emit DXF 11 text midpoint'));
+
+  // Batch 85 (Hour 47 Wave 13): BLOCK DXF 1 xref-only semantics (tblsearch & -XREF Bind), authentic heavy 3D POLYLINE in 3DPOLY, official Autodesk ai_utils.lsp functions, SelectOnScreen applicability, HANDLES
+  test('Ref:DeepIter2454', 'tblsearch BLOCK omits DXF group 1 on local blocks, includes group 1 on Xrefs, and removes group 1 after -XREF Bind', async () => {
+    const r = await evalStr(`
+      (entmake '((0 . "BLOCK") (2 . "LOCAL2454") (70 . 0) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0)))
+      (entmake '((0 . "ENDBLK")))
+      (setq localHas1 (assoc 1 (tblsearch "BLOCK" "LOCAL2454")))
+      (setq f (open "C:\\\\SDS_VFS\\\\WORK\\\\xr2454.dxf" "w"))
+      (write-line "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n4\n21\n0\n0\nENDSEC\n0\nEOF" f)
+      (close f)
+      (command "_.-XREF" "_A" "C:\\\\SDS_VFS\\\\WORK\\\\xr2454.dxf" '(0 0 0) 1 1 0)
+      (setq xrBefore (cdr (assoc 1 (tblsearch "BLOCK" "xr2454"))))
+      (command "_.-XREF" "_B" "xr2454")
+      (setq xrAfter (assoc 1 (tblsearch "BLOCK" "xr2454")))
+      (list localHas1 (not (null xrBefore)) xrAfter)
+    `);
+    assert(r.formatted === '(nil T nil)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2454-BLOCK-DXF1-XREF-ONLY', 'BLOCK table DXF group 1 present on Xrefs only and removed on Bind'));
+
+  test('Ref:DeepIter2455', '3DPOLY creates true AcDb3dPolyline with exact 3D Z vertices and exact 3D vla-get-Length', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.3DPOLY" '(0.0 0.0 0.0) '(3.0 4.0 0.0) '(3.0 4.0 12.0) "")
+      (setq e (entlast) obj (vlax-ename->vla-object e))
+      (list (cdr (assoc 0 (entget e))) (vla-get-ObjectName obj) (equal (vla-get-Length obj) 17.0 1e-6))
+    `);
+    assert(r.formatted === '("POLYLINE" "AcDb3dPolyline" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2455-3DPOLY-ACDB3DPOLYLINE', '3DPOLY emits AcDb3dPolyline preserving 3D spatial length'));
+
+  test('Ref:DeepIter2456', 'Split-call multi-point 3DPOLY retains CMDACTIVE=1 across points and closes on _C', async () => {
+    const r = await evalStr(`
+      (command "_.3DPOLY" '(0 0 1) '(10 0 2))
+      (setq a1 (getvar "CMDACTIVE"))
+      (command '(10 10 3))
+      (command "_C")
+      (setq e (entlast))
+      (list a1 (getvar "CMDACTIVE") (cdr (assoc 0 (entget e))) (cdr (assoc 70 (entget e))))
+    `);
+    assert(r.formatted === '(1 0 "POLYLINE" 9)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2456-3DPOLY-SPLITCALL-CLOSE', 'Split-call 3DPOLY retains active state and closes with 70=9'));
+
+  test('Ref:DeepIter2457', 'Autodesk ai_sysvar saves and restores multiple AutoCAD system variables', async () => {
+    const r = await evalStr(`
+      (setq ce0 (getvar "CMDECHO") os0 (getvar "OSMODE"))
+      (ai_sysvar '(("CMDECHO" . 0) ("OSMODE" . 37)))
+      (setq ce1 (getvar "CMDECHO") os1 (getvar "OSMODE"))
+      (ai_sysvar nil)
+      (list ce1 os1 (= (getvar "CMDECHO") ce0) (= (getvar "OSMODE") os0))
+    `);
+    assert(r.formatted === '(0 37 T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2457-AI-SYSVAR', 'ai_utils.lsp ai_sysvar save and restore'));
+
+  test('Ref:DeepIter2458', 'Autodesk ai_undo_push, ai_undo_pop, and ai_abort balance undo and restore sysvars', async () => {
+    const r = await evalStr(`
+      (setq os0 (getvar "OSMODE"))
+      (ai_undo_push)
+      (ai_sysvar '(("OSMODE" . 0)))
+      (ai_abort "TEST" "aborted cleanly")
+      (list (= (getvar "OSMODE") os0))
+    `);
+    assert(r.formatted === '(T)' && r.db.undoDepth === 0, `Got ${r.formatted} undoDepth=${r.db.undoDepth}`);
+  }, ref('GUID-ITER2458-AI-UNDO-ABORT', 'ai_utils.lsp ai_undo_push, ai_undo_pop, and ai_abort'));
+
+  test('Ref:DeepIter2459', 'Autodesk ai_strtrim, ai_strltrim, ai_strrtrim, ai_return, ai_beep, and ai_notrans', async () => {
+    const r = await evalStr(`
+      (list
+        (ai_strltrim "  hello  ")
+        (ai_strrtrim "  hello  ")
+        (ai_strtrim " \\t hello \\t ")
+        (ai_return 42)
+        (ai_beep)
+        (ai_notrans)
+      )
+    `);
+    assert(r.formatted === '("hello  " "  hello" "hello" 42 nil T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2459-AI-STRTRIM-HELPERS', 'ai_utils.lsp string trim and helper functions'));
+
+  test('Ref:DeepIter2460', 'Autodesk ai_ssget filters out entities on locked layers and returns nil if all locked', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_M" "LOCK2460" "")
+      (setq eLock (entmakex '((0 . "LINE") (8 . "LOCK2460") (10 0 0 0) (11 5 0 0))))
+      (setq eOpen (entmakex '((0 . "LINE") (8 . "0") (10 0 2 0) (11 5 2 0))))
+      (command "_.-LAYER" "_LO" "LOCK2460" "")
+      (setq ssAll (ssget "_X" '((0 . "LINE"))))
+      (setq ssFiltered (ai_ssget ssAll))
+      (setq ssOnlyLocked (ssadd eLock (ssadd)))
+      (list (sslength ssAll) (sslength ssFiltered) (ai_ssget ssOnlyLocked))
+    `);
+    assert(r.formatted === '(2 1 nil)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2460-AI-SSGET', 'ai_utils.lsp ai_ssget locked-layer filter'));
+
+  test('Ref:DeepIter2461', 'vlax-method-applicable-p reports T for SelectOnScreen on AcadSelectionSet', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq ss (vla-Add (vla-get-SelectionSets doc) "SS2461"))
+      (vlax-method-applicable-p ss 'SelectOnScreen)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2461-SELECTONSCREEN-APPLICABLE', 'AcadSelectionSet SelectOnScreen method applicability'));
+
+  test('Ref:DeepIter2462', 'Legacy AutoCAD HANDLES command executes cleanly without error', async () => {
+    const r = await evalStr(`
+      (command "_.HANDLES" "ON")
+      (getvar "HANDLES")
+    `);
+    assert(r.formatted === '1', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2462-HANDLES-CMD', 'Legacy HANDLES command'));
+
+  test('Ref:DeepIter2463', 'CONVERTPOLY Light leaves 3D POLYLINE created by _.3DPOLY untouched as AcDb3dPolyline', async () => {
+    const r = await evalStr(`
+      (command "_.3DPOLY" '(0 0 1) '(5 0 2) '(5 5 3) "")
+      (setq e (entlast))
+      (vl-cmdf "_.CONVERTPOLY" "L" e "")
+      (list (cdr (assoc 0 (entget e))) (cdr (assoc 100 (member (assoc 8 (entget e)) (entget e)))))
+    `);
+    assert(r.formatted === '("POLYLINE" "AcDb3dPolyline")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2463-3DPOLY-CONVERTPOLY-GUARD', '3DPOLY output preserved untouched by CONVERTPOLY Light'));
+
+  // Batch 85b (Hour 47 Wave 13b): Transparent apostrophe commands ('_ZOOM, '_SETVAR, '_OSNAP) inside active split-call commands
+  test('Ref:DeepIter2464', 'Transparent apostrophe commands (\'_ZOOM, \'_SETVAR) execute mid-PLINE without canceling activeCommand', async () => {
+    const r = await evalStr(`
+      (command "_.PLINE" '(0 0) '(10 0))
+      (setq a1 (getvar "CMDACTIVE"))
+      (command "'_SETVAR" "OSMODE" 0)
+      (command "'_ZOOM" "_C" '(5 5 0) 40.0)
+      (setq a2 (getvar "CMDACTIVE"))
+      (command '(10 10) "_C")
+      (setq e (entlast))
+      (list a1 a2 (getvar "CMDACTIVE") (getvar "OSMODE") (equal (getvar "VIEWSIZE") 40.0 1e-6) (cdr (assoc 0 (entget e))) (cdr (assoc 90 (entget e))))
+    `);
+    assert(r.formatted === '(1 1 0 0 T "LWPOLYLINE" 3)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2464-TRANSPARENT-CMD-ACTIVE', 'Transparent commands preserve active split-call command state'));
+
+  test('Ref:DeepIter2465', 'Transparent \'_ORTHO and \'_VIEW inside split-call 3DPOLY preserve 3D polyline construction', async () => {
+    const r = await evalStr(`
+      (command "_.3DPOLY" '(0 0 1))
+      (command "'_ORTHO" "ON")
+      (command "'_VIEW" "_SWISO")
+      (command '(5 0 2) '(5 5 3) "")
+      (setq e (entlast))
+      (list (getvar "CMDACTIVE") (getvar "ORTHOMODE") (cdr (assoc 0 (entget e))) (cdr (assoc 70 (entget e))))
+    `);
+    assert(r.formatted === '(0 1 "POLYLINE" 8)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2465-TRANSPARENT-3DPOLY', 'Transparent _ORTHO and _VIEW preserve active 3DPOLY'));
+
+  // Batch 86 (Hour 48 Wave 14): COM DISP_E_UNKNOWNNAME (catchable by vl-catch-all-apply) for implemented properties on incompatible classes, AcadApplication window geometry, AcadPViewport.SyncModelView, AcadTable.IsContentEditable/IsFormatEditable, split-call MLINE/XLINE, SHADEMODE/VSCURRENT
+  test('Ref:DeepIter2466', 'vl-catch-all-apply catches COM unknown-name error for implemented ActiveX properties called on incompatible classes (IsXRef on INSERT, Transparency on LAYER, MVertexCount on LINE, Plottable on LAYOUT)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (entmake '((0 . "BLOCK") (2 . "B2466") (70 . 0) (10 0 0 0)))
+      (entmake '((0 . "LINE") (8 . "0") (10 0 0 0) (11 2 0 0)))
+      (entmake '((0 . "ENDBLK")))
+      (setq ins (vla-InsertBlock ms (vlax-3d-point '(0 0 0)) "B2466" 1 1 1 0))
+      (setq ln (vla-AddLine ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0))))
+      (setq lay (vla-Item (vla-get-Layers doc) "0"))
+      (setq lo (vla-Item (vla-get-Layouts doc) "Model"))
+      (list
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-get-IsXRef (list ins)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-get-Transparency (list lay)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-get-MVertexCount (list ln)))
+        (vl-catch-all-error-p (vl-catch-all-apply 'vla-put-Plottable (list lo :vlax-true)))
+      )
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2466-COM-UNKNOWN-NAME-CATCH', 'Implemented ActiveX properties on wrong class raise catchable COM unknown-name error'));
+
+  test('Ref:DeepIter2467', 'Genuinely unimplemented ActiveX properties (e.g. 3DSolid Volume) remain honest UNSUPPORTED', async () => {
+    const sess = new AutoLispSession();
+    const res = await sess.loadSource('(vl-load-com) (setq ln (vla-AddLine (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))) (vlax-3d-point \'(0 0 0)) (vlax-3d-point \'(5 0 0)))) (vla-get-Volume ln)', 'test');
+    assert(res.status === 'UNSUPPORTED', `Expected UNSUPPORTED, got ${res.status}`);
+  }, ref('GUID-ITER2467-UNIMPLEMENTED-PROP-STILL-UNSUPPORTED', 'Unimplemented ActiveX properties stay UNSUPPORTED'));
+
+  test('Ref:DeepIter2468', 'AcadApplication Width, Height, WindowLeft, and WindowTop support get and put round-trip', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-acad-object))
+      (vlax-put-property app 'Width 1920)
+      (vlax-put-property app 'Height 1080)
+      (vlax-put-property app 'WindowLeft 100)
+      (vlax-put-property app 'WindowTop 50)
+      (list (vla-get-Width app) (vla-get-Height app) (vla-get-WindowLeft app) (vla-get-WindowTop app))
+    `);
+    assert(r.formatted === '(1920 1080 100 50)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2468-APP-WINDOW-GEOM', 'AcadApplication Width, Height, WindowLeft, WindowTop'));
+
+  test('Ref:DeepIter2469', 'AcadPViewport.SyncModelView executes cleanly and reports T via vlax-method-applicable-p', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ps (vla-get-PaperSpace doc))
+      (setq vp (vla-AddPViewport ps (vlax-3d-point '(5 5 0)) 8.0 6.0))
+      (setq okApp (vlax-method-applicable-p vp 'SyncModelView))
+      (vla-SyncModelView vp)
+      okApp
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2469-VIEWPORT-SYNCMODELVIEW', 'AcadPViewport.SyncModelView method and applicability'));
+
+  test('Ref:DeepIter2470', 'AcadTable IsContentEditable and IsFormatEditable honor cell state lock bits', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tb (vla-AddTable ms (vlax-3d-point '(0 0 0)) 3 2 2.0 5.0))
+      (setq c0 (vla-IsContentEditable tb 1 0) f0 (vla-IsFormatEditable tb 1 0))
+      (vla-SetCellState tb 1 0 1)
+      (setq c1 (vla-IsContentEditable tb 1 0) f1 (vla-IsFormatEditable tb 1 0))
+      (vla-SetCellState tb 1 0 5)
+      (setq c2 (vla-IsContentEditable tb 1 0) f2 (vla-IsFormatEditable tb 1 0))
+      (list c0 f0 c1 f1 c2 f2 (vlax-method-applicable-p tb 'IsContentEditable) (vlax-method-applicable-p tb 'SetCellState))
+    `);
+    assert(r.formatted === '(:VLAX-TRUE :VLAX-TRUE :VLAX-FALSE :VLAX-TRUE :VLAX-FALSE :VLAX-FALSE T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2470-TABLE-EDITABLE-STATE', 'AcadTable IsContentEditable & IsFormatEditable cell state bits'));
+
+  test('Ref:DeepIter2471', 'Split-call MLINE buffers scale and points across calls and sets DXF 71 closed flag on _C', async () => {
+    const r = await evalStr(`
+      (command "_.MLINE" "S" 2.5)
+      (setq a1 (getvar "CMDACTIVE"))
+      (command "_none" '(0 0 0))
+      (command "_none" '(10 0 0))
+      (command "_none" '(10 10 0))
+      (command "_C")
+      (setq d (entget (entlast)))
+      (list a1 (getvar "CMDACTIVE") (cdr (assoc 0 d)) (equal (cdr (assoc 40 d)) 2.5 1e-6) (cdr (assoc 71 d)) (cdr (assoc 72 d)))
+    `);
+    assert(r.formatted === '(1 0 "MLINE" T 3 3)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2471-MLINE-SPLITCALL-CLOSED', 'Split-call MLINE with scale, _none points, and closed flag'));
+
+  test('Ref:DeepIter2472', 'Split-call XLINE supports _ANG and _V multi-call point loops cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.XLINE" "_ANG" 45)
+      (setq a1 (getvar "CMDACTIVE"))
+      (command "_none" '(0 0 0))
+      (command "_none" '(10 0 0))
+      (command "")
+      (list a1 (getvar "CMDACTIVE") (sslength (ssget "_X" '((0 . "XLINE")))))
+    `);
+    assert(r.formatted === '(1 0 2)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2472-XLINE-SPLITCALL-ANG', 'Split-call XLINE _ANG with multiple _none points'));
+
+  test('Ref:DeepIter2473', 'SHADEMODE and VSCURRENT update SHADEDGE and VSCURRENT system variables', async () => {
+    const r = await evalStr(`
+      (command "_.SHADEMODE" "H")
+      (setq s1 (getvar "SHADEDGE") v1 (getvar "VSCURRENT"))
+      (command "_.SHADEMODE" "2D")
+      (setq s2 (getvar "SHADEDGE") v2 (getvar "VSCURRENT"))
+      (command "_.VSCURRENT" "C")
+      (list s1 v1 s2 v2 (getvar "VSCURRENT"))
+    `);
+    assert(r.formatted === '(2 "Hidden" 3 "2dWireframe" "Conceptual")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2473-SHADEMODE-VSCURRENT', 'SHADEMODE and VSCURRENT commands & sysvars'));
 }
