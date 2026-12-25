@@ -803,6 +803,29 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       return isCmdf ? T_SYM : NIL;
     }
+    if (session.activeCommand.name === 'DIM') {
+      const firstSub = resolvedArgs[0]?.tag === 'STR' ? normToken(resolvedArgs[0]) : '';
+      if (!firstSub || firstSub === 'E' || firstSub === 'EXIT') {
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return isCmdf ? T_SYM : NIL;
+      }
+      const savedActive = session.activeCommand;
+      session.activeCommand = null;
+      try {
+        await executeNativeCommand(session, [makeStr('_.DIM1'), ...resolvedArgs], isCmdf);
+      } finally {
+        const hasExit = resolvedArgs.some(a => a?.tag === 'STR' && (normToken(a) === 'E' || normToken(a) === 'EXIT'));
+        if (!hasExit) {
+          session.activeCommand = savedActive;
+          db.setSysvar('CMDACTIVE', 1);
+        } else {
+          session.activeCommand = null;
+          db.setSysvar('CMDACTIVE', 0);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
     if (session.activeCommand.name === 'DRAWORDER') {
       session.activeCommand.args.push(...resolvedArgs);
       const aAll = session.activeCommand.args;
@@ -1188,6 +1211,11 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
   }
   if ((cmdName === 'REGION' || cmdName === 'UNION' || cmdName === 'INTERSECT' || cmdName === 'SUBTRACT') && args.length === 0) {
     session.activeCommand = { name: cmdName, args: [] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
+  if (cmdName === 'DIM' && args.length === 0) {
+    session.activeCommand = { name: 'DIM', args: [] };
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
@@ -7328,6 +7356,66 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
               [13, p1], [14, p2], [10, loc || p2], [42, meas], [1, txtArg?.tag === 'STR' ? txtArg.value : '']
             ]);
           }
+        } else if (sub === 'DIA' || sub === 'DIAMETER' || sub === 'RAD' || sub === 'RADIUS') {
+          const isDia = sub.startsWith('DIA');
+          let ent = null, pickPt = null;
+          const a = args[idx.i];
+          if (a?.tag === 'ENAME') { ent = db.getEntityById(a.id); idx.i++; }
+          else if (a?.tag === 'CONS' && a.car?.tag === 'ENAME') { ent = db.getEntityById(a.car.id); idx.i++; }
+          else { pickPt = consumePointArg(db, args, idx); if (pickPt) ent = findNearestEntityToPoint(db, pickPt); }
+          const txtArg = idx.i < args.length && args[idx.i]?.tag === 'STR' ? args[idx.i++] : null;
+          let ldrPt = null;
+          if (idx.i < args.length) {
+            if (isNum(args[idx.i])) idx.i++; // leader length
+            else if (args[idx.i]?.tag === 'CONS') ldrPt = consumePointArg(db, args, idx);
+            else if (isEmptyStr(args[idx.i])) idx.i++;
+          }
+          const cen = (ent && getDxfValue(ent.dxf, 10)) || pickPt || [0, 0, 0];
+          const rad = (ent && Number(getDxfValue(ent.dxf, 40))) || 5.0;
+          const meas = isDia ? rad * 2.0 : rad;
+          const p15 = pickPt || [cen[0] + rad, cen[1], cen[2] || 0];
+          db.addEntity([
+            [0, 'DIMENSION'], [8, db.getSysvar('CLAYER') || '0'], [70, isDia ? 3 : 4],
+            [10, ldrPt || cen], [15, p15], [42, meas], [1, txtArg ? txtArg.value : '']
+          ]);
+        } else if (sub === 'ORD' || sub === 'ORDINATE') {
+          const p1 = consumePointArg(db, args, idx);
+          const p2 = consumePointArg(db, args, idx);
+          const txtArg = idx.i < args.length && args[idx.i]?.tag === 'STR' ? args[idx.i++] : null;
+          if (p1) {
+            const pEnd = p2 || [p1[0] + 5, p1[1], p1[2] || 0];
+            const isX = Math.abs(pEnd[1] - p1[1]) >= Math.abs(pEnd[0] - p1[0]);
+            db.addEntity([
+              [0, 'DIMENSION'], [8, db.getSysvar('CLAYER') || '0'], [70, isX ? 70 : 6],
+              [13, p1], [14, pEnd], [10, [0, 0, 0]], [42, isX ? p1[0] : p1[1]], [1, txtArg ? txtArg.value : '']
+            ]);
+          }
+        } else if (sub === 'CEN' || sub === 'CENTER') {
+          let ent = null;
+          const a = args[idx.i];
+          if (a?.tag === 'ENAME') { ent = db.getEntityById(a.id); idx.i++; }
+          else { const pt = consumePointArg(db, args, idx); if (pt) ent = findNearestEntityToPoint(db, pt); }
+          if (ent) {
+            const cen = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+            const sz = Math.abs(Number(db.getSysvar('DIMCEN')) || 0.09) * Math.max(1, Number(db.getSysvar('DIMSCALE')) || 1);
+            const lay = db.getSysvar('CLAYER') || '0';
+            db.addEntity([[0, 'LINE'], [8, lay], [10, [cen[0] - sz, cen[1], cen[2] || 0]], [11, [cen[0] + sz, cen[1], cen[2] || 0]]]);
+            db.addEntity([[0, 'LINE'], [8, lay], [10, [cen[0], cen[1] - sz, cen[2] || 0]], [11, [cen[0], cen[1] + sz, cen[2] || 0]]]);
+          }
+        } else if (sub === 'SAV' || sub === 'SAVE') {
+          const nm = args[idx.i++]?.value;
+          if (nm) db.ensureDimStyle(nm);
+        } else if (sub === 'RES' || sub === 'RESTORE') {
+          const nm = args[idx.i++]?.value;
+          if (nm) db.setSysvar('DIMSTYLE', nm);
+        } else if (sub === 'UP' || sub === 'UPDATE') {
+          collectEntityIdsFromArgs(db, args, idx);
+        } else if (sub === 'CON' || sub === 'CONTINUE' || sub === 'BAS' || sub === 'BASELINE') {
+          const p2 = consumePointArg(db, args, idx);
+          const txtArg = idx.i < args.length && args[idx.i]?.tag === 'STR' ? args[idx.i++] : null;
+          if (p2) {
+            db.addEntity([[0, 'DIMENSION'], [8, db.getSysvar('CLAYER') || '0'], [70, 0], [13, [0, 0, 0]], [14, p2], [10, p2], [42, dist3([0, 0, 0], p2)], [1, txtArg ? txtArg.value : '']]);
+          }
         }
       }
       return isCmdf ? T_SYM : NIL;
@@ -10274,7 +10362,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         const t = getDxfValue(e.dxf, 0);
         const lay = getDxfValue(e.dxf, 8) || '0';
         const extras = e.dxf.filter(([c]) => [6, 48, 62, 370, 420, 430, 39, 410, 67].includes(c));
-        if ((mode === 'L' || mode === 'LIGHT') && t === 'POLYLINE') {
+        if ((mode === 'L' || mode === 'LIGHT') && t === 'POLYLINE' && (((getDxfValue(e.dxf, 70) || 0) & (8 | 16 | 64)) === 0)) {
           const verts = [];
           for (const sid of (e.subentities || [])) {
             const s = db.getEntityById(sid);
@@ -10714,7 +10802,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         }
         if (mode === 'O') {
           for (const p of uniq) {
-            db.addEntity([[0, 'DIMENSION'], [8, lay], [70, isVert ? 6 : 70], [13, p], [14, isVert ? [locPt[0], p[1], 0] : [p[0], locPt[1], 0]], [10, [0, 0, 0]], [42, Math.abs(p[axis])], [1, '']]);
+            const leaderEnd = isVert ? [locPt[0], p[1], 0] : [p[0], locPt[1], 0];
+            db.addEntity([[0, 'DIMENSION'], [8, lay], [70, isVert ? 38 : 102], [13, p], [14, leaderEnd], [10, [0, 0, 0]], [11, [...leaderEnd]], [42, Math.abs(p[axis])], [1, '']]);
           }
         } else if (uniq.length >= 2) {
           const rot = isVert ? Math.PI / 2 : 0;
@@ -10724,7 +10813,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             const pB = uniq[k + 1];
             const off = mode === 'B' ? k * dli * stepSign : 0;
             const dimPt = isVert ? [locPt[0] + off, pB[1], 0] : [pB[0], locPt[1] + off, 0];
-            db.addEntity([[0, 'DIMENSION'], [8, lay], [70, 32], [50, rot], [13, pA], [14, pB], [10, dimPt], [42, Math.abs(pB[axis] - pA[axis])], [1, '']]);
+            const midPt = isVert ? [dimPt[0], (pA[1] + pB[1]) / 2, 0] : [(pA[0] + pB[0]) / 2, dimPt[1], 0];
+            db.addEntity([[0, 'DIMENSION'], [8, lay], [70, 32], [50, rot], [13, pA], [14, pB], [10, dimPt], [11, midPt], [42, Math.abs(pB[axis] - pA[axis])], [1, '']]);
           }
         }
       }
@@ -11033,15 +11123,18 @@ export function evalCalExpr(src) {
         switch (tk.v) {
           case 'sin': return Math.sin(Number(a[0]) * d2r);
           case 'cos': return Math.cos(Number(a[0]) * d2r);
-          case 'tan': return Math.tan(Number(a[0]) * d2r);
+          case 'tan':
+          case 'tang': return Math.tan(Number(a[0]) * d2r);
           case 'asin': return Math.asin(Number(a[0])) / d2r;
           case 'acos': return Math.acos(Number(a[0])) / d2r;
           case 'atan': return Math.atan(Number(a[0])) / d2r;
+          case 'sqr': return Number(a[0]) * Number(a[0]);
           case 'sqrt': return Math.sqrt(Number(a[0]));
           case 'abs': return Array.isArray(a[0]) ? Math.hypot(a[0][0], a[0][1], a[0][2] || 0) : Math.abs(Number(a[0]));
           case 'round': return Math.round(Number(a[0]));
           case 'trunc': return Math.trunc(Number(a[0]));
           case 'exp': return Math.exp(Number(a[0]));
+          case 'exp10': return Math.pow(10, Number(a[0]));
           case 'ln': return Math.log(Number(a[0]));
           case 'log': return Math.log10(Number(a[0]));
           case 'dist': return Array.isArray(a[0]) && Array.isArray(a[1]) ? dist3(a[0], a[1]) : 0;

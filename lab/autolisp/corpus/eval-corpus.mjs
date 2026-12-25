@@ -54,7 +54,8 @@ function createRichCorpusDb() {
   const db = hydrateFixtureDb(STREET_DXF_TEXT, { name: 'street-plan.dxf' });
   // Ensure every major AutoCAD entity class has >=2 unlocked entities and valid DXF boundary loops for corpus testing
   for (const e of db.getTopLevelEntities()) {
-    if (e.dxf[0]?.[1] === 'HATCH' && !e.dxf.some(([c]) => c === 91)) {
+    const et = e.dxf[0]?.[1];
+    if (et === 'HATCH' && !e.dxf.some(([c]) => c === 91)) {
       const p1 = e.dxf.find(([c]) => c === 10)?.[1] || [10, 14, 0];
       const p2 = e.dxf.find(([c]) => c === 11)?.[1] || [30, 22, 0];
       e.dxf.push(
@@ -62,6 +63,14 @@ function createRichCorpusDb() {
         [10, [p1[0], p1[1]]], [10, [p2[0], p1[1]]], [10, [p2[0], p2[1]]], [10, [p1[0], p2[1]]],
         [97, 0]
       );
+    } else if (et === 'DIMENSION') {
+      // AutoCAD always sets bit 32 (unique dim block reference) on created DIMENSION entities (32=linear, 33=aligned)
+      const p70 = e.dxf.find(([c]) => c === 70);
+      if (p70 && ((p70[1] & 32) === 0)) p70[1] = p70[1] | 32;
+      if (!e.dxf.some(([c]) => c === 11)) {
+        const p10 = e.dxf.find(([c]) => c === 10)?.[1] || [10, -5, 0];
+        e.dxf.push([11, [...p10]]);
+      }
     }
   }
   // Populate XREF-BASE block definition with real geometry so it is a resolved Xref with valid bounding box
@@ -100,7 +109,7 @@ function createRichCorpusDb() {
   db.addEntity([[0, 'CIRCLE'], [8, 'C-CURB'], [10, [60, 40, 0]], [40, 8.0]]);
   db.addEntity([[0, 'ELLIPSE'], [8, 'C-CURB'], [10, [90, 40, 0]], [11, [10, 0, 0]], [40, 0.5], [41, 0.0], [42, Math.PI * 2]]);
   db.addEntity([[0, 'SPLINE'], [8, 'C-LANE'], [70, 8], [71, 3], [73, 4], [10, [0, 40, 0]], [10, [10, 50, 0]], [10, [20, 40, 0]], [10, [30, 50, 0]]]);
-  db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 33], [13, [0, 0, 0]], [14, [20, 0, 0]], [10, [10, -5, 0]], [42, 20.0], [50, 0.0], [1, '']]);
+  db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 33], [13, [0, 0, 0]], [14, [20, 0, 0]], [10, [10, -5, 0]], [11, [10, -5, 0]], [42, 20.0], [50, 0.0], [1, '']]);
   db.addEntity([[0, 'MTEXT'], [8, 'C-ANNO-TEXT'], [10, [45, 25, 0]], [40, 2.5], [41, 20.0], [71, 1], [1, 'SECONDARY NOTE']]);
   db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [10, [50, 10, 0]], [12, [60, 18, 0]], [304, 'CALLOUT 2']]);
   db.addEntity([[0, 'LWPOLYLINE'], [8, 'C-CURB'], [90, 4], [70, 1], [10, [10, 10]], [10, [30, 10]], [10, [30, 25]], [10, [10, 25]]]);
@@ -136,6 +145,26 @@ function createRichCorpusDb() {
   const p3seq = db.addEntity([[0, 'SEQEND'], [8, 'C-LANE']], { parentId: p3d.id });
   p3d.subentities.push(p3v1.id, p3v2.id, p3v3.id, p3seq.id);
   db.addEntity([[0, 'ATTDEF'], [8, 'C-ANNO-TEXT'], [10, [75, 25, 0]], [40, 2.0], [1, 'VAL1'], [3, 'Enter tag'], [2, 'TAG1'], [70, 0]]);
+  // Distinct secondary block (LIGHT-POLE) + genuine 2-level nested block assembly (SIGN-ASSEMBLY -> SIGN-HEAD -> LINE)
+  const lpBlk = db.ensureBlock('LIGHT-POLE', [0, 0, 0]);
+  if (!lpBlk.entities.length) {
+    lpBlk.entities.push(db.addEntity([[0, 'CIRCLE'], [8, '0'], [10, [0, 0, 0]], [40, 1.5]], { inBlockDef: true }));
+  }
+  db.addEntity([[0, 'INSERT'], [8, 'C-CURB'], [2, 'LIGHT-POLE'], [10, [65, 20, 0]], [41, 1.0], [42, 1.0], [43, 1.0], [50, 0.0]]);
+  const innerBlk = db.ensureBlock('SIGN-HEAD', [0, 0, 0]);
+  let innerLine = innerBlk.entities[0];
+  if (!innerLine) {
+    innerLine = db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [4, 0, 0]]], { inBlockDef: true });
+    innerBlk.entities.push(innerLine);
+  }
+  const outerBlk = db.ensureBlock('SIGN-ASSEMBLY', [0, 0, 0]);
+  let innerIns = outerBlk.entities.find(e => e.dxf[0]?.[1] === 'INSERT');
+  if (!innerIns) {
+    innerIns = db.addEntity([[0, 'INSERT'], [8, '0'], [2, 'SIGN-HEAD'], [10, [2, 2, 0]], [41, 1.0], [42, 1.0], [43, 1.0], [50, 0.0]], { inBlockDef: true });
+    outerBlk.entities.push(innerIns);
+  }
+  const outerIns = db.addEntity([[0, 'INSERT'], [8, 'C-CURB'], [2, 'SIGN-ASSEMBLY'], [10, [70, 50, 0]], [41, 1.0], [42, 1.0], [43, 1.0], [50, 0.0]]);
+  db._corpusNestedPick = { entId: innerLine.id, parents: [innerIns.id, outerIns.id], point: [74, 52, 0] };
   // Active default Layer "0" unlocked geometry + crossing line + ARC_DIMENSION + frozen/off layers + valid planar 2D REGIONs
   db.ensureLayer('C-FROZEN', { color: 8, frozen: true });
   db.ensureLayer('C-OFF', { color: -7 });
@@ -265,22 +294,39 @@ function createCorpusHost(db, vfs, session = null) {
           else if (/hatch/i.test(p)) picked = pickOf('HATCH', e => e.dxf[0]?.[1] === 'HATCH', lines);
           else if (/point|pt\b/i.test(p) && !/base\s*point|pick\s*point/i.test(p)) picked = pickOf('POINT', e => e.dxf[0]?.[1] === 'POINT', lines);
           else if (/mtext/i.test(p)) picked = pickOf('MTEXT', e => e.dxf[0]?.[1] === 'MTEXT', lines);
-          else if (/(?:text|texto|note|string|number|\bselect\s+(?:a\s+)?label\b)/i.test(p) && !/\bto\s+label\b/i.test(p)) picked = pickOf('TEXT', e => ['TEXT', 'MTEXT'].includes(e.dxf[0]?.[1]), lines);
-          else if (/block|insert|attrib|bloque|bloc/i.test(p)) {
-            picked = pickOf('INSERT_ATT', e => e.dxf[0]?.[1] === 'INSERT' && (e.dxf.find(([c]) => c === 66)?.[1] === 1 || (e.subentities && e.subentities.length > 0)), pool.filter(e => e.dxf[0]?.[1] === 'INSERT'));
+          else if (/(?:text|texto|note|string|number|\bselect\s+(?:a\s+)?label\b)/i.test(p) && !/\bto\s+label\b/i.test(p)) {
+            const pureText = pool.filter(e => e.dxf[0]?.[1] === 'TEXT');
+            const mtext = pool.filter(e => e.dxf[0]?.[1] === 'MTEXT');
+            const orderedText = [...pureText, ...mtext];
+            picked = pickOf('TEXT', () => false, orderedText.length ? orderedText : lines);
           }
-          else if (/closed|\barea\b/i.test(p)) picked = pickOf('CLOSED_POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 1) === 1), pool.filter(e => e.dxf[0]?.[1] === 'CIRCLE'));
+          else if (/\b(?:block|blocks|insert|inserts|attrib|attributes|bloque|bloques|bloc|blocs)\b/i.test(p)) {
+            const attIns = pool.filter(e => e.dxf[0]?.[1] === 'INSERT' && (e.dxf.find(([c]) => c === 66)?.[1] === 1 || (e.subentities && e.subentities.length > 0)));
+            const otherIns = pool.filter(e => e.dxf[0]?.[1] === 'INSERT' && !attIns.includes(e));
+            const insPool = (/\battrib/i.test(p) && attIns.length) ? attIns : [...attIns, ...otherIns];
+            picked = pickOf(/\battrib/i.test(p) ? 'INSERT_ATT' : 'INSERT', () => false, insPool.length ? insPool : lines);
+          }
+          else if (/closed|\barea\b|\bpolygon\b/i.test(p)) picked = pickOf('CLOSED_POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 1) === 1), pool.filter(e => e.dxf[0]?.[1] === 'CIRCLE'));
           else if (/region|solid/i.test(p)) picked = pickOf('REGION', e => e.dxf[0]?.[1] === 'REGION', lines);
+          else if (/3d\s*poly|3dpoly/i.test(p)) picked = pickOf('3DPOLY', e => e.dxf[0]?.[1] === 'POLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 8) === 8), lines);
           else if (/poly|pline|curve|lwpoly/i.test(p)) picked = pickOf('POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE', lines);
           else picked = pickOf('LINE', e => e.dxf[0]?.[1] === 'LINE', pool);
           let target = picked?.ent;
+          // Realistic user: NENTSEL on a nested block prompt picks the nested entity inside SIGN-ASSEMBLY -> SIGN-HEAD
+          if (req.kind === 'NENTSEL' && /nested/i.test(p) && db._corpusNestedPick) {
+            if (rep >= 2) return { enter: true };
+            lastPickPt = db._corpusNestedPick.point;
+            lastPromptKind = req.kind;
+            return { id: db._corpusNestedPick.entId, point: db._corpusNestedPick.point, parents: db._corpusNestedPick.parents, nested: true };
+          }
           // Realistic user: NENTSEL on an attribute prompt clicks the ATTRIB subentity directly
           if (req.kind === 'NENTSEL' && target && target.dxf[0]?.[1] === 'INSERT' && /attrib|attribute/i.test(p) && Array.isArray(target.subentities)) {
             const subAtt = target.subentities.map(id => db.getEntityById(id)).find(e => e && !e.deleted && e.dxf[0]?.[1] === 'ATTRIB');
             if (subAtt) target = subAtt;
           }
-          // Realistic user: in a repeated (while (entsel ...)) loop with identical prompt, press Enter after picking unique entities (cap 3)
-          if (rep >= Math.min(picked?.poolLen || 1, 3) && rep >= 2) {
+          // Realistic user: in a repeated (while (entsel ...)) loop with identical prompt, press Enter after picking unique entities (cap 4 for TEXT so numeric labels are reached, 3 otherwise)
+          const entRepCap = (target && ['TEXT', 'MTEXT'].includes(target.dxf[0]?.[1])) ? 4 : 3;
+          if (rep >= Math.min(picked?.poolLen || 1, entRepCap) && rep >= 2) {
             return { enter: true };
           }
           if (!target) return { empty: true };
@@ -398,8 +444,18 @@ function createCorpusHost(db, vfs, session = null) {
           if (/(?:\bnumber\b|\(#\)|\bcount\b|\bscale\b|\bheight\b|\boffset\b|\bstart(?:ing)?\s+num)/i.test(p)) {
             return { value: '1' };
           }
-          if (/\blayer(?:\s+name)?\b/i.test(p) && !/\bnew\s+layer/i.test(p)) {
+          if (/\blayers?(?:\s+names?)?\b/i.test(p) && !/\bnew\s+layer/i.test(p)) {
             return { value: 'C-CURB' };
+          }
+          if (/\b(?:layout|tab)(?:\s+name)?\b/i.test(p) && !/\bnew\s+(?:layout|tab)/i.test(p)) {
+            return { value: 'Layout1' };
+          }
+          if (/\bblock(?:\s+name)?\b/i.test(p) && !/\bnew\s+block/i.test(p)) {
+            return { value: 'SIGN-POST' };
+          }
+          if (/\bhandle\b/i.test(p)) {
+            const target = pool[0] || all[0];
+            if (target?.handle) return { value: String(target.handle) };
           }
           return { value: 'TEST_VALUE' };
         }

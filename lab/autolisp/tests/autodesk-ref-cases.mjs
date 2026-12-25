@@ -46463,4 +46463,195 @@ B") 2)
     `);
     assert(r.formatted === '(0 "LWPOLYLINE" 4)', `Got ${r.formatted}`);
   }, ref('GUID-ITER2439-PLINE-NESTED-WHILE-NIL', 'Trailing NIL from nested while closes PLINE cleanly'));
+
+  // Batch 84 (Hour 46 Wave 12): Split-call classic DIM mode (DIAMETER/RADIUS/ORDINATE/CENTER/SAVE/RESTORE/EXIT), OLEQUALITY/OLEHIDE/OLESTARTUP sysvars, 2-level nested block nentselp
+  test('Ref:DeepIter2440', 'Split-call classic AutoCAD DIM mode executes DIAMETER and RADIUS subcommands and exits cleanly on EXIT', async () => {
+    const r = await evalStr(`
+      (command "_.CIRCLE" '(0 0 0) 6.0)
+      (command "_.DIM")
+      (setq a1 (getvar "CMDACTIVE"))
+      (command "DIAMETER" '(6 0 0) "" 3)
+      (setq d1 (entget (entlast)))
+      (command "RADIUS" '(6 0 0) "R6" 2)
+      (setq d2 (entget (entlast)))
+      (command "EXIT")
+      (list a1 (getvar "CMDACTIVE") (cdr (assoc 70 d1)) (equal (cdr (assoc 42 d1)) 12.0 1e-6) (cdr (assoc 70 d2)) (equal (cdr (assoc 42 d2)) 6.0 1e-6) (cdr (assoc 1 d2)))
+    `);
+    assert(r.formatted === '(1 0 3 T 4 T "R6")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2440-DIM-SPLITCALL-DIA-RAD', 'Split-call DIM mode DIAMETER, RADIUS, and EXIT'));
+
+  test('Ref:DeepIter2441', 'Classic DIM1 executes a single ORDINATE subcommand and immediately returns CMDACTIVE=0', async () => {
+    const r = await evalStr(`
+      (command "_.DIM1" "ORDINATE" '(12.5 8.0 0.0) '(12.5 18.0 0.0) "")
+      (setq d (entget (entlast)))
+      (list (getvar "CMDACTIVE") (cdr (assoc 0 d)) (equal (cdr (assoc 42 d)) 12.5 1e-6))
+    `);
+    assert(r.formatted === '(0 "DIMENSION" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2441-DIM1-ORDINATE', 'DIM1 ORDINATE creates ordinate DIMENSION with exact coordinate measurement'));
+
+  test('Ref:DeepIter2442', 'Classic DIM CENTER places two orthogonal center-mark LINE entities at circle center', async () => {
+    const r = await evalStr(`
+      (command "_.CIRCLE" '(25.0 15.0 0.0) 5.0)
+      (command "_.DIM" "CENTER" '(25.0 20.0 0.0) "EXIT")
+      (sslength (ssget "_X" '((0 . "LINE"))))
+    `);
+    assert(r.formatted === '2', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2442-DIM-CENTER', 'DIM CENTER draws crossed center mark lines'));
+
+  test('Ref:DeepIter2443', 'Classic DIM SAVE and RESTORE create and activate dimension styles', async () => {
+    const r = await evalStr(`
+      (command "_.DIM" "SAVE" "DIM2443" "EXIT")
+      (command "_.DIM1" "RESTORE" "DIM2443")
+      (list (not (null (tblsearch "DIMSTYLE" "DIM2443"))) (getvar "DIMSTYLE"))
+    `);
+    assert(r.formatted === '(T "DIM2443")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2443-DIM-SAVE-RESTORE', 'DIM SAVE and RESTORE manage DIMSTYLE records'));
+
+  test('Ref:DeepIter2444', 'Official AutoCAD OLEQUALITY, OLEHIDE, and OLESTARTUP sysvars get/set via setvar and command', async () => {
+    const r = await evalStr(`
+      (setq q0 (getvar "OLEQUALITY") h0 (getvar "OLEHIDE") s0 (getvar "OLESTARTUP"))
+      (command "_.OLEQUALITY" 2)
+      (setvar "OLEHIDE" 1)
+      (setvar "OLESTARTUP" 1)
+      (list q0 h0 s0 (getvar "OLEQUALITY") (getvar "OLEHIDE") (getvar "OLESTARTUP"))
+    `);
+    assert(r.formatted === '(3 0 0 2 1 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2444-OLE-SYSVARS', 'OLEQUALITY, OLEHIDE, OLESTARTUP system variables'));
+
+  test('Ref:DeepIter2445', 'nentselp returns 4-element list with 4x4 transform matrix and 2-level nested parent INSERT chain', async () => {
+    const db = new DrawingDatabase();
+    const inner = db.ensureBlock('INNER2445', [0, 0, 0]);
+    const ln = db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [4, 0, 0]]], { inBlockDef: true });
+    inner.entities.push(ln);
+    const outer = db.ensureBlock('OUTER2445', [0, 0, 0]);
+    const inIns = db.addEntity([[0, 'INSERT'], [8, '0'], [2, 'INNER2445'], [10, [10, 5, 0]], [41, 1], [42, 1], [43, 1], [50, 0]], { inBlockDef: true });
+    outer.entities.push(inIns);
+    const outIns = db.addEntity([[0, 'INSERT'], [8, '0'], [2, 'OUTER2445'], [10, [100, 50, 0]], [41, 1], [42, 1], [43, 1], [50, 0]]);
+    const sess = new AutoLispSession({
+      db,
+      host: {
+        async prompt(req) {
+          if (req.kind === 'NENTSEL') return { id: ln.id, point: [112, 55, 0], parents: [inIns.id, outIns.id], nested: true };
+          return { empty: true };
+        }
+      }
+    });
+    const r = await sess.evaluator.evalSource(`
+      (setq sel (nentselp "Select nested block: "))
+      (setq mat (caddr sel) parents (last sel))
+      (list (length sel) (length mat) (length parents)
+            (cdr (assoc 2 (entget (car parents))))
+            (cdr (assoc 2 (entget (cadr parents))))
+            (equal (cadddr (car mat)) 110.0 1e-6)
+            (equal (cadddr (cadr mat)) 55.0 1e-6))
+    `, 'test');
+    assert(formatLisp(r) === '(4 4 2 "INNER2445" "OUTER2445" T T)', `Got ${formatLisp(r)}`);
+  }, ref('GUID-ITER2445-NENTSELP-NESTED-2LEVEL', 'nentselp 4-element nested block return with composed 4x4 matrix'));
+
+  test('Ref:DeepIter2446', 'Split-call DIM mode cancels cleanly on zero-arg (command) resetting CMDACTIVE to 0', async () => {
+    const r = await evalStr(`
+      (command "_.DIM")
+      (setq a1 (getvar "CMDACTIVE"))
+      (command)
+      (list a1 (getvar "CMDACTIVE"))
+    `);
+    assert(r.formatted === '(1 0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2446-DIM-CANCEL', 'Zero-arg (command) exits active split-call DIM mode'));
+
+  test('Ref:DeepIter2447', 'DIM mode chained HORIZONTAL + CONTINUE + EXIT creates two linear DIMENSION entities', async () => {
+    const r = await evalStr(`
+      (command "_.DIM" "HOR" '(0 0) '(10 0) '(5 3) "" "CON" '(25 0) "" "EXIT")
+      (sslength (ssget "_X" '((0 . "DIMENSION"))))
+    `);
+    assert(r.formatted === '2', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2447-DIM-HOR-CON', 'DIM HORIZONTAL + CONTINUE creates two DIMENSION entities'));
+
+  // Batch 84b (Hour 46 Wave 12b): CONVERTPOLY 2D-only guard (never converts 3D POLYLINEs), QDIM DXF 11 + bit-32, CAL tang/sqr/exp10
+  test('Ref:DeepIter2448', 'CONVERTPOLY Light converts heavy 2D POLYLINE in-place preserving handle while leaving 3D POLYLINE (70=8) untouched', async () => {
+    const r = await evalStr(`
+      (entmake '((0 . "POLYLINE") (8 . "0") (66 . 1) (70 . 0) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "VERTEX") (8 . "0") (70 . 0) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "VERTEX") (8 . "0") (70 . 0) (10 10.0 0.0 0.0)))
+      (entmake '((0 . "SEQEND") (8 . "0")))
+      (setq e2d (entlast) h2d (cdr (assoc 5 (entget e2d))))
+      (entmake '((0 . "POLYLINE") (8 . "0") (66 . 1) (70 . 8) (10 0.0 0.0 0.0)))
+      (entmake '((0 . "VERTEX") (8 . "0") (70 . 32) (10 0.0 0.0 1.0)))
+      (entmake '((0 . "VERTEX") (8 . "0") (70 . 32) (10 10.0 0.0 5.0)))
+      (entmake '((0 . "SEQEND") (8 . "0")))
+      (setq e3d (entlast))
+      (vl-cmdf "_.CONVERTPOLY" "L" e2d e3d "")
+      (list
+        (cdr (assoc 0 (entget e2d)))
+        (= h2d (cdr (assoc 5 (entget e2d))))
+        (cdr (assoc 100 (member (assoc 8 (entget e2d)) (entget e2d))))
+        (cdr (assoc 0 (entget e3d)))
+        (cdr (assoc 100 (member (assoc 8 (entget e3d)) (entget e3d))))
+      )
+    `);
+    assert(r.formatted === '("LWPOLYLINE" T "AcDbPolyline" "POLYLINE" "AcDb3dPolyline")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2448-CONVERTPOLY-2D-ONLY', 'CONVERTPOLY Light converts 2D POLYLINE only, preserving handle and 3D POLYLINEs'));
+
+  test('Ref:DeepIter2449', 'QDIM continuous mode produces DIMENSION entities with DXF 11 text midpoint and DXF 70 bit 32', async () => {
+    const r = await evalStr(`
+      (setq l1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (setq l2 (entmakex '((0 . "LINE") (8 . "0") (10 10 0 0) (11 25 0 0))))
+      (command "_.QDIM" l1 l2 "" "C" '(12.5 5.0 0.0))
+      (setq d (entget (entlast)))
+      (list (cdr (assoc 0 d)) (not (null (assoc 11 d))) (cdr (assoc 70 d)) (equal (cdr (assoc 42 d)) 15.0 1e-6))
+    `);
+    assert(r.formatted === '("DIMENSION" T 32 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2449-QDIM-DXF11', 'QDIM continuous DIMENSION has DXF 11 midpoint and 70=32'));
+
+  test('Ref:DeepIter2450', 'QDIM ordinate mode emits DIMENSION with DXF 11 text midpoint and bit-32 unique-block flag', async () => {
+    const r = await evalStr(`
+      (setq p1 (entmakex '((0 . "POINT") (8 . "0") (10 8 0 0))))
+      (setq p2 (entmakex '((0 . "POINT") (8 . "0") (10 20 0 0))))
+      (command "_.QDIM" p1 p2 "" "O" '(14.0 10.0 0.0))
+      (setq d (entget (entlast)))
+      (list (cdr (assoc 0 d)) (not (null (assoc 11 d))) (= (logand (cdr (assoc 70 d)) 32) 32) (equal (cdr (assoc 42 d)) 20.0 1e-6))
+    `);
+    assert(r.formatted === '("DIMENSION" T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2450-QDIM-ORDINATE-DXF11', 'QDIM ordinate DIMENSION has DXF 11 and bit 32'));
+
+  test('Ref:DeepIter2451', 'CAL supports Autodesk tang(deg), sqr(x), exp10(x), asin(x), and acos(x)', async () => {
+    const r = await evalStr(`
+      (list
+        (equal (cal "tang(45)") 1.0 1e-6)
+        (equal (cal "sqr(7)") 49.0 1e-6)
+        (equal (cal "exp10(3)") 1000.0 1e-6)
+        (equal (cal "asin(0.5)") 30.0 1e-6)
+        (equal (cal "acos(0.5)") 60.0 1e-6)
+      )
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2451-CAL-TANG-SQR-EXP10', 'CAL tang, sqr, exp10, asin, acos functions'));
+
+  test('Ref:DeepIter2452', 'CONVERTPOLY Heavy and Light round-trip preserves vertices, closure flag, and entity handle', async () => {
+    const r = await evalStr(`
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 3) (70 . 1) (10 0.0 0.0) (10 10.0 0.0) (10 10.0 10.0))))
+      (setq h0 (cdr (assoc 5 (entget pl))))
+      (vl-cmdf "_.CONVERTPOLY" "H" pl "")
+      (setq tH (cdr (assoc 0 (entget pl))) hH (cdr (assoc 5 (entget pl))))
+      (vl-cmdf "_.CONVERTPOLY" "L" pl "")
+      (setq dL (entget pl))
+      (list tH (= h0 hH) (cdr (assoc 0 dL)) (= h0 (cdr (assoc 5 dL))) (cdr (assoc 70 dL)) (cdr (assoc 90 dL)))
+    `);
+    assert(r.formatted === '("POLYLINE" T "LWPOLYLINE" T 1 3)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2452-CONVERTPOLY-ROUNDTRIP', 'CONVERTPOLY Heavy<->Light preserves handle, vertices, and closure'));
+
+  test('Ref:DeepIter2453', 'DIMLINEAR, DIMALIGNED, DIMRADIUS, and DIMDIAMETER all emit DXF 11 text midpoint', async () => {
+    const r = await evalStr(`
+      (command "_.DIMLINEAR" '(0 0 0) '(10 0 0) '(5 4 0))
+      (setq h1 (not (null (assoc 11 (entget (entlast))))))
+      (command "_.DIMALIGNED" '(0 0 0) '(3 4 0) '(1.5 6 0))
+      (setq h2 (not (null (assoc 11 (entget (entlast))))))
+      (command "_.CIRCLE" '(20 0 0) 5.0)
+      (command "_.DIMRADIUS" '(25 0 0) '(28 0 0))
+      (setq h3 (not (null (assoc 11 (entget (entlast))))))
+      (command "_.DIMDIAMETER" '(25 0 0) '(30 0 0))
+      (setq h4 (not (null (assoc 11 (entget (entlast))))))
+      (list h1 h2 h3 h4)
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2453-DIM-DXF11-ALL', 'All dimension commands emit DXF 11 text midpoint'));
 }

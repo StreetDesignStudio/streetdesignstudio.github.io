@@ -17,8 +17,9 @@ const STREET_DXF = fs.readFileSync(path.join(LAB_ROOT, 'fixtures', 'street-plan.
 
 function createDb() {
   const db = hydrateFixtureDb(STREET_DXF, { name: 'street-plan.dxf' });
+  db.clockMs = new Date(2026, 11, 23, 14, 30, 0).getTime();
   db.addEntity([[0, 'CIRCLE'], [8, 'C-CURB'], [10, [60, 40, 0]], [40, 8.0]]);
-  db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 1], [13, [0, 0, 0]], [14, [20, 0, 0]], [10, [10, -5, 0]], [42, 20.0], [1, '']]);
+  db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 33], [13, [0, 0, 0]], [14, [20, 0, 0]], [10, [10, -5, 0]], [11, [10, -5, 0]], [42, 20.0], [1, '']]);
   return db;
 }
 
@@ -47,7 +48,10 @@ function createHost(db) {
       if (req.kind === 'GETINT') return { value: 2 };
       if (req.kind === 'GETANGLE' || req.kind === 'GETORIENT') return { value: 0.7853981633974483 };
       if (req.kind === 'GETKWORD') return req.initget?.keywords?.length ? { keyword: req.initget.keywords[0] } : { empty: true };
-      if (req.kind === 'GETSTRING') return { value: 'TEST' };
+      if (req.kind === 'GETSTRING') {
+        if (/\blayers?\b/i.test(req.prompt || '')) return { value: 'C-CURB' };
+        return { value: 'TEST' };
+      }
       return { empty: true };
     }
   };
