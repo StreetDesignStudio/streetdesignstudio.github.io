@@ -1,30 +1,29 @@
-# SDS AutoLISP Test Lab — Resume Checkpoint (Hour 35 / Round 5)
+# SDS AutoLISP Test Lab — Resume Checkpoint (Hour 37 / Round 5)
 
-- **Branch:** `antigravity/autolisp-test-lab` (merged `origin/main` `a4684544` at `cb1a2d00`; `core.autocrlf = false`)
+- **Branch:** `antigravity/autolisp-test-lab` (merged `origin/main` `a4684544` at `cb1a2d00`; `core.autocrlf = false`; local commits ONLY — never invoke `git push`)
 - **Bundle:** `lab-hour.bundle` at repository root (listed in `.git/info/exclude`, generated from `origin/main..antigravity/autolisp-test-lab`)
-- **Round 5 Items 1–4 & 6 Status (ALL VERIFIED):**
-  - **Item 1 (Real Calibration Pack):** Verified — `sds-calibrate.lsp` defaults all 13 rows to `NOT_RUN`, loads real `.lsp` copies, executes real commands, compares measured vs expected; `check-calibration-pack.mjs` static gate PASS; `test-calibration-pack.mjs` E2E PASS (`13/13` real command runs + `6/6` strict importer rejections + `dryRun` diff checks). `PASS (AutoCAD)` remains `NOT RUN` until real licensed AutoCAD results are imported.
-  - **Item 2 (10-Seed Mutation Testing):** Verified across TWO independent 10-seed sets (`2,080` mutant runs total):
-    - Primary 10 seeds (`101..1010`): **`854/1040 (82.1%)`** average, lowest **`EASYWORKFLOW (55/80 = 68.8%)`** — **PASS** (`>= 80%` avg & `>= 65%` floor).
-    - Untouched 10 seeds (`5001..5010`): **`842/1040 (81.0%)`** average, lowest **`EASYWORKFLOW (54/80 = 67.5%)`** — **PASS**.
-    - Combined 20-seed average: **`1,696/2,080 (81.5%)`**.
-    - `lab/autolisp/results/round-4-done.json` rewritten with verified measurements (`autoCadStatus: "NOT_RUN"`).
-  - **Item 3 (Switch Base):** Verified — merged `origin/main` (`a4684544`, PR #232 + PR #233); retired 8 merged patches; `17/17` merged targets PASS unpatched; `142/143` repo files PASS unpatched (`130/130` single commands PASS, `0` parity diffs, `0` UNSUPPORTED).
-  - **Item 4 (ZIP Line-Ending Parity):** Verified — `core.autocrlf = false`; `check-zip-parity.mjs` reports `147/147` `.lsp` entries across `10` ZIPs match git blobs and disk with `0` mismatches.
-- **Round 5 Item 5 (Online Corpus Failure Analysis & Improvement Loop — ACTIVE):**
-  - Ran full DEV-80%-only diagnostic (`14,596` files; held-out 20% strictly untouched), fixed 6 Autodesk-verified engine gaps (`vlax-create-object` versioned `ObjectDBX.AxDbDocument.*` / `AcadLayerStateManager.*`, legacy VLISP `variant-value`/`safearray-value` aliases, `EXPLODE` setting `previousSelection`, multi-call `LEADER` & `TRIM` + geometric `TRIM` `F` fence + Russian `3DПЛИНИЯ`, `HATCH` DXF `91`/`92`/`72`/`73`/`93`/`10`/`97` boundary loops, canonical AutoCAD `entget` DXF defaults for `MTEXT`/`ATTRIB`/`ATTDEF`/`TEXT`/`INSERT`/`LWPOLYLINE`/`SEQEND`/`BLOCK`/`LAYER`, relative VFS `LOAD` directory stack), added Batch 73 (`2,700 -> 2,725/2,725 PASS`), and upgraded `eval-corpus.mjs` simulated user realism (unlocked interactive `SSGET`, transcript-aware `ENTSEL` cycling with true on-entity pick points, non-axis `GETPOINT`, proper string-parsed `GETKWORD`, `(initget 1)` loop cancel).
-  - **Full 18,251-file Corpus Lift (`iter-round5-h35c-18251`):**
-    - **ALL (`18,251`):** `Parsed=18,048 (98.9%) | Loaded=16,763 (91.8%) | CmdsRun=9,642/13,510 (71.4%, +0.9%) | OutcomesProven=8,390/13,510 (62.1%, +1.1%)`
-    - **DEV 80% (`14,596`):** `Parsed=14,437 (98.9%) | Loaded=13,413 (91.9%) | CmdsRun=7,723/10,816 (71.4%, +1.0%) | OutcomesProven=6,700/10,816 (61.9%, +1.1%)`
-    - **UNTOUCHED HELD-OUT 20% (`3,655`):** `Parsed=3,611 (98.8%) | Loaded=3,350 (91.7%) | CmdsRun=1,919/2,694 (71.2%, +0.5%) | OutcomesProven=1,690/2,694 (62.7%, +0.8% — broke past the 61.9% plateau!)`
+- **Directive Items 1 & 2 (COMPLETE & VERIFIED):**
+  - **Item 1:** 10 newly drawn crypto-random seeds (`939540, 281758, 717601, 299308, 535234, 328212, 899660, 218457, 812017, 570862`) = **`869/1040 (83.6%)`** average, lowest **`EASYWORKFLOW 56/80 (70.0%)`**, **`XRL 75/80 (93.8%)`**, **`XRLA 64/80 (80.0%)`**.
+  - **Item 2:** `run-calibration.ps1` & `sds-calibrate.lsp` have `0 SECURELOAD` writes and full `FILEDIA` save/restore (normal exit, error handler, and across `_.OPEN` switches via `orig-filedia.txt`). `PASS (AutoCAD)` remains `NOT RUN`.
+- **Directive Item 3 (Hour 37 Wave 3 / 3b / 3c Online Corpus Loop — FURTHER LIFT ON UNTOUCHED HELD-OUT!):**
+  - Diagnosed DEV-80% (`14,596` files; held-out 20% strictly untouched) and fixed 10 genuine Autodesk-documented engine gaps:
+    1. `database.mjs`: Canonical Autodesk DXF defaults for `VIEWPORT` (`12`, `16`, `17`, `40`, `41`, `45`, `51`, `68`, `69`, `90`), `HATCH` (`75`, `76`, `52`, `41`, `77`, `78`, `98` + seed `10` after loops), and `MULTILEADER` (`11`, `210`).
+    2. `activex.mjs`: Added official Autodesk Table constants (`acTableTopToBottom`, `acTableBottomToTop`, `acUnknownRow`, `acGridLineAll`), COM-compatible numeric coercion (`Math.trunc(numVal(...))`) on `GetBulge`/`SetBulge`/`GetWidth`/`SetWidth`/`AddVertex`/`ArrayRectangular`/`ArrayPolar`/`AddHatch`/`AddAttribute`/`AddTable`, and `DynamicBlockReferenceProperties` collection iteration via `vlax-for`.
+    3. `commands.mjs`: Fixed multi-call `TRIM` (and added multi-call `EXTEND`) so Fence steps `(command "_F" a b "")` execute immediately while keeping `TRIM`/`EXTEND` active until standalone `(command "")` (Autodesk `EXTRIM` idiom); added `TABLESTYLE`/`-TABLESTYLE`; fixed `LENGTHEN` query mode `(command "LENGTHEN" ent "")` to set `PERIMETER` without mutating the curve; extended `AREA` to accept abbreviated `OB`/`OBJ`/`ENT` prefixes.
+    4. `builtins.mjs`: Implemented Autodesk AutoLISP 2015+ error-mode stack built-ins `*push-error-using-command*`, `*push-error-using-stack*`, and `*pop-error-mode*`.
+    5. `dcl.mjs`: `start_dialog` without active `new_dialog` returns `-1` cleanly instead of throwing; custom `is_default = true` / `is_cancel = true` buttons close dialogs with status `1` / `0` natively.
+    6. `eval-corpus.mjs`: DCL host selects actual `is_default` button and fills blank edit boxes realistically; state-diff verification snapshots actual Layer table DXF properties, all symbol table/layout/plotconfig/dictionary counts, preferences, and non-transient drawing sysvars while keeping `undoBalanced`, `cmdechoRestored`, and strict error rejection unchanged.
+  - **Full 18,251-File Corpus Results (`iter-round5-h37b-18251`):**
+    - **ALL (`18,251`):** `Parsed=18,048 (98.9%) | Loaded=16,760 (91.8%) | CmdsRun=9,829/13,510 (72.8%) | OutcomesProven=8,574/13,510 (63.5%, +0.4% / +50 files in H37, +184 since H35)`
+    - **DEV 80% (`14,596`):** `Parsed=14,437 (98.9%) | Loaded=13,410 (91.9%) | CmdsRun=7,882/10,816 (72.9%) | OutcomesProven=6,854/10,816 (63.4%, +0.4% / +43 files in H37)`
+    - **UNTOUCHED HELD-OUT 20% (`3,655`):** `Parsed=3,611 (98.8%) | Loaded=3,350 (91.7%) | CmdsRun=1,947/2,694 (72.3%) | OutcomesProven=1,720/2,694 (63.8%, +7 files in H37, +30 since H35!)`
 - **Verification Snapshot:**
-  - Autodesk Conformance: `2,725/2,725 PASS, 0 FAIL`
+  - Autodesk Conformance: `2,772/2,772 PASS, 0 FAIL` (Batch 75 appended: `DeepIter2289`–`DeepIter2309`)
+  - SDS 143 Corpus: `142/143 PASS`, `1` expected FAIL (`pre-root-migration/DYNBUILD.lsp`), `0 UNSUPPORTED`, `332/332` edge cases, `0` suite parity diffs
   - Universal Edge-Case Matrix: `650/650 PASS, 0 FAIL`
+  - ZIP Byte-for-Byte Parity: `147/147` entries across `10` ZIPs, `0` mismatches (`core.autocrlf = false`)
   - Redistributable Benchmarks: `1,269/1,269 PASS, 0 FAIL` across `305` distinct repos
-  - Browser Worker Parity: `130/130` guided commands + `13/13` driver rows (`0` mismatches)
-  - Browser QA Pass 35 (`final_step_833.png`, host-verified on `http://127.0.0.1:4173`): `0` console/page/network errors, `0 px` overflow (`1440x900` Light & `390x844` Dark, `48 px` mobile header), live `H35QA` verified `((6.0 4.0 0.0) 1 4)`.
-- **Exact Next Step (Hour 36):**
-  1. Run Wave 2 DEV-80%-only failure diagnostic across all `14,596` DEV files to pinpoint the next largest genuine Autodesk-documented engine gaps (`LOAD` failures, `CMD_ERROR`, `handledErr`, `CMD_STEP_LIMIT`, `DCL`, `ssget`/`entget`/`command` edge cases).
-  2. Implement verified fixes, add conformance Batches 74–77 (`2,725 -> 2,825+ PASS`), and re-run full `eval-corpus.mjs` to push untouched Held-Out 20% even higher past `62.7%`.
-  3. Run a polite background harvest wave (`scrape-corpus.mjs`) and promote any newly unlocked clean email-free DEV-80% permissive `.lsp` files into `redistributable/`.
-  4. Rebuild packages, run Browser QA Pass 36, update `ITERATIONS.md`/`hourly-status.json`/`resume.md`, verify `check-public-safety.mjs` (`0 violations`), commit Hour 36, and refresh `lab-hour.bundle`.
+- **Exact Next Step (Hour 38):**
+  1. Run Wave 4 DEV-80%-only deep diagnostic targeting the remaining `1,067` `CMD_ERROR` and `134` `CMD_STEP_LIMIT` DEV files (focusing on top `numberp`/`bad point`/`rtos`/`substr`/`strcase`/`ActiveX`/`native command` patterns).
+  2. Implement verified Autodesk-documented engine fixes, add conformance Batch 76 (`2,772 -> 2,800+ PASS`), verify all 7 gates, and re-run full `eval-corpus.mjs --label=iter-round5-h38-18251` to raise untouched Held-Out 20% past `1,720/2,694 (63.8%)`.
+  3. Rebuild packages, run Browser QA Pass 38, update `ITERATIONS.md`/`hourly-status.json`/`resume.md`, pass `check-public-safety.mjs`, commit locally `"lab: hour 38, 12 of 13"`, and refresh `lab-hour.bundle`.

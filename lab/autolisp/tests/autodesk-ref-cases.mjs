@@ -44055,4 +44055,488 @@ B") 2)
     `);
     assert(r.formatted === 'T', `Got ${r.formatted}`);
   }, ref('GUID-ITER2272-HATCH-CW-AREA', 'HATCH clockwise polygon returns positive Area'));
+
+  // =========================================================================
+  // Batch 74 Part 2 (Hour 36 Wave 2: SEQEND -2/330, DIMENSION defaults,
+  // NENTSELP 2-elem vs 4-elem, native OFFSET collapse, Dynamic Block
+  // ACAD_ENHANCEDBLOCK ext dict, support files & standard sysvars)
+  // =========================================================================
+  test('Ref:DeepIter2273', 'SEQEND entget emits DXF -2 and 330 pointing to parent INSERT ename (Autodesk DXF Ref)', async () => {
+    const r = await evalStr(`
+      (setq ins (entmakex '((0 . "INSERT") (8 . "0") (2 . "B2273") (10 0.0 0.0 0.0) (66 . 1))))
+      (entmakex '((0 . "ATTRIB") (8 . "0") (10 0.0 0.0 0.0) (40 . 2.0) (1 . "VAL") (2 . "TAG")))
+      (setq seq (entmakex '((0 . "SEQEND") (8 . "0"))))
+      (setq sd (entget seq))
+      (list (equal (cdr (assoc -2 sd)) ins) (equal (cdr (assoc 330 sd)) ins) (cdr (assoc 8 sd)))
+    `);
+    assert(r.formatted === '(T T "0")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2273-SEQEND-PARENT-REF', 'SEQEND DXF -2 and 330 parent ename'));
+
+  test('Ref:DeepIter2274', 'Classic (while (null (assoc -2 (setq ed (entget e)))) ...) ATTRIB loop terminates cleanly at SEQEND', async () => {
+    const r = await evalStr(`
+      (setq ins (entmakex '((0 . "INSERT") (8 . "0") (2 . "B2274") (10 0.0 0.0 0.0) (66 . 1))))
+      (entmakex '((0 . "ATTRIB") (8 . "0") (10 0.0 0.0 0.0) (40 . 2.0) (1 . "A1") (2 . "T1")))
+      (entmakex '((0 . "ATTRIB") (8 . "0") (10 0.0 3.0 0.0) (40 . 2.0) (1 . "A2") (2 . "T2")))
+      (entmakex '((0 . "SEQEND") (8 . "0")))
+      (setq a (entnext ins) vals nil)
+      (while (null (assoc -2 (setq ed (entget a))))
+        (setq vals (cons (cdr (assoc 1 ed)) vals) a (entnext a))
+      )
+      (list (reverse vals) (cdr (assoc 0 ed)) (equal (cdr (assoc -2 ed)) ins))
+    `);
+    assert(r.formatted === '(("A1" "A2") "SEQEND" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2274-SEQEND-ATTRIB-LOOP', 'AutoLISP (assoc -2) loop over INSERT ATTRIBs stops at SEQEND'));
+
+  test('Ref:DeepIter2275', 'SEQEND on heavy 2D POLYLINE also emits DXF -2 and 330 pointing to parent POLYLINE', async () => {
+    const r = await evalStr(`
+      (setq pl (entmakex '((0 . "POLYLINE") (8 . "0") (66 . 1) (70 . 0) (10 0 0 0))))
+      (entmakex '((0 . "VERTEX") (8 . "0") (10 0 0 0)))
+      (entmakex '((0 . "VERTEX") (8 . "0") (10 10 0 0)))
+      (setq sq (entmakex '((0 . "SEQEND") (8 . "0"))))
+      (list (equal (cdr (assoc -2 (entget sq))) pl) (equal (cdr (assoc 330 (entget sq))) pl))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2275-POLYLINE-SEQEND-REF', 'POLYLINE SEQEND emits -2 and 330 parent ename'));
+
+  test('Ref:DeepIter2276', 'DIMENSION entget emits canonical Autodesk defaults (3, 71, 50, 51, 52, 53, 210) when omitted', async () => {
+    const r = await evalStr(`
+      (setq d (entmakex '((0 . "DIMENSION") (8 . "0") (70 . 33) (13 0.0 0.0 0.0) (14 20.0 0.0 0.0) (10 10.0 -5.0 0.0))))
+      (setq ed (entget d))
+      (list (cdr (assoc 3 ed)) (cdr (assoc 71 ed)) (cdr (assoc 50 ed)) (cdr (assoc 51 ed)) (cdr (assoc 52 ed)) (cdr (assoc 53 ed)) (cdr (assoc 210 ed)))
+    `);
+    assert(r.formatted === '("Standard" 5 0.0 0.0 0.0 0.0 (0.0 0.0 1.0))', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2276-DIMENSION-DEFAULTS', 'DIMENSION entget canonical Autodesk defaults'));
+
+  test('Ref:DeepIter2277', 'DIMENSION entget preserves explicit non-zero DXF 50 rotation angle', async () => {
+    const r = await evalStr(`
+      (setq d (entmakex '((0 . "DIMENSION") (8 . "0") (70 . 32) (13 0.0 0.0 0.0) (14 10.0 10.0 0.0) (10 5.0 12.0 0.0) (50 . 1.5707963267948966))))
+      (equal (cdr (assoc 50 (entget d))) (/ pi 2.0) 1e-6)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2277-DIMENSION-EXPLICIT-50', 'DIMENSION entget keeps explicit DXF 50 rotation'));
+
+  test('Ref:DeepIter2278', 'nentselp returns 2-element list (ename pickpt) for non-nested top-level entity (Autodesk Ref)', async () => {
+    const r = await evalStr(`
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 20.0 0.0 0.0))))
+      (setq res (nentselp '(10.0 0.0 0.0)))
+      (list (= (length res) 2) (equal (car res) ln) (null (caddr res)))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2278-NENTSELP-TOPLEVEL-2ELEM', 'nentselp returns 2-element list for non-nested entity'));
+
+  test('Ref:DeepIter2279', 'nentselp returns 4-element list with 4x4 matrix and parent chain for nested block entity', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ms (vla-get-ModelSpace doc))
+      (setq b (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "NEST2279"))
+      (vla-AddLine b (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)))
+      (setq ins (vla-InsertBlock ms (vlax-3d-point '(50 25 0)) "NEST2279" 1.0 1.0 1.0 0.0))
+      (setq res (nentselp '(55 25 0)))
+      (list (= (length res) 4) (= (cdr (assoc 0 (entget (car res)))) "LINE") (= (length (caddr res)) 4) (= (length (cadddr res)) 1))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2279-NENTSELP-NESTED-4ELEM', 'nentselp returns 4-element list for nested block entity'));
+
+  test('Ref:DeepIter2280', 'nentselp sets ERRNO=7 on miss and ERRNO=52 on Enter', async () => {
+    const s = new AutoLispSession();
+    let step = 0;
+    s.host = {
+      async prompt() {
+        step++;
+        return step === 1 ? { empty: true } : { enter: true };
+      }
+    };
+    const r = await s.loadSource(`
+      (setvar "ERRNO" 0)
+      (setq a (nentselp "Pick1: "))
+      (setq e1 (getvar "ERRNO"))
+      (setq b (nentselp "Pick2: "))
+      (setq e2 (getvar "ERRNO"))
+      (list a e1 b e2)
+    `, 'nentselp-errno.lsp');
+    assert(formatLisp(r) === '(nil 7 nil 52)', `Got ${formatLisp(r)}`);
+  }, ref('GUID-ITER2280-NENTSELP-ERRNO', 'nentselp sets ERRNO 7 on miss and 52 on Enter'));
+
+  test('Ref:DeepIter2281', 'Native OFFSET command collapsing circle inward prints message cleanly without throwing AutoLISP error', async () => {
+    const s = new AutoLispSession();
+    const r = await s.loadSource(`
+      (setq c (entmakex '((0 . "CIRCLE") (8 . "0") (10 0.0 0.0 0.0) (40 . 5.0))))
+      (command "_.OFFSET" 10.0 c '(0.0 0.0 0.0) "")
+      (list (sslength (ssget "_X" '((0 . "CIRCLE")))) 'REACHED)
+    `, 'offset-collapse.lsp');
+    assert(formatLisp(r) === '(1 REACHED)', `Got ${formatLisp(r)}`);
+    assert(/Cannot offset/i.test(s.transcript), `Expected Cannot offset message, got: ${s.transcript}`);
+  }, ref('GUID-ITER2281-OFFSET-COLLAPSE-CLEAN', 'Native OFFSET inward collapse does not throw AutoLISP error'));
+
+  test('Ref:DeepIter2282', 'Native OFFSET command expanding circle outward still creates exact larger circle', async () => {
+    const r = await evalStr(`
+      (setq c (entmakex '((0 . "CIRCLE") (8 . "0") (10 0.0 0.0 0.0) (40 . 5.0))))
+      (command "_.OFFSET" 3.0 c '(20.0 0.0 0.0) "")
+      (equal (cdr (assoc 40 (entget (entlast)))) 8.0 1e-6)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2282-OFFSET-OUTWARD-EXACT', 'Native OFFSET outward expansion still succeeds'));
+
+  test('Ref:DeepIter2283', 'Dynamic block created via BEDIT/BPARAMETER Visibility exposes ACAD_ENHANCEDBLOCK & BLOCKVISIBILITYPARAMETER in ExtensionDictionary', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) blks (vla-get-Blocks doc))
+      (setq b (vla-Add blks (vlax-3d-point '(0 0 0)) "DYN2283"))
+      (vla-AddCircle b (vlax-3d-point '(0 0 0)) 4.0)
+      (command "_.BEDIT" "DYN2283")
+      (command "_.BPARAMETER" "V" '(0 5 0))
+      (command "_.BSAVE")
+      (command "_.BCLOSE")
+      (setq blkDef (vla-Item blks "DYN2283"))
+      (setq hasExt (= :vlax-true (vla-get-HasExtensionDictionary blkDef)))
+      (setq extEn (vlax-vla-object->ename (vla-GetExtensionDictionary blkDef)))
+      (setq grp (dictsearch extEn "ACAD_ENHANCEDBLOCK"))
+      (setq visName
+        (vl-some
+          '(lambda (p)
+             (if (and (= 360 (car p)) (= "BLOCKVISIBILITYPARAMETER" (cdr (assoc 0 (entget (cdr p))))))
+               (cdr (assoc 301 (entget (cdr p))))))
+          grp))
+      (list (= :vlax-true (vla-get-IsDynamicBlock blkDef)) hasExt visName)
+    `);
+    assert(r.formatted === '(T T "Visibility1")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2283-DYNBLK-EXTDICT-VISIBILITY', 'Dynamic block exposes ACAD_ENHANCEDBLOCK BLOCKVISIBILITYPARAMETER in ExtensionDictionary'));
+
+  test('Ref:DeepIter2284', 'Dynamic block Rotation + Linear parameters appear in ACAD_ENHANCEDBLOCK DXF 360 entries with DXF 301 names', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) blks (vla-get-Blocks doc))
+      (setq b (vla-Add blks (vlax-3d-point '(0 0 0)) "DYN2284"))
+      (vla-AddLine b (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)))
+      (command "_.BEDIT" "DYN2284")
+      (command "_.BPARAMETER" "R" '(0 0 0) 5.0 0.0)
+      (command "_.BPARAMETER" "L" '(0 0 0) '(10 0 0) '(5 2 0))
+      (command "_.BSAVE")
+      (command "_.BCLOSE")
+      (setq blkDef (vla-Item blks "DYN2284"))
+      (setq grp (dictsearch (vlax-vla-object->ename (vla-GetExtensionDictionary blkDef)) "ACAD_ENHANCEDBLOCK"))
+      (setq pTypes (vl-remove nil (mapcar '(lambda (p) (if (= 360 (car p)) (list (cdr (assoc 0 (entget (cdr p)))) (cdr (assoc 301 (entget (cdr p))))))) grp)))
+      pTypes
+    `);
+    assert(r.formatted === '(("BLOCKROTATIONPARAMETER" "Angle1") ("BLOCKLINEARPARAMETER" "Distance1"))', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2284-DYNBLK-EXTDICT-ROT-LIN', 'Dynamic block ACAD_ENHANCEDBLOCK exposes Rotation & Linear params'));
+
+  test('Ref:DeepIter2285', 'Standard AutoCAD Support fonts and plot style tables resolve via findfile in VFS', async () => {
+    const r = await evalStr(`
+      (list (not (null (findfile "txt.shx")))
+            (not (null (findfile "romans.shx")))
+            (not (null (findfile "simplex.shx")))
+            (not (null (findfile "acad.fmp")))
+            (not (null (findfile "monochrome.ctb")))
+            (not (null (findfile "acad.ctb"))))
+    `);
+    assert(r.formatted === '(T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2285-VFS-SUPPORT-FILES', 'Standard AutoCAD Support fonts and CTB files resolve via findfile'));
+
+  test('Ref:DeepIter2286', 'Documented AutoCAD system variables CIRCLERAD, PLIMMIN, PLIMMAX, EXTNAMES, XFADECTL, SNAPISOPAIR, FONTMAP, VPMAXSTATE are readable', async () => {
+    const r = await evalStr(`
+      (list (numberp (getvar "CIRCLERAD"))
+            (listp (getvar "PLIMMIN"))
+            (listp (getvar "PLIMMAX"))
+            (= (getvar "EXTNAMES") 1)
+            (numberp (getvar "XFADECTL"))
+            (= (getvar "SNAPISOPAIR") 0)
+            (= (getvar "FONTMAP") "acad.fmp")
+            (= (getvar "VPMAXSTATE") 0))
+    `);
+    assert(r.formatted === '(T T T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2286-STD-SYSVARS', 'Documented AutoCAD sysvars CIRCLERAD..VPMAXSTATE'));
+
+  test('Ref:DeepIter2287', 'LM:getvisibilityparametername pattern returns Visibility1 end-to-end on dynamic INSERT reference', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) blks (vla-get-Blocks doc) ms (vla-get-ModelSpace doc))
+      (setq b (vla-Add blks (vlax-3d-point '(0 0 0)) "DYN2287"))
+      (vla-AddLine b (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0)))
+      (command "_.BEDIT" "DYN2287")
+      (command "_.BPARAMETER" "V" '(0 2 0))
+      (command "_.BSAVE")
+      (command "_.BCLOSE")
+      (setq ref (vla-InsertBlock ms (vlax-3d-point '(10 10 0)) "DYN2287" 1.0 1.0 1.0 0.0))
+      (setq bdef (vla-Item (vla-get-Blocks (vla-get-Document ref)) (vla-get-EffectiveName ref)))
+      (if (and (= :vlax-true (vla-get-IsDynamicBlock bdef))
+               (= :vlax-true (vla-get-HasExtensionDictionary bdef))
+               (setq vEn (vl-some '(lambda (p) (if (and (= 360 (car p)) (= "BLOCKVISIBILITYPARAMETER" (cdr (assoc 0 (entget (cdr p)))))) (cdr p)))
+                                  (dictsearch (vlax-vla-object->ename (vla-GetExtensionDictionary bdef)) "ACAD_ENHANCEDBLOCK"))))
+          (cdr (assoc 301 (entget vEn))))
+    `);
+    assert(r.formatted === '"Visibility1"', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2287-LM-GETVISIBILITYPARAM', 'Lee Mac LM:getvisibilityparametername pattern works natively'));
+
+  test('Ref:DeepIter2288', 'vlax-vla-object->ename converts DICTIONARY, LAYOUT, TEXTSTYLE, LINETYPE, DIMSTYLE, MODELSPACE to valid enames', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (list (= (type (vlax-vla-object->ename (vla-get-Dictionaries doc))) 'ENAME)
+            (= (type (vlax-vla-object->ename (vla-get-ActiveLayout doc))) 'ENAME)
+            (= (type (vlax-vla-object->ename (vla-get-ActiveTextStyle doc))) 'ENAME)
+            (= (type (vlax-vla-object->ename (vla-get-ActiveLinetype doc))) 'ENAME)
+            (= (type (vlax-vla-object->ename (vla-get-ActiveDimStyle doc))) 'ENAME)
+            (= (type (vlax-vla-object->ename (vla-get-ModelSpace doc))) 'ENAME))
+    `);
+    assert(r.formatted === '(T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2288-VLA-TO-ENAME-ALL-KINDS', 'vlax-vla-object->ename supports all DB table/dict/layout/space VLA objects'));
+
+  // =========================================================================
+  // Batch 75 (Hour 37 Wave 3: VIEWPORT/HATCH/MULTILEADER DXF defaults,
+  // ActiveX COM numeric coercion, Table constants, multi-call TRIM/EXTEND
+  // Fence loop, TABLESTYLE cmd, *push-error-using-command*/*pop-error-mode*,
+  // DCL start_dialog without active new_dialog, DynamicBlockReferenceProperties)
+  // =========================================================================
+  test('Ref:DeepIter2289', 'VIEWPORT entget emits canonical Autodesk DXF defaults (12, 16, 17, 40, 41, 45, 51, 68, 69, 90)', async () => {
+    const r = await evalStr(`
+      (setq vp (entmakex '((0 . "VIEWPORT") (8 . "0") (10 5.0 5.0 0.0) (40 . 12.0) (41 . 8.0))))
+      (setq ed (entget vp))
+      (list (cdr (assoc 12 ed)) (cdr (assoc 16 ed)) (cdr (assoc 17 ed)) (cdr (assoc 45 ed)) (cdr (assoc 51 ed)) (cdr (assoc 69 ed)) (cdr (assoc 90 ed)))
+    `);
+    assert(r.formatted === '((0.0 0.0 0.0) (0.0 0.0 1.0) (0.0 0.0 0.0) 100.0 0.0 2 0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2289-VIEWPORT-DXF-DEFAULTS', 'VIEWPORT entget canonical Autodesk defaults'));
+
+  test('Ref:DeepIter2290', 'PCS2WCS viewport transform pattern runs cleanly on minimal VIEWPORT without nil arithmetic errors', async () => {
+    const r = await evalStr(`
+      (setq vp (entmakex '((0 . "VIEWPORT") (8 . "0") (10 10.0 10.0 0.0) (40 . 20.0) (41 . 10.0) (45 . 50.0))))
+      (setq ed (entget vp))
+      (setq ang (- (cdr (assoc 51 ed))) scl (/ (cdr (assoc 45 ed)) (cdr (assoc 41 ed))) nor (cdr (assoc 16 ed)))
+      (list (equal ang 0.0 1e-6) (equal scl 5.0 1e-6) (equal nor '(0.0 0.0 1.0) 1e-6))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2290-VIEWPORT-PCS2WCS-CALC', 'PCS2WCS viewport math using VIEWPORT DXF defaults'));
+
+  test('Ref:DeepIter2291', 'HATCH entget emits canonical DXF 75, 76, 52, 41, 77, 78, 98 and seed point after boundary loops', async () => {
+    const r = await evalStr(`
+      (setq h (entmakex '((0 . "HATCH") (8 . "0") (2 . "SOLID") (70 . 1) (91 . 1) (92 . 2) (72 . 0) (73 . 1) (93 . 4)
+                          (10 0.0 0.0) (10 10.0 0.0) (10 10.0 10.0) (10 0.0 10.0) (97 . 0))))
+      (setq ed (entget h))
+      (list (cdr (assoc 75 ed)) (cdr (assoc 76 ed)) (cdr (assoc 98 ed))
+            (not (null (member (assoc 75 ed) (member (assoc 92 ed) ed))))
+            (not (null (member (assoc 98 ed) (member (assoc 75 ed) ed)))))
+    `);
+    assert(r.formatted === '(0 1 1 T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2291-HATCH-DXF-ORDER-DEFAULTS', 'HATCH entget DXF 75/76/98 defaults in canonical order'));
+
+  test('Ref:DeepIter2292', 'MULTILEADER entget emits default DXF 11 dogleg direction vector and 210 normal', async () => {
+    const r = await evalStr(`
+      (setq ml (entmakex '((0 . "MULTILEADER") (8 . "0") (10 0.0 0.0 0.0) (12 10.0 5.0 0.0) (304 . "NOTE"))))
+      (setq ed (entget ml))
+      (list (cdr (assoc 11 ed)) (cdr (assoc 210 ed)))
+    `);
+    assert(r.formatted === '((1.0 0.0 0.0) (0.0 0.0 1.0))', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2292-MULTILEADER-DXF-11-DEFAULT', 'MULTILEADER entget DXF 11 default'));
+
+  test('Ref:DeepIter2293', 'vla-GetBulge and vla-SetBulge accept whole-number REAL index from vlax-curve-getStartParam (COM coercion)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 2) (70 . 0) (10 0.0 0.0) (42 . 0.0) (10 10.0 0.0))))
+      (setq obj (vlax-ename->vla-object pl))
+      (setq sp (vlax-curve-getStartParam obj))
+      (vla-SetBulge obj sp 0.5)
+      (equal (vla-GetBulge obj sp) 0.5 1e-6)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2293-VLA-GETBULGE-REAL-INDEX', 'ActiveX GetBulge/SetBulge coerce REAL index like COM'));
+
+  test('Ref:DeepIter2294', 'vla-SetWidth, vla-GetWidth, and vla-AddVertex accept REAL indices via ActiveX COM coercion', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 2) (70 . 0) (10 0.0 0.0) (10 10.0 0.0))))
+      (setq obj (vlax-ename->vla-object pl))
+      (vla-SetWidth obj 0.0 1.5 2.5)
+      (vla-GetWidth obj 0.0 'sw 'ew)
+      (vla-AddVertex obj 2.0 (vlax-2d-point '(20.0 0.0)))
+      (list (equal sw 1.5 1e-6) (equal ew 2.5 1e-6) (= (cdr (assoc 90 (entget pl))) 3))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2294-VLA-WIDTH-ADDVERTEX-REAL-INDEX', 'ActiveX SetWidth/GetWidth/AddVertex coerce REAL indices'));
+
+  test('Ref:DeepIter2295', 'vla-AddTable, vla-AddHatch, vla-ArrayRectangular, and vla-ArrayPolar accept REAL integer counts (COM coercion)', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tbl (vla-AddTable ms (vlax-3d-point '(0 0 0)) 3.0 2.0 2.0 5.0))
+      (setq ln (vla-AddLine ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(2 0 0))))
+      (setq arr (vla-ArrayRectangular ln 2.0 2.0 1.0 5.0 5.0 0.0))
+      (list (= (vla-get-Rows tbl) 3) (= (vla-get-Columns tbl) 2) (= (length (vlax-safearray->list (vlax-variant-value arr))) 3))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2295-VLA-TABLE-ARRAY-REAL-COUNTS', 'ActiveX AddTable/ArrayRectangular coerce REAL counts'));
+
+  test('Ref:DeepIter2296', 'Autodesk ActiveX Table constants acTableTopToBottom, acTableBottomToTop, acUnknownRow, acGridLineAll are defined', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (list acTableTopToBottom acTableBottomToTop acUnknownRow acGridLineAll acDataRow acTitleRow acHeaderRow)
+    `);
+    assert(r.formatted === '(0 1 0 63 1 2 4)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2296-ACTIVEX-TABLE-CONSTANTS', 'Autodesk ActiveX Table constants'));
+
+  test('Ref:DeepIter2297', 'TABLESTYLE command sets CTABLESTYLE cleanly via _S option', async () => {
+    const r = await evalStr(`
+      (command "_.TABLESTYLE" "_S" "MyCustomTableStyle" "")
+      (getvar "CTABLESTYLE")
+    `);
+    assert(r.formatted === '"MyCustomTableStyle"', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2297-TABLESTYLE-CMD', 'TABLESTYLE _S sets CTABLESTYLE'));
+
+  test('Ref:DeepIter2298', 'Multi-call TRIM stays active across multiple ("_F" a b "") Fence steps (Autodesk EXTRIM idiom) until standalone (command "")', async () => {
+    const r = await evalStr(`
+      (setq cut (entmakex '((0 . "LINE") (8 . "0") (10 5.0 -5.0 0.0) (11 5.0 15.0 0.0))))
+      (setq l1  (entmakex '((0 . "LINE") (8 . "0") (10 0.0 2.0 0.0) (11 10.0 2.0 0.0))))
+      (setq l2  (entmakex '((0 . "LINE") (8 . "0") (10 0.0 8.0 0.0) (11 10.0 8.0 0.0))))
+      (command "_.TRIM" cut "")
+      (setq activeAfterEdge (getvar "CMDACTIVE"))
+      (command "_F" '(7.0 0.0 0.0) '(7.0 4.0 0.0) "")
+      (setq activeAfterF1 (getvar "CMDACTIVE"))
+      (command "_F" '(7.0 6.0 0.0) '(7.0 10.0 0.0) "")
+      (setq activeAfterF2 (getvar "CMDACTIVE"))
+      (command "")
+      (setq activeAfterEnd (getvar "CMDACTIVE"))
+      (list activeAfterEdge activeAfterF1 activeAfterF2 activeAfterEnd
+            (equal (cdr (assoc 11 (entget l1))) '(5.0 2.0 0.0) 1e-6)
+            (equal (cdr (assoc 11 (entget l2))) '(5.0 8.0 0.0) 1e-6))
+    `);
+    assert(r.formatted === '(1 1 1 0 T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2298-TRIM-MULTICALL-FENCE-EXTRIM', 'Multi-call TRIM persists across multiple Fence calls until (command "")'));
+
+  test('Ref:DeepIter2299', 'Multi-call EXTEND stays active across cutting edges and closes cleanly on standalone (command "")', async () => {
+    const r = await evalStr(`
+      (setq bnd (entmakex '((0 . "LINE") (8 . "0") (10 20.0 -5.0 0.0) (11 20.0 15.0 0.0))))
+      (setq l1  (entmakex '((0 . "LINE") (8 . "0") (10 0.0 5.0 0.0) (11 10.0 5.0 0.0))))
+      (command "_.EXTEND" bnd "")
+      (setq act1 (getvar "CMDACTIVE"))
+      (command (list l1 '(9.0 5.0 0.0)) "")
+      (setq act2 (getvar "CMDACTIVE"))
+      (list act1 act2 (equal (cdr (assoc 11 (entget l1))) '(20.0 5.0 0.0) 1e-6))
+    `);
+    assert(r.formatted === '(1 0 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2299-EXTEND-MULTICALL', 'Multi-call EXTEND stretches line to boundary and clears CMDACTIVE'));
+
+  test('Ref:DeepIter2300', '*push-error-using-command*, *push-error-using-stack*, and *pop-error-mode* manage error mode stack per Autodesk 2015+ Ref', async () => {
+    const r = await evalStr(`
+      (setq a (*push-error-using-command*))
+      (setq b (*push-error-using-stack*))
+      (setq p1 (*pop-error-mode*))
+      (setq p2 (*pop-error-mode*))
+      (setq p3 (*pop-error-mode*))
+      (list a b p1 p2 p3)
+    `);
+    assert(r.formatted === '(T T T T nil)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2300-ERROR-MODE-STACK', '*push-error-using-command*/*push-error-using-stack*/*pop-error-mode*'));
+
+  test('Ref:DeepIter2301', 'start_dialog called without active new_dialog returns -1 cleanly instead of crashing routine', async () => {
+    const r = await evalStr(`
+      (setq dcl (load_dialog "nonexistent_2301.dcl"))
+      (setq ok (new_dialog "missing" dcl))
+      (setq rc (start_dialog))
+      (list dcl ok rc)
+    `);
+    assert(r.formatted === '(-1 nil -1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2301-START-DIALOG-INACTIVE', 'start_dialog without active new_dialog returns -1 cleanly'));
+
+  test('Ref:DeepIter2302', 'AcDbBlockReference.DynamicBlockReferenceProperties iterates DYNPROP entries via vlax-for', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) blks (vla-get-Blocks doc) ms (vla-get-ModelSpace doc))
+      (setq b (vla-Add blks (vlax-3d-point '(0 0 0)) "DYN2302"))
+      (vla-AddLine b (vlax-3d-point '(0 0 0)) (vlax-3d-point '(10 0 0)))
+      (command "_.BEDIT" "DYN2302")
+      (command "_.BPARAMETER" "V" '(0 3 0))
+      (command "_.BSAVE")
+      (command "_.BCLOSE")
+      (setq ins (vla-InsertBlock ms (vlax-3d-point '(0 0 0)) "DYN2302" 1.0 1.0 1.0 0.0))
+      (setq names nil)
+      (vlax-for dp (vlax-get-property ins 'DynamicBlockReferenceProperties)
+        (setq names (cons (vla-get-PropertyName dp) names))
+      )
+      (not (null (member "Visibility1" names)))
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2302-DYNBLK-REF-PROPS-VLAXFOR', 'DynamicBlockReferenceProperties collection iterates via vlax-for'));
+
+  test('Ref:DeepIter2303', 'CreateTableStyle ActiveX workflow (AddObject AcDbTableStyle + FlowDirection + SetAlignment + SetBackgroundColor + TABLESTYLE) completes cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq dict (vla-Item (vla-get-Dictionaries doc) "ACAD_TABLESTYLE"))
+      (setq ts (vla-AddObject dict "TS2303" "AcDbTableStyle"))
+      (vla-put-Name ts "TS2303")
+      (vla-put-FlowDirection ts acTableTopToBottom)
+      (vla-SetAlignment ts (+ acDataRow acTitleRow) acMiddleCenter)
+      (command "_.TABLESTYLE" "_S" "TS2303" "")
+      (list (vla-get-Name ts) (getvar "CTABLESTYLE"))
+    `);
+    assert(r.formatted === '("TS2303" "TS2303")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2303-CREATETABLESTYLE-E2E', 'Full ActiveX AcDbTableStyle creation + TABLESTYLE command'));
+
+  test('Ref:DeepIter2304', 'Multi-call 3DPOLY across separate (command) calls creates polyline with all vertices', async () => {
+    const r = await evalStr(`
+      (command "_.3DPOLY")
+      (command '(0.0 0.0 1.0))
+      (command '(10.0 0.0 2.0))
+      (command '(10.0 10.0 3.0))
+      (command "")
+      (setq e (entlast))
+      (list (cdr (assoc 0 (entget e))) (cdr (assoc 90 (entget e))))
+    `);
+    assert(r.formatted === '("LWPOLYLINE" 3)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2304-3DPOLY-MULTICALL', 'Multi-call 3DPOLY across separate (command) calls'));
+
+  test('Ref:DeepIter2305', 'HATCH merge idiom using (member (assoc 92 ...) ...) -> (assoc 75 ...) -> (assoc 98 ...) succeeds cleanly', async () => {
+    const r = await evalStr(`
+      (setq h1 (entmakex '((0 . "HATCH") (8 . "0") (2 . "SOLID") (70 . 1) (91 . 1) (92 . 2) (72 . 0) (73 . 1) (93 . 4)
+                           (10 0.0 0.0) (10 5.0 0.0) (10 5.0 5.0) (10 0.0 5.0) (97 . 0))))
+      (setq ed (entget h1))
+      (setq seg (member (assoc 92 ed) ed))
+      (setq loopOnly (reverse (cdr (member (assoc 75 seg) (reverse seg)))))
+      (setq nSeeds (cdr (assoc 98 ed)))
+      (list (> (length loopOnly) 4) (= nSeeds 1))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2305-HATCH-MERGE-IDIOM', 'HATCH DXF slice between 92, 75, and 98 works like AutoCAD'));
+
+  test('Ref:DeepIter2306', 'LENGTHEN query mode (command "LENGTHEN" ent "") sets PERIMETER sysvar without mutating ARC/LINE', async () => {
+    const r = await evalStr(`
+      (setq a (entmakex '((0 . "ARC") (8 . "0") (10 0.0 0.0 0.0) (40 . 10.0) (50 . 0.0) (51 . 1.5707963267948966))))
+      (command-s "_.LENGTHEN" a "")
+      (setq p (getvar "PERIMETER"))
+      (list (equal p (* 5.0 pi) 1e-4) (equal (cdr (assoc 51 (entget a))) (/ pi 2.0) 1e-6))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2306-LENGTHEN-QUERY-PERIMETER', 'LENGTHEN query mode sets PERIMETER without mutating curve'));
+
+  test('Ref:DeepIter2307', 'AREA command accepts abbreviated "OB" / "OBJ" / "ENT" prefixes and sets AREA and PERIMETER', async () => {
+    const r = await evalStr(`
+      (setq pl (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 4) (70 . 1) (10 0.0 0.0) (10 6.0 0.0) (10 6.0 4.0) (10 0.0 4.0))))
+      (command "_.AREA" "OB" pl "")
+      (list (equal (getvar "AREA") 24.0 1e-6) (equal (getvar "PERIMETER") 20.0 1e-6))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2307-AREA-OB-PREFIX', 'AREA OB prefix computes AREA and PERIMETER'));
+
+  test('Ref:DeepIter2308', 'LENGTHEN DE/T modification mode still modifies LINE length accurately', async () => {
+    const r = await evalStr(`
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 10.0 0.0 0.0))))
+      (command "_.LENGTHEN" "_DE" 5.0 ln "")
+      (equal (distance (cdr (assoc 10 (entget ln))) (cdr (assoc 11 (entget ln)))) 15.0 1e-6)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2308-LENGTHEN-DELTA-MODIFY', 'LENGTHEN _DE still modifies LINE length'));
+
+  test('Ref:DeepIter2309', 'DCL custom button with is_default=true closes dialog with status 1 even without explicit action_tile', async () => {
+    const sess = new AutoLispSession({ db: new DrawingDatabase() });
+    sess.vfs.writeFile('C:\\SDS_VFS\\WORK\\dlg2309.dcl',
+      'd2309 : dialog { label = "Custom"; : button { key = "btn_go"; label = "Go"; is_default = true; } : button { key = "btn_no"; label = "No"; is_cancel = true; } }');
+    sess.host = { async prompt() { return { actionKey: 'btn_go', tileValues: {} }; } };
+    const r = await sess.loadSource(`
+      (setq id (load_dialog "dlg2309.dcl"))
+      (new_dialog "d2309" id)
+      (setq rc (start_dialog))
+      (unload_dialog id)
+      rc
+    `, 'dcl2309.lsp');
+    assert(formatLisp(r) === '1', `Got ${formatLisp(r)}`);
+  }, ref('GUID-ITER2309-DCL-CUSTOM-ISDEFAULT-BTN', 'DCL custom is_default button exits dialog with status 1'));
 }

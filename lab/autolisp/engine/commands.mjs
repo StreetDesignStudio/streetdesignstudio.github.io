@@ -685,14 +685,52 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       return isCmdf ? T_SYM : NIL;
     }
-    if (session.activeCommand.name === 'TRIM') {
+    if (session.activeCommand.name === 'TRIM' || session.activeCommand.name === 'EXTEND') {
+      const cmdNm = session.activeCommand.name;
+      // Standalone (command "") closes active TRIM/EXTEND cleanly
+      if (resolvedArgs.length === 1 && isEmptyStr(resolvedArgs[0])) {
+        const pending = session.activeCommand.args;
+        const ranStep = !!session.activeCommand.ranStep;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        if (!ranStep && pending.length > 0) {
+          return executeNativeCommand(session, [makeStr(`_.${cmdNm}`), ...pending, makeStr('')], isCmdf);
+        }
+        return isCmdf ? T_SYM : NIL;
+      }
+      // If cutting/boundary edges were already terminated ("" present in session.activeCommand.args)
+      // and this call passes a Fence sub-option ("_F" pt1 pt2 ""), execute that fence step immediately
+      // while keeping TRIM/EXTEND active until the caller sends the final (command "")!
+      const edgesDone = session.activeCommand.args.some(isEmptyStr);
+      const firstTok = normToken(resolvedArgs[0]);
+      const isFenceCall = edgesDone && (firstTok === 'F' || firstTok === 'FENCE');
+      if (isFenceCall) {
+        const trailingEmpties = resolvedArgs.length >= 2 && isEmptyStr(resolvedArgs[resolvedArgs.length - 1]) && isEmptyStr(resolvedArgs[resolvedArgs.length - 2]);
+        const cutArgs = session.activeCommand.args;
+        const stepArgs = trailingEmpties ? resolvedArgs.slice(0, -1) : resolvedArgs;
+        const saved = session.activeCommand;
+        session.activeCommand = null;
+        try {
+          await executeNativeCommand(session, [makeStr(`_.${cmdNm}`), ...cutArgs, ...stepArgs, makeStr('')], isCmdf);
+        } finally {
+          if (trailingEmpties) {
+            session.activeCommand = null;
+            db.setSysvar('CMDACTIVE', 0);
+          } else {
+            saved.ranStep = true;
+            session.activeCommand = saved;
+            db.setSysvar('CMDACTIVE', 1);
+          }
+        }
+        return isCmdf ? T_SYM : NIL;
+      }
       session.activeCommand.args.push(...resolvedArgs);
       const empties = session.activeCommand.args.filter(isEmptyStr).length;
-      if (empties >= 2 || (resolvedArgs.length === 1 && isEmptyStr(resolvedArgs[0]))) {
+      if (empties >= 2) {
         const fullArgs = session.activeCommand.args;
         session.activeCommand = null;
         db.setSysvar('CMDACTIVE', 0);
-        return executeNativeCommand(session, [makeStr('_.TRIM'), ...fullArgs], isCmdf);
+        return executeNativeCommand(session, [makeStr(`_.${cmdNm}`), ...fullArgs], isCmdf);
       }
       return isCmdf ? T_SYM : NIL;
     }
@@ -854,8 +892,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
-  if (cmdName === 'TRIM' && (args.length === 0 || (args.length >= 2 && isEmptyStr(args[args.length - 1]) && args.filter(isEmptyStr).length === 1))) {
-    session.activeCommand = { name: 'TRIM', args: [...args] };
+  if ((cmdName === 'TRIM' || cmdName === 'EXTEND') && (args.length === 0 || (args.length >= 2 && isEmptyStr(args[args.length - 1]) && args.filter(isEmptyStr).length === 1))) {
+    session.activeCommand = { name: cmdName, args: [...args], ranStep: false };
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
@@ -4745,7 +4783,14 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             }
           }
           if (Math.abs(signed) > 1e-9) {
-            const made = offsetEntity(db, ent, signed);
+            let made = [];
+            try {
+              made = offsetEntity(db, ent, signed);
+            } catch (offErr) {
+              // Per AutoCAD native OFFSET command behavior: inward collapse prints message without throwing an AutoLISP exception
+              session.print('\nCannot offset that object.');
+              made = [];
+            }
             if (layerMode === 'CURRENT' && made.length) {
               const curLay = db.getSysvar('CLAYER') || '0';
               for (const m of made) setDxfPair(m.dxf, 8, curLay);
@@ -5278,7 +5323,24 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     }
 
     case 'LENGTHEN': {
-      const mode = idx.i < args.length && args[idx.i]?.tag === 'STR' ? normToken(args[idx.i++]) : 'T';
+      // Per AutoCAD LENGTHEN command: selecting an entity directly (no DE/P/T/DY option)
+      // reports its current length and sets PERIMETER without modifying the entity!
+      const isModeStr = idx.i < args.length && args[idx.i]?.tag === 'STR' && /^(?:DE|DELTA|P|PERCENT|T|TOTAL|DY|DYNAMIC)$/i.test(normToken(args[idx.i]));
+      if (!isModeStr && idx.i < args.length) {
+        const qIds = collectEntityIdsFromArgs(db, args, idx);
+        for (const id of qIds) {
+          const e = db.getEntityById(id);
+          if (!e || e.deleted) continue;
+          const ep = curveEndParam(e, db);
+          if (ep !== null) {
+            const len = curveDistAtParam(e, ep, db);
+            db.setSysvar('PERIMETER', len);
+            session.print(`\nCurrent length: ${len.toFixed(4)}`);
+          }
+        }
+        return isCmdf ? T_SYM : NIL;
+      }
+      const mode = isModeStr ? normToken(args[idx.i++]) : 'T';
       const val = idx.i < args.length && isNum(args[idx.i]) ? args[idx.i++].value : 10;
       const ids = collectEntityIdsFromArgs(db, args, idx);
       for (const id of ids) {
@@ -6238,7 +6300,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           const t = normToken(cur);
           if (t === 'A' || t === 'ADD') { sign = 1; idx.i++; continue; }
           if (t === 'S' || t === 'SUBTRACT') { sign = -1; idx.i++; continue; }
-          if (t === 'O' || t === 'OBJECT' || t === 'E' || t === 'ENTITY') {
+          if (/^(?:O|OB|OBJ|OBJE|OBJEC|OBJECT|E|EN|ENT|ENTI|ENTIT|ENTITY)$/.test(t)) {
             idx.i++;
             const ids = collectEntityIdsFromArgs(db, args, idx);
             for (const id of ids) {
@@ -6269,7 +6331,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         db.setSysvar('PERIMETER', Math.max(0, lastPerim));
         return isCmdf ? T_SYM : NIL;
       }
-      if (firstTok === 'O' || firstTok === 'OBJECT' || firstTok === 'E' || firstTok === 'ENTITY') {
+      if (/^(?:O|OB|OBJ|OBJE|OBJEC|OBJECT|E|EN|ENT|ENTI|ENTIT|ENTITY)$/.test(firstTok)) {
         idx.i++;
         const ids = collectEntityIdsFromArgs(db, args, idx);
         const ent = ids.length ? db.getEntityById(ids[0]) : null;
@@ -6315,6 +6377,20 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         const pairs = [[0, 'LWPOLYLINE'], [8, db.getSysvar('CLAYER') || '0'], [70, closed ? 1 : 0], [90, pts.length]];
         for (const p of pts) pairs.push([10, [p[0], p[1], p[2] || 0]]);
         db.addEntity(pairs);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'TABLESTYLE':
+    case '-TABLESTYLE': {
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const tok = normToken(args[idx.i++]);
+        if (tok === 'S' || tok === 'SET' || tok === 'C' || tok === 'CURRENT') {
+          const stName = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+          if (stName) db.setSysvar('CTABLESTYLE', stName);
+        } else if (tok && !tok.startsWith('?')) {
+          db.setSysvar('CTABLESTYLE', tok);
+        }
       }
       return isCmdf ? T_SYM : NIL;
     }

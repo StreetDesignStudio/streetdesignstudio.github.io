@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-25T06:09:19.429Z",
-  "label": "iter-round5-h35c-18251",
-  "durationMs": 245504,
+  "generatedAt": "2026-12-25T10:11:54.636Z",
+  "label": "iter-round5-h37b-18251",
+  "durationMs": 488527,
   "overall": {
     "total": 18251,
     "parsed": 18048,
     "parsedPct": 98.9,
-    "loaded": 16763,
+    "loaded": 16760,
     "loadedPct": 91.8,
     "filesWithCommands": 13510,
-    "commandsRun": 9642,
-    "commandsRunPctOfWithCmds": 71.4,
-    "outcomesProven": 8390,
-    "outcomesProvenPctOfWithCmds": 62.1,
-    "outcomesProvenPctOfTotal": 46
+    "commandsRun": 9829,
+    "commandsRunPctOfWithCmds": 72.8,
+    "outcomesProven": 8574,
+    "outcomesProvenPctOfWithCmds": 63.5,
+    "outcomesProvenPctOfTotal": 47
   },
   "dev80": {
     "total": 14596,
     "parsed": 14437,
     "parsedPct": 98.9,
-    "loaded": 13413,
+    "loaded": 13410,
     "loadedPct": 91.9,
     "filesWithCommands": 10816,
-    "commandsRun": 7723,
-    "commandsRunPctOfWithCmds": 71.4,
-    "outcomesProven": 6700,
-    "outcomesProvenPctOfWithCmds": 61.9,
-    "outcomesProvenPctOfTotal": 45.9
+    "commandsRun": 7882,
+    "commandsRunPctOfWithCmds": 72.9,
+    "outcomesProven": 6854,
+    "outcomesProvenPctOfWithCmds": 63.4,
+    "outcomesProvenPctOfTotal": 47
   },
   "heldOut20": {
     "total": 3655,
@@ -35,23 +35,24 @@
     "loaded": 3350,
     "loadedPct": 91.7,
     "filesWithCommands": 2694,
-    "commandsRun": 1919,
-    "commandsRunPctOfWithCmds": 71.2,
-    "outcomesProven": 1690,
-    "outcomesProvenPctOfWithCmds": 62.7,
-    "outcomesProvenPctOfTotal": 46.2
+    "commandsRun": 1947,
+    "commandsRunPctOfWithCmds": 72.3,
+    "outcomesProven": 1720,
+    "outcomesProvenPctOfWithCmds": 63.8,
+    "outcomesProvenPctOfTotal": 47.1
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1097,
-    "CMD_UNSUPPORTED": 2258,
-    "LOAD_LISP_ERROR": 328,
+    "CMD_ERROR": 1067,
+    "CMD_UNSUPPORTED": 2263,
+    "LOAD_LISP_ERROR": 329,
     "LOAD_UNSUPPORTED": 618,
-    "CMD_STEP_LIMIT": 290,
     "PARSE_ERROR": 159,
-    "LOAD_STEP_LIMIT": 52,
+    "LOAD_CANCEL": 5,
+    "LOAD_STEP_LIMIT": 50,
+    "CMD_STEP_LIMIT": 134,
     "LOAD_EXIT": 24,
     "CMD_OK": 3,
-    "LOAD_CANCEL": 2
+    "LOAD_ERROR": 1
   },
   "topMissingFunctionsDev80": [
     {
@@ -75,14 +76,14 @@
       "weightedScore": 89
     },
     {
+      "key": "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented)",
+      "files": 73,
+      "weightedScore": 73
+    },
+    {
       "key": "FUNCTION:@:DEFINE-CONFIG (AutoLISP function \"@:DEFINE-CONFIG\" is not defined/implemented)",
       "files": 72,
       "weightedScore": 72
-    },
-    {
-      "key": "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented)",
-      "files": 71,
-      "weightedScore": 71
     },
     {
       "key": "COMMAND:MAPCLEAN (AutoCAD native command \"MAPCLEAN\" is not implemented in emulator)",
@@ -136,8 +137,8 @@
     },
     {
       "key": "FUNCTION:CMD (AutoLISP function \"CMD\" is not defined/implemented)",
-      "files": 29,
-      "weightedScore": 29
+      "files": 30,
+      "weightedScore": 30
     },
     {
       "key": "FUNCTION:DT:ARG (AutoLISP function \"DT:ARG\" is not defined/implemented)",
@@ -156,8 +157,8 @@
     },
     {
       "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
-      "files": 27,
-      "weightedScore": 27
+      "files": 26,
+      "weightedScore": 26
     },
     {
       "key": "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented)",
@@ -171,8 +172,8 @@
     },
     {
       "key": "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator)",
-      "files": 22,
-      "weightedScore": 22
+      "files": 23,
+      "weightedScore": 23
     },
     {
       "key": "FUNCTION:@:ADD-MENUS (AutoLISP function \"@:ADD-MENUS\" is not defined/implemented)",
@@ -185,14 +186,14 @@
       "weightedScore": 20
     },
     {
-      "key": "FUNCTION:DTR (AutoLISP function \"DTR\" is not defined/implemented)",
+      "key": "FUNCTION:FBOUNDP (AutoLISP function \"FBOUNDP\" is not defined/implemented)",
       "files": 19,
       "weightedScore": 19
     },
     {
-      "key": "FUNCTION:FBOUNDP (AutoLISP function \"FBOUNDP\" is not defined/implemented)",
-      "files": 19,
-      "weightedScore": 19
+      "key": "FUNCTION:DTR (AutoLISP function \"DTR\" is not defined/implemented)",
+      "files": 18,
+      "weightedScore": 18
     },
     {
       "key": "COMMAND:EXTRUDE (AutoCAD native command \"EXTRUDE\" is not implemented in emulator)",
@@ -210,12 +211,12 @@
     "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator) (90 dev files)",
     "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (45 dev files)",
     "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (89 dev files)",
+    "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented) (73 dev files)",
     "FUNCTION:@:DEFINE-CONFIG (AutoLISP function \"@:DEFINE-CONFIG\" is not defined/implemented) (72 dev files)",
-    "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented) (71 dev files)",
     "COMMAND:MAPCLEAN (AutoCAD native command \"MAPCLEAN\" is not implemented in emulator) (69 dev files)",
     "FUNCTION:@:ADD-MENU (AutoLISP function \"@:ADD-MENU\" is not defined/implemented) (63 dev files)",
     "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented) (57 dev files)",
     "FUNCTION:#SCL (AutoLISP function \"#SCL\" is not defined/implemented) (51 dev files)"
   ],
-  "sandboxExternalCallsBlocked": 72
+  "sandboxExternalCallsBlocked": 74
 }

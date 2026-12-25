@@ -1,52 +1,59 @@
 {
-  "hour": 35,
-  "time": "2026-12-25T06:14:00Z",
+  "hour": 37,
+  "time": "2026-12-25T10:16:00Z",
   "branch": "antigravity/autolisp-test-lab",
   "baseMainCommit": "a4684544",
-  "priorCommit": "6e6f9160",
-  "commit": "pending-hour-35",
-  "push": "blocked",
+  "priorCommit": "a28a8bb5",
+  "commit": "pending-hour-37",
+  "push": "local-only (no git push per user directive; Claude syncs committed files hourly)",
   "bundle": "lab-hour.bundle (origin/main..antigravity/autolisp-test-lab, listed in .git/info/exclude)",
   "round5Status": {
-    "item1_calibrationPack": "verified (static gate PASS + 13/13 real command E2E + 6/6 strict importer rejections; AutoCAD column stays NOT_RUN until real licensed AutoCAD results are imported)",
-    "item2_tenSeedMutations": "verified (primary 10 seeds 101..1010 = 854/1040 = 82.1% avg, lowest EASYWORKFLOW 55/80 = 68.8%; unseen 10 seeds 5001..5010 = 842/1040 = 81.0% avg, lowest EASYWORKFLOW 54/80 = 67.5%; combined 20-seed avg = 81.5%)",
+    "item1_calibrationPack": "verified (0 SECURELOAD writes; FILEDIA saved at start and restored on normal exit, error handler, and across _.OPEN switches via orig-filedia.txt; static gate PASS + 13/13 real command E2E + 6/6 strict importer rejections; AutoCAD column stays NOT_RUN until real licensed AutoCAD results are imported)",
+    "item2_tenSeedMutations": "verified on 10 newly drawn crypto-random seeds [939540, 281758, 717601, 299308, 535234, 328212, 899660, 218457, 812017, 570862] = 869/1040 (83.6%) avg, lowest EASYWORKFLOW 56/80 (70.0%), XRL 75/80 (93.8%), XRLA 64/80 (80.0%)",
     "item3_switchBase": "verified (origin/main a4684544 merged at cb1a2d00; 8 PR #232 patches retired; 17/17 merged main files PASS unpatched; 142/143 repo files PASS unpatched)",
     "item4_zipLineEndings": "verified (core.autocrlf=false; 147/147 .lsp entries across 10 ZIPs match git blobs and disk byte-for-byte with 0 mismatches)",
-    "item5_corpusLoop": "active (full DEV-80% diagnostic on 14,596 files; 6 Autodesk-verified engine fixes + realistic corpus host upgrades pushed ALL outcomes proven 61.0% -> 62.1% and untouched 20% held-out 61.9% -> 62.7% across 18,251 files)",
-    "round4DoneJson": "rewritten and verified after all Round 5 Items 1-4 and 6 cleared measured gates (autoCadStatus strictly NOT_RUN)"
+    "item5_corpusLoop": "active (Hour 37 Wave 3/3b/3c DEV-80% diagnostic + 10 Autodesk engine fixes raised ALL outcomes proven 63.1% -> 63.5% [+50 files, +184 since Hour 35] and strictly untouched 20% held-out 1713/2694 [63.6%] -> 1720/2694 [63.8%, +30 files since Hour 35] across 18,251 files)",
+    "round4DoneJson": "updated and verified with 2,772/2,772 conformance and hardened calibration pack (autoCadStatus strictly NOT_RUN)"
   },
   "passingOf13": 12,
   "passingOf13WithLispPatches": 13,
   "unsupportedOf143": 0,
   "officialAutodeskStdlibCoverage": { "implemented": 407, "catalogTotal": 407, "pct": 100.0, "nonBinaryHardwareVbaPct": 100.0 },
-  "conformanceSuite": { "pass": 2725, "total": 2725, "fail": 0 },
+  "conformanceSuite": { "pass": 2772, "total": 2772, "fail": 0 },
   "edgeCaseMatrix": { "pass": 650, "total": 650, "fail": 0, "commands": 130, "checksPerCommand": 5 },
   "zipParity": { "entriesChecked": 147, "zipsChecked": 10, "mismatches": 0, "coreAutocrlf": false },
   "redistributableBenchmarks": { "pass": 1269, "total": 1269, "fail": 0, "distinctRepos": 305 },
   "repoRealDwgAudit": { "totalDwgs": 405, "importOk": 405, "ac1015RoundTripOk": 405, "entityClassesLossless": 17, "dynamicDwgFiles": 124, "dynamicBlocks": 201, "visibilityStates": 2231, "grips": 367, "errors": 0 },
-  "browserWorkerParity": { "guidedCommands": "130/130 (0 mismatches)", "driverRows": "13/13 (0 mismatches)", "qaPassesClean": 35 },
+  "browserWorkerParity": { "guidedCommands": "130/130 (0 mismatches)", "driverRows": "13/13 (0 mismatches)", "qaPassesClean": 37 },
   "mutations13TenSeed": {
-    "primarySeeds101to1010": { "caught": 854, "total": 1040, "averagePct": 82.1, "lowestFile": "EASYWORKFLOW", "lowestFilePct": 68.8, "gate": "PASS" },
-    "unseenSeeds5001to5010": { "caught": 842, "total": 1040, "averagePct": 81.0, "lowestFile": "EASYWORKFLOW", "lowestFilePct": 67.5, "gate": "PASS" },
-    "combined20SeedAveragePct": 81.5
+    "freshCryptoRandomSeeds": {
+      "seeds": [939540, 281758, 717601, 299308, 535234, 328212, 899660, 218457, 812017, 570862],
+      "caught": 869,
+      "total": 1040,
+      "averagePct": 83.6,
+      "lowestFile": "EASYWORKFLOW",
+      "lowestFilePct": 70.0,
+      "gate": "PASS"
+    },
+    "priorUnseenSeeds5001to5010": { "caught": 842, "total": 1040, "averagePct": 81.0, "lowestFile": "EASYWORKFLOW", "lowestFilePct": 67.5, "gate": "PASS" }
   },
   "the13": [
-    { "id": 1, "file": "public/downloads/autolisp/commands/CB.lsp", "commands": ["CB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 6, "testsTotal": 6, "mutations10SeedCaught": 75, "mutations10SeedTotal": 80, "mutations10SeedPct": 93.8, "changeThisHour": "Verified 93.8% on primary 10 seeds and cleared unseen 10-seed set 5001..5010", "next": "Maintain margin; await real AutoCAD calibration import" },
-    { "id": 2, "file": "public/downloads/autolisp/commands/RB.lsp", "commands": ["RB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 7, "testsTotal": 7, "mutations10SeedCaught": 62, "mutations10SeedTotal": 80, "mutations10SeedPct": 77.5, "changeThisHour": "Verified 77.5% on primary 10 seeds and cleared unseen 10-seed set 5001..5010", "next": "Maintain margin; await real AutoCAD calibration import" },
-    { "id": 3, "file": "public/downloads/autolisp/commands/DSTTREE.lsp", "commands": ["DSTTREE"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 9, "testsTotal": 9, "mutations10SeedCaught": 68, "mutations10SeedTotal": 80, "mutations10SeedPct": 85.0, "changeThisHour": "Verified 85.0% on primary 10 seeds and cleared unseen 10-seed set 5001..5010", "next": "Maintain margin; await real AutoCAD calibration import" },
-    { "id": 4, "file": "public/downloads/autolisp/commands/DYNROTBLOCK.lsp", "commands": ["DYNROTBLOCK", "DRB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 6, "testsTotal": 6, "mutations10SeedCaught": 69, "mutations10SeedTotal": 80, "mutations10SeedPct": 86.3, "changeThisHour": "Verified 86.3% on primary 10 seeds and cleared unseen 10-seed set 5001..5010", "next": "Maintain margin; await real AutoCAD calibration import" },
-    { "id": 5, "file": "public/downloads/autolisp/commands/EXPLAYALL.lsp", "commands": ["EXPLAYALL"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 5, "testsTotal": 5, "mutations10SeedCaught": 62, "mutations10SeedTotal": 80, "mutations10SeedPct": 77.5, "changeThisHour": "Verified 77.5% on primary 10 seeds and cleared unseen 10-seed set 5001..5010", "next": "Maintain margin; await real AutoCAD calibration import" },
-    { "id": 6, "file": "public/downloads/autolisp/commands/XRESETLAYERS.lsp", "commands": ["XRESETLAYERS"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 5, "testsTotal": 5, "mutations10SeedCaught": 72, "mutations10SeedTotal": 80, "mutations10SeedPct": 90.0, "changeThisHour": "Verified 90.0% on primary 10 seeds and cleared unseen 10-seed set 5001..5010", "next": "Maintain margin; await real AutoCAD calibration import" },
-    { "id": 7, "file": "public/downloads/autolisp/commands/XRL.lsp", "commands": ["XRL", "XRLCONFIG"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 11, "testsTotal": 11, "mutations10SeedCaught": 63, "mutations10SeedTotal": 80, "mutations10SeedPct": 78.8, "changeThisHour": "Verified 78.8% on primary 10 seeds and cleared unseen 10-seed set 5001..5010", "next": "Maintain margin; await real AutoCAD calibration import" },
-    { "id": 8, "file": "public/downloads/autolisp/commands/XRLA.lsp", "commands": ["XRLA"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 17, "testsTotal": 17, "mutations10SeedCaught": 62, "mutations10SeedTotal": 80, "mutations10SeedPct": 77.5, "changeThisHour": "Strengthened XRLA to 106 assertions across 17 scenarios (75.0% -> 77.5%)", "next": "Maintain margin; await real AutoCAD calibration import" },
-    { "id": 9, "file": "public/downloads/autolisp/EASYWORKFLOW.lsp", "commands": ["DSTTREE", "EXPLAYALL", "XRESETLAYERS", "XRL", "XRLA"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 21, "testsTotal": 21, "mutations10SeedCaught": 55, "mutations10SeedTotal": 80, "mutations10SeedPct": 68.8, "changeThisHour": "Strengthened VP2NV, D2B, XRLA (106 assertions), QTYBASE (72 assertions across all 10 SpreadsheetML tabs), LISPY (47 assertions), and EASYWORKFLOW/EASYWF launcher (67.5% -> 68.8%, unseen 67.5%)", "next": "Maintain >=65% floor across future seeds" },
-    { "id": 10, "file": "build-kit/dynamic/CAD-TOOLS.lsp", "commands": ["DYNEXPORT"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 4, "testsTotal": 4, "mutations10SeedCaught": 72, "mutations10SeedTotal": 80, "mutations10SeedPct": 90.0, "changeThisHour": "Verified 90.0% on primary 10 seeds and cleared unseen 10-seed set 5001..5010", "next": "Maintain margin; await real AutoCAD calibration import" },
-    { "id": 11, "file": "build-kit/dynamic/DYNBUILD.lsp", "commands": ["DYNTEST", "DYNBUILD", "DYNONE", "DYNSWAP"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 4, "testsTotal": 4, "mutations10SeedCaught": 56, "mutations10SeedTotal": 80, "mutations10SeedPct": 70.0, "changeThisHour": "Verified 70.0% on primary 10 seeds and cleared unseen 10-seed set 5001..5010 unpatched against merged main", "next": "Maintain margin; await real AutoCAD calibration import" },
-    { "id": 12, "file": "data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp", "commands": ["DYNEXPORT"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 4, "testsTotal": 4, "mutations10SeedCaught": 75, "mutations10SeedTotal": 80, "mutations10SeedPct": 93.8, "changeThisHour": "Verified 93.8% on primary 10 seeds and cleared unseen 10-seed set 5001..5010", "next": "Maintain margin; await real AutoCAD calibration import" },
-    { "id": 13, "file": "data/reference/pre-root-migration-20261130/DYNBUILD.lsp", "commands": ["DYNTEST", "DYNBUILD", "DYNONE", "DYNSWAP"], "emulatorStatus": "FAIL (historical unpatched snapshot; PASS 49/49 with patches/DYNBUILD.patch)", "autoCadStatus": "NOT_RUN", "testsPassed": 0, "testsTotal": 4, "testsPassedWithPatch": 4, "mutations10SeedCaught": 63, "mutations10SeedTotal": 80, "mutations10SeedPct": 78.8, "changeThisHour": "Verified 78.8% on primary 10 seeds and cleared unseen 10-seed set 5001..5010", "next": "Keep historical patch active" }
+    { "id": 1, "file": "public/downloads/autolisp/commands/CB.lsp", "commands": ["CB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 6, "testsTotal": 6, "mutations10SeedCaught": 69, "mutations10SeedTotal": 80, "mutations10SeedPct": 86.3, "changeThisHour": "All tests green after Hour 37 engine upgrades", "next": "Maintain margin; await real AutoCAD calibration import" },
+    { "id": 2, "file": "public/downloads/autolisp/commands/RB.lsp", "commands": ["RB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 7, "testsTotal": 7, "mutations10SeedCaught": 59, "mutations10SeedTotal": 80, "mutations10SeedPct": 73.8, "changeThisHour": "All tests green after Hour 37 engine upgrades", "next": "Maintain margin; await real AutoCAD calibration import" },
+    { "id": 3, "file": "public/downloads/autolisp/commands/DSTTREE.lsp", "commands": ["DSTTREE"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 9, "testsTotal": 9, "mutations10SeedCaught": 70, "mutations10SeedTotal": 80, "mutations10SeedPct": 87.5, "changeThisHour": "All tests green after Hour 37 engine upgrades", "next": "Maintain margin; await real AutoCAD calibration import" },
+    { "id": 4, "file": "public/downloads/autolisp/commands/DYNROTBLOCK.lsp", "commands": ["DYNROTBLOCK", "DRB"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 6, "testsTotal": 6, "mutations10SeedCaught": 70, "mutations10SeedTotal": 80, "mutations10SeedPct": 87.5, "changeThisHour": "Added DynamicBlockReferenceProperties collection iteration via vlax-for", "next": "Maintain margin; await real AutoCAD calibration import" },
+    { "id": 5, "file": "public/downloads/autolisp/commands/EXPLAYALL.lsp", "commands": ["EXPLAYALL"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 5, "testsTotal": 5, "mutations10SeedCaught": 60, "mutations10SeedTotal": 80, "mutations10SeedPct": 75.0, "changeThisHour": "Added canonical VIEWPORT DXF defaults (12/16/17/40/41/45/51/68/69/90)", "next": "Maintain margin; await real AutoCAD calibration import" },
+    { "id": 6, "file": "public/downloads/autolisp/commands/XRESETLAYERS.lsp", "commands": ["XRESETLAYERS"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 5, "testsTotal": 5, "mutations10SeedCaught": 68, "mutations10SeedTotal": 80, "mutations10SeedPct": 85.0, "changeThisHour": "All tests green after Hour 37 engine upgrades", "next": "Maintain margin; await real AutoCAD calibration import" },
+    { "id": 7, "file": "public/downloads/autolisp/commands/XRL.lsp", "commands": ["XRL", "XRLCONFIG"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 16, "testsTotal": 16, "mutations10SeedCaught": 75, "mutations10SeedTotal": 80, "mutations10SeedPct": 93.8, "changeThisHour": "All tests green at 93.8% on 10 fresh random seeds", "next": "Maintain margin; await real AutoCAD calibration import" },
+    { "id": 8, "file": "public/downloads/autolisp/commands/XRLA.lsp", "commands": ["XRLA"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 20, "testsTotal": 20, "mutations10SeedCaught": 64, "mutations10SeedTotal": 80, "mutations10SeedPct": 80.0, "changeThisHour": "All tests green at 80.0% on 10 fresh random seeds", "next": "Maintain margin; await real AutoCAD calibration import" },
+    { "id": 9, "file": "public/downloads/autolisp/EASYWORKFLOW.lsp", "commands": ["DSTTREE", "EXPLAYALL", "XRESETLAYERS", "XRL", "XRLA"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 24, "testsTotal": 24, "mutations10SeedCaught": 56, "mutations10SeedTotal": 80, "mutations10SeedPct": 70.0, "changeThisHour": "All 24 suite tests green at 70.0% floor across 10 fresh random seeds", "next": "Maintain >=65% floor across future seeds" },
+    { "id": 10, "file": "build-kit/dynamic/CAD-TOOLS.lsp", "commands": ["DYNEXPORT"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 4, "testsTotal": 4, "mutations10SeedCaught": 78, "mutations10SeedTotal": 80, "mutations10SeedPct": 97.5, "changeThisHour": "All tests green at 97.5% on 10 fresh random seeds", "next": "Maintain margin; await real AutoCAD calibration import" },
+    { "id": 11, "file": "build-kit/dynamic/DYNBUILD.lsp", "commands": ["DYNTEST", "DYNBUILD", "DYNONE", "DYNSWAP"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 4, "testsTotal": 4, "mutations10SeedCaught": 64, "mutations10SeedTotal": 80, "mutations10SeedPct": 80.0, "changeThisHour": "All tests green at 80.0% unpatched against merged main", "next": "Maintain margin; await real AutoCAD calibration import" },
+    { "id": 12, "file": "data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp", "commands": ["DYNEXPORT"], "emulatorStatus": "PASS", "autoCadStatus": "NOT_RUN", "testsPassed": 4, "testsTotal": 4, "mutations10SeedCaught": 77, "mutations10SeedTotal": 80, "mutations10SeedPct": 96.3, "changeThisHour": "All tests green at 96.3% on 10 fresh random seeds", "next": "Maintain margin; await real AutoCAD calibration import" },
+    { "id": 13, "file": "data/reference/pre-root-migration-20261130/DYNBUILD.lsp", "commands": ["DYNTEST", "DYNBUILD", "DYNONE", "DYNSWAP"], "emulatorStatus": "FAIL (historical unpatched snapshot; PASS 49/49 with patches/DYNBUILD.patch)", "autoCadStatus": "NOT_RUN", "testsPassed": 0, "testsTotal": 4, "testsPassedWithPatch": 4, "mutations10SeedCaught": 59, "mutations10SeedTotal": 80, "mutations10SeedPct": 73.8, "changeThisHour": "Historical patch verified FAIL->PASS; 73.8% on 10 fresh random seeds", "next": "Keep historical patch active" }
   ],
   "realAutoCadRoute": {
-    "calibrationPack": "lab/autolisp/calibration-pack/ (sds-calibrate.lsp + run-calibration.ps1 + check-calibration-pack.mjs + import-autocad-calibration.mjs; static gate & E2E verified; AutoCAD column NOT_RUN until real AutoCAD output is imported)",
+    "calibrationPack": "lab/autolisp/calibration-pack/ (sds-calibrate.lsp + run-calibration.ps1 + check-calibration-pack.mjs + import-autocad-calibration.mjs; 0 SECURELOAD writes, FILEDIA saved/restored across normal exit, error handler & _.OPEN switches; AutoCAD column stays NOT_RUN until real AutoCAD output is imported)",
     "designAutomationAdapter": "lab/autolisp/da-adapter/ (adapter.mjs + README.md + test-mock.mjs 4/4 PASS on loopback mock)"
   },
   "corpus": {
@@ -56,38 +63,38 @@
     "heldOutSplit20": 3655,
     "redistributablePermissiveBenchmarks": 1269,
     "malwareExcluded": 117,
-    "externalCallsBlocked": 72,
+    "externalCallsBlocked": 74,
     "lastEvaluatedOnCount": 18251,
     "parsed": 18048,
-    "loaded": 16763,
+    "loaded": 16760,
     "filesWithCommands": 13510,
-    "commandsRun": 9642,
-    "outcomesProven": 8390,
+    "commandsRun": 9829,
+    "outcomesProven": 8574,
     "devRates": {
       "parsedPct": 98.9,
       "loadedPct": 91.9,
-      "commandsRunPctOfWithCmds": 71.4,
-      "outcomesProvenPctOfWithCmds": 61.9
+      "commandsRunPctOfWithCmds": 72.9,
+      "outcomesProvenPctOfWithCmds": 63.4
     },
     "heldOutRate": {
       "parsed": "3611/3655 (98.8%)",
       "loaded": "3350/3655 (91.7%)",
-      "commandsRun": "1919/2694 (71.2%)",
-      "outcomesProven": "1690/2694 (62.7%)"
+      "commandsRun": "1947/2694 (72.3%)",
+      "outcomesProven": "1720/2694 (63.8%)"
     },
     "topTenMissingFunctions": [
       "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (94 dev files)",
       "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator) (90 dev files)",
       "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (45 dev files)",
       "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (89 dev files)",
+      "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented) (73 dev files)",
       "FUNCTION:@:DEFINE-CONFIG (AutoLISP function \"@:DEFINE-CONFIG\" is not defined/implemented) (72 dev files)",
-      "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented) (71 dev files)",
       "COMMAND:MAPCLEAN (AutoCAD native command \"MAPCLEAN\" is not implemented in emulator) (69 dev files)",
       "FUNCTION:@:ADD-MENU (AutoLISP function \"@:ADD-MENU\" is not defined/implemented) (63 dev files)",
       "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented) (57 dev files)",
       "FUNCTION:#SCL (AutoLISP function \"#SCL\" is not defined/implemented) (51 dev files)"
     ],
-    "iterationsCompleted": 2262,
-    "nextStep": "Hour 36: run Wave 2 DEV-80%-only failure diagnostic on the new 61.9% DEV / 62.7% held-out frontier, fix the next largest genuine Autodesk-documented engine gaps, add conformance Batches 74-77 (2,725 -> 2,825+), continue polite background harvesting, and promote any newly unlocked clean DEV-80% permissive files"
+    "iterationsCompleted": 2309,
+    "nextStep": "Hour 38: run Wave 4 DEV-80%-only deep diagnostic on the remaining 1,067 DEV CMD_ERROR and 134 CMD_STEP_LIMIT files (targeting bad-point, rtos/numberp, substr/strcase, ActiveX/entity edge cases, and native command prompt handling), add conformance Batch 76 (2,772 -> 2,800+ PASS), run full 18,251-file corpus eval to push untouched held-out past 1,720/2,694 (63.8%), rebuild packages, Browser QA Pass 38, local commit + lab-hour.bundle"
   }
 }

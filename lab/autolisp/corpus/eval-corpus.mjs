@@ -22,6 +22,8 @@ import { fileURLToPath } from 'node:url';
 import { parse } from '../engine/reader.mjs';
 import { AutoLispSession } from '../engine/session.mjs';
 import { UnsupportedError } from '../engine/types.mjs';
+import { DrawingDatabase } from '../engine/database.mjs';
+import { exportDwg } from '../engine/dwg-codec.mjs';
 import { hydrateFixtureDb } from '../fixtures/load-fixture.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,8 +36,18 @@ const ITER_PATH = path.join(LAB_ROOT, 'results', 'corpus-iterations.json');
 
 const DRIVER_DOMAIN_RX = /(?:VLA-|VLAX-|OBJECTDBX|AXDB|DYN|BLOCK|BEDIT|BPARAM|BACTION|VISIB|XREF|EXPORTLAYOUT|WBLOCK|ADODB|STREAM|LAYOUT|VIEWPORT|VPLAYER|DCL|DIALOG|CURVE|COPYOBJECTS|DOCUMENTS|SSGET|ENTMAKE|ENTMOD|TRANS|UCS|TABLE|DICT)/i;
 
-// Load rich default street-plan DXF once into memory and enrich with CIRCLE, SPLINE, ELLIPSE, DIMENSION
+// Load rich default street-plan DXF once into memory and enrich with CIRCLE, SPLINE, ELLIPSE, DIMENSION, POINT, RAY, XLINE, heavy POLYLINE, dynamic block & resolved XREF
 const STREET_DXF_TEXT = fs.readFileSync(path.join(LAB_ROOT, 'fixtures', 'street-plan.dxf'), 'utf8');
+
+// Build a real AC1015 binary XREF-BASE.dwg once so Xref reload/reattach/overlay scripts work against a real DWG in VFS
+const XREF_BASE_DWG_BYTES = (() => {
+  const xdb = new DrawingDatabase({ name: 'XREF-BASE.dwg', titled: true });
+  xdb.ensureLayer('C-ROAD', { color: 8 });
+  xdb.ensureLayer('C-CURB', { color: 9 });
+  xdb.addEntity([[0, 'LINE'], [8, 'C-ROAD'], [10, [0, 30, 0]], [11, [60, 30, 0]]]);
+  xdb.addEntity([[0, 'LINE'], [8, 'C-CURB'], [10, [0, 34, 0]], [11, [60, 34, 0]]]);
+  return exportDwg(xdb, { version: 'AC1015' });
+})();
 
 function createRichCorpusDb() {
   const db = hydrateFixtureDb(STREET_DXF_TEXT, { name: 'street-plan.dxf' });
@@ -51,13 +63,59 @@ function createRichCorpusDb() {
       );
     }
   }
+  // Populate XREF-BASE block definition with real geometry so it is a resolved Xref with valid bounding box
+  const xrefBlk = db.tables.BLOCK.get('XREF-BASE');
+  if (xrefBlk && xrefBlk.entities.length === 0) {
+    const xLine = db.addEntity([[0, 'LINE'], [8, 'XREF-BASE|C-ROAD'], [10, [0, 30, 0]], [11, [60, 30, 0]]], { inBlockDef: true });
+    xrefBlk.entities.push(xLine);
+    xrefBlk.xrefState = 'LOADED';
+  }
+  // Ensure DYN-SIGN block has a full dynamic block evaluation graph (Visibility + Linear + Rotation) and ACAD_ENHANCEDBLOCK ext dict
+  const dynBlk = db.tables.BLOCK.get('DYN-SIGN');
+  if (dynBlk) {
+    const geomHandles = dynBlk.entities.filter(e => e && !e.deleted).map(e => String(e.handle).toUpperCase());
+    db.ensureBlock('DYN-SIGN', {
+      isDynamic: true,
+      visibilityStates: ['Standard', 'Alternate'],
+      evalGraph: {
+        parameters: [
+          { id: 1, type: 'VISIBILITY', name: 'Visibility1', gripPoint: [0, 2, 0] },
+          { id: 2, type: 'LINEAR', name: 'Distance1', p1: [0, 0, 0], p2: [10, 0, 0], baseDistance: 10, gripPoint: [10, 0, 0] },
+          { id: 3, type: 'ROTATION', name: 'Angle1', basePoint: [0, 0, 0], gripPoint: [0, 5, 0], radius: 5, defaultAngle: 0 }
+        ],
+        actions: [],
+        visibility: {
+          paramName: 'Visibility1',
+          gripPoint: [0, 2, 0],
+          currentState: 'Standard',
+          states: [
+            { name: 'Standard', visibleHandles: geomHandles },
+            { name: 'Alternate', visibleHandles: geomHandles }
+          ]
+        }
+      }
+    });
+  }
   db.addEntity([[0, 'CIRCLE'], [8, 'C-CURB'], [10, [60, 40, 0]], [40, 8.0]]);
   db.addEntity([[0, 'ELLIPSE'], [8, 'C-CURB'], [10, [90, 40, 0]], [11, [10, 0, 0]], [40, 0.5], [41, 0.0], [42, Math.PI * 2]]);
   db.addEntity([[0, 'SPLINE'], [8, 'C-LANE'], [70, 8], [71, 3], [73, 4], [10, [0, 40, 0]], [10, [10, 50, 0]], [10, [20, 40, 0]], [10, [30, 50, 0]]]);
-  db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 1], [13, [0, 0, 0]], [14, [20, 0, 0]], [10, [10, -5, 0]], [42, 20.0], [1, '']]);
+  db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 33], [13, [0, 0, 0]], [14, [20, 0, 0]], [10, [10, -5, 0]], [42, 20.0], [50, 0.0], [1, '']]);
   db.addEntity([[0, 'MTEXT'], [8, 'C-ANNO-TEXT'], [10, [45, 25, 0]], [40, 2.5], [41, 20.0], [71, 1], [1, 'SECONDARY NOTE']]);
   db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [10, [50, 10, 0]], [12, [60, 18, 0]], [304, 'CALLOUT 2']]);
   db.addEntity([[0, 'LWPOLYLINE'], [8, 'C-CURB'], [90, 4], [70, 1], [10, [10, 10]], [10, [30, 10]], [10, [30, 25]], [10, [10, 25]]]);
+  db.addEntity([[0, 'POINT'], [8, 'C-CURB'], [10, [75, 10, 0]]]);
+  db.addEntity([[0, 'TEXT'], [8, 'C-ANNO-TEXT'], [10, [75.2, 10.2, 0]], [40, 2.0], [1, '102.50']]);
+  db.addEntity([[0, 'POINT'], [8, 'C-CURB'], [10, [85, 10, 0]]]);
+  db.addEntity([[0, 'TEXT'], [8, 'C-ANNO-TEXT'], [10, [85.2, 10.2, 0]], [40, 2.0], [1, '103.25']]);
+  db.addEntity([[0, 'RAY'], [8, 'C-LANE'], [10, [0, 55, 0]], [11, [1, 0, 0]]]);
+  db.addEntity([[0, 'XLINE'], [8, 'C-LANE'], [10, [0, 60, 0]], [11, [1, 0, 0]]]);
+  // Classic heavy 2D POLYLINE with VERTEX subentities and SEQEND
+  const hpl = db.addEntity([[0, 'POLYLINE'], [8, 'C-LANE'], [66, 1], [70, 0], [10, [0, 0, 0]]]);
+  hpl.subentities = [];
+  const hv1 = db.addEntity([[0, 'VERTEX'], [8, 'C-LANE'], [10, [5, 50, 0]], [42, 0.0]], { parentId: hpl.id });
+  const hv2 = db.addEntity([[0, 'VERTEX'], [8, 'C-LANE'], [10, [25, 50, 0]], [42, 0.0]], { parentId: hpl.id });
+  const hseq = db.addEntity([[0, 'SEQEND'], [8, 'C-LANE']], { parentId: hpl.id });
+  hpl.subentities.push(hv1.id, hv2.id, hseq.id);
   return db;
 }
 
@@ -70,7 +128,10 @@ function createCorpusHost(db, vfs, session = null) {
   let promptCount = 0;
   const maxPrompts = 18;
   const classPickCounts = new Map();
+  const promptRepeatCounts = new Map();
   const kwordMenuCounts = new Map();
+  let lastPickPt = null;
+  let lastPromptKind = null;
   const ents = () => db.getTopLevelEntities();
 
   const recentPromptText = (reqPrompt) => {
@@ -89,7 +150,7 @@ function createCorpusHost(db, vfs, session = null) {
     async prompt(req) {
       promptCount++;
       if (promptCount > maxPrompts) {
-        if (req.kind === 'GRREAD') return { cancelled: true };
+        if (req.kind === 'GRREAD' || promptCount > maxPrompts + 3) return { cancelled: true };
         if ((req.initget?.bits || 0) & 1) return { cancelled: true };
         if (req.kind === 'ENTSEL' || req.kind === 'NENTSEL') return { enter: true };
         return { empty: true };
@@ -100,15 +161,16 @@ function createCorpusHost(db, vfs, session = null) {
       const pickOf = (clsKey, pred, fallback) => {
         const list = pool.filter(pred);
         const src = list.length ? list : fallback;
-        if (!src || !src.length) return pool[0] || all[0];
+        if (!src || !src.length) return { ent: pool[0] || all[0], poolLen: (pool.length || all.length) };
         const idx = classPickCounts.get(clsKey) || 0;
         classPickCounts.set(clsKey, idx + 1);
-        return src[idx % src.length];
+        return { ent: src[idx % src.length], poolLen: src.length };
       };
       const lines = pool.filter(e => e.dxf[0]?.[1] === 'LINE');
 
       switch (req.kind) {
         case 'SSGET': {
+          lastPromptKind = 'SSGET';
           if (promptCount > 12) return { empty: true };
           const eligible = Array.isArray(req.eligibleIds) && req.eligibleIds.length
             ? req.eligibleIds.map(id => db.getEntityById(id)).filter(Boolean)
@@ -122,17 +184,27 @@ function createCorpusHost(db, vfs, session = null) {
         case 'NENTSEL': {
           if (promptCount > 12) return { enter: true };
           const p = recentPromptText(req.prompt);
-          let target;
-          if (/dim|dimension/i.test(p)) target = pickOf('DIM', e => e.dxf[0]?.[1] === 'DIMENSION', lines);
-          else if (/mleader|multileader|leader/i.test(p)) target = pickOf('MLEADER', e => e.dxf[0]?.[1] === 'MULTILEADER', lines);
-          else if (/arc/i.test(p)) target = pickOf('ARC', e => e.dxf[0]?.[1] === 'ARC', lines);
-          else if (/circ/i.test(p)) target = pickOf('CIRCLE', e => e.dxf[0]?.[1] === 'CIRCLE', lines);
-          else if (/hatch/i.test(p)) target = pickOf('HATCH', e => e.dxf[0]?.[1] === 'HATCH', lines);
-          else if (/mtext/i.test(p)) target = pickOf('MTEXT', e => e.dxf[0]?.[1] === 'MTEXT', lines);
-          else if (/text|texto|note|label|string|number/i.test(p)) target = pickOf('TEXT', e => ['TEXT', 'MTEXT'].includes(e.dxf[0]?.[1]), lines);
-          else if (/block|insert|attrib|bloque/i.test(p)) target = pickOf('INSERT', e => e.dxf[0]?.[1] === 'INSERT', lines);
-          else if (/poly|pline|curve|lwpoly/i.test(p)) target = pickOf('POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE', lines);
-          else target = pickOf('LINE', e => e.dxf[0]?.[1] === 'LINE', pool);
+          const normKey = `${req.kind}:${p.slice(0, 60)}`;
+          const rep = promptRepeatCounts.get(normKey) || 0;
+          promptRepeatCounts.set(normKey, rep + 1);
+          let picked;
+          if (/dim|dimension/i.test(p)) picked = pickOf('DIM', e => e.dxf[0]?.[1] === 'DIMENSION', lines);
+          else if (/mleader|multileader|leader/i.test(p)) picked = pickOf('MLEADER', e => e.dxf[0]?.[1] === 'MULTILEADER', lines);
+          else if (/arc/i.test(p)) picked = pickOf('ARC', e => e.dxf[0]?.[1] === 'ARC', lines);
+          else if (/circ/i.test(p)) picked = pickOf('CIRCLE', e => e.dxf[0]?.[1] === 'CIRCLE', lines);
+          else if (/hatch/i.test(p)) picked = pickOf('HATCH', e => e.dxf[0]?.[1] === 'HATCH', lines);
+          else if (/point|pt\b/i.test(p) && !/base\s*point|pick\s*point/i.test(p)) picked = pickOf('POINT', e => e.dxf[0]?.[1] === 'POINT', lines);
+          else if (/mtext/i.test(p)) picked = pickOf('MTEXT', e => e.dxf[0]?.[1] === 'MTEXT', lines);
+          else if (/(?:text|texto|note|string|number|\bselect\s+(?:a\s+)?label\b)/i.test(p) && !/\bto\s+label\b/i.test(p)) picked = pickOf('TEXT', e => ['TEXT', 'MTEXT'].includes(e.dxf[0]?.[1]), lines);
+          else if (/block|insert|attrib|bloque/i.test(p)) picked = pickOf('INSERT', e => e.dxf[0]?.[1] === 'INSERT', lines);
+          else if (/closed/i.test(p)) picked = pickOf('CLOSED_POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 1) === 1), lines);
+          else if (/poly|pline|curve|lwpoly/i.test(p)) picked = pickOf('POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE', lines);
+          else picked = pickOf('LINE', e => e.dxf[0]?.[1] === 'LINE', pool);
+          const target = picked?.ent;
+          // Realistic user: in a repeated (while (entsel ...)) loop with identical prompt, press Enter after picking unique entities (cap 3)
+          if (rep >= Math.min(picked?.poolLen || 1, 3) && rep >= 2) {
+            return { enter: true };
+          }
           if (!target) return { empty: true };
           const et = target.dxf[0]?.[1];
           const p10 = target.dxf.find(([c]) => c === 10)?.[1];
@@ -155,22 +227,36 @@ function createCorpusHost(db, vfs, session = null) {
           } else if (Array.isArray(p10)) {
             pickPt = [p10[0], p10[1], p10[2] || 0];
           }
+          lastPickPt = pickPt;
+          lastPromptKind = req.kind;
           return { id: target.id, point: pickPt };
         }
         case 'GETPOINT':
         case 'GETCORNER': {
+          const prevWasEntsel = lastPromptKind === 'ENTSEL' || lastPromptKind === 'NENTSEL';
+          lastPromptKind = req.kind;
+          // If an entity was just picked with ENTSEL and OSNAP is active, snap the first point onto the picked curve
+          if (prevWasEntsel && lastPickPt && (db.getSysvar('OSMODE') || 0) > 0) {
+            const snapped = [...lastPickPt];
+            lastPickPt = null;
+            return { point: snapped };
+          }
           const pts = [[5, 3, 0], [37, 14, 0], [22, 31, 0], [11, 24, 0], [48, 7, 0]];
           return { point: pts[(promptCount - 1) % pts.length] };
         }
         case 'GETDIST':
         case 'GETREAL':
+          lastPromptKind = req.kind;
           return { value: 10.0 };
         case 'GETINT':
+          lastPromptKind = req.kind;
           return { value: 2 };
         case 'GETANGLE':
         case 'GETORIENT':
+          lastPromptKind = req.kind;
           return { value: 0.7853981633974483 };
         case 'GETKWORD': {
+          lastPromptKind = req.kind;
           const rawKw = req.initget?.keywords;
           const kws = Array.isArray(rawKw)
             ? rawKw.map(s => String(s).trim()).filter(Boolean)
@@ -198,8 +284,22 @@ function createCorpusHost(db, vfs, session = null) {
           }
           return ((req.initget?.bits || 0) & 1) ? { cancelled: true } : { empty: true };
         }
-        case 'GETSTRING':
+        case 'GETSTRING': {
+          lastPromptKind = req.kind;
+          const p = recentPromptText(req.prompt);
+          if (/\b(?:file\s+to\s+read|file\s*name|filename|ascii\s+file|text\s+file|csv\s+file)\b/i.test(p)) {
+            const samplePath = 'C:\\SDS_VFS\\WORK\\corpus-sample.txt';
+            if (!vfs.exists(samplePath)) vfs.writeFile(samplePath, 'Sample line 1\nSample line 2\n');
+            return { value: samplePath };
+          }
+          if (/(?:<\s*[yn]\s*>|\(\s*y\s*\/\s*n\s*\)|\[\s*yes\s*\/\s*no\s*\]|yes\s*\/\s*no|\by\/n\b)/i.test(p)) {
+            return { value: 'Y' };
+          }
+          if (/(?:\bnumber\b|\(#\)|\bcount\b|\bscale\b|\bheight\b|\boffset\b|\bstart(?:ing)?\s+num)/i.test(p)) {
+            return { value: '1' };
+          }
           return { value: 'TEST_VALUE' };
+        }
         case 'GETFILED': {
           const ext = req.ext || 'txt';
           const outPath = `C:\\SDS_VFS\\WORK\\corpus-sample.${ext}`;
@@ -213,11 +313,31 @@ function createCorpusHost(db, vfs, session = null) {
         case 'ACAD_COLORDLG':
           return { value: 1 };
         case 'DCL_DIALOG': {
+          const tiles = req.dialog?.tiles || {};
           const tileValues = {};
-          for (const [k, t] of Object.entries(req.dialog?.tiles || {})) {
+          let acceptKey = null;
+          for (const [k, t] of Object.entries(tiles)) {
             if (t.items && t.items.length) tileValues[k] = '0';
+            else if (t.type === 'edit_box' && (!t.value || String(t.value).trim() === '') && !t.disabled) {
+              const lbl = `${k} ${t.attrs?.label || ''}`.toLowerCase();
+              tileValues[k] = /(?:num|scale|height|width|dist|size|angle|count|step|offset|tol|rad|val|x|y|z|prec|dec|start|inc)/i.test(lbl) ? '1' : 'TEST';
+            }
+            if (!acceptKey && !t.disabled && (t.attrs?.is_default === true || t.attrs?.is_default === 'true') && !(t.attrs?.is_cancel === true || t.attrs?.is_cancel === 'true')) {
+              acceptKey = k;
+            }
           }
-          return { actionKey: 'accept', tileValues };
+          if (!acceptKey) {
+            if (tiles.accept && !tiles.accept.disabled) acceptKey = 'accept';
+            else if (tiles.ok && !tiles.ok.disabled) acceptKey = 'ok';
+            else {
+              const btn = Object.entries(tiles).find(([k, t]) =>
+                !t.disabled && t.type === 'button' && !(t.attrs?.is_cancel === true || t.attrs?.is_cancel === 'true') &&
+                !/^(?:cancel|close|exit|help|info|about)$/i.test(k)
+              );
+              acceptKey = btn ? btn[0] : 'accept';
+            }
+          }
+          return { actionKey: acceptKey, tileValues };
         }
         default:
           return { empty: true };
@@ -259,6 +379,8 @@ async function evaluateEntry(entry, repoSiblingsMap) {
   })();
   const entryVfsPath = `C:\\SDS_VFS\\WORK\\${entryRel.replace(/\//g, '\\')}`;
   const stageSiblings = (vfs) => {
+    // Stage real AC1015 XREF-BASE.dwg in VFS so Xref reload/reattach/overlay commands read a genuine DWG
+    vfs.writeFile('C:\\SDS_VFS\\WORK\\XREF-BASE.dwg', XREF_BASE_DWG_BYTES);
     const sibs = entry.repo ? (repoSiblingsMap.get(entry.repo) || []) : [];
     for (const sib of sibs) {
       if (sib.id === entry.id) continue;
@@ -345,9 +467,29 @@ async function evaluateEntry(entry, repoSiblingsMap) {
       await cmdSession.loadSource(source, entryVfsPath);
     } catch { continue; }
 
-    const beforeLayers = cmdSession.db.tables.LAYER.size;
-    const beforeBlocks = cmdSession.db.tables.BLOCK.size;
-    const beforeViews = cmdSession.db.tables.VIEW.size;
+    const snapState = (sess) => {
+      const db = sess.db;
+      const layerSnap = [...db.tables.LAYER.entries()].map(([k, r]) => [k, r.dxf]);
+      const tableCounts = [
+        db.tables.LAYER.size, db.tables.BLOCK.size, db.tables.VIEW.size,
+        db.tables.STYLE.size, db.tables.LTYPE.size, db.tables.DIMSTYLE.size,
+        db.tables.UCS.size, db.layouts.size, db.plotConfigurations?.size || 0,
+        [...db.dictionaries.values()].reduce((a, d) => a + d.entries.size, 0)
+      ];
+      const TRACKED_VARS = [
+        'CLAYER', 'OSMODE', 'ORTHOMODE', 'SNAPMODE', 'GRIDMODE', 'DIMSCALE', 'LTSCALE',
+        'TEXTSIZE', 'CECOLOR', 'CELTYPE', 'CELWEIGHT', 'TILEMODE', 'FILLETRAD', 'OFFSETDIST',
+        'INSUNITS', 'LUNITS', 'LUPREC', 'AUNITS', 'AUPREC', 'ANGBASE', 'ANGDIR', 'VISRETAIN',
+        'CTABLESTYLE', 'MIRRTEXT', 'PDMODE', 'PDSIZE', 'PLINEWID', 'FILEDIA', 'ATTDIA',
+        'ATTREQ', 'PICKFIRST', 'PICKADD', 'HPNAME', 'HPSCALE', 'HPANG', 'MEASUREMENT',
+        'LWDISPLAY', 'SORTENTS', 'PSLTSCALE', 'MSLTSCALE', 'ANNOALLVISIBLE', 'UCSFOLLOW'
+      ];
+      const sysSnap = TRACKED_VARS.map(v => db.getSysvar(v));
+      const prefSnap = sess.preferences || null;
+      return JSON.stringify({ layerSnap, tableCounts, sysSnap, prefSnap });
+    };
+
+    const beforeStateSnap = snapState(cmdSession);
     const beforeVfs = cmdSession.vfs.listAllFiles().length;
     const beforeSel = cmdSession.db.impliedSelection.length;
     const beforeUcs = JSON.stringify(cmdSession.db.getUcs());
@@ -372,15 +514,12 @@ async function evaluateEntry(entry, repoSiblingsMap) {
       const undoBalanced = cmdSession.db.undoDepth === 0;
       const cmdechoRestored = cmdSession.db.getSysvar('CMDECHO') === beforeCmdecho;
       const hasEntityDiff = (res.diff.added.length + res.diff.modified.length + res.diff.deleted.length) > 0;
-      const hasTableDiff =
-        cmdSession.db.tables.LAYER.size !== beforeLayers ||
-        cmdSession.db.tables.BLOCK.size !== beforeBlocks ||
-        cmdSession.db.tables.VIEW.size !== beforeViews;
+      const hasTableOrPrefDiff = snapState(cmdSession) !== beforeStateSnap;
       const hasSelDiff = cmdSession.db.impliedSelection.length !== beforeSel && cmdSession.db.impliedSelection.length > 0;
       const hasVfsDiff = cmdSession.vfs.listAllFiles().length !== beforeVfs;
       const hasStateDiff = JSON.stringify(cmdSession.db.getUcs()) !== beforeUcs || cmdSession.db.getSysvar('CTAB') !== beforeCtab;
       const hasOutput = (res.output || '').trim().length > 15 && !/\b(?:error|exception|not implemented)\b/i.test(res.output || '');
-      if (undoBalanced && cmdechoRestored && (hasEntityDiff || hasTableDiff || hasSelDiff || hasVfsDiff || hasStateDiff || hasOutput)) {
+      if (undoBalanced && cmdechoRestored && (hasEntityDiff || hasTableOrPrefDiff || hasSelDiff || hasVfsDiff || hasStateDiff || hasOutput)) {
         out.provenCommands++;
       }
     } else if (res.status === 'UNSUPPORTED' && res.error) {

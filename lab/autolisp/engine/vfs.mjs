@@ -264,6 +264,13 @@ export class VirtualFileSystem {
       '(princ)',
       ''
     ].join('\n'));
+    // Standard AutoCAD Support fonts, font map, and plot styles (for findfile lookups in VFS)
+    put('acad.fmp', 'simplex;simplex.shx\ntxt;txt.shx\nromans;romans.shx\n');
+    for (const shx of ['txt.shx', 'romans.shx', 'simplex.shx', 'monotxt.shx', 'isocp.shx']) {
+      put(shx, 'AutoCAD-86 shapes 1.0\r\n');
+    }
+    put('monochrome.ctb', '; AutoCAD Color-dependent Plot Style Table (monochrome)\n');
+    put('acad.ctb', '; AutoCAD Color-dependent Plot Style Table (acad)\n');
   }
 
   nowMs() {

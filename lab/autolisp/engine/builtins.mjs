@@ -736,6 +736,21 @@ export function registerCoreBuiltins(env, session) {
   });
   def('EXIT', () => { throw new ExitError(); });
   def('QUIT', () => { throw new ExitError(); });
+  def('*PUSH-ERROR-USING-COMMAND*', () => {
+    if (!session.errorModeStack) session.errorModeStack = [];
+    session.errorModeStack.push('command');
+    return T_SYM;
+  });
+  def('*PUSH-ERROR-USING-STACK*', () => {
+    if (!session.errorModeStack) session.errorModeStack = [];
+    session.errorModeStack.push('stack');
+    return T_SYM;
+  });
+  def('*POP-ERROR-MODE*', () => {
+    if (!session.errorModeStack || session.errorModeStack.length === 0) return NIL;
+    session.errorModeStack.pop();
+    return T_SYM;
+  });
   def('ERROR', ([msg]) => {
     const err = new LispError(msg ? formatLisp(msg, true) : 'error');
     err.userTriggered = true;
@@ -2352,17 +2367,29 @@ export function registerCoreBuiltins(env, session) {
     } else {
       const resp = await session.host.prompt({ kind: 'NENTSEL', prompt: promptStr });
       if (!resp || resp.cancelled) throw new CancelError('Function cancelled');
-      if (resp.empty) return NIL;
+      if (resp.empty || resp.enter) {
+        session.db.setSysvar('ERRNO', resp.enter ? 52 : (resp.errno ?? 7));
+        return NIL;
+      }
       entId = resp.entityId ?? resp.id ?? null;
       if (Array.isArray(resp.parents)) respParents = resp.parents;
       if (resp.point) pt = resp.point;
     }
-    if (!entId) return NIL;
+    if (!entId) {
+      session.db.setSysvar('ERRNO', 7);
+      return NIL;
+    }
     const ent = session.db.getEntityById(entId);
     const parentIds = (respParents && respParents.length) ? respParents : (ent && ent.parentId ? [ent.parentId] : []);
+    // Per Autodesk AutoLISP Reference: nentselp returns a 2-element list (ename pickpt)
+    // for non-nested top-level entities, and a 4-element list (ename pickpt 4x4-matrix parents)
+    // only when the selected entity is nested inside a block/xref/complex entity.
+    if (parentIds.length === 0) {
+      return arrayToList([makeEname(entId), jsToPoint(pt)]);
+    }
     const M = buildInsertChainMatrix4(parentIds);
     const mat4x4 = M.map(r => arrayToList(r.map(makeReal)));
-    const parents = parentIds.length ? arrayToList(parentIds.map(makeEname)) : NIL;
+    const parents = arrayToList(parentIds.map(makeEname));
     return arrayToList([makeEname(entId), jsToPoint(pt), arrayToList(mat4x4), parents]);
   });
 

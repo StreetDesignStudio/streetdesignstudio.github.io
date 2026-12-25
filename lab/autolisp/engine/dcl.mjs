@@ -416,7 +416,7 @@ export class DclManager {
    * or iterates actions until done_dialog is called.
    */
   async startDialog(host, evalActionStr) {
-    if (!this.active) throw new LispError('start_dialog called without active new_dialog');
+    if (!this.active) return -1;
     this.active.done = false;
     this.active.exitStatus = 0;
 
@@ -469,9 +469,9 @@ export class DclManager {
           $x: response.x ?? 0,
           $y: response.y ?? 0
         });
-      } else if (actionKey === 'accept') {
+      } else if (actionKey === 'accept' || tile?.attrs?.is_default === true || tile?.attrs?.is_default === 'true') {
         this.doneDialog(1);
-      } else if (actionKey === 'cancel') {
+      } else if (actionKey === 'cancel' || tile?.attrs?.is_cancel === true || tile?.attrs?.is_cancel === 'true') {
         this.doneDialog(0);
       } else {
         // Non-closing tile click without done_dialog; break if scripted single response

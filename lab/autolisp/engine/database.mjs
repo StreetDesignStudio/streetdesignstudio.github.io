@@ -378,6 +378,22 @@ export class DrawingDatabase {
       QPMODE: 0,
       CPLOTSTYLE: 'ByLayer',
       SKPOLY: 0,
+      CIRCLERAD: 0.0,
+      PLIMMIN: [0.0, 0.0],
+      PLIMMAX: [12.0, 9.0],
+      EXTNAMES: 1,
+      XFADECTL: 50,
+      SNAPISOPAIR: 0,
+      FONTMAP: 'acad.fmp',
+      VPMAXSTATE: 0,
+      DEFLPLSTYLE: 'ByColor',
+      APPAUTOLOAD: 14,
+      UNDOMARKS: 0,
+      FINGERPRINTGUID: '{A1B2C3D4-E5F6-4708-9A0B-1C2D3E4F5A6B}',
+      _PKSER: '000-00000000',
+      PLOTSTYLEPATH: 'C:\\SDS_VFS\\SUPPORT',
+      COLORBOOKPATH: 'C:\\SDS_VFS\\SUPPORT',
+      TEMPLATEPATH: 'C:\\SDS_VFS\\SUPPORT',
       ANNOMONITOR: -2,
       SHORTCUTMENU: 11,
       DWGWRITE: 1,
@@ -937,8 +953,10 @@ export class DrawingDatabase {
       if (opts.flags !== undefined) this._setTableCode(rec, 70, opts.flags);
       if (opts.isXref !== undefined) rec.isXref = opts.isXref;
       if (opts.isDynamic !== undefined) rec.isDynamic = opts.isDynamic;
+      if (opts.evalGraph !== undefined) rec.evalGraph = opts.evalGraph ? cloneEvalGraph(opts.evalGraph) : null;
       if (opts.visibilityStates !== undefined) rec.visibilityStates = opts.visibilityStates;
       if (opts.comments !== undefined) rec.comments = opts.comments;
+      if (rec.isDynamic && rec.evalGraph) this.syncDynamicBlockExtDict(rec);
       return rec;
     }
     const id = this._allocId();
@@ -973,7 +991,72 @@ export class DrawingDatabase {
     this.tables.BLOCK.set(key, rec);
     this.entityMap.set(id, rec);
     this.handleMap.set(handle, rec);
+    if (rec.isDynamic && rec.evalGraph) this.syncDynamicBlockExtDict(rec);
     return rec;
+  }
+
+  /**
+   * Populate authentic AutoCAD Extension Dictionary -> ACAD_ENHANCEDBLOCK -> BLOCK*PARAMETER
+   * DXF objects on a dynamic block table record so (dictsearch (vla-getextensiondictionary blk) "ACAD_ENHANCEDBLOCK")
+   * and standard visibility-parameter lookups (e.g. DXF 360 -> BLOCKVISIBILITYPARAMETER -> DXF 301) work natively.
+   */
+  syncDynamicBlockExtDict(blk) {
+    if (!blk || !blk.isDynamic || !blk.evalGraph) return;
+    const extKey = `BLOCK:${String(blk.name).toUpperCase()}`;
+    let extDictId = this.tableExtDicts.get(extKey);
+    if (extDictId === undefined || !this.dictionaries.has(extDictId)) {
+      extDictId = this._createDictionary(`EXTDICT_${extKey}`);
+      this.tableExtDicts.set(extKey, extDictId);
+    }
+    const typeMap = {
+      VISIBILITY: 'BLOCKVISIBILITYPARAMETER',
+      ROTATION: 'BLOCKROTATIONPARAMETER',
+      LINEAR: 'BLOCKLINEARPARAMETER',
+      FLIP: 'BLOCKFLIPPARAMETER',
+      POINT: 'BLOCKPOINTPARAMETER',
+      LOOKUP: 'BLOCKLOOKUPPARAMETER'
+    };
+    const graphPairs = [
+      [0, 'ACAD_EVALUATION_GRAPH'],
+      [100, 'AcDbEvalGraph']
+    ];
+    const params = Array.isArray(blk.evalGraph.parameters) ? blk.evalGraph.parameters : [];
+    const hasVisParam = params.some(p => p && p.type === 'VISIBILITY');
+    const allParams = [...params];
+    if (!hasVisParam && blk.evalGraph.visibility) {
+      allParams.push({
+        type: 'VISIBILITY',
+        name: blk.evalGraph.visibility.paramName || 'Visibility1',
+        gripPoint: blk.evalGraph.visibility.gripPoint || [0, 0, 0]
+      });
+    }
+    for (const p of allParams) {
+      const pType = typeMap[String(p.type || '').toUpperCase()] || 'BLOCKPARAMETER';
+      const pId = this._allocId();
+      const pHandle = this._allocHandle();
+      const pDxf = [
+        [0, pType],
+        [5, pHandle],
+        [301, String(p.name || 'Parameter1')],
+        [1010, p.gripPoint || p.basePoint || p.p1 || [0, 0, 0]]
+      ];
+      if (pType === 'BLOCKVISIBILITYPARAMETER' && blk.evalGraph.visibility?.states) {
+        for (const st of blk.evalGraph.visibility.states) {
+          pDxf.push([303, String(st.name || '')]);
+        }
+      }
+      const pRec = { id: pId, handle: pHandle, deleted: false, isObjectRecord: true, dxf: pDxf, xdata: new Map() };
+      this.entityMap.set(pId, pRec);
+      this.handleMap.set(pHandle, pRec);
+      graphPairs.push([360, pId]);
+    }
+    const gId = this._allocId();
+    const gHandle = this._allocHandle();
+    graphPairs.splice(1, 0, [5, gHandle]);
+    const gRec = { id: gId, handle: gHandle, deleted: false, isObjectRecord: true, dxf: graphPairs, xdata: new Map() };
+    this.entityMap.set(gId, gRec);
+    this.handleMap.set(gHandle, gRec);
+    this._dictSet(extDictId, 'ACAD_ENHANCEDBLOCK', gId);
   }
 
   ensureLayout(name, opts = {}) {
@@ -1460,6 +1543,7 @@ export class DrawingDatabase {
       srcBlk.visibilityStates = visStates;
       srcBlk.insunits = curUnits;
     }
+    if (dstBlk.isDynamic && dstBlk.evalGraph) this.syncDynamicBlockExtDict(dstBlk);
 
     // Re-add parameter helper entities while still in Block Editor until BCLOSE
     if (dstBlk === srcBlk) {
@@ -1739,8 +1823,48 @@ export class DrawingDatabase {
         pushDefault(210, [0.0, 0.0, 1.0]);
       } else if (et === 'SEQEND') {
         const parentEnt = rec.parentId ? this.entityMap.get(rec.parentId) : null;
+        if (rec.parentId) {
+          pairs.push(cons(makeInt(-2), makeEname(rec.parentId)));
+          pushDefault(330, rec.parentId);
+        }
         pushDefault(8, (parentEnt && getDxfValue(parentEnt.dxf, 8)) || '0');
-      } else if (['LINE', 'ARC', 'CIRCLE', 'ELLIPSE', 'POINT', 'SOLID', 'TRACE', 'POLYLINE', 'HATCH'].includes(et)) {
+      } else if (et === 'DIMENSION') {
+        pushDefault(3, this.getSysvar('DIMSTYLE') || 'Standard');
+        pushDefault(71, 5);
+        pushDefault(50, 0.0);
+        pushDefault(51, 0.0);
+        pushDefault(52, 0.0);
+        pushDefault(53, 0.0);
+        pushDefault(210, [0.0, 0.0, 1.0]);
+      } else if (et === 'VIEWPORT') {
+        pushDefault(12, [0.0, 0.0, 0.0]);
+        pushDefault(16, [0.0, 0.0, 1.0]);
+        pushDefault(17, [0.0, 0.0, 0.0]);
+        pushDefault(40, 10.0);
+        pushDefault(41, 10.0);
+        pushDefault(45, 100.0);
+        pushDefault(51, 0.0);
+        pushDefault(68, 2);
+        pushDefault(69, 2);
+        pushDefault(90, 0);
+      } else if (et === 'HATCH') {
+        pushDefault(210, [0.0, 0.0, 1.0]);
+        pushDefault(75, 0);
+        pushDefault(76, 1);
+        pushDefault(52, 0.0);
+        pushDefault(41, 1.0);
+        pushDefault(77, 0);
+        pushDefault(78, 0);
+        if (!presentCodes.has(98)) {
+          presentCodes.add(98);
+          pairs.push(cons(makeInt(98), makeInt(1)));
+          const seed = getDxfValue(rec.dxf, 10) || [0.0, 0.0, 0.0];
+          pairs.push(cons(makeInt(10), arrayToList([makeReal(seed[0] || 0), makeReal(seed[1] || 0), makeReal(seed[2] || 0)])));
+        }
+      } else if (et === 'MULTILEADER') {
+        pushDefault(11, [1.0, 0.0, 0.0]);
+        pushDefault(210, [0.0, 0.0, 1.0]);
+      } else if (['LINE', 'ARC', 'CIRCLE', 'ELLIPSE', 'POINT', 'SOLID', 'TRACE', 'POLYLINE'].includes(et)) {
         pushDefault(210, [0.0, 0.0, 1.0]);
       }
     }

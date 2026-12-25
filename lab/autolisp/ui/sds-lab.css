@@ -776,6 +776,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 }
 
 @media (max-width: 760px) {
+  .readiness-kpis { max-width: 100%; }
+  .readiness-kpis .sds-badge { white-space: normal; max-width: 100%; text-align: left; line-height: 1.3; }
   .readiness-table thead { display: none; }
   .readiness-table, .readiness-table tbody, .readiness-table tr, .readiness-table td {
     display: block;

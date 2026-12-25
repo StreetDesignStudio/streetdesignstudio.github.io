@@ -120,9 +120,13 @@ export const ACTIVEX_CONSTANTS = {
   'ACBOTTOMLEFT': makeInt(7),
   'ACBOTTOMCENTER': makeInt(8),
   'ACBOTTOMRIGHT': makeInt(9),
+  'ACUNKNOWNROW': makeInt(0),
   'ACDATAROW': makeInt(1),
   'ACTITLEROW': makeInt(2),
   'ACHEADERROW': makeInt(4),
+  'ACTABLETOPTOBOTTOM': makeInt(0),
+  'ACTABLEBOTTOMTOTOP': makeInt(1),
+  'ACGRIDLINEALL': makeInt(63),
   'ACLINESPACINGSTYLEATLEAST': makeInt(1),
   'ACLINESPACINGSTYLEEXACTLY': makeInt(2),
   'ACLEFTTORIGHT': makeInt(1),
@@ -1697,6 +1701,14 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
       case 'ISDYNAMICBLOCK':
         if (type !== 'INSERT') throw new LispError(`Unknown property IsDynamicBlock on ${type}`);
         return boolVal(isEntityDynamicBlock(db, ent));
+      case 'DYNAMICBLOCKREFERENCEPROPERTIES': {
+        if (type !== 'INSERT') throw new LispError(`Unknown property DynamicBlockReferenceProperties on ${type}`);
+        const blk = getBlockRecordForInsert(db, ent);
+        if (blk && blk.isDynamic && (!ent.dynamicProps || ent.dynamicProps.length === 0)) {
+          ent.dynamicProps = buildDynamicPropsForBlock(blk);
+        }
+        return makeVlaObject('DYNPROPS', ent.id, { docRef: obj.meta?.docRef ?? 0 });
+      }
       case 'HASATTRIBUTES':
         if (type !== 'INSERT') return boolVal(false);
         return boolVal((getDxfValue(ent.dxf, 66) === 1) || !!(ent.subentities && ent.subentities.some(sid => {
@@ -7393,9 +7405,9 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         return NIL;
       }
       case 'ARRAYRECTANGULAR': {
-        const rows = Math.max(1, intVal(args[0]));
-        const cols = Math.max(1, intVal(args[1]));
-        const lvls = Math.max(1, intVal(args[2] || makeInt(1)));
+        const rows = Math.max(1, Math.trunc(numVal(args[0])));
+        const cols = Math.max(1, Math.trunc(numVal(args[1])));
+        const lvls = Math.max(1, Math.trunc(numVal(args[2] || makeInt(1))));
         const rowDist = numVal(args[3]);
         const colDist = numVal(args[4]);
         const lvlDist = args[5] ? numVal(args[5]) : 0;
@@ -7413,7 +7425,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         return makeVariant(8201, makeSafearray(9, [created.length], created));
       }
       case 'ARRAYPOLAR': {
-        const count = Math.max(1, intVal(args[0]));
+        const count = Math.max(1, Math.trunc(numVal(args[0])));
         const fillAng = numVal(args[1]);
         const center = extractPtArg(args[2]);
         const step = count > 1 ? (Math.abs(Math.abs(fillAng) - Math.PI * 2) < 1e-6 ? fillAng / count : fillAng / (count - 1)) : 0;
@@ -7435,7 +7447,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         return makeVariant(8201, makeSafearray(9, [created.length], created));
       }
       case 'GETBULGE': {
-        const idx = intVal(args[0]);
+        const idx = Math.trunc(numVal(args[0]));
         if (type === 'POLYLINE') {
           const vs = (ent.subentities || []).map(sid => db.getEntityById(sid)).filter(s => s && !s.deleted && getDxfValue(s.dxf, 0) === 'VERTEX');
           return makeReal(vs[idx] ? (getDxfValue(vs[idx].dxf, 42) ?? 0.0) : 0.0);
@@ -7445,7 +7457,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       }
       case 'SETBULGE': {
         assertUnlocked(db, ent, 'SetBulge');
-        const idx = intVal(args[0]);
+        const idx = Math.trunc(numVal(args[0]));
         const bulge = numVal(args[1]);
         if (type === 'POLYLINE') {
           const vs = (ent.subentities || []).map(sid => db.getEntityById(sid)).filter(s => s && !s.deleted && getDxfValue(s.dxf, 0) === 'VERTEX');
@@ -7470,7 +7482,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
         return NIL;
       }
       case 'GETWIDTH': {
-        const idx = intVal(args[0]);
+        const idx = Math.trunc(numVal(args[0]));
         if (type === 'POLYLINE') {
           const vs = (ent.subentities || []).map(sid => db.getEntityById(sid)).filter(s => s && !s.deleted && getDxfValue(s.dxf, 0) === 'VERTEX');
           const cw = getDxfValue(ent.dxf, 40) ?? 0.0;
@@ -7489,7 +7501,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       }
       case 'SETWIDTH': {
         assertUnlocked(db, ent, 'SetWidth');
-        const idx = intVal(args[0]);
+        const idx = Math.trunc(numVal(args[0]));
         const sw = numVal(args[1]);
         const ew = numVal(args[2]);
         if (type === 'POLYLINE') {
@@ -7545,7 +7557,7 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       }
       case 'ADDVERTEX': {
         assertUnlocked(db, ent, 'AddVertex');
-        const idx = intVal(args[0]);
+        const idx = Math.trunc(numVal(args[0]));
         const pt = extractPtArg(args[1]);
         const vPositions = [];
         ent.dxf.forEach((p, i) => { if (p[0] === 10) vPositions.push(i); });
@@ -8699,7 +8711,7 @@ function tryAddEntityOnContainer(session, db, space, targetBlkDef, m, args, docR
       return addEntToContainer(db, space, targetBlkDef, [[0, 'XLINE'], [8, lay], [10, p1], [11, vNorm(vSub(p2, p1))]], docRef);
     }
     case 'ADDHATCH': {
-      const patType = intVal(args[0]), patName = strVal(args[1]);
+      const patType = Math.trunc(numVal(args[0])), patName = strVal(args[1]);
       const assoc = args[2] ? (isVlaTrue(args[2]) ? 1 : 0) : 1;
       const obj = addEntToContainer(db, space, targetBlkDef, [[0, 'HATCH'], [8, lay], [2, patName], [70, patName.toUpperCase() === 'SOLID' ? 1 : 0], [71, assoc], [76, patType]], docRef);
       db.getEntityById(obj.ref).hatchLoops = [];
@@ -8747,7 +8759,7 @@ function tryAddEntityOnContainer(session, db, space, targetBlkDef, m, args, docR
     }
     case 'ADDATTRIBUTE': {
       // (vla-AddAttribute container height mode prompt insPt tag value)
-      const h = numVal(args[0]), mode = intVal(args[1]), prompt = strVal(args[2]);
+      const h = numVal(args[0]), mode = Math.trunc(numVal(args[1])), prompt = strVal(args[2]);
       const pt = extractPtArg(args[3]), tag = strVal(args[4]), val = args[5] ? strVal(args[5]) : '';
       return addEntToContainer(db, space, targetBlkDef, [
         [0, 'ATTDEF'], [8, lay], [10, pt], [11, pt], [40, h], [1, val], [2, tag], [3, prompt], [70, mode]
@@ -8993,8 +9005,8 @@ function tryAddEntityOnContainer(session, db, space, targetBlkDef, m, args, docR
     case 'ADDTABLE': {
       // (vla-AddTable container insPt numRows numCols rowHeight colWidth)
       const insPt = extractPtArg(args[0]);
-      const rows = Math.max(1, intVal(args[1]));
-      const cols = Math.max(1, intVal(args[2]));
+      const rows = Math.max(1, Math.trunc(numVal(args[1])));
+      const cols = Math.max(1, Math.trunc(numVal(args[2])));
       const rowH = numVal(args[3]);
       const colW = numVal(args[4]);
       const obj = addEntToContainer(db, space, targetBlkDef, [[0, 'ACAD_TABLE'], [8, lay], [10, insPt], [7, 'Standard'], [91, rows], [92, cols]], docRef);
@@ -9523,6 +9535,15 @@ export function getCollectionItems(session, colObj) {
     }
     case 'TOOLBAR':
       return (colObj.ref?.items || []).map(it => makeVlaObject('TOOLBARITEM', it));
+    case 'DYNPROPS': {
+      const ent = db.getEntityById(colObj.ref);
+      if (!ent || ent.deleted) return [];
+      const blk = getBlockRecordForInsert(db, ent);
+      if (blk && blk.isDynamic && (!ent.dynamicProps || ent.dynamicProps.length === 0)) {
+        ent.dynamicProps = buildDynamicPropsForBlock(blk);
+      }
+      return (ent.dynamicProps || []).map(dp => makeVlaObject('DYNPROP', dp));
+    }
     case 'LINETYPES':
       return [...db.tables.LTYPE.values()].map(lt => makeVlaObject('LINETYPE', lt.name, { docRef: colObj.ref }));
     case 'DICTIONARIES':
@@ -9635,15 +9656,53 @@ export function registerActiveXBuiltins(env, session) {
   });
   def('VLAX-VLA-OBJECT->ENAME', ([obj]) => {
     if (!obj || obj.tag !== 'VLA-OBJECT') throw new LispError('vlax-vla-object->ename: bad argument type');
-    if (obj.kind === 'ENTITY') return makeEname(obj.ref);
+    const docDb = resolveDoc(session, obj);
+    if (obj.kind === 'ENTITY' || obj.kind === 'DICTIONARY') return makeEname(obj.ref);
     if (obj.kind === 'LAYER') {
-      const l = session.db.tables.LAYER.get(String(obj.ref).toUpperCase());
+      const l = docDb.tables.LAYER.get(String(obj.ref).toUpperCase());
       return l ? makeEname(l.id) : NIL;
     }
     if (obj.kind === 'BLOCK') {
-      const b = session.db.tables.BLOCK.get(String(obj.ref).toUpperCase());
+      const b = docDb.tables.BLOCK.get(String(obj.ref).toUpperCase());
       return b ? makeEname(b.id) : NIL;
     }
+    if (obj.kind === 'MODELSPACE') {
+      const b = docDb.tables.BLOCK.get('*MODEL_SPACE');
+      return b ? makeEname(b.id) : NIL;
+    }
+    if (obj.kind === 'PAPERSPACE') {
+      const b = docDb.tables.BLOCK.get('*PAPER_SPACE');
+      return b ? makeEname(b.id) : NIL;
+    }
+    if (obj.kind === 'LAYOUT') {
+      const lay = [...docDb.layouts.values()].find(l => l.name.toUpperCase() === String(obj.ref).toUpperCase());
+      return lay ? makeEname(lay.id) : NIL;
+    }
+    if (obj.kind === 'TEXTSTYLE') {
+      const st = docDb.tables.STYLE.get(String(obj.ref).toUpperCase());
+      return st ? makeEname(st.id) : NIL;
+    }
+    if (obj.kind === 'LINETYPE') {
+      const lt = docDb.tables.LTYPE.get(String(obj.ref).toUpperCase());
+      return lt ? makeEname(lt.id) : NIL;
+    }
+    if (obj.kind === 'DIMSTYLE') {
+      const ds = docDb.tables.DIMSTYLE.get(String(obj.ref).toUpperCase());
+      return ds ? makeEname(ds.id) : NIL;
+    }
+    if (obj.kind === 'UCS') {
+      const u = docDb.tables.UCS.get(String(obj.ref).toUpperCase());
+      return u ? makeEname(u.id) : NIL;
+    }
+    if (obj.kind === 'VIEW') {
+      const v = docDb.tables.VIEW.get(String(obj.ref).toUpperCase());
+      return v ? makeEname(v.id) : NIL;
+    }
+    if (obj.kind === 'GROUP') {
+      const g = docDb.groups?.get(String(obj.ref).toUpperCase());
+      return g && g.id ? makeEname(g.id) : NIL;
+    }
+    if (obj.kind === 'DICTIONARIES') return makeEname(docDb.namedObjDictId);
     return NIL;
   });
   def('VLAX-ERASED-P', ([obj]) => {

@@ -752,9 +752,9 @@ test('Selection', 'ssget _WP, _CP, _L, _P, _I, ssnamex, and nentselp', async () 
     (setq ssPrev (ssget "_P"))
     (setq meta (ssnamex ssWP 0))
     (setq np (nentselp '(5.0 5.0 0.0)))
-    (list (sslength ssWP) (eq (ssname ssLast 0) e2) (sslength ssPrev) (eq (cadr meta) e1) (eq (car np) e1) (length (caddr np)))
+    (list (sslength ssWP) (eq (ssname ssLast 0) e2) (sslength ssPrev) (eq (cadr meta) e1) (eq (car np) e1) (length np))
   `);
-  assert(r.formatted === '(1 T 1 T T 4)', `Got ${r.formatted}`);
+  assert(r.formatted === '(1 T 1 T T 2)', `Got ${r.formatted}`);
 });
 test('Geometry', 'trans WCS<->OCS with inverted extrusion normal (0 0 -1) flips X axis per Arbitrary Axis Algorithm', async () => {
   const r = await evalStr('(trans \'(10.0 20.0 5.0) 0 \'(0.0 0.0 -1.0))');
