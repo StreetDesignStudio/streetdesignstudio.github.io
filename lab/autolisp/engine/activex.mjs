@@ -9690,6 +9690,16 @@ export function registerActiveXBuiltins(env, session) {
     if (up === 'HTMLFILE') {
       return makeVlaObject('HTMLFILE', 0);
     }
+    if (/^OBJECTDBX\.AXDBDOCUMENT(?:\.\d+)?$/i.test(id)) {
+      const dbxKey = `dbx:${session.nextDbxId++}`;
+      const dbxDb = new DrawingDatabase({ name: 'ObjectDBX.dwg', prefix: session.db.getSysvar('DWGPREFIX') || 'C:\\SDS_VFS\\WORK\\', clockMs: session.clockMs });
+      session.dbxDocs.set(dbxKey, dbxDb);
+      return makeVlaObject('DBX_DOC', dbxKey);
+    }
+    if (/^AUTOCAD\.ACADLAYERSTATEMANAGER(?:\.\d+)?$/i.test(id)) {
+      const dRef = session.activeDocIndex || 0;
+      return makeVlaObject('LAYERSTATEMANAGER', { docRef: dRef }, { docRef: dRef });
+    }
     if (/^AUTOCAD\.ACCMCOLOR/i.test(id)) {
       return makeVlaObject('ACCMCOLOR', { colorMethod: 192, colorIndex: 256, red: 0, green: 0, blue: 0, colorName: '', bookName: '' });
     }
@@ -9723,7 +9733,18 @@ export function registerActiveXBuiltins(env, session) {
     if (up === 'WSCRIPT.SHELL') return makeVlaObject('WSCRIPT_SHELL', 'SANDBOX');
     if (up === 'VBSCRIPT.REGEXP') return makeVlaObject('VBS_REGEXP', { pattern: '', global: false, ignoreCase: false, multiline: false });
     if (up === 'HTMLFILE') return makeVlaObject('HTMLFILE', 0);
+    if (/^OBJECTDBX\.AXDBDOCUMENT(?:\.\d+)?$/i.test(id)) {
+      const dbxKey = `dbx:${session.nextDbxId++}`;
+      const dbxDb = new DrawingDatabase({ name: 'ObjectDBX.dwg', prefix: session.db.getSysvar('DWGPREFIX') || 'C:\\SDS_VFS\\WORK\\', clockMs: session.clockMs });
+      session.dbxDocs.set(dbxKey, dbxDb);
+      return makeVlaObject('DBX_DOC', dbxKey);
+    }
+    if (/^AUTOCAD\.ACADLAYERSTATEMANAGER(?:\.\d+)?$/i.test(id)) {
+      const dRef = session.activeDocIndex || 0;
+      return makeVlaObject('LAYERSTATEMANAGER', { docRef: dRef }, { docRef: dRef });
+    }
     if (/^AUTOCAD\.ACCMCOLOR/i.test(id)) return makeVlaObject('ACCMCOLOR', { colorMethod: 192, colorIndex: 256, red: 0, green: 0, blue: 0, colorName: '', bookName: '' });
+    if (/^AUTOCAD\.APPLICATION(\.\d+)?$/i.test(id)) return makeVlaObject('APPLICATION', 0);
     throw new UnsupportedError(`COM:${id}`, `Windows COM object "${id}" is not available in the emulator`);
   });
 
@@ -9890,6 +9911,13 @@ export function registerActiveXBuiltins(env, session) {
     }
     return arrayToList(sa.data.map(x => wrapSaElem(sa, x)));
   });
+  // Visual LISP R14/2000 legacy compatibility aliases (documented AutoCAD / BricsCAD VLISP names)
+  env.setGlobal('VARIANT-VALUE', env.get('VLAX-VARIANT-VALUE'));
+  env.setGlobal('VARIANT-TYPE', env.get('VLAX-VARIANT-TYPE'));
+  env.setGlobal('MAKE-VARIANT', env.get('VLAX-MAKE-VARIANT'));
+  env.setGlobal('SAFEARRAY-VALUE', env.get('VLAX-SAFEARRAY->LIST'));
+  env.setGlobal('SAFEARRAY-TYPE', env.get('VLAX-SAFEARRAY-TYPE'));
+  env.setGlobal('MAKE-SAFEARRAY', env.get('VLAX-MAKE-SAFEARRAY'));
 
   // Dynamic ActiveX property / method dispatchers
   def('VLAX-GET', ([obj, prop, ...rest]) => vlaGetProperty(session, obj, prop.tag === 'STR' ? prop.value : prop.name, true, rest));

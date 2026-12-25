@@ -116,11 +116,25 @@ export class Evaluator {
 
   async evalSource(source, file = '<eval>') {
     const forms = parse(source, file);
-    let last = NIL;
-    for (const form of forms) {
-      last = await this.evalNode(form);
+    const hasDir = typeof file === 'string' && /[\\/]/.test(file);
+    let pushedDir = false;
+    if (hasDir && this.session) {
+      if (!this.session.loadDirStack) this.session.loadDirStack = [];
+      const dir = file.replace(/[\\/][^\\/]+$/, '');
+      if (dir) {
+        this.session.loadDirStack.push(dir);
+        pushedDir = true;
+      }
     }
-    return last;
+    try {
+      let last = NIL;
+      for (const form of forms) {
+        last = await this.evalNode(form);
+      }
+      return last;
+    } finally {
+      if (pushedDir) this.session.loadDirStack.pop();
+    }
   }
 
   /**

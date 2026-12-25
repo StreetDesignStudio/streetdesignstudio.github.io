@@ -12,55 +12,55 @@
     1010
   ],
   "seedCount": 10,
-  "generatedAt": "2026-12-25T05:08:54.502Z",
+  "generatedAt": "2026-12-25T05:42:10.902Z",
   "target": {
     "averagePct": 80,
     "lowestFilePct": 65
   },
   "meetsTarget": true,
   "totals": {
-    "caught": 840,
+    "caught": 854,
     "total": 1040,
-    "catchRatePct": 80.8,
-    "averagePct": 80.8,
+    "catchRatePct": 82.1,
+    "averagePct": 82.1,
     "lowestFile": {
       "key": "EASYWORKFLOW",
       "file": "public/downloads/autolisp/EASYWORKFLOW.lsp",
-      "catchRatePct": 66.3,
-      "caught": 53,
+      "catchRatePct": 68.8,
+      "caught": 55,
       "total": 80
     }
   },
   "perSeed": [
     {
       "seed": 101,
-      "caught": 86,
-      "total": 104,
-      "catchRatePct": 82.7
-    },
-    {
-      "seed": 202,
-      "caught": 76,
-      "total": 104,
-      "catchRatePct": 73.1
-    },
-    {
-      "seed": 303,
       "caught": 87,
       "total": 104,
       "catchRatePct": 83.7
     },
     {
-      "seed": 404,
-      "caught": 92,
+      "seed": 202,
+      "caught": 80,
       "total": 104,
-      "catchRatePct": 88.5
+      "catchRatePct": 76.9
+    },
+    {
+      "seed": 303,
+      "caught": 88,
+      "total": 104,
+      "catchRatePct": 84.6
+    },
+    {
+      "seed": 404,
+      "caught": 93,
+      "total": 104,
+      "catchRatePct": 89.4
     },
     {
       "seed": 505,
-      "caught": 82,
+      "caught": 84,
       "total": 104,
-      "catchRatePct": 78.8
+      "catchRatePct": 80.8
     },
     {
       "seed": 606,
@@ -70,27 +70,27 @@
     },
     {
       "seed": 707,
+      "caught": 87,
+      "total": 104,
+      "catchRatePct": 83.7
+    },
+    {
+      "seed": 808,
       "caught": 85,
       "total": 104,
       "catchRatePct": 81.7
     },
     {
-      "seed": 808,
-      "caught": 84,
-      "total": 104,
-      "catchRatePct": 80.8
-    },
-    {
       "seed": 909,
-      "caught": 80,
+      "caught": 81,
       "total": 104,
-      "catchRatePct": 76.9
+      "catchRatePct": 77.9
     },
     {
       "seed": 1010,
-      "caught": 84,
+      "caught": 85,
       "total": 104,
-      "catchRatePct": 80.8
+      "catchRatePct": 81.7
     }
   ],
   "perFile": {
@@ -468,25 +468,25 @@
       "id": 6,
       "key": "XRESETLAYERS",
       "file": "public/downloads/autolisp/commands/XRESETLAYERS.lsp",
-      "caught": 63,
+      "caught": 72,
       "total": 80,
-      "catchRatePct": 78.8,
-      "minSeedPct": 62.5,
+      "catchRatePct": 90,
+      "minSeedPct": 75,
       "maxSeedPct": 100,
       "uniqueMutantsTested": 21,
       "candidatePool": 22,
       "bySeed": [
         {
           "seed": 101,
-          "caught": 5,
+          "caught": 6,
           "total": 8,
-          "catchRatePct": 62.5
+          "catchRatePct": 75
         },
         {
           "seed": 202,
-          "caught": 5,
+          "caught": 7,
           "total": 8,
-          "catchRatePct": 62.5
+          "catchRatePct": 87.5
         },
         {
           "seed": 303,
@@ -496,15 +496,15 @@
         },
         {
           "seed": 404,
-          "caught": 6,
+          "caught": 7,
           "total": 8,
-          "catchRatePct": 75
+          "catchRatePct": 87.5
         },
         {
           "seed": 505,
-          "caught": 6,
+          "caught": 7,
           "total": 8,
-          "catchRatePct": 75
+          "catchRatePct": 87.5
         },
         {
           "seed": 606,
@@ -514,21 +514,21 @@
         },
         {
           "seed": 707,
-          "caught": 5,
+          "caught": 7,
           "total": 8,
-          "catchRatePct": 62.5
+          "catchRatePct": 87.5
         },
         {
           "seed": 808,
-          "caught": 6,
+          "caught": 7,
           "total": 8,
-          "catchRatePct": 75
+          "catchRatePct": 87.5
         },
         {
           "seed": 909,
-          "caught": 6,
+          "caught": 7,
           "total": 8,
-          "catchRatePct": 75
+          "catchRatePct": 87.5
         },
         {
           "seed": 1010,
@@ -616,10 +616,10 @@
       "id": 8,
       "key": "XRLA",
       "file": "public/downloads/autolisp/commands/XRLA.lsp",
-      "caught": 59,
+      "caught": 62,
       "total": 80,
-      "catchRatePct": 73.8,
-      "minSeedPct": 50,
+      "catchRatePct": 77.5,
+      "minSeedPct": 62.5,
       "maxSeedPct": 100,
       "uniqueMutantsTested": 54,
       "candidatePool": 171,
@@ -632,9 +632,9 @@
         },
         {
           "seed": 202,
-          "caught": 4,
+          "caught": 5,
           "total": 8,
-          "catchRatePct": 50
+          "catchRatePct": 62.5
         },
         {
           "seed": 303,
@@ -650,9 +650,9 @@
         },
         {
           "seed": 505,
-          "caught": 4,
+          "caught": 5,
           "total": 8,
-          "catchRatePct": 50
+          "catchRatePct": 62.5
         },
         {
           "seed": 606,
@@ -680,9 +680,9 @@
         },
         {
           "seed": 1010,
-          "caught": 6,
+          "caught": 7,
           "total": 8,
-          "catchRatePct": 75
+          "catchRatePct": 87.5
         }
       ]
     },
@@ -690,9 +690,9 @@
       "id": 9,
       "key": "EASYWORKFLOW",
       "file": "public/downloads/autolisp/EASYWORKFLOW.lsp",
-      "caught": 53,
+      "caught": 55,
       "total": 80,
-      "catchRatePct": 66.3,
+      "catchRatePct": 68.8,
       "minSeedPct": 37.5,
       "maxSeedPct": 87.5,
       "uniqueMutantsTested": 78,
@@ -706,15 +706,15 @@
         },
         {
           "seed": 202,
-          "caught": 3,
+          "caught": 4,
           "total": 8,
-          "catchRatePct": 37.5
+          "catchRatePct": 50
         },
         {
           "seed": 303,
-          "caught": 5,
+          "caught": 6,
           "total": 8,
-          "catchRatePct": 62.5
+          "catchRatePct": 75
         },
         {
           "seed": 404,

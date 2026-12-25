@@ -39,11 +39,25 @@ const STREET_DXF_TEXT = fs.readFileSync(path.join(LAB_ROOT, 'fixtures', 'street-
 
 function createRichCorpusDb() {
   const db = hydrateFixtureDb(STREET_DXF_TEXT, { name: 'street-plan.dxf' });
-  // Ensure every major AutoCAD entity class exists for ssget filter coverage
+  // Ensure every major AutoCAD entity class has >=2 unlocked entities and valid DXF boundary loops for corpus testing
+  for (const e of db.getTopLevelEntities()) {
+    if (e.dxf[0]?.[1] === 'HATCH' && !e.dxf.some(([c]) => c === 91)) {
+      const p1 = e.dxf.find(([c]) => c === 10)?.[1] || [10, 14, 0];
+      const p2 = e.dxf.find(([c]) => c === 11)?.[1] || [30, 22, 0];
+      e.dxf.push(
+        [91, 1], [92, 2], [72, 0], [73, 1], [93, 4],
+        [10, [p1[0], p1[1]]], [10, [p2[0], p1[1]]], [10, [p2[0], p2[1]]], [10, [p1[0], p2[1]]],
+        [97, 0]
+      );
+    }
+  }
   db.addEntity([[0, 'CIRCLE'], [8, 'C-CURB'], [10, [60, 40, 0]], [40, 8.0]]);
   db.addEntity([[0, 'ELLIPSE'], [8, 'C-CURB'], [10, [90, 40, 0]], [11, [10, 0, 0]], [40, 0.5], [41, 0.0], [42, Math.PI * 2]]);
   db.addEntity([[0, 'SPLINE'], [8, 'C-LANE'], [70, 8], [71, 3], [73, 4], [10, [0, 40, 0]], [10, [10, 50, 0]], [10, [20, 40, 0]], [10, [30, 50, 0]]]);
   db.addEntity([[0, 'DIMENSION'], [8, 'C-ANNO-TEXT'], [70, 1], [13, [0, 0, 0]], [14, [20, 0, 0]], [10, [10, -5, 0]], [42, 20.0], [1, '']]);
+  db.addEntity([[0, 'MTEXT'], [8, 'C-ANNO-TEXT'], [10, [45, 25, 0]], [40, 2.5], [41, 20.0], [71, 1], [1, 'SECONDARY NOTE']]);
+  db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [10, [50, 10, 0]], [12, [60, 18, 0]], [304, 'CALLOUT 2']]);
+  db.addEntity([[0, 'LWPOLYLINE'], [8, 'C-CURB'], [90, 4], [70, 1], [10, [10, 10]], [10, [30, 10]], [10, [30, 25]], [10, [10, 25]]]);
   return db;
 }
 
@@ -52,52 +66,100 @@ function createRichCorpusDb() {
  * Supplies realistic CAD answers (entities, points, numbers, strings, keywords, DCL accepts, VFS files)
  * with a strict prompt cap so infinite-loop commands cleanly exit via Enter/cancel.
  */
-function createCorpusHost(db, vfs) {
+function createCorpusHost(db, vfs, session = null) {
   let promptCount = 0;
   const maxPrompts = 18;
+  const classPickCounts = new Map();
+  const kwordMenuCounts = new Map();
   const ents = () => db.getTopLevelEntities();
+
+  const recentPromptText = (reqPrompt) => {
+    const raw = String(reqPrompt || '').trim();
+    const isGeneric = !raw || /^select (?:nested )?object:?$/i.test(raw);
+    if (!isGeneric || !session?.transcript) return raw.toLowerCase();
+    const lines = String(session.transcript)
+      .split(/\r?\n/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    const tail = lines.slice(-3).join(' ');
+    return `${tail} ${raw}`.toLowerCase();
+  };
 
   return {
     async prompt(req) {
       promptCount++;
       if (promptCount > maxPrompts) {
         if (req.kind === 'GRREAD') return { cancelled: true };
+        if ((req.initget?.bits || 0) & 1) return { cancelled: true };
         if (req.kind === 'ENTSEL' || req.kind === 'NENTSEL') return { enter: true };
         return { empty: true };
       }
       const all = ents();
-      const firstLine = all.find(e => e.dxf[0]?.[1] === 'LINE') || all[0];
-      const firstArc = all.find(e => e.dxf[0]?.[1] === 'ARC') || firstLine;
-      const firstCircle = all.find(e => e.dxf[0]?.[1] === 'CIRCLE') || firstArc;
-      const firstPoly = all.find(e => e.dxf[0]?.[1] === 'LWPOLYLINE') || firstLine;
-      const firstText = all.find(e => ['TEXT', 'MTEXT'].includes(e.dxf[0]?.[1])) || firstLine;
-      const firstDim = all.find(e => e.dxf[0]?.[1] === 'DIMENSION') || firstText;
-      const firstHatch = all.find(e => e.dxf[0]?.[1] === 'HATCH') || firstPoly;
-      const firstBlk = all.find(e => e.dxf[0]?.[1] === 'INSERT') || firstLine;
+      const unlocked = all.filter(e => !db.isLayerLocked(e.dxf.find(([c]) => c === 8)?.[1] || '0'));
+      const pool = unlocked.length ? unlocked : all;
+      const pickOf = (clsKey, pred, fallback) => {
+        const list = pool.filter(pred);
+        const src = list.length ? list : fallback;
+        if (!src || !src.length) return pool[0] || all[0];
+        const idx = classPickCounts.get(clsKey) || 0;
+        classPickCounts.set(clsKey, idx + 1);
+        return src[idx % src.length];
+      };
+      const lines = pool.filter(e => e.dxf[0]?.[1] === 'LINE');
 
       switch (req.kind) {
         case 'SSGET': {
           if (promptCount > 12) return { empty: true };
-          const ids = all.map(e => e.id);
+          const eligible = Array.isArray(req.eligibleIds) && req.eligibleIds.length
+            ? req.eligibleIds.map(id => db.getEntityById(id)).filter(Boolean)
+            : all;
+          const openEligible = eligible.filter(e => !db.isLayerLocked(e.dxf.find(([c]) => c === 8)?.[1] || '0'));
+          const chosen = openEligible.length ? openEligible : eligible;
+          const ids = chosen.map(e => e.id);
           return ids.length ? { ids } : { empty: true };
         }
         case 'ENTSEL':
         case 'NENTSEL': {
           if (promptCount > 12) return { enter: true };
-          const p = (req.prompt || '').toLowerCase();
-          let target = firstLine;
-          if (/dim/i.test(p)) target = firstDim;
-          else if (/arc/i.test(p)) target = firstArc;
-          else if (/circ/i.test(p)) target = firstCircle;
-          else if (/hatch/i.test(p)) target = firstHatch;
-          else if (/text|mtext|note|label/i.test(p)) target = firstText;
-          else if (/block|insert|attrib/i.test(p)) target = firstBlk;
-          else if (/poly|pline|curve/i.test(p)) target = firstPoly;
-          return target ? { id: target.id, point: [20, 10, 0] } : { empty: true };
+          const p = recentPromptText(req.prompt);
+          let target;
+          if (/dim|dimension/i.test(p)) target = pickOf('DIM', e => e.dxf[0]?.[1] === 'DIMENSION', lines);
+          else if (/mleader|multileader|leader/i.test(p)) target = pickOf('MLEADER', e => e.dxf[0]?.[1] === 'MULTILEADER', lines);
+          else if (/arc/i.test(p)) target = pickOf('ARC', e => e.dxf[0]?.[1] === 'ARC', lines);
+          else if (/circ/i.test(p)) target = pickOf('CIRCLE', e => e.dxf[0]?.[1] === 'CIRCLE', lines);
+          else if (/hatch/i.test(p)) target = pickOf('HATCH', e => e.dxf[0]?.[1] === 'HATCH', lines);
+          else if (/mtext/i.test(p)) target = pickOf('MTEXT', e => e.dxf[0]?.[1] === 'MTEXT', lines);
+          else if (/text|texto|note|label|string|number/i.test(p)) target = pickOf('TEXT', e => ['TEXT', 'MTEXT'].includes(e.dxf[0]?.[1]), lines);
+          else if (/block|insert|attrib|bloque/i.test(p)) target = pickOf('INSERT', e => e.dxf[0]?.[1] === 'INSERT', lines);
+          else if (/poly|pline|curve|lwpoly/i.test(p)) target = pickOf('POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE', lines);
+          else target = pickOf('LINE', e => e.dxf[0]?.[1] === 'LINE', pool);
+          if (!target) return { empty: true };
+          const et = target.dxf[0]?.[1];
+          const p10 = target.dxf.find(([c]) => c === 10)?.[1];
+          const p11 = target.dxf.find(([c]) => c === 11)?.[1];
+          let pickPt = [20, 10, 0];
+          if (et === 'LINE' && Array.isArray(p10) && Array.isArray(p11)) {
+            pickPt = [(p10[0] + p11[0]) / 2, (p10[1] + p11[1]) / 2, ((p10[2] || 0) + (p11[2] || 0)) / 2];
+          } else if (et === 'ARC' && Array.isArray(p10)) {
+            const r = Number(target.dxf.find(([c]) => c === 40)?.[1] || 1);
+            const sa = Number(target.dxf.find(([c]) => c === 50)?.[1] || 0);
+            const ea = Number(target.dxf.find(([c]) => c === 51)?.[1] || Math.PI / 2);
+            const midA = sa + ((ea >= sa ? ea - sa : ea + Math.PI * 2 - sa) / 2);
+            pickPt = [p10[0] + r * Math.cos(midA), p10[1] + r * Math.sin(midA), p10[2] || 0];
+          } else if (et === 'CIRCLE' && Array.isArray(p10)) {
+            const r = Number(target.dxf.find(([c]) => c === 40)?.[1] || 1);
+            pickPt = [p10[0] + r, p10[1], p10[2] || 0];
+          } else if (et === 'DIMENSION') {
+            const p13 = target.dxf.find(([c]) => c === 13)?.[1] || p10;
+            if (Array.isArray(p13)) pickPt = [p13[0], p13[1], p13[2] || 0];
+          } else if (Array.isArray(p10)) {
+            pickPt = [p10[0], p10[1], p10[2] || 0];
+          }
+          return { id: target.id, point: pickPt };
         }
         case 'GETPOINT':
         case 'GETCORNER': {
-          const pts = [[0, 0, 0], [40, 0, 0], [40, 20, 0], [0, 20, 0], [20, 10, 0]];
+          const pts = [[5, 3, 0], [37, 14, 0], [22, 31, 0], [11, 24, 0], [48, 7, 0]];
           return { point: pts[(promptCount - 1) % pts.length] };
         }
         case 'GETDIST':
@@ -109,9 +171,32 @@ function createCorpusHost(db, vfs) {
         case 'GETORIENT':
           return { value: 0.7853981633974483 };
         case 'GETKWORD': {
-          const kws = req.initget?.keywords || [];
-          if (kws.length > 0) return { keyword: kws[0], value: kws[0] };
-          return { empty: true };
+          const rawKw = req.initget?.keywords;
+          const kws = Array.isArray(rawKw)
+            ? rawKw.map(s => String(s).trim()).filter(Boolean)
+            : String(rawKw || '').trim().split(/\s+/).filter(Boolean).filter((tok, idx, arr) => {
+                const underIdx = arr.findIndex(t => t.startsWith('_'));
+                return underIdx < 0 || idx < underIdx;
+              });
+          if (kws.length > 0) {
+            const menuKey = kws.join('|').toUpperCase();
+            const seen = kwordMenuCounts.get(menuKey) || 0;
+            kwordMenuCounts.set(menuKey, seen + 1);
+            const isQuit = (k) => /^(quit|exit|done|close|end|cancel|no)$/i.test(k);
+            if (seen === 0) {
+              const pref = kws.find(k => /^(add|yes|ok|apply|select|run|start|all)$/i.test(k))
+                || kws.find(k => !isQuit(k))
+                || kws[0];
+              return { keyword: pref, value: pref };
+            }
+            if (seen === 1 && !((req.initget?.bits || 0) & 1)) {
+              return { empty: true };
+            }
+            const exitKw = kws.find(isQuit);
+            if (exitKw) return { keyword: exitKw, value: exitKw };
+            return ((req.initget?.bits || 0) & 1) ? { cancelled: true } : { empty: true };
+          }
+          return ((req.initget?.bits || 0) & 1) ? { cancelled: true } : { empty: true };
         }
         case 'GETSTRING':
           return { value: 'TEST_VALUE' };
@@ -164,6 +249,15 @@ async function evaluateEntry(entry, repoSiblingsMap) {
     return { id: entry.id, heldOut: entry.heldOut, parsed: false, loaded: false, commandsRun: false, outcomesProven: false, missing: [] };
   }
   const source = fs.readFileSync(fullPath, 'utf8');
+  const entryRel = (() => {
+    const u = String(entry.url || '');
+    const m1 = u.match(/\/(?:blob|src\/branch)\/[^/]+\/(.+)$/);
+    if (m1) return decodeURIComponent(m1[1]);
+    const m2 = u.match(/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[^/]+\/(.+)$/);
+    if (m2) return decodeURIComponent(m2[1]);
+    return entry.fileName;
+  })();
+  const entryVfsPath = `C:\\SDS_VFS\\WORK\\${entryRel.replace(/\//g, '\\')}`;
   const stageSiblings = (vfs) => {
     const sibs = entry.repo ? (repoSiblingsMap.get(entry.repo) || []) : [];
     for (const sib of sibs) {
@@ -174,6 +268,8 @@ async function evaluateEntry(entry, repoSiblingsMap) {
         vfs.writeFile(`C:\\SDS_VFS\\WORK\\${sib.relPath.replace(/\//g, '\\')}`, sib.source);
       }
     }
+    const entryDir = entryVfsPath.replace(/[\\/][^\\/]+$/, '');
+    if (entryDir && !vfs.searchPaths.includes(entryDir)) vfs.searchPaths.unshift(entryDir);
   };
   const out = {
     id: entry.id,
@@ -205,10 +301,10 @@ async function evaluateEntry(entry, repoSiblingsMap) {
   const db0 = createRichCorpusDb();
   const session = new AutoLispSession({ db: db0, stepLimit: 60000 });
   stageSiblings(session.vfs);
-  session.host = createCorpusHost(session.db, session.vfs);
+  session.host = createCorpusHost(session.db, session.vfs, session);
 
   try {
-    await session.loadSource(source, entry.fileName);
+    await session.loadSource(source, entryVfsPath);
     out.recordedExternalCalls += session.recordedExternalCalls.length;
     if (session.unsupportedEncountered.length > 0) {
       for (const u of session.unsupportedEncountered) out.unsupportedKeys.push(normalizeUnsupportedKey(u));
@@ -244,9 +340,9 @@ async function evaluateEntry(entry, repoSiblingsMap) {
     const cmdDb = createRichCorpusDb();
     const cmdSession = new AutoLispSession({ db: cmdDb, stepLimit: 80000 });
     stageSiblings(cmdSession.vfs);
-    cmdSession.host = createCorpusHost(cmdSession.db, cmdSession.vfs);
+    cmdSession.host = createCorpusHost(cmdSession.db, cmdSession.vfs, cmdSession);
     try {
-      await cmdSession.loadSource(source, entry.fileName);
+      await cmdSession.loadSource(source, entryVfsPath);
     } catch { continue; }
 
     const beforeLayers = cmdSession.db.tables.LAYER.size;
@@ -349,7 +445,8 @@ async function main() {
     const p = path.join(CACHE_DIR, e.cacheFile);
     if (!fs.existsSync(p)) continue;
     if (!repoSiblingsMap.has(e.repo)) repoSiblingsMap.set(e.repo, []);
-    const mRel = String(e.url || '').match(/\/(?:blob|src\/branch)\/[^/]+\/(.+)$/);
+    const mRel = String(e.url || '').match(/\/(?:blob|src\/branch)\/[^/]+\/(.+)$/)
+      || String(e.url || '').match(/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[^/]+\/(.+)$/);
     const relPath = mRel ? decodeURIComponent(mRel[1]) : e.fileName;
     repoSiblingsMap.get(e.repo).push({ id: e.id, fileName: e.fileName, relPath, source: fs.readFileSync(p, 'utf8') });
   }

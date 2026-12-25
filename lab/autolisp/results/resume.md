@@ -1,23 +1,30 @@
-# SDS AutoLISP Test Lab — Resume State (Hour 33 Complete)
+# SDS AutoLISP Test Lab — Resume Checkpoint (Hour 35 / Round 5)
 
-- **UTC:** `2026-12-25T04:00Z`
-- **Branch:** `antigravity/autolisp-test-lab` (local-only; `push: blocked` because non-interactive Git credentials are not configured — never bypass)
-- **Second Worktree (DO NOT TOUCH):** `%USERPROFILE%\SDS-AUTOLISP-LAB\.worktrees\lisp-fixes` (`antigravity/autolisp-lisp-fixes` @ `2079fe5`, recorded in `lab/autolisp/results/lisp-fixes-ready.json`)
-
-## Verified State at Hour 33
-- **Autodesk Reference Conformance Suite:** **`2,600 / 2,600 PASS, 0 FAIL`** (`2,137` cumulative deep iterations, `dupCases = 0`, `407/407 = 100%` non-binary/non-VBA/non-hardware official Autodesk AutoLISP/VLISP stdlib, `INSERT`/`MINSERT` 3D Z-scaled & ATTDEF-skipping `GetBoundingBox`, `MTEXT` ActiveX DXF `42`/`43` live invalidation, `AcadDimStyle.CopyFrom` & `ActiveDimStyle` live `DIM*` sync, `readOne` `[eE]`-only real parity, 8 pre-seeded `C:\SDS_VFS\SUPPORT` standard support files incl. clean-room `ai_utils.lsp`, `303` ActiveX constants, `117` Express Tools, `447` sysvars, `259+` native commands + official DE/RU/ES/FR localized 2D aliases).
-- **143 Tracked SDS `.lsp` Files:** **`130 PASS / 13 FAIL` (9 genuine repo LISP defects) / `0 UNSUPPORTED` / `0 NOT_RUN`** (`0` full suite parity diffs).
-- **13 Core Driver Files:** **`11/13 PASS` (`13/13 PASS` with `patches/DYNBUILD.patch`)** in emulator, **`0/13 (NOT RUN)`** in real AutoCAD; `86/104 (82.7%)` 13-driver mutation catch rate; `4/4 PASS` Design Automation loopback mock; `405/405` real binary repo DWGs lossless AC1015 round-trip.
-- **Universal Edge-Case Matrix:** **`615 / 615 PASS, 0 FAIL`** (`123 × 5`); **Patch Verification:** **`9 / 9 FAIL -> PASS`**.
-- **Redistributable Open-Source Benchmarks:** **`1,264 / 1,264 PASS, 0 FAIL`** across **`300` distinct** permissive third-party repos (`0` SDS mirrors, `0` public-safety violations).
-- **Online Open-Source AutoLISP Corpus (`iter-2137-hour33-18210`, ALL-TIME HIGHS HELD!):**
-  - **Unique Files:** **`18,210`** (`DEV 80% = 14,564`, `UNTOUCHED HELD-OUT 20% = 3,646`, `32,691` attempted, `5,270` duplicates skipped, `8,420` non-AutoLISP skipped, `117` malware excluded, `72` external calls safely blocked).
-  - **ALL (`18,210`):** `Parsed = 18,007 (98.9%) | Loaded = 16,720 (91.8%) | CmdsRun = 9,508/13,485 (70.5%) | OutcomesProven = 8,231/13,485 (61.0%)`.
-  - **DEV 80% (`14,564`):** `Parsed = 14,405 (98.9%) | Loaded = 13,379 (91.9%) | CmdsRun = 7,605/10,795 (70.4%) | OutcomesProven = 6,566/10,795 (60.8%)`.
-  - **UNTOUCHED HELD-OUT 20% (`3,646`):** `Parsed = 3,602 (98.8%) | Loaded = 3,341 (91.6%) | CmdsRun = 1,903/2,690 (70.7%) | OutcomesProven = 1,665/2,690 (61.9%)`.
-- **Packages, Worker Parity & Browser QA Pass 33:** `web-bundle.json` (`1857 KB`), `sds-autolisp-lab-standalone.html` (`5191 KB`), 4 skill ZIPs (`1700 KB` each, offline CLI smoke PASS); browser worker parity `130/130` + `13/13` = `0` mismatches; Browser QA Pass 33 (`1440×900` Light & `390×844` Dark, `final_step_788.png`) = `0` console/page/network/external errors, `0 px` overflow, `48 px` single-row mobile header, live Drafting Desk `H33QA` output `(34.0 6.0 T L33 0.42 0 T T)`.
-
-## Exact Next Step (Hour 34 — Starting Immediately After `04:02:50Z` GitHub 60-Core Reset!)
-1. **Fresh GitHub 60-Core Harvest (`04:03Z`):** Run `--skip-search --skip-gitlab --skip-codeberg --skip-web --max=19500 --max-per-repo=250` on freshly discovered + unscanned AutoLISP repos (incl. `moshouhot/ifox` etc.) AND probe polite public GitHub Gist API (`https://api.github.com/gists/public`) / fresh repo slices to grow the corpus beyond `18,210+`.
-2. **Next Wave of DEV-80% Engine Refinements (`!heldOut` ONLY):** Deepen real AutoCAD fidelity across DXF/ActiveX/Commands/DCL/Curves (e.g., `vla-GetAttributes` & `vla-Update` syncing on `AcadAttributeReference`, `AcadViewport` PaperSpace `TwistAngle`/`CustomScale`/`Target`/`Center` live sync, `ACAD_IMAGE_DICT` / `IMAGEATTACH` / `PDFATTACH`, `SPLINEDIT`, `DDVPOINT`/`PLAN` UCS alignment, `RECOVER`, `SAVE`/`QSAVE`, `AcadDocument.SendCommand` honest UNSUPPORTED check, `vlax-curve-getClosestPointToProjection` 3D Z-projection edge cases).
-3. **Conformance Expansion (`2,600 -> 2,700/2,700 PASS`) & Full Verification:** Append Batches 69–72 (`DeepIter2138`–`DeepIter2237`), run all 7 suites + `eval-corpus.mjs`, rebuild packages + worker parity, run Browser QA Pass 34, run `check-public-safety.mjs` (`0 violations`), and commit `"lab: hour 34, 13 of 13"`.
+- **Branch:** `antigravity/autolisp-test-lab` (merged `origin/main` `a4684544` at `cb1a2d00`; `core.autocrlf = false`)
+- **Bundle:** `lab-hour.bundle` at repository root (listed in `.git/info/exclude`, generated from `origin/main..antigravity/autolisp-test-lab`)
+- **Round 5 Items 1–4 & 6 Status (ALL VERIFIED):**
+  - **Item 1 (Real Calibration Pack):** Verified — `sds-calibrate.lsp` defaults all 13 rows to `NOT_RUN`, loads real `.lsp` copies, executes real commands, compares measured vs expected; `check-calibration-pack.mjs` static gate PASS; `test-calibration-pack.mjs` E2E PASS (`13/13` real command runs + `6/6` strict importer rejections + `dryRun` diff checks). `PASS (AutoCAD)` remains `NOT RUN` until real licensed AutoCAD results are imported.
+  - **Item 2 (10-Seed Mutation Testing):** Verified across TWO independent 10-seed sets (`2,080` mutant runs total):
+    - Primary 10 seeds (`101..1010`): **`854/1040 (82.1%)`** average, lowest **`EASYWORKFLOW (55/80 = 68.8%)`** — **PASS** (`>= 80%` avg & `>= 65%` floor).
+    - Untouched 10 seeds (`5001..5010`): **`842/1040 (81.0%)`** average, lowest **`EASYWORKFLOW (54/80 = 67.5%)`** — **PASS**.
+    - Combined 20-seed average: **`1,696/2,080 (81.5%)`**.
+    - `lab/autolisp/results/round-4-done.json` rewritten with verified measurements (`autoCadStatus: "NOT_RUN"`).
+  - **Item 3 (Switch Base):** Verified — merged `origin/main` (`a4684544`, PR #232 + PR #233); retired 8 merged patches; `17/17` merged targets PASS unpatched; `142/143` repo files PASS unpatched (`130/130` single commands PASS, `0` parity diffs, `0` UNSUPPORTED).
+  - **Item 4 (ZIP Line-Ending Parity):** Verified — `core.autocrlf = false`; `check-zip-parity.mjs` reports `147/147` `.lsp` entries across `10` ZIPs match git blobs and disk with `0` mismatches.
+- **Round 5 Item 5 (Online Corpus Failure Analysis & Improvement Loop — ACTIVE):**
+  - Ran full DEV-80%-only diagnostic (`14,596` files; held-out 20% strictly untouched), fixed 6 Autodesk-verified engine gaps (`vlax-create-object` versioned `ObjectDBX.AxDbDocument.*` / `AcadLayerStateManager.*`, legacy VLISP `variant-value`/`safearray-value` aliases, `EXPLODE` setting `previousSelection`, multi-call `LEADER` & `TRIM` + geometric `TRIM` `F` fence + Russian `3DПЛИНИЯ`, `HATCH` DXF `91`/`92`/`72`/`73`/`93`/`10`/`97` boundary loops, canonical AutoCAD `entget` DXF defaults for `MTEXT`/`ATTRIB`/`ATTDEF`/`TEXT`/`INSERT`/`LWPOLYLINE`/`SEQEND`/`BLOCK`/`LAYER`, relative VFS `LOAD` directory stack), added Batch 73 (`2,700 -> 2,725/2,725 PASS`), and upgraded `eval-corpus.mjs` simulated user realism (unlocked interactive `SSGET`, transcript-aware `ENTSEL` cycling with true on-entity pick points, non-axis `GETPOINT`, proper string-parsed `GETKWORD`, `(initget 1)` loop cancel).
+  - **Full 18,251-file Corpus Lift (`iter-round5-h35c-18251`):**
+    - **ALL (`18,251`):** `Parsed=18,048 (98.9%) | Loaded=16,763 (91.8%) | CmdsRun=9,642/13,510 (71.4%, +0.9%) | OutcomesProven=8,390/13,510 (62.1%, +1.1%)`
+    - **DEV 80% (`14,596`):** `Parsed=14,437 (98.9%) | Loaded=13,413 (91.9%) | CmdsRun=7,723/10,816 (71.4%, +1.0%) | OutcomesProven=6,700/10,816 (61.9%, +1.1%)`
+    - **UNTOUCHED HELD-OUT 20% (`3,655`):** `Parsed=3,611 (98.8%) | Loaded=3,350 (91.7%) | CmdsRun=1,919/2,694 (71.2%, +0.5%) | OutcomesProven=1,690/2,694 (62.7%, +0.8% — broke past the 61.9% plateau!)`
+- **Verification Snapshot:**
+  - Autodesk Conformance: `2,725/2,725 PASS, 0 FAIL`
+  - Universal Edge-Case Matrix: `650/650 PASS, 0 FAIL`
+  - Redistributable Benchmarks: `1,269/1,269 PASS, 0 FAIL` across `305` distinct repos
+  - Browser Worker Parity: `130/130` guided commands + `13/13` driver rows (`0` mismatches)
+  - Browser QA Pass 35 (`final_step_833.png`, host-verified on `http://127.0.0.1:4173`): `0` console/page/network errors, `0 px` overflow (`1440x900` Light & `390x844` Dark, `48 px` mobile header), live `H35QA` verified `((6.0 4.0 0.0) 1 4)`.
+- **Exact Next Step (Hour 36):**
+  1. Run Wave 2 DEV-80%-only failure diagnostic across all `14,596` DEV files to pinpoint the next largest genuine Autodesk-documented engine gaps (`LOAD` failures, `CMD_ERROR`, `handledErr`, `CMD_STEP_LIMIT`, `DCL`, `ssget`/`entget`/`command` edge cases).
+  2. Implement verified fixes, add conformance Batches 74–77 (`2,725 -> 2,825+ PASS`), and re-run full `eval-corpus.mjs` to push untouched Held-Out 20% even higher past `62.7%`.
+  3. Run a polite background harvest wave (`scrape-corpus.mjs`) and promote any newly unlocked clean email-free DEV-80% permissive `.lsp` files into `redistributable/`.
+  4. Rebuild packages, run Browser QA Pass 36, update `ITERATIONS.md`/`hourly-status.json`/`resume.md`, verify `check-public-safety.mjs` (`0 violations`), commit Hour 36, and refresh `lab-hour.bundle`.

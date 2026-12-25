@@ -1,56 +1,57 @@
 {
-  "generatedAt": "2026-12-25T03:57:20.587Z",
-  "label": "iter-2137-hour33-18210",
-  "durationMs": 496213,
+  "generatedAt": "2026-12-25T06:09:19.429Z",
+  "label": "iter-round5-h35c-18251",
+  "durationMs": 245504,
   "overall": {
-    "total": 18210,
-    "parsed": 18007,
+    "total": 18251,
+    "parsed": 18048,
     "parsedPct": 98.9,
-    "loaded": 16720,
+    "loaded": 16763,
     "loadedPct": 91.8,
-    "filesWithCommands": 13485,
-    "commandsRun": 9508,
-    "commandsRunPctOfWithCmds": 70.5,
-    "outcomesProven": 8231,
-    "outcomesProvenPctOfWithCmds": 61,
-    "outcomesProvenPctOfTotal": 45.2
+    "filesWithCommands": 13510,
+    "commandsRun": 9642,
+    "commandsRunPctOfWithCmds": 71.4,
+    "outcomesProven": 8390,
+    "outcomesProvenPctOfWithCmds": 62.1,
+    "outcomesProvenPctOfTotal": 46
   },
   "dev80": {
-    "total": 14564,
-    "parsed": 14405,
+    "total": 14596,
+    "parsed": 14437,
     "parsedPct": 98.9,
-    "loaded": 13379,
+    "loaded": 13413,
     "loadedPct": 91.9,
-    "filesWithCommands": 10795,
-    "commandsRun": 7605,
-    "commandsRunPctOfWithCmds": 70.4,
-    "outcomesProven": 6566,
-    "outcomesProvenPctOfWithCmds": 60.8,
-    "outcomesProvenPctOfTotal": 45.1
+    "filesWithCommands": 10816,
+    "commandsRun": 7723,
+    "commandsRunPctOfWithCmds": 71.4,
+    "outcomesProven": 6700,
+    "outcomesProvenPctOfWithCmds": 61.9,
+    "outcomesProvenPctOfTotal": 45.9
   },
   "heldOut20": {
-    "total": 3646,
-    "parsed": 3602,
+    "total": 3655,
+    "parsed": 3611,
     "parsedPct": 98.8,
-    "loaded": 3341,
-    "loadedPct": 91.6,
-    "filesWithCommands": 2690,
-    "commandsRun": 1903,
-    "commandsRunPctOfWithCmds": 70.7,
-    "outcomesProven": 1665,
-    "outcomesProvenPctOfWithCmds": 61.9,
-    "outcomesProvenPctOfTotal": 45.7
+    "loaded": 3350,
+    "loadedPct": 91.7,
+    "filesWithCommands": 2694,
+    "commandsRun": 1919,
+    "commandsRunPctOfWithCmds": 71.2,
+    "outcomesProven": 1690,
+    "outcomesProvenPctOfWithCmds": 62.7,
+    "outcomesProvenPctOfTotal": 46.2
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1200,
-    "CMD_UNSUPPORTED": 2250,
-    "LOAD_LISP_ERROR": 331,
+    "CMD_ERROR": 1097,
+    "CMD_UNSUPPORTED": 2258,
+    "LOAD_LISP_ERROR": 328,
     "LOAD_UNSUPPORTED": 618,
-    "CMD_STEP_LIMIT": 303,
+    "CMD_STEP_LIMIT": 290,
     "PARSE_ERROR": 159,
-    "LOAD_STEP_LIMIT": 53,
+    "LOAD_STEP_LIMIT": 52,
     "LOAD_EXIT": 24,
-    "CMD_OK": 3
+    "CMD_OK": 3,
+    "LOAD_CANCEL": 2
   },
   "topMissingFunctionsDev80": [
     {
@@ -114,14 +115,14 @@
       "weightedScore": 42
     },
     {
-      "key": "FUNCTION:JTMENUVERSION (AutoLISP function \"JTMENUVERSION\" is not defined/implemented)",
+      "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
       "files": 42,
       "weightedScore": 42
     },
     {
-      "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
-      "files": 40,
-      "weightedScore": 40
+      "key": "FUNCTION:JTMENUVERSION (AutoLISP function \"JTMENUVERSION\" is not defined/implemented)",
+      "files": 42,
+      "weightedScore": 42
     },
     {
       "key": "FUNCTION:GETDIR (AutoLISP function \"GETDIR\" is not defined/implemented)",
@@ -155,8 +156,8 @@
     },
     {
       "key": "COMMAND:CYLINDER (AutoCAD native command \"CYLINDER\" is not implemented in emulator)",
-      "files": 26,
-      "weightedScore": 26
+      "files": 27,
+      "weightedScore": 27
     },
     {
       "key": "FUNCTION:DT:AUTOLOADFILEFROMCIVILTEMP (AutoLISP function \"DT:AUTOLOADFILEFROMCIVILTEMP\" is not defined/implemented)",

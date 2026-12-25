@@ -43547,4 +43547,386 @@ B") 2)
     assert((r.session.transcript || '').includes('Total errors found 0 fixed 0'), 'Expected RECOVER audit summary');
     assert(r.formatted === '(T T T T T T T T T T T)', `Got ${r.formatted}`);
   }, ref('GUID-ITER2237-2700TH-MILESTONE-GRAND-CAPSTONE', '2,700th Conformance Milestone Grand Capstone'));
+
+  // === BATCH 73 (DeepIter2238 - DeepIter2262): Round 5 Item 5 Engine & Autodesk Semantics Fixes ===
+  test('Ref:DeepIter2238', 'vlax-create-object supports versioned ObjectDBX.AxDbDocument.24 and Open/Blocks', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq dbx (vlax-create-object "ObjectDBX.AxDbDocument.24"))
+      (setq ms (vla-get-ModelSpace dbx))
+      (vla-AddLine ms (vlax-3d-point '(0 0 0)) (vlax-3d-point '(15 0 0)))
+      (vla-SaveAs dbx "C:\\\\SDS_VFS\\\\WORK\\\\dbx24_test.dwg")
+      (setq dbx2 (vlax-get-or-create-object "ObjectDBX.AxDbDocument.25"))
+      (vla-Open dbx2 "C:\\\\SDS_VFS\\\\WORK\\\\dbx24_test.dwg")
+      (setq cnt (vla-get-Count (vla-get-ModelSpace dbx2)))
+      (vlax-release-object dbx)
+      (vlax-release-object dbx2)
+      (= cnt 1)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2238-VLAX-CREATE-OBJECT-DBX24', 'vlax-create-object ObjectDBX.AxDbDocument.24/.25'));
+
+  test('Ref:DeepIter2239', 'vlax-create-object supports AutoCAD.AcadLayerStateManager.24 Save and Restore', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (command "_.-LAYER" "_N" "LSM_TEST" "_C" "3" "LSM_TEST" "")
+      (setq lsm (vlax-create-object "AutoCAD.AcadLayerStateManager.24"))
+      (vla-SetDatabase lsm (vla-get-Database (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (vla-Save lsm "SAVED_ST" 255)
+      (command "_.-LAYER" "_C" "1" "LSM_TEST" "")
+      (setq cMid (cdr (assoc 62 (tblsearch "LAYER" "LSM_TEST"))))
+      (vla-Restore lsm "SAVED_ST")
+      (setq cAfter (cdr (assoc 62 (tblsearch "LAYER" "LSM_TEST"))))
+      (list (= cMid 1) (= cAfter 3))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2239-VLAX-CREATE-OBJECT-LSM24', 'vlax-create-object AcadLayerStateManager.24'));
+
+  test('Ref:DeepIter2240', 'Legacy Visual LISP variant-value, variant-type, and make-variant match vlax- equivalents', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq v (make-variant "Hello" vlax-vbString))
+      (list (= (variant-type v) 8) (= (variant-value v) "Hello") (= (variant-value (vlax-make-variant 42)) 42))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2240-LEGACY-VARIANT-ALIASES', 'Visual LISP R14/2000 variant-value / variant-type / make-variant'));
+
+  test('Ref:DeepIter2241', 'Legacy Visual LISP safearray-value, safearray-type, and make-safearray unwrap ActiveX arrays', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq sa (make-safearray vlax-vbDouble '(0 . 2)))
+      (vlax-safearray-fill sa '(1.5 2.5 3.5))
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq ln (vla-AddLine ms (vlax-3d-point '(1 2 0)) (vlax-3d-point '(4 6 0))))
+      (setq sp (safearray-value (variant-value (vla-get-StartPoint ln))))
+      (list (= (safearray-type sa) 5) (equal (safearray-value sa) '(1.5 2.5 3.5) 1e-6) (equal sp '(1.0 2.0 0.0) 1e-6))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2241-LEGACY-SAFEARRAY-ALIASES', 'Visual LISP R14/2000 safearray-value / safearray-type / make-safearray'));
+
+  test('Ref:DeepIter2242', 'EXPLODE sets previous selection set (_P) to newly created exploded entities', async () => {
+    const r = await evalStr(`
+      (command "_.PLINE" '(0 0) '(10 0) '(10 5) "")
+      (setq pl (entlast))
+      (command "_.EXPLODE" pl)
+      (setq ssP (ssget "_P"))
+      (list
+        (not (null ssP))
+        (= (sslength ssP) 2)
+        (= (cdr (assoc 0 (entget (ssname ssP 0)))) "LINE")
+        (= (cdr (assoc 0 (entget (ssname ssP 1)))) "LINE")
+      )
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2242-EXPLODE-PREVIOUS-SELECTION', 'EXPLODE populates ssget _P with exploded pieces'));
+
+  test('Ref:DeepIter2243', 'EXPLODE on locked layer clears previous selection set instead of retaining unexploded parent', async () => {
+    const r = await evalStr(`
+      (command "_.-LAYER" "_M" "LCK_EXP" "")
+      (command "_.PLINE" '(0 0) '(10 0) '(10 5) "")
+      (setq pl (entlast))
+      (command "_.-LAYER" "_LO" "LCK_EXP" "")
+      (command "_.EXPLODE" pl)
+      (setq ssP (ssget "_P"))
+      (list (null ssP) (= (cdr (assoc 0 (entget pl))) "LWPOLYLINE"))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2243-EXPLODE-LOCKED-CLEARS-PREV', 'EXPLODE on locked entity yields empty _P preventing recursion'));
+
+  test('Ref:DeepIter2244', 'Recursive block EXPLODE using (ssget "P") terminates cleanly without stack overflow', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq blks (vla-get-Blocks doc))
+      (setq bInner (vla-Add blks (vlax-3d-point '(0 0 0)) "INNER_B"))
+      (vla-AddLine bInner (vlax-3d-point '(0 0 0)) (vlax-3d-point '(5 0 0)))
+      (setq bOuter (vla-Add blks (vlax-3d-point '(0 0 0)) "OUTER_B"))
+      (vla-InsertBlock bOuter (vlax-3d-point '(0 0 0)) "INNER_B" 1 1 1 0)
+      (vla-InsertBlock (vla-get-ModelSpace doc) (vlax-3d-point '(10 10 0)) "OUTER_B" 1 1 1 0)
+      (setq top (entlast))
+      (defun expRec (e / ss i sub)
+        (if (and e (= (cdr (assoc 0 (entget e))) "INSERT"))
+          (progn
+            (command "_.EXPLODE" e)
+            (setq ss (ssget "_P"))
+            (if ss
+              (progn
+                (setq i 0)
+                (while (< i (sslength ss))
+                  (setq sub (ssname ss i))
+                  (if (= (cdr (assoc 0 (entget sub))) "INSERT") (expRec sub))
+                  (setq i (1+ i))))))))
+      (expRec top)
+      (setq ssL (ssget "_X" '((0 . "LINE"))))
+      (setq ssI (ssget "_X" '((0 . "INSERT"))))
+      (list (= (sslength ssL) 1) (null ssI))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2244-RECURSIVE-EXPLODE-SSGET-P', 'Recursive nested block EXPLODE with (ssget "_P")'));
+
+  test('Ref:DeepIter2245', 'Multi-call LEADER with _non osnap overrides across foreach creates exact MULTILEADER', async () => {
+    const r = await evalStr(`
+      (setq pts '((0.0 0.0 0.0) (10.0 10.0 0.0) (25.0 10.0 0.0)))
+      (command "_.LEADER")
+      (foreach pt pts (command "_non" pt))
+      (command "" "" "N")
+      (setq ed (entget (entlast)))
+      (list
+        (= (cdr (assoc 0 ed)) "MULTILEADER")
+        (equal (cdr (assoc 10 ed)) '(0.0 0.0 0.0) 1e-6)
+        (equal (cdr (assoc 12 ed)) '(25.0 10.0 0.0) 1e-6)
+        (= (getvar "CMDACTIVE") 0)
+      )
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2245-MULTICALL-LEADER-OSNAP', 'Multi-call LEADER with _non OSNAP override tokens'));
+
+  test('Ref:DeepIter2246', 'Single-call QLEADER with _end/_non OSNAP tokens and text annotation works cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.QLEADER" "_end" '(2 3 0) "_non" '(12 13 0) "" "CALLOUT_TXT")
+      (setq ed (entget (entlast)))
+      (list (= (cdr (assoc 0 ed)) "MULTILEADER") (equal (cdr (assoc 10 ed)) '(2.0 3.0 0.0) 1e-6) (= (cdr (assoc 304 ed)) "CALLOUT_TXT"))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2246-QLEADER-OSNAP-TEXT', 'QLEADER OSNAP override tokens + text annotation'));
+
+  test('Ref:DeepIter2247', 'TRIM with F (Fence) option in single call trims multiple lines crossed by fence segment', async () => {
+    const r = await evalStr(`
+      (command "_.LINE" '(10 -5) '(10 25) "")
+      (setq cutter (entlast))
+      (command "_.LINE" '(0 5) '(20 5) "")
+      (setq l1 (entlast))
+      (command "_.LINE" '(0 15) '(20 15) "")
+      (setq l2 (entlast))
+      (command "_.TRIM" cutter "" "_F" '(15 0) '(15 20) "" "")
+      (list
+        (equal (cdr (assoc 11 (entget l1))) '(10.0 5.0 0.0) 1e-6)
+        (equal (cdr (assoc 11 (entget l2))) '(10.0 15.0 0.0) 1e-6)
+      )
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2247-TRIM-FENCE-SINGLE', 'TRIM F (Fence) trims all crossed segments'));
+
+  test('Ref:DeepIter2248', 'Multi-call TRIM splitting cutting edges and Fence call trims cleanly and clears CMDACTIVE', async () => {
+    const r = await evalStr(`
+      (command "_.LINE" '(10 -5) '(10 25) "")
+      (setq cutter (entlast))
+      (command "_.LINE" '(0 10) '(20 10) "")
+      (setq target (entlast))
+      (command "_.TRIM" cutter "")
+      (setq actMid (getvar "CMDACTIVE"))
+      (command "f" '(15 5) '(15 15) "" "")
+      (list (= actMid 1) (= (getvar "CMDACTIVE") 0) (equal (cdr (assoc 11 (entget target))) '(10.0 10.0 0.0) 1e-6))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2248-TRIM-MULTICALL-FENCE', 'Multi-call TRIM with separate FENCE (command "f" ...) call'));
+
+  test('Ref:DeepIter2249', 'Russian localized 3DПЛИНИЯ command creates 3D polyline identically to 3DPOLY', async () => {
+    const r = await evalStr(`
+      (command "3DПЛИНИЯ" '(0 0 0) '(10 0 5) '(10 10 10) "")
+      (setq e (entlast))
+      (not (null e))
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2249-RUSSIAN-3DPOLY', 'Russian localized 3DПЛИНИЯ alias -> 3DPOLY'));
+
+  test('Ref:DeepIter2250', 'HATCH command emits canonical AutoCAD DXF boundary path group codes (91, 92, 72, 73, 93, 10, 97)', async () => {
+    const r = await evalStr(`
+      (command "_.PLINE" '(0 0) '(20 0) '(20 10) '(0 10) "_C")
+      (setq pl (entlast))
+      (command "_.-HATCH" "_P" "ANSI31" 2.0 45.0 "_S" pl "" "")
+      (setq hd (entget (entlast)))
+      (list
+        (= (cdr (assoc 0 hd)) "HATCH")
+        (= (cdr (assoc 91 hd)) 1)
+        (= (cdr (assoc 92 hd)) 2)
+        (= (cdr (assoc 73 hd)) 1)
+        (= (cdr (assoc 93 hd)) 4)
+        (= (cdr (assoc 97 hd)) 0)
+        (= (cdr (assoc 2 hd)) "ANSI31")
+      )
+    `);
+    assert(r.formatted === '(T T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2250-HATCH-DXF91-BOUNDARY', 'HATCH DXF group 91/92/72/73/93/97 boundary loop codes'));
+
+  test('Ref:DeepIter2251', 'MTEXT entget always supplies canonical DXF 11 direction vector, 210 OCS normal, 71, 72, 50, 7', async () => {
+    const r = await evalStr(`
+      (setq ang (/ pi 2.0))
+      (setq e (entmakex (list '(0 . "MTEXT") '(8 . "0") '(10 5.0 6.0 0.0) '(40 . 2.5) (cons 50 ang) '(1 . "ROTATED"))))
+      (setq ed (entget e))
+      (list
+        (equal (cdr (assoc 11 ed)) '(0.0 1.0 0.0) 1e-6)
+        (equal (cdr (assoc 210 ed)) '(0.0 0.0 1.0) 1e-6)
+        (= (cdr (assoc 71 ed)) 1)
+        (= (cdr (assoc 72 ed)) 5)
+        (= (cdr (assoc 7 ed)) "Standard")
+      )
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2251-MTEXT-ENTGET-DEFAULTS', 'MTEXT entget canonical DXF 11/210/71/72/50/7 defaults'));
+
+  test('Ref:DeepIter2252', 'ATTRIB entget always supplies canonical DXF 70 flags, 8 layer, 50, 41, 72, 74, 210', async () => {
+    const r = await evalStr(`
+      (entmake '((0 . "INSERT") (8 . "C-ANNO") (2 . "SYM1") (10 0.0 0.0 0.0) (66 . 1)))
+      (entmake '((0 . "ATTRIB") (10 0.0 0.0 0.0) (40 . 2.0) (1 . "VAL") (2 . "TAG1")))
+      (entmake '((0 . "SEQEND")))
+      (setq ins (entlast))
+      (setq att (entnext ins))
+      (setq seq (entnext att))
+      (setq ax (entget att))
+      (setq sx (entget seq))
+      (list
+        (= (cdr (assoc 70 ax)) 0)
+        (= (logand 1 (cdr (assoc 70 ax))) 0)
+        (= (cdr (assoc 8 ax)) "0")
+        (= (cdr (assoc 8 sx)) "0")
+        (equal (cdr (assoc 210 ax)) '(0.0 0.0 1.0) 1e-6)
+      )
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2252-ATTRIB-SEQEND-DEFAULTS', 'ATTRIB & SEQEND entget canonical DXF 70/8/210 defaults'));
+
+  test('Ref:DeepIter2253', 'INSERT entget always supplies canonical scale (41/42/43), rotation (50), 70/71, and 210 OCS', async () => {
+    const r = await evalStr(`
+      (setq e (entmakex '((0 . "INSERT") (8 . "0") (2 . "B1") (10 10.0 20.0 0.0))))
+      (setq ed (entget e))
+      (list
+        (equal (cdr (assoc 41 ed)) 1.0 1e-6)
+        (equal (cdr (assoc 42 ed)) 1.0 1e-6)
+        (equal (cdr (assoc 43 ed)) 1.0 1e-6)
+        (equal (cdr (assoc 50 ed)) 0.0 1e-6)
+        (equal (cdr (assoc 210 ed)) '(0.0 0.0 1.0) 1e-6)
+      )
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2253-INSERT-ENTGET-DEFAULTS', 'INSERT entget canonical DXF 41/42/43/50/210 defaults'));
+
+  test('Ref:DeepIter2254', 'LWPOLYLINE entget always supplies canonical 70, 38, 39, 43, and 210 OCS codes', async () => {
+    const r = await evalStr(`
+      (setq e (entmakex '((0 . "LWPOLYLINE") (8 . "0") (90 . 2) (10 0.0 0.0) (10 10.0 0.0))))
+      (setq ed (entget e))
+      (list
+        (= (cdr (assoc 70 ed)) 0)
+        (equal (cdr (assoc 38 ed)) 0.0 1e-6)
+        (equal (cdr (assoc 39 ed)) 0.0 1e-6)
+        (equal (cdr (assoc 43 ed)) 0.0 1e-6)
+        (equal (cdr (assoc 210 ed)) '(0.0 0.0 1.0) 1e-6)
+      )
+    `);
+    assert(r.formatted === '(T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2254-LWPOLYLINE-ENTGET-DEFAULTS', 'LWPOLYLINE entget canonical DXF 70/38/39/43/210 defaults'));
+
+  test('Ref:DeepIter2255', 'TEXT entget always supplies canonical 50, 41, 51, 7, 71, 72, 73, and 210 OCS codes', async () => {
+    const r = await evalStr(`
+      (setq e (entmakex '((0 . "TEXT") (8 . "0") (10 0.0 0.0 0.0) (40 . 3.0) (1 . "HI"))))
+      (setq ed (entget e))
+      (list
+        (equal (cdr (assoc 50 ed)) 0.0 1e-6)
+        (equal (cdr (assoc 41 ed)) 1.0 1e-6)
+        (= (cdr (assoc 71 ed)) 0)
+        (= (cdr (assoc 72 ed)) 0)
+        (= (cdr (assoc 73 ed)) 0)
+        (equal (cdr (assoc 210 ed)) '(0.0 0.0 1.0) 1e-6)
+      )
+    `);
+    assert(r.formatted === '(T T T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2255-TEXT-ENTGET-DEFAULTS', 'TEXT entget canonical DXF 50/41/71/72/73/210 defaults'));
+
+  test('Ref:DeepIter2256', 'BLOCK and LAYER table records always expose canonical 10/70 and 70/62/6 codes via entget', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (vla-Add (vla-get-Blocks doc) (vlax-3d-point '(0 0 0)) "MIN_BLK")
+      (setq bd (entget (tblobjname "BLOCK" "MIN_BLK")))
+      (setq ld (entget (tblobjname "LAYER" "0")))
+      (list
+        (equal (cdr (assoc 10 bd)) '(0.0 0.0 0.0) 1e-6)
+        (= (cdr (assoc 70 bd)) 0)
+        (= (cdr (assoc 70 ld)) 0)
+        (= (cdr (assoc 62 ld)) 7)
+      )
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2256-TABLE-ENTGET-DEFAULTS', 'BLOCK and LAYER table entget canonical defaults'));
+
+  test('Ref:DeepIter2257', 'Relative (load "../lib/helper") and (load "sub/mod") resolve relative to calling VFS file directory', async () => {
+    const s = new AutoLispSession();
+    s.vfs.writeFile('C:\\SDS_VFS\\WORK\\pkg\\lib\\helper.lsp', '(defun pkg:add (a b) (+ a b))');
+    s.vfs.writeFile('C:\\SDS_VFS\\WORK\\pkg\\cmds\\sub\\mod.lsp', '(defun pkg:mul (a b) (* a b))');
+    s.vfs.writeFile('C:\\SDS_VFS\\WORK\\pkg\\cmds\\main.lsp', '(load "../lib/helper") (load "sub/mod") (list (pkg:add 3 4) (pkg:mul 5 6))');
+    const res = await s.loadSource(s.vfs.readFile('C:\\SDS_VFS\\WORK\\pkg\\cmds\\main.lsp'), 'C:\\SDS_VFS\\WORK\\pkg\\cmds\\main.lsp');
+    assert(formatLisp(res) === '(7 30)', `Got ${formatLisp(res)}`);
+  }, ref('GUID-ITER2257-RELATIVE-LOAD-STACK', 'Relative LOAD resolution across nested VFS directories'));
+
+  test('Ref:DeepIter2258', 'Lee Mac BoxText-style MTEXT OCS basis transform works with entget defaults (11/210/42/43)', async () => {
+    const r = await evalStr(`
+      (setq e (entmakex '((0 . "MTEXT") (8 . "0") (10 10.0 20.0 0.0) (40 . 2.5) (1 . "TEST LABEL"))))
+      (setq enx (entget e))
+      (setq ocs (cdr (assoc 210 enx))
+            bpt (trans (cdr (assoc 10 enx)) 0 ocs)
+            rot (angle '(0.0 0.0) (trans (cdr (assoc 11 enx)) 0 ocs))
+            wid (cdr (assoc 42 enx))
+            hgt (cdr (assoc 43 enx)))
+      (list (equal bpt '(10.0 20.0 0.0) 1e-6) (equal rot 0.0 1e-6) (> wid 0.0) (> hgt 0.0))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2258-MTEXT-OCS-TRANSFORM', 'MTEXT entget 11/210/42/43 OCS transform geometry'));
+
+  test('Ref:DeepIter2259', 'ATTDEF entget defaults include 70 flags, 72/74 justification, 50/41/51, and 210 OCS', async () => {
+    const r = await evalStr(`
+      (setq e (entmakex '((0 . "ATTDEF") (8 . "0") (10 1.0 2.0 0.0) (40 . 2.5) (1 . "DEF") (2 . "TAG") (3 . "PROMPT"))))
+      (setq ed (entget e))
+      (list (= (cdr (assoc 70 ed)) 0) (= (cdr (assoc 72 ed)) 0) (= (cdr (assoc 74 ed)) 0) (equal (cdr (assoc 210 ed)) '(0.0 0.0 1.0) 1e-6))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2259-ATTDEF-ENTGET-DEFAULTS', 'ATTDEF entget canonical DXF 70/72/74/210 defaults'));
+
+  test('Ref:DeepIter2260', 'vlax-get-or-create-object supports AutoCAD.Application.24 and AutoCAD.AcCmColor.24', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq app (vlax-get-or-create-object "AutoCAD.Application.24"))
+      (setq col (vlax-get-or-create-object "AutoCAD.AcCmColor.24"))
+      (vla-SetRGB col 12 34 56)
+      (list (= (vla-get-Name app) "AutoCAD") (= (vla-get-Red col) 12) (= (vla-get-Green col) 34) (= (vla-get-Blue col) 56))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2260-GET-OR-CREATE-VERSIONED', 'vlax-get-or-create-object versioned ProgIDs'));
+
+  test('Ref:DeepIter2261', 'TRIM F (Fence) with two-segment zigzag fence trims lines on both fence legs', async () => {
+    const r = await evalStr(`
+      (command "_.LINE" '(10 -5) '(10 35) "")
+      (setq cut (entlast))
+      (command "_.LINE" '(0 5) '(20 5) "")
+      (setq l1 (entlast))
+      (command "_.LINE" '(0 25) '(20 25) "")
+      (setq l2 (entlast))
+      (command "_.TRIM" cut "" "_F" '(15 0) '(15 10) '(15 30) "" "")
+      (list
+        (equal (cdr (assoc 11 (entget l1))) '(10.0 5.0 0.0) 1e-6)
+        (equal (cdr (assoc 11 (entget l2))) '(10.0 25.0 0.0) 1e-6)
+      )
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2261-TRIM-MULTISEG-FENCE', 'TRIM multi-segment FENCE geometry'));
+
+  test('Ref:DeepIter2262', 'Batch 73 Capstone: ObjectDBX.24 + legacy variant-value/safearray-value + EXPLODE _P + HATCH DXF-91 + relative LOAD', async () => {
+    const s = new AutoLispSession();
+    s.vfs.writeFile('C:\\SDS_VFS\\WORK\\cap\\lib\\math.lsp', '(defun cap:dbl (x) (* 2 x))');
+    s.vfs.writeFile('C:\\SDS_VFS\\WORK\\cap\\run\\main.lsp', `
+      (vl-load-com)
+      (load "../lib/math")
+      (setq dbx (vlax-create-object "ObjectDBX.AxDbDocument.24"))
+      (setq pt (safearray-value (variant-value (vlax-3d-point (list (cap:dbl 3) 4 0)))))
+      (command "_.PLINE" '(0 0) '(10 0) '(10 10) '(0 10) "_C")
+      (setq pl (entlast))
+      (command "_.-HATCH" "_P" "SOLID" "_S" pl "" "")
+      (setq h91 (cdr (assoc 91 (entget (entlast)))))
+      (command "_.EXPLODE" pl)
+      (setq expCnt (sslength (ssget "_P")))
+      (vlax-release-object dbx)
+      (list (equal pt '(6.0 4.0 0.0) 1e-6) (= h91 1) (= expCnt 4))
+    `);
+    const res = await s.loadSource(s.vfs.readFile('C:\\SDS_VFS\\WORK\\cap\\run\\main.lsp'), 'C:\\SDS_VFS\\WORK\\cap\\run\\main.lsp');
+    assert(formatLisp(res) === '(T T T)', `Got ${formatLisp(res)}`);
+  }, ref('GUID-ITER2262-BATCH73-CAPSTONE', 'Batch 73 End-to-End Engine Semantics Capstone'));
 }

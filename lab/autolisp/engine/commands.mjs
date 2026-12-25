@@ -670,16 +670,29 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       return isCmdf ? T_SYM : NIL;
     }
-    if (session.activeCommand.name === '3DPOLY' || session.activeCommand.name === 'PLINE' || session.activeCommand.name === 'LINE' || session.activeCommand.name === 'SPLINE') {
+    if (session.activeCommand.name === '3DPOLY' || session.activeCommand.name === 'PLINE' || session.activeCommand.name === 'LINE' || session.activeCommand.name === 'SPLINE' || session.activeCommand.name === 'LEADER' || session.activeCommand.name === 'QLEADER') {
       const cmdNm = session.activeCommand.name;
       session.activeCommand.args.push(...resolvedArgs);
       const last = resolvedArgs[resolvedArgs.length - 1];
-      const isClose = isEmptyStr(last) || (last?.tag === 'STR' && (normToken(last) === 'C' || normToken(last) === 'CLOSE'));
+      const isClose = isEmptyStr(last) ||
+        (last?.tag === 'STR' && (normToken(last) === 'C' || normToken(last) === 'CLOSE')) ||
+        ((cmdNm === 'LEADER' || cmdNm === 'QLEADER') && resolvedArgs.some(isEmptyStr));
       if (isClose) {
         const fullArgs = session.activeCommand.args;
         session.activeCommand = null;
         db.setSysvar('CMDACTIVE', 0);
         return executeNativeCommand(session, [makeStr(`_.${cmdNm}`), ...fullArgs], isCmdf);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+    if (session.activeCommand.name === 'TRIM') {
+      session.activeCommand.args.push(...resolvedArgs);
+      const empties = session.activeCommand.args.filter(isEmptyStr).length;
+      if (empties >= 2 || (resolvedArgs.length === 1 && isEmptyStr(resolvedArgs[0]))) {
+        const fullArgs = session.activeCommand.args;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return executeNativeCommand(session, [makeStr('_.TRIM'), ...fullArgs], isCmdf);
       }
       return isCmdf ? T_SYM : NIL;
     }
@@ -780,7 +793,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     'DEHNEN': 'EXTEND', 'VERSETZEN': 'OFFSET', 'SCHRAFFUR': 'HATCH', '-SCHRAFFUR': '-HATCH', 'EXPLODIEREN': 'EXPLODE',
     'URSPRUNG': 'EXPLODE', 'ABRUNDEN': 'FILLET', 'FASE': 'CHAMFER', 'VERBINDEN': 'JOIN',
     // Russian AutoCAD localized 2D commands -> canonical English
-    'ОТРЕЗОК': 'LINE', 'КРУГ': 'CIRCLE', 'ДУГА': 'ARC', 'ПОЛИЛИНИЯ': 'PLINE', 'ПРЯМОУГ': 'RECTANG',
+    'ОТРЕЗОК': 'LINE', 'КРУГ': 'CIRCLE', 'ДУГА': 'ARC', 'ПОЛИЛИНИЯ': 'PLINE', '3DПЛИНИЯ': '3DPOLY', '3ДПЛИНИЯ': '3DPOLY', '3DПЛ': '3DPOLY', 'ПРЯМОУГ': 'RECTANG',
     'ПЕРЕНЕСТИ': 'MOVE', 'КОПИРОВАТЬ': 'COPY', 'ПОВЕРНУТЬ': 'ROTATE', 'ЗЕРКАЛО': 'MIRROR', 'МАСШТАБ': 'SCALE',
     'СТЕРЕТЬ': 'ERASE', 'ОБРЕЗАТЬ': 'TRIM', 'УДЛИНИТЬ': 'EXTEND', 'СМЕСТИТЬ': 'OFFSET', 'ОБЛАСТЬ': 'REGION',
     'ОБЪЕДИНЕНИЕ': 'UNION', 'ВЫЧИТАНИЕ': 'SUBTRACT', 'ПЕРЕСЕЧЕНИЕ': 'INTERSECT', 'РАСЧЛЕНИТЬ': 'EXPLODE',
@@ -836,8 +849,13 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
-  if ((cmdName === '3DPOLY' || cmdName === 'PLINE' || cmdName === 'LINE' || cmdName === 'SPLINE') && args.length === 0) {
+  if ((cmdName === '3DPOLY' || cmdName === 'PLINE' || cmdName === 'LINE' || cmdName === 'SPLINE' || cmdName === 'LEADER' || cmdName === 'QLEADER') && args.length === 0) {
     session.activeCommand = { name: cmdName, args: [] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
+  if (cmdName === 'TRIM' && (args.length === 0 || (args.length >= 2 && isEmptyStr(args[args.length - 1]) && args.filter(isEmptyStr).length === 1))) {
+    session.activeCommand = { name: 'TRIM', args: [...args] };
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
@@ -1914,12 +1932,18 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case 'EXPLODE': {
       const ids = collectEntityIdsFromArgs(db, args, idx);
+      const allPieces = [];
       for (const id of ids) {
         const ent = db.getEntityById(id);
         if (!ent || ent.deleted || db.isLayerLocked(getDxfValue(ent.dxf, 8))) continue;
         const pieces = explodeEntityToDb(db, ent);
-        if (pieces.length > 0) db.entdel(ent.id, false);
+        if (pieces.length > 0) {
+          db.entdel(ent.id, false);
+          for (const p of pieces) allPieces.push(p.id);
+        }
       }
+      // Autodesk AutoCAD Reference: EXPLODE sets the Previous ("_P") selection set to the newly created exploded objects
+      db.previousSelection = allPieces;
       return isCmdf ? T_SYM : NIL;
     }
 
@@ -4113,15 +4137,22 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           idx.i++;
         }
       }
+      const hasBulge = verts.some(v => Math.abs(v.bulge || 0) > 1e-9);
       const pairs = [
-        [0, 'HATCH'], [8, lay], [2, pat],
+        [0, 'HATCH'], [8, lay], [210, [0, 0, 1]], [2, pat],
         [70, pat.toUpperCase() === 'SOLID' ? 1 : 0],
-        [41, patScale], [52, patAngle], [76, 1]
+        [71, selectedIds.length > 0 ? 1 : 0],
+        [91, verts.length >= 2 ? 1 : 0]
       ];
-      for (const v of verts) {
-        pairs.push([10, v.pt]);
-        if (Math.abs(v.bulge || 0) > 1e-9) pairs.push([42, v.bulge]);
+      if (verts.length >= 2) {
+        pairs.push([92, 2], [72, hasBulge ? 1 : 0], [73, 1], [93, verts.length]);
+        for (const v of verts) {
+          pairs.push([10, v.pt]);
+          if (hasBulge || Math.abs(v.bulge || 0) > 1e-9) pairs.push([42, v.bulge || 0]);
+        }
+        pairs.push([97, 0]);
       }
+      pairs.push([75, 0], [76, 1], [52, patAngle], [41, patScale], [77, 0], [78, 0], [98, 0]);
       const hEnt = db.addEntity(pairs);
       if (selectedIds.length > 0) {
         hEnt.hatchLoops = selectedIds.map((id, i) => ({ isOuter: i === 0, ids: [id] }));
@@ -4423,16 +4454,24 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     case 'QLEADER':
     case 'LEADER': {
       const lay = db.getSysvar('CLAYER') || '0';
+      const OSNAP_SET = new Set(['NON', 'NONE', 'END', 'ENDP', 'ENDPOINT', 'MID', 'MIDPOINT', 'INT', 'INTERSECTION',
+        'APP', 'APPINT', 'EXT', 'EXTEN', 'CEN', 'CENTER', 'GCE', 'NEA', 'NEAREST', 'PER', 'PERPENDICULAR',
+        'TAN', 'TANGENT', 'QUA', 'QUADRANT', 'INS', 'INSERTION', 'NOD', 'NODE', 'PAR', 'PARALLEL', 'QUI', 'FROM', 'TT', 'M2P', 'MTP']);
       const pts = [];
       while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
-        if (args[idx.i]?.tag === 'STR' && !args[idx.i].value.includes(',')) break;
+        if (args[idx.i]?.tag === 'STR' && !args[idx.i].value.includes(',') && !OSNAP_SET.has(normToken(args[idx.i]))) break;
         const p = consumePointArg(db, args, idx);
         if (!p) break;
         pts.push(p);
       }
+      while (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
       const p0 = pts[0] || [0, 0, 0];
       const pEnd = pts[pts.length - 1] || [p0[0] + 5, p0[1] + 5, 0];
-      const txt = idx.i < args.length && args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+      let txt = '';
+      if (idx.i < args.length && args[idx.i]?.tag === 'STR') {
+        const t = normToken(args[idx.i]);
+        if (t !== 'N' && t !== 'NONE' && t !== 'A' && t !== 'ANNOTATION') txt = args[idx.i++].value;
+      }
       db.addEntity([[0, 'MULTILEADER'], [8, lay], [10, p0], [12, pEnd], [304, txt]]);
       return isCmdf ? T_SYM : NIL;
     }
@@ -4724,16 +4763,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       let cutIds = collectEntityIdsFromArgs(db, args, idx);
       if (cutIds.length === 0) cutIds = db.getTopLevelEntities().map(e => e.id);
       const cutEnts = cutIds.map(id => db.getEntityById(id)).filter(Boolean);
-      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
-        let target = null, pick = null;
-        const a = args[idx.i];
-        if (a?.tag === 'ENAME') { target = db.getEntityById(a.id); idx.i++; }
-        else if (a?.tag === 'CONS' && a.car?.tag === 'ENAME') {
-          target = db.getEntityById(a.car.id);
-          pick = a.cdr?.tag === 'CONS' ? pointToJs(a.cdr.car) : null;
-          idx.i++;
-        } else break;
-        if (!target || target.deleted || db.isLayerLocked(getDxfValue(target.dxf, 8))) continue;
+      const trimOne = (target, pick) => {
+        if (!target || target.deleted || db.isLayerLocked(getDxfValue(target.dxf, 8))) return;
         const tType = getDxfValue(target.dxf, 0);
         if (tType === 'LINE') {
           const p0 = getDxfValue(target.dxf, 10), p1 = getDxfValue(target.dxf, 11);
@@ -4794,7 +4825,6 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           } else if (tType === 'CIRCLE' && allIps.length >= 2) {
             allIps.sort((a, b) => a - b);
             const pickAng = pick ? normAngle(Math.atan2(pick[1] - cen[1], pick[0] - cen[0])) : ((allIps[0] + allIps[1]) / 2);
-            // Keep the arc NOT containing pickAng between consecutive cut angles
             let segStart = allIps[allIps.length - 1], segEnd = allIps[0];
             for (let k = 0; k < allIps.length; k++) {
               const a = allIps[k], b = allIps[(k + 1) % allIps.length];
@@ -4807,6 +4837,50 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             db.modified = true;
           }
         }
+      };
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const a = args[idx.i];
+        if (a?.tag === 'STR') {
+          const tok = normToken(a);
+          if (tok === 'F' || tok === 'FENCE') {
+            idx.i++;
+            const fpts = [];
+            while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+              const fp = consumePointArg(db, args, idx);
+              if (!fp) break;
+              fpts.push(fp);
+            }
+            if (idx.i < args.length && isEmptyStr(args[idx.i])) idx.i++;
+            for (let fi = 0; fi + 1 < fpts.length; fi++) {
+              const fenceSeg = { id: -999999, dxf: [[0, 'LINE'], [10, fpts[fi]], [11, fpts[fi + 1]]] };
+              const snapshotEnts = [...db.getTopLevelEntities()];
+              for (const cand of snapshotEnts) {
+                if (cand.deleted) continue;
+                const ips = intersectEntities(cand, fenceSeg, 0, db);
+                if (ips.length > 0) trimOne(cand, ips[0]);
+              }
+            }
+            continue;
+          }
+          if (tok === 'P' || tok === 'PROJECT' || tok === 'E' || tok === 'EDGE') {
+            idx.i++;
+            if (idx.i < args.length && args[idx.i]?.tag === 'STR') idx.i++;
+            continue;
+          }
+        }
+        let target = null, pick = null;
+        if (a?.tag === 'ENAME') { target = db.getEntityById(a.id); idx.i++; }
+        else if (a?.tag === 'CONS' && a.car?.tag === 'ENAME') {
+          target = db.getEntityById(a.car.id);
+          pick = a.cdr?.tag === 'CONS' ? pointToJs(a.cdr.car) : null;
+          idx.i++;
+        } else {
+          const p = consumePointArg(db, args, idx);
+          if (!p) break;
+          target = findNearestEntityToPoint(db, p);
+          pick = p;
+        }
+        trimOne(target, pick);
       }
       return isCmdf ? T_SYM : NIL;
     }

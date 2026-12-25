@@ -1886,8 +1886,17 @@ export function registerCoreBuiltins(env, session) {
   });
   def('LOAD', async ([fpath, onFail]) => {
     let target = strVal(fpath, 'load');
-    let found = session.vfs.findFile(target);
-    if (!found && !target.toLowerCase().endsWith('.lsp')) found = session.vfs.findFile(target + '.lsp');
+    const tryFind = (cand) => {
+      // First check relative to the currently loading file's VFS directory (supports "../lib/foo.lsp" and "sub/bar")
+      if (!/^[a-zA-Z]:[\\/]/.test(cand) && session.loadDirStack?.length) {
+        const curDir = session.loadDirStack[session.loadDirStack.length - 1];
+        const rel = session.vfs.normalize(`${curDir}\\${cand}`);
+        if (session.vfs.exists(rel)) return session.vfs.files.get(rel.toLowerCase()).path;
+      }
+      return session.vfs.findFile(cand);
+    };
+    let found = tryFind(target);
+    if (!found && !target.toLowerCase().endsWith('.lsp')) found = tryFind(target + '.lsp');
     if (!found) {
       if (onFail !== undefined) return onFail;
       throw new LispError(`LOAD failed: "${target}" not found in virtual filesystem`);

@@ -1672,6 +1672,78 @@ export class DrawingDatabase {
       const firstEnt = rec.entities.find(be => be && !be.deleted);
       if (firstEnt) pairs.push(cons(makeInt(-2), makeEname(firstEnt.id)));
     }
+    // Autodesk DXF Reference: emit canonical default group codes always returned by AutoCAD (entget)
+    // when omitted in compact DXF fixtures or minimal entmake lists
+    const presentCodes = new Set(rec.dxf.map(([c]) => c));
+    const pushDefault = (code, val) => {
+      if (presentCodes.has(code)) return;
+      presentCodes.add(code);
+      if (Array.isArray(val)) pairs.push(cons(makeInt(code), arrayToList(val.map(n => makeReal(n)))));
+      else pairs.push(cons(makeInt(code), dxfValToLisp(code, val)));
+    };
+    if (rec.isTableRecord) {
+      if (rec.tableType === 'BLOCK') {
+        pushDefault(70, 0);
+        pushDefault(10, [0.0, 0.0, 0.0]);
+      } else if (rec.tableType === 'LAYER') {
+        pushDefault(70, 0);
+        pushDefault(62, 7);
+        pushDefault(6, 'Continuous');
+      }
+    } else {
+      const et = String(getDxfValue(rec.dxf, 0) || '').toUpperCase();
+      if (et === 'MTEXT') {
+        const rot = Number(getDxfValue(rec.dxf, 50) || 0);
+        pushDefault(7, this.getSysvar('TEXTSTYLE') || 'Standard');
+        pushDefault(71, 1);
+        pushDefault(72, 5);
+        pushDefault(50, rot);
+        pushDefault(11, [Math.cos(rot), Math.sin(rot), 0.0]);
+        pushDefault(210, [0.0, 0.0, 1.0]);
+      } else if (et === 'ATTRIB' || et === 'ATTDEF') {
+        const parentEnt = rec.parentId ? this.entityMap.get(rec.parentId) : null;
+        const defLay = (parentEnt && getDxfValue(parentEnt.dxf, 8)) || '0';
+        pushDefault(8, defLay);
+        pushDefault(70, 0);
+        pushDefault(50, 0.0);
+        pushDefault(41, 1.0);
+        pushDefault(51, 0.0);
+        pushDefault(7, this.getSysvar('TEXTSTYLE') || 'Standard');
+        pushDefault(72, 0);
+        pushDefault(74, 0);
+        pushDefault(210, [0.0, 0.0, 1.0]);
+      } else if (et === 'TEXT') {
+        pushDefault(50, 0.0);
+        pushDefault(41, 1.0);
+        pushDefault(51, 0.0);
+        pushDefault(7, this.getSysvar('TEXTSTYLE') || 'Standard');
+        pushDefault(71, 0);
+        pushDefault(72, 0);
+        pushDefault(73, 0);
+        pushDefault(210, [0.0, 0.0, 1.0]);
+      } else if (et === 'INSERT') {
+        pushDefault(41, 1.0);
+        pushDefault(42, 1.0);
+        pushDefault(43, 1.0);
+        pushDefault(50, 0.0);
+        pushDefault(70, 0);
+        pushDefault(71, 0);
+        pushDefault(44, 0.0);
+        pushDefault(45, 0.0);
+        pushDefault(210, [0.0, 0.0, 1.0]);
+      } else if (et === 'LWPOLYLINE') {
+        pushDefault(70, 0);
+        pushDefault(38, 0.0);
+        pushDefault(39, 0.0);
+        pushDefault(43, 0.0);
+        pushDefault(210, [0.0, 0.0, 1.0]);
+      } else if (et === 'SEQEND') {
+        const parentEnt = rec.parentId ? this.entityMap.get(rec.parentId) : null;
+        pushDefault(8, (parentEnt && getDxfValue(parentEnt.dxf, 8)) || '0');
+      } else if (['LINE', 'ARC', 'CIRCLE', 'ELLIPSE', 'POINT', 'SOLID', 'TRACE', 'POLYLINE', 'HATCH'].includes(et)) {
+        pushDefault(210, [0.0, 0.0, 1.0]);
+      }
+    }
     // Autodesk DXF Reference: MTEXT entget always includes read-only computed DXF 42 (actual width) and 43 (actual height)
     if (!rec.isTableRecord && getDxfValue(rec.dxf, 0) === 'MTEXT') {
       const has42 = rec.dxf.some(([c]) => c === 42);

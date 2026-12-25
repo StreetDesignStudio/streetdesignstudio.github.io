@@ -236,7 +236,40 @@ for (const t of TARGETS_13) {
         const r = await runCommandSpec(subCmd, t.file, ALL_SPECS[subCmd], { sourceOverride: code });
         if (r.status !== 'PASS') return { status: r.status, reason: `${subCmd} ${r.status}: ${r.reason || ''}` };
       }
-      return { status: 'PASS', reason: 'all EASYWORKFLOW commands passed' };
+      // Also exercise the EASYWORKFLOW / EASYWF suite menu launcher itself (numeric dispatch, alias, invalid, blank exit)!
+      const menuSpec = {
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => { db.setUcs([10, 20, 0], [0, 1, 0], [-1, 0, 0]); },
+        answers: () => [{ value: '6' }], // #6 = CWORLD -> resets rotated UCS to World!
+        verify: (res, s, db) => {
+          const u = db.getUcs();
+          if (Math.abs(u.org[0]) > 1e-6 || Math.abs(u.xdir[0] - 1) > 1e-6) throw new Error('EASYWORKFLOW #6 failed to dispatch CWORLD');
+          if (!res.output.includes('EASYWORKFLOW  |  WORKFLOW TOOLS')) throw new Error('Missing EASYWORKFLOW menu header');
+        },
+        extraScenarios: [
+          {
+            name: 'alias-cwcs-and-invalid-menu-item',
+            fixture: 'empty-model.dxf',
+            command: 'EASYWF',
+            setup: (s, db) => { db.setUcs([5, 5, 0], [0, 1, 0], [-1, 0, 0]); },
+            answers: () => [{ value: 'CWCS' }],
+            verify: (res, s, db) => {
+              if (Math.abs(db.getUcs().org[0]) > 1e-6) throw new Error('EASYWF alias CWCS failed to reset UCS');
+            }
+          },
+          {
+            name: 'invalid-menu-choice',
+            fixture: 'empty-model.dxf',
+            answers: () => [{ value: 'NOPE99' }],
+            verify: (res) => {
+              if (!res.output.includes('is not on the EASYWORKFLOW menu')) throw new Error(`Expected invalid menu warning: ${res.output}`);
+            }
+          }
+        ]
+      };
+      const mr = await runCommandSpec('EASYWORKFLOW', t.file, menuSpec, { sourceOverride: code });
+      if (mr.status !== 'PASS') return { status: mr.status, reason: `EASYWORKFLOW menu ${mr.status}: ${mr.reason || ''}` };
+      return { status: 'PASS', reason: 'all EASYWORKFLOW commands + menu launcher passed' };
     }
     if (t.mode === 'cad-tools') return await testCadToolsFile(t.file, { sourceOverride: code });
     if (t.mode === 'dynbuild-live' || t.mode === 'dynbuild-pre') {

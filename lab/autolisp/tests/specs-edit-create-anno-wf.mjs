@@ -2088,18 +2088,23 @@ export const SPECS_PART_2 = {
       db.setSysvar('CTAB', 'Layout1');
       db.setSysvar('UCSFOLLOW', 1);
       db.setSysvar('CVPORT', 2);
-      // Pre-existing UCS VP-LAYOUT1-1 with sentinel origin (999,999,0) tests delete-before-recreate branch!
+      // Pre-existing VIEW LAYOUT1-1 (tests delete-before-recreate & ", 1 replaced.") + pre-existing UCS VP-LAYOUT1-1
+      db.ensureViewRecord('LAYOUT1-1', [999, 999, 0], 50, 50);
       db.tables.UCS.set('VP-LAYOUT1-1', { name: 'VP-LAYOUT1-1', org: [999, 999, 0], xdir: [1, 0, 0], ydir: [0, 1, 0] });
-      // Add 2nd & 3rd viewports on Layout1: topmost at (x=8.5, y=18.0) -> LAYOUT1-1; lower row at y=8.5: left at (x=4, y=8.5, mCtr=90,10) -> LAYOUT1-2, right is fixture 152 at (x=11, y=8.5) -> LAYOUT1-3!
+      // Add 2nd & 3rd active viewports + 1 turned-off viewport (DXF 68=0, must be skipped!) on Layout1
       db.addEntity([[0, 'VIEWPORT'], [8, '0'], [10, [8.5, 18.0, 0]], [40, 8], [41, 4], [69, 3], [68, 2], [90, 0], [12, [10, 10, 0]], [45, 20]], { space: 'Layout1' });
       db.addEntity([[0, 'VIEWPORT'], [8, '0'], [10, [4.0, 8.5, 0]], [40, 8], [41, 4], [69, 4], [68, 3], [90, 0], [12, [90, 10, 0]], [45, 20]], { space: 'Layout1' });
+      db.addEntity([[0, 'VIEWPORT'], [8, '0'], [10, [1.0, 1.0, 0]], [40, 4], [41, 3], [69, 5], [68, 0], [90, 0], [12, [5, 5, 0]], [45, 10]], { space: 'Layout1' });
+      // Layout with slash char to verify VP2NV:clean sanitizes '/' -> '_'
+      db.ensureLayout('Plan/1', { tabOrder: 3 });
+      db.addEntity([[0, 'VIEWPORT'], [8, '0'], [10, [6, 6, 0]], [40, 8], [41, 6], [69, 2], [68, 2], [90, 0], [12, [25, 25, 0]], [45, 15]], { space: 'Plan/1' });
     },
     answers: () => [],
     verify: (res, s, db) => {
       const viewNames = [...db.tables.VIEW.keys()].sort();
       const ucsNames = [...db.tables.UCS.keys()].sort();
-      assert(JSON.stringify(viewNames) === JSON.stringify(['LAYOUT1-1', 'LAYOUT1-2', 'LAYOUT1-3', 'SHEET-01']), `Expected sorted multi-VP views, got ${JSON.stringify(viewNames)}`);
-      assert(JSON.stringify(ucsNames) === JSON.stringify(['VP-LAYOUT1-1', 'VP-LAYOUT1-2', 'VP-LAYOUT1-3', 'VP-SHEET-01']), `Expected matching UCSs, got ${JSON.stringify(ucsNames)}`);
+      assert(JSON.stringify(viewNames) === JSON.stringify(['LAYOUT1-1', 'LAYOUT1-2', 'LAYOUT1-3', 'PLAN_1', 'SHEET-01']), `Expected sorted multi-VP views + PLAN_1 (skipping off VP), got ${JSON.stringify(viewNames)}`);
+      assert(JSON.stringify(ucsNames) === JSON.stringify(['VP-LAYOUT1-1', 'VP-LAYOUT1-2', 'VP-LAYOUT1-3', 'VP-PLAN_1', 'VP-SHEET-01']), `Expected matching UCSs, got ${JSON.stringify(ucsNames)}`);
       // Verify exact top-to-bottom, left-to-right ordering via saved view centers!
       const v1 = db.tables.VIEW.get('LAYOUT1-1');
       const v2 = db.tables.VIEW.get('LAYOUT1-2');
@@ -2112,7 +2117,7 @@ export const SPECS_PART_2 = {
       assert(db.getSysvar('UCSFOLLOW') === 1, `UCSFOLLOW must be restored to 1, got ${db.getSysvar('UCSFOLLOW')}`);
       assert((getDxfValue(db.getTopLevelEntities().find(e => e.handle === '156').dxf, 90) & 16384) === 16384, 'Locked VP 156 must be re-locked');
       assert((getDxfValue(db.getTopLevelEntities().find(e => e.handle === '152').dxf, 90) & 16384) === 0, 'Unlocked VP 152 must stay unlocked');
-      assert(res.output.includes('4 named view(s) saved'), `Unexpected VP2NV output: ${res.output}`);
+      assert(res.output.includes('5 named view(s) saved') && res.output.includes('1 replaced.'), `Unexpected VP2NV output: ${res.output}`);
     },
     edgeCases: []
   },
@@ -2270,6 +2275,25 @@ export const SPECS_PART_2 = {
           const ln = db.getTopLevelEntities().find(e => e.handle === '12D');
           assert(img.drawOrder < ln.drawOrder && xr.drawOrder < ln.drawOrder, 'Filtered IMAGE and XREF must move behind LINE 12D');
         }
+      },
+      {
+        name: 'D2B interactive selection with non-matching filter reports nothing matches filter, and empty pick reports nothing selected',
+        answers: (s, db) => [
+          { keyword: 'Settings' }, { value: 1 }, { value: 'CIRCLE' }, { value: 0 },
+          { empty: true },
+          { ids: [db.getTopLevelEntities().find(e => e.handle === '12D').id] }
+        ],
+        verify: (res) => {
+          assert(res.output.includes('nothing in the selection matches the filter'), `Expected filter-mismatch notice: ${res.output}`);
+        }
+      },
+      {
+        name: 'D2B interactive empty ssget reports nothing selected and resets CMDECHO',
+        answers: () => [{ empty: true }, { empty: true }],
+        verify: (res, s, db) => {
+          assert(res.output.includes('D2B: nothing selected.'), `Expected nothing selected: ${res.output}`);
+          assert(db.getSysvar('CMDECHO') === 1, 'CMDECHO must be restored');
+        }
       }
     ],
     edgeCases: ['cancel']
@@ -2392,10 +2416,32 @@ export const SPECS_PART_2 = {
         `Expected newest-first load order ("A" "B"), got ${JSON.stringify(ord)}`);
       assert(s.evaluator.getSymbol('*LISPY-LOADED-OLD*').tag === 'NIL', '13h file (>12h cutoff) must not load');
       assert(s.evaluator.getSymbol('*LISPY-LOADED-ARCHIVE*').tag === 'NIL', 'ARCHIVE skip-folder file must not load');
-      assert(res.output.includes('mod_b.lsp') && res.output.includes('mod_a.lsp') && res.output.includes('11.'), `Expected filenames and age in output: ${res.output}`);
+      assert(res.output.includes('sub\\mod_b.lsp') && res.output.includes('10 min ago'), `Expected exact "10 min ago" for 600s file: ${res.output}`);
+      assert(res.output.includes('mod_a.lsp') && res.output.includes('11.0 hr ago'), `Expected exact "11.0 hr ago" for 11h file: ${res.output}`);
       assert(res.output.includes('QSAVE') && db.saved === true, `LISPY_SAVE=1 must trigger QSAVE: ${res.output}`);
     },
     extraScenarios: [
+      {
+        name: 'LISPY calendar date math works identically in January (m<=2 branch of days-from-civil) to exact 1-minute precision',
+        setup: (s, db) => {
+          const janMs = Date.UTC(2026, 0, 15, 14, 30, 0);
+          db.clockMs = janMs;
+          s.vfs.clockMs = janMs;
+          s.vfs.mkdir('C:\\SDS_VFS\\LISP_JAN');
+          s.envVars.set('LISPY_FOLDER', 'C:\\SDS_VFS\\LISP_JAN');
+          s.envVars.set('LISPY_HOURS', '6.0');
+          s.envVars.set('LISPY_SUBFOLDERS', '0');
+          s.envVars.set('LISPY_SAVE', '0');
+          s.vfs.writeFile('C:\\SDS_VFS\\LISP_JAN\\jan_ok.lsp', '(setq *jan-ok* 1)\n', janMs - 90 * 60 * 1000);
+          s.vfs.writeFile('C:\\SDS_VFS\\LISP_JAN\\jan_old.lsp', '(setq *jan-old* 1)\n', janMs - 7 * 3600 * 1000);
+        },
+        answers: () => [],
+        verify: (res, s) => {
+          assert(s.evaluator.getSymbol('*JAN-OK*').value === 1, 'Jan 1.5h file must load');
+          assert(s.evaluator.getSymbol('*JAN-OLD*').tag === 'NIL', 'Jan 7h file (>6h) must not load');
+          assert(res.output.includes('1.5 hr ago'), `Jan 90-min file must compute exact "1.5 hr ago" via days-from-civil (m<=2): ${res.output}`);
+        }
+      },
       {
         name: 'LISPYCFG Hours sets LISPY_HOURS=6.0 and invalid <=0 env falls back to default 12.0',
         setup: (s) => {
@@ -2546,7 +2592,7 @@ export const SPECS_PART_2 = {
       db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [304, 'REAL CALLOUT'], [302, 'LEADER{'], [304, 'LEADER_LINE{'], [304, 'LEADER_LINE{'], [301, '}'], [304, 'STRAY_AFTER_CLOSE']]);
       const mlBlkDef = db.ensureBlock('CALLOUT_TAG', { entities: [] });
       const mlAttDef = db.addEntity([[0, 'ATTDEF'], [8, '0'], [2, 'NUM'], [1, '1']], { inBlockDef: true });
-      db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [341, mlBlkDef.id], [330, mlAttDef.id], [302, 'A-12'], [304, 'LEADER_LINE{']]);
+      db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [341, mlBlkDef.id], [330, mlAttDef.id], [302, 'A-12'], [177, 2], [302, 'VAL2'], [304, 'LEADER_LINE{']]);
       db.addEntity([[0, 'MULTILEADER'], [8, 'C-ANNO-TEXT'], [304, 'LEADER_LINE{']]);
       // Variable-width LWPOLYLINE (VARIES) + Uniform vertex-width LWPOLYLINE (0.35)
       db.addEntity([
@@ -2596,15 +2642,44 @@ export const SPECS_PART_2 = {
       assert(xmlFile, `Pre-existing street-qty.xml must trigger timestamped fallback street-qty-<ts>.xml, files: ${s.vfs.listAllFiles().map(f => f.path)}`);
       const xml = s.vfs.readFile(xmlFile.path);
       assert(xml.includes('<Workbook') && xml.includes('</Workbook>'), 'Valid SpreadsheetML workbook root');
-      // All 10 worksheets present
+      // All 10 worksheets present with complete SpreadsheetML structure (Styles, README, Sheet headers, Options, AutoFilter)
+      assert(xml.includes('<?xml version="1.0" encoding="UTF-8"?>') && xml.includes('<?mso-application progid="Excel.Sheet"?>'), 'XML declaration & Excel PI required');
+      assert(xml.includes('<DocumentProperties') && xml.includes('<Title>Drawing Quantity Base - Main &amp; Oak.dwg</Title>'), 'DocumentProperties Title required');
+      for (const sid of ['Default', 'hd', 'hr', 's0', 's1', 'i0', 'i1', 'd0', 'd1', 'g0', 'g1', 'ti', 'su', 'se', 'ky', 'tx', 'ni', 'nd']) {
+        assert(xml.includes(`ss:ID="${sid}"`), `Missing SpreadsheetML style ${sid}`);
+      }
       for (const ws of ['README', 'SUMMARY', 'LAYERS', 'LINEWORK', 'HATCHES', 'BLOCKS', 'TEXT', 'MLEADERS', 'DIMENSIONS', 'CONTENT']) {
         assert(xml.includes(`<Worksheet ss:Name="${ws}">`), `Missing worksheet ${ws}`);
       }
+      // Verify README worksheet contract: MergeAcross, DoNotDisplayGridlines, NO FreezePanes, Tabs table, Totals by object type, Notes
+      const rdStart = xml.indexOf('<Worksheet ss:Name="README">');
+      const rdSlice = xml.slice(rdStart, xml.indexOf('</Worksheet>', rdStart));
+      assert(rdSlice.includes('ss:StyleID="ti" ss:MergeAcross="4">') && rdSlice.includes('Drawing Quantity Base'), 'README title must merge across 4 cols');
+      assert(rdSlice.includes('ss:StyleID="su" ss:MergeAcross="4">'), 'README subtitle must merge across 4 cols');
+      assert(rdSlice.includes('ss:StyleID="tx" ss:MergeAcross="3">'), 'README metadata values must merge across 3 cols');
+      assert(rdSlice.includes('ss:StyleID="tx" ss:MergeAcross="2">'), 'README tab descriptions must merge across 2 cols');
+      assert(rdSlice.includes('<DoNotDisplayGridlines/>') && !rdSlice.includes('<FreezePanes/>'), 'README must hide gridlines and not freeze panes');
+      assert(rdSlice.includes('Totals by object type') && rdSlice.includes('>LINE<') && rdSlice.includes('>HATCH<') && rdSlice.includes('>BLOCK<'), 'README must tabulate Totals by object type');
+      assert(rdSlice.includes('<Cell ss:StyleID="nd"/>'), 'README totals must emit empty nd cell when length or area is 0');
+      assert(rdSlice.includes('>Drawing<') && rdSlice.includes('>Folder<') && rdSlice.includes('>Exported<') && rdSlice.includes('>Scope<') && rdSlice.includes('>Objects read<') && rdSlice.includes('>Layers in drawing<') && rdSlice.includes('>Drawing units<') && rdSlice.includes('>Tool<'),
+        'README must include all 8 metadata keys');
+      // Verify data-sheet contract on SUMMARY: Print_Titles, hd vs hr headers, FreezePanes, gridlines shown, exact AutoFilter range, zebra banding s0/s1/i0/i1/d0/d1
+      const sumStart = xml.indexOf('<Worksheet ss:Name="SUMMARY">');
+      const sumSlice = xml.slice(sumStart, xml.indexOf('</Worksheet>', sumStart));
+      assert(sumSlice.includes('ss:Name="Print_Titles" ss:RefersTo="=SUMMARY!R1"'), 'SUMMARY must define Print_Titles');
+      assert(sumSlice.includes('<Cell ss:StyleID="hd"><Data ss:Type="String">LAYER</Data></Cell>') &&
+        sumSlice.includes('<Cell ss:StyleID="hr"><Data ss:Type="String">COUNT</Data></Cell>'), 'SUMMARY must style S headers as hd and numeric headers as hr');
+      assert(sumSlice.includes('<FreezePanes/>') && sumSlice.includes('<SplitHorizontal>1</SplitHorizontal>') && !sumSlice.includes('<DoNotDisplayGridlines/>'),
+        'Data sheets must freeze row 1 and keep gridlines visible');
+      const sumRowCount = (sumSlice.match(/<Row\b/g) || []).length;
+      assert(sumSlice.includes(`<AutoFilter x:Range="R1C1:R${sumRowCount}C7"`), `SUMMARY AutoFilter must span exact R1C1:R${sumRowCount}C7`);
+      assert(sumSlice.includes('ss:StyleID="s0"') && sumSlice.includes('ss:StyleID="s1"') && sumSlice.includes('ss:StyleID="i0"') && sumSlice.includes('ss:StyleID="i1"') && sumSlice.includes('ss:StyleID="d0"'),
+        'SUMMARY must alternate zebra banding styles s0/s1/i0/i1/d0');
+      assert(sumSlice.includes('<Layout x:Orientation="Landscape"/>') && sumSlice.includes('<FitToPage/>'), 'PageSetup must be Landscape + FitToPage');
       // Footer doubles & via QTB:Amp2 ("Main && Oak.dwg" -> XML "Main &amp;&amp; Oak.dwg")
       assert(xml.includes('Main &amp;&amp; Oak.dwg'), 'Footer must escape & as && via QTB:Amp2');
       assert(xml.includes('Feet (INSUNITS = 2)'), 'README must record Feet (INSUNITS = 2)');
-      // Exact README totals by object type & SUMMARY visibility columns
-      const sumStart = xml.indexOf('<Worksheet ss:Name="SUMMARY">');
+      // Exact SUMMARY visibility columns for C-OFF-TEST
       const sumOffIdx = xml.indexOf('>C-OFF-TEST<', sumStart);
       const sumOffCells = [...xml.slice(sumOffIdx, xml.indexOf('</Row>', sumOffIdx)).matchAll(/<Data[^>]*>([^<]*)<\/Data>/g)].map(m => m[1]);
       assert(sumOffCells[0] === 'LINE' && sumOffCells[1] === '1' && sumOffCells[2] === '10' && sumOffCells[3] === 'No' && sumOffCells[4] === 'No',
@@ -2636,10 +2711,10 @@ export const SPECS_PART_2 = {
         assert(xml.includes(`>${dt}<`), `DIMENSIONS tab must include subtype ${dt}`);
       }
       assert(xml.includes('>90<') && xml.includes('>45<') && xml.includes('>15.5 TYP<'), 'Angular rad->deg (90, 45) and explicit override must appear');
-      // Multileaders: Text (2 leader lines), Block (CALLOUT_TAG, NUM=A-12), None
+      // Multileaders: Text (2 leader lines), Block (CALLOUT_TAG, NUM=A-12; SLOT2=VAL2), None
       assert(xml.includes('REAL CALLOUT') && !xml.includes('STRAY_AFTER_CLOSE'), 'QTB:MLContent must stop reading text after 301="}"');
-      assert(xml.includes('>Block<') && xml.includes('>CALLOUT_TAG<') && xml.includes('>NUM=A-12<') && xml.includes('>None<'),
-        'MLEADERS tab must tabulate Block content with attribute and None content');
+      assert(xml.includes('>Block<') && xml.includes('>CALLOUT_TAG<') && xml.includes('>NUM=A-12; SLOT2=VAL2<') && xml.includes('>None<'),
+        'MLEADERS tab must tabulate Block content with named + SLOT2 attributes and None content');
       // Curves: ARC, CIRCLE, ELLIPSE (closed & open), SPLINE, POLYLINE (heavy & LW, VARIES & 0.35), merged 2x 0.5' DASHED lines -> len 1
       for (const ct of ['ARC', 'CIRCLE', 'ELLIPSE', 'SPLINE', 'POLYLINE']) {
         assert(xml.includes(`>${ct}<`), `LINEWORK tab must include ${ct}`);
@@ -2650,10 +2725,19 @@ export const SPECS_PART_2 = {
       assert(xml.includes('>Xref<'), 'BLOCKS tab must classify XREF-BASE as kind Xref');
       assert(xml.includes('DYN_QTY') && xml.includes('>Dynamic<') && xml.includes('>Alternate<') && xml.includes('>24; 12<') && xml.includes('Finish=GALV'),
         'QTB:RecInsert must tabulate dynamic block visibility, multi-length "24; 12", and string custom prop Finish=GALV');
-      // Layers: TrueColor RGB 255,128,64, Lineweights (0.35 mm, ByLayer, ByBlock, Default), Off/Frozen/Locked/NoPlot/Xref
+      // Layers: TrueColor RGB 255,128,64, Lineweights (0.35 mm, ByLayer, ByBlock, Default), Off/Frozen/Locked/NoPlot/Xref, alphabetical order!
       assert(xml.includes('RGB 255,128,64') && xml.includes('0.35 mm') && xml.includes('>ByLayer<') && xml.includes('>ByBlock<') && xml.includes('>Default<'),
         'LAYERS tab must format TrueColor RGB and all lineweight variants');
       const layStart = xml.indexOf('<Worksheet ss:Name="LAYERS">');
+      const laySlice = xml.slice(layStart, xml.indexOf('</Worksheet>', layStart));
+      const layNames = [...laySlice.matchAll(/<Row><Cell[^>]*><Data ss:Type="String">([^<]+)<\/Data>/g)].map(m => m[1]);
+      for (let li = 1; li < layNames.length; li++) {
+        assert(layNames[li - 1].toUpperCase() <= layNames[li].toUpperCase(),
+          `LAYERS tab must be sorted alphabetically: "${layNames[li - 1]}" > "${layNames[li]}"`);
+      }
+      const xrLayIdx = laySlice.indexOf('>BASE|C-XREF-L<');
+      const xrLayCells = [...laySlice.slice(xrLayIdx, laySlice.indexOf('</Row>', xrLayIdx)).matchAll(/<Data[^>]*>([^<]*)<\/Data>/g)].map(m => m[1]);
+      assert(xrLayCells[7] === 'Yes', `BASE|C-XREF-L must mark XREF LAYER=Yes, got ${JSON.stringify(xrLayCells)}`);
       const offIdx = xml.indexOf('>C-OFF-TEST<', layStart);
       const offRow = xml.slice(offIdx, xml.indexOf('</Row>', offIdx));
       const offCells = [...offRow.matchAll(/<Data[^>]*>([^<]*)<\/Data>/g)].map(m => m[1]);
@@ -2664,8 +2748,9 @@ export const SPECS_PART_2 = {
       const rgbCells = [...rgbRow.matchAll(/<Data[^>]*>([^<]*)<\/Data>/g)].map(m => m[1]);
       assert(rgbCells[0] === 'RGB 255,128,64' && rgbCells[2] === 'ByLayer' && rgbCells[5] === 'Yes' && rgbCells[8] === '2' && rgbCells[9] === '1',
         `C-RGB-LOCK expected RGB 255,128,64, ByLayer, Locked=Yes, Objects=2, Length=1, got ${JSON.stringify(rgbCells)}`);
-      // Alternating banding (s0/s1) and AutoFilter
-      assert(xml.includes('ss:StyleID="s1"') && xml.includes('<AutoFilter '), 'Sheets must emit zebra banding and AutoFilter');
+      // Console summary includes all 9 data tab names & Excel fallback note
+      assert(res.output.includes('SUMMARY:') && res.output.includes('LAYERS:') && res.output.includes('CONTENT:') && res.output.includes('Excel did not convert it to .xlsx'),
+        `Console summary must print tab row counts and .xml fallback note: ${res.output}`);
       assert(xml.includes('>POINT<'), 'Other entity type POINT must appear on SUMMARY tab');
       assert(res.diff.added.length === 0 && res.diff.modified.length === 0, 'QTYBASE is read-only');
     },
@@ -2706,6 +2791,23 @@ export const SPECS_PART_2 = {
         answers: () => [{ value: 'All' }],
         verify: (res) => {
           assert(res.output.includes('QTYBASE: nothing to read.'), `Empty model space must print nothing to read: ${res.output}`);
+        }
+      },
+      {
+        name: 'QTYBASE handles unknown INSUNITS=99 (Other), DIMENSION Other (70=7), negative measurement, and extra MTEXT escapes',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.setSysvar('INSUNITS', 99);
+          db.addEntity([[0, 'DIMENSION'], [8, '0'], [70, 7], [42, -0.5], [1, ''], [10, [0, 0, 0]]]);
+          db.addEntity([[0, 'MTEXT'], [8, '0'], [10, [0, 5, 0]], [40, 1.5], [1, '\\O\\K%%u%%oA\\NB\\XC\\C1;\\H2x;\\S5#8;^J^MD']]);
+          db.addEntity([[0, 'HATCH'], [8, '0'], [2, 'NET'], [70, 0]]); // zero-boundary hatch -> area 0 / error branch
+        },
+        answers: () => [{ value: 'All' }, { path: 'C:\\SDS_VFS\\WORK\\other-qty.xlsx' }],
+        verify: (res, s) => {
+          const xml = s.vfs.readFile('C:\\SDS_VFS\\WORK\\other-qty.xml') || '';
+          assert(xml.includes('Other (INSUNITS = 99)'), 'Unknown INSUNITS=99 must format as Other (INSUNITS = 99)');
+          assert(xml.includes('>Other<') && xml.includes('>-0.5<'), 'DIMENSION subtype 7 must format Other and negative QTB:Num -0.5');
+          assert(xml.includes('A B C5/8 D'), `Extra MTEXT codes \\O/\\K/%%u/%%o/\\N/\\X/\\C1;/\\H2x;/\\S5#8;/^J/^M must unformat cleanly`);
         }
       }
     ],
@@ -3333,6 +3435,48 @@ export const SPECS_PART_2 = {
         verify: (res) => {
           assert(res.output.includes('Cancelled.'), 'Bundled Select 0 must print Cancelled.');
           assert(!res.output.includes('[OK] X1'), 'Cancelled Select must not reload X1');
+        }
+      },
+      {
+        name: 'bundled-xrlcfg-saved-mode-add-zero-remove-zero-saveall-on-forward-slash',
+        fixture: 'empty-model.dxf',
+        setup: (s, db) => {
+          db.setSysvar('DWGPREFIX', 'C:/SDS_VFS/WORK/');
+          stageRealXrefDwg(s, db, { name: 'X1', fileName: 'X1.dwg', lineCount: 1 });
+        },
+        command: 'XRLCFG',
+        answers: () => [{ value: 'Set' }, { value: 'Add' }, { value: '0' }, { value: 'No' }],
+        verify: (res, s, db) => {
+          assert(res.output.includes('Nothing added.'), 'Adding 0 in XRLCFG must print Nothing added.');
+          assert(db.getSysvar('CMDECHO') === 1 && db.getSysvar('FILEDIA') === 1, 'XRLCFG must restore sysvars');
+        }
+      },
+      {
+        name: 'bundled-xrlconfig-mode-saved-and-saveall-on-and-empty-xref-add',
+        fixture: 'empty-model.dxf',
+        command: 'XRLCONFIG',
+        answers: () => [{ value: 'Mode' }, { value: 'saVed' }, { value: 'Yes' }],
+        verify: (res) => {
+          assert(res.output.includes('Mode: Saved'), 'Mode saVed must set Mode: Saved');
+          assert(res.output.includes('No xrefs in this drawing.'), 'Saved mode with zero xrefs must print No xrefs in this drawing.');
+        }
+      },
+      {
+        name: 'xrla-error-handler-restores-cmdecho-and-filedia',
+        fixture: 'empty-model.dxf',
+        expectHandledError: true,
+        setup: (s, db) => {
+          db.setSysvar('CMDECHO', 1);
+          db.setSysvar('FILEDIA', 1);
+          s.evaluator.setSymbol('XRA:GET-XREF-LIST', {
+            tag: 'SUBR', name: 'XRA:GET-XREF-LIST',
+            fn: () => { throw new Error('Simulated XRLA failure'); }
+          });
+        },
+        answers: () => [],
+        verify: (res, s, db) => {
+          assert(db.getSysvar('CMDECHO') === 1 && db.getSysvar('FILEDIA') === 1, 'XRLA *error* must restore CMDECHO and FILEDIA');
+          assert(res.output.includes('[!] XRLA error: Simulated XRLA failure'), `Expected XRLA *error* message: ${res.output}`);
         }
       }
     ],

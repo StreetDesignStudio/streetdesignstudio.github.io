@@ -5711,6 +5711,174 @@
         "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented) (57 dev files)",
         "FUNCTION:#SCL (AutoLISP function \"#SCL\" is not defined/implemented) (51 dev files)"
       ]
+    },
+    {
+      "iteration": 103,
+      "label": "iter-round5-h35-18251",
+      "time": "2026-12-25T05:58:39.419Z",
+      "overall": {
+        "total": 18251,
+        "parsed": 18048,
+        "parsedPct": 98.9,
+        "loaded": 16742,
+        "loadedPct": 91.7,
+        "filesWithCommands": 13502,
+        "commandsRun": 9167,
+        "commandsRunPctOfWithCmds": 67.9,
+        "outcomesProven": 7816,
+        "outcomesProvenPctOfWithCmds": 57.9,
+        "outcomesProvenPctOfTotal": 42.8
+      },
+      "dev80": {
+        "total": 14596,
+        "parsed": 14437,
+        "parsedPct": 98.9,
+        "loaded": 13393,
+        "loadedPct": 91.8,
+        "filesWithCommands": 10809,
+        "commandsRun": 7343,
+        "commandsRunPctOfWithCmds": 67.9,
+        "outcomesProven": 6252,
+        "outcomesProvenPctOfWithCmds": 57.8,
+        "outcomesProvenPctOfTotal": 42.8
+      },
+      "heldOut20": {
+        "total": 3655,
+        "parsed": 3611,
+        "parsedPct": 98.8,
+        "loaded": 3349,
+        "loadedPct": 91.6,
+        "filesWithCommands": 2693,
+        "commandsRun": 1824,
+        "commandsRunPctOfWithCmds": 67.7,
+        "outcomesProven": 1564,
+        "outcomesProvenPctOfWithCmds": 58.1,
+        "outcomesProvenPctOfTotal": 42.8
+      },
+      "topTenMissingFunctions": [
+        "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (94 dev files)",
+        "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator) (90 dev files)",
+        "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (45 dev files)",
+        "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (89 dev files)",
+        "FUNCTION:@:DEFINE-CONFIG (AutoLISP function \"@:DEFINE-CONFIG\" is not defined/implemented) (72 dev files)",
+        "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented) (71 dev files)",
+        "COMMAND:MAPCLEAN (AutoCAD native command \"MAPCLEAN\" is not implemented in emulator) (69 dev files)",
+        "FUNCTION:@:ADD-MENU (AutoLISP function \"@:ADD-MENU\" is not defined/implemented) (63 dev files)",
+        "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented) (57 dev files)",
+        "FUNCTION:#SCL (AutoLISP function \"#SCL\" is not defined/implemented) (47 dev files)"
+      ]
+    },
+    {
+      "iteration": 104,
+      "label": "iter-round5-h35b-18251",
+      "time": "2026-12-25T06:03:31.750Z",
+      "overall": {
+        "total": 18251,
+        "parsed": 18048,
+        "parsedPct": 98.9,
+        "loaded": 16757,
+        "loadedPct": 91.8,
+        "filesWithCommands": 13508,
+        "commandsRun": 9339,
+        "commandsRunPctOfWithCmds": 69.1,
+        "outcomesProven": 7971,
+        "outcomesProvenPctOfWithCmds": 59,
+        "outcomesProvenPctOfTotal": 43.7
+      },
+      "dev80": {
+        "total": 14596,
+        "parsed": 14437,
+        "parsedPct": 98.9,
+        "loaded": 13407,
+        "loadedPct": 91.9,
+        "filesWithCommands": 10814,
+        "commandsRun": 7486,
+        "commandsRunPctOfWithCmds": 69.2,
+        "outcomesProven": 6379,
+        "outcomesProvenPctOfWithCmds": 59,
+        "outcomesProvenPctOfTotal": 43.7
+      },
+      "heldOut20": {
+        "total": 3655,
+        "parsed": 3611,
+        "parsedPct": 98.8,
+        "loaded": 3350,
+        "loadedPct": 91.7,
+        "filesWithCommands": 2694,
+        "commandsRun": 1853,
+        "commandsRunPctOfWithCmds": 68.8,
+        "outcomesProven": 1592,
+        "outcomesProvenPctOfWithCmds": 59.1,
+        "outcomesProvenPctOfTotal": 43.6
+      },
+      "topTenMissingFunctions": [
+        "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (94 dev files)",
+        "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator) (90 dev files)",
+        "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (45 dev files)",
+        "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (89 dev files)",
+        "FUNCTION:@:DEFINE-CONFIG (AutoLISP function \"@:DEFINE-CONFIG\" is not defined/implemented) (72 dev files)",
+        "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented) (71 dev files)",
+        "COMMAND:MAPCLEAN (AutoCAD native command \"MAPCLEAN\" is not implemented in emulator) (69 dev files)",
+        "FUNCTION:@:ADD-MENU (AutoLISP function \"@:ADD-MENU\" is not defined/implemented) (63 dev files)",
+        "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented) (57 dev files)",
+        "FUNCTION:#SCL (AutoLISP function \"#SCL\" is not defined/implemented) (47 dev files)"
+      ]
+    },
+    {
+      "iteration": 105,
+      "label": "iter-round5-h35c-18251",
+      "time": "2026-12-25T06:09:19.429Z",
+      "overall": {
+        "total": 18251,
+        "parsed": 18048,
+        "parsedPct": 98.9,
+        "loaded": 16763,
+        "loadedPct": 91.8,
+        "filesWithCommands": 13510,
+        "commandsRun": 9642,
+        "commandsRunPctOfWithCmds": 71.4,
+        "outcomesProven": 8390,
+        "outcomesProvenPctOfWithCmds": 62.1,
+        "outcomesProvenPctOfTotal": 46
+      },
+      "dev80": {
+        "total": 14596,
+        "parsed": 14437,
+        "parsedPct": 98.9,
+        "loaded": 13413,
+        "loadedPct": 91.9,
+        "filesWithCommands": 10816,
+        "commandsRun": 7723,
+        "commandsRunPctOfWithCmds": 71.4,
+        "outcomesProven": 6700,
+        "outcomesProvenPctOfWithCmds": 61.9,
+        "outcomesProvenPctOfTotal": 45.9
+      },
+      "heldOut20": {
+        "total": 3655,
+        "parsed": 3611,
+        "parsedPct": 98.8,
+        "loaded": 3350,
+        "loadedPct": 91.7,
+        "filesWithCommands": 2694,
+        "commandsRun": 1919,
+        "commandsRunPctOfWithCmds": 71.2,
+        "outcomesProven": 1690,
+        "outcomesProvenPctOfWithCmds": 62.7,
+        "outcomesProvenPctOfTotal": 46.2
+      },
+      "topTenMissingFunctions": [
+        "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (94 dev files)",
+        "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator) (90 dev files)",
+        "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (45 dev files)",
+        "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (89 dev files)",
+        "FUNCTION:@:DEFINE-CONFIG (AutoLISP function \"@:DEFINE-CONFIG\" is not defined/implemented) (72 dev files)",
+        "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented) (71 dev files)",
+        "COMMAND:MAPCLEAN (AutoCAD native command \"MAPCLEAN\" is not implemented in emulator) (69 dev files)",
+        "FUNCTION:@:ADD-MENU (AutoLISP function \"@:ADD-MENU\" is not defined/implemented) (63 dev files)",
+        "FUNCTION:C:LIBRERIA (AutoLISP function \"C:LIBRERIA\" is not defined/implemented) (57 dev files)",
+        "FUNCTION:#SCL (AutoLISP function \"#SCL\" is not defined/implemented) (51 dev files)"
+      ]
     }
   ]
 }
