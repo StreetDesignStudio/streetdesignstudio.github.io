@@ -49,12 +49,27 @@ function resolvePointUcsToWcs(db, arg) {
 }
 
 /**
- * Strip AutoCAD osnap override prefixes like "_non", "_end", "_mid", "_int", "_nea" from command argument streams.
+ * Strip AutoCAD osnap override prefixes like "_non", "_end", "_mid", "_int", "_nea", and
+ * compute real 3D midpoints for "_m2p" / "_mtp" (Mid Between 2 Points) modifiers.
  */
 function consumePointArg(db, args, idxRef) {
   while (idxRef.i < args.length && args[idxRef.i]?.tag === 'STR') {
     const t = normToken(args[idxRef.i]);
-    if (['NON', 'NONE', 'END', 'ENDP', 'MID', 'INT', 'NEA', 'CEN', 'PER', 'TAN', 'QUA', 'INS', 'NOD', 'FROM'].includes(t)) {
+    if (t === 'M2P' || t === 'MTP') {
+      idxRef.i++;
+      const p1 = consumePointArg(db, args, idxRef);
+      const p2 = consumePointArg(db, args, idxRef);
+      if (p1 && p2) {
+        const mid = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, ((p1[2] || 0) + (p2[2] || 0)) / 2];
+        db.setSysvar('LASTPOINT', wcsToUcs(mid, db.getUcs(), false));
+        return mid;
+      }
+      return p1 || p2 || null;
+    }
+    if (['NON', 'NONE', 'END', 'ENDP', 'ENDPOINT', 'MID', 'MIDPOINT', 'INT', 'INTERSECTION',
+         'APP', 'APPINT', 'EXT', 'EXTEN', 'CEN', 'CENTER', 'GCE', 'NEA', 'NEAREST',
+         'PER', 'PERPENDICULAR', 'TAN', 'TANGENT', 'QUA', 'QUADRANT', 'INS', 'INSERTION',
+         'NOD', 'NODE', 'PAR', 'PARALLEL', 'QUI', 'FROM', 'TT'].includes(t)) {
       idxRef.i++;
       continue;
     }
@@ -2709,6 +2724,20 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       const fname = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
       if (fname) {
         const base = fname.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '').toUpperCase();
+        if (base && !session.menuGroups.has(base)) {
+          session.menuGroups.set(base, { name: base, fileName: fname, toolbars: new Map(), menus: new Map() });
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'MENU':
+    case '-MENU': {
+      const fname = args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
+      if (fname) {
+        const clean = fname.replace(/\.[^.\\/]+$/, '');
+        db.setSysvar('MENUNAME', clean);
+        const base = clean.replace(/^.*[\\/]/, '').toUpperCase();
         if (base && !session.menuGroups.has(base)) {
           session.menuGroups.set(base, { name: base, fileName: fname, toolbars: new Map(), menus: new Map() });
         }
@@ -6571,8 +6600,88 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case 'STATUS': {
+      const top = db.getTopLevelEntities();
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const e of top) {
+        const bb = entityBoundingBox(e, db);
+        if (!bb) continue;
+        if (bb.min[0] < minX) minX = bb.min[0];
+        if (bb.min[1] < minY) minY = bb.min[1];
+        if (bb.max[0] > maxX) maxX = bb.max[0];
+        if (bb.max[1] > maxY) maxY = bb.max[1];
+      }
+      const extMin = Number.isFinite(minX) ? [minX, minY, 0] : (db.getSysvar('EXTMIN') || [0, 0, 0]);
+      const extMax = Number.isFinite(maxX) ? [maxX, maxY, 0] : (db.getSysvar('EXTMAX') || [0, 0, 0]);
+      if (Number.isFinite(minX)) {
+        db.setSysvar('EXTMIN', extMin);
+        db.setSysvar('EXTMAX', extMax);
+      }
+      const clayer = db.getSysvar('CLAYER') || '0';
+      const ctab = db.getSysvar('CTAB') || 'Model';
+      session.print(`\n${top.length} objects in ${db.name || 'drawing.dwg'}`);
+      session.print(`\nModel space uses X=${extMin[0].toFixed(4)}..${extMax[0].toFixed(4)} Y=${extMin[1].toFixed(4)}..${extMax[1].toFixed(4)}`);
+      session.print(`\nCurrent layer: ${clayer}  Space: ${ctab}  LUNITS=${db.getSysvar('LUNITS')}  INSUNITS=${db.getSysvar('INSUNITS')}`);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'TIME': {
+      session.print(`\nCurrent time: ${db.getSysvar('CDATE')}  Created: ${db.getSysvar('TDCREATE')}  Updated: ${db.getSysvar('TDUPDATE')}  Total editing time: ${db.getSysvar('TDINDWG')} days`);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'TFRAMES': {
+      const cur = Number(db.getSysvar('IMAGEFRAME') || 0);
+      const nxt = cur === 0 ? 1 : 0;
+      db.setSysvar('IMAGEFRAME', nxt);
+      db.setSysvar('WIPEOUTFRAME', nxt);
+      db.setSysvar('FRAME', nxt);
+      session.print(`\nIMAGE/WIPEOUT frames are toggled ${nxt ? 'ON' : 'OFF'}.`);
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case 'COPYTOLAYER':
+    case '-COPYTOLAYER': {
+      const ids = collectEntityIdsFromArgs(db, args, idx);
+      let targetLayer = db.getSysvar('CLAYER') || '0';
+      if (idx.i < args.length) {
+        const a = args[idx.i];
+        if (a?.tag === 'STR' && (normToken(a) === 'N' || normToken(a) === 'NAME')) {
+          idx.i++;
+          if (idx.i < args.length && args[idx.i]?.tag === 'STR') targetLayer = args[idx.i++].value;
+        } else if (a?.tag === 'ENAME' || (a?.tag === 'CONS' && a.car?.tag === 'ENAME')) {
+          const eid = a.tag === 'ENAME' ? a.id : a.car.id;
+          const te = db.getEntityById(eid);
+          if (te && !te.deleted) targetLayer = getDxfValue(te.dxf, 8) || targetLayer;
+          idx.i++;
+        } else if (a?.tag === 'STR' && !isEmptyStr(a)) {
+          targetLayer = a.value;
+          idx.i++;
+        }
+      }
+      let dx = 0, dy = 0, dz = 0;
+      if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const p1 = consumePointArg(db, args, idx);
+        if (p1) {
+          const p2 = (idx.i < args.length && !isEmptyStr(args[idx.i])) ? consumePointArg(db, args, idx) : null;
+          if (p2) { dx = p2[0] - p1[0]; dy = p2[1] - p1[1]; dz = (p2[2] || 0) - (p1[2] || 0); }
+        }
+      }
+      if (!db.tables.LAYER.has(targetLayer.toUpperCase())) db.ensureLayer(targetLayer);
+      if (!db.isLayerLocked(targetLayer)) {
+        for (const id of ids) {
+          const src = db.getEntityById(id);
+          if (!src || src.deleted) continue;
+          const copy = db.addEntity(cloneDxfPairs(src.dxf), { space: src.space });
+          setDxfPair(copy.dxf, 8, targetLayer);
+          if (dx || dy || dz) db._translateDxfPairs(copy.dxf, dx, dy, dz);
+        }
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
     case 'SPLINEDIT': {
-      // AutoCAD SPLINEDIT takes a single spline entity, then options: _P (Convert to Polyline), _C (Close), _O (Open), _R (Reverse)
+      // AutoCAD SPLINEDIT: _P (Convert to Polyline), _C (Close), _O (Open), _R (Refine -> _E Elevate order / or Reverse), _E (Elevate order / rEverse), _REV (Reverse)
       let ent = null;
       const a0 = args[idx.i++];
       if (a0?.tag === 'ENAME') ent = db.getEntityById(a0.id);
@@ -6581,15 +6690,132 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       if (!ent || ent.deleted || getDxfValue(ent.dxf, 0) !== 'SPLINE' || db.isLayerLocked(getDxfValue(ent.dxf, 8))) {
         return isCmdf ? T_SYM : NIL;
       }
+      const reverseSpline = () => {
+        const ctrlIdx = [];
+        ent.dxf.forEach((p, i) => { if (p[0] === 10) ctrlIdx.push(i); });
+        const vals = ctrlIdx.map(i => ent.dxf[i][1]).reverse();
+        ctrlIdx.forEach((pos, k) => { ent.dxf[pos][1] = vals[k]; });
+        const knotIdx = [];
+        ent.dxf.forEach((p, i) => { if (p[0] === 40) knotIdx.push(i); });
+        if (knotIdx.length >= 2) {
+          const kVals = knotIdx.map(i => Number(ent.dxf[i][1]) || 0);
+          const kSum = kVals[0] + kVals[kVals.length - 1];
+          const revK = kVals.map(v => kSum - v).reverse();
+          knotIdx.forEach((pos, k) => { ent.dxf[pos][1] = revK[k]; });
+        }
+        db.modified = true;
+      };
+      const elevateSplineOrder = (targetOrderRaw) => {
+        const curDeg = Math.max(1, Math.trunc(getDxfValue(ent.dxf, 71) || 3));
+        const targetOrder = Math.max(curDeg + 1, Math.min(26, Math.trunc(targetOrderRaw)));
+        const targetDeg = targetOrder - 1;
+        if (targetDeg <= curDeg) return;
+        let pts = ent.dxf.filter(([c]) => c === 10).map(([, v]) => [v[0] || 0, v[1] || 0, v[2] || 0]);
+        if (pts.length === 0) pts = ent.dxf.filter(([c]) => c === 11).map(([, v]) => [v[0] || 0, v[1] || 0, v[2] || 0]);
+        if (pts.length < 2) return;
+        let p = Math.min(curDeg, pts.length - 1);
+        let U = ent.dxf.filter(([c]) => c === 40).map(([, v]) => Number(v) || 0);
+        if (U.length < pts.length + p + 1) {
+          const m = pts.length + p;
+          U = [];
+          for (let i = 0; i <= m; i++) {
+            if (i <= p) U.push(0);
+            else if (i >= m - p) U.push(1);
+            else U.push((i - p) / (m - 2 * p));
+          }
+        }
+        // Step-by-step exact degree elevation (Boehm knot-insertion to Bezier spans + analytical Bezier degree raise)
+        while (p < targetDeg) {
+          // 1. Collect distinct interior knots and insert each until multiplicity === p
+          const uMin = U[p], uMax = U[pts.length];
+          const interior = [];
+          for (let i = p + 1; i < pts.length; i++) {
+            const uk = U[i];
+            if (uk > uMin + 1e-12 && uk < uMax - 1e-12) {
+              if (!interior.length || Math.abs(uk - interior[interior.length - 1]) > 1e-12) interior.push(uk);
+            }
+          }
+          for (const uk of interior) {
+            let mult = 0;
+            for (let i = 0; i < U.length; i++) if (Math.abs(U[i] - uk) <= 1e-12) mult++;
+            while (mult < p) {
+              // Find span k where U[k] <= uk < U[k+1]
+              let k = p;
+              for (let i = p; i < pts.length; i++) {
+                if (uk >= U[i] - 1e-12 && uk < U[i + 1] - 1e-12) { k = i; break; }
+              }
+              const nextPts = new Array(pts.length + 1);
+              for (let i = 0; i <= k - p; i++) nextPts[i] = [...pts[i]];
+              for (let i = k - p + 1; i <= k; i++) {
+                const denom = U[i + p] - U[i];
+                const alpha = Math.abs(denom) > 1e-15 ? (uk - U[i]) / denom : 0;
+                nextPts[i] = [
+                  alpha * pts[i][0] + (1 - alpha) * pts[i - 1][0],
+                  alpha * pts[i][1] + (1 - alpha) * pts[i - 1][1],
+                  alpha * pts[i][2] + (1 - alpha) * pts[i - 1][2]
+                ];
+              }
+              for (let i = k + 1; i <= pts.length; i++) nextPts[i] = [...pts[i - 1]];
+              const nextU = [...U.slice(0, k + 1), uk, ...U.slice(k + 1)];
+              pts = nextPts;
+              U = nextU;
+              mult++;
+            }
+          }
+          // 2. Elevate each Bezier segment of degree p to degree p + 1
+          const numSegs = Math.max(1, Math.floor((pts.length - 1) / p));
+          const elevatedPts = [];
+          for (let s = 0; s < numSegs; s++) {
+            const base = s * p;
+            const seg = pts.slice(base, base + p + 1);
+            if (seg.length < p + 1) break;
+            const eSeg = new Array(p + 2);
+            eSeg[0] = [...seg[0]];
+            eSeg[p + 1] = [...seg[p]];
+            for (let i = 1; i <= p; i++) {
+              const a = i / (p + 1);
+              eSeg[i] = [
+                a * seg[i - 1][0] + (1 - a) * seg[i][0],
+                a * seg[i - 1][1] + (1 - a) * seg[i][1],
+                a * seg[i - 1][2] + (1 - a) * seg[i][2]
+              ];
+            }
+            if (s === 0) elevatedPts.push(...eSeg);
+            else elevatedPts.push(...eSeg.slice(1));
+          }
+          // 3. Build elevated clamped knot vector preserving exact knot breaks
+          const nextDeg = p + 1;
+          const nextKnots = [];
+          for (let r = 0; r < nextDeg + 1; r++) nextKnots.push(uMin);
+          for (const uk of interior) {
+            for (let r = 0; r < nextDeg; r++) nextKnots.push(uk);
+          }
+          for (let r = 0; r < nextDeg + 1; r++) nextKnots.push(uMax);
+          pts = elevatedPts;
+          U = nextKnots;
+          p = nextDeg;
+        }
+        // Rewrite SPLINE DXF preserving non-geometry pairs
+        const headerPairs = ent.dxf.filter(([c]) => c !== 10 && c !== 11 && c !== 40 && c !== 41 && c !== 71 && c !== 72 && c !== 73 && c !== 74);
+        headerPairs.push([71, p], [72, U.length], [73, pts.length], [74, 0]);
+        for (const k of U) headerPairs.push([40, k]);
+        for (const pt of pts) headerPairs.push([10, pt]);
+        ent.dxf = headerPairs;
+        db.modified = true;
+      };
+      const parseNumArg = (v) => {
+        if (isNum(v)) return v.value;
+        if (v?.tag === 'STR' && v.value.trim() !== '' && Number.isFinite(Number(v.value.trim()))) return Number(v.value.trim());
+        return null;
+      };
       while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
         const opt = normToken(args[idx.i++]);
         if (opt === 'X' || opt === 'EXIT') break;
         if (opt === 'P' || opt === 'POLYLINE') {
           let prec = 10;
           if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
-            const pv = args[idx.i++];
-            if (isNum(pv)) prec = Math.max(2, Math.min(99, Math.trunc(pv.value)));
-            else if (pv?.tag === 'STR' && Number.isFinite(Number(pv.value))) prec = Math.max(2, Math.min(99, Math.trunc(Number(pv.value))));
+            const pv = parseNumArg(args[idx.i++]);
+            if (pv !== null) prec = Math.max(2, Math.min(99, Math.trunc(pv)));
           }
           const sp = curveStartParam(ent, db) ?? 0;
           const ep = curveEndParam(ent, db) ?? 1;
@@ -6621,12 +6847,30 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         } else if (opt === 'O' || opt === 'OPEN') {
           setDxfPair(ent.dxf, 70, (getDxfValue(ent.dxf, 70) || 0) & ~1);
           db.modified = true;
-        } else if (opt === 'R' || opt === 'REVERSE') {
-          const ctrlIdx = [];
-          ent.dxf.forEach((p, i) => { if (p[0] === 10) ctrlIdx.push(i); });
-          const vals = ctrlIdx.map(i => ent.dxf[i][1]).reverse();
-          ctrlIdx.forEach((pos, k) => { ent.dxf[pos][1] = vals[k]; });
-          db.modified = true;
+        } else if (opt === 'REVERSE' || opt === 'REV') {
+          reverseSpline();
+        } else if (opt === 'REFINE' || opt === 'R') {
+          const peek = idx.i < args.length ? normToken(args[idx.i]) : '';
+          if (opt === 'REFINE' || ['E', 'ELEVATE', 'A', 'ADD', 'W', 'WEIGHT', 'X', 'EXIT'].includes(peek)) {
+            while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+              const sub = normToken(args[idx.i++]);
+              if (sub === 'X' || sub === 'EXIT') break;
+              if (sub === 'E' || sub === 'ELEVATE') {
+                const ord = idx.i < args.length ? parseNumArg(args[idx.i]) : null;
+                if (ord !== null) { idx.i++; elevateSplineOrder(ord); }
+              }
+            }
+          } else {
+            reverseSpline();
+          }
+        } else if (opt === 'E' || opt === 'ELEVATE') {
+          const ord = idx.i < args.length ? parseNumArg(args[idx.i]) : null;
+          if (ord !== null) {
+            idx.i++;
+            elevateSplineOrder(ord);
+          } else if (opt === 'E') {
+            reverseSpline();
+          }
         }
       }
       return isCmdf ? T_SYM : NIL;
@@ -6832,10 +7076,32 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     case 'UNITS':
     case '-UNITS':
     case 'DDUNITS': {
-      if (idx.i < args.length && isNum(args[idx.i])) db.setSysvar('LUNITS', Math.trunc(args[idx.i++].value));
-      if (idx.i < args.length && isNum(args[idx.i])) db.setSysvar('LUPREC', Math.trunc(args[idx.i++].value));
-      if (idx.i < args.length && isNum(args[idx.i])) db.setSysvar('AUNITS', Math.trunc(args[idx.i++].value));
-      if (idx.i < args.length && isNum(args[idx.i])) db.setSysvar('AUPREC', Math.trunc(args[idx.i++].value));
+      const takeOptInt = (sv) => {
+        if (idx.i >= args.length) return;
+        const a = args[idx.i];
+        if (isEmptyStr(a)) { idx.i++; return; }
+        if (isNum(a)) { db.setSysvar(sv, Math.trunc(a.value)); idx.i++; }
+        else if (a?.tag === 'STR' && Number.isFinite(Number(a.value))) { db.setSysvar(sv, Math.trunc(Number(a.value))); idx.i++; }
+      };
+      takeOptInt('LUNITS');
+      takeOptInt('LUPREC');
+      takeOptInt('AUNITS');
+      takeOptInt('AUPREC');
+      if (idx.i < args.length) {
+        const a = args[idx.i];
+        if (isEmptyStr(a)) idx.i++;
+        else if (isNum(a)) { db.setSysvar('ANGBASE', (a.value * Math.PI) / 180); idx.i++; }
+        else if (a?.tag === 'STR' && Number.isFinite(Number(a.value))) { db.setSysvar('ANGBASE', (Number(a.value) * Math.PI) / 180); idx.i++; }
+      }
+      if (idx.i < args.length) {
+        const a = args[idx.i];
+        if (isEmptyStr(a)) idx.i++;
+        else {
+          const t = normToken(a);
+          if (t === 'Y' || t === 'YES') { db.setSysvar('ANGDIR', 1); idx.i++; }
+          else if (t === 'N' || t === 'NO') { db.setSysvar('ANGDIR', 0); idx.i++; }
+        }
+      }
       return isCmdf ? T_SYM : NIL;
     }
 
@@ -7712,7 +7978,9 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     }
 
     case 'ATTSYNC':
-    case '-ATTSYNC': {
+    case '-ATTSYNC':
+    case 'BATTMAN':
+    case '-BATTMAN': {
       let targetBlkName = null;
       while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
         const a = args[idx.i];
@@ -8046,10 +8314,60 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     case 'REGION': {
       const ids = collectEntityIdsFromArgs(db, args, idx);
       const lay = db.getSysvar('CLAYER') || '0';
+      const delObj = Number(db.getSysvar('DELOBJ') ?? 3) > 0;
       let created = 0;
+      const openLines = [];
+      const others = [];
       for (const id of ids) {
         const e = db.getEntityById(id);
         if (!e || e.deleted || db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+        if (getDxfValue(e.dxf, 0) === 'LINE') openLines.push(e);
+        else others.push(e);
+      }
+      // Chain touching LINE segments into closed planar loops (matching vla-AddRegion)
+      const usedLines = new Set();
+      for (let s = 0; s < openLines.length; s++) {
+        if (usedLines.has(s)) continue;
+        const e0 = openLines[s];
+        const a0 = getDxfValue(e0.dxf, 10) || [0, 0, 0];
+        const b0 = getDxfValue(e0.dxf, 11) || [0, 0, 0];
+        const chain = [e0];
+        const chainIdx = [s];
+        const pts = [[a0[0], a0[1]], [b0[0], b0[1]]];
+        let closed = false;
+        for (let step = 0; step < openLines.length; step++) {
+          const tip = pts[pts.length - 1];
+          if (pts.length >= 4 && Math.hypot(tip[0] - pts[0][0], tip[1] - pts[0][1]) <= 1e-4) {
+            pts.pop();
+            closed = true;
+            break;
+          }
+          let found = -1, flip = false;
+          for (let j = 0; j < openLines.length; j++) {
+            if (usedLines.has(j) || chainIdx.includes(j)) continue;
+            const ej = openLines[j];
+            const aj = getDxfValue(ej.dxf, 10) || [0, 0, 0];
+            const bj = getDxfValue(ej.dxf, 11) || [0, 0, 0];
+            if (Math.hypot(aj[0] - tip[0], aj[1] - tip[1]) <= 1e-4) { found = j; flip = false; break; }
+            if (Math.hypot(bj[0] - tip[0], bj[1] - tip[1]) <= 1e-4) { found = j; flip = true; break; }
+          }
+          if (found < 0) break;
+          chainIdx.push(found);
+          chain.push(openLines[found]);
+          const ef = openLines[found];
+          const nxt = flip ? (getDxfValue(ef.dxf, 10) || [0, 0, 0]) : (getDxfValue(ef.dxf, 11) || [0, 0, 0]);
+          pts.push([nxt[0], nxt[1]]);
+        }
+        if (closed && pts.length >= 3) {
+          for (const ci of chainIdx) usedLines.add(ci);
+          const rData = computeRegionPropsFromRings([{ pts, sign: 1 }]);
+          const reg = db.addEntity([[0, 'REGION'], [8, getDxfValue(e0.dxf, 8) || lay], [10, [rData.centroid[0], rData.centroid[1], 0]]], { space: e0.space });
+          reg.regionData = rData;
+          if (delObj) for (const ce of chain) db.entdel(ce.id, false);
+          created++;
+        }
+      }
+      for (const e of others) {
         const ring = entityToPolygonRing(e, db);
         let rData;
         if (ring && ring.length >= 3) {
@@ -8064,7 +8382,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         }
         const reg = db.addEntity([[0, 'REGION'], [8, getDxfValue(e.dxf, 8) || lay], [10, [rData.centroid[0], rData.centroid[1], 0]]], { space: e.space });
         reg.regionData = rData;
-        if (Number(db.getSysvar('DELOBJ') ?? 3) > 0) db.entdel(e.id, false);
+        if (delObj) db.entdel(e.id, false);
         created++;
       }
       session.print(`\n${created} Region(s) created.`);
@@ -9176,10 +9494,142 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       return isCmdf ? T_SYM : NIL;
     }
 
+    case '-DXFOUT':
     case 'DXFOUT': {
       const outArg = args[idx.i++];
-      const outPath = (outArg && outArg.tag === 'STR' && outArg.value) ? outArg.value : 'C:\\SDS_VFS\\WORK\\export.dxf';
-      session.vfs.writeFile(outPath, exportDxf(db));
+      const outPathRaw = (outArg && outArg.tag === 'STR' && outArg.value.trim()) ? outArg.value.trim() : 'C:\\SDS_VFS\\WORK\\export.dxf';
+      const outPath = /\.[a-z0-9]+$/i.test(outPathRaw) ? outPathRaw : outPathRaw + '.dxf';
+      let targetDb = db;
+      while (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const tok = normToken(args[idx.i]);
+        if (tok === 'O' || tok === 'OBJECTS') {
+          idx.i++;
+          const selIds = collectEntityIdsFromArgs(db, args, idx);
+          const baseName = outPath.replace(/^.*[\\/]/, '');
+          const pref = outPath.slice(0, outPath.length - baseName.length);
+          const subDb = new db.constructor({ name: baseName, prefix: pref, titled: true, clockMs: session.clockMs });
+          for (const sv of ['INSBASE', 'LIMMIN', 'LIMMAX', 'INSUNITS', 'LUNITS', 'LUPREC', 'DIMSCALE', 'LTSCALE', 'MEASUREMENT']) {
+            const v = db.getSysvar(sv);
+            if (v !== undefined) subDb.setSysvar(sv, Array.isArray(v) ? [...v] : v);
+          }
+          for (const id of selIds) {
+            const e = db.getEntityById(id);
+            if (!e || e.deleted) continue;
+            deepCopyEntityAcrossDbs(db, e, subDb, { space: e.space });
+          }
+          targetDb = subDb;
+        } else if (tok === 'V' || tok === 'VERSION') {
+          idx.i++;
+          if (idx.i < args.length && !isEmptyStr(args[idx.i])) idx.i++;
+        } else if (tok === 'B' || tok === 'BINARY') {
+          idx.i++;
+        } else {
+          // Optional decimal places of accuracy (0-16)
+          idx.i++;
+        }
+      }
+      session.vfs.writeFile(outPath, exportDxf(targetDb));
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-DXFIN':
+    case 'DXFIN': {
+      const inArg = args[idx.i++];
+      const inPathRaw = (inArg && inArg.tag === 'STR' && inArg.value.trim()) ? inArg.value.trim() : '';
+      if (!inPathRaw) return NIL;
+      const candidates = [inPathRaw, /\.[a-z0-9]+$/i.test(inPathRaw) ? '' : inPathRaw + '.dxf'].filter(Boolean);
+      let resolved = null;
+      for (const cand of candidates) {
+        if (session.vfs.exists(cand)) { resolved = session.vfs.normalize(cand); break; }
+        const f = session.vfs.findFile(cand);
+        if (f) { resolved = f; break; }
+      }
+      if (!resolved) {
+        session.print(`Cannot find DXF file: ${inPathRaw}\n`);
+        return NIL;
+      }
+      const dxfText = session.vfs.readFile(resolved) || '';
+      const baseName = resolved.replace(/^.*[\\/]/, '');
+      const pref = resolved.slice(0, resolved.length - baseName.length);
+      const srcDb = importDxf(dxfText, { name: baseName, prefix: pref, titled: true, clockMs: session.clockMs });
+      const wasEmpty = db.getTopLevelEntities().length === 0;
+      if (wasEmpty) {
+        for (const sv of ['INSBASE', 'LIMMIN', 'LIMMAX', 'INSUNITS', 'LUNITS', 'LUPREC']) {
+          const v = srcDb.getSysvar(sv);
+          if (v !== undefined) db.setSysvar(sv, Array.isArray(v) ? [...v] : v);
+        }
+      }
+      for (const l of srcDb.tables.LAYER.values()) {
+        if (!db.tables.LAYER.has(l.name.toUpperCase())) {
+          db.ensureLayer(l.name, {
+            flags: getDxfValue(l.dxf, 70) || 0,
+            color: getDxfValue(l.dxf, 62) ?? 7,
+            linetype: getDxfValue(l.dxf, 6) || 'Continuous',
+            plottable: getDxfValue(l.dxf, 290) ?? 1,
+            lineweight: getDxfValue(l.dxf, 370) ?? -3
+          });
+        }
+      }
+      for (const b of srcDb.tables.BLOCK.values()) {
+        if (!b.isLayout && !db.tables.BLOCK.has(b.name.toUpperCase())) {
+          deepCopyBlockAcrossDbs(srcDb, b, db, false);
+        }
+      }
+      for (const e of srcDb.getTopLevelEntities()) {
+        deepCopyEntityAcrossDbs(srcDb, e, db, { space: e.space });
+      }
+      db.modified = true;
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-BASE':
+    case 'BASE': {
+      if (idx.i < args.length && !isEmptyStr(args[idx.i])) {
+        const ptWcs = consumePointArg(db, args, idx);
+        if (ptWcs) {
+          const ptUcs = wcsToUcs(ptWcs, db.getUcs(), false);
+          db.setSysvar('INSBASE', [ptUcs[0] || 0, ptUcs[1] || 0, ptUcs[2] || 0]);
+          db.modified = true;
+        }
+      } else {
+        const cur = db.getSysvar('INSBASE') || [0, 0, 0];
+        session.print(`Enter base point <${cur[0]},${cur[1]},${cur[2] || 0}>:\n`);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+
+    case '-RECOVER':
+    case 'RECOVER': {
+      const fArg = args[idx.i++];
+      const fpath = (fArg && fArg.tag === 'STR' && fArg.value.trim()) ? fArg.value.trim() : '';
+      if (!fpath) return NIL;
+      const candidates = [fpath, /\.[a-z0-9]+$/i.test(fpath) ? '' : fpath + '.dwg', /\.[a-z0-9]+$/i.test(fpath) ? '' : fpath + '.dxf'].filter(Boolean);
+      let resolved = null;
+      for (const cand of candidates) {
+        if (session.vfs.exists(cand)) { resolved = session.vfs.normalize(cand); break; }
+        const f = session.vfs.findFile(cand);
+        if (f) { resolved = f; break; }
+      }
+      if (!resolved) {
+        session.print(`Unable to locate drawing file for recovery: ${fpath}\n`);
+        return NIL;
+      }
+      const rawBytes = session.vfs.readBytes(resolved);
+      const baseName = resolved.replace(/^.*[\\/]/, '');
+      const pref = resolved.slice(0, resolved.length - baseName.length);
+      const recDb = importDrawing(rawBytes, { name: baseName, prefix: pref, titled: true, clockMs: session.clockMs });
+      // Ensure every entity layer exists in recovered table
+      for (const e of recDb.entities) {
+        if (e.deleted) continue;
+        const lyr = getDxfValue(e.dxf, 8);
+        if (lyr && !recDb.tables.LAYER.has(lyr.toUpperCase())) recDb.ensureLayer(lyr);
+      }
+      recDb.modified = false;
+      const total = recDb.entities.filter(e => !e.deleted).length;
+      session.documents.push(recDb);
+      session.activeDocIndex = session.documents.length - 1;
+      session.db = recDb;
+      session.print(`Opening an AutoCAD 2000 format file.\nAuditing Header\nAuditing Tables\nAuditing Entities Pass 1\nPass 1 ${total} objects audited\nTotal errors found 0 fixed 0\n`);
       return isCmdf ? T_SYM : NIL;
     }
 

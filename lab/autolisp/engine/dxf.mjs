@@ -150,9 +150,12 @@ export function importDxf(text, dbOpts = {}) {
         const collapsed = collapsePointTriples(vPairs, 'HEADER');
         if (collapsed.length > 0) {
           const v = collapsed[0][1];
-          if (['CLAYER', 'TEXTSTYLE', 'TEXTSIZE', 'TILEMODE', 'INSUNITS', 'UCSORG', 'UCSXDIR', 'UCSYDIR', 'LTSCALE', 'DIMSCALE'].includes(varName)) {
+          if (['CLAYER', 'TEXTSTYLE', 'TEXTSIZE', 'TILEMODE', 'INSUNITS', 'UCSORG', 'UCSXDIR', 'UCSYDIR', 'LTSCALE', 'DIMSCALE', 'INSBASE', 'LIMMIN', 'LIMMAX', 'ELEVATION', 'LUNITS', 'LUPREC'].includes(varName)) {
             if (varName === 'CLAYER') db.ensureLayer(String(v));
-            db.sysvars.set(varName, v);
+            const stored = (varName === 'LIMMIN' || varName === 'LIMMAX') && Array.isArray(v)
+              ? [Number(v[0]) || 0, Number(v[1]) || 0]
+              : v;
+            db.sysvars.set(varName, stored);
           }
         }
         continue;
@@ -402,6 +405,12 @@ export function exportDxf(db) {
   p(0, 'SECTION'); p(2, 'HEADER');
   p(9, '$ACADVER'); p(1, 'AC1015');
   p(9, '$INSUNITS'); p(70, db.getSysvar('INSUNITS') ?? 2);
+  p(9, '$INSBASE'); p(10, db.getSysvar('INSBASE') || [0, 0, 0]);
+  p(9, '$LIMMIN'); p(10, (db.getSysvar('LIMMIN') || [0, 0]).slice(0, 2));
+  p(9, '$LIMMAX'); p(10, (db.getSysvar('LIMMAX') || [12, 9]).slice(0, 2));
+  p(9, '$ELEVATION'); p(40, db.getSysvar('ELEVATION') ?? 0.0);
+  p(9, '$LUNITS'); p(70, db.getSysvar('LUNITS') ?? 2);
+  p(9, '$LUPREC'); p(70, db.getSysvar('LUPREC') ?? 4);
   p(9, '$CLAYER'); p(8, db.getSysvar('CLAYER') || '0');
   p(9, '$TEXTSIZE'); p(40, db.getSysvar('TEXTSIZE') ?? 2.5);
   p(9, '$TEXTSTYLE'); p(7, db.getSysvar('TEXTSTYLE') || 'Standard');

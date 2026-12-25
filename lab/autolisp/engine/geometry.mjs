@@ -1064,7 +1064,12 @@ export function entityBoundingBox(ent, db = null) {
     const bname = ent.effectiveName || getDxfValue(ent.dxf, 2);
     const sx = getDxfValue(ent.dxf, 41) ?? 1;
     const sy = getDxfValue(ent.dxf, 42) ?? 1;
+    const sz = getDxfValue(ent.dxf, 43) ?? 1;
     const rot = getDxfValue(ent.dxf, 50) ?? 0;
+    const cols = Math.max(1, Math.trunc(getDxfValue(ent.dxf, 70) || 1));
+    const rows = Math.max(1, Math.trunc(getDxfValue(ent.dxf, 71) || 1));
+    const colSp = getDxfValue(ent.dxf, 44) || 0;
+    const rowSp = getDxfValue(ent.dxf, 45) || 0;
     const blk = db && bname ? db.tables.BLOCK.get(bname.toUpperCase()) : null;
     if (blk && blk.isDynamic && blk.evalGraph && typeof db._evalInsertWorld === 'function') {
       const evaluated = db._evalInsertWorld(ent);
@@ -1075,16 +1080,30 @@ export function entityBoundingBox(ent, db = null) {
     } else if (blk && blk.entities && blk.entities.length > 0) {
       const ca = Math.cos(rot), sa = Math.sin(rot);
       const bp = blk.basePoint || [0, 0, 0];
+      const cellPairs = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const lx = c * colSp, ly = r * rowSp;
+          cellPairs.push([p[0] + lx * ca - ly * sa, p[1] + lx * sa + ly * ca, p[2] || 0]);
+        }
+      }
       for (const be of blk.entities) {
         if (be.deleted || be.isBlockParamEntity) continue;
+        // Skip non-constant ATTDEF templates inside block definitions (AutoCAD displays ATTRIB instances instead)
+        if (getDxfValue(be.dxf, 0) === 'ATTDEF' && ((getDxfValue(be.dxf, 70) || 0) & 2) === 0) continue;
         const bb = entityBoundingBox(be, db);
         if (bb) {
-          for (const corner of [
-            [bb.min[0] - bp[0], bb.min[1] - bp[1]], [bb.max[0] - bp[0], bb.min[1] - bp[1]],
-            [bb.max[0] - bp[0], bb.max[1] - bp[1]], [bb.min[0] - bp[0], bb.max[1] - bp[1]]
-          ]) {
-            const x = corner[0] * sx, y = corner[1] * sy;
-            add([p[0] + x * ca - y * sa, p[1] + x * sa + y * ca, p[2] || 0]);
+          const z0 = ((bb.min[2] || 0) - (bp[2] || 0)) * sz;
+          const z1 = ((bb.max[2] || 0) - (bp[2] || 0)) * sz;
+          for (const cp of cellPairs) {
+            for (const corner of [
+              [bb.min[0] - bp[0], bb.min[1] - bp[1]], [bb.max[0] - bp[0], bb.min[1] - bp[1]],
+              [bb.max[0] - bp[0], bb.max[1] - bp[1]], [bb.min[0] - bp[0], bb.max[1] - bp[1]]
+            ]) {
+              const x = corner[0] * sx, y = corner[1] * sy;
+              add([cp[0] + x * ca - y * sa, cp[1] + x * sa + y * ca, cp[2] + z0]);
+              if (z1 !== z0) add([cp[0] + x * ca - y * sa, cp[1] + x * sa + y * ca, cp[2] + z1]);
+            }
           }
         }
       }

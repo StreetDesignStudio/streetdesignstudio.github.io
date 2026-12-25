@@ -282,6 +282,7 @@ export class DrawingDatabase {
       WSCURRENT: 'Drafting & Annotation',
       TDINDWG: 0.01,
       TDCREATE: 2461398.5,
+      TDUPDATE: 2461398.5,
       LOGFILEMODE: 0,
       SRCHPATH: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT',
       PLOTID: '',
@@ -388,6 +389,27 @@ export class DrawingDatabase {
       DIMALTTZ: 0,
       DIMUNIT: 2,
       DIMTDEC: 4,
+      LIGHTINGUNITS: 2,
+      TRUSTEDDOMAINS: '',
+      SELECTIONOFFSCREEN: 1,
+      POLARADDANG: '',
+      STARTMODE: 1,
+      INDEXCTL: 0,
+      GRIPOBJLIMIT: 100,
+      DYNPIFORMAT: 0,
+      DYNPIVIS: 1,
+      DYNDIGRIP: 31,
+      DYNDIVIS: 1,
+      PREVIEWFILTER: 7,
+      BCONSTATUSMODE: 0,
+      BDEPENDENCYHIGHLIGHT: 1,
+      BTMARKDISPLAY: 1,
+      BVMODE: 0,
+      ATTIPE: 0,
+      GRIPCONTOUR: 251,
+      GRIPDYNCOLOR: 140,
+      HPTRANSPARENCY: '.',
+      HPINHERIT: 0,
       DIMALTU: 2,
       DIMALTTD: 2,
       DIMTP: 0.0,
@@ -422,6 +444,7 @@ export class DrawingDatabase {
       INSNAME: '',
       WIPEOUTFRAME: 1,
       IMAGEFRAME: 1,
+      FRAME: 3,
       PDFFRAME: 1,
       XCLIPFRAME: 2,
       REGENMODE: 1,
@@ -464,7 +487,7 @@ export class DrawingDatabase {
       ROAMABLEROOTPREFIX: 'C:\\SDS_VFS\\SUPPORT\\',
       LOCALROOTPREFIX: 'C:\\SDS_VFS\\SUPPORT\\',
       TEMPPREFIX: 'C:\\SDS_VFS\\TEMP\\',
-      ACADPREFIX: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT',
+      ACADPREFIX: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\LISP;C:\\SDS_VFS\\SUPPORT;C:\\SDS_VFS\\TEMP',
       DBMOD: 0,
       UNDOCTL: 53,
       INSUNITS: 2, // Feet (standard US traffic engineering plans)
@@ -1198,6 +1221,17 @@ export class DrawingDatabase {
       if (!has(71)) pairs.push([71, 1]);
       if (!has(72)) pairs.push([72, 5]);
       if (!has(1)) pairs.push([1, '']);
+      if (!has(3)) {
+        const p1Idx = pairs.findIndex(([c]) => c === 1);
+        if (p1Idx >= 0 && typeof pairs[p1Idx][1] === 'string' && pairs[p1Idx][1].length > 250) {
+          const full = pairs[p1Idx][1];
+          const chunks = [];
+          let off = 0;
+          while (full.length - off > 250) { chunks.push([3, full.slice(off, off + 250)]); off += 250; }
+          chunks.push([1, full.slice(off)]);
+          pairs.splice(p1Idx, 1, ...chunks);
+        }
+      }
       if (!has(7)) pairs.push([7, this.getSysvar('TEXTSTYLE') || 'Standard']);
       if (!has(50)) pairs.push([50, 0.0]);
       if (!has(90)) pairs.push([90, 0]);

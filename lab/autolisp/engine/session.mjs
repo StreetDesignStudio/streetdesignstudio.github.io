@@ -104,7 +104,7 @@ export class AutoLispSession {
     this.undefinedCommands = new Set();
     this.preferences = {
       files: {
-        supportPath: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\SUPPORT',
+        supportPath: 'C:\\SDS_VFS\\WORK;C:\\SDS_VFS\\LISP;C:\\SDS_VFS\\SUPPORT;C:\\SDS_VFS\\TEMP',
         tempFilePath: 'C:\\SDS_VFS\\TEMP\\',
         templateDwgPath: 'C:\\SDS_VFS\\TEMPLATES',
         qNewTemplateFile: 'C:\\SDS_VFS\\TEMPLATES\\acad.dwt',
@@ -142,9 +142,13 @@ export class AutoLispSession {
         historyLines: 400,
         layoutCreateViewport: true,
         layoutDisplayPaper: true,
+        layoutDisplayPaperShadow: true,
         layoutDisplayMargins: true,
         layoutShowPlotSetup: false,
         displayLayoutTabs: true,
+        showRasterImage: true,
+        maxAutoCADWindow: true,
+        dockedVisibleLines: 3,
         autoTrackingVecColor: 16777215
       },
       openSave: {
@@ -192,6 +196,8 @@ export class AutoLispSession {
         autoSnapAperture: false,
         autoSnapMagnet: true,
         autoSnapTooltip: true,
+        autoTrackTooltip: true,
+        autoTrackingVecColor: 3,
         polarTrackingVector: true,
         fullScreenTrackingVector: true,
         alignmentPointAcquisition: 0

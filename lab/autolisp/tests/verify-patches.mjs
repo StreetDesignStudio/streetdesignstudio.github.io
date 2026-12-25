@@ -157,18 +157,56 @@ export async function verifyAllPatches() {
     report.push({
       command: cmd,
       patchFile: patchRel,
-      verified: targets.length === 2 && targets.every(t => t.flipped),
+      verified: targets.length >= 1 && targets.every(t => t.flipped),
       targets
     });
   }
+
+  // Also confirm that all 9 fixes merged to origin/main (PR #232 + PR #233) now PASS completely unpatched!
+  const retiredMergedChecks = [];
+  const mergedCmds = [
+    ['CAPP', 'public/downloads/autolisp/commands/CAPP.lsp'],
+    ['CAPP', 'public/downloads/autolisp/EASYTEXT.lsp'],
+    ['TXTMRG', 'public/downloads/autolisp/commands/TXTMRG.lsp'],
+    ['TXTMRG', 'public/downloads/autolisp/EASYTEXT.lsp'],
+    ['CHORD', 'public/downloads/autolisp/commands/CHORD.lsp'],
+    ['CHORD', 'public/downloads/autolisp/EASYANNO.lsp'],
+    ['LQSELA', 'public/downloads/autolisp/commands/LQSELA.lsp'],
+    ['LQSELA', 'public/downloads/autolisp/EASYSELECT.lsp'],
+    ['SUPERBREAK', 'public/downloads/autolisp/commands/SUPERBREAK.lsp'],
+    ['SUPERBREAK', 'public/downloads/autolisp/EASYEDIT.lsp'],
+    ['PLOUTLINE', 'public/downloads/autolisp/commands/PLOUTLINE.lsp'],
+    ['PLOUTLINE', 'public/downloads/autolisp/EASYEDIT.lsp'],
+    ['PSFR', 'public/downloads/autolisp/commands/PSFR.lsp'],
+    ['PSFR', 'public/downloads/autolisp/EASYWORKFLOW.lsp'],
+    ['RADLEN', 'public/downloads/autolisp/commands/RADLEN.lsp'],
+    ['RADLEN', 'public/downloads/autolisp/EASYANNO.lsp']
+  ];
+  for (const [mCmd, mFile] of mergedCmds) {
+    const r = mCmd === 'PLOUTLINE'
+      ? await (async () => {
+          const c = await runPloutlineCancelProbe(mFile);
+          const mainR = await runCommandSpec(mCmd, mFile, ALL_SPECS[mCmd]);
+          return (c.status === 'PASS' && mainR.status === 'PASS') ? { status: 'PASS', reason: 'Unpatched main PASS (main + clean cancel)' } : { status: 'FAIL', reason: `${c.reason}; ${mainR.reason}` };
+        })()
+      : await runCommandSpec(mCmd, mFile, ALL_SPECS[mCmd]);
+    if (r.status !== 'PASS') allVerified = false;
+    retiredMergedChecks.push({ command: mCmd, file: mFile, status: r.status, reason: r.reason || 'PASS unpatched on main' });
+  }
+  const dbLive = await testDynBuildFile('build-kit/dynamic/DYNBUILD.lsp', { usePatch: false, runFull49: false });
+  if (dbLive.status !== 'PASS') allVerified = false;
+  retiredMergedChecks.push({ command: 'DYNBUILD', file: 'build-kit/dynamic/DYNBUILD.lsp', status: dbLive.status, reason: dbLive.reason });
 
   const summary = {
     generatedAt: new Date().toISOString(),
     totalPatches: report.length,
     verifiedPatches: report.filter(r => r.verified).length,
+    retiredMergedVerified: retiredMergedChecks.filter(x => x.status === 'PASS').length,
+    retiredMergedTotal: retiredMergedChecks.length,
     allVerified,
-    note: 'Patches are stored strictly in lab/autolisp/patches/ and applied in memory only. Tracked repo source files under public/ remain completely unmodified.',
-    patches: report
+    note: 'PR #232 (8 commands + suite copies) and PR #233 (build-kit/dynamic/DYNBUILD.lsp) are merged to main and pass unpatched. Only the historical pre-migration DYNBUILD.lsp copy retains a lab patch.',
+    patches: report,
+    retiredMergedChecks
   };
 
   fs.mkdirSync(path.join(LAB_ROOT, 'results'), { recursive: true });
@@ -178,12 +216,15 @@ export async function verifyAllPatches() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   const sum = await verifyAllPatches();
-  console.log(`\n=== PATCH VERIFICATION SUITE (${sum.verifiedPatches}/${sum.totalPatches} VERIFIED) ===`);
+  console.log(`\n=== PATCH VERIFICATION SUITE (${sum.verifiedPatches}/${sum.totalPatches} ACTIVE PATCHES + ${sum.retiredMergedVerified}/${sum.retiredMergedTotal} MERGED MAIN FIXES VERIFIED UNPATCHED) ===`);
   for (const p of sum.patches) {
     console.log(`[${p.verified ? 'OK' : 'ERR'}] ${p.command} (${p.patchFile})`);
     for (const t of p.targets) {
       console.log(`    ${t.scope.padEnd(6)} ${t.file}: ${t.before.status} -> ${t.after.status}`);
     }
+  }
+  for (const m of sum.retiredMergedChecks || []) {
+    console.log(`[${m.status === 'PASS' ? 'OK' : 'ERR'}] MERGED-UNPATCHED ${m.command.padEnd(11)} ${m.file}: ${m.status}`);
   }
   if (!sum.allVerified) process.exit(1);
 }

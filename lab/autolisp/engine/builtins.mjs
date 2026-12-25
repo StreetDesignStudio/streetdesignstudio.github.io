@@ -968,10 +968,14 @@ export function registerCoreBuiltins(env, session) {
   });
   def('SETVAR', async ([name, val]) => {
     const key = sysvarName(name, 'setvar');
+    const pt2dVars = new Set(['LIMMIN', 'LIMMAX', 'PLIMMIN', 'PLIMMAX', 'GRIDUNIT', 'SNAPUNIT', 'SNAPBASE', 'SCREENSIZE', 'VSMIN', 'VSMAX']);
     let jsVal;
     if (val.tag === 'STR') jsVal = val.value;
     else if (isNum(val)) jsVal = val.value;
-    else if (val.tag === 'CONS') jsVal = pointToJs(val);
+    else if (val.tag === 'CONS') {
+      const pt = pointToJs(val);
+      jsVal = pt2dVars.has(key) ? [pt[0] || 0, pt[1] || 0] : pt;
+    }
     else jsVal = '';
     const hasSysReactors = session.reactors?.some(r => r.enabled && (r.reactorType === ':VLR-SYSVAR-REACTOR' || r.reactorType === ':VLR-EDITOR-REACTOR'));
     if (hasSysReactors) {
@@ -3087,6 +3091,11 @@ export function registerCoreBuiltins(env, session) {
   def('ACET-UI-PROGRESS-DONE', () => T_SYM);
   def('ACET-SYS-SHIFT-DOWN', () => NIL);
   def('ACET-SYS-CONTROL-DOWN', () => NIL);
+  def('ACET-UI-STATUS', ([msg]) => {
+    session.statusBarText = (!msg || isNil(msg)) ? '' : strVal(msg, 'acet-ui-status');
+    return T_SYM;
+  });
+  def('ACET-SYS-CONTROL-DOWN', () => NIL);
   def('ACET-SYS-KEYSTATE', ([vk]) => { numVal(vk, 'acet-sys-keystate'); return makeInt(0); });
   def('ACET-SYS-SLEEP', ([ms]) => {
     const n = numVal(ms, 'acet-sys-sleep');
@@ -3378,6 +3387,43 @@ export function registerCoreBuiltins(env, session) {
   def('ACET-LAYER-LOCKED', ([layerName]) => {
     if (!layerName || layerName.tag !== 'STR') return NIL;
     return session.db.isLayerLocked(layerName.value) ? T_SYM : NIL;
+  });
+  def('ACET-LAYER-FROZEN', ([layerName]) => {
+    if (!layerName || layerName.tag !== 'STR') return NIL;
+    return session.db.isLayerFrozen(layerName.value) ? T_SYM : NIL;
+  });
+  def('ACET-TJUST', ([ssArg, justArg]) => {
+    if (!ssArg || ssArg.tag !== 'PICKSET' || !justArg || justArg.tag !== 'STR') return NIL;
+    const j = justArg.value.toUpperCase().replace(/^_/, '');
+    const map = {
+      L: [0, 0], LEFT: [0, 0], C: [1, 0], CENTER: [1, 0], R: [2, 0], RIGHT: [2, 0],
+      M: [4, 0], MIDDLE: [4, 0], TL: [0, 3], TC: [1, 3], TR: [2, 3],
+      ML: [0, 2], MC: [1, 2], MR: [2, 2], BL: [0, 1], BC: [1, 1], BR: [2, 1]
+    };
+    const mMap = { TL: 1, TC: 2, TR: 3, ML: 4, MC: 5, M: 5, MR: 6, BL: 7, L: 7, BC: 8, C: 8, BR: 9, R: 9 };
+    const pair = map[j];
+    const setPair = (dxf, code, val) => { const p = dxf.find(x => x[0] === code); if (p) p[1] = val; else dxf.push([code, val]); };
+    let count = 0;
+    for (const id of ssArg.ids) {
+      const e = session.db.getEntityById(id);
+      if (!e || e.deleted || session.db.isLayerLocked(getDxfValue(e.dxf, 8))) continue;
+      const t = getDxfValue(e.dxf, 0);
+      if ((t === 'TEXT' || t === 'ATTRIB' || t === 'ATTDEF') && pair) {
+        setPair(e.dxf, 72, pair[0]);
+        setPair(e.dxf, t === 'TEXT' ? 73 : 74, pair[1]);
+        if (pair[0] !== 0 || pair[1] !== 0) {
+          const p10 = getDxfValue(e.dxf, 10) || [0, 0, 0];
+          if (!e.dxf.some(([c]) => c === 11)) setPair(e.dxf, 11, [...p10]);
+        }
+        session.db.modified = true;
+        count++;
+      } else if (t === 'MTEXT' && mMap[j]) {
+        setPair(e.dxf, 71, mMap[j]);
+        session.db.modified = true;
+        count++;
+      }
+    }
+    return makeInt(count);
   });
   def('ACET-SYSVAR-SET', ([pairsList]) => {
     session._acetSysvarStack ||= [];

@@ -331,8 +331,8 @@ export function readOne(source, file = '<read>') {
         ? { type: 'REAL', value: num, line: startLine }
         : { type: 'INT', value: num | 0, line: startLine };
     }
-    if (/^[+-]?(?:\d+\.\d*|\.\d+)(?:[eEdD][+-]?\d+)?$|^[+-]?\d+[eEdD][+-]?\d+$/.test(raw)) {
-      return { type: 'REAL', value: parseFloat(raw.replace(/[dD]/, 'e')), line: startLine };
+    if (/^[+-]?(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?$|^[+-]?\d+[eE][+-]?\d+$/.test(raw)) {
+      return { type: 'REAL', value: parseFloat(raw), line: startLine };
     }
     return { type: 'SYM', value: raw.toUpperCase(), line: startLine };
   }

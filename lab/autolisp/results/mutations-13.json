@@ -1,6 +1,6 @@
 {
   "seed": 20261223,
-  "generatedAt": "2026-12-25T02:39:30.701Z",
+  "generatedAt": "2026-12-25T03:49:31.661Z",
   "totals": {
     "caught": 86,
     "total": 104,
@@ -532,7 +532,7 @@
           "before": "(null xlist)",
           "after": "(not (null xlist))",
           "caught": true,
-          "reason": "FAIL: Handled runtime error in *error*: Maximum call stack depth exceeded (256) in XRL:SET-FILEPATH (public/downloads/autolisp"
+          "reason": "FAIL: Handled runtime error in *error*: Maximum call stack depth exceeded (768) in XRL:SET-AUTOLOAD (public/downloads/autolisp"
         },
         {
           "id": "XRL#4",

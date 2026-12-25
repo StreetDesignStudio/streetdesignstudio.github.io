@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-25T03:13:37.251Z",
-  "label": "iter-1937-hour31-18210",
-  "durationMs": 264295,
+  "generatedAt": "2026-12-25T03:57:20.587Z",
+  "label": "iter-2137-hour33-18210",
+  "durationMs": 496213,
   "overall": {
     "total": 18210,
     "parsed": 18007,
     "parsedPct": 98.9,
-    "loaded": 16712,
+    "loaded": 16720,
     "loadedPct": 91.8,
-    "filesWithCommands": 13478,
-    "commandsRun": 9503,
+    "filesWithCommands": 13485,
+    "commandsRun": 9508,
     "commandsRunPctOfWithCmds": 70.5,
-    "outcomesProven": 8226,
+    "outcomesProven": 8231,
     "outcomesProvenPctOfWithCmds": 61,
     "outcomesProvenPctOfTotal": 45.2
   },
@@ -19,33 +19,33 @@
     "total": 14564,
     "parsed": 14405,
     "parsedPct": 98.9,
-    "loaded": 13372,
-    "loadedPct": 91.8,
-    "filesWithCommands": 10789,
-    "commandsRun": 7599,
+    "loaded": 13379,
+    "loadedPct": 91.9,
+    "filesWithCommands": 10795,
+    "commandsRun": 7605,
     "commandsRunPctOfWithCmds": 70.4,
-    "outcomesProven": 6560,
+    "outcomesProven": 6566,
     "outcomesProvenPctOfWithCmds": 60.8,
-    "outcomesProvenPctOfTotal": 45
+    "outcomesProvenPctOfTotal": 45.1
   },
   "heldOut20": {
     "total": 3646,
     "parsed": 3602,
     "parsedPct": 98.8,
-    "loaded": 3340,
+    "loaded": 3341,
     "loadedPct": 91.6,
-    "filesWithCommands": 2689,
-    "commandsRun": 1904,
-    "commandsRunPctOfWithCmds": 70.8,
-    "outcomesProven": 1666,
-    "outcomesProvenPctOfWithCmds": 62,
+    "filesWithCommands": 2690,
+    "commandsRun": 1903,
+    "commandsRunPctOfWithCmds": 70.7,
+    "outcomesProven": 1665,
+    "outcomesProvenPctOfWithCmds": 61.9,
     "outcomesProvenPctOfTotal": 45.7
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1199,
-    "CMD_UNSUPPORTED": 2248,
-    "LOAD_LISP_ERROR": 334,
-    "LOAD_UNSUPPORTED": 622,
+    "CMD_ERROR": 1200,
+    "CMD_UNSUPPORTED": 2250,
+    "LOAD_LISP_ERROR": 331,
+    "LOAD_UNSUPPORTED": 618,
     "CMD_STEP_LIMIT": 303,
     "PARSE_ERROR": 159,
     "LOAD_STEP_LIMIT": 53,
@@ -59,6 +59,11 @@
       "weightedScore": 94
     },
     {
+      "key": "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator)",
+      "files": 90,
+      "weightedScore": 90
+    },
+    {
       "key": "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator)",
       "files": 45,
       "weightedScore": 90
@@ -67,11 +72,6 @@
       "key": "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented)",
       "files": 89,
       "weightedScore": 89
-    },
-    {
-      "key": "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator)",
-      "files": 88,
-      "weightedScore": 88
     },
     {
       "key": "FUNCTION:@:DEFINE-CONFIG (AutoLISP function \"@:DEFINE-CONFIG\" is not defined/implemented)",
@@ -206,9 +206,9 @@
   ],
   "topTenMissingFunctions": [
     "FUNCTION:HAWS-CORE-INIT (AutoLISP function \"HAWS-CORE-INIT\" is not defined/implemented) (94 dev files)",
+    "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator) (90 dev files)",
     "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (45 dev files)",
     "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (89 dev files)",
-    "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator) (88 dev files)",
     "FUNCTION:@:DEFINE-CONFIG (AutoLISP function \"@:DEFINE-CONFIG\" is not defined/implemented) (72 dev files)",
     "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented) (71 dev files)",
     "COMMAND:MAPCLEAN (AutoCAD native command \"MAPCLEAN\" is not implemented in emulator) (69 dev files)",
