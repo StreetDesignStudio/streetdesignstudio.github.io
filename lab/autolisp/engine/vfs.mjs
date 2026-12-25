@@ -421,6 +421,67 @@ export class VirtualFileSystem {
     return this.files.delete(this.key(p));
   }
 
+  deleteDir(p) {
+    const base = this.key(p).replace(/\\+$/, '');
+    if (!base || /^[a-z]:$/.test(base)) return false;
+    if (!this.isDirectory(base)) return false;
+    const prefix = base + '\\';
+    for (const fk of [...this.files.keys()]) {
+      if (fk.startsWith(prefix)) this.files.delete(fk);
+    }
+    for (const dk of [...this.dirs]) {
+      const clean = dk.replace(/\\+$/, '');
+      if (clean === base || clean.startsWith(prefix)) {
+        this.dirs.delete(dk);
+        this.dirNames.delete(clean);
+      }
+    }
+    return true;
+  }
+
+  copyDir(src, dst, overwrite = true) {
+    const srcNorm = this.normalize(src).replace(/\\+$/, '');
+    const dstNorm = this.normalize(dst).replace(/\\+$/, '');
+    const srcKey = srcNorm.toLowerCase();
+    if (!this.isDirectory(srcKey)) return false;
+    if (!overwrite && this.isDirectory(dstNorm)) return false;
+    this.mkdir(dstNorm);
+    const prefix = srcKey + '\\';
+    for (const dk of [...this.dirs]) {
+      const clean = dk.replace(/\\+$/, '');
+      if (clean.startsWith(prefix)) {
+        const rel = clean.slice(prefix.length);
+        if (rel) this.mkdir(`${dstNorm}\\${rel}`);
+      }
+    }
+    for (const rec of [...this.files.values()]) {
+      const low = rec.path.toLowerCase();
+      if (low.startsWith(prefix)) {
+        const rel = rec.path.slice(prefix.length);
+        const target = `${dstNorm}\\${rel}`;
+        this.copyFile(rec.path, target, false, overwrite);
+      }
+    }
+    return true;
+  }
+
+  moveDir(src, dst) {
+    if (!this.copyDir(src, dst, true)) return false;
+    return this.deleteDir(src);
+  }
+
+  dirSize(p) {
+    const base = this.key(p).replace(/\\+$/, '');
+    const prefix = base + '\\';
+    let total = 0;
+    for (const rec of this.files.values()) {
+      if (rec.path.toLowerCase().startsWith(prefix)) {
+        total += rec.bytes ? rec.bytes.length : (rec.content ? rec.content.length : 0);
+      }
+    }
+    return total;
+  }
+
   copyFile(src, dst, append = false, overwrite = false) {
     const rec = this.files.get(this.key(src));
     if (!rec) return null;

@@ -127,6 +127,15 @@ function createRichCorpusDb() {
   const hv2 = db.addEntity([[0, 'VERTEX'], [8, 'C-LANE'], [10, [25, 50, 0]], [42, 0.0]], { parentId: hpl.id });
   const hseq = db.addEntity([[0, 'SEQEND'], [8, 'C-LANE']], { parentId: hpl.id });
   hpl.subentities.push(hv1.id, hv2.id, hseq.id);
+  // Classic heavy 3D POLYLINE (70=8) with 3D VERTEX subentities (70=32) + top-level ATTDEF
+  const p3d = db.addEntity([[0, 'POLYLINE'], [8, 'C-LANE'], [66, 1], [70, 8], [10, [0, 0, 0]]]);
+  p3d.subentities = [];
+  const p3v1 = db.addEntity([[0, 'VERTEX'], [8, 'C-LANE'], [70, 32], [10, [0, 90, 1.0]]], { parentId: p3d.id });
+  const p3v2 = db.addEntity([[0, 'VERTEX'], [8, 'C-LANE'], [70, 32], [10, [15, 90, 2.5]]], { parentId: p3d.id });
+  const p3v3 = db.addEntity([[0, 'VERTEX'], [8, 'C-LANE'], [70, 32], [10, [30, 95, 4.0]]], { parentId: p3d.id });
+  const p3seq = db.addEntity([[0, 'SEQEND'], [8, 'C-LANE']], { parentId: p3d.id });
+  p3d.subentities.push(p3v1.id, p3v2.id, p3v3.id, p3seq.id);
+  db.addEntity([[0, 'ATTDEF'], [8, 'C-ANNO-TEXT'], [10, [75, 25, 0]], [40, 2.0], [1, 'VAL1'], [3, 'Enter tag'], [2, 'TAG1'], [70, 0]]);
   // Active default Layer "0" unlocked geometry + crossing line + ARC_DIMENSION + frozen/off layers + valid planar 2D REGIONs
   db.ensureLayer('C-FROZEN', { color: 8, frozen: true });
   db.ensureLayer('C-OFF', { color: -7 });
@@ -201,6 +210,10 @@ function createCorpusHost(db, vfs, session = null) {
         case 'SSGET': {
           lastPromptKind = 'SSGET';
           if (promptCount > 12) return { empty: true };
+          const ssKey = `SS:${recentPromptText(req.prompt || '').slice(0, 60)}:${(req.eligibleIds || []).length}`;
+          const ssRep = (promptRepeatCounts.get(ssKey) || 0) + 1;
+          promptRepeatCounts.set(ssKey, ssRep);
+          if (ssRep > 2) return { empty: true };
           const eligible = Array.isArray(req.eligibleIds) && req.eligibleIds.length
             ? req.eligibleIds.map(id => db.getEntityById(id)).filter(Boolean)
             : all;
@@ -256,7 +269,7 @@ function createCorpusHost(db, vfs, session = null) {
           else if (/block|insert|attrib|bloque|bloc/i.test(p)) {
             picked = pickOf('INSERT_ATT', e => e.dxf[0]?.[1] === 'INSERT' && (e.dxf.find(([c]) => c === 66)?.[1] === 1 || (e.subentities && e.subentities.length > 0)), pool.filter(e => e.dxf[0]?.[1] === 'INSERT'));
           }
-          else if (/closed/i.test(p)) picked = pickOf('CLOSED_POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 1) === 1), lines);
+          else if (/closed|\barea\b/i.test(p)) picked = pickOf('CLOSED_POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE' && (((e.dxf.find(([c]) => c === 70)?.[1] || 0) & 1) === 1), pool.filter(e => e.dxf[0]?.[1] === 'CIRCLE'));
           else if (/region|solid/i.test(p)) picked = pickOf('REGION', e => e.dxf[0]?.[1] === 'REGION', lines);
           else if (/poly|pline|curve|lwpoly/i.test(p)) picked = pickOf('POLY', e => e.dxf[0]?.[1] === 'LWPOLYLINE', lines);
           else picked = pickOf('LINE', e => e.dxf[0]?.[1] === 'LINE', pool);
@@ -300,6 +313,23 @@ function createCorpusHost(db, vfs, session = null) {
         case 'GETCORNER': {
           const prevWasEntsel = lastPromptKind === 'ENTSEL' || lastPromptKind === 'NENTSEL';
           lastPromptKind = req.kind;
+          // Realistic CAD user: exit (while (setq p1 (getpoint "First:")) (setq p2 (getpoint "Second:"))) cleanly
+          // at the loop header prompt after 3 iterations instead of letting maxPrompts slice mid-iteration
+          const gpText = String(req.prompt || '').trim().toLowerCase();
+          if (req.kind === 'GETPOINT' && gpText && !((req.initget?.bits || 0) & 1)) {
+            const gpKey = `GP:${gpText.slice(0, 60)}`;
+            const gpRep = (promptRepeatCounts.get(gpKey) || 0) + 1;
+            promptRepeatCounts.set(gpKey, gpRep);
+            if (gpRep > 3) {
+              const rawKw = req.initget?.keywords;
+              const kws = Array.isArray(rawKw)
+                ? rawKw.map(s => String(s).trim()).filter(Boolean)
+                : String(rawKw || '').trim().split(/\s+/).filter(Boolean);
+              const exitKw = kws.find(k => /^(q|quit|exit|x|done|end|cancel)$/i.test(k));
+              if (exitKw) return { keyword: exitKw, value: exitKw };
+              return { empty: true };
+            }
+          }
           // If an entity was just picked with ENTSEL and OSNAP is active, snap the first point onto the picked curve
           if (prevWasEntsel && lastPickPt && (db.getSysvar('OSMODE') || 0) > 0) {
             const snapped = [...lastPickPt];
@@ -507,6 +537,10 @@ export async function evaluateEntry(entry, repoSiblingsMap, opts = {}) {
   const session = new AutoLispSession({ db: db0, stepLimit: 500000, timeoutMs: 1500 });
   stageSiblings(session.vfs);
   session.host = createCorpusHost(session.db, session.vfs, session);
+  const preCmdBindings = new Map();
+  for (const [k, v] of session.evaluator.env.bindings.entries()) {
+    if (k.startsWith('C:')) preCmdBindings.set(k, v);
+  }
 
   try {
     await session.loadSource(source, entryVfsPath);
@@ -535,9 +569,32 @@ export async function evaluateEntry(entry, repoSiblingsMap, opts = {}) {
   }
   out.loaded = true;
 
-  // Discover all C:* commands defined by this file
-  const cmds = (entry.commands || []).slice(0, 3); // Test up to 3 commands per file for fast iteration
-  out.definedCommands = (entry.commands || []).length;
+  // Discover live C:* commands actually defined by this file (avoids phantom commented-out manifest entries
+  // and captures multi-line defun / defun-q commands missed by static regex)
+  const isCallableCmd = (v) => v && (v.tag === 'USUBR' || v.tag === 'SUBR' || v.tag === 'CONS');
+  const liveCmdSet = new Set();
+  for (const [k, v] of session.evaluator.env.bindings.entries()) {
+    if (k.startsWith('C:') && k.length > 2 && isCallableCmd(v) && preCmdBindings.get(k) !== v) {
+      liveCmdSet.add(k.slice(2));
+    }
+  }
+  const orderedCmds = [];
+  const seenCmds = new Set();
+  for (const raw of (entry.commands || [])) {
+    const up = String(raw || '').toUpperCase();
+    if (up && liveCmdSet.has(up) && !seenCmds.has(up)) {
+      seenCmds.add(up);
+      orderedCmds.push(raw);
+    }
+  }
+  for (const up of liveCmdSet) {
+    if (!seenCmds.has(up)) {
+      seenCmds.add(up);
+      orderedCmds.push(up);
+    }
+  }
+  const cmds = orderedCmds.slice(0, 3); // Test up to 3 commands per file for fast iteration
+  out.definedCommands = orderedCmds.length;
   if (cmds.length === 0) return out;
 
   // 3. COMMANDS RUN & 4. OUTCOMES PROVEN
@@ -592,12 +649,15 @@ export async function evaluateEntry(entry, repoSiblingsMap, opts = {}) {
       });
     };
     const snapVfs = (vfs) => JSON.stringify(
-      vfs.listAllFiles().sort().map(f => {
-        const b = vfs.readBytes(f);
-        if (b instanceof Uint8Array) return [f, b.length, b[0] || 0, b[b.length - 1] || 0];
-        const s = vfs.readFile(f) || '';
-        return [f, s.length, s.slice(0, 24), s.slice(-24)];
-      })
+      vfs.listAllFiles()
+        .map(f => (typeof f === 'string' ? f : f.path))
+        .sort((a, b) => a.localeCompare(b))
+        .map(fp => {
+          const b = vfs.readBytes(fp);
+          if (b instanceof Uint8Array) return [fp, b.length, b[0] || 0, b[b.length - 1] || 0];
+          const s = vfs.readFile(fp) || '';
+          return [fp, s.length, s.slice(0, 24), s.slice(-24)];
+        })
     );
 
     const beforeStateSnap = snapState(cmdSession);

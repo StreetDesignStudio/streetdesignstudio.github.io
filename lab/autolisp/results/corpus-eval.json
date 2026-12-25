@@ -1,54 +1,54 @@
 {
-  "generatedAt": "2026-12-25T14:02:42.898Z",
-  "label": "iter-round5-h43b-18251",
-  "durationMs": 604071,
+  "generatedAt": "2026-12-25T15:09:53.675Z",
+  "label": "iter-round5-h45-18251",
+  "durationMs": 616649,
   "overall": {
     "total": 18251,
     "parsed": 18048,
     "parsedPct": 98.9,
-    "loaded": 16820,
+    "loaded": 16821,
     "loadedPct": 92.2,
-    "filesWithCommands": 13558,
-    "commandsRun": 9968,
-    "commandsRunPctOfWithCmds": 73.5,
-    "outcomesProven": 8911,
-    "outcomesProvenPctOfWithCmds": 65.7,
-    "outcomesProvenPctOfTotal": 48.8
+    "filesWithCommands": 13579,
+    "commandsRun": 10008,
+    "commandsRunPctOfWithCmds": 73.7,
+    "outcomesProven": 8959,
+    "outcomesProvenPctOfWithCmds": 66,
+    "outcomesProvenPctOfTotal": 49.1
   },
   "dev80": {
     "total": 14596,
     "parsed": 14437,
     "parsedPct": 98.9,
-    "loaded": 13463,
+    "loaded": 13462,
     "loadedPct": 92.2,
-    "filesWithCommands": 10859,
-    "commandsRun": 7996,
-    "commandsRunPctOfWithCmds": 73.6,
-    "outcomesProven": 7135,
-    "outcomesProvenPctOfWithCmds": 65.7,
-    "outcomesProvenPctOfTotal": 48.9
+    "filesWithCommands": 10874,
+    "commandsRun": 8026,
+    "commandsRunPctOfWithCmds": 73.8,
+    "outcomesProven": 7171,
+    "outcomesProvenPctOfWithCmds": 65.9,
+    "outcomesProvenPctOfTotal": 49.1
   },
   "heldOut20": {
     "total": 3655,
     "parsed": 3611,
     "parsedPct": 98.8,
-    "loaded": 3357,
-    "loadedPct": 91.8,
-    "filesWithCommands": 2699,
-    "commandsRun": 1972,
-    "commandsRunPctOfWithCmds": 73.1,
-    "outcomesProven": 1776,
-    "outcomesProvenPctOfWithCmds": 65.8,
-    "outcomesProvenPctOfTotal": 48.6
+    "loaded": 3359,
+    "loadedPct": 91.9,
+    "filesWithCommands": 2705,
+    "commandsRun": 1982,
+    "commandsRunPctOfWithCmds": 73.3,
+    "outcomesProven": 1788,
+    "outcomesProvenPctOfWithCmds": 66.1,
+    "outcomesProvenPctOfTotal": 48.9
   },
   "devErrorKinds": {
-    "CMD_ERROR": 1037,
-    "CMD_UNSUPPORTED": 2240,
-    "LOAD_LISP_ERROR": 326,
-    "LOAD_UNSUPPORTED": 613,
+    "CMD_ERROR": 1007,
+    "CMD_UNSUPPORTED": 2260,
+    "LOAD_LISP_ERROR": 327,
+    "LOAD_UNSUPPORTED": 612,
     "PARSE_ERROR": 159,
-    "LOAD_CANCEL": 5,
-    "CMD_STEP_LIMIT": 86,
+    "LOAD_CANCEL": 6,
+    "CMD_STEP_LIMIT": 83,
     "LOAD_EXIT": 24,
     "LOAD_STEP_LIMIT": 6,
     "CMD_OK": 3
@@ -76,8 +76,8 @@
     },
     {
       "key": "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented)",
-      "files": 73,
-      "weightedScore": 73
+      "files": 74,
+      "weightedScore": 74
     },
     {
       "key": "FUNCTION:@:DEFINE-CONFIG (AutoLISP function \"@:DEFINE-CONFIG\" is not defined/implemented)",
@@ -120,14 +120,14 @@
       "weightedScore": 42
     },
     {
-      "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
+      "key": "FUNCTION:JTMENUVERSION (AutoLISP function \"JTMENUVERSION\" is not defined/implemented)",
       "files": 42,
       "weightedScore": 42
     },
     {
-      "key": "FUNCTION:JTMENUVERSION (AutoLISP function \"JTMENUVERSION\" is not defined/implemented)",
-      "files": 42,
-      "weightedScore": 42
+      "key": "COM:EXCEL.APPLICATION (Windows COM object \"Excel.Application\" is not available in the emulator)",
+      "files": 41,
+      "weightedScore": 41
     },
     {
       "key": "FUNCTION:GETDIR (AutoLISP function \"GETDIR\" is not defined/implemented)",
@@ -146,8 +146,8 @@
     },
     {
       "key": "FUNCTION:END_ROUTINE (AutoLISP function \"END_ROUTINE\" is not defined/implemented)",
-      "files": 29,
-      "weightedScore": 29
+      "files": 28,
+      "weightedScore": 28
     },
     {
       "key": "FUNCTION:DCL-FORM-CLOSE (AutoLISP function \"DCL-FORM-CLOSE\" is not defined/implemented)",
@@ -165,14 +165,14 @@
       "weightedScore": 25
     },
     {
-      "key": "FUNCTION:#UND (AutoLISP function \"#UND\" is not defined/implemented)",
+      "key": "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator)",
       "files": 24,
       "weightedScore": 24
     },
     {
-      "key": "COM:SHELL.APPLICATION (Windows COM object \"Shell.Application\" is not available in the emulator)",
-      "files": 23,
-      "weightedScore": 23
+      "key": "FUNCTION:#UND (AutoLISP function \"#UND\" is not defined/implemented)",
+      "files": 24,
+      "weightedScore": 24
     },
     {
       "key": "VLA-SENDCOMMAND (Asynchronous AutoCAD command-queue dispatch via vla-SendCommand requires native AutoCAD)",
@@ -210,7 +210,7 @@
     "COMMAND:VSLIDE (Binary .sld slide rendering via VSLIDE is not supported in emulator) (90 dev files)",
     "COMMAND:OPENDCL (AutoCAD native command \"OPENDCL\" is not implemented in emulator) (45 dev files)",
     "FUNCTION:PUSH-ENV (AutoLISP function \"PUSH-ENV\" is not defined/implemented) (89 dev files)",
-    "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented) (73 dev files)",
+    "FUNCTION:OUTSIDE_LOOP_VARIABLES (AutoLISP function \"OUTSIDE_LOOP_VARIABLES\" is not defined/implemented) (74 dev files)",
     "FUNCTION:@:DEFINE-CONFIG (AutoLISP function \"@:DEFINE-CONFIG\" is not defined/implemented) (72 dev files)",
     "COMMAND:MAPCLEAN (AutoCAD native command \"MAPCLEAN\" is not implemented in emulator) (69 dev files)",
     "FUNCTION:@:ADD-MENU (AutoLISP function \"@:ADD-MENU\" is not defined/implemented) (63 dev files)",

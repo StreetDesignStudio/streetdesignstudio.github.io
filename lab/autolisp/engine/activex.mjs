@@ -1593,7 +1593,7 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     throw new UnsupportedError(`VLA-GET-${prop}`, `DynamicBlockReferenceProperty.${prop}`);
   }
 
-  // VFS-backed Scripting.FileSystemObject File
+  // VFS-backed Scripting.FileSystemObject File / Folder / Collections / Drive
   if (obj.kind === 'FSO_FILE') {
     const rec = session.vfs.stat(obj.ref);
     if (!rec) throw new LispError(`File not found: ${obj.ref}`);
@@ -1601,9 +1601,64 @@ export function vlaGetProperty(session, obj, propName, rawMode = false, extraArg
     if (prop === 'SIZE') return makeInt(rec.size);
     if (prop === 'PATH' || prop === 'SHORTPATH') return makeStr(rec.path);
     if (prop === 'NAME' || prop === 'SHORTNAME') return makeStr(rec.path.split('\\').pop());
-    if (prop === 'ATTRIBUTES') return makeInt(rec.readonly ? 1 : 0);
+    if (prop === 'ATTRIBUTES') return makeInt(rec.readOnly ? 1 : 0);
     if (prop === 'TYPE') return makeStr('File');
+    if (prop === 'PARENTFOLDER') {
+      const i = rec.path.lastIndexOf('\\');
+      const pdir = i > 2 ? rec.path.slice(0, i) : 'C:\\';
+      return makeVlaObject('FSO_FOLDER', pdir);
+    }
+    if (prop === 'DRIVE') return makeVlaObject('FSO_DRIVE', (rec.path.slice(0, 1) || 'C').toUpperCase());
     throw new UnsupportedError(`VLAX-GET-PROPERTY:${prop}`, `FSO File.${prop}`);
+  }
+  if (obj.kind === 'FSO_FOLDER') {
+    const fpath = String(obj.ref || 'C:\\');
+    if (!session.vfs.isDirectory(fpath)) throw new LispError(`Path not found: ${fpath}`);
+    const clean = fpath.replace(/\\+$/, '') || 'C:\\';
+    const isRoot = /^[a-zA-Z]:\\?$/.test(fpath);
+    if (prop === 'PATH' || prop === 'SHORTPATH') return makeStr(isRoot ? `${clean.slice(0, 2)}\\` : clean);
+    if (prop === 'NAME' || prop === 'SHORTNAME') return makeStr(isRoot ? '' : clean.split('\\').pop());
+    if (prop === 'FILES') return makeVlaObject('FSO_FILES', isRoot ? `${clean.slice(0, 2)}\\` : clean);
+    if (prop === 'SUBFOLDERS') return makeVlaObject('FSO_FOLDERS', isRoot ? `${clean.slice(0, 2)}\\` : clean);
+    if (prop === 'ISROOTFOLDER') return boolVal(isRoot);
+    if (prop === 'PARENTFOLDER') {
+      if (isRoot) return NIL;
+      const i = clean.lastIndexOf('\\');
+      return makeVlaObject('FSO_FOLDER', i > 2 ? clean.slice(0, i) : `${clean.slice(0, 2)}\\`);
+    }
+    if (prop === 'DRIVE') return makeVlaObject('FSO_DRIVE', (clean.slice(0, 1) || 'C').toUpperCase());
+    if (prop === 'SIZE') return makeInt(session.vfs.dirSize(clean));
+    if (prop === 'ATTRIBUTES') return makeInt(16);
+    if (prop === 'TYPE') return makeStr('File Folder');
+    if (prop === 'DATECREATED' || prop === 'DATELASTMODIFIED' || prop === 'DATELASTACCESSED') {
+      return makeReal(session.vfs.msToOleDate(session.vfs.nowMs()));
+    }
+    throw new UnsupportedError(`VLAX-GET-PROPERTY:${prop}`, `FSO Folder.${prop}`);
+  }
+  if (obj.kind === 'FSO_FILES') {
+    const list = session.vfs.listDirectory(obj.ref, '*', 1) || [];
+    if (prop === 'COUNT') return makeInt(list.length);
+    throw new UnsupportedError(`VLAX-GET-PROPERTY:${prop}`, `FSO Files.${prop}`);
+  }
+  if (obj.kind === 'FSO_FOLDERS') {
+    const list = session.vfs.listDirectory(obj.ref, '*', -1) || [];
+    if (prop === 'COUNT') return makeInt(list.length);
+    throw new UnsupportedError(`VLAX-GET-PROPERTY:${prop}`, `FSO Folders.${prop}`);
+  }
+  if (obj.kind === 'FSO_DRIVE') {
+    const letter = String(obj.ref || 'C').slice(0, 1).toUpperCase();
+    if (prop === 'DRIVELETTER') return makeStr(letter);
+    if (prop === 'PATH') return makeStr(`${letter}:`);
+    if (prop === 'ROOTFOLDER') return makeVlaObject('FSO_FOLDER', `${letter}:\\`);
+    if (prop === 'ISREADY') return boolVal(letter === 'C');
+    if (prop === 'DRIVETYPE') return makeInt(2); // Fixed
+    if (prop === 'VOLUMENAME') return makeStr('SDS_VFS');
+    if (prop === 'FILESYSTEM') return makeStr('NTFS');
+    if (prop === 'SERIALNUMBER') return makeInt(123456789);
+    if (prop === 'TOTALSIZE') return makeReal(1073741824.0);
+    if (prop === 'FREESPACE' || prop === 'AVAILABLESPACE') return makeReal(536870912.0);
+    if (prop === 'SHARENAME') return makeStr('');
+    throw new UnsupportedError(`VLAX-GET-PROPERTY:${prop}`, `FSO Drive.${prop}`);
   }
   if (obj.kind === 'FSO_TEXTSTREAM') {
     const ts = obj.ref;
@@ -4582,16 +4637,65 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       if (!session.vfs.exists(fpath)) throw new LispError(`File not found: ${fpath}`);
       return makeVlaObject('FSO_FILE', session.vfs.normalize(fpath));
     }
+    if (m === 'GETFOLDER') {
+      const fpath = strVal(args[0]);
+      if (!session.vfs.isDirectory(fpath)) throw new LispError(`Path not found: ${fpath}`);
+      const norm = session.vfs.normalize(fpath);
+      return makeVlaObject('FSO_FOLDER', /^[a-zA-Z]:\\?$/.test(norm) ? `${norm.slice(0, 2)}\\` : norm.replace(/\\+$/, ''));
+    }
     if (m === 'FILEEXISTS') {
       return isTruthy(session.vfs.exists(strVal(args[0])) ? T_SYM : NIL) ? (rawMode ? makeInt(-1) : VLAX_TRUE) : (rawMode ? makeInt(0) : VLAX_FALSE);
     }
     if (m === 'FOLDEREXISTS') {
       return session.vfs.isDirectory(strVal(args[0])) ? (rawMode ? makeInt(-1) : VLAX_TRUE) : (rawMode ? makeInt(0) : VLAX_FALSE);
     }
+    if (m === 'DRIVEEXISTS') {
+      const drv = strVal(args[0]).trim().slice(0, 1).toUpperCase();
+      return drv === 'C' ? (rawMode ? makeInt(-1) : VLAX_TRUE) : (rawMode ? makeInt(0) : VLAX_FALSE);
+    }
+    if (m === 'GETDRIVE') {
+      const drv = strVal(args[0]).trim().slice(0, 1).toUpperCase();
+      if (drv !== 'C') throw new LispError(`Drive not found: ${strVal(args[0])}`);
+      return makeVlaObject('FSO_DRIVE', 'C');
+    }
+    if (m === 'GETDRIVENAME') {
+      const norm = session.vfs.normalize(strVal(args[0]));
+      return makeStr(norm.slice(0, 2));
+    }
+    if (m === 'GETABSOLUTEPATHNAME') {
+      return makeStr(session.vfs.normalize(strVal(args[0])));
+    }
+    if (m === 'GETTEMPNAME') {
+      session._fsoTmpSeq = (session._fsoTmpSeq || 0) + 1;
+      return makeStr(`rad${String(session._fsoTmpSeq).padStart(5, '0')}.tmp`);
+    }
+    if (m === 'GETSPECIALFOLDER') {
+      const spec = Math.trunc(numVal(args[0] ?? makeInt(2)));
+      const dir = spec === 2 ? 'C:\\SDS_VFS\\TEMP' : 'C:\\SDS_VFS\\SUPPORT';
+      session.vfs.mkdir(dir);
+      return makeVlaObject('FSO_FOLDER', dir);
+    }
     if (m === 'CREATEFOLDER') {
-      const p = session.vfs.normalize(strVal(args[0]));
+      const p = session.vfs.normalize(strVal(args[0])).replace(/\\+$/, '');
       session.vfs.mkdir(p);
-      return makeStr(p);
+      return makeVlaObject('FSO_FOLDER', p);
+    }
+    if (m === 'DELETEFOLDER') {
+      if (!session.vfs.deleteDir(strVal(args[0]))) throw new LispError(`Path not found: ${strVal(args[0])}`);
+      return NIL;
+    }
+    if (m === 'COPYFOLDER') {
+      const overwrite = args.length >= 3 ? isVlaTrue(args[2]) : true;
+      if (!session.vfs.copyDir(strVal(args[0]), strVal(args[1]), overwrite)) {
+        throw new LispError(`FileSystemObject.CopyFolder failed: ${strVal(args[0])} -> ${strVal(args[1])}`);
+      }
+      return NIL;
+    }
+    if (m === 'MOVEFOLDER') {
+      if (!session.vfs.moveDir(strVal(args[0]), strVal(args[1]))) {
+        throw new LispError(`FileSystemObject.MoveFolder failed: ${strVal(args[0])} -> ${strVal(args[1])}`);
+      }
+      return NIL;
     }
     if (m === 'DELETEFILE') {
       session.vfs.deleteFile(strVal(args[0]));
@@ -4652,6 +4756,80 @@ export function vlaInvokeMethod(session, obj, methodName, args, rawMode = false)
       return makeVlaObject('FSO_TEXTSTREAM', { path: fpath, mode, buf: mode === 8 ? existing : '', lines, pos: 0, closed: false });
     }
     throw new UnsupportedError(`FSO.${m}`, `Scripting.FileSystemObject.${m}`);
+  }
+  if (obj.kind === 'FSO_FILE') {
+    const fpath = session.vfs.normalize(obj.ref);
+    if (!session.vfs.exists(fpath)) throw new LispError(`File not found: ${fpath}`);
+    if (m === 'OPENASTEXTSTREAM') {
+      const mode = args.length > 0 ? Math.trunc(numVal(args[0])) : 1; // 1=ForReading, 2=ForWriting, 8=ForAppending
+      const existing = mode === 2 ? '' : (session.vfs.readFile(fpath) || '');
+      const lines = existing ? existing.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n') : [];
+      if (mode === 2) session.vfs.writeFile(fpath, '');
+      return makeVlaObject('FSO_TEXTSTREAM', { path: fpath, mode, buf: mode === 8 ? existing : '', lines, pos: 0, closed: false });
+    }
+    if (m === 'DELETE') {
+      session.vfs.deleteFile(fpath);
+      return NIL;
+    }
+    if (m === 'COPY') {
+      const overwrite = args.length >= 2 ? isVlaTrue(args[1]) : true;
+      const n = session.vfs.copyFile(fpath, strVal(args[0]), false, overwrite);
+      if (n === null) throw new LispError(`FSO File.Copy failed: ${fpath} -> ${strVal(args[0])}`);
+      return NIL;
+    }
+    if (m === 'MOVE') {
+      const dst = session.vfs.normalize(strVal(args[0]));
+      if (!session.vfs.renameFile(fpath, dst)) throw new LispError(`FSO File.Move failed: ${fpath} -> ${dst}`);
+      obj.ref = dst;
+      return NIL;
+    }
+    throw new UnsupportedError(`FSO_FILE.${m}`, `FSO File.${m}`);
+  }
+  if (obj.kind === 'FSO_FOLDER') {
+    const fpath = String(obj.ref || 'C:\\');
+    if (!session.vfs.isDirectory(fpath)) throw new LispError(`Path not found: ${fpath}`);
+    if (m === 'DELETE') {
+      session.vfs.deleteDir(fpath);
+      return NIL;
+    }
+    if (m === 'COPY') {
+      const overwrite = args.length >= 2 ? isVlaTrue(args[1]) : true;
+      if (!session.vfs.copyDir(fpath, strVal(args[0]), overwrite)) throw new LispError(`FSO Folder.Copy failed: ${fpath}`);
+      return NIL;
+    }
+    if (m === 'MOVE') {
+      const dst = session.vfs.normalize(strVal(args[0])).replace(/\\+$/, '');
+      if (!session.vfs.moveDir(fpath, dst)) throw new LispError(`FSO Folder.Move failed: ${fpath}`);
+      obj.ref = dst;
+      return NIL;
+    }
+    if (m === 'CREATETEXTFILE') {
+      const base = fpath.replace(/\\+$/, '');
+      const full = session.vfs.normalize(`${base}\\${strVal(args[0]).replace(/^[\\/]+/, '')}`);
+      const overwrite = args.length > 1 ? isVlaTrue(args[1]) : true;
+      if (!overwrite && session.vfs.exists(full)) throw new LispError(`File already exists: ${full}`);
+      session.vfs.writeFile(full, '');
+      return makeVlaObject('FSO_TEXTSTREAM', { path: full, mode: 2, buf: '', lines: [], pos: 0, closed: false });
+    }
+    throw new UnsupportedError(`FSO_FOLDER.${m}`, `FSO Folder.${m}`);
+  }
+  if (obj.kind === 'FSO_FILES') {
+    if (m === 'ITEM') {
+      const base = String(obj.ref || 'C:\\').replace(/\\+$/, '');
+      const full = session.vfs.normalize(`${base}\\${strVal(args[0]).replace(/^[\\/]+/, '')}`);
+      if (!session.vfs.exists(full)) throw new LispError(`File not found: ${full}`);
+      return makeVlaObject('FSO_FILE', full);
+    }
+    throw new UnsupportedError(`FSO_FILES.${m}`, `FSO Files.${m}`);
+  }
+  if (obj.kind === 'FSO_FOLDERS') {
+    if (m === 'ITEM') {
+      const base = String(obj.ref || 'C:\\').replace(/\\+$/, '');
+      const full = session.vfs.normalize(`${base}\\${strVal(args[0]).replace(/^[\\/]+/, '')}`).replace(/\\+$/, '');
+      if (!session.vfs.isDirectory(full)) throw new LispError(`Path not found: ${full}`);
+      return makeVlaObject('FSO_FOLDER', full);
+    }
+    throw new UnsupportedError(`FSO_FOLDERS.${m}`, `FSO Folders.${m}`);
   }
   if (obj.kind === 'FSO_TEXTSTREAM') {
     const ts = obj.ref;
@@ -9997,6 +10175,16 @@ export function getCollectionItems(session, colObj) {
       return colObj.ref.map(s => makeStr(s ?? ''));
     case 'SCRIPT_DICT':
       return [...(colObj.ref?.map?.keys() || [])].map(k => makeStr(String(k)));
+    case 'FSO_FILES': {
+      const base = String(colObj.ref || 'C:\\').replace(/\\+$/, '');
+      const names = session.vfs.listDirectory(base, '*', 1) || [];
+      return names.map(n => makeVlaObject('FSO_FILE', session.vfs.normalize(`${base}\\${n}`)));
+    }
+    case 'FSO_FOLDERS': {
+      const base = String(colObj.ref || 'C:\\').replace(/\\+$/, '');
+      const names = session.vfs.listDirectory(base, '*', -1) || [];
+      return names.map(n => makeVlaObject('FSO_FOLDER', session.vfs.normalize(`${base}\\${n}`).replace(/\\+$/, '')));
+    }
     case 'SELECTIONSETS':
       return [...session.namedSelectionSets.keys()].map(name => makeVlaObject('SELECTIONSET', name, { docRef: colObj.ref }));
     case 'SELECTIONSET': {
@@ -10536,7 +10724,13 @@ export function registerActiveXBuiltins(env, session) {
       VIEWPORTS: new Set(['ITEM', 'ADD']),
       VIEWPORT_REC: new Set(['SPLIT', 'SETVIEW']),
       VIEWS: new Set(['ITEM', 'ADD']),
-      DOCUMENTS: new Set(['ITEM', 'ADD', 'OPEN', 'CLOSE'])
+      DOCUMENTS: new Set(['ITEM', 'ADD', 'OPEN', 'CLOSE']),
+      FSO: new Set(['GETFILE', 'GETFOLDER', 'FILEEXISTS', 'FOLDEREXISTS', 'DRIVEEXISTS', 'GETDRIVE', 'GETDRIVENAME', 'GETABSOLUTEPATHNAME', 'GETTEMPNAME', 'GETSPECIALFOLDER', 'CREATEFOLDER', 'DELETEFOLDER', 'COPYFOLDER', 'MOVEFOLDER', 'DELETEFILE', 'COPYFILE', 'MOVEFILE', 'GETPARENTFOLDERNAME', 'GETFILENAME', 'GETBASENAME', 'GETEXTENSIONNAME', 'BUILDPATH', 'CREATETEXTFILE', 'OPENTEXTFILE']),
+      FSO_FILE: new Set(['OPENASTEXTSTREAM', 'DELETE', 'COPY', 'MOVE']),
+      FSO_FOLDER: new Set(['DELETE', 'COPY', 'MOVE', 'CREATETEXTFILE']),
+      FSO_FILES: new Set(['ITEM']),
+      FSO_FOLDERS: new Set(['ITEM']),
+      FSO_TEXTSTREAM: new Set(['WRITE', 'WRITELINE', 'WRITEBLANKLINES', 'READLINE', 'READALL', 'READ', 'SKIPLINE', 'CLOSE'])
     };
     return byKind[obj.kind]?.has(m) ? T_SYM : NIL;
   });

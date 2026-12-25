@@ -1943,7 +1943,14 @@ export function registerCoreBuiltins(env, session) {
       throw new LispError(`LOAD failed: "${target}" not found in virtual filesystem`);
     }
     const src = session.vfs.readFile(found);
-    return session.evaluator.evalSource(src, found);
+    const foundDir = found.replace(/[\\/][^\\/]+$/, '');
+    if (!session.loadDirStack) session.loadDirStack = [];
+    session.loadDirStack.push(foundDir);
+    try {
+      return await session.evaluator.evalSource(src, found);
+    } finally {
+      session.loadDirStack.pop();
+    }
   });
   def('STARTAPP', ([app, ...rest]) => {
     const appStr = strVal(app, 'startapp');
@@ -4328,21 +4335,50 @@ export function registerCoreBuiltins(env, session) {
       case 'HANDLE': return makeStr(ent.handle);
       case 'CLASSNAME': return makeStr(`AcDb${type}`);
       case 'VISIBLE': return makeInt((getDxfValue(ent.dxf, 60) || 0) === 0 ? 1 : 0);
-      case 'STARTPOINT': return pickAxis(getDxfValue(ent.dxf, 10) || [0, 0, 0]);
-      case 'ENDPOINT': return pickAxis(getDxfValue(ent.dxf, 11) || [0, 0, 0]);
+      case 'STARTPOINT': {
+        if (!['LINE', 'ARC', 'ELLIPSE', 'LWPOLYLINE', 'POLYLINE', 'SPLINE'].includes(type)) {
+          throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        }
+        return pickAxis(getDxfValue(ent.dxf, 10) || [0, 0, 0]);
+      }
+      case 'ENDPOINT': {
+        if (!['LINE', 'ARC', 'ELLIPSE', 'LWPOLYLINE', 'POLYLINE', 'SPLINE'].includes(type)) {
+          throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        }
+        return pickAxis(getDxfValue(ent.dxf, 11) || [0, 0, 0]);
+      }
       case 'CENTER':
       case 'LOCATION':
       case 'POSITION': return pickAxis(getDxfValue(ent.dxf, 10) || [0, 0, 0]);
-      case 'RADIUS': return makeReal(getDxfValue(ent.dxf, 40) ?? 0.0);
-      case 'DIAMETER': return makeReal((getDxfValue(ent.dxf, 40) ?? 0.0) * 2.0);
-      case 'CIRCUMFERENCE': return makeReal((getDxfValue(ent.dxf, 40) ?? 0.0) * 2.0 * Math.PI);
+      case 'RADIUS': {
+        if (type !== 'CIRCLE' && type !== 'ARC') {
+          throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        }
+        return makeReal(getDxfValue(ent.dxf, 40) ?? 0.0);
+      }
+      case 'DIAMETER': {
+        if (type !== 'CIRCLE') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeReal((getDxfValue(ent.dxf, 40) ?? 0.0) * 2.0);
+      }
+      case 'CIRCUMFERENCE': {
+        if (type !== 'CIRCLE') throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        return makeReal((getDxfValue(ent.dxf, 40) ?? 0.0) * 2.0 * Math.PI);
+      }
       case 'LENGTH': {
+        if (!['LINE', 'ARC', 'ELLIPSE', 'LWPOLYLINE', 'POLYLINE', 'SPLINE'].includes(type)) {
+          throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        }
         const p10 = getDxfValue(ent.dxf, 10) || [0, 0, 0], p11 = getDxfValue(ent.dxf, 11) || [0, 0, 0];
         if (type === 'LINE') return makeReal(dist3(p10, p11));
         const ep = curveEndParam(ent, db);
         return makeReal(ep !== null ? (curveDistAtParam(ent, ep, db) || 0) : 0);
       }
-      case 'AREA': return makeReal(curveArea(ent, db) || 0);
+      case 'AREA': {
+        if (!['CIRCLE', 'ELLIPSE', 'LWPOLYLINE', 'POLYLINE', 'SPLINE', 'HATCH', 'REGION', 'SOLID', '3DFACE', 'WIPEOUT', 'VIEWPORT'].includes(type)) {
+          throw new LispError(`getpropertyvalue: property "${propPath}" not found on ${type}`);
+        }
+        return makeReal(curveArea(ent, db) || 0);
+      }
       case 'TEXTSTRING':
       case 'CONTENTS':
       case 'TEXT': {

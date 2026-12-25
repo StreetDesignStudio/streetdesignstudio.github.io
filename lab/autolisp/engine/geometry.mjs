@@ -1090,16 +1090,18 @@ export function entityBoundingBox(ent, db = null) {
       }
     }
   } else if (t === 'TEXT' || t === 'MTEXT' || t === 'ATTRIB' || t === 'ATTDEF') {
-    const p = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const p10 = getDxfValue(ent.dxf, 10) || [0, 0, 0];
+    const p11 = getDxfValue(ent.dxf, 11);
     const h = getDxfValue(ent.dxf, 40) || 1.0;
     const chunks = t === 'MTEXT' ? ent.dxf.filter(([c]) => c === 3).map(([, v]) => String(v || '')) : [];
     const txt = chunks.join('') + String(getDxfValue(ent.dxf, 1) || '');
     const w = Math.max(h, txt.length * h * 0.65);
-    const dir11 = t === 'MTEXT' ? getDxfValue(ent.dxf, 11) : null;
+    const dir11 = t === 'MTEXT' ? p11 : null;
     const ang = (Array.isArray(dir11) && Math.hypot(dir11[0], dir11[1]) > 1e-12)
       ? Math.atan2(dir11[1], dir11[0])
       : (getDxfValue(ent.dxf, 50) || 0);
     const ca = Math.cos(ang), sa = Math.sin(ang);
+    let anchor = p10;
     let x0 = 0, x1 = w, y0 = 0, y1 = h;
     if (t === 'MTEXT') {
       const att = getDxfValue(ent.dxf, 71) || 1; // 1..3 top, 4..6 middle, 7..9 bottom
@@ -1107,9 +1109,26 @@ export function entityBoundingBox(ent, db = null) {
       const row = Math.floor((att - 1) / 3); // 0=top, 1=mid, 2=bot
       x0 = col === 0 ? 0 : (col === 1 ? -w / 2 : -w); x1 = x0 + w;
       y0 = row === 0 ? -h : (row === 1 ? -h / 2 : 0); y1 = y0 + h;
+    } else {
+      const hAlign = getDxfValue(ent.dxf, 72) || 0;
+      const vAlign = (t === 'ATTRIB' || t === 'ATTDEF') ? (getDxfValue(ent.dxf, 74) || 0) : (getDxfValue(ent.dxf, 73) || 0);
+      if ((hAlign === 3 || hAlign === 5) && Array.isArray(p11)) {
+        // Aligned / Fit spans between DXF 10 and DXF 11
+        const span = Math.hypot((p11[0] || 0) - (p10[0] || 0), (p11[1] || 0) - (p10[1] || 0));
+        anchor = p10;
+        x0 = 0; x1 = Math.max(w, span); y0 = 0; y1 = h;
+      } else if (hAlign !== 0 || vAlign !== 0) {
+        if (Array.isArray(p11)) anchor = p11;
+        if (hAlign === 1 || hAlign === 4) { x0 = -w / 2; x1 = w / 2; }
+        else if (hAlign === 2) { x0 = -w; x1 = 0; }
+        else { x0 = 0; x1 = w; }
+        if (vAlign === 3) { y0 = -h; y1 = 0; }
+        else if (vAlign === 2 || hAlign === 4) { y0 = -h / 2; y1 = h / 2; }
+        else { y0 = 0; y1 = h; }
+      }
     }
     for (const [lx, ly] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) {
-      add([p[0] + lx * ca - ly * sa, p[1] + lx * sa + ly * ca, p[2] || 0]);
+      add([anchor[0] + lx * ca - ly * sa, anchor[1] + lx * sa + ly * ca, anchor[2] || 0]);
     }
   } else if (t === 'INSERT') {
     const p = getDxfValue(ent.dxf, 10) || [0, 0, 0];

@@ -46003,4 +46003,464 @@ B") 2)
     `);
     assert(r.formatted === '(1 1.0 2 1.5)', `Got ${r.formatted}`);
   }, ref('GUID-ITER2404-TSPACETYPE-TSPACEFAC', 'TSPACETYPE and TSPACEFAC system variables'));
+
+  // Batch 82 (Hour 44 Wave 10): Official AutoCAD sysvars + POLYGON POLYSIDES, VFS-sandboxed FSO Folder/Files/SubFolders/Drive/File.OpenAsTextStream, VLR-DXF-REACTOR
+  test('Ref:DeepIter2405', 'Official AutoCAD sysvars POLYSIDES, SHPNAME, LAYEREVALCTL, FILETABPREVIEW, FILETABTHUMBHOVER, VISRETAINMODE and POLYGON POLYSIDES persistence', async () => {
+    const r = await evalStr(`
+      (setq p0 (getvar "POLYSIDES") s0 (getvar "SHPNAME") le0 (getvar "LAYEREVALCTL") vr0 (getvar "VISRETAINMODE"))
+      (command "_.POLYGON" 5 '(0 0 0) "_I" 10.0)
+      (setq p1 (getvar "POLYSIDES"))
+      (command "_.POLYGON" "" '(30 0 0) "_I" 5.0)
+      (setq n2 (cdr (assoc 90 (entget (entlast)))))
+      (setvar "LAYEREVALCTL" 0)
+      (setvar "VISRETAINMODE" 1)
+      (list p0 s0 le0 vr0 p1 n2 (getvar "LAYEREVALCTL") (getvar "VISRETAINMODE") (getvar "FILETABPREVIEW") (getvar "FILETABTHUMBHOVER"))
+    `);
+    assert(r.formatted === '(4 "" 1 0 5 5 0 1 1 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2405-POLYSIDES-SYSVARS', 'POLYSIDES, SHPNAME, LAYEREVALCTL, VISRETAINMODE, FILETABPREVIEW, FILETABTHUMBHOVER'));
+
+  test('Ref:DeepIter2406', 'VFS-sandboxed FSO GetFolder, Files, SubFolders collections iterate cleanly via vlax-for', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq fso (vlax-create-object "Scripting.FileSystemObject"))
+      (setq root "C:\\\\SDS_VFS\\\\WORK\\\\fso2406")
+      (setq rf (vlax-invoke fso 'CreateFolder root))
+      (vlax-invoke fso 'CreateFolder (strcat root "\\\\subA"))
+      (vlax-invoke fso 'CreateFolder (strcat root "\\\\subB"))
+      (setq ts (vlax-invoke rf 'CreateTextFile "hello.txt" :vlax-true))
+      (vlax-invoke ts 'WriteLine "world")
+      (vlax-invoke ts 'Close)
+      (setq fld (vlax-invoke fso 'GetFolder root))
+      (setq fnames nil dnames nil)
+      (vlax-for f (vlax-get fld 'Files) (setq fnames (cons (vlax-get f 'Name) fnames)))
+      (vlax-for d (vlax-get fld 'SubFolders) (setq dnames (cons (vlax-get d 'Name) dnames)))
+      (list (vlax-get fld 'Name) (vlax-get (vlax-get fld 'Files) 'Count) (vlax-get (vlax-get fld 'SubFolders) 'Count) fnames (vl-sort dnames '<))
+    `);
+    assert(r.formatted === '("fso2406" 1 2 ("hello.txt") ("subA" "subB"))', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2406-FSO-GETFOLDER-VLAXFOR', 'Scripting.FileSystemObject GetFolder, Files, SubFolders + vlax-for'));
+
+  test('Ref:DeepIter2407', 'VFS-sandboxed FSO CopyFolder, MoveFolder, DeleteFolder mutate VFS tree cleanly', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq fso (vlax-create-object "Scripting.FileSystemObject"))
+      (setq d1 "C:\\\\SDS_VFS\\\\WORK\\\\fso2407_a")
+      (setq d2 "C:\\\\SDS_VFS\\\\WORK\\\\fso2407_b")
+      (setq d3 "C:\\\\SDS_VFS\\\\WORK\\\\fso2407_c")
+      (vlax-invoke fso 'CreateFolder d1)
+      (setq ts (vlax-invoke fso 'CreateTextFile (strcat d1 "\\\\item.txt") :vlax-true))
+      (vlax-invoke ts 'WriteLine "payload") (vlax-invoke ts 'Close)
+      (vlax-invoke fso 'CopyFolder d1 d2 :vlax-true)
+      (vlax-invoke fso 'MoveFolder d2 d3)
+      (setq exC (vlax-invoke fso 'FileExists (strcat d3 "\\\\item.txt")))
+      (setq exB (vlax-invoke fso 'FolderExists d2))
+      (vlax-invoke fso 'DeleteFolder d3)
+      (list (= exC -1) (= exB 0) (= (vlax-invoke fso 'FolderExists d3) 0))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2407-FSO-FOLDER-OPS', 'Scripting.FileSystemObject CopyFolder, MoveFolder, DeleteFolder'));
+
+  test('Ref:DeepIter2408', 'VFS-sandboxed FSO_FILE OpenAsTextStream, ParentFolder, Copy, Move, and Delete', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq fso (vlax-create-object "Scripting.FileSystemObject"))
+      (setq p1 "C:\\\\SDS_VFS\\\\WORK\\\\fso2408_1.txt")
+      (setq p2 "C:\\\\SDS_VFS\\\\WORK\\\\fso2408_2.txt")
+      (setq ts (vlax-invoke fso 'CreateTextFile p1 :vlax-true))
+      (vlax-invoke ts 'WriteLine "alpha") (vlax-invoke ts 'Close)
+      (setq f (vlax-invoke fso 'GetFile p1))
+      (setq rd (vlax-invoke f 'OpenAsTextStream 1))
+      (setq line (vlax-invoke rd 'ReadLine))
+      (vlax-invoke rd 'Close)
+      (setq pdir (vlax-get (vlax-get f 'ParentFolder) 'Name))
+      (vlax-invoke f 'Copy p2 :vlax-true)
+      (vlax-invoke f 'Delete)
+      (list line pdir (= (vlax-invoke fso 'FileExists p1) 0) (= (vlax-invoke fso 'FileExists p2) -1))
+    `);
+    assert(r.formatted === '("alpha" "WORK" T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2408-FSO-FILE-STREAM', 'FSO File OpenAsTextStream, ParentFolder, Copy, Delete'));
+
+  test('Ref:DeepIter2409', 'VFS-sandboxed FSO DriveExists, GetDrive, GetAbsolutePathName, GetTempName, GetSpecialFolder', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq fso (vlax-create-object "Scripting.FileSystemObject"))
+      (setq d (vlax-invoke fso 'GetDrive "C:"))
+      (setq tmp (vlax-invoke fso 'GetTempName))
+      (setq sf (vlax-invoke fso 'GetSpecialFolder 2))
+      (list
+        (= (vlax-invoke fso 'DriveExists "C:") -1)
+        (= (vlax-invoke fso 'DriveExists "Z:") 0)
+        (vlax-get d 'DriveLetter)
+        (vlax-get d 'FileSystem)
+        (= (vlax-get d 'IsReady) -1)
+        (> (strlen tmp) 4)
+        (vlax-get sf 'Name)
+        (vlax-invoke fso 'GetDriveName "C:\\\\SDS_VFS\\\\WORK\\\\a.dwg")
+      )
+    `);
+    assert(r.formatted === '(T T "C" "NTFS" T T "TEMP" "C:")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2409-FSO-DRIVE-SPECIAL', 'FSO DriveExists, GetDrive, GetTempName, GetSpecialFolder'));
+
+  test('Ref:DeepIter2410', 'VLR-DXF-REACTOR creates DXF reactor and VLR-REACTION-NAMES returns all 4 DXF events', async () => {
+    const r = await evalStr(`
+      (setq rx (vlr-dxf-reactor "dxf-tag" '((:vlr-beginReadDxf . myDxfCb))))
+      (setq res (list
+        (vlr-type rx)
+        (vlr-data rx)
+        (length (vlr-reaction-names :vlr-dxf-reactor))
+        (not (null (member :vlr-dxfInComplete (vlr-reaction-names :vlr-dxf-reactor))))
+        (not (null (member :vlr-dxf-reactor (vlr-types))))
+      ))
+      (vlr-remove rx)
+      res
+    `);
+    assert(r.formatted === '(:VLR-DXF-REACTOR "dxf-tag" 4 T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2410-VLR-DXF-REACTOR', 'vlr-dxf-reactor and :vlr-dxf-reactor event keywords'));
+
+  test('Ref:DeepIter2411', 'FSO Folder Size reflects total bytes of VFS files inside folder tree', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq fso (vlax-create-object "Scripting.FileSystemObject"))
+      (setq dir "C:\\\\SDS_VFS\\\\WORK\\\\fso2411")
+      (vlax-invoke fso 'CreateFolder dir)
+      (setq ts (vlax-invoke fso 'CreateTextFile (strcat dir "\\\\five.txt") :vlax-true))
+      (vlax-invoke ts 'Write "12345") (vlax-invoke ts 'Close)
+      (setq fld (vlax-invoke fso 'GetFolder dir))
+      (list (vlax-get fld 'Size) (vlax-get fld 'IsRootFolder) (vlax-method-applicable-p fso 'GetFolder))
+    `);
+    assert(r.formatted === '(5 0 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2411-FSO-FOLDER-SIZE', 'FSO Folder Size, IsRootFolder, and vlax-method-applicable-p'));
+
+  // Batch 82b (Hour 44 Wave 10b): Relative/polar/WCS coordinate entry in commands, DIVIDE/MEASURE Previous selection, PAUSE object picks, strict GETPROPERTYVALUE, nested relative LOAD
+  test('Ref:DeepIter2412', 'AutoCAD relative Cartesian (@dx,dy), polar (@d<a), bare @, and WCS (*x,y) coordinate entry in commands', async () => {
+    const r = await evalStr(`
+      (command "_.LINE" "10,20" "@5,0" "")
+      (setq e1 (entget (entlast)))
+      (command "_.LINE" "@" "@10<90" "")
+      (setq e2 (entget (entlast)))
+      (command "_.CIRCLE" "10<0" 2.5)
+      (setq e3 (entget (entlast)))
+      (list
+        (equal (cdr (assoc 11 e1)) '(15.0 20.0 0.0) 1e-6)
+        (equal (cdr (assoc 10 e2)) '(15.0 20.0 0.0) 1e-6)
+        (equal (cdr (assoc 11 e2)) '(15.0 30.0 0.0) 1e-6)
+        (equal (cdr (assoc 10 e3)) '(10.0 0.0 0.0) 1e-6)
+      )
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2412-RELATIVE-POLAR-COORDS', 'AutoCAD @dx,dy, @dist<ang, bare @, and dist<ang coordinate entry'));
+
+  test('Ref:DeepIter2413', 'WCS *x,y coordinate entry bypasses rotated/translated UCS in native commands', async () => {
+    const r = await evalStr(`
+      (command "_.UCS" "_O" '(100.0 50.0 0.0))
+      (command "_.POINT" "*7,9,0")
+      (setq pt (cdr (assoc 10 (entget (entlast)))))
+      (command "_.UCS" "_W")
+      (equal pt '(7.0 9.0 0.0) 1e-6)
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2413-WCS-STAR-COORD', 'AutoCAD *x,y WCS coordinate entry inside shifted UCS'));
+
+  test('Ref:DeepIter2414', 'DIVIDE and MEASURE place created POINT/INSERT entities into Previous selection set (ssget "P")', async () => {
+    const r = await evalStr(`
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 20.0 0.0 0.0))))
+      (command "_.DIVIDE" ln 4)
+      (setq ss1 (ssget "_P"))
+      (command "_.MEASURE" ln 5.0)
+      (setq ss2 (ssget "_P"))
+      (list (sslength ss1) (sslength ss2) (cdr (assoc 0 (entget (ssname ss2 0)))))
+    `);
+    assert(r.formatted === '(3 3 "POINT")', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2414-DIVIDE-MEASURE-PREVIOUS', 'DIVIDE and MEASURE populate Previous selection set'));
+
+  test('Ref:DeepIter2415', 'GETPROPERTYVALUE rejects inapplicable properties (e.g. Area/Radius on LINE) while succeeding on valid types', async () => {
+    const r = await evalStr(`
+      (setq ln (entmakex '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 10.0 0.0 0.0))))
+      (setq ci (entmakex '((0 . "CIRCLE") (8 . "0") (10 0.0 0.0 0.0) (40 . 2.0))))
+      (setq errArea (vl-catch-all-error-p (vl-catch-all-apply 'getpropertyvalue (list ln "Area"))))
+      (setq errRad (vl-catch-all-error-p (vl-catch-all-apply 'getpropertyvalue (list ln "Radius"))))
+      (setq okArea (getpropertyvalue ci "Area"))
+      (list errArea errRad (equal okArea (* pi 4.0) 1e-5))
+    `);
+    assert(r.formatted === '(T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2415-GETPROPERTYVALUE-STRICT', 'getpropertyvalue strict entity-type applicability'));
+
+  test('Ref:DeepIter2416', 'Nested relative (load "sub/a.lsp") -> (load "b.lsp") resolves relative to each loading file VFS directory', async () => {
+    const sess = new AutoLispSession({ db: new DrawingDatabase() });
+    sess.vfs.writeFile('C:\\SDS_VFS\\WORK\\pkg2416\\sub\\b.lsp', '(setq *nested_2416* 777)');
+    sess.vfs.writeFile('C:\\SDS_VFS\\WORK\\pkg2416\\sub\\a.lsp', '(load "b.lsp")');
+    await sess.loadSource('(load "pkg2416/sub/a.lsp")', 'C:\\SDS_VFS\\WORK\\main2416.lsp');
+    const v = await sess.evaluator.evalSource('*nested_2416*', 'test');
+    assert(formatLisp(v) === '777', `Got ${formatLisp(v)}`);
+  }, ref('GUID-ITER2416-NESTED-RELATIVE-LOAD', 'Nested relative load resolves against current loading file directory'));
+
+  test('Ref:DeepIter2417', 'Interactive PAUSE on MEASURE picks entity via ENTSEL and populates (ssget "P")', async () => {
+    const db = new DrawingDatabase();
+    const ln = db.addEntity([[0, 'LINE'], [8, '0'], [10, [0, 0, 0]], [11, [15, 0, 0]]]);
+    const sess = new AutoLispSession({
+      db,
+      host: {
+        async prompt(req) {
+          if (req.kind === 'ENTSEL') return { id: ln.id, point: [1, 0, 0] };
+          return { empty: true };
+        }
+      }
+    });
+    const r = await sess.evaluator.evalSource('(command "_.MEASURE" pause 5.0) (sslength (ssget "_P"))', 'test');
+    assert(formatLisp(r) === '2', `Got ${formatLisp(r)}`);
+  }, ref('GUID-ITER2417-MEASURE-PAUSE-ENTSEL', 'MEASURE PAUSE prompts ENTSEL and updates Previous selection'));
+
+  // Batch 83 (Hour 45 Wave 11): Aligned TEXT/ATTRIB GetBoundingBox, -VIEW orthographic/isometric/window presets, OFFSET pick-point & L, W/C box selection in editing commands
+  test('Ref:DeepIter2418', 'vla-GetBoundingBox on MiddleCenter-aligned TEXT (Alignment=10) centers box symmetrically on TextAlignmentPoint', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tx (vla-AddText ms "P1" (vlax-3d-point '(0.0 0.0 0.0)) 2.0))
+      (vla-put-Alignment tx 10)
+      (vla-put-TextAlignmentPoint tx (vlax-3d-point '(50.0 30.0 0.0)))
+      (vla-GetBoundingBox tx 'lo 'hi)
+      (setq lo (vlax-safearray->list lo) hi (vlax-safearray->list hi))
+      (setq cx (/ (+ (car lo) (car hi)) 2.0) cy (/ (+ (cadr lo) (cadr hi)) 2.0))
+      (list (equal cx 50.0 1e-6) (equal cy 30.0 1e-6) (< (- (car hi) (car lo)) 4.0) (equal (- (cadr hi) (cadr lo)) 2.0 1e-6))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2418-TEXT-ALIGNED-BBOX', 'Aligned TEXT/ATTRIB GetBoundingBox uses DXF 11 + horizontal/vertical alignment'));
+
+  test('Ref:DeepIter2419', 'vla-GetBoundingBox on TopRight-aligned TEXT (Alignment=8) extends left and downward from TextAlignmentPoint', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq tx (vla-AddText ms "ABCD" (vlax-3d-point '(0.0 0.0 0.0)) 2.0))
+      (vla-put-Alignment tx 8)
+      (vla-put-TextAlignmentPoint tx (vlax-3d-point '(20.0 10.0 0.0)))
+      (vla-GetBoundingBox tx 'lo 'hi)
+      (setq lo (vlax-safearray->list lo) hi (vlax-safearray->list hi))
+      (list (equal (car hi) 20.0 1e-6) (equal (cadr hi) 10.0 1e-6) (< (car lo) 20.0) (equal (cadr lo) 8.0 1e-6))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2419-TEXT-TOPRIGHT-BBOX', 'TopRight-aligned TEXT bounding box geometry'));
+
+  test('Ref:DeepIter2420', '-VIEW orthographic (_TOP, _FRONT, _O _LEFT) and isometric (_SWISO, _SEISO, _NEISO, _NWISO) presets update VIEWDIR', async () => {
+    const r = await evalStr(`
+      (command "_.-VIEW" "_SWISO") (setq d1 (getvar "VIEWDIR"))
+      (command "_.-VIEW" "_SEISO") (setq d2 (getvar "VIEWDIR"))
+      (command "_.-VIEW" "_O" "_FRONT") (setq d3 (getvar "VIEWDIR"))
+      (command "_.-VIEW" "_TOP") (setq d4 (getvar "VIEWDIR"))
+      (list (equal d1 '(-1.0 -1.0 1.0) 1e-6) (equal d2 '(1.0 -1.0 1.0) 1e-6) (equal d3 '(0.0 -1.0 0.0) 1e-6) (equal d4 '(0.0 0.0 1.0) 1e-6))
+    `);
+    assert(r.formatted === '(T T T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2420-VIEW-ORTHO-ISO', '-VIEW orthographic and isometric presets update VIEWDIR'));
+
+  test('Ref:DeepIter2421', '-VIEW _W saves named window view with exact center and height and _R restores it', async () => {
+    const r = await evalStr(`
+      (command "_.-VIEW" "_W" "WIN2421" '(10.0 20.0 0.0) '(50.0 40.0 0.0))
+      (command "_.-VIEW" "_R" "WIN2421")
+      (list (equal (getvar "VIEWCTR") '(30.0 30.0 0.0) 1e-6) (equal (getvar "VIEWSIZE") 20.0 1e-6))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2421-VIEW-WINDOW', '-VIEW _Window saves and restores exact view center and height'));
+
+  test('Ref:DeepIter2422', 'OFFSET accepts a geometric pick point or "L" (Last) to select the source curve', async () => {
+    const r = await evalStr(`
+      (command "_.LINE" '(0.0 0.0 0.0) '(20.0 0.0 0.0) "")
+      (command "_.OFFSET" 5.0 '(10.0 0.0 0.0) '(10.0 10.0 0.0) "")
+      (setq e1 (entget (entlast)))
+      (command "_.OFFSET" 3.0 "L" '(10.0 20.0 0.0) "")
+      (setq e2 (entget (entlast)))
+      (list (equal (cadr (cdr (assoc 10 e1))) 5.0 1e-6) (equal (cadr (cdr (assoc 10 e2))) 8.0 1e-6))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2422-OFFSET-PICK-LAST', 'OFFSET accepts pick point and L/LAST selection'));
+
+  test('Ref:DeepIter2423', 'Native editing commands support _W (Window) and _C (Crossing) box selection at Select objects prompts', async () => {
+    const r = await evalStr(`
+      (setq l1 (entmakex '((0 . "LINE") (8 . "0") (10 2.0 2.0 0.0) (11 8.0 2.0 0.0))))
+      (setq l2 (entmakex '((0 . "LINE") (8 . "0") (10 5.0 5.0 0.0) (11 25.0 5.0 0.0))))
+      (setq l3 (entmakex '((0 . "LINE") (8 . "0") (10 40.0 40.0 0.0) (11 50.0 40.0 0.0))))
+      (command "_.ERASE" "_W" '(0.0 0.0 0.0) '(10.0 10.0 0.0) "")
+      (setq nAfterW (sslength (ssget "_X")))
+      (command "_.ERASE" "_C" '(0.0 0.0 0.0) '(10.0 10.0 0.0) "")
+      (setq nAfterC (sslength (ssget "_X")))
+      (list nAfterW nAfterC (not (null (entget l3))))
+    `);
+    assert(r.formatted === '(2 1 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2423-CMD-BOX-SELECT', 'Editing commands support _W Window and _C Crossing box selection'));
+
+  test('Ref:DeepIter2424', 'RECTCOORD-style aligned bubble placement computes compact Text bounding radius without blow-up', async () => {
+    const r = await evalStr(`
+      (vl-load-com)
+      (setq ms (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object))))
+      (setq p '(100.0 200.0 0.0))
+      (setq tx (vla-AddText ms "P1" (vlax-3d-point p) 2.75))
+      (vla-put-Alignment tx 10)
+      (vla-put-TextAlignmentPoint tx (vlax-3d-point p))
+      (vla-GetBoundingBox tx 'lo 'hi)
+      (setq lo (vlax-safearray->list lo) hi (vlax-safearray->list hi))
+      (setq dx (max (abs (- (car lo) (car p))) (abs (- (car hi) (car p))))
+            dy (max (abs (- (cadr lo) (cadr p))) (abs (- (cadr hi) (cadr p))))
+            rad (+ 0.25 (sqrt (+ (* dx dx) (* dy dy)))))
+      (and (> rad 1.5) (< rad 4.0))
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2424-ALIGNED-TEXT-RADIUS', 'Aligned TEXT bounding radius stays compact at non-origin coordinates'));
+
+  // Batch 83b (Hour 45 Wave 11b): Multi-command chaining inside a single (command ...) call
+  test('Ref:DeepIter2425', 'Single (command ...) call chains UNDO _G -> LINE -> CIRCLE -> UNDO _E with balanced undo group', async () => {
+    const r = await evalStr(`
+      (command "_.UNDO" "_G" "_.LINE" '(0 0) '(10 0) "" "_.CIRCLE" '(5 5) 2.0 "_.UNDO" "_E")
+      (list (sslength (ssget "_X" '((0 . "LINE")))) (sslength (ssget "_X" '((0 . "CIRCLE")))))
+    `);
+    assert(r.formatted === '(1 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2425-CHAIN-UNDO-LINE-CIRCLE', 'Multi-command chaining inside one (command ...) call'));
+
+  test('Ref:DeepIter2426', 'Single (command ...) call chains PLINE _C -> FILLET _R -> FILLET _P _L -> TEXT (classic symbol macro)', async () => {
+    const r = await evalStr(`
+      (command
+        "_.PLINE" '(0 0) '(20 0) '(20 12) '(0 12) "_C"
+        "_.FILLET" "_R" 2.0
+        "_.FILLET" "_P" "_L"
+        "_.TEXT" "_M" '(10 6) 2.0 0 "APTO"
+      )
+      (setq pl (ssname (ssget "_X" '((0 . "LWPOLYLINE"))) 0))
+      (setq tx (ssname (ssget "_X" '((0 . "TEXT"))) 0))
+      (list (cdr (assoc 90 (entget pl))) (cdr (assoc 1 (entget tx))) (getvar "FILLETRAD"))
+    `);
+    assert(r.formatted === '(8 "APTO" 2.0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2426-CHAIN-PLINE-FILLET-TEXT', 'Single (command ...) chaining PLINE + FILLET R + FILLET P L + TEXT'));
+
+  test('Ref:DeepIter2427', 'Single (command ...) call chains RECTANG -> OFFSET -> ERASE', async () => {
+    const r = await evalStr(`
+      (command "_.RECTANG" '(0 0) '(10 10) "_.OFFSET" 2.0 "_L" '(5 5) "" "_.ERASE" "_L" "")
+      (sslength (ssget "_X" '((0 . "LWPOLYLINE"))))
+    `);
+    assert(r.formatted === '1', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2427-CHAIN-RECTANG-OFFSET-ERASE', 'Chained RECTANG + OFFSET + ERASE inside one (command ...)'));
+
+  test('Ref:DeepIter2428', 'Single (command ...) call chains VIEW _SWISO -> REGEN -> LINE', async () => {
+    const r = await evalStr(`
+      (command "_.-VIEW" "_SWISO" "_.REGEN" "_.LINE" '(0 0) '(5 5) "")
+      (list (equal (getvar "VIEWDIR") '(-1.0 -1.0 1.0) 1e-6) (sslength (ssget "_X" '((0 . "LINE")))))
+    `);
+    assert(r.formatted === '(T 1)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2428-CHAIN-VIEW-REGEN-LINE', 'Chained -VIEW + REGEN + LINE inside one (command ...)'));
+
+  test('Ref:DeepIter2429', 'Single (command ...) call chains EXPLODE -> ERASE _P cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.RECTANG" '(0 0) '(10 10) "_.EXPLODE" "_L" "" "_.ERASE" "_P" "")
+      (null (ssget "_X"))
+    `);
+    assert(r.formatted === 'T', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2429-CHAIN-EXPLODE-ERASE', 'Chained RECTANG + EXPLODE + ERASE _P inside one (command ...)'));
+
+  test('Ref:DeepIter2430', 'Single (command ...) call chains two TEXT calls sequentially without consuming next command name as text', async () => {
+    const r = await evalStr(`
+      (command "_.TEXT" '(0 0) 2.5 0 "FIRST" "_.TEXT" '(0 5) 2.5 0 "SECOND")
+      (sslength (ssget "_X" '((0 . "TEXT"))))
+    `);
+    assert(r.formatted === '2', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2430-CHAIN-DOUBLE-TEXT', 'Chained TEXT + TEXT inside one (command ...)'));
+
+  test('Ref:DeepIter2431', 'FILLET and CHAMFER support pick-point line selection and _P _L on last polyline', async () => {
+    const r = await evalStr(`
+      (command "_.LINE" '(0 0) '(10 0) "")
+      (command "_.LINE" '(10 0) '(10 10) "")
+      (command "_.FILLET" "_R" 2.0 '(4 0) '(10 6))
+      (setq nArcs (sslength (ssget "_X" '((0 . "ARC")))))
+      (command "_.RECTANG" '(20 0) '(40 12))
+      (command "_.CHAMFER" "_D" 2.0 2.0)
+      (command "_.CHAMFER" "_P" "_L")
+      (list nArcs (cdr (assoc 90 (entget (entlast)))))
+    `);
+    assert(r.formatted === '(1 8)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2431-FILLET-CHAMFER-PICK-LAST', 'FILLET pick-point selection and CHAMFER _P _L'));
+
+  // Batch 83c (Hour 45 Wave 11c -> 2,900 Conformance Milestone!): PLINE arc Angle & multi-pt split-call, token-by-token -HATCH
+  test('Ref:DeepIter2432', 'PLINE Arc mode "A" (Included Angle) computes exact bulge tan(theta/4) for positive and negative angles', async () => {
+    const r = await evalStr(`
+      (command "_.PLINE" '(0 0) "_A" "_A" 180 '(10 0) "_A" -90 '(10 10) "")
+      (setq ed (entget (entlast)))
+      (setq bulges (mapcar 'cdr (vl-remove-if-not '(lambda (x) (= (car x) 42)) ed)))
+      (list (cdr (assoc 90 ed)) (equal (car bulges) 1.0 1e-6) (equal (cadr bulges) (- (sqrt 2.0) 1.0 -0.0) 1e-5))
+    `);
+    assert(r.formatted === '(3 T nil)', `Got ${r.formatted}`); // -90 deg bulge is -(sqrt(2)-1) = -0.41421356
+  }, ref('GUID-ITER2432-PLINE-ARC-ANGLE-SIGN', 'PLINE Arc Angle option computes signed tan(theta/4) bulge'));
+
+  test('Ref:DeepIter2433', 'PLINE Arc mode "A" -90 deg exact bulge equals -(sqrt(2)-1) and +90 deg equals +(sqrt(2)-1)', async () => {
+    const r = await evalStr(`
+      (command "_.PLINE" '(0 0) "_A" "_A" -90 '(10 10) "_A" 90 '(20 20) "")
+      (setq ed (entget (entlast)))
+      (setq bulges (mapcar 'cdr (vl-remove-if-not '(lambda (x) (= (car x) 42)) ed)))
+      (setq b90 (- (sqrt 2.0) 1.0))
+      (list (equal (car bulges) (- b90) 1e-6) (equal (cadr bulges) b90 1e-6))
+    `);
+    assert(r.formatted === '(T T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2433-PLINE-ARC-ANGLE-EXACT', 'PLINE Arc mode Angle exact tan(+-pi/8) bulge'));
+
+  test('Ref:DeepIter2434', 'Split-call PLINE with >=2 initial points stays CMDACTIVE=1 across loop until closing ""', async () => {
+    const r = await evalStr(`
+      (command "_.PLINE" '(0 0) '(10 0) '(10 10))
+      (setq active1 (getvar "CMDACTIVE"))
+      (command "_A" "_A" 180 '(0 10) "_L" '(0 0) "")
+      (setq active2 (getvar "CMDACTIVE"))
+      (list active1 active2 (cdr (assoc 90 (entget (entlast)))))
+    `);
+    assert(r.formatted === '(1 0 5)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2434-PLINE-MULTIPT-SPLITCALL', 'Multi-point split-call PLINE remains active until Enter or Close'));
+
+  test('Ref:DeepIter2435', 'Token-by-token split-call (foreach x ... (command x)) executes -HATCH _P SOLID _S ss cleanly', async () => {
+    const r = await evalStr(`
+      (command "_.RECTANG" '(0 0) '(10 6))
+      (setq ss (ssadd (entlast)))
+      (foreach tok (list "_.-HATCH" "_P" "SOLID" "_S" ss "" "") (command tok))
+      (setq h (entlast))
+      (list (getvar "CMDACTIVE") (cdr (assoc 0 (entget h))) (cdr (assoc 2 (entget h))) (equal (getpropertyvalue h "Area") 60.0 1e-4))
+    `);
+    assert(r.formatted === '(0 "HATCH" "SOLID" T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2435-HATCH-TOKEN-SPLITCALL', 'Token-by-token split-call -HATCH creates solid HATCH with exact area'));
+
+  test('Ref:DeepIter2436', 'Zero-arg (command) cancels an in-progress split-call -HATCH or PLINE and resets CMDACTIVE to 0', async () => {
+    const r = await evalStr(`
+      (command "_.-HATCH")
+      (command "_P")
+      (setq a1 (getvar "CMDACTIVE"))
+      (command)
+      (list a1 (getvar "CMDACTIVE"))
+    `);
+    assert(r.formatted === '(1 0)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2436-COMMAND-CANCEL-ACTIVE', 'Zero-arg (command) cancels active split-call command'));
+
+  test('Ref:DeepIter2437', 'Split-call PLINE width option (command "w" 0 "") does not prematurely close active PLINE', async () => {
+    const r = await evalStr(`
+      (command "_.PLINE" '(0 0))
+      (command "_W" 1.5 "")
+      (setq a1 (getvar "CMDACTIVE"))
+      (command '(10 0) '(10 5) "")
+      (list a1 (getvar "CMDACTIVE") (cdr (assoc 90 (entget (entlast)))))
+    `);
+    assert(r.formatted === '(1 0 3)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2437-PLINE-SPLITCALL-WIDTH', 'Split-call PLINE width trailing empty string stays CMDACTIVE=1'));
+
+  test('Ref:DeepIter2438', 'Token-by-token split-call DRAWORDER moves selection to Back and resets CMDACTIVE to 0', async () => {
+    const r = await evalStr(`
+      (setq l1 (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 10 0 0))))
+      (setq l2 (entmakex '((0 . "LINE") (8 . "0") (10 0 5 0) (11 10 5 0))))
+      (setq ss (ssadd l2))
+      (foreach tok (list "_.DRAWORDER" ss "" "_B") (command tok))
+      (list (getvar "CMDACTIVE") (not (null (entget l2))))
+    `);
+    assert(r.formatted === '(0 T)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2438-DRAWORDER-TOKEN-SPLITCALL', 'Token-by-token split-call DRAWORDER _B'));
+
+  test('Ref:DeepIter2439', 'Nested (command "_.PLINE" p0 (while ... (command pt))) closes PLINE on trailing NIL from while loop', async () => {
+    const r = await evalStr(`
+      (setq i 0)
+      (command "_.PLINE" '(0 0)
+        (while (< i 3)
+          (setq i (1+ i))
+          (command (list (* i 5.0) 0.0))
+        )
+      )
+      (list (getvar "CMDACTIVE") (cdr (assoc 0 (entget (entlast)))) (cdr (assoc 90 (entget (entlast)))))
+    `);
+    assert(r.formatted === '(0 "LWPOLYLINE" 4)', `Got ${r.formatted}`);
+  }, ref('GUID-ITER2439-PLINE-NESTED-WHILE-NIL', 'Trailing NIL from nested while closes PLINE cleanly'));
 }

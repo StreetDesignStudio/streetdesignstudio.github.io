@@ -231,9 +231,12 @@ export class Evaluator {
               const prevBuf = this._nestedCmdBuf;
               this._nestedCmdBuf = buf;
               try {
-                for (const ae of argExprs) {
+                for (let ai = 0; ai < argExprs.length; ai++) {
+                  const ae = argExprs[ai];
                   if (hasNestedCmd(ae)) {
-                    await this.evalNode(ae);
+                    const nv = await this.evalNode(ae);
+                    // In AutoCAD, a trailing (while/foreach/if ... (command ...)) returning NIL feeds NIL to close the outer command
+                    if (ai === argExprs.length - 1 && isNil(nv)) buf.push(NIL);
                   } else {
                     buf.push(await this.evalNode(ae));
                   }

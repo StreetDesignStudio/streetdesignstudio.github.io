@@ -5,7 +5,7 @@
  * Plain ES module, zero DOM or Node dependencies.
  */
 import {
-  NIL, T_SYM, isNil, isNum, pointToJs, jsToPoint, makeReal, makeStr, makePickset, makeVlaObject, arrayToList, formatLisp, LispError, UnsupportedError, CancelError
+  NIL, T_SYM, isNil, isNum, pointToJs, jsToPoint, makeReal, makeStr, makeEname, makePickset, makeVlaObject, arrayToList, formatLisp, LispError, UnsupportedError, CancelError
 } from './types.mjs';
 import { fireReactors } from './reactors.mjs';
 import {
@@ -82,12 +82,56 @@ function consumePointArg(db, args, idxRef) {
     if (wcs) db.setSysvar('LASTPOINT', wcsToUcs(wcs, db.getUcs(), false));
     return wcs;
   }
-  if (a.tag === 'STR' && a.value.includes(',')) {
-    const nums = a.value.split(',').map(Number);
-    if (nums.every(Number.isFinite)) {
-      const ucsPt = [nums[0], nums[1], nums[2] || 0];
-      db.setSysvar('LASTPOINT', ucsPt);
-      return ucsToWcs(ucsPt, db.getUcs(), false);
+  if (a.tag === 'STR') {
+    const raw = a.value.trim();
+    const ucs = db.getUcs();
+    const parseAngRad = (angTok) => {
+      const s = angTok.trim().toLowerCase();
+      if (s.endsWith('r')) {
+        const v = parseFloat(s.slice(0, -1));
+        return Number.isFinite(v) ? v : NaN;
+      }
+      if (s.endsWith('g')) {
+        const v = parseFloat(s.slice(0, -1));
+        return Number.isFinite(v) ? (v * Math.PI) / 200 : NaN;
+      }
+      const v = parseFloat(s);
+      return Number.isFinite(v) ? (v * Math.PI) / 180 : NaN;
+    };
+    if (raw === '@') {
+      const lp = db.getSysvar('LASTPOINT') || [0, 0, 0];
+      const ucsPt = [lp[0] || 0, lp[1] || 0, lp[2] || 0];
+      return ucsToWcs(ucsPt, ucs, false);
+    }
+    const isRel = raw.startsWith('@');
+    const isWcs = !isRel && raw.startsWith('*');
+    const body = (isRel || isWcs) ? raw.slice(1).trim() : raw;
+    if (body.includes('<') && !body.includes(',')) {
+      const parts = body.split('<');
+      if (parts.length === 2) {
+        const dist = parseFloat(parts[0]);
+        const angRad = parseAngRad(parts[1]);
+        if (Number.isFinite(dist) && Number.isFinite(angRad)) {
+          const base = isRel ? (db.getSysvar('LASTPOINT') || [0, 0, 0]) : [0, 0, 0];
+          const ucsPt = [base[0] + dist * Math.cos(angRad), base[1] + dist * Math.sin(angRad), base[2] || 0];
+          db.setSysvar('LASTPOINT', ucsPt);
+          return isWcs ? ucsPt : ucsToWcs(ucsPt, ucs, false);
+        }
+      }
+    }
+    if (body.includes(',')) {
+      const nums = body.split(',').map(Number);
+      if (nums.length >= 2 && nums.every(Number.isFinite)) {
+        if (isWcs) {
+          const wcsPt = [nums[0], nums[1], nums[2] || 0];
+          db.setSysvar('LASTPOINT', wcsToUcs(wcsPt, ucs, false));
+          return wcsPt;
+        }
+        const base = isRel ? (db.getSysvar('LASTPOINT') || [0, 0, 0]) : [0, 0, 0];
+        const ucsPt = [base[0] + nums[0], base[1] + nums[1], (base[2] || 0) + (nums[2] || 0)];
+        db.setSysvar('LASTPOINT', ucsPt);
+        return ucsToWcs(ucsPt, ucs, false);
+      }
     }
   }
   return null;
@@ -120,6 +164,16 @@ function collectEntityIdsFromArgs(db, args, idxRef) {
       } else if (t === 'P' || t === 'PREVIOUS') {
         for (const id of db.previousSelection) if (!ids.includes(id)) ids.push(id);
         idxRef.i++;
+      } else if (t === 'W' || t === 'WINDOW' || t === 'C' || t === 'CROSSING') {
+        const crossing = t === 'C' || t === 'CROSSING';
+        idxRef.i++;
+        const p1 = consumePointArg(db, args, idxRef);
+        const p2 = consumePointArg(db, args, idxRef);
+        if (p1 && p2) {
+          for (const e of db.getTopLevelEntities()) {
+            if (!e.deleted && !ids.includes(e.id) && entityInBox(e, p1, p2, crossing, db)) ids.push(e.id);
+          }
+        }
       } else {
         break;
       }
@@ -683,15 +737,21 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
   // Resolve any PAUSE ("\\") tokens via host prompt FIRST so (while (> (getvar "CMDACTIVE") 0) (command pause)) works!
   const peekCmdTok = rawArgs?.[0]?.tag === 'STR' ? normToken(rawArgs[0]) : (session.activeCommand?.name || '');
   const isSelectCmd = peekCmdTok === 'SELECT' || peekCmdTok === 'PSELECT';
+  const SINGLE_PICK_CMDS = new Set(['DIVIDE', 'MEASURE', 'OFFSET', 'LENGTHEN', 'PEDIT', 'BREAK']);
+  const MULTI_PICK_CMDS = new Set(['ERASE', 'MOVE', 'COPY', 'ROTATE', 'SCALE', 'MIRROR', 'EXPLODE', 'CHPROP', 'CHANGE']);
   const resolvedArgs = [];
   for (let ri = 0; ri < (rawArgs || []).length; ri++) {
     const a = rawArgs[ri];
     if (isPause(a)) {
       const prevTok = ri > 0 && rawArgs[ri - 1]?.tag === 'STR' ? normToken(rawArgs[ri - 1]) : '';
-      const expectsSelect = isSelectCmd && !['W', 'C', 'WP', 'CP', 'F', 'FENCE', 'B', 'BOX'].includes(prevTok);
+      const expectsSelect = (isSelectCmd && !['W', 'C', 'WP', 'CP', 'F', 'FENCE', 'B', 'BOX'].includes(prevTok))
+        || (ri === 1 && MULTI_PICK_CMDS.has(peekCmdTok));
+      const expectsEntsel = !expectsSelect && ri === 1 && SINGLE_PICK_CMDS.has(peekCmdTok);
       const resp = expectsSelect
         ? await session.host.prompt({ kind: 'SSGET', prompt: 'Select objects: ' })
-        : await session.host.prompt({ kind: 'GETPOINT', prompt: 'Specify point or value: ' });
+        : expectsEntsel
+          ? await session.host.prompt({ kind: 'ENTSEL', prompt: `Select object to ${peekCmdTok.toLowerCase()}: ` })
+          : await session.host.prompt({ kind: 'GETPOINT', prompt: 'Specify point or value: ' });
       if (resp?.cancelled) {
         session.activeCommand = null;
         session.pendingVplayer = false;
@@ -702,6 +762,13 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         if (resp?.ids && resp.ids.length > 0) resolvedArgs.push(makePickset(resp.ids));
         else if (Array.isArray(resp) && resp.length > 0 && typeof resp[0] === 'number') resolvedArgs.push(makePickset(resp));
         else resolvedArgs.push(makeStr(''));
+      } else if (expectsEntsel) {
+        if (resp?.id !== undefined) {
+          const pt = Array.isArray(resp.point) ? jsToPoint(resp.point) : jsToPoint([0, 0, 0]);
+          resolvedArgs.push(arrayToList([makeEname(resp.id), pt]));
+        } else {
+          resolvedArgs.push(makeStr(''));
+        }
       } else if (Array.isArray(resp)) resolvedArgs.push(jsToPoint(resp));
       else if (resp?.point) resolvedArgs.push(jsToPoint(resp.point));
       else if (typeof resp === 'number') resolvedArgs.push(makeReal(resp));
@@ -736,11 +803,52 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       return isCmdf ? T_SYM : NIL;
     }
+    if (session.activeCommand.name === 'DRAWORDER') {
+      session.activeCommand.args.push(...resolvedArgs);
+      const aAll = session.activeCommand.args;
+      const eIdx = aAll.findIndex(isEmptyStr);
+      let isClose = false;
+      if (eIdx >= 0 && eIdx + 1 < aAll.length) {
+        const opt = normToken(aAll[eIdx + 1]);
+        if (opt === 'F' || opt === 'FRONT' || opt === 'B' || opt === 'BACK') isClose = true;
+        else if ((opt === 'A' || opt === 'ABOVE' || opt === 'U' || opt === 'UNDER') && aAll.slice(eIdx + 2).some(isEmptyStr)) isClose = true;
+      }
+      if (isClose) {
+        const fullArgs = session.activeCommand.args;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return executeNativeCommand(session, [makeStr('_.DRAWORDER'), ...fullArgs], isCmdf);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
+    if (session.activeCommand.name === '-HATCH') {
+      session.activeCommand.args.push(...resolvedArgs);
+      const aAll = session.activeCommand.args;
+      const sIdx = aAll.findIndex(x => x?.tag === 'STR' && (normToken(x) === 'S' || normToken(x) === 'SELECT'));
+      let isClose = false;
+      if (sIdx >= 0) {
+        const emptiesAfterS = aAll.slice(sIdx + 1).filter(isEmptyStr).length;
+        isClose = emptiesAfterS >= 2;
+      } else {
+        const last = resolvedArgs[resolvedArgs.length - 1];
+        isClose = isEmptyStr(last) && aAll.some(x => x?.tag === 'CONS' && isNum(x.car));
+      }
+      if (isClose) {
+        const fullArgs = session.activeCommand.args;
+        session.activeCommand = null;
+        db.setSysvar('CMDACTIVE', 0);
+        return executeNativeCommand(session, [makeStr('_.-HATCH'), ...fullArgs], isCmdf);
+      }
+      return isCmdf ? T_SYM : NIL;
+    }
     if (session.activeCommand.name === '3DPOLY' || session.activeCommand.name === 'PLINE' || session.activeCommand.name === 'LINE' || session.activeCommand.name === 'SPLINE' || session.activeCommand.name === 'LEADER' || session.activeCommand.name === 'QLEADER') {
       const cmdNm = session.activeCommand.name;
       session.activeCommand.args.push(...resolvedArgs);
       const last = resolvedArgs[resolvedArgs.length - 1];
-      const isClose = isEmptyStr(last) ||
+      const allA = session.activeCommand.args;
+      const trailingEmptyIsWidthEnd = cmdNm === 'PLINE' && isEmptyStr(last) && allA.length >= 3 &&
+        allA[allA.length - 3]?.tag === 'STR' && ['W', 'WIDTH', 'H', 'HALFWIDTH'].includes(normToken(allA[allA.length - 3]));
+      const isClose = (!trailingEmptyIsWidthEnd && (isEmptyStr(last) || isNil(last))) ||
         (last?.tag === 'STR' && (normToken(last) === 'C' || normToken(last) === 'CLOSE')) ||
         ((cmdNm === 'LEADER' || cmdNm === 'QLEADER') && resolvedArgs.some(isEmptyStr));
       if (isClose) {
@@ -1026,6 +1134,27 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
   const cmdName = LOCALIZED_COMMAND_ALIASES[rawCmdName] || rawCmdName;
   const args = resolvedArgs.slice(1);
   const idx = { i: 0 };
+  const CHAINABLE_NEXT_CMDS = new Set([
+    'LINE', 'PLINE', '3DPOLY', 'CIRCLE', 'ARC', 'RECTANG', 'RECTANGLE', 'POLYGON', 'ELLIPSE', 'SPLINE', 'POINT', 'DONUT',
+    'TEXT', 'DTEXT', 'MTEXT', '-MTEXT', 'LEADER', 'QLEADER', 'MLEADER', 'HATCH', '-HATCH', 'BHATCH', 'BOUNDARY', '-BOUNDARY',
+    'ERASE', 'MOVE', 'COPY', 'ROTATE', 'SCALE', 'MIRROR', 'OFFSET', 'TRIM', 'EXTEND', 'FILLET', 'CHAMFER', 'BREAK', 'JOIN',
+    'EXPLODE', 'PEDIT', 'CHPROP', 'CHANGE', 'ARRAY', '-ARRAY', 'DIVIDE', 'MEASURE', 'ALIGN', 'STRETCH', 'LENGTHEN', 'MATCHPROP',
+    'LAYER', '-LAYER', 'LA', '-LA', 'UCS', 'ZOOM', 'PAN', 'REGEN', 'REGENALL', 'REDRAW', 'UNDO', 'U', 'VIEW', '-VIEW',
+    'BLOCK', '-BLOCK', 'INSERT', '-INSERT', 'PURGE', '-PURGE', 'DRAWORDER', 'COLOR', '-COLOR', 'OSNAP', '-OSNAP', 'SETVAR',
+    'QSAVE', 'AREA', 'DIST', 'REGION', 'UNION', 'SUBTRACT', 'INTERSECT'
+  ]);
+  const isChainableCmdArg = (a) => {
+    if (a?.tag !== 'STR' || isEmptyStr(a)) return false;
+    const raw = normToken(a).replace(/^\++/, '');
+    const canon = LOCALIZED_COMMAND_ALIASES[raw] || raw;
+    return CHAINABLE_NEXT_CMDS.has(canon);
+  };
+  const chainIfNextCmd = async () => {
+    if (idx.i < args.length && !session.activeCommand && !session.pendingVplayer && isChainableCmdArg(args[idx.i])) {
+      return executeNativeCommand(session, args.slice(idx.i), isCmdf);
+    }
+    return isCmdf ? T_SYM : NIL;
+  };
 
   if (db.getSysvar('CMDECHO') !== 0) {
     session.print(`\nCommand: ${first.tag === 'STR' ? first.value : formatLisp(first)}`);
@@ -1062,6 +1191,16 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     db.setSysvar('CMDACTIVE', 1);
     return isCmdf ? T_SYM : NIL;
   }
+  if (cmdName === 'DRAWORDER' && args.length === 0) {
+    session.activeCommand = { name: 'DRAWORDER', args: [] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
+  if ((cmdName === 'HATCH' || cmdName === '-HATCH' || cmdName === 'BHATCH') && args.length === 0) {
+    session.activeCommand = { name: '-HATCH', args: [] };
+    db.setSysvar('CMDACTIVE', 1);
+    return isCmdf ? T_SYM : NIL;
+  }
   if ((cmdName === '3DPOLY' || cmdName === 'PLINE' || cmdName === 'LINE' || cmdName === 'SPLINE' || cmdName === 'LEADER' || cmdName === 'QLEADER') && args.length === 0) {
     session.activeCommand = { name: cmdName, args: [] };
     db.setSysvar('CMDACTIVE', 1);
@@ -1072,13 +1211,14 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     const lastTok = normToken(lastArg);
     const trailingEmptyIsWidthEnd = cmdName === 'PLINE' && isEmptyStr(lastArg) && args.length >= 3 &&
       args[args.length - 3]?.tag === 'STR' && ['W', 'WIDTH', 'H', 'HALFWIDTH'].includes(normToken(args[args.length - 3]));
-    const hasCloseOrEnd = (!trailingEmptyIsWidthEnd && isEmptyStr(lastArg)) || lastTok === 'C' || lastTok === 'CLOSE';
+    const hasChainedFollowup = args.some((a, k) => k > 0 && isChainableCmdArg(a) && (isEmptyStr(args[k - 1]) || isNil(args[k - 1]) || ['C', 'CLOSE'].includes(normToken(args[k - 1]))));
+    const hasCloseOrEnd = hasChainedFollowup || (!trailingEmptyIsWidthEnd && (isEmptyStr(lastArg) || isNil(lastArg))) || lastTok === 'C' || lastTok === 'CLOSE';
     const ptCount = args.filter(a => a?.tag === 'CONS' && isNum(a.car)).length;
     const endsWithPendingOpt = cmdName === 'PLINE' && (
       trailingEmptyIsWidthEnd ||
       (lastArg?.tag === 'STR' && ['A', 'ARC', 'L', 'LINE', 'W', 'WIDTH', 'H', 'HALFWIDTH', 'S', 'SECOND', 'R', 'RADIUS', 'D', 'DIRECTION', 'CE', 'CENTER'].includes(lastTok))
     );
-    if (!hasCloseOrEnd && (ptCount < 2 || endsWithPendingOpt)) {
+    if (!hasCloseOrEnd && (cmdName === 'PLINE' || ptCount < 2 || endsWithPendingOpt)) {
       session.activeCommand = { name: cmdName, args: [...args] };
       db.setSysvar('CMDACTIVE', 1);
       return isCmdf ? T_SYM : NIL;
@@ -1475,7 +1615,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     }
 
     case 'UNDO': {
-      const a0 = args[0];
+      const a0 = args[idx.i++];
       const sub = normToken(a0);
       if (sub === 'G' || sub === 'GR' || sub === 'GRO' || sub === 'GROU' || sub === 'GROUP' || sub === 'BE' || sub === 'BEG' || sub === 'BEGI' || sub === 'BEGIN') {
         db.beginUndoGroup();
@@ -1486,12 +1626,13 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       } else if (sub === 'B' || sub === 'BA' || sub === 'BAC' || sub === 'BACK') {
         db.undoToMark();
       } else if (sub === 'A' || sub === 'AU' || sub === 'AUT' || sub === 'AUTO' || sub === 'C' || sub === 'CO' || sub === 'CON' || sub === 'CONT' || sub === 'CONTR' || sub === 'CONTRO' || sub === 'CONTROL') {
-        // UNDO Auto / Control mode options (kept enabled in emulator)
+        // Consume sub-option (e.g. "ON"/"OFF"/"All"/"None"/"One") if present and not a chained command
+        if (idx.i < args.length && !isChainableCmdArg(args[idx.i])) idx.i++;
       } else if (isNum(a0) || /^\d+$/.test(sub)) {
         const cnt = Math.max(1, Math.trunc(isNum(a0) ? a0.value : parseInt(sub, 10)));
         for (let k = 0; k < cnt; k++) db.undoLast();
       }
-      return isCmdf ? T_SYM : NIL;
+      return chainIfNextCmd();
     }
 
     case 'ZOOM': {
@@ -1580,7 +1721,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
     }
     case 'REGEN':
     case 'REGENALL': {
-      return isCmdf ? T_SYM : NIL;
+      return chainIfNextCmd();
     }
 
     case 'DIMREGEN': {
@@ -2228,7 +2369,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       // Autodesk AutoCAD Reference: EXPLODE sets the Previous ("_P") selection set to the newly created exploded objects
       db.previousSelection = allPieces;
-      return isCmdf ? T_SYM : NIL;
+      return chainIfNextCmd();
     }
 
     case 'ERASE': {
@@ -2242,7 +2383,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         }
       }
       if (erased.length) db.lastErasedIds = erased;
-      return isCmdf ? T_SYM : NIL;
+      return chainIfNextCmd();
     }
 
     case 'OOPS': {
@@ -2354,10 +2495,25 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case '-VIEW':
     case 'VIEW': {
+      const VIEW_PRESETS = {
+        TOP: [0, 0, 1], BOTTOM: [0, 0, -1], FRONT: [0, -1, 0], BACK: [0, 1, 0],
+        LEFT: [-1, 0, 0], RIGHT: [1, 0, 0],
+        SWISO: [-1, -1, 1], SEISO: [1, -1, 1], NEISO: [1, 1, 1], NWISO: [-1, 1, 1]
+      };
       const opt = normToken(args[idx.i++]);
       if (opt === 'S' || opt === 'SAVE') {
         const name = args[idx.i++]?.value || 'V1';
         db.ensureViewRecord(name, db.getSysvar('VIEWCTR'), db.getSysvar('VIEWSIZE'), db.getSysvar('VIEWSIZE') * 1.5);
+      } else if (opt === 'W' || opt === 'WINDOW') {
+        const name = args[idx.i++]?.value || 'V1';
+        const p1 = consumePointArg(db, args, idx);
+        const p2 = consumePointArg(db, args, idx);
+        if (p1 && p2) {
+          const ctr = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, ((p1[2] || 0) + (p2[2] || 0)) / 2];
+          const w = Math.max(1e-6, Math.abs(p2[0] - p1[0]));
+          const h = Math.max(1e-6, Math.abs(p2[1] - p1[1]));
+          db.ensureViewRecord(name, ctr, h, w);
+        }
       } else if (opt === 'R' || opt === 'RESTORE') {
         const name = args[idx.i++]?.value || '';
         const rec = db.tables.VIEW.get(name.toUpperCase());
@@ -2368,8 +2524,15 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       } else if (opt === 'D' || opt === 'DELETE') {
         const name = args[idx.i++]?.value || '';
         db.tables.VIEW.delete(name.toUpperCase());
+      } else if (opt === 'O' || opt === 'ORTHOGRAPHIC') {
+        const sub = normToken(args[idx.i++]);
+        const subMap = { T: 'TOP', TOP: 'TOP', B: 'BOTTOM', BOTTOM: 'BOTTOM', F: 'FRONT', FRONT: 'FRONT', BA: 'BACK', BACK: 'BACK', L: 'LEFT', LEFT: 'LEFT', R: 'RIGHT', RIGHT: 'RIGHT' };
+        const dir = VIEW_PRESETS[subMap[sub] || sub];
+        if (dir) db.setSysvar('VIEWDIR', [...dir]);
+      } else if (VIEW_PRESETS[opt]) {
+        db.setSysvar('VIEWDIR', [...VIEW_PRESETS[opt]]);
       }
-      return isCmdf ? T_SYM : NIL;
+      return chainIfNextCmd();
     }
 
     case '-LA':
@@ -3537,7 +3700,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         chain.push(next);
         prev = next;
       }
-      return isCmdf ? T_SYM : NIL;
+      if (idx.i < args.length && (isEmptyStr(args[idx.i]) || isNil(args[idx.i]))) idx.i++;
+      return chainIfNextCmd();
     }
 
     case 'PLINE': {
@@ -3578,7 +3742,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         while (diff < -Math.PI) diff += TWO_PI;
         return Math.tan(diff / 2);
       };
-      while (verts.length > 0 && idx.i < args.length && !isEmptyStr(args[idx.i])) {
+      while (verts.length > 0 && idx.i < args.length && !isEmptyStr(args[idx.i]) && !isNil(args[idx.i])) {
         if (args[idx.i]?.tag === 'STR') {
           const tok = normToken(args[idx.i]);
           if (tok === 'C' || tok === 'CLOSE' || tok === 'CL') { idx.i++; closed = true; break; }
@@ -3627,7 +3791,25 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             }
             continue;
           }
-          if (tok === 'A' || tok === 'ARC') { idx.i++; arcMode = true; continue; }
+          if (!arcMode && (tok === 'A' || tok === 'ARC')) { idx.i++; arcMode = true; continue; }
+          if (arcMode && (tok === 'A' || tok === 'ANGLE')) {
+            idx.i++;
+            const angDeg = readNumOpt();
+            const pEnd = consumePointArg(db, args, idx);
+            if (pEnd) {
+              const prev = verts[verts.length - 1];
+              const rad = (angDeg * Math.PI) / 180;
+              const clamped = Math.max(-TWO_PI + 1e-4, Math.min(TWO_PI - 1e-4, rad));
+              prev.bulge = Math.tan(clamped / 4);
+              prev.sw = curSw; prev.ew = curEw;
+              const chordAng = Math.atan2(pEnd[1] - prev.pt[1], pEnd[0] - prev.pt[0]);
+              const endAng = chordAng + 2 * Math.atan(prev.bulge);
+              lastDir = [Math.cos(endAng), Math.sin(endAng)];
+              curSw = curEw;
+              verts.push({ pt: pEnd, sw: curSw, ew: curEw, bulge: 0 });
+            }
+            continue;
+          }
           if (tok === 'L' || tok === 'LINE') { idx.i++; arcMode = false; continue; }
           if (arcMode && (tok === 'S' || tok === 'SECOND')) {
             idx.i++;
@@ -3680,7 +3862,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         }
         db.addEntity(pairs);
       }
-      return isCmdf ? T_SYM : NIL;
+      if (idx.i < args.length && (isEmptyStr(args[idx.i]) || isNil(args[idx.i]))) idx.i++;
+      return chainIfNextCmd();
     }
 
     case 'C':
@@ -3802,7 +3985,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         }
       }
       db.addEntity([[0, 'CIRCLE'], [8, lay], [10, c], [40, r]]);
-      return isCmdf ? T_SYM : NIL;
+      return chainIfNextCmd();
     }
 
     case 'ARC': {
@@ -4010,12 +4193,19 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         pairs.push([90, 4], [10, toW(x0, y0)], [10, toW(x1, y0)], [10, toW(x1, y1)], [10, toW(x0, y1)]);
       }
       db.addEntity(pairs);
-      return isCmdf ? T_SYM : NIL;
+      return chainIfNextCmd();
     }
 
     case 'POLYGON': {
       const lay = db.getSysvar('CLAYER') || '0';
-      const sides = Math.max(3, isNum(args[idx.i]) ? Math.trunc(args[idx.i++].value) : 6);
+      const defaultSides = Math.max(3, Math.trunc(Number(db.getSysvar('POLYSIDES')) || 4));
+      let sides = defaultSides;
+      if (idx.i < args.length && isNum(args[idx.i])) {
+        sides = Math.max(3, Math.min(1024, Math.trunc(args[idx.i++].value)));
+        db.setSysvar('POLYSIDES', sides);
+      } else if (idx.i < args.length && args[idx.i]?.tag === 'STR' && args[idx.i].value.trim() === '') {
+        idx.i++;
+      }
       if (idx.i < args.length && args[idx.i]?.tag === 'STR' && normToken(args[idx.i]).startsWith('E')) {
         idx.i++;
         const e1 = consumePointArg(db, args, idx) || [0, 0, 0];
@@ -4210,7 +4400,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         for (const p of pts) pairs.push([10, p]);
         db.addEntity(pairs);
       }
-      return isCmdf ? T_SYM : NIL;
+      if (idx.i < args.length && (isEmptyStr(args[idx.i]) || isNil(args[idx.i]))) idx.i++;
+      return chainIfNextCmd();
     }
 
     case 'POINT': {
@@ -4264,7 +4455,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
       }
       const str = idx.i < args.length && args[idx.i]?.tag === 'STR' ? args[idx.i++].value : '';
       db.addEntity([[0, 'TEXT'], [8, lay], [7, styleName], [10, p], [11, p2], [40, h], [50, rotDeg * Math.PI / 180], [72, jH], [73, jV], [1, str]]);
-      return isCmdf ? T_SYM : NIL;
+      return chainIfNextCmd();
     }
 
     case 'MTEXT':
@@ -5162,7 +5353,12 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         const a = args[idx.i];
         if (a?.tag === 'ENAME') { ent = db.getEntityById(a.id); idx.i++; }
         else if (a?.tag === 'CONS' && a.car?.tag === 'ENAME') { ent = db.getEntityById(a.car.id); idx.i++; }
-        else break;
+        else if (a?.tag === 'STR' && (normToken(a) === 'L' || normToken(a) === 'LAST')) { ent = db.entlast(); idx.i++; }
+        else {
+          const pickPt = consumePointArg(db, args, idx);
+          if (!pickPt) break;
+          ent = findNearestEntityToPoint(db, pickPt);
+        }
         const sidePt = consumePointArg(db, args, idx);
         if (ent && !ent.deleted) {
           const et = getDxfValue(ent.dxf, 0);
@@ -5217,7 +5413,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           }
         }
       }
-      return isCmdf ? T_SYM : NIL;
+      if (idx.i < args.length && (isEmptyStr(args[idx.i]) || isNil(args[idx.i]))) idx.i++;
+      return chainIfNextCmd();
     }
 
     case 'TRIM': {
@@ -5381,15 +5578,23 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         if (idx.i >= args.length) return null;
         const a = args[idx.i];
         if (a?.tag === 'STR' && a.value === '') { idx.i++; return null; }
-        idx.i++;
-        if (a?.tag === 'ENAME') return { ent: db.getEntityById(a.id), pickPt: null };
+        if (isChainableCmdArg(a)) return null;
+        if (a?.tag === 'STR' && (normToken(a) === 'L' || normToken(a) === 'LAST')) {
+          idx.i++;
+          return { ent: db.entlast(), pickPt: null };
+        }
+        if (a?.tag === 'ENAME') { idx.i++; return { ent: db.getEntityById(a.id), pickPt: null }; }
         if (a?.tag === 'CONS' && a.car?.tag === 'ENAME') {
+          idx.i++;
           let pickPt = null;
           if (a.cdr?.tag === 'CONS' && a.cdr.car?.tag === 'CONS') {
             try { pickPt = ucsToWcs(pointToJs(a.cdr.car), ucs, false); } catch { pickPt = null; }
           }
           return { ent: db.getEntityById(a.car.id), pickPt };
         }
+        const pickPt = consumePointArg(db, args, idx);
+        if (pickPt) return { ent: findNearestEntityToPoint(db, pickPt), pickPt };
+        idx.i++;
         return null;
       };
       const pickKeptEndpoint = (p0, p1, ip, pickPt) => {
@@ -5489,7 +5694,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             db.modified = true;
           }
         }
-        return isCmdf ? T_SYM : NIL;
+        return chainIfNextCmd();
       }
       do {
         consumeOptions();
@@ -5499,7 +5704,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         if (!p2) break;
         doSingleFillet(p1, p2);
       } while (multipleMode && idx.i < args.length);
-      return isCmdf ? T_SYM : NIL;
+      return chainIfNextCmd();
     }
 
     case 'CHAMFER': {
@@ -5553,15 +5758,23 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         if (idx.i >= args.length) return null;
         const a = args[idx.i];
         if (a?.tag === 'STR' && a.value === '') { idx.i++; return null; }
-        idx.i++;
-        if (a?.tag === 'ENAME') return { ent: db.getEntityById(a.id), pickPt: null };
+        if (isChainableCmdArg(a)) return null;
+        if (a?.tag === 'STR' && (normToken(a) === 'L' || normToken(a) === 'LAST')) {
+          idx.i++;
+          return { ent: db.entlast(), pickPt: null };
+        }
+        if (a?.tag === 'ENAME') { idx.i++; return { ent: db.getEntityById(a.id), pickPt: null }; }
         if (a?.tag === 'CONS' && a.car?.tag === 'ENAME') {
+          idx.i++;
           let pickPt = null;
           if (a.cdr?.tag === 'CONS' && a.cdr.car?.tag === 'CONS') {
             try { pickPt = ucsToWcs(pointToJs(a.cdr.car), ucs, false); } catch { pickPt = null; }
           }
           return { ent: db.getEntityById(a.car.id), pickPt };
         }
+        const pickPt = consumePointArg(db, args, idx);
+        if (pickPt) return { ent: findNearestEntityToPoint(db, pickPt), pickPt };
+        idx.i++;
         return null;
       };
       const pickKeptEndpoint = (p0, p1, ip, pickPt) => {
@@ -5857,6 +6070,7 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             for (let d = param; d < totalLen - 1e-9; d += param) dists.push(d);
           }
         }
+        const createdIds = [];
         for (const d of dists) {
           const u = curveParamAtDist(ent, d, db);
           if (u === null) continue;
@@ -5867,11 +6081,15 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
               const drv = curveFirstDeriv(ent, u, db);
               if (drv && Math.hypot(drv[0], drv[1]) > 1e-12) rot = normAngle(Math.atan2(drv[1], drv[0]));
             }
-            db.addEntity([[0, 'INSERT'], [8, lay], [2, blockName], [10, pt], [41, 1.0], [42, 1.0], [43, 1.0], [50, rot]]);
+            const ins = db.addEntity([[0, 'INSERT'], [8, lay], [2, blockName], [10, pt], [41, 1.0], [42, 1.0], [43, 1.0], [50, rot]]);
+            if (ins) createdIds.push(ins.id);
           } else {
-            db.addEntity([[0, 'POINT'], [8, lay], [10, pt]]);
+            const pEnt = db.addEntity([[0, 'POINT'], [8, lay], [10, pt]]);
+            if (pEnt) createdIds.push(pEnt.id);
           }
         }
+        // Autodesk AutoCAD Reference: DIVIDE and MEASURE place created POINT/INSERT objects in the Previous selection set
+        if (createdIds.length > 0) db.previousSelection = createdIds;
       }
       return isCmdf ? T_SYM : NIL;
     }
@@ -6807,7 +7025,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         for (const p of pts) pairs.push([10, [p[0], p[1], p[2] || 0]]);
         db.addEntity(pairs);
       }
-      return isCmdf ? T_SYM : NIL;
+      if (idx.i < args.length && (isEmptyStr(args[idx.i]) || isNil(args[idx.i]))) idx.i++;
+      return chainIfNextCmd();
     }
 
     case 'TABLESTYLE':
@@ -8162,7 +8381,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         for (const p of pts) pairs.push([11, p]);
         db.addEntity(pairs);
       }
-      return isCmdf ? T_SYM : NIL;
+      if (idx.i < args.length && (isEmptyStr(args[idx.i]) || isNil(args[idx.i]))) idx.i++;
+      return chainIfNextCmd();
     }
 
     case '-REVCLOUD':
@@ -8219,7 +8439,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
         for (const p of vpts) { pairs.push([10, p]); pairs.push([42, 0.5206]); }
         db.addEntity(pairs);
       }
-      return isCmdf ? T_SYM : NIL;
+      if (idx.i < args.length && (isEmptyStr(args[idx.i]) || isNil(args[idx.i]))) idx.i++;
+      return chainIfNextCmd();
     }
 
     case 'LWEIGHT':
