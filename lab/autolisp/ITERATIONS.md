@@ -1215,3 +1215,18 @@ Following the independent Round 2 review, the engine, test suite, mutator, patch
   - Built `lab/sds-lisp-library/` (`18,597` total listed = `130` SDS first + `18,467` community -> `15,043` folded rows, `493.6 KB` initial load `< 1 MB`, `80.08 MB` total, `37` separated SDS / permissive / GPL-family task ZIPs with `LICENCES.txt`).
   - Live Browser QA (`1440×900` Light & `390×844` Dark, host-verified on `http://127.0.0.1:4173`): caught and fixed missing `.sr-only` utility CSS + `ARRAYQSELECT` / `EXPLAYALL` SDS task classification; final verification passed with `0` console/page/network errors, `0 px` horizontal overflow, `47.6 px` mobile header, `9/9` automated library checks PASS (`verify-library.mjs`), and `0` public-safety violations.
 - **Part 4 (Hour 39 `previousSelection` Held-Out Check):** `1,793/2,706 (66.26%)` with `previousSelection` vs `1,768/2,706 (65.34%)` without files proven only by `previousSelection` (`25` files, `0.92` pp).
+
+
+
+## Pass 52 (Hour 52 — **SDS Public AutoLISP Library R2 Recheck (`READY_R2`)**: 19 Multi-Author Collection Repos & 18 Flagged Files to `LINK`, Compact `465.3 KB` Gzipped CAD Search Index, Zero `Test Lab` Links, Phone-First Layout & 3-Count Strip)
+
+- **Licence & Safety Audit Hardening (`audit-licences.mjs`):**
+  - Added `REPO_DENYLIST` (`barrelvoyage410/CIVIL3D-CUSTOM-PROGRAM-COLLECTION`), all R2 named third-party signatures (`Tony Hotchkiss`, `Tom Rothstein`, `RJP`, `Tee Square Graphics`, `Highflybird`, `David M. Stein`, `Alaa Abdel-Wahab`, `HasanCAD`, `Manusoft / Owen Wengerd`), multi-language `Autor:`/`Auteur:` author detection, bare North American phone numbers, raw/escaped UNC server paths (`\\\\server\\share`), and the `>= 3` distinct named authors/copyright holders collection-repo rule.
+  - Moved **19** multi-author repos as a whole to `LINK` and caught all `18/18` flagged single files naturally (`0` fallback hits to `FILE_ID_DENYLIST`): `HOST=2,877` (`2,360` permissive + `517` GPL-family), `LINK=15,590`, `67` unused licence files pruned.
+- **Compact `< 1 MB` Search Index & CAD Synonym Ranking (`search-core.mjs`, `build-library.mjs`, `app.mjs`):**
+  - Replaced `13.6 MB` JSON shards with ONE gzipped search index `data/search-index.json.gz` (**`465.3 KB` compressed**) decoded via native `DecompressionStream('gzip')` + `251` small on-demand detail pages (`data/pages/p-*.json`).
+  - Added CAD compound word splitting, drafting synonym groups, rare-domain `functionsUsed` indexing, and tiered ranking (`exact command > single-command match > multi-command match > filename/name > description > functionsUsed`). `"viewport freeze"` now matches `1` SDS (`VPLAYFRZ`) + `18` community rows ranked `#1 VPFREEZE`, `#2 FREEZETOVPFREEZE`, `#3 @FREEZE_MAP`; `"external reference"` matches `287` community rows; `"polyline"` matches `2,342`.
+- **UI & Phone Layout (`index.html`, `style.css`, `app.mjs`, Browser QA `final_step_36.png`):**
+  - Removed all `Test Lab` / `Try in Test Lab` links and added `SDS AutoLISP commands` (`/cad/autolisp/`).
+  - Placed search box and task tabs directly under the title, before the shortened 3-count strip (`18,597 listed`, `3,007 hosted here`, `15,590 linked`) and visible third-party notice, keeping `AutoCAD: not run` on every card.
+  - Verification: **`12/12` PASS** (`verify-library.mjs`: initial load `315.9 KB`, `search-index.json.gz` `465.3 KB`, total `44.02 MB`), `check-public-safety.mjs` (`0` violations), Browser QA at `1440×900` Light and `390×844` Dark (`0` console/page/network errors, `0 px` overflow, `47.6 px` mobile header, exact phone Y-order `h1 57.6 < #qInput 166.5 < #taskTabs 317.3 < #statsStrip 375.7 < .lib-notice 413.75`).

@@ -1,29 +1,20 @@
-# SDS AutoLISP Test Lab & Public LISP Library — Resume Checkpoint (Hour 51 / Public Library READY)
+# SDS AutoLISP Test Lab & Public LISP Library — Resume Checkpoint (Hour 52 / Public Library READY_R2)
 
 - **Branch:** `antigravity/autolisp-test-lab` (merged `origin/main` `a4684544` at `cb1a2d00`; `core.autocrlf = false`; local commits ONLY — never invoke `git push`)
 - **Bundle:** `lab-hour.bundle` at repository root (listed in `.git/info/exclude`, generated from `origin/main..antigravity/autolisp-test-lab`)
-- **SDS Public LISP Library (`lab/sds-lisp-library/READY.json`) — COMPLETE & VERIFIED:**
-  - **Brief saved:** `lab/sds-lisp-library/BRIEF.md`
-  - **Part 1 — Multi-Source Collection (`collection-report.json`):**
-    - Converged cleanly across 3 full passes (`18,251 → 18,452` Pass 1 [`+1.101%`], `→ 18,464` Pass 2 [`+0.065%`], `→ 18,467` Pass 3 [`+0.016%`]; **two consecutive full passes `< 1.0%`**).
-    - **Lee Mac (`www.lee-mac.com`):** Diagnosed `robots.txt` `Disallow: /lisp/`; respected strictly with `0` `/lisp/` fetches, politely indexing all **`164`** standalone programs from allowed HTML pages as `LINK`-only metadata (`emulatorStatus: "NOT RUN"`).
-    - **GitLab (`gitlab.com`):** Upgraded to full pagination + `?license=true`; discovered `205` projects (`24` files already in manifest from `58` earlier projects), then respected GitLab's unauthenticated `HTTP 429` (`Retry-After: 3600`) without sign-in or bypass.
-    - **SourceForge (`sourceforge.net`):** Added `16` AutoLISP projects via `/directory/` + `/rest/p/` (`LINK`-only for archive/package distributions, zero binary downloads).
-    - **Codeberg & Bitbucket & Forums:** Honestly skipped & documented (`codeberg.org`: `robots.txt` disallows `/api/` & `/explore/*?*`, HTTP `429`, JS anti-bot gate; `bitbucket.org`: global `/2.0/repositories` HTTP `404`; `theswamp.org` / `cadtutor.net`: login wall / `ai-train=no`; `cadcorner.ca`: timeout; `cadtips.cadalyst.com`: HTTP `404`).
-  - **Part 2 — Strict Per-File Licence & Safety Audit (`licence-audit-report.json`):**
-    - Checked all `536` candidate HOST repositories against real upstream `LICENSE`/`COPYING` files (`532` confirmed and saved unmodified under `lab/sds-lisp-library/licences/`, `4` rejected).
-    - Audited every individual file for contradicting headers, third-party AutoLISP attributions (`250` Lee Mac, `113` Autodesk, `31` gileCAD, `261` differing author/company headers, `54` all-rights-reserved/multi-language notices), Windows/Unix user paths (`70`), personal emails (`47`), secrets, and malware.
-    - Final forensic check on all `4,739` `HOST` files: `0` rights notices, `0` unmatched corporate copyrights, `0` forum copies.
-    - Enriched canonical `lab/autolisp/corpus/manifest.json` (preserving all existing fields + adding `licence`, `licenceClass`, `licenceReason`, `licenceFile`, `copyrightLine`, `sourceCommit`, `emulatorStatus`, `emulatorReason`): **`4,739` `HOST`** (`4,018` permissive + `721` GPL-family) and **`13,728` `LINK`**.
-    - 4-way parallel emulator evaluation populated all `18,467` community entries: **`9,005` `PASS`**, **`2,696` `FAIL`**, **`3,333` `UNSUPPORTED`**, **`3,433` `NOT RUN`** (`180` uncached robots/archive + `3,253` helper libraries with 0 `C:*` commands).
-  - **Part 3 — Static Public Library (`lab/sds-lisp-library/index.html`):**
-    - Reproducible static builder (`scripts/build-library.mjs`): **`18,597` total files listed** (`130` SDS first with `SDS` badge + `18,467` community -> `15,043` folded rows with `3,424` near-duplicates folded into expandable version lists), 13 task categories, neutral one-line descriptions (zero `LINK` code/comments anywhere), unmodified `HOST` files + licence files, `37` downloadable task ZIPs with `LICENCES.txt` (strictly separating SDS, permissive, and GPL-family packs).
-    - **Initial load:** **`493.6 KB` (`0.482 MB < 1 MB`)**; total library footprint: **`80.08 MB`**.
-    - **Automated tests (`tests/verify-library.mjs`):** **`9/9 PASS`** + `check-public-safety.mjs` (`0` violations).
-    - **Live Browser QA (`1440×900` Light & `390×844` Dark):** `0` console errors, `0` page errors, `0` failed requests, `0 px` horizontal overflow, `47.6 px` single-row phone header, `.sr-only` hidden cleanly, honest labels (`Emulator: passed`, `AutoCAD: not run`), visible third-party notice + GitHub Issues removal link.
-  - **Part 4 — Open Question on Hour 39 `previousSelection` Scoring (`part4-prevsel-scoring.json`):**
-    - Held-out split (`3,655` files, `2,706` with `C:*` commands):
-      - **With `previousSelection` proof:** **`1,793 / 2,706` (`66.26%`)**
-      - **Without files proven only by `previousSelection`:** **`1,768 / 2,706` (`65.34%`)**
-      - **Proven solely by changed `previousSelection`:** **`25` files (`0.92` pp)**
-- **Next Step:** Hand off to Claude for final licence recheck and publishing via `lab/sds-lisp-library/READY.json`.
+- **SDS Public LISP Library R2 (`lab/sds-lisp-library/READY.json`, `status: "READY_R2"`) — ALL 7 RECHECK ITEMS CLOSED & VERIFIED:**
+  1. **Whole repo to LINK:** `barrelvoyage410/CIVIL3D-CUSTOM-PROGRAM-COLLECTION` (`331` files, `0` HOST remaining) added to `REPO_DENYLIST` and also caught by the multi-author collection rule.
+  2. **18 flagged single files to LINK:** All `18/18` moved to `LINK` — caught naturally by the new general rules (`0` fallback hits to `FILE_ID_DENYLIST`).
+  3. **Permanent audit rules + Multi-author collection repos (`audit-licences.mjs`):**
+     - Added named third-party signatures (`Tony Hotchkiss`, `Tom Rothstein`, `RJP`, `Tee Square Graphics`, `Highflybird`, `David M. Stein`, `Alaa Abdel-Wahab`, `HasanCAD`, `Manusoft / Owen Wengerd`), multi-language `Autor:`/`Auteur:` author detection, North American phone numbers anywhere in a file, raw & LISP-escaped UNC server paths (`\\\\server\\share`), `REPO_DENYLIST`, and the **`>= 3` distinct named authors/copyright holders moves the entire repo to `LINK`** rule.
+     - **19 collection repos moved as a whole to `LINK`:** `tedyee114/LISPs`, `luiz-marcio-faria-de-aquino-viana/AUTOINSTALL`, `barrelvoyage410/CIVIL3D-CUSTOM-PROGRAM-COLLECTION`, `atlisp-org/packages`, `Aggio-Labs/AggioCad.bundle`, `dtgoitia/civil-autolisp`, `jiraiya78/maa-autolisp`, `MichaelShaffer-ATC/AutoLISP-ANS`, `lendres/CAD-Support-Files`, `nobodybusiness/lisp-backup`, `opendcl/OpenDCL`, `lendres/Lisp-Source-Files`, `hawstom/freeland`, `jordanrobot/AutocadUtilities`, `doctorRaz/drzTools`, `nextestudios/cadnorma-mac`, `eurochriskelly/cadder`, `septicad207/SeptiCAD-Maine`, `MainlyColors/Autolisp-Scripts-for-work`.
+     - Updated manifest counts: **`2,877` community `HOST`** (`2,360` permissive + `517` GPL-family), **`15,590` `LINK`**, `67` unused licence files pruned.
+  4. **Zero `Test Lab` links + `/cad/autolisp/` back-link:** Removed every `Test Lab` and `Try in Test Lab` reference (`0` remaining); added `SDS AutoLISP commands` linking to `/cad/autolisp/` in header, mobile drawer, and footer.
+  5. **Smart CAD Search & Compact `< 1 MB` Compressed Index (`search-core.mjs`, `data/search-index.json.gz`, `data/pages/p-*.json`):**
+     - Replaced `13.6 MB` JSON shards with ONE gzipped search index (**`465.3 KB` compressed**, `< 1 MB`) decoded in-browser via `DecompressionStream('gzip')`, plus `251` small on-demand detail pages (`60` rows/page) loaded ONLY for visible rows.
+     - Drafting synonyms (`freeze/frz`, `viewport/vp`, `xref/external reference`, `polyline/pline`, `dimension/dim`, `attribute/att`, `layer/lay`, `text/txt/mtext`, `block/blk`, `rotate/rot`, etc.), CAD compound word splitting (`VPLAYFRZ`, `VPFREEZE`, `FREEZETOVPFREEZE`), `functionsUsed` rare-domain keywords, and ranking (`exact command > single-command match > multi-command match > filename/name > description > functionsUsed`).
+     - Live verified results: `"viewport freeze"` finds **`1` SDS (`VPLAYFRZ`) + `18` community rows** ranked `#1 VPFREEZE`, `#2 FREEZETOVPFREEZE`, `#3 @FREEZE_MAP`; `"external reference"` finds `10` SDS + `287` community rows; `"polyline"` finds `2,342` community rows.
+  6. **Phone-First Layout & Short 3-Count Strip:** Ordered `h1 title -> search/filters (#qInput) -> task tabs (#taskTabs) -> 3 counts (#statsStrip: "18,597 listed", "3,007 hosted here", "15,590 linked") -> visible third-party notice (.lib-notice)`.
+  7. **Visible Notice & Honest Labels:** Third-party notice + GitHub Issues removal link remain clearly visible; every card shows `AutoCAD: not run`.
+- **Verification:** `12/12` automated checks PASS (`verify-library.mjs`: initial load `315.9 KB`, `search-index.json.gz` `465.3 KB`, total `44.02 MB`), `check-public-safety.mjs` (`0` violations), Browser QA Desktop `1440×900` Light & Phone `390×844` Dark (`0` errors, `0 px` overflow, `47.6 px` mobile header, live `search-index.json.gz` + on-demand pages confirmed).
+- **Next Step:** Hand off `lab/sds-lisp-library/READY.json` (`status: "READY_R2"`) for Claude's final recheck and publish.
