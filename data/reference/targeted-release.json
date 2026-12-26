@@ -1,14 +1,14 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "7aa6c60e1d9aace87a215b333eaef14d029083d9",
-  "purpose": "Add four verified Oregon City street-name, hardware, and signing-note DWGs to the original OC500 ZIP catalog. Link exact issued standalone PDFs and parent pages and retain the lettering, speed selection, full plot, DXF, and AutoCAD holds.",
+  "baseline_commit": "b1f012c62b713a177a9557b5741715963b5d391e",
+  "purpose": "Index the historical Seattle 2023 500 Series archive as one record with 35 original DWGs and their exact issued pages. Preserve the working DXF, plot and native AutoCAD holds.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-oregon-city.json",
+        "public/js/west-seattle-500-2023.json",
         "public/js/west.js"
       ]
     },
@@ -19,7 +19,7 @@
     {
       "type": "state_pages",
       "expected_pages": 87,
-      "expected_records": 7518,
+      "expected_records": 7519,
       "minimum_sidebar_pages": 0
     },
     {
@@ -29,40 +29,44 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "4c4f40df5769de858c699918461c64cb3a082dd5f689b2d9780c6410d73ebd6f",
-      "after": "99bf07b693a987a0137069e9d7ffca55e0ed83c3b672fe98f4d7936c274f8618"
+      "before": "99bf07b693a987a0137069e9d7ffca55e0ed83c3b672fe98f4d7936c274f8618",
+      "after": "3ee5ee350c245bea1b26639dc0068afd7184833305bc84be888b5f946247ee4e"
     },
     "data/reference/pagefind-release.json": {
-      "before": "6db3c9fa0ce9ecd74abbfe1303f2bbfbcc5ece8c48f3f1abe9a9aa4cd90032dc",
-      "after": "dd21a0556a76941e6bcd92e049212de412b3493eed8005d435d11b0786d709cb"
+      "before": "dd21a0556a76941e6bcd92e049212de412b3493eed8005d435d11b0786d709cb",
+      "after": "e907657fc4ba1b64c11913c430ee66533fbe2c27838efc4e5dd5a6ae54653070"
     },
     "data/reference/targeted-release.json": {
-      "before": "ecc4acc25331aee1e36a94d34e1cca2c7d2d4e6975dcaabfe2dafdb56a2a03e4",
+      "before": "562195e9290363aa8656144b7d7c49951985cc26778ed6464a6fa5f7a1a38e26",
       "after": "$manifest"
     },
+    "pipeline/build_state_pages.py": {
+      "before": "c8c278b3121bdd254a0e13fc9b3371ac5a6e16f193594ad974ab964743807a59",
+      "after": "dc85e7b5b80f22e4af9178a57128ca878a421f0ead69e4fb5b9eb57a43eca7c8"
+    },
     "pipeline/test_state_pages.py": {
-      "before": "99bf611ddad6c846a8a802639df8b62575644bb02c6bed8ba1f1eb79595135d5",
-      "after": "9d7e9096a6d1eb0118c4bedf4e18c16088db20723f3cddafcd70abc642ce7498"
+      "before": "9d7e9096a6d1eb0118c4bedf4e18c16088db20723f3cddafcd70abc642ce7498",
+      "after": "498814e208c4f3208b117bafcc118723b375fcce2b67b419f4e9b1984635ae51"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "e2da153bc6c09396db24540ee901a95e2e4573ac528792caffacfed1a7a6ad72",
-      "after": "fe5dc44fb02a8af05d4c6471d4e5dee3c5ff1dd536a429eb64e2317172279c47"
+      "before": "fe5dc44fb02a8af05d4c6471d4e5dee3c5ff1dd536a429eb64e2317172279c47",
+      "after": "f3dd89164721c4163e54ec19693e122d58df7744d43b226f9ea9a670cccee2e9"
     },
     "pipeline/test_west.mjs": {
-      "before": "0f583c2e3675c4824b6f62af43361efb05a1fcaabde2742bca6a7b093bf09627",
-      "after": "d4047c7554957bf1cb4ba3e9ee9cec1481fd2fb429f802aa7ded15c2a378b5bf"
+      "before": "d4047c7554957bf1cb4ba3e9ee9cec1481fd2fb429f802aa7ded15c2a378b5bf",
+      "after": "c23acc3e7a219ebb934a0f16ae47877655b8c03c5e9bfbfc97a0224b9b5d65aa"
     },
     "public/js/library.js": {
-      "before": "2f166ae5bd86fec38a07d6d56009e1541dd487b1a4ae83d3c537e7141ffc553e",
-      "after": "3421c712ee3b3884c1819bd30092df6caeba6d1642c1a12dacf98cfe8a51e3fe"
+      "before": "3421c712ee3b3884c1819bd30092df6caeba6d1642c1a12dacf98cfe8a51e3fe",
+      "after": "7afa342b6e6a41e2c22009cab2ecdd8d3f910f6e04c60a05c0c26c7c1c0e489e"
     },
-    "public/js/west-oregon-city.json": {
-      "before": "9c415b889ba50be5176bdac8fa4095a2a5063df56c86ae4b233e23addb630d11",
-      "after": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f"
+    "public/js/west-seattle-500-2023.json": {
+      "before": null,
+      "after": "1d5a8a6b27e942701359ddf3571b8a351d683cfefa5343eb4083e95614529776"
     },
     "public/js/west.js": {
-      "before": "14460761c128fe611a20d7ff23b71916de19249ded4c10a108f0cb8f2d8fdddd",
-      "after": "f9650ca32c281dbc6f8ea9ba78e711687195a00e4f3c8e78efcfb77f0487f91f"
+      "before": "f9650ca32c281dbc6f8ea9ba78e711687195a00e4f3c8e78efcfb77f0487f91f",
+      "after": "056a21b3e988c9853e2c585e8a89227dc19ce6aa3681bc12c1463f1f37e84d1c"
     }
   },
   "source_inputs": {
@@ -80,13 +84,14 @@
     "public/js/west-wsdot-k801002.json": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec",
     "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
     "public/js/sign-editor.js": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6",
-    "pipeline/build_state_pages.py": "c8c278b3121bdd254a0e13fc9b3371ac5a6e16f193594ad974ab964743807a59",
-    "pipeline/state_parity.py": "a5d48eb5a663a178979833651539bda80be6f134726b9e72a7b29fd682c1be32"
+    "pipeline/state_parity.py": "a5d48eb5a663a178979833651539bda80be6f134726b9e72a7b29fd682c1be32",
+    "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f"
   },
   "verification": {
-    "agency": "Oregon City OC521 and OC522 revision 1, plus OC523 and OC524. Standalone PDFs match the issued OC500 set at pages 24–27. Prior OC508/510 native members remain byte-identical.",
-    "browser": "Chromium 149 passed exact source recovery, original navigation thumbnails and mutation rejection for four newly indexed members. Both existing detail members’ identities and the single ZIP save key remain intact.",
-    "native_autocad": "NOT RUN. Full diagnostic plots and the derived DXFs remain held. The issued Series B lettering and OC522 speed applicability are unresolved for automatic selection."
+    "area": "Historical Seattle 2023 signalization and lighting archive. This is not 2026 drawing coverage.",
+    "source": "City-issued 500-Series ZIP and the corresponding original-edition Seattle Standard Plans PDF. Each of the 35 original AC1032 DWGs has an issued page, byte count and SHA-256.",
+    "browser": "Prior isolated candidate tests verified the original bytes and embedded navigation thumbnails, exact SP525 download, altered-file rejection, and withheld working DXF. Successor deployment verification is pending.",
+    "native_autocad": "NOT RUN. Full plots and working DXFs remain withheld."
   },
-  "checksum": "35e127db0163debfd7a8610e23788c06a53bc3456f26d25406a32daf756e066a"
+  "checksum": "9750f3a90f044cfeb8c6499c2cd9fd4aa0cbbbe3ce9e1a650292a1abf48d8749"
 }

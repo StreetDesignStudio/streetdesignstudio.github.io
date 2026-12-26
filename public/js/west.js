@@ -37,6 +37,11 @@
     mode='saved';units.value='';reset('',true);
   });
   const absolute=url=>url?new URL(url,location.href).href:'';
+  function archivePage(pdf,page){
+    const url=new URL(pdf);
+    url.hash='page='+page;
+    return url.href;
+  }
   // Header values describe the file only. Never apply an automatic scale factor.
   const direct=r=>hasCAD(r)&&r.cad.format==='DWG';
   // ZIP is the container, not its native CAD format. Prefer an explicit
@@ -166,11 +171,21 @@
       (Object.entries(types).map(([type,count])=>type+' '+count).join(', ')||'no inventoried paper records'));
     if(layouts.length)box.append(make('small','Paper layouts · '+layouts.join(' / ')));
     const context=q.sheetContext;
-    if(context)box.append(make('small','Sheet context · '+[
-      context.publishedPdf,context.drawingSpace+' space',
-      context.completePublishedApprovalTitleBlock?'published approval/title block present':'published approval/title block not present',
-      context.pairedPdfRequired?'paired PDF required':''
-    ].filter(Boolean).join(' · ')));
+    if(context){
+      const approval=context.completePublishedApprovalTitleBlock;
+      box.append(make('small','Sheet context · '+[
+        context.publishedPdf,context.drawingSpace+' space',
+        approval===true?'published approval/title block present':approval===false?'published approval/title block not present':'',
+        context.pairedPdfRequired?'paired PDF required':''
+      ].filter(Boolean).join(' · ')));
+      if(context.plotStatus)box.append(make('small','Full plot · '+context.plotStatus));
+      if(r.pdf&&context.citedSheets?.length){
+        const references=make('div','');
+        references.append(make('b','Cited sheets from the same edition'));
+        for(const {code,page} of context.citedSheets)references.append(link('SP '+code,archivePage(r.pdf,page)));
+        box.append(references);
+      }
+    }
     if(q.headlessInspection)box.append(make('small','Headless inspection · '+q.headlessInspection.status+
       (q.headlessInspection.decoder?' · '+q.headlessInspection.decoder:'')+
       (Number.isFinite(q.headlessInspection.workerLayerCount)?' · '+q.headlessInspection.workerLayerCount+' worker layers':'')));
@@ -517,13 +532,13 @@
   // Saved selections point to the enclosing archive. No ZIP is unpacked here.
   const memberRows=new Map(),seattle2023=new Map();
   function archiveSheet(parent,m){
-    const pdf=new URL(parent.pdf);pdf.hash='page='+m.page;
+    const pdf=archivePage(parent.pdf,m.page);
     return {agency:parent.agency,category:parent.category,state:parent.state,
       edition:m.date+' · '+parent.edition,sourceUrl:parent.sourceUrl,guide:parent.guide,
-      code:m.code,title:m.title,spec:m.spec,page:m.page,date:m.date,sheetNote:m.sheetNote,member:m.member,url:pdf.href,pdf:pdf.href,archive:parent,
+      code:m.code,title:m.title,spec:m.spec,page:m.page,date:m.date,sheetNote:m.sheetNote,member:m.member,url:pdf,pdf,archive:parent,
       contextNote:m.contextNote,dependencyEvidence:m.dependencyEvidence,
       cad:{format:'DWG',sha256:m.sha256,bytes:m.bytes,version:m.version,insunits:m.insunits,
-        insbase:m.insbase,hatchDigest:m.hatchDigest,hatchNote:m.hatchNote,exportHold:m.exportHold,
+        insbase:m.insbase,hatchDigest:m.hatchDigest,hatchNote:m.hatchNote,exportHold:m.exportHold||parent.cad.memberExportHold,
         qa:m.qa,note:[parent.cad.note,m.spec,m.sheetNote,m.revision].filter(Boolean).join(' ')},revision:m.revision};
   }
   function archiveList(parent,body){
@@ -547,8 +562,8 @@
         const row=make('div','');
         row.append(link(sheet.code+' · '+sheet.title,sheet.pdf),make('small',sheet.member.join(' / ')));
         if(sheet.cad.hatchNote)row.append(make('small',sheet.cad.hatchNote));
-        if(sheet.cad.exportHold)row.append(make('strong',sheet.cad.exportHold));
-        if(sheet.spec)row.append(make('small','Page '+sheet.page+' · '+sheet.date+' · '+unitLabel(sheet.cad)+' · '+sheet.spec));
+        if(sheet.cad.exportHold&&sheet.cad.exportHold!==parent.cad.memberExportHold)row.append(make('strong',sheet.cad.exportHold));
+        if(sheet.page)row.append(make('small',['Page '+sheet.page,sheet.date,unitLabel(sheet.cad),sheet.spec].filter(Boolean).join(' · ')));
         if(sheet.sheetNote)row.append(make('small',sheet.sheetNote));
         if(sheet.revision)row.append(link('Revised sheet · July 2024',sheet.revision));
         showContext(row,sheet);
@@ -715,6 +730,7 @@
       const actions=make('div','');
       actions.append(make('small',[r.category,r.format,r.sheetHash?'PDF check':''].filter(Boolean).join('  ·  ')));
       if(r.sourceUrl&&r.sourceUrl!==r.url)actions.append(link('Agency index',r.sourceUrl));
+      for(const source of r.sourceLinks||[])actions.append(link(source.label,source.url));
       if(r.guide){actions.append(link('Design guide',r.guide));body.append(make('small','Template · Adapt to site conditions before use.'))}
       if(r.localUrl)actions.prepend(link(r.cad?.sds?'View in SDS':'View sheet',r.localUrl));
       if(hasCAD(r))cadActions(r,body,actions);
@@ -761,11 +777,12 @@
   }
   async function load(){
     try{
-      const [res,oak,sfpuc,seattle,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,oregonCity]=await Promise.all([
+      const [res,oak,sfpuc,seattle,seattle500,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,oregonCity]=await Promise.all([
         fetch('/js/west-index.json?v=1d35c27c3f9e'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c'),
+        fetch('/js/west-seattle-500-2023.json?v=1d5a8a6b27e9'),
         fetch('/js/west-portland-sw305.json?v=3bea9bbed3c9'),
         fetch('/js/west-wsdot-m201004.json?v=dd9bf125b923'),
         fetch('/js/west-wsdot-k801002.json?v=26f2412cf51d'),
@@ -774,15 +791,15 @@
         fetch('/js/west-pierce-pcg11.json?v=1842f4edaaf8'),
         fetch('/js/west-oregon-city.json?v=f7403c5022a3')
       ]);
-      if(![res,oak,sfpuc,seattle,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,oregonCity].every(response=>response.ok))throw Error();
-      const [baseRows,oakRows,sfpucRows,evidence,portlandEvidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,washingtonCounty6111Evidence,piercePCG11Evidence,oregonCityRows]=await Promise.all([
-        res.json(),oak.json(),sfpuc.json(),seattle.json(),portlandSW305.json(),wsdotM201004.json(),wsdotK801002.json(),beaverton2086.json(),washingtonCounty6111.json(),piercePCG11.json(),oregonCity.json()
+      if(![res,oak,sfpuc,seattle,seattle500,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,oregonCity].every(response=>response.ok))throw Error();
+      const [baseRows,oakRows,sfpucRows,evidence,seattle500Archive,portlandEvidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,washingtonCounty6111Evidence,piercePCG11Evidence,oregonCityRows]=await Promise.all([
+        res.json(),oak.json(),sfpuc.json(),seattle.json(),seattle500.json(),portlandSW305.json(),wsdotM201004.json(),wsdotK801002.json(),beaverton2086.json(),washingtonCounty6111.json(),piercePCG11.json(),oregonCity.json()
       ]);
       const replacements=new Map([portlandEvidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence].map(row=>[[row.agency,row.code].join('\u0000'),row]));
       for(const key of replacements.keys())if(baseRows.filter(r=>[r.agency,r.code].join('\u0000')===key).length!==1)throw Error();
       const boundedRows=baseRows.map(r=>replacements.get([r.agency,r.code].join('\u0000'))||r);
       const records=[...boundedRows,...oakRows,...sfpucRows];
-      for(const addition of [washingtonCounty6111Evidence,piercePCG11Evidence,...oregonCityRows]){
+      for(const addition of [washingtonCounty6111Evidence,piercePCG11Evidence,seattle500Archive,...oregonCityRows]){
         if(records.some(r=>r.agency===addition.agency&&r.code===addition.code))throw Error();
         records.push(addition);
       }
