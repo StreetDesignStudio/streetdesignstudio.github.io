@@ -8,6 +8,7 @@ import re
 import sys
 import tempfile
 import unittest
+from urllib.parse import urldefrag
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
@@ -91,13 +92,13 @@ class StatePagesTests(unittest.TestCase):
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7518)
+        self.assertEqual(self.model['total_records'], 7519)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
         self.assertEqual(by_code['CA']['agency_count'], 59)
         self.assertEqual(by_code['CA']['record_count'], 2905)
         self.assertEqual(by_code['WA']['agency_count'], 14)
-        self.assertEqual(by_code['WA']['record_count'], 3186)
+        self.assertEqual(by_code['WA']['record_count'], 3187)
         self.assertEqual(by_code['OR']['agency_count'], 10)
         self.assertEqual(by_code['OR']['record_count'], 1427)
         self.assertEqual(self.model['total_agencies'], 83)
@@ -218,32 +219,27 @@ class StatePagesTests(unittest.TestCase):
 
     def test_markdown_generation_preserves_provenance_and_invents_no_urls(self):
         allowed_external = set()
-        for r in self.raw:
-            for key in ('url', 'pdf', 'sourceUrl', 'guide', 'amendments'):
-                val = r.get(key)
-                if isinstance(val, str) and val.startswith(('http://', 'https://')):
-                    allowed_external.add(val)
-            cad = r.get('cad')
-            if isinstance(cad, dict) and isinstance(cad.get('url'), str) and cad['url'].startswith(('http://', 'https://')):
-                allowed_external.add(cad['url'])
+        sources = list(self.raw)
         for name in (*bsp.SUPPLEMENT_NAMES, *bsp.ADDITIVE_NAMES):
             path = ROOT / bsp.INDEX_PATH.with_name(name)
-            if not path.is_file():
-                continue
-            payload = json.loads(path.read_text(encoding='utf-8'))
-            for r in payload if isinstance(payload, list) else [payload]:
-                for key in ('url', 'pdf', 'sourceUrl'):
-                    val = r.get(key)
-                    if isinstance(val, str) and val.startswith(('http://', 'https://')):
-                        allowed_external.add(val)
-                cad = r.get('cad')
-                if isinstance(cad, dict) and isinstance(cad.get('url'), str) and cad['url'].startswith(('http://', 'https://')):
-                    allowed_external.add(cad['url'])
-                hold = r.get('referenceHold')
-                if isinstance(hold, dict):
-                    for link in hold.get('links') or []:
-                        if isinstance(link, dict) and isinstance(link.get('url'), str) and link['url'].startswith(('http://', 'https://')):
-                            allowed_external.add(link['url'])
+            if path.is_file():
+                payload = json.loads(path.read_text(encoding='utf-8'))
+                sources.extend(payload if isinstance(payload, list) else [payload])
+        for record in sources:
+            candidates = [
+                *(record.get(key) for key in ('url', 'pdf', 'sourceUrl', 'guide', 'amendments')),
+                (record.get('cad') or {}).get('url'),
+                *(link['url'] for link in record.get('sourceLinks', [])),
+                *(link['url'] for link in (record.get('referenceHold') or {}).get('links', [])),
+            ]
+            pdf = record.get('pdf')
+            if isinstance(pdf, str):
+                for member in record.get('members', []):
+                    page = member.get('page')
+                    if type(page) is int and page > 0:
+                        candidates.append(f'{urldefrag(pdf).url}#page={page}')
+            allowed_external.update(val for val in candidates if isinstance(val, str) and
+                                    val.startswith(('http://', 'https://')))
 
         with tempfile.TemporaryDirectory(prefix='sds-state-md-') as tmp:
             docs_root = Path(tmp)
@@ -270,6 +266,10 @@ class StatePagesTests(unittest.TestCase):
             seattle = (docs_root / 'states/washington/city-of-seattle/index.md').read_text(encoding='utf-8')
             self.assertIn('Amendment summary', seattle)
             self.assertIn('Archive contents (', seattle)
+            self.assertIn('Archive contents (35 drawings)', seattle)
+            self.assertIn('2023-Standard-Plans.pdf#page=251', seattle)
+            self.assertIn('525 — RECTANGULAR RAPID FLASHING BEACON</a>', seattle)
+            self.assertIn('City ZIP source', seattle)
             wsdot = (docs_root / 'states/washington/wsdot/index.md').read_text(encoding='utf-8')
             self.assertIn('G-25.10-05', wsdot)
             self.assertIn('g25.10-05_e.dwg', wsdot)
@@ -379,7 +379,7 @@ class StatePagesTests(unittest.TestCase):
 
             result = bsp.publish_targeted(ROOT, dist, write)
             self.assertEqual(result['pages_written'], 87)
-            self.assertEqual(result['total_records'], 7518)
+            self.assertEqual(result['total_records'], 7519)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.

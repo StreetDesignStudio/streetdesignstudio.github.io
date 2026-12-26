@@ -1,0 +1,2114 @@
+{
+  "agency": "City of Seattle",
+  "code": "500 Series",
+  "title": "Signalization and lighting · 35 archived DWGs",
+  "state": "WA",
+  "category": "CAD archive",
+  "region": "sea",
+  "edition": "2023 Standard Plans · original edition",
+  "keywords": [
+    "Seattle",
+    "SDOT",
+    "SPU",
+    "DWG",
+    "Signalization",
+    "Lighting",
+    "RRFB"
+  ],
+  "sourceUrl": "https://www.seattle.gov/utilities/construction-resources/standards-and-guidelines/standard-specs-and-plans/cad-drawings",
+  "url": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=239",
+  "pdf": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=239",
+  "format": "PDF",
+  "sheetHash": "99956aeabbcab0f672ec46a0b7ccf72e4ecd9cc6a31f4d01cc97c6b16419cb31",
+  "sheetBytes": 16710068,
+  "sourceLinks": [
+    {
+      "url": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=239",
+      "label": "City PDF source"
+    },
+    {
+      "url": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/500-Series.zip",
+      "label": "City ZIP source"
+    }
+  ],
+  "contextNote": "Historical 2023 edition. All 35 original DWGs match issued sheets and passed browser byte recovery and embedded-thumbnail checks. The browser decoded model and paper records. Full plot fidelity, working DXF and native AutoCAD acceptance remain open.",
+  "cad": {
+    "format": "ZIP",
+    "url": "https://web.archive.org/web/20260201075929id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/500-Series.zip",
+    "sha256": "673e104c9e3cebfa028914d2ab7cd49c824281dc40b24a5c6dd3779a4fd081a7",
+    "bytes": 30259889,
+    "note": "Archived copies of the City-issued ZIP and corresponding PDF. Download the ZIP, then extract and verify the drawing by plan number.",
+    "memberExportHold": "Working DXF withheld pending geometry and plot review. Use the original DWG."
+  },
+  "members": [
+    {
+      "code": "500a",
+      "title": "SIGNAL CONTROLLER CABINET & FOUNDATION",
+      "date": "JAN 2020",
+      "page": 239,
+      "member": [
+        "500 Series/500a SIGNAL CONTROLLER CABINET FOUNDATION.dwg"
+      ],
+      "sha256": "690f46a4fe1c008e6ffdebb9397a8706f1bd09a776b62b8cdf26c44e44b2b15c",
+      "bytes": 1147325,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 211,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1528,
+          "sha256": "e5c00031f5f89e5c6731af5223b2dee683d1ca6eccd15c6eea045fe277b132de",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 239",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 526
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "500b",
+      "title": "SIGNAL CONTROLLER FOUNDATION CONDUIT LAYOUT",
+      "date": "JAN 2020",
+      "page": 240,
+      "member": [
+        "500 Series/500b SIGNAL CONTROLLER FOUNDATION CONDUIT.dwg"
+      ],
+      "sha256": "e966c636680e2d9dfacbc0f36d1655317c3e5440dd974fdcde086a516bc2843f",
+      "bytes": 1098134,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 66,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1470,
+          "sha256": "4c88254f4e7f6da834c2c3757fce21e4c256ceab57096a00b47e2e7373d86d35",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 240",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 105,
+          "missingDictionaryReferences": 532
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "501a",
+      "title": "SERVICE CABINET FOUNDATION DETAIL",
+      "date": "JAN 2020",
+      "page": 241,
+      "member": [
+        "500 Series/501a SERVICE CABINET FOUNDATION.dwg"
+      ],
+      "sha256": "fe85382aae838140f3e1d36f82ef4b9e213ab6bf91f70b3b2158c6461a7d2926",
+      "bytes": 1110786,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 233,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1876,
+          "sha256": "1009744d8fc51a333cb674369f2e786abdbbf00ccac300b1a68f5e1fe17416a6",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 241",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 108,
+          "missingDictionaryReferences": 576
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "501b",
+      "title": "JOINT SIGNAL CONTROLLER/ SERVICE CABINET FOUNDATION DETAIL",
+      "date": "JAN 2020",
+      "page": 242,
+      "member": [
+        "500 Series/501b SIG CONTR SERVICE CAB FOUND.dwg"
+      ],
+      "sha256": "88668d1b7c8ebbd5393d61dbd1c761d05e0adfd1e15faf405299858f47124e99",
+      "bytes": 1644881,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 178,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1930,
+          "sha256": "369a827677e16acdd33d858c1fa085e23825f40588980cf63ed25f2816c5f812",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 242",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 107,
+          "missingDictionaryReferences": 615
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "510a",
+      "title": "VEHICULAR SIGNAL MOUNTING",
+      "date": "OCT 2022",
+      "page": 243,
+      "member": [
+        "500 Series/510a VEHICULAR SIGNAL MOUNTING.dwg"
+      ],
+      "sha256": "6db60b3ebcab1cd0f96918018a92479349e49eede3b48ce3c9fec2fee2f10338",
+      "bytes": 1177980,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 1099,
+        "paperRecords": 37,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 139,
+          "nonblank": true,
+          "bytes": 2015,
+          "sha256": "d08a8194e4d304b82a7338cbb79bc84f830618303b096d9cfc04a7854428461d",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 243",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 537
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "510b",
+      "title": "VEHICULAR SIGNAL MOUNTING",
+      "date": "2003",
+      "page": 244,
+      "member": [
+        "500 Series/510b VEHICULAR SIGNAL MOUNTING.dwg"
+      ],
+      "sha256": "afa5273ae1caffadc5796354f7ac502b05456875e895b4003420a3b44abb5d88",
+      "bytes": 1144807,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 363,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1475,
+          "sha256": "348641075fe0cc04b6836fe6b8c1089d20158b093ca8a0d33c6d0d0ac4c9432e",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 244",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 537
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "511",
+      "title": "SIGNAL HEAD BRACKET ASSEMBLY",
+      "date": "2003",
+      "page": 245,
+      "member": [
+        "500 Series/511 SIGNAL HEAD BRACKET ASSEMBLY.dwg"
+      ],
+      "sha256": "4c4dc1b0a210b0b1c661d9d24d3d0c07a039c5e125e375cf81e3784293071f83",
+      "bytes": 1112754,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 330,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1592,
+          "sha256": "3fa97206cd3b2a02b59dd95a8d91bb82e74572bfd00f5a6c58899bb6af7c3722",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 245",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 105,
+          "missingDictionaryReferences": 531
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "520",
+      "title": "PEDESTRIAN SIGNAL CLAMSHELL MOUNTING",
+      "date": "JAN 2020",
+      "page": 246,
+      "member": [
+        "500 Series/520 PEDESTRIAN SINGAL CLAMSHELL MOUNTING.dwg"
+      ],
+      "sha256": "0207b8ea18d5e98e8340dd52109e3a109166e7a45936b7e34ee96b5328c64113",
+      "bytes": 1105666,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 201,
+        "paperRecords": 34,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1531,
+          "sha256": "2360c27d59e26506284c52caa9967b87a32acb59270be4094065aa7e70d08efd",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 246",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 551
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "521",
+      "title": "PEDESTRIAN PUSHBUTTON POST & FOUNDATION",
+      "date": "JAN 2020",
+      "page": 247,
+      "member": [
+        "500 Series/521 PEDESTRIAN PUSHBUTTON POST & FOUNDATION.dwg"
+      ],
+      "sha256": "98cf11982bea1e97022bf91e94c061b6ac0e5932a0c1ad0d7ca31f33675016fe",
+      "bytes": 1127830,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 244,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1673,
+          "sha256": "d14e44b636bc9772ac8fef3db0d430f654e6a2ee789e0ae51fef6e91d45e13eb",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 247",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 532
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "522a",
+      "title": "ACCESSIBLE PEDESTRIAN SIGNAL (APS) PED. PUSHBUTTON ASSEM.",
+      "date": "JUL 2019",
+      "page": 248,
+      "member": [
+        "500 Series/522a PEDESTRIAN PUSHBUTTON ASSEMBLY.dwg"
+      ],
+      "sha256": "e799dceebc15377eee0b74076f5ab19727e1f28a21409a3ab2f825b29ba6c8a6",
+      "bytes": 678518,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 145,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "nonblank": true,
+          "bytes": 1651,
+          "sha256": "27b9b41a4c224d3cbac7bd2573a2c041f69d4f1f94d211cb80ee86d8850d28f2",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 248",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 526
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "522b",
+      "title": "BICYCLE PUSHBUTTON ASSEMBLY",
+      "date": "JAN 2020",
+      "page": 249,
+      "member": [
+        "500 Series/522b PEDESTRIAN PUSHBUTTON ASSEMBLY.dwg"
+      ],
+      "sha256": "042d1586afcaa016927a86ae824a47cc66bf42e53c16eb1c9a27b2ac902c0d27",
+      "bytes": 705730,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 486,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "nonblank": true,
+          "bytes": 1733,
+          "sha256": "e147eeaa5031df344084b753fb77f2fc1be1926577d1b0596936a5058de256df",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 249",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 532
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "524",
+      "title": "PEDESTAL & FOUNDATION",
+      "date": "JAN 2020",
+      "page": 250,
+      "member": [
+        "500 Series/524 PEDESTAL & FOUNDATION.dwg"
+      ],
+      "sha256": "f20abe3e9ce109b58401e6bcc91604e934d73ac67becc26b40ea638dc68aaffe",
+      "bytes": 1136760,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 375,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1875,
+          "sha256": "d5f97da3ac8409c9859271a58a1095c48e8e01b7e89b05851cfff2293693fd64",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 250",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 560
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "525",
+      "title": "RECTANGULAR RAPID FLASHING BEACON",
+      "date": "JAN 2020",
+      "page": 251,
+      "member": [
+        "500 Series/525 RECTANGULAR RAPID FLASHING BEACON.dwg"
+      ],
+      "sha256": "b1993c093beb6199bacc82fe6c09c6ac680fcde9dbc0303b1a4b7a98efd35ab2",
+      "bytes": 1143528,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "sheetNote": "Issued sheet is marked not to scale. Use its dimensions and notes when reviewing the drawing.",
+      "exportHold": "Working DXF withheld. The conversion had missing dictionary references and an independent reader failed. Use the original DWG.",
+      "qa": {
+        "profile": "seattle-sp525-2023-v1",
+        "modelRecords": 370,
+        "paperRecords": 33,
+        "layerCount": 106,
+        "paperLayouts": {
+          "RECTANGULAR RAPID FLASHING BEACON": {
+            "VIEWPORT": 3,
+            "MTEXT": 13,
+            "LWPOLYLINE": 13,
+            "HATCH": 4
+          }
+        },
+        "embeddedPreview": {
+          "format": "PNG",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY",
+          "width": 256,
+          "height": 142,
+          "bytes": 1788,
+          "sha256": "4b4911fba48838eb345bc2bfb764330c3f0d36ef4731a5c0f89d3b0844d45cf2"
+        },
+        "sheetContext": {
+          "publishedPdf": "2023 Standard Plans, page 251 of 320, January 2020 revision",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "BLOCKED · Diagnostic colors, lineweights and annotations differ from the issued plot. The drawing references COS-ROMANS-Bold.ttf and COS_Std_Plans - 2023.ctb. Both are absent from the issued ZIP.",
+          "citedSheets": [
+            {
+              "code": "524",
+              "page": 250
+            },
+            {
+              "code": "616",
+              "page": 279
+            },
+            {
+              "code": "621a",
+              "page": 281
+            }
+          ]
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 106,
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "missingDictionaryReferences": 535
+        },
+        "independentReader": {
+          "name": "libdxfrw",
+          "status": "FAIL",
+          "message": "No diagnostic DXF was produced."
+        },
+        "inspectionDxf": {
+          "outputDxfVersion": "AC1032",
+          "outputBytes": 3341596,
+          "sha256": "a85b4e3a720e226c2bde78ff9ab805cbda9794bcbd294400dfe6d81a203b3d32",
+          "auditErrors": 0,
+          "auditFixes": 537,
+          "published": false
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "PASS · original DWG only",
+          "downloadMatch": "PASS · exact SHA-256"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "530a",
+      "title": "DETECTOR LOOP LEAD-IN",
+      "date": "MAY 2016",
+      "page": 252,
+      "member": [
+        "500 Series/530A LOOP DETECTORS.dwg"
+      ],
+      "sha256": "c214a221448ce819f0ca2e8e2bafb3cc34fc83094ee49ea9b6f46c16be4efe54",
+      "bytes": 663823,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 85,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "nonblank": true,
+          "bytes": 1492,
+          "sha256": "3bf296915cd4ef977671e15c60bc93a7271635d8c77ee686cae353bdc497a900",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 252",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 542
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "530b",
+      "title": "DETECTOR LOOP DETAILS",
+      "date": "DEC 2019",
+      "page": 253,
+      "member": [
+        "500 Series/530b DETECTOR LOOP DETAILS.dwg"
+      ],
+      "sha256": "2a8161d22dc36b2e55ec06eba422e247fe36f7cce587ef5d199775558ca21419",
+      "bytes": 1140581,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 231,
+        "paperRecords": 34,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "nonblank": true,
+          "bytes": 1962,
+          "sha256": "c27a276112d3adad95172595dada3f69cf89c9d9fafc0262508c9e5e58d2359c",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 253",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 105,
+          "missingDictionaryReferences": 526
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "530c",
+      "title": "DETECTOR LOOP WIRE & SIGNAL CABLE SPLICE",
+      "date": "JAN 2017",
+      "page": 254,
+      "member": [
+        "500 Series/530c DETECTOR LOOP WIRE & SIGNAL CABLE SPLICE.dwg"
+      ],
+      "sha256": "ee36408720a2bf112ba222b617fac66cd917f6046114c043c03bf1c087bd336e",
+      "bytes": 1085910,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 86,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1270,
+          "sha256": "c62c53a6e46406753385918063948025f418b7b94b26eaf16179707d468b3f91",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 254",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 522
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "541a",
+      "title": "TRAFFIC SIGNAL POLE FOUNDATION DETAIL",
+      "date": "MAY 2021",
+      "page": 255,
+      "member": [
+        "500 Series/541a TRAFFIC SIGNAL POLE FOUND DETAIL.dwg"
+      ],
+      "sha256": "bf1697fe87dbd706c40533be8cf8063c8139b7502afc649a2d70bc5217ec6d28",
+      "bytes": 724025,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 518,
+        "paperRecords": 40,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1875,
+          "sha256": "c5b9911c0af3939cc4f26c1076cc74ed85d1ddb004a2abec4e61d6d374345072",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 255",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 98,
+          "missingDictionaryReferences": 555
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "541b",
+      "title": "STRAIN POLE FOUNDATION SCHEDULE & NOTES (TYPE T, V, X & Z)",
+      "date": "JAN 2020",
+      "page": 256,
+      "member": [
+        "500 Series/541b STRAIN POLE FOUNDATION SCHEDULE & NOTES.dwg"
+      ],
+      "sha256": "96a659ec7332178185f3c739c46d0947de3a299aac6021f9e527e56fe067144d",
+      "bytes": 1132179,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 114,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "nonblank": true,
+          "bytes": 1536,
+          "sha256": "41a9bb89254f5174d36bff350301827c2b314fa0c1eceb785cf946518541d12c",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 256",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 106,
+          "missingDictionaryReferences": 523
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "543a",
+      "title": "STREET LIGHT POLE FOUNDATIONS",
+      "date": "MAR 2021",
+      "page": 257,
+      "member": [
+        "500 Series/543a STREET LIGHT POLE FOUNDATIONS.dwg"
+      ],
+      "sha256": "44d00981b89be7af3e642bdcb74a23b87d5b19af809401961a9c3b22acad8ad1",
+      "bytes": 1151136,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 357,
+        "paperRecords": 48,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1815,
+          "sha256": "422c5a8ab6db8a9766d224fab23b6e9180a3a595b5b9d8db6cb0c2cffc6e3289",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 257",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 106,
+          "missingDictionaryReferences": 548
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "543b",
+      "title": "PEDESTRIAN STREET LIGHT POLE FOUNDATIONS",
+      "date": "MAR 2021",
+      "page": 258,
+      "member": [
+        "500 Series/543b PEDESTRIAN STREET LIGHT POLE FOUNDATIONS.dwg"
+      ],
+      "sha256": "1234ea0bc5bee4f8651bc98ffeb2dfdcc5bb736927b6ccc486730993092a4c7c",
+      "bytes": 1140313,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 328,
+        "paperRecords": 48,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "nonblank": true,
+          "bytes": 1658,
+          "sha256": "7b1e5d381dcaa779d46741d7896f63424fa15489cad05b80e5d5b2c25b03e9f4",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 258",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 105,
+          "missingDictionaryReferences": 548
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "550a",
+      "title": "HANDHOLES",
+      "date": "OCT 2022",
+      "page": 259,
+      "member": [
+        "500 Series/550A HANDHOLES.dwg"
+      ],
+      "sha256": "1d422834f4d303721ef311b258f2b6919869e47fec8a3fa471d2e135bb248b44",
+      "bytes": 1274722,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 1086,
+        "paperRecords": 36,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "nonblank": true,
+          "bytes": 2079,
+          "sha256": "6400cbb8e3f2c71c4b2d85f2f9f92862b37bf5d5dd411619b40218755e0673d2",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 259",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 105,
+          "missingDictionaryReferences": 557
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "550b",
+      "title": "HANDHOLES",
+      "date": "DEC 2013",
+      "page": 260,
+      "member": [
+        "500 Series/550B HANDHOLES.dwg"
+      ],
+      "sha256": "f7cfa9804cf5c437bad4a9b676502ac3b575b48c7583cc329b73a873dd387641",
+      "bytes": 1113824,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 323,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "nonblank": true,
+          "bytes": 1702,
+          "sha256": "9f7a383ee1cfd568a815ad0514bf767537e51e98de3cb42e390252d8d478ac29",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 260",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 536
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "550c",
+      "title": "POLYMER CONCRETE HANDHOLES",
+      "date": "APR 2017",
+      "page": 261,
+      "member": [
+        "500 Series/550c POLYMER HANDHOLES.dwg"
+      ],
+      "sha256": "b302b929cc4070e121c0decff5848af6b185ed1a4f381d54dcf3c43e25136b3f",
+      "bytes": 827481,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 873,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "nonblank": true,
+          "bytes": 1792,
+          "sha256": "015a9e32df3d7ad5917716c23190123af3d1c2d1ad58909a1c68e7efbd746afb",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 261",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 109,
+          "missingDictionaryReferences": 539
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "550d",
+      "title": "POLYMER CONCRETE HANDHOLES",
+      "date": "AUG 2013",
+      "page": 262,
+      "member": [
+        "500 Series/550d 550d POLYMER HANDHOLES.dwg"
+      ],
+      "sha256": "9d90528538c772b9dcd3bf34f461ebd7dbfa93d48f7d2b69dd95d6182785df84",
+      "bytes": 1263378,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 841,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "nonblank": true,
+          "bytes": 1515,
+          "sha256": "858ad3ea8133f9619a2c407ba01961b0b1404b4fc2113b1b90eb5ce6c606991f",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 262",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 109,
+          "missingDictionaryReferences": 526
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "562a",
+      "title": "STEEL MAST ARM POLE",
+      "date": "JAN 2020",
+      "page": 263,
+      "member": [
+        "500 Series/562A STEEL MAST ARM POLE.dwg"
+      ],
+      "sha256": "9db6459a42a3120c7456438107d401b887bfb1ed71c45871107a4914472d7ed9",
+      "bytes": 1119481,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 206,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1552,
+          "sha256": "832b8f312781b153120cc15cfb88cc4ab0e782b0299e82969bc260a5d6f5ad46",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 263",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 536
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "562b",
+      "title": "STEEL MAST ARM POLE FOUNDATION SCHEDULE & DETAIL (WITHOUT METRO TROLLEY LOADS)",
+      "date": "OCT 2022",
+      "page": 264,
+      "member": [
+        "500 Series/562B STEEL MAST ARM POLE FOUNDATION SCHEDULE & DETAIL.dwg"
+      ],
+      "sha256": "c98f20337e43bf31cc941ce66642a9d665b7e66cb810d379865d2564bfb361e5",
+      "bytes": 1176237,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 220,
+        "paperRecords": 41,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1864,
+          "sha256": "606b457d4858c3e1e6645f1976423d53598f15e5ce0f25e8f75728a949255987",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 264",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 540
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "563a",
+      "title": "MISCELLANEOUS STEEL POLE DETAILS",
+      "date": "AUG 2010",
+      "page": 265,
+      "member": [
+        "500 Series/563A MISCELLANEOUS STELL POLE DETAILS.dwg"
+      ],
+      "sha256": "f9458d962e2a00c008c654d9dc196b18b3c2d74af3bb70e61fb947a16dc87cbb",
+      "bytes": 1144876,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 340,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "nonblank": true,
+          "bytes": 1996,
+          "sha256": "ff1652fb5b57d38b66f6e669a291a6f3879c4aff384d5944a441837abbf96770",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 265",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 546
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "563b",
+      "title": "MISCELLANEOUS STEEL POLE DETAILS",
+      "date": "AUG 2010",
+      "page": 266,
+      "member": [
+        "500 Series/563b MISCELLANEOUS STEEL POLE DETAILS.dwg"
+      ],
+      "sha256": "f0fd2032ff0e7af101c9933516889e22075bc49559435071e2245e5e81238179",
+      "bytes": 1142016,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 464,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "nonblank": true,
+          "bytes": 1974,
+          "sha256": "f4d62595561e8eb052cbbdd8f0ec1ff5af14576c8b9689d5024491757707ae89",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 266",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 532
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "564",
+      "title": "TERMINAL CABINET POLE MOUNTING",
+      "date": "FEB 2016",
+      "page": 267,
+      "member": [
+        "500 Series/564 TERMINAL CABINET POLE MOUNTING.dwg"
+      ],
+      "sha256": "9fc8c4cfc355055d89a1c27ad21185f12ac4428d3ddfe4d7fb967719e7b5849a",
+      "bytes": 1065885,
+      "version": "AC1032",
+      "insunits": 0,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 545,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1802,
+          "sha256": "665311d3767f7c2ba7d9888a490f1e6debf76158191614b94d5fe81710901ac7",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 267",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 34,
+          "missingDictionaryReferences": 555
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      },
+      "contextNote": "DWG units are unset. Verify scale against an issued dimension before inserting this drawing."
+    },
+    {
+      "code": "566a",
+      "title": "STRAIN POLE DETAILS (TYPE V, X & Z POLES)",
+      "date": "JAN 2020",
+      "page": 268,
+      "member": [
+        "500 Series/566a STRAIN POLE DETAILS.dwg"
+      ],
+      "sha256": "64b7999ef0ddb257a905fc8a73f687964661741ba4eb08e9b0b47c6c45def22a",
+      "bytes": 1123200,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 269,
+        "paperRecords": 34,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1680,
+          "sha256": "81539d7181aa4bbd492452b0c07baa32d08d986ebc9919f9920e96bd39c4026a",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 268",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 545
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "566b",
+      "title": "STRAIN POLE DETAILS (TYPE V, X, & Z POLES)",
+      "date": "JAN 2020",
+      "page": 269,
+      "member": [
+        "500 Series/566b STRAIN POLE DETAILS.dwg"
+      ],
+      "sha256": "258276ae90e39c203f9ec3693cdb76c281b23fd6ebcb32c74cb9c026c48a953e",
+      "bytes": 1092701,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 2,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1290,
+          "sha256": "cb9f390ab5e42f14c55a5436192d25c7e958f4c60a9348bbe4edf3f01437ed5a",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 269",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 518
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "567a",
+      "title": "TYPE T STRAIN POLE DETAILS TRAFFIC SIGNAL ONLY",
+      "date": "JAN 2020",
+      "page": 270,
+      "member": [
+        "500 Series/567a TYPE T STRAIN POLE DETAILS TRAFFIC SIGNAL ONLY.dwg"
+      ],
+      "sha256": "b0f7db5ba58fb331009ffef5a6f5a40e2271481e5d607b8e742e8c3037b0ac60",
+      "bytes": 1145940,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 151,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1557,
+          "sha256": "103897f2c5697cd8097279f1c8a2cb0b1c60b7da00a9bc50c7703d435741e3fe",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 270",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 543
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "567b",
+      "title": "TYPE T STRAIN POLE DETAILS TRAFFIC SIGNAL ONLY",
+      "date": "JAN 2020",
+      "page": 271,
+      "member": [
+        "500 Series/567b TYPE T STRAIN POLE DETAILS.dwg"
+      ],
+      "sha256": "813bac1a684b71b059e4c90506090123a25b5e9bfe193b0c10fbc34c60b5d83e",
+      "bytes": 1126672,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 109,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1422,
+          "sha256": "0fbc4f9d07e321ae55cbec25f10751c1b24c3eb51dcb4671ae4221bdc6e7e4fb",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 271",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 105,
+          "missingDictionaryReferences": 524
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "572",
+      "title": "STEEL STREET LIGHT POLE WITH BRACKET ARM",
+      "date": "AUG 2014",
+      "page": 272,
+      "member": [
+        "500 Series/572 STEEL STREET LIGHT POLE WITH BRACKET ARM.dwg"
+      ],
+      "sha256": "db8f1bb6730eef2031d7eb549dedf3955e826a3019399ccd093c619f7ea83a86",
+      "bytes": 720797,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 228,
+        "paperRecords": 38,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1970,
+          "sha256": "55a6fec67867b4f863ebea95f289eb737532bcae3fa6db4914d0309d026e3122",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 272",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 545
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "580",
+      "title": "TRAFFIC CONDUIT RISER",
+      "date": "JUN 2018",
+      "page": 273,
+      "member": [
+        "500 Series/580 CONDUIT RISER.dwg"
+      ],
+      "sha256": "1e1d9d3253ff1bfeb2e773e8f1c3807ba4fc0d16f52eb6f1a536259ff96563a9",
+      "bytes": 1154996,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "qa": {
+        "profile": "seattle-500-series-2023-v1",
+        "modelRecords": 117,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "nonblank": true,
+          "bytes": 1484,
+          "sha256": "18a79b41994c051b1a67fb7fe686b046996bc01627a906f1e48d79e49f797934",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 273",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 545
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS · exact SHA-256 from the local ZIP member"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    }
+  ]
+}

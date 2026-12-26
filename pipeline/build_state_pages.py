@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 import re
 import unicodedata
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urldefrag, urlencode
 
 from state_parity import apply as apply_state_parity
 
@@ -28,6 +28,7 @@ ADDITIVE_NAMES = (
     'west-sfpuc-rwh.json',
     'west-washington-county-6111.json',
     'west-pierce-pcg11.json',
+    'west-seattle-500-2023.json',
     'west-oregon-city.json',
 )
 CSS_PATH = Path('public/css/state-pages.css')
@@ -544,7 +545,10 @@ def render_agency_body(state: dict, agency: dict) -> str:
             edition = (rec.get('edition') or '').strip()
             files = record_files(rec)
             fmt_tokens = ' '.join(sorted({f['kind'] for f in files}))
-            search_hay = ' '.join(filter(None, [code, title, edition, cat['name']]))
+            members = rec.get('members')
+            member_terms = (' '.join((m.get('code') or '', m.get('title') or ''))
+                            for m in (members if isinstance(members, list) else ()))
+            search_hay = ' '.join(filter(None, [code, title, edition, cat['name'], *member_terms]))
 
             title_parts = [escape(title)]
             extras = []
@@ -554,6 +558,8 @@ def render_agency_body(state: dict, agency: dict) -> str:
                 extras.append(_external_link(rec['guide'], 'Design guide'))
             if rec.get('amendments'):
                 extras.append(_external_link(rec['amendments'], 'Amendment summary'))
+            for source in rec.get('sourceLinks', []):
+                extras.append(_external_link(source['url'], source['label']))
             if extras:
                 title_parts.append(f'<div class="state-extra-links">{" · ".join(extras)}</div>')
             if rec.get('contextNote'):
@@ -597,9 +603,9 @@ def render_agency_body(state: dict, agency: dict) -> str:
                     f'<details class="state-members state-sheet-dependencies"><summary>Cited drawings ({len(dep_items)})</summary>'
                     f'<ul>{"".join(dep_items)}</ul></details>'
                 )
-            members = rec.get('members')
             if isinstance(members, list) and members:
                 member_items = []
+                parent_pdf = urldefrag(rec.get('pdf') or '').url
                 for member in members:
                     m_code = (member.get('code') or '').strip()
                     m_title = (member.get('title') or '').strip()
@@ -608,7 +614,10 @@ def render_agency_body(state: dict, agency: dict) -> str:
                         names = member.get('member') if isinstance(member.get('member'), list) else []
                         filenames = ' / '.join(str(name).strip() for name in names if str(name).strip())
                         suffix = f' <code>{escape(filenames)}</code>' if filenames else ''
-                        member_items.append(f'<li>{escape(m_label)}{suffix}</li>')
+                        page = member.get('page')
+                        label = (_external_link(f'{parent_pdf}#page={page}', m_label)
+                                 if parent_pdf and type(page) is int and page > 0 else escape(m_label))
+                        member_items.append(f'<li>{label}{suffix}</li>')
                 if member_items:
                     title_parts.append(
                         f'<details class="state-members"><summary>Archive contents ({len(member_items)} drawings)</summary>'
