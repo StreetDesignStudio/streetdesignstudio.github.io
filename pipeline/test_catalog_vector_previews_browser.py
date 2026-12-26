@@ -83,8 +83,15 @@ def run(base, chrome):
             page.goto(base + path, wait_until='domcontentloaded')
 
         goto('/signs/cad/')
-        first = page.locator('.cad-records > li:visible').first
+        # Scroll the catalog row into layout before querying its controls.
+        # Filtering by visibility first races content-visibility: auto on a cold load.
+        first = page.locator('.cad-records > li').first
+        first.scroll_into_view_if_needed()
+        assert first.is_visible()
         sign = first.locator(':scope > .cad-file-action [data-cart-select]').get_attribute('data-cart-select')
+        assert sign == 'fp-signs-block-14235'
+        download = first.locator(':scope > .cad-file-action a[download]')
+        assert download.get_attribute('href').endswith('/END-WORK-ZONE.dwg')
         check_plot(first.locator(':scope > .cad-preview'), sign)
         def check_identities(kind, selector, attribute):
             listed = page.locator(selector).evaluate_all('(nodes, attr) => nodes.map(n=>n.getAttribute(attr))',attribute)

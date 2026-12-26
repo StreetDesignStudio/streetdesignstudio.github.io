@@ -2,6 +2,25 @@
 import { parseSearchQuery, prepareSearchable, scoreSearchItem } from './search-core.mjs';
 
 const PAGE_STEP = 60;
+const JOB_ICONS = {
+  all: 'M3 3h5v5H3z M12 3h5v5h-5z M3 12h5v5H3z M12 12h5v5h-5z',
+  'clean-drawing': 'M8 12 15 3l2 2-7 9 M5 11l6 4-2 3-7-4z M5 12l-1 3',
+  'place-base-images': 'M3 4h14v12H3z M3 14l4-4 3 3 3-4 4 4 M7 7h.01',
+  xrefs: 'M9 5H4v11h8v-4 M11 3h6v8h-6z M8 8h5',
+  layers: 'M2 7l8-4 8 4-8 4z M2 10l8 4 8-4 M2 13l8 4 8-4',
+  select: 'M3 8V3h5 M12 3h5v5 M17 12v5h-5 M8 17H3v-5 M8 8h4v4H8z',
+  'edit-linework': 'M3 15l5-9 9 5 M2 14h3v3H2z M7 4h3v3H7z M15 9h3v3h-3z',
+  stationing: 'M3 15 17 5 M3 11l4 6 M8 7l4 6 M13 3l4 6',
+  'striping-curbs': 'M4 3v14 M16 3v14 M10 3v3 M10 9v2 M10 14v3',
+  'signs-blocks': 'M10 12v5 M6 17h8 M10 2l5 5-5 5-5-5z',
+  'signal-plans': 'M7 2h6a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2z M9 6h2 M9 10h2 M9 14h2',
+  'text-callouts': 'M3 4h14v8H9l-4 4v-4H3z M6 7h8 M6 9h5',
+  dimensions: 'M4 3v14 M16 3v14 M4 10h12 M2 12l4-4 M14 12l4-4',
+  'sheets-viewports': 'M3 3h14v14H3z M5 5h10v7H5z M5 15h3 M11 15h4',
+  'plot-export': 'M6 7V3h8v4 M6 13H3V7h14v6h-3 M6 11h8v6H6z M13 9h1',
+  quantities: 'M4 3h12v14H4z M7 7h6 M8 13h4 M10 11v4',
+  check: 'M3 3h14v14H3z M6 10l3 3 5-6'
+};
 
 const state = {
   data: null,
@@ -17,6 +36,9 @@ const state = {
 const els = {
   statsStrip: document.getElementById('statsStrip'),
   taskTabs: document.getElementById('taskTabs'),
+  jobPicker: document.getElementById('jobPicker'),
+  jobSelect: document.getElementById('jobSelect'),
+  jobPickerIcon: document.getElementById('jobPickerIcon'),
   jobBanner: document.getElementById('jobBanner'),
   zipBar: document.getElementById('zipBar'),
   qInput: document.getElementById('qInput'),
@@ -124,17 +146,49 @@ function renderStats() {
   els.statsStrip.innerHTML = [
     `<span class="lib-stat-pill"><strong>${fmtNum(c.totalTools)}</strong> tools</span>`,
     `<span class="lib-stat-pill"><strong>${fmtNum(c.jobs)}</strong> jobs</span>`,
-    `<span class="lib-stat-pill" title="${fmtNum(c.sdsFirstParty)} SDS suite + ${fmtNum(c.sdsRecreatedPass)} verified SDS versions"><strong>${fmtNum(c.sdsWritten)}</strong> SDS-written</span>`
+    `<span class="lib-stat-pill" title="${fmtNum(c.sdsFirstParty)} SDS suite tools and ${fmtNum(c.sdsRecreatedPass)} SDS recreations passed SDS simulation"><strong>${fmtNum(c.sdsWritten)}</strong> SDS-written</span>`
   ].join('');
 }
 
-function renderJobTabs() {
-  els.taskTabs.innerHTML = [
-    `<button type="button" class="lib-task-btn" data-job="all" aria-pressed="${state.job === 'all'}">All 16 jobs <span class="cnt">${fmtNum(state.data.counts.totalTools)}</span></button>`,
-    ...state.data.jobs.map(j =>
-      `<button type="button" class="lib-task-btn" data-job="${esc(j.id)}" aria-pressed="${state.job === j.id}" title="${esc(j.oneLine)}">${esc(j.shortLabel)} <span class="cnt">${fmtNum(j.total)}</span></button>`
-    )
-  ].join('');
+function jobIcon(id) {
+  if (!Object.hasOwn(JOB_ICONS, id)) return '';
+  return `<svg class="lib-job-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${JOB_ICONS[id]}"></path></svg>`;
+}
+
+function buildJobPicker() {
+  const jobs = [
+    {id: 'all', shortLabel: 'All 16 jobs', total: state.data.counts.totalTools},
+    ...state.data.jobs
+  ];
+  els.taskTabs.innerHTML = jobs.map(j =>
+    `<button type="button" class="lib-task-btn" data-job="${esc(j.id)}" aria-pressed="false" title="${esc(j.oneLine)}">${jobIcon(j.id)}${esc(j.shortLabel)} <span class="cnt">${fmtNum(j.total)}</span></button>`
+  ).join('');
+  if (els.jobSelect) {
+    els.jobSelect.replaceChildren(...jobs.map(j =>
+      new Option(`${j.shortLabel} · ${fmtNum(j.total)}`, j.id)
+    ));
+    els.jobPicker.hidden = false;
+    els.taskTabs.classList.add('has-mobile-picker');
+  }
+  updateJobPicker();
+}
+
+function updateJobPicker() {
+  for (const button of els.taskTabs.querySelectorAll('.lib-task-btn')) {
+    button.setAttribute('aria-pressed', String(button.dataset.job === state.job));
+  }
+  if (els.jobSelect) {
+    els.jobSelect.value = state.job;
+    els.jobPickerIcon.innerHTML = jobIcon(state.job);
+  }
+}
+
+function selectJob(job) {
+  state.job = job;
+  state.visibleLimit = PAGE_STEP;
+  updateJobPicker();
+  renderJobBannerAndZips();
+  renderResults();
 }
 
 function renderJobBannerAndZips() {
@@ -170,11 +224,15 @@ function emuBadge(t) {
   return { cls: 'notrun', label: 'Not simulated' };
 }
 
+function isPlainAutoLisp(flags) {
+  return flags && !(flags.vla || flags.dcl || flags.rx || flags.et);
+}
+
 function renderFlags(f) {
   if (!f) return '';
   const tags = [];
-  if (!f.dcl && !f.rx && !f.et) tags.push('<span class="lib-flag plain">Plain AutoLISP</span>');
-  if (f.vla) tags.push('<span class="lib-flag">VLA</span>');
+  if (isPlainAutoLisp(f)) tags.push('<span class="lib-flag plain">Plain AutoLISP</span>');
+  if (f.vla) tags.push('<span class="lib-flag">Windows ActiveX</span>');
   if (f.dcl) tags.push('<span class="lib-flag warn">DCL</span>');
   if (f.dyn) tags.push('<span class="lib-flag">Dynamic Block</span>');
   if (f.rx) tags.push('<span class="lib-flag warn">Reactors</span>');
@@ -260,7 +318,7 @@ function renderResults() {
     if (state.source === 'SAVED' && t.st !== 'SAVED') continue;
     if (state.source === 'DIRECT_LM' && !(t.st === 'DIRECT' && t.dk === 'author-site')) continue;
     if (state.source === 'DIRECT_GIT' && !(t.st === 'DIRECT' && t.dk === 'git-raw-sha')) continue;
-    if (state.plain === 'plain' && (t.flags.dcl || t.flags.rx || t.flags.et)) continue;
+    if (state.plain === 'plain' && !isPlainAutoLisp(t.flags)) continue;
 
     if (hasQuery) {
       const sc = scoreSearchItem(state.searchable[i], parsedQ);
@@ -292,7 +350,10 @@ function renderResults() {
     els.pagerBar.innerHTML = '';
   }
 
-  els.statusBar.textContent = `Showing ${fmtNum(slice.length)} of ${fmtNum(matched.length)} matching tools across 16 street-design jobs.`;
+  const jobCount = new Set(matched.map(({t}) => t.job)).size;
+  const jobLabel = jobCount === 1 ? 'job' : 'jobs';
+  const toolLabel = matched.length === 1 ? 'tool' : 'tools';
+  els.statusBar.textContent = `Showing ${fmtNum(slice.length)} of ${fmtNum(matched.length)} matching ${toolLabel} across ${fmtNum(jobCount)} street-design ${jobLabel}.`;
 }
 
 // Event delegation for 1-click commit-pinned SHA-256-verified direct downloads
@@ -340,12 +401,9 @@ function bindEvents() {
   els.taskTabs.addEventListener('click', (ev) => {
     const btn = ev.target.closest('.lib-task-btn');
     if (!btn) return;
-    state.job = btn.getAttribute('data-job') || 'all';
-    state.visibleLimit = PAGE_STEP;
-    renderJobTabs();
-    renderJobBannerAndZips();
-    renderResults();
+    selectJob(btn.dataset.job);
   });
+  els.jobSelect?.addEventListener('change', () => selectJob(els.jobSelect.value));
 
   els.toolsGrid.addEventListener('click', (ev) => {
     const btn = ev.target.closest('.js-direct-dl');
@@ -374,25 +432,22 @@ function bindEvents() {
   });
 
   els.btnReset.addEventListener('click', () => {
-    state.job = 'all';
     state.query = '';
     state.source = 'all';
     state.plain = 'all';
-    state.visibleLimit = PAGE_STEP;
     els.qInput.value = '';
     els.selSource.value = 'all';
     els.selPlain.value = 'all';
-    renderJobTabs();
-    renderJobBannerAndZips();
-    renderResults();
+    selectJob('all');
   });
 }
 
-async function boot() {
-  initThemeAndMenu();
-  bindEvents();
+async function loadCatalog(isRetry = false) {
+  const filters = [els.qInput, els.selSource, els.selPlain, els.btnReset];
+  for (const control of filters) control.disabled = true;
+  els.statusBar.textContent = 'Loading tools…';
   try {
-    const resp = await fetch('./data/curated-ui.json');
+    const resp = await fetch('./data/curated-ui.json', isRetry ? { cache: 'reload' } : undefined);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     state.data = await resp.json();
     for (const j of state.data.jobs) state.jobById.set(j.id, j);
@@ -411,12 +466,23 @@ async function boot() {
       });
     });
     renderStats();
-    renderJobTabs();
+    buildJobPicker();
     renderJobBannerAndZips();
     renderResults();
-  } catch (err) {
-    els.statusBar.textContent = `Could not load library data: ${err.message}`;
+  } catch {
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'lib-clear-btn';
+    retry.textContent = 'Retry loading tools';
+    retry.addEventListener('click', () => loadCatalog(true), { once: true });
+    els.statusBar.replaceChildren('Could not load library data. ', retry);
+    if (isRetry && document.activeElement === document.body) retry.focus();
+    return;
   }
+  for (const control of filters) control.disabled = false;
+  bindEvents();
+  if (isRetry && document.activeElement === document.body) els.qInput.focus();
 }
 
-boot();
+initThemeAndMenu();
+loadCatalog();
