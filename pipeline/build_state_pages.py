@@ -24,6 +24,7 @@ ORIGIN = 'https://streetdesignstudio.github.io'
 INDEX_PATH = Path('public/js/west-index.json')
 SUPPLEMENT_NAMES = (
     'west-wsdot-m201004.json', 'west-wsdot-k801002.json', 'west-beaverton-2086.json',
+    'west-beaverton-2303.json', 'west-beaverton-2304.json',
     'west-seattle-600-2023.json', 'west-seattle-700-2023.json',
 )
 ADDITIVE_NAMES = (

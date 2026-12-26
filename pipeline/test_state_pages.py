@@ -91,6 +91,42 @@ class StatePagesTests(unittest.TestCase):
         cls.raw = json.loads((ROOT / bsp.INDEX_PATH).read_text(encoding='utf-8'))
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
+    def test_beaverton_street_name_evidence_replaces_existing_records(self):
+        agency_name = 'City of Beaverton'
+        state = next(state for state in self.model['states'] if state['code'] == 'OR')
+        agency = next(agency for agency in state['agencies'] if agency['name'] == agency_name)
+        base = {record['code']: record for record in self.raw if record['agency'] == agency_name}
+        records = [record for category in agency['categories'] for record in category['records']]
+        page = bsp.render_agency_body(state, agency)
+        expected = (
+            ('2303', '410', 700855, '7ae1eacfba1126f7c8d570646de10d8adc69249157db4234400cf3a6f9e7fa20',
+             1340, '54e9c924bcb156b25fa2194c0053558d0aa4636c4279484a8f75e72131ff296e'),
+            ('2304', '411', 863670, 'a21c8710f02f1118af5ecde3ed3e2734889569725ca19182473156ccdd17c6e7',
+             1355, '6abd5c57b9481902075dfa3b7e1395b84fb63358087402cb2c785ed6eabb4bd4'),
+        )
+        for code, previous, pdf_bytes, pdf_hash, png_bytes, png_hash in expected:
+            [record] = [record for record in records if record['code'] == code]
+            self.assertEqual((record['sheetBytes'], record['sheetHash']), (pdf_bytes, pdf_hash))
+            self.assertEqual(record['previousDrawingNumber'], previous)
+            self.assertEqual(record['sourceUrl'], 'https://beavertonoregon.gov/2025-amended-engineering-standard-drawings')
+            self.assertEqual(record['pdf'], base[code]['pdf'])
+            cad = record['cad']
+            self.assertEqual({key: cad[key] for key in ('url', 'sha256', 'bytes', 'version', 'insunits', 'insbase')},
+                             {key: base[code]['cad'][key] for key in ('url', 'sha256', 'bytes', 'version', 'insunits', 'insbase')})
+            self.assertEqual(cad['qa']['embeddedPreview'], {
+                'format': 'PNG', 'width': 256, 'height': 118, 'bytes': png_bytes,
+                'sha256': png_hash, 'nonblank': True, 'status': 'NAVIGATION_ONLY',
+            })
+            self.assertEqual(set(cad['qa']['nativeAutoCAD'].values()), {'NOT RUN'})
+            self.assertIn('Working DXF withheld.', cad['exportHold'])
+            self.assertEqual([d['record']['code'] for d in record['_resolvedSheetDependencies']], ['2300'])
+            self.assertEqual(page.count(f'<td class="col-code">{code}</td>'), 1)
+            self.assertIn(record['pdf'], page)
+            self.assertIn(cad['url'], page)
+        self.assertIn(base['2300']['pdf'], page)
+        self.assertIn(base['2300']['cad']['url'], page)
+        self.assertIn('Post mounting assembly cited in note 7', page)
+
     def test_index_counts_and_unique_agency_routes(self):
         self.assertEqual(self.model['total_records'], 7536)
         by_code = {s['code']: s for s in self.model['states']}

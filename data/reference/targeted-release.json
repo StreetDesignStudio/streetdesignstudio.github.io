@@ -1,15 +1,15 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "8d8ec9c290ff6b8b22f45ee746de965058ad5768",
-  "purpose": "Restore exact historical Seattle 2023 600 and 700 Series DWG and issued PDF access.",
+  "baseline_commit": "b572ca19eaa35e0fe5cbff181e0451fcb440aa24",
+  "purpose": "Attach the exact current City of Beaverton amended sheets and 2300 context to existing 2303 and 2304 DWGs.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-seattle-600-2023.json",
-        "public/js/west-seattle-700-2023.json",
+        "public/js/west-beaverton-2303.json",
+        "public/js/west-beaverton-2304.json",
         "public/js/west.js"
       ]
     },
@@ -30,44 +30,48 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "7af112080497fd12843c29630adb3d24b179e5216545373382a10848fa4b5653",
-      "after": "f69b571fd409b537228bb2d73de8012460177d9954113dee52321f911d34cd6e"
+      "before": "f69b571fd409b537228bb2d73de8012460177d9954113dee52321f911d34cd6e",
+      "after": "a4ebe0bbf7a2f6b8e73daac4ef123f188fbaa0a4c16e8225e87dc32b62feba31"
     },
     "data/reference/pagefind-release.json": {
-      "before": "177fd3e898b3767918b664c71ee9b036353ae840b1553d5700f88d83eceaca57",
-      "after": "18819091052a34d8b055a4c6c3118d71f0e01d42b11797ae859c6a497b06430f"
+      "before": "18819091052a34d8b055a4c6c3118d71f0e01d42b11797ae859c6a497b06430f",
+      "after": "e2c304af080fa3fcc8b041a77193a7aa74b3fbde5c1bdfbf4f6c1eaffb06a18f"
     },
     "data/reference/targeted-release.json": {
-      "before": "98bf4ad5939ff994a89d6c0e3ce88400a601391b729b0f857a51b0056aa5bf37",
+      "before": "5e5a7cd0708007bac8b10d84464713e353e252a25464188fa9c90c4cb42c8887",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "7714d6343e809ac34b7e48b5b81194a50eda4f12a485f3454f6075d7edd00ba0",
-      "after": "cbf65c6fd71f54804536ec7f85d9cc3efa122932f5655eb20fda5741545d0307"
+      "before": "cbf65c6fd71f54804536ec7f85d9cc3efa122932f5655eb20fda5741545d0307",
+      "after": "a8d439decce5a8d5c9b0450765550f195b5dac460db589c2bbf75ff9e62d6b98"
+    },
+    "pipeline/test_state_pages.py": {
+      "before": "84c25272b7753120dd690a91e9c52bf2f5a179644cfd29c7fa669b82670e5c0f",
+      "after": "f74b2637c5a6c41bb127614998adab3779c593950666d85991fdc89d90c78d9e"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "901526964339071b4cc88e8047c016f808f63291366cfd21e588676f168a5872",
-      "after": "1696afe83418bb1bdcee0343bbd4f9886970bcd6e780d13c49703f0ca026ebe9"
+      "before": "1696afe83418bb1bdcee0343bbd4f9886970bcd6e780d13c49703f0ca026ebe9",
+      "after": "36353d89b09dd8c4ddb03978139e8d512405936d312d2e04979fad2328ffc5cf"
     },
     "pipeline/test_west.mjs": {
-      "before": "74d70eea6a59c69735db3a6473ab0d2797317509072ed433deba056533e62aa8",
-      "after": "829f2be906e0864a8ca67b443ab31a6c86766b2afaddd7df1a41c0f183324f85"
+      "before": "829f2be906e0864a8ca67b443ab31a6c86766b2afaddd7df1a41c0f183324f85",
+      "after": "d31a60edf3e58721c912a8dc93a3c07cbe2c207427f3318c0802cc4a90027d72"
     },
     "public/js/library.js": {
-      "before": "32e0d34b18dbec013878bd9274f1e8f003690d713fd3bdf1bacee2d70da67945",
-      "after": "8bd3ac6a76f1de6238072fafc7e4b3cfad37d7a787b94e15a43a521ce790a11d"
+      "before": "8bd3ac6a76f1de6238072fafc7e4b3cfad37d7a787b94e15a43a521ce790a11d",
+      "after": "e9cf92137151856a1599922b993f022a57f291d41cb1c32baed4f14635da363e"
     },
-    "public/js/west-seattle-600-2023.json": {
+    "public/js/west-beaverton-2303.json": {
       "before": null,
-      "after": "5f22c2d1e4c4ba9b32414a1f19c8c701a60f0bceb4a23cf4258b63846bf37259"
+      "after": "f121ef07cf08ebaca7b8d17cf370f6450aebf1cbf10f8ae78b36b2f5dea53d3c"
     },
-    "public/js/west-seattle-700-2023.json": {
+    "public/js/west-beaverton-2304.json": {
       "before": null,
-      "after": "d49ed44ab10e897d8148becc21e36a3d7babe4b8da0170588aceded12cec1cef"
+      "after": "717c5508084c7276fcbe8eec11dd7b1d0a0ee7c239f5e455293cb47195b3e898"
     },
     "public/js/west.js": {
-      "before": "01b56fbdd14ecbc87380481f1800c3b699e0e56dc90cfeaaafd10a93cece8baf",
-      "after": "0874d8c31e1220e1b38c6a61cc0e1ac35a2aff7197a0c79722e9d4b03855dd46"
+      "before": "0874d8c31e1220e1b38c6a61cc0e1ac35a2aff7197a0c79722e9d4b03855dd46",
+      "after": "fe3da0cd82739cf4e55a6c1eddeaca86165c6d16175899bd2ef5a18aceb54ada"
     }
   },
   "source_inputs": {
@@ -92,6 +96,8 @@
     "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
     "public/js/west-sbmwd-w63.json": "ea91c3294819bb17902364cf03a3f771129a3d2ed0f57277997f7fcff69218c1",
     "public/js/west-seattle-500-2023.json": "1d5a8a6b27e942701359ddf3571b8a351d683cfefa5343eb4083e95614529776",
+    "public/js/west-seattle-600-2023.json": "5f22c2d1e4c4ba9b32414a1f19c8c701a60f0bceb4a23cf4258b63846bf37259",
+    "public/js/west-seattle-700-2023.json": "d49ed44ab10e897d8148becc21e36a3d7babe4b8da0170588aceded12cec1cef",
     "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
     "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
     "public/js/west-sherwood-s3.json": "d69e8450b63484038317db1687dbdc9d92905f9ecde8fc1c46dadbd61895446a",
@@ -101,9 +107,9 @@
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "verification": {
-    "source": "44 exact City 2023 AC1032 files in dated recoveries and their original issued pages 274–317.",
-    "browser": "Chromium exact archived original and PNG recovery and same-size alteration rejection.",
-    "native_autocad": "NOT RUN. Scale, full plot, working DXF and native insertion are held. 2026 CAD remains a separate source gap."
+    "source": "City of Beaverton current amended drawings 2303 and 2304, exact January 2025 tagged PDFs and original AC1032 DWGs. Note 7 cites City drawing 2300.",
+    "browser": "Exact amended PDF and original DWG matching, embedded navigation PNG, original download and changed-byte rejection at 390 and 1440 px.",
+    "native_autocad": "NOT RUN. Issued sheets are SCALE: NONE. Preserve working DXF, scale, plot, layer editability, native insertion and fabrication spacing holds."
   },
-  "checksum": "a8e60f4bcaf8d95570ca995ad2697f028da96ceab03281d38b77f22b51707db2"
+  "checksum": "695827f6bb1cea20b761c9de7d8b9459484bccecb916f2a79e67e7471219f7ac"
 }

@@ -15,6 +15,7 @@ const portlandSW305Data=read('west-portland-sw305.json'),portlandSW305Evidence=J
 const wsdotM201004Data=read('west-wsdot-m201004.json'),wsdotM201004Evidence=JSON.parse(wsdotM201004Data);
 const wsdotK801002Data=read('west-wsdot-k801002.json'),wsdotK801002Evidence=JSON.parse(wsdotK801002Data);
 const beaverton2086Data=read('west-beaverton-2086.json'),beaverton2086Evidence=JSON.parse(beaverton2086Data);
+const beavertonStreetSigns=[2303,2304].map(code=>JSON.parse(read('west-beaverton-'+code+'.json')));
 const washingtonCounty6111Data=read('west-washington-county-6111.json'),washingtonCounty6111Evidence=JSON.parse(washingtonCounty6111Data);
 const washingtonCounty6801Data=read('west-washington-county-6801.json'),washingtonCounty6801=JSON.parse(washingtonCounty6801Data);
 const piercePCG11Data=read('west-pierce-pcg11.json'),piercePCG11=JSON.parse(piercePCG11Data);
@@ -39,7 +40,7 @@ const oaklandGI8Data=read('west-oakland-gi-8.json'),oaklandGI8=JSON.parse(oaklan
 const [oaklandGI8Member]=oaklandGI8.members;
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
-const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,seattle600,seattle700]
+const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,seattle600,seattle700,...beavertonStreetSigns]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
   ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8,...pierceStreetNameRows,...pierceSupportRows
@@ -862,6 +863,8 @@ try{
     if(u.pathname==='/js/west-wsdot-m201004.json')return r.fulfill({contentType:'application/json',body:wsdotM201004Data});
     if(u.pathname==='/js/west-wsdot-k801002.json')return r.fulfill({contentType:'application/json',body:wsdotK801002Data});
     if(u.pathname==='/js/west-beaverton-2086.json')return r.fulfill({contentType:'application/json',body:beaverton2086Data});
+    const beavertonSign=beavertonStreetSigns.find(row=>u.pathname==='/js/west-beaverton-'+row.code+'.json');
+    if(beavertonSign)return r.fulfill({json:beavertonSign});
     if(u.pathname==='/js/west-washington-county-6111.json')return r.fulfill({contentType:'application/json',body:washingtonCounty6111Data});
     if(u.pathname==='/js/west-washington-county-6801.json')return r.fulfill({contentType:'application/json',body:washingtonCounty6801Data});
     if(u.pathname==='/js/west-pierce-pcg11.json')return r.fulfill({contentType:'application/json',body:piercePCG11Data});
@@ -1887,6 +1890,60 @@ try{
   await fit(390);await fit(1440);
   await lidiMembers.getByRole('searchbox').fill('121');
   await lidiMembers.getByText('No matching sheets in this archive.').waitFor();
+  await click('Reset');
+  const beavertonStreetSignsSource=process.env.SDS_BEAVERTON_STREET_SIGNS_SOURCE_DIR;
+  await click('Oregon');await agency.selectOption('City of Beaverton');
+  for(const row of beavertonStreetSigns){
+    await search.fill(row.code);await count(1);
+    const title=row.code+' '+row.title;
+    assert.equal(await card.first().getByRole('link',{name:title,exact:true}).getAttribute('href'),row.pdf);
+    assert.equal(await card.first().getByRole('link',{name:'Agency index',exact:true}).getAttribute('href'),row.sourceUrl);
+    assert.equal(await card.first().locator('a.wc-download').getAttribute('href'),row.cad.url);
+    const companion=card.first().locator('.wc-sheet-dependencies');
+    await companion.getByText('1 cited drawing',{exact:true}).click();
+    await companion.getByText('2300 · Typical Sign Assembly',{exact:true}).waitFor();
+    const post=baseRows.find(record=>record.agency===row.agency&&record.code==='2300');
+    assert.equal(await companion.getByRole('link',{name:'Official PDF',exact:true}).getAttribute('href'),post.pdf);
+    assert.equal(await companion.getByRole('link',{name:'Official DWG',exact:true}).getAttribute('href'),post.cad.url);
+    if(!beavertonStreetSignsSource)continue;
+    const source=resolve(beavertonStreetSignsSource,'amended-'+row.code+'.dwg');
+    const pdf=resolve(beavertonStreetSignsSource,'amended-'+row.code+'.pdf');
+    for(const width of [390,1440]){
+      await fit(width);
+      await upload.setInputFiles([pdf,source]);
+      await batch.locator('li').nth(0).getByText(/PDF matched/).waitFor();
+      const result=batch.locator('li').nth(1);
+      await result.getByText(/DWG matched/).waitFor();
+      await result.getByRole('button',{name:'Inspect DWG'}).click();
+      const inspector=page.locator('dialog.wc-inspector');
+      await inspector.getByText('Decoded drawing inventory',{exact:true}).waitFor();
+      assert.equal(await inspector.getByRole('link',{name:'Source sheet',exact:true}).getAttribute('href'),row.pdf);
+      assert.equal(await inspector.getByRole('link',{name:'Working DXF',exact:true}).count(),0);
+      await inspector.locator('p.wc-unit-check').filter({hasText:/^Working DXF withheld/}).waitFor();
+      await inspector.getByText('Insertion base · 0, 0, 0',{exact:true}).waitFor();
+      const metrics=await inspector.locator('.wc-metrics b').allTextContents();
+      assert.deepEqual(metrics,['Feet','12',row.code==='2303'?'107':'112','1']);
+      assert.ok(await inspector.evaluate(d=>d.scrollWidth<=d.clientWidth+1),'inspector fits at '+width);
+      const [original]=await Promise.all([page.waitForEvent('download'),inspector.getByRole('link',{name:'Original DWG',exact:true}).click()]);
+      assert.deepEqual(readFileSync(await original.path()),readFileSync(source));
+      const thumbnail=await inspector.locator('img').evaluate(async img=>{
+        await img.decode();
+        const buffer=await (await fetch(img.src)).arrayBuffer();
+        const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',buffer));
+        return [img.naturalWidth,img.naturalHeight,buffer.byteLength,Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')];
+      });
+      const expected=row.cad.qa.embeddedPreview;
+      assert.deepEqual(thumbnail,[expected.width,expected.height,expected.bytes,expected.sha256]);
+      console.log('PASS Beaverton',row.code,width+'px',metrics);
+      await inspector.getByRole('button',{name:'Close'}).click();
+      const changed=readFileSync(source);
+      changed[changed.length-1]^=1;
+      await upload.setInputFiles({name:row.code+'-altered.dwg',mimeType:'application/acad',buffer:changed});
+      await batch.getByText(/No exact match/).waitFor();
+      assert.equal(await batch.getByRole('button',{name:'Inspect DWG'}).count(),0);
+      await click('Clear files');
+    }
+  }
   await click('Reset');
   await click('Bay Area');await agency.selectOption(oaklandGI8.agency);await search.fill('GSI 2025');await count(1);
   const oaklandCard=card.first();
