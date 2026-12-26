@@ -1,0 +1,262 @@
+;;; SDSINTLEN.lsp — Measure exact curve span between two crossing street or lane edges
+;;; Street Design Studio — Original AutoLISP Utility
+;;; Plain AutoLISP (no DCL, no Express Tools, no reactors, no ARX)
+
+(vl-load-com)
+
+(defun sds:intlen-pad2 (n)
+  (if (< n 10)
+    (strcat "0" (itoa n))
+    (itoa n)
+  )
+)
+
+(defun sds:intlen-fmt2 (val / neg aval whole cents)
+  (setq neg   (< val 0.0)
+        aval  (abs val)
+        whole (fix aval)
+        cents (fix (+ (* (- aval whole) 100.0) 0.5))
+  )
+  (if (>= cents 100)
+    (setq whole (1+ whole)
+          cents (- cents 100)
+    )
+  )
+  (strcat (if neg "-" "") (itoa whole) "." (sds:intlen-pad2 cents))
+)
+
+(defun sds:intlen-readable-ang (ang / two-pi half-pi)
+  (setq two-pi  (* 2.0 pi)
+        half-pi (* 0.5 pi)
+  )
+  (while (< ang 0.0) (setq ang (+ ang two-pi)))
+  (while (>= ang two-pi) (setq ang (- ang two-pi)))
+  (if (and (> ang (+ half-pi 1e-6)) (<= ang (+ (* 1.5 pi) 1e-6)))
+    (setq ang (- ang pi))
+  )
+  (if (< ang 0.0) (setq ang (+ ang two-pi)))
+  ang
+)
+
+(defun sds:intlen-pt2d (p)
+  (list (car p) (cadr p))
+)
+
+(defun sds:intlen-base-segs (ent ed / et elev closed verts pair segs i n)
+  (setq et (cdr (assoc 0 ed)))
+  (cond
+    ((= et "LINE")
+     (list (cons (sds:intlen-pt2d (cdr (assoc 10 ed)))
+                 (sds:intlen-pt2d (cdr (assoc 11 ed)))))
+    )
+    ((= et "LWPOLYLINE")
+     (setq elev   (if (cdr (assoc 38 ed)) (cdr (assoc 38 ed)) 0.0)
+           closed (= 1 (logand 1 (if (cdr (assoc 70 ed)) (cdr (assoc 70 ed)) 0)))
+           verts  '()
+     )
+     (foreach pair ed
+       (if (= (car pair) 10)
+         (setq verts (cons (sds:intlen-pt2d
+                             (trans (list (cadr pair) (caddr pair) elev) ent 0))
+                           verts))
+       )
+     )
+     (setq verts (reverse verts)
+           n     (length verts)
+           segs  '()
+           i     0
+     )
+     (while (< i (1- n))
+       (setq segs (cons (cons (nth i verts) (nth (1+ i) verts)) segs)
+             i    (1+ i)
+       )
+     )
+     (if (and closed (>= n 2))
+       (setq segs (cons (cons (nth (1- n) verts) (car verts)) segs))
+     )
+     (reverse segs)
+    )
+    (t '())
+  )
+)
+
+(defun sds:intlen-find-hit (base-ent segs c1 c2 / hit fallback best-d seg s1 s2
+                                                  ip seg-len on-seg cp d)
+  (setq hit      nil
+        fallback nil
+        best-d   nil
+  )
+  (foreach seg segs
+    (setq s1 (car seg)
+          s2 (cdr seg)
+          ip (inters s1 s2 c1 c2 nil)
+    )
+    (if ip
+      (progn
+        (setq seg-len (distance s1 s2)
+              on-seg  (<= (abs (- (+ (distance s1 ip) (distance ip s2)) seg-len)) 1e-4)
+        )
+        (if (and on-seg (null hit))
+          (setq hit ip)
+        )
+        (setq cp (vlax-curve-getClosestPointTo base-ent (list (car ip) (cadr ip) 0.0))
+              d  (distance (list (car ip) (cadr ip)) (list (car cp) (cadr cp)))
+        )
+        (if (or (null best-d) (< d best-d))
+          (setq best-d   d
+                fallback ip
+          )
+        )
+      )
+    )
+  )
+  (if hit hit fallback)
+)
+
+(defun sds:intlen-textsize (/ ts)
+  (if (and (numberp (setq ts (getvar "TEXTSIZE"))) (> ts 0.0))
+    (float ts)
+    2.0
+  )
+)
+
+(defun C:SDSINTLEN (/ *error* old-echo undo-open sel-b sel-1 sel-2
+                      base-ent ed-b et-b c1-ent ed-1 c2-ent ed-2 def-h txt-h
+                      segs c1a c1b c2a c2b pt-a pt-b cp-a cp-b d-a d-b
+                      span mid-d mid-pt mid-p dv ang rot norm-ang ins label sds-undo-doc)
+  (setq sds-undo-doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (setq old-echo  (getvar "CMDECHO")
+        undo-open nil
+  )
+
+  (defun *error* (msg)
+    (if old-echo (setvar "CMDECHO" old-echo))
+    (if undo-open
+      (progn
+        (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+        (setq undo-open nil)
+      )
+    )
+    (if (and (= (type msg) 'STR)
+             (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*")))
+      (princ (strcat "\nSDSINTLEN error: " msg))
+    )
+    (princ)
+  )
+
+  (setq sel-b (entsel "\nSelect baseline LINE or LWPOLYLINE: "))
+  (cond
+    ((null sel-b)
+     (princ "\nNo baseline selected.")
+    )
+    ((not (member (setq et-b (cdr (assoc 0 (setq ed-b (entget (setq base-ent (car sel-b)))))))
+                  '("LINE" "LWPOLYLINE")))
+     (princ "\nBaseline must be a LINE or LWPOLYLINE.")
+    )
+    (t
+     (setq sel-1 (entsel "\nSelect first crossing LINE: "))
+     (cond
+       ((null sel-1)
+        (princ "\nNo first crossing line selected.")
+       )
+       ((/= "LINE" (cdr (assoc 0 (setq ed-1 (entget (setq c1-ent (car sel-1)))))))
+        (princ "\nFirst crossing object must be a LINE.")
+       )
+       (t
+        (setq sel-2 (entsel "\nSelect second crossing LINE: "))
+        (cond
+          ((null sel-2)
+           (princ "\nNo second crossing line selected.")
+          )
+          ((/= "LINE" (cdr (assoc 0 (setq ed-2 (entget (setq c2-ent (car sel-2)))))))
+           (princ "\nSecond crossing object must be a LINE.")
+          )
+          (t
+           (setq def-h (sds:intlen-textsize))
+           (setq txt-h (getreal (strcat "\nText height (0 skips label) <" (rtos def-h 2 2) ">: ")))
+           (if (null txt-h) (setq txt-h def-h))
+           (if (< txt-h 0.0)
+             (princ "\nText height cannot be negative.")
+             (progn
+               (setq segs (sds:intlen-base-segs base-ent ed-b)
+                     c1a  (sds:intlen-pt2d (cdr (assoc 10 ed-1)))
+                     c1b  (sds:intlen-pt2d (cdr (assoc 11 ed-1)))
+                     c2a  (sds:intlen-pt2d (cdr (assoc 10 ed-2)))
+                     c2b  (sds:intlen-pt2d (cdr (assoc 11 ed-2)))
+                     pt-a (sds:intlen-find-hit base-ent segs c1a c1b)
+                     pt-b (sds:intlen-find-hit base-ent segs c2a c2b)
+               )
+               (cond
+                 ((null pt-a)
+                  (princ "\nFirst crossing line is parallel to or does not intersect the baseline.")
+                 )
+                 ((null pt-b)
+                  (princ "\nSecond crossing line is parallel to or does not intersect the baseline.")
+                 )
+                 (t
+                  (setq cp-a (vlax-curve-getClosestPointTo base-ent (list (car pt-a) (cadr pt-a) 0.0))
+                        cp-b (vlax-curve-getClosestPointTo base-ent (list (car pt-b) (cadr pt-b) 0.0))
+                        d-a  (vlax-curve-getDistAtPoint base-ent cp-a)
+                        d-b  (vlax-curve-getDistAtPoint base-ent cp-b)
+                        span (abs (- d-b d-a))
+                        label (strcat (sds:intlen-fmt2 span) " FT")
+                  )
+                  (princ (strcat "\nExact crossing span: " label
+                                 " (" (rtos span 2 4) ")"))
+                  (if (> txt-h 0.0)
+                    (progn
+                      (setq mid-d    (* 0.5 (+ d-a d-b))
+                            mid-pt   (vlax-curve-getPointAtDist base-ent mid-d)
+                            mid-p    (vlax-curve-getParamAtDist base-ent mid-d)
+                            dv       (vlax-curve-getFirstDeriv base-ent mid-p)
+                            ang      (if (and dv
+                                              (> (+ (* (car dv) (car dv))
+                                                    (* (cadr dv) (cadr dv)))
+                                                 1e-12))
+                                       (atan (cadr dv) (car dv))
+                                       0.0
+                                     )
+                            rot      (sds:intlen-readable-ang ang)
+                            norm-ang (+ rot (* 0.5 pi))
+                            ins      (list (+ (car mid-pt) (* 0.6 txt-h (cos norm-ang)))
+                                           (+ (cadr mid-pt) (* 0.6 txt-h (sin norm-ang)))
+                                           (if (caddr mid-pt) (caddr mid-pt) 0.0))
+                      )
+                      (setvar "CMDECHO" 0)
+                      (vla-StartUndoMark sds-undo-doc)
+                      (setq undo-open t)
+                      (entmakex
+                        (list
+                          '(0 . "TEXT")
+                          '(100 . "AcDbEntity")
+                          '(100 . "AcDbText")
+                          (cons 10 ins)
+                          (cons 40 txt-h)
+                          (cons 1 label)
+                          (cons 50 rot)
+                          '(72 . 1)
+                          (cons 11 ins)
+                          '(100 . "AcDbText")
+                          '(73 . 2)
+                        )
+                      )
+                      (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+                      (setq undo-open nil)
+                    )
+                  )
+                 )
+               )
+             )
+           )
+          )
+        )
+       )
+     )
+    )
+  )
+
+  (if old-echo (setvar "CMDECHO" old-echo))
+  (princ)
+)
+
+(princ)

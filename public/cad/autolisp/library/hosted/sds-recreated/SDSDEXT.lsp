@@ -1,0 +1,222 @@
+;; Street Design Studio — Original AutoLISP Utility
+;; Command: SDSDEXT — Extend both ends of lines or open polylines symmetrically by a distance
+;; License: MIT (Street Design Studio)
+
+(vl-load-com)
+
+(defun sds:dext-locked-p (ent / ed lay tbl flg)
+  (setq ed (entget ent)
+        lay (cdr (assoc 8 ed))
+        tbl (if lay (tblsearch "LAYER" lay) nil)
+        flg (if tbl (cdr (assoc 70 tbl)) 0)
+  )
+  (/= (logand flg 4) 0)
+)
+
+(defun sds:dext-extend-line (ent extDist / ed p1 p2 len ux uy uz np1 np2)
+  (setq ed (entget ent)
+        p1 (cdr (assoc 10 ed))
+        p2 (cdr (assoc 11 ed))
+        len (distance p1 p2)
+  )
+  (if (> len 1e-9)
+    (progn
+      (setq ux (/ (- (car p2) (car p1)) len)
+            uy (/ (- (cadr p2) (cadr p1)) len)
+            uz (/ (- (caddr p2) (caddr p1)) len)
+            np1 (list (- (car p1) (* ux extDist)) (- (cadr p1) (* uy extDist)) (- (caddr p1) (* uz extDist)))
+            np2 (list (+ (car p2) (* ux extDist)) (+ (cadr p2) (* uy extDist)) (+ (caddr p2) (* uz extDist)))
+      )
+      (entmod (subst (cons 11 np2) (assoc 11 ed) (subst (cons 10 np1) (assoc 10 ed) ed)))
+      T
+    )
+    nil
+  )
+)
+
+(defun sds:dext-lw-verts (ed / verts cur item code)
+  (setq verts nil cur nil)
+  (foreach item ed
+    (setq code (car item))
+    (cond
+      ((= code 10)
+        (if cur (setq verts (cons cur verts)))
+        (setq cur (list (cdr item) 0.0))
+      )
+      ((and cur (= code 42))
+        (setq cur (list (car cur) (cdr item)))
+      )
+    )
+  )
+  (if cur (setq verts (cons cur verts)))
+  (reverse verts)
+)
+
+(defun sds:dext-lw-replace (ed nVerts newFirst newLast / out idx item)
+  (setq out nil idx 0)
+  (foreach item ed
+    (if (= (car item) 10)
+      (progn
+        (cond
+          ((= idx 0) (setq out (cons (cons 10 newFirst) out)))
+          ((= idx (1- nVerts)) (setq out (cons (cons 10 newLast) out)))
+          (T (setq out (cons item out)))
+        )
+        (setq idx (1+ idx))
+      )
+      (setq out (cons item out))
+    )
+  )
+  (reverse out)
+)
+
+(defun sds:dext-end-tan (ent isStart / par drv ocs dx dy dlen)
+  (setq par (if isStart
+              (vl-catch-all-apply 'vlax-curve-getStartParam (list ent))
+              (vl-catch-all-apply 'vlax-curve-getEndParam (list ent))
+            )
+  )
+  (if (not (vl-catch-all-error-p par))
+    (progn
+      (setq drv (vl-catch-all-apply 'vlax-curve-getFirstDeriv (list ent par)))
+      (if (and (not (vl-catch-all-error-p drv)) drv)
+        (progn
+          (setq ocs (trans drv 0 ent T)
+                dx (car ocs)
+                dy (cadr ocs)
+                dlen (sqrt (+ (* dx dx) (* dy dy)))
+          )
+          (if (> dlen 1e-9)
+            (list (/ dx dlen) (/ dy dlen))
+            nil
+          )
+        )
+        nil
+      )
+    )
+    nil
+  )
+)
+
+(defun sds:dext-extend-lw (ent extDist / ed flg verts n p0 p1 pn2 pn1 b0 bLast uStart uEnd dx dy len nf nl)
+  (setq ed (entget ent)
+        flg (if (assoc 70 ed) (cdr (assoc 70 ed)) 0)
+  )
+  (if (= (logand flg 1) 0)
+    (progn
+      (setq verts (sds:dext-lw-verts ed)
+            n (length verts)
+      )
+      (if (>= n 2)
+        (progn
+          (setq p0 (car (nth 0 verts))
+                b0 (cadr (nth 0 verts))
+                p1 (car (nth 1 verts))
+                pn2 (car (nth (- n 2) verts))
+                bLast (cadr (nth (- n 2) verts))
+                pn1 (car (nth (1- n) verts))
+          )
+          (if (<= (abs b0) 1e-9)
+            (progn
+              (setq dx (- (car p1) (car p0))
+                    dy (- (cadr p1) (cadr p0))
+                    len (sqrt (+ (* dx dx) (* dy dy)))
+                    uStart (if (> len 1e-9) (list (/ dx len) (/ dy len)) nil)
+              )
+            )
+            (setq uStart (sds:dext-end-tan ent T))
+          )
+          (if (<= (abs bLast) 1e-9)
+            (progn
+              (setq dx (- (car pn1) (car pn2))
+                    dy (- (cadr pn1) (cadr pn2))
+                    len (sqrt (+ (* dx dx) (* dy dy)))
+                    uEnd (if (> len 1e-9) (list (/ dx len) (/ dy len)) nil)
+              )
+            )
+            (setq uEnd (sds:dext-end-tan ent nil))
+          )
+          (if (and uStart uEnd)
+            (progn
+              (setq nf (list (- (car p0) (* (car uStart) extDist)) (- (cadr p0) (* (cadr uStart) extDist)))
+                    nl (list (+ (car pn1) (* (car uEnd) extDist)) (+ (cadr pn1) (* (cadr uEnd) extDist)))
+              )
+              (entmod (sds:dext-lw-replace ed n nf nl))
+              T
+            )
+            nil
+          )
+        )
+        nil
+      )
+    )
+    nil
+  )
+)
+
+(defun C:SDSDEXT (/ *error* old-ce sds-undo-doc undo-on extDist ss i ent tp cnt)
+  (defun *error* (msg)
+    (if old-ce (setvar "CMDECHO" old-ce))
+    (if (and undo-on sds-undo-doc)
+      (progn
+        (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+        (setq undo-on nil)
+      )
+    )
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*")))
+      (princ (strcat "\nError: " msg))
+    )
+    (princ)
+  )
+  (setq old-ce (getvar "CMDECHO"))
+  (setvar "CMDECHO" 0)
+  (setq sds-undo-doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (vl-catch-all-apply 'vla-StartUndoMark (list sds-undo-doc))
+  (setq undo-on T)
+
+  (initget 6)
+  (setq extDist (getreal "\nExtension distance per end <5.0>: "))
+  (if (null extDist) (setq extDist 5.0))
+  (if (> extDist 0.0)
+    (progn
+      (princ "\nSelect lines or open polylines to extend: ")
+      (setq ss (ssget '((0 . "LINE,LWPOLYLINE"))))
+      (if ss
+        (progn
+          (setq i 0 cnt 0)
+          (while (< i (sslength ss))
+            (setq ent (ssname ss i))
+            (if (not (sds:dext-locked-p ent))
+              (progn
+                (setq tp (cdr (assoc 0 (entget ent))))
+                (cond
+                  ((= tp "LINE")
+                    (if (sds:dext-extend-line ent extDist) (setq cnt (1+ cnt)))
+                  )
+                  ((= tp "LWPOLYLINE")
+                    (if (sds:dext-extend-lw ent extDist) (setq cnt (1+ cnt)))
+                  )
+                )
+              )
+            )
+            (setq i (1+ i))
+          )
+          (princ (strcat "\nSDSDEXT: Extended " (itoa cnt) " entity(ies)."))
+        )
+        (princ "\nSDSDEXT: No entities selected.")
+      )
+    )
+    (princ "\nSDSDEXT: Extension distance must be greater than zero.")
+  )
+
+  (if old-ce (setvar "CMDECHO" old-ce))
+  (if (and undo-on sds-undo-doc)
+    (progn
+      (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+      (setq undo-on nil)
+    )
+  )
+  (princ)
+)
+
+(princ)

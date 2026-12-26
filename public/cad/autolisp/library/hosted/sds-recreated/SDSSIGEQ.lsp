@@ -1,0 +1,100 @@
+;;; SDSSIGEQ.lsp — Auto-number traffic signal equipment with circled callout tags
+;;; Street Design Studio — Original AutoLISP Utility
+;;; Plain AutoLISP (no DCL, no Express Tools, no reactors, no ARX)
+
+(vl-load-com)
+
+(defun sds:sigeq-make-circle (pt rad)
+  (entmakex
+    (list (cons 0 "CIRCLE")
+          (cons 100 "AcDbEntity")
+          (cons 100 "AcDbCircle")
+          (list 10 (float (car pt)) (float (cadr pt)) 0.0)
+          (cons 40 (float rad))
+    )
+  )
+)
+
+(defun sds:sigeq-make-label (pt h rot str)
+  (entmakex
+    (list (cons 0 "TEXT")
+          (cons 100 "AcDbEntity")
+          (cons 100 "AcDbText")
+          (list 10 (float (car pt)) (float (cadr pt)) 0.0)
+          (cons 40 (float h))
+          (cons 1 str)
+          (cons 50 (float rot))
+          (cons 72 1)
+          (list 11 (float (car pt)) (float (cadr pt)) 0.0)
+          (cons 100 "AcDbText")
+          (cons 73 2)
+    )
+  )
+)
+
+(defun C:SDSSIGEQ (/ *error* old-cmdecho undo-open prefix num rad pt ptW ucsRot placed txtH sds-undo-doc)
+  (setq sds-undo-doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (setq old-cmdecho (getvar "CMDECHO")
+        undo-open nil
+  )
+  (defun *error* (msg)
+    (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+    (if undo-open
+      (progn
+        (setq undo-open nil)
+        (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+      )
+    )
+    (if (and (= (type msg) 'STR)
+             (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*,*BREAK*"))
+        )
+      (princ (strcat "\nError: " msg))
+    )
+    (princ)
+  )
+
+  (setq prefix (getstring T "\nEquipment prefix <P->: "))
+  (if (or (not (= (type prefix) 'STR)) (= prefix ""))
+    (setq prefix "P-")
+  )
+  (setq num (getint "\nStarting equipment number <1>: "))
+  (if (null num) (setq num 1))
+  (setq rad (getreal "\nCallout bubble radius <3.0>: "))
+  (if (null rad) (setq rad 3.0))
+
+  (if (<= rad 0.0)
+    (princ "\nBubble radius must be positive.")
+    (progn
+      (setq placed 0
+            txtH (* rad 0.7)
+            ucsRot (angle '(0.0 0.0 0.0) (trans '(1.0 0.0 0.0) 1 0 T))
+      )
+      (while (setq pt (getpoint (strcat "\nPick placement point for " prefix (itoa num) " (Enter to finish): ")))
+        (setq ptW (trans pt 1 0))
+        (if (not undo-open)
+          (progn
+            (setvar "CMDECHO" 0)
+            (vla-StartUndoMark sds-undo-doc)
+            (setq undo-open T)
+          )
+        )
+        (sds:sigeq-make-circle ptW rad)
+        (sds:sigeq-make-label ptW txtH ucsRot (strcat prefix (itoa num)))
+        (setq num (1+ num)
+              placed (1+ placed)
+        )
+      )
+      (if undo-open
+        (progn
+          (setq undo-open nil)
+          (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+        )
+      )
+      (princ (strcat "\nPlaced " (itoa placed) " equipment callout bubble(s)."))
+    )
+  )
+  (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+  (princ)
+)
+
+(princ)
