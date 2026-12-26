@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AutoLISP Library · Street Design Studio</title>
 <script>(function(){try{var s=localStorage.getItem('sds-lib-theme');var t=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="./style.css" />
+<link rel="stylesheet" href="./style.css?v=abbcd7b18526" />
 </head>
 <body>
 <header class="lib-header">
@@ -49,13 +49,20 @@
     <label class="sr-only" for="selPlain">AutoLISP dependency filter</label>
     <select id="selPlain" aria-label="Filter by AutoLISP dependencies">
       <option value="all">All routines</option>
-      <option value="plain">Plain AutoLISP (no DCL / reactors)</option>
+      <option value="plain" title="Excludes routines flagged for ActiveX, DCL, reactors, or Express Tools">Plain AutoLISP only</option>
     </select>
 
     <button type="button" class="lib-clear-btn" id="btnReset">Reset</button>
   </section>
 
   <section class="lib-tasks-wrap" aria-label="Filter by job">
+    <div class="lib-job-picker" id="jobPicker" hidden>
+      <label for="jobSelect">Job</label>
+      <div class="lib-job-choice">
+        <span id="jobPickerIcon" aria-hidden="true"></span>
+        <select id="jobSelect"></select>
+      </div>
+    </div>
     <div class="lib-tasks" id="taskTabs" role="group" aria-label="16 jobs"></div>
   </section>
 
@@ -93,6 +100,6 @@
   </footer>
 </main>
 
-<script type="module" src="./app.mjs"></script>
+<script type="module" src="./app.mjs?v=db557f9a2c96"></script>
 </body>
 </html>
