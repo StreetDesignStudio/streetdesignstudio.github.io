@@ -1373,15 +1373,15 @@ class PagefindReleaseTests(unittest.TestCase):
 
     def test_production_baseline_entry_is_exactly_pinned(self):
         observed = (
-            '{"version":"1.6.0","languages":{"en":{"hash":"en_8c32a43415","wasm":"e'
-            'n","page_count":2860}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
+            '{"version":"1.6.0","languages":{"en":{"hash":"en_e09c417525","wasm":"e'
+            'n","page_count":2861}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
             '﹍","﹎","﹏","＿"]}'
         ).encode()
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         '2cf580d1bb8651c529751bece368465dc196a722bf4c0a291edb5b70ad9a30f4')
+                         '9c6fdfafe02dfe8ffb5be82068df6a91b8e178b4d04d52fbe376b2f89540bafb')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_8c32a43415', 'wasm': 'en', 'page_count': 2860})
+                         {'hash': 'en_e09c417525', 'wasm': 'en', 'page_count': 2861})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
@@ -1422,6 +1422,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-washington-county-6801.json',
                 'public/js/west-medford-cd972.json',
                 'public/js/west-lidi-curb-120.json',
+                'public/js/west-sherwood-s3.json',
                 'public/js/west-portland-sw302.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
@@ -1486,10 +1487,11 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-washington-county-6801.json': release.digest((repo / 'public/js/west-washington-county-6801.json').read_bytes()),
                     'public/js/west-medford-cd972.json': release.digest((repo / 'public/js/west-medford-cd972.json').read_bytes()),
                     'public/js/west-lidi-curb-120.json': release.digest((repo / 'public/js/west-lidi-curb-120.json').read_bytes()),
+                    'public/js/west-sherwood-s3.json': release.digest((repo / 'public/js/west-sherwood-s3.json').read_bytes()),
                     'public/js/west-portland-sw302.json': release.digest((repo / 'public/js/west-portland-sw302.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 90, 'expected_records': 7527, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 91, 'expected_records': 7528, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
@@ -1503,6 +1505,7 @@ class StatePagesReleaseTests(unittest.TestCase):
             self.assertIn('83958/PCG12', pierce_html)
             self.assertIn('states/oregon/oregon-city/index.html', changed)
             self.assertIn('states/oregon/city-of-medford/index.html', changed)
+            self.assertIn('states/oregon/city-of-sherwood/index.html', changed)
             self.assertIn('states/oregon/pbot/index.html', changed)
             portland_bes = 'states/oregon/portland-bureau-of-environmental-services/index.html'
             self.assertIn(portland_bes, changed)

@@ -29,12 +29,14 @@ const seattle500Data=read('west-seattle-500-2023.json'),seattle500=JSON.parse(se
 const seattle525=seattle500.members.find(m=>m.code==='525');
 const lidi120Data=read('west-lidi-curb-120.json'),lidi120=JSON.parse(lidi120Data);
 const [lidi120Member]=lidi120.members;
+const sherwoodS3Data=read('west-sherwood-s3.json'),sherwoodS3=JSON.parse(sherwoodS3Data);
+const [sherwoodS3Member]=sherwoodS3.members;
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
-  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120
+  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3
 ];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -63,7 +65,20 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7527,'record coverage changed');
+assert.equal(rows.length,7528,'record coverage changed');
+assert.deepEqual(rows.filter(r=>r.agency==='City of Sherwood').map(r=>r.code),['S-3']);
+assert.deepEqual([sherwoodS3.cad.sha256,sherwoodS3.cad.bytes,sherwoodS3.members.length],[
+  '08895bf9c832bb64e6157c6520aefc4e640e3ffbe0ce8e22f062bc30694c27c2',3247890,1]);
+assert.deepEqual([sherwoodS3Member.code,sherwoodS3Member.version,sherwoodS3Member.insunits,sherwoodS3Member.insbase,sherwoodS3Member.sha256],[
+  'S-3','AC1024',2,[0,0,0],'4b6a68ea7ad24b9c523766bd950f1cdcb39a7e6be1eebc6ea8677b37a434ca7f']);
+assert.deepEqual([sherwoodS3Member.sheetHash,sherwoodS3Member.sheetBytes,sherwoodS3Member.page],[
+  '01048ae2af2c9010fff96a21b4e25df05753f687f690e35348ba5ad29ff5027c',69321,1]);
+assert.equal(sherwoodS3Member.member[0].replace(/\.dwg$/,'.pdf'),sherwoodS3Member.sheetMember[0]);
+assert.equal(sherwoodS3Member.qa.embeddedPreview.format,'DIB');
+assert.equal(sherwoodS3Member.qa.sheetContext.insertionReady,false);
+assert.ok(Object.values(sherwoodS3Member.qa.nativeAutoCAD).every(status=>status==='NOT RUN'));
+assert.ok(!sherwoodS3.pdf&&sherwoodS3.sourceLinks.some(link=>link.url.endsWith('2026-ADA-Ramps-Bid-Plans.pdf#page=7')));
+assert.match(sherwoodS3Member.exportHold,/Working DXF and full plot withheld/);
 assert.deepEqual(lidi120.members.map(m=>[m.code,m.member,m.page,m.version,m.insunits,m.insbase]),[
   ['120',['LIDI-Details_2016.06.06.dwg'],18,'AC1027',2,[0,0,0]]
 ]);
@@ -369,7 +384,7 @@ assert.deepEqual([
   zipArchives.filter(r=>archiveClass(r)==='DGN').length,
   zipArchives.filter(r=>archiveClass(r)==='DWG').length,
   zipArchives.filter(r=>archiveClass(r)==='unknown').length,
-],[396,284,87,25,0],'all ZIP containers must have explicit native-format evidence');
+],[397,284,87,26,0],'all ZIP containers must have explicit native-format evidence');
 const alamedaArchive=zipArchives.find(r=>r.agency==='Alameda Countywide Clean Water Program'&&r.code==='GI 1–8');
 assert.ok(alamedaArchive?.title.includes('13 DWGs')&&alamedaArchive.sourceUrl==='https://cleanwaterprogram.org/c3-popular-files/');
 assert.equal(archiveClass(alamedaArchive),'DWG','Alameda ZIP uses its source-backed 13-DWG title');
@@ -801,6 +816,7 @@ try{
     if(u.pathname==='/js/west-dublin-cd805.json')return r.fulfill({contentType:'application/json',body:dublinCD805Data});
     if(u.pathname==='/js/west-medford-cd972.json')return r.fulfill({contentType:'application/json',body:medfordCD972Data});
     if(u.pathname==='/js/west-lidi-curb-120.json')return r.fulfill({contentType:'application/json',body:lidi120Data});
+    if(u.pathname==='/js/west-sherwood-s3.json')return r.fulfill({contentType:'application/json',body:sherwoodS3Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
@@ -1292,7 +1308,7 @@ try{
   assert.equal(archived.length,3);
   assert.equal(new Set(archived.flatMap(r=>r.members.map(m=>m.sha256))).size,79);
   assert.deepEqual(rows.flatMap(r=>r.members||[]).filter(m=>m.exportHold).map(m=>m.code).sort(),
-    ['525','620','710a','BC 1.6','BP 5.6','K-80.10-02','M-20.10-04','OC508','OC510','OC521','OC522','OC523','OC524']);
+    ['525','620','710a','BC 1.6','BP 5.6','K-80.10-02','M-20.10-04','OC508','OC510','OC521','OC522','OC523','OC524','S-3']);
   for(const parent of archived){
     assert.equal(parent.category,'CAD archive');
     assert.equal(parent.cad.format,'ZIP');
@@ -1787,6 +1803,52 @@ try{
   await lidiMembers.getByRole('searchbox').fill('121');
   await lidiMembers.getByText('No matching sheets in this archive.').waitFor();
   await click('Reset');
+  await click('Oregon');await agency.selectOption(sherwoodS3.agency);await count(1);
+  const sherwoodCard=card.first();
+  assert.equal(await sherwoodCard.locator('a.wc-download').getAttribute('href'),sherwoodS3.cad.url);
+  await sherwoodCard.getByText(/S-4 Striping Details ll_2016.pdf in the same ZIP folder/).waitFor();
+  for(const source of sherwoodS3.sourceLinks)
+    assert.equal(await sherwoodCard.getByRole('link',{name:source.label,exact:true}).getAttribute('href'),source.url);
+  const sherwoodMembers=sherwoodCard.locator('.wc-archive').filter({hasText:'Find a sheet'});
+  await sherwoodMembers.locator(':scope > summary').click();
+  await sherwoodMembers.getByText('Issued PDF in ZIP · '+sherwoodS3Member.sheetMember[0],{exact:true}).waitFor();
+  assert.equal(await sherwoodMembers.getByRole('link',{name:'S-3 · Striping Details',exact:true}).count(),0);
+  await sherwoodMembers.getByRole('searchbox').fill('S-2');
+  await sherwoodMembers.getByText('No matching sheets in this archive.').waitFor();
+  await click('Reset');
+  const sherwoodSource=process.env.SDS_SHERWOOD_S3_SOURCE_DIR;
+  if(sherwoodSource){
+    const archive=resolve(sherwoodSource,'Sign-and-Striping.zip');
+    const issuedPdf=resolve(sherwoodSource,'S-3.pdf');
+    const companion=resolve(sherwoodSource,'S-4.pdf');
+    const source=resolve(sherwoodSource,'S-3.dwg');
+    await upload.setInputFiles([archive,issuedPdf,companion,source]);
+    const hits=batch.locator('li');
+    await hits.nth(0).getByText(/ZIP matched/).waitFor();
+    await hits.nth(1).getByText(/PDF matched/).waitFor();
+    await hits.nth(2).getByText(/No exact match/).waitFor();
+    const hit=hits.nth(3);
+    await hit.getByText(/DWG matched/).waitFor();
+    await hit.getByRole('button',{name:'Inspect DWG'}).click();
+    const inspector=page.locator('dialog.wc-inspector');
+    await inspector.getByRole('link',{name:'Original DWG',exact:true}).waitFor();
+    await inspector.getByText(/S-4 Striping Details ll_2016.pdf in the same ZIP folder/).waitFor();
+    assert.equal(await inspector.getByRole('link',{name:'Source ZIP',exact:true}).getAttribute('href'),sherwoodS3.cad.url);
+    assert.equal(await inspector.getByRole('link',{name:'Source sheet',exact:true}).count(),0);
+    assert.equal(await inspector.getByRole('link',{name:'Working DXF',exact:true}).count(),0);
+    const [original]=await Promise.all([page.waitForEvent('download'),inspector.getByRole('link',{name:'Original DWG',exact:true}).click()]);
+    const bytes=readFileSync(source);
+    assert.deepEqual(readFileSync(await original.path()),bytes);
+    await fit(390);await fit(1440);
+    await inspector.getByRole('button',{name:'Close'}).click();
+    const changed=Buffer.from(bytes);
+    changed[changed.length-1]^=1;
+    await upload.setInputFiles({name:'S-3.dwg',mimeType:'application/octet-stream',buffer:changed});
+    await batch.getByText(/No exact match/).waitFor();
+    assert.equal(await batch.getByRole('button',{name:'Inspect DWG'}).count(),0);
+    await click('Clear files');
+    console.log('PASS Sherwood S-3 exact local archive, issued PDF and original DWG, correct S-4 notes path, altered-file rejection and working DXF hold');
+  }
   const lidiSource=process.env.SDS_LIDI_120_SOURCE_DIR;
   if(lidiSource){
     const archive=resolve(lidiSource,'centralcoast-lidi-dwg.zip');

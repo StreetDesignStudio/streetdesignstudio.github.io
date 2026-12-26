@@ -368,6 +368,9 @@
   }
   const unitName=u=>({0:'Unitless',1:'Inches',2:'Feet',4:'Millimeters',5:'Centimeters',6:'Meters'})[u]||
     (Number.isInteger(u)?'INSUNITS '+u:'Unreported');
+  function showArchivePdf(el,r){
+    if(r.sheetMember?.length)el.append(make('small','Issued PDF in ZIP · '+r.sheetMember.join(' / ')));
+  }
   function inspect(file,r){
     const dlg=make('dialog',''),head=make('div',''),title=make('h2',r.code||r.title);
     const media=make('div',''),status=make('output','Reading the verified DWG…'),facts=make('div','');
@@ -377,7 +380,7 @@
     dlg.setAttribute('aria-labelledby',title.id);
     head.append(title,btn('Close',()=>dlg.close()));
     head.className='wc-drawing-head';source.className='wc-links';downloads.className='wc-links';
-    source.append(link('Source sheet',r.pdf||r.url));
+    if(r.pdf||!r.archive)source.append(link('Source sheet',r.pdf||r.url));
     if(r.sourceUrl)source.append(link('Agency index',r.sourceUrl));
     if(r.guide)source.append(link('Design guide',r.guide));
     if(r.localUrl)source.append(link('View in SDS',r.localUrl));
@@ -386,6 +389,7 @@
       source.append(link('Source ZIP',r.archive.cad.url));
       if(r.revision)source.append(link('Revised sheet · July 2024',r.revision));
       dlg.append(make('small',r.member.join(' / ')));
+      showArchivePdf(dlg,r);
     }
     addSet(dlg,r);
     showContext(dlg,r);
@@ -532,10 +536,11 @@
   // Saved selections point to the enclosing archive. No ZIP is unpacked here.
   const memberRows=new Map(),seattle2023=new Map();
   function archiveSheet(parent,m){
-    const pdf=archivePage(parent.pdf,m.page);
+    const pdf=m.sheetMember?.length?'':archivePage(parent.pdf,m.page);
     return {agency:parent.agency,category:parent.category,state:parent.state,
       edition:m.date+' · '+parent.edition,sourceUrl:parent.sourceUrl,guide:parent.guide,
-      code:m.code,title:m.title,spec:m.spec,page:m.page,date:m.date,sheetNote:m.sheetNote,member:m.member,url:pdf,pdf,archive:parent,
+      code:m.code,title:m.title,spec:m.spec,page:m.page,date:m.date,sheetNote:m.sheetNote,member:m.member,url:pdf||parent.cad.url,pdf,archive:parent,
+      sheetMember:m.sheetMember,sheetHash:m.sheetHash,sheetBytes:m.sheetBytes,
       contextNote:m.contextNote,dependencyEvidence:m.dependencyEvidence,
       cad:{format:'DWG',sha256:m.sha256,bytes:m.bytes,version:m.version,insunits:m.insunits,
         insbase:m.insbase,hatchDigest:m.hatchDigest,hatchNote:m.hatchNote,exportHold:m.exportHold||parent.cad.memberExportHold,
@@ -560,7 +565,9 @@
         const text=norm([sheet.code,sheet.title,...sheet.member].join(' '));
         if(!words.every(w=>text.includes(w)))continue;
         const row=make('div','');
-        row.append(link(sheet.code+' · '+sheet.title,sheet.pdf),make('small',sheet.member.join(' / ')));
+        const label=sheet.code+' · '+sheet.title;
+        row.append(sheet.pdf?link(label,sheet.pdf):make('b',label),make('small',sheet.member.join(' / ')));
+        showArchivePdf(row,sheet);
         if(sheet.cad.hatchNote)row.append(make('small',sheet.cad.hatchNote));
         if(sheet.cad.exportHold&&sheet.cad.exportHold!==parent.cad.memberExportHold)row.append(make('strong',sheet.cad.exportHold));
         if(sheet.page)row.append(make('small',['Page '+sheet.page,sheet.date,unitLabel(sheet.cad),sheet.spec].filter(Boolean).join(' · ')));
@@ -589,7 +596,10 @@
         memberRows.set(r,items);
         if(r.agency==='City of Seattle'&&r.edition.startsWith('2023 '))
           for(const item of items)seattle2023.set(item.code.toUpperCase(),item);
-        for(const item of items)indexFile(item,item.cad.sha256,item.cad.bytes,'DWG');
+        for(const item of items){
+          indexFile(item,item.cad.sha256,item.cad.bytes,'DWG');
+          indexFile(item,item.sheetHash,item.sheetBytes,'PDF');
+        }
       }
     }
     files.disabled=false;
@@ -622,9 +632,10 @@
         for(const {r,format} of list){
           identified.add(idFor(r.archive||r));
           const meta=[r.agency,r.code,r.edition||'Edition unlisted',format+' matched'].filter(Boolean);
-          item.append(make('span',meta.join(' · ')),link(r.title,r.pdf||r.url));
+          item.append(make('span',meta.join(' · ')),r.archive&&!r.pdf?make('b',r.title):link(r.title,r.pdf||r.url));
           if(r.archive)item.append(link('Source ZIP',r.archive.cad.url),make('small',r.member.join(' / ')+' · Saves the parent ZIP.'));
-          if(format==='PDF'&&r.cad)item.append(link('Get '+r.cad.format,r.cad.url));
+          showArchivePdf(item,r);
+          if(format==='PDF'&&r.cad?.url)item.append(link('Get '+r.cad.format,r.cad.url));
           if(r.sourceUrl&&r.sourceUrl!==(r.pdf||r.url))item.append(link('Agency index',r.sourceUrl));
           if(r.guide)item.append(link("Design guide",r.guide));
           if(format==='DWG')item.append(inspectButton(file,r));
@@ -777,7 +788,7 @@
   }
   async function load(){
     try{
-      const [res,oak,sfpuc,seattle,seattle500,portlandSW302,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,piercePCG12,oregonCity,dublinCD805,sbmwdW63,washingtonCounty6801,medfordCD972,lidi120]=await Promise.all([
+      const [res,oak,sfpuc,seattle,seattle500,portlandSW302,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,piercePCG12,oregonCity,dublinCD805,sbmwdW63,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3]=await Promise.all([
         fetch('/js/west-index.json?v=1d35c27c3f9e'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
@@ -796,17 +807,18 @@
         fetch('/js/west-sbmwd-w63.json?v=ea91c3294819'),
         fetch('/js/west-washington-county-6801.json?v=7cf10006331c'),
         fetch('/js/west-medford-cd972.json?v=4ef76a268782'),
-        fetch('/js/west-lidi-curb-120.json?v=6fbc53092865')
+        fetch('/js/west-lidi-curb-120.json?v=6fbc53092865'),
+        fetch('/js/west-sherwood-s3.json?v=d69e8450b634')
       ]);
-      if(![res,oak,sfpuc,seattle,seattle500,portlandSW302,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,piercePCG12,oregonCity,dublinCD805,sbmwdW63,washingtonCounty6801,medfordCD972,lidi120].every(response=>response.ok))throw Error();
-      const [baseRows,oakRows,sfpucRows,evidence,seattle500Archive,portlandSW302Evidence,portlandEvidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,washingtonCounty6111Evidence,piercePCG11Evidence,piercePCG12Evidence,oregonCityRows,dublinCD805Record,sbmwdW63Rows,washingtonCounty6801Evidence,medfordCD972Record,lidi120Archive]=await Promise.all([
-        res.json(),oak.json(),sfpuc.json(),seattle.json(),seattle500.json(),portlandSW302.json(),portlandSW305.json(),wsdotM201004.json(),wsdotK801002.json(),beaverton2086.json(),washingtonCounty6111.json(),piercePCG11.json(),piercePCG12.json(),oregonCity.json(),dublinCD805.json(),sbmwdW63.json(),washingtonCounty6801.json(),medfordCD972.json(),lidi120.json()
+      if(![res,oak,sfpuc,seattle,seattle500,portlandSW302,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,piercePCG12,oregonCity,dublinCD805,sbmwdW63,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3].every(response=>response.ok))throw Error();
+      const [baseRows,oakRows,sfpucRows,evidence,seattle500Archive,portlandSW302Evidence,portlandEvidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,washingtonCounty6111Evidence,piercePCG11Evidence,piercePCG12Evidence,oregonCityRows,dublinCD805Record,sbmwdW63Rows,washingtonCounty6801Evidence,medfordCD972Record,lidi120Archive,sherwoodS3Archive]=await Promise.all([
+        res.json(),oak.json(),sfpuc.json(),seattle.json(),seattle500.json(),portlandSW302.json(),portlandSW305.json(),wsdotM201004.json(),wsdotK801002.json(),beaverton2086.json(),washingtonCounty6111.json(),piercePCG11.json(),piercePCG12.json(),oregonCity.json(),dublinCD805.json(),sbmwdW63.json(),washingtonCounty6801.json(),medfordCD972.json(),lidi120.json(),sherwoodS3.json()
       ]);
       const replacements=new Map([portlandEvidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence].map(row=>[[row.agency,row.code].join('\u0000'),row]));
       for(const key of replacements.keys())if(baseRows.filter(r=>[r.agency,r.code].join('\u0000')===key).length!==1)throw Error();
       const boundedRows=baseRows.map(r=>replacements.get([r.agency,r.code].join('\u0000'))||r);
       const records=[...boundedRows,...oakRows,...sfpucRows];
-      for(const addition of [portlandSW302Evidence,washingtonCounty6111Evidence,piercePCG11Evidence,piercePCG12Evidence,seattle500Archive,...oregonCityRows,dublinCD805Record,...sbmwdW63Rows,washingtonCounty6801Evidence,medfordCD972Record,lidi120Archive]){
+      for(const addition of [portlandSW302Evidence,washingtonCounty6111Evidence,piercePCG11Evidence,piercePCG12Evidence,seattle500Archive,...oregonCityRows,dublinCD805Record,...sbmwdW63Rows,washingtonCounty6801Evidence,medfordCD972Record,lidi120Archive,sherwoodS3Archive]){
         if(records.some(r=>r.agency===addition.agency&&r.code===addition.code))throw Error();
         records.push(addition);
       }
