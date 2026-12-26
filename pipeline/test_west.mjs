@@ -30,6 +30,7 @@ const dublinCD805Data=read('west-dublin-cd805.json'),dublinCD805=JSON.parse(dubl
 const medfordCD972Data=read('west-medford-cd972.json'),medfordCD972=JSON.parse(medfordCD972Data);
 const [oregonCityArchive,...oregonCitySheets]=oregonCityRows;
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
+const seattle400Data=read('west-seattle-400-2023.json'),seattle400=JSON.parse(seattle400Data);
 const seattle500Data=read('west-seattle-500-2023.json'),seattle500=JSON.parse(seattle500Data);
 const seattle525=seattle500.members.find(m=>m.code==='525');
 const seattle600Data=read('west-seattle-600-2023.json'),seattle600=JSON.parse(seattle600Data);
@@ -45,7 +46,7 @@ const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-g
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW304,portlandSW305Evidence,...portlandSeries,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,seattle600,seattle700,...beavertonStreetSigns]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
-  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8,...pierceStreetNameRows,...pierceSupportRows
+  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle400,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8,...pierceStreetNameRows,...pierceSupportRows
 ];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -74,7 +75,7 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7536,'record coverage changed');
+assert.equal(rows.length,7537,'record coverage changed');
 assert.deepEqual(pierceSupportRows.map(r=>[
   r.code,r.cad.qa.sheetContext.paperLayout,r.cad.insunits,r.cad.qa.modelRecords,r.cad.qa.paperRecords,
   r.cad.qa.headlessInspection.missingDictionaryReferences,r.sheetHash,
@@ -227,7 +228,7 @@ assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='City of Beaverton').length,
   rows.filter(r=>r.agency==='Washington County').length,
   rows.filter(r=>r.agency==='Stanford University').length],
-  [7500,3195,85,9,1147,373,371,246,14,297,2,1]);
+  [7500,3196,85,9,1147,373,371,246,14,297,2,1]);
 assert.deepEqual([piercePCG11.agency,piercePCG11.state,piercePCG11.code,piercePCG11.category,
   piercePCG11.sheetBytes,piercePCG11.sheetHash,piercePCG11.cad.bytes,piercePCG11.cad.sha256,
   piercePCG11.cad.version,piercePCG11.cad.insunits,piercePCG11.cad.insbase],
@@ -433,7 +434,7 @@ assert.deepEqual([
   zipArchives.filter(r=>archiveClass(r)==='DGN').length,
   zipArchives.filter(r=>archiveClass(r)==='DWG').length,
   zipArchives.filter(r=>archiveClass(r)==='unknown').length,
-],[398,284,87,27,0],'all ZIP containers must have explicit native-format evidence');
+],[399,284,87,28,0],'all ZIP containers must have explicit native-format evidence');
 const alamedaArchive=zipArchives.find(r=>r.agency==='Alameda Countywide Clean Water Program'&&r.code==='GI 1–8');
 assert.ok(alamedaArchive?.title.includes('13 DWGs')&&alamedaArchive.sourceUrl==='https://cleanwaterprogram.org/c3-popular-files/');
 assert.equal(archiveClass(alamedaArchive),'DWG','Alameda ZIP uses its source-backed 13-DWG title');
@@ -805,7 +806,19 @@ for(const [archive,first,length] of [[seattle600,274,16],[seattle700,290,28]]){
   assert.ok(archive.members.every(m=>m.qa.embeddedPreview.nonblank&&m.qa.embeddedPreview.status==='NAVIGATION_ONLY'&&
     m.qa.nativeAutoCAD.insertion==='NOT RUN'&&m.qa.modelRecords>0&&m.qa.paperRecords>0));
 }
-assert.equal(new Set(rows.filter(r=>r.agency==='City of Seattle'&&r.members).flatMap(r=>r.members.map(m=>m.sha256))).size,79,'Seattle unique archive member identities');
+assert.equal(new Set(rows.filter(r=>r.agency==='City of Seattle'&&r.members).flatMap(r=>r.members.map(m=>m.sha256))).size,83,'Seattle unique archive member identities');
+assert.deepEqual(seattle400.members.map(m=>[m.code,m.date,m.page,m.insunits]),[['421','AUG 2010',202,1],['422a','MAR 2023',203,1],
+  ['422d','MAR 2023',206,1],['422e','MAR 2023',207,1]]);
+assert.equal(seattle400.sheetHash,seattle500.sheetHash);
+assert.ok(seattle400.members.every(m=>m.qa.embeddedPreview.status==='NAVIGATION_ONLY'&&m.qa.embeddedPreview.nonblank));
+assert.ok(seattle400.members.find(m=>m.code==='422e').exportHold.includes('leader'));
+for(const [code,page] of [['422a',209],['422d',212],['422e',213]]){
+  const current=rows.find(r=>r.agency==='City of Seattle'&&r.code===code);
+  assert.ok(current?.edition==='2026'&&current.format==='PDF'&&current.url.endsWith('2026-Standard-Plans.pdf#page='+page)&&!current.cad);
+}
+assert.ok(seattle400.cad.memberExportHold.includes('Working DXF withheld'));
+const seattle2026Plan421=rows.find(r=>r.agency==='City of Seattle'&&r.code==='421');
+assert.ok(seattle2026Plan421?.edition==='2026'&&seattle2026Plan421.format==='PDF'&&seattle2026Plan421.url.endsWith('2026-Standard-Plans.pdf#page=208')&&!seattle2026Plan421.cad);
 assert.deepEqual(seattle500.members.map(m=>m.page),Array.from({length:35},(_,index)=>239+index));
 assert.ok(seattle500.members.every(m=>m.version==='AC1032'&&m.bytes>0&&/^[\da-f]{64}$/.test(m.sha256)));
 assert.ok(seattle500.members.every(m=>m.qa.embeddedPreview.nonblank&&m.qa.embeddedPreview.status==='NAVIGATION_ONLY'&&m.qa.nativeAutoCAD.insertion==='NOT RUN'));
@@ -890,6 +903,7 @@ try{
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
+    if(u.pathname==='/js/west-seattle-400-2023.json')return r.fulfill({contentType:'application/json',body:seattle400Data});
     if(u.pathname==='/js/west-seattle-500-2023.json')return r.fulfill({contentType:'application/json',body:seattle500Data});
     if(u.pathname==='/js/west-seattle-600-2023.json')return r.fulfill({contentType:'application/json',body:seattle600Data});
     if(u.pathname==='/js/west-seattle-700-2023.json')return r.fulfill({contentType:'application/json',body:seattle700Data});
@@ -1402,19 +1416,21 @@ try{
   assert.equal(await page.getByRole('button',{name:'Saved (0)',exact:true}).count(),1);
   await click('Reset');
   const archived=rows.filter(r=>r.agency==='City of Seattle'&&r.members?.length);
-  assert.equal(archived.length,3);
-  assert.equal(new Set(archived.flatMap(r=>r.members.map(m=>m.sha256))).size,79);
+  const archiveSamples=new Map([
+    ['400 Series',{search:'421',members:4}], ['500 Series',{search:'525',members:35}],
+    ['600 Series',{search:'621b',members:16}], ['700 Series',{search:'712',members:28}]
+  ]);
+  assert.deepEqual(archived.map(r=>r.code).sort(),[...archiveSamples.keys()]);
+  assert.equal(new Set(archived.flatMap(r=>r.members.map(m=>m.sha256))).size,83);
   assert.deepEqual(rows.flatMap(r=>r.members||[]).filter(m=>m.exportHold).map(m=>m.code).sort(),
-    ['525','620','710a','BC 1.6','BP 5.6','K-80.10-02','M-20.10-04','OC508','OC510','OC521','OC522','OC523','OC524','S-3']);
+    ['422a','422d','422e','525','620','710a','BC 1.6','BP 5.6','K-80.10-02','M-20.10-04','OC508','OC510','OC521','OC522','OC523','OC524','S-3']);
   for(const parent of archived){
     assert.equal(parent.category,'CAD archive');
     assert.equal(parent.cad.format,'ZIP');
     assert.ok(parent.pdf.includes('2023-Standard-Plans.pdf#page='));
     assert.ok(parent.cad.url.includes('2023SpecsPlans-CADdrawings/'));
-    const signalArchive=parent.code==='500 Series';
-    const signs=parent.code==='600 Series';
-    const sample=signalArchive?'525':signs?'621b':'712';
-    assert.equal(parent.members.length,signalArchive?35:signs?16:28);
+    const {search:sample,members:expectedMembers}=archiveSamples.get(parent.code);
+    assert.equal(parent.members.length,expectedMembers);
     await click('Seattle');await click('DWG archives');
     await search.fill(sample);
     await count(1);
@@ -1429,10 +1445,15 @@ try{
       const line=csv.split('\r\n').find(s=>s.includes(m.sha256));
       assert.ok(line.includes(parent.cad.sha256)&&line.includes('#page='+m.page)&&line.includes(m.date)&&line.includes('2023 Standard Plans'));
     }
-    if(!signalArchive&&!signs)assert.ok((await box.getByText('Revised sheet · July 2024').getAttribute('href')).endsWith('2023-Revised-Standard-Plans.pdf#page=18'));
+    if(parent.code==='700 Series')assert.ok((await box.getByText('Revised sheet · July 2024').getAttribute('href')).endsWith('2023-Revised-Standard-Plans.pdf#page=18'));
     await box.locator('input').fill(sample);
     assert.equal(await links.count(),1);
-    if(signalArchive){
+    if(parent.code==='400 Series'){
+      await box.locator('input').fill('422e');
+      assert.equal(await links.getAttribute('href'),parent.pdf.replace('#page=183','#page=207'));
+      assert.match(await box.innerText(),/invalid leader coordinates/);
+    }
+    if(parent.code==='500 Series'){
       assert.equal(await card.getByRole('link',{name:'City ZIP source'}).getAttribute('href'),parent.sourceLinks[1].url);
       assert.equal(await card.getByRole('link',{name:'DWG ZIP ↗'}).getAttribute('href'),parent.cad.url);
       const qa=box.locator('.wc-cad-qa');

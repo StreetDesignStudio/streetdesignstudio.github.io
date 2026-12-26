@@ -1,14 +1,14 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "2bb1ab6fb8e4041ae1b54a67b4f42eb0d3116e21",
-  "purpose": "Index 18 additional Oakland 2025 GSI Appendix F City DWG archive members with exact City source and issued sheet context.",
+  "baseline_commit": "01f9c87a3a62caa0de95f7eb1e5cfbe59a516527",
+  "purpose": "Index historical Seattle 2023 Series 400 plans 421, 422a, 422d and 422e with their exact City-issued sheets and keep the separate 2026 PDFs.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-oakland-gi-8.json",
+        "public/js/west-seattle-400-2023.json",
         "public/js/west.js"
       ]
     },
@@ -19,7 +19,7 @@
     {
       "type": "state_pages",
       "expected_pages": 91,
-      "expected_records": 7536,
+      "expected_records": 7537,
       "minimum_sidebar_pages": 0
     },
     {
@@ -29,45 +29,48 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "3c0dfaf4f3d7d685c1b69a977ff091707d9932b0b42c8776801b6e5c18fd1314",
-      "after": "074c92fe384e731b828cef74c868b0b1b96b14329937b9a4b4fdb0fccb599743"
+      "before": "074c92fe384e731b828cef74c868b0b1b96b14329937b9a4b4fdb0fccb599743",
+      "after": "2aaec01274b9de33fef1d4c76abbf01679600c5ff7a744341b0a9e0746602b0c"
     },
     "data/reference/pagefind-release.json": {
-      "before": "f3a65af62083eb1d53cecab5b009af041b513b4c53e164acf80ef82824a8def1",
-      "after": "26169166f30eab8afeaca2f4a1afc6e4b8f18030cb043781bd324af5b4bb032f"
+      "before": "26169166f30eab8afeaca2f4a1afc6e4b8f18030cb043781bd324af5b4bb032f",
+      "after": "5071a34c9d758267b10d52f160080ef5bc261caa3621002b9a850f6f29d38f74"
     },
     "data/reference/targeted-release.json": {
-      "before": "6b392723669da7bee958ca3b63ba0614404c78ac3ba9485868643bd05ba481ae",
+      "before": "53f75aa2fcc43f967d871d4d8cabf08f716acda2d0992e1c54c38edef68fa7ad",
       "after": "$manifest"
     },
+    "pipeline/build_state_pages.py": {
+      "before": "ee0a8671997ed49365e6bba2d494f281bbc996a58c6226bd8941b2993540e149",
+      "after": "2a27db188c1c154a31edb1e377385e7195d374d6b471a1e7b5fc30499fdd2e20"
+    },
     "pipeline/test_state_pages.py": {
-      "before": "d629fcb2feced0259baae843cea36284bc5ec695061369b2d55ca6642afb45fc",
-      "after": "9c3be7a3cf0193cf20215a4aa0b2a3c584bd45f1f1582f805dcc679a901462fe"
+      "before": "9c3be7a3cf0193cf20215a4aa0b2a3c584bd45f1f1582f805dcc679a901462fe",
+      "after": "a0b0a4576a07fbac161d635dee1637c99a1704d0f961509c9c469485cf548815"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "1581b1fb607ed093fde208c8794345b3dae0585dace307cd9b24bea71894ced2",
-      "after": "aa4d46e5873722326474734e482e74c7f3b5ff718ee05dcd14538b3a304bc23d"
+      "before": "aa4d46e5873722326474734e482e74c7f3b5ff718ee05dcd14538b3a304bc23d",
+      "after": "e844fe1d451b9262d5080f251dd31c14aeae5272bcf7ab6d48238777fb4552de"
     },
     "pipeline/test_west.mjs": {
-      "before": "9ad78e64567754e994992caae9bda9d36cb52865e8f15fa580c6a7567d3dfa31",
-      "after": "fccb4e26de05fe8dacf93d4081577476730ed512234e2d06226541b7123d5607"
+      "before": "fccb4e26de05fe8dacf93d4081577476730ed512234e2d06226541b7123d5607",
+      "after": "30b056a422c40cb656ae022f0979d832c9fa6589e66e153635ab8be84980969d"
     },
     "public/js/library.js": {
-      "before": "4aea71f5e939c29dd3164b75e7c01914e002964d4e2a848e59bb5d1f2f6314af",
-      "after": "4bddf3af236c64e76cb4e4bc6c4581b4c50c6a93c102c0d1cdefbce562965919"
+      "before": "4bddf3af236c64e76cb4e4bc6c4581b4c50c6a93c102c0d1cdefbce562965919",
+      "after": "76d376e4229a7b02df40b50f9cbcc09e5a0727ae7d95b39ad913d4beb08c33f8"
     },
-    "public/js/west-oakland-gi-8.json": {
-      "before": "bc363195f4928eff0703e1f314a163e66b0e8a63c66f1c2c23f75de14e5bfa5e",
-      "after": "a1e240529948353e59f88f28adfd2c72e97fcce93287069b44587c33dd422ad7"
+    "public/js/west-seattle-400-2023.json": {
+      "before": null,
+      "after": "ade08e9679fb977bab24379c50f113862d104a43c634f09710ad4f3449ebf8f1"
     },
     "public/js/west.js": {
-      "before": "2d2a60c82c6091001d044ec28db74337cc8ffff9d4174d4a2d912d884e0fdcce",
-      "after": "c6481dfda44237865dc9ff16ea2f30b61acc4e23a54262a2b1eecc23d32e3324"
+      "before": "c6481dfda44237865dc9ff16ea2f30b61acc4e23a54262a2b1eecc23d32e3324",
+      "after": "8a9621226c5c810843dc8fef9715ce226a38cf8b6b9b6bd3640bb3c6d841c394"
     }
   },
   "source_inputs": {
     "package-lock.json": "ff70cb6941195db45d758c43aa6e17c6430bbd01f9b2b53a17b784e1f7c2af34",
-    "pipeline/build_state_pages.py": "ee0a8671997ed49365e6bba2d494f281bbc996a58c6226bd8941b2993540e149",
     "pipeline/state_parity.py": "a5d48eb5a663a178979833651539bda80be6f134726b9e72a7b29fd682c1be32",
     "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
     "public/js/sign-editor.js": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6",
@@ -80,6 +83,7 @@
     "public/js/west-lidi-curb-120.json": "6fbc53092865168a4c6dbbec4aec2e6e251e52c4952d69704b7aac560f15a135",
     "public/js/west-medford-cd972.json": "4ef76a268782450733c33771661d531a1da1bf6f25a1144ebdf6c62b27cdbafd",
     "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-oakland-gi-8.json": "a1e240529948353e59f88f28adfd2c72e97fcce93287069b44587c33dd422ad7",
     "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f",
     "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
     "public/js/west-pierce-pcg12.json": "3ff59e8edf2d1a2847c03994009fd478c601d8c708ffe50f684d9df7364bc929",
@@ -102,9 +106,9 @@
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "verification": {
-    "source": "The issued Oakland 2025 Green Stormwater Infrastructure Standard Details Appendix F record retains GI-8 and exposes 18 additional exact City AC1032 archive members. The date and approval fields remain blank on the City sheets marked NOT FOR CONSTRUCTION.",
-    "browser": "Retained source receipt covers 19 original DWGs, issued sheet pages, PNGs and changed-byte rejection at 390 and 1440 pixels. Integrated West test verifies archive lookup and member disambiguation.",
-    "native_autocad": "Working DXF, full plotted geometry and native insertion remain held."
+    "source": "The 2023 issue includes Plan 421 on page 202 (AUG 2010) and Plans 422a, 422d and 422e on pages 203, 206 and 207 (MAR 2023), each from the original AC1032 City ZIP with matching title block. Five files with PROPOSED 2023 native title blocks remain on hold. Current 2026 records are PDF only.",
+    "browser": "Independent 390 and 1440 px checks verified exact original byte recovery, navigation PNG and changed-byte rejection for all four members. Expanded 422e evidence records invalid leader values. Oakland's 19-member listing and the separate Seattle 2026 PDF links are preserved.",
+    "native_autocad": "Native AutoCAD insertion, drawing scale, full plot, save/reopen, round-trip and working DXF remain held."
   },
-  "checksum": "40114e80cb56282c0906813d4852365bd7406fc1841b60f6a4e7fc3cf676e28c"
+  "checksum": "3c733dd67742280c2f7d35c7c93270c9cf8f71de2affbc93e89b061994ebef5e"
 }
