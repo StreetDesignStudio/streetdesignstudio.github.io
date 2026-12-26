@@ -19,6 +19,8 @@ const washingtonCounty6111Data=read('west-washington-county-6111.json'),washingt
 const washingtonCounty6801Data=read('west-washington-county-6801.json'),washingtonCounty6801=JSON.parse(washingtonCounty6801Data);
 const piercePCG11Data=read('west-pierce-pcg11.json'),piercePCG11=JSON.parse(piercePCG11Data);
 const piercePCG12Data=read('west-pierce-pcg12.json'),piercePCG12=JSON.parse(piercePCG12Data);
+const pierceStreetNameData=read('west-pierce-pcg13-15.json'),pierceStreetNameRows=JSON.parse(pierceStreetNameData);
+const pierceSupportData=read('west-pierce-section-g-supports.json'),pierceSupportRows=JSON.parse(pierceSupportData);
 const oregonCityData=read('west-oregon-city.json'),oregonCityRows=JSON.parse(oregonCityData);
 const sbmwdW63Data=read('west-sbmwd-w63.json'),sbmwdW63Rows=JSON.parse(sbmwdW63Data);
 const dublinCD805Data=read('west-dublin-cd805.json'),dublinCD805=JSON.parse(dublinCD805Data);
@@ -38,7 +40,7 @@ const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-g
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
-  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8
+  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8,...pierceStreetNameRows,...pierceSupportRows
 ];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -67,7 +69,32 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7529,'record coverage changed');
+assert.equal(rows.length,7536,'record coverage changed');
+assert.deepEqual(pierceSupportRows.map(r=>[
+  r.code,r.cad.qa.sheetContext.paperLayout,r.cad.insunits,r.cad.qa.modelRecords,r.cad.qa.paperRecords,
+  r.cad.qa.headlessInspection.missingDictionaryReferences,r.sheetHash,
+]),[
+  ['PC.G2.1','PCG2.1',0,0,64,541,piercePCG12.sheetHash],
+  ['PC.G2.2','PCG2.2',0,0,49,541,piercePCG12.sheetHash],
+  ['PC.G3','PC.G3',0,0,87,578,piercePCG12.sheetHash],
+  ['PC.G4','PC.G4',0,0,51,578,piercePCG12.sheetHash],
+]);
+assert.ok(pierceSupportRows.every(r=>r.cad.qa.nativeAutoCAD.insertion==='NOT RUN'&&
+  r.cad.qa.browser.export.startsWith('WITHHELD')&&r.cad.exportHold.includes('Working DXF and full plot withheld')));
+assert.deepEqual(pierceSupportRows.flatMap(r=>r.sheetDependencies?.map(dep=>[r.code,dep.code])||[]),[['PC.G2.2','PC.G2.1']]);
+assert.deepEqual(pierceStreetNameRows.map(r=>[
+  r.code,r.cad.version,r.cad.insunits,r.cad.qa.modelRecords,r.cad.qa.paperRecords,r.sheetHash,
+]),[
+  ['PC.G1.3','AC1032',0,0,78,piercePCG12.sheetHash],
+  ['PC.G1.4','AC1032',0,0,69,piercePCG12.sheetHash],
+  ['PC.G1.5','AC1032',0,0,63,piercePCG12.sheetHash],
+]);
+for(const row of pierceStreetNameRows){
+  assert.equal(row.sheetDependencies.length,4);
+  assert.ok(row.cad.qa.nativeAutoCAD.insertion==='NOT RUN');
+  assert.ok(row.cad.qa.inspectionDxf.published===false);
+  assert.match(row.cad.exportHold,/Working DXF and full plot withheld/);
+}
 assert.deepEqual([oaklandGI8.agency,oaklandGI8.code,oaklandGI8Member.code,oaklandGI8Member.page,
   oaklandGI8Member.version,oaklandGI8Member.insunits,oaklandGI8Member.insbase],[
   'Oakland','GSI 2025','GI-8',13,'AC1032',2,[0,0,0]
@@ -191,7 +218,7 @@ assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='City of Beaverton').length,
   rows.filter(r=>r.agency==='Washington County').length,
   rows.filter(r=>r.agency==='Stanford University').length],
-  [7500,3188,85,9,1147,373,371,246,14,297,2,1]);
+  [7500,3195,85,9,1147,373,371,246,14,297,2,1]);
 assert.deepEqual([piercePCG11.agency,piercePCG11.state,piercePCG11.code,piercePCG11.category,
   piercePCG11.sheetBytes,piercePCG11.sheetHash,piercePCG11.cad.bytes,piercePCG11.cad.sha256,
   piercePCG11.cad.version,piercePCG11.cad.insunits,piercePCG11.cad.insbase],
@@ -831,6 +858,8 @@ try{
     if(u.pathname==='/js/west-lidi-curb-120.json')return r.fulfill({contentType:'application/json',body:lidi120Data});
     if(u.pathname==='/js/west-sherwood-s3.json')return r.fulfill({contentType:'application/json',body:sherwoodS3Data});
     if(u.pathname==='/js/west-oakland-gi-8.json')return r.fulfill({contentType:'application/json',body:oaklandGI8Data});
+    if(u.pathname==='/js/west-pierce-pcg13-15.json')return r.fulfill({contentType:'application/json',body:pierceStreetNameData});
+    if(u.pathname==='/js/west-pierce-section-g-supports.json')return r.fulfill({contentType:'application/json',body:pierceSupportData});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
@@ -1592,6 +1621,31 @@ try{
   assert.match(overheadEvidence,/Embedded preview · 256 × 94 PNG/);
   assert.match(overheadEvidence,/Working DXF withheld/);
   assert.match(overheadEvidence,/Native AutoCAD · insertion NOT RUN/);
+  for(const row of pierceStreetNameRows){
+    await search.fill('Pierce County '+row.code);
+    const family=card.filter({has:page.getByRole('link',{name:row.code+' '+row.title,exact:true})});
+    assert.equal(await family.count(),1);
+    const links=family.locator('.wc-sheet-dependencies');
+    assert.equal(await family.locator('a').first().getAttribute('href'),row.pdf);
+    assert.equal(await family.locator('a.wc-download').getAttribute('href'),row.cad.url);
+    await links.locator(':scope > summary').click();
+    assert.deepEqual(await links.getByRole('link',{name:'Official PDF',exact:true}).evaluateAll(a=>a.map(x=>x.hash)),
+      row.sheetDependencies.map(dep=>'#page='+dep.code.at(-1)));
+  }
+  for(const row of pierceSupportRows){
+    await search.fill('Pierce County '+row.code);
+    const support=card.filter({has:page.getByRole('link',{name:row.code+' '+row.title,exact:true})});
+    assert.equal(await support.count(),1);
+    assert.equal(await support.locator('a').first().getAttribute('href'),row.pdf);
+    assert.equal(await support.locator('a.wc-download').getAttribute('href'),row.cad.url);
+    if(row.code==='PC.G2.1'){
+      assert.equal(await support.getByRole('link',{name:'Related installation sheet · PC.G2.2'}).getAttribute('href'),pierceSupportRows[1].pdf);
+    }else if(row.code==='PC.G2.2'){
+      const context=support.locator('.wc-sheet-dependencies');
+      await context.locator('summary').click();
+      assert.equal(await context.getByRole('link',{name:'Official PDF'}).getAttribute('href'),pierceSupportRows[0].pdf);
+    }else assert.equal(await support.locator('.wc-sheet-dependencies').count(),0);
+  }
   await fit(320);await fit(390);await fit(1440);await click('Reset');
   await state.selectOption('CA');
   await agency.selectOption(sbmwdW63Rows[0].agency);

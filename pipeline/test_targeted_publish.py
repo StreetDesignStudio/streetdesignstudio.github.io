@@ -1373,15 +1373,15 @@ class PagefindReleaseTests(unittest.TestCase):
 
     def test_production_baseline_entry_is_exactly_pinned(self):
         observed = (
-            '{"version":"1.6.0","languages":{"en":{"hash":"en_92b62fb476","wasm":"e'
+            '{"version":"1.6.0","languages":{"en":{"hash":"en_5bfe5ed638","wasm":"e'
             'n","page_count":2862}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
             '﹍","﹎","﹏","＿"]}'
         ).encode()
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         '0dc85cf62dfef230bf6a80987dd05c5d544234387ee0195d853719c7d141a9a0')
+                         '7ba7f68220d3678b37e705e293549b0c6a90a62a6ffa19cfecef4c39a624a8e7')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_92b62fb476', 'wasm': 'en', 'page_count': 2862})
+                         {'hash': 'en_5bfe5ed638', 'wasm': 'en', 'page_count': 2862})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
@@ -1424,6 +1424,8 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-lidi-curb-120.json',
                 'public/js/west-sherwood-s3.json',
                 'public/js/west-oakland-gi-8.json',
+                'public/js/west-pierce-pcg13-15.json',
+                'public/js/west-pierce-section-g-supports.json',
                 'public/js/west-portland-sw302.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
@@ -1490,10 +1492,12 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-lidi-curb-120.json': release.digest((repo / 'public/js/west-lidi-curb-120.json').read_bytes()),
                     'public/js/west-sherwood-s3.json': release.digest((repo / 'public/js/west-sherwood-s3.json').read_bytes()),
                     'public/js/west-oakland-gi-8.json': release.digest((repo / 'public/js/west-oakland-gi-8.json').read_bytes()),
+                    'public/js/west-pierce-pcg13-15.json': release.digest((repo / 'public/js/west-pierce-pcg13-15.json').read_bytes()),
+                    'public/js/west-pierce-section-g-supports.json': release.digest((repo / 'public/js/west-pierce-section-g-supports.json').read_bytes()),
                     'public/js/west-portland-sw302.json': release.digest((repo / 'public/js/west-portland-sw302.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 91, 'expected_records': 7529, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 91, 'expected_records': 7536, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
@@ -1505,6 +1509,12 @@ class StatePagesReleaseTests(unittest.TestCase):
             pierce_html = (output / 'states/washington/pierce-county/index.html').read_text()
             self.assertIn('6422#page=2', pierce_html)
             self.assertIn('83958/PCG12', pierce_html)
+            for sheet,source in ((3, 83959), (4, 83960), (5, 83961)):
+                self.assertIn(f'6422#page={sheet}', pierce_html)
+                self.assertIn(f'{source}/PCG1{sheet}', pierce_html)
+            for sheet,source,stem in ((6, 83962, 'PCG21'), (7, 83963, 'PCG22'), (8, 83964, 'PCG3'), (9, 83965, 'PCG4')):
+                self.assertIn(f'6422#page={sheet}', pierce_html)
+                self.assertIn(f'{source}/{stem}', pierce_html)
             self.assertIn('states/oregon/oregon-city/index.html', changed)
             self.assertIn('states/oregon/city-of-medford/index.html', changed)
             self.assertIn('states/oregon/city-of-sherwood/index.html', changed)
