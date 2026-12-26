@@ -37,6 +37,7 @@ ADDITIVE_NAMES = (
     'west-washington-county-6801.json',
     'west-medford-cd972.json',
     'west-lidi-curb-120.json',
+    'west-sherwood-s3.json',
 )
 CSS_PATH = Path('public/css/state-pages.css')
 JS_PATH = Path('public/js/state-pages.js')
@@ -621,9 +622,12 @@ def render_agency_body(state: dict, agency: dict) -> str:
                         names = member.get('member') if isinstance(member.get('member'), list) else []
                         filenames = ' / '.join(str(name).strip() for name in names if str(name).strip())
                         suffix = f' <code>{escape(filenames)}</code>' if filenames else ''
+                        sheet_names = member.get('sheetMember')
+                        if isinstance(sheet_names, list) and sheet_names:
+                            suffix += f' · Issued PDF in ZIP <code>{escape(" / ".join(sheet_names))}</code>'
                         page = member.get('page')
                         label = (_external_link(f'{parent_pdf}#page={page}', m_label)
-                                 if parent_pdf and type(page) is int and page > 0 else escape(m_label))
+                                 if parent_pdf and not sheet_names and type(page) is int and page > 0 else escape(m_label))
                         member_items.append(f'<li>{label}{suffix}</li>')
                 if member_items:
                     title_parts.append(

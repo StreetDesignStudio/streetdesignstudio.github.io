@@ -1,14 +1,14 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "2b8fa559d6808571ac0b20436a1ebbe40fdcd805",
-  "purpose": "Index Central Coast LIDI detail 120 with the exact original multi-layout DWG member and issued PDF context.",
+  "baseline_commit": "d5e057eecdc59bac4e8600abf3d035812763361c",
+  "purpose": "Index Sherwood S-3 with the exact City DWG, issued PDF, and cited S-4 companion notes.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-lidi-curb-120.json",
+        "public/js/west-sherwood-s3.json",
         "public/js/west.js"
       ]
     },
@@ -18,8 +18,8 @@
     },
     {
       "type": "state_pages",
-      "expected_pages": 90,
-      "expected_records": 7527,
+      "expected_pages": 91,
+      "expected_records": 7528,
       "minimum_sidebar_pages": 0
     },
     {
@@ -29,44 +29,44 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "90c5e0fe2a1203fd1e5e4906085e38714f106159c4f1b6e50701abd8d336a35c",
-      "after": "2f86f747fee7b5ce080ccbf31c57846f3a116633f141c88663bbce70107141a0"
+      "before": "2f86f747fee7b5ce080ccbf31c57846f3a116633f141c88663bbce70107141a0",
+      "after": "2549565248d56c7fe6d27824847dd292085d9afe09cb9dc34fecf24513c922ba"
     },
     "data/reference/pagefind-release.json": {
-      "before": "dab8b8b1736eabcb093fc159cd4cffd3de979f545778fd83a639f41cb6e1f2aa",
-      "after": "cad60f2c142f0ce8d4c9a5b316fcbcbf2424f8ed19721461f11f2a6049aeee27"
+      "before": "cad60f2c142f0ce8d4c9a5b316fcbcbf2424f8ed19721461f11f2a6049aeee27",
+      "after": "cb36b8d582db5cbfcd7b5a4b2a25d8e272d7324846d387567c1d9b1304722352"
     },
     "data/reference/targeted-release.json": {
-      "before": "8d5c082e32cab5f28fcdab56982e8d043be76e4b69be4ef82bc1cc7036cb3400",
+      "before": "d91a87568e3a4d607b775bc726120a8531c53aa0441d553eabf206f0737926e3",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "bc7c9a0bb1b00d2e8ce93c17ecef066e8796bf1da341c2df268b2bf7d2a71062",
-      "after": "eb90a17975f286635049780f5921b0a40abfa964494cdb691d98dd3d8cf62707"
+      "before": "eb90a17975f286635049780f5921b0a40abfa964494cdb691d98dd3d8cf62707",
+      "after": "44ebd9874e1406930e94aad9c0301106bef9f75e9645f9db757c4746613fddba"
     },
     "pipeline/test_state_pages.py": {
-      "before": "da1172d0120e6ee8a5d67f47a387a3826624e023cfcc25a89e19f4dffb4a7075",
-      "after": "54be2f17785270b5076576c0647b65bb582d4256f30563178f5343311758cecc"
+      "before": "54be2f17785270b5076576c0647b65bb582d4256f30563178f5343311758cecc",
+      "after": "090c90aa311efa348a19a694dcee789969570f84e3dede5534af35dd92db5050"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "d2b7bf8422dfa84aee10c8eb7751b1d2d18fdc16d020907d2a6df3603d7d4a51",
-      "after": "bbe77242b229e57c7c8239bdbaa7bfa6ae852bd3f98f5c0e37496f694fad7241"
+      "before": "bbe77242b229e57c7c8239bdbaa7bfa6ae852bd3f98f5c0e37496f694fad7241",
+      "after": "5dfd66506034dccb58c79edf5ee2b23bd1b7917358fcfa6ee63e964ec003d260"
     },
     "pipeline/test_west.mjs": {
-      "before": "6f6a8c4e9d920cf65d6e89698c4cd06958fb9f3ab269e1a02a9e8678a4f3e522",
-      "after": "cabb4aa71c443da85f49ccc7a47562fce42a9db9e0e7e5d57687b77ae6a5a137"
+      "before": "cabb4aa71c443da85f49ccc7a47562fce42a9db9e0e7e5d57687b77ae6a5a137",
+      "after": "b1a75c694630e81437ebc351fa0d05f79fa43c824006817609d72993627e9842"
     },
     "public/js/library.js": {
-      "before": "270d23a3c94a69e565925915b2c34c6d2063dc7f57e379a78842ec765afff66d",
-      "after": "78b8bddecf6b363936db02a05cc09ed9255f25dc4842844c220b45c10e4895e8"
+      "before": "78b8bddecf6b363936db02a05cc09ed9255f25dc4842844c220b45c10e4895e8",
+      "after": "428f975114e0d53f83ae1c0a4a6e2f2d38964ffbe1f2d995cb5190dc70e0cd7f"
     },
-    "public/js/west-lidi-curb-120.json": {
+    "public/js/west-sherwood-s3.json": {
       "before": null,
-      "after": "6fbc53092865168a4c6dbbec4aec2e6e251e52c4952d69704b7aac560f15a135"
+      "after": "d69e8450b63484038317db1687dbdc9d92905f9ecde8fc1c46dadbd61895446a"
     },
     "public/js/west.js": {
-      "before": "12e6b9e20329ba9d1184678865bd1f163e66b51e9fd2a7ef68e70576fb68f27c",
-      "after": "a7871d3318520d94d2fb054e4b9905c286c6a14aed3e75629a5c74571672dcde"
+      "before": "a7871d3318520d94d2fb054e4b9905c286c6a14aed3e75629a5c74571672dcde",
+      "after": "48e9ec971fc7d9453e44c5b98d50e44efdcc98601bffaaa415f7bd2b709dc372"
     }
   },
   "source_inputs": {
@@ -78,6 +78,7 @@
     "public/js/west-beaverton-2086.json": "f789991020b79b7b8938c11002bd45a90412618ef7718941f88696b88762dfc1",
     "public/js/west-dublin-cd805.json": "24da06dcfb24efb6a2cc03428e5dd95990de958ccf35cd77d431ae5340b127c1",
     "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
+    "public/js/west-lidi-curb-120.json": "6fbc53092865168a4c6dbbec4aec2e6e251e52c4952d69704b7aac560f15a135",
     "public/js/west-medford-cd972.json": "4ef76a268782450733c33771661d531a1da1bf6f25a1144ebdf6c62b27cdbafd",
     "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
     "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f",
@@ -95,17 +96,9 @@
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "verification": {
-    "source": "Central Coast LIDI original named DWG in the agency ZIP and June 23, 2016 issued PDF p18/29, with p17 and p19 linked. Evidence covers detail 120.",
-    "browser": "The local real-file Chromium fixture matched the ZIP, PDF and DWG, checked layout 120, recovered the original and its exact embedded navigation thumbnail, and rejected altered bytes.",
-    "geometry_gate": {
-      "method": "fresh independent exact-source diagnostic",
-      "observed_at_utc": "2026-12-26T06:17:31.045614+00:00",
-      "diagnostic_sha256": "e370e2b59b62f10d4ae8912556ec42d22260c2e41e6958c91833f1c214a268d1",
-      "audit_fixes": 609,
-      "audit_errors": 0,
-      "missing_dictionary_references": 607
-    },
-    "native_autocad": "NOT RUN. Full plot, scale, editable insertion, round-trip and working DXF remain held."
+    "source": "Exact City archive, March 2016 one-page S-3 issued PDF, AC1024 S-3 original, and March 2016 S-4 companion notes match the reviewed source identities.",
+    "browser": "Reviewed real-file Chromium match at 390 and 1440 px, byte recovery, original DIB navigation preview and altered-file rejection.",
+    "native_autocad": "NOT RUN. Working DXF, insertion scale, full plot, layer editability, save/reopen, and round trip remain held."
   },
-  "checksum": "58f728f333cc52434e7b496be42df797d47cc9553b21af9584fb12b53016d11e"
+  "checksum": "2374527703bd11628b6f8b39953a470781c6fc655502d0949303eeec32081f1f"
 }

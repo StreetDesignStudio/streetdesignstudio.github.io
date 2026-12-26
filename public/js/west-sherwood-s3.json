@@ -1,0 +1,175 @@
+{
+  "agency": "City of Sherwood",
+  "state": "OR",
+  "category": "CAD archive",
+  "code": "S-3",
+  "title": "Striping Details",
+  "edition": "March 2016 · City ZIP v_2024.10.29",
+  "format": "Index",
+  "url": "https://www.sherwoodoregon.gov/cad-standard-drawings/",
+  "sourceUrl": "https://www.sherwoodoregon.gov/cad-standard-drawings/",
+  "keywords": [
+    "Sherwood",
+    "striping",
+    "crosswalk",
+    "stop bar",
+    "pavement markings",
+    "S-3"
+  ],
+  "contextNote": "The City ZIP contains the original S-3 DWG and its one-page issued PDF. SDS checked S-3 only. The PDF is marked N.T.S. For the governing striping notes, open S-4 Striping Details ll_2016.pdf in the same ZIP folder. The Sunset and Century Drive plans cross out different panels for those projects. Verify scale, insertion and plotting in native AutoCAD before reuse. Working DXF withheld.",
+  "sourceLinks": [
+    {
+      "label": "Official detail index · page 4",
+      "url": "https://www.sherwoodoregon.gov/wp-content/uploads/2025/01/pdf_detail_index.pdf#page=4"
+    },
+    {
+      "label": "Sunset bid plans · four S-3 panels crossed out",
+      "url": "https://www.sherwoodoregon.gov/wp-content/uploads/2025/08/SW-Sunset-Pavement-Rehab-Bid-Plans.pdf#page=6"
+    },
+    {
+      "label": "Century Drive bid plans · seven S-3 panels crossed out",
+      "url": "https://www.sherwoodoregon.gov/wp-content/uploads/2026/06/2026-ADA-Ramps-Bid-Plans.pdf#page=7"
+    }
+  ],
+  "cad": {
+    "format": "ZIP",
+    "url": "https://www.sherwoodoregon.gov/wp-content/uploads/2025/06/Sign-and-Striping-v_2024.10.29.zip",
+    "sha256": "08895bf9c832bb64e6157c6520aefc4e640e3ffbe0ce8e22f062bc30694c27c2",
+    "bytes": 3247890,
+    "nativeFormats": [
+      "DWG"
+    ],
+    "note": "Extract the City ZIP for the exact S-3 DWG and standalone issued PDF. The linked bid sheets show project-specific use of S-3."
+  },
+  "members": [
+    {
+      "code": "S-3",
+      "title": "Striping Details",
+      "date": "March 2016",
+      "page": 1,
+      "member": [
+        "Sign and Striping v_2024.10.29/S-3 Striping Details l_2016.dwg"
+      ],
+      "sheetMember": [
+        "Sign and Striping v_2024.10.29/S-3 Striping Details l_2016.pdf"
+      ],
+      "sheetHash": "01048ae2af2c9010fff96a21b4e25df05753f687f690e35348ba5ad29ff5027c",
+      "sheetBytes": 69321,
+      "sha256": "4b6a68ea7ad24b9c523766bd950f1cdcb39a7e6be1eebc6ea8677b37a434ca7f",
+      "bytes": 839943,
+      "version": "AC1024",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "sheetNote": "Use the one-page issued PDF in the ZIP. The original declares feet and an insertion base of 0, 0, 0. Its sheet is not to scale.",
+      "contextNote": "For the striping notes cited by S-3, open S-4 Striping Details ll_2016.pdf in the same ZIP folder.",
+      "exportHold": "Working DXF and full plot withheld. The source sheet is marked N.T.S. Its 10 ft crosswalk spacing measures 0.513248 diagnostic model units. Recovery required 511 repairs. Verify scale and placement in native AutoCAD before reuse.",
+      "qa": {
+        "profile": "sherwood-s3-march-2016-v1",
+        "modelRecords": 1114,
+        "paperRecords": 4,
+        "layerCount": 11,
+        "entityTypes": {
+          "LINE": 873,
+          "TEXT": 71,
+          "LWPOLYLINE": 40,
+          "HATCH": 27,
+          "ARC": 24,
+          "DIMENSION": 24,
+          "MTEXT": 19,
+          "SOLID": 18,
+          "CIRCLE": 8,
+          "LEADER": 6,
+          "POINT": 2,
+          "POLYLINE": 2
+        },
+        "sheetContext": {
+          "publishedPdf": "City of Sherwood S-3, March 2016, one page in the City ZIP.",
+          "publishedPdfArchiveUrl": "https://www.sherwoodoregon.gov/wp-content/uploads/2025/06/Sign-and-Striping-v_2024.10.29.zip",
+          "publishedPdfArchiveMember": "Sign and Striping v_2024.10.29/S-3 Striping Details l_2016.pdf",
+          "publishedPdfSha256": "01048ae2af2c9010fff96a21b4e25df05753f687f690e35348ba5ad29ff5027c",
+          "publishedPdfBytes": 69321,
+          "companionPdf": {
+            "code": "S-4",
+            "role": "Striping notes cited on S-3",
+            "archiveMember": "Sign and Striping v_2024.10.29/S-4 Striping Details ll_2016.pdf",
+            "bytes": 71726,
+            "sha256": "86325f53a981df05e6279742d374c0b0dc00cd1085f2dddfb23013efe57901ad"
+          },
+          "page": 1,
+          "sheetTotal": 1,
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "insertionReady": false,
+          "plotStatus": "NOT RUN. Use the issued PDF from the ZIP."
+        },
+        "embeddedPreview": {
+          "format": "DIB",
+          "width": 256,
+          "height": 123,
+          "bytes": 32552,
+          "sha256": "fb97d3f4e74146ceebfb441dca15bc3b936776b071be2217b7373dda9e87b3b2",
+          "nonblank": true,
+          "status": "NAVIGATION ONLY · no embedded PNG for the SDS inspector"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG WASM",
+          "workerLayerCount": 11,
+          "missingDictionaryReferences": 509,
+          "auditFixes": 511
+        },
+        "independentReader": {
+          "name": "GDAL CAD driver / libopencad 0.3.4",
+          "status": "BLOCKED",
+          "message": "This reader supports AC1015. The original is AC1024."
+        },
+        "diagnosticModelControls": {
+          "right_turn_arrow_callout": {
+            "dxfHandle": "3C5A",
+            "displayedCallout": "8'",
+            "rawModelUnits": 0.43382270793129796
+          },
+          "crosswalk_spacing": {
+            "dxfHandle": "3CA9",
+            "displayedCallout": "10'",
+            "rawModelUnits": 0.5132477866637037
+          },
+          "crosswalk_line_width_one": {
+            "dxfHandle": "3CA3",
+            "displayedCallout": "12\"",
+            "rawModelUnits": 0.09440312009727059
+          },
+          "crosswalk_line_width_two": {
+            "dxfHandle": "3CA6",
+            "displayedCallout": "12\"",
+            "rawModelUnits": 0.09499999999999975
+          },
+          "stop_bar_width": {
+            "dxfHandle": "3CB5",
+            "displayedCallout": "12\" MIN",
+            "rawModelUnits": 0.0958419930637211
+          }
+        },
+        "browser": {
+          "preview": "No embedded PNG. Original DIB verified separately in Chromium.",
+          "export": "WITHHELD",
+          "downloadMatch": "PASS exact original DWG and one-byte mutation rejection",
+          "environment": "Chromium 149.0.7827.0"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    }
+  ]
+}
