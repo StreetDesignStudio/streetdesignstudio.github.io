@@ -14,13 +14,14 @@ const wsdotM201004Data=read('west-wsdot-m201004.json'),wsdotM201004Evidence=JSON
 const wsdotK801002Data=read('west-wsdot-k801002.json'),wsdotK801002Evidence=JSON.parse(wsdotK801002Data);
 const beaverton2086Data=read('west-beaverton-2086.json'),beaverton2086Evidence=JSON.parse(beaverton2086Data);
 const washingtonCounty6111Data=read('west-washington-county-6111.json'),washingtonCounty6111Evidence=JSON.parse(washingtonCounty6111Data);
+const piercePCG11Data=read('west-pierce-pcg11.json'),piercePCG11=JSON.parse(piercePCG11Data);
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
-  ...JSON.parse(oakData),...JSON.parse(sfpucData),washingtonCounty6111Evidence
+  ...JSON.parse(oakData),...JSON.parse(sfpucData),washingtonCounty6111Evidence,piercePCG11
 ];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -49,7 +50,7 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7510,'record coverage changed');
+assert.equal(rows.length,7511,'record coverage changed');
 assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='City of Des Moines').length,
   rows.filter(r=>r.agency==='City of Des Moines'&&r.category==='Sign drawing').length,
@@ -61,7 +62,23 @@ assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='City of Beaverton').length,
   rows.filter(r=>r.agency==='Washington County').length,
   rows.filter(r=>r.agency==='Stanford University').length],
-  [7500,3185,85,9,1147,373,371,246,14,297,1,1]);
+  [7500,3186,85,9,1147,373,371,246,14,297,1,1]);
+assert.deepEqual([piercePCG11.agency,piercePCG11.state,piercePCG11.code,piercePCG11.category,
+  piercePCG11.sheetBytes,piercePCG11.sheetHash,piercePCG11.cad.bytes,piercePCG11.cad.sha256,
+  piercePCG11.cad.version,piercePCG11.cad.insunits,piercePCG11.cad.insbase],
+  ['Pierce County','WA','PC.G1.1','Sign drawing',
+    8385997,'2b9a17bcbbb8be4b3b4f39aad9fed764ceded0e00f1ccb05b4e96653b9e5d766',
+    616193,'250b838aaa11f004c849bfd888beff2d4fd7cb31b88fbbaa84edae73530c4d0a',
+    'AC1032',0,[0,0,0]]);
+assert.equal(piercePCG11.cad.qa.modelRecords,0);
+assert.equal(piercePCG11.cad.qa.paperRecords,35);
+assert.equal(piercePCG11.cad.qa.inspectionDxf.published,false);
+assert.equal(piercePCG11.cad.qa.paperGeometry.paperViewport.id,1);
+assert.equal(piercePCG11.cad.qa.paperGeometry.signBordersClosed,2);
+assert.deepEqual(piercePCG11.cad.qa.browser,{
+  preview:'PASS (embedded PNG only, local)',export:'WITHHELD (working DXF)',downloadMatch:'PASS (local original DWG bytes)'
+});
+assert.ok(Object.values(piercePCG11.cad.qa.nativeAutoCAD).every(value=>value==='NOT RUN'));
 const wsdotArchives=rows.filter(r=>r.agency==='WSDOT'&&r.cad?.format==='ZIP');
 const dgnOnlyNote=r=>/\bDGN\s+only\s*\(no\s+DWG\)/i.test(r.cad.note||'');
 const mixedCadNote=r=>!dgnOnlyNote(r)&&/\bDWG\b[\s\S]{0,120}\bDGN\b|\bDGN\b[\s\S]{0,120}\bDWG\b/i.test(r.cad.note||'');
@@ -618,6 +635,7 @@ try{
     if(u.pathname==='/js/west-wsdot-k801002.json')return r.fulfill({contentType:'application/json',body:wsdotK801002Data});
     if(u.pathname==='/js/west-beaverton-2086.json')return r.fulfill({contentType:'application/json',body:beaverton2086Data});
     if(u.pathname==='/js/west-washington-county-6111.json')return r.fulfill({contentType:'application/json',body:washingtonCounty6111Data});
+    if(u.pathname==='/js/west-pierce-pcg11.json')return r.fulfill({contentType:'application/json',body:piercePCG11Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
@@ -1210,6 +1228,45 @@ try{
   assert.ok(washcoText.includes('SDS does not silently substitute TM504'));
   assert.equal(await hold.getByText('Current ODOT traffic drawings',{exact:true}).count(),1);
   assert.equal(await hold.getByText('ODOT July 2026 reorganization report',{exact:true}).count(),1);
+  await fit(320);await fit(390);await fit(1440);await click('Reset');
+  await search.fill('Pierce County PC.G1.1');await count(1);
+  await click('DWG files');await count(1);
+  const pierceCard=card.first(),piercePanel=pierceCard.locator('.wc-cad-qa');
+  assert.equal(await pierceCard.locator('a').first().getAttribute('href'),piercePCG11.pdf);
+  assert.equal(await pierceCard.getByText('Agency index',{exact:true}).getAttribute('href'),piercePCG11.sourceUrl);
+  assert.equal(await pierceCard.locator('a.wc-download').getAttribute('href'),piercePCG11.cad.url);
+  assert.match(await pierceCard.innerText(),/PC\.G1\.2 through PC\.G1\.5/);
+  assert.match(await pierceCard.innerText(),/not-to-scale paper-space sheet/);
+  await piercePanel.locator(':scope > summary').click();
+  assert.match(await piercePanel.innerText(),/Working DXF withheld/);
+  assert.match(await piercePanel.innerText(),/Native AutoCAD · insertion NOT RUN/);
+  if(process.env.SDS_PIERCE_PCG11){
+    const sample=process.env.SDS_PIERCE_PCG11;
+    await pierceCard.locator('.wc-cad-qa + details > summary').click();
+    await pierceCard.getByLabel('Verify PC.G1.1 on this device').setInputFiles(sample);
+    await pierceCard.getByRole('button',{name:'Inspect DWG'}).click();
+    const inspector=page.locator('dialog.wc-inspector');
+    await inspector.getByText('Decoded drawing inventory',{exact:true}).waitFor({timeout:50000});
+    assert.equal(await inspector.locator('h2').innerText(),piercePCG11.code);
+    assert.equal(await inspector.locator('a').first().getAttribute('href'),piercePCG11.pdf);
+    assert.equal(await inspector.getByText('Working DXF',{exact:true}).count(),0);
+    await inspector.locator('p.wc-unit-check').filter({hasText:piercePCG11.cad.exportHold}).waitFor();
+    const [download]=await Promise.all([
+      page.waitForEvent('download'), inspector.getByText('Original DWG',{exact:true}).click()
+    ]);
+    assert.deepEqual(readFileSync(await download.path()),readFileSync(sample));
+    const preview=inspector.locator('img'),expected=piercePCG11.cad.qa.embeddedPreview;
+    const observed=await preview.evaluate(async img=>{
+      await img.decode();
+      const bytes=await (await fetch(img.src)).arrayBuffer();
+      const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+      return [img.naturalWidth,img.naturalHeight,bytes.byteLength,Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')];
+    });
+    assert.deepEqual(observed,[expected.width,expected.height,expected.bytes,expected.sha256]);
+    await page.keyboard.press('Escape');
+    await inspector.waitFor({state:'detached'});
+    console.log('PASS Pierce PC.G1.1 browser inspection, original DWG byte parity and derivative hold');
+  }
   await fit(320);await fit(390);await fit(1440);await click('Reset');
   for(const r of desMoines){
     await search.fill(r.code);await count(1);
