@@ -2972,6 +2972,16 @@ function vlaPutPropertyImpl(session, obj, propName, val, extraArgs = []) {
       setDxfPair(blk.dxf, 10, blk.basePoint);
       return NIL;
     }
+    if (prop === 'PATH') {
+      if (!blk.isXref && ((getDxfValue(blk.dxf, 70) || 0) & 4) === 0) {
+        throw new LispError(`Block "${blk.name}" is not an Xref; Path property is read-only`);
+      }
+      const nextPath = strVal(val);
+      blk.xrefPath = nextPath;
+      setDxfPair(blk.dxf, 1, nextPath);
+      db.modified = true;
+      return NIL;
+    }
     throw new UnsupportedError(`VLA-PUT-${prop}`, `Block.${prop}`);
   }
 
@@ -4622,6 +4632,23 @@ export function vlaPropertyAvailable(session, obj, propName, checkWritable = fal
     vlaGetProperty(session, obj, propName, true);
     if (!checkWritable) return true;
     const p = String(propName).toUpperCase();
+    if (p === 'PATH') {
+      if (obj.kind === 'BLOCK') {
+        const db = resolveDoc(session, obj);
+        const blk = db.tables.BLOCK.get(String(obj.ref).toUpperCase());
+        return !!(blk && (blk.isXref || ((getDxfValue(blk.dxf, 70) || 0) & 4) !== 0));
+      }
+      if (obj.kind === 'ENTITY') {
+        const db = resolveDoc(session, obj);
+        const ent = db.getEntityById(obj.ref);
+        if (ent && getDxfValue(ent.dxf, 0) === 'INSERT') {
+          const bname = String(getDxfValue(ent.dxf, 2) || '').toUpperCase();
+          const blk = db.tables.BLOCK.get(bname);
+          if (blk && blk.isXref) return true;
+        }
+      }
+      return false;
+    }
     if (READONLY_VLA_PROPS.has(p)) return false;
     if (p === 'ANGLE' && obj.kind === 'ENTITY') {
       const db = resolveDoc(session, obj);
@@ -6683,6 +6710,24 @@ function vlaInvokeMethodImpl(session, obj, methodName, args, rawMode = false) {
     if (m === 'INSERTBLOCK') {
       return insertBlockHelper(session, db, blk.isLayout ? (blk.layoutName || 'Model') : null, blk, args, obj.meta?.docRef ?? 0);
     }
+    if (m === 'ATTACHEXTERNALREFERENCE') {
+      const pathName = strVal(args[0]);
+      const name = strVal(args[1]);
+      const insPt = extractPtArg(args[2]);
+      const xs = args[3] ? numVal(args[3]) : 1;
+      const ys = args[4] ? numVal(args[4]) : 1;
+      const rot = args[6] ? numVal(args[6]) : 0;
+      const isOverlay = args[7] ? isVlaTrue(args[7]) : false;
+      const spaceName = blk.isLayout ? (blk.layoutName || 'Model') : 'Model';
+      const res = attachOrLoadXrefBlock(session, db, pathName, { name, isOverlay, insPt, sx: xs, sy: ys, rot, placeInsert: true });
+      if (!res.ok) throw new LispError(`AttachExternalReference failed: file not found (${pathName})`);
+      if (res.insert && spaceName !== 'Model') {
+        res.insert.space = spaceName;
+        setDxfPair(res.insert.dxf, 410, spaceName);
+        setDxfPair(res.insert.dxf, 67, 1);
+      }
+      return res.insert ? makeVlaObject('ENTITY', res.insert.id, { docRef: obj.meta?.docRef ?? 0 }) : NIL;
+    }
     const addedBlk = tryAddEntityOnContainer(session, db, blk.isLayout ? (blk.layoutName || 'Model') : null, blk, m, args, obj.meta?.docRef ?? 0);
     if (addedBlk) return addedBlk;
     throw new UnsupportedError(`VLA-${m}`, `Block.${m}`);
@@ -6708,6 +6753,12 @@ function vlaInvokeMethodImpl(session, obj, methodName, args, rawMode = false) {
       const rot = args[6] ? numVal(args[6]) : 0;
       const isOverlay = args[7] ? isVlaTrue(args[7]) : false;
       const res = attachOrLoadXrefBlock(session, db, pathName, { name, isOverlay, insPt, sx: xs, sy: ys, rot, placeInsert: true });
+      if (!res.ok) throw new LispError(`AttachExternalReference failed: file not found (${pathName})`);
+      if (res.insert && space !== 'Model') {
+        res.insert.space = space;
+        setDxfPair(res.insert.dxf, 410, space);
+        setDxfPair(res.insert.dxf, 67, 1);
+      }
       return res.insert ? makeVlaObject('ENTITY', res.insert.id, { docRef: obj.ref }) : NIL;
     }
     const addedSp = tryAddEntityOnContainer(session, db, space, null, m, args, obj.ref);
@@ -10932,9 +10983,9 @@ export function registerActiveXBuiltins(env, session) {
     const byKind = {
       APPLICATION: new Set(['ZOOMEXTENTS', 'ZOOMALL', 'ZOOMWINDOW', 'ZOOMCENTER', 'ZOOMSCALED', 'GETINTERFACEOBJECT', 'UPDATE', 'QUIT']),
       DOCUMENT: new Set(['STARTUNDOMARK', 'ENDUNDOMARK', 'REGEN', 'PURGEALL', 'AUDITINFO', 'SAVE', 'SAVEAS', 'CLOSE', 'ACTIVATE', 'COPYOBJECTS', 'WBLOCK', 'GETVARIABLE', 'SETVARIABLE', 'HANDLETOOBJECT', 'OBJECTIDTOOBJECT', 'GETEXTENSIONDICTIONARY']),
-      MODELSPACE: new Set(['ITEM', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDTABLE', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMRADIALLARGE', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
-      PAPERSPACE: new Set(['ITEM', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDPVIEWPORT', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDTABLE', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMRADIALLARGE', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
-      BLOCK: new Set(['ITEM', 'DELETE', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDATTRIBUTE', 'ADDTABLE', 'INSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDHATCH', 'ADDREGION', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMRADIALLARGE', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
+      MODELSPACE: new Set(['ITEM', 'GETEXTENSIONDICTIONARY', 'ATTACHEXTERNALREFERENCE', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDTABLE', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMRADIALLARGE', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
+      PAPERSPACE: new Set(['ITEM', 'GETEXTENSIONDICTIONARY', 'ATTACHEXTERNALREFERENCE', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDMLEADER', 'ADDLEADER', 'ADDHATCH', 'ADDPVIEWPORT', 'INSERTBLOCK', 'ADDMINSERTBLOCK', 'ADDTABLE', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDREGION', 'ADDRASTER', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMRADIALLARGE', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
+      BLOCK: new Set(['ITEM', 'DELETE', 'RELOAD', 'UNLOAD', 'DETACH', 'BIND', 'ATTACHEXTERNALREFERENCE', 'GETEXTENSIONDICTIONARY', 'ADDLINE', 'ADDCIRCLE', 'ADDARC', 'ADDLIGHTWEIGHTPOLYLINE', 'ADDPOLYLINE', 'ADD3DPOLY', 'ADDMLINE', 'ADD3DMESH', 'ADDPOINT', 'ADDELLIPSE', 'ADDSPLINE', 'ADDTEXT', 'ADDMTEXT', 'ADDATTRIBUTE', 'ADDTABLE', 'INSERTBLOCK', 'ADDSOLID', 'ADD3DFACE', 'ADDTRACE', 'ADDRAY', 'ADDXLINE', 'ADDHATCH', 'ADDREGION', 'ADDDIMALIGNED', 'ADDDIMROTATED', 'ADDDIMRADIAL', 'ADDDIMRADIALLARGE', 'ADDDIMDIAMETRIC', 'ADDDIMANGULAR', 'ADDDIM3POINTANGULAR', 'ADDDIMORDINATE', 'ADDDIMARC']),
       REGAPPS: new Set(['ITEM', 'ADD']),
       MATERIALS: new Set(['ITEM', 'ADD']),
       LAYERS: new Set(['ITEM', 'ADD', 'GETEXTENSIONDICTIONARY']),

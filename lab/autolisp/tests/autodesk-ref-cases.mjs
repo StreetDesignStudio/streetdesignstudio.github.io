@@ -4,7 +4,7 @@
  * Autodesk ObjectARX / AutoLISP Reference (https://help.autodesk.com/view/OARX/2025/ENU/).
  * Used by lab/autolisp/tests/engine-conformance.mjs (separate from SDS command specs).
  */
-import { LispError, UnsupportedError } from '../engine/types.mjs';
+import { LispError, UnsupportedError, listToArray, isNil, isTruthy } from '../engine/types.mjs';
 import { DrawingDatabase } from '../engine/database.mjs';
 import { getDxfValue, extractLwPolyVerts } from '../engine/geometry.mjs';
 import { evaluateInsertToWorldDxf } from '../engine/dynamic-blocks.mjs';
@@ -3975,7 +3975,7 @@ export function registerAutodeskRefCases(test, evalStr) {
         '(12 0.0 0.0 0.0) '(17 0.0 0.0 0.0) '(45 . 16.0)
         (cons 51 (/ pi 6.0))
       )))
-      (entmod (append (entget vp) '((-3 ("ACAD" (1000 . "MVIEW") (1002 . "{") (1002 . "{") (1003 . "VPF_L") (1002 . "}") (1002 . "}"))))))
+      (command "_.VPLAYER" "_Freeze" "VPF_L" "_Select" vp "" "")
       T
     `);
     const exp = executeExportLayout(r.session, r.db, 'C:\\SDS_VFS\\WORK\\SheetA_flat.dwg');
@@ -47770,4 +47770,78 @@ B") 2)
     const r2 = await sess.runCommand('PUSHOK2540', [{ cancelled: true }]);
     assert(r2.errorHandlerFaults.length === 1 && r2.undoDepth === 1, `After pop expected fault + undo=1, got faults=${r2.errorHandlerFaults} undo=${r2.undoDepth}`);
   }, ref('GUID-ITER2540-PUSH-POP-ERROR-USING-COMMAND', '*push-error-using-command* and *pop-error-mode*'));
+
+  // READY_R5 Autodesk AutoLISP entmod Reference Limits (VIEWPORT & Xref BLOCK table records)
+  test('Ref:DeepIter2541', 'entmod refuses to modify a VIEWPORT entity and returns nil (Autodesk entmod Reference)', async () => {
+    const r = await evalStr(`
+      (setq vp (entmakex '((0 . "VIEWPORT") (8 . "0") (67 . 1) (410 . "Layout1") (69 . 2)
+                           (10 10.0 10.0 0.0) (40 . 20.0) (41 . 10.0) (45 . 400.0) (51 . 0.0))))
+      (setq ed (entget vp))
+      (setq res1 (entmod (subst '(51 . 0.5) (assoc 51 ed) ed)))
+      (setq res2 (entmod (subst '(45 . 200.0) (assoc 45 ed) ed)))
+      (list res1 res2 (cdr (assoc 51 (entget vp))) (cdr (assoc 45 (entget vp))))
+    `);
+    const out = listToArray(r.val);
+    assert(isNil(out[0]) && isNil(out[1]), `entmod on VIEWPORT must return nil, got ${formatLisp(r.val)}`);
+    assert(approx(out[2].value, 0.0) && approx(out[3].value, 400.0), `VIEWPORT DXF must stay unmodified: ${formatLisp(r.val)}`);
+  }, ref('GUID-25285A9E-4641-4A16-B79C-EC0BB98C9CF9', 'entmod (AutoLISP): You cannot use entmod to modify a viewport entity'));
+
+  test('Ref:DeepIter2542', 'entmod refuses to modify Xref BLOCK table record path (DXF 1) and overlay flags (DXF 70)', async () => {
+    const sess = new AutoLispSession();
+    sess.db.ensureBlock('XR_REF', { isXref: true, flags: 36, xrefPath: 'C:\\OLD\\ref.dwg', xrefState: 'LOADED' });
+    const r = await sess.loadSource(`
+      (setq bent (tblobjname "BLOCK" "XR_REF"))
+      (setq ed (entget bent))
+      (setq rPath (entmod (subst '(1 . ".\\\\XREF\\\\ref.dwg") (assoc 1 ed) ed)))
+      (setq rFlag (entmod (subst '(70 . 44) (assoc 70 ed) ed)))
+      (list rPath rFlag (cdr (assoc 1 (entget bent))) (cdr (assoc 70 (entget bent))))
+    `, 'xref-entmod.lsp');
+    const out = listToArray(r);
+    assert(isNil(out[0]) && isNil(out[1]), `entmod on Xref BLOCK path/flags must return nil, got ${formatLisp(r)}`);
+    assert(out[2].value === 'C:\\OLD\\ref.dwg' && out[3].value === 36, `Xref BLOCK must remain unchanged: ${formatLisp(r)}`);
+  }, ref('GUID-25285A9E-4641-4A16-B79C-EC0BB98C9CF9', 'entmod (AutoLISP): BLOCK table xref path/flags cannot be modified via entmod'));
+
+  test('Ref:DeepIter2543', 'ActiveX AcadPViewport (TwistAngle, CustomScale, DisplayLocked) and VPLAYER work cleanly without entmod', async () => {
+    const sess = new AutoLispSession();
+    sess.db.ensureLayer('C-CURB', { color: 3 });
+    sess.db.setSysvar('CTAB', 'Layout1');
+    const vp = sess.db.addEntity([[0, 'VIEWPORT'], [8, '0'], [410, 'Layout1'], [67, 1], [69, 2], [90, 16384], [10, [10, 10, 0]], [40, 20], [41, 10], [45, 400], [51, 0.0]]);
+    const r = await sess.loadSource(`
+      (vl-load-com)
+      (setq vp (handent "${vp.handle}") obj (vlax-ename->vla-object vp))
+      (setq wasLck (vla-get-DisplayLocked obj))
+      (vla-put-DisplayLocked obj :vlax-false)
+      (vla-put-TwistAngle obj (/ pi 6.0))
+      (vla-put-CustomScale obj 0.05)
+      (vla-put-DisplayLocked obj wasLck)
+      (command "_.VPLAYER" "_Freeze" "C-CURB" "_Select" vp "" "")
+      (list (vla-get-TwistAngle obj) (vla-get-CustomScale obj) (= (vla-get-DisplayLocked obj) :vlax-true))
+    `, 'vp-activex.lsp');
+    const out = listToArray(r);
+    assert(approx(out[0].value, Math.PI / 6, 1e-4) && approx(out[1].value, 0.05, 1e-4) && isTruthy(out[2]), `Viewport ActiveX failed: ${formatLisp(r)}`);
+    assert(vp.vpFrozenLayers && vp.vpFrozenLayers.has('C-CURB'), 'VPLAYER Freeze did not record C-CURB');
+  }, ref('GUID-3388196B-9E93-4F24-9530-A17A1E6A9CD2', 'AcadPViewport TwistAngle/CustomScale/DisplayLocked + VPLAYER'));
+
+  test('Ref:DeepIter2544', 'ActiveX AcadBlock.Path + vla-Reload updates Xref path and errors honestly when target file is missing', async () => {
+    const sess = new AutoLispSession();
+    const srcDb = new DrawingDatabase({ name: 'newbase.dxf', titled: true });
+    srcDb.ensureLayer('NEW_LYR', { color: 5 });
+    srcDb.addEntity([[0, 'LINE'], [8, 'NEW_LYR'], [10, [0, 0, 0]], [11, [10, 0, 0]]]);
+    sess.vfs.writeFile('C:\\SDS_VFS\\WORK\\XREF\\newbase.dxf', exportDxf(srcDb));
+    sess.db.ensureBlock('BASE_X', { isXref: true, flags: 36, xrefPath: 'C:\\OLD\\newbase.dxf', xrefState: 'LOADED' });
+    const r = await sess.loadSource(`
+      (vl-load-com)
+      (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+      (setq blk (vla-Item (vla-get-Blocks doc) "BASE_X"))
+      (setq wOk (vlax-property-available-p blk 'Path T))
+      (vla-put-Path blk ".\\\\XREF\\\\newbase.dxf")
+      (setq r1 (vl-catch-all-apply 'vla-Reload (list blk)))
+      (vla-put-Path blk "C:\\\\MISSING\\\\nope.dxf")
+      (setq r2 (vl-catch-all-apply 'vla-Reload (list blk)))
+      (list wOk (not (vl-catch-all-error-p r1)) (vl-catch-all-error-p r2) (vla-get-Path blk))
+    `, 'xref-vla-path.lsp');
+    const out = listToArray(r);
+    assert(isTruthy(out[0]) && isTruthy(out[1]) && isTruthy(out[2]) && out[3].value === 'C:\\MISSING\\nope.dxf', `Block.Path+Reload failed: ${formatLisp(r)}`);
+    assert(sess.db.tables.LAYER.has('BASE_X|NEW_LYR'), 'Reloaded Xref must sync dependent layer');
+  }, ref('GUID-9C52F4B6-7D71-409C-ADFA-B8702C39C7CC', 'AcadBlock Path property & Reload method'));
 }

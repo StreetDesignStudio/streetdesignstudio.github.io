@@ -1246,6 +1246,22 @@ export class DrawingDatabase {
     // Type-specific DXF defaults so AutoLISP commands reading standard groups never see missing required groups
     this._ensureTypeDefaults(type, clean);
 
+    const initVpFrozen = opts.vpFrozenLayers
+      ? new Set(opts.vpFrozenLayers)
+      : (type === 'VIEWPORT' ? new Set() : null);
+    if (initVpFrozen) {
+      for (const [c, v] of clean) {
+        if ((c === 331 || c === 341) && v != null) {
+          if (typeof v === 'number') {
+            const lyrRec = this.entityMap.get(v);
+            if (lyrRec?.name) initVpFrozen.add(lyrRec.name);
+          } else if (typeof v === 'string' && v.trim()) {
+            initVpFrozen.add(v.trim());
+          }
+        }
+      }
+    }
+
     const record = {
       id,
       handle,
@@ -1258,7 +1274,7 @@ export class DrawingDatabase {
       effectiveName: opts.effectiveName || null,
       subentities: opts.subentities ? [...opts.subentities] : null,
       parentId: opts.parentId ?? null,
-      vpFrozenLayers: opts.vpFrozenLayers ? new Set(opts.vpFrozenLayers) : (type === 'VIEWPORT' ? new Set() : null)
+      vpFrozenLayers: initVpFrozen
     };
 
     // If entity is created inside active Block Editor (or explicitly inBlockDef), attach to block definition
@@ -2124,6 +2140,34 @@ export class DrawingDatabase {
     rec.vpFrozenLayers = next;
   }
 
+  _applyXdataToRec(rec, newXdata) {
+    if (!newXdata || isNil(newXdata)) return;
+    const appLists = listToArray(newXdata);
+    for (const appEntry of appLists) {
+      const parts = listToArray(appEntry);
+      if (parts.length === 0 || parts[0].tag !== 'STR') continue;
+      const appName = parts[0].value;
+      if (!this.tables.APPID.has(appName.toUpperCase())) {
+        throw new LispError(`Unregistered application ID in Xdata: ${appName}`);
+      }
+      const pairs = [];
+      for (let k = 1; k < parts.length; k++) {
+        const p = parts[k];
+        if (p && p.tag === 'CONS' && isNum(p.car)) {
+          pairs.push([p.car.value, lispToDxfVal(p.cdr)]);
+        }
+      }
+      if (pairs.length === 0) {
+        for (const k of [...rec.xdata.keys()]) {
+          if (k.toUpperCase() === appName.toUpperCase()) rec.xdata.delete(k);
+        }
+      } else {
+        rec.xdata.set(appName, pairs);
+      }
+      if (appName.toUpperCase() === 'ACAD') this.syncViewportFrozenFromXdata(rec);
+    }
+  }
+
   /**
    * Apply AutoLISP (entmod elist) to update entity DXF pairs and/or Xdata.
    * Respects locked layers (returns null on locked entity, matching AutoCAD!).
@@ -2151,6 +2195,38 @@ export class DrawingDatabase {
     if (targetId === null) return null;
     const rec = this.entityMap.get(targetId);
     if (!rec || rec.deleted) return null;
+
+    // Autodesk AutoLISP Reference (entmod):
+    // 1. "You cannot use the entmod function to modify a viewport entity." -> return null (nil).
+    if (!rec.isTableRecord && !rec.isDict && getDxfValue(rec.dxf, 0) === 'VIEWPORT') {
+      return null;
+    }
+
+    // 2. BLOCK symbol table records: real AutoCAD refuses entmod modifications to Xref path (DXF 1),
+    //    Xref/block flags (DXF 70), and renaming protected layout blocks (*MODEL_SPACE / *PAPER_SPACE).
+    if (rec.isTableRecord && rec.tableType === 'BLOCK' && newPairs.length > 0) {
+      const oldPath = String(getDxfValue(rec.dxf, 1) || rec.xrefPath || '');
+      const hasNew1 = newPairs.some(([c]) => c === 1);
+      const newPath = hasNew1 ? String(getDxfValue(newPairs, 1) || '') : oldPath;
+      const oldFlags = getDxfValue(rec.dxf, 70) || 0;
+      const hasNew70 = newPairs.some(([c]) => c === 70);
+      const newFlags = hasNew70 ? (getDxfValue(newPairs, 70) || 0) : oldFlags;
+      const isXrefRec = !!rec.isXref || (oldFlags & 4) !== 0 || (newFlags & 4) !== 0;
+      if (isXrefRec && (newPath !== oldPath || newFlags !== oldFlags)) {
+        return null;
+      }
+      if (hasNew1 && newPath !== oldPath) {
+        return null;
+      }
+      if (hasNew70 && (newFlags & (4 | 8 | 16 | 32)) !== (oldFlags & (4 | 8 | 16 | 32))) {
+        return null;
+      }
+      const newBlkName = getDxfValue(newPairs, 2);
+      const oldUpper = String(rec.name || '').toUpperCase();
+      if (newBlkName && newBlkName.toUpperCase() !== oldUpper && (oldUpper === '*MODEL_SPACE' || oldUpper.startsWith('*PAPER_SPACE'))) {
+        return null;
+      }
+    }
 
     // Locked layer check for graphical entities
     if (!rec.isTableRecord && !rec.isDict) {
@@ -2244,30 +2320,7 @@ export class DrawingDatabase {
     }
 
     if (newXdata && !isNil(newXdata)) {
-      const appLists = listToArray(newXdata);
-      for (const appEntry of appLists) {
-        const parts = listToArray(appEntry);
-        if (parts.length === 0 || parts[0].tag !== 'STR') continue;
-        const appName = parts[0].value;
-        if (!this.tables.APPID.has(appName.toUpperCase())) {
-          throw new LispError(`Unregistered application ID in Xdata: ${appName}`);
-        }
-        const pairs = [];
-        for (let k = 1; k < parts.length; k++) {
-          const p = parts[k];
-          if (p && p.tag === 'CONS' && isNum(p.car)) {
-            pairs.push([p.car.value, lispToDxfVal(p.cdr)]);
-          }
-        }
-        if (pairs.length === 0) {
-          for (const k of [...rec.xdata.keys()]) {
-            if (k.toUpperCase() === appName.toUpperCase()) rec.xdata.delete(k);
-          }
-        } else {
-          rec.xdata.set(appName, pairs);
-        }
-        if (appName.toUpperCase() === 'ACAD') this.syncViewportFrozenFromXdata(rec);
-      }
+      this._applyXdataToRec(rec, newXdata);
     }
 
     this.modified = true;
@@ -2403,7 +2456,7 @@ export class DrawingDatabase {
 
     const rec = this.addEntity(pairs);
     if (xdataNode && !isNil(xdataNode)) {
-      this.entmodLisp(arrayToList([cons(makeInt(-1), makeEname(rec.id)), cons(makeInt(-3), xdataNode)]));
+      this._applyXdataToRec(rec, xdataNode);
     }
     return rec;
   }

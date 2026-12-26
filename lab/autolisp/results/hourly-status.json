@@ -1,16 +1,17 @@
 {
-  "hour": 59,
-  "time": "2026-12-26T01:11:00Z",
+  "hour": 60,
+  "time": "2026-12-26T01:45:00Z",
   "branch": "antigravity/autolisp-test-lab",
   "baseMainCommit": "a4684544",
-  "priorCommit": "be472883",
-  "commit": "pending-hour-59",
+  "priorCommit": "b4c9a0b1",
+  "commit": "e69fd412",
   "push": "local-only (no git push per user directive; Claude syncs committed files hourly)",
   "bundle": "lab-hour.bundle (origin/main..antigravity/autolisp-test-lab, listed in .git/info/exclude)",
   "publicLispLibrary": {
-    "status": "READY_R4",
-    "stage": "ALL 16 JOBS 100% COMPLETE — 554/554 DOWNLOADABLE TOOLS LIVE ON PUBLIC PAGE (0 PLANNED ROWS, 0 GAPS) — 250/250 SDS-written tools PASS under all 7 R4 quality rules (624/624 Esc, 80/80 37-deg UCS, 0 dup helpers)",
+    "status": "READY_R5",
+    "stage": "READY_R5 COMPLETE — 8 held viewport/xref tools rewritten with ActiveX/VPLAYER, strict entmod engine limits enforced (3,007/3,007), BOXVIEW/VP2NV patches applied to hosted/sds & ZIP, 250-file real-AutoCAD audit completed (16 risks documented & fixed, 0 unknown calls, 0 shadowed builtins), 554/554 PASS",
     "readyFile": "lab/sds-lisp-library/READY.json",
+    "autocadAuditFile": "lab/sds-lisp-library/results/autocad-difference-audit.md",
     "entryPage": "lab/sds-lisp-library/index.html",
     "publicPageDownloadableTools": 554,
     "plannedOnPublicPage": 0,
@@ -33,20 +34,25 @@
     "perJobZipEntries": 445,
     "initialLoadKb": 595.8,
     "curatedUiGzKb": 94.3,
-    "automatedChecks": "11/11 PASS",
-    "browserQa": "PASS (Desktop 1440x900 Light + Phone 390x844 Dark, 0 errors, 0px overflow, 47.6px mobile header)",
-    "olderSdsPatchesInResults": ["lab/autolisp/results/BOXVIEW.patch", "lab/autolisp/results/VP2NV.patch"]
+    "automatedChecks": "11/11 PASS (incl. BOXVIEW/VP2NV hosted+ZIP byte parity)",
+    "astAutoCadAudit": "0 unknown calls, 0 shadowed builtins, 16 risks verified/fixed",
+    "olderSdsPatchesAppliedInLibrary": [
+      "lab/sds-lisp-library/hosted/sds/sheets-viewports/BOXVIEW.lsp",
+      "lab/sds-lisp-library/hosted/sds/sheets-viewports/VP2NV.lsp",
+      "lab/sds-lisp-library/zips/sds-sheets-viewports.zip"
+    ]
   },
   "passingOf13": 12,
   "passingOf13WithLispPatches": 13,
+  "sdsCorpusRunAll": { "pass": 140, "fail": 3, "unsupported": 0, "total": 143, "edgeCasesPass": 331, "edgeCasesTotal": 331, "suiteParityDiffs": 0, "newlyFailingFromStrictEntmod": 0 },
   "unsupportedOf143": 0,
   "officialAutodeskStdlibCoverage": { "implemented": 407, "catalogTotal": 407, "pct": 100.0 },
-  "conformanceSuite": { "pass": 3003, "total": 3003, "fail": 0 },
+  "conformanceSuite": { "pass": 3007, "total": 3007, "fail": 0 },
   "corpus": {
     "filesCollected": 33090,
     "unique": 18467,
     "curatedPicked": 174,
     "curatedRemovedLaptopOnly": 18293,
-    "nextStep": "All 554/554 curated tools across all 16 street-design jobs are PASS, rebuilt, Browser-QA verified, and committed locally in READY_R4 for Claude review and publishing."
+    "nextStep": "READY_R5 complete and committed locally for Claude review and release of the 8 previously held tools plus BOXVIEW/VP2NV site patches."
   }
 }

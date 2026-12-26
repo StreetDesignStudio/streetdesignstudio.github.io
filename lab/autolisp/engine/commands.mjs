@@ -2781,8 +2781,21 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
 
     case '-VPLAYER':
     case 'VPLAYER': {
+      const seedVpFrozenFromDxf = (vp) => {
+        if (!vp.vpFrozenLayers) vp.vpFrozenLayers = new Set();
+        for (const [c, v] of vp.dxf) {
+          if ((c === 331 || c === 341) && v != null) {
+            if (typeof v === 'number') {
+              const lrec = db.entityMap.get(v);
+              if (lrec?.name) vp.vpFrozenLayers.add(lrec.name);
+            } else if (typeof v === 'string' && v.trim()) {
+              vp.vpFrozenLayers.add(v.trim());
+            }
+          }
+        }
+      };
       const syncVpFrozenDxf = (vp) => {
-        vp.dxf = vp.dxf.filter(p => p[0] !== 331);
+        vp.dxf = vp.dxf.filter(p => p[0] !== 331 && p[0] !== 341);
         if (vp.vpFrozenLayers) {
           for (const nm of vp.vpFrozenLayers) vp.dxf.push([331, nm]);
         }
@@ -2806,11 +2819,16 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           }
           for (const vp of vps) {
             if (db.isLayerLocked(getDxfValue(vp.dxf, 8))) continue;
-            if (!vp.vpFrozenLayers) vp.vpFrozenLayers = new Set();
+            seedVpFrozenFromDxf(vp);
             for (const l of db.tables.LAYER.values()) {
               if (wcmatch(l.name.toUpperCase(), pat.toUpperCase())) {
                 if (opt === 'F' || opt === 'FREEZE') vp.vpFrozenLayers.add(l.name);
                 else vp.vpFrozenLayers.delete(l.name);
+              }
+            }
+            if (opt === 'T' || opt === 'THAW') {
+              for (const existing of [...vp.vpFrozenLayers]) {
+                if (wcmatch(existing.toUpperCase(), pat.toUpperCase())) vp.vpFrozenLayers.delete(existing);
               }
             }
             syncVpFrozenDxf(vp);
@@ -2823,7 +2841,8 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
             setDxfPair(lyr.dxf, 70, (getDxfValue(lyr.dxf, 70) || 0) | 2);
             for (const vp of db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'VIEWPORT' && (getDxfValue(e.dxf, 69) || 0) > 1)) {
               if (db.isLayerLocked(getDxfValue(vp.dxf, 8))) continue;
-              (vp.vpFrozenLayers ||= new Set()).add(lyr.name);
+              seedVpFrozenFromDxf(vp);
+              vp.vpFrozenLayers.add(lyr.name);
               syncVpFrozenDxf(vp);
             }
           }
@@ -2838,15 +2857,21 @@ async function executeNativeCommandImpl(session, rawArgs, isCmdf = false) {
           }
         } else if (opt === 'R' || opt === 'RESET') {
           const pat = args[idx.i++]?.value || '*';
-          if (idx.i < args.length) idx.i++; // scope
-          for (const vp of db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'VIEWPORT')) {
+          const scope = idx.i < args.length ? normToken(args[idx.i++]) : 'A';
+          let vps = [];
+          if (scope === 'S' || scope === 'SELECT') {
+            const vpIds = collectEntityIdsFromArgs(db, args, idx);
+            vps = vpIds.map(id => db.getEntityById(id)).filter(Boolean);
+          } else {
+            vps = db.getTopLevelEntities().filter(e => getDxfValue(e.dxf, 0) === 'VIEWPORT');
+          }
+          for (const vp of vps) {
             if (db.isLayerLocked(getDxfValue(vp.dxf, 8))) continue;
-            if (vp.vpFrozenLayers) {
-              for (const l of [...vp.vpFrozenLayers]) {
-                if (wcmatch(l.toUpperCase(), pat.toUpperCase())) vp.vpFrozenLayers.delete(l);
-              }
-              syncVpFrozenDxf(vp);
+            seedVpFrozenFromDxf(vp);
+            for (const l of [...vp.vpFrozenLayers]) {
+              if (wcmatch(l.toUpperCase(), pat.toUpperCase())) vp.vpFrozenLayers.delete(l);
             }
+            syncVpFrozenDxf(vp);
           }
         }
       }
