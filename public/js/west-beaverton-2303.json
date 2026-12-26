@@ -1,0 +1,81 @@
+{
+  "agency": "City of Beaverton",
+  "state": "OR",
+  "category": "Standard plan",
+  "code": "2303",
+  "title": "Street Name Sign 4 inch Tall Letters",
+  "url": "https://www.beavertonoregon.gov/asset/10c4d427-e1d9-42b7-91bd-9b3d9f99cfd0",
+  "sourceUrl": "https://beavertonoregon.gov/2025-amended-engineering-standard-drawings",
+  "format": "PDF",
+  "edition": "2025 Amended Engineering Standard Drawings · sheet JAN 2025",
+  "keywords": [
+    "Beaverton",
+    "Engineering standard drawings",
+    "CAD",
+    "DWG",
+    "AutoCAD DWG"
+  ],
+  "region": "other",
+  "pdf": "https://www.beavertonoregon.gov/asset/10c4d427-e1d9-42b7-91bd-9b3d9f99cfd0",
+  "cad": {
+    "format": "DWG",
+    "url": "https://www.beavertonoregon.gov/asset/8773b25b-7a2a-41e8-931e-5462b6723cce",
+    "sha256": "ac02d7d6d8cad1051b2747fcb15c872c43b8281ad4434da56880ab8807d92675",
+    "bytes": 816129,
+    "version": "AC1032",
+    "note": "Schematic, not to scale. Verify site suitability. City modification rules apply. Commercial redistribution requires written permission.",
+    "insunits": 2,
+    "insbase": [
+      0,
+      0,
+      0
+    ],
+    "exportHold": "Working DXF withheld. Native AutoCAD insertion, scale, plot, editability and save/reopen remain unverified. Use the original City DWG with the issued sheet.",
+    "qa": {
+      "profile": "beaverton-2303-v1",
+      "embeddedPreview": {
+        "width": 256,
+        "height": 118,
+        "bytes": 1340,
+        "sha256": "54e9c924bcb156b25fa2194c0053558d0aa4636c4279484a8f75e72131ff296e",
+        "nonblank": true,
+        "format": "PNG",
+        "status": "NAVIGATION_ONLY"
+      },
+      "nativeAutoCAD": {
+        "open": "NOT RUN",
+        "insertion": "NOT RUN",
+        "scaleCheck": "NOT RUN",
+        "layerEditability": "NOT RUN",
+        "plot": "NOT RUN",
+        "saveReopen": "NOT RUN",
+        "roundTrip": "NOT RUN",
+        "restartRepeatInsertion": "NOT RUN"
+      },
+      "modelRecords": 107,
+      "paperRecords": 1,
+      "layerCount": 12,
+      "headlessInspection": {
+        "status": "PASS_NON_NATIVE",
+        "decoder": "GNU LibreDWG via SDS browser worker",
+        "workerLayerCount": 12
+      },
+      "browser": {
+        "preview": "PASS at 390 and 1440 px",
+        "export": "working DXF withheld",
+        "downloadMatch": "PASS at 390 and 1440 px"
+      }
+    }
+  },
+  "sheetHash": "7ae1eacfba1126f7c8d570646de10d8adc69249157db4234400cf3a6f9e7fa20",
+  "sheetBytes": 700855,
+  "previousDrawingNumber": "410",
+  "sheetDependencies": [
+    {
+      "agency": "City of Beaverton",
+      "code": "2300",
+      "role": "Post mounting assembly cited in note 7"
+    }
+  ],
+  "contextNote": "City drawing 2303 sets a 4-inch street-name letter height at posted speeds of 25 mph or less. Sheet 1 of 1 is dated JAN 2025 and marked SCALE: NONE. The current amended index serves the tagged City PDF separately from the original DWG. Note 7 refers to City drawing 2300 for the post mounting assembly. Confirm numbered-street lettering and fabrication spacing with the City before use."
+}
