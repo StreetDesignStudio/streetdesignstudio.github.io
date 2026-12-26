@@ -150,6 +150,37 @@
     }
     addNotes(files,codes);
   }
+  function hasCommandDefinition(source,code){
+    // Keep comments and strings intact as tokens so their contents cannot
+    // impersonate a top-level command definition.
+    const tokens = /;\|[\s\S]*?(?:\|;|$)|;[^\r\n]*|"(?:\\[\s\S]|[^"\\])*(?:"|\\?$)|[()']|[^\s;()"']+/g;
+    let depth = 0, quoted = false, signature = null, matching = false;
+    for(const [token] of source.matchAll(tokens)){
+      if(token.startsWith(';')) continue;
+      if(depth===0){
+        if(token==='('){
+          depth = 1;
+          signature = quoted ? null : [];
+          matching = false;
+          quoted = false;
+        }else quoted = token==="'";
+        continue;
+      }
+      if(depth===1 && signature){
+        signature.push(token.toUpperCase());
+        if(signature.length===3){
+          matching = signature[0]==='DEFUN' && signature[1]==='C:'+code && signature[2]==='(';
+          signature = null;
+        }
+      }
+      if(token==='(') depth++;
+      else if(token===')'){
+        depth--;
+        if(depth===0 && matching) return true;
+      }
+    }
+    return false;
+  }
   async function pack(title,codes){
     if(busy) return;
     busy = true;
@@ -163,7 +194,7 @@
         if(!response.ok) throw Error(code);
         const bytes = new Uint8Array(await response.arrayBuffer());
         const source = new TextDecoder().decode(bytes);
-        if(/^\s*</.test(source)||!source.toUpperCase().includes('C:'+code)) throw Error(code);
+        if(/^\s*</.test(source)||!hasCommandDefinition(source,code)) throw Error(code);
         entries.push({name:code+'.lsp',bytes});
       }
       const a = document.createElement('a');

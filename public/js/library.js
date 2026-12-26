@@ -444,7 +444,7 @@
       document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:cssURL}));
       document.head.append(Object.assign(document.createElement('script'),{src:scriptURL}));
     }
-    if(path==='/cad/autolisp/')enhance('/js/sds-autolisp.css?v=3f88a0ee61fc','/js/sds-autolisp.js?v=e1eb356fc71f');
+    if(path==='/cad/autolisp/')enhance('/js/sds-autolisp.css?v=3f88a0ee61fc','/js/sds-autolisp.js?v=e11e1dc97572');
     if(path.startsWith('/signs/')&&params.get('palette')!=='1'){
       const bar=path==='/signs/cad/'?$('.sign-library-actions'):$('.sign-utilities .lib-tasks,.sign-chart-actions .lib-tasks,.section-heading .lib-tasks');
       if(bar){

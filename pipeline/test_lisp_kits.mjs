@@ -9,6 +9,7 @@ try {
   page.setDefaultTimeout(6000);
   const errors = [];
   let corrupt = false;
+  let bqselResponse;
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*', async route=>{
     const path = new URL(route.request().url()).pathname;
@@ -16,6 +17,7 @@ try {
       '<!doctype html><main><div class="sl-markdown-content">'+markup+'</div></main><link rel="stylesheet" href="/js/sds-autolisp.css"><script>addEventListener("load",()=>{let e=document.createElement("script");e.src="/js/sds-autolisp.js";document.body.append(e)})</script>'});
     if(path.endsWith('.svg'))return route.abort();
     if(corrupt && path.endsWith('/GORE.lsp'))return route.fulfill({body:'<html>Unavailable</html>'});
+    if(bqselResponse && path.endsWith('/BQSEL.lsp'))return route.fulfill({status:200,body:bqselResponse});
     await route.fulfill({contentType:path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':'text/plain',body:await read('public'+path)});
   });
   await page.goto('https://test.local/');
@@ -78,6 +80,36 @@ try {
   await choices.first().click();
   await page.click('.lp-files button');
   await page.waitForSelector('.lisp-kits span:text("Could not prepare")');
+  corrupt=false;
+  await choices.nth(1).click();
+  const sibling=await read(dir+'BQSELA.lsp');
+  const lookalikes=Buffer.from([
+    '; (defun c:BQSEL () (princ))',
+    ';|',
+    '(defun c:BQSEL () (princ))',
+    '|;',
+    String.raw`(princ "An escaped \" quote and (defun c:BQSEL () (princ))")`,
+    "'(defun c:BQSEL () (princ))",
+    '',
+  ].join('\r\n'));
+  const downloaded=[];
+  page.on('download',dl=>downloaded.push(dl.suggestedFilename()));
+  for(const body of [sibling,Buffer.concat([sibling,lookalikes])]){
+    bqselResponse=body;
+    const [response]=await Promise.all([
+      page.waitForResponse(r=>r.url().endsWith('/BQSEL.lsp')),
+      page.click('.lp-files button'),
+    ]);
+    assert.equal(response.status(),200);
+    await page.waitForSelector('.lisp-kits span:text("Could not prepare the complete Sign inventory kit")');
+    assert.deepEqual(downloaded,[],'a wrong command response must not download a partial or mislabeled kit');
+  }
+  bqselResponse=Buffer.from('(\tDeFuN ; comment after operator\r\n c:bQsEl ;| separator |; () (princ))\r\n');
+  const [mixedCase]=await Promise.all([page.waitForEvent('download'),page.click('.lp-files button')]);
+  const mixedZip=await readFile(await mixedCase.path());
+  assert(mixedZip.includes(bqselResponse),'mixed case, whitespace and comments preserve exact response bytes');
+  assert.equal(mixedCase.suggestedFilename(),'SDS-Sign-inventory.zip');
+  bqselResponse=undefined;
   await page.fill('[data-lisp-filter]','BQSELA');
   await page.click('#cmd-bqsela .lp-pin');
   await page.reload();
