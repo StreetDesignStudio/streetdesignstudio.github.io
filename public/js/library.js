@@ -423,7 +423,7 @@
       pane.insertAdjacentHTML('afterbegin',streetscape());
       $('main').prepend(pane);
       document.title='Agency standards | Street Design Studio';
-      const script=document.createElement('script');script.src='/js/west.js?v=fc1baa02a910';document.head.append(script);
+      const script=document.createElement('script');script.src='/js/west.js?v=c58e2ada67ad';document.head.append(script);
       return;
     }
     if(path==='/guides/'){
