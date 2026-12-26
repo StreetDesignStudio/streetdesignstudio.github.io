@@ -5,6 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1] / "public/downloads/autolisp"
+DYNBUILD_KIT = ROOT.parents[2] / "build-kit/dynamic"
 SUITES = dict(TEXTFLIP="EASYTEXT", LAYCB="EASYSELECT",
               COPYINPLACE="EASYEDIT", LISPY="EASYWORKFLOW")
 
@@ -23,6 +24,18 @@ def test_packages():
             assert {Path(n).name for n in names} == expected
             for name in names:
                 assert archive.read(name) == sources[Path(name).name], (path, name)
+
+
+def test_dynbuild_package():
+    with ZipFile(DYNBUILD_KIT / "DYNBUILD.zip") as archive:
+        bad_member = archive.testzip()
+        assert bad_member is None, f"DYNBUILD.zip has a corrupt member: {bad_member}"
+        names = archive.namelist()
+        for name in ("DYNBUILD.lsp", "DYNAMIC-SOURCE.dwg", "DYNAMIC-FAMILY-MAP.csv"):
+            assert names.count(name) == 1, f"DYNBUILD.zip must contain exactly one {name}"
+            assert archive.read(name) == (DYNBUILD_KIT / name).read_bytes(), (
+                f"DYNBUILD.zip member differs from the build kit: {name}"
+            )
 
 
 def test_command_guards():
@@ -93,7 +106,8 @@ if __name__ == "__main__":
         site_root = Path(sys.argv[2])
     test_command_guards()
     test_packages()
+    test_dynbuild_package()
     test_direct_downloads(site_root)
     published = ", 130 artifact bytes matched" if site_root else ""
     print(f"PASS static guards for 4 commands, 138 source files matched across 9 ZIPs, "
-          f"130 direct links matched sources{published}")
+          f"130 direct links matched sources{published}, 3 DYNBUILD ZIP members matched the build kit")

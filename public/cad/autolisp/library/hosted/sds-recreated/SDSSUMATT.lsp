@@ -1,0 +1,161 @@
+;; Street Design Studio — Original AutoLISP Utility
+;; Command: SDSSUMATT — Sum numeric values of a named attribute tag across blocks
+;; License: MIT (Street Design Studio)
+
+(vl-load-com)
+
+(defun sds:sumat-trim (txt / lo hi)
+  (if (not (= (type txt) 'STR))
+    ""
+    (progn
+      (setq lo 1
+            hi (strlen txt))
+      (while (and (<= lo hi)
+                  (member (substr txt lo 1) '(" " "\t" "\r" "\n")))
+        (setq lo (1+ lo))
+      )
+      (while (and (>= hi lo)
+                  (member (substr txt hi 1) '(" " "\t" "\r" "\n")))
+        (setq hi (1- hi))
+      )
+      (if (> lo hi)
+        ""
+        (substr txt lo (1+ (- hi lo)))
+      )
+    )
+  )
+)
+
+(defun sds:sumat-scan-block (ename targetTag / sub subEd subType tagUp valStr parsed nums skipped)
+  (setq sub (entnext ename)
+        nums nil
+        skipped 0)
+  (while sub
+    (setq subEd (entget sub)
+          subType (cdr (assoc 0 subEd)))
+    (if (= subType "ATTRIB")
+      (progn
+        (setq tagUp (strcase (sds:sumat-trim (cdr (assoc 2 subEd)))))
+        (if (= tagUp targetTag)
+          (progn
+            (setq valStr (sds:sumat-trim (cdr (assoc 1 subEd))))
+            (if (> (strlen valStr) 0)
+              (setq parsed (distof valStr 2))
+              (setq parsed nil)
+            )
+            (if (numberp parsed)
+              (setq nums (cons (float parsed) nums))
+              (setq skipped (1+ skipped))
+            )
+          )
+        )
+        (setq sub (entnext sub))
+      )
+      (setq sub nil)
+    )
+  )
+  (list (reverse nums) skipped)
+)
+
+(defun sds:sumat-gather-all (ss targetTag / total idx ename res blockNums allNums skippedTotal)
+  (setq total (sslength ss)
+        idx 0
+        allNums nil
+        skippedTotal 0)
+  (while (< idx total)
+    (setq ename (ssname ss idx)
+          res (sds:sumat-scan-block ename targetTag)
+          blockNums (car res)
+          skippedTotal (+ skippedTotal (cadr res)))
+    (foreach v blockNums
+      (setq allNums (cons v allNums))
+    )
+    (setq idx (1+ idx))
+  )
+  (list (reverse allNums) skippedTotal total)
+)
+
+(defun sds:sumat-compute-stats (nums / cnt acc lo hi v)
+  (if (null nums)
+    (list 0 0.0 nil nil nil)
+    (progn
+      (setq cnt 0
+            acc 0.0
+            lo (car nums)
+            hi (car nums))
+      (foreach v nums
+        (setq cnt (1+ cnt)
+              acc (+ acc v))
+        (if (< v lo) (setq lo v))
+        (if (> v hi) (setq hi v))
+      )
+      (list cnt acc (/ acc (float cnt)) lo hi)
+    )
+  )
+)
+
+(defun sds:sumat-print-report (targetTag stats skippedTotal blockCount / cnt sumVal avgVal loVal hiVal)
+  (setq cnt (car stats)
+        sumVal (cadr stats)
+        avgVal (caddr stats)
+        loVal (nth 3 stats)
+        hiVal (nth 4 stats))
+  (princ "\n========================================================")
+  (princ "\n SDSSUMATT — Named Attribute Numeric Summation")
+  (princ "\n========================================================")
+  (princ (strcat "\n Target Attribute Tag : " targetTag))
+  (princ (strcat "\n Blocks Scanned       : " (itoa blockCount)))
+  (princ (strcat "\n Numeric Matches      : " (itoa cnt)))
+  (princ (strcat "\n Non-Numeric Skipped  : " (itoa skippedTotal)))
+  (princ "\n -------------------------------------------------------")
+  (if (> cnt 0)
+    (progn
+      (princ (strcat "\n Sum                  : " (rtos sumVal 2 2)))
+      (princ (strcat "\n Average              : " (rtos avgVal 2 2)))
+      (princ (strcat "\n Minimum              : " (rtos loVal 2 2)))
+      (princ (strcat "\n Maximum              : " (rtos hiVal 2 2)))
+    )
+    (progn
+      (princ "\n Sum                  : 0.00")
+      (princ "\n Average              : N/A (0 numeric matches)")
+    )
+  )
+  (princ "\n========================================================")
+)
+
+(defun C:SDSSUMATT (/ *error* old-ce ss rawTag trimTag targetTag gathered stats)
+  (setq old-ce (getvar "CMDECHO"))
+  (defun *error* (msg)
+    (if old-ce (setvar "CMDECHO" old-ce))
+    (if (and msg
+             (= (type msg) 'STR)
+             (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
+      (princ (strcat "\nSDSSUMATT error: " msg))
+    )
+    (princ)
+  )
+  (princ "\nSelect attributed block INSERT entities: ")
+  (setq ss (ssget '((0 . "INSERT"))))
+  (cond
+    ((or (null ss) (= (sslength ss) 0))
+     (princ "\nSDSSUMATT: No block INSERT entities selected.")
+    )
+    (T
+     (setq rawTag (getstring T "\nTarget attribute tag name: ")
+           trimTag (sds:sumat-trim rawTag))
+     (if (= (strlen trimTag) 0)
+       (princ "\nSDSSUMATT: No attribute tag name entered.")
+       (progn
+         (setq targetTag (strcase trimTag)
+               gathered (sds:sumat-gather-all ss targetTag)
+               stats (sds:sumat-compute-stats (car gathered)))
+         (sds:sumat-print-report targetTag stats (cadr gathered) (caddr gathered))
+       )
+     )
+    )
+  )
+  (if old-ce (setvar "CMDECHO" old-ce))
+  (princ)
+)
+
+(princ)

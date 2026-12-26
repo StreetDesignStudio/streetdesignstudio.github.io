@@ -14,13 +14,16 @@ const wsdotM201004Data=read('west-wsdot-m201004.json'),wsdotM201004Evidence=JSON
 const wsdotK801002Data=read('west-wsdot-k801002.json'),wsdotK801002Evidence=JSON.parse(wsdotK801002Data);
 const beaverton2086Data=read('west-beaverton-2086.json'),beaverton2086Evidence=JSON.parse(beaverton2086Data);
 const washingtonCounty6111Data=read('west-washington-county-6111.json'),washingtonCounty6111Evidence=JSON.parse(washingtonCounty6111Data);
+const piercePCG11Data=read('west-pierce-pcg11.json'),piercePCG11=JSON.parse(piercePCG11Data);
+const oregonCityData=read('west-oregon-city.json'),oregonCityRows=JSON.parse(oregonCityData);
+const [oregonCityArchive,...oregonCitySheets]=oregonCityRows;
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
-  ...JSON.parse(oakData),...JSON.parse(sfpucData),washingtonCounty6111Evidence
+  ...JSON.parse(oakData),...JSON.parse(sfpucData),washingtonCounty6111Evidence,piercePCG11,...oregonCityRows
 ];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -49,7 +52,24 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7510,'record coverage changed');
+assert.equal(rows.length,7514,'record coverage changed');
+assert.deepEqual([oregonCityArchive.cad.format,oregonCityArchive.cad.bytes,oregonCityArchive.cad.sha256],[
+  'ZIP',39676130,'a513011731b3b981af791ce5b96676da02a6d5c049157cd9e5b77c82cb755266'
+]);
+assert.deepEqual(oregonCityArchive.members.map(m=>[m.code,m.member,m.page,m.bytes,m.sha256]),[
+  ['OC508',['5 - STREET/OC508_R2.DWG'],12,128361,'93d189ed549510b2a8b5bec11e4a651ac3d8de9726f99b11e5bbfa70fda7bb07'],
+  ['OC510',['5 - STREET/OC510_R2.DWG'],14,145162,'b9008ad433dd6d07f7d6d089c31e8c638e7ef690268a44cdfbaf5d9766c02cf6']
+]);
+for(const [i,m] of oregonCityArchive.members.entries()){
+  const pdf=oregonCitySheets[i],q=m.qa;
+  assert.deepEqual([pdf.code,pdf.format,m.version,m.insunits,m.insbase],[m.code,'PDF','AC1032',0,[0,0,0]]);
+  assert.ok(!pdf.cad);
+  assert.deepEqual([q.sheetContext.publishedPdfUrl,q.sheetContext.publishedPdfBytes,q.sheetContext.publishedPdfSha256],
+    [pdf.url,pdf.sheetBytes,pdf.sheetHash]);
+  assert.deepEqual([q.inspectionDxf.published,q.sheetContext.insertionReady,q.embeddedPreview.status],
+    [false,false,'NAVIGATION_ONLY']);
+  assert.ok(Object.values(q.nativeAutoCAD).every(status=>status==='NOT RUN'));
+}
 assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='City of Des Moines').length,
   rows.filter(r=>r.agency==='City of Des Moines'&&r.category==='Sign drawing').length,
@@ -61,7 +81,23 @@ assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='City of Beaverton').length,
   rows.filter(r=>r.agency==='Washington County').length,
   rows.filter(r=>r.agency==='Stanford University').length],
-  [7500,3185,85,9,1147,373,371,246,14,297,1,1]);
+  [7500,3186,85,9,1147,373,371,246,14,297,1,1]);
+assert.deepEqual([piercePCG11.agency,piercePCG11.state,piercePCG11.code,piercePCG11.category,
+  piercePCG11.sheetBytes,piercePCG11.sheetHash,piercePCG11.cad.bytes,piercePCG11.cad.sha256,
+  piercePCG11.cad.version,piercePCG11.cad.insunits,piercePCG11.cad.insbase],
+  ['Pierce County','WA','PC.G1.1','Sign drawing',
+    8385997,'2b9a17bcbbb8be4b3b4f39aad9fed764ceded0e00f1ccb05b4e96653b9e5d766',
+    616193,'250b838aaa11f004c849bfd888beff2d4fd7cb31b88fbbaa84edae73530c4d0a',
+    'AC1032',0,[0,0,0]]);
+assert.equal(piercePCG11.cad.qa.modelRecords,0);
+assert.equal(piercePCG11.cad.qa.paperRecords,35);
+assert.equal(piercePCG11.cad.qa.inspectionDxf.published,false);
+assert.equal(piercePCG11.cad.qa.paperGeometry.paperViewport.id,1);
+assert.equal(piercePCG11.cad.qa.paperGeometry.signBordersClosed,2);
+assert.deepEqual(piercePCG11.cad.qa.browser,{
+  preview:'PASS (embedded PNG only, local)',export:'WITHHELD (working DXF)',downloadMatch:'PASS (local original DWG bytes)'
+});
+assert.ok(Object.values(piercePCG11.cad.qa.nativeAutoCAD).every(value=>value==='NOT RUN'));
 const wsdotArchives=rows.filter(r=>r.agency==='WSDOT'&&r.cad?.format==='ZIP');
 const dgnOnlyNote=r=>/\bDGN\s+only\s*\(no\s+DWG\)/i.test(r.cad.note||'');
 const mixedCadNote=r=>!dgnOnlyNote(r)&&/\bDWG\b[\s\S]{0,120}\bDGN\b|\bDGN\b[\s\S]{0,120}\bDWG\b/i.test(r.cad.note||'');
@@ -236,7 +272,7 @@ assert.deepEqual([
   zipArchives.filter(r=>archiveClass(r)==='DGN').length,
   zipArchives.filter(r=>archiveClass(r)==='DWG').length,
   zipArchives.filter(r=>archiveClass(r)==='unknown').length,
-],[392,284,87,21,0],'all ZIP containers must have explicit native-format evidence');
+],[393,284,87,22,0],'all ZIP containers must have explicit native-format evidence');
 const alamedaArchive=zipArchives.find(r=>r.agency==='Alameda Countywide Clean Water Program'&&r.code==='GI 1–8');
 assert.ok(alamedaArchive?.title.includes('13 DWGs')&&alamedaArchive.sourceUrl==='https://cleanwaterprogram.org/c3-popular-files/');
 assert.equal(archiveClass(alamedaArchive),'DWG','Alameda ZIP uses its source-backed 13-DWG title');
@@ -592,6 +628,10 @@ try{
       return hit?Promise.resolve(Uint8Array.from(hit.hash.match(/../g),x=>parseInt(x,16)).buffer):digest(algorithm,data);
     };
   },{matches:[
+    ...(process.env.SDS_OREGON_CITY_SOURCE_DIR?[]:[
+      ...oregonCityArchive.members.map(m=>({bytes:m.bytes,hash:m.sha256})),
+      ...oregonCitySheets.map(sheet=>({bytes:sheet.sheetBytes,hash:sheet.sheetHash}))
+    ]),
     {bytes:seattleUnderlays.records[0].memberBytes,hash:seattleUnderlays.records[0].memberSha256},
     {bytes:accwpGi6b.bytes,hash:accwpGi6b.sha256},
     {bytes:wsdotG25Dwg.bytes,hash:wsdotG25Dwg.sha256},
@@ -618,6 +658,8 @@ try{
     if(u.pathname==='/js/west-wsdot-k801002.json')return r.fulfill({contentType:'application/json',body:wsdotK801002Data});
     if(u.pathname==='/js/west-beaverton-2086.json')return r.fulfill({contentType:'application/json',body:beaverton2086Data});
     if(u.pathname==='/js/west-washington-county-6111.json')return r.fulfill({contentType:'application/json',body:washingtonCounty6111Data});
+    if(u.pathname==='/js/west-pierce-pcg11.json')return r.fulfill({contentType:'application/json',body:piercePCG11Data});
+    if(u.pathname==='/js/west-oregon-city.json')return r.fulfill({contentType:'application/json',body:oregonCityData});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
@@ -1089,7 +1131,7 @@ try{
   const archived=rows.filter(r=>r.agency==='City of Seattle'&&r.members?.length);
   assert.equal(archived.length,2);
   assert.equal(new Set(archived.flatMap(r=>r.members.map(m=>m.sha256))).size,44);
-  assert.deepEqual(rows.flatMap(r=>r.members||[]).filter(m=>m.exportHold).map(m=>m.code).sort(),['620','710a','BC 1.6','BP 5.6','K-80.10-02','M-20.10-04']);
+  assert.deepEqual(rows.flatMap(r=>r.members||[]).filter(m=>m.exportHold).map(m=>m.code).sort(),['620','710a','BC 1.6','BP 5.6','K-80.10-02','M-20.10-04','OC508','OC510']);
   for(const parent of archived){
     assert.equal(parent.category,'CAD archive');
     assert.equal(parent.cad.format,'ZIP');
@@ -1211,6 +1253,67 @@ try{
   assert.equal(await hold.getByText('Current ODOT traffic drawings',{exact:true}).count(),1);
   assert.equal(await hold.getByText('ODOT July 2026 reorganization report',{exact:true}).count(),1);
   await fit(320);await fit(390);await fit(1440);await click('Reset');
+  await search.fill('Pierce County PC.G1.1');await count(1);
+  await click('DWG files');await count(1);
+  const pierceCard=card.first(),piercePanel=pierceCard.locator('.wc-cad-qa');
+  assert.equal(await pierceCard.locator('a').first().getAttribute('href'),piercePCG11.pdf);
+  assert.equal(await pierceCard.getByText('Agency index',{exact:true}).getAttribute('href'),piercePCG11.sourceUrl);
+  assert.equal(await pierceCard.locator('a.wc-download').getAttribute('href'),piercePCG11.cad.url);
+  assert.match(await pierceCard.innerText(),/PC\.G1\.2 through PC\.G1\.5/);
+  assert.match(await pierceCard.innerText(),/not-to-scale paper-space sheet/);
+  await piercePanel.locator(':scope > summary').click();
+  assert.match(await piercePanel.innerText(),/Working DXF withheld/);
+  assert.match(await piercePanel.innerText(),/Native AutoCAD · insertion NOT RUN/);
+  if(process.env.SDS_PIERCE_PCG11){
+    const sample=process.env.SDS_PIERCE_PCG11;
+    await pierceCard.locator('.wc-cad-qa + details > summary').click();
+    await pierceCard.getByLabel('Verify PC.G1.1 on this device').setInputFiles(sample);
+    await pierceCard.getByRole('button',{name:'Inspect DWG'}).click();
+    const inspector=page.locator('dialog.wc-inspector');
+    await inspector.getByText('Decoded drawing inventory',{exact:true}).waitFor({timeout:50000});
+    assert.equal(await inspector.locator('h2').innerText(),piercePCG11.code);
+    assert.equal(await inspector.locator('a').first().getAttribute('href'),piercePCG11.pdf);
+    assert.equal(await inspector.getByText('Working DXF',{exact:true}).count(),0);
+    await inspector.locator('p.wc-unit-check').filter({hasText:piercePCG11.cad.exportHold}).waitFor();
+    const [download]=await Promise.all([
+      page.waitForEvent('download'), inspector.getByText('Original DWG',{exact:true}).click()
+    ]);
+    assert.deepEqual(readFileSync(await download.path()),readFileSync(sample));
+    const preview=inspector.locator('img'),expected=piercePCG11.cad.qa.embeddedPreview;
+    const observed=await preview.evaluate(async img=>{
+      await img.decode();
+      const bytes=await (await fetch(img.src)).arrayBuffer();
+      const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+      return [img.naturalWidth,img.naturalHeight,bytes.byteLength,Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')];
+    });
+    assert.deepEqual(observed,[expected.width,expected.height,expected.bytes,expected.sha256]);
+    await page.keyboard.press('Escape');
+    await inspector.waitFor({state:'detached'});
+    console.log('PASS Pierce PC.G1.1 browser inspection, original DWG byte parity and derivative hold');
+  }
+  await fit(320);await fit(390);await fit(1440);await click('Reset');
+  await state.selectOption('OR');await agency.selectOption('Oregon City');await count(3);
+  await click('DWG files');await count(0);
+  await click('DWG archives');await count(1);
+  const cityArchive=card.first();
+  assert.equal(await cityArchive.locator('a.wc-download').getAttribute('href'),oregonCityArchive.cad.url);
+  const memberList=cityArchive.locator('.wc-archive').first();
+  await memberList.locator(':scope > summary').click();
+  for(const member of oregonCityArchive.members){
+    const memberLink=memberList.getByRole('link',{name:member.code+' · '+member.title,exact:true});
+    assert.equal(await memberLink.getAttribute('href'),oregonCityArchive.pdf+'#page='+member.page);
+  }
+  const memberHolds=await memberList.locator(':scope > div > div > strong').allTextContents();
+  assert.equal(memberHolds.length,2);
+  assert.ok(memberHolds.every(hold=>hold.startsWith('Working DXF and full plot withheld.')));
+  assert.equal(await memberList.locator('a.wc-download').count(),0);
+  await click('DWG archives');await count(3);
+  for(const sheet of oregonCitySheets){
+    const sheetCard=card.filter({has:page.locator('a[href="'+sheet.url+'"]')});
+    assert.equal(await sheetCard.locator('a.wc-download').count(),0);
+    assert.equal(await sheetCard.getByText('PDF check',{exact:false}).count(),1);
+  }
+  await click('Reset');
   for(const r of desMoines){
     await search.fill(r.code);await count(1);
     const dm=card.first(),qa=dm.locator('.wc-cad-qa');
@@ -1287,6 +1390,34 @@ try{
   assert.ok(await batch.getByRole('button',{name:/Save matches/}).isDisabled());
   await click('Clear files');
   assert.equal(await batch.locator('li').count(),0);
+  const citySource=process.env.SDS_OREGON_CITY_SOURCE_DIR;
+  const cityFiles=oregonCityArchive.members.map(m=>({
+    name:m.member[0].split('/').at(-1),mimeType:'application/acad',
+    buffer:citySource?readFileSync(resolve(citySource,m.member[0])):Buffer.alloc(m.bytes)
+  }));
+  await upload.setInputFiles(cityFiles);
+  for(const [index,member] of oregonCityArchive.members.entries()){
+    const hit=batch.locator('li').nth(index);
+    await hit.getByText(/DWG matched/).waitFor();
+    assert.equal(await hit.locator('a').first().getAttribute('href'),oregonCityArchive.pdf+'#page='+member.page);
+    assert.equal(await hit.getByText('Source ZIP',{exact:true}).getAttribute('href'),oregonCityArchive.cad.url);
+    assert.equal(await hit.getByRole('button',{name:'Inspect DWG'}).count(),1);
+  }
+  await batch.getByRole('button',{name:'Save matches (1)',exact:true}).waitFor();
+  await click('Clear files');
+  await upload.setInputFiles(oregonCitySheets.map(sheet=>({
+    name:sheet.code+'.pdf',mimeType:'application/pdf',
+    buffer:citySource?readFileSync(resolve(citySource,sheet.code+'.pdf')):Buffer.alloc(sheet.sheetBytes)
+  })));
+  for(const [index,sheet] of oregonCitySheets.entries()){
+    const hit=batch.locator('li').nth(index);
+    await hit.getByText(/PDF matched/).waitFor();
+    assert.equal(await hit.locator('a').first().getAttribute('href'),sheet.pdf);
+    assert.equal(await hit.getByRole('button',{name:'Inspect DWG'}).count(),0);
+    assert.equal(await hit.getByRole('link',{name:/Get /}).count(),0);
+  }
+  await batch.getByRole('button',{name:'Save matches (2)',exact:true}).waitFor();
+  await click('Clear files');
   await upload.setInputFiles({
     name:'GI 6.B Trench Drain Curb Cut Detail.dwg',mimeType:'application/acad',buffer:Buffer.alloc(accwpGi6b.bytes)
   });

@@ -1,0 +1,187 @@
+;; Street Design Studio — Original AutoLISP Utility
+;; Command: SDSSTRFMT — Strip inline MTEXT color, font, and height overrides cleanly
+;; License: MIT (Street Design Studio)
+
+(vl-load-com)
+
+(defun sds:strfmt-locked-p (ent / ed lay tbl flg)
+  (setq ed (entget ent)
+        lay (cdr (assoc 8 ed))
+        tbl (if lay (tblsearch "LAYER" lay) nil)
+        flg (if tbl (cdr (assoc 70 tbl)) 0)
+  )
+  (/= (logand flg 4) 0)
+)
+
+(defun sds:strfmt-join (lst / chunks cur n item)
+  (setq chunks nil cur nil n 0)
+  (foreach item lst
+    (setq cur (cons item cur)
+          n (1+ n)
+    )
+    (if (= n 64)
+      (setq chunks (cons (apply 'strcat (reverse cur)) chunks)
+            cur nil
+            n 0
+      )
+    )
+  )
+  (if cur
+    (setq chunks (cons (apply 'strcat (reverse cur)) chunks))
+  )
+  (if chunks
+    (apply 'strcat (reverse chunks))
+    ""
+  )
+)
+
+(defun sds:strfmt-get-text (ed / parts item)
+  (setq parts nil)
+  (foreach item ed
+    (if (or (= (car item) 3) (= (car item) 1))
+      (setq parts (cons (cdr item) parts))
+    )
+  )
+  (sds:strfmt-join (reverse parts))
+)
+
+(defun sds:strfmt-strip (str / len i ch nxt j acc)
+  (setq len (strlen str)
+        i 1
+        acc nil
+  )
+  (while (<= i len)
+    (setq ch (substr str i 1))
+    (cond
+      ((or (= ch "{") (= ch "}"))
+        (setq i (1+ i))
+      )
+      ((= ch "\\")
+        (if (<= (1+ i) len)
+          (progn
+            (setq nxt (substr str (1+ i) 1))
+            (cond
+              ((or (= nxt "P") (= nxt "p"))
+                (setq acc (cons (strcat "\\" nxt) acc)
+                      i (+ i 2)
+                )
+              )
+              ((member nxt '("C" "c" "F" "f" "H" "h" "W" "w" "Q" "q" "T" "t" "A" "a"))
+                (setq j (+ i 2))
+                (while (and (<= j len) (/= (substr str j 1) ";"))
+                  (setq j (1+ j))
+                )
+                (if (<= j len)
+                  (setq i (1+ j))
+                  (setq i (1+ len))
+                )
+              )
+              ((member nxt '("L" "l" "O" "o" "K" "k"))
+                (setq i (+ i 2))
+              )
+              (T
+                (setq acc (cons (strcat "\\" nxt) acc)
+                      i (+ i 2)
+                )
+              )
+            )
+          )
+          (setq acc (cons "\\" acc)
+                i (1+ i)
+          )
+        )
+      )
+      (T
+        (setq acc (cons ch acc)
+              i (1+ i)
+        )
+      )
+    )
+  )
+  (sds:strfmt-join (reverse acc))
+)
+
+(defun sds:strfmt-set-text (ed newStr / out inserted item remStr)
+  (setq out nil inserted nil)
+  (foreach item ed
+    (cond
+      ((= (car item) 3)
+        nil
+      )
+      ((= (car item) 1)
+        (setq remStr newStr)
+        (while (> (strlen remStr) 250)
+          (setq out (cons (cons 3 (substr remStr 1 250)) out)
+                remStr (substr remStr 251)
+          )
+        )
+        (setq out (cons (cons 1 remStr) out)
+              inserted T
+        )
+      )
+      (T
+        (setq out (cons item out))
+      )
+    )
+  )
+  (if (not inserted)
+    (setq out (cons (cons 1 newStr) out))
+  )
+  (reverse out)
+)
+
+(defun C:SDSSTRFMT (/ *error* old-ce sds-undo-doc undo-on ss i ent ed rawTxt cleanTxt cnt)
+  (defun *error* (msg)
+    (if old-ce (setvar "CMDECHO" old-ce))
+    (if (and undo-on sds-undo-doc)
+      (progn
+        (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+        (setq undo-on nil)
+      )
+    )
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*")))
+      (princ (strcat "\nError: " msg))
+    )
+    (princ)
+  )
+  (setq old-ce (getvar "CMDECHO"))
+  (setvar "CMDECHO" 0)
+  (setq sds-undo-doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (vl-catch-all-apply 'vla-StartUndoMark (list sds-undo-doc))
+  (setq undo-on T)
+
+  (princ "\nSelect MTEXT entities to strip formatting: ")
+  (setq ss (ssget '((0 . "MTEXT"))))
+  (if ss
+    (progn
+      (setq i 0 cnt 0)
+      (while (< i (sslength ss))
+        (setq ent (ssname ss i))
+        (if (not (sds:strfmt-locked-p ent))
+          (progn
+            (setq ed (entget ent)
+                  rawTxt (sds:strfmt-get-text ed)
+                  cleanTxt (sds:strfmt-strip rawTxt)
+            )
+            (entmod (sds:strfmt-set-text ed cleanTxt))
+            (setq cnt (1+ cnt))
+          )
+        )
+        (setq i (1+ i))
+      )
+      (princ (strcat "\nSDSSTRFMT: Cleaned " (itoa cnt) " MTEXT entity(ies)."))
+    )
+    (princ "\nSDSSTRFMT: No MTEXT entities selected.")
+  )
+
+  (if old-ce (setvar "CMDECHO" old-ce))
+  (if (and undo-on sds-undo-doc)
+    (progn
+      (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+      (setq undo-on nil)
+    )
+  )
+  (princ)
+)
+
+(princ)

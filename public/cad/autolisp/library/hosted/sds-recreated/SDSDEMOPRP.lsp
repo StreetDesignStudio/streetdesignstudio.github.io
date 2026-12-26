@@ -1,0 +1,147 @@
+;; Street Design Studio — Original AutoLISP Utility
+;; Command: SDSDEMOPRP — Compare demolition vs proposed linework lengths side by side
+;; License: MIT (Street Design Studio)
+
+(vl-load-com)
+
+(defun sds:demop-trim (raw / lo hi)
+  (if (not (= (type raw) 'STR))
+    ""
+    (progn
+      (setq lo 1
+            hi (strlen raw))
+      (while (and (<= lo hi)
+                  (member (substr raw lo 1) '(" " "\t" "\r" "\n")))
+        (setq lo (1+ lo))
+      )
+      (while (and (>= hi lo)
+                  (member (substr raw hi 1) '(" " "\t" "\r" "\n")))
+        (setq hi (1- hi))
+      )
+      (if (> lo hi)
+        ""
+        (substr raw lo (1+ (- hi lo)))
+      )
+    )
+  )
+)
+
+(defun sds:demop-curve-len (ename / ep d)
+  (setq ep (vl-catch-all-apply 'vlax-curve-getEndParam (list ename)))
+  (if (and (not (vl-catch-all-error-p ep)) (numberp ep))
+    (progn
+      (setq d (vl-catch-all-apply 'vlax-curve-getDistAtParam (list ename ep)))
+      (if (and (not (vl-catch-all-error-p d)) (numberp d))
+        (abs (float d))
+        0.0
+      )
+    )
+    0.0
+  )
+)
+
+(defun sds:demop-in-space-p (ed activeTabUp / entTab entTabUp)
+  (setq entTab (cdr (assoc 410 ed)))
+  (if (and (= (type entTab) 'STR) (> (strlen entTab) 0))
+    (setq entTabUp (strcase entTab))
+    (setq entTabUp "MODEL")
+  )
+  (= entTabUp activeTabUp)
+)
+
+(defun sds:demop-walk-space (activeTabUp demoPatUp propPatUp / ent ed etype layName layUp segLen
+                             demoTotal demoCnt propTotal propCnt scannedCurves)
+  (setq ent (entnext)
+        demoTotal 0.0
+        demoCnt 0
+        propTotal 0.0
+        propCnt 0
+        scannedCurves 0)
+  (while ent
+    (setq ed (entget ent))
+    (if ed
+      (progn
+        (setq etype (cdr (assoc 0 ed)))
+        (if (and (member etype '("LINE" "ARC" "LWPOLYLINE"))
+                 (sds:demop-in-space-p ed activeTabUp))
+          (progn
+            (setq scannedCurves (1+ scannedCurves)
+                  layName (cdr (assoc 8 ed)))
+            (if (= (type layName) 'STR)
+              (setq layUp (strcase layName))
+              (setq layUp "0")
+            )
+            (if (or (wcmatch layUp demoPatUp) (wcmatch layUp propPatUp))
+              (progn
+                (setq segLen (sds:demop-curve-len ent))
+                (if (wcmatch layUp demoPatUp)
+                  (setq demoTotal (+ demoTotal segLen)
+                        demoCnt (1+ demoCnt))
+                )
+                (if (wcmatch layUp propPatUp)
+                  (setq propTotal (+ propTotal segLen)
+                        propCnt (1+ propCnt))
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+    (setq ent (entnext ent))
+  )
+  (list demoTotal demoCnt propTotal propCnt scannedCurves)
+)
+
+(defun sds:demop-print-report (activeTab demoPat propPat stats / demoLen demoCnt propLen propCnt scanned delta)
+  (setq demoLen (car stats)
+        demoCnt (cadr stats)
+        propLen (caddr stats)
+        propCnt (nth 3 stats)
+        scanned (nth 4 stats)
+        delta (- propLen demoLen))
+  (princ "\n====================================================================")
+  (princ "\n SDSDEMOPRP — Demolition vs. Proposed Linework Length Comparison")
+  (princ "\n====================================================================")
+  (princ (strcat "\n Active Space (CTAB)   : " activeTab " (" (itoa scanned) " curves scanned)"))
+  (princ (strcat "\n Demo Layer Wildcard   : " demoPat))
+  (princ (strcat "\n Proposed Wildcard     : " propPat))
+  (princ "\n -------------------------------------------------------------------")
+  (princ (strcat "\n Demolition LF         : " (rtos demoLen 2 2) " LF  (" (itoa demoCnt) " curves)"))
+  (princ (strcat "\n Proposed LF           : " (rtos propLen 2 2) " LF  (" (itoa propCnt) " curves)"))
+  (princ (strcat "\n Net Delta (Prop-Demo) : " (rtos delta 2 2) " LF"))
+  (princ "\n====================================================================")
+)
+
+(defun C:SDSDEMOPRP (/ *error* old-ce rawDemo rawProp demoPat propPat activeTab stats)
+  (setq old-ce (getvar "CMDECHO"))
+  (defun *error* (msg)
+    (if old-ce (setvar "CMDECHO" old-ce))
+    (if (and msg
+             (= (type msg) 'STR)
+             (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
+      (princ (strcat "\nSDSDEMOPRP error: " msg))
+    )
+    (princ)
+  )
+  (setq rawDemo (getstring T "\nDemolition layer wildcard <*DEMO*>: ")
+        demoPat (sds:demop-trim rawDemo))
+  (if (= (strlen demoPat) 0)
+    (setq demoPat "*DEMO*")
+  )
+  (setq rawProp (getstring T "\nProposed layer wildcard <*PROP*>: ")
+        propPat (sds:demop-trim rawProp))
+  (if (= (strlen propPat) 0)
+    (setq propPat "*PROP*")
+  )
+  (setq activeTab (getvar "CTAB"))
+  (if (or (not (= (type activeTab) 'STR)) (= (strlen activeTab) 0))
+    (setq activeTab "Model")
+  )
+  (setq stats (sds:demop-walk-space (strcase activeTab) (strcase demoPat) (strcase propPat)))
+  (sds:demop-print-report activeTab demoPat propPat stats)
+  (if old-ce (setvar "CMDECHO" old-ce))
+  (princ)
+)
+
+(princ)
