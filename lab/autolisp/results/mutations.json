@@ -1,0 +1,188 @@
+{
+  "totalMutations": 30,
+  "caught": 30,
+  "survived": 0,
+  "catchRatePercent": 100,
+  "results": [
+    {
+      "cmd": "BQSELA",
+      "desc": "Invert xref filter (select xrefs too)",
+      "caught": true,
+      "reason": "Expected 5 visible non-xref named blocks, got 6"
+    },
+    {
+      "cmd": "COPYINPLACE",
+      "desc": "Send copies to Back instead of Front",
+      "caught": true,
+      "reason": "Copy must be at front"
+    },
+    {
+      "cmd": "TEXTFLIP",
+      "desc": "Toggle wrong DXF 71 bit (2 backwards instead of 4 upside-down)",
+      "caught": true,
+      "reason": "Expected flag 4, got 2"
+    },
+    {
+      "cmd": "LAYCB",
+      "desc": "Wrong COPYBASE base point (10,10,0 instead of 0,0,0)",
+      "caught": true,
+      "reason": "Base point must be 0,0,0"
+    },
+    {
+      "cmd": "RTA",
+      "desc": "Drop UCS rotation offset for TEXT",
+      "caught": true,
+      "reason": "TEXT must rotate to 75 deg WCS"
+    },
+    {
+      "cmd": "VPL",
+      "desc": "Pass :vlax-false instead of :vlax-true (unlocks instead of locks)",
+      "caught": true,
+      "reason": "Viewport must be locked"
+    },
+    {
+      "cmd": "VPU",
+      "desc": "Pass :vlax-true instead of :vlax-false",
+      "caught": true,
+      "reason": "Viewport must be unlocked"
+    },
+    {
+      "cmd": "VPLA",
+      "desc": "Unlock all instead of lock all",
+      "caught": true,
+      "reason": "All viewports must be locked"
+    },
+    {
+      "cmd": "TXTMRG",
+      "desc": "Disable background fill mask on merged MTEXT",
+      "caught": true,
+      "reason": "Merged MTEXT must have background fill mask enabled"
+    },
+    {
+      "cmd": "RADTAG",
+      "desc": "Double minimum radius filter (skips R=15')",
+      "caught": true,
+      "reason": "Expected 3 radius labels, got 2"
+    },
+    {
+      "cmd": "LISPY",
+      "desc": "Wrong lookback window (load 100h old files too)",
+      "caught": true,
+      "reason": "Stale 72h file must not load"
+    },
+    {
+      "cmd": "T2M",
+      "desc": "Fail to delete source TEXT after converting to MTEXT",
+      "caught": true,
+      "reason": "Source TEXT must be deleted"
+    },
+    {
+      "cmd": "QUICKMASK",
+      "desc": "Set MTEXT background mask off (90 . 0) instead of on",
+      "caught": true,
+      "reason": "MTEXT mask must be enabled"
+    },
+    {
+      "cmd": "BRKALL",
+      "desc": "Drop UNDO _End (leaves unbalanced undo stack)",
+      "caught": true,
+      "reason": "undoDepth=1 cmdecho=1"
+    },
+    {
+      "cmd": "BRKATANGLES",
+      "desc": "Set cutoff angle to 10 deg (misses 90 deg corner)",
+      "caught": true,
+      "reason": "Original L-poly deleted"
+    },
+    {
+      "cmd": "CURVEBREAK",
+      "desc": "Forget to delete original mixed polyline",
+      "caught": true,
+      "reason": "Original mixed polyline must be deleted"
+    },
+    {
+      "cmd": "PLDIVIDE",
+      "desc": "Fail to delete original polyline after dividing",
+      "caught": true,
+      "reason": "Original 40' 2-vertex polyline deleted"
+    },
+    {
+      "cmd": "NEWLENGTH",
+      "desc": "Drop entmod so polyline length stays unchanged",
+      "caught": true,
+      "reason": "Expected new length 35.0, got 20"
+    },
+    {
+      "cmd": "MPJ",
+      "desc": "Skip _J join option in PEDIT",
+      "caught": true,
+      "reason": "Joined polyline must have 3 vertices"
+    },
+    {
+      "cmd": "RNDCAP",
+      "desc": "Zero semicircle bulge (flat cap instead of rounded arc)",
+      "caught": true,
+      "reason": "Round cap must have semicircle bulge = +/-1.0"
+    },
+    {
+      "cmd": "BOXBOUND",
+      "desc": "Force offset distance to 0.0 instead of user offset",
+      "caught": true,
+      "reason": "Bounding box with offset 2 must span [-2,22] x [-2,22]"
+    },
+    {
+      "cmd": "BLKZERO",
+      "desc": "Fail to move source geometry & insert to layer 0",
+      "caught": true,
+      "reason": "Block definition geometry must be on layer 0"
+    },
+    {
+      "cmd": "COLBBB",
+      "desc": "Set block entities to color 1 instead of ByBlock (0)",
+      "caught": true,
+      "reason": "Block entity color must be set to ByBlock (0)"
+    },
+    {
+      "cmd": "PSCTB",
+      "desc": "Write wrong CTB stylesheet name",
+      "caught": true,
+      "reason": "Layout Layout1 CTB expected SDS-COLOR.ctb, got WRONG.ctb"
+    },
+    {
+      "cmd": "PSFR",
+      "desc": "Skip Paper Space layouts instead of skipping Model",
+      "caught": true,
+      "reason": "Expected Paper Space text replaced to FINAL, got \"SHEET 1 OF 10 DRAFT\""
+    },
+    {
+      "cmd": "FLAYFREEZE",
+      "desc": "Thaw instead of Freeze",
+      "caught": true,
+      "reason": "C-BIKE must be frozen after FLAYFREEZE"
+    },
+    {
+      "cmd": "LCAPS",
+      "desc": "Lowercase layer names instead of uppercase",
+      "caught": true,
+      "reason": "Expected uppercase C-LOWER-TEST, got c-lower-test"
+    },
+    {
+      "cmd": "CPLAN",
+      "desc": "Negate Z rotation angle",
+      "caught": true,
+      "reason": "UCS X-axis must be 45 deg"
+    },
+    {
+      "cmd": "FINDSEL",
+      "desc": "Drop sssetfirst call (leaves nothing selected)",
+      "caught": true,
+      "reason": "Expected 2 matches for *CURB*, got 0"
+    },
+    {
+      "cmd": "QTYBASE",
+      "desc": "Drop Workbook XML header write",
+      "caught": true,
+      "reason": "XML workbook must tabulate drawing layers"
+    }
+  ]
+}

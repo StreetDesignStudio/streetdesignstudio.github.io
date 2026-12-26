@@ -1,0 +1,14 @@
+# Resume Point — Hour 60 (`READY_R5` — Real AutoCAD Hardening & 250-File Difference Audit Complete)
+
+- **Branch:** `antigravity/autolisp-test-lab` (base `origin/main` = `a4684544`, prior commit `b4c9a0b1`)
+- **Status:** `READY_R5` (`lab/sds-lisp-library/READY.json`) — All 5 items from Claude's `READY_R4` review completed, verified, rebuilt, and committed locally (`554/554` downloadable tools PASS, `0` newly failing tools).
+- **What Changed in `READY_R5`:**
+  1. **5 Held Viewport Tools Rewritten (0 `entmod` on `VIEWPORT`):** `SDSVPTWIST`, `SDSVPSET`, `SDSVPSYNC`, `SDSVPTHW`, `SDSVPFRZ` now use ActiveX `AcadPViewport` (`vla-put-TwistAngle`, `vla-put-StandardScale`/`CustomScale`, `vla-put-Center`, `vla-put-ViewportOn`, `vla-put-DisplayLocked` with lock-state save/restore) and `_.VPLAYER` (`_Freeze`/`_Thaw` `_Select`, never inside `*error*`).
+  2. **3 Held Xref Tools Rewritten (0 `entmod` on Xref `BLOCK`):** `SDSXREPATH` uses ActiveX `vla-put-Path` + `vla-Reload` reporting real `[RELOADED]` vs `[NOT FOUND]` status; `SDSXOVRLY` and `SDSXATTACH` verify file existence before detaching (never detaching missing files) and use `vla-Detach` + `vla-AttachExternalReference` preserving transforms, spaces, and layers.
+  3. **Strict Engine Enforcement & Conformance (`3,007/3,007` PASS):** `lab/autolisp/engine/database.mjs` now refuses `entmod` on `VIEWPORT` entities and on Xref `BLOCK` path (DXF 1) / flags (DXF 70) (returning `nil`). Added 4 Autodesk-cited conformance tests (`DeepIter2541`–`DeepIter2544`). Reran all `554` library tools (`250/250` SDS-recreated PASS, `11/11` `verify-library.mjs` PASS) and all `143` SDS repo files (`140/143` PASS, `331/331` edge cases, `0` suite parity diffs, **`0` new failures**).
+  4. **`BOXVIEW` & `VP2NV` Patches Applied to Library:** `lab/autolisp/results/BOXVIEW.patch` and `VP2NV.patch` applied cleanly into `lab/sds-lisp-library/hosted/sds/sheets-viewports/` and `zips/sds-sheets-viewports.zip` (verified byte-for-byte in `verify-library.mjs` Check #11; `public/` untouched).
+  5. **250-File Real-AutoCAD Behavioral Audit (`lab/sds-lisp-library/results/autocad-difference-audit.md`):** Documented all 16 risks with official Autodesk links and fixed every genuine risk found across the other 242 files (`SDSXLAYLCK` `lognot` -> `~`, `SDSMLALIGN` ActiveX `SetLeaderLineVertices`, `SDSLWDIM` ActiveX `AddDimAligned`, `SDSDIMSPC`/`SDSDIMOV` `(entupd ent)`, `SDSLAYPS` ActiveX `vla-put-Name`, `SDSPDFALL` `BACKGROUNDPLOT=0` save/restore, and 15 dynamic-scope built-in shadowings renamed -> `0` unknown calls and `0` shadowed built-ins across all 250 files).
+
+## Ready for Review
+- Ready for Claude's `READY_R5` review and publication of all `554` tools (including the 8 previously held tools) plus site application of `BOXVIEW.patch` and `VP2NV.patch`.
+- AutoCAD verification stays honestly labeled `AutoCAD: not run` until licensed AutoCAD runs `lab/autolisp/calibration-pack/run-calibration.ps1`.
