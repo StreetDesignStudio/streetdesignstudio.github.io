@@ -92,21 +92,22 @@ class StatePagesTests(unittest.TestCase):
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7526)
+        self.assertEqual(self.model['total_records'], 7527)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
-        self.assertEqual(by_code['CA']['agency_count'], 60)
-        self.assertEqual(by_code['CA']['record_count'], 2908)
+        self.assertEqual(by_code['CA']['agency_count'], 61)
+        self.assertEqual(by_code['CA']['record_count'], 2909)
         self.assertEqual(by_code['WA']['agency_count'], 14)
         self.assertEqual(by_code['WA']['record_count'], 3188)
         self.assertEqual(by_code['OR']['agency_count'], 11)
         self.assertEqual(by_code['OR']['record_count'], 1430)
-        self.assertEqual(self.model['total_agencies'], 85)
-        self.assertEqual(self.model['total_pages'], 89)
+        self.assertEqual(self.model['total_agencies'], 86)
+        self.assertEqual(self.model['total_pages'], 90)
 
         routes = [a['route'] for s in self.model['states'] for a in s['agencies']]
         self.assertEqual(len(routes), len(set(routes)))
         for expected in (
+            '/states/california/monterey-stormwater-education-alliance/',
             '/states/washington/city-of-seattle/',
             '/states/washington/pierce-county/',
             '/states/oregon/pbot/',
@@ -289,7 +290,7 @@ class StatePagesTests(unittest.TestCase):
             docs_root = Path(tmp)
             bsp.build_markdown(docs_root, ROOT / bsp.INDEX_PATH)
             md_files = sorted((docs_root / 'states').rglob('*.md'))
-            self.assertEqual(len(md_files), 89)
+            self.assertEqual(len(md_files), 90)
             self.assertTrue((docs_root / 'states/index.md').is_file())
             self.assertTrue((docs_root / 'states/california/index.md').is_file())
             self.assertTrue((docs_root / 'states/washington/index.md').is_file())
@@ -312,6 +313,16 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn('/1031/W63--Sheet-1-of-2-Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-DWG', sbmwd)
             self.assertIn('/923/W63--Sheet-2-of-2-Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-DWG', sbmwd)
 
+
+            lidi = (docs_root / 'states/california/monterey-stormwater-education-alliance/index.md').read_text(encoding='utf-8')
+            self.assertIn('Archive contents (1 drawings)', lidi)
+            self.assertIn('120 — Curb Cut Inlet for Planters</a>', lidi)
+            self.assertIn('LIDI-Details_V.2016-06-23.pdf#page=18', lidi)
+            self.assertIn('Complete 29-page PDF', lidi)
+            self.assertIn('LIDI-Details_V.2016-06-23.pdf#page=17', lidi)
+            self.assertIn('LIDI-Details_V.2016-06-23.pdf#page=19', lidi)
+            self.assertIn('LIDI-Details_2016.06.06.dwg', lidi)
+            self.assertIn('The CAD evidence covers detail 120 only.', lidi)
 
             # Spot-check Des Moines contextNote, ODOT DGN, Seattle archive members & amendments, Oakland & Sacramento PDFs.
             dm = (docs_root / 'states/washington/city-of-des-moines/index.md').read_text(encoding='utf-8')
@@ -451,8 +462,8 @@ class StatePagesTests(unittest.TestCase):
                 written[rel] = data
 
             result = bsp.publish_targeted(ROOT, dist, write)
-            self.assertEqual(result['pages_written'], 89)
-            self.assertEqual(result['total_records'], 7526)
+            self.assertEqual(result['pages_written'], 90)
+            self.assertEqual(result['total_records'], 7527)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.
@@ -475,7 +486,7 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn('href="/states/washington/city-of-seattle/"', regions_html)
             self.assertIn('href="/states/oregon/pbot/"', regions_html)
 
-            # Verify heading hierarchy (exactly one h1, never skips heading levels) on all 89 state pages.
+            # Verify heading hierarchy (exactly one h1, never skips heading levels) on all 90 state pages.
             for page in sorted((dist / 'states').rglob('index.html')):
                 text = page.read_text(encoding='utf-8')
                 main = re.search(r'<main.*?</main>', text, re.S)
@@ -489,15 +500,16 @@ class StatePagesTests(unittest.TestCase):
                 self.assertIn('data-pagefind-body', text)
                 self.assertIn(bsp.STATES_MARKER, text)
 
-            # Verify search-catalog.json preserved baseline index 0 and appended all 89 state/agency routes.
+            # Verify search-catalog.json preserved baseline index 0 and appended all 90 state/agency routes.
             merged = json.loads((dist / 'data/search-catalog.json').read_text(encoding='utf-8'))
             self.assertEqual(merged[0], baseline_catalog[0])
-            self.assertEqual(len(merged), 1 + 89)
+            self.assertEqual(len(merged), 1 + 90)
             urls = {row[0] for row in merged}
             self.assertIn('/states/washington/city-of-seattle/', urls)
             self.assertIn('/states/oregon/pbot/', urls)
             self.assertIn('/states/california/oakland/', urls)
             self.assertIn('/states/california/city-of-sacramento/', urls)
+            self.assertIn('/states/california/monterey-stormwater-education-alliance/', urls)
             self.assertIn('/states/california/city-of-san-bernardino-municipal-water-department/', urls)
             self.assertIn('/states/california/stanford-university/', urls)
 

@@ -1,6 +1,7 @@
 // Offline Chrome test. Run from repo root with PLAYWRIGHT_MODULE and CHROME_BIN if needed.
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync} from 'node:fs';
+import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -26,12 +27,14 @@ const [oregonCityArchive,...oregonCitySheets]=oregonCityRows;
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const seattle500Data=read('west-seattle-500-2023.json'),seattle500=JSON.parse(seattle500Data);
 const seattle525=seattle500.members.find(m=>m.code==='525');
+const lidi120Data=read('west-lidi-curb-120.json'),lidi120=JSON.parse(lidi120Data);
+const [lidi120Member]=lidi120.members;
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
-  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972
+  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120
 ];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -60,7 +63,15 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7526,'record coverage changed');
+assert.equal(rows.length,7527,'record coverage changed');
+assert.deepEqual(lidi120.members.map(m=>[m.code,m.member,m.page,m.version,m.insunits,m.insbase]),[
+  ['120',['LIDI-Details_2016.06.06.dwg'],18,'AC1027',2,[0,0,0]]
+]);
+assert.deepEqual(lidi120Member.qa.paperLayouts,{
+  '120 Curb planter':{MTEXT:5,VIEWPORT:3,LINE:2,LWPOLYLINE:2,INSERT:1}
+});
+assert.ok(lidi120.cad.memberExportHold.includes('Working DXF withheld'));
+assert.ok(Object.values(lidi120Member.qa.nativeAutoCAD).every(status=>status==='NOT RUN'));
 assert.deepEqual(rows.filter(r=>r.agency==='City of Medford').map(r=>r.code),['CD972']);
 assert.deepEqual([medfordCD972.sheetHash,medfordCD972.sheetBytes,medfordCD972.cad.format,medfordCD972.cad.sha256,medfordCD972.cad.bytes],[
   '7325059a4d81a12acea1fbdf1eade9b33c426b4fa77bc0245fa2688e2fd00f2d',237727,'ZIP',
@@ -358,7 +369,7 @@ assert.deepEqual([
   zipArchives.filter(r=>archiveClass(r)==='DGN').length,
   zipArchives.filter(r=>archiveClass(r)==='DWG').length,
   zipArchives.filter(r=>archiveClass(r)==='unknown').length,
-],[395,284,87,24,0],'all ZIP containers must have explicit native-format evidence');
+],[396,284,87,25,0],'all ZIP containers must have explicit native-format evidence');
 const alamedaArchive=zipArchives.find(r=>r.agency==='Alameda Countywide Clean Water Program'&&r.code==='GI 1–8');
 assert.ok(alamedaArchive?.title.includes('13 DWGs')&&alamedaArchive.sourceUrl==='https://cleanwaterprogram.org/c3-popular-files/');
 assert.equal(archiveClass(alamedaArchive),'DWG','Alameda ZIP uses its source-backed 13-DWG title');
@@ -789,6 +800,7 @@ try{
     if(u.pathname==='/js/west-sbmwd-w63.json')return r.fulfill({contentType:'application/json',body:sbmwdW63Data});
     if(u.pathname==='/js/west-dublin-cd805.json')return r.fulfill({contentType:'application/json',body:dublinCD805Data});
     if(u.pathname==='/js/west-medford-cd972.json')return r.fulfill({contentType:'application/json',body:medfordCD972Data});
+    if(u.pathname==='/js/west-lidi-curb-120.json')return r.fulfill({contentType:'application/json',body:lidi120Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
@@ -1758,6 +1770,73 @@ try{
     assert.equal(await batch.getByRole('button',{name:'Inspect DWG'}).count(),0);
     await click('Clear files');
     console.log('PASS Medford CD972 verified archive, issued PDF, original DWG and thumbnail with DXF held');
+  }
+  await click('California');await agency.selectOption(lidi120.agency);await click('DWG archives');await count(1);
+  const lidiCard=card.first(),lidiMembers=lidiCard.locator('.wc-archive').filter({
+    has:page.locator('input[aria-label="Find a drawing in LIDI 2016"]')
+  });
+  assert.equal(await lidiCard.locator('a.wc-download').getAttribute('href'),lidi120.cad.url);
+  for(const source of lidi120.sourceLinks)
+    assert.equal(await lidiCard.getByRole('link',{name:source.label,exact:true}).getAttribute('href'),source.url);
+  await lidiMembers.locator(':scope > summary').click();
+  assert.equal(await lidiMembers.getByRole('link',{name:'120 · Curb Cut Inlet for Planters'}).getAttribute('href'),lidi120.pdf);
+  assert.ok((await lidiMembers.innerText()).includes('Open paper layout 120 Curb planter'));
+  await lidiMembers.locator('.wc-cad-qa > summary').click();
+  assert.ok((await lidiMembers.innerText()).includes('Full plot · NOT RUN'));
+  await fit(390);await fit(1440);
+  await lidiMembers.getByRole('searchbox').fill('121');
+  await lidiMembers.getByText('No matching sheets in this archive.').waitFor();
+  await click('Reset');
+  const lidiSource=process.env.SDS_LIDI_120_SOURCE_DIR;
+  if(lidiSource){
+    const archive=resolve(lidiSource,'centralcoast-lidi-dwg.zip');
+    const pdf=resolve(lidiSource,'centralcoast-lidi-issued.pdf');
+    const source=resolve(lidiSource,'centralcoast-lidi-native.dwg');
+    await upload.setInputFiles([archive,pdf,source]);
+    const hits=batch.locator('li');
+    await hits.nth(0).getByText(/ZIP matched/).waitFor();
+    await hits.nth(1).getByText(/PDF matched/).waitFor();
+    const hit=hits.nth(2);
+    await hit.getByText(/DWG matched/).waitFor();
+    assert.equal(await hit.locator('a').first().getAttribute('href'),lidi120.pdf);
+    await batch.getByRole('button',{name:'Save matches (1)',exact:true}).waitFor();
+    await hit.getByRole('button',{name:'Inspect DWG'}).click();
+    const inspector=page.locator('dialog.wc-inspector');
+    await inspector.getByRole('link',{name:'Original DWG',exact:true}).waitFor();
+    try{
+      await inspector.getByText('Decoded drawing inventory',{exact:true}).waitFor({timeout:45000});
+    }catch(error){
+      throw new Error('LIDI worker did not complete: '+await inspector.locator('output').innerText(),{cause:error});
+    }
+    const layouts=inspector.locator('details').filter({has:page.getByText('Paper records by layout (31)',{exact:true})});
+    await layouts.locator('summary').click();
+    const layout=layouts.getByText('120 Curb planter',{exact:true});
+    assert.equal(await layout.locator('+ dd').innerText(),'13');
+    assert.equal(await inspector.getByRole('link',{name:'Source sheet',exact:true}).getAttribute('href'),lidi120.pdf);
+    assert.equal(await inspector.getByRole('link',{name:'Source ZIP',exact:true}).getAttribute('href'),lidi120.cad.url);
+    assert.equal(await inspector.getByRole('link',{name:'Working DXF',exact:true}).count(),0);
+    const [original]=await Promise.all([page.waitForEvent('download'),inspector.getByRole('link',{name:'Original DWG',exact:true}).click()]);
+    assert.deepEqual(readFileSync(await original.path()),readFileSync(source));
+    const preview=await inspector.locator('img').evaluate(async img=>{
+      await img.decode();
+      const buffer=await (await fetch(img.src)).arrayBuffer();
+      const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',buffer));
+      return [img.naturalWidth,img.naturalHeight,buffer.byteLength,Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')];
+    });
+    const expected=lidi120Member.qa.embeddedPreview;
+    assert.deepEqual(preview,[expected.width,expected.height,expected.bytes,expected.sha256]);
+    await inspector.getByRole('button',{name:'Close'}).click();
+    const changed=readFileSync(source);changed[changed.length-1]^=1;
+    const temporary=mkdtempSync(resolve(tmpdir(),'sds-lidi-tamper-'));
+    try{
+      const changedFile=resolve(temporary,'LIDI-Details_2016.06.06.dwg');
+      writeFileSync(changedFile,changed);
+      await upload.setInputFiles(changedFile,{timeout:30000});
+      await batch.getByText(/No exact match/).waitFor();
+      assert.equal(await batch.getByRole('button',{name:'Inspect DWG'}).count(),0);
+    }finally{rmSync(temporary,{recursive:true,force:true});}
+    await click('Clear files');
+    console.log('PASS LIDI 120 exact local ZIP and PDF identity, original multi-layout DWG and thumbnail, altered-file rejection and working DXF hold');
   }
   const seattleSource=process.env.SDS_SEATTLE_500_SOURCE_DIR;
   if(seattleSource){
