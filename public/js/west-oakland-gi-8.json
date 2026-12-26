@@ -33,18 +33,742 @@
     {
       "url": "https://www.oaklandca.gov/files/assets/city/v/1/public-works/documents/watershed/app-f-gsi-details_10242025_final.pdf#page=14",
       "label": "Next sheet · GI-9"
+    },
+    {
+      "url": "https://www.oaklandca.gov/files/assets/city/v/1/public-works/documents/watershed/app-f-gsi-details_10242025_final.pdf#page=1",
+      "label": "GI-1 · governing designer notes"
     }
   ],
-  "contextNote": "NOT FOR CONSTRUCTION. Oakland’s posted Appendix F is an electronic duplicate. The Engineering Design Manager approval line for GI-8 is blank. The sheet directs readers to Contract Administration for the signed City standards set. SDS checked GI-8 in the City’s 19-DWG archive.",
+  "contextNote": "NOT FOR CONSTRUCTION. Oakland’s posted Appendix F is an electronic duplicate. Every posted Engineering Design Manager approval line and revision date is blank. Each sheet directs readers to Contract Administration for the signed City standards set. SDS matched all 19 original DWGs to their companion PDF sheets.",
   "cad": {
     "format": "ZIP",
     "url": "https://www.oaklandca.gov/files/assets/city/v/1/public-works/documents/watershed/cad-files_final-gsi-details_10242025.zip",
     "sha256": "e95b2190477138eab171ae20c252f560a16a189484f50a718f1a915400a48d41",
     "bytes": 11232109,
-    "note": "Extract the original DWG and bundled BMP Specs.ctb. Use page 13 of Appendix F for GI-8 sheet context.",
+    "note": "Extract the exact original DWGs and bundled BMP Specs.ctb. Open the linked page in the October 2025 Appendix F for issued sheet context.",
     "memberExportHold": "Working DXF and full plot withheld. The public sheet is marked NOT FOR CONSTRUCTION and approval is unverified. Native AutoCAD acceptance remains open."
   },
   "members": [
+    {
+      "code": "GI-1",
+      "title": "Bioretention Area: Notes",
+      "date": "October 2025",
+      "page": 1,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-1_Designer Notes.dwg"
+      ],
+      "sha256": "edc043fab709619c7b0425269b5e4f03983399936278973b5052536f73af6ce3",
+      "bytes": 545057,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 1,
+        "paperRecords": 34,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 146,
+          "bytes": 1445,
+          "sha256": "0078f68e35021e843d113ea6365998c285d526245117f864ba6f5ee4dc6f1361",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 1 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 16,
+          "missingDictionaryReferences": 541,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-2A",
+      "title": "Bioretention Area: Plan View with Street Parking",
+      "date": "October 2025",
+      "page": 2,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-2A_Bioretention Plan View with Street Parking.dwg"
+      ],
+      "sha256": "1a52e42cb3907c2f3ab993e77f4b47832465dda1578ec2c5691868c8d3b18105",
+      "bytes": 748385,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 475,
+        "paperRecords": 31,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 146,
+          "bytes": 3195,
+          "sha256": "7c97520c995599a2240c0e8247e16065cc6bdb6d6da2560aee2243018af07094",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 2 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 35,
+          "missingDictionaryReferences": 550,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-2B",
+      "title": "Bioretention Area: Bulbout Plan View",
+      "date": "October 2025",
+      "page": 3,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-2B_Bioretention Bulbout Plan View.dwg"
+      ],
+      "sha256": "bddeb3531c02a3eaf33b58898ac8c4db4c1f84e2a9db8210c990525510b8c1f2",
+      "bytes": 651614,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 329,
+        "paperRecords": 27,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 146,
+          "bytes": 2464,
+          "sha256": "673256dee8db8550a82b4167d651bfb6a97dce9a93f542516e14bd3f8da99c81",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 3 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 27,
+          "missingDictionaryReferences": 553,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-2C",
+      "title": "Bioretention Area: Street Median Plan View",
+      "date": "October 2025",
+      "page": 4,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-2C_Bioretention Street Median Plan View.dwg"
+      ],
+      "sha256": "d8a232452fce3224b72a28b00519fb5386f1d0752ae0c43688b1a2048ae4c396",
+      "bytes": 793968,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 729,
+        "paperRecords": 31,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 146,
+          "bytes": 2072,
+          "sha256": "7daf72567aa8f2933cef799e355a635c0dd86f4891a13204e19382f7ad6e3451",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 4 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 56,
+          "missingDictionaryReferences": 546,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-3A",
+      "title": "Bioretention Area: Sloped Sides Cross Section",
+      "date": "October 2025",
+      "page": 5,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-3A_Bioretention Slopped Sides Cross Section.dwg"
+      ],
+      "sha256": "8fb887b628fb9e7f254968d56246ea90bb2e8f84e46191477b615ff94237b4e3",
+      "bytes": 672049,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 114,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 146,
+          "bytes": 2317,
+          "sha256": "7d2b0aba4b0b7fe2d5faa0e29e0254a3168382b06f68c99fd2501377d1993bca",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 5 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 26,
+          "missingDictionaryReferences": 544,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-3B",
+      "title": "Bioretention Area: Vertical Side Wall Cross Section",
+      "date": "October 2025",
+      "page": 6,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-3B_Bioretention Vertical Side Wall Cross Section.dwg"
+      ],
+      "sha256": "5a75c0d243fc20f5a7c08073c0c1363a5d65c0a60b11425689d57e9133813bb2",
+      "bytes": 688107,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 131,
+        "paperRecords": 38,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 146,
+          "bytes": 2636,
+          "sha256": "a95f0a15bf55f69772a6f340edca7c355a6a9bdcd97d4f9fd6a117b3c46c8995",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 6 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 38,
+          "missingDictionaryReferences": 546,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-4",
+      "title": "Bioretention Components: Outlet Detail",
+      "date": "October 2025",
+      "page": 7,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-4_Bioretention Outlet Detail.dwg"
+      ],
+      "sha256": "6a4d57b52900c70980ab2ac478572416593ea7131195b244e9e0fbb799c4ee54",
+      "bytes": 631898,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 115,
+        "paperRecords": 19,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 2269,
+          "sha256": "c8a600755ce499fc6a380176a2f1df942a683a33638093a05a5f515a5440e56c",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 7 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 15,
+          "missingDictionaryReferences": 540,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-5",
+      "title": "Bioretention Components: Edge Treatment Detail",
+      "date": "October 2025",
+      "page": 8,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-5_Bioretention Edge Treatment Detail.dwg"
+      ],
+      "sha256": "ff853b00af89e2453e83d3d455b0052e550a5c3cf00a92e3de109e2704653715",
+      "bytes": 669250,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 109,
+        "paperRecords": 30,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 1735,
+          "sha256": "311ad2e8108045c25ff01856a223595b769ca66652835dff2b28e7436b09d355",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 8 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 17,
+          "missingDictionaryReferences": 544,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-6A",
+      "title": "Bioretention Components: Gutter Curb Cut Inlet Detail",
+      "date": "October 2025",
+      "page": 9,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-6A_Bioretention Curb Cut Inlet Detail.dwg"
+      ],
+      "sha256": "604e8ec41c774f08dd4a236c405fe2ade7b70f9e8e0cd1174dba7ca36114e5a6",
+      "bytes": 730402,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 343,
+        "paperRecords": 53,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 2509,
+          "sha256": "7a5a942238f76eb7fc0c273e226221686f66ac5c0645b99421f04eda0d049afc",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 9 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 17,
+          "missingDictionaryReferences": 540,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-6B",
+      "title": "Bioretention Components: Trench Drain Curb Cut Inlet Detail",
+      "date": "October 2025",
+      "page": 10,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-6B_Bioretention Trench Drain Curb Cut Inlet Detail.dwg"
+      ],
+      "sha256": "c601c26a0694107e43ae61981a483476a5005b05687dfa3d45db4d3e194db50d",
+      "bytes": 831393,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 486,
+        "paperRecords": 59,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 4292,
+          "sha256": "c662bea8f272086045d6193739f8387f706d7f0fb931657b309349339324f413",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 10 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 19,
+          "missingDictionaryReferences": 552,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-6C",
+      "title": "Bioretention Components: Curb Cut At Bulbout Inlet Detail",
+      "date": "October 2025",
+      "page": 11,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-6C_Bioretention Curb Cut at Bulbout Inlet Detail.dwg"
+      ],
+      "sha256": "d0649f0de15cd80f44f96d8b6b4db6fb36b348098d9d90d99c0ba33a08983dcb",
+      "bytes": 679594,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 289,
+        "paperRecords": 40,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 3963,
+          "sha256": "67ddfd0d6ca6e18197fbd03d2926767ce68a84ca02d3f021870f6fce89cd0787",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 11 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 23,
+          "missingDictionaryReferences": 540,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-7",
+      "title": "Bioretention Components: Check Dam Detail",
+      "date": "October 2025",
+      "page": 12,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-7_Bioretention Check Dam Detail.dwg"
+      ],
+      "sha256": "9bfa77b60cbff1bc469cca2ba3f314d81f14e4975929fa1ef9415972452f4761",
+      "bytes": 682789,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 407,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 2667,
+          "sha256": "aa1481f428a6522cf748d4762325b717d8a28e75b89d3074537ee2877b169c43",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 12 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 18,
+          "missingDictionaryReferences": 553,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
     {
       "code": "GI-8",
       "title": "Bioretention Area: With Bike Lane Plan View",
@@ -120,6 +844,367 @@
         "browser": {
           "preview": "PASS · original navigation PNG at 390 and 1440 px",
           "export": "PASS · original DWG only",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-9",
+      "title": "Tree Well: Plan View",
+      "date": "October 2025",
+      "page": 14,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-9_Tree Well Plan View.dwg"
+      ],
+      "sha256": "d229e9c6c1e779c95d275aaef0c74cadfca6b3651a846bffc5e99b22a75696e0",
+      "bytes": 813581,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 408,
+        "paperRecords": 4,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 3022,
+          "sha256": "b76e76b9a182af8cf7bb39596c9d03e3297f3c53c4a887567c50dafd41a3f565",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 14 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 66,
+          "missingDictionaryReferences": 576,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-10",
+      "title": "Tree Well: Cross Section",
+      "date": "October 2025",
+      "page": 15,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-10_Tree Well Cross Section.dwg"
+      ],
+      "sha256": "ed6b32d5ed4d214238aba5d376066ad9b008a62edd2dd630f2259401577fcee7",
+      "bytes": 1088442,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 136,
+        "paperRecords": 4,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 2488,
+          "sha256": "3be565bb38ec22b3312bed47279520f57733acbd108db76ec7d41073ba6390ba",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 15 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 61,
+          "missingDictionaryReferences": 572,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-11",
+      "title": "Bioretention Planter: Parcel Planter Plan",
+      "date": "October 2025",
+      "page": 16,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-11_Bioretention Parcel Planter Plan.dwg"
+      ],
+      "sha256": "6c062963df014d2057475c29ee6b709231031d564396978352eccc40591a5699",
+      "bytes": 631251,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 173,
+        "paperRecords": 3,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 2204,
+          "sha256": "ca068111ac36cef661b03edd7de63600965318b51551f67518269ed7bb448251",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 16 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 21,
+          "missingDictionaryReferences": 551,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-12",
+      "title": "Bioretention Planter: Parcel Planter At-Grade Planter Section",
+      "date": "October 2025",
+      "page": 17,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-12_Bioretention Parcel Planter At-Grade Section.dwg"
+      ],
+      "sha256": "cc290bae158f45c1c125a83ab2a812db56e854128494f77f2f375e1d8a4249cf",
+      "bytes": 646596,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "sheetNote": "The diagnostic conversion reported an invalid leader. Use the original DWG and issued PDF for review.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 534,
+        "paperRecords": 3,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 2351,
+          "sha256": "3a60789366a108e4d139a46eafad472a87770a493deaa0beec463ff02d3c1a6c",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 17 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 27,
+          "missingDictionaryReferences": 560,
+          "invalidLeader": true
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-13",
+      "title": "Bioretention Components: Utility Crossings",
+      "date": "October 2025",
+      "page": 18,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-13_Bioretention Utility Crossings.dwg"
+      ],
+      "sha256": "250d17ee79537be9d59fd31e6358bd1a3e2bf55c2afcfb289bdb42751e112f1d",
+      "bytes": 590574,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 317,
+        "paperRecords": 5,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 2643,
+          "sha256": "31713b2bd0770f8857ea0ad2b8755cbccc70989b821cc6c7021bf07b5beca634",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 18 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 18,
+          "missingDictionaryReferences": 551,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    },
+    {
+      "code": "GI-14",
+      "title": "Bioretention Components: Utility Crossings Sections",
+      "date": "October 2025",
+      "page": 19,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-14_Bioretention Utility Crossings Sections.dwg"
+      ],
+      "sha256": "9d6901eb69efcb93181810b5cf2b120efc8b43f7f737c618467bf938a53793f8",
+      "bytes": 583875,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set.",
+      "qa": {
+        "profile": "oakland-appendix-f-2025-v1",
+        "modelRecords": 90,
+        "paperRecords": 3,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 2323,
+          "sha256": "9a36d5f51878acfeced468d6dddb940eb11d845c28c61b67fe50b068df5a60e9",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 19 of 19",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Use the City’s posted electronic duplicate for context. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 16,
+          "missingDictionaryReferences": 551,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · exact original download",
           "downloadMatch": "PASS · exact City ZIP member bytes"
         }
       }

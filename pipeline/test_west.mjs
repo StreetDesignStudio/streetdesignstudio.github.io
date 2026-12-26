@@ -39,7 +39,7 @@ const [lidi120Member]=lidi120.members;
 const sherwoodS3Data=read('west-sherwood-s3.json'),sherwoodS3=JSON.parse(sherwoodS3Data);
 const [sherwoodS3Member]=sherwoodS3.members;
 const oaklandGI8Data=read('west-oakland-gi-8.json'),oaklandGI8=JSON.parse(oaklandGI8Data);
-const [oaklandGI8Member]=oaklandGI8.members;
+const oaklandGI8Member=oaklandGI8.members.find(member=>member.code==='GI-8');
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW304,portlandSW305Evidence,...portlandSeries,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,seattle600,seattle700,...beavertonStreetSigns]
@@ -104,11 +104,15 @@ assert.deepEqual([oaklandGI8.agency,oaklandGI8.code,oaklandGI8Member.code,oaklan
   oaklandGI8Member.version,oaklandGI8Member.insunits,oaklandGI8Member.insbase],[
   'Oakland','GSI 2025','GI-8',13,'AC1032',2,[0,0,0]
 ]);
-assert.equal(oaklandGI8.members.length,1);
+assert.equal(oaklandGI8.members.length,19);
+assert.deepEqual(oaklandGI8.members.map(member=>member.page),Array.from({length:19},(_,i)=>i+1));
+assert.equal(new Set(oaklandGI8.members.map(member=>member.sha256)).size,19);
+assert.ok(oaklandGI8.members.every(member=>member.qa.embeddedPreview.nonblank&&member.qa.nativeAutoCAD.insertion==='NOT RUN'));
+assert.ok(oaklandGI8.members.every(member=>member.qa.sheetContext.constructionStatus==='NOT FOR CONSTRUCTION'));
 assert.equal(oaklandGI8Member.qa.sheetContext.constructionStatus,'NOT FOR CONSTRUCTION');
 assert.equal(oaklandGI8Member.qa.sheetContext.completePublishedApprovalTitleBlock,false);
 assert.ok(Object.values(oaklandGI8Member.qa.nativeAutoCAD).every(status=>status==='NOT RUN'));
-assert.match(oaklandGI8.contextNote,/^NOT FOR CONSTRUCTION\..*approval line for GI-8 is blank/);
+assert.match(oaklandGI8.contextNote,/^NOT FOR CONSTRUCTION\..*approval line and revision date is blank/);
 assert.match(oaklandGI8.contextNote,/directs readers to Contract Administration for the signed City standards set/);
 assert.match(oaklandGI8.cad.memberExportHold,/Working DXF and full plot withheld/);
 assert.deepEqual(rows.filter(r=>r.agency==='City of Sherwood').map(r=>r.code),['S-3']);
@@ -1455,7 +1459,7 @@ try{
 
   const bundles=rows.filter(r=>r.region==='bay'&&r.members?.length);
   assert.equal(bundles.length,4);
-  assert.equal(new Set(bundles.flatMap(r=>r.members.map(m=>m.sha256))).size,126);
+  assert.equal(new Set(bundles.flatMap(r=>r.members.map(m=>m.sha256))).size,144);
   for(const parent of bundles){
     await click('Bay Area');await click('DWG archives');
     await agency.selectOption(parent.agency);await count(1);
@@ -1478,7 +1482,7 @@ try{
     assert.ok(await card.locator('.wc-archive').count());
     await click('DWG files');await count(0);await click('Reset');
   }
-  await click('Bay Area');await click('DWG archives');await search.fill('GI-6B');await count(1);
+  await click('Bay Area');await click('DWG archives');await search.fill('GI-6B');await count(2);await agency.selectOption(accwp.agency);await count(1);
   const accwpBox=card.first().locator('.wc-archive');await accwpBox.locator(':scope > summary').click();
   await accwpBox.locator('input').fill('GI-6B');
   assert.equal(await accwpBox.locator('div>a').getAttribute('href'),accwp.pdf+'#page=10');
@@ -2027,7 +2031,9 @@ try{
   await oaklandCard.getByText(/^NOT FOR CONSTRUCTION\. Oakland’s posted Appendix F/).waitFor();
   await oaklandMembers.locator(':scope > summary').click();
   assert.equal(await oaklandMembers.getByRole('link',{name:'GI-8 · '+oaklandGI8Member.title}).getAttribute('href'),oaklandGI8.pdf);
-  await oaklandMembers.getByText(/^NOT FOR CONSTRUCTION\..*approval line and revision date blank/).waitFor();
+  const postedWarnings=oaklandMembers.getByText(/^NOT FOR CONSTRUCTION\..*approval line and revision date blank/);
+  assert.equal(await postedWarnings.count(),19);
+  await postedWarnings.first().waitFor();
   assert.match(await oaklandMembers.innerText(),/directs readers to Contract Administration for the signed City standards set/);
   await fit(390);await fit(1440);
   await click('Reset');
@@ -2071,6 +2077,43 @@ try{
     assert.equal(await batch.getByRole('button',{name:'Inspect DWG'}).count(),0);
     await click('Clear files');
     console.log('PASS Oakland GI-8 exact ZIP, posted PDF, native DWG and navigation thumbnail with approval and DXF held');
+  }
+  const appendixSource=process.env.SDS_OAKLAND_APPENDIX_F_SOURCE_DIR;
+  if(appendixSource){
+    const members=oaklandGI8.members;
+    const files=members.map(member=>resolve(appendixSource,member.code+'.dwg'));
+    await upload.setInputFiles(files);
+    const results=batch.locator('li');
+    await results.nth(members.length-1).getByText(/DWG matched/).waitFor({timeout:45000});
+    assert.equal(await results.count(),members.length);
+    for(const width of [390,1440]){
+      await fit(width);
+      for(const [i,member] of members.entries()){
+        const hit=results.nth(i);
+        assert.equal(await hit.locator('a').first().getAttribute('href'),oaklandGI8.pdf.replace('#page=13','#page='+member.page));
+        await hit.getByRole('button',{name:'Inspect DWG'}).click();
+        const inspector=page.locator('dialog.wc-inspector');
+        await inspector.getByText('Decoded drawing inventory',{exact:true}).waitFor();
+        await inspector.getByText(/^NOT FOR CONSTRUCTION\. The October 2025 PDF/).waitFor();
+        assert.equal(await inspector.getByRole('link',{name:'Working DXF',exact:true}).count(),0);
+        assert.equal(await inspector.getByText('Run AUDIT on the working DXF.',{exact:false}).count(),0);
+        await inspector.getByText('Check geometry and scale in the original DWG.',{exact:false}).waitFor();
+        const [original]=await Promise.all([page.waitForEvent('download'),inspector.getByRole('link',{name:'Original DWG',exact:true}).click()]);
+        assert.deepEqual(readFileSync(await original.path()),readFileSync(files[i]));
+        const sign=await inspector.locator('img').evaluate(async img=>{
+          await img.decode();
+          const buffer=await (await fetch(img.src)).arrayBuffer();
+          const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',buffer));
+          return [img.naturalWidth,img.naturalHeight,buffer.byteLength,Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')];
+        });
+        const p=member.qa.embeddedPreview;
+        assert.deepEqual(sign,[p.width,p.height,p.bytes,p.sha256]);
+        await inspector.getByRole('button',{name:'Close'}).click();
+        await inspector.waitFor({state:'detached'});
+      }
+    }
+    await click('Clear files');
+    console.log('PASS Oakland Appendix F all 19 exact originals, PDF pages, navigation previews and working DXF holds at 390/1440');
   }
   await click('Oregon');await agency.selectOption(sherwoodS3.agency);await count(1);
   const sherwoodCard=card.first();
@@ -2369,6 +2412,7 @@ try{
       const held=entry?.exportHold;
       assert.equal(await dlg.getByText('Working DXF',{exact:true}).count(),held?0:1);
       if(held)assert.ok((await dlg.innerText()).includes(held));
+      else await dlg.getByText('Run AUDIT on the working DXF.',{exact:false}).waitFor();
       if(hatch){
         const fixed=await downloadBinary(dlg.getByText('Working DXF',{exact:true}));
         assert.equal(createHash('sha256').update(fixed).digest('hex'),hatch);

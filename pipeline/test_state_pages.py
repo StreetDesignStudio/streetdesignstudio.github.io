@@ -502,8 +502,9 @@ class StatePagesTests(unittest.TestCase):
                          'app-f-gsi-details_10242025_final.pdf#page=13',
                          'cad-files_final-gsi-details_10242025.zip',
                          'GI-8_Bioretention Bike Lane Plan View.dwg',
+                         'Archive contents (19 drawings)', 'app-f-gsi-details_10242025_final.pdf#page=19',
                          '<div class="state-note">NOT FOR CONSTRUCTION.', 'posted Appendix F is an electronic duplicate',
-                         'Engineering Design Manager approval line for GI-8 is blank',
+                         'Engineering Design Manager approval line and revision date is blank',
                          'directs readers to Contract Administration for the signed City standards set'):
                 self.assertIn(text, oakland)
             sacramento = (docs_root / 'states/california/city-of-sacramento/index.md').read_text(encoding='utf-8')

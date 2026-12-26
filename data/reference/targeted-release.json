@@ -1,70 +1,110 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "64790d7f6ad87fc796cd75990c1d01f0b9f294d9",
-  "purpose": "Improve CAD destinations and the AutoLISP Library workflow with the same visual and execution-status language.",
+  "baseline_commit": "2bb1ab6fb8e4041ae1b54a67b4f42eb0d3116e21",
+  "purpose": "Index 18 additional Oakland 2025 GSI Appendix F City DWG archive members with exact City source and issued sheet context.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/cad/autolisp/library/app.mjs",
-        "public/cad/autolisp/library/index.html",
-        "public/cad/autolisp/library/style.css"
+        "public/js/library.js",
+        "public/js/west-oakland-gi-8.json",
+        "public/js/west.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/cad-hub-v1-html-patches.json"
+      "source": "data/reference/library-nav-versions.json"
+    },
+    {
+      "type": "state_pages",
+      "expected_pages": 91,
+      "expected_records": 7536,
+      "minimum_sidebar_pages": 0
+    },
+    {
+      "type": "reindex_pagefind",
+      "source": "data/reference/pagefind-release.json"
     }
   ],
   "changes": {
-    "data/reference/cad-hub-v1-html-patches.json": {
-      "before": null,
-      "after": "f1666e6afe76bce78ab1b75809bb6f4596370d038f3313736e41fd089b2aad81"
+    "data/reference/library-nav-versions.json": {
+      "before": "3c0dfaf4f3d7d685c1b69a977ff091707d9932b0b42c8776801b6e5c18fd1314",
+      "after": "074c92fe384e731b828cef74c868b0b1b96b14329937b9a4b4fdb0fccb599743"
+    },
+    "data/reference/pagefind-release.json": {
+      "before": "f3a65af62083eb1d53cecab5b009af041b513b4c53e164acf80ef82824a8def1",
+      "after": "26169166f30eab8afeaca2f4a1afc6e4b8f18030cb043781bd324af5b4bb032f"
     },
     "data/reference/targeted-release.json": {
-      "before": "e220d38dd6fc22111bf03c64d9fd3a848b320277225622bd0628897a3838547a",
+      "before": "6b392723669da7bee958ca3b63ba0614404c78ac3ba9485868643bd05ba481ae",
       "after": "$manifest"
     },
-    "pipeline/landing_pages.py": {
-      "before": "3b9470579cfd08d3c00c9d30bf688a12cbbf2334b109757c4f62128ae39ccc44",
-      "after": "03bf4da5bd44d6d03ad3b209fb1d3a9fcf8e13c6d0d97dfa164fe98bf786891a"
+    "pipeline/test_state_pages.py": {
+      "before": "d629fcb2feced0259baae843cea36284bc5ec695061369b2d55ca6642afb45fc",
+      "after": "9c3be7a3cf0193cf20215a4aa0b2a3c584bd45f1f1582f805dcc679a901462fe"
     },
-    "public/cad/autolisp/library/app.mjs": {
-      "before": "a19abaa1b7665b4ed60b85f5b31c3307b9d73cca1a87ada0c5dbe22eb5349c46",
-      "after": "db557f9a2c962ec696a04b075fc354b045d5f95f5866a54bc937d16682bbe021"
+    "pipeline/test_targeted_publish.py": {
+      "before": "1581b1fb607ed093fde208c8794345b3dae0585dace307cd9b24bea71894ced2",
+      "after": "aa4d46e5873722326474734e482e74c7f3b5ff718ee05dcd14538b3a304bc23d"
     },
-    "public/cad/autolisp/library/index.html": {
-      "before": "6c0403bde94fb804adfccf22cff27756f5fdc3001b521138ed9d3ab6b5145ca9",
-      "after": "4b686fb6faaac26093fbfe37c80827b4f5a1364df35be0fbb6d47fef0c376473"
+    "pipeline/test_west.mjs": {
+      "before": "9ad78e64567754e994992caae9bda9d36cb52865e8f15fa580c6a7567d3dfa31",
+      "after": "fccb4e26de05fe8dacf93d4081577476730ed512234e2d06226541b7123d5607"
     },
-    "public/cad/autolisp/library/style.css": {
-      "before": "4b5dce416e5a62e7d161b29003339f5c5bc85a76acb9ac8837a1a51a30f1a326",
-      "after": "abbcd7b1852636efd532c14815679178608010fd2900386715ba865cc6bb8a2d"
+    "public/js/library.js": {
+      "before": "4aea71f5e939c29dd3164b75e7c01914e002964d4e2a848e59bb5d1f2f6314af",
+      "after": "4bddf3af236c64e76cb4e4bc6c4581b4c50c6a93c102c0d1cdefbce562965919"
     },
-    "src/content/docs/cad/index.md": {
-      "before": "cd8a31e552909a30aacba453a2e9cefc13f726837a4bb3f873c6cab64a67da7c",
-      "after": "1c072a9d18219942630a7160a9f25780e0884da95dd4b8ef4de6f24145b9981b"
+    "public/js/west-oakland-gi-8.json": {
+      "before": "bc363195f4928eff0703e1f314a163e66b0e8a63c66f1c2c23f75de14e5bfa5e",
+      "after": "a1e240529948353e59f88f28adfd2c72e97fcce93287069b44587c33dd422ad7"
     },
-    "src/styles/sds-2026.css": {
-      "before": "ccf33b99b7ecff9ddb0d9528ad1310324270605f56f0464e4ef8d869b27b20f6",
-      "after": "f52ffb598e3340612eba8c0d673a0f9ab4bc82d85b3f552e93e4e1b3c0d14ab5"
-    },
-    "pipeline/test_catalog_vector_previews_browser.py": {
-      "before": "b6bbc9cdfdb18f63f6f4f49c73cb361f4e716dda0559c3448ae609e1fbc3d6cf",
-      "after": "97c4df8d7494cbb8098a3312abb41c5cc5b019bb80f1f4a4eddcc91d0433ffb3"
+    "public/js/west.js": {
+      "before": "2d2a60c82c6091001d044ec28db74337cc8ffff9d4174d4a2d912d884e0fdcce",
+      "after": "c6481dfda44237865dc9ff16ea2f30b61acc4e23a54262a2b1eecc23d32e3324"
     }
   },
   "source_inputs": {
-    "public/cad/autolisp/library/data/curated-ui.json": "e160301a470318e729036a0ad8bebfbe59cd5ddfa88e14fea6671b8a64a63de0",
-    "public/cad/autolisp/library/fonts/albert-sans-latin-wght-normal.woff2": "c2fb6fda415c7bf5926c15aa98f759da45cdc5ac4ac6925a72a84db4eb3862a3",
-    "public/cad/autolisp/library/search-core.mjs": "386838f71c951934a004f4b8f9399068f41a73701d42b35100e8819ef83f5551",
-    "public/cad/autolisp/library/hosted/sds/signs-blocks/BLKMRG.lsp": "82410df3e1f81add43cdbed0528c686ce4fbcdb2f5161c41bc50e41013485cd1",
-    "public/cad/autolisp/library/zips/sds-signs-blocks.zip": "12745ceb8c4d58830fede24c0bfe7fa7171f71054b7e9cbdba65aac7d9482160"
+    "package-lock.json": "ff70cb6941195db45d758c43aa6e17c6430bbd01f9b2b53a17b784e1f7c2af34",
+    "pipeline/build_state_pages.py": "ee0a8671997ed49365e6bba2d494f281bbc996a58c6226bd8941b2993540e149",
+    "pipeline/state_parity.py": "a5d48eb5a663a178979833651539bda80be6f134726b9e72a7b29fd682c1be32",
+    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
+    "public/js/sign-editor.js": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6",
+    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
+    "public/js/west-beaverton-2086.json": "f789991020b79b7b8938c11002bd45a90412618ef7718941f88696b88762dfc1",
+    "public/js/west-beaverton-2303.json": "f121ef07cf08ebaca7b8d17cf370f6450aebf1cbf10f8ae78b36b2f5dea53d3c",
+    "public/js/west-beaverton-2304.json": "717c5508084c7276fcbe8eec11dd7b1d0a0ee7c239f5e455293cb47195b3e898",
+    "public/js/west-dublin-cd805.json": "24da06dcfb24efb6a2cc03428e5dd95990de958ccf35cd77d431ae5340b127c1",
+    "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
+    "public/js/west-lidi-curb-120.json": "6fbc53092865168a4c6dbbec4aec2e6e251e52c4952d69704b7aac560f15a135",
+    "public/js/west-medford-cd972.json": "4ef76a268782450733c33771661d531a1da1bf6f25a1144ebdf6c62b27cdbafd",
+    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f",
+    "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
+    "public/js/west-pierce-pcg12.json": "3ff59e8edf2d1a2847c03994009fd478c601d8c708ffe50f684d9df7364bc929",
+    "public/js/west-pierce-pcg13-15.json": "29973ae1788a24d92183df5c62fc2a001edf7084e7e6016eff98b31618dd4dff",
+    "public/js/west-pierce-section-g-supports.json": "8f6f87931e1b9525ab3a2498299ffc03564f64a1e23d8cda09ae882490429078",
+    "public/js/west-portland-sw300-series.json": "3014952f0141fa9086e590df6522a1a6d7c9fbf467078c6c541f29d658e6be2b",
+    "public/js/west-portland-sw302.json": "91ce1382ca19844d982f4827fd4fbae4cf5544985e88511bfbb8fb7f77e7c5d6",
+    "public/js/west-portland-sw304.json": "48a62bb80c01916ec51e6aa205683a605c82c9d9d1a827fc6b56b71e3be3e274",
+    "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
+    "public/js/west-sbmwd-w63.json": "ea91c3294819bb17902364cf03a3f771129a3d2ed0f57277997f7fcff69218c1",
+    "public/js/west-seattle-500-2023.json": "1d5a8a6b27e942701359ddf3571b8a351d683cfefa5343eb4083e95614529776",
+    "public/js/west-seattle-600-2023.json": "5f22c2d1e4c4ba9b32414a1f19c8c701a60f0bceb4a23cf4258b63846bf37259",
+    "public/js/west-seattle-700-2023.json": "d49ed44ab10e897d8148becc21e36a3d7babe4b8da0170588aceded12cec1cef",
+    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
+    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
+    "public/js/west-sherwood-s3.json": "d69e8450b63484038317db1687dbdc9d92905f9ecde8fc1c46dadbd61895446a",
+    "public/js/west-washington-county-6111.json": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1",
+    "public/js/west-washington-county-6801.json": "7cf10006331c5f45cfdbd6ef69cc425eb3ddefdc3cec52e867924e1da0fe4e06",
+    "public/js/west-wsdot-k801002.json": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec",
+    "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "verification": {
-    "browser": "Fresh exact four-output replay retains the byte-matched 390/1440 browser receipt. The published sign catalog check scrolls its first record into layout before reading its exact native DWG control.",
-    "native_autocad": "NOT RUN. Native workflow approval remains separate from simulation."
+    "source": "The issued Oakland 2025 Green Stormwater Infrastructure Standard Details Appendix F record retains GI-8 and exposes 18 additional exact City AC1032 archive members. The date and approval fields remain blank on the City sheets marked NOT FOR CONSTRUCTION.",
+    "browser": "Retained source receipt covers 19 original DWGs, issued sheet pages, PNGs and changed-byte rejection at 390 and 1440 pixels. Integrated West test verifies archive lookup and member disambiguation.",
+    "native_autocad": "Working DXF, full plotted geometry and native insertion remain held."
   },
-  "checksum": "fb727480656568c1d00c5cbb5a4f8a9c07bbbde35a0389f6a76cf215bf5c5ddd"
+  "checksum": "40114e80cb56282c0906813d4852365bd7406fc1841b60f6a4e7fc3cf676e28c"
 }
