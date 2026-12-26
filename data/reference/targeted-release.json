@@ -46,7 +46,7 @@
     },
     "pipeline/test_targeted_publish.py": {
       "before": "e2da153bc6c09396db24540ee901a95e2e4573ac528792caffacfed1a7a6ad72",
-      "after": "661f0f13a8c7d5ef13e5c9ad9b51267d2c302fc197eb0417e40685875f05ed63"
+      "after": "fe5dc44fb02a8af05d4c6471d4e5dee3c5ff1dd536a429eb64e2317172279c47"
     },
     "pipeline/test_west.mjs": {
       "before": "0f583c2e3675c4824b6f62af43361efb05a1fcaabde2742bca6a7b093bf09627",
@@ -79,12 +79,14 @@
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44",
     "public/js/west-wsdot-k801002.json": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec",
     "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
-    "public/js/sign-editor.js": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6"
+    "public/js/sign-editor.js": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6",
+    "pipeline/build_state_pages.py": "c8c278b3121bdd254a0e13fc9b3371ac5a6e16f193594ad974ab964743807a59",
+    "pipeline/state_parity.py": "a5d48eb5a663a178979833651539bda80be6f134726b9e72a7b29fd682c1be32"
   },
   "verification": {
     "agency": "Oregon City OC521 and OC522 revision 1, plus OC523 and OC524. Standalone PDFs match the issued OC500 set at pages 24–27. Prior OC508/510 native members remain byte-identical.",
     "browser": "Chromium 149 passed exact source recovery, original navigation thumbnails and mutation rejection for four newly indexed members. Both existing detail members’ identities and the single ZIP save key remain intact.",
     "native_autocad": "NOT RUN. Full diagnostic plots and the derived DXFs remain held. The issued Series B lettering and OC522 speed applicability are unresolved for automatic selection."
   },
-  "checksum": "20258a3ba5826c71a63e250dbf0d24e9f5f9575906da45ce263fc7340db8f3fe"
+  "checksum": "35e127db0163debfd7a8610e23788c06a53bc3456f26d25406a32daf756e066a"
 }

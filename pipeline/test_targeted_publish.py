@@ -1388,6 +1388,14 @@ class PagefindReleaseTests(unittest.TestCase):
 
 
 class StatePagesReleaseTests(unittest.TestCase):
+    def test_active_state_pages_release_binds_its_renderer(self):
+        project = Path(__file__).resolve().parents[1]
+        manifest = json.loads((project / release.MANIFEST).read_text())
+        if not any(operation['type'] == 'state_pages' for operation in manifest['operations']):
+            return
+        release.checked_source(project, manifest, 'pipeline/build_state_pages.py')
+        release.checked_source(project, manifest, 'pipeline/state_parity.py')
+
     def test_state_pages_operation_runs_before_pagefind_reindex(self):
         with tempfile.TemporaryDirectory(prefix='sds-targeted-states-') as tmp:
             root = Path(tmp)
