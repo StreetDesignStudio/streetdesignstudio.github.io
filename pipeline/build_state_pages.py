@@ -34,6 +34,7 @@ ADDITIVE_NAMES = (
     'west-oregon-city.json',
     'west-dublin-cd805.json',
     'west-sbmwd-w63.json',
+    'west-washington-county-6801.json',
 )
 CSS_PATH = Path('public/css/state-pages.css')
 JS_PATH = Path('public/js/state-pages.js')

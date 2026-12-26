@@ -1,0 +1,171 @@
+{
+  "agency": "Washington County",
+  "state": "OR",
+  "region": "other",
+  "category": "Standard plan",
+  "code": "6801",
+  "title": "Pedestrian Rectangular Rapid Flashing Beacon Details",
+  "edition": "Road Design and Construction Standards · effective July 1, 2026",
+  "effectiveDate": "2026-07-01",
+  "format": "PDF",
+  "url": "https://www.washingtoncountyor.gov/lut/documents/6801pdf/download?inline=#page=1",
+  "pdf": "https://www.washingtoncountyor.gov/lut/documents/6801pdf/download?inline=#page=1",
+  "sourceUrl": "https://www.washingtoncountyor.gov/lut/road-design-and-construction-standards",
+  "sheetBytes": 228394,
+  "sheetHash": "a169da320a83937c66a2f0ebbcbb7f5afd027f934d15cdbeb6d6266e4fbaef58",
+  "keywords": [
+    "RRFB",
+    "rectangular rapid flashing beacon",
+    "pedestrian",
+    "sign assembly",
+    "Washington County",
+    "CAD",
+    "DWG"
+  ],
+  "contextNote": "The issued 6801 sheet shows front, side and rear RRFB views. In the DWG paper layout, the 84-inch callout spans 2.113436 paper units. Insertion scale remains unverified. Chromium recovered the exact original bytes after local file selection. The direct browser download remains unverified.",
+  "cad": {
+    "format": "DWG",
+    "url": "https://washcomultimedia.s3.us-east-1.amazonaws.com/CMSBigFiles/ETSCAD/6801.dwg",
+    "bytes": 596522,
+    "sha256": "876599913cd14ad72dc5d92fc97a441d8f733b78e676161aab1b9185b1f9d314",
+    "version": "AC1032",
+    "insunits": 2,
+    "insbase": [
+      0,
+      0,
+      0
+    ],
+    "note": "County DWG has 36 model INSERTs and 431 paper records on layout 6801. The feet header does not establish insertion scale for this paper-space sheet.",
+    "exportHold": "Working DXF and full plot are withheld. Use the original DWG and paired issued PDF. The independent decoder failed and the diagnostic omitted the logo and plot stamp and overflowed callouts.",
+    "qa": {
+      "profile": "county-6801-2026-v1",
+      "modelRecords": 36,
+      "paperRecords": 431,
+      "layerCount": 26,
+      "paperLayouts": {
+        "6801": {
+          "ARC": 54,
+          "CIRCLE": 54,
+          "DIMENSION": 2,
+          "HATCH": 12,
+          "INSERT": 3,
+          "LEADER": 23,
+          "LINE": 110,
+          "LWPOLYLINE": 143,
+          "MTEXT": 1,
+          "MULTILEADER": 20,
+          "TEXT": 8,
+          "VIEWPORT": 1
+        }
+      },
+      "sheetContext": {
+        "publishedPdf": "Washington County Road Design and Construction Standards, 6000-series drawing 6801, page 1 of 1",
+        "publishedPdfUrl": "https://www.washingtoncountyor.gov/lut/documents/6801pdf/download?inline=#page=1",
+        "publishedPdfSha256": "a169da320a83937c66a2f0ebbcbb7f5afd027f934d15cdbeb6d6266e4fbaef58",
+        "publishedPdfBytes": 228394,
+        "page": 1,
+        "sheetTotal": 1,
+        "effectiveDate": "2026-07-01",
+        "issuedPlotStamp": "2026-06-24 14:35",
+        "digitalSignaturesPresent": false,
+        "drawingSpace": "36 model inserts and a 431-entity paper",
+        "pairedPdfRequired": true,
+        "insertionReady": false,
+        "control": {
+          "labelInches": 84,
+          "decodedPaperAxisLength": 2.113436206026888,
+          "status": "SCALE_HELD"
+        },
+        "plotStatus": "BLOCKED. The diagnostic preserves broad views and sheet identifiers but drops the County logo and plot stamp, shifts leaders and spills callouts across the detail and beyond the right edge.",
+        "completePublishedApprovalTitleBlock": false
+      },
+      "dependencies": {
+        "xrefBlocksObserved": 0,
+        "rasterDefinitionsObserved": 1,
+        "missingRaster": "WashCo-Logo 2026.png (County Civil 3D resources drive)",
+        "authoredPlotStyle": "MONOHALF.ctb",
+        "authoredPlotDevice": "DWG To PDF.pc3",
+        "authoredPlotStyleAvailableInSandbox": false,
+        "issuedRelatedSheets": [
+          {
+            "code": "6050",
+            "label": "Sign post installation in concrete or asphalt",
+            "url": "https://www.washingtoncountyor.gov/lut/documents/6050-sign-post-install-pc-concrete-or-asphalt-pdf/download?inline=#page=1"
+          },
+          {
+            "code": "6052",
+            "label": "Typical sign post installation in native soil",
+            "url": "https://www.washingtoncountyor.gov/lut/documents/typical-sign-post-installation-native-soil/download?inline=#page=1"
+          }
+        ]
+      },
+      "embeddedPreview": {
+        "format": "PNG",
+        "width": 256,
+        "height": 136,
+        "bytes": 2056,
+        "sha256": "3b6b7d6c34a72ad89b7c03add28f9fcd363d138c3208cd95427b73c340d643d7",
+        "nonblank": true,
+        "status": "NAVIGATION_ONLY"
+      },
+      "headlessInspection": {
+        "status": "PASS_NON_NATIVE_WITH_LIMITS",
+        "decoder": "SDS LibreDWG browser WASM and native CLI from the same decoder family",
+        "workerLayerCount": 26,
+        "missingDictionaryReferencesInBrowserDecode": 578,
+        "cliDiagnosticCount": 6951,
+        "auditFixes": 580,
+        "auditErrors": 0
+      },
+      "independentReader": {
+        "name": "libdxfrw",
+        "status": "FAIL",
+        "message": "Conversion failed, exit 1"
+      },
+      "inspectionDxf": {
+        "outputDxfVersion": "AC1032",
+        "outputBytes": 681432,
+        "sha256": "8b9a7f68fe6d9bbf8facd03a471e07d8e5c167461af99a3b33609ca1ae4832a1",
+        "auditErrors": 0,
+        "auditFixes": 580,
+        "published": false
+      },
+      "browser": {
+        "preview": "PASS_THUMBNAIL_ONLY",
+        "export": "WORKING_DXF_WITHHELD",
+        "downloadMatch": "PASS_EXACT_ORIGINAL_BYTES_FROM_LOCAL_FILE",
+        "alteredByteRejection": "PASS",
+        "chromium": "149.0.7827.0",
+        "officialHttpGet": "PASS_200_EXACT_ORIGINAL_BYTES",
+        "cors": "Agency asset response sent no Access-Control-Allow-Origin for the SDS origin.",
+        "directBrowserEndpoint": "UNVERIFIED. Direct browser fetch returned ERR_EMPTY_RESPONSE and the original link did not produce a download before timeout."
+      },
+      "nativeAutoCAD": {
+        "open": "NOT RUN",
+        "insertion": "NOT RUN",
+        "scaleCheck": "NOT RUN",
+        "layerEditability": "NOT RUN",
+        "missingReferenceResolution": "NOT RUN",
+        "plot": "NOT RUN",
+        "saveReopen": "NOT RUN",
+        "roundTrip": "NOT RUN",
+        "restartRepeatInsertion": "NOT RUN"
+      }
+    }
+  },
+  "referenceHold": {
+    "status": "COORDINATION REQUIRED",
+    "title": "Related County mounting details and project coordination",
+    "text": "Use project plans for equipment orientation and sign assembly. The issued sheet calls for a vendor energy balance report and applies to models that mount on 2-inch perforated square posts. Its related County mounting details are 6050 and 6052.",
+    "links": [
+      {
+        "label": "6050 · Sign post installation in concrete or asphalt (official PDF)",
+        "url": "https://www.washingtoncountyor.gov/lut/documents/6050-sign-post-install-pc-concrete-or-asphalt-pdf/download?inline=#page=1"
+      },
+      {
+        "label": "6052 · Typical sign post installation in native soil (official PDF)",
+        "url": "https://www.washingtoncountyor.gov/lut/documents/typical-sign-post-installation-native-soil/download?inline=#page=1"
+      }
+    ]
+  }
+}

@@ -1373,15 +1373,15 @@ class PagefindReleaseTests(unittest.TestCase):
 
     def test_production_baseline_entry_is_exactly_pinned(self):
         observed = (
-            '{"version":"1.6.0","languages":{"en":{"hash":"en_a084e517d4","wasm":"e'
-            'n","page_count":2858}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
+            '{"version":"1.6.0","languages":{"en":{"hash":"en_70c972f27a","wasm":"e'
+            'n","page_count":2859}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
             '﹍","﹎","﹏","＿"]}'
         ).encode()
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         '07de89e5d6a85b1650f93ee2d8962fdb79898819a47a7cd4f2bd0a7fdbd9db12')
+                         'c2e9b8030856297d4404efdf625514f3da29f7969bac61b34781bf94578f07fc')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_a084e517d4', 'wasm': 'en', 'page_count': 2858})
+                         {'hash': 'en_70c972f27a', 'wasm': 'en', 'page_count': 2859})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
@@ -1419,6 +1419,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-dublin-cd805.json',
                 'public/js/west-pierce-pcg12.json',
                 'public/js/west-sbmwd-w63.json',
+                'public/js/west-washington-county-6801.json',
                 'public/js/west-portland-sw302.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
@@ -1480,10 +1481,11 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-dublin-cd805.json': release.digest((repo / 'public/js/west-dublin-cd805.json').read_bytes()),
                     'public/js/west-pierce-pcg12.json': release.digest((repo / 'public/js/west-pierce-pcg12.json').read_bytes()),
                     'public/js/west-sbmwd-w63.json': release.digest((repo / 'public/js/west-sbmwd-w63.json').read_bytes()),
+                    'public/js/west-washington-county-6801.json': release.digest((repo / 'public/js/west-washington-county-6801.json').read_bytes()),
                     'public/js/west-portland-sw302.json': release.digest((repo / 'public/js/west-portland-sw302.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 88, 'expected_records': 7524, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 88, 'expected_records': 7525, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
