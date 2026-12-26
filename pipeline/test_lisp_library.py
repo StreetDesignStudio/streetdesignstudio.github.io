@@ -73,9 +73,15 @@ class Library(unittest.TestCase):
 
     def test_viewports_are_not_changed_with_entmod(self):
         # Autodesk's AutoLISP reference: entmod cannot modify a viewport entity.
-        for name in ('SDSVPTWIST', 'SDSVPSET', 'SDSVPSYNC', 'SDSVPTHW', 'SDSVPFRZ', 'SDSXOVRLY', 'SDSXATTACH', 'SDSXREPATH'):
+        for name in ('SDSVPTWIST', 'SDSVPSET', 'SDSVPSYNC', 'SDSVPTHW', 'SDSVPFRZ', 'SDSXREPATH'):
             text = (LIBRARY / f'hosted/sds-recreated/{name}.lsp').read_text(encoding='latin1')
             self.assertNotIn('(entmod', text, name)
+
+    def test_no_tool_detaches_and_reattaches_an_xref(self):
+        # A failed reattach would lose the xref, and clips are not copied. Held until tested in AutoCAD.
+        for path in (LIBRARY / 'hosted/sds-recreated').glob('*.lsp'):
+            text = path.read_text(encoding='latin1').lower()
+            self.assertFalse('vla-detach' in text and 'attachexternalreference' in text, path.name)
 
     def test_page_has_one_section_identity(self):
         # check_atlas.py requires this of every page in the full build.
