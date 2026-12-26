@@ -1,0 +1,77 @@
+{
+  "agency": "Pierce County",
+  "state": "WA",
+  "region": "nw",
+  "category": "Sign drawing",
+  "code": "PC.G1.2",
+  "title": "Standard Overhead Street Name Sign",
+  "edition": "March 12, 2025",
+  "format": "PDF",
+  "url": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=2",
+  "pdf": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=2",
+  "sourceUrl": "https://www.piercecountywa.gov/6523/Section-G",
+  "sheetHash": "2b9a17bcbbb8be4b3b4f39aad9fed764ceded0e00f1ccb05b4e96653b9e5d766",
+  "sheetBytes": 8385997,
+  "keywords": ["Pierce County", "Washington", "D3-301(mod)", "street name", "overhead sign", "mast arm", "spanwire", "PC.G1.5", "Section G", "AutoCAD DWG"],
+  "contextNote": "Sheet 2 of 5 in the street-name sign series, page 2 of 9 in the signed Section G PDF. The PDF check covers the full Section G file. The issued D3-301(mod) sheet shows a 16 in. face, 8 in. letters and numbers, 6 in. roadway and area abbreviations, a 1 in. border, and 1.5 in. typical corner radii. Use FHWA Highway Gothic Series D, or Series C when the sign blank exceeds 10 ft. The County logo applies to numbered streets and names of six letters or fewer. Mast-arm signs are single sided and spanwire signs are double sided. See PC.G1.5 on page 5 for related notes and details. The DWG examples use Arial Black.",
+  "cad": {
+    "format": "DWG",
+    "url": "https://www.piercecountywa.gov/DocumentCenter/View/83958/PCG12",
+    "sha256": "ea55b9dd28cdc1628a06704bc561a9e5107bc7aa7ba3c0ce6b8baa3178bff65c",
+    "bytes": 623494,
+    "version": "AC1032",
+    "insunits": 0,
+    "insbase": [0, 0, 0],
+    "note": "Exact County DWG for PC.G1.2. The unitless, not-to-scale paper-space sheet has an empty model space. Use the signed County PDF for design context, dimensions and lettering. Native insertion and fabrication lettering have not been verified.",
+    "exportHold": "Working DXF withheld. The diagnostic render substituted lettering, reflowed notes, and omitted the County approval block. Use the original DWG with the signed PDF.",
+    "qa": {
+      "profile": "pierce-pcg12-v1",
+      "modelRecords": 0,
+      "paperRecords": 78,
+      "layerCount": 9,
+      "blockDefinitionCount": 8,
+      "paperLayouts": {
+        "PCG1.2": {"CIRCLE": 2, "DIMENSION": 8, "HATCH": 2, "LINE": 30, "LWPOLYLINE": 14, "MTEXT": 12, "MULTILEADER": 6, "TEXT": 3, "VIEWPORT": 1}
+      },
+      "paperGeometry": {
+        "layout": "PCG1.2",
+        "storedLayoutExtentsMin": [-0.5916654319009922, 0.164470356506726, -0.001525820700358338],
+        "storedLayoutExtentsMax": [17.40366204377948, 11.29678904126003, 3.49246036535078e-8],
+        "paperViewport": {
+          "id": 1,
+          "center": [8.405998305939246, 5.730629698883379, 0],
+          "width": 25.56109216366259,
+          "height": 9.413306189077147,
+          "twistDegrees": 0
+        },
+        "drawingUnits": "unitless",
+        "declaredPlotSheet": "ANSI B, 17 × 11 inches",
+        "signBordersClosed": 3
+      },
+      "embeddedPreview": {
+        "format": "PNG",
+        "width": 256,
+        "height": 94,
+        "bytes": 1651,
+        "nonblank": true,
+        "sha256": "6745bee093a7a468a2235330da899295d4498d09d5d151bb7247bc13d8335d74",
+        "status": "thumbnail only"
+      },
+      "sheetContext": {
+        "publishedPdf": "Street-name sign sheet 2 of 5 · Section G PDF page 2 of 9",
+        "drawingSpace": "paper",
+        "titleAndCodeMatch": true,
+        "pairedPdfRequired": true,
+        "completePublishedApprovalTitleBlock": false,
+        "insertionReadyDetail": false
+      },
+      "dependencies": {"xrefs": [], "plotStyleFile": "PPW_Standard_Plans.ctb", "plotStyleAvailability": "NOT VERIFIED"},
+      "preservationFlags": {"GEODATA": 1, "MULTILEADER": 6},
+      "headlessInspection": {"status": "PASS_NON_NATIVE", "decoder": "GNU LibreDWG", "auditErrors": 0, "auditFixes": 552, "diagnosticCount": 7415},
+      "independentReader": {"name": "libdxfrw", "status": "FAIL", "message": "Conversion failed"},
+      "inspectionDxf": {"outputDxfVersion": "AC1032", "outputBytes": 551941, "sha256": "f8bb921ede356c6be6bcfdef53c325e438a50481cc16199c6f0118cca1cf552c", "auditErrors": 0, "auditFixes": 552, "published": false},
+      "browser": {"preview": "PASS (embedded PNG only, local)", "export": "WITHHELD (working DXF)", "downloadMatch": "PASS (local original DWG bytes)", "recovery": "PASS (local file re-selection and decoder retry)"},
+      "nativeAutoCAD": {"open": "NOT RUN", "insertion": "NOT RUN", "scaleCheck": "NOT RUN", "layerEditability": "NOT RUN", "plot": "NOT RUN", "saveReopen": "NOT RUN", "roundTrip": "NOT RUN"}
+    }
+  }
+}

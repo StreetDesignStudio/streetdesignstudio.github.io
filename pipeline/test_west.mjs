@@ -9,12 +9,14 @@ const {chromium}=await import(moduleName ? (moduleName.startsWith('file:') ? mod
 const dir=existsSync('public/js/west.js')?resolve('public/js'):resolve('sds/public/js');
 const read=name=>readFileSync(resolve(dir,name),'utf8');
 const data=read('west-index.json'),oakData=read('west-oak-lodge.json'),sfpucData=read('west-sfpuc-rwh.json');
+const portlandSW302Data=read('west-portland-sw302.json'),portlandSW302=JSON.parse(portlandSW302Data);
 const portlandSW305Data=read('west-portland-sw305.json'),portlandSW305Evidence=JSON.parse(portlandSW305Data);
 const wsdotM201004Data=read('west-wsdot-m201004.json'),wsdotM201004Evidence=JSON.parse(wsdotM201004Data);
 const wsdotK801002Data=read('west-wsdot-k801002.json'),wsdotK801002Evidence=JSON.parse(wsdotK801002Data);
 const beaverton2086Data=read('west-beaverton-2086.json'),beaverton2086Evidence=JSON.parse(beaverton2086Data);
 const washingtonCounty6111Data=read('west-washington-county-6111.json'),washingtonCounty6111Evidence=JSON.parse(washingtonCounty6111Data);
 const piercePCG11Data=read('west-pierce-pcg11.json'),piercePCG11=JSON.parse(piercePCG11Data);
+const piercePCG12Data=read('west-pierce-pcg12.json'),piercePCG12=JSON.parse(piercePCG12Data);
 const oregonCityData=read('west-oregon-city.json'),oregonCityRows=JSON.parse(oregonCityData);
 const dublinCD805Data=read('west-dublin-cd805.json'),dublinCD805=JSON.parse(dublinCD805Data);
 const [oregonCityArchive,...oregonCitySheets]=oregonCityRows;
@@ -26,7 +28,7 @@ const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-g
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
-  ...JSON.parse(oakData),...JSON.parse(sfpucData),washingtonCounty6111Evidence,piercePCG11,seattle500,...oregonCityRows,dublinCD805
+  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805
 ];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -55,7 +57,7 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7520,'record coverage changed');
+assert.equal(rows.length,7522,'record coverage changed');
 assert.deepEqual([dublinCD805.agency,dublinCD805.code,dublinCD805.edition,dublinCD805.sheetBytes,dublinCD805.sheetHash],
   ['City of Dublin','CD-805','May 16, 2019',220397,'1a047507db77f8f89fdd54eef8826919988ffc6e643b13f11579d1616b00b535']);
 assert.deepEqual([dublinCD805.cad.bytes,dublinCD805.cad.sha256,dublinCD805.cad.insunits,dublinCD805.cad.insbase],
@@ -110,7 +112,7 @@ assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='City of Beaverton').length,
   rows.filter(r=>r.agency==='Washington County').length,
   rows.filter(r=>r.agency==='Stanford University').length],
-  [7500,3187,85,9,1147,373,371,246,14,297,1,1]);
+  [7500,3188,85,9,1147,373,371,246,14,297,1,1]);
 assert.deepEqual([piercePCG11.agency,piercePCG11.state,piercePCG11.code,piercePCG11.category,
   piercePCG11.sheetBytes,piercePCG11.sheetHash,piercePCG11.cad.bytes,piercePCG11.cad.sha256,
   piercePCG11.cad.version,piercePCG11.cad.insunits,piercePCG11.cad.insbase],
@@ -127,6 +129,21 @@ assert.deepEqual(piercePCG11.cad.qa.browser,{
   preview:'PASS (embedded PNG only, local)',export:'WITHHELD (working DXF)',downloadMatch:'PASS (local original DWG bytes)'
 });
 assert.ok(Object.values(piercePCG11.cad.qa.nativeAutoCAD).every(value=>value==='NOT RUN'));
+const overheadCad=piercePCG12.cad,overheadQA=overheadCad.qa;
+assert.deepEqual([piercePCG12.agency,piercePCG12.state,piercePCG12.code,piercePCG12.category,
+  piercePCG12.sheetBytes,piercePCG12.sheetHash,overheadCad.bytes,overheadCad.sha256,
+  overheadCad.version,overheadCad.insunits,overheadCad.insbase],
+  ['Pierce County','WA','PC.G1.2','Sign drawing',
+    piercePCG11.sheetBytes,piercePCG11.sheetHash,623494,
+    'ea55b9dd28cdc1628a06704bc561a9e5107bc7aa7ba3c0ce6b8baa3178bff65c',
+    'AC1032',0,[0,0,0]]);
+assert.deepEqual([overheadQA.modelRecords,overheadQA.paperRecords,overheadQA.paperGeometry.signBordersClosed],
+  [0,78,3]);
+assert.equal(Object.values(overheadQA.paperLayouts['PCG1.2']).reduce((total,n)=>total+n,0),78);
+assert.equal(overheadQA.inspectionDxf.published,false);
+assert.equal(overheadQA.sheetContext.insertionReadyDetail,false);
+assert.equal(overheadQA.embeddedPreview.status,'thumbnail only');
+assert.ok(Object.values(overheadQA.nativeAutoCAD).every(value=>value==='NOT RUN'));
 const wsdotArchives=rows.filter(r=>r.agency==='WSDOT'&&r.cad?.format==='ZIP');
 const dgnOnlyNote=r=>/\bDGN\s+only\s*\(no\s+DWG\)/i.test(r.cad.note||'');
 const mixedCadNote=r=>!dgnOnlyNote(r)&&/\bDWG\b[\s\S]{0,120}\bDGN\b|\bDGN\b[\s\S]{0,120}\bDWG\b/i.test(r.cad.note||'');
@@ -551,6 +568,20 @@ assert.equal(washingtonCounty6111.referenceHold.status,'COORDINATION REQUIRED');
 assert.ok(washingtonCounty6111.referenceHold.text.includes('does not silently substitute TM504'));
 assert.deepEqual(washingtonCounty6111QA.browser,{preview:'NOT RUN',export:'NOT RUN',downloadMatch:'NOT RUN'});
 assert.ok(Object.values(washingtonCounty6111QA.nativeAutoCAD).every(x=>x==='NOT RUN'));
+const portlandSW302QA=portlandSW302.cad.qa;
+assert.deepEqual([portlandSW302.code,portlandSW302.cad.bytes,portlandSW302.cad.sha256,
+  portlandSW302.cad.version,portlandSW302.cad.insunits,portlandSW302.cad.insbase],[
+  'SW-302',1434509,'79fe2d123d37835da490d4be6de81ef654d1d782ff153275e14728972e04cb07','AC1032',2,[0,0,0]
+]);
+assert.deepEqual([portlandSW302QA.modelRecords,portlandSW302QA.paperRecords,
+  portlandSW302QA.sheetContext.parentPdfPage,portlandSW302QA.sheetContext.parentPdfTotalPages,
+  portlandSW302QA.sheetContext.rejectedStandalone.observedDrawing],[532,10,4,26,'SW-301 Planter No Parking']);
+assert.equal(portlandSW302.sheetHash,'3312420909998f2715bfac799eba501c269efaf8a23793e0c4f80257d89c3fc6');
+assert.equal(portlandSW302.pdf,portlandSW302QA.sheetContext.publishedPdfUrl);
+assert.equal(portlandSW302QA.geometry.scaleStatus,'HOLD_NATIVE_VERIFICATION');
+assert.equal(portlandSW302QA.inspectionDxf.published,false);
+assert.equal(portlandSW302QA.embeddedPreview.status,'NAVIGATION_ONLY');
+assert.ok(Object.values(portlandSW302QA.nativeAutoCAD).every(value=>value==='NOT RUN'));
 const portlandSW305=rows.find(r=>r.agency==='Portland Bureau of Environmental Services'&&r.code==='SW-305');
 assert.ok(portlandSW305,'Portland BES SW-305 missing');
 assert.deepEqual([
@@ -690,12 +721,14 @@ try{
       if(failOnce){failOnce=false;return r.fulfill({status:503});}
       return r.fulfill({contentType:'application/json',body:data});
     }
+    if(u.pathname==='/js/west-portland-sw302.json')return r.fulfill({contentType:'application/json',body:portlandSW302Data});
     if(u.pathname==='/js/west-portland-sw305.json')return r.fulfill({contentType:'application/json',body:portlandSW305Data});
     if(u.pathname==='/js/west-wsdot-m201004.json')return r.fulfill({contentType:'application/json',body:wsdotM201004Data});
     if(u.pathname==='/js/west-wsdot-k801002.json')return r.fulfill({contentType:'application/json',body:wsdotK801002Data});
     if(u.pathname==='/js/west-beaverton-2086.json')return r.fulfill({contentType:'application/json',body:beaverton2086Data});
     if(u.pathname==='/js/west-washington-county-6111.json')return r.fulfill({contentType:'application/json',body:washingtonCounty6111Data});
     if(u.pathname==='/js/west-pierce-pcg11.json')return r.fulfill({contentType:'application/json',body:piercePCG11Data});
+    if(u.pathname==='/js/west-pierce-pcg12.json')return r.fulfill({contentType:'application/json',body:piercePCG12Data});
     if(u.pathname==='/js/west-oregon-city.json')return r.fulfill({contentType:'application/json',body:oregonCityData});
     if(u.pathname==='/js/west-dublin-cd805.json')return r.fulfill({contentType:'application/json',body:dublinCD805Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
@@ -1037,7 +1070,25 @@ try{
   assert.ok(beaverton2085Text.includes('Layers · 0 · DET-DIM · DET-HATCH · DEFPOINTS · DET-TEXT · DET-OBJECT · DET-TBLOCK · DET-OBJ'));
   assert.ok((await beaverton2085Card.locator('code').allTextContents()).includes(beaverton2085.sheetHash));
   assert.ok((await beaverton2085Card.locator('code').allTextContents()).includes(beaverton2085.cad.sha256));
-  await agency.selectOption('Portland Bureau of Environmental Services');await search.fill('SW-305');await count(1);
+  await agency.selectOption('Portland Bureau of Environmental Services');await search.fill('SW-302');await count(1);
+  const portlandSW302Card=card.first();
+  assert.equal(await portlandSW302Card.locator('a').first().getAttribute('href'),portlandSW302.pdf);
+  assert.equal(await portlandSW302Card.locator('a.wc-download').getAttribute('href'),portlandSW302.cad.url);
+  assert.ok((await portlandSW302Card.locator('.wc-context').innerText()).includes('30 raw model units'));
+  const portlandSW302Hold=portlandSW302Card.locator('.wc-reference-hold');
+  await portlandSW302Hold.locator(':scope > summary').click();
+  assert.match(await portlandSW302Hold.innerText(),/SW-302 standalone link serves SW-301/);
+  assert.equal(await portlandSW302Hold.getByRole('link',{name:'Issued SW-302 · Parent page 4'}).getAttribute('href'),portlandSW302.pdf);
+  assert.equal(await portlandSW302Card.locator('a[href="'+portlandSW302QA.sheetContext.rejectedStandalone.url+'"]').count(),0);
+  const portlandSW302Panel=portlandSW302Card.locator('.wc-cad-qa');
+  assert.equal(await portlandSW302Panel.locator(':scope > summary').innerText(),'Stored DWG inspection · 532 model records');
+  await portlandSW302Panel.locator(':scope > summary').click();
+  const portlandSW302Text=await portlandSW302Panel.innerText();
+  assert.ok(portlandSW302Text.includes('Working DXF and full plot withheld.'));
+  assert.ok(portlandSW302Text.includes('Embedded preview · 256 × 124 PNG · 2,522 bytes · nonblank · NAVIGATION_ONLY'));
+  assert.ok(portlandSW302Text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · scale NOT RUN'));
+  await fit(390);await fit(1440);
+  await search.fill('SW-305');await count(1);
   const portlandSW305Card=card.first(),portlandSW305Panel=portlandSW305Card.locator('.wc-cad-qa');
   assert.equal(await portlandSW305Panel.locator(':scope > summary').innerText(),'Stored DWG inspection · 215 model records');
   await portlandSW305Panel.locator(':scope > summary').click();
@@ -1382,6 +1433,19 @@ try{
     await inspector.waitFor({state:'detached'});
     console.log('PASS Pierce PC.G1.1 browser inspection, original DWG byte parity and derivative hold');
   }
+  await search.fill('Pierce County PC.G1.2');await count(1);
+  const overheadCard=card.first();
+  assert.equal(await overheadCard.locator('a').first().getAttribute('href'),piercePCG12.pdf);
+  assert.ok(piercePCG12.pdf.endsWith('/6422#page=2'));
+  assert.equal(await overheadCard.locator('a.wc-download').getAttribute('href'),overheadCad.url);
+  assert.ok(overheadCad.url.endsWith('/83958/PCG12'));
+  assert.match(await overheadCard.innerText(),/Sheet 2 of 5.*PC\.G1\.5 on page 5/);
+  const overheadPanel=overheadCard.locator('.wc-cad-qa');
+  await overheadPanel.locator(':scope > summary').click();
+  const overheadEvidence=await overheadPanel.innerText();
+  assert.match(overheadEvidence,/Embedded preview · 256 × 94 PNG/);
+  assert.match(overheadEvidence,/Working DXF withheld/);
+  assert.match(overheadEvidence,/Native AutoCAD · insertion NOT RUN/);
   await fit(320);await fit(390);await fit(1440);await click('Reset');
   await state.selectOption('OR');await agency.selectOption('Oregon City');await count(7);
   await click('DWG files');await count(0);

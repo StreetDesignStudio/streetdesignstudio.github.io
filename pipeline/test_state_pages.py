@@ -92,15 +92,15 @@ class StatePagesTests(unittest.TestCase):
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7520)
+        self.assertEqual(self.model['total_records'], 7522)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
         self.assertEqual(by_code['CA']['agency_count'], 59)
         self.assertEqual(by_code['CA']['record_count'], 2906)
         self.assertEqual(by_code['WA']['agency_count'], 14)
-        self.assertEqual(by_code['WA']['record_count'], 3187)
+        self.assertEqual(by_code['WA']['record_count'], 3188)
         self.assertEqual(by_code['OR']['agency_count'], 10)
-        self.assertEqual(by_code['OR']['record_count'], 1427)
+        self.assertEqual(by_code['OR']['record_count'], 1428)
         self.assertEqual(self.model['total_agencies'], 83)
         self.assertEqual(self.model['total_pages'], 87)
 
@@ -110,6 +110,7 @@ class StatePagesTests(unittest.TestCase):
             '/states/washington/city-of-seattle/',
             '/states/washington/pierce-county/',
             '/states/oregon/pbot/',
+            '/states/oregon/portland-bureau-of-environmental-services/',
             '/states/oregon/odot/',
             '/states/oregon/oak-lodge-water-services/',
             '/states/oregon/washington-county/',
@@ -164,14 +165,27 @@ class StatePagesTests(unittest.TestCase):
         self.assertEqual(drawing_6111['referenceHold']['status'], 'COORDINATION REQUIRED')
 
         pierce = next(a for a in by_code['WA']['agencies'] if a['name'] == 'Pierce County')
-        drawing = next(r for c in pierce['categories'] for r in c['records'])
-        self.assertEqual((pierce['record_count'], drawing['category'], drawing['code']), (1, 'Sign drawing', 'PC.G1.1'))
-        self.assertTrue(drawing['pdf'].endswith('/6422#page=1'))
-        self.assertTrue(drawing['cad']['url'].endswith('/83957/PCG11'))
+        pierce_drawings = {r['code']: r for c in pierce['categories'] for r in c['records']}
+        self.assertEqual(pierce['record_count'], 2)
+        self.assertEqual(set(pierce_drawings), {'PC.G1.1', 'PC.G1.2'})
         html = bsp.render_agency_body(by_code['WA'], pierce)
-        self.assertIn(drawing['pdf'], html)
-        self.assertIn(drawing['cad']['url'], html)
+        for code, page, cad_path in (
+            ('PC.G1.1', 1, '/83957/PCG11'),
+            ('PC.G1.2', 2, '/83958/PCG12'),
+        ):
+            drawing = pierce_drawings[code]
+            self.assertEqual(drawing['category'], 'Sign drawing')
+            self.assertTrue(drawing['pdf'].endswith(f'/6422#page={page}'))
+            self.assertTrue(drawing['cad']['url'].endswith(cad_path))
+            self.assertIn(drawing['pdf'], html)
+            self.assertIn(drawing['cad']['url'], html)
+        first, overhead = (pierce_drawings[code] for code in ('PC.G1.1', 'PC.G1.2'))
+        self.assertEqual(first['sheetHash'], overhead['sheetHash'])
+        self.assertNotEqual(first['cad']['sha256'], overhead['cad']['sha256'])
+        self.assertEqual(overhead['cad']['qa']['paperRecords'], 78)
+        self.assertFalse(overhead['cad']['qa']['sheetContext']['insertionReadyDetail'])
         self.assertIn('PC.G1.2 through PC.G1.5', html)
+        self.assertIn('Sheet 2 of 5 in the street-name sign series', html)
 
         oregon_city = next(a for a in by_code['OR']['agencies'] if a['name'] == 'Oregon City')
         records = {r['code']: r for c in oregon_city['categories'] for r in c['records']}
@@ -202,6 +216,22 @@ class StatePagesTests(unittest.TestCase):
         self.assertIn('COORDINATION REQUIRED · Series B and speed applicability', html)
         self.assertIn('30 mph or greater', html)
         self.assertIn(archive['pdf'] + '#page=25', html)
+
+    def test_portland_sw302_uses_verified_parent_page_and_original_dwg(self):
+        oregon = next(s for s in self.model['states'] if s['code'] == 'OR')
+        bes = next(a for a in oregon['agencies'] if a['name'] == 'Portland Bureau of Environmental Services')
+        drawings = [r for c in bes['categories'] for r in c['records'] if r['code'] == 'SW-302']
+        self.assertEqual(len(drawings), 1)
+        drawing = drawings[0]
+        self.assertEqual(drawing['pdf'], drawing['cad']['qa']['sheetContext']['publishedPdfUrl'])
+        self.assertTrue(drawing['pdf'].endswith('/2025-green-street-typical-details-sw-300s/download#page=4'))
+        self.assertEqual(drawing['cad']['sha256'], '79fe2d123d37835da490d4be6de81ef654d1d782ff153275e14728972e04cb07')
+        html = bsp.render_agency_body(oregon, bes)
+        self.assertIn(drawing['pdf'], html)
+        self.assertIn(drawing['cad']['url'], html)
+        self.assertNotIn(drawing['cad']['qa']['sheetContext']['rejectedStandalone']['url'], html)
+        self.assertIn('SW-302 standalone link serves SW-301', html)
+        self.assertIn('30 raw model units', html)
 
     def test_state_pages_link_their_own_mutcd_reader(self):
         states = {state['code']: state for state in self.model['states']}
@@ -387,7 +417,7 @@ class StatePagesTests(unittest.TestCase):
 
             result = bsp.publish_targeted(ROOT, dist, write)
             self.assertEqual(result['pages_written'], 87)
-            self.assertEqual(result['total_records'], 7520)
+            self.assertEqual(result['total_records'], 7522)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.
