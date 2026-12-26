@@ -1373,15 +1373,14 @@ class PagefindReleaseTests(unittest.TestCase):
 
     def test_production_baseline_entry_is_exactly_pinned(self):
         observed = (
-            '{"version":"1.6.0","languages":{"en":{"hash":"en_2af1b32eed","wasm":"e'
-            'n","page_count":2858}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
-            '﹍","﹎","﹏","＿"]}'
-        ).encode()
+            b'{"version":"1.6.0","languages":{"en":{"hash":"en_1675ea6282"'
+            b',"wasm":"en","page_count":2858}},"include_characters":["_","'
+            b'\xe2\x80\xbf","\xe2\x81\x80","\xe2\x81\x94","\xef\xb8\xb3","\xef\xb8\xb4","\xef\xb9\x8d","\xef\xb9\x8e","\xef\xb9\x8f","\xef\xbc\xbf"]}'
+        )
         self.assertEqual(len(observed), 174)
-        self.assertEqual(release.digest(observed),
-                         '42ddc59f47e4160315d2d0fc8b2c8c8b449e3e16c2b72b6b14e321fb1587ae72')
+        self.assertEqual(release.digest(observed), '0e59e9da52bece9220f078a24f11fe107dc25c921c9879f8f21279101b4d7697')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_2af1b32eed', 'wasm': 'en', 'page_count': 2858})
+                         {'hash': 'en_1675ea6282', 'wasm': 'en', 'page_count': 2858})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
@@ -1417,6 +1416,8 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-seattle-500-2023.json',
                 'public/js/west-oregon-city.json',
                 'public/js/west-dublin-cd805.json',
+                'public/js/west-pierce-pcg12.json',
+                'public/js/west-portland-sw302.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
                 'package-lock.json',
@@ -1475,9 +1476,11 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-seattle-500-2023.json': release.digest((repo / 'public/js/west-seattle-500-2023.json').read_bytes()),
                     'public/js/west-oregon-city.json': release.digest((repo / 'public/js/west-oregon-city.json').read_bytes()),
                     'public/js/west-dublin-cd805.json': release.digest((repo / 'public/js/west-dublin-cd805.json').read_bytes()),
+                    'public/js/west-pierce-pcg12.json': release.digest((repo / 'public/js/west-pierce-pcg12.json').read_bytes()),
+                    'public/js/west-portland-sw302.json': release.digest((repo / 'public/js/west-portland-sw302.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 87, 'expected_records': 7520, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 87, 'expected_records': 7522, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
@@ -1486,8 +1489,15 @@ class StatePagesReleaseTests(unittest.TestCase):
             self.assertIn('states/index.html', changed)
             self.assertIn('states/washington/city-of-seattle/index.html', changed)
             self.assertIn('states/washington/pierce-county/index.html', changed)
+            pierce_html = (output / 'states/washington/pierce-county/index.html').read_text()
+            self.assertIn('6422#page=2', pierce_html)
+            self.assertIn('83958/PCG12', pierce_html)
             self.assertIn('states/oregon/oregon-city/index.html', changed)
             self.assertIn('states/oregon/pbot/index.html', changed)
+            portland_bes = 'states/oregon/portland-bureau-of-environmental-services/index.html'
+            self.assertIn(portland_bes, changed)
+            self.assertIn('2025-green-street-typical-details-sw-300s/download#page=4',
+                          (output / portland_bes).read_text(encoding='utf-8'))
             self.assertIn('states/oregon/oak-lodge-water-services/index.html', changed)
             self.assertIn('states/oregon/washington-county/index.html', changed)
             self.assertIn('states/california/oakland/index.html', changed)
