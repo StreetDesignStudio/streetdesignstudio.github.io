@@ -71,11 +71,21 @@ class Library(unittest.TestCase):
                         break
                 self.assertNotRegex(text[match.start():end], r'\(command\s', path.name)
 
-    def test_viewports_are_not_changed_with_entmod(self):
+    def test_guarded_commands_do_not_use_entmod(self):
         # Autodesk's AutoLISP reference: entmod cannot modify a viewport entity.
-        for name in ('SDSVPTWIST', 'SDSVPSET', 'SDSVPSYNC', 'SDSVPTHW', 'SDSVPFRZ', 'SDSXOVRLY', 'SDSXATTACH', 'SDSXREPATH'):
+        for name in ('SDSVPTWIST', 'SDSVPSET', 'SDSVPSYNC', 'SDSVPTHW', 'SDSVPFRZ', 'SDSXREPATH'):
             text = (LIBRARY / f'hosted/sds-recreated/{name}.lsp').read_text(encoding='latin1')
             self.assertNotIn('(entmod', text, name)
+
+    def test_detach_and_reattach_converters_stay_out_of_public_downloads(self):
+        held = {'SDSXOVRLY', 'SDSXATTACH'}
+        self.assertFalse(held & {tool['cmd'].upper() for tool in TOOLS})
+        self.assertFalse(held & {path.stem.upper() for path in (LIBRARY / 'hosted').rglob('*.lsp')})
+        with ZipFile(LIBRARY / 'zips/sds-xrefs.zip') as archive:
+            self.assertFalse(held & {Path(name).stem.upper() for name in archive.namelist()})
+            licenses = archive.read('LICENCES.txt').decode()
+            for command in held:
+                self.assertNotIn(command, licenses)
 
     def test_page_has_one_section_identity(self):
         # check_atlas.py requires this of every page in the full build.
