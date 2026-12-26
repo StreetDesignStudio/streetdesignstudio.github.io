@@ -1372,14 +1372,14 @@ class PagefindReleaseTests(unittest.TestCase):
 
 
     def test_production_baseline_entry_is_exactly_pinned(self):
-        observed = ('{"version":"1.6.0","languages":{"en":{"hash":"en_55e2a71e68",'
-                    '"wasm":"en","page_count":2856}},"include_characters":["_","‿","⁀",'
+        observed = ('{"version":"1.6.0","languages":{"en":{"hash":"en_14bca36e41",'
+                    '"wasm":"en","page_count":2857}},"include_characters":["_","‿","⁀",'
                     '"⁔","︳","︴","﹍","﹎","﹏","＿"]}').encode()
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         'b7f73e489d15273d68fe3d2f4a043b6b899ccb781958cf54da8a4c659d827e40')
+                         'bef8f2cda09a05bab2077d347c5abaef8c07006f9e3217a9a54fec6a19a704ac')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_55e2a71e68', 'wasm': 'en', 'page_count': 2856})
+                         {'hash': 'en_14bca36e41', 'wasm': 'en', 'page_count': 2857})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
@@ -1404,6 +1404,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-sfpuc-rwh.json',
                 'public/js/west-washington-county-6111.json',
                 'public/js/west-pierce-pcg11.json',
+                'public/js/west-oregon-city.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
                 'package-lock.json',
@@ -1459,9 +1460,10 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-sfpuc-rwh.json': release.digest((repo / 'public/js/west-sfpuc-rwh.json').read_bytes()),
                     'public/js/west-washington-county-6111.json': release.digest((repo / 'public/js/west-washington-county-6111.json').read_bytes()),
                     'public/js/west-pierce-pcg11.json': release.digest((repo / 'public/js/west-pierce-pcg11.json').read_bytes()),
+                    'public/js/west-oregon-city.json': release.digest((repo / 'public/js/west-oregon-city.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 86, 'expected_records': 7511, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 87, 'expected_records': 7514, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
@@ -1470,6 +1472,7 @@ class StatePagesReleaseTests(unittest.TestCase):
             self.assertIn('states/index.html', changed)
             self.assertIn('states/washington/city-of-seattle/index.html', changed)
             self.assertIn('states/washington/pierce-county/index.html', changed)
+            self.assertIn('states/oregon/oregon-city/index.html', changed)
             self.assertIn('states/oregon/pbot/index.html', changed)
             self.assertIn('states/oregon/oak-lodge-water-services/index.html', changed)
             self.assertIn('states/oregon/washington-county/index.html', changed)

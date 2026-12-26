@@ -28,6 +28,7 @@ ADDITIVE_NAMES = (
     'west-sfpuc-rwh.json',
     'west-washington-county-6111.json',
     'west-pierce-pcg11.json',
+    'west-oregon-city.json',
 )
 CSS_PATH = Path('public/css/state-pages.css')
 JS_PATH = Path('public/js/state-pages.js')

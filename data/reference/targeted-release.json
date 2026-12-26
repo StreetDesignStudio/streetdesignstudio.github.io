@@ -1,14 +1,14 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "2f2df93921cae9a1a860dbeedb27d68ed171a8f6",
-  "purpose": "Publish one verified Pierce County street-name sign sheet source record with official signed parent, exact native DWG, and explicit preview, DXF and native AutoCAD limits.",
+  "baseline_commit": "271434e03570b33fc3cacab5b8f940275e017686",
+  "purpose": "Publish Oregon City revision 2 OC508 and OC510 with exact issued sheet context, the official archive, native DWG member checks, and browser thumbnail and original file recovery. Working DXF and full plot previews are held.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-pierce-pcg11.json",
+        "public/js/west-oregon-city.json",
         "public/js/west.js"
       ]
     },
@@ -18,8 +18,8 @@
     },
     {
       "type": "state_pages",
-      "expected_pages": 86,
-      "expected_records": 7511,
+      "expected_pages": 87,
+      "expected_records": 7514,
       "minimum_sidebar_pages": 0
     },
     {
@@ -29,44 +29,44 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "2f75abdcca5da2bc25853db593834c794fda21f921a3c41f1de0450894710d9a",
-      "after": "c08e6ddd9325de29e7754e038f8da9ed1bb1ad36c07182690b1a6c99ae23e9d4"
+      "before": "c08e6ddd9325de29e7754e038f8da9ed1bb1ad36c07182690b1a6c99ae23e9d4",
+      "after": "7d389a671c334121a4d8a9d493269a66e2565966a2f63d508c31e4a07b290af2"
     },
     "data/reference/pagefind-release.json": {
-      "before": "84c22ef2eead33e9d14a066d4018048594ba00deb44dcbbf828d8ab31bac1da8",
-      "after": "7ee86009c8cf2c00dd3a0e66fcaf6a842d7d61a5655df79c4c5ed0ced94a00af"
+      "before": "7ee86009c8cf2c00dd3a0e66fcaf6a842d7d61a5655df79c4c5ed0ced94a00af",
+      "after": "6db3c9fa0ce9ecd74abbfe1303f2bbfbcc5ece8c48f3f1abe9a9aa4cd90032dc"
     },
     "data/reference/targeted-release.json": {
-      "before": "a0809ca217f7bcf76b6707935655398e48fec222b00c4b475370dc9d697d27f7",
+      "before": "98f1fb5a0e27584abca98e3b8a8fd0425873853788393c38a9990302a7641415",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "5f659ec77b6350c84949c263d59f07a94fbfcc2ed64516ead2f5ec6c545ad5c6",
-      "after": "48e5337bd9689971cd32c8d94e2d282872ea849df328b25a8cec5cabd2599966"
+      "before": "48e5337bd9689971cd32c8d94e2d282872ea849df328b25a8cec5cabd2599966",
+      "after": "c8c278b3121bdd254a0e13fc9b3371ac5a6e16f193594ad974ab964743807a59"
     },
     "pipeline/test_state_pages.py": {
-      "before": "df57390f3a77b6883ac0a67029e6ba1dc10a222e40b71f463934d52b79b42eb1",
-      "after": "8750cc16df999a041d1cfca62f75d256772711b6b39bbbe8472b1628b68315b2"
+      "before": "8750cc16df999a041d1cfca62f75d256772711b6b39bbbe8472b1628b68315b2",
+      "after": "99bf611ddad6c846a8a802639df8b62575644bb02c6bed8ba1f1eb79595135d5"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "556ae016331b9be701fee95eccd539121c1342eeb5bae5ca615f6cde88ddee2b",
-      "after": "39c1ffb6debec6c614c419aea92a98bd518ea4b49d0c17fa806bba02c7829148"
+      "before": "39c1ffb6debec6c614c419aea92a98bd518ea4b49d0c17fa806bba02c7829148",
+      "after": "e2da153bc6c09396db24540ee901a95e2e4573ac528792caffacfed1a7a6ad72"
     },
     "pipeline/test_west.mjs": {
-      "before": "c184e480859c6a4fc34a3d212d6f8b7265990da5db43351efd31e381f8c6f17d",
-      "after": "1c20671bf0b9d6b61a1949eb676e0c14a3b06b6f3b66e6a7afa0245a78ac8cde"
+      "before": "1c20671bf0b9d6b61a1949eb676e0c14a3b06b6f3b66e6a7afa0245a78ac8cde",
+      "after": "0f583c2e3675c4824b6f62af43361efb05a1fcaabde2742bca6a7b093bf09627"
     },
     "public/js/library.js": {
-      "before": "518ba593672376273c4f6484c7cfce1aacdfaaa976201c61e419c1b4f2856fcb",
-      "after": "45608aab064cf3249cb72ddff24d46659e5bf5a153106a7c34d6191b464716c1"
+      "before": "45608aab064cf3249cb72ddff24d46659e5bf5a153106a7c34d6191b464716c1",
+      "after": "d4c90f6c280d94c6e205c1401146d787e1b69e635bef67cd6afdd27d67057662"
     },
-    "public/js/west-pierce-pcg11.json": {
+    "public/js/west-oregon-city.json": {
       "before": null,
-      "after": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828"
+      "after": "9c415b889ba50be5176bdac8fa4095a2a5063df56c86ae4b233e23addb630d11"
     },
     "public/js/west.js": {
-      "before": "03096f05458718300ae77615a25a67e1eef8f047816857fab1fd5a418d834a54",
-      "after": "219150f88ca3e9ac82375493636ed8e8290d9f9de5c0eea347d75cffb4e11845"
+      "before": "219150f88ca3e9ac82375493636ed8e8290d9f9de5c0eea347d75cffb4e11845",
+      "after": "14460761c128fe611a20d7ff23b71916de19249ded4c10a108f0cb8f2d8fdddd"
     }
   },
   "source_inputs": {
@@ -81,12 +81,13 @@
     "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
     "public/js/west-washington-county-6111.json": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1",
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44",
-    "public/js/west-wsdot-k801002.json": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec"
+    "public/js/west-wsdot-k801002.json": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec",
+    "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828"
   },
   "verification": {
-    "agency": "Pierce County signed Section G, page 1 of 9, PC.G1.1 sheet 1 of 5, March 12, 2025. See its row for file identities and companion lettering notes.",
-    "browser": "Chromium 149 local browser rendered the original embedded preview, verified the official DWG download byte-exact, and showed the working DXF hold. 117 local repository checks passed.",
-    "native_autocad": "NOT RUN. The official DWG is a unitless paper-space sheet; the signed PDF controls fabrication details. The non-native diagnostic export is withheld."
+    "agency": "Oregon City OC508 and OC510 revision 2. Issued standalone PDFs render identically to pages 12 and 14 of the OC500 set, respectively. Each original AC1032 DWG is pinned by member path, byte count and SHA-256 in the one official archive.",
+    "browser": "Chromium 149 and the SDS pinned local decoder passed the exact recovered DWG and embedded PNG identity checks for both drawings. A one-byte source mutation was rejected.",
+    "native_autocad": "NOT RUN. Both files declare zero INSUNITS and a zero insertion base. Both full plot previews and working DXFs are held after reader disagreement and missing logo artwork."
   },
-  "checksum": "5831b988078576db11d869b159727b22605ed8b4ad8c96bfe6eb18ca61560deb"
+  "checksum": "0cdb9a053276665e1a3c886658159dda687017bb7dce72cb9a1aa22203911cfb"
 }
