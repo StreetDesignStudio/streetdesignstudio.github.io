@@ -47,15 +47,15 @@
   )
 )
 
-(defun sds:lentbl-aggregate (ordered / rem rec curLay curCnt curLen rows)
-  (setq rem ordered
+(defun sds:lentbl-aggregate (ordered / remVal rec curLay curCnt curLen rows)
+  (setq remVal ordered
         curLay nil
         curCnt 0
         curLen 0.0
         rows nil)
-  (while rem
-    (setq rec (car rem)
-          rem (cdr rem))
+  (while remVal
+    (setq rec (car remVal)
+          remVal (cdr remVal))
     (if (and curLay (= curLay (cadr rec)))
       (setq curCnt (1+ curCnt)
             curLen (+ curLen (caddr rec)))

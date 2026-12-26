@@ -53,14 +53,14 @@
   )
 )
 
-(defun sds:blktbl-count-runs (ordered / rem rec curName curQty summary)
-  (setq rem ordered
+(defun sds:blktbl-count-runs (ordered / remVal rec curName curQty summary)
+  (setq remVal ordered
         curName nil
         curQty 0
         summary nil)
-  (while rem
-    (setq rec (car rem)
-          rem (cdr rem))
+  (while remVal
+    (setq rec (car remVal)
+          remVal (cdr remVal))
     (if (and curName (= curName (cadr rec)))
       (setq curQty (1+ curQty))
       (progn

@@ -64,8 +64,10 @@
   (if (assoc 11 newEd)
     (setq newEd (subst (cons 11 newPt) (assoc 11 newEd) newEd))
   )
-  (entmod newEd)
-  T
+  (if (entmod newEd)
+    (progn (entupd ent) T)
+    nil
+  )
 )
 
 (defun C:SDSDIMSPC (/ *error* old-ce sds-undo-doc undo-on bSel bEnt bed norm nx ny b10 ss spacing i ent ted t10 dist items idx item newPt cnt)

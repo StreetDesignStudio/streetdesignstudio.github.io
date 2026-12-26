@@ -37,7 +37,7 @@
         (progn
           (setq newFlg (if lockFlag
                          (logior curFlg 4)
-                         (logand curFlg (lognot 4))
+                         (logand curFlg (~ 4))
                        )
           )
           (if (/= newFlg curFlg)

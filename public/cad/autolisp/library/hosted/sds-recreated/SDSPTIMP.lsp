@@ -69,12 +69,12 @@
   )
 )
 
-(defun sds:ptimp-add-pt (ptId eVal nVal zVal lblH / pt pTxt lblStr)
-  (setq pt (list eVal nVal zVal))
+(defun sds:ptimp-add-pt (ptId eastVal nVal zVal lblH / pt pTxt lblStr)
+  (setq pt (list eastVal nVal zVal))
   (entmakex (list '(0 . "POINT") (cons 10 pt)))
   (if (> lblH 0.0)
     (progn
-      (setq pTxt (list (+ eVal (* 0.5 lblH)) (+ nVal (* 0.5 lblH)) zVal)
+      (setq pTxt (list (+ eastVal (* 0.5 lblH)) (+ nVal (* 0.5 lblH)) zVal)
             lblStr (strcat ptId " (" (rtos zVal 2 2) ")")
       )
       (entmakex
@@ -91,7 +91,7 @@
 )
 
 (defun C:SDSPTIMP (/ *error* old-ce sds-undo-doc undo-on fh defH path tmp lblH
-                     line firstLine cols ptId eVal nVal zVal zRaw cnt)
+                     line firstLine cols ptId eastVal nVal zVal zRaw cnt)
   (defun *error* (msg)
     (if fh (progn (close fh) (setq fh nil)))
     (if old-ce (setvar "CMDECHO" old-ce))
@@ -149,16 +149,16 @@
                 (if (>= (length cols) 3)
                   (progn
                     (setq ptId (nth 0 cols)
-                          eVal (sds:ptimp-parse-num (nth 1 cols))
+                          eastVal (sds:ptimp-parse-num (nth 1 cols))
                           nVal (sds:ptimp-parse-num (nth 2 cols))
                           zRaw (if (>= (length cols) 4) (nth 3 cols) "")
                     )
-                    (if (and eVal nVal)
+                    (if (and eastVal nVal)
                       (progn
                         (setq zVal (if (> (strlen zRaw) 0) (sds:ptimp-parse-num zRaw) 0.0))
                         (if (null zVal) (setq zVal 0.0))
                         (if (= ptId "") (setq ptId (strcat "PT" (itoa (1+ cnt)))))
-                        (sds:ptimp-add-pt ptId eVal nVal zVal lblH)
+                        (sds:ptimp-add-pt ptId eastVal nVal zVal lblH)
                         (setq cnt (1+ cnt))
                       )
                     )

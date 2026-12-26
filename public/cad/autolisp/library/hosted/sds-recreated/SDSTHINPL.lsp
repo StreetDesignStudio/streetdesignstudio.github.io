@@ -78,21 +78,21 @@
   (list (reverse head) (reverse verts) (reverse tail))
 )
 
-(defun sds:thinpl-dedup (verts isClosed / res rem curr)
+(defun sds:thinpl-dedup (verts isClosed / res remVal curr)
   (if (<= (length verts) 2)
     verts
     (progn
       (setq res (list (car verts))
-            rem (cdr verts)
+            remVal (cdr verts)
       )
-      (while rem
-        (setq curr (car rem))
+      (while remVal
+        (setq curr (car remVal))
         (if (and (< (sds:thinpl-dist (car res) curr) 1e-6)
-                 (> (+ (length res) (length rem)) 2))
+                 (> (+ (length res) (length remVal)) 2))
           (setq res (cons curr (cdr res)))
           (setq res (cons curr res))
         )
-        (setq rem (cdr rem))
+        (setq remVal (cdr remVal))
       )
       (setq res (reverse res))
       (if isClosed
@@ -141,27 +141,27 @@
   )
 )
 
-(defun sds:thinpl-strip-collinear (verts isClosed tol / kept rem vPrev vCurr vNext changed n)
+(defun sds:thinpl-strip-collinear (verts isClosed tol / kept remVal vPrev vCurr vNext changed n)
   (if (<= (length verts) 2)
     verts
     (progn
       (setq kept (list (car verts))
-            rem  (cdr verts)
+            remVal  (cdr verts)
       )
-      (while (cdr rem)
+      (while (cdr remVal)
         (setq vPrev (car kept)
-              vCurr (car rem)
-              vNext (cadr rem)
+              vCurr (car remVal)
+              vNext (cadr remVal)
         )
-        (if (and (> (+ (length kept) (length rem)) 2)
+        (if (and (> (+ (length kept) (length remVal)) 2)
                  (sds:thinpl-collinear-p vPrev vCurr vNext tol))
-          (setq rem (cdr rem))
+          (setq remVal (cdr remVal))
           (setq kept (cons vCurr kept)
-                rem  (cdr rem)
+                remVal  (cdr remVal)
           )
         )
       )
-      (setq kept (reverse (cons (car rem) kept)))
+      (setq kept (reverse (cons (car remVal) kept)))
       (if isClosed
         (progn
           (setq changed T)
