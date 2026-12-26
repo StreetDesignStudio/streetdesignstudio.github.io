@@ -1,14 +1,14 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "49f2c62dee21c0a89512959e0a5537ab67746fbf",
-  "purpose": "Bind the existing SW-304 record to the issued 2025 BES sheet, original DWG inspection and scale hold.",
+  "baseline_commit": "3dd37a9e25028869d4dca2b1798cba81f6fd65e6",
+  "purpose": "Attach issued 2025 City sheet context and preserved original DWG inspection evidence to 22 existing Portland BES SW-300 Series records.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-portland-sw304.json",
+        "public/js/west-portland-sw300-series.json",
         "public/js/west.js"
       ]
     },
@@ -29,44 +29,44 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "a4ebe0bbf7a2f6b8e73daac4ef123f188fbaa0a4c16e8225e87dc32b62feba31",
-      "after": "061e2cc3c2131047b1d197d2a8c42a78400bf534a69e90b083281d50bfa57e13"
+      "before": "061e2cc3c2131047b1d197d2a8c42a78400bf534a69e90b083281d50bfa57e13",
+      "after": "3c0dfaf4f3d7d685c1b69a977ff091707d9932b0b42c8776801b6e5c18fd1314"
     },
     "data/reference/pagefind-release.json": {
-      "before": "e2c304af080fa3fcc8b041a77193a7aa74b3fbde5c1bdfbf4f6c1eaffb06a18f",
-      "after": "5e5392658357c04f8cc2365d612560b410145e777562a8197d90845dda654e14"
+      "before": "5e5392658357c04f8cc2365d612560b410145e777562a8197d90845dda654e14",
+      "after": "f3a65af62083eb1d53cecab5b009af041b513b4c53e164acf80ef82824a8def1"
     },
     "data/reference/targeted-release.json": {
-      "before": "3127d073dd8070b3514ccaa10a93514b665143ae10deded4a16e2a5931d3c9a9",
+      "before": "38cb8206c20b6b8b2f5491a6bc206668325eda1619923ae794c53eaf039f9455",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "a8d439decce5a8d5c9b0450765550f195b5dac460db589c2bbf75ff9e62d6b98",
-      "after": "d8a16bd75dcd425ce9bb856514176b73a5901840de20e0e0d87e1f8a00a75f4f"
+      "before": "d8a16bd75dcd425ce9bb856514176b73a5901840de20e0e0d87e1f8a00a75f4f",
+      "after": "ee0a8671997ed49365e6bba2d494f281bbc996a58c6226bd8941b2993540e149"
     },
     "pipeline/test_state_pages.py": {
-      "before": "f74b2637c5a6c41bb127614998adab3779c593950666d85991fdc89d90c78d9e",
-      "after": "0374a7af0bb149e2e70b76038a06c81aac325c4f8421afd9f1713f3cc851946f"
+      "before": "0374a7af0bb149e2e70b76038a06c81aac325c4f8421afd9f1713f3cc851946f",
+      "after": "d629fcb2feced0259baae843cea36284bc5ec695061369b2d55ca6642afb45fc"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "36353d89b09dd8c4ddb03978139e8d512405936d312d2e04979fad2328ffc5cf",
-      "after": "00b5a5509be8de373f4c9355536ab764221164cdaee23d6c88b7d30485392597"
+      "before": "00b5a5509be8de373f4c9355536ab764221164cdaee23d6c88b7d30485392597",
+      "after": "1581b1fb607ed093fde208c8794345b3dae0585dace307cd9b24bea71894ced2"
     },
     "pipeline/test_west.mjs": {
-      "before": "d31a60edf3e58721c912a8dc93a3c07cbe2c207427f3318c0802cc4a90027d72",
-      "after": "18a9f16ad8bffb6c134a3d810bb6339f346fe91c9356909abdda8a8700e9d122"
+      "before": "18a9f16ad8bffb6c134a3d810bb6339f346fe91c9356909abdda8a8700e9d122",
+      "after": "9ad78e64567754e994992caae9bda9d36cb52865e8f15fa580c6a7567d3dfa31"
     },
     "public/js/library.js": {
-      "before": "e9cf92137151856a1599922b993f022a57f291d41cb1c32baed4f14635da363e",
-      "after": "445ac1495383f7e880390cd155da21eafcd866ecd54f2906964ab228b2249c28"
+      "before": "445ac1495383f7e880390cd155da21eafcd866ecd54f2906964ab228b2249c28",
+      "after": "4aea71f5e939c29dd3164b75e7c01914e002964d4e2a848e59bb5d1f2f6314af"
     },
-    "public/js/west-portland-sw304.json": {
+    "public/js/west-portland-sw300-series.json": {
       "before": null,
-      "after": "48a62bb80c01916ec51e6aa205683a605c82c9d9d1a827fc6b56b71e3be3e274"
+      "after": "3014952f0141fa9086e590df6522a1a6d7c9fbf467078c6c541f29d658e6be2b"
     },
     "public/js/west.js": {
-      "before": "fe3da0cd82739cf4e55a6c1eddeaca86165c6d16175899bd2ef5a18aceb54ada",
-      "after": "eeec0fb32f56c0f2564a6f3e22761bcf19b5ab87ce055617af3eca2b529c44a4"
+      "before": "eeec0fb32f56c0f2564a6f3e22761bcf19b5ab87ce055617af3eca2b529c44a4",
+      "after": "2d2a60c82c6091001d044ec28db74337cc8ffff9d4174d4a2d912d884e0fdcce"
     }
   },
   "source_inputs": {
@@ -90,6 +90,7 @@
     "public/js/west-pierce-pcg13-15.json": "29973ae1788a24d92183df5c62fc2a001edf7084e7e6016eff98b31618dd4dff",
     "public/js/west-pierce-section-g-supports.json": "8f6f87931e1b9525ab3a2498299ffc03564f64a1e23d8cda09ae882490429078",
     "public/js/west-portland-sw302.json": "91ce1382ca19844d982f4827fd4fbae4cf5544985e88511bfbb8fb7f77e7c5d6",
+    "public/js/west-portland-sw304.json": "48a62bb80c01916ec51e6aa205683a605c82c9d9d1a827fc6b56b71e3be3e274",
     "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
     "public/js/west-sbmwd-w63.json": "ea91c3294819bb17902364cf03a3f771129a3d2ed0f57277997f7fcff69218c1",
     "public/js/west-seattle-500-2023.json": "1d5a8a6b27e942701359ddf3571b8a351d683cfefa5343eb4083e95614529776",
@@ -104,9 +105,9 @@
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "verification": {
-    "source": "City of Portland BES 2025 Green Street Typical Details SW-304, exact issued standalone PDF and parent PDF page 6, exact AC1032 original. Cited SW-309 and SW-313.",
-    "browser": "390 and 1440 px. Exact local match of issued PDF and original DWG. Embedded navigation PNG, byte-identical original recovery and altered-byte rejection.",
-    "native_autocad": "Issued plan and section show 4 ft. Diagnostic linear dimensions report 48 raw units with a feet header. Working DXF, full plot and native acceptance held."
+    "source": "Portland BES 2025 Green Street Typical Details issued sheet context for 22 existing records, paired City PDFs and AC1032 originals. SW-302, SW-304 and SW-305 retained separately.",
+    "browser": "Identical 390/1440-pixel original DWG, PDF, thumbnail, source context and changed-byte rejection checks retained in the sealed source preflight.",
+    "native_autocad": "Working DXF, full plot and native insertion held pending native AutoCAD verification."
   },
-  "checksum": "3c652326c3e12d338e75a139f9f5d47438573ae1d99200ea7f7bde0436d53c64"
+  "checksum": "10e92433161d3920d2dae9eda46ac6587af36d38b2bfa59f72657356d427a3ab"
 }

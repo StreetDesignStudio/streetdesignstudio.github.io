@@ -330,6 +330,45 @@ class StatePagesTests(unittest.TestCase):
         self.assertIn('48 raw units', html)
         self.assertIn('Working DXF and full plot withheld.', html)
 
+    def test_portland_sw300_series_preserves_source_and_specialized_records(self):
+        agency = 'Portland Bureau of Environmental Services'
+        oregon = next(state for state in self.model['states'] if state['code'] == 'OR')
+        bes = next(item for item in oregon['agencies'] if item['name'] == agency)
+        live = {row['code']: row for category in bes['categories'] for row in category['records']}
+        package = ROOT / bsp.INDEX_PATH
+        raw = {row['code']: row for row in json.loads(package.read_text()) if row['agency'] == agency}
+        expected = {f'SW-{number}' for number in range(300, 325)} - {'SW-302', 'SW-304', 'SW-305'}
+        series = {row['code']: row for row in live.values()
+                  if row.get('cad', {}).get('qa', {}).get('profile') == 'portland-sw300-issued-v1'}
+        self.assertEqual(set(series), expected)
+        for code, row in series.items():
+            for field in ('title', 'edition', 'pdf', 'sheetHash', 'sheetBytes'):
+                self.assertEqual(row[field], raw[code][field])
+            for field in ('url', 'sha256', 'bytes', 'version', 'insunits', 'insbase'):
+                self.assertEqual(row['cad'][field], raw[code]['cad'][field])
+            qa = row['cad']['qa']
+            self.assertEqual(qa['sheetContext']['parentPdfPage'], int(code[-3:]) - 298)
+            self.assertEqual(qa['sheetContext']['standaloneRasterMatchDpi'], 60)
+            self.assertTrue(qa['embeddedPreview']['nonblank'])
+            self.assertEqual(set(qa['nativeAutoCAD'].values()), {'NOT RUN'})
+            self.assertIn('Working DXF and full plot withheld.', row['cad']['exportHold'])
+        self.assertEqual(live['SW-302']['cad']['qa']['sheetContext']['parentPdfPage'], 4)
+        self.assertEqual(live['SW-304']['cad']['qa']['sheetContext']['standaloneRasterMatchDpi'], 100)
+        self.assertIn('cad', live['SW-305'])
+        with tempfile.TemporaryDirectory() as test_root:
+            folder = Path(test_root)
+            index = folder / package.name
+            index.write_text(json.dumps([raw['SW-300']]))
+            replacements = json.loads(package.with_name('west-portland-sw300-series.json').read_text())
+            replacement = next(row for row in replacements if row['code'] == 'SW-300')
+            (folder / 'west-portland-sw300-series.json').write_text(json.dumps([replacement, replacement]))
+            with self.assertRaisesRegex(ValueError, 'Duplicate replacement'):
+                bsp.load_index(index)
+            (folder / 'west-portland-sw300-series.json').write_text(json.dumps([replacement]))
+            (folder / 'west-portland-sw304.json').write_text(json.dumps(replacement))
+            with self.assertRaisesRegex(ValueError, 'Duplicate replacement'):
+                bsp.load_index(index)
+
     def test_state_pages_link_their_own_mutcd_reader(self):
         states = {state['code']: state for state in self.model['states']}
         wa = bsp.render_state_body(states['WA'])
