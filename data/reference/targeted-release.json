@@ -1,51 +1,66 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "bd64bb7512a3debad6ca2ed50a3230e6ede6ccb5",
-  "purpose": "Check focused releases against the live site in the pull request, run all pull request checks from one command, and share the description check. No published file changes.",
-  "backend_only": true,
-  "operations": [],
+  "baseline_commit": "e7eeebae057364d0e503a1e7770e8a68ab4b3f43",
+  "purpose": "Self-host the Albert Sans interface font on standalone BlockLab using the two licensed Fontsource 5.3.1 normal variable subsets. Keep the currently deployed CAD assets and behavior intact.",
+  "operations": [
+    {
+      "type": "replace_file",
+      "source": "public/blocklab/index.html",
+      "path": "blocklab/index.html",
+      "before": "7060fb0f768c5b9d6313d41a56992a6be092f8286e71b507744018cf68f84043"
+    },
+    {
+      "type": "copy_public",
+      "paths": [
+        "public/blocklab/fonts/LICENSE",
+        "public/blocklab/fonts/albert-sans-latin-ext-wght-normal.woff2",
+        "public/blocklab/fonts/albert-sans-latin-wght-normal.woff2"
+      ]
+    }
+  ],
   "changes": {
-    ".github/workflows/agent-evidence.yml": {
-      "before": "ad6c53bd0af6fd2853d19e3cf9db5cd800a7109eab5276db654148c6a94ba196",
-      "after": "bb0044d65e1e4288fd9b5d090737ecae904e740398d162d9f00f73e4cd17818c"
+    "build-kit/dynamic/DYNBUILD.lsp": {
+      "before": "27693ab74cf72427eb1fbb738afa7954998ea5d9b452d8294bbac836bedc836c",
+      "after": "1863f9b0c5e69bfd2dbadb2b71a3234e89130b7ee9e7a05afae3aa930d2cbe37"
     },
-    ".github/workflows/deploy.yml": {
-      "before": "08611c3543b6bd75081ebdd70249a6530fc2f7dc7e9e1eb26dde239edb63f1bf",
-      "after": "da30a47064e6cb0aaf80730eee0d9ee816d9ffda860d91bcdf46c22f0f67aa95"
-    },
-    "AGENTS.md": {
-      "before": "f13f425a7a21e8df6d86d441e71770b8d04e83e853de1bdee928accd9737c15b",
-      "after": "5649098e244ea8a8718d4bd92d42ec2326175a70c4ff8664aad488dd7b26e9a8"
+    "build-kit/dynamic/DYNBUILD.zip": {
+      "before": "0f77710c6d4a37965bc9f942de47712128feab38248aad13408c1ce1af6d694d",
+      "after": "9b3e827d811abf0e8e3d0ece0030f22757a843b92616591ab8bac990b9aaac7c"
     },
     "data/reference/targeted-release.json": {
-      "before": "bbf9866f223bb5725988551023af5ce99a59dea705198d572e85a8a9ed95c051",
+      "before": "0ec7cf5a938145da54d25380683f078c255cd23289098c42980482bccf0ed8ea",
       "after": "$manifest"
     },
-    "integrations/deployment/DEPLOYMENT_BACKEND.md": {
-      "before": "81d279a4788250e238a90bb17b95235feee9502087088a44f836caa4151db325",
-      "after": "964eafc82d0e7f842d540f7a505fac3f0fba189405f9abac006cb3bfef50ea8f"
+    "pipeline/test_library_shell.mjs": {
+      "before": "0af245812bacf834c30bff64a76251da40141a698c86b3d590b46dbc03c23579",
+      "after": "2fd6fc9871baf7f2470849044b1ae2f317c46e14c2e9d7eed2e9036d5b321d34"
     },
-    "pipeline/check_pr_body.py": {
+    "pipeline/test_sds_autolisp_runtime.py": {
+      "before": "31e9e9e0e3dab33f71f919d2c88276ddb8cabf5c80a2b543bb43682e50a5f4f6",
+      "after": "81b48520dce4522b7e19801fecc42633ccdabbdb5e9b56acc096c81b079d4aee"
+    },
+    "public/blocklab/fonts/LICENSE": {
       "before": null,
-      "after": "754fdac83b197b7adc8c74ccc7cfd1a3f3c62c6fc805d7a6ffed8c739f9912e6"
+      "after": "0f39abdc3bf858f48853e1e63f1124c9660c8cd8b77d2c9a641b30bcd53f8c64"
     },
-    "pipeline/pr_checks.py": {
+    "public/blocklab/fonts/albert-sans-latin-ext-wght-normal.woff2": {
       "before": null,
-      "after": "cdaeaf336b3c4a550880902ff019f89e342f30f7f18d68e94aa0b9f548111409"
+      "after": "78b26c5d5d82248eb13ceeb4e6598b1e4248851f3c8622b12d57571539486816"
     },
-    "pipeline/targeted_publish.py": {
-      "before": "874aeeb8e9c3feff5c3a39140bf3ffedb48cf544781fa79ba15e5aa6fc04a68b",
-      "after": "aff7e8a8592ee94c677df42f94e1fb557781500623a9d9d52e991c6b24f9954c"
-    },
-    "pipeline/test_pr_checks.py": {
+    "public/blocklab/fonts/albert-sans-latin-wght-normal.woff2": {
       "before": null,
-      "after": "c870302f686e89c28d779456d39278b34d77e341802a0431c3819de314b329d6"
+      "after": "c2fb6fda415c7bf5926c15aa98f759da45cdc5ac4ac6925a72a84db4eb3862a3"
     },
-    "pipeline/test_targeted_publish.py": {
-      "before": "f481776dfda330cade348fecc1148e4f49826b14b982e777cf06413eec46e271",
-      "after": "f5f5ab1758c0e397beeb32dced5f52f6c80b87c4994883dacc5c1d79e518b047"
+    "public/blocklab/index.html": {
+      "before": "7060fb0f768c5b9d6313d41a56992a6be092f8286e71b507744018cf68f84043",
+      "after": "5162a43c5b46d4819cb734fc0eefcef724ccc685363590d6aac8174ba4f039e7"
     }
   },
-  "checksum": "526c90af735023d875b5bab4a3def66572a3b5d896274e9dceb45a669bd29c7f"
+  "verification": {
+    "production_baseline": "Pages run 51500285408 deployed e7eeebae and preserved a recovery snapshot. Live BlockLab HTML matched the baseline source exactly.",
+    "font_source": "Fontsource @fontsource-variable/albert-sans 5.3.1, SIL Open Font License 1.1, https://fontsource.org/fonts/albert-sans/about.",
+    "local_browser": "The library shell test loads both same-origin BlockLab font subsets with third-party network routes blocked at 390 and 1440 pixels."
+  },
+  "checksum": "9d7dbbecc2d58d7aca98a3396c9d0642ac2779f5750a0bd7322731e3b59b8469"
 }
