@@ -110,5 +110,38 @@ try{
     }
   }
   assert.deepEqual(errors,[]);
+  // The standalone BlockLab entry must load its own UI fonts without internet access.
+  const blocklab=await context.newPage();
+  const blocklabHtml=readFileSync('public/blocklab/index.html','utf8');
+  const externalFontRequests=[];
+  await blocklab.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.origin!=='https://sds.test'){
+      if(route.request().resourceType()==='font'||/^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)){
+        externalFontRequests.push(url.href);
+      }
+      return route.abort();
+    }
+    if(url.pathname==='/blocklab/')return route.fulfill({contentType:'text/html',body:blocklabHtml});
+    if(/^\/blocklab\/fonts\/albert-sans-latin(?:-ext)?-wght-normal\.woff2$/.test(url.pathname)){
+      return route.fulfill({contentType:'font/woff2',path:'public'+url.pathname});
+    }
+    return route.fulfill({status:204,body:''});
+  });
+  for(const width of [1440,390]){
+    await blocklab.setViewportSize({width,height:900});
+    await blocklab.goto('https://sds.test/blocklab/');
+    const fonts=await blocklab.evaluate(async()=>{
+      const latin=await document.fonts.load('600 16px "Albert Sans"','Señal');
+      const extended=await document.fonts.load('800 16px "Albert Sans"','Łódź');
+      const faces=new Set([...latin,...extended]);
+      return {
+        family:getComputedStyle(document.body).fontFamily.split(',')[0].replaceAll('"',''),
+        loaded:[...faces].map(face=>[face.status,face.weight]).sort(),
+      };
+    });
+    assert.deepEqual(fonts,{family:'Albert Sans',loaded:[['loaded','100 900'],['loaded','100 900']]},width+' BlockLab');
+  }
+  assert.deepEqual(externalFontRequests,[]);
   console.log('PASS shell: '+routes.length+' routes highlight the right tab, 3 libraries and 7 tools match the home page, hover menu and cart sidebar, plain wording, 320 to 3840 px.');
 }finally{await browser.close();}
