@@ -1,0 +1,27 @@
+--- a/data/reference/pre-root-migration-20261130/DYNBUILD.lsp
++++ b/data/reference/pre-root-migration-20261130/DYNBUILD.lsp
+@@ -89,10 +89,10 @@
+   (sss:param before))
+ 
+ ;; one build step: an error is logged and the build goes on, so the block is always saved
+-(defun sss:step (label fn / r)
+-  (setq r (vl-catch-all-apply fn nil))
+-  (if (vl-catch-all-error-p r)
+-    (progn (sss:log (strcat "    STEP " label " stopped: " (vl-catch-all-error-message r))) (sss:finish) nil)
+-    r))
++(defun sss:step (label fn / step-res)
++  (setq step-res (vl-catch-all-apply fn nil))
++  (if (vl-catch-all-error-p step-res)
++    (progn (sss:log (strcat "    STEP " label " stopped: " (vl-catch-all-error-message step-res))) (sss:finish) nil)
++    step-res))
+ 
+ ;; ---------------------------------------------------------------- family list
+@@ -384,7 +384,7 @@
+ 
+ (defun sss:set-prop (obj pattern value / done)
+   (foreach p (vlax-invoke obj 'GetDynamicBlockProperties)
+-    (if (and (wcmatch (strcase (vla-get-PropertyName p)) pattern) (not (vla-get-ReadOnly p)))
++    (if (and (wcmatch (strcase (vla-get-PropertyName p)) pattern) (= (vla-get-ReadOnly p) :vlax-false))
+       (if (not (vl-catch-all-error-p
+                  (vl-catch-all-apply 'vla-put-Value
+                    (list p (vlax-make-variant value (vlax-variant-type (vla-get-Value p)))))))

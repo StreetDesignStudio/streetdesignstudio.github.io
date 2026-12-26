@@ -1,0 +1,40 @@
+--- a/public/downloads/autolisp/commands/TXTMRG.lsp
++++ b/public/downloads/autolisp/commands/TXTMRG.lsp
+@@ -231,10 +231,13 @@
+   (list etype lines)
+ )
+ 
+-(defun TXTMRG:defaults ()
+-  (if (null *txtmrg:delete*) (setq *txtmrg:delete* T))
+-  (princ)
+-)
++(defun TXTMRG:defaults ()
++  (if (not *txtmrg:init*)
++    (setq *txtmrg:delete* T *txtmrg:init* T)
++  )
++  (princ)
++)
++(TXTMRG:defaults)
+ 
+ (defun c:TXTMRGCFG ( / kw)
+   (TXTMRG:defaults)
+--- a/public/downloads/autolisp/EASYTEXT.lsp
++++ b/public/downloads/autolisp/EASYTEXT.lsp
+@@ -1455,10 +1455,13 @@
+   (princ)
+ )
+ 
+-(defun TXTMRG:defaults ()
+-  (if (null *txtmrg:delete*) (setq *txtmrg:delete* T))
+-  (princ)
+-)
++(defun TXTMRG:defaults ()
++  (if (not *txtmrg:init*)
++    (setq *txtmrg:delete* T *txtmrg:init* T)
++  )
++  (princ)
++)
++(TXTMRG:defaults)
+ 
+ (defun c:TXTMRGCFG ( / kw)
+   (TXTMRG:defaults)

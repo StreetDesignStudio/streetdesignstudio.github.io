@@ -1,0 +1,136 @@
+{
+  "generatedAt": "2026-12-25T20:27:13.117Z",
+  "totalPatches": 1,
+  "verifiedPatches": 1,
+  "retiredMergedVerified": 17,
+  "retiredMergedTotal": 17,
+  "allVerified": true,
+  "note": "PR #232 (8 commands + suite copies) and PR #233 (build-kit/dynamic/DYNBUILD.lsp) are merged to main and pass unpatched. Only the historical pre-migration DYNBUILD.lsp copy retains a lab patch.",
+  "patches": [
+    {
+      "command": "DYNBUILD",
+      "patchFile": "lab/autolisp/patches/DYNBUILD.patch",
+      "verified": true,
+      "targets": [
+        {
+          "file": "data/reference/pre-root-migration-20261130/DYNBUILD.lsp",
+          "scope": "suite",
+          "hunks": 2,
+          "before": {
+            "status": "FAIL",
+            "reason": "DYNTEST: DYNTEST expected 4 PASS / 0 FAIL, got 2 PASS / 2 FAIL (  FAIL CROSSWALK CONTINENTAL  visibility 0/0  properties: ;   FAIL LANE WORD  visibility 0/15  properties: ); DYNONE: DYNONE expected PASS LANE WORD 15/15, got:\n---- DYNBUILD v6  2026-12-23 09:29  AutoCAD 24.3s (LMS Tech)\nfamily LANE WORD (15 states)\n    STEP rotation stopped: bad argument type: numberp: nil (*)\n    STEP visibility stopped: bad argument type: numberp: nil (*)\n  FAIL LANE WORD  visibility 0/15  properties: \n1 families built, 0 stopped. Check the PASS / FAIL lines above, then SAVE and send the drawing.\n; DYNBUILD: Covered via DYNTEST/DYNONE in fast mutation mode; DYNSWAP: Flip row must set visibility Type 2-L/R"
+          },
+          "after": {
+            "status": "PASS",
+            "reason": "DYNTEST: PASS; DYNONE: PASS; DYNBUILD: PASS; DYNSWAP: PASS"
+          },
+          "flipped": true
+        }
+      ]
+    }
+  ],
+  "retiredMergedChecks": [
+    {
+      "command": "CAPP",
+      "file": "public/downloads/autolisp/commands/CAPP.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "CAPP",
+      "file": "public/downloads/autolisp/EASYTEXT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "TXTMRG",
+      "file": "public/downloads/autolisp/commands/TXTMRG.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "TXTMRG",
+      "file": "public/downloads/autolisp/EASYTEXT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "CHORD",
+      "file": "public/downloads/autolisp/commands/CHORD.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "CHORD",
+      "file": "public/downloads/autolisp/EASYEDIT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "LQSELA",
+      "file": "public/downloads/autolisp/commands/LQSELA.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "LQSELA",
+      "file": "public/downloads/autolisp/EASYSELECT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "SUPERBREAK",
+      "file": "public/downloads/autolisp/commands/SUPERBREAK.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "SUPERBREAK",
+      "file": "public/downloads/autolisp/EASYEDIT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "PLOUTLINE",
+      "file": "public/downloads/autolisp/commands/PLOUTLINE.lsp",
+      "status": "PASS",
+      "reason": "Unpatched main PASS (main + clean cancel)"
+    },
+    {
+      "command": "PLOUTLINE",
+      "file": "public/downloads/autolisp/EASYEDIT.lsp",
+      "status": "PASS",
+      "reason": "Unpatched main PASS (main + clean cancel)"
+    },
+    {
+      "command": "PSFR",
+      "file": "public/downloads/autolisp/commands/PSFR.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "PSFR",
+      "file": "public/downloads/autolisp/EASYTEXT.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "RADLEN",
+      "file": "public/downloads/autolisp/commands/RADLEN.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "RADLEN",
+      "file": "public/downloads/autolisp/EASYANNO.lsp",
+      "status": "PASS",
+      "reason": "PASS unpatched on main"
+    },
+    {
+      "command": "DYNBUILD",
+      "file": "build-kit/dynamic/DYNBUILD.lsp",
+      "status": "PASS",
+      "reason": "DYNTEST: PASS; DYNONE: PASS; DYNBUILD: PASS; DYNSWAP: PASS"
+    }
+  ]
+}
