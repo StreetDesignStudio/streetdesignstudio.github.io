@@ -1,14 +1,14 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "b1f012c62b713a177a9557b5741715963b5d391e",
-  "purpose": "Index the historical Seattle 2023 500 Series archive as one record with 35 original DWGs and their exact issued pages. Preserve the working DXF, plot and native AutoCAD holds.",
+  "baseline_commit": "be9e542b83f7abe0b844d2a7ec6a0fbd4fb4966d",
+  "purpose": "Index Dublin CD-805 with the issued May 2019 sheet, original DWG and separate CD-837 revision context. Retain the plot, working DXF and AutoCAD holds.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-seattle-500-2023.json",
+        "public/js/west-dublin-cd805.json",
         "public/js/west.js"
       ]
     },
@@ -19,7 +19,7 @@
     {
       "type": "state_pages",
       "expected_pages": 87,
-      "expected_records": 7519,
+      "expected_records": 7520,
       "minimum_sidebar_pages": 0
     },
     {
@@ -29,44 +29,44 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "99bf07b693a987a0137069e9d7ffca55e0ed83c3b672fe98f4d7936c274f8618",
-      "after": "3ee5ee350c245bea1b26639dc0068afd7184833305bc84be888b5f946247ee4e"
+      "before": "3ee5ee350c245bea1b26639dc0068afd7184833305bc84be888b5f946247ee4e",
+      "after": "4a71a4c099361bec29ce2efa96edca3d34385e63ed56f1093c7e90cbb6416f71"
     },
     "data/reference/pagefind-release.json": {
-      "before": "dd21a0556a76941e6bcd92e049212de412b3493eed8005d435d11b0786d709cb",
-      "after": "e907657fc4ba1b64c11913c430ee66533fbe2c27838efc4e5dd5a6ae54653070"
+      "before": "e907657fc4ba1b64c11913c430ee66533fbe2c27838efc4e5dd5a6ae54653070",
+      "after": "607dbb734e6020983ad772b7711e2e84f2792312c64d99d526a0c99a77be8100"
     },
     "data/reference/targeted-release.json": {
-      "before": "562195e9290363aa8656144b7d7c49951985cc26778ed6464a6fa5f7a1a38e26",
+      "before": "f1e5b94c0476540557084c37fa06f8ffed178dd9d0a6c0c51804febcbdee17b5",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "c8c278b3121bdd254a0e13fc9b3371ac5a6e16f193594ad974ab964743807a59",
-      "after": "dc85e7b5b80f22e4af9178a57128ca878a421f0ead69e4fb5b9eb57a43eca7c8"
+      "before": "dc85e7b5b80f22e4af9178a57128ca878a421f0ead69e4fb5b9eb57a43eca7c8",
+      "after": "5051a141c82d86288e4ec13ead70b4f5fc207a45eaeb4716ad73b35ed605abc3"
     },
     "pipeline/test_state_pages.py": {
-      "before": "9d7e9096a6d1eb0118c4bedf4e18c16088db20723f3cddafcd70abc642ce7498",
-      "after": "498814e208c4f3208b117bafcc118723b375fcce2b67b419f4e9b1984635ae51"
+      "before": "498814e208c4f3208b117bafcc118723b375fcce2b67b419f4e9b1984635ae51",
+      "after": "41ba4d1fdf04cf3f58ebaf337d56eec5e438157cd3d978684e783021290344c4"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "fe5dc44fb02a8af05d4c6471d4e5dee3c5ff1dd536a429eb64e2317172279c47",
-      "after": "f3dd89164721c4163e54ec19693e122d58df7744d43b226f9ea9a670cccee2e9"
+      "before": "f3dd89164721c4163e54ec19693e122d58df7744d43b226f9ea9a670cccee2e9",
+      "after": "09a698872776ca95cb910cee8b5b66c0824cb99ef42d67b704a8dbd53de13592"
     },
     "pipeline/test_west.mjs": {
-      "before": "d4047c7554957bf1cb4ba3e9ee9cec1481fd2fb429f802aa7ded15c2a378b5bf",
-      "after": "c23acc3e7a219ebb934a0f16ae47877655b8c03c5e9bfbfc97a0224b9b5d65aa"
+      "before": "c23acc3e7a219ebb934a0f16ae47877655b8c03c5e9bfbfc97a0224b9b5d65aa",
+      "after": "7f1e172dfb9a09d2505c86a9219ef845347dd9949042e71078e69413d3495740"
     },
     "public/js/library.js": {
-      "before": "3421c712ee3b3884c1819bd30092df6caeba6d1642c1a12dacf98cfe8a51e3fe",
-      "after": "7afa342b6e6a41e2c22009cab2ecdd8d3f910f6e04c60a05c0c26c7c1c0e489e"
-    },
-    "public/js/west-seattle-500-2023.json": {
-      "before": null,
-      "after": "1d5a8a6b27e942701359ddf3571b8a351d683cfefa5343eb4083e95614529776"
+      "before": "7afa342b6e6a41e2c22009cab2ecdd8d3f910f6e04c60a05c0c26c7c1c0e489e",
+      "after": "b46b688bf7e62b90a0791819f1a76a5a99422f01ea4c4de0b8e6ad443ab46e71"
     },
     "public/js/west.js": {
-      "before": "f9650ca32c281dbc6f8ea9ba78e711687195a00e4f3c8e78efcfb77f0487f91f",
-      "after": "056a21b3e988c9853e2c585e8a89227dc19ce6aa3681bc12c1463f1f37e84d1c"
+      "before": "056a21b3e988c9853e2c585e8a89227dc19ce6aa3681bc12c1463f1f37e84d1c",
+      "after": "89db1b664e99c124d0490a3cf9e232ea42f802f41fc830d93a36c200be9915b0"
+    },
+    "public/js/west-dublin-cd805.json": {
+      "before": null,
+      "after": "24da06dcfb24efb6a2cc03428e5dd95990de958ccf35cd77d431ae5340b127c1"
     }
   },
   "source_inputs": {
@@ -85,13 +85,14 @@
     "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
     "public/js/sign-editor.js": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6",
     "pipeline/state_parity.py": "a5d48eb5a663a178979833651539bda80be6f134726b9e72a7b29fd682c1be32",
-    "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f"
+    "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f",
+    "public/js/west-seattle-500-2023.json": "1d5a8a6b27e942701359ddf3571b8a351d683cfefa5343eb4083e95614529776"
   },
   "verification": {
-    "area": "Historical Seattle 2023 signalization and lighting archive. This is not 2026 drawing coverage.",
-    "source": "City-issued 500-Series ZIP and the corresponding original-edition Seattle Standard Plans PDF. Each of the 35 original AC1032 DWGs has an issued page, byte count and SHA-256.",
-    "browser": "Prior isolated candidate tests verified the original bytes and embedded navigation thumbnails, exact SP525 download, altered-file rejection, and withheld working DXF. Successor deployment verification is pending.",
-    "native_autocad": "NOT RUN. Full plots and working DXFs remain withheld."
+    "area": "City of Dublin, California, CD-805",
+    "source": "Issuer DWG and May 16, 2019 PDF. CD-837 is separate and remains distinct.",
+    "browser": "Extraction and display of the original, its navigation thumbnail and the differing PDF were verified in Chromium.",
+    "native_autocad": "NOT RUN. Supplied DWG is unitless and marked not to scale. Full plot and working DXF are withheld."
   },
-  "checksum": "9750f3a90f044cfeb8c6499c2cd9fd4aa0cbbbe3ce9e1a650292a1abf48d8749"
+  "checksum": "e9688248dab1e014071a71664b323b738d293e1ccb91db3069d16d6b26abf7a0"
 }
