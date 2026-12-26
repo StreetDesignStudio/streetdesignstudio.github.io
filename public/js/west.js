@@ -485,7 +485,8 @@
       a.url!=='https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/700-Series.zip'||
       a.recoveredUrl!=='https://web.archive.org/web/20260201075955id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/700-Series.zip')fail();
     const parents=raw.filter(r=>r.agency===a.agency&&r.code===a.code&&r.cad?.sha256===a.sha256&&
-      r.cad?.bytes===a.bytes&&r.cad?.url===a.url);
+      r.cad?.bytes===a.bytes&&
+      ((r.cad?.officialUrl===a.url&&r.cad.url===a.recoveredUrl)||r.cad?.url===a.url));
     if(parents.length!==1||records.map(r=>r.code).sort().join(',')!=='730,740')fail();
     const expected=[
       ['S-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 4 - 1','S-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 4.pdf','P:\\Tr\\ATr\\Std-Plans2017_Amendments\\CAD Drawings\\A-Plot_Files\\700 Series\\From SDOT\\S-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 4.pdf','8B13','8B14',[10.14516156224454,36.0650327886237,0],[7.2322,7.2322,7.2322],'l',false,true],
@@ -788,12 +789,14 @@
   }
   async function load(){
     try{
-      const [res,oak,sfpuc,seattle,seattle500,portlandSW302,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,piercePCG12,oregonCity,dublinCD805,sbmwdW63,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8,pierceStreetName,pierceSupports]=await Promise.all([
+      const [res,oak,sfpuc,seattle,seattle500,seattle600,seattle700,portlandSW302,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,piercePCG12,oregonCity,dublinCD805,sbmwdW63,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8,pierceStreetName,pierceSupports]=await Promise.all([
         fetch('/js/west-index.json?v=1d35c27c3f9e'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c'),
         fetch('/js/west-seattle-500-2023.json?v=1d5a8a6b27e9'),
+        fetch('/js/west-seattle-600-2023.json?v=5f22c2d1e4c4'),
+        fetch('/js/west-seattle-700-2023.json?v=d49ed44ab10e'),
         fetch('/js/west-portland-sw302.json?v=91ce1382ca19'),
         fetch('/js/west-portland-sw305.json?v=3bea9bbed3c9'),
         fetch('/js/west-wsdot-m201004.json?v=dd9bf125b923'),
@@ -813,11 +816,11 @@
         fetch('/js/west-pierce-pcg13-15.json?v=29973ae1788a'),
         fetch('/js/west-pierce-section-g-supports.json?v=8f6f87931e1b')
       ]);
-      if(![res,oak,sfpuc,seattle,seattle500,portlandSW302,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,piercePCG12,oregonCity,dublinCD805,sbmwdW63,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8,pierceStreetName,pierceSupports].every(response=>response.ok))throw Error();
-      const [baseRows,oakRows,sfpucRows,evidence,seattle500Archive,portlandSW302Evidence,portlandEvidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,washingtonCounty6111Evidence,piercePCG11Evidence,piercePCG12Evidence,oregonCityRows,dublinCD805Record,sbmwdW63Rows,washingtonCounty6801Evidence,medfordCD972Record,lidi120Archive,sherwoodS3Archive,oaklandGI8Archive,pierceStreetNameRows,pierceSupportRows]=await Promise.all([
-        res.json(),oak.json(),sfpuc.json(),seattle.json(),seattle500.json(),portlandSW302.json(),portlandSW305.json(),wsdotM201004.json(),wsdotK801002.json(),beaverton2086.json(),washingtonCounty6111.json(),piercePCG11.json(),piercePCG12.json(),oregonCity.json(),dublinCD805.json(),sbmwdW63.json(),washingtonCounty6801.json(),medfordCD972.json(),lidi120.json(),sherwoodS3.json(),oaklandGI8.json(),pierceStreetName.json(),pierceSupports.json()
+      if(![res,oak,sfpuc,seattle,seattle500,seattle600,seattle700,portlandSW302,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,piercePCG12,oregonCity,dublinCD805,sbmwdW63,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8,pierceStreetName,pierceSupports].every(response=>response.ok))throw Error();
+      const [baseRows,oakRows,sfpucRows,evidence,seattle500Archive,seattle600Archive,seattle700Archive,portlandSW302Evidence,portlandEvidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,washingtonCounty6111Evidence,piercePCG11Evidence,piercePCG12Evidence,oregonCityRows,dublinCD805Record,sbmwdW63Rows,washingtonCounty6801Evidence,medfordCD972Record,lidi120Archive,sherwoodS3Archive,oaklandGI8Archive,pierceStreetNameRows,pierceSupportRows]=await Promise.all([
+        res.json(),oak.json(),sfpuc.json(),seattle.json(),seattle500.json(),seattle600.json(),seattle700.json(),portlandSW302.json(),portlandSW305.json(),wsdotM201004.json(),wsdotK801002.json(),beaverton2086.json(),washingtonCounty6111.json(),piercePCG11.json(),piercePCG12.json(),oregonCity.json(),dublinCD805.json(),sbmwdW63.json(),washingtonCounty6801.json(),medfordCD972.json(),lidi120.json(),sherwoodS3.json(),oaklandGI8.json(),pierceStreetName.json(),pierceSupports.json()
       ]);
-      const replacements=new Map([portlandEvidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence].map(row=>[[row.agency,row.code].join('\u0000'),row]));
+      const replacements=new Map([portlandEvidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,seattle600Archive,seattle700Archive].map(row=>[[row.agency,row.code].join('\u0000'),row]));
       for(const key of replacements.keys())if(baseRows.filter(r=>[r.agency,r.code].join('\u0000')===key).length!==1)throw Error();
       const boundedRows=baseRows.map(r=>replacements.get([r.agency,r.code].join('\u0000'))||r);
       const records=[...boundedRows,...oakRows,...sfpucRows];

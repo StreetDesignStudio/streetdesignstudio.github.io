@@ -1373,15 +1373,15 @@ class PagefindReleaseTests(unittest.TestCase):
 
     def test_production_baseline_entry_is_exactly_pinned(self):
         observed = (
-            '{"version":"1.6.0","languages":{"en":{"hash":"en_5bfe5ed638","wasm":"e'
+            '{"version":"1.6.0","languages":{"en":{"hash":"en_49d6cc8bb2","wasm":"e'
             'n","page_count":2862}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
             '﹍","﹎","﹏","＿"]}'
         ).encode()
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         '7ba7f68220d3678b37e705e293549b0c6a90a62a6ffa19cfecef4c39a624a8e7')
+                         '6461097a16ab7502dd477945b4d0d601e861f273a07aac71fe40db4647a6b1cc')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_5bfe5ed638', 'wasm': 'en', 'page_count': 2862})
+                         {'hash': 'en_49d6cc8bb2', 'wasm': 'en', 'page_count': 2862})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
@@ -1415,6 +1415,8 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-washington-county-6111.json',
                 'public/js/west-pierce-pcg11.json',
                 'public/js/west-seattle-500-2023.json',
+                'public/js/west-seattle-600-2023.json',
+                'public/js/west-seattle-700-2023.json',
                 'public/js/west-oregon-city.json',
                 'public/js/west-dublin-cd805.json',
                 'public/js/west-pierce-pcg12.json',
@@ -1483,6 +1485,8 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-washington-county-6111.json': release.digest((repo / 'public/js/west-washington-county-6111.json').read_bytes()),
                     'public/js/west-pierce-pcg11.json': release.digest((repo / 'public/js/west-pierce-pcg11.json').read_bytes()),
                     'public/js/west-seattle-500-2023.json': release.digest((repo / 'public/js/west-seattle-500-2023.json').read_bytes()),
+                    'public/js/west-seattle-600-2023.json': release.digest((repo / 'public/js/west-seattle-600-2023.json').read_bytes()),
+                    'public/js/west-seattle-700-2023.json': release.digest((repo / 'public/js/west-seattle-700-2023.json').read_bytes()),
                     'public/js/west-oregon-city.json': release.digest((repo / 'public/js/west-oregon-city.json').read_bytes()),
                     'public/js/west-dublin-cd805.json': release.digest((repo / 'public/js/west-dublin-cd805.json').read_bytes()),
                     'public/js/west-pierce-pcg12.json': release.digest((repo / 'public/js/west-pierce-pcg12.json').read_bytes()),
@@ -1505,6 +1509,9 @@ class StatePagesReleaseTests(unittest.TestCase):
                 changed = release.apply_operations(repo, output, manifest)
             self.assertIn('states/index.html', changed)
             self.assertIn('states/washington/city-of-seattle/index.html', changed)
+            seattle = (output / 'states/washington/city-of-seattle/index.html').read_text()
+            for term in ('Historical 2023 edition', '#page=274', '#page=289', '#page=290', '#page=317'):
+                self.assertIn(term, seattle)
             self.assertIn('states/washington/pierce-county/index.html', changed)
             pierce_html = (output / 'states/washington/pierce-county/index.html').read_text()
             self.assertIn('6422#page=2', pierce_html)
