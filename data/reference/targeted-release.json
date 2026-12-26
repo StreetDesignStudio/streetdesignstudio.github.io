@@ -49,6 +49,10 @@
     "src/styles/sds-2026.css": {
       "before": "ccf33b99b7ecff9ddb0d9528ad1310324270605f56f0464e4ef8d869b27b20f6",
       "after": "f52ffb598e3340612eba8c0d673a0f9ab4bc82d85b3f552e93e4e1b3c0d14ab5"
+    },
+    "pipeline/test_catalog_vector_previews_browser.py": {
+      "before": "b6bbc9cdfdb18f63f6f4f49c73cb361f4e716dda0559c3448ae609e1fbc3d6cf",
+      "after": "97c4df8d7494cbb8098a3312abb41c5cc5b019bb80f1f4a4eddcc91d0433ffb3"
     }
   },
   "source_inputs": {
@@ -59,8 +63,8 @@
     "public/cad/autolisp/library/zips/sds-signs-blocks.zip": "12745ceb8c4d58830fede24c0bfe7fa7171f71054b7e9cbdba65aac7d9482160"
   },
   "verification": {
-    "browser": "Fresh exact four-output compatibility replay on the sealed source baseline; prior byte-matched 390/1440 browser receipt retained.",
+    "browser": "Fresh exact four-output replay retains the byte-matched 390/1440 browser receipt. The published sign catalog check scrolls its first record into layout before reading its exact native DWG control.",
     "native_autocad": "NOT RUN. Native workflow approval remains separate from simulation."
   },
-  "checksum": "d6ad3fb5457fbfe1e336c68adc6be9429332dabfc7339d08fb3efa0b42eabe08"
+  "checksum": "fb727480656568c1d00c5cbb5a4f8a9c07bbbde35a0389f6a76cf215bf5c5ddd"
 }
