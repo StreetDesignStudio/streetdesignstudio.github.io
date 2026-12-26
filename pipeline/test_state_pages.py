@@ -92,7 +92,7 @@ class StatePagesTests(unittest.TestCase):
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7524)
+        self.assertEqual(self.model['total_records'], 7525)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
         self.assertEqual(by_code['CA']['agency_count'], 60)
@@ -100,7 +100,7 @@ class StatePagesTests(unittest.TestCase):
         self.assertEqual(by_code['WA']['agency_count'], 14)
         self.assertEqual(by_code['WA']['record_count'], 3188)
         self.assertEqual(by_code['OR']['agency_count'], 10)
-        self.assertEqual(by_code['OR']['record_count'], 1428)
+        self.assertEqual(by_code['OR']['record_count'], 1429)
         self.assertEqual(self.model['total_agencies'], 84)
         self.assertEqual(self.model['total_pages'], 88)
 
@@ -164,6 +164,18 @@ class StatePagesTests(unittest.TestCase):
         self.assertEqual(drawing_6111['cad']['qa']['paperLayouts'], {'Layout1': {'VIEWPORT': 2}})
         self.assertEqual(drawing_6111['cad']['qa']['dependencies']['images'][0]['status'], 'MISSING_EXTERNAL')
         self.assertEqual(drawing_6111['referenceHold']['status'], 'COORDINATION REQUIRED')
+
+        washington_county = {r['code']: r for c in washco['categories'] for r in c['records']}
+        self.assertEqual(set(washington_county), {'6111', '6801'})
+        drawing_6801 = washington_county['6801']
+        self.assertEqual((drawing_6801['sheetBytes'], drawing_6801['cad']['bytes']), (228394, 596522))
+        self.assertEqual(drawing_6801['cad']['qa']['sheetContext']['control']['status'], 'SCALE_HELD')
+        html = bsp.render_agency_body(by_code['OR'], washco)
+        self.assertIn(drawing_6801['pdf'], html)
+        self.assertIn(drawing_6801['cad']['url'], html)
+        for related in drawing_6801['referenceHold']['links']:
+            self.assertIn(related['url'], html)
+        self.assertIn('Insertion scale remains unverified.', html)
 
         pierce = next(a for a in by_code['WA']['agencies'] if a['name'] == 'Pierce County')
         pierce_drawings = {r['code']: r for c in pierce['categories'] for r in c['records']}
@@ -431,7 +443,7 @@ class StatePagesTests(unittest.TestCase):
 
             result = bsp.publish_targeted(ROOT, dist, write)
             self.assertEqual(result['pages_written'], 88)
-            self.assertEqual(result['total_records'], 7524)
+            self.assertEqual(result['total_records'], 7525)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.

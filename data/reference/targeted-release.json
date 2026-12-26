@@ -1,14 +1,14 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "d6ff3d3a3ce33a916061493b27da124cd5147ba8",
-  "purpose": "Index San Bernardino Municipal Water Department W6.3 sheets 1 and 2 with exact signed City PDFs and official original DWGs. Native insertion, scale, plot and working DXF holds remain.",
+  "baseline_commit": "359f38efdf2dfe648549856db5a8e577a92bb1af",
+  "purpose": "Index Washington County’s July 1, 2026 RRFB standard 6801 with the official issued PDF and original DWG, separate related mounting PDFs, and retained native CAD holds.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-sbmwd-w63.json",
+        "public/js/west-washington-county-6801.json",
         "public/js/west.js"
       ]
     },
@@ -19,7 +19,7 @@
     {
       "type": "state_pages",
       "expected_pages": 88,
-      "expected_records": 7524,
+      "expected_records": 7525,
       "minimum_sidebar_pages": 0
     },
     {
@@ -29,44 +29,44 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "806e778b7c816b0826d20c690784297541f4dbfc8f4627c2026d0c823cd4159a",
-      "after": "f27081ef72d993f2c93174206462730d7e216425b24840afa4cfa28af27fe2b8"
+      "before": "f27081ef72d993f2c93174206462730d7e216425b24840afa4cfa28af27fe2b8",
+      "after": "c2418fb777abdfa11645ff3e4f8bc7d144817c2b6dc5237a61202c680c722c5b"
     },
     "data/reference/pagefind-release.json": {
-      "before": "6461e3246796ab577926475f3c5a469fe949980b15f24419bd7413cc406a6daf",
-      "after": "5299ef81ee6d8ed4f15eacc2d10bf9212c913bca9d20689f94ad0272a1171f25"
+      "before": "5299ef81ee6d8ed4f15eacc2d10bf9212c913bca9d20689f94ad0272a1171f25",
+      "after": "5a405ff0f7fa3519b8b50f87eeb8c8349cbcf596fddc5d1a9566203753a54e0d"
     },
     "data/reference/targeted-release.json": {
-      "before": "80ebfab373de4ecbe60e7207bf4166f615251b0b8f41656b9898f628aa23a5ce",
+      "before": "f7cc572ad59504ecc09377da0e3e1612984625f5424f4684ffe4e91464885a77",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "cf784ae24bcab2dd88808027176bcf9ac5df29962675d70bad0de20ecccc1a12",
-      "after": "59c6f559383ceeaf48ba21e4c6a68b53799db9a002694aef3593f8d9d1be7c02"
+      "before": "59c6f559383ceeaf48ba21e4c6a68b53799db9a002694aef3593f8d9d1be7c02",
+      "after": "4043244fdb5c0b1ee8c09120294204a21547327b63fd8bf4537dc6b198390553"
     },
     "pipeline/test_state_pages.py": {
-      "before": "32737be77f4d9e3fcc0e9dae6882c7e727a756c45a4ebd55723fb0c2560f8ea0",
-      "after": "b44d24aa13ccc6ca6f730f45804bcbf05bfa7b9c81d6238920d7a285335cc32f"
+      "before": "b44d24aa13ccc6ca6f730f45804bcbf05bfa7b9c81d6238920d7a285335cc32f",
+      "after": "2725106ed30a3816d723a6934877eac51cd21d635d3af0bafc2fc71aecfe5666"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "2e9c17f34a59754c7c1e4ac091cdf9ac8e11b37b0c224ed0ad36e156653d96f1",
-      "after": "81197487053c3a1be026a54edf770c681ceb9b7e5f9530e51b6b19299c309d3e"
+      "before": "81197487053c3a1be026a54edf770c681ceb9b7e5f9530e51b6b19299c309d3e",
+      "after": "e1c658f13027f85423393a9a630a2afe468345b96ad99d5d0b60553301bec2a6"
     },
     "pipeline/test_west.mjs": {
-      "before": "32674acb950ffdca40526a64964aefc70e93650640505d1554190f8d439c081f",
-      "after": "1acb3b72c53efca00510497d1c61050711fa146771205c4a56cbcf1b88a9cd44"
+      "before": "1acb3b72c53efca00510497d1c61050711fa146771205c4a56cbcf1b88a9cd44",
+      "after": "fab13e41e32af8034581d9aef36e7a94c5e965f5a1fd7bba2da55710b169d619"
     },
     "public/js/library.js": {
-      "before": "3372cf6dcb71f9004f4685bbbcc061f112bd836c847d58032d544aaf210e7405",
-      "after": "f20716fbd62c39e4ffa260275f0593e045e24a844c8c8a564a074da2a9b531b1"
+      "before": "f20716fbd62c39e4ffa260275f0593e045e24a844c8c8a564a074da2a9b531b1",
+      "after": "c209c94b15fa175e4440832e416871ad2ab0ba257341ed291b15b58664dbacd9"
     },
-    "public/js/west-sbmwd-w63.json": {
+    "public/js/west-washington-county-6801.json": {
       "before": null,
-      "after": "ea91c3294819bb17902364cf03a3f771129a3d2ed0f57277997f7fcff69218c1"
+      "after": "7cf10006331c5f45cfdbd6ef69cc425eb3ddefdc3cec52e867924e1da0fe4e06"
     },
     "public/js/west.js": {
-      "before": "fc1baa02a910bd6f61cfeed92e8ed5f700c90b6bbba04177caa12b0deeefdd1a",
-      "after": "c58e2ada67ad0bf626603a065cf624dcb212be50159f3bfc6430b0e9d121f08b"
+      "before": "c58e2ada67ad0bf626603a065cf624dcb212be50159f3bfc6430b0e9d121f08b",
+      "after": "0933f9fb19dc65bca920be0888810e6bb5006f0d095fde52d3f5d20c4d083590"
     }
   },
   "source_inputs": {
@@ -84,6 +84,7 @@
     "public/js/west-pierce-pcg12.json": "3ff59e8edf2d1a2847c03994009fd478c601d8c708ffe50f684d9df7364bc929",
     "public/js/west-portland-sw302.json": "91ce1382ca19844d982f4827fd4fbae4cf5544985e88511bfbb8fb7f77e7c5d6",
     "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
+    "public/js/west-sbmwd-w63.json": "ea91c3294819bb17902364cf03a3f771129a3d2ed0f57277997f7fcff69218c1",
     "public/js/west-seattle-500-2023.json": "1d5a8a6b27e942701359ddf3571b8a351d683cfefa5343eb4083e95614529776",
     "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
     "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
@@ -92,10 +93,10 @@
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "verification": {
-    "area": "Two new W6.3 agency records and one new San Bernardino Municipal Water Department agency page.",
-    "source": "Four exact original City files. Paired signed PDFs independently checked, 2011 revision and July 4, 2019 approval, sheets 1 and 2.",
-    "browser": "Prior Chromium verified original local DWG recovery, altered-byte rejection, and navigation thumbnails.",
-    "native_autocad": "NOT RUN. Full plot, scale and working DXF withheld. Diagnostic plots lack linked signed approval raster and the independent reader failed."
+    "area": "One new Washington County agency record for 6801 (RRFB).",
+    "source": "County index links the exact original 6801 DWG and July 1, 2026 issued 6801 PDF. The separate 6050 and 6052 one-page County PDFs are identified by their own title blocks.",
+    "browser": "Prior actual-file Chromium recovered the original DWG and navigation thumbnail and rejected an altered byte. The 84 in. issued callout measured 2.113436 axis units in paper space.",
+    "native_autocad": "NOT RUN. Full plot, scale and working DXF held. Diagnostic omitted County logo and plot stamp and required 580 repairs. The independent decoder failed."
   },
-  "checksum": "d54f511ce70790d4bdc61ef3100471d5a7ff680ad870b336351e50e2bbc6340f"
+  "checksum": "40d4f2db2be9f9e8ab2f3a01b5e1a534fc22fe8f4f7676ca939cbf3448b416ef"
 }
