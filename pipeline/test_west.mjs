@@ -29,6 +29,8 @@ const [oregonCityArchive,...oregonCitySheets]=oregonCityRows;
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const seattle500Data=read('west-seattle-500-2023.json'),seattle500=JSON.parse(seattle500Data);
 const seattle525=seattle500.members.find(m=>m.code==='525');
+const seattle600Data=read('west-seattle-600-2023.json'),seattle600=JSON.parse(seattle600Data);
+const seattle700Data=read('west-seattle-700-2023.json'),seattle700=JSON.parse(seattle700Data);
 const lidi120Data=read('west-lidi-curb-120.json'),lidi120=JSON.parse(lidi120Data);
 const [lidi120Member]=lidi120.members;
 const sherwoodS3Data=read('west-sherwood-s3.json'),sherwoodS3=JSON.parse(sherwoodS3Data);
@@ -37,7 +39,7 @@ const oaklandGI8Data=read('west-oakland-gi-8.json'),oaklandGI8=JSON.parse(oaklan
 const [oaklandGI8Member]=oaklandGI8.members;
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
-const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence]
+const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,seattle600,seattle700]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
   ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8,...pierceStreetNameRows,...pierceSupportRows
@@ -780,9 +782,22 @@ assert.deepEqual([seattleUnderlays.archive.agency,seattleUnderlays.archive.code,
   'City of Seattle','700 Series','53685d17346256cd231b46829c93f4c21d52c375d63480b9782978b1d5c87946',21515911
 ]);
 const seattleArchive=rows.filter(r=>r.agency===seattleUnderlays.archive.agency&&r.code===seattleUnderlays.archive.code&&
-  r.cad?.url===seattleUnderlays.archive.url&&r.cad?.sha256===seattleUnderlays.archive.sha256&&r.cad?.bytes===seattleUnderlays.archive.bytes);
+  r.cad?.officialUrl===seattleUnderlays.archive.url&&r.cad?.url===seattleUnderlays.archive.recoveredUrl&&r.cad?.sha256===seattleUnderlays.archive.sha256&&r.cad?.bytes===seattleUnderlays.archive.bytes);
 assert.equal(seattleArchive.length,1,'Seattle archive join');
 assert.equal(seattleArchive[0].members.length,28,'700 Series member coverage');
+for(const [archive,first,length] of [[seattle600,274,16],[seattle700,290,28]]){
+  const existing=baseRows.find(row=>row.agency===archive.agency&&row.code===archive.code);
+  assert.equal(archive.cad.sha256,existing.cad.sha256);
+  assert.equal(archive.cad.officialUrl,existing.cad.url);
+  assert.ok(archive.cad.memberExportHold.includes('Working DXF withheld'));
+  assert.equal(archive.sheetHash,seattle500.sheetHash);
+  assert.equal(archive.sheetBytes,seattle500.sheetBytes);
+  assert.deepEqual(archive.members.map(m=>m.page),Array.from({length},(_,i)=>first+i));
+  assert.deepEqual(archive.members.map(m=>[m.sha256,m.bytes,m.version,m.date,m.member,m.insunits,m.insbase]),
+    existing.members.map(m=>[m.sha256,m.bytes,m.version,m.date,m.member,m.insunits,m.insbase]));
+  assert.ok(archive.members.every(m=>m.qa.embeddedPreview.nonblank&&m.qa.embeddedPreview.status==='NAVIGATION_ONLY'&&
+    m.qa.nativeAutoCAD.insertion==='NOT RUN'&&m.qa.modelRecords>0&&m.qa.paperRecords>0));
+}
 assert.equal(new Set(rows.filter(r=>r.agency==='City of Seattle'&&r.members).flatMap(r=>r.members.map(m=>m.sha256))).size,79,'Seattle unique archive member identities');
 assert.deepEqual(seattle500.members.map(m=>m.page),Array.from({length:35},(_,index)=>239+index));
 assert.ok(seattle500.members.every(m=>m.version==='AC1032'&&m.bytes>0&&/^[\da-f]{64}$/.test(m.sha256)));
@@ -864,6 +879,8 @@ try{
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
     if(u.pathname==='/js/west-seattle-500-2023.json')return r.fulfill({contentType:'application/json',body:seattle500Data});
+    if(u.pathname==='/js/west-seattle-600-2023.json')return r.fulfill({contentType:'application/json',body:seattle600Data});
+    if(u.pathname==='/js/west-seattle-700-2023.json')return r.fulfill({contentType:'application/json',body:seattle700Data});
     if(u.pathname==='/js/west-inspect.js'||u.pathname.startsWith('/cad-codec/'))return r.fulfill({path:resolve(dir,'..',u.pathname.slice(1))});
     if(u.pathname==='/js/west.js'||u.pathname==='/js/library.css')return r.fulfill({path:resolve(dir,u.pathname.slice(4))});
     return r.abort();
@@ -2055,6 +2072,39 @@ try{
     assert.equal(await batch.getByRole('button',{name:'Inspect DWG'}).count(),0);
     await click('Clear files');
     console.log('PASS Seattle 500 Series exact local ZIP and PDF identity, SP525 original DWG and thumbnail, altered-file rejection and working DXF hold');
+  }
+  const seattleSignSource=process.env.SDS_SEATTLE_600_700_SOURCE_DIR;
+  if(seattleSignSource){
+    for(const [archive,code] of [[seattle600,'622'],[seattle700,'712']]){
+      const series=archive.code.split(' ')[0],member=archive.members.find(row=>row.code===code);
+      const source=resolve(seattleSignSource,'repo/source-test/'+code+'.dwg');
+      await upload.setInputFiles([resolve(seattleSignSource,'Seattle-2023-'+series+'.zip'),source]);
+      const hits=batch.locator('li');
+      await hits.nth(0).getByText(/ZIP matched/).waitFor();
+      const hit=hits.nth(1);
+      await hit.getByText(/DWG matched/).waitFor();
+      assert.equal(await hit.locator('a').first().getAttribute('href'),archive.pdf.replace(/#page=\d+/,'#page='+member.page));
+      for(const width of [390,1440]){
+        await fit(width);
+        await hit.getByRole('button',{name:'Inspect DWG'}).click();
+        const inspector=page.locator('dialog.wc-inspector');
+        await inspector.getByText('Decoded drawing inventory',{exact:true}).waitFor();
+        assert.equal(await inspector.getByRole('link',{name:'Working DXF',exact:true}).count(),0);
+        const [original]=await Promise.all([page.waitForEvent('download'),inspector.getByRole('link',{name:'Original DWG',exact:true}).click()]);
+        assert.deepEqual(readFileSync(await original.path()),readFileSync(source));
+        const preview=inspector.locator('img');
+        await preview.evaluate(img=>img.decode());
+        assert.deepEqual(await preview.evaluate(img=>[img.naturalWidth,img.naturalHeight]),
+          [member.qa.embeddedPreview.width, member.qa.embeddedPreview.height]);
+        await inspector.getByRole('button',{name:'Close'}).click();
+        await inspector.waitFor({state:'detached'});
+      }
+      const changed=readFileSync(source);changed[changed.length-1]^=1;
+      await upload.setInputFiles({name:code+'.dwg',mimeType:'application/acad',buffer:changed});
+      await batch.getByText(/No exact match/).waitFor();
+      await click('Clear files');
+    }
+    console.log('PASS Seattle 600/700 exact ZIP and DWG recovery, sheet links, embedded PNGs, working DXF hold and changed-byte rejection');
   }
   if(process.env.SDS_DUBLIN_CD805_SOURCE_DIR){
     const source=process.env.SDS_DUBLIN_CD805_SOURCE_DIR;

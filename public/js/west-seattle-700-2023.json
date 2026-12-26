@@ -1,0 +1,1557 @@
+{
+  "agency": "City of Seattle",
+  "code": "700 Series",
+  "title": "Pavement markings · 28 archived DWGs",
+  "state": "WA",
+  "category": "CAD archive",
+  "region": "sea",
+  "edition": "2023 Standard Plans · original edition",
+  "keywords": [
+    "Seattle",
+    "SDOT",
+    "SPU",
+    "DWG",
+    "movement"
+  ],
+  "sourceUrl": "https://www.seattle.gov/utilities/construction-resources/standards-and-guidelines/standard-specs-and-plans/cad-drawings",
+  "url": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=290",
+  "pdf": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=290",
+  "format": "PDF",
+  "sheetHash": "99956aeabbcab0f672ec46a0b7ccf72e4ecd9cc6a31f4d01cc97c6b16419cb31",
+  "sheetBytes": 16710068,
+  "cad": {
+    "format": "ZIP",
+    "url": "https://web.archive.org/web/20260201075955id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/700-Series.zip",
+    "sha256": "53685d17346256cd231b46829c93f4c21d52c375d63480b9782978b1d5c87946",
+    "bytes": 21515911,
+    "note": "Original 2023 archive only. Check the issued sheet and project edition. If the 2024 amendment applies, see SP 700 and §9-21.2(1) for Type 2A dimensions. Some CAD title blocks say Proposed. Verify units, scale and insertion in AutoCAD.",
+    "officialUrl": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/700-Series.zip",
+    "memberExportHold": "Working DXF withheld pending full plot and geometry comparison. Use the exact original DWG with its issued sheet. Native AutoCAD insertion remains open."
+  },
+  "members": [
+    {
+      "code": "700",
+      "title": "TRAFFIC BUTTONS & LANE MARKERS",
+      "date": "JUL 2019",
+      "page": 290,
+      "member": [
+        "700 Series/700 TRAFFIC BUTTONS & LANE MARKERS.dwg"
+      ],
+      "sha256": "9c7ba837089148bf9a66a547c885ac55a2ef5b9d3e95b6a7dcbbb58ef9520f8b",
+      "bytes": 1124157,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-08",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "revision": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Revised-Standard-Plans.pdf#page=18",
+      "sheetNote": "Check the project manual or permit. The July 2024 amendment changes Type 2A dimensions. DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 207,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1644,
+          "sha256": "f0105450a6182c4f0dfcc9afb7f5d4f8d4e17f00c2dc426a231e389346775641",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 529,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "710a",
+      "title": "TYPICAL TURN LANE CHANNELIZATION AND LEGEND PLACEMENT",
+      "date": "DEC 2019",
+      "page": 291,
+      "member": [
+        "700 Series/710a TYPICAL TURN LANE.dwg"
+      ],
+      "sha256": "d24e3acb0457d189cb9f294892ace3909e9c6eaaff79c2d0b54ebaff944f8d10",
+      "bytes": 1921414,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "exportHold": "Working DXF withheld. The conversion lost the crosswalk alignment note. Check the original DWG and page 291.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 266,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1484,
+          "sha256": "fdbb48731d4b85fc0dd1b910cb942929f6caaf7a2612e54605fcb83a9f5e1e82",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 180,
+          "missingDictionaryReferences": 548,
+          "invalidLeader": true
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "710b",
+      "title": "TYPICAL LANE DROP CHANNELIZATION AND LEGEND PLACEMENT",
+      "date": "AUG 2022",
+      "page": 292,
+      "member": [
+        "700 Series/710b TYPICAL LANE DROP.dwg"
+      ],
+      "sha256": "65fe8d41419be7aa894a50183e37da9b3c4fa130f517bfc7107459f9c04b0d17",
+      "bytes": 1176766,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 182,
+        "paperRecords": 35,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 130,
+          "bytes": 1468,
+          "sha256": "7472642a64813921fdad5cdd838bccbe9580dc8d52931cd27e34834ed1e6c6cc",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 146,
+          "missingDictionaryReferences": 531,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "710c",
+      "title": "TYPICAL INTERSECTION GUIDELINE CHANNELIZATION",
+      "date": "OCT 2022",
+      "page": 293,
+      "member": [
+        "700 Series/710c TYP INTERSECTION GUIDELINE.dwg"
+      ],
+      "sha256": "541d607733bea009e79e0c2b3f590e25ed204a83112d0a97071d245549b72610",
+      "bytes": 1191905,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 375,
+        "paperRecords": 34,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1449,
+          "sha256": "967f1b32eda4631d909c7b9aaa8c63c18da995b23e68d01c370666b1f66c81f7",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 146,
+          "missingDictionaryReferences": 549,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "711",
+      "title": "TYPICAL WHITE BARRIER AREA CHANNELIZATION",
+      "date": "JUL 2019",
+      "page": 294,
+      "member": [
+        "700 Series/711 TYP WHITE BARRIER AREA.dwg"
+      ],
+      "sha256": "7073e854dd299fb49b8dadc9cc117ac0026609de0af42367c866b2a4749a87af",
+      "bytes": 703637,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 104,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1305,
+          "sha256": "2f8251a868cd6369d6c8328c13533e505c124807626f0ab36877c5d82316771d",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 146,
+          "missingDictionaryReferences": 530,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "712",
+      "title": "TYPICAL CROSSWALK & STOP LINE INSTALLATION DETAILS",
+      "date": "OCT 2022",
+      "page": 295,
+      "member": [
+        "700 Series/712 TYPICAL CROSSWALK & STOP LINE INSTALLATION DETAILS.dwg"
+      ],
+      "sha256": "78f523ec53f3728114f98ddd0bbf087507c3261c2793f47269a3a98e682ca8cb",
+      "bytes": 1205862,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 1679,
+        "paperRecords": 36,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1624,
+          "sha256": "7dd1d80dabb56d1ec9ea32d4dd58cb7b25b9d830a4caf648bf7a1f612b9def05",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 111,
+          "missingDictionaryReferences": 532,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "713",
+      "title": "CURB MARKING DETAILS",
+      "date": "JUL 2019",
+      "page": 296,
+      "member": [
+        "700 Series/713 CURB MARKING DETAILS.dwg"
+      ],
+      "sha256": "0e68766270c67b82ce4042a01bb08c70200f5fb2b7dbb43878d686c8e4d6646d",
+      "bytes": 1109338,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 118,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1374,
+          "sha256": "482696ffea3e44d5d9f498fa64790596b82437337ad2408882b5c232ac5d6c0b",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 527,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "714",
+      "title": "TYPICAL ANGLED PARKING STALL CHANNELIZATION",
+      "date": "JUL 2019",
+      "page": 297,
+      "member": [
+        "700 Series/714 TYPICAL ANGLED PARKING STALLS.dwg"
+      ],
+      "sha256": "eb5f4f8fb6615e845913d3dcdc6748c1d321c8638e4d59cb93275c52605e8585",
+      "bytes": 1160053,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 229,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1459,
+          "sha256": "89d9b9246dbc1bcd2c55fcb437aa293c027595b84a102788ff6d2407b09ed66c",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 144,
+          "missingDictionaryReferences": 529,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "715",
+      "title": "TRAIL OBSTRUCTION CHANNELIZATION",
+      "date": "DEC 2019",
+      "page": 298,
+      "member": [
+        "700 Series/715 TRAIL OBSTRUCTION CHANNELIZATION.dwg"
+      ],
+      "sha256": "143a7e9d5412b288bd2004f20f95ba0434645f190489513b412c06a679be9c48",
+      "bytes": 665676,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 42,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1368,
+          "sha256": "9a887240c5893af295214ba89e7f81086348a412857aca4fe8ceaa0846fba620",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 541,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "717",
+      "title": "TYPICAL CURBSIDE RED BUS LANE LAYOUT",
+      "date": "MAR 2023",
+      "page": 299,
+      "member": [
+        "700 Series/717 TYPICAL CURBSIDE RED BUS LANE LAYOUT.dwg"
+      ],
+      "sha256": "aaa00732eb3f87661083de87ed183625f1f098b7b6c47907d49a5f1c6355e663",
+      "bytes": 1218571,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "The layout tab says 717a. The title block and issued sheet identify 717.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 565,
+        "paperRecords": 34,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 130,
+          "bytes": 1521,
+          "sha256": "6104c9f4a13660a6d05cac280377c41ec409f03e4c694a92035ac34959416288",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 146,
+          "missingDictionaryReferences": 571,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "720",
+      "title": "MANDATORY MOVEMENT ARROWS",
+      "date": "JUL 2019",
+      "page": 300,
+      "member": [
+        "700 Series/720 MANDATORY MOVEMENT ARROWS.dwg"
+      ],
+      "sha256": "e26df5fd31290a30e6f5c405964b8933d439e164edd9a6083b77467c091d40f7",
+      "bytes": 727585,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 120,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1857,
+          "sha256": "34fd49a763a7fe0f1717ddc3ce3a78c5fa592354230e7cbb0a69f27fc9b24b52",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 526,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "721",
+      "title": "OPTIONAL MOVEMENT ARROWS",
+      "date": "JUL 2019",
+      "page": 301,
+      "member": [
+        "700 Series/721 OPTIONAL MOVEMENT ARROWS.dwg"
+      ],
+      "sha256": "859065b1a4d2fa19ca5d2cdf81b6a5c88b76723b4254ba5146cb8642d206479d",
+      "bytes": 737255,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 148,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1787,
+          "sha256": "339bfb6ed5ce9e23102bc54cbfac9ea16744669d8093127eca7bdb8ccad42908",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 541,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "722",
+      "title": "OPTIONAL MOVMENT ARROWS WITH OBLIQUE ARROWS",
+      "date": "JUL 2019",
+      "page": 302,
+      "member": [
+        "700 Series/722 OPTIONAL MOVEMENT ARROWS-OBLIQUE.dwg"
+      ],
+      "sha256": "427fac360faef89e7b6cd9b2438d9056720540cdb4726cf2f079b1a505588669",
+      "bytes": 752547,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 63,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1662,
+          "sha256": "202a20ed74e8954ef931c8e2ab218414f586ed47659b4ab80afa5b9ce1ef4aa6",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 159,
+          "missingDictionaryReferences": 527,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "723",
+      "title": "MERGE ARROWS",
+      "date": "JUL 2019",
+      "page": 303,
+      "member": [
+        "700 Series/723 MERGE ARROWS.dwg"
+      ],
+      "sha256": "44cb634e7ab62b04ad48b11bf42e8a4b0181f11cde496fbc6811b16198aa7925",
+      "bytes": 704509,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 100,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1714,
+          "sha256": "bf2caf3cae7318639d0efbd68106124e1a9187fab9053f6aeac0570c4009835b",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 531,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "728",
+      "title": "SPEED HUMP & SPEED CUSHION SYMBOL",
+      "date": "DEC 2019",
+      "page": 304,
+      "member": [
+        "700 Series/728 SPEED HUMP-SPEED CUSHION SYMBOL.dwg"
+      ],
+      "sha256": "ddd2857a82f2217c332d6be86f381361b9d3bb37da760415c1629905d180cfad",
+      "bytes": 668591,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 29,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1373,
+          "sha256": "6ebfcbd14edb482e6565fafc9b71c68ecb69b552fbd36d59f653fe5f07a7d411",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 524,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "729",
+      "title": "YIELD LINE LAYOUT & YIELD LINE TRIANGLE SYMBOLS",
+      "date": "JUL 2019",
+      "page": 305,
+      "member": [
+        "700 Series/729 YIELD LINE TRIANGLES.dwg"
+      ],
+      "sha256": "fe65a8f0a09525619aaa26ec05331475093385c9b554a1d608425613c6c3ab2a",
+      "bytes": 663499,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 32,
+        "paperRecords": 34,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1305,
+          "sha256": "ac39911eb8ef1970d39bfa24a394da4bc63c4385bc90b568071009c577d7126b",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 523,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "730",
+      "title": "PAVEMENT MARKINGS LEGENDS",
+      "date": "DEC 2019",
+      "page": 306,
+      "member": [
+        "700 Series/730 PAVEMENT MARKINGS LEGENDS.dwg"
+      ],
+      "sha256": "b9d7e985ecdb3a86f617bd04d0c2e45ebe9c9afd8db6c26a13bb081fc4afa3a4",
+      "bytes": 794895,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet. Three nonplot PDF underlays reference files outside this ZIP.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 288,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1924,
+          "sha256": "ee0cd431a8e664e128c88de3f5b758e1e9188cd5dae55adb74c4a00c7ee2a471",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 159,
+          "missingDictionaryReferences": 528,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "740",
+      "title": "INTERNATIONAL SYMBOL OF ACCESSIBILITY",
+      "date": "JUL 2019",
+      "page": 307,
+      "member": [
+        "700 Series/740 INTERNATIONAL SYMBOL.dwg"
+      ],
+      "sha256": "d00dd926dd1570b8401f5751b2a1876ba498bf86c3317af53117a26c07e24ea3",
+      "bytes": 725372,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet. Three nonplot PDF underlays reference files outside this ZIP.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 55,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1422,
+          "sha256": "30684a9e24e9edb0e4ac173ff11c06a6ccbe734739e905c2b99fb8fc7a5a7178",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 159,
+          "missingDictionaryReferences": 531,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "741",
+      "title": "PEDESTRIAN SYMBOL",
+      "date": "JUL 2019",
+      "page": 308,
+      "member": [
+        "700 Series/741 PEDESTRIAN SYMBOL.dwg"
+      ],
+      "sha256": "7a7d1276e96009b9803fd227b886260ec5567f20d99ff23315341e2b4bc12ca6",
+      "bytes": 664044,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 104,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1402,
+          "sha256": "d1be97ede0c66988b4d2631685bff0ec72b6814102b159a6cf595d451d08df65",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 523,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "750",
+      "title": "RED BUS LANE MARKINGS",
+      "date": "SEP 2021",
+      "page": 309,
+      "member": [
+        "700 Series/750 RED BUS LANE SYMBOL.dwg"
+      ],
+      "sha256": "9daad619f0d6a59f2755b4e572cb3e4aefa4e6ad788d38ac47a1a5056073fbd4",
+      "bytes": 1236207,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 408,
+        "paperRecords": 45,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1532,
+          "sha256": "a452593cf1449e1992122680d72fcff08ee3736152347b98d85d83ab74cf3ffc",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 150,
+          "missingDictionaryReferences": 535,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "770",
+      "title": "HELMETED BICYCLIST SYMBOL WITH ARROW",
+      "date": "JUL 2019",
+      "page": 310,
+      "member": [
+        "700 Series/770 HELMETED BICYCLIST SYMBOL.dwg"
+      ],
+      "sha256": "4eebc00f765281ee997b30873eb17c46c8152a51ea621bb889a462458baa627b",
+      "bytes": 1119191,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 464,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "bytes": 1587,
+          "sha256": "cadb887b846e94ab721183171cc77bfc1562f76c1986f85dc34973980de0ebc9",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 523,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "771",
+      "title": "SHARROW & BIKE SYMBOLS",
+      "date": "JUL 2019",
+      "page": 311,
+      "member": [
+        "700 Series/771 SHARROW & BIKE SYMBOLS.dwg"
+      ],
+      "sha256": "af35b61b8b3f6432312615a6a4e3704a13aa2f0a1f2a9275471c1fdb8987b122",
+      "bytes": 1127125,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 292,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "bytes": 1754,
+          "sha256": "de895f2711b5a2dbfaa6c249e5cc184472816ca9099a8e046d40a21ace6d341d",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 523,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "772",
+      "title": "BICYCLE DETECTOR SYMBOL",
+      "date": "JUL 2019",
+      "page": 312,
+      "member": [
+        "700 Series/772 BICYCLE DETECTOR SYMBOL.dwg"
+      ],
+      "sha256": "987d6f90a139ca911941408e84cc2d3e552359f0bc32d079f79ad6bc727165bc",
+      "bytes": 1090579,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 19,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1348,
+          "sha256": "28023dc7b8ba8ba5f941594746a2ff33c01411db51495cea6cc0b1bbcd04846c",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 517,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "773",
+      "title": "BIKE DOT SYMBOL WITH ARROW",
+      "date": "JUL 2019",
+      "page": 313,
+      "member": [
+        "700 Series/773 BIKE DOT SYMBOL WITH ARROW.dwg"
+      ],
+      "sha256": "0ae7dff8e5df44d90fda6ad8d164548c5052e0d9f1277c9b428d253f1fa3a936",
+      "bytes": 758654,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 262,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "bytes": 1616,
+          "sha256": "219fa8800b36dbe7a6d88aaf7559762636cc9dba5316de1b5b95dfa40f75ccf2",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 529,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "774",
+      "title": "GREENWAY MARKINGS",
+      "date": "JUL 2019",
+      "page": 314,
+      "member": [
+        "700 Series/774 GREENWAY MARKINGS.dwg"
+      ],
+      "sha256": "27ffd2a1a1be5802d7271f0465574197cfe662d442b4be102ca52290ee6e3779",
+      "bytes": 683125,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 82,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1801,
+          "sha256": "68cbc606bf39a2c0d2abf135cf427470eb719f3648b5f06025e4a69210b3c439",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 517,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "775",
+      "title": "NARROW BIKE LANE TURN ARROW SYMBOLS",
+      "date": "AUG 2022",
+      "page": 315,
+      "member": [
+        "700 Series/775 NARROW BIKE LANE TURN ARROWS.dwg"
+      ],
+      "sha256": "73bd703f1fb20d29053a630f82b7d03ac6ef918746242b6d54e63befd0eaa57b",
+      "bytes": 748057,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 111,
+        "paperRecords": 36,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 130,
+          "bytes": 1480,
+          "sha256": "eaa028ddaf0b6c8f0711fc98e171c247e2af7dd43e95ffc1ab64c7637d2e0cf7",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 535,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "780",
+      "title": "CROSS BIKE PAVEMENT MARKING",
+      "date": "AUG 2022",
+      "page": 316,
+      "member": [
+        "700 Series/780 BICYCLE LANE CROSSING PAVEMENT MARKING.dwg"
+      ],
+      "sha256": "fd17b8424da92c7fdda4489f88a9562d998d04e9daef644aef3c71cd0031b40d",
+      "bytes": 1250406,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 0,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 238,
+        "paperRecords": 34,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 130,
+          "bytes": 1443,
+          "sha256": "2a0d42d26e992d5b7e74e0148b511049e42988fb205021b9db893bb6deffa064",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 149,
+          "missingDictionaryReferences": 642,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "781",
+      "title": "BIKE LANE PAVEMENT MARKING AT DRIVEWAY",
+      "date": "DEC 2019",
+      "page": 317,
+      "member": [
+        "700 Series/781 BIKE LANE PAVEMENT MARKING.dwg"
+      ],
+      "sha256": "b8f0c2cbf64524a0e8815f4a45fedd4cd6c2a7d5ec700670876c4afcaebe71a1",
+      "bytes": 1267689,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-22",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-700-series-2023-v1",
+        "modelRecords": 87,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1287,
+          "sha256": "829cc8b5ab778397fa29f3e3176fcdd70caa2a9d51a679936a853c6ead56929c",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 164,
+          "missingDictionaryReferences": 529,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    }
+  ],
+  "amendments": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Edition-Amendment-Summary.pdf#page=8",
+  "sourceLinks": [
+    {
+      "url": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=290",
+      "label": "City PDF source"
+    },
+    {
+      "url": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/700-Series.zip",
+      "label": "City ZIP source"
+    },
+    {
+      "url": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf",
+      "label": "Complete 2023 issued PDF, recovered City copy"
+    }
+  ],
+  "contextNote": "Historical 2023 edition. All 28 archived City DWGs matched the corresponding issued sheet numbers. The browser checked original recovery, navigation thumbnails and model/paper inventory. Check the project’s governing edition and amendments. Full plot, working DXF and native AutoCAD acceptance remain open."
+}

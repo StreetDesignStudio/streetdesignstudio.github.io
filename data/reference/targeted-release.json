@@ -1,15 +1,15 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "97255d4c487bbebdfc0c64ba6b6c31ed0b1c11d4",
-  "purpose": "Index the seven remaining original Pierce County Section G DWGs beside the signed issued sheets.",
+  "baseline_commit": "8d8ec9c290ff6b8b22f45ee746de965058ad5768",
+  "purpose": "Restore exact historical Seattle 2023 600 and 700 Series DWG and issued PDF access.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-pierce-pcg13-15.json",
-        "public/js/west-pierce-section-g-supports.json",
+        "public/js/west-seattle-600-2023.json",
+        "public/js/west-seattle-700-2023.json",
         "public/js/west.js"
       ]
     },
@@ -30,48 +30,44 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "eabc0efbc463f796e58d163be268af2f53f4ca9fb75fd9c1807e835509e4af2e",
-      "after": "7af112080497fd12843c29630adb3d24b179e5216545373382a10848fa4b5653"
+      "before": "7af112080497fd12843c29630adb3d24b179e5216545373382a10848fa4b5653",
+      "after": "f69b571fd409b537228bb2d73de8012460177d9954113dee52321f911d34cd6e"
     },
     "data/reference/pagefind-release.json": {
-      "before": "6be213f40a49e6c85d8a2dda5ef140a70797d0e70113d15b703bbd2d4036f4ab",
-      "after": "177fd3e898b3767918b664c71ee9b036353ae840b1553d5700f88d83eceaca57"
+      "before": "177fd3e898b3767918b664c71ee9b036353ae840b1553d5700f88d83eceaca57",
+      "after": "18819091052a34d8b055a4c6c3118d71f0e01d42b11797ae859c6a497b06430f"
     },
     "data/reference/targeted-release.json": {
-      "before": "c67bc3c6f671a2b223804fcc2e5ac9cdaee7c79f0e9e7a670eb630f79b18d7d9",
+      "before": "98bf4ad5939ff994a89d6c0e3ce88400a601391b729b0f857a51b0056aa5bf37",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "a0d33d1fcd89061a28a6f400de584210f000dfc5028aa097808e9360ed1e7520",
-      "after": "7714d6343e809ac34b7e48b5b81194a50eda4f12a485f3454f6075d7edd00ba0"
-    },
-    "pipeline/test_state_pages.py": {
-      "before": "d6a72b3e6a65ff297ac0257140944c359462e945dcc5be39791c9421c8fe373c",
-      "after": "84c25272b7753120dd690a91e9c52bf2f5a179644cfd29c7fa669b82670e5c0f"
+      "before": "7714d6343e809ac34b7e48b5b81194a50eda4f12a485f3454f6075d7edd00ba0",
+      "after": "cbf65c6fd71f54804536ec7f85d9cc3efa122932f5655eb20fda5741545d0307"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "8e532c5dbdd3da98a395cc571c6f8dca9648c4fc236c282e949c841a3a3d1ffd",
-      "after": "901526964339071b4cc88e8047c016f808f63291366cfd21e588676f168a5872"
+      "before": "901526964339071b4cc88e8047c016f808f63291366cfd21e588676f168a5872",
+      "after": "1696afe83418bb1bdcee0343bbd4f9886970bcd6e780d13c49703f0ca026ebe9"
     },
     "pipeline/test_west.mjs": {
-      "before": "c7f71a7f837c285c3514f9d696980db906fde52d4d4570d80f050ad9676a0ec5",
-      "after": "74d70eea6a59c69735db3a6473ab0d2797317509072ed433deba056533e62aa8"
+      "before": "74d70eea6a59c69735db3a6473ab0d2797317509072ed433deba056533e62aa8",
+      "after": "829f2be906e0864a8ca67b443ab31a6c86766b2afaddd7df1a41c0f183324f85"
     },
     "public/js/library.js": {
-      "before": "9ae5ef844c2741432192e55623fe795fed6fc249059984de064df8c7a68c60fe",
-      "after": "32e0d34b18dbec013878bd9274f1e8f003690d713fd3bdf1bacee2d70da67945"
+      "before": "32e0d34b18dbec013878bd9274f1e8f003690d713fd3bdf1bacee2d70da67945",
+      "after": "8bd3ac6a76f1de6238072fafc7e4b3cfad37d7a787b94e15a43a521ce790a11d"
     },
-    "public/js/west-pierce-pcg13-15.json": {
+    "public/js/west-seattle-600-2023.json": {
       "before": null,
-      "after": "29973ae1788a24d92183df5c62fc2a001edf7084e7e6016eff98b31618dd4dff"
+      "after": "5f22c2d1e4c4ba9b32414a1f19c8c701a60f0bceb4a23cf4258b63846bf37259"
     },
-    "public/js/west-pierce-section-g-supports.json": {
+    "public/js/west-seattle-700-2023.json": {
       "before": null,
-      "after": "8f6f87931e1b9525ab3a2498299ffc03564f64a1e23d8cda09ae882490429078"
+      "after": "d49ed44ab10e897d8148becc21e36a3d7babe4b8da0170588aceded12cec1cef"
     },
     "public/js/west.js": {
-      "before": "f05eaa5355e3e2d2cb68885df185cce06aaa328e8c3678c0d492c8b4ba4fe706",
-      "after": "01b56fbdd14ecbc87380481f1800c3b699e0e56dc90cfeaaafd10a93cece8baf"
+      "before": "01b56fbdd14ecbc87380481f1800c3b699e0e56dc90cfeaaafd10a93cece8baf",
+      "after": "0874d8c31e1220e1b38c6a61cc0e1ac35a2aff7197a0c79722e9d4b03855dd46"
     }
   },
   "source_inputs": {
@@ -90,6 +86,8 @@
     "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f",
     "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
     "public/js/west-pierce-pcg12.json": "3ff59e8edf2d1a2847c03994009fd478c601d8c708ffe50f684d9df7364bc929",
+    "public/js/west-pierce-pcg13-15.json": "29973ae1788a24d92183df5c62fc2a001edf7084e7e6016eff98b31618dd4dff",
+    "public/js/west-pierce-section-g-supports.json": "8f6f87931e1b9525ab3a2498299ffc03564f64a1e23d8cda09ae882490429078",
     "public/js/west-portland-sw302.json": "91ce1382ca19844d982f4827fd4fbae4cf5544985e88511bfbb8fb7f77e7c5d6",
     "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
     "public/js/west-sbmwd-w63.json": "ea91c3294819bb17902364cf03a3f771129a3d2ed0f57277997f7fcff69218c1",
@@ -103,9 +101,9 @@
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "verification": {
-    "source": "Pierce County Section G index and issued March 12, 2025 PDF pages 3–9 with seven distinct AC1032 originals.",
-    "browser": "Original bytes, distinct issued-source links, embedded navigation PNGs, and modified-file rejection at 390 and 1440 pixels.",
-    "native_autocad": "NOT RUN. Preserve working DXF, scale, editability, full plot, and native insertion holds. The original files have no model records."
+    "source": "44 exact City 2023 AC1032 files in dated recoveries and their original issued pages 274–317.",
+    "browser": "Chromium exact archived original and PNG recovery and same-size alteration rejection.",
+    "native_autocad": "NOT RUN. Scale, full plot, working DXF and native insertion are held. 2026 CAD remains a separate source gap."
   },
-  "checksum": "35626d77c8f808bbf6a5797259f05389414281d86ef739e3e20781fb069725c2"
+  "checksum": "a8e60f4bcaf8d95570ca995ad2697f028da96ceab03281d38b77f22b51707db2"
 }
