@@ -1911,9 +1911,20 @@ export function registerCoreBuiltins(env, session) {
   });
 
   // ---- Native AutoCAD Commands ----
-  def('COMMAND', async (args) => executeNativeCommand(session, args, false));
+  def('COMMAND', async (args) => {
+    // AutoCAD 2015+ rule: (command ...) inside *error* fails unless (*push-error-using-command*) is active
+    if (session.evaluator.inErrorHandler > 0 && session.errorModeStack?.at(-1) !== 'command') {
+      throw new LispError('Cannot invoke (command) from *error* without prior call to (*push-error-using-command*)');
+    }
+    return executeNativeCommand(session, args, false);
+  });
   def('COMMAND-S', async (args) => executeNativeCommand(session, args, false));
-  def('VL-CMDF', async (args) => executeNativeCommand(session, args, true));
+  def('VL-CMDF', async (args) => {
+    if (session.evaluator.inErrorHandler > 0 && session.errorModeStack?.at(-1) !== 'command') {
+      throw new LispError('Cannot invoke (command) from *error* without prior call to (*push-error-using-command*)');
+    }
+    return executeNativeCommand(session, args, true);
+  });
 
   // ---- Virtual File System I/O ----
   def('OPEN', ([fpath, mode, enc]) => {

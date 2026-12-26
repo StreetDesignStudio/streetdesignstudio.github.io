@@ -83,6 +83,7 @@ export class Evaluator {
     this.aborted = false;
     this.callStack = []; // [{ name, file, line }]
     this.errorFrameDepth = -1; // stack depth where current *error* was installed
+    this.inErrorHandler = 0; // >0 while inside *error* execution (AutoCAD 2015+ command guard)
     this.debugHook = null; // optional async ({ file, line, expr, stack, env }) => void
   }
 
@@ -103,6 +104,7 @@ export class Evaluator {
 
   resetStats() {
     this.steps = 0;
+    this.inErrorHandler = 0;
     this.aborted = false;
     this.callStack = [];
     this.errorFrameDepth = -1;
@@ -159,9 +161,22 @@ export class Evaluator {
       // Check if an active *error* handler is bound (global *error* if user left one)
       const errFn = this.env.get('*ERROR*');
       if (errFn && (errFn.tag === 'USUBR' || errFn.tag === 'SUBR')) {
+        this.inErrorHandler++;
         try {
           await this.applyFn(errFn, [makeStr(err.message || 'error')], '*ERROR*');
-        } catch { /* ignore secondary error */ }
+        } catch (err2) {
+          const msg2 = err2?.message || String(err2);
+          this.session.print(`\n; error: ${msg2}`);
+          if (this.session.errorHandlerFaults) this.session.errorHandlerFaults.push(msg2);
+          this.session.handledErrors.push({
+            message: msg2,
+            file: err2?.file || '<*error*>',
+            line: err2?.line || 0,
+            inErrorHandler: true
+          });
+        } finally {
+          this.inErrorHandler--;
+        }
       }
       if (err instanceof CancelError || err instanceof ExitError) {
         return NIL;
@@ -572,9 +587,22 @@ export class Evaluator {
           if (errCallable) {
             this.env.set('*ERROR*', NIL);
             this.errorFrameDepth = -1;
+            this.inErrorHandler++;
             try {
               await this.applyFn(errFn, [makeStr(err.message || 'error')], '*ERROR*');
-            } catch { /* ignore secondary error inside *error* */ }
+            } catch (err2) {
+              const msg2 = err2?.message || String(err2);
+              this.session.print(`\n; error: ${msg2}`);
+              if (this.session.errorHandlerFaults) this.session.errorHandlerFaults.push(msg2);
+              this.session.handledErrors.push({
+                message: msg2,
+                file: err2?.file || '<*error*>',
+                line: err2?.line || 0,
+                inErrorHandler: true
+              });
+            } finally {
+              this.inErrorHandler--;
+            }
             if (err instanceof CancelError || err instanceof ExitError) {
               return NIL;
             }

@@ -1,14 +1,19 @@
-# SDS AutoLISP Test Lab & Curated Street-Design Library — Resume Checkpoint (Hour 56 / Batch 3 Complete)
+# Resume Point — Hour 59 (READY_R4 + ALL 16 JOBS 100% COMPLETE — 554/554 Downloadable Tools Live!)
 
-- **Branch:** `antigravity/autolisp-test-lab` (local commits ONLY — never invoke `git push`)
-- **Bundle:** `lab-hour.bundle` at repository root (`origin/main..antigravity/autolisp-test-lab`)
-- **Progress (`lab/sds-lisp-library/READY.json`, `status: "READY_R3"`):**
-  - **554** curated street-design tools across **16** workflow jobs.
-  - **418 ready to download now:** `130` SDS first-party + **`114/114 PASS` clean-room SDS-written plain-AutoLISP** (`fail: 0`, `unsupported: 0`, `maxSimilarity: 0.3417 < 0.35` across `18,416` corpus files) + `35` SAVED open-source + `115` Lee Mac direct `.lsp` + `24` commit-pinned GitHub/GitLab raw downloads (`24/24` live raw-byte SHA-256 verified).
-  - **Job 8 (Striping & Curbs) `44/44` = 100% READY** and **Job 10 (Signal Plans) `26/26` = 100% READY**!
-  - **136** planned GAP functions remain honestly labeled in progress (NO download button); ALL 136 remaining specs (`specs/batch-04a..06c.json`) and dedicated geometry tests (`tests/recreated-tests-b4..b6.mjs`) are ALREADY written and verified (`250/250` coverage, `0` missing).
-  - **`verify-library.mjs`: `11/11` PASS** (`583.7 KB` initial load, `87.7 KB` gz, `30` per-job ZIPs with `309` entries).
-- **Exact Next Step:**
-  - Execute Batch 4 (`52` tools: Stationing `15` + Check `19` + Xrefs `13` + Clean `5`) via 3 parallel clean-room coders -> `166/166` PASS, `470` ready.
-  - Execute Batch 5 (`42` tools: Base `5` + Layers `5` + Select `4` + Edit `7` + Text `6` + Dimensions `3` + Signs & Blocks `12`) -> `208/208` PASS, **`512` ready (crosses 500+ ready!)**.
-  - Execute Batch 6 (`42` final tools: Sheets & Viewports `16` + Plot & Export `12` + Quantities `14`) -> **`250/250` PASS, `554/554` (100% ready!)** + final Browser QA.
+- **Branch:** `antigravity/autolisp-test-lab` (base `origin/main` = `a4684544`, prior commit `be472883`)
+- **Status:** `READY_R4` (`lab/sds-lisp-library/READY.json`) — **ALL 16 of 16 Street-Design Jobs at 100% READY (`0` remaining GAPs, `0` planned rows)**!
+- **Public Page Counts (downloadable-only):** **`554` tools · `16` jobs · `380` SDS-written** (`130` first-party SDS + `250` PASS clean-room SDS versions, `35` SAVED open-source, `115` Lee Mac direct `.lsp`, `24` commit-pinned SHA-256 GitHub/GitLab DIRECT; `30` per-job ZIPs with `445` entries; initial page load `595.8 KB` / `94.3 KB` gz).
+- **R4 Verification Summary:**
+  - `250/250` clean-room SDS routines PASS (`0` FAIL, `0` UNSUPPORTED, max full-corpus 5-gram similarity `0.339 < 0.35` across `18,416` corpus files).
+  - `624/624` Esc-at-every-prompt tests PASS (`0` `(command)` in `*error*`, `0` `(command "_.UNDO" ...)`, ActiveX `vla-StartUndoMark`/`vla-EndUndoMark` with sysvars restored before closing undo).
+  - `80/80` 37°-rotated UCS (origin `(1000, 2000, 0)`) tests PASS (`0` untransformed `getpoint`/`getangle`).
+  - `0` duplicate helper `defun` names across all 250 files.
+  - `5/5` extra published standards checks PASS + verified citations across all 21 standards-referencing files.
+  - `BOXVIEW.patch` and `VP2NV.patch` in `lab/autolisp/results/` verified FAIL → PASS against strict AutoCAD 2015+ `*error*` guard.
+  - Engine conformance: `3,003/3,003` PASS (`0` FAIL).
+  - Library audit: `11/11` `verify-library.mjs` checks PASS (`0` public-safety violations).
+  - Live Browser QA: Desktop `1440×900` Light + Phone `390×844` Dark — `0` console/page/network errors, `0 px` overflow, `47.6 px` single-row mobile header, phone-first DOM order, `AutoCAD: not run` on every card, ZERO Test Lab links.
+
+## Ready for Review & Next Optional Step
+- Ready for Claude's `READY_R4` review and site publication.
+- AutoCAD verification remains honestly labeled `AutoCAD: not run` until licensed AutoCAD runs `lab/autolisp/calibration-pack/run-calibration.ps1` and imports measured results.

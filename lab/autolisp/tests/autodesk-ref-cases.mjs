@@ -12083,7 +12083,7 @@ export function registerAutodeskRefCases(test, evalStr) {
       (command "_.UNDO" "_B")
       (command "_.UNDO" "_BE")
       (setq inGrp (/= 0 (logand 8 (getvar "UNDOCTL"))))
-      (command "_.UNDO" "_E")
+      (command-s "_.UNDO" "_E")
       (setq outGrp (= 0 (logand 8 (getvar "UNDOCTL"))))
       (list
         (= (sslength (ssget "_X")) 1)
@@ -22576,7 +22576,7 @@ B") 2)
         (defun *error* (msg)
           (setvar "CMDECHO" oldCmd)
           (setvar "OSMODE" oldOs)
-          (command "_.UNDO" "_E")
+          (command-s "_.UNDO" "_E")
           (setq *caught872* msg)
           (princ)
         )
@@ -24596,7 +24596,7 @@ B") 2)
       (setq back (not (null (entget l1))))
       (command "_.UNDO" "_BE")
       (entmakex '((0 . "CIRCLE") (8 . "0") (10 10 10 0) (40 . 3.0)))
-      (command "_.UNDO" "_E")
+      (command-s "_.UNDO" "_E")
       (command "_.UNDO" 1)
       (list gone back (null (ssget "_X" '((0 . "CIRCLE")))))
     `);
@@ -32095,7 +32095,7 @@ B") 2)
     const r = await evalStr(`
       (setq *errMsg1450* nil *g1450* "SAFE")
       (defun c:T1450 (/ *error* *g1450*)
-        (defun *error* (msg) (setq *errMsg1450* msg) (command "_.UNDO" "_End") (princ))
+        (defun *error* (msg) (setq *errMsg1450* msg) (command-s "_.UNDO" "_End") (princ))
         (setq *g1450* "MOD")
         (command "_.UNDO" "_Begin")
         (getpoint "Pick: ")
@@ -33111,7 +33111,7 @@ B") 2)
       (setvar "CECOLOR" "1")
       (entmakex '((0 . "CIRCLE") (8 . "0") (10 0 0 0) (40 . 3.0)))
       (entmakex '((0 . "LINE") (8 . "0") (10 0 0 0) (11 5 0 0)))
-      (command "_.UNDO" "_E")
+      (command-s "_.UNDO" "_E")
       (setq nMid (sslength (ssget "_X")))
       (command "_.UNDO" "_B")
       (list (= nMid 2) (null (ssget "_X")))
@@ -37847,7 +37847,7 @@ B") 2)
       (command "_.UNDO" "_BE")
       (entmakex '((0 . "CIRCLE") (8 . "0") (10 0 0 0) (40 . 5.0)))
       (entmakex '((0 . "CIRCLE") (8 . "0") (10 10 0 0) (40 . 5.0)))
-      (command "_.UNDO" "_E")
+      (command-s "_.UNDO" "_E")
       (setq nBefore (sslength (ssget "_X" '((0 . "CIRCLE")))))
       (command "_.UNDO" 1)
       (setq nAfterUndo (ssget "_X" '((0 . "CIRCLE"))))
@@ -38143,7 +38143,7 @@ B") 2)
       (setq ln (entmakex '((0 . "LINE") (8 . "U_A") (10 0 0 0) (11 5 0 0))))
       (command "_.UNDO" "_BE")
       (command "_.LAYCUR" ln "")
-      (command "_.UNDO" "_E")
+      (command-s "_.UNDO" "_E")
       (setq midLay (cdr (assoc 8 (entget ln))))
       (command "_.UNDO" 1)
       (list (= midLay "U_B") (= (cdr (assoc 8 (entget ln))) "U_A"))
@@ -40829,7 +40829,7 @@ B") 2)
       (setq s (entmakex '((0 . "LINE") (8 . "CU_A") (10 0 0 0) (11 5 0 0))))
       (command "_.UNDO" "_BE")
       (command "_.-COPYTOLAYER" s "" "_N" "CU_B" "")
-      (command "_.UNDO" "_E")
+      (command-s "_.UNDO" "_E")
       (setq nMid (sslength (ssget "_X")))
       (command "_.UNDO" 1)
       (list (= nMid 2) (= (sslength (ssget "_X")) 1) (= (cdr (assoc 8 (entget s))) "CU_A"))
@@ -47713,4 +47713,61 @@ B") 2)
     `);
     assert(r.formatted === '(T T T T T T)', `Got ${r.formatted}`);
   }, ref('GUID-ITER2537-WCMATCH-FULL-SPEC', 'wcmatch full Autodesk wildcard specification'));
+
+  test('Ref:DeepIter2538', 'AutoCAD 2015+ *error* refuses (command) without (*push-error-using-command*), leaving undo open and settings unrestored', async () => {
+    const sess = new AutoLispSession();
+    sess.db.setSysvar('CMDECHO', 1);
+    await sess.loadSource(`
+      (defun c:BADERR2538 (/ *error* oldce)
+        (setq oldce (getvar "CMDECHO"))
+        (defun *error* (m) (command "_.UNDO" "_End") (setvar "CMDECHO" oldce) (princ))
+        (setvar "CMDECHO" 0)
+        (command "_.UNDO" "_Begin")
+        (getpoint "\\nPt: ")
+        (command "_.UNDO" "_End")
+        (setvar "CMDECHO" oldce)
+        (princ)
+      )
+    `, 'baderr.lsp');
+    const res = await sess.runCommand('BADERR2538', [{ cancelled: true }]);
+    assert(res.errorHandlerFaults.length === 1 && /Cannot invoke \(command\) from \*error\*/i.test(res.errorHandlerFaults[0]), `Expected *error* fault, got ${JSON.stringify(res.errorHandlerFaults)}`);
+    assert(res.undoDepth === 1 && sess.db.getSysvar('CMDECHO') === 0, `Expected undo=1 & cmdecho=0, got undo=${res.undoDepth} cmdecho=${sess.db.getSysvar('CMDECHO')}`);
+  }, ref('GUID-ITER2538-AUTOCAD2015-ERROR-COMMAND-GUARD', 'AutoCAD 2015+ (command) disallowed in *error* without *push-error-using-command*'));
+
+  test('Ref:DeepIter2539', 'AutoCAD 2015+ *error* allows (command-s) and (vla-EndUndoMark) cleanly without (*push-error-using-command*)', async () => {
+    const sess = new AutoLispSession();
+    sess.db.setSysvar('CMDECHO', 1);
+    await sess.loadSource(`
+      (vl-load-com)
+      (defun c:GOODERR2539 (/ *error* doc oldce uo)
+        (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) oldce (getvar "CMDECHO"))
+        (defun *error* (m) (if oldce (setvar "CMDECHO" oldce)) (if uo (progn (setq uo nil) (vla-EndUndoMark doc))) (princ))
+        (setvar "CMDECHO" 0)
+        (vla-StartUndoMark doc) (setq uo T)
+        (getpoint "\\nPt: ")
+        (vla-EndUndoMark doc) (setq uo nil)
+        (setvar "CMDECHO" oldce)
+        (princ)
+      )
+    `, 'gooderr.lsp');
+    const res = await sess.runCommand('GOODERR2539', [{ cancelled: true }]);
+    assert(res.errorHandlerFaults.length === 0 && res.undoDepth === 0 && sess.db.getSysvar('CMDECHO') === 1, `Got faults=${res.errorHandlerFaults} undo=${res.undoDepth} cmdecho=${sess.db.getSysvar('CMDECHO')}`);
+  }, ref('GUID-ITER2539-VLA-ENDUNDOMARK-IN-ERROR', 'vla-EndUndoMark works safely inside *error*'));
+
+  test('Ref:DeepIter2540', '(*push-error-using-command*) permits (command) in *error* and (*pop-error-mode*) revokes it', async () => {
+    const sess = new AutoLispSession();
+    await sess.loadSource(`
+      (*push-error-using-command*)
+      (defun c:PUSHOK2540 (/ *error*)
+        (defun *error* (m) (command "_.UNDO" "_End") (princ))
+        (command "_.UNDO" "_Begin")
+        (getpoint "\\nPt: ")
+      )
+    `, 'pushok.lsp');
+    const r1 = await sess.runCommand('PUSHOK2540', [{ cancelled: true }]);
+    assert(r1.errorHandlerFaults.length === 0 && r1.undoDepth === 0, `With push expected clean close, got faults=${r1.errorHandlerFaults} undo=${r1.undoDepth}`);
+    await sess.loadSource('(*pop-error-mode*)', 'pop.lsp');
+    const r2 = await sess.runCommand('PUSHOK2540', [{ cancelled: true }]);
+    assert(r2.errorHandlerFaults.length === 1 && r2.undoDepth === 1, `After pop expected fault + undo=1, got faults=${r2.errorHandlerFaults} undo=${r2.undoDepth}`);
+  }, ref('GUID-ITER2540-PUSH-POP-ERROR-USING-COMMAND', '*push-error-using-command* and *pop-error-mode*'));
 }

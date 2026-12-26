@@ -5582,8 +5582,12 @@ function vlaInvokeMethodImpl(session, obj, methodName, args, rawMode = false) {
         deepCopyEntityAcrossDbs(db, src, wbDb, { space: 'Model', forceModelSpace: true });
       }
 
-      const dwgBytes = exportDwg(wbDb, { version: 'AC1015' });
-      session.vfs.writeBytes(outPath, dwgBytes);
+      if (/\.dxf$/i.test(outPath)) {
+        session.vfs.writeFile(outPath, exportDxf(wbDb));
+      } else {
+        const dwgBytes = exportDwg(wbDb, { version: 'AC1015' });
+        session.vfs.writeBytes(outPath, dwgBytes);
+      }
       return NIL;
     }
     if (m === 'PURGEALL') {

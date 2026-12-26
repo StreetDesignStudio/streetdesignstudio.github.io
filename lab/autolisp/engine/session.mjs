@@ -234,6 +234,7 @@ export class AutoLispSession {
     this.transientGraphics = [];
     this.unsupportedEncountered = [];
     this.handledErrors = [];
+    this.errorHandlerFaults = [];
     this.onPrint = onPrint;
     this.onGraphics = onGraphics;
 
@@ -305,6 +306,7 @@ export class AutoLispSession {
     else this.evaluator.deadlineMs = 0;
     this.unsupportedEncountered = [];
     this.handledErrors = [];
+    this.errorHandlerFaults = [];
     this.transientGraphics = [];
     const transcriptBefore = this.transcript.length;
     const beforeSnap = this.db.takeSnapshot();
@@ -352,6 +354,7 @@ export class AutoLispSession {
       status,
       error,
       handledErrors: [...this.handledErrors],
+      errorHandlerFaults: [...this.errorHandlerFaults],
       unsupportedEncountered: [...this.unsupportedEncountered],
       steps: this.evaluator.steps,
       durationMs: Math.round(durationMs * 100) / 100,
