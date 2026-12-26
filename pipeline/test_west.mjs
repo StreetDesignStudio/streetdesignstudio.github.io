@@ -11,6 +11,7 @@ const dir=existsSync('public/js/west.js')?resolve('public/js'):resolve('sds/publ
 const read=name=>readFileSync(resolve(dir,name),'utf8');
 const data=read('west-index.json'),oakData=read('west-oak-lodge.json'),sfpucData=read('west-sfpuc-rwh.json');
 const portlandSW302Data=read('west-portland-sw302.json'),portlandSW302=JSON.parse(portlandSW302Data);
+const portlandSW304Data=read('west-portland-sw304.json'),portlandSW304=JSON.parse(portlandSW304Data);
 const portlandSW305Data=read('west-portland-sw305.json'),portlandSW305Evidence=JSON.parse(portlandSW305Data);
 const wsdotM201004Data=read('west-wsdot-m201004.json'),wsdotM201004Evidence=JSON.parse(wsdotM201004Data);
 const wsdotK801002Data=read('west-wsdot-k801002.json'),wsdotK801002Evidence=JSON.parse(wsdotK801002Data);
@@ -40,7 +41,7 @@ const oaklandGI8Data=read('west-oakland-gi-8.json'),oaklandGI8=JSON.parse(oaklan
 const [oaklandGI8Member]=oaklandGI8.members;
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
-const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,seattle600,seattle700,...beavertonStreetSigns]
+const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW304,portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,seattle600,seattle700,...beavertonStreetSigns]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
   ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8,...pierceStreetNameRows,...pierceSupportRows
@@ -859,6 +860,7 @@ try{
       return r.fulfill({contentType:'application/json',body:data});
     }
     if(u.pathname==='/js/west-portland-sw302.json')return r.fulfill({contentType:'application/json',body:portlandSW302Data});
+    if(u.pathname==='/js/west-portland-sw304.json')return r.fulfill({contentType:'application/json',body:portlandSW304Data});
     if(u.pathname==='/js/west-portland-sw305.json')return r.fulfill({contentType:'application/json',body:portlandSW305Data});
     if(u.pathname==='/js/west-wsdot-m201004.json')return r.fulfill({contentType:'application/json',body:wsdotM201004Data});
     if(u.pathname==='/js/west-wsdot-k801002.json')return r.fulfill({contentType:'application/json',body:wsdotK801002Data});
@@ -1236,6 +1238,21 @@ try{
   assert.ok(portlandSW302Text.includes('Working DXF and full plot withheld.'));
   assert.ok(portlandSW302Text.includes('Embedded preview · 256 × 124 PNG · 2,522 bytes · nonblank · NAVIGATION_ONLY'));
   assert.ok(portlandSW302Text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · scale NOT RUN'));
+  await fit(390);await fit(1440);
+  await search.fill('SW-304');await count(1);
+  const sw304Card=card.first(),sw304QA=sw304Card.locator('.wc-cad-qa');
+  assert.equal(await sw304Card.locator('a').first().getAttribute('href'),portlandSW304.pdf);
+  assert.equal(await sw304Card.locator('a.wc-download').getAttribute('href'),portlandSW304.cad.url);
+  assert.equal(await sw304Card.getByRole('link',{name:'2025 Green Street Typical Details · page 6 of 26',exact:true}).getAttribute('href'),portlandSW304.sourceLinks[0].url);
+  await sw304Card.getByText(/Both 4 ft minimum width callouts correspond to 48 raw units/).waitFor();
+  await sw304Card.getByText('2 cited drawings',{exact:true}).click();
+  const sw304Dependencies=sw304Card.locator('.wc-sheet-dependencies');
+  assert.equal(await sw304Dependencies.getByRole('link',{name:'Official DWG',exact:true}).count(),2);
+  assert.deepEqual((await sw304Dependencies.locator('b').allTextContents()).map(label=>label.split(' · ')[0]),['SW-309','SW-313']);
+  await sw304QA.getByText('Stored DWG inspection · 271 model records',{exact:true}).click();
+  await sw304QA.getByText(/Working DXF and full plot withheld/).waitFor();
+  await sw304QA.getByText(/718 fixes · unpublished \/ withheld/).waitFor();
+  await sw304QA.getByText(/Native AutoCAD · insertion NOT RUN · plot NOT RUN · scale NOT RUN/).waitFor();
   await fit(390);await fit(1440);
   await search.fill('SW-305');await count(1);
   const portlandSW305Card=card.first(),portlandSW305Panel=portlandSW305Card.locator('.wc-cad-qa');
@@ -1831,6 +1848,47 @@ try{
   assert.ok(await batch.getByRole('button',{name:/Save matches/}).isDisabled());
   await click('Clear files');
   assert.equal(await batch.locator('li').count(),0);
+  const sw304Source=process.env.SDS_PORTLAND_SW304_SOURCE_DIR;
+  if(sw304Source){
+    const pdf=resolve(sw304Source,'SW-304.pdf');
+    const source=resolve(sw304Source,'SW-304.dwg');
+    const bytes=readFileSync(source);
+    const hits=batch.locator('li');
+    for(const width of [390,1440]){
+      await fit(width);
+      await upload.setInputFiles([pdf,source]);
+      await hits.nth(0).getByText(/PDF matched/).waitFor();
+      const hit=hits.nth(1);
+      await hit.getByText(/DWG matched/).waitFor();
+      await hit.getByRole('button',{name:'Inspect DWG'}).click();
+      const inspector=page.locator('dialog.wc-inspector');
+      await inspector.getByText('Decoded drawing inventory',{exact:true}).waitFor();
+      assert.equal(await inspector.getByRole('link',{name:'Source sheet',exact:true}).getAttribute('href'),portlandSW304.pdf);
+      assert.equal(await inspector.getByRole('link',{name:'Working DXF',exact:true}).count(),0);
+      await inspector.getByText('Insertion base · 0, 0, 0',{exact:true}).waitFor();
+      await inspector.locator('p.wc-unit-check').getByText(/Working DXF and full plot withheld/).waitFor();
+      assert.deepEqual(await inspector.locator('.wc-metrics b').allTextContents(),['Feet','200','271','10']);
+      const thumbnail=await inspector.getByRole('img',{name:'Embedded thumbnail for SW-304'}).evaluate(async img=>{
+        await img.decode();
+        const payload=await (await fetch(img.src)).arrayBuffer();
+        const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',payload));
+        return [img.naturalWidth,img.naturalHeight,payload.byteLength,Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')];
+      });
+      const {width:previewWidth,height,bytes:previewBytes,sha256}=portlandSW304.cad.qa.embeddedPreview;
+      assert.deepEqual(thumbnail,[previewWidth,height,previewBytes,sha256]);
+      assert.ok(await inspector.evaluate(dialog=>dialog.scrollWidth<=dialog.clientWidth+2),'SW-304 inspection overflows horizontally');
+      const [original]=await Promise.all([page.waitForEvent('download'),inspector.getByRole('link',{name:'Original DWG',exact:true}).click()]);
+      assert.deepEqual(readFileSync(await original.path()),bytes);
+      await inspector.getByRole('button',{name:'Close'}).click();
+      const changed=Buffer.from(bytes);
+      changed[changed.length-1]^=1;
+      await upload.setInputFiles({name:'SW-304.dwg',mimeType:'application/octet-stream',buffer:changed});
+      await batch.getByText(/No exact match/).waitFor();
+      assert.equal(await batch.getByRole('button',{name:'Inspect DWG'}).count(),0);
+      await click('Clear files');
+      console.log(`PASS Portland SW-304 ${width}px issued PDF, original DWG, exact thumbnail, altered-file rejection and working DXF hold`);
+    }
+  }
   const medfordSource=process.env.SDS_MEDFORD_CD972_SOURCE_DIR;
   if(medfordSource){
     const archive=resolve(medfordSource,'standard-drawings.zip');
