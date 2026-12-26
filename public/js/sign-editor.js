@@ -20,7 +20,7 @@
     '<p data-totals aria-live="polite"></p><div class="se-buttons"><button data-duplicate>Add a sign</button><button data-remove>Remove</button><button data-undo hidden>Undo</button></div>'+
     '<div class="se-set"><strong>All signs</strong><div class="se-buttons"><button data-set="dwg">DWG</button><button data-set="dxf">DXF</button><button data-csv>List (CSV)</button><button data-batch aria-expanded="false" aria-controls="se-paste">Paste from Excel</button></div><div id="se-paste" hidden></div></div></details>'+
     '<details class="se-custom"><summary>Layout and lettering</summary><div class="se-grid">'+
-    '<label class="se-wide">Panel size<select data-panel><option value="">Custom dimensions</option></select></label><p data-sf hidden class="se-wide"></p><label>Width (in)<input type="number" min="6" max="144" step="0.25" data-width></label>'+
+    '<label class="se-wide">Panel size<select data-panel><option value="">Custom dimensions</option></select></label><p data-panel-source hidden class="se-wide"></p><label>Width (in)<input type="number" min="6" max="144" step="0.25" data-width></label>'+
     '<label>Height (in)<input type="number" min="6" max="144" step="0.25" data-height></label>'+
     '<label>Layout<select data-layout><option value="even">Even rows</option><option value="first">Large heading</option><option value="last">Large last line</option></select></label>'+
     '<label>Colors<select data-color></select></label>'+
@@ -39,6 +39,7 @@
   // Colors sampled from the FHWA 2024 SHS vector faces.
   const colors={'Red on white':['#bf311a','#fff'],'Green on white':['#006f53','#fff'],'White on green':['#fff','#006f53'],'Black on white':['#231f20','#fff'],'White on blue':['#fff','#005a9c']};
   const CUSTOM='Custom (not a standard sign)';
+  const seriesNames=Object.fromEntries([...field('font').options].map(option=>[option.value,option.text]));
   const templates={[CUSTOM]:{w:36,h:24,layout:'even',color:'White on blue',lines:['PUBLIC PARKING','OPEN DAILY']}};
   // Earlier editor types were generic panels. Projects saved with them open as custom panels.
   const legacyTypes=new Set(['Parking','Street name','Direction','Speed','Custom']);
@@ -69,28 +70,105 @@
   for(const size of ['12 × 18','18 × 24','24 × 30','24 × 36','30 × 36','36 × 36','36 × 24','48 × 9','48 × 12','48 × 24','60 × 12','72 × 18']){
     panel.add(new Option(size+' in',size));
   }
-  // Only dimensions are borrowed. No agency artwork is generated here.
-  const sizes=[
+  const sfSizes=[
     ['SF1','Temporary street name',48,18,8],
     ['SF10-L / R','Street detour',48,24,8],
     ['D4-1 (SF)L / R','Parking garage',30,36,9]
-  ];
-  const group=document.createElement('optgroup');
-  group.label='SFMTA · size only';
-  sizes.forEach(([code,title,w,h])=>group.append(new Option(title+' · '+w+' × '+h,code)));
-  panel.append(group);
+  ].map(([id,title,w,h,page])=>({
+    id,title,w,h,source:'SFMTA '+id+' · source PDF, page '+page,
+    scheduleSource:'SFMTA '+id,
+    url:'https://www.sfmta.com/media/44463/download?inline#page='+page
+  }));
+  const beavertonSizes=[
+    {code:'2303',speed:'25 mph or less',h:8,widths:[24,30,36],asset:'10c4d427-e1d9-42b7-91bd-9b3d9f99cfd0'},
+    {code:'2304',speed:'30 mph or greater',h:10,widths:[24,30,36,42,48],asset:'5cecf23c-af5e-49d4-b454-7815e97cc382'}
+  ].flatMap(({code,speed,h,widths,asset})=>widths.map(w=>({
+    id:'BEAVERTON-'+code+'-'+w,title:code+' · '+speed,w,h,
+    source:'Beaverton '+code+' · Jan 2025, page 1',
+    url:'https://www.beavertonoregon.gov/asset/'+asset+'#page=1'
+  })));
+  const sizes=new Map();
+  for(const [label,items] of [['SFMTA · size only',sfSizes],['Beaverton street name · size only',beavertonSizes]]){
+    const group=document.createElement('optgroup');
+    group.label=label;
+    for(const item of items){
+      sizes.set(item.id,item);
+      group.append(new Option(item.title+' · '+item.w+' × '+item.h,item.id));
+    }
+    panel.append(group);
+  }
   let ref='', styles=[];
+  const cleanLine=line=>line.trim().replace(/\s+/g,' ');
+  function lineParts(line,split){
+    const chars=[...line];
+    return [chars.slice(0,split).join('').trim(),chars.slice(split).join('').trim()];
+  }
+  function capHeight(value){
+    let inches=value;
+    if(typeof value==='string'){
+      const fraction=/^(\d+)\s*\/\s*(\d+)$/.exec(value);
+      if(!fraction)return NaN;
+      const numerator=Number(fraction[1]),denominator=Number(fraction[2]);
+      if(!Number.isSafeInteger(numerator)||!Number.isSafeInteger(denominator)||denominator===0)return NaN;
+      inches=numerator/denominator;
+    }else if(!Number.isFinite(value)||value*4%1!==0)return NaN;
+    return inches>=.5&&inches<=24?inches:NaN;
+  }
+  const validCapHeight=value=>Number.isFinite(capHeight(value));
+  function readCapHeight(input){
+    const value=input.value.trim();
+    if(value==='')return null;
+    // Keep the existing numeric project fields for quarter-inch values.
+    return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value)?Number(value):value;
+  }
+  function showCapHeight(input,value){
+    // Do not remove a decimal point or move the caret while the user types it.
+    if(readCapHeight(input)!==(value??null))input.value=value??'';
+  }
+  function validMixedLine(line,mix,height){
+    const chars=[...line];
+    return Boolean(mix&&Number.isInteger(mix.split)&&mix.split>0&&mix.split<chars.length&&chars[mix.split-1]!==' '&&
+      Object.hasOwn(seriesNames,mix.first)&&Object.hasOwn(seriesNames,mix.second)&&
+      Number.isFinite(mix.gap)&&mix.gap>=0&&mix.gap<=144&&validCapHeight(height)&&
+      (mix.secondHeight===undefined||validCapHeight(mix.secondHeight))&&
+      (mix.verticalAlignment===undefined||['baseline','cap-top'].includes(mix.verticalAlignment)));
+  }
   function adjustLines(lines){
     const host=field('lines');
     if(host.children.length!==Math.min(8,lines.length)){
       host.replaceChildren();
       lines.slice(0,8).forEach((_,i)=>{
         const row=document.createElement('div');
+        const label='Line '+(i+1)+' ';
         row.className='se-line';
-        row.innerHTML='<span></span><select aria-label="Line '+(i+1)+' alignment"><option value="middle">Center</option><option value="start">Left</option><option value="end">Right</option></select><select aria-label="Line '+(i+1)+' size"></select><input type="number" min="0.5" max="24" step="0.25" placeholder="Auto in" aria-label="Line '+(i+1)+' letter height in inches" title="Exact FHWA capital-letter height in inches">';
-        const [align,scale]=row.querySelectorAll('select'), height=row.querySelector('input');
+        row.innerHTML='<span></span><select aria-label="'+label+'alignment"><option value="middle">Center</option><option value="start">Left</option><option value="end">Right</option></select><select aria-label="'+label+'size"></select><input type="text" spellcheck="false" placeholder="Auto in" aria-label="'+label+'letter height in inches" title="Enter quarter-inch decimals or fractions like 8/3">'+
+          '<label class="se-wide"><input data-mix-toggle type="checkbox" aria-label="'+label+'mix lettering runs"> Mix lettering runs</label>'+
+          '<div class="se-wide se-grid" data-mix-controls hidden><label>Split after character<select data-mix-split aria-label="'+label+'split after character"></select></label>'+
+          '<label>Gap (in)<input data-mix-gap type="number" min="0" max="144" step="any" aria-label="'+label+'gap in inches"></label>'+
+          '<label>First run<select data-mix-first aria-label="'+label+'first run series"></select></label><label>Second run<select data-mix-second aria-label="'+label+'second run series"></select></label>'+
+          '<label>Second run height (in)<input data-mix-height type="text" spellcheck="false" placeholder="Same as first" aria-label="'+label+'second run height in inches" title="Enter quarter-inch decimals or fractions like 8/3"></label>'+
+          '<label>Vertical alignment<select data-mix-align aria-label="'+label+'run alignment"><option value="baseline">Match baselines</option><option value="cap-top">Match cap tops</option></select></label>'+
+          '<p class="se-wide">The line height sets the first run. Leave the second height blank to use the same height. Cap tops use the nominal capital-letter height. Gap is measured between letter outlines. CAD exports these runs as outlines.</p></div>';
+        const [,align,scale,height]=row.children;
+        const toggle=row.querySelector('[data-mix-toggle]'),split=row.querySelector('[data-mix-split]'),gap=row.querySelector('[data-mix-gap]');
+        const first=row.querySelector('[data-mix-first]'),second=row.querySelector('[data-mix-second]');
+        const secondHeight=row.querySelector('[data-mix-height]'),vertical=row.querySelector('[data-mix-align]');
         for(const value of [100,90,80,70,60,50])scale.add(new Option(value+'%',value));
-        row.oninput=()=>{styles[i]={align:align.value,scale:+scale.value,height:height.value?+height.value:null};render();};
+        for(const select of [first,second]){
+          const prompt=new Option('Choose series','');prompt.disabled=true;select.add(prompt);
+          for(const [value,name] of Object.entries(seriesNames))select.add(new Option(name,value));
+        }
+        row.oninput=()=>{
+          const style={align:align.value,scale:+scale.value,height:readCapHeight(height)};
+          if(toggle.checked){
+            const mixed={split:Number(split.value),first:first.value,second:second.value,gap:gap.value===''?null:Number(gap.value)};
+            const cap=readCapHeight(secondHeight);
+            if(cap!==null)mixed.secondHeight=cap;
+            if(vertical.value==='cap-top')mixed.verticalAlignment=vertical.value;
+            style.mixed=mixed;
+          }
+          styles[i]=style;render();
+        };
         host.append(row);
       });
     }
@@ -98,15 +176,30 @@
       row.firstChild.textContent=(i+1)+'. '+lines[i];
       row.children[1].value=styles[i]?.align||'middle';
       row.children[2].value=styles[i]?.scale||100;
-      row.children[3].value=styles[i]?.height||'';
+      showCapHeight(row.children[3],styles[i]?.height);
       row.children[3].disabled=['400','700'].includes(field('font').value);
+      const mix=styles[i]?.mixed,split=row.querySelector('[data-mix-split]');
+      row.children[2].disabled=Boolean(mix);
+      row.querySelector('[data-mix-toggle]').checked=Boolean(mix);
+      row.querySelector('[data-mix-controls]').hidden=!mix;
+      row.querySelector('[data-mix-first]').value=mix?.first||'';
+      row.querySelector('[data-mix-second]').value=mix?.second||'';
+      row.querySelector('[data-mix-gap]').value=mix?.gap??'';
+      showCapHeight(row.querySelector('[data-mix-height]'),mix?.secondHeight);
+      row.querySelector('[data-mix-align]').value=mix?.verticalAlignment||'baseline';
+      if(split.dataset.line!==lines[i]){
+        split.dataset.line=lines[i];
+        const choices=[...lines[i]].slice(0,-1).flatMap((char,at)=>char===' '?[]:[new Option(lineParts(lines[i],at+1).join(' | '),at+1)]);
+        split.replaceChildren(new Option('Choose split',''),...choices);
+      }
+      split.value=mix?.split||'';
     });
   }
   panel.onchange=()=>{
     if(!panel.value){field('width').focus();return;}
-    const source=sizes.find(row=>row[0]===panel.value);
-    ref=source?.[0]||'';
-    const [w,h]=source?source.slice(2,4):panel.value.split(' × ');
+    const source=sizes.get(panel.value);
+    ref=source?.id||'';
+    const [w,h]=source?[source.w,source.h]:panel.value.split(' × ');
     field('width').value=w;field('height').value=h;render();
   };
   const settings=['width','height','layout','color','scale','font','border','caps','margin','spacing','radius'];
@@ -129,6 +222,8 @@
       drafts.set(type.value,draft);
       return draft;
     }
+    const lineCount=text.value.split('\n').length;
+    styles=styles.map((style,i)=>style?.mixed&&i>=lineCount?{align:style.align,scale:style.scale,height:style.height}:style);
     const draft={text:text.value,ref,styles:styles.slice()};
     for(const key of settings){
       const node=field(key);
@@ -192,10 +287,10 @@
     if(loading)return;
     loading=true;failed=false;
     try{
-      const response=await fetch('/js/sign-alphabets.json?v=9e9a3c16');
+      const response=await fetch('/js/sign-alphabets.json?v=7dce3fd44a23');
       if(!response.ok)throw Error();
       const data=await response.json();
-      if(data.unitsPerCap!==1000||!['B','C','D','E','EM','F'].every(key=>{
+      if(data.unitsPerCap!==1000||!Object.keys(seriesNames).every(key=>{
         const set=data.series[key];
         return set.space>0&&Object.keys(set.letters).length===80&&Object.values(set.letters).every(g=>
           g.length===6&&g.slice(0,5).every(Number.isFinite)&&g[0]>0&&/^M[MZ0-9, -]+Z$/.test(g[5]));
@@ -205,7 +300,7 @@
     finally{loading=false;render();}
   }
   field('retry').onclick=()=>{failed=false;render();};
-  function plotLetters(svg,node,alphabet,value,ink,align,w,margin,room,y,scale,series,exactHeight){
+  function measureLetterRun(alphabet,value){
     const letters=[];
     let pen=0,minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
     for(const char of value){
@@ -216,16 +311,47 @@
       minY=Math.min(minY,y0);maxY=Math.max(maxY,y1);
       pen+=advance;
     }
-    const maximum=Math.min(room*.75/Math.max(1000,maxY-minY),(w-2*margin)/(maxX-minX));
+    return {letters,minX,minY,maxX,maxY};
+  }
+  function addLetterRun(svg,node,{letters,k,x,y},ink,series,value){
+    const group=node('g',{fill:ink,'fill-rule':'evenodd','data-series':series,'aria-label':value,
+      transform:'translate('+x+' '+y+') scale('+k+')'});
+    for(const [pen,path] of letters)group.append(node('path',{d:path,transform:'translate('+pen+' 0)'}));
+    svg.append(group);
+  }
+  function plotLetters(svg,node,alphabet,value,ink,align,w,margin,room,y,scale,series,exactHeight){
+    const {letters,minX,minY,maxX,maxY}=measureLetterRun(alphabet,value);
+    // Keep the visual allowance for Auto; exact caps use the measured row and glyph bounds.
+    const allowedHeight=exactHeight?room:room*.75;
+    const maximum=Math.min(allowedHeight/Math.max(1000,maxY-minY),(w-2*margin)/(maxX-minX));
     const k=exactHeight?exactHeight/1000:scale*maximum;
     const width=(maxX-minX)*k;
     const left=align==='start'?margin:align==='end'?w-margin-width:(w-width)/2;
-    const group=node('g',{fill:ink,'fill-rule':'evenodd','data-series':series,'aria-label':value,
-      transform:'translate('+(left-minX*k)+' '+(y-(minY+maxY)*k/2)+') scale('+k+')'});
-    for(const [x,path] of letters)group.append(node('path',{d:path,transform:'translate('+x+' 0)'}));
-    svg.append(group);
-    return {value,left,y:round(svg.viewBox.baseVal.height-y),height:round(k*1000),width:round(width),fits:k<=maximum+1e-9,
-      contours:field('contours').checked?{letters,k,x:left-minX*k,y:y-(minY+maxY)*k/2}:null};
+    const contour={letters,k,x:left-minX*k,y:y-(minY+maxY)*k/2};
+    addLetterRun(svg,node,contour,ink,series,value);
+    return {value,left,y:round(svg.viewBox.baseVal.height-y),height:exactHeight||round(k*1000),width:round(width),fits:k<=maximum+1e-9,
+      contours:field('contours').checked?[contour]:null};
+  }
+  function plotMixedLetters(svg,node,runs,style,ink,w,margin,room,y){
+    const firstHeight=capHeight(style.height),k=firstHeight/1000;
+    // Use first-run units to retain the original geometry when both heights match.
+    const ratio=capHeight(style.mixed.secondHeight??style.height)/firstHeight;
+    const scales=[1,ratio];
+    const offsets=[0,style.mixed.verticalAlignment==='cap-top'?(ratio-1)*1000:0];
+    const measured=runs.map(({value,series})=>measureLetterRun(alphabets[series],value));
+    const widths=measured.map((run,i)=>(run.maxX-run.minX)*(k*scales[i]));
+    const width=widths[0]+style.mixed.gap+widths[1];
+    const minY=Math.min(...measured.map((run,i)=>run.minY*scales[i]+offsets[i]));
+    const maxY=Math.max(...measured.map((run,i)=>run.maxY*scales[i]+offsets[i]));
+    const left=style.align==='start'?margin:style.align==='end'?w-margin-width:(w-width)/2;
+    const baseline=y-(minY+maxY)*k/2;
+    const starts=[left,left+widths[0]+style.mixed.gap];
+    const contours=measured.map(({letters,minX},i)=>{
+      const scale=k*scales[i];
+      return {letters,k:scale,x:starts[i]-minX*scale,y:baseline+offsets[i]*k};
+    });
+    runs.forEach(({series,value},i)=>addLetterRun(svg,node,contours[i],ink,series,value));
+    return {height:firstHeight,fits:width<=w-2*margin+1e-9&&Math.max(1000,ratio*1000,maxY-minY)*k<=room+1e-9,contours};
   }
   const svgNS='http://www.w3.org/2000/svg';
   function svgEl(tag,attrs){
@@ -399,7 +525,7 @@
       for(const [pen,path] of item.glyphs)g.append(svgEl('path',{d:path,transform:'translate('+round(pen)+' 0)'}));
       svg.append(g);
       rows.push({value:item.value,left:item.left/units,width:item.width/units,height:slot.cap,y:h-slot.baseline/units,
-        contours:{letters:item.glyphs,k:item.kf/units,x:x/units,y:slot.baseline/units}});
+        contours:[{letters:item.glyphs,k:item.kf/units,x:x/units,y:slot.baseline/units}]});
     }
     stage.append(svg);
     if(field('dims').checked){
@@ -427,16 +553,16 @@
   function render(){
     if(isOfficial())return renderOfficial(officialSet[type.value]);
     const s=save(), w=Number(s.width), h=Number(s.height);
-    const lines=s.text.split('\n').map(line=>line.trim().replace(/\s+/g,' '));
+    const lines=s.text.split('\n').map(cleanLine);
     adjustLines(lines);
-    const source=sizes.find(row=>row[0]===ref&&row[2]===w&&row[3]===h);
-    field('sf').hidden=!source;
-    if(source){
+    const source=sizes.get(ref),matches=source?.w===w&&source?.h===h;
+    field('panel-source').hidden=!matches;
+    if(matches){
       const link=document.createElement('a');
-      link.href='https://www.sfmta.com/media/44463/download?inline#page='+source[4];
+      link.href=source.url;
       link.target='_blank';link.rel='noopener';
-      link.textContent='SFMTA '+source[0]+' · source PDF, page '+source[4];
-      field('sf').replaceChildren(link,' · Panel dimensions only.');
+      link.textContent=source.source;
+      field('panel-source').replaceChildren(link,' · Panel dimensions only.');
     }else ref=s.ref='';
     panel.value=ref||w+' × '+h;
     if(panel.selectedIndex<0)panel.selectedIndex=0;
@@ -446,15 +572,24 @@
     field('retry').hidden=!failed;
     if(outlineMode&&!alphabets&&!failed)fetchLetters();
     const alphabet=outlineMode&&alphabets?.[s.font];
-    const formatted=lines.map(line=>{
+    const formatLine=line=>{
       const row=s.caps?line.toUpperCase():line;
       return outlineMode?row.replaceAll('–','-'):row;
+    };
+    const formatted=lines.map(formatLine);
+    const badMix=lines.findIndex((line,i)=>styles[i]?.mixed&&!validMixedLine(line,styles[i].mixed,styles[i].height));
+    const mixedRuns=lines.map((line,i)=>{
+      const mix=styles[i]?.mixed;
+      return mix&&badMix===-1?lineParts(line,mix.split).map((part,j)=>({value:formatLine(part),series:j?mix.second:mix.first})):null;
     });
-    const missing=alphabet?[...new Set([...formatted.join('')].filter(c=>c!==' '&&!Object.hasOwn(alphabet.letters,c)))]:[];
-    const invalidExactHeight=outlineMode&&[...field('lines').querySelectorAll('input')].some(input=>input.value&&!input.validity.valid);
+    const missing=alphabet?[...new Set(formatted.flatMap((value,i)=>(mixedRuns[i]||[{value,series:s.font}]).flatMap(run=>
+      [...run.value].filter(c=>c!==' '&&!Object.hasOwn(alphabets[run.series].letters,c)))))]:[];
+    const invalidExactHeight=outlineMode&&lines.some((_,i)=>styles[i]?.height!=null&&!validCapHeight(styles[i].height));
+    const heightHint='Enter a height from 0.5 to 24 in as a quarter-inch decimal or a fraction such as 8/3.';
     const problem=outlineMode&&!alphabet?(failed?'Lettering unavailable. Retry lettering.':'Loading FHWA lettering…'):
+      badMix!==-1?'Line '+(badMix+1)+' needs a split, both series and a 0–144 in gap. '+heightHint:
       missing.length?'Unsupported characters: '+missing.join(' ')+' · Edit the text.':
-      invalidExactHeight?'Use FHWA letter heights from 0.5 to 24 inches in quarter-inch steps.':
+      invalidExactHeight?heightHint:
       !s.radius||!field('radius').validity.valid||+s.radius>Math.min(w,h)/2?'Use a radius up to half the short edge, maximum 12 inches.':!s.margin||!s.spacing||!field('margin').validity.valid||!field('spacing').validity.valid?'Use 6–30% margins and 50–100% spacing in 5% steps.':!lines.some(Boolean)?'Enter sign text.':lines.length>8?'Use up to eight lines.':
       lines.some(line=>line.length>80)?'Use up to 80 characters per line.':
       !w||!h||!field('width').validity.valid||!field('height').validity.valid?'Use 6–144 inches in quarter-inch steps.':'';
@@ -477,8 +612,8 @@
     }
     const svg=svgNode('svg',{viewBox:'0 0 '+w+' '+h,width:w+'in',height:h+'in',role:'img','aria-label':'Custom panel, not an SHS layout. '+lines.join(' ')});
     svg.append(svgNode('title',{},'Custom panel · Not an SHS layout · Check before use'),svgNode('rect',{width:w,height:h,rx:+s.radius,fill:background}));
-    const inset=unit*.045;
-    if(s.border)svg.append(svgNode('rect',{x:inset,y:inset,rx:Math.max(0,s.radius-inset),width:w-2*inset,height:h-2*inset,stroke:ink,'stroke-width':unit*.022,fill:'none'}));
+    const inset=unit*.045,borderWidth=unit*.022;
+    if(s.border)svg.append(svgNode('rect',{x:inset,y:inset,rx:Math.max(0,s.radius-inset),width:w-2*inset,height:h-2*inset,stroke:ink,'stroke-width':borderWidth,fill:'none'}));
     if(!outlineMode)measure.font=s.font+' 100px Arial, sans-serif';
     let cursor=margin+(h-2*margin)*(1-s.spacing/100)/2;
     const rows=[];
@@ -487,9 +622,13 @@
       const room=weights[i]*rowHeight*s.spacing/100,y=cursor+room/2;
       cursor+=room;
       if(!value)return;
+      if(mixedRuns[i]){
+        rows.push({...plotMixedLetters(svg,svgNode,mixedRuns[i],styles[i],ink,w,margin,room,y),line:i+1,mixed:true});
+        return;
+      }
       const align=styles[i]?.align||'middle';
       if(alphabet){
-        const row=plotLetters(svg,svgNode,alphabet,value,ink,align,w,margin,room,y,(styles[i]?.scale||100)*s.scale/10000,s.font,styles[i]?.height);
+        const row=plotLetters(svg,svgNode,alphabet,value,ink,align,w,margin,room,y,(styles[i]?.scale||100)*s.scale/10000,s.font,capHeight(styles[i]?.height));
         row.line=i+1;rows.push(row);
         return;
       }
@@ -503,7 +642,8 @@
     });
     const overflow=rows.find(row=>row.fits===false);
     if(overflow){
-      stage.textContent='Line '+overflow.line+' at '+overflow.height+' in does not fit this panel. Reduce its exact letter height or use Auto.';
+      stage.textContent='Line '+overflow.line+' at '+overflow.height+' in does not fit this panel. '+
+        (overflow.mixed?'Reduce either run height or the gap.':'Reduce its exact letter height or use Auto.');
       status.textContent=stage.textContent;
       field('print').disabled=field('save').disabled=true;
       buttons.forEach(button=>button.disabled=true);
@@ -520,7 +660,7 @@
       measureGuides();
     }
     field('size').textContent=w+' × '+h+' in';
-    design={w,h,rows,radius:+s.radius,inset:s.border?inset:0,svg:new XMLSerializer().serializeToString(svg),name:'SDS-custom-panel'};
+    design={w,h,rows,radius:+s.radius,inset:s.border?inset:0,borderWidth,svg:new XMLSerializer().serializeToString(svg),name:'SDS-custom-panel'};
     summary();
   }
 
@@ -569,13 +709,14 @@
       return result;
     }
     let model='';
-    faces.forEach(({w,h,inset,rows,radius,label,art},i)=>{
+    faces.forEach(({w,h,inset,borderWidth,rows,radius,label,art},i)=>{
       const x0=i%columns*cellWidth,y0=Math.floor(i/columns)*cellHeight+(sheet?6:0);
-      const outline=d=>{
+      const outline=(d,strokeWidth=0)=>{
         const r=Math.max(0,radius-d), x=w-d, y=h-d, q=Math.SQRT2-1;
         const points=r?[[d+r,d],[x-r,d,q],[x,d+r],[x,y-r,q],[x-r,y],[d+r,y,q],[d,y-r],[d,d+r,q]]:[[d,d],[x,d],[x,y],[d,y]];
         const unique=points.filter(([a,b],i)=>{const next=points[(i+1)%points.length];return a!==next[0]||b!==next[1];});
-        return entity('LWPOLYLINE','P-SIGN','AcDbPolyline',90,unique.length,70,1,...unique.flatMap(([a,b,bulge])=>[10,x0+a,20,y0+b,42,bulge||0]));
+        const widthTag=strokeWidth?[43,strokeWidth]:[];
+        return entity('LWPOLYLINE','P-SIGN','AcDbPolyline',90,unique.length,70,1,...widthTag,...unique.flatMap(([a,b,bulge])=>[10,x0+a,20,y0+b,42,bulge||0]));
       };
       if(art){
         // Official SHS face outlines, already in inches with Y down from the top edge.
@@ -586,10 +727,10 @@
           for(let j=0;j<loop.length;j+=2)points.push(10,round(x0+loop[j]),20,round(y0+h-loop[j+1]));
           model+=entity('LWPOLYLINE','P-SIGN','AcDbPolyline',90,loop.length/2,70,1,...points);
         }
-      }else model+=outline(0)+(inset?outline(inset):'');
+      }else model+=outline(0)+(inset?outline(inset,borderWidth):'');
       for(const row of rows){
         if(row.contours){
-          model+=letterLoops(row.contours,x0,y0,h);
+          for(const contour of row.contours)model+=letterLoops(contour,x0,y0,h);
           continue;
         }
         const value=encode(row.value);
@@ -759,12 +900,23 @@
         count+=entry.quantity;total+=each*entry.quantity;
         continue;
       }
-      const words=s.text.split('\n').map(str=>str.trim().replace(/\s+/g,' ')).join(' / ');
+      const lines=s.text.split('\n').map(cleanLine);
+      const words=lines.join(' / ');
       const basic=['400','700'].includes(s.font);
       const legend=s.caps?words.toUpperCase():words;
+      const sizeSource=sizes.get(s.ref);
+      const lettering=[...new Set(lines.flatMap((line,i)=>{
+        if(!line)return [];
+        const style=s.styles?.[i],mix=style?.mixed;
+        if(!mix)return ['FHWA '+s.font];
+        const pair=[style.height,mix.secondHeight];
+        const heights=mix.secondHeight===undefined?style.height:pair.join(pair.some(value=>typeof value==='string')?' / ':'/');
+        const alignment=mix.verticalAlignment==='cap-top'?' · cap tops aligned':mix.secondHeight===undefined?'':' · baselines aligned';
+        return ['FHWA '+mix.first+' + '+mix.second+' · '+heights+' in · '+mix.gap+' in gap'+alignment];
+      }))].join('; ');
       rows.push([entry.name,entry.type,basic?legend:legend.replaceAll('–','-'),+s.width,+s.height,entry.quantity,
-        round(each),round(each*entry.quantity),s.color,'FHWA '+s.font,
-        s.ref?'SFMTA '+s.ref:'','Custom panel, not an SHS layout']);
+        round(each),round(each*entry.quantity),s.color,lettering,
+        sizeSource?.scheduleSource||sizeSource?.source||'','Custom panel, not an SHS layout']);
       count+=entry.quantity;total+=each*entry.quantity;
     }
     rows.push(['Project total','','','','',count,'',round(total),'','','','Nominal rectangular area']);
@@ -797,15 +949,18 @@
       ||!Number.isInteger(entry.quantity)||entry.quantity<1||entry.quantity>9999
       ||typeof entry.type!=='string'||!Object.hasOwn(templates,entry.type)
       ||typeof s.text!=='string'||!s.text.trim()||s.text.length>400||/[\x00-\x08\x0b-\x1f]/.test(s.text)
-      ||s.text.split('\n').length>8||s.text.split('\n').some(line=>line.trim().replace(/\s+/g,' ').length>80))throw Error();
+      ||s.text.split('\n').length>8||s.text.split('\n').some(line=>cleanLine(line).length>80))throw Error();
     s.radius??='0';
     if(+s.radius>Math.min(+s.width,+s.height)/2)throw Error();
     const fhwa=!['400','700'].includes(s.font);
-    if(s.styles!==undefined&&(!Array.isArray(s.styles)||s.styles.length>8||s.styles.some(o=>o!==null&&(
+    const lines=s.text.split('\n').map(cleanLine);
+    if(s.styles!==undefined&&(!Array.isArray(s.styles)||s.styles.length>8||s.styles.some((o,i)=>o!==null&&(
       !['middle','start','end'].includes(o.align)||![50,60,70,80,90,100].includes(o.scale)||
-      (fhwa&&o.height!==undefined&&o.height!==null&&(!Number.isFinite(o.height)||o.height<.5||o.height>24||o.height*4%1))
+      (fhwa&&o.height!==undefined&&o.height!==null&&!validCapHeight(o.height))||
+      (o.mixed!==undefined&&(!lines[i]||!validMixedLine(lines[i],o.mixed,o.height)))
     ))))throw Error();
-    if(s.ref&&!sizes.some(([code,,w,h])=>code===s.ref&&w===+s.width&&h===+s.height))throw Error();
+    const sizeReference=sizes.get(s.ref);
+    if(s.ref&&(sizeReference?.w!==+s.width||sizeReference?.h!==+s.height))throw Error();
     for(const key of settings){
       const control=field(key).cloneNode(true);
       if(control.type==='checkbox'){

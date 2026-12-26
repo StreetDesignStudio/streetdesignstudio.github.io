@@ -452,7 +452,7 @@
         // The Tools menu entry opens the sign designer in place on sign pages.
         document.querySelector('.lib-menu a[href="/signs/?editor=1"]')?.setAttribute('data-sign-editor','');
         if(path==='/signs/')bar.insertAdjacentHTML('beforeend','<a href="/guides/?west=1&amp;place=signs">'+icon('west')+'Agency signs</a>');
-        enhance('/js/sign-editor.css?v=d2f49c5a7e7a','/js/sign-editor.js?v=ff05a125cf89');
+        enhance('/js/sign-editor.css?v=3932427989fb','/js/sign-editor.js?v=35e692535380');
         enhance('/js/sign-variants.css?v=028e814883d6','/js/sign-variants.js?v=16a4703ced6b');
       }
     }
