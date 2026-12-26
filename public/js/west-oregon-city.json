@@ -1,0 +1,321 @@
+[
+  {
+    "agency": "Oregon City",
+    "state": "OR",
+    "sourceUrl": "https://orcity.org/907/Design-Standards-Drawings",
+    "category": "CAD archive",
+    "code": "OC500",
+    "title": "City Design Details · AutoCAD Archive",
+    "url": "https://orcity.org/DocumentCenter/View/3230/City-Design-Details---AutoCAD-Format-ZIP",
+    "format": "ZIP",
+    "edition": "City Design Details",
+    "keywords": [
+      "City of Oregon City",
+      "OC500",
+      "street standards",
+      "AutoCAD",
+      "DWG",
+      "ZIP"
+    ],
+    "region": "other",
+    "pdf": "https://orcity.org/DocumentCenter/View/16173/OC500---ENTIRE-SERIES---Street-Standard-Drawings",
+    "sheetHash": "0f1913778be1a26b4b170f61ae1c6665b8196e02ac704dfc493b80f297cd5227",
+    "sheetBytes": 4751912,
+    "contextNote": "The official City ZIP contains 139 DWGs. SDS indexed OC508 and OC510, revision 2. The issued 48-page OC500 PDF supplies sheet context on pages 12 and 14, respectively. Full plot, working DXF and native AutoCAD acceptance remain open for both.",
+    "cad": {
+      "format": "ZIP",
+      "url": "https://orcity.org/DocumentCenter/View/3230/City-Design-Details---AutoCAD-Format-ZIP",
+      "sha256": "a513011731b3b981af791ce5b96676da02a6d5c049157cd9e5b77c82cb755266",
+      "bytes": 39676130,
+      "version": "AC1032",
+      "note": "Two verified original City DWG members in this unchanged archive. Use their issued OC500 PDF pages for sheet context.",
+      "nativeFormats": [
+        "DWG"
+      ]
+    },
+    "members": [
+      {
+        "code": "OC508",
+        "title": "Sidewalk Detail",
+        "member": [
+          "5 - STREET/OC508_R2.DWG"
+        ],
+        "page": 12,
+        "date": "July 2026",
+        "spec": "Revision 2 · full sheet",
+        "sheetNote": "Sidewalk sections away from and adjacent to the curb, with driveway crossing references OC504 and OC505.",
+        "sha256": "93d189ed549510b2a8b5bec11e4a651ac3d8de9726f99b11e5bbfa70fda7bb07",
+        "bytes": 128361,
+        "version": "AC1032",
+        "insunits": 0,
+        "insbase": [
+          0,
+          0,
+          0
+        ],
+        "exportHold": "Working DXF and full plot withheld. The LibreDWG conversion needed six subsequent audit fixes, the independent reader failed, and the diagnostic plot differs from the issued sheet. Use the original City DWG and the paired issued PDF. Verify insertion units, scale and plot in native AutoCAD.",
+        "contextNote": "The standalone City PDF visually matches OC500 page 12. Both show 508, Sidewalk Detail and revision 2, JUL ’26. Sidewalk sections away from and adjacent to the curb, with driveway crossing references OC504 and OC505. Model space contains the sheet geometry. Layout1 contains two viewports. INSUNITS is 0 and INSBASE is 0,0,0. The external City logo is missing from the ZIP. The diagnostic model plot omits the City logo and renders dimension and leader labels larger than the issued PDF. The browser validated the embedded navigation thumbnail. Native AutoCAD open, insertion, scale, plot, round trip and repeat insertion are NOT RUN.",
+        "qa": {
+          "profile": "oregon-city-oc508-r2-v1",
+          "modelRecords": 1022,
+          "paperRecords": 2,
+          "layerCount": 15,
+          "blockDefinitionCount": 8,
+          "paperLayouts": {
+            "Layout1": {
+              "VIEWPORT": 2
+            }
+          },
+          "sheetContext": {
+            "publishedPdf": "one-page issued PDF · OC500 page 12 of 48",
+            "publishedPdfUrl": "https://orcity.org/DocumentCenter/View/16183/OC508---Sidewalk-Detail",
+            "publishedPdfSha256": "d3d0425cfccd14ef59843a6ca24e3dfc5a5d2864111fd43b0b923b1d81ae676f",
+            "publishedPdfBytes": 102341,
+            "parentPdfPage": 12,
+            "parentPdfPageMatch": "PASS_RENDERED_PAGE_PARITY",
+            "drawingSpace": "model",
+            "completePublishedApprovalTitleBlock": false,
+            "pairedPdfRequired": true,
+            "insertionReady": false,
+            "modelExtents": {
+              "minimum": [
+                -0.07015601638877023,
+                -7.028533154722034,
+                0
+              ],
+              "maximum": [
+                8.07540233432355,
+                10.55750938602384,
+                0
+              ],
+              "units": "unitless"
+            },
+            "paperViewportExtents": {
+              "minimum": [
+                0,
+                0,
+                0
+              ],
+              "maximum": [
+                12.286733238231097,
+                9.121773681576805,
+                0
+              ],
+              "units": "unitless"
+            }
+          },
+          "dependencies": {
+            "xrefs": [],
+            "images": [
+              {
+                "path": "..\\..\\..\\Logos\\coc_logoINVERTED-K.jpg",
+                "status": "MISSING_EXTERNAL"
+              }
+            ]
+          },
+          "embeddedPreview": {
+            "format": "PNG",
+            "width": 256,
+            "height": 113,
+            "bytes": 1625,
+            "sha256": "dc0e61872287cf34ce19e62e6ac8a2ba942c7d0a2468fa7708cd91cf0f5625f8",
+            "nonblank": true,
+            "status": "NAVIGATION_ONLY"
+          },
+          "headlessInspection": {
+            "status": "PASS_NON_NATIVE",
+            "decoder": "GNU LibreDWG through fp-cad-convert",
+            "auditErrors": 0,
+            "auditFixes": 6,
+            "diagnosticCount": 25
+          },
+          "independentReader": {
+            "name": "libdxfrw",
+            "status": "FAIL",
+            "message": "Conversion failed"
+          },
+          "inspectionDxf": {
+            "outputDxfVersion": "AC1032",
+            "outputBytes": 477556,
+            "sha256": "5ede61e599780ee462c2c9710c808d5234b36c7d4c7ca96d38704d99e9b3307c",
+            "auditErrors": 0,
+            "auditFixes": 6,
+            "published": false
+          },
+          "browser": {
+            "preview": "PASS_THUMBNAIL_ONLY",
+            "export": "WITHHELD",
+            "downloadMatch": "PASS_EXACT_ORIGINAL_BYTES"
+          },
+          "nativeAutoCAD": {
+            "open": "NOT RUN",
+            "insertion": "NOT RUN",
+            "scaleCheck": "NOT RUN",
+            "layerEditability": "NOT RUN",
+            "missingReferenceResolution": "NOT RUN",
+            "plot": "NOT RUN",
+            "saveReopen": "NOT RUN",
+            "roundTrip": "NOT RUN",
+            "restartRepeatInsertion": "NOT RUN"
+          }
+        }
+      },
+      {
+        "code": "OC510",
+        "title": "Standard Curb",
+        "member": [
+          "5 - STREET/OC510_R2.DWG"
+        ],
+        "page": 14,
+        "date": "July 2026",
+        "spec": "Revision 2 · full sheet",
+        "sheetNote": "Standard curb cross-section with expansion and contraction joints, drainage weepholes, and catch-basin exposure.",
+        "sha256": "b9008ad433dd6d07f7d6d089c31e8c638e7ef690268a44cdfbaf5d9766c02cf6",
+        "bytes": 145162,
+        "version": "AC1032",
+        "insunits": 0,
+        "insbase": [
+          0,
+          0,
+          0
+        ],
+        "exportHold": "Working DXF and full plot withheld. The LibreDWG conversion needed six subsequent audit fixes, the independent reader failed, and the diagnostic plot differs from the issued sheet. Use the original City DWG and the paired issued PDF. Verify insertion units, scale and plot in native AutoCAD.",
+        "contextNote": "The standalone City PDF visually matches OC500 page 14. Both show 510, Standard Curb and revision 2, JUL ’26. Standard curb cross-section with expansion and contraction joints, drainage weepholes, and catch-basin exposure. Model space contains the sheet geometry. Layout1 is empty. INSUNITS is 0 and INSBASE is 0,0,0. The external City logo is missing from the ZIP. The diagnostic model plot omits the City logo and changes lettering and note layout from the issued PDF. The browser validated the embedded navigation thumbnail. Native AutoCAD open, insertion, scale, plot, round trip and repeat insertion are NOT RUN.",
+        "qa": {
+          "profile": "oregon-city-oc510-r2-v1",
+          "modelRecords": 91,
+          "paperRecords": 0,
+          "layerCount": 19,
+          "blockDefinitionCount": 9,
+          "paperLayouts": {
+            "Layout1": {}
+          },
+          "sheetContext": {
+            "publishedPdf": "one-page issued PDF · OC500 page 14 of 48",
+            "publishedPdfUrl": "https://orcity.org/DocumentCenter/View/16185/OC510---Standard-Curb",
+            "publishedPdfSha256": "26695a48980b1cedc1b6b71974e09cf9c552bf62d37b836d2531bde7803e3920",
+            "publishedPdfBytes": 80029,
+            "parentPdfPage": 14,
+            "parentPdfPageMatch": "PASS_RENDERED_PAGE_PARITY",
+            "drawingSpace": "model",
+            "completePublishedApprovalTitleBlock": false,
+            "pairedPdfRequired": true,
+            "insertionReady": false,
+            "modelExtents": {
+              "minimum": [
+                -25.127100951102896,
+                -10.903369610682143,
+                0
+              ],
+              "maximum": [
+                9.626523777628934,
+                10.47750938531282,
+                0
+              ],
+              "units": "unitless"
+            }
+          },
+          "dependencies": {
+            "xrefs": [],
+            "images": [
+              {
+                "path": "..\\..\\..\\Logos\\coc_logoINVERTED-K.jpg",
+                "status": "MISSING_EXTERNAL"
+              }
+            ]
+          },
+          "embeddedPreview": {
+            "format": "PNG",
+            "width": 256,
+            "height": 113,
+            "bytes": 1614,
+            "sha256": "b6af3e7263a916e70a2a4aa0683d4a46297e79f3813359f7d7a5e70074151813",
+            "nonblank": true,
+            "status": "NAVIGATION_ONLY"
+          },
+          "headlessInspection": {
+            "status": "PASS_NON_NATIVE",
+            "decoder": "GNU LibreDWG through fp-cad-convert",
+            "auditErrors": 0,
+            "auditFixes": 6,
+            "diagnosticCount": 28
+          },
+          "independentReader": {
+            "name": "libdxfrw",
+            "status": "FAIL",
+            "message": "Conversion failed"
+          },
+          "inspectionDxf": {
+            "outputDxfVersion": "AC1032",
+            "outputBytes": 441590,
+            "sha256": "c7c4574838afcf96347f9eef3232b947266dcd893213bba20fbf3913b647d010",
+            "auditErrors": 0,
+            "auditFixes": 6,
+            "published": false
+          },
+          "browser": {
+            "preview": "PASS_THUMBNAIL_ONLY",
+            "export": "WITHHELD",
+            "downloadMatch": "PASS_EXACT_ORIGINAL_BYTES"
+          },
+          "nativeAutoCAD": {
+            "open": "NOT RUN",
+            "insertion": "NOT RUN",
+            "scaleCheck": "NOT RUN",
+            "layerEditability": "NOT RUN",
+            "missingReferenceResolution": "NOT RUN",
+            "plot": "NOT RUN",
+            "saveReopen": "NOT RUN",
+            "roundTrip": "NOT RUN",
+            "restartRepeatInsertion": "NOT RUN"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "agency": "Oregon City",
+    "state": "OR",
+    "sourceUrl": "https://orcity.org/907/Design-Standards-Drawings",
+    "category": "Standard plan",
+    "code": "OC508",
+    "title": "Sidewalk Detail",
+    "url": "https://orcity.org/DocumentCenter/View/16183/OC508---Sidewalk-Detail",
+    "format": "PDF",
+    "edition": "Street Standard Drawings · July 2026 · Revision 2",
+    "keywords": [
+      "sidewalk",
+      "driveway crossing",
+      "OC504",
+      "OC505"
+    ],
+    "region": "other",
+    "pdf": "https://orcity.org/DocumentCenter/View/16183/OC508---Sidewalk-Detail",
+    "sheetHash": "d3d0425cfccd14ef59843a6ca24e3dfc5a5d2864111fd43b0b923b1d81ae676f",
+    "sheetBytes": 102341,
+    "contextNote": "The standalone City PDF visually matches OC500 page 12. Both show 508, Sidewalk Detail and revision 2, JUL ’26. Sidewalk sections away from and adjacent to the curb, with driveway crossing references OC504 and OC505. The original DWG is indexed separately in the City AutoCAD archive under 5 - STREET/OC508_R2.DWG."
+  },
+  {
+    "agency": "Oregon City",
+    "state": "OR",
+    "sourceUrl": "https://orcity.org/907/Design-Standards-Drawings",
+    "category": "Standard plan",
+    "code": "OC510",
+    "title": "Standard Curb",
+    "url": "https://orcity.org/DocumentCenter/View/16185/OC510---Standard-Curb",
+    "format": "PDF",
+    "edition": "Street Standard Drawings · July 2026 · Revision 2",
+    "keywords": [
+      "standard curb",
+      "concrete curb",
+      "weep hole",
+      "drainage",
+      "catch basin"
+    ],
+    "region": "other",
+    "pdf": "https://orcity.org/DocumentCenter/View/16185/OC510---Standard-Curb",
+    "sheetHash": "26695a48980b1cedc1b6b71974e09cf9c552bf62d37b836d2531bde7803e3920",
+    "sheetBytes": 80029,
+    "contextNote": "The standalone City PDF visually matches OC500 page 14. Both show 510, Standard Curb and revision 2, JUL ’26. Standard curb cross-section with expansion and contraction joints, drainage weepholes, and catch-basin exposure. The original DWG is indexed separately in the City AutoCAD archive under 5 - STREET/OC510_R2.DWG."
+  }
+]
