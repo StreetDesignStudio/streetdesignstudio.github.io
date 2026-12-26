@@ -1,0 +1,177 @@
+;;; SDSCYCTRACK.lsp — Draw two-way protected cycle track (outer edges + dashed centerline)
+;;; Street Design Studio — Original AutoLISP Utility
+;;; Plain AutoLISP (no DCL, no Express Tools, no reactors, no ARX)
+
+(vl-load-com)
+
+(defun sds:cyct-curve-p (ent / res)
+  (and ent
+       (setq res (vl-catch-all-apply 'vlax-curve-getEndParam (list ent)))
+       (not (vl-catch-all-error-p res))
+       (numberp res)
+  )
+)
+
+(defun sds:cyct-eval-offset (ent dist off / param pt deriv dlen nx ny)
+  (setq param (vlax-curve-getParamAtDist ent dist))
+  (if (null param) (setq param (vlax-curve-getEndParam ent)))
+  (setq pt (vlax-curve-getPointAtParam ent param)
+        deriv (vlax-curve-getFirstDeriv ent param)
+        dlen (sqrt (+ (* (car deriv) (car deriv))
+                      (* (cadr deriv) (cadr deriv))
+                   )
+             )
+  )
+  (if (> dlen 1e-9)
+    (progn
+      (setq nx (/ (- (cadr deriv)) dlen)
+            ny (/ (car deriv) dlen)
+      )
+      (list (+ (car pt) (* nx off))
+            (+ (cadr pt) (* ny off))
+      )
+    )
+    (list (car pt) (cadr pt))
+  )
+)
+
+(defun sds:cyct-make-pline (pts closed-flag / dxf p)
+  (if (>= (length pts) 2)
+    (progn
+      (setq dxf (list (cons 0 "LWPOLYLINE")
+                      (cons 100 "AcDbEntity")
+                      (cons 100 "AcDbPolyline")
+                      (cons 90 (length pts))
+                      (cons 70 closed-flag)
+                )
+      )
+      (foreach p pts
+        (setq dxf (append dxf (list (list 10 (car p) (cadr p)))))
+      )
+      (entmakex dxf)
+    )
+  )
+)
+
+(defun sds:cyct-sample-offset (ent total-len off is-closed / nseg i d pts limit)
+  (setq nseg (max 24 (min 400 (fix (+ 1.0 (/ total-len 2.0)))))
+        limit (if is-closed (1- nseg) nseg)
+        i 0
+        pts nil
+  )
+  (while (<= i limit)
+    (setq d (* total-len (/ (float i) (float nseg)))
+          pts (cons (sds:cyct-eval-offset ent d off) pts)
+          i (1+ i)
+    )
+  )
+  (reverse pts)
+)
+
+(defun sds:cyct-sample-dash (ent d1 d2 / sub-n i d pt pts)
+  (setq sub-n (max 2 (min 8 (fix (+ 1.5 (/ (- d2 d1) 1.5)))))
+        i 0
+        pts nil
+  )
+  (while (<= i sub-n)
+    (setq d (+ d1 (* (- d2 d1) (/ (float i) (float sub-n))))
+          pt (vlax-curve-getPointAtDist ent d)
+    )
+    (if (null pt) (setq pt (vlax-curve-getEndPoint ent)))
+    (setq pts (cons (list (car pt) (cadr pt)) pts)
+          i (1+ i)
+    )
+  )
+  (reverse pts)
+)
+
+(defun C:SDSCYCTRACK (/ *error* old-cmdecho undo-open sel ent total-len
+                        is-closed totalW dashL gapL hw left-pts right-pts
+                        d d2 step dashes sds-undo-doc)
+  (setq sds-undo-doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (setq old-cmdecho (getvar "CMDECHO")
+        undo-open nil
+  )
+  (defun *error* (msg)
+    (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+    (if undo-open
+      (progn
+        (setq undo-open nil)
+        (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+      )
+    )
+    (if (and (= (type msg) 'STR)
+             (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*,*BREAK*"))
+        )
+      (princ (strcat "\nError: " msg))
+    )
+    (princ)
+  )
+
+  (setq sel (entsel "\nSelect cycle-track centerline curve: "))
+  (cond
+    ((not sel)
+     (princ "\nNo entity selected.")
+    )
+    ((not (sds:cyct-curve-p (setq ent (car sel))))
+     (princ "\nSelected entity is not a valid curve.")
+    )
+    (T
+     (setq total-len (vlax-curve-getDistAtParam ent (vlax-curve-getEndParam ent)))
+     (if (or (not (numberp total-len)) (<= total-len 1e-6))
+       (princ "\nSelected curve has zero length.")
+       (progn
+         (setq totalW (getreal "\nTotal cycle track width <10.0>: "))
+         (if (null totalW) (setq totalW 10.0))
+         (setq dashL (getreal "\nCenterline dash length <3.0>: "))
+         (if (null dashL) (setq dashL 3.0))
+         (setq gapL (getreal "\nCenterline gap length <9.0>: "))
+         (if (null gapL) (setq gapL 9.0))
+         (if (or (<= totalW 0.0) (<= dashL 0.0) (<= gapL 0.0))
+           (princ "\nWidth, dash length, and gap length must all be positive.")
+           (progn
+             (setq hw (* 0.5 totalW)
+                   is-closed (vlax-curve-isClosed ent)
+                   left-pts (sds:cyct-sample-offset ent total-len hw is-closed)
+                   right-pts (sds:cyct-sample-offset ent total-len (- hw) is-closed)
+                   step (+ dashL gapL)
+                   d 0.0
+                   dashes 0
+             )
+             (setvar "CMDECHO" 0)
+             (vla-StartUndoMark sds-undo-doc)
+             (setq undo-open T)
+             (sds:cyct-make-pline left-pts (if is-closed 1 0))
+             (sds:cyct-make-pline right-pts (if is-closed 1 0))
+             (while (< d total-len)
+               (setq d2 (min total-len (+ d dashL)))
+               (if (> (- d2 d) 1e-4)
+                 (progn
+                   (sds:cyct-make-pline (sds:cyct-sample-dash ent d d2) 0)
+                   (setq dashes (1+ dashes))
+                 )
+               )
+               (setq d (+ d step))
+             )
+             (if undo-open
+               (progn
+                 (setq undo-open nil)
+                 (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+               )
+             )
+             (princ (strcat "\nCreated cycle track edges and "
+                            (itoa dashes)
+                            " centerline dash(es)."
+                    )
+             )
+           )
+         )
+       )
+     )
+    )
+  )
+  (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+  (princ)
+)
+
+(princ)

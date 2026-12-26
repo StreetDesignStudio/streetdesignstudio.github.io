@@ -1,0 +1,110 @@
+;; Street Design Studio — Original AutoLISP Utility
+;; Command: SDSDASHQTY — Count individual striping dashes and total net painted length
+;; License: MIT (Street Design Studio)
+
+(vl-load-com)
+
+(defun sds:dashq-seg-length (ename / ep d)
+  (setq ep (vl-catch-all-apply 'vlax-curve-getEndParam (list ename)))
+  (if (and (not (vl-catch-all-error-p ep)) (numberp ep))
+    (progn
+      (setq d (vl-catch-all-apply 'vlax-curve-getDistAtParam (list ename ep)))
+      (if (and (not (vl-catch-all-error-p d)) (numberp d))
+        (abs (float d))
+        0.0
+      )
+    )
+    0.0
+  )
+)
+
+(defun sds:dashq-measure-all (ss / total idx ename segLen indexed)
+  (setq total (sslength ss)
+        idx 0
+        indexed nil)
+  (while (< idx total)
+    (setq ename (ssname ss idx)
+          segLen (sds:dashq-seg-length ename)
+          indexed (cons (list idx segLen) indexed)
+          idx (1+ idx))
+  )
+  indexed
+)
+
+(defun sds:dashq-sort-lengths (indexed)
+  (vl-sort indexed
+    '(lambda (a b)
+       (if (= (cadr a) (cadr b))
+         (< (car a) (car b))
+         (< (cadr a) (cadr b))
+       )
+     )
+  )
+)
+
+(defun sds:dashq-stats (ordered / cnt totalLen minLen maxLen medLen midIdx rec)
+  (setq cnt (length ordered)
+        totalLen 0.0
+        minLen (cadr (car ordered))
+        maxLen (cadr (last ordered)))
+  (foreach rec ordered
+    (setq totalLen (+ totalLen (cadr rec)))
+  )
+  (setq midIdx (/ cnt 2))
+  (if (= (rem cnt 2) 1)
+    (setq medLen (cadr (nth midIdx ordered)))
+    (setq medLen (* 0.5 (+ (cadr (nth (1- midIdx) ordered))
+                           (cadr (nth midIdx ordered)))))
+  )
+  (list cnt minLen maxLen (/ totalLen (float cnt)) medLen totalLen)
+)
+
+(defun sds:dashq-print-report (stats / cnt minL maxL avgL medL totL)
+  (setq cnt (car stats)
+        minL (cadr stats)
+        maxL (caddr stats)
+        avgL (nth 3 stats)
+        medL (nth 4 stats)
+        totL (nth 5 stats))
+  (princ "\n========================================================")
+  (princ "\n SDSDASHQTY — Striping Dash Count & Net Painted Length")
+  (princ "\n========================================================")
+  (princ (strcat "\n Dash Segment Count     : " (itoa cnt)))
+  (princ (strcat "\n Minimum Dash Length    : " (rtos minL 2 2) " LF"))
+  (princ (strcat "\n Maximum Dash Length    : " (rtos maxL 2 2) " LF"))
+  (princ (strcat "\n Average Dash Length    : " (rtos avgL 2 2) " LF"))
+  (princ (strcat "\n Median Dash Length     : " (rtos medL 2 2) " LF"))
+  (princ "\n -------------------------------------------------------")
+  (princ (strcat "\n Total Net Painted LF   : " (rtos totL 2 2) " LF"))
+  (princ "\n========================================================")
+)
+
+(defun C:SDSDASHQTY (/ *error* old-ce ss rawLens ordered stats)
+  (setq old-ce (getvar "CMDECHO"))
+  (defun *error* (msg)
+    (if old-ce (setvar "CMDECHO" old-ce))
+    (if (and msg
+             (= (type msg) 'STR)
+             (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
+      (princ (strcat "\nSDSDASHQTY error: " msg))
+    )
+    (princ)
+  )
+  (princ "\nSelect individual striping dash segments (LINE, LWPOLYLINE, ARC): ")
+  (setq ss (ssget '((0 . "LINE,LWPOLYLINE,ARC"))))
+  (cond
+    ((or (null ss) (= (sslength ss) 0))
+     (princ "\nSDSDASHQTY: No striping dash segments selected.")
+    )
+    (T
+     (setq rawLens (sds:dashq-measure-all ss)
+           ordered (sds:dashq-sort-lengths rawLens)
+           stats (sds:dashq-stats ordered))
+     (sds:dashq-print-report stats)
+    )
+  )
+  (if old-ce (setvar "CMDECHO" old-ce))
+  (princ)
+)
+
+(princ)
