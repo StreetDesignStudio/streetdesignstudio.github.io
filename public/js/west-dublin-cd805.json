@@ -1,0 +1,153 @@
+{
+  "agency": "City of Dublin",
+  "state": "CA",
+  "region": "bay",
+  "category": "Standard plan",
+  "code": "CD-805",
+  "title": "Pothole Backfilling and Resurfacing",
+  "edition": "May 16, 2019",
+  "format": "PDF",
+  "url": "https://www.dublin.ca.gov/DocumentCenter/View/20939/CD-805_Pothole-Detail#page=1",
+  "pdf": "https://www.dublin.ca.gov/DocumentCenter/View/20939/CD-805_Pothole-Detail#page=1",
+  "sourceUrl": "https://www.dublin.ca.gov/341/Standard-Plans",
+  "sheetHash": "1a047507db77f8f89fdd54eef8826919988ffc6e643b13f11579d1616b00b535",
+  "sheetBytes": 220397,
+  "keywords": [
+    "Bay Area",
+    "Alameda County",
+    "East Bay",
+    "Dublin",
+    "pothole",
+    "test pit",
+    "resurfacing",
+    "pavement restoration",
+    "CLSM",
+    "HMA",
+    "AutoCAD DWG",
+    "CD-805"
+  ],
+  "contextNote": "The City lists the paired PDF and DWG under Miscellaneous in its Standard Plans. The PDF and paper title block show CD-805, May 16, 2019 and NOT TO SCALE. The 6 in. diameter callout spans 20 model units. Verify insertion scale in AutoCAD. The PDF shows a pavement repair section and six notes with a blank approval block. The separate CD-837 index entry leads to a signed December 15, 2023 sheet whose title block reads CD-XXX. That sheet has a plan inset and a seventh note. Confirm the applicable edition with the City. Chromium matched the original DWG and its navigation thumbnail after local file selection. Working DXF, full plot and native AutoCAD acceptance remain open.",
+  "cad": {
+    "format": "DWG",
+    "url": "https://www.dublin.ca.gov/DocumentCenter/View/20938/CD-805_Pothole-Detail",
+    "sha256": "5251d243cb987810c7dac953430f3d603fe21d2de1db8079cad93e1afbe680b9",
+    "bytes": 1036757,
+    "version": "AC1032",
+    "insunits": 0,
+    "insbase": [
+      0,
+      0,
+      0
+    ],
+    "note": "Official City original companion to CD-805 dated May 16, 2019. Full unitless sheet with a NOT TO SCALE title block. Confirm the applicable edition with the City and verify geometry in a known-units AutoCAD drawing before reuse.",
+    "exportHold": "Working DXF and full plot withheld. LibreDWG produced 519 post-conversion audit fixes, the independent decoder failed, and the diagnostic plot changed fonts, hatch rendering and border weights. Use the original City DWG with its paired PDF.",
+    "qa": {
+      "profile": "dublin-cd805-2019-v1",
+      "modelRecords": 69,
+      "paperRecords": 8,
+      "layerCount": 632,
+      "paperLayouts": {
+        "Layout1": {
+          "INSERT": 1,
+          "TEXT": 4,
+          "VIEWPORT": 3
+        }
+      },
+      "entityTypes": {
+        "ACAD_PROXY_ENTITY": 1,
+        "DIMENSION": 2,
+        "HATCH": 6,
+        "LINE": 17,
+        "LWPOLYLINE": 15,
+        "MTEXT": 7,
+        "MULTILEADER": 2,
+        "SOLID": 4,
+        "TEXT": 15
+      },
+      "sheetContext": {
+        "publishedPdf": "City Standard Plans, Miscellaneous, CD-805 page 1 of 1",
+        "publishedPdfUrl": "https://www.dublin.ca.gov/DocumentCenter/View/20939/CD-805_Pothole-Detail#page=1",
+        "publishedPdfSha256": "1a047507db77f8f89fdd54eef8826919988ffc6e643b13f11579d1616b00b535",
+        "publishedPdfBytes": 220397,
+        "page": 1,
+        "sheetTotal": 1,
+        "drawingSpace": "model plus Layout1 paper",
+        "completePublishedApprovalTitleBlock": false,
+        "pairedPdfRequired": true,
+        "insertionReady": false,
+        "drawingControlCheck": {
+          "labelInches": 6,
+          "measuredModelUnits": 20,
+          "status": "SCALE_HELD",
+          "sheetScale": "NOT TO SCALE"
+        },
+        "sameTitleOtherRecord": {
+          "indexCode": "CD-837",
+          "visibleTitleBlockCode": "CD-XXX",
+          "edition": "December 15, 2023",
+          "pdf": "https://www.dublin.ca.gov/DocumentCenter/View/44902/CD--POTHOLE-BACKFILLING-AND-RESURFACING#page=1",
+          "sha256": "9ee5e8255e3f0be161552144d0f57d1a416f297bfebf18c36bed8b04b04d6f53",
+          "bytes": 248573,
+          "note": "Separate signed sheet with a plan view and seven notes. The City index links this entry as PDF."
+        }
+      },
+      "dependencies": {
+        "xrefBlocksObserved": 0,
+        "rasterDefinitionsObserved": 0,
+        "underlayDefinitionsObserved": 0,
+        "modelCivilProxyEntities": 1,
+        "nativeExternalState": "NOT RUN"
+      },
+      "embeddedPreview": {
+        "format": "PNG",
+        "width": 256,
+        "height": 110,
+        "bytes": 1671,
+        "sha256": "bd21d3dd660208206ae95a621450f2d065dd42231ed7720910347561c2a4a023",
+        "nonblank": true,
+        "status": "NAVIGATION_ONLY"
+      },
+      "headlessInspection": {
+        "status": "PASS_NON_NATIVE_WITH_LIMITS",
+        "decoder": "GNU LibreDWG through SDS worker and fp-cad-convert, one decoder family",
+        "workerLayerCount": 632,
+        "diagnosticCount": 10190,
+        "missingDictionaryReferencesInBrowserDecode": 517
+      },
+      "independentReader": {
+        "name": "libdxfrw",
+        "status": "FAIL",
+        "message": "Conversion failed, exit 1"
+      },
+      "inspectionDxf": {
+        "outputDxfVersion": "AC1032",
+        "outputBytes": 1518362,
+        "sha256": "e4b4945e4a1dc620908804092900839ef208a56891f69c881c39af33572130d3",
+        "auditErrors": 0,
+        "auditFixes": 519,
+        "published": false
+      },
+      "browser": {
+        "preview": "PASS_THUMBNAIL_ONLY",
+        "export": "WORKING_DXF_WITHHELD",
+        "downloadMatch": "PASS_EXACT_ORIGINAL_BYTES_FROM_LOCAL_FILE",
+        "alteredByteRejection": "PASS",
+        "chromium": "149.0.7827.0",
+        "officialHttpGet": "PASS_200_EXACT_ORIGINAL_BYTES",
+        "cors": "Agency response to the SDS Origin header omitted Access-Control-Allow-Origin.",
+        "directBrowserEndpoint": "UNVERIFIED. Cross-origin fetch failed with ERR_EMPTY_RESPONSE; the direct anchor did not yield a download in the local Chromium probe."
+      },
+      "nativeAutoCAD": {
+        "open": "NOT RUN",
+        "insertion": "NOT RUN",
+        "scaleCheck": "NOT RUN",
+        "layerEditability": "NOT RUN",
+        "missingReferenceResolution": "NOT RUN",
+        "plot": "NOT RUN",
+        "saveReopen": "NOT RUN",
+        "roundTrip": "NOT RUN",
+        "restartRepeatInsertion": "NOT RUN"
+      }
+    }
+  }
+}

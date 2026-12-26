@@ -16,6 +16,7 @@ const beaverton2086Data=read('west-beaverton-2086.json'),beaverton2086Evidence=J
 const washingtonCounty6111Data=read('west-washington-county-6111.json'),washingtonCounty6111Evidence=JSON.parse(washingtonCounty6111Data);
 const piercePCG11Data=read('west-pierce-pcg11.json'),piercePCG11=JSON.parse(piercePCG11Data);
 const oregonCityData=read('west-oregon-city.json'),oregonCityRows=JSON.parse(oregonCityData);
+const dublinCD805Data=read('west-dublin-cd805.json'),dublinCD805=JSON.parse(dublinCD805Data);
 const [oregonCityArchive,...oregonCitySheets]=oregonCityRows;
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const seattle500Data=read('west-seattle-500-2023.json'),seattle500=JSON.parse(seattle500Data);
@@ -25,7 +26,7 @@ const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-g
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
-  ...JSON.parse(oakData),...JSON.parse(sfpucData),washingtonCounty6111Evidence,piercePCG11,seattle500,...oregonCityRows
+  ...JSON.parse(oakData),...JSON.parse(sfpucData),washingtonCounty6111Evidence,piercePCG11,seattle500,...oregonCityRows,dublinCD805
 ];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -54,7 +55,14 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7519,'record coverage changed');
+assert.equal(rows.length,7520,'record coverage changed');
+assert.deepEqual([dublinCD805.agency,dublinCD805.code,dublinCD805.edition,dublinCD805.sheetBytes,dublinCD805.sheetHash],
+  ['City of Dublin','CD-805','May 16, 2019',220397,'1a047507db77f8f89fdd54eef8826919988ffc6e643b13f11579d1616b00b535']);
+assert.deepEqual([dublinCD805.cad.bytes,dublinCD805.cad.sha256,dublinCD805.cad.insunits,dublinCD805.cad.insbase],
+  [1036757,'5251d243cb987810c7dac953430f3d603fe21d2de1db8079cad93e1afbe680b9',0,[0,0,0]]);
+assert.equal(dublinCD805.cad.qa.inspectionDxf.published,false);
+assert.equal(dublinCD805.cad.qa.sheetContext.insertionReady,false);
+assert.ok(Object.values(dublinCD805.cad.qa.nativeAutoCAD).every(status=>status==='NOT RUN'));
 assert.deepEqual([oregonCityArchive.cad.format,oregonCityArchive.cad.bytes,oregonCityArchive.cad.sha256],[
   'ZIP',39676130,'a513011731b3b981af791ce5b96676da02a6d5c049157cd9e5b77c82cb755266'
 ]);
@@ -689,6 +697,7 @@ try{
     if(u.pathname==='/js/west-washington-county-6111.json')return r.fulfill({contentType:'application/json',body:washingtonCounty6111Data});
     if(u.pathname==='/js/west-pierce-pcg11.json')return r.fulfill({contentType:'application/json',body:piercePCG11Data});
     if(u.pathname==='/js/west-oregon-city.json')return r.fulfill({contentType:'application/json',body:oregonCityData});
+    if(u.pathname==='/js/west-dublin-cd805.json')return r.fulfill({contentType:'application/json',body:dublinCD805Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
@@ -1262,6 +1271,40 @@ try{
   assert.ok(dublinText.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · scale NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
   assert.ok(dublinText.includes('Entity inventory · 12 types'));
   await fit(320);await fit(1440);await click('Reset');
+  await search.fill('Dublin CD-805');await count(1);
+  await click('DWG files');await count(1);
+  const pothole=card.first(),potholeQA=pothole.locator('.wc-cad-qa');
+  assert.equal(await pothole.locator('a').first().getAttribute('href'),dublinCD805.pdf);
+  assert.equal(await pothole.getByText('Agency index',{exact:true}).getAttribute('href'),dublinCD805.sourceUrl);
+  assert.equal(await pothole.locator('a.wc-download').getAttribute('href'),dublinCD805.cad.url);
+  assert.match(await pothole.innerText(),/6 in\. diameter callout spans 20 model units/);
+  assert.match(await pothole.innerText(),/separate CD-837 index entry/);
+  await potholeQA.locator(':scope > summary').click();
+  assert.match(await potholeQA.innerText(),/Working DXF and full plot withheld/);
+  assert.match(await potholeQA.innerText(),/Native AutoCAD · insertion NOT RUN/);
+  if(process.env.SDS_DUBLIN_CD805_SOURCE_DIR){
+    const source=process.env.SDS_DUBLIN_CD805_SOURCE_DIR;
+    const file=pothole.getByLabel('Verify CD-805 on this device');
+    await pothole.locator('.wc-cad-qa + details > summary').click();
+    await file.setInputFiles(resolve(source,'CD-837.pdf'));
+    await pothole.getByText(/Different file or revision/).waitFor();
+    assert.equal(await pothole.getByRole('button',{name:'Inspect DWG'}).count(),0);
+    const original=resolve(source,'CD-805.dwg');
+    await file.setInputFiles(original);
+    await pothole.getByRole('button',{name:'Inspect DWG'}).click();
+    const inspector=page.locator('dialog.wc-inspector');
+    await inspector.getByText('Decoded drawing inventory',{exact:true}).waitFor({timeout:50000});
+    assert.equal(await inspector.locator('a').first().getAttribute('href'),dublinCD805.pdf);
+    assert.equal(await inspector.getByText('Working DXF',{exact:true}).count(),0);
+    await inspector.locator('p.wc-unit-check').filter({hasText:dublinCD805.cad.exportHold}).waitFor();
+    const [download]=await Promise.all([
+      page.waitForEvent('download'),inspector.getByText('Original DWG',{exact:true}).click()
+    ]);
+    assert.deepEqual(readFileSync(await download.path()),readFileSync(original));
+    await page.keyboard.press('Escape');
+    await inspector.waitFor({state:'detached'});
+  }
+  await fit(320);await fit(390);await fit(1440);await click('Reset');
   await search.fill('Beaverton 2086');await count(1);
   const beaverton2086Card=card.first(),beaverton2086Panel=beaverton2086Card.locator('.wc-cad-qa');
   assert.equal(await beaverton2086Card.locator('a').first().getAttribute('href'),beaverton2086.pdf);
@@ -1488,6 +1531,16 @@ try{
     assert.equal(await batch.getByRole('button',{name:'Inspect DWG'}).count(),0);
     await click('Clear files');
     console.log('PASS Seattle 500 Series exact local ZIP and PDF identity, SP525 original DWG and thumbnail, altered-file rejection and working DXF hold');
+  }
+  if(process.env.SDS_DUBLIN_CD805_SOURCE_DIR){
+    const source=process.env.SDS_DUBLIN_CD805_SOURCE_DIR;
+    await upload.setInputFiles([resolve(source,'CD-805.pdf'),resolve(source,'CD-837.pdf')]);
+    const match=batch.locator('li').nth(0);
+    await match.getByText(/PDF matched/).waitFor();
+    assert.equal(await match.locator('a').first().getAttribute('href'),dublinCD805.pdf);
+    assert.equal(await match.getByRole('button',{name:'Inspect DWG'}).count(),0);
+    await batch.locator('li').nth(1).getByText(/No exact match/).waitFor();
+    await click('Clear files');
   }
   const citySource=process.env.SDS_OREGON_CITY_SOURCE_DIR;
   const cityFiles=oregonCityArchive.members.map(m=>({

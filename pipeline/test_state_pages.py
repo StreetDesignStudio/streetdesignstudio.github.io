@@ -92,11 +92,11 @@ class StatePagesTests(unittest.TestCase):
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7519)
+        self.assertEqual(self.model['total_records'], 7520)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
         self.assertEqual(by_code['CA']['agency_count'], 59)
-        self.assertEqual(by_code['CA']['record_count'], 2905)
+        self.assertEqual(by_code['CA']['record_count'], 2906)
         self.assertEqual(by_code['WA']['agency_count'], 14)
         self.assertEqual(by_code['WA']['record_count'], 3187)
         self.assertEqual(by_code['OR']['agency_count'], 10)
@@ -305,6 +305,14 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn('metadata incorrectly names GSI-9', dublin)
             self.assertIn('Working DXF withheld.', dublin)
             self.assertIn('native AutoCAD insertion, scale, plot, save/reopen and round-trip are NOT RUN', dublin)
+            self.assertEqual(dublin.count('<td class="col-code">CD-805</td>'), 1)
+            for text in (
+                '/20939/CD-805_Pothole-Detail#page=1', '/20938/CD-805_Pothole-Detail',
+                'May 16, 2019', '6 in. diameter callout spans 20 model units',
+                'separate CD-837 index entry', 'CD-XXX',
+                'Working DXF, full plot and native AutoCAD acceptance remain open',
+            ):
+                self.assertIn(text, dublin)
             beaverton = (docs_root / 'states/oregon/city-of-beaverton/index.md').read_text(encoding='utf-8')
             self.assertEqual(beaverton.count('<td class="col-code">2086</td>'), 1)
             for text in (
@@ -379,7 +387,7 @@ class StatePagesTests(unittest.TestCase):
 
             result = bsp.publish_targeted(ROOT, dist, write)
             self.assertEqual(result['pages_written'], 87)
-            self.assertEqual(result['total_records'], 7519)
+            self.assertEqual(result['total_records'], 7520)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.
