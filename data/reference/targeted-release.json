@@ -1,14 +1,14 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "d5e057eecdc59bac4e8600abf3d035812763361c",
-  "purpose": "Index Sherwood S-3 with the exact City DWG, issued PDF, and cited S-4 companion notes.",
+  "baseline_commit": "563211fe7195a32f5ccf9f551c8e7fba7fb052ae",
+  "purpose": "Index Oakland GI-8 with the exact City DWG, October 2025 Appendix F page 13, and the posted approval hold.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-sherwood-s3.json",
+        "public/js/west-oakland-gi-8.json",
         "public/js/west.js"
       ]
     },
@@ -19,7 +19,7 @@
     {
       "type": "state_pages",
       "expected_pages": 91,
-      "expected_records": 7528,
+      "expected_records": 7529,
       "minimum_sidebar_pages": 0
     },
     {
@@ -29,44 +29,44 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "2f86f747fee7b5ce080ccbf31c57846f3a116633f141c88663bbce70107141a0",
-      "after": "2549565248d56c7fe6d27824847dd292085d9afe09cb9dc34fecf24513c922ba"
+      "before": "2549565248d56c7fe6d27824847dd292085d9afe09cb9dc34fecf24513c922ba",
+      "after": "eabc0efbc463f796e58d163be268af2f53f4ca9fb75fd9c1807e835509e4af2e"
     },
     "data/reference/pagefind-release.json": {
-      "before": "cad60f2c142f0ce8d4c9a5b316fcbcbf2424f8ed19721461f11f2a6049aeee27",
-      "after": "cb36b8d582db5cbfcd7b5a4b2a25d8e272d7324846d387567c1d9b1304722352"
+      "before": "cb36b8d582db5cbfcd7b5a4b2a25d8e272d7324846d387567c1d9b1304722352",
+      "after": "6be213f40a49e6c85d8a2dda5ef140a70797d0e70113d15b703bbd2d4036f4ab"
     },
     "data/reference/targeted-release.json": {
-      "before": "d91a87568e3a4d607b775bc726120a8531c53aa0441d553eabf206f0737926e3",
+      "before": "685f7a0f1ae699522d5e70fb69c13cce1d8126894c9a57e35577e09ccd5b2db9",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "eb90a17975f286635049780f5921b0a40abfa964494cdb691d98dd3d8cf62707",
-      "after": "44ebd9874e1406930e94aad9c0301106bef9f75e9645f9db757c4746613fddba"
+      "before": "44ebd9874e1406930e94aad9c0301106bef9f75e9645f9db757c4746613fddba",
+      "after": "a0d33d1fcd89061a28a6f400de584210f000dfc5028aa097808e9360ed1e7520"
     },
     "pipeline/test_state_pages.py": {
-      "before": "54be2f17785270b5076576c0647b65bb582d4256f30563178f5343311758cecc",
-      "after": "090c90aa311efa348a19a694dcee789969570f84e3dede5534af35dd92db5050"
+      "before": "090c90aa311efa348a19a694dcee789969570f84e3dede5534af35dd92db5050",
+      "after": "d6a72b3e6a65ff297ac0257140944c359462e945dcc5be39791c9421c8fe373c"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "bbe77242b229e57c7c8239bdbaa7bfa6ae852bd3f98f5c0e37496f694fad7241",
-      "after": "5dfd66506034dccb58c79edf5ee2b23bd1b7917358fcfa6ee63e964ec003d260"
+      "before": "5dfd66506034dccb58c79edf5ee2b23bd1b7917358fcfa6ee63e964ec003d260",
+      "after": "8e532c5dbdd3da98a395cc571c6f8dca9648c4fc236c282e949c841a3a3d1ffd"
     },
     "pipeline/test_west.mjs": {
-      "before": "cabb4aa71c443da85f49ccc7a47562fce42a9db9e0e7e5d57687b77ae6a5a137",
-      "after": "b1a75c694630e81437ebc351fa0d05f79fa43c824006817609d72993627e9842"
+      "before": "b1a75c694630e81437ebc351fa0d05f79fa43c824006817609d72993627e9842",
+      "after": "c7f71a7f837c285c3514f9d696980db906fde52d4d4570d80f050ad9676a0ec5"
     },
     "public/js/library.js": {
-      "before": "78b8bddecf6b363936db02a05cc09ed9255f25dc4842844c220b45c10e4895e8",
-      "after": "428f975114e0d53f83ae1c0a4a6e2f2d38964ffbe1f2d995cb5190dc70e0cd7f"
+      "before": "428f975114e0d53f83ae1c0a4a6e2f2d38964ffbe1f2d995cb5190dc70e0cd7f",
+      "after": "9ae5ef844c2741432192e55623fe795fed6fc249059984de064df8c7a68c60fe"
     },
-    "public/js/west-sherwood-s3.json": {
+    "public/js/west-oakland-gi-8.json": {
       "before": null,
-      "after": "d69e8450b63484038317db1687dbdc9d92905f9ecde8fc1c46dadbd61895446a"
+      "after": "bc363195f4928eff0703e1f314a163e66b0e8a63c66f1c2c23f75de14e5bfa5e"
     },
     "public/js/west.js": {
-      "before": "a7871d3318520d94d2fb054e4b9905c286c6a14aed3e75629a5c74571672dcde",
-      "after": "48e9ec971fc7d9453e44c5b98d50e44efdcc98601bffaaa415f7bd2b709dc372"
+      "before": "48e9ec971fc7d9453e44c5b98d50e44efdcc98601bffaaa415f7bd2b709dc372",
+      "after": "f05eaa5355e3e2d2cb68885df185cce06aaa328e8c3678c0d492c8b4ba4fe706"
     }
   },
   "source_inputs": {
@@ -90,15 +90,16 @@
     "public/js/west-seattle-500-2023.json": "1d5a8a6b27e942701359ddf3571b8a351d683cfefa5343eb4083e95614529776",
     "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
     "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
+    "public/js/west-sherwood-s3.json": "d69e8450b63484038317db1687dbdc9d92905f9ecde8fc1c46dadbd61895446a",
     "public/js/west-washington-county-6111.json": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1",
     "public/js/west-washington-county-6801.json": "7cf10006331c5f45cfdbd6ef69cc425eb3ddefdc3cec52e867924e1da0fe4e06",
     "public/js/west-wsdot-k801002.json": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec",
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "verification": {
-    "source": "Exact City archive, March 2016 one-page S-3 issued PDF, AC1024 S-3 original, and March 2016 S-4 companion notes match the reviewed source identities.",
-    "browser": "Reviewed real-file Chromium match at 390 and 1440 px, byte recovery, original DIB navigation preview and altered-file rejection.",
-    "native_autocad": "NOT RUN. Working DXF, insertion scale, full plot, layer editability, save/reopen, and round trip remain held."
+    "source": "Exact City October 2025 electronic duplicate, Appendix F page 13 of 19, and GI-8 AC1032 original from the issued City ZIP.",
+    "browser": "Reviewed Chromium checks at 390 and 1440 px for original download, original navigation PNG, mutated-byte rejection and the City approval hold.",
+    "native_autocad": "NOT RUN. The City public sheet is NOT FOR CONSTRUCTION. Approval, working DXF, full plot, scale and native insertion remain held."
   },
-  "checksum": "2374527703bd11628b6f8b39953a470781c6fc655502d0949303eeec32081f1f"
+  "checksum": "3ef86d3d484aeb22925ed06cbe6bed674e161a9381b88bec7927979107d1c865"
 }

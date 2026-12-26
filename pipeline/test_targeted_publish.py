@@ -1373,15 +1373,15 @@ class PagefindReleaseTests(unittest.TestCase):
 
     def test_production_baseline_entry_is_exactly_pinned(self):
         observed = (
-            '{"version":"1.6.0","languages":{"en":{"hash":"en_e09c417525","wasm":"e'
-            'n","page_count":2861}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
+            '{"version":"1.6.0","languages":{"en":{"hash":"en_92b62fb476","wasm":"e'
+            'n","page_count":2862}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
             '﹍","﹎","﹏","＿"]}'
         ).encode()
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         '9c6fdfafe02dfe8ffb5be82068df6a91b8e178b4d04d52fbe376b2f89540bafb')
+                         '0dc85cf62dfef230bf6a80987dd05c5d544234387ee0195d853719c7d141a9a0')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_e09c417525', 'wasm': 'en', 'page_count': 2861})
+                         {'hash': 'en_92b62fb476', 'wasm': 'en', 'page_count': 2862})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
@@ -1423,6 +1423,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-medford-cd972.json',
                 'public/js/west-lidi-curb-120.json',
                 'public/js/west-sherwood-s3.json',
+                'public/js/west-oakland-gi-8.json',
                 'public/js/west-portland-sw302.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
@@ -1488,10 +1489,11 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-medford-cd972.json': release.digest((repo / 'public/js/west-medford-cd972.json').read_bytes()),
                     'public/js/west-lidi-curb-120.json': release.digest((repo / 'public/js/west-lidi-curb-120.json').read_bytes()),
                     'public/js/west-sherwood-s3.json': release.digest((repo / 'public/js/west-sherwood-s3.json').read_bytes()),
+                    'public/js/west-oakland-gi-8.json': release.digest((repo / 'public/js/west-oakland-gi-8.json').read_bytes()),
                     'public/js/west-portland-sw302.json': release.digest((repo / 'public/js/west-portland-sw302.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 91, 'expected_records': 7528, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 91, 'expected_records': 7529, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
@@ -1513,7 +1515,10 @@ class StatePagesReleaseTests(unittest.TestCase):
                           (output / portland_bes).read_text(encoding='utf-8'))
             self.assertIn('states/oregon/oak-lodge-water-services/index.html', changed)
             self.assertIn('states/oregon/washington-county/index.html', changed)
-            self.assertIn('states/california/oakland/index.html', changed)
+            oakland_page = 'states/california/oakland/index.html'
+            self.assertIn(oakland_page, changed)
+            self.assertIn('app-f-gsi-details_10242025_final.pdf#page=13',
+                          (output / oakland_page).read_text(encoding='utf-8'))
             self.assertIn('states/california/city-of-dublin/index.html', changed)
             self.assertIn('states/california/city-of-sacramento/index.html', changed)
             self.assertIn('states/california/monterey-stormwater-education-alliance/index.html', changed)

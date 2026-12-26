@@ -92,11 +92,11 @@ class StatePagesTests(unittest.TestCase):
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7528)
+        self.assertEqual(self.model['total_records'], 7529)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
         self.assertEqual(by_code['CA']['agency_count'], 61)
-        self.assertEqual(by_code['CA']['record_count'], 2909)
+        self.assertEqual(by_code['CA']['record_count'], 2910)
         self.assertEqual(by_code['WA']['agency_count'], 14)
         self.assertEqual(by_code['WA']['record_count'], 3188)
         self.assertEqual(by_code['OR']['agency_count'], 12)
@@ -377,6 +377,15 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn('Native MicroStation open, display, edit, plot and save/reopen are NOT RUN', wsdot)
             oakland = (docs_root / 'states/california/oakland/index.md').read_text(encoding='utf-8')
             self.assertIn('>PDF<', oakland)
+            self.assertEqual(oakland.count('<td class="col-code">GSI 2025</td>'), 1)
+            for text in ('GI-8 — Bioretention Area: With Bike Lane Plan View',
+                         'app-f-gsi-details_10242025_final.pdf#page=13',
+                         'cad-files_final-gsi-details_10242025.zip',
+                         'GI-8_Bioretention Bike Lane Plan View.dwg',
+                         '<div class="state-note">NOT FOR CONSTRUCTION.', 'posted Appendix F is an electronic duplicate',
+                         'Engineering Design Manager approval line for GI-8 is blank',
+                         'directs readers to Contract Administration for the signed City standards set'):
+                self.assertIn(text, oakland)
             sacramento = (docs_root / 'states/california/city-of-sacramento/index.md').read_text(encoding='utf-8')
             self.assertIn('March 2025', sacramento)
             medford = (docs_root / 'states/oregon/city-of-medford/index.md').read_text(encoding='utf-8')
@@ -474,7 +483,7 @@ class StatePagesTests(unittest.TestCase):
 
             result = bsp.publish_targeted(ROOT, dist, write)
             self.assertEqual(result['pages_written'], 91)
-            self.assertEqual(result['total_records'], 7528)
+            self.assertEqual(result['total_records'], 7529)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.

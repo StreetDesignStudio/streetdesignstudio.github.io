@@ -31,12 +31,14 @@ const lidi120Data=read('west-lidi-curb-120.json'),lidi120=JSON.parse(lidi120Data
 const [lidi120Member]=lidi120.members;
 const sherwoodS3Data=read('west-sherwood-s3.json'),sherwoodS3=JSON.parse(sherwoodS3Data);
 const [sherwoodS3Member]=sherwoodS3.members;
+const oaklandGI8Data=read('west-oakland-gi-8.json'),oaklandGI8=JSON.parse(oaklandGI8Data);
+const [oaklandGI8Member]=oaklandGI8.members;
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
-  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3
+  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8
 ];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -65,7 +67,18 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7528,'record coverage changed');
+assert.equal(rows.length,7529,'record coverage changed');
+assert.deepEqual([oaklandGI8.agency,oaklandGI8.code,oaklandGI8Member.code,oaklandGI8Member.page,
+  oaklandGI8Member.version,oaklandGI8Member.insunits,oaklandGI8Member.insbase],[
+  'Oakland','GSI 2025','GI-8',13,'AC1032',2,[0,0,0]
+]);
+assert.equal(oaklandGI8.members.length,1);
+assert.equal(oaklandGI8Member.qa.sheetContext.constructionStatus,'NOT FOR CONSTRUCTION');
+assert.equal(oaklandGI8Member.qa.sheetContext.completePublishedApprovalTitleBlock,false);
+assert.ok(Object.values(oaklandGI8Member.qa.nativeAutoCAD).every(status=>status==='NOT RUN'));
+assert.match(oaklandGI8.contextNote,/^NOT FOR CONSTRUCTION\..*approval line for GI-8 is blank/);
+assert.match(oaklandGI8.contextNote,/directs readers to Contract Administration for the signed City standards set/);
+assert.match(oaklandGI8.cad.memberExportHold,/Working DXF and full plot withheld/);
 assert.deepEqual(rows.filter(r=>r.agency==='City of Sherwood').map(r=>r.code),['S-3']);
 assert.deepEqual([sherwoodS3.cad.sha256,sherwoodS3.cad.bytes,sherwoodS3.members.length],[
   '08895bf9c832bb64e6157c6520aefc4e640e3ffbe0ce8e22f062bc30694c27c2',3247890,1]);
@@ -384,7 +397,7 @@ assert.deepEqual([
   zipArchives.filter(r=>archiveClass(r)==='DGN').length,
   zipArchives.filter(r=>archiveClass(r)==='DWG').length,
   zipArchives.filter(r=>archiveClass(r)==='unknown').length,
-],[397,284,87,26,0],'all ZIP containers must have explicit native-format evidence');
+],[398,284,87,27,0],'all ZIP containers must have explicit native-format evidence');
 const alamedaArchive=zipArchives.find(r=>r.agency==='Alameda Countywide Clean Water Program'&&r.code==='GI 1–8');
 assert.ok(alamedaArchive?.title.includes('13 DWGs')&&alamedaArchive.sourceUrl==='https://cleanwaterprogram.org/c3-popular-files/');
 assert.equal(archiveClass(alamedaArchive),'DWG','Alameda ZIP uses its source-backed 13-DWG title');
@@ -817,6 +830,7 @@ try{
     if(u.pathname==='/js/west-medford-cd972.json')return r.fulfill({contentType:'application/json',body:medfordCD972Data});
     if(u.pathname==='/js/west-lidi-curb-120.json')return r.fulfill({contentType:'application/json',body:lidi120Data});
     if(u.pathname==='/js/west-sherwood-s3.json')return r.fulfill({contentType:'application/json',body:sherwoodS3Data});
+    if(u.pathname==='/js/west-oakland-gi-8.json')return r.fulfill({contentType:'application/json',body:oaklandGI8Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
@@ -1361,8 +1375,8 @@ try{
   }
 
   const bundles=rows.filter(r=>r.region==='bay'&&r.members?.length);
-  assert.equal(bundles.length,3);
-  assert.equal(new Set(bundles.flatMap(r=>r.members.map(m=>m.sha256))).size,125);
+  assert.equal(bundles.length,4);
+  assert.equal(new Set(bundles.flatMap(r=>r.members.map(m=>m.sha256))).size,126);
   for(const parent of bundles){
     await click('Bay Area');await click('DWG archives');
     await agency.selectOption(parent.agency);await count(1);
@@ -1803,6 +1817,58 @@ try{
   await lidiMembers.getByRole('searchbox').fill('121');
   await lidiMembers.getByText('No matching sheets in this archive.').waitFor();
   await click('Reset');
+  await click('Bay Area');await agency.selectOption(oaklandGI8.agency);await search.fill('GSI 2025');await count(1);
+  const oaklandCard=card.first();
+  const oaklandMembers=oaklandCard.locator('.wc-archive').filter({hasText:'Find a sheet'});
+  assert.equal(await oaklandCard.locator('a.wc-download').getAttribute('href'),oaklandGI8.cad.url);
+  await oaklandCard.getByText(/^NOT FOR CONSTRUCTION\. Oakland’s posted Appendix F/).waitFor();
+  await oaklandMembers.locator(':scope > summary').click();
+  assert.equal(await oaklandMembers.getByRole('link',{name:'GI-8 · '+oaklandGI8Member.title}).getAttribute('href'),oaklandGI8.pdf);
+  await oaklandMembers.getByText(/^NOT FOR CONSTRUCTION\..*approval line and revision date blank/).waitFor();
+  assert.match(await oaklandMembers.innerText(),/directs readers to Contract Administration for the signed City standards set/);
+  await fit(390);await fit(1440);
+  await click('Reset');
+  const oaklandSource=process.env.SDS_OAKLAND_GI8_SOURCE_DIR;
+  if(oaklandSource){
+    const archive=resolve(oaklandSource,'oakland-oct2025-gsi-cad.zip');
+    const pdf=resolve(oaklandSource,'oakland-oct2025-appendix-f.pdf');
+    const source=resolve(oaklandSource,'GI-8.dwg');
+    await upload.setInputFiles([archive,pdf,source]);
+    const hits=batch.locator('li');
+    await hits.nth(0).getByText(/ZIP matched/).waitFor();
+    await hits.nth(1).getByText(/PDF matched/).waitFor();
+    const hit=hits.nth(2);
+    await hit.getByText(/DWG matched/).waitFor();
+    await hit.getByRole('button',{name:'Inspect DWG'}).click();
+    const inspector=page.locator('dialog.wc-inspector');
+    await inspector.getByText('Decoded drawing inventory',{exact:true}).waitFor();
+    await inspector.getByText(/^NOT FOR CONSTRUCTION\..*approval line and revision date blank/).waitFor();
+    assert.equal(await inspector.getByRole('link',{name:'Source sheet',exact:true}).getAttribute('href'),oaklandGI8.pdf);
+    assert.equal(await inspector.getByRole('link',{name:'Source ZIP',exact:true}).getAttribute('href'),oaklandGI8.cad.url);
+    assert.equal(await inspector.getByRole('link',{name:'Working DXF',exact:true}).count(),0);
+    await inspector.getByText('Insertion base · 0, 0, 0',{exact:true}).waitFor();
+    await inspector.locator('.wc-metrics').getByText('Feet',{exact:true}).waitFor();
+    await inspector.locator('.wc-metrics').getByText('853',{exact:true}).waitFor();
+    const [original]=await Promise.all([page.waitForEvent('download'),inspector.getByRole('link',{name:'Original DWG',exact:true}).click()]);
+    assert.deepEqual(readFileSync(await original.path()),readFileSync(source));
+    const thumbnail=await inspector.locator('img').evaluate(async img=>{
+      await img.decode();
+      const bytes=await (await fetch(img.src)).arrayBuffer();
+      const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+      return [img.naturalWidth,img.naturalHeight,bytes.byteLength,Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')];
+    });
+    const {width,height,bytes,sha256}=oaklandGI8Member.qa.embeddedPreview;
+    assert.deepEqual(thumbnail,[width,height,bytes,sha256]);
+    await fit(390);await fit(1440);
+    await inspector.getByRole('button',{name:'Close'}).click();
+    const changed=readFileSync(source);
+    changed[changed.length-1]^=1;
+    await upload.setInputFiles({name:'GI-8-changed.dwg',mimeType:'application/acad',buffer:changed});
+    await batch.getByText(/No exact match/).waitFor();
+    assert.equal(await batch.getByRole('button',{name:'Inspect DWG'}).count(),0);
+    await click('Clear files');
+    console.log('PASS Oakland GI-8 exact ZIP, posted PDF, native DWG and navigation thumbnail with approval and DXF held');
+  }
   await click('Oregon');await agency.selectOption(sherwoodS3.agency);await count(1);
   const sherwoodCard=card.first();
   assert.equal(await sherwoodCard.locator('a.wc-download').getAttribute('href'),sherwoodS3.cad.url);

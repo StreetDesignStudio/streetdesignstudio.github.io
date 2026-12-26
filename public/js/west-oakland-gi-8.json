@@ -1,0 +1,128 @@
+{
+  "agency": "Oakland",
+  "code": "GSI 2025",
+  "title": "Green Stormwater Infrastructure Appendix F DWG archive",
+  "state": "CA",
+  "region": "bay",
+  "category": "CAD archive",
+  "edition": "Appendix F · October 2025",
+  "keywords": [
+    "Oakland",
+    "GSI",
+    "stormwater",
+    "bioretention",
+    "bike lane",
+    "bulbout",
+    "Appendix F"
+  ],
+  "sourceUrl": "https://www.oaklandca.gov/Community/Community-Development/Sustainability-Environment/Creeks-Watershed-and-Stormwater/Green-stormwater-infrastructure",
+  "url": "https://www.oaklandca.gov/files/assets/city/v/1/public-works/documents/watershed/app-f-gsi-details_10242025_final.pdf#page=13",
+  "pdf": "https://www.oaklandca.gov/files/assets/city/v/1/public-works/documents/watershed/app-f-gsi-details_10242025_final.pdf#page=13",
+  "format": "PDF",
+  "sheetHash": "b4e9d5040f334013fa87e81978dccb3b201500c81f97f2f236365d3b45562e5b",
+  "sheetBytes": 4233638,
+  "sourceLinks": [
+    {
+      "url": "https://www.oaklandca.gov/files/assets/city/v/1/public-works/documents/watershed/app-f-gsi-details_10242025_final.pdf",
+      "label": "Complete 19-page Appendix F PDF"
+    },
+    {
+      "url": "https://www.oaklandca.gov/files/assets/city/v/1/public-works/documents/watershed/app-f-gsi-details_10242025_final.pdf#page=12",
+      "label": "Previous sheet · GI-7"
+    },
+    {
+      "url": "https://www.oaklandca.gov/files/assets/city/v/1/public-works/documents/watershed/app-f-gsi-details_10242025_final.pdf#page=14",
+      "label": "Next sheet · GI-9"
+    }
+  ],
+  "contextNote": "NOT FOR CONSTRUCTION. Oakland’s posted Appendix F is an electronic duplicate. The Engineering Design Manager approval line for GI-8 is blank. The sheet directs readers to Contract Administration for the signed City standards set. SDS checked GI-8 in the City’s 19-DWG archive.",
+  "cad": {
+    "format": "ZIP",
+    "url": "https://www.oaklandca.gov/files/assets/city/v/1/public-works/documents/watershed/cad-files_final-gsi-details_10242025.zip",
+    "sha256": "e95b2190477138eab171ae20c252f560a16a189484f50a718f1a915400a48d41",
+    "bytes": 11232109,
+    "note": "Extract the original DWG and bundled BMP Specs.ctb. Use page 13 of Appendix F for GI-8 sheet context.",
+    "memberExportHold": "Working DXF and full plot withheld. The public sheet is marked NOT FOR CONSTRUCTION and approval is unverified. Native AutoCAD acceptance remains open."
+  },
+  "members": [
+    {
+      "code": "GI-8",
+      "title": "Bioretention Area: With Bike Lane Plan View",
+      "date": "October 2025",
+      "page": 13,
+      "member": [
+        "CAD Files_FINAL GSI Details_10242025/GI-8_Bioretention Bike Lane Plan View.dwg"
+      ],
+      "sha256": "326b9c5f7037bbd34a1d138962e9541921affc7911ae869e8960d6a9d7192c3f",
+      "bytes": 775116,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "sheetNote": "Shows a bike lane shifting onto a bulbout past separate bioretention cells, with trench drains and curb-cut connections. GI-1, GI-3B, GI-4, GI-5, GI-6A and GI-6C provide referenced context in the same PDF.",
+      "contextNote": "NOT FOR CONSTRUCTION. The October 2025 PDF leaves the Engineering Design Manager approval line and revision date blank. The sheet directs readers to Contract Administration for the signed City standards set. The original thumbnail is for navigation.",
+      "qa": {
+        "profile": "oakland-gi-8-2025-v1",
+        "modelRecords": 853,
+        "paperRecords": 26,
+        "paperLayouts": {
+          "Layout": {
+            "VIEWPORT": 2,
+            "INSERT": 1,
+            "MULTILEADER": 17,
+            "MTEXT": 3,
+            "DIMENSION": 3
+          }
+        },
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 132,
+          "bytes": 3076,
+          "sha256": "0a2e19727de401b20b3002df50aeee2b5319640cc0f3b74ad9179f28bbc4ba4e",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Oakland October 2025 GSI technical details, Appendix F page 13 of 19",
+          "drawingSpace": "model and paper",
+          "constructionStatus": "NOT FOR CONSTRUCTION",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Compare with the City’s electronic duplicate in native CAD. Approval verification requires a signed City standard."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG WASM worker",
+          "workerLayerCount": 51,
+          "missingDictionaryReferences": 541
+        },
+        "inspectionDxf": {
+          "outputDxfVersion": "AC1032",
+          "outputBytes": 1602585,
+          "sha256": "37769e51c97b337cdb17c210da9cc7aca7ef391d3be3e5233f0ee9ec54c22933",
+          "auditErrors": 0,
+          "auditFixes": 549,
+          "published": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "PASS · original DWG only",
+          "downloadMatch": "PASS · exact City ZIP member bytes"
+        }
+      }
+    }
+  ]
+}
