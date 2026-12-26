@@ -91,7 +91,7 @@ class StatePagesTests(unittest.TestCase):
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7514)
+        self.assertEqual(self.model['total_records'], 7518)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
         self.assertEqual(by_code['CA']['agency_count'], 59)
@@ -99,7 +99,7 @@ class StatePagesTests(unittest.TestCase):
         self.assertEqual(by_code['WA']['agency_count'], 14)
         self.assertEqual(by_code['WA']['record_count'], 3186)
         self.assertEqual(by_code['OR']['agency_count'], 10)
-        self.assertEqual(by_code['OR']['record_count'], 1423)
+        self.assertEqual(by_code['OR']['record_count'], 1427)
         self.assertEqual(self.model['total_agencies'], 83)
         self.assertEqual(self.model['total_pages'], 87)
 
@@ -174,16 +174,18 @@ class StatePagesTests(unittest.TestCase):
 
         oregon_city = next(a for a in by_code['OR']['agencies'] if a['name'] == 'Oregon City')
         records = {r['code']: r for c in oregon_city['categories'] for r in c['records']}
-        self.assertEqual(set(records), {'OC500', 'OC508', 'OC510'})
+        self.assertEqual(set(records), {'OC500', 'OC508', 'OC510', 'OC521', 'OC522', 'OC523', 'OC524'})
         archive = records['OC500']
         self.assertEqual((archive['category'], archive['cad']['format']), ('CAD archive', 'ZIP'))
-        self.assertEqual([m['page'] for m in archive['members']], [12, 14])
+        self.assertEqual([m['page'] for m in archive['members']], [12, 14, 24, 25, 26, 27])
         self.assertEqual([m['member'] for m in archive['members']], [
             ['5 - STREET/OC508_R2.DWG'], ['5 - STREET/OC510_R2.DWG'],
+            ['5 - STREET/OC521_R1.dwg'], ['5 - STREET/OC522_R1.dwg'],
+            ['5 - STREET/OC523.dwg'], ['5 - STREET/OC524.dwg'],
         ])
         html = bsp.render_agency_body(by_code['OR'], oregon_city)
         self.assertIn(archive['pdf'], html)
-        self.assertIn('Archive contents (2 drawings)', html)
+        self.assertIn('Archive contents (6 drawings)', html)
         for member in archive['members']:
             sheet = records[member['code']]
             self.assertEqual(sheet['format'], 'PDF')
@@ -192,6 +194,13 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn(sheet['pdf'], html)
             self.assertIn(member['member'][0], html)
             self.assertIn(f"OC500 page {member['page']}", html)
+            self.assertEqual(sheet['category'], 'Sign drawing' if member['page'] >= 24 else 'Standard plan')
+        self.assertEqual([d['record']['code'] for d in records['OC522']['_resolvedSheetDependencies']], [
+            'OC500', 'OC523', 'OC524',
+        ])
+        self.assertIn('COORDINATION REQUIRED · Series B and speed applicability', html)
+        self.assertIn('30 mph or greater', html)
+        self.assertIn(archive['pdf'] + '#page=25', html)
 
     def test_state_pages_link_their_own_mutcd_reader(self):
         states = {state['code']: state for state in self.model['states']}
@@ -370,7 +379,7 @@ class StatePagesTests(unittest.TestCase):
 
             result = bsp.publish_targeted(ROOT, dist, write)
             self.assertEqual(result['pages_written'], 87)
-            self.assertEqual(result['total_records'], 7514)
+            self.assertEqual(result['total_records'], 7518)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.

@@ -1372,20 +1372,30 @@ class PagefindReleaseTests(unittest.TestCase):
 
 
     def test_production_baseline_entry_is_exactly_pinned(self):
-        observed = ('{"version":"1.6.0","languages":{"en":{"hash":"en_14bca36e41",'
-                    '"wasm":"en","page_count":2857}},"include_characters":["_","‿","⁀",'
-                    '"⁔","︳","︴","﹍","﹎","﹏","＿"]}').encode()
+        observed = (
+            '{"version":"1.6.0","languages":{"en":{"hash":"en_a8d79a1244","wasm":"e'
+            'n","page_count":2858}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
+            '﹍","﹎","﹏","＿"]}'
+        ).encode()
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         'bef8f2cda09a05bab2077d347c5abaef8c07006f9e3217a9a54fec6a19a704ac')
+                         '9b03187901ae059b4fecffb188eaa8393db0bc8d9546b36700ec802f14f66484')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_14bca36e41', 'wasm': 'en', 'page_count': 2857})
+                         {'hash': 'en_a8d79a1244', 'wasm': 'en', 'page_count': 2858})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
 
 
 class StatePagesReleaseTests(unittest.TestCase):
+    def test_active_state_pages_release_binds_its_renderer(self):
+        project = Path(__file__).resolve().parents[1]
+        manifest = json.loads((project / release.MANIFEST).read_text())
+        if not any(operation['type'] == 'state_pages' for operation in manifest['operations']):
+            return
+        release.checked_source(project, manifest, 'pipeline/build_state_pages.py')
+        release.checked_source(project, manifest, 'pipeline/state_parity.py')
+
     def test_state_pages_operation_runs_before_pagefind_reindex(self):
         with tempfile.TemporaryDirectory(prefix='sds-targeted-states-') as tmp:
             root = Path(tmp)
@@ -1463,7 +1473,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-oregon-city.json': release.digest((repo / 'public/js/west-oregon-city.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 87, 'expected_records': 7514, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 87, 'expected_records': 7518, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }

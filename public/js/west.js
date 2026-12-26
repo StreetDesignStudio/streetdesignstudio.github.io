@@ -718,7 +718,7 @@
       if(r.guide){actions.append(link('Design guide',r.guide));body.append(make('small','Template · Adapt to site conditions before use.'))}
       if(r.localUrl)actions.prepend(link(r.cad?.sds?'View in SDS':'View sheet',r.localUrl));
       if(hasCAD(r))cadActions(r,body,actions);
-      else showContext(body,r);
+      else{showContext(body,r);showSheetDependencies(body,r);}
       // Historical references are separate from the current sheet. A
       // matching number must never make a 2026 record pass the DWG filter.
       if(r.agency==='City of Seattle'&&r.edition==='2026'&&!hasCAD(r)){
@@ -772,7 +772,7 @@
         fetch('/js/west-beaverton-2086.json?v=f789991020b7'),
         fetch('/js/west-washington-county-6111.json?v=63bb5babe507'),
         fetch('/js/west-pierce-pcg11.json?v=1842f4edaaf8'),
-        fetch('/js/west-oregon-city.json?v=9c415b889ba5')
+        fetch('/js/west-oregon-city.json?v=f7403c5022a3')
       ]);
       if(![res,oak,sfpuc,seattle,portlandSW305,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,oregonCity].every(response=>response.ok))throw Error();
       const [baseRows,oakRows,sfpucRows,evidence,portlandEvidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence,washingtonCounty6111Evidence,piercePCG11Evidence,oregonCityRows]=await Promise.all([

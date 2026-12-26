@@ -1,52 +1,92 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "8d33624968ba5277040ddd910eb01b42e739e67c",
-  "purpose": "Match batch and existing-project schedule dimensions to the Sign Editor preview and CAD exporter. Reject unsupported rows before changing a batch.",
+  "baseline_commit": "7aa6c60e1d9aace87a215b333eaef14d029083d9",
+  "purpose": "Add four verified Oregon City street-name, hardware, and signing-note DWGs to the original OC500 ZIP catalog. Link exact issued standalone PDFs and parent pages and retain the lettering, speed selection, full plot, DXF, and AutoCAD holds.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/sign-editor.js"
+        "public/js/west-oregon-city.json",
+        "public/js/west.js"
       ]
     },
     {
       "type": "text_replacements",
       "source": "data/reference/library-nav-versions.json"
+    },
+    {
+      "type": "state_pages",
+      "expected_pages": 87,
+      "expected_records": 7518,
+      "minimum_sidebar_pages": 0
+    },
+    {
+      "type": "reindex_pagefind",
+      "source": "data/reference/pagefind-release.json"
     }
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "7d389a671c334121a4d8a9d493269a66e2565966a2f63d508c31e4a07b290af2",
-      "after": "4c4f40df5769de858c699918461c64cb3a082dd5f689b2d9780c6410d73ebd6f"
+      "before": "4c4f40df5769de858c699918461c64cb3a082dd5f689b2d9780c6410d73ebd6f",
+      "after": "99bf07b693a987a0137069e9d7ffca55e0ed83c3b672fe98f4d7936c274f8618"
+    },
+    "data/reference/pagefind-release.json": {
+      "before": "6db3c9fa0ce9ecd74abbfe1303f2bbfbcc5ece8c48f3f1abe9a9aa4cd90032dc",
+      "after": "dd21a0556a76941e6bcd92e049212de412b3493eed8005d435d11b0786d709cb"
     },
     "data/reference/targeted-release.json": {
-      "before": "52e1528fd40adee6b39eb8d5483a5714a30a6dd6cd587261c6c03404917595c5",
+      "before": "ecc4acc25331aee1e36a94d34e1cca2c7d2d4e6975dcaabfe2dafdb56a2a03e4",
       "after": "$manifest"
     },
-    "pipeline/test_sign_editor.mjs": {
-      "before": "030c363532c20b793b47901e9eab13477c0543003177f2695d0a816e0149e607",
-      "after": "1708e0a67d59361a4f736736663a7920fb682d9f82530069944d9b9789df31c1"
+    "pipeline/test_state_pages.py": {
+      "before": "99bf611ddad6c846a8a802639df8b62575644bb02c6bed8ba1f1eb79595135d5",
+      "after": "9d7e9096a6d1eb0118c4bedf4e18c16088db20723f3cddafcd70abc642ce7498"
+    },
+    "pipeline/test_targeted_publish.py": {
+      "before": "e2da153bc6c09396db24540ee901a95e2e4573ac528792caffacfed1a7a6ad72",
+      "after": "fe5dc44fb02a8af05d4c6471d4e5dee3c5ff1dd536a429eb64e2317172279c47"
+    },
+    "pipeline/test_west.mjs": {
+      "before": "0f583c2e3675c4824b6f62af43361efb05a1fcaabde2742bca6a7b093bf09627",
+      "after": "d4047c7554957bf1cb4ba3e9ee9cec1481fd2fb429f802aa7ded15c2a378b5bf"
     },
     "public/js/library.js": {
-      "before": "d4c90f6c280d94c6e205c1401146d787e1b69e635bef67cd6afdd27d67057662",
-      "after": "2f166ae5bd86fec38a07d6d56009e1541dd487b1a4ae83d3c537e7141ffc553e"
+      "before": "2f166ae5bd86fec38a07d6d56009e1541dd487b1a4ae83d3c537e7141ffc553e",
+      "after": "3421c712ee3b3884c1819bd30092df6caeba6d1642c1a12dacf98cfe8a51e3fe"
     },
-    "public/js/sign-editor.js": {
-      "before": "e23f84d9902f9d9327290cefe8d50e261ee57db4232a499a0d1637abc67d0364",
-      "after": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6"
+    "public/js/west-oregon-city.json": {
+      "before": "9c415b889ba50be5176bdac8fa4095a2a5063df56c86ae4b233e23addb630d11",
+      "after": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f"
+    },
+    "public/js/west.js": {
+      "before": "14460761c128fe611a20d7ff23b71916de19249ded4c10a108f0cb8f2d8fdddd",
+      "after": "f9650ca32c281dbc6f8ea9ba78e711687195a00e4f3c8e78efcfb77f0487f91f"
     }
   },
   "source_inputs": {
-    "public/js/sign-editor.css": "d2f49c5a7e7a9f8fcfb43e071f377f436bcdc907df2a9f1611f9ef1bbda5daa4",
-    "public/js/sign-official.json": "b0d81304e061dd3b1052f0324c679a5f0a56ce8b156c21cbdf6bb420aca663f3",
-    "public/js/sign-alphabets.json": "7dce3fd44a239ec1e14b4ad92f1d6ce18a796f4b425ee0b14c0059d8eca3fabd",
-    "public/cad-legend/template.dxf.in": "0852b9291fc8abf5c1c51ddee329db941d9178e49470734a394a7068677687cc"
+    "package-lock.json": "ff70cb6941195db45d758c43aa6e17c6430bbd01f9b2b53a17b784e1f7c2af34",
+    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
+    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
+    "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
+    "public/js/west-beaverton-2086.json": "f789991020b79b7b8938c11002bd45a90412618ef7718941f88696b88762dfc1",
+    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
+    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
+    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
+    "public/js/west-washington-county-6111.json": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1",
+    "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44",
+    "public/js/west-wsdot-k801002.json": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec",
+    "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
+    "public/js/sign-editor.js": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6",
+    "pipeline/build_state_pages.py": "c8c278b3121bdd254a0e13fc9b3371ac5a6e16f193594ad974ab964743807a59",
+    "pipeline/state_parity.py": "a5d48eb5a663a178979833651539bda80be6f134726b9e72a7b29fd682c1be32"
   },
   "verification": {
-    "browser": "Chromium 149 verifies an unvisited guide-sign row at 117 by 18 inches in the picker, schedule and set DXF, and a 42.75 sq ft project area. Unsupported lettering rejects the whole pasted batch. Stale version 2 project widths are remeasured.",
-    "native_autocad": "NOT RUN. Source CAD writer, drawing template and official face and lettering assets are unchanged."
+    "agency": "Oregon City OC521 and OC522 revision 1, plus OC523 and OC524. Standalone PDFs match the issued OC500 set at pages 24–27. Prior OC508/510 native members remain byte-identical.",
+    "browser": "Chromium 149 passed exact source recovery, original navigation thumbnails and mutation rejection for four newly indexed members. Both existing detail members’ identities and the single ZIP save key remain intact.",
+    "native_autocad": "NOT RUN. Full diagnostic plots and the derived DXFs remain held. The issued Series B lettering and OC522 speed applicability are unresolved for automatic selection."
   },
-  "checksum": "b7a903e38c67baa88497f862618594b71eaf0e05d4c8609297095aded1a35c8c"
+  "checksum": "35e127db0163debfd7a8610e23788c06a53bc3456f26d25406a32daf756e066a"
 }
