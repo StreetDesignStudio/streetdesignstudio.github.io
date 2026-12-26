@@ -21,6 +21,7 @@ const piercePCG12Data=read('west-pierce-pcg12.json'),piercePCG12=JSON.parse(pier
 const oregonCityData=read('west-oregon-city.json'),oregonCityRows=JSON.parse(oregonCityData);
 const sbmwdW63Data=read('west-sbmwd-w63.json'),sbmwdW63Rows=JSON.parse(sbmwdW63Data);
 const dublinCD805Data=read('west-dublin-cd805.json'),dublinCD805=JSON.parse(dublinCD805Data);
+const medfordCD972Data=read('west-medford-cd972.json'),medfordCD972=JSON.parse(medfordCD972Data);
 const [oregonCityArchive,...oregonCitySheets]=oregonCityRows;
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const seattle500Data=read('west-seattle-500-2023.json'),seattle500=JSON.parse(seattle500Data);
@@ -30,7 +31,7 @@ const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-g
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
-  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801
+  ...JSON.parse(oakData),...JSON.parse(sfpucData),portlandSW302,washingtonCounty6111Evidence,piercePCG11,piercePCG12,seattle500,...oregonCityRows,dublinCD805,...sbmwdW63Rows,washingtonCounty6801,medfordCD972
 ];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -59,7 +60,27 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7525,'record coverage changed');
+assert.equal(rows.length,7526,'record coverage changed');
+assert.deepEqual(rows.filter(r=>r.agency==='City of Medford').map(r=>r.code),['CD972']);
+assert.deepEqual([medfordCD972.sheetHash,medfordCD972.sheetBytes,medfordCD972.cad.format,medfordCD972.cad.sha256,medfordCD972.cad.bytes],[
+  '7325059a4d81a12acea1fbdf1eade9b33c426b4fa77bc0245fa2688e2fd00f2d',237727,'ZIP',
+  'f944a74369c4b7f7a2c4db162e7bee0e9dec7cb5360ace2831f1e4e7c67e80a2',4852946
+]);
+assert.equal(medfordCD972.members.length,1);
+const [medfordOriginal]=medfordCD972.members;
+assert.equal(medfordCD972.edition,'City Standard Drawings · revised January 2022');
+assert.equal(medfordOriginal.date,'Issued September 27, 2005');
+assert.deepEqual([medfordOriginal.code,medfordOriginal.page,medfordOriginal.member,medfordOriginal.sha256,
+  medfordOriginal.bytes,medfordOriginal.insunits,medfordOriginal.insbase],[
+  'CD972',1,['2022 CAD/CD972.dwg'],'5c27848bc298d36c3403b423e612b363b330c959c1a032da8b00331597641085',
+  220169,2,[0,0,0]
+]);
+assert.equal(medfordOriginal.qa.sheetContext.publishedPdfUrl,medfordCD972.pdf);
+assert.deepEqual([medfordOriginal.qa.sheetContext.issueDate,medfordOriginal.qa.sheetContext.revisionDate],
+  ['2005-09-27','2022-01']);
+assert.equal(medfordOriginal.qa.sheetContext.insertionReady,false);
+assert.ok(Object.values(medfordOriginal.qa.nativeAutoCAD).every(status=>status==='NOT RUN'));
+assert.match(medfordCD972.cad.memberExportHold,/Working DXF and full plot withheld/);
 assert.deepEqual(sbmwdW63Rows.map(r=>[r.code,r.sheetBytes,r.cad.bytes,r.cad.version,r.cad.insunits,r.cad.insbase]),[
   ['W6.3-1',238386,250896,'AC1032',2,[0,0,0]],
   ['W6.3-2',232972,214469,'AC1032',2,[0,0,0]]
@@ -337,7 +358,7 @@ assert.deepEqual([
   zipArchives.filter(r=>archiveClass(r)==='DGN').length,
   zipArchives.filter(r=>archiveClass(r)==='DWG').length,
   zipArchives.filter(r=>archiveClass(r)==='unknown').length,
-],[394,284,87,23,0],'all ZIP containers must have explicit native-format evidence');
+],[395,284,87,24,0],'all ZIP containers must have explicit native-format evidence');
 const alamedaArchive=zipArchives.find(r=>r.agency==='Alameda Countywide Clean Water Program'&&r.code==='GI 1–8');
 assert.ok(alamedaArchive?.title.includes('13 DWGs')&&alamedaArchive.sourceUrl==='https://cleanwaterprogram.org/c3-popular-files/');
 assert.equal(archiveClass(alamedaArchive),'DWG','Alameda ZIP uses its source-backed 13-DWG title');
@@ -767,6 +788,7 @@ try{
     if(u.pathname==='/js/west-oregon-city.json')return r.fulfill({contentType:'application/json',body:oregonCityData});
     if(u.pathname==='/js/west-sbmwd-w63.json')return r.fulfill({contentType:'application/json',body:sbmwdW63Data});
     if(u.pathname==='/js/west-dublin-cd805.json')return r.fulfill({contentType:'application/json',body:dublinCD805Data});
+    if(u.pathname==='/js/west-medford-cd972.json')return r.fulfill({contentType:'application/json',body:medfordCD972Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
@@ -1693,6 +1715,50 @@ try{
   assert.ok(await batch.getByRole('button',{name:/Save matches/}).isDisabled());
   await click('Clear files');
   assert.equal(await batch.locator('li').count(),0);
+  const medfordSource=process.env.SDS_MEDFORD_CD972_SOURCE_DIR;
+  if(medfordSource){
+    const archive=resolve(medfordSource,'standard-drawings.zip');
+    const pdf=resolve(medfordSource,'CD972.pdf');
+    const source=resolve(medfordSource,'CD972.dwg');
+    const discontinued=resolve(medfordSource,'CD973.pdf');
+    await upload.setInputFiles([archive,pdf,source,discontinued]);
+    const hits=batch.locator('li');
+    await hits.nth(0).getByText(/ZIP matched/).waitFor();
+    await hits.nth(1).getByText(/PDF matched/).waitFor();
+    await hits.nth(3).getByText(/No exact match/).waitFor();
+    const hit=hits.nth(2);
+    await hit.getByText(/DWG matched/).waitFor();
+    assert.equal(await hit.getByRole('link',{name:'Source ZIP'}).getAttribute('href'),medfordCD972.cad.url);
+    await batch.getByRole('button',{name:'Save matches (1)',exact:true}).waitFor();
+    await hit.getByRole('button',{name:'Inspect DWG'}).click();
+    const inspector=page.locator('dialog.wc-inspector');
+    await inspector.getByText('Decoded drawing inventory',{exact:true}).waitFor();
+    await inspector.getByText(/Issued September 27, 2005.*revised January 2022/).waitFor();
+    assert.equal(await inspector.getByRole('link',{name:'Source sheet',exact:true}).getAttribute('href'),medfordCD972.pdf);
+    assert.equal(await inspector.getByRole('link',{name:'Source ZIP',exact:true}).getAttribute('href'),medfordCD972.cad.url);
+    assert.equal(await inspector.getByRole('link',{name:'Working DXF',exact:true}).count(),0);
+    await inspector.getByText('Insertion base · 0, 0, 0',{exact:true}).waitFor();
+    await inspector.locator('.wc-metrics').getByText('Feet',{exact:true}).waitFor();
+    await inspector.locator('.wc-metrics').getByText('314',{exact:true}).waitFor();
+    const [original]=await Promise.all([page.waitForEvent('download'),inspector.getByRole('link',{name:'Original DWG',exact:true}).click()]);
+    assert.deepEqual(readFileSync(await original.path()),readFileSync(source));
+    const thumbnail=await inspector.locator('img').evaluate(async img=>{
+      await img.decode();
+      const bytes=await (await fetch(img.src)).arrayBuffer();
+      const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+      return [img.naturalWidth,img.naturalHeight,bytes.byteLength,Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')];
+    });
+    const {width,height,bytes,sha256}=medfordOriginal.qa.embeddedPreview;
+    assert.deepEqual(thumbnail,[width,height,bytes,sha256]);
+    await inspector.getByRole('button',{name:'Close'}).click();
+    const changed=readFileSync(source);
+    changed[changed.length-1]^=1;
+    await upload.setInputFiles({name:'CD972-changed.dwg',mimeType:'application/acad',buffer:changed});
+    await batch.getByText(/No exact match/).waitFor();
+    assert.equal(await batch.getByRole('button',{name:'Inspect DWG'}).count(),0);
+    await click('Clear files');
+    console.log('PASS Medford CD972 verified archive, issued PDF, original DWG and thumbnail with DXF held');
+  }
   const seattleSource=process.env.SDS_SEATTLE_500_SOURCE_DIR;
   if(seattleSource){
     const archive=resolve(seattleSource,'Seattle-2023-500.zip');

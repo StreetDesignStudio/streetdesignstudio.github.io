@@ -1,14 +1,14 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "359f38efdf2dfe648549856db5a8e577a92bb1af",
-  "purpose": "Index Washington County’s July 1, 2026 RRFB standard 6801 with the official issued PDF and original DWG, separate related mounting PDFs, and retained native CAD holds.",
+  "baseline_commit": "9e42da4e32402be0a8a50f3f5b580799d0cfd920",
+  "purpose": "Index Medford CD972 with the exact original DWG archive member, paired issued City sheet, and documented CAD holds.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-washington-county-6801.json",
+        "public/js/west-medford-cd972.json",
         "public/js/west.js"
       ]
     },
@@ -18,8 +18,8 @@
     },
     {
       "type": "state_pages",
-      "expected_pages": 88,
-      "expected_records": 7525,
+      "expected_pages": 89,
+      "expected_records": 7526,
       "minimum_sidebar_pages": 0
     },
     {
@@ -29,44 +29,44 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "f27081ef72d993f2c93174206462730d7e216425b24840afa4cfa28af27fe2b8",
-      "after": "c2418fb777abdfa11645ff3e4f8bc7d144817c2b6dc5237a61202c680c722c5b"
+      "before": "c2418fb777abdfa11645ff3e4f8bc7d144817c2b6dc5237a61202c680c722c5b",
+      "after": "90c5e0fe2a1203fd1e5e4906085e38714f106159c4f1b6e50701abd8d336a35c"
     },
     "data/reference/pagefind-release.json": {
-      "before": "5299ef81ee6d8ed4f15eacc2d10bf9212c913bca9d20689f94ad0272a1171f25",
-      "after": "5a405ff0f7fa3519b8b50f87eeb8c8349cbcf596fddc5d1a9566203753a54e0d"
+      "before": "5a405ff0f7fa3519b8b50f87eeb8c8349cbcf596fddc5d1a9566203753a54e0d",
+      "after": "dab8b8b1736eabcb093fc159cd4cffd3de979f545778fd83a639f41cb6e1f2aa"
     },
     "data/reference/targeted-release.json": {
-      "before": "f7cc572ad59504ecc09377da0e3e1612984625f5424f4684ffe4e91464885a77",
+      "before": "6ff4883e1f25a0fb96d86299d8a5e6e5ca1d70f3fbdb6773a090235788776809",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "59c6f559383ceeaf48ba21e4c6a68b53799db9a002694aef3593f8d9d1be7c02",
-      "after": "4043244fdb5c0b1ee8c09120294204a21547327b63fd8bf4537dc6b198390553"
+      "before": "4043244fdb5c0b1ee8c09120294204a21547327b63fd8bf4537dc6b198390553",
+      "after": "bc7c9a0bb1b00d2e8ce93c17ecef066e8796bf1da341c2df268b2bf7d2a71062"
     },
     "pipeline/test_state_pages.py": {
-      "before": "b44d24aa13ccc6ca6f730f45804bcbf05bfa7b9c81d6238920d7a285335cc32f",
-      "after": "2725106ed30a3816d723a6934877eac51cd21d635d3af0bafc2fc71aecfe5666"
+      "before": "2725106ed30a3816d723a6934877eac51cd21d635d3af0bafc2fc71aecfe5666",
+      "after": "da1172d0120e6ee8a5d67f47a387a3826624e023cfcc25a89e19f4dffb4a7075"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "81197487053c3a1be026a54edf770c681ceb9b7e5f9530e51b6b19299c309d3e",
-      "after": "e1c658f13027f85423393a9a630a2afe468345b96ad99d5d0b60553301bec2a6"
+      "before": "e1c658f13027f85423393a9a630a2afe468345b96ad99d5d0b60553301bec2a6",
+      "after": "d2b7bf8422dfa84aee10c8eb7751b1d2d18fdc16d020907d2a6df3603d7d4a51"
     },
     "pipeline/test_west.mjs": {
-      "before": "1acb3b72c53efca00510497d1c61050711fa146771205c4a56cbcf1b88a9cd44",
-      "after": "fab13e41e32af8034581d9aef36e7a94c5e965f5a1fd7bba2da55710b169d619"
+      "before": "fab13e41e32af8034581d9aef36e7a94c5e965f5a1fd7bba2da55710b169d619",
+      "after": "6f6a8c4e9d920cf65d6e89698c4cd06958fb9f3ab269e1a02a9e8678a4f3e522"
     },
     "public/js/library.js": {
-      "before": "f20716fbd62c39e4ffa260275f0593e045e24a844c8c8a564a074da2a9b531b1",
-      "after": "c209c94b15fa175e4440832e416871ad2ab0ba257341ed291b15b58664dbacd9"
+      "before": "c209c94b15fa175e4440832e416871ad2ab0ba257341ed291b15b58664dbacd9",
+      "after": "270d23a3c94a69e565925915b2c34c6d2063dc7f57e379a78842ec765afff66d"
     },
-    "public/js/west-washington-county-6801.json": {
+    "public/js/west-medford-cd972.json": {
       "before": null,
-      "after": "7cf10006331c5f45cfdbd6ef69cc425eb3ddefdc3cec52e867924e1da0fe4e06"
+      "after": "4ef76a268782450733c33771661d531a1da1bf6f25a1144ebdf6c62b27cdbafd"
     },
     "public/js/west.js": {
-      "before": "c58e2ada67ad0bf626603a065cf624dcb212be50159f3bfc6430b0e9d121f08b",
-      "after": "0933f9fb19dc65bca920be0888810e6bb5006f0d095fde52d3f5d20c4d083590"
+      "before": "0933f9fb19dc65bca920be0888810e6bb5006f0d095fde52d3f5d20c4d083590",
+      "after": "12e6b9e20329ba9d1184678865bd1f163e66b51e9fd2a7ef68e70576fb68f27c"
     }
   },
   "source_inputs": {
@@ -90,13 +90,14 @@
     "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
     "public/js/west-washington-county-6111.json": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1",
     "public/js/west-wsdot-k801002.json": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec",
-    "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
+    "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44",
+    "public/js/west-washington-county-6801.json": "7cf10006331c5f45cfdbd6ef69cc425eb3ddefdc3cec52e867924e1da0fe4e06"
   },
   "verification": {
-    "area": "One new Washington County agency record for 6801 (RRFB).",
-    "source": "County index links the exact original 6801 DWG and July 1, 2026 issued 6801 PDF. The separate 6050 and 6052 one-page County PDFs are identified by their own title blocks.",
-    "browser": "Prior actual-file Chromium recovered the original DWG and navigation thumbnail and rejected an altered byte. The 84 in. issued callout measured 2.113436 axis units in paper space.",
-    "native_autocad": "NOT RUN. Full plot, scale and working DXF held. Diagnostic omitted County logo and plot stamp and required 580 repairs. The independent decoder failed."
+    "area": "One original City of Medford CD972 drawing and its issued PDF.",
+    "source": "The City archive member and published CD972 PDF match their recorded source identities. The PDF title block records issue on September 27, 2005 and revision in January 2022.",
+    "browser": "The CD972 fixture at 390 and 1440 px recovered the original DWG and embedded navigation PNG, displayed the title-block dates, and rejected changed bytes.",
+    "native_autocad": "NOT RUN. Working DXF, plot, scale and native insertion remain held."
   },
-  "checksum": "40d4f2db2be9f9e8ab2f3a01b5e1a534fc22fe8f4f7676ca939cbf3448b416ef"
+  "checksum": "3b0625bb8b8991052ae2cff3781475120e19022f10854bdec40400736d0f11ba"
 }
