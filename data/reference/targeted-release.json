@@ -1,66 +1,92 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "e7eeebae057364d0e503a1e7770e8a68ab4b3f43",
-  "purpose": "Self-host the Albert Sans interface font on standalone BlockLab using the two licensed Fontsource 5.3.1 normal variable subsets. Keep the currently deployed CAD assets and behavior intact.",
+  "baseline_commit": "2f2df93921cae9a1a860dbeedb27d68ed171a8f6",
+  "purpose": "Publish one verified Pierce County street-name sign sheet source record with official signed parent, exact native DWG, and explicit preview, DXF and native AutoCAD limits.",
   "operations": [
-    {
-      "type": "replace_file",
-      "source": "public/blocklab/index.html",
-      "path": "blocklab/index.html",
-      "before": "7060fb0f768c5b9d6313d41a56992a6be092f8286e71b507744018cf68f84043"
-    },
     {
       "type": "copy_public",
       "paths": [
-        "public/blocklab/fonts/LICENSE",
-        "public/blocklab/fonts/albert-sans-latin-ext-wght-normal.woff2",
-        "public/blocklab/fonts/albert-sans-latin-wght-normal.woff2"
+        "public/js/library.js",
+        "public/js/west-pierce-pcg11.json",
+        "public/js/west.js"
       ]
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/library-nav-versions.json"
+    },
+    {
+      "type": "state_pages",
+      "expected_pages": 86,
+      "expected_records": 7511,
+      "minimum_sidebar_pages": 0
+    },
+    {
+      "type": "reindex_pagefind",
+      "source": "data/reference/pagefind-release.json"
     }
   ],
   "changes": {
-    "build-kit/dynamic/DYNBUILD.lsp": {
-      "before": "27693ab74cf72427eb1fbb738afa7954998ea5d9b452d8294bbac836bedc836c",
-      "after": "1863f9b0c5e69bfd2dbadb2b71a3234e89130b7ee9e7a05afae3aa930d2cbe37"
+    "data/reference/library-nav-versions.json": {
+      "before": "2f75abdcca5da2bc25853db593834c794fda21f921a3c41f1de0450894710d9a",
+      "after": "c08e6ddd9325de29e7754e038f8da9ed1bb1ad36c07182690b1a6c99ae23e9d4"
     },
-    "build-kit/dynamic/DYNBUILD.zip": {
-      "before": "0f77710c6d4a37965bc9f942de47712128feab38248aad13408c1ce1af6d694d",
-      "after": "9b3e827d811abf0e8e3d0ece0030f22757a843b92616591ab8bac990b9aaac7c"
+    "data/reference/pagefind-release.json": {
+      "before": "84c22ef2eead33e9d14a066d4018048594ba00deb44dcbbf828d8ab31bac1da8",
+      "after": "7ee86009c8cf2c00dd3a0e66fcaf6a842d7d61a5655df79c4c5ed0ced94a00af"
     },
     "data/reference/targeted-release.json": {
-      "before": "0ec7cf5a938145da54d25380683f078c255cd23289098c42980482bccf0ed8ea",
+      "before": "a0809ca217f7bcf76b6707935655398e48fec222b00c4b475370dc9d697d27f7",
       "after": "$manifest"
     },
-    "pipeline/test_library_shell.mjs": {
-      "before": "0af245812bacf834c30bff64a76251da40141a698c86b3d590b46dbc03c23579",
-      "after": "2fd6fc9871baf7f2470849044b1ae2f317c46e14c2e9d7eed2e9036d5b321d34"
+    "pipeline/build_state_pages.py": {
+      "before": "5f659ec77b6350c84949c263d59f07a94fbfcc2ed64516ead2f5ec6c545ad5c6",
+      "after": "48e5337bd9689971cd32c8d94e2d282872ea849df328b25a8cec5cabd2599966"
     },
-    "pipeline/test_sds_autolisp_runtime.py": {
-      "before": "31e9e9e0e3dab33f71f919d2c88276ddb8cabf5c80a2b543bb43682e50a5f4f6",
-      "after": "81b48520dce4522b7e19801fecc42633ccdabbdb5e9b56acc096c81b079d4aee"
+    "pipeline/test_state_pages.py": {
+      "before": "df57390f3a77b6883ac0a67029e6ba1dc10a222e40b71f463934d52b79b42eb1",
+      "after": "8750cc16df999a041d1cfca62f75d256772711b6b39bbbe8472b1628b68315b2"
     },
-    "public/blocklab/fonts/LICENSE": {
+    "pipeline/test_targeted_publish.py": {
+      "before": "556ae016331b9be701fee95eccd539121c1342eeb5bae5ca615f6cde88ddee2b",
+      "after": "39c1ffb6debec6c614c419aea92a98bd518ea4b49d0c17fa806bba02c7829148"
+    },
+    "pipeline/test_west.mjs": {
+      "before": "c184e480859c6a4fc34a3d212d6f8b7265990da5db43351efd31e381f8c6f17d",
+      "after": "1c20671bf0b9d6b61a1949eb676e0c14a3b06b6f3b66e6a7afa0245a78ac8cde"
+    },
+    "public/js/library.js": {
+      "before": "518ba593672376273c4f6484c7cfce1aacdfaaa976201c61e419c1b4f2856fcb",
+      "after": "45608aab064cf3249cb72ddff24d46659e5bf5a153106a7c34d6191b464716c1"
+    },
+    "public/js/west-pierce-pcg11.json": {
       "before": null,
-      "after": "0f39abdc3bf858f48853e1e63f1124c9660c8cd8b77d2c9a641b30bcd53f8c64"
+      "after": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828"
     },
-    "public/blocklab/fonts/albert-sans-latin-ext-wght-normal.woff2": {
-      "before": null,
-      "after": "78b26c5d5d82248eb13ceeb4e6598b1e4248851f3c8622b12d57571539486816"
-    },
-    "public/blocklab/fonts/albert-sans-latin-wght-normal.woff2": {
-      "before": null,
-      "after": "c2fb6fda415c7bf5926c15aa98f759da45cdc5ac4ac6925a72a84db4eb3862a3"
-    },
-    "public/blocklab/index.html": {
-      "before": "7060fb0f768c5b9d6313d41a56992a6be092f8286e71b507744018cf68f84043",
-      "after": "5162a43c5b46d4819cb734fc0eefcef724ccc685363590d6aac8174ba4f039e7"
+    "public/js/west.js": {
+      "before": "03096f05458718300ae77615a25a67e1eef8f047816857fab1fd5a418d834a54",
+      "after": "219150f88ca3e9ac82375493636ed8e8290d9f9de5c0eea347d75cffb4e11845"
     }
   },
-  "verification": {
-    "production_baseline": "Pages run 51500285408 deployed e7eeebae and preserved a recovery snapshot. Live BlockLab HTML matched the baseline source exactly.",
-    "font_source": "Fontsource @fontsource-variable/albert-sans 5.3.1, SIL Open Font License 1.1, https://fontsource.org/fonts/albert-sans/about.",
-    "local_browser": "The library shell test loads both same-origin BlockLab font subsets with third-party network routes blocked at 390 and 1440 pixels."
+  "source_inputs": {
+    "package-lock.json": "ff70cb6941195db45d758c43aa6e17c6430bbd01f9b2b53a17b784e1f7c2af34",
+    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
+    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
+    "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
+    "public/js/west-beaverton-2086.json": "f789991020b79b7b8938c11002bd45a90412618ef7718941f88696b88762dfc1",
+    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
+    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
+    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
+    "public/js/west-washington-county-6111.json": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1",
+    "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44",
+    "public/js/west-wsdot-k801002.json": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec"
   },
-  "checksum": "9d7dbbecc2d58d7aca98a3396c9d0642ac2779f5750a0bd7322731e3b59b8469"
+  "verification": {
+    "agency": "Pierce County signed Section G, page 1 of 9, PC.G1.1 sheet 1 of 5, March 12, 2025. See its row for file identities and companion lettering notes.",
+    "browser": "Chromium 149 local browser rendered the original embedded preview, verified the official DWG download byte-exact, and showed the working DXF hold. 117 local repository checks passed.",
+    "native_autocad": "NOT RUN. The official DWG is a unitless paper-space sheet; the signed PDF controls fabrication details. The non-native diagnostic export is withheld."
+  },
+  "checksum": "5831b988078576db11d869b159727b22605ed8b4ad8c96bfe6eb18ca61560deb"
 }

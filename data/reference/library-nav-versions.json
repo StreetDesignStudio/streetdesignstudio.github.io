@@ -1,31 +1,10 @@
 [
   {
     "paths": [
-      "index.html",
-      "signs/index.html",
-      "cad/index.html",
-      "cad/tool-palettes/index.html",
-      "signs/cad/index.html",
-      "markings/cad/index.html",
-      "signals/cad/index.html",
-      "guides/index.html",
-      "search/index.html",
-      "signs/r1-1/index.html",
-      "signs/r2-1/index.html",
-      "signs/r31ca/index.html",
-      "cad/autolisp/index.html",
-      "ca-mutcd/index.html",
-      "ca-mutcd/3b/index.html",
-      "mutcd/index.html",
-      "mutcd/3b/index.html",
-      "signs/r28ca/index.html",
-      "signs/r30ca/index.html",
-      "signs/r107ca/index.html",
-      "signs/r61ca/index.html",
-      "signs/r10-15/index.html"
+      "guides/index.html"
     ],
-    "before": "/js/library.js?v=e2a5cd612b7b",
-    "after": "/js/library.js?v=518ba5936723"
+    "before": "/js/library.js?v=518ba5936723",
+    "after": "/js/library.js?v=45608aab064c"
   }
 ]
 
