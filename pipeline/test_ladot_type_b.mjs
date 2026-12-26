@@ -75,7 +75,7 @@ function design(street,block,w){
   const row=(value,slot,baseline)=>{
     const item=pure.setLegend(slot,value,alphabet),left=w*36-item.width/2,x=left-item.minX;
     return {value,left:left/72,width:item.width/72,height:slot.cap,y:10-baseline/72,
-      contours:{letters:item.glyphs,k:item.kf/72,x:x/72,y:baseline/72}};
+      contours:[{letters:item.glyphs,k:item.kf/72,x:x/72,y:baseline/72}]};
   };
   return {code:'S-438.0-B',w,h:10,radius:0,inset:0,official:true,art:[outline.loop.map(v=>v/72)],
     rows:[row(street,streetSlot,360),row(block.toUpperCase(),blockSlot,648)]};

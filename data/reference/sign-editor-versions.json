@@ -1,0 +1,14 @@
+[
+  {
+    "path": "signs/index.html",
+    "before": "/js/library.js?v=2f166ae5bd86",
+    "after": "/js/library.js?v=10d5d94d468b",
+    "expectedCount": 1
+  },
+  {
+    "path": "signs/cad/index.html",
+    "before": "/js/library.js?v=2f166ae5bd86",
+    "after": "/js/library.js?v=10d5d94d468b",
+    "expectedCount": 1
+  }
+]

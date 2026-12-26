@@ -1,114 +1,93 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "01f9c87a3a62caa0de95f7eb1e5cfbe59a516527",
-  "purpose": "Index historical Seattle 2023 Series 400 plans 421, 422a, 422d and 422e with their exact City-issued sheets and keep the separate 2026 PDFs.",
+  "baseline_commit": "3f0cf032da97e1c798244ed4dc020f23a4f32e88",
+  "purpose": "Preserve Sign Editor CAD borders, stock attribution and independent cap heights in a mixed lettering row.",
   "operations": [
+    {
+      "type": "text_replacements",
+      "source": "data/reference/sign-editor-versions.json"
+    },
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-seattle-400-2023.json",
-        "public/js/west.js"
+        "public/js/sign-editor.css",
+        "public/js/sign-editor.js"
       ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/library-nav-versions.json"
-    },
-    {
-      "type": "state_pages",
-      "expected_pages": 91,
-      "expected_records": 7537,
-      "minimum_sidebar_pages": 0
-    },
-    {
-      "type": "reindex_pagefind",
-      "source": "data/reference/pagefind-release.json"
     }
   ],
   "changes": {
-    "data/reference/library-nav-versions.json": {
-      "before": "074c92fe384e731b828cef74c868b0b1b96b14329937b9a4b4fdb0fccb599743",
-      "after": "2aaec01274b9de33fef1d4c76abbf01679600c5ff7a744341b0a9e0746602b0c"
-    },
-    "data/reference/pagefind-release.json": {
-      "before": "26169166f30eab8afeaca2f4a1afc6e4b8f18030cb043781bd324af5b4bb032f",
-      "after": "5071a34c9d758267b10d52f160080ef5bc261caa3621002b9a850f6f29d38f74"
+    "data/reference/sign-editor-versions.json": {
+      "before": null,
+      "after": "304607759bf6d6c7fed2eee78c0ef0b1d90ac6db8f49f66d7b2fca9e2979fac2"
     },
     "data/reference/targeted-release.json": {
-      "before": "53f75aa2fcc43f967d871d4d8cabf08f716acda2d0992e1c54c38edef68fa7ad",
+      "before": "ecf0feb7a63d2e7dca8df95d39bde4573dff9a469c5b83eb8dc19e6a8ef6a9a5",
       "after": "$manifest"
     },
-    "pipeline/build_state_pages.py": {
-      "before": "ee0a8671997ed49365e6bba2d494f281bbc996a58c6226bd8941b2993540e149",
-      "after": "2a27db188c1c154a31edb1e377385e7195d374d6b471a1e7b5fc30499fdd2e20"
+    "pipeline/test_ladot_type_b.mjs": {
+      "before": "892a14aee61c93fda714683a69a601573c7171c627967a2afa893923d8361508",
+      "after": "25bfbb0cde45d005444c9c7075e544fd6c8fc39d8357958850c5be4519c8c3f2"
     },
-    "pipeline/test_state_pages.py": {
-      "before": "9c3be7a3cf0193cf20215a4aa0b2a3c584bd45f1f1582f805dcc679a901462fe",
-      "after": "a0b0a4576a07fbac161d635dee1637c99a1704d0f961509c9c469485cf548815"
-    },
-    "pipeline/test_targeted_publish.py": {
-      "before": "aa4d46e5873722326474734e482e74c7f3b5ff718ee05dcd14538b3a304bc23d",
-      "after": "e844fe1d451b9262d5080f251dd31c14aeae5272bcf7ab6d48238777fb4552de"
-    },
-    "pipeline/test_west.mjs": {
-      "before": "fccb4e26de05fe8dacf93d4081577476730ed512234e2d06226541b7123d5607",
-      "after": "30b056a422c40cb656ae022f0979d832c9fa6589e66e153635ab8be84980969d"
+    "pipeline/test_sign_editor.mjs": {
+      "before": "1708e0a67d59361a4f736736663a7920fb682d9f82530069944d9b9789df31c1",
+      "after": "b8b41161366924d1e6d7c51f7f76e67ba69a3efe8545bc30086d4ba6f9e8f72a"
     },
     "public/js/library.js": {
-      "before": "4bddf3af236c64e76cb4e4bc6c4581b4c50c6a93c102c0d1cdefbce562965919",
-      "after": "76d376e4229a7b02df40b50f9cbcc09e5a0727ae7d95b39ad913d4beb08c33f8"
+      "before": "76d376e4229a7b02df40b50f9cbcc09e5a0727ae7d95b39ad913d4beb08c33f8",
+      "after": "10d5d94d468bbc725a90edb9c70360fbb542cf230d2ef8d96c59e5a315f2bc1d"
     },
-    "public/js/west-seattle-400-2023.json": {
-      "before": null,
-      "after": "ade08e9679fb977bab24379c50f113862d104a43c634f09710ad4f3449ebf8f1"
+    "public/js/sign-editor.css": {
+      "before": "d2f49c5a7e7a9f8fcfb43e071f377f436bcdc907df2a9f1611f9ef1bbda5daa4",
+      "after": "3932427989fb5712435c8cb6966f60b8a2a6da3eb73987c1d25482326a20a53b"
     },
-    "public/js/west.js": {
-      "before": "c6481dfda44237865dc9ff16ea2f30b61acc4e23a54262a2b1eecc23d32e3324",
-      "after": "8a9621226c5c810843dc8fef9715ce226a38cf8b6b9b6bd3640bb3c6d841c394"
+    "public/js/sign-editor.js": {
+      "before": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6",
+      "after": "35e6925353800d406671eb31c36fb349f3bdce162b449172020935df39c4d3f0"
     }
   },
   "source_inputs": {
-    "package-lock.json": "ff70cb6941195db45d758c43aa6e17c6430bbd01f9b2b53a17b784e1f7c2af34",
-    "pipeline/state_parity.py": "a5d48eb5a663a178979833651539bda80be6f134726b9e72a7b29fd682c1be32",
-    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
-    "public/js/sign-editor.js": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6",
-    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
-    "public/js/west-beaverton-2086.json": "f789991020b79b7b8938c11002bd45a90412618ef7718941f88696b88762dfc1",
-    "public/js/west-beaverton-2303.json": "f121ef07cf08ebaca7b8d17cf370f6450aebf1cbf10f8ae78b36b2f5dea53d3c",
-    "public/js/west-beaverton-2304.json": "717c5508084c7276fcbe8eec11dd7b1d0a0ee7c239f5e455293cb47195b3e898",
-    "public/js/west-dublin-cd805.json": "24da06dcfb24efb6a2cc03428e5dd95990de958ccf35cd77d431ae5340b127c1",
-    "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
-    "public/js/west-lidi-curb-120.json": "6fbc53092865168a4c6dbbec4aec2e6e251e52c4952d69704b7aac560f15a135",
-    "public/js/west-medford-cd972.json": "4ef76a268782450733c33771661d531a1da1bf6f25a1144ebdf6c62b27cdbafd",
-    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
-    "public/js/west-oakland-gi-8.json": "a1e240529948353e59f88f28adfd2c72e97fcce93287069b44587c33dd422ad7",
-    "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f",
-    "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
-    "public/js/west-pierce-pcg12.json": "3ff59e8edf2d1a2847c03994009fd478c601d8c708ffe50f684d9df7364bc929",
+    "public/js/library.css": "9863c2a7f0a25192b03514d7a13396ea9155128f508c371efca65b30f4d9d6f1",
+    "public/js/sign-alphabets.json": "7dce3fd44a239ec1e14b4ad92f1d6ce18a796f4b425ee0b14c0059d8eca3fabd",
+    "public/js/sign-official.json": "b0d81304e061dd3b1052f0324c679a5f0a56ce8b156c21cbdf6bb420aca663f3",
+    "public/js/site.js": "3c50823d861edb73524b36191a76d4c3b6d7a1322c112084f7170e7a6e45c492",
     "public/js/west-pierce-pcg13-15.json": "29973ae1788a24d92183df5c62fc2a001edf7084e7e6016eff98b31618dd4dff",
     "public/js/west-pierce-section-g-supports.json": "8f6f87931e1b9525ab3a2498299ffc03564f64a1e23d8cda09ae882490429078",
-    "public/js/west-portland-sw300-series.json": "3014952f0141fa9086e590df6522a1a6d7c9fbf467078c6c541f29d658e6be2b",
-    "public/js/west-portland-sw302.json": "91ce1382ca19844d982f4827fd4fbae4cf5544985e88511bfbb8fb7f77e7c5d6",
-    "public/js/west-portland-sw304.json": "48a62bb80c01916ec51e6aa205683a605c82c9d9d1a827fc6b56b71e3be3e274",
-    "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
-    "public/js/west-sbmwd-w63.json": "ea91c3294819bb17902364cf03a3f771129a3d2ed0f57277997f7fcff69218c1",
+    "public/js/west.js": "8a9621226c5c810843dc8fef9715ce226a38cf8b6b9b6bd3640bb3c6d841c394",
+    "public/js/west-beaverton-2303.json": "f121ef07cf08ebaca7b8d17cf370f6450aebf1cbf10f8ae78b36b2f5dea53d3c",
+    "public/js/west-beaverton-2304.json": "717c5508084c7276fcbe8eec11dd7b1d0a0ee7c239f5e455293cb47195b3e898",
+    "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
+    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
+    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
+    "public/js/west-seattle-400-2023.json": "ade08e9679fb977bab24379c50f113862d104a43c634f09710ad4f3449ebf8f1",
     "public/js/west-seattle-500-2023.json": "1d5a8a6b27e942701359ddf3571b8a351d683cfefa5343eb4083e95614529776",
     "public/js/west-seattle-600-2023.json": "5f22c2d1e4c4ba9b32414a1f19c8c701a60f0bceb4a23cf4258b63846bf37259",
     "public/js/west-seattle-700-2023.json": "d49ed44ab10e897d8148becc21e36a3d7babe4b8da0170588aceded12cec1cef",
-    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
-    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
-    "public/js/west-sherwood-s3.json": "d69e8450b63484038317db1687dbdc9d92905f9ecde8fc1c46dadbd61895446a",
-    "public/js/west-washington-county-6111.json": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1",
-    "public/js/west-washington-county-6801.json": "7cf10006331c5f45cfdbd6ef69cc425eb3ddefdc3cec52e867924e1da0fe4e06",
+    "public/js/west-portland-sw302.json": "91ce1382ca19844d982f4827fd4fbae4cf5544985e88511bfbb8fb7f77e7c5d6",
+    "public/js/west-portland-sw304.json": "48a62bb80c01916ec51e6aa205683a605c82c9d9d1a827fc6b56b71e3be3e274",
+    "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
+    "public/js/west-portland-sw300-series.json": "3014952f0141fa9086e590df6522a1a6d7c9fbf467078c6c541f29d658e6be2b",
+    "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44",
     "public/js/west-wsdot-k801002.json": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec",
-    "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
+    "public/js/west-beaverton-2086.json": "f789991020b79b7b8938c11002bd45a90412618ef7718941f88696b88762dfc1",
+    "public/js/west-washington-county-6111.json": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1",
+    "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
+    "public/js/west-pierce-pcg12.json": "3ff59e8edf2d1a2847c03994009fd478c601d8c708ffe50f684d9df7364bc929",
+    "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f",
+    "public/js/west-dublin-cd805.json": "24da06dcfb24efb6a2cc03428e5dd95990de958ccf35cd77d431ae5340b127c1",
+    "public/js/west-sbmwd-w63.json": "ea91c3294819bb17902364cf03a3f771129a3d2ed0f57277997f7fcff69218c1",
+    "public/js/west-washington-county-6801.json": "7cf10006331c5f45cfdbd6ef69cc425eb3ddefdc3cec52e867924e1da0fe4e06",
+    "public/js/west-medford-cd972.json": "4ef76a268782450733c33771661d531a1da1bf6f25a1144ebdf6c62b27cdbafd",
+    "public/js/west-lidi-curb-120.json": "6fbc53092865168a4c6dbbec4aec2e6e251e52c4952d69704b7aac560f15a135",
+    "public/js/west-sherwood-s3.json": "d69e8450b63484038317db1687dbdc9d92905f9ecde8fc1c46dadbd61895446a",
+    "public/js/west-oakland-gi-8.json": "a1e240529948353e59f88f28adfd2c72e97fcce93287069b44587c33dd422ad7"
   },
   "verification": {
-    "source": "The 2023 issue includes Plan 421 on page 202 (AUG 2010) and Plans 422a, 422d and 422e on pages 203, 206 and 207 (MAR 2023), each from the original AC1032 City ZIP with matching title block. Five files with PROPOSED 2023 native title blocks remain on hold. Current 2026 records are PDF only.",
-    "browser": "Independent 390 and 1440 px checks verified exact original byte recovery, navigation PNG and changed-byte rejection for all four members. Expanded 422e evidence records invalid leader values. Oakland's 19-member listing and the separate Seattle 2026 PDF links are preserved.",
-    "native_autocad": "Native AutoCAD insertion, drawing scale, full plot, save/reopen, round-trip and working DXF remain held."
+    "browser": "Two actual Seattle Pages launch fragments, 390/1440 px with pinned runtime, guest access gate and no browser errors. Verify 8/3 in and 7/3 in lettering, panel dimensions, exact gap, SVG/DXF/decoded DWG and prior project compatibility.",
+    "protected": "Preserve CAD hub, Guides, West runtime, thirty West source pins, Pagefind, three state agency pages, sign datasets and the published styles.",
+    "native_autocad": "NOT RUN. Native AutoCAD and fabrication approval remain outside this release."
   },
-  "checksum": "3c733dd67742280c2f7d35c7c93270c9cf8f71de2affbc93e89b061994ebef5e"
+  "checksum": "0879c825c27f969dea894193f4eca12adb4a13b225dacf434370a8ca4577675d"
 }
