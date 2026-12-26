@@ -1373,15 +1373,15 @@ class PagefindReleaseTests(unittest.TestCase):
 
     def test_production_baseline_entry_is_exactly_pinned(self):
         observed = (
-            '{"version":"1.6.0","languages":{"en":{"hash":"en_70c972f27a","wasm":"e'
+            '{"version":"1.6.0","languages":{"en":{"hash":"en_3055613af0","wasm":"e'
             'n","page_count":2859}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
             '﹍","﹎","﹏","＿"]}'
         ).encode()
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         'c2e9b8030856297d4404efdf625514f3da29f7969bac61b34781bf94578f07fc')
+                         '4832fb0cc1175dc77f670ec9e97f069fd63f2c5668249cf4318c5c660e2ce0f2')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_70c972f27a', 'wasm': 'en', 'page_count': 2859})
+                         {'hash': 'en_3055613af0', 'wasm': 'en', 'page_count': 2859})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
@@ -1420,6 +1420,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-pierce-pcg12.json',
                 'public/js/west-sbmwd-w63.json',
                 'public/js/west-washington-county-6801.json',
+                'public/js/west-medford-cd972.json',
                 'public/js/west-portland-sw302.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
@@ -1482,10 +1483,11 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-pierce-pcg12.json': release.digest((repo / 'public/js/west-pierce-pcg12.json').read_bytes()),
                     'public/js/west-sbmwd-w63.json': release.digest((repo / 'public/js/west-sbmwd-w63.json').read_bytes()),
                     'public/js/west-washington-county-6801.json': release.digest((repo / 'public/js/west-washington-county-6801.json').read_bytes()),
+                    'public/js/west-medford-cd972.json': release.digest((repo / 'public/js/west-medford-cd972.json').read_bytes()),
                     'public/js/west-portland-sw302.json': release.digest((repo / 'public/js/west-portland-sw302.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 88, 'expected_records': 7525, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 89, 'expected_records': 7526, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
@@ -1498,6 +1500,7 @@ class StatePagesReleaseTests(unittest.TestCase):
             self.assertIn('6422#page=2', pierce_html)
             self.assertIn('83958/PCG12', pierce_html)
             self.assertIn('states/oregon/oregon-city/index.html', changed)
+            self.assertIn('states/oregon/city-of-medford/index.html', changed)
             self.assertIn('states/oregon/pbot/index.html', changed)
             portland_bes = 'states/oregon/portland-bureau-of-environmental-services/index.html'
             self.assertIn(portland_bes, changed)
