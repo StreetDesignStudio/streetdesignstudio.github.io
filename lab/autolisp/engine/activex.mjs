@@ -621,9 +621,10 @@ export function deepCopyEntityAcrossDbs(srcDb, srcEnt, dstDb, { space = 'Model',
     dstDb._translateDxfPairs(newPairs, translate[0], translate[1], translate[2] || 0);
   }
   const intoBlockDef = !!(targetBlk && !targetBlk.isLayout);
-  if (!intoBlockDef && forceModelSpace) {
-    setDxfPair(newPairs, 67, 0);
-    setDxfPair(newPairs, 410, 'Model');
+  if (!intoBlockDef && (forceModelSpace || space)) {
+    const destSpace = forceModelSpace ? 'Model' : space;
+    setDxfPair(newPairs, 67, destSpace === 'Model' ? 0 : 1);
+    setDxfPair(newPairs, 410, destSpace);
   }
   const rec = dstDb.addEntity(newPairs, {
     inBlockDef: intoBlockDef,
@@ -5541,8 +5542,17 @@ function vlaInvokeMethodImpl(session, obj, methodName, args, rawMode = false) {
         } else if (it.kind === 'ENTITY') {
           const src = srcItemDb.getEntityById(it.ref);
           if (!src || src.deleted) continue;
-          const targetBlk = (owner?.kind === 'BLOCK') ? dstDb.tables.BLOCK.get(String(owner.ref).toUpperCase()) : null;
-          const space = owner?.kind === 'PAPERSPACE' ? (dstDb.getSysvar('CTAB') || 'Layout1') : 'Model';
+          const ownerRefUp = owner?.kind === 'BLOCK' ? String(owner.ref).toUpperCase() : '';
+          let matchedLayout = null;
+          if (ownerRefUp) {
+            for (const [, lay] of dstDb.layouts) {
+              if (String(lay.blockName || '').toUpperCase() === ownerRefUp) { matchedLayout = lay; break; }
+            }
+          }
+          const targetBlk = (owner?.kind === 'BLOCK' && !matchedLayout) ? dstDb.tables.BLOCK.get(ownerRefUp) : null;
+          const space = matchedLayout
+            ? matchedLayout.name
+            : (owner?.kind === 'PAPERSPACE' ? (dstDb.getSysvar('CTAB') || 'Layout1') : 'Model');
           const rec = deepCopyEntityAcrossDbs(srcItemDb, src, dstDb, { space, targetBlk });
           copied.push(makeVlaObject('ENTITY', rec.id, { docRef: dstDocRef }));
         }

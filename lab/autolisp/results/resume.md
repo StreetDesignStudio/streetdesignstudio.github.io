@@ -1,20 +1,14 @@
-# SDS AutoLISP Test Lab & Public LISP Library — Resume Checkpoint (Hour 52 / Public Library READY_R2)
+# SDS AutoLISP Test Lab & Curated Street-Design Library — Resume Checkpoint (Hour 56 / Batch 3 Complete)
 
-- **Branch:** `antigravity/autolisp-test-lab` (merged `origin/main` `a4684544` at `cb1a2d00`; `core.autocrlf = false`; local commits ONLY — never invoke `git push`)
-- **Bundle:** `lab-hour.bundle` at repository root (listed in `.git/info/exclude`, generated from `origin/main..antigravity/autolisp-test-lab`)
-- **SDS Public LISP Library R2 (`lab/sds-lisp-library/READY.json`, `status: "READY_R2"`) — ALL 7 RECHECK ITEMS CLOSED & VERIFIED:**
-  1. **Whole repo to LINK:** `barrelvoyage410/CIVIL3D-CUSTOM-PROGRAM-COLLECTION` (`331` files, `0` HOST remaining) added to `REPO_DENYLIST` and also caught by the multi-author collection rule.
-  2. **18 flagged single files to LINK:** All `18/18` moved to `LINK` — caught naturally by the new general rules (`0` fallback hits to `FILE_ID_DENYLIST`).
-  3. **Permanent audit rules + Multi-author collection repos (`audit-licences.mjs`):**
-     - Added named third-party signatures (`Tony Hotchkiss`, `Tom Rothstein`, `RJP`, `Tee Square Graphics`, `Highflybird`, `David M. Stein`, `Alaa Abdel-Wahab`, `HasanCAD`, `Manusoft / Owen Wengerd`), multi-language `Autor:`/`Auteur:` author detection, North American phone numbers anywhere in a file, raw & LISP-escaped UNC server paths (`\\\\server\\share`), `REPO_DENYLIST`, and the **`>= 3` distinct named authors/copyright holders moves the entire repo to `LINK`** rule.
-     - **19 collection repos moved as a whole to `LINK`:** `tedyee114/LISPs`, `luiz-marcio-faria-de-aquino-viana/AUTOINSTALL`, `barrelvoyage410/CIVIL3D-CUSTOM-PROGRAM-COLLECTION`, `atlisp-org/packages`, `Aggio-Labs/AggioCad.bundle`, `dtgoitia/civil-autolisp`, `jiraiya78/maa-autolisp`, `MichaelShaffer-ATC/AutoLISP-ANS`, `lendres/CAD-Support-Files`, `nobodybusiness/lisp-backup`, `opendcl/OpenDCL`, `lendres/Lisp-Source-Files`, `hawstom/freeland`, `jordanrobot/AutocadUtilities`, `doctorRaz/drzTools`, `nextestudios/cadnorma-mac`, `eurochriskelly/cadder`, `septicad207/SeptiCAD-Maine`, `MainlyColors/Autolisp-Scripts-for-work`.
-     - Updated manifest counts: **`2,877` community `HOST`** (`2,360` permissive + `517` GPL-family), **`15,590` `LINK`**, `67` unused licence files pruned.
-  4. **Zero `Test Lab` links + `/cad/autolisp/` back-link:** Removed every `Test Lab` and `Try in Test Lab` reference (`0` remaining); added `SDS AutoLISP commands` linking to `/cad/autolisp/` in header, mobile drawer, and footer.
-  5. **Smart CAD Search & Compact `< 1 MB` Compressed Index (`search-core.mjs`, `data/search-index.json.gz`, `data/pages/p-*.json`):**
-     - Replaced `13.6 MB` JSON shards with ONE gzipped search index (**`465.3 KB` compressed**, `< 1 MB`) decoded in-browser via `DecompressionStream('gzip')`, plus `251` small on-demand detail pages (`60` rows/page) loaded ONLY for visible rows.
-     - Drafting synonyms (`freeze/frz`, `viewport/vp`, `xref/external reference`, `polyline/pline`, `dimension/dim`, `attribute/att`, `layer/lay`, `text/txt/mtext`, `block/blk`, `rotate/rot`, etc.), CAD compound word splitting (`VPLAYFRZ`, `VPFREEZE`, `FREEZETOVPFREEZE`), `functionsUsed` rare-domain keywords, and ranking (`exact command > single-command match > multi-command match > filename/name > description > functionsUsed`).
-     - Live verified results: `"viewport freeze"` finds **`1` SDS (`VPLAYFRZ`) + `18` community rows** ranked `#1 VPFREEZE`, `#2 FREEZETOVPFREEZE`, `#3 @FREEZE_MAP`; `"external reference"` finds `10` SDS + `287` community rows; `"polyline"` finds `2,342` community rows.
-  6. **Phone-First Layout & Short 3-Count Strip:** Ordered `h1 title -> search/filters (#qInput) -> task tabs (#taskTabs) -> 3 counts (#statsStrip: "18,597 listed", "3,007 hosted here", "15,590 linked") -> visible third-party notice (.lib-notice)`.
-  7. **Visible Notice & Honest Labels:** Third-party notice + GitHub Issues removal link remain clearly visible; every card shows `AutoCAD: not run`.
-- **Verification:** `12/12` automated checks PASS (`verify-library.mjs`: initial load `315.9 KB`, `search-index.json.gz` `465.3 KB`, total `44.02 MB`), `check-public-safety.mjs` (`0` violations), Browser QA Desktop `1440×900` Light & Phone `390×844` Dark (`0` errors, `0 px` overflow, `47.6 px` mobile header, live `search-index.json.gz` + on-demand pages confirmed).
-- **Next Step:** Hand off `lab/sds-lisp-library/READY.json` (`status: "READY_R2"`) for Claude's final recheck and publish.
+- **Branch:** `antigravity/autolisp-test-lab` (local commits ONLY — never invoke `git push`)
+- **Bundle:** `lab-hour.bundle` at repository root (`origin/main..antigravity/autolisp-test-lab`)
+- **Progress (`lab/sds-lisp-library/READY.json`, `status: "READY_R3"`):**
+  - **554** curated street-design tools across **16** workflow jobs.
+  - **418 ready to download now:** `130` SDS first-party + **`114/114 PASS` clean-room SDS-written plain-AutoLISP** (`fail: 0`, `unsupported: 0`, `maxSimilarity: 0.3417 < 0.35` across `18,416` corpus files) + `35` SAVED open-source + `115` Lee Mac direct `.lsp` + `24` commit-pinned GitHub/GitLab raw downloads (`24/24` live raw-byte SHA-256 verified).
+  - **Job 8 (Striping & Curbs) `44/44` = 100% READY** and **Job 10 (Signal Plans) `26/26` = 100% READY**!
+  - **136** planned GAP functions remain honestly labeled in progress (NO download button); ALL 136 remaining specs (`specs/batch-04a..06c.json`) and dedicated geometry tests (`tests/recreated-tests-b4..b6.mjs`) are ALREADY written and verified (`250/250` coverage, `0` missing).
+  - **`verify-library.mjs`: `11/11` PASS** (`583.7 KB` initial load, `87.7 KB` gz, `30` per-job ZIPs with `309` entries).
+- **Exact Next Step:**
+  - Execute Batch 4 (`52` tools: Stationing `15` + Check `19` + Xrefs `13` + Clean `5`) via 3 parallel clean-room coders -> `166/166` PASS, `470` ready.
+  - Execute Batch 5 (`42` tools: Base `5` + Layers `5` + Select `4` + Edit `7` + Text `6` + Dimensions `3` + Signs & Blocks `12`) -> `208/208` PASS, **`512` ready (crosses 500+ ready!)**.
+  - Execute Batch 6 (`42` final tools: Sheets & Viewports `16` + Plot & Export `12` + Quantities `14`) -> **`250/250` PASS, `554/554` (100% ready!)** + final Browser QA.
