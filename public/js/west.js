@@ -455,15 +455,19 @@
         list('Model records by layer',d.active);
         list('Model records by type',d.types);
         list('Named block definitions',d.blocks.map(([k,v])=>[k,unitName(v)]));
-        const caution=make('p',(d.missing?d.missing+' unresolved DXF dictionary references. ':'')+
-          'Run AUDIT on the working DXF. Conversion can lose metadata, fonts and dynamic behavior. Check geometry and scale against the original.');
+        const workingDxfHold=r.cad.exportHold||(!data.dxf?
+          'Working DXF withheld. Invalid leader data in this conversion. Use the original DWG.':'');
+        const reviewNote=workingDxfHold?
+          'The browser inventory can omit metadata, fonts and dynamic behavior. Check geometry and scale in the original DWG.':
+          'Run AUDIT on the working DXF. Conversion can lose metadata, fonts and dynamic behavior. Check geometry and scale against the original.';
+        const caution=make('p',(d.missing?d.missing+' unresolved DXF dictionary references. ':'')+reviewNote);
         if(d.missing)caution.className='wc-unit-check';
         facts.append(make('small','Counts exclude nested objects, vertices and attributes.'+(d.linkedColumns?' Linked text columns are counted with their parent.':'')),caution);
         if(r.cad.hatchNote){
           const hold=make('p',r.cad.hatchNote);hold.className='wc-unit-check wc-hatch';facts.prepend(hold);
         }
-        if(r.cad.exportHold||!data.dxf){
-          const warning=make('p',r.cad.exportHold||'Working DXF withheld. Invalid leader data in this conversion. Use the original DWG.');
+        if(workingDxfHold){
+          const warning=make('p',workingDxfHold);
           warning.className='wc-unit-check';facts.prepend(warning);
         }else save(data.dxf,'-working.dxf','Working DXF');
       };
@@ -816,7 +820,7 @@
         fetch('/js/west-medford-cd972.json?v=4ef76a268782'),
         fetch('/js/west-lidi-curb-120.json?v=6fbc53092865'),
         fetch('/js/west-sherwood-s3.json?v=d69e8450b634'),
-        fetch('/js/west-oakland-gi-8.json?v=bc363195f492'),
+        fetch('/js/west-oakland-gi-8.json?v=a1e240529948'),
         fetch('/js/west-pierce-pcg13-15.json?v=29973ae1788a'),
         fetch('/js/west-pierce-section-g-supports.json?v=8f6f87931e1b')
       ]);
