@@ -33,33 +33,35 @@
   (append (reverse head) (cons item tail))
 )
 
-(defun sds:mlaln-replace-first (ed code newPt / out done item)
-  (setq out nil done nil)
-  (foreach item ed
-    (if (and (not done) (= (car item) code))
-      (setq out (cons (cons code newPt) out)
-            done T
+(defun sds:mlaln-update (ent targetPt / obj vRes rawArr pts n len newPts idx sa res)
+  (setq obj (vlax-ename->vla-object ent)
+        vRes (vl-catch-all-apply 'vla-GetLeaderLineVertices (list obj 0)))
+  (if (and (not (vl-catch-all-error-p vRes)) vRes)
+    (progn
+      (setq rawArr (if (= (type vRes) 'VARIANT) (vlax-variant-value vRes) vRes)
+            pts (vl-catch-all-apply 'vlax-safearray->list (list rawArr)))
+      (if (and (not (vl-catch-all-error-p pts)) (listp pts) (>= (length pts) 6))
+        (progn
+          (setq len (length pts)
+                newPts nil
+                idx 0)
+          (while (< idx (- len 3))
+            (setq newPts (cons (float (nth idx pts)) newPts)
+                  idx (1+ idx))
+          )
+          (setq newPts (append (reverse newPts)
+                               (list (float (car targetPt))
+                                     (float (cadr targetPt))
+                                     (float (if (caddr targetPt) (caddr targetPt) 0.0))))
+                sa (vlax-make-safearray vlax-vbDouble (cons 0 (1- (length newPts)))))
+          (vlax-safearray-fill sa newPts)
+          (setq res (vl-catch-all-apply 'vla-SetLeaderLineVertices (list obj 0 (vlax-make-variant sa))))
+          (not (vl-catch-all-error-p res))
+        )
+        nil
       )
-      (setq out (cons item out))
     )
-  )
-  (reverse out)
-)
-
-(defun sds:mlaln-update (ent targetPt / ed newEd)
-  (setq ed (entget ent))
-  (cond
-    ((assoc 12 ed)
-      (setq newEd (sds:mlaln-replace-first ed 12 targetPt))
-      (entmod newEd)
-      T
-    )
-    ((assoc 10 ed)
-      (setq newEd (sds:mlaln-replace-first ed 10 targetPt))
-      (entmod newEd)
-      T
-    )
-    (T nil)
+    nil
   )
 )
 

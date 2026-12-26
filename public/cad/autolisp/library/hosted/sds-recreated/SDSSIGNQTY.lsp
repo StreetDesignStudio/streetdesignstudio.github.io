@@ -89,14 +89,14 @@
   )
 )
 
-(defun sds:sgnq-collapse-codes (ordered / rem rec curCode curQty summary)
-  (setq rem ordered
+(defun sds:sgnq-collapse-codes (ordered / remVal rec curCode curQty summary)
+  (setq remVal ordered
         curCode nil
         curQty 0
         summary nil)
-  (while rem
-    (setq rec (car rem)
-          rem (cdr rem))
+  (while remVal
+    (setq rec (car remVal)
+          remVal (cdr remVal))
     (if (and curCode (= curCode (cadr rec)))
       (setq curQty (1+ curQty))
       (progn

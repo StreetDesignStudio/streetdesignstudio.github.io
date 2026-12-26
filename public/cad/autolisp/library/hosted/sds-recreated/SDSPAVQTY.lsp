@@ -26,8 +26,8 @@
   )
 )
 
-(defun sds:pavq-parse-hatch-loops (ed / rem pair code val pathType wantVerts wantEdges curLoop loops inBnd hasCurves)
-  (setq rem ed
+(defun sds:pavq-parse-hatch-loops (ed / remVal pair code val pathType wantVerts wantEdges curLoop loops inBnd hasCurves)
+  (setq remVal ed
         pathType 2
         wantVerts 0
         wantEdges 0
@@ -35,11 +35,11 @@
         loops nil
         inBnd nil
         hasCurves nil)
-  (while rem
-    (setq pair (car rem)
+  (while remVal
+    (setq pair (car remVal)
           code (car pair)
           val (cdr pair)
-          rem (cdr rem))
+          remVal (cdr remVal))
     (cond
       ((= code 91)
        (setq inBnd T)
@@ -253,15 +253,15 @@
   )
 )
 
-(defun sds:pavq-group-layers (ordered / rem rec curLay curCnt curSF groups)
-  (setq rem ordered
+(defun sds:pavq-group-layers (ordered / remVal rec curLay curCnt curSF groups)
+  (setq remVal ordered
         curLay nil
         curCnt 0
         curSF 0.0
         groups nil)
-  (while rem
-    (setq rec (car rem)
-          rem (cdr rem))
+  (while remVal
+    (setq rec (car remVal)
+          remVal (cdr remVal))
     (if (and curLay (= curLay (cadr rec)))
       (setq curCnt (1+ curCnt)
             curSF (+ curSF (caddr rec)))

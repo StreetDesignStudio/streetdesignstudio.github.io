@@ -98,14 +98,14 @@
   )
 )
 
-(defun sds:txtcsv-tally (ordered / rem rec curTxt curCnt summary)
-  (setq rem ordered
+(defun sds:txtcsv-tally (ordered / remVal rec curTxt curCnt summary)
+  (setq remVal ordered
         curTxt nil
         curCnt 0
         summary nil)
-  (while rem
-    (setq rec (car rem)
-          rem (cdr rem))
+  (while remVal
+    (setq rec (car remVal)
+          remVal (cdr remVal))
     (if (and curTxt (= curTxt (cadr rec)))
       (setq curCnt (1+ curCnt))
       (progn

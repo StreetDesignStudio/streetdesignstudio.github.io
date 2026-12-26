@@ -66,7 +66,10 @@
                   )
                 )
                 (if (entmod new-edata)
-                  (setq clear-cnt (+ clear-cnt 1))
+                  (progn
+                    (entupd ent)
+                    (setq clear-cnt (+ clear-cnt 1))
+                  )
                 )
               )
             )

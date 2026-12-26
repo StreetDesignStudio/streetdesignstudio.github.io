@@ -134,9 +134,8 @@
   (reverse res)
 )
 
-(defun sds:lwdim-make-dim (ptA ptB nx ny dimOff / span midPt dimPt dimSty)
-  (setq span (distance ptA ptB)
-        midPt (list
+(defun sds:lwdim-make-dim (doc ptA ptB nx ny dimOff / midPt dimPt spaceObj res)
+  (setq midPt (list
                 (* 0.5 (+ (car ptA) (car ptB)))
                 (* 0.5 (+ (cadr ptA) (cadr ptB)))
                 (* 0.5 (+ (caddr ptA) (caddr ptB)))
@@ -146,26 +145,17 @@
                 (+ (cadr midPt) (* ny dimOff))
                 (caddr midPt)
               )
-        dimSty (getvar "DIMSTYLE")
+        spaceObj (if (= (strcase (getvar "CTAB")) "MODEL")
+                   (vla-get-ModelSpace doc)
+                   (vla-get-PaperSpace doc)
+                 )
+        res (vl-catch-all-apply 'vla-AddDimAligned
+              (list spaceObj
+                    (vlax-3d-point ptA)
+                    (vlax-3d-point ptB)
+                    (vlax-3d-point dimPt)))
   )
-  (if (or (null dimSty) (= dimSty "")) (setq dimSty "Standard"))
-  (entmakex
-    (list
-      '(0 . "DIMENSION")
-      '(100 . "AcDbEntity")
-      '(100 . "AcDbDimension")
-      (cons 10 dimPt)
-      (cons 11 dimPt)
-      '(70 . 33)
-      '(71 . 5)
-      (cons 42 span)
-      '(1 . "")
-      (cons 3 dimSty)
-      '(100 . "AcDbAlignedDimension")
-      (cons 13 ptA)
-      (cons 14 ptB)
-    )
-  )
+  (and res (not (vl-catch-all-error-p res)))
 )
 
 (defun C:SDSLWDIM (/ *error* old-ce sds-undo-doc undo-on p1U p2U p1 p2 dx dy len2 len nx ny p12 p22 ss i ent segs s ip tv hits pts dimTxt dimSc dimOff k ptA ptB cnt)
@@ -252,7 +242,7 @@
                         (setq ptA (nth k pts)
                               ptB (nth (1+ k) pts)
                         )
-                        (if (sds:lwdim-make-dim ptA ptB nx ny dimOff)
+                        (if (sds:lwdim-make-dim sds-undo-doc ptA ptB nx ny dimOff)
                           (setq cnt (1+ cnt))
                         )
                         (setq k (1+ k))

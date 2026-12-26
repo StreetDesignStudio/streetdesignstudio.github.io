@@ -82,17 +82,17 @@
   )
 )
 
-(defun sds:strpq-summarize-layers (ordered / rem rec curLay curCnt curSolid curDash curNet out)
-  (setq rem ordered
+(defun sds:strpq-summarize-layers (ordered / remVal rec curLay curCnt curSolid curDash curNet out)
+  (setq remVal ordered
         curLay nil
         curCnt 0
         curSolid 0.0
         curDash 0.0
         curNet 0.0
         out nil)
-  (while rem
-    (setq rec (car rem)
-          rem (cdr rem))
+  (while remVal
+    (setq rec (car remVal)
+          remVal (cdr remVal))
     (if (and curLay (= curLay (cadr rec)))
       (setq curCnt (1+ curCnt)
             curSolid (+ curSolid (caddr rec))

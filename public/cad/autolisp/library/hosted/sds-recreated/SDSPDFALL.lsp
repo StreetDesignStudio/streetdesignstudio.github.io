@@ -36,10 +36,11 @@
   (vl-sort items (function (lambda (a b) (< (car a) (car b)))))
 )
 
-(defun C:SDSPDFALL ( / *error* old-ce old-tab sds-undo-doc undo-on
+(defun C:SDSPDFALL ( / *error* old-ce old-tab old-bg sds-undo-doc undo-on
                        rawDir folder layouts pltObj item layName
                        pdfPath res plotted)
   (defun *error* (msg)
+    (if old-bg (setvar "BACKGROUNDPLOT" old-bg))
     (if old-tab (setvar "CTAB" old-tab))
     (if old-ce (setvar "CMDECHO" old-ce))
     (if (and undo-on sds-undo-doc)
@@ -57,10 +58,12 @@
 
   (setq old-ce (getvar "CMDECHO")
         old-tab (getvar "CTAB")
+        old-bg (getvar "BACKGROUNDPLOT")
         sds-undo-doc (vla-get-ActiveDocument (vlax-get-acad-object))
         undo-on nil
         plotted 0)
   (setvar "CMDECHO" 0)
+  (if old-bg (setvar "BACKGROUNDPLOT" 0))
 
   (setq rawDir (getstring T "\nOutput folder for PDFs <drawing folder>: "))
   (setq folder (sds:pdfall-norm-dir rawDir))
@@ -88,6 +91,7 @@
     )
   )
 
+  (if old-bg (setvar "BACKGROUNDPLOT" old-bg))
   (if old-tab (setvar "CTAB" old-tab))
   (if old-ce (setvar "CMDECHO" old-ce))
   (if (and undo-on sds-undo-doc)

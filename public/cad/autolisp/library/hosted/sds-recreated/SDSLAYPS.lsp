@@ -27,50 +27,29 @@
   (reverse out)
 )
 
-(defun sds:layps-sync-ent (en renMap / ed lay hit)
-  (setq ed (entget en)
-        lay (cdr (assoc 8 ed))
-  )
-  (if lay
+(defun sds:layps-rename-one (doc oldName newName / lyrs lyrObj res layEnt ed)
+  (setq lyrs (vla-get-Layers doc)
+        lyrObj (vl-catch-all-apply 'vla-Item (list lyrs oldName)))
+  (if (and (not (vl-catch-all-error-p lyrObj)) (= (type lyrObj) 'VLA-OBJECT))
     (progn
-      (setq hit (assoc (strcase lay) renMap))
-      (if hit
-        (entmod (subst (cons 8 (cdr hit)) (assoc 8 ed) ed))
-      )
+      (setq res (vl-catch-all-apply 'vla-put-Name (list lyrObj newName)))
+      (not (vl-catch-all-error-p res))
     )
-  )
-)
-
-(defun sds:layps-sync-refs (renMap / en bdef bname bflags ben)
-  (setq en (entnext))
-  (while en
-    (sds:layps-sync-ent en renMap)
-    (setq en (entnext en))
-  )
-  (setq bdef (tblnext "BLOCK" T))
-  (while bdef
-    (setq bname (cdr (assoc 2 bdef))
-          bflags (if (cdr (assoc 70 bdef)) (cdr (assoc 70 bdef)) 0)
-    )
-    (if (and bname
-             (= (logand bflags 4) 0)
-             (= (logand bflags 8) 0)
-             (not (wcmatch bname "*|*"))
-             (not (wcmatch (strcase bname) "`*MODEL_SPACE,`*PAPER_SPACE*")))
-      (progn
-        (setq ben (cdr (assoc -2 bdef)))
-        (while ben
-          (sds:layps-sync-ent ben renMap)
-          (setq ben (entnext ben))
+    (progn
+      (setq layEnt (tblobjname "LAYER" oldName))
+      (if layEnt
+        (progn
+          (setq ed (entget layEnt))
+          (not (null (entmod (subst (cons 2 newName) (assoc 2 ed) ed))))
         )
+        nil
       )
     )
-    (setq bdef (tblnext "BLOCK"))
   )
 )
 
 (defun C:SDSLAYPS (/ *error* old-ce sds-undo-doc undo-on wc pfx sfx targets
-                     oldName newName layEnt ed renMap renamed)
+                     oldName newName renamed)
   (defun *error* (msg)
     (if old-ce (setvar "CMDECHO" old-ce))
     (if (and undo-on sds-undo-doc)
@@ -110,32 +89,16 @@
                     (vla-StartUndoMark sds-undo-doc)
                     (setq undo-on T
                           renamed 0
-                          renMap nil
                     )
                     (foreach oldName targets
                       (setq newName (strcat pfx oldName sfx))
                       (if (and (/= (strcase oldName) (strcase newName))
                                (snvalid newName)
                                (null (tblsearch "LAYER" newName)))
-                        (progn
-                          (setq layEnt (tblobjname "LAYER" oldName))
-                          (if layEnt
-                            (progn
-                              (setq ed (entget layEnt))
-                              (if (entmod (subst (cons 2 newName) (assoc 2 ed) ed))
-                                (progn
-                                  (setq renamed (1+ renamed)
-                                        renMap (cons (cons (strcase oldName) newName) renMap)
-                                  )
-                                )
-                              )
-                            )
-                          )
+                        (if (sds:layps-rename-one sds-undo-doc oldName newName)
+                          (setq renamed (1+ renamed))
                         )
                       )
-                    )
-                    (if renMap
-                      (sds:layps-sync-refs renMap)
                     )
                     (princ (strcat "\nSDSLAYPS: Renamed " (itoa renamed) " layer(s)."))
                   )
