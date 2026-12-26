@@ -1,0 +1,287 @@
+[
+  {
+    "agency": "City of San Bernardino Municipal Water Department",
+    "state": "CA",
+    "region": "socal",
+    "category": "Standard plan",
+    "code": "W6.3-1",
+    "title": "Blue Dot Pavement Markers · Sheet 1 of 2",
+    "edition": "Revision Jan 13, 2011 · approved Jul 4, 2019",
+    "format": "PDF",
+    "url": "https://www.sbmwd.org/DocumentCenter/View/1030/W63--Sheet-1-of-2-Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-PDF#page=1",
+    "pdf": "https://www.sbmwd.org/DocumentCenter/View/1030/W63--Sheet-1-of-2-Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-PDF#page=1",
+    "sourceUrl": "https://www.sbmwd.org/219/Standard-Drawings---PDF",
+    "sheetHash": "2a15c97cbf8d138b594b2536a18006a4670831cfd37f6b87e23e08c7d40a7352",
+    "sheetBytes": 238386,
+    "keywords": [
+      "W6.3",
+      "San Bernardino",
+      "SBMWD",
+      "pavement marker",
+      "hydrant marking",
+      "raised pavement marker"
+    ],
+    "contextNote": "Agency W6.3, sheet 1 of 2. Five schematics and placement notes cover marker offsets beside centerlines, turn lanes and cul-de-sac curbs. Revised January 13, 2011 and approved July 4, 2019. Use both issued PDFs for source context. The title block is marked SCALE NONE. Working DXF and full plot withheld. Native AutoCAD insertion remains unverified.",
+    "sheetDependencies": [
+      {
+        "agency": "City of San Bernardino Municipal Water Department",
+        "code": "W6.3-2",
+        "role": "Companion sheet 2 of 2 in the same issued standard."
+      }
+    ],
+    "cad": {
+      "format": "DWG",
+      "url": "https://www.sbmwd.org/DocumentCenter/View/1031/W63--Sheet-1-of-2-Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-DWG",
+      "sha256": "1c3bf0a11dbde98c077fd20994f43f0bd2839ae0a77c47e0281c615ecdd1a3d0",
+      "bytes": 250896,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "Official original companion to the issued PDF. The feet header does not establish reusable scale for this full-sheet schematic. If the agency link cannot be read by the inspector, save the original locally and select it for verification.",
+      "exportHold": "Working DXF and full plot withheld. The independent decoder failed, and the diagnostic plot differs from the issued PDF and lacks its approval raster. Native AutoCAD insertion and scale remain unverified.",
+      "qa": {
+        "profile": "sbmwd-w63-sheet-1-2019-v1",
+        "modelRecords": 138,
+        "paperRecords": 39,
+        "paperLayouts": {
+          "Layout1": {
+            "IMAGE": 1,
+            "LWPOLYLINE": 15,
+            "MTEXT": 1,
+            "TEXT": 20,
+            "VIEWPORT": 2
+          }
+        },
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 127,
+          "bytes": 1637,
+          "sha256": "745e4c04bc83f8a3bd655da442e37f23e2f3279bcbdcb696331da9b357e1313f",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "SBMWD Standard Drawings, Miscellaneous, W6.3 sheet 1 of 2",
+          "publishedPdfUrl": "https://www.sbmwd.org/DocumentCenter/View/1030/W63--Sheet-1-of-2-Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-PDF#page=1",
+          "publishedPdfSha256": "2a15c97cbf8d138b594b2536a18006a4670831cfd37f6b87e23e08c7d40a7352",
+          "publishedPdfBytes": 238386,
+          "publishedDwgIndex": "https://www.sbmwd.org/332/Standard-Drawings---DWG",
+          "drawingCode": "W6.3",
+          "page": 1,
+          "sheetNumber": 1,
+          "sheetTotal": 2,
+          "revisionDate": "2011-01-13",
+          "approvalDate": "2019-07-04",
+          "drawingSpace": "model plus paper",
+          "sourceScale": "NONE",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "insertionReady": false
+        },
+        "dependencies": {
+          "approvalRaster": "One agency signature IMAGE reference in Layout1. Raster is not supplied with the standalone DWG.",
+          "plotStyle": "SBMWD.ctb",
+          "fonts": [
+            "calibri.ttf",
+            "sanssb__.ttf"
+          ]
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "GNU LibreDWG and SDS LibreDWG WASM; same decoder family",
+          "workerLayerCount": 127,
+          "modelExtents": [
+            [
+              4.267219296039619,
+              1.3755008168628962,
+              0.0
+            ],
+            [
+              11.264383871947501,
+              9.163025959082198,
+              0.0
+            ]
+          ],
+          "missingDictionaryReferences": 507
+        },
+        "independentReader": {
+          "name": "libdxfrw",
+          "status": "FAIL",
+          "message": "Conversion failed"
+        },
+        "inspectionDxf": {
+          "outputDxfVersion": "AC1032",
+          "outputBytes": 506915,
+          "sha256": "6fcbbd1c42bd3089d1ef4f4f3295a652058777eff240b783899723a6484f28f0",
+          "auditErrors": 0,
+          "auditFixes": 521,
+          "published": false
+        },
+        "browser": {
+          "preview": "PASS (embedded PNG only, local)",
+          "export": "WITHHELD (working DXF)",
+          "downloadMatch": "PASS (local original DWG bytes)",
+          "directAgencyEndpoint": "Official curl GET returned HTTP 200. Browser fetch returned ERR_EMPTY_RESPONSE and direct link download did not finish in local testing.",
+          "cors": "Agency HTTP response to SDS Origin omitted Access-Control-Allow-Origin.",
+          "alteredByteRejection": "PASS"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    }
+  },
+  {
+    "agency": "City of San Bernardino Municipal Water Department",
+    "state": "CA",
+    "region": "socal",
+    "category": "Standard plan",
+    "code": "W6.3-2",
+    "title": "Fire Hydrant Color Coding and Reflective Marking · Sheet 2 of 2",
+    "edition": "Revision Jan 13, 2011 · approved Jul 4, 2019",
+    "format": "PDF",
+    "url": "https://www.sbmwd.org/DocumentCenter/View/922/W63-Sheet-2-of-2--Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-PDF#page=1",
+    "pdf": "https://www.sbmwd.org/DocumentCenter/View/922/W63-Sheet-2-of-2--Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-PDF#page=1",
+    "sourceUrl": "https://www.sbmwd.org/219/Standard-Drawings---PDF",
+    "sheetHash": "bb339e69df2942f4c62bd0e6fa0271043ecf5fc0269ee02417f6441c65848125",
+    "sheetBytes": 232972,
+    "keywords": [
+      "W6.3",
+      "San Bernardino",
+      "SBMWD",
+      "pavement marker",
+      "hydrant marking",
+      "raised pavement marker"
+    ],
+    "contextNote": "Agency W6.3, sheet 2 of 2. Hydrant marking notes cover capacity colors and reflective tape and cite standard W2.2. Revised January 13, 2011 and approved July 4, 2019. Use both issued PDFs for source context. The title block is marked SCALE NONE. Working DXF and full plot withheld. Native AutoCAD insertion remains unverified.",
+    "sheetDependencies": [
+      {
+        "agency": "City of San Bernardino Municipal Water Department",
+        "code": "W6.3-1",
+        "role": "Companion sheet 1 of 2 in the same issued standard."
+      }
+    ],
+    "cad": {
+      "format": "DWG",
+      "url": "https://www.sbmwd.org/DocumentCenter/View/923/W63--Sheet-2-of-2-Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-DWG",
+      "sha256": "42645f5f2e4f6342b2f88f1df56ed0eedd3e5ced327f3014d23056669b2799ab",
+      "bytes": 214469,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "Official original companion to the issued PDF. The feet header does not establish reusable scale for this full-sheet schematic. If the agency link cannot be read by the inspector, save the original locally and select it for verification.",
+      "exportHold": "Working DXF and full plot withheld. The independent decoder failed, and the diagnostic plot differs from the issued PDF and lacks its approval raster. Native AutoCAD insertion and scale remain unverified.",
+      "qa": {
+        "profile": "sbmwd-w63-sheet-2-2019-v1",
+        "modelRecords": 10,
+        "paperRecords": 41,
+        "paperLayouts": {
+          "Layout1": {
+            "IMAGE": 1,
+            "LWPOLYLINE": 15,
+            "MTEXT": 1,
+            "TEXT": 22,
+            "VIEWPORT": 2
+          }
+        },
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 127,
+          "bytes": 1293,
+          "sha256": "3a5dbfc0e8fc123d9fa07730f567539736709af43cd98584251b211db3b61b7a",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "SBMWD Standard Drawings, Miscellaneous, W6.3 sheet 2 of 2",
+          "publishedPdfUrl": "https://www.sbmwd.org/DocumentCenter/View/922/W63-Sheet-2-of-2--Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-PDF#page=1",
+          "publishedPdfSha256": "bb339e69df2942f4c62bd0e6fa0271043ecf5fc0269ee02417f6441c65848125",
+          "publishedPdfBytes": 232972,
+          "publishedDwgIndex": "https://www.sbmwd.org/332/Standard-Drawings---DWG",
+          "drawingCode": "W6.3",
+          "page": 1,
+          "sheetNumber": 2,
+          "sheetTotal": 2,
+          "revisionDate": "2011-01-13",
+          "approvalDate": "2019-07-04",
+          "drawingSpace": "model plus paper",
+          "sourceScale": "NONE",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "insertionReady": false,
+          "relatedDrawing": "https://www.sbmwd.org/DocumentCenter/View/819/W22--6-Inch-Fire-Hydrant-Installation-PDF#page=1"
+        },
+        "dependencies": {
+          "approvalRaster": "One agency signature IMAGE reference in Layout1. Raster is not supplied with the standalone DWG.",
+          "plotStyle": "SBMWD.ctb",
+          "fonts": [
+            "calibri.ttf",
+            "sanssb__.ttf"
+          ]
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "GNU LibreDWG and SDS LibreDWG WASM; same decoder family",
+          "workerLayerCount": 126,
+          "modelExtents": [
+            [
+              4.267219296039619,
+              1.3755008168628962,
+              0.0
+            ],
+            [
+              11.264383871947501,
+              9.163025959082198,
+              0.0
+            ]
+          ],
+          "missingDictionaryReferences": 507
+        },
+        "independentReader": {
+          "name": "libdxfrw",
+          "status": "FAIL",
+          "message": "Conversion failed"
+        },
+        "inspectionDxf": {
+          "outputDxfVersion": "AC1032",
+          "outputBytes": 469752,
+          "sha256": "aba8359b7f1dea9a6c7da3303e74df1a9602fc5eb46776aee00ed1b36dd7bcba",
+          "auditErrors": 0,
+          "auditFixes": 511,
+          "published": false
+        },
+        "browser": {
+          "preview": "PASS (embedded PNG only, local)",
+          "export": "WITHHELD (working DXF)",
+          "downloadMatch": "PASS (local original DWG bytes)",
+          "directAgencyEndpoint": "Official curl GET returned HTTP 200. Browser fetch returned ERR_EMPTY_RESPONSE and direct link download did not finish in local testing.",
+          "cors": "Agency HTTP response to SDS Origin omitted Access-Control-Allow-Origin.",
+          "alteredByteRejection": "PASS"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    }
+  }
+]

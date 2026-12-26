@@ -1,15 +1,14 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "b335ac655d80d26a2423361106f689efe163cd4d",
-  "purpose": "Index Portland SW-302 with exact issued parent page 4 and Pierce County PC.G1.2 with signed Section G page 2 and original DWGs. Preserve the native insertion, full plot and working DXF holds.",
+  "baseline_commit": "d6ff3d3a3ce33a916061493b27da124cd5147ba8",
+  "purpose": "Index San Bernardino Municipal Water Department W6.3 sheets 1 and 2 with exact signed City PDFs and official original DWGs. Native insertion, scale, plot and working DXF holds remain.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-pierce-pcg12.json",
-        "public/js/west-portland-sw302.json",
+        "public/js/west-sbmwd-w63.json",
         "public/js/west.js"
       ]
     },
@@ -19,8 +18,8 @@
     },
     {
       "type": "state_pages",
-      "expected_pages": 87,
-      "expected_records": 7522,
+      "expected_pages": 88,
+      "expected_records": 7524,
       "minimum_sidebar_pages": 0
     },
     {
@@ -30,48 +29,44 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "4a71a4c099361bec29ce2efa96edca3d34385e63ed56f1093c7e90cbb6416f71",
-      "after": "806e778b7c816b0826d20c690784297541f4dbfc8f4627c2026d0c823cd4159a"
+      "before": "806e778b7c816b0826d20c690784297541f4dbfc8f4627c2026d0c823cd4159a",
+      "after": "f27081ef72d993f2c93174206462730d7e216425b24840afa4cfa28af27fe2b8"
     },
     "data/reference/pagefind-release.json": {
-      "before": "607dbb734e6020983ad772b7711e2e84f2792312c64d99d526a0c99a77be8100",
-      "after": "6461e3246796ab577926475f3c5a469fe949980b15f24419bd7413cc406a6daf"
+      "before": "6461e3246796ab577926475f3c5a469fe949980b15f24419bd7413cc406a6daf",
+      "after": "5299ef81ee6d8ed4f15eacc2d10bf9212c913bca9d20689f94ad0272a1171f25"
     },
     "data/reference/targeted-release.json": {
-      "before": "8cdfd6ab11b0f6a2f7ab4a173814f3514b3205a06c76e06b91da3255e343bf8d",
+      "before": "80ebfab373de4ecbe60e7207bf4166f615251b0b8f41656b9898f628aa23a5ce",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "5051a141c82d86288e4ec13ead70b4f5fc207a45eaeb4716ad73b35ed605abc3",
-      "after": "cf784ae24bcab2dd88808027176bcf9ac5df29962675d70bad0de20ecccc1a12"
+      "before": "cf784ae24bcab2dd88808027176bcf9ac5df29962675d70bad0de20ecccc1a12",
+      "after": "59c6f559383ceeaf48ba21e4c6a68b53799db9a002694aef3593f8d9d1be7c02"
     },
     "pipeline/test_state_pages.py": {
-      "before": "41ba4d1fdf04cf3f58ebaf337d56eec5e438157cd3d978684e783021290344c4",
-      "after": "32737be77f4d9e3fcc0e9dae6882c7e727a756c45a4ebd55723fb0c2560f8ea0"
+      "before": "32737be77f4d9e3fcc0e9dae6882c7e727a756c45a4ebd55723fb0c2560f8ea0",
+      "after": "b44d24aa13ccc6ca6f730f45804bcbf05bfa7b9c81d6238920d7a285335cc32f"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "09a698872776ca95cb910cee8b5b66c0824cb99ef42d67b704a8dbd53de13592",
-      "after": "2e9c17f34a59754c7c1e4ac091cdf9ac8e11b37b0c224ed0ad36e156653d96f1"
+      "before": "2e9c17f34a59754c7c1e4ac091cdf9ac8e11b37b0c224ed0ad36e156653d96f1",
+      "after": "81197487053c3a1be026a54edf770c681ceb9b7e5f9530e51b6b19299c309d3e"
     },
     "pipeline/test_west.mjs": {
-      "before": "7f1e172dfb9a09d2505c86a9219ef845347dd9949042e71078e69413d3495740",
-      "after": "32674acb950ffdca40526a64964aefc70e93650640505d1554190f8d439c081f"
+      "before": "32674acb950ffdca40526a64964aefc70e93650640505d1554190f8d439c081f",
+      "after": "1acb3b72c53efca00510497d1c61050711fa146771205c4a56cbcf1b88a9cd44"
     },
     "public/js/library.js": {
-      "before": "b46b688bf7e62b90a0791819f1a76a5a99422f01ea4c4de0b8e6ad443ab46e71",
-      "after": "3372cf6dcb71f9004f4685bbbcc061f112bd836c847d58032d544aaf210e7405"
+      "before": "3372cf6dcb71f9004f4685bbbcc061f112bd836c847d58032d544aaf210e7405",
+      "after": "f20716fbd62c39e4ffa260275f0593e045e24a844c8c8a564a074da2a9b531b1"
     },
-    "public/js/west-pierce-pcg12.json": {
+    "public/js/west-sbmwd-w63.json": {
       "before": null,
-      "after": "3ff59e8edf2d1a2847c03994009fd478c601d8c708ffe50f684d9df7364bc929"
-    },
-    "public/js/west-portland-sw302.json": {
-      "before": null,
-      "after": "91ce1382ca19844d982f4827fd4fbae4cf5544985e88511bfbb8fb7f77e7c5d6"
+      "after": "ea91c3294819bb17902364cf03a3f771129a3d2ed0f57277997f7fcff69218c1"
     },
     "public/js/west.js": {
-      "before": "89db1b664e99c124d0490a3cf9e232ea42f802f41fc830d93a36c200be9915b0",
-      "after": "fc1baa02a910bd6f61cfeed92e8ed5f700c90b6bbba04177caa12b0deeefdd1a"
+      "before": "fc1baa02a910bd6f61cfeed92e8ed5f700c90b6bbba04177caa12b0deeefdd1a",
+      "after": "c58e2ada67ad0bf626603a065cf624dcb212be50159f3bfc6430b0e9d121f08b"
     }
   },
   "source_inputs": {
@@ -86,6 +81,8 @@
     "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
     "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f",
     "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
+    "public/js/west-pierce-pcg12.json": "3ff59e8edf2d1a2847c03994009fd478c601d8c708ffe50f684d9df7364bc929",
+    "public/js/west-portland-sw302.json": "91ce1382ca19844d982f4827fd4fbae4cf5544985e88511bfbb8fb7f77e7c5d6",
     "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
     "public/js/west-seattle-500-2023.json": "1d5a8a6b27e942701359ddf3571b8a351d683cfefa5343eb4083e95614529776",
     "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
@@ -95,10 +92,10 @@
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "verification": {
-    "area": "Two new agency records. Portland BES SW-302 and Pierce County PC.G1.2.",
-    "source": "Portland 2025 Green Street Typical Details page 4 of 26 and signed Pierce Section G page 2 of 9, with exact original AC1032 DWGs. Portland standalone SW-302 serves SW-301 and is excluded.",
-    "browser": "Isolated Chromium decoded both originals. Dimensions and preview SHA-256 matched indexed evidence; exact original downloads, altered-byte rejection, derivative holds and issued page links passed.",
-    "native_autocad": "NOT RUN. Native insertion, working DXF and full plot remain withheld; Portland raw model units and Pierce paper-space-only information are explicit."
+    "area": "Two new W6.3 agency records and one new San Bernardino Municipal Water Department agency page.",
+    "source": "Four exact original City files. Paired signed PDFs independently checked, 2011 revision and July 4, 2019 approval, sheets 1 and 2.",
+    "browser": "Prior Chromium verified original local DWG recovery, altered-byte rejection, and navigation thumbnails.",
+    "native_autocad": "NOT RUN. Full plot, scale and working DXF withheld. Diagnostic plots lack linked signed approval raster and the independent reader failed."
   },
-  "checksum": "02d1df217d8703a6ff18f3d922200324414b8ea8052eba5f4f24aa8ee3a4eda0"
+  "checksum": "d54f511ce70790d4bdc61ef3100471d5a7ff680ad870b336351e50e2bbc6340f"
 }

@@ -1373,14 +1373,15 @@ class PagefindReleaseTests(unittest.TestCase):
 
     def test_production_baseline_entry_is_exactly_pinned(self):
         observed = (
-            b'{"version":"1.6.0","languages":{"en":{"hash":"en_1675ea6282"'
-            b',"wasm":"en","page_count":2858}},"include_characters":["_","'
-            b'\xe2\x80\xbf","\xe2\x81\x80","\xe2\x81\x94","\xef\xb8\xb3","\xef\xb8\xb4","\xef\xb9\x8d","\xef\xb9\x8e","\xef\xb9\x8f","\xef\xbc\xbf"]}'
-        )
+            '{"version":"1.6.0","languages":{"en":{"hash":"en_a084e517d4","wasm":"e'
+            'n","page_count":2858}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
+            '﹍","﹎","﹏","＿"]}'
+        ).encode()
         self.assertEqual(len(observed), 174)
-        self.assertEqual(release.digest(observed), '0e59e9da52bece9220f078a24f11fe107dc25c921c9879f8f21279101b4d7697')
+        self.assertEqual(release.digest(observed),
+                         '07de89e5d6a85b1650f93ee2d8962fdb79898819a47a7cd4f2bd0a7fdbd9db12')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_1675ea6282', 'wasm': 'en', 'page_count': 2858})
+                         {'hash': 'en_a084e517d4', 'wasm': 'en', 'page_count': 2858})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
@@ -1417,6 +1418,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-oregon-city.json',
                 'public/js/west-dublin-cd805.json',
                 'public/js/west-pierce-pcg12.json',
+                'public/js/west-sbmwd-w63.json',
                 'public/js/west-portland-sw302.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
@@ -1477,10 +1479,11 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-oregon-city.json': release.digest((repo / 'public/js/west-oregon-city.json').read_bytes()),
                     'public/js/west-dublin-cd805.json': release.digest((repo / 'public/js/west-dublin-cd805.json').read_bytes()),
                     'public/js/west-pierce-pcg12.json': release.digest((repo / 'public/js/west-pierce-pcg12.json').read_bytes()),
+                    'public/js/west-sbmwd-w63.json': release.digest((repo / 'public/js/west-sbmwd-w63.json').read_bytes()),
                     'public/js/west-portland-sw302.json': release.digest((repo / 'public/js/west-portland-sw302.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 87, 'expected_records': 7522, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 88, 'expected_records': 7524, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
@@ -1503,6 +1506,7 @@ class StatePagesReleaseTests(unittest.TestCase):
             self.assertIn('states/california/oakland/index.html', changed)
             self.assertIn('states/california/city-of-dublin/index.html', changed)
             self.assertIn('states/california/city-of-sacramento/index.html', changed)
+            self.assertIn('states/california/city-of-san-bernardino-municipal-water-department/index.html', changed)
             self.assertIn('regions/index.html', changed)
             self.assertIn('data/pagefind-release-coverage.json', changed)
             receipt = json.loads((output / 'data/pagefind-release-coverage.json').read_text())
