@@ -304,6 +304,32 @@ class StatePagesTests(unittest.TestCase):
         self.assertIn('SW-302 standalone link serves SW-301', html)
         self.assertIn('30 raw model units', html)
 
+    def test_portland_sw304_preserves_identity_and_adds_source_evidence(self):
+        oregon = next(state for state in self.model['states'] if state['code'] == 'OR')
+        bes = next(agency for agency in oregon['agencies'] if agency['name'] == 'Portland Bureau of Environmental Services')
+        drawing, = [record for category in bes['categories'] for record in category['records'] if record['code'] == 'SW-304']
+        base, = [record for record in json.loads((ROOT / bsp.INDEX_PATH).read_text())
+                 if (record['agency'], record['code']) == (drawing['agency'], drawing['code'])]
+        for key in ('agency', 'code', 'title', 'format', 'edition', 'url', 'pdf', 'sheetHash', 'sheetBytes'):
+            self.assertEqual(drawing[key], base[key])
+        for key in ('url', 'sha256', 'bytes', 'version', 'insunits', 'insbase'):
+            self.assertEqual(drawing['cad'][key], base['cad'][key])
+        qa = drawing['cad']['qa']
+        self.assertEqual(qa['sheetContext']['parentPdfPage'], 6)
+        self.assertEqual(qa['sheetContext']['standaloneRasterMatchDpi'], 100)
+        self.assertEqual(qa['paperLayouts'], {'SW-304': {'MTEXT': 4, 'VIEWPORT': 3, 'INSERT': 3}})
+        self.assertEqual(qa['geometry']['scaleStatus'], 'HOLD_NATIVE_VERIFICATION')
+        self.assertEqual([(item['sheetCalloutFeet'], item['diagnosticLinearMeasurement'])
+                          for item in qa['geometry']['controls']], [(4, 48), (4, 48)])
+        self.assertFalse(qa['inspectionDxf']['published'])
+        self.assertEqual([item['record']['code'] for item in drawing['_resolvedSheetDependencies']], ['SW-309', 'SW-313'])
+        html = bsp.render_agency_body(oregon, bes)
+        self.assertIn(drawing['pdf'], html)
+        self.assertIn(drawing['cad']['url'], html)
+        self.assertIn(qa['sheetContext']['publishedPdfUrl'], html)
+        self.assertIn('48 raw units', html)
+        self.assertIn('Working DXF and full plot withheld.', html)
+
     def test_state_pages_link_their_own_mutcd_reader(self):
         states = {state['code']: state for state in self.model['states']}
         wa = bsp.render_state_body(states['WA'])

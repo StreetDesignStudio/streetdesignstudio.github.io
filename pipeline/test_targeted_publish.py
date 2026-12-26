@@ -1373,15 +1373,15 @@ class PagefindReleaseTests(unittest.TestCase):
 
     def test_production_baseline_entry_is_exactly_pinned(self):
         observed = (
-            '{"version":"1.6.0","languages":{"en":{"hash":"en_508baa1b6e","wasm":"e'
+            '{"version":"1.6.0","languages":{"en":{"hash":"en_bf9fd8dd25","wasm":"e'
             'n","page_count":2862}},"include_characters":["_","‿","⁀","⁔","︳","︴","'
             '﹍","﹎","﹏","＿"]}'
         ).encode()
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         '70577bcf00ac53542e1aac79b7d193aa2911a515b052c78a83d4ab6073fa686c')
+                         '84a05628e9d1a320499b498ac14c4ba93000f4a52ac9271a5b3cc18fbb62927a')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_508baa1b6e', 'wasm': 'en', 'page_count': 2862})
+                         {'hash': 'en_bf9fd8dd25', 'wasm': 'en', 'page_count': 2862})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
@@ -1429,6 +1429,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-pierce-pcg13-15.json',
                 'public/js/west-pierce-section-g-supports.json',
                 'public/js/west-portland-sw302.json',
+                'public/js/west-portland-sw304.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
                 'package-lock.json',
@@ -1499,6 +1500,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-pierce-pcg13-15.json': release.digest((repo / 'public/js/west-pierce-pcg13-15.json').read_bytes()),
                     'public/js/west-pierce-section-g-supports.json': release.digest((repo / 'public/js/west-pierce-section-g-supports.json').read_bytes()),
                     'public/js/west-portland-sw302.json': release.digest((repo / 'public/js/west-portland-sw302.json').read_bytes()),
+                    'public/js/west-portland-sw304.json': release.digest((repo / 'public/js/west-portland-sw304.json').read_bytes()),
                 },
                 'operations': [
                     {'type': 'state_pages', 'expected_pages': 91, 'expected_records': 7536, 'minimum_sidebar_pages': 1},

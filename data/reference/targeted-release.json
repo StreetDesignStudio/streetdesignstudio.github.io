@@ -1,15 +1,14 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "b572ca19eaa35e0fe5cbff181e0451fcb440aa24",
-  "purpose": "Attach the exact current City of Beaverton amended sheets and 2300 context to existing 2303 and 2304 DWGs.",
+  "baseline_commit": "49f2c62dee21c0a89512959e0a5537ab67746fbf",
+  "purpose": "Bind the existing SW-304 record to the issued 2025 BES sheet, original DWG inspection and scale hold.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-beaverton-2303.json",
-        "public/js/west-beaverton-2304.json",
+        "public/js/west-portland-sw304.json",
         "public/js/west.js"
       ]
     },
@@ -30,48 +29,44 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "f69b571fd409b537228bb2d73de8012460177d9954113dee52321f911d34cd6e",
-      "after": "a4ebe0bbf7a2f6b8e73daac4ef123f188fbaa0a4c16e8225e87dc32b62feba31"
+      "before": "a4ebe0bbf7a2f6b8e73daac4ef123f188fbaa0a4c16e8225e87dc32b62feba31",
+      "after": "061e2cc3c2131047b1d197d2a8c42a78400bf534a69e90b083281d50bfa57e13"
     },
     "data/reference/pagefind-release.json": {
-      "before": "18819091052a34d8b055a4c6c3118d71f0e01d42b11797ae859c6a497b06430f",
-      "after": "e2c304af080fa3fcc8b041a77193a7aa74b3fbde5c1bdfbf4f6c1eaffb06a18f"
+      "before": "e2c304af080fa3fcc8b041a77193a7aa74b3fbde5c1bdfbf4f6c1eaffb06a18f",
+      "after": "5e5392658357c04f8cc2365d612560b410145e777562a8197d90845dda654e14"
     },
     "data/reference/targeted-release.json": {
-      "before": "5e5a7cd0708007bac8b10d84464713e353e252a25464188fa9c90c4cb42c8887",
+      "before": "3127d073dd8070b3514ccaa10a93514b665143ae10deded4a16e2a5931d3c9a9",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "cbf65c6fd71f54804536ec7f85d9cc3efa122932f5655eb20fda5741545d0307",
-      "after": "a8d439decce5a8d5c9b0450765550f195b5dac460db589c2bbf75ff9e62d6b98"
+      "before": "a8d439decce5a8d5c9b0450765550f195b5dac460db589c2bbf75ff9e62d6b98",
+      "after": "d8a16bd75dcd425ce9bb856514176b73a5901840de20e0e0d87e1f8a00a75f4f"
     },
     "pipeline/test_state_pages.py": {
-      "before": "84c25272b7753120dd690a91e9c52bf2f5a179644cfd29c7fa669b82670e5c0f",
-      "after": "f74b2637c5a6c41bb127614998adab3779c593950666d85991fdc89d90c78d9e"
+      "before": "f74b2637c5a6c41bb127614998adab3779c593950666d85991fdc89d90c78d9e",
+      "after": "0374a7af0bb149e2e70b76038a06c81aac325c4f8421afd9f1713f3cc851946f"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "1696afe83418bb1bdcee0343bbd4f9886970bcd6e780d13c49703f0ca026ebe9",
-      "after": "36353d89b09dd8c4ddb03978139e8d512405936d312d2e04979fad2328ffc5cf"
+      "before": "36353d89b09dd8c4ddb03978139e8d512405936d312d2e04979fad2328ffc5cf",
+      "after": "00b5a5509be8de373f4c9355536ab764221164cdaee23d6c88b7d30485392597"
     },
     "pipeline/test_west.mjs": {
-      "before": "829f2be906e0864a8ca67b443ab31a6c86766b2afaddd7df1a41c0f183324f85",
-      "after": "d31a60edf3e58721c912a8dc93a3c07cbe2c207427f3318c0802cc4a90027d72"
+      "before": "d31a60edf3e58721c912a8dc93a3c07cbe2c207427f3318c0802cc4a90027d72",
+      "after": "18a9f16ad8bffb6c134a3d810bb6339f346fe91c9356909abdda8a8700e9d122"
     },
     "public/js/library.js": {
-      "before": "8bd3ac6a76f1de6238072fafc7e4b3cfad37d7a787b94e15a43a521ce790a11d",
-      "after": "e9cf92137151856a1599922b993f022a57f291d41cb1c32baed4f14635da363e"
+      "before": "e9cf92137151856a1599922b993f022a57f291d41cb1c32baed4f14635da363e",
+      "after": "445ac1495383f7e880390cd155da21eafcd866ecd54f2906964ab228b2249c28"
     },
-    "public/js/west-beaverton-2303.json": {
+    "public/js/west-portland-sw304.json": {
       "before": null,
-      "after": "f121ef07cf08ebaca7b8d17cf370f6450aebf1cbf10f8ae78b36b2f5dea53d3c"
-    },
-    "public/js/west-beaverton-2304.json": {
-      "before": null,
-      "after": "717c5508084c7276fcbe8eec11dd7b1d0a0ee7c239f5e455293cb47195b3e898"
+      "after": "48a62bb80c01916ec51e6aa205683a605c82c9d9d1a827fc6b56b71e3be3e274"
     },
     "public/js/west.js": {
-      "before": "0874d8c31e1220e1b38c6a61cc0e1ac35a2aff7197a0c79722e9d4b03855dd46",
-      "after": "fe3da0cd82739cf4e55a6c1eddeaca86165c6d16175899bd2ef5a18aceb54ada"
+      "before": "fe3da0cd82739cf4e55a6c1eddeaca86165c6d16175899bd2ef5a18aceb54ada",
+      "after": "eeec0fb32f56c0f2564a6f3e22761bcf19b5ab87ce055617af3eca2b529c44a4"
     }
   },
   "source_inputs": {
@@ -81,6 +76,8 @@
     "public/js/sign-editor.js": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6",
     "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
     "public/js/west-beaverton-2086.json": "f789991020b79b7b8938c11002bd45a90412618ef7718941f88696b88762dfc1",
+    "public/js/west-beaverton-2303.json": "f121ef07cf08ebaca7b8d17cf370f6450aebf1cbf10f8ae78b36b2f5dea53d3c",
+    "public/js/west-beaverton-2304.json": "717c5508084c7276fcbe8eec11dd7b1d0a0ee7c239f5e455293cb47195b3e898",
     "public/js/west-dublin-cd805.json": "24da06dcfb24efb6a2cc03428e5dd95990de958ccf35cd77d431ae5340b127c1",
     "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
     "public/js/west-lidi-curb-120.json": "6fbc53092865168a4c6dbbec4aec2e6e251e52c4952d69704b7aac560f15a135",
@@ -107,9 +104,9 @@
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "verification": {
-    "source": "City of Beaverton current amended drawings 2303 and 2304, exact January 2025 tagged PDFs and original AC1032 DWGs. Note 7 cites City drawing 2300.",
-    "browser": "Exact amended PDF and original DWG matching, embedded navigation PNG, original download and changed-byte rejection at 390 and 1440 px.",
-    "native_autocad": "NOT RUN. Issued sheets are SCALE: NONE. Preserve working DXF, scale, plot, layer editability, native insertion and fabrication spacing holds."
+    "source": "City of Portland BES 2025 Green Street Typical Details SW-304, exact issued standalone PDF and parent PDF page 6, exact AC1032 original. Cited SW-309 and SW-313.",
+    "browser": "390 and 1440 px. Exact local match of issued PDF and original DWG. Embedded navigation PNG, byte-identical original recovery and altered-byte rejection.",
+    "native_autocad": "Issued plan and section show 4 ft. Diagnostic linear dimensions report 48 raw units with a feet header. Working DXF, full plot and native acceptance held."
   },
-  "checksum": "695827f6bb1cea20b761c9de7d8b9459484bccecb916f2a79e67e7471219f7ac"
+  "checksum": "3c652326c3e12d338e75a139f9f5d47438573ae1d99200ea7f7bde0436d53c64"
 }
