@@ -33,6 +33,7 @@ SAFEGUARDS = [
     [PY, 'pipeline/test_vbuf.py'],
     [PY, '-m', 'unittest', 'pipeline.test_autolisp_catalog_ui.CatalogStructure'],
     [PY, 'pipeline/test_sds_autolisp_runtime.py'],
+    [PY, 'pipeline/test_lisp_library.py'],
     [PY, 'pipeline/dwg_paths.py', 'check'],
 ]
 STATIC = [

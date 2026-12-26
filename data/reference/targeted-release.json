@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "13ae019731c2ee2ba953677beec88c6ccc1dbb90",
+  "baseline_commit": "7aa6c60e1d9aace87a215b333eaef14d029083d9",
   "purpose": "Add four verified Oregon City street-name, hardware, and signing-note DWGs to the original OC500 ZIP catalog. Link exact issued standalone PDFs and parent pages and retain the lettering, speed selection, full plot, DXF, and AutoCAD holds.",
   "operations": [
     {
@@ -30,11 +30,11 @@
   "changes": {
     "data/reference/library-nav-versions.json": {
       "before": "4c4f40df5769de858c699918461c64cb3a082dd5f689b2d9780c6410d73ebd6f",
-      "after": "50770c627f020498b28db89e4fcdd1f2d4d0d02196ef72e4d8ceb15f1e8c2077"
+      "after": "99bf07b693a987a0137069e9d7ffca55e0ed83c3b672fe98f4d7936c274f8618"
     },
     "data/reference/pagefind-release.json": {
       "before": "6db3c9fa0ce9ecd74abbfe1303f2bbfbcc5ece8c48f3f1abe9a9aa4cd90032dc",
-      "after": "c979e8fe050ce5c6f3ae9f322a701b76e76cabf5e735bb76ffa63af7c3d55f22"
+      "after": "dd21a0556a76941e6bcd92e049212de412b3493eed8005d435d11b0786d709cb"
     },
     "data/reference/targeted-release.json": {
       "before": "ecc4acc25331aee1e36a94d34e1cca2c7d2d4e6975dcaabfe2dafdb56a2a03e4",
@@ -46,7 +46,7 @@
     },
     "pipeline/test_targeted_publish.py": {
       "before": "e2da153bc6c09396db24540ee901a95e2e4573ac528792caffacfed1a7a6ad72",
-      "after": "c3a5a879cd19a8f35137dc2b9b1e336ac34b4381b9ad636195ba6b1c91b91d72"
+      "after": "661f0f13a8c7d5ef13e5c9ad9b51267d2c302fc197eb0417e40685875f05ed63"
     },
     "pipeline/test_west.mjs": {
       "before": "0f583c2e3675c4824b6f62af43361efb05a1fcaabde2742bca6a7b093bf09627",
@@ -86,5 +86,5 @@
     "browser": "Chromium 149 passed exact source recovery, original navigation thumbnails and mutation rejection for four newly indexed members. Both existing detail members’ identities and the single ZIP save key remain intact.",
     "native_autocad": "NOT RUN. Full diagnostic plots and the derived DXFs remain held. The issued Series B lettering and OC522 speed applicability are unresolved for automatic selection."
   },
-  "checksum": "d1553458147d423fe9dd0327240958fd824461d7808317b9599f193a0123f290"
+  "checksum": "20258a3ba5826c71a63e250dbf0d24e9f5f9575906da45ce263fc7340db8f3fe"
 }

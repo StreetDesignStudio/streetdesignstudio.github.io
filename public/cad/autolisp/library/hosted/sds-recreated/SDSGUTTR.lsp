@@ -1,0 +1,181 @@
+;;; SDSGUTTR.lsp — Draw parallel curb-and-gutter back, face, and lip lines in one pass
+;;; Street Design Studio — Original AutoLISP Utility
+;;; Plain AutoLISP (no DCL, no Express Tools, no reactors, no ARX)
+
+(vl-load-com)
+
+(defun sds:gutr-curve-p (ent / res)
+  (and ent
+       (setq res (vl-catch-all-apply 'vlax-curve-getEndParam (list ent)))
+       (not (vl-catch-all-error-p res))
+       (numberp res)
+  )
+)
+
+(defun sds:gutr-normal-at-dist (ent dist / param deriv dlen)
+  (setq param (vlax-curve-getParamAtDist ent dist))
+  (if (null param) (setq param (vlax-curve-getEndParam ent)))
+  (setq deriv (vlax-curve-getFirstDeriv ent param)
+        dlen (sqrt (+ (* (car deriv) (car deriv))
+                      (* (cadr deriv) (cadr deriv))
+                   )
+             )
+  )
+  (if (> dlen 1e-9)
+    (list (/ (- (cadr deriv)) dlen) (/ (car deriv) dlen))
+    nil
+  )
+)
+
+(defun sds:gutr-eval-offset (ent dist off / pt n)
+  (setq pt (vlax-curve-getPointAtDist ent dist))
+  (if (null pt) (setq pt (vlax-curve-getEndPoint ent)))
+  (setq n (sds:gutr-normal-at-dist ent dist))
+  (if n
+    (list (+ (car pt) (* (car n) off))
+          (+ (cadr pt) (* (cadr n) off))
+    )
+    (list (car pt) (cadr pt))
+  )
+)
+
+(defun sds:gutr-sample-offset (ent total-len off is-closed / nseg limit i d pts)
+  (setq nseg (max 24 (min 400 (fix (+ 1.0 (/ total-len 2.0)))))
+        limit (if is-closed (1- nseg) nseg)
+        i 0
+        pts nil
+  )
+  (while (<= i limit)
+    (setq d (* total-len (/ (float i) (float nseg)))
+          pts (cons (sds:gutr-eval-offset ent d off) pts)
+          i (1+ i)
+    )
+  )
+  (reverse pts)
+)
+
+(defun sds:gutr-make-pline (pts closed-flag / dxf p)
+  (if (>= (length pts) 2)
+    (progn
+      (setq dxf (list (cons 0 "LWPOLYLINE")
+                      (cons 100 "AcDbEntity")
+                      (cons 100 "AcDbPolyline")
+                      (cons 90 (length pts))
+                      (cons 70 closed-flag)
+                )
+      )
+      (foreach p pts
+        (setq dxf (append dxf (list (list 10 (car p) (cadr p)))))
+      )
+      (entmakex dxf)
+    )
+  )
+)
+
+(defun C:SDSGUTTR (/ *error* old-cmdecho undo-open sel ent total-len is-closed
+                     pSide curbW gutterW dMid pMid nMid dot-val cp dCp nCp
+                     streetSign lip-pts back-pts sds-undo-doc)
+  (setq sds-undo-doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (setq old-cmdecho (getvar "CMDECHO")
+        undo-open nil
+  )
+  (defun *error* (msg)
+    (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+    (if undo-open
+      (progn
+        (setq undo-open nil)
+        (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+      )
+    )
+    (if (and (= (type msg) 'STR)
+             (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*,*BREAK*"))
+        )
+      (princ (strcat "\nError: " msg))
+    )
+    (princ)
+  )
+
+  (setq sel (entsel "\nSelect face-of-curb baseline curve: "))
+  (cond
+    ((not sel)
+     (princ "\nNo entity selected.")
+    )
+    ((not (sds:gutr-curve-p (setq ent (car sel))))
+     (princ "\nSelected entity is not a valid curve.")
+    )
+    (T
+     (setq total-len (vlax-curve-getDistAtParam ent (vlax-curve-getEndParam ent)))
+     (if (or (not (numberp total-len)) (<= total-len 1e-6))
+       (princ "\nSelected curve has zero length.")
+       (progn
+         (setq pSide (getpoint "\nPick point on street side: "))
+         (if (not pSide)
+           (princ "\nStreet-side point not specified; command cancelled.")
+           (progn
+             (setq pSide (trans pSide 1 0))
+             (setq curbW (getreal "\nCurb top width <0.5>: "))
+             (if (null curbW) (setq curbW 0.5))
+             (setq gutterW (getreal "\nGutter pan width <1.5>: "))
+             (if (null gutterW) (setq gutterW 1.5))
+             (if (or (<= curbW 0.0) (<= gutterW 0.0))
+               (princ "\nCurb width and gutter width must both be positive.")
+               (progn
+                 (setq dMid (* 0.5 total-len)
+                       pMid (vlax-curve-getPointAtDist ent dMid)
+                       nMid (sds:gutr-normal-at-dist ent dMid)
+                       dot-val (if nMid
+                                 (+ (* (- (car pSide) (car pMid)) (car nMid))
+                                    (* (- (cadr pSide) (cadr pMid)) (cadr nMid))
+                                 )
+                                 0.0
+                               )
+                 )
+                 (if (<= (abs dot-val) 1e-6)
+                   (progn
+                     (setq cp (vlax-curve-getClosestPointTo ent pSide)
+                           dCp (vlax-curve-getDistAtPoint ent cp)
+                           nCp (sds:gutr-normal-at-dist ent dCp)
+                     )
+                     (if nCp
+                       (setq dot-val (+ (* (- (car pSide) (car cp)) (car nCp))
+                                        (* (- (cadr pSide) (cadr cp)) (cadr nCp))
+                                     )
+                       )
+                     )
+                   )
+                 )
+                 (if (<= (abs dot-val) 1e-6)
+                   (princ "\nStreet-side point cannot lie directly on the baseline.")
+                   (progn
+                     (setq streetSign (if (> dot-val 0.0) 1.0 -1.0)
+                           is-closed (vlax-curve-isClosed ent)
+                           lip-pts (sds:gutr-sample-offset ent total-len (* streetSign gutterW) is-closed)
+                           back-pts (sds:gutr-sample-offset ent total-len (* (- streetSign) curbW) is-closed)
+                     )
+                     (setvar "CMDECHO" 0)
+                     (vla-StartUndoMark sds-undo-doc)
+                     (setq undo-open T)
+                     (sds:gutr-make-pline lip-pts (if is-closed 1 0))
+                     (sds:gutr-make-pline back-pts (if is-closed 1 0))
+                     (if undo-open
+                       (progn
+                         (setq undo-open nil)
+                         (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+                       )
+                     )
+                     (princ "\nCreated gutter lip and back-of-curb lines.")
+                   )
+                 )
+               )
+             )
+           )
+         )
+       )
+     )
+    )
+  )
+  (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+  (princ)
+)
+
+(princ)

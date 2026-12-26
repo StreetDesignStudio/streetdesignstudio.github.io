@@ -308,17 +308,17 @@
 (defun c:BOXVIEW ( / *error* saved-cmdecho done r)
 
   (defun *error* (msg)
-    (if *BV:OPEN-TEMPVIEW*
-      (progn
-        (command "_.-VIEW" "_Restore" *BV:OPEN-TEMPVIEW*)
-        (command "_.-VIEW" "_Delete" *BV:OPEN-TEMPVIEW*)
-        (setq *BV:OPEN-TEMPVIEW* nil)
-      )
-    )
     (if *BV:SAVED-UCSVIEW*
       (progn (setvar "UCSVIEW" *BV:SAVED-UCSVIEW*) (setq *BV:SAVED-UCSVIEW* nil))
     )
     (if saved-cmdecho (setvar "CMDECHO" saved-cmdecho))
+    (if *BV:OPEN-TEMPVIEW*
+      (progn
+        (vl-catch-all-apply 'command-s (list "_.-VIEW" "_Restore" *BV:OPEN-TEMPVIEW*))
+        (vl-catch-all-apply 'command-s (list "_.-VIEW" "_Delete" *BV:OPEN-TEMPVIEW*))
+        (setq *BV:OPEN-TEMPVIEW* nil)
+      )
+    )
     (if (and msg (not (member msg '("Function cancelled" "quit / exit abort"))))
       (princ (strcat "\nBOXVIEW error: " msg))
     )

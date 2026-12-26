@@ -1,0 +1,250 @@
+;;; SDSCURBR.lsp — Construct tangent curb return arc with radius label between two curb lines
+;;; Street Design Studio — Original AutoLISP Utility
+;;; Plain AutoLISP (no DCL, no Express Tools, no reactors, no ARX)
+
+(vl-load-com)
+
+(defun sds:curbr-locked-p (lay / tbl)
+  (setq tbl (tblsearch "LAYER" lay))
+  (and tbl (= 4 (logand 4 (cdr (assoc 70 tbl)))))
+)
+
+(defun sds:curbr-sub (a b)
+  (list (- (car a) (car b)) (- (cadr a) (cadr b)))
+)
+
+(defun sds:curbr-add (a b)
+  (list (+ (car a) (car b)) (+ (cadr a) (cadr b)))
+)
+
+(defun sds:curbr-scale (v s)
+  (list (* (car v) s) (* (cadr v) s))
+)
+
+(defun sds:curbr-dot (a b)
+  (+ (* (car a) (car b)) (* (cadr a) (cadr b)))
+)
+
+(defun sds:curbr-cross (a b)
+  (- (* (car a) (cadr b)) (* (cadr a) (car b)))
+)
+
+(defun sds:curbr-unit (v / mag)
+  (setq mag (sqrt (+ (* (car v) (car v)) (* (cadr v) (cadr v)))))
+  (if (> mag 1e-12)
+    (list (/ (car v) mag) (/ (cadr v) mag))
+  )
+)
+
+(defun sds:curbr-dir-from-int (pInt pa pb / mid v)
+  (setq mid (list (* 0.5 (+ (car pa) (car pb)))
+                  (* 0.5 (+ (cadr pa) (cadr pb))))
+        v (sds:curbr-unit (sds:curbr-sub mid pInt))
+  )
+  (if v
+    v
+    (or (sds:curbr-unit (sds:curbr-sub pa pInt))
+        (sds:curbr-unit (sds:curbr-sub pb pInt)))
+  )
+)
+
+(defun sds:curbr-update-line (ed pInt u tPt / pa pb zNew)
+  (setq pa (cdr (assoc 10 ed))
+        pb (cdr (assoc 11 ed))
+  )
+  (if (<= (sds:curbr-dot (sds:curbr-sub pa pInt) u)
+          (sds:curbr-dot (sds:curbr-sub pb pInt) u))
+    (progn
+      (setq zNew (if (caddr pa) (caddr pa) 0.0))
+      (entmod (subst (list 10 (car tPt) (cadr tPt) zNew) (assoc 10 ed) ed))
+    )
+    (progn
+      (setq zNew (if (caddr pb) (caddr pb) 0.0))
+      (entmod (subst (list 11 (car tPt) (cadr tPt) zNew) (assoc 11 ed) ed))
+    )
+  )
+)
+
+(defun sds:curbr-make-arc (cen rad ang1 ang2)
+  (entmakex
+    (list
+      '(0 . "ARC")
+      '(100 . "AcDbEntity")
+      (cons 8 (getvar "CLAYER"))
+      '(100 . "AcDbCircle")
+      (list 10 (car cen) (cadr cen) 0.0)
+      (cons 40 rad)
+      '(100 . "AcDbArc")
+      (cons 50 ang1)
+      (cons 51 ang2)
+    )
+  )
+)
+
+(defun sds:curbr-textsize (/ ts)
+  (if (and (numberp (setq ts (getvar "TEXTSIZE"))) (> ts 0.0))
+    (float ts)
+    2.0
+  )
+)
+
+(defun sds:curbr-make-text (pt txt hgt rot)
+  (entmakex
+    (list
+      '(0 . "TEXT")
+      '(100 . "AcDbEntity")
+      (cons 8 (getvar "CLAYER"))
+      '(100 . "AcDbText")
+      (list 10 (float (car pt)) (float (cadr pt)) 0.0)
+      (cons 40 (float hgt))
+      (cons 1 txt)
+      (cons 50 (float rot))
+      '(72 . 1)
+      (list 11 (float (car pt)) (float (cadr pt)) 0.0)
+      '(100 . "AcDbText")
+      '(73 . 2)
+    )
+  )
+)
+
+(defun C:SDSCURBR (/ *error* old-cmdecho undo-open sel1 sel2 ent1 ent2 ed1 ed2
+                     lay1 lay2 rad tmp p1a p1b p2a p2b pInt u1 u2 crossZ dot
+                     theta halfT tanHalf tSet t1 t2 bis cen r1 r2 arcCross
+                     a1 a2 startAng endAng arcMid lblOff lblPt ucsRot txtHt sds-undo-doc)
+  (setq sds-undo-doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (defun *error* (msg)
+    (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+    (if undo-open
+      (progn
+        (setq undo-open nil)
+        (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+      )
+    )
+    (if (and msg
+             (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*"))
+             (not (= msg "Function cancelled"))
+             (not (= msg "quit / exit abort")))
+      (princ (strcat "\nError: " msg))
+    )
+    (princ)
+  )
+
+  (setq old-cmdecho (getvar "CMDECHO")
+        undo-open nil
+  )
+  (setvar "CMDECHO" 0)
+
+  (setq sel1 (entsel "\nSelect first curb LINE: "))
+  (if sel1 (setq sel2 (entsel "\nSelect second curb LINE: ")))
+
+  (cond
+    ((or (null sel1) (null sel2))
+     (princ "\nTwo curb LINE entities are required.")
+    )
+    ((equal (car sel1) (car sel2))
+     (princ "\nPlease select two different curb LINE entities.")
+    )
+    (T
+     (setq ent1 (car sel1)
+           ent2 (car sel2)
+           ed1 (entget ent1)
+           ed2 (entget ent2)
+           lay1 (cdr (assoc 8 ed1))
+           lay2 (cdr (assoc 8 ed2))
+     )
+     (cond
+       ((or (/= (cdr (assoc 0 ed1)) "LINE")
+            (/= (cdr (assoc 0 ed2)) "LINE"))
+        (princ "\nBoth selected objects must be LINE entities.")
+       )
+       ((or (sds:curbr-locked-p lay1)
+            (sds:curbr-locked-p lay2))
+        (princ "\nOne or both curb lines are on a locked layer. Operation cancelled.")
+       )
+       (T
+        (setq tmp (getreal "\nCurb return radius <20.0>: ")
+              rad (if tmp tmp 20.0)
+        )
+        (if (<= rad 0.0)
+          (princ "\nCurb return radius must be positive.")
+          (progn
+            (setq p1a (cdr (assoc 10 ed1))
+                  p1b (cdr (assoc 11 ed1))
+                  p2a (cdr (assoc 10 ed2))
+                  p2b (cdr (assoc 11 ed2))
+                  pInt (inters (list (car p1a) (cadr p1a))
+                               (list (car p1b) (cadr p1b))
+                               (list (car p2a) (cadr p2a))
+                               (list (car p2b) (cadr p2b))
+                               nil)
+            )
+            (if (null pInt)
+              (princ "\nSelected curb lines are parallel or collinear.")
+              (progn
+                (setq u1 (sds:curbr-dir-from-int pInt p1a p1b)
+                      u2 (sds:curbr-dir-from-int pInt p2a p2b)
+                )
+                (if (or (null u1) (null u2))
+                  (princ "\nDegenerate curb line geometry.")
+                  (progn
+                    (setq crossZ (sds:curbr-cross u1 u2)
+                          dot (sds:curbr-dot u1 u2)
+                          theta (atan (abs crossZ) dot)
+                    )
+                    (if (or (<= theta 1e-6) (>= theta (- pi 1e-6)))
+                      (princ "\nCurb lines are collinear; cannot construct tangent return.")
+                      (progn
+                        (setq halfT (* 0.5 theta)
+                              tanHalf (/ (sin halfT) (cos halfT))
+                              tSet (/ rad tanHalf)
+                              t1 (sds:curbr-add pInt (sds:curbr-scale u1 tSet))
+                              t2 (sds:curbr-add pInt (sds:curbr-scale u2 tSet))
+                              bis (sds:curbr-unit (sds:curbr-add u1 u2))
+                              cen (sds:curbr-add pInt (sds:curbr-scale bis (/ rad (sin halfT))))
+                              r1 (sds:curbr-sub t1 cen)
+                              r2 (sds:curbr-sub t2 cen)
+                              arcCross (sds:curbr-cross r1 r2)
+                              a1 (angle cen t1)
+                              a2 (angle cen t2)
+                        )
+                        ;; AutoCAD ARC sweeps CCW; ensure minor arc between T1 and T2
+                        (if (>= arcCross 0.0)
+                          (setq startAng a1 endAng a2)
+                          (setq startAng a2 endAng a1)
+                        )
+                        (setq arcMid (sds:curbr-sub cen (sds:curbr-scale bis rad))
+                              lblOff (min 3.0 (* 0.5 rad))
+                              lblPt (sds:curbr-add arcMid (sds:curbr-scale bis lblOff))
+                              ucsRot (angle '(0.0 0.0 0.0) (trans '(1.0 0.0 0.0) 1 0 T))
+                              txtHt (sds:curbr-textsize)
+                        )
+
+                        (vla-StartUndoMark sds-undo-doc)
+                        (setq undo-open T)
+
+                        (sds:curbr-make-arc cen rad startAng endAng)
+                        (sds:curbr-update-line ed1 pInt u1 t1)
+                        (sds:curbr-update-line ed2 pInt u2 t2)
+                        (sds:curbr-make-text lblPt (strcat "R=" (rtos rad 2 2)) txtHt ucsRot)
+
+                        (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+                        (setq undo-open nil)
+                        (princ (strcat "\nConstructed curb return arc R=" (rtos rad 2 2) "."))
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          )
+        )
+       )
+     )
+    )
+  )
+
+  (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+  (princ)
+)
+
+(princ)

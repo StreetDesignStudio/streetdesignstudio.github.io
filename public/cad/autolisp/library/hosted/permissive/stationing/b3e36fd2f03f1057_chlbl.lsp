@@ -1,0 +1,78 @@
+<code id="lispCodeBlock">;;; ==========================================================================
+;;; CHLBL.LSP — Road & Alignment Chainage Tick & Station Labeler (0+000)
+;;; Command : CHLBL
+;;; Author  : Binod Bhatt (imtechboss.com/autocad-lisp/chainage-station-label-lisp/)
+;;; ==========================================================================
+(vl-load-com)
+
+(defun _chlbl-fmt (distM / kmPart remM)
+  (setq kmPart (fix (/ distM 1000.0))
+        remM   (- distM (* kmPart 1000.0)))
+  (strcat (itoa kmPart) "+" (if (< remM 10.0) "00" (if (< remM 100.0) "0" "")) (rtos remM 2 2))
+)
+
+(defun c:CHLBL ( / *error* doc oldCmd ent obj interval th tickLen totalLen d param pt deriv tang normPt1 normPt2 lblPt txtAng count)
+  (defun *error* (msg)
+    (if oldCmd (setvar "CMDECHO" oldCmd))
+    (if doc (vla-EndUndoMark doc))
+    (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*")))
+      (princ (strcat "\nCHLBL Error: " msg))
+    )
+    (princ)
+  )
+
+  (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (vla-StartUndoMark doc)
+  (setq oldCmd (getvar "CMDECHO"))
+  (setvar "CMDECHO" 0)
+
+  (setq ent (car (entsel "\nSelect centerline polyline, line, or arc alignment: ")))
+  (if ent
+    (progn
+      (setq obj (vlax-ename->vla-object ent)
+            totalLen (vlax-curve-getDistAtParam obj (vlax-curve-getEndParam obj)))
+      (initget 6)
+      (setq interval (getreal "\nChainage interval in meters <20.0>: "))
+      (if (null interval) (setq interval 20.0))
+      (initget 6)
+      (setq th (getreal (strcat "\nText height <" (rtos (getvar "TEXTSIZE") 2 2) ">: ")))
+      (if (null th) (setq th (getvar "TEXTSIZE")))
+      (setq tickLen (* 1.5 th)
+            d 0.0
+            count 0)
+      (while (<= d (+ totalLen 1e-6))
+        (setq param (vlax-curve-getParamAtDist obj (min d totalLen))
+              pt    (vlax-curve-getPointAtParam obj param)
+              deriv (vlax-curve-getFirstDeriv obj param)
+              tang  (angle '(0.0 0.0 0.0) (list (car deriv) (cadr deriv) 0.0))
+              normPt1 (polar pt (+ tang (* 0.5 pi)) tickLen)
+              normPt2 (polar pt (- tang (* 0.5 pi)) tickLen)
+              lblPt   (polar pt (+ tang (* 0.5 pi)) (* 2.2 th))
+              txtAng  (+ tang (* 0.5 pi)))
+        (while (>= txtAng (* 0.5 pi)) (setq txtAng (- txtAng pi)))
+        (while (< txtAng (- (* 0.5 pi))) (setq txtAng (+ txtAng pi)))
+        (entmakex (list (cons 0 "LINE") (cons 10 normPt1) (cons 11 normPt2)))
+        (entmakex
+          (list
+            (cons 0 "MTEXT")
+            (cons 100 "AcDbEntity")
+            (cons 100 "AcDbMText")
+            (cons 10 (list (car lblPt) (cadr lblPt) 0.0))
+            (cons 40 th)
+            (cons 50 txtAng)
+            (cons 71 4)
+            (cons 1 (_chlbl-fmt (min d totalLen)))
+          )
+        )
+        (setq count (1+ count)
+              d (+ d interval))
+      )
+      (princ (strcat "\nCHLBL complete: placed " (itoa count) " chainage stations along " (rtos totalLen 2 2) " m."))
+    )
+    (princ "\nNo alignment selected.")
+  )
+
+  (setvar "CMDECHO" oldCmd)
+  (vla-EndUndoMark doc)
+  (princ)
+)</code>

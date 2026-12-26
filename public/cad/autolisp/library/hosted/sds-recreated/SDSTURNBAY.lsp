@@ -1,0 +1,262 @@
+;;; SDSTURNBAY.lsp — Build complete left/right turn pocket (entry taper + storage bay + stop bar)
+;;; Street Design Studio — Original AutoLISP Utility
+;;; Plain AutoLISP (no DCL, no Express Tools, no reactors, no ARX)
+
+(vl-load-com)
+
+(defun sds:trnbay-curve-info (ent / ed etype obj ep len)
+  (if ent
+    (progn
+      (setq ed (entget ent)
+            etype (cdr (assoc 0 ed))
+      )
+      (if (member etype '("LINE" "LWPOLYLINE" "POLYLINE" "ARC" "ELLIPSE" "SPLINE"))
+        (progn
+          (setq obj (vlax-ename->vla-object ent)
+                ep (vl-catch-all-apply 'vlax-curve-getEndParam (list obj))
+          )
+          (if (not (vl-catch-all-error-p ep))
+            (progn
+              (setq len (vl-catch-all-apply 'vlax-curve-getDistAtParam (list obj ep)))
+              (if (and (not (vl-catch-all-error-p len))
+                       (numberp len)
+                       (> len 1e-8))
+                (list obj len)
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+)
+
+(defun sds:trnbay-eval (obj len dist / sp ep param pt deriv dx dy mag altd)
+  (setq sp (vlax-curve-getStartParam obj)
+        ep (vlax-curve-getEndParam obj)
+  )
+  (cond
+    ((<= dist 1e-9)
+     (setq param sp
+           pt (vlax-curve-getStartPoint obj)
+     )
+    )
+    ((>= dist (- len 1e-9))
+     (setq param ep
+           pt (vlax-curve-getEndPoint obj)
+     )
+    )
+    (T
+     (setq param (vlax-curve-getParamAtDist obj dist))
+     (if (null param) (setq param ep))
+     (setq pt (vlax-curve-getPointAtParam obj param))
+    )
+  )
+  (setq deriv (vlax-curve-getFirstDeriv obj param)
+        dx (car deriv)
+        dy (cadr deriv)
+        mag (sqrt (+ (* dx dx) (* dy dy)))
+  )
+  (if (< mag 1e-12)
+    (progn
+      (setq altd (if (< dist (* 0.5 len))
+                   (min len (+ dist 1e-4))
+                   (max 0.0 (- dist 1e-4))
+                 )
+            param (vlax-curve-getParamAtDist obj altd)
+      )
+      (if param
+        (setq deriv (vlax-curve-getFirstDeriv obj param)
+              dx (car deriv)
+              dy (cadr deriv)
+              mag (sqrt (+ (* dx dx) (* dy dy)))
+        )
+      )
+    )
+  )
+  (if (and pt (> mag 1e-12))
+    (list pt (/ (- dy) mag) (/ dx mag))
+  )
+)
+
+(defun sds:trnbay-make-pline (pts width / hdr)
+  (if (>= (length pts) 2)
+    (progn
+      (setq hdr
+        (list
+          '(0 . "LWPOLYLINE")
+          '(100 . "AcDbEntity")
+          (cons 8 (getvar "CLAYER"))
+          '(100 . "AcDbPolyline")
+          (cons 90 (length pts))
+          '(70 . 0)
+        )
+      )
+      (if (and width (> width 0.0))
+        (setq hdr (append hdr (list (cons 43 width))))
+      )
+      (entmakex
+        (append
+          hdr
+          (mapcar (function (lambda (p) (list 10 (car p) (cadr p)))) pts)
+        )
+      )
+    )
+  )
+)
+
+(defun C:SDSTURNBAY (/ *error* old-cmdecho undo-open sel info obj totalLen
+                       pStartU pStart cp d0 taperLen storLen bayW tmp
+                       avail sc effTaper effStor dMid dEnd i s d off
+                       sample pt nx ny pts endSample sbP0 sbP1 sds-undo-doc)
+  (setq sds-undo-doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (defun *error* (msg)
+    (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+    (if undo-open
+      (progn
+        (setq undo-open nil)
+        (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+      )
+    )
+    (if (and msg
+             (not (wcmatch (strcase msg) "*BREAK,*CANCEL*,*EXIT*"))
+             (not (= msg "Function cancelled"))
+             (not (= msg "quit / exit abort")))
+      (princ (strcat "\nError: " msg))
+    )
+    (princ)
+  )
+
+  (setq old-cmdecho (getvar "CMDECHO")
+        undo-open nil
+  )
+  (setvar "CMDECHO" 0)
+
+  (setq sel (entsel "\nSelect centerline curve: "))
+  (cond
+    ((null sel)
+     (princ "\nNo centerline curve selected.")
+    )
+    ((null (setq info (sds:trnbay-curve-info (car sel))))
+     (princ "\nSelected object is not a valid curve.")
+    )
+    (T
+     (setq obj (car info)
+           totalLen (cadr info)
+           pStartU (getpoint "\nEntry start point near curve: ")
+     )
+     (if (null pStartU)
+       (princ "\nEntry start point is required.")
+       (progn
+         (setq tmp (getreal "\nTaper length <50.0>: ")
+               taperLen (if tmp tmp 50.0)
+               tmp (getreal "\nStorage length <100.0>: ")
+               storLen (if tmp tmp 100.0)
+               tmp (getreal "\nSigned bay width (+Left/-Right) <11.0>: ")
+               bayW (if tmp tmp 11.0)
+         )
+         (cond
+           ((or (<= taperLen 0.0) (<= storLen 0.0))
+            (princ "\nTaper length and storage length must be positive.")
+           )
+           ((<= (abs bayW) 1e-9)
+            (princ "\nBay width must be non-zero.")
+           )
+           (T
+            (setq pStart (trans pStartU 1 0)
+                  cp (vlax-curve-getClosestPointTo obj pStart)
+                  d0 (vlax-curve-getDistAtPoint obj cp)
+            )
+            (if (or (null d0) (>= d0 (- totalLen 1e-6)))
+              (princ "\nEntry start point is at or beyond the end of the curve.")
+              (progn
+                (setq avail (- totalLen d0))
+                (if (> (+ taperLen storLen) avail)
+                  (setq sc (/ avail (+ taperLen storLen))
+                        effTaper (* taperLen sc)
+                        effStor (* storLen sc)
+                  )
+                  (setq effTaper taperLen
+                        effStor storLen
+                  )
+                )
+                (setq dMid (+ d0 effTaper)
+                      dEnd (min totalLen (+ dMid effStor))
+                      pts nil
+                      i 0
+                )
+                ;; 10 linear-taper samples from d0 (offset 0) to dMid (offset bayW)
+                (while (< i 10)
+                  (setq s (/ (float i) 9.0)
+                        d (+ d0 (* effTaper s))
+                        off (* bayW s)
+                        sample (sds:trnbay-eval obj totalLen d)
+                  )
+                  (if sample
+                    (setq pt (car sample)
+                          nx (cadr sample)
+                          ny (caddr sample)
+                          pts (cons (list (+ (car pt) (* nx off))
+                                          (+ (cadr pt) (* ny off)))
+                                    pts)
+                    )
+                  )
+                  (setq i (1+ i))
+                )
+                ;; 10 storage-bay samples from dMid to dEnd at constant offset bayW
+                (setq i 1)
+                (while (<= i 10)
+                  (setq s (/ (float i) 10.0)
+                        d (+ dMid (* (- dEnd dMid) s))
+                        sample (sds:trnbay-eval obj totalLen d)
+                  )
+                  (if sample
+                    (setq pt (car sample)
+                          nx (cadr sample)
+                          ny (caddr sample)
+                          pts (cons (list (+ (car pt) (* nx bayW))
+                                          (+ (cadr pt) (* ny bayW)))
+                                    pts)
+                    )
+                  )
+                  (setq i (1+ i))
+                )
+                (setq pts (reverse pts)
+                      endSample (sds:trnbay-eval obj totalLen dEnd)
+                )
+
+                (vla-StartUndoMark sds-undo-doc)
+                (setq undo-open T)
+
+                (sds:trnbay-make-pline pts nil)
+                (if endSample
+                  (progn
+                    (setq pt (car endSample)
+                          nx (cadr endSample)
+                          ny (caddr endSample)
+                          sbP0 (list (car pt) (cadr pt))
+                          sbP1 (list (+ (car pt) (* nx bayW))
+                                     (+ (cadr pt) (* ny bayW)))
+                    )
+                    (sds:trnbay-make-pline (list sbP0 sbP1) 1.5)
+                  )
+                )
+
+                (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+                (setq undo-open nil)
+                (princ (strcat "\nCreated turn bay (taper " (rtos effTaper 2 2)
+                               " + storage " (rtos (- dEnd dMid) 2 2) ") with stop bar."))
+              )
+            )
+           )
+         )
+       )
+     )
+    )
+  )
+
+  (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+  (princ)
+)
+
+(princ)

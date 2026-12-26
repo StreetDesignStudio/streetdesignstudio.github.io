@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AutoLISP Library · Street Design Studio</title>
+<script>(function(){try{var s=localStorage.getItem('sds-lib-theme');var t=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<header class="lib-header">
+  <a class="lib-brand" href="./index.html">
+    <span class="lib-brand-mark" aria-hidden="true">SDS</span>
+    <span class="lib-brand-text">AutoLISP Library</span>
+  </a>
+  <div class="lib-header-actions">
+    <a class="lib-nav-link lib-nav-desktop" href="/cad/autolisp/">SDS AutoLISP commands</a>
+    <a class="lib-nav-link lib-nav-desktop" href="https://github.com/StreetDesignStudio/streetdesignstudio.github.io/issues" target="_blank" rel="noopener noreferrer">Request removal</a>
+    <button type="button" class="lib-nav-link" id="btnTheme" aria-label="Toggle color theme">Theme</button>
+    <button type="button" class="lib-nav-link lib-menu-btn" id="btnMenu" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+  </div>
+</header>
+<nav class="lib-mobile-drawer" id="mobileDrawer" hidden aria-label="Library navigation">
+  <a class="lib-nav-link" href="/cad/autolisp/">SDS AutoLISP commands</a>
+  <a class="lib-nav-link" href="https://github.com/StreetDesignStudio/streetdesignstudio.github.io/issues" target="_blank" rel="noopener noreferrer">Request removal</a>
+</nav>
+
+<main class="lib-main">
+  <section class="lib-hero" data-section-identity="Section index">
+    <h1>AutoLISP Library</h1>
+    <p class="lib-lede">
+      AutoCAD tools sorted by 16 street design jobs, from cleaning a received drawing to finished signing, striping and signal sheets. Every tool is one click to download.
+    </p>
+  </section>
+
+  <section class="lib-controls" aria-label="Search and filters">
+    <label class="sr-only" for="qInput">Search by command, job or author</label>
+    <input type="search" id="qInput" placeholder="Search e.g. crosswalk, station, viewport freeze, detector loop, Lee Mac..." autocomplete="off" />
+
+    <label class="sr-only" for="selSource">Source filter</label>
+    <select id="selSource" aria-label="Filter by source type">
+      <option value="all">All sources</option>
+      <option value="SDS_ALL">SDS-written</option>
+      <option value="SAVED">Open source</option>
+      <option value="DIRECT_LM">Lee Mac (direct .lsp)</option>
+      <option value="DIRECT_GIT">Other authors (direct .lsp)</option>
+    </select>
+
+    <label class="sr-only" for="selPlain">AutoLISP dependency filter</label>
+    <select id="selPlain" aria-label="Filter by AutoLISP dependencies">
+      <option value="all">All routines</option>
+      <option value="plain">Plain AutoLISP (no DCL / reactors)</option>
+    </select>
+
+    <button type="button" class="lib-clear-btn" id="btnReset">Reset</button>
+  </section>
+
+  <section class="lib-tasks-wrap" aria-label="Filter by job">
+    <div class="lib-tasks" id="taskTabs" role="group" aria-label="16 jobs"></div>
+  </section>
+
+  <section class="lib-job-banner" id="jobBanner" hidden aria-live="polite"></section>
+  <section class="lib-zip-bar" id="zipBar" hidden aria-label="Download job ZIP packs"></section>
+
+  <div class="lib-stats-strip" id="statsStrip" aria-live="polite">
+    <span class="lib-stat-pill">Loading</span>
+  </div>
+
+  <div class="lib-notice" role="note">
+    <strong>Before you load a file:</strong> SDS has checked its own tools in a simulation, not in AutoCAD. Read the file and try it on a copy of your drawing first.
+    Tools by other authors download from the author's own file or are stored here under their open source license.
+    Are you an author who wants a file or link removed?
+    <a href="https://github.com/StreetDesignStudio/streetdesignstudio.github.io/issues" target="_blank" rel="noopener noreferrer">Request removal on GitHub</a>.
+  </div>
+
+  <div class="lib-status-bar" id="statusBar" role="status" aria-live="polite">Loading...</div>
+
+  <section id="toolsSection" aria-labelledby="toolsHeading">
+    <div class="lib-section-head">
+      <h2 id="toolsHeading">Tools</h2>
+      <span id="toolsCountLabel"></span>
+    </div>
+    <div class="lib-grid" id="toolsGrid"></div>
+    <div class="lib-pager" id="pagerBar"></div>
+  </section>
+
+  <footer class="lib-footer">
+    <span>Street Design Studio · AutoLISP Library · <a href="/cad/autolisp/">SDS AutoLISP commands</a></span>
+    <span>
+      
+      <a href="https://github.com/StreetDesignStudio/streetdesignstudio.github.io/issues" target="_blank" rel="noopener noreferrer">Request removal</a>
+    </span>
+  </footer>
+</main>
+
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

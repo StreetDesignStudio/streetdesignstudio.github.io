@@ -1,0 +1,156 @@
+;;; SDSSHARROW.lsp — Space shared-lane markings (sharrows) uniformly along a bike corridor
+;;; Street Design Studio — Original AutoLISP Utility
+;;; Plain AutoLISP (no DCL, no Express Tools, no reactors, no ARX)
+
+(vl-load-com)
+
+(defun sds:shar-curve-p (ent / res)
+  (and ent
+       (setq res (vl-catch-all-apply 'vlax-curve-getEndParam (list ent)))
+       (not (vl-catch-all-error-p res))
+       (numberp res)
+  )
+)
+
+(defun sds:shar-pt-add (p v s)
+  (list (+ (car p) (* (car v) s))
+        (+ (cadr p) (* (cadr v) s))
+  )
+)
+
+(defun sds:shar-make-open-pline (pts / dxf p)
+  (setq dxf (list (cons 0 "LWPOLYLINE")
+                  (cons 100 "AcDbEntity")
+                  (cons 100 "AcDbPolyline")
+                  (cons 90 (length pts))
+                  (cons 70 0)
+            )
+  )
+  (foreach p pts
+    (setq dxf (append dxf (list (list 10 (car p) (cadr p)))))
+  )
+  (entmakex dxf)
+)
+
+(defun sds:shar-draw-chevron (base u n scale / hw rise p1 p2 p3)
+  (setq hw (* 1.75 scale)
+        rise (* 2.0 scale)
+        p1 (sds:shar-pt-add base n (- hw))
+        p2 (sds:shar-pt-add base u rise)
+        p3 (sds:shar-pt-add base n hw)
+  )
+  (sds:shar-make-open-pline (list p1 p2 p3))
+)
+
+(defun C:SDSSHARROW (/ *error* old-cmdecho undo-open sel ent total-len
+                       spacing offset scale dists d param pt deriv
+                       dlen ux uy u n ctr base1 base2 placed sds-undo-doc)
+  (setq sds-undo-doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (setq old-cmdecho (getvar "CMDECHO")
+        undo-open nil
+  )
+  (defun *error* (msg)
+    (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+    (if undo-open
+      (progn
+        (setq undo-open nil)
+        (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+      )
+    )
+    (if (and (= (type msg) 'STR)
+             (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*,*BREAK*"))
+        )
+      (princ (strcat "\nError: " msg))
+    )
+    (princ)
+  )
+
+  (setq sel (entsel "\nSelect curb or centerline curve: "))
+  (cond
+    ((not sel)
+     (princ "\nNo entity selected.")
+    )
+    ((not (sds:shar-curve-p (setq ent (car sel))))
+     (princ "\nSelected entity is not a valid curve.")
+    )
+    (T
+     (setq total-len (vlax-curve-getDistAtParam ent (vlax-curve-getEndParam ent)))
+     (if (or (not (numberp total-len)) (<= total-len 1e-6))
+       (princ "\nSelected curve has zero length.")
+       (progn
+         (setq spacing (getreal "\nSharrow spacing <250.0>: "))
+         (if (null spacing) (setq spacing 250.0))
+         (if (<= spacing 0.0)
+           (princ "\nSpacing must be positive.")
+           (progn
+             (setq offset (getreal "\nSigned lateral offset (+Left / -Right) <4.0>: "))
+             (if (null offset) (setq offset 4.0))
+             (setq scale (getreal "\nSymbol scale <1.0>: "))
+             (if (null scale) (setq scale 1.0))
+             (if (<= scale 0.0)
+               (princ "\nSymbol scale must be positive.")
+               (progn
+                 (if (<= total-len spacing)
+                   (setq dists (list (* 0.5 total-len)))
+                   (progn
+                     (setq d (* 0.5 spacing)
+                           dists nil
+                     )
+                     (while (< d total-len)
+                       (setq dists (cons d dists)
+                             d (+ d spacing)
+                       )
+                     )
+                     (setq dists (reverse dists))
+                   )
+                 )
+                 (setvar "CMDECHO" 0)
+                 (vla-StartUndoMark sds-undo-doc)
+                 (setq undo-open T
+                       placed 0
+                 )
+                 (foreach d dists
+                   (setq param (vlax-curve-getParamAtDist ent d)
+                         pt (vlax-curve-getPointAtParam ent param)
+                         deriv (vlax-curve-getFirstDeriv ent param)
+                         dlen (sqrt (+ (* (car deriv) (car deriv))
+                                       (* (cadr deriv) (cadr deriv))
+                                    )
+                              )
+                   )
+                   (if (> dlen 1e-9)
+                     (progn
+                       (setq ux (/ (car deriv) dlen)
+                             uy (/ (cadr deriv) dlen)
+                             u (list ux uy)
+                             n (list (- uy) ux)
+                             ctr (sds:shar-pt-add (list (car pt) (cadr pt)) n offset)
+                             base1 (sds:shar-pt-add ctr u (* -2.25 scale))
+                             base2 (sds:shar-pt-add ctr u (* 0.25 scale))
+                       )
+                       (sds:shar-draw-chevron base1 u n scale)
+                       (sds:shar-draw-chevron base2 u n scale)
+                       (setq placed (1+ placed))
+                     )
+                   )
+                 )
+                 (if undo-open
+                   (progn
+                     (setq undo-open nil)
+                     (vl-catch-all-apply 'vla-EndUndoMark (list sds-undo-doc))
+                   )
+                 )
+                 (princ (strcat "\nPlaced " (itoa placed) " sharrow marking(s)."))
+               )
+             )
+           )
+         )
+       )
+     )
+    )
+  )
+  (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+  (princ)
+)
+
+(princ)

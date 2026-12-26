@@ -993,10 +993,10 @@
   (setq doc (vla-get-ActiveDocument (vlax-get-acad-object))
         oldtab (getvar "CTAB") oldce (getvar "CMDECHO") oldfol (getvar "UCSFOLLOW") made 0 over 0)
   (defun *error* (msg)
-    (if (> (getvar "CVPORT") 1) (command "_.PSPACE"))
-    (if oldtab (setvar "CTAB" oldtab))
-    (if oldce (setvar "CMDECHO" oldce))
     (if oldfol (setvar "UCSFOLLOW" oldfol))
+    (if oldce (setvar "CMDECHO" oldce))
+    (if (> (getvar "CVPORT") 1) (vl-catch-all-apply 'command-s (list "_.PSPACE")))
+    (if oldtab (setvar "CTAB" oldtab))
     (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*"))) (princ (strcat "\nVP2NV: " msg)))
     (princ))
   (setvar "CMDECHO" 0)
@@ -1928,17 +1928,17 @@
 (defun c:BOXVIEW ( / *error* saved-cmdecho done r)
 
   (defun *error* (msg)
-    (if *BV:OPEN-TEMPVIEW*
-      (progn
-        (command "_.-VIEW" "_Restore" *BV:OPEN-TEMPVIEW*)
-        (command "_.-VIEW" "_Delete" *BV:OPEN-TEMPVIEW*)
-        (setq *BV:OPEN-TEMPVIEW* nil)
-      )
-    )
     (if *BV:SAVED-UCSVIEW*
       (progn (setvar "UCSVIEW" *BV:SAVED-UCSVIEW*) (setq *BV:SAVED-UCSVIEW* nil))
     )
     (if saved-cmdecho (setvar "CMDECHO" saved-cmdecho))
+    (if *BV:OPEN-TEMPVIEW*
+      (progn
+        (vl-catch-all-apply 'command-s (list "_.-VIEW" "_Restore" *BV:OPEN-TEMPVIEW*))
+        (vl-catch-all-apply 'command-s (list "_.-VIEW" "_Delete" *BV:OPEN-TEMPVIEW*))
+        (setq *BV:OPEN-TEMPVIEW* nil)
+      )
+    )
     (if (and msg (not (member msg '("Function cancelled" "quit / exit abort"))))
       (princ (strcat "\nBOXVIEW error: " msg))
     )
