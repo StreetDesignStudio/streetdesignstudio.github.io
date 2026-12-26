@@ -333,6 +333,42 @@ try{
   const setDxf=readFileSync(await set.path()).toString();
   assert(setDxf.includes('SHS D1-1')&&setDxf.includes('SHS R7-2'));
   assert(setDxf.includes('CA R26K(CA)'));
+  // A wider, unvisited guide-sign row must be sized from its own lettering.
+  const batchSeed=JSON.parse(project);
+  batchSeed.panels[0].settings.values.line1='Pulaski';
+  await input.setInputFiles({name:'batch-seed.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(batchSeed))});
+  await d.getByText('Opened batch-seed.json').waitFor();
+  await d.getByText('Several signs',{exact:true}).click();
+  await field('batch').click();
+  await field('table').fill('SHORT\t1\tUnion\nLONG\t2\tUnion Station Gateway');
+  await field('append').click();
+  assert.equal(await field('feedback').textContent(),'Added 2.');
+  assert.equal(await field('picker').inputValue(),'1','the editor stays on the first added row');
+  assert.equal(await field('totals').textContent(),'4 signs · 42.75 ft²');
+  assert((await field('picker').locator('option').allTextContents()).includes('3. LONG · 2 × 117 × 18 in'));
+  const checkMeasuredCsv=async()=>{
+    const [file]=await Promise.all([page.waitForEvent('download'),field('csv').click()]);
+    const csv=readFileSync(await file.path(),'utf8');
+    assert(csv.includes('"LONG","D1-1 Destination (1 line)","Union Station Gateway",117,18,2,14.625,29.25,'));
+    assert(csv.includes('"Project total","","","","",4,"",42.75,'));
+  };
+  await checkMeasuredCsv();
+  const [batchDxf]=await Promise.all([page.waitForEvent('download'),d.locator('[data-set=dxf]').click()]);
+  assert(readFileSync(await batchDxf.path(),'utf8').includes('3. LONG  QTY 2  117 x 18 IN  SHS D1-1'));
+  await field('table').fill('VALID\t1\tUnion\nINVALID\t1\tUnion 😇');
+  await field('append').click();
+  assert.match(await field('feedback').textContent(),/^Row 2: Not on road signs:/);
+  assert.equal(await field('picker').locator('option').count(),3,'an invalid later row rejects the whole paste');
+  assert.equal(await field('picker').inputValue(),'1');
+  assert.deepEqual(await legends(),['Union'],'the selected preview survives failed staging');
+  const [savedBatch]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  const stale=JSON.parse(readFileSync(await savedBatch.path(),'utf8'));
+  stale.panels[2].settings.width='54';
+  await input.setInputFiles({name:'old-schedule.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(stale))});
+  await d.getByText('Opened old-schedule.json').waitFor();
+  await checkMeasuredCsv();
+  assert.equal(await field('totals').textContent(),'4 signs · 42.75 ft²','schedule export corrects legacy cached sizes');
+  assert.equal(await field('picker').inputValue(),'1','schedule export leaves the active row selected');
   // Old projects with generic types open as labeled custom panels in FHWA lettering.
   const legacy={format:'SDS-sign-v1',type:'Parking',settings:{text:'NO PARKING\n7 AM - 9 AM',width:'12',height:'18',layout:'first',color:'Red on white',
     scale:'95',font:'700',border:true,caps:false,margin:'10.5',spacing:'80',radius:'0.5',ref:'',styles:[]}};

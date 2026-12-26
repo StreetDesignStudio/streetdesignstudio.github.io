@@ -1,9 +1,10 @@
 [
   {
     "paths": [
-      "guides/index.html"
+      "signs/index.html",
+      "signs/cad/index.html"
     ],
-    "before": "/js/library.js?v=45608aab064c",
-    "after": "/js/library.js?v=d4c90f6c280d"
+    "before": "/js/library.js?v=518ba5936723",
+    "after": "/js/library.js?v=2f166ae5bd86"
   }
 ]

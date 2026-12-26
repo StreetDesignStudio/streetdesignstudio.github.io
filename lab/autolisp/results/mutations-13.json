@@ -1,0 +1,1060 @@
+{
+  "seeds": [
+    939540,
+    281758,
+    717601,
+    299308,
+    535234,
+    328212,
+    899660,
+    218457,
+    812017,
+    570862
+  ],
+  "seedCount": 10,
+  "generatedAt": "2026-12-25T09:07:20.818Z",
+  "target": {
+    "averagePct": 80,
+    "lowestFilePct": 65
+  },
+  "meetsTarget": true,
+  "totals": {
+    "caught": 869,
+    "total": 1040,
+    "catchRatePct": 83.6,
+    "averagePct": 83.6,
+    "lowestFile": {
+      "key": "EASYWORKFLOW",
+      "file": "public/downloads/autolisp/EASYWORKFLOW.lsp",
+      "catchRatePct": 70,
+      "caught": 56,
+      "total": 80
+    }
+  },
+  "perSeed": [
+    {
+      "seed": 939540,
+      "caught": 85,
+      "total": 104,
+      "catchRatePct": 81.7
+    },
+    {
+      "seed": 281758,
+      "caught": 91,
+      "total": 104,
+      "catchRatePct": 87.5
+    },
+    {
+      "seed": 717601,
+      "caught": 86,
+      "total": 104,
+      "catchRatePct": 82.7
+    },
+    {
+      "seed": 299308,
+      "caught": 86,
+      "total": 104,
+      "catchRatePct": 82.7
+    },
+    {
+      "seed": 535234,
+      "caught": 91,
+      "total": 104,
+      "catchRatePct": 87.5
+    },
+    {
+      "seed": 328212,
+      "caught": 85,
+      "total": 104,
+      "catchRatePct": 81.7
+    },
+    {
+      "seed": 899660,
+      "caught": 79,
+      "total": 104,
+      "catchRatePct": 76
+    },
+    {
+      "seed": 218457,
+      "caught": 90,
+      "total": 104,
+      "catchRatePct": 86.5
+    },
+    {
+      "seed": 812017,
+      "caught": 87,
+      "total": 104,
+      "catchRatePct": 83.7
+    },
+    {
+      "seed": 570862,
+      "caught": 89,
+      "total": 104,
+      "catchRatePct": 85.6
+    }
+  ],
+  "perFile": {
+    "public/downloads/autolisp/commands/CB.lsp": {
+      "id": 1,
+      "key": "CB",
+      "file": "public/downloads/autolisp/commands/CB.lsp",
+      "caught": 69,
+      "total": 80,
+      "catchRatePct": 86.3,
+      "minSeedPct": 75,
+      "maxSeedPct": 100,
+      "uniqueMutantsTested": 26,
+      "candidatePool": 32,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 281758,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 717601,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 299308,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 535234,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 328212,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 899660,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 218457,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 812017,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 570862,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/RB.lsp": {
+      "id": 2,
+      "key": "RB",
+      "file": "public/downloads/autolisp/commands/RB.lsp",
+      "caught": 59,
+      "total": 80,
+      "catchRatePct": 73.8,
+      "minSeedPct": 50,
+      "maxSeedPct": 87.5,
+      "uniqueMutantsTested": 26,
+      "candidatePool": 32,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 281758,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 717601,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 299308,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 535234,
+          "caught": 4,
+          "total": 8,
+          "catchRatePct": 50
+        },
+        {
+          "seed": 328212,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 899660,
+          "caught": 4,
+          "total": 8,
+          "catchRatePct": 50
+        },
+        {
+          "seed": 218457,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 812017,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 570862,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/DSTTREE.lsp": {
+      "id": 3,
+      "key": "DSTTREE",
+      "file": "public/downloads/autolisp/commands/DSTTREE.lsp",
+      "caught": 70,
+      "total": 80,
+      "catchRatePct": 87.5,
+      "minSeedPct": 75,
+      "maxSeedPct": 100,
+      "uniqueMutantsTested": 54,
+      "candidatePool": 130,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 281758,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 717601,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 299308,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 535234,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 328212,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 899660,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 218457,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 812017,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 570862,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/DYNROTBLOCK.lsp": {
+      "id": 4,
+      "key": "DYNROTBLOCK",
+      "file": "public/downloads/autolisp/commands/DYNROTBLOCK.lsp",
+      "caught": 70,
+      "total": 80,
+      "catchRatePct": 87.5,
+      "minSeedPct": 75,
+      "maxSeedPct": 100,
+      "uniqueMutantsTested": 16,
+      "candidatePool": 17,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 281758,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 717601,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 299308,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 535234,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 328212,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 899660,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 218457,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 812017,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 570862,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/EXPLAYALL.lsp": {
+      "id": 5,
+      "key": "EXPLAYALL",
+      "file": "public/downloads/autolisp/commands/EXPLAYALL.lsp",
+      "caught": 60,
+      "total": 80,
+      "catchRatePct": 75,
+      "minSeedPct": 50,
+      "maxSeedPct": 100,
+      "uniqueMutantsTested": 32,
+      "candidatePool": 42,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 281758,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 717601,
+          "caught": 5,
+          "total": 8,
+          "catchRatePct": 62.5
+        },
+        {
+          "seed": 299308,
+          "caught": 5,
+          "total": 8,
+          "catchRatePct": 62.5
+        },
+        {
+          "seed": 535234,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 328212,
+          "caught": 4,
+          "total": 8,
+          "catchRatePct": 50
+        },
+        {
+          "seed": 899660,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 218457,
+          "caught": 5,
+          "total": 8,
+          "catchRatePct": 62.5
+        },
+        {
+          "seed": 812017,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 570862,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/XRESETLAYERS.lsp": {
+      "id": 6,
+      "key": "XRESETLAYERS",
+      "file": "public/downloads/autolisp/commands/XRESETLAYERS.lsp",
+      "caught": 68,
+      "total": 80,
+      "catchRatePct": 85,
+      "minSeedPct": 75,
+      "maxSeedPct": 87.5,
+      "uniqueMutantsTested": 21,
+      "candidatePool": 22,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 281758,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 717601,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 299308,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 535234,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 328212,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 899660,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 218457,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 812017,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 570862,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/XRL.lsp": {
+      "id": 7,
+      "key": "XRL",
+      "file": "public/downloads/autolisp/commands/XRL.lsp",
+      "caught": 75,
+      "total": 80,
+      "catchRatePct": 93.8,
+      "minSeedPct": 87.5,
+      "maxSeedPct": 100,
+      "uniqueMutantsTested": 49,
+      "candidatePool": 125,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 281758,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 717601,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 299308,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 535234,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 328212,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 899660,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 218457,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 812017,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 570862,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        }
+      ]
+    },
+    "public/downloads/autolisp/commands/XRLA.lsp": {
+      "id": 8,
+      "key": "XRLA",
+      "file": "public/downloads/autolisp/commands/XRLA.lsp",
+      "caught": 64,
+      "total": 80,
+      "catchRatePct": 80,
+      "minSeedPct": 50,
+      "maxSeedPct": 87.5,
+      "uniqueMutantsTested": 54,
+      "candidatePool": 171,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 281758,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 717601,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 299308,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 535234,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 328212,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 899660,
+          "caught": 4,
+          "total": 8,
+          "catchRatePct": 50
+        },
+        {
+          "seed": 218457,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 812017,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 570862,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        }
+      ]
+    },
+    "public/downloads/autolisp/EASYWORKFLOW.lsp": {
+      "id": 9,
+      "key": "EASYWORKFLOW",
+      "file": "public/downloads/autolisp/EASYWORKFLOW.lsp",
+      "caught": 56,
+      "total": 80,
+      "catchRatePct": 70,
+      "minSeedPct": 50,
+      "maxSeedPct": 87.5,
+      "uniqueMutantsTested": 79,
+      "candidatePool": 1184,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 5,
+          "total": 8,
+          "catchRatePct": 62.5
+        },
+        {
+          "seed": 281758,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 717601,
+          "caught": 5,
+          "total": 8,
+          "catchRatePct": 62.5
+        },
+        {
+          "seed": 299308,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 535234,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 328212,
+          "caught": 4,
+          "total": 8,
+          "catchRatePct": 50
+        },
+        {
+          "seed": 899660,
+          "caught": 4,
+          "total": 8,
+          "catchRatePct": 50
+        },
+        {
+          "seed": 218457,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 812017,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 570862,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        }
+      ]
+    },
+    "build-kit/dynamic/CAD-TOOLS.lsp": {
+      "id": 10,
+      "key": "CAD-TOOLS",
+      "file": "build-kit/dynamic/CAD-TOOLS.lsp",
+      "caught": 78,
+      "total": 80,
+      "catchRatePct": 97.5,
+      "minSeedPct": 87.5,
+      "maxSeedPct": 100,
+      "uniqueMutantsTested": 37,
+      "candidatePool": 54,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 281758,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 717601,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 299308,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 535234,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 328212,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 899660,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 218457,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 812017,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 570862,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        }
+      ]
+    },
+    "build-kit/dynamic/DYNBUILD.lsp": {
+      "id": 11,
+      "key": "DYNBUILD",
+      "file": "build-kit/dynamic/DYNBUILD.lsp",
+      "caught": 64,
+      "total": 80,
+      "catchRatePct": 80,
+      "minSeedPct": 62.5,
+      "maxSeedPct": 87.5,
+      "uniqueMutantsTested": 42,
+      "candidatePool": 152,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 281758,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 717601,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 299308,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 535234,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 328212,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 899660,
+          "caught": 5,
+          "total": 8,
+          "catchRatePct": 62.5
+        },
+        {
+          "seed": 218457,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 812017,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 570862,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        }
+      ]
+    },
+    "data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp": {
+      "id": 12,
+      "key": "CAD-TOOLS-PRE",
+      "file": "data/reference/pre-root-migration-20261130/CAD-TOOLS.lsp",
+      "caught": 77,
+      "total": 80,
+      "catchRatePct": 96.3,
+      "minSeedPct": 87.5,
+      "maxSeedPct": 100,
+      "uniqueMutantsTested": 37,
+      "candidatePool": 54,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 281758,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 717601,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 299308,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 535234,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 328212,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 899660,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 218457,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        },
+        {
+          "seed": 812017,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 570862,
+          "caught": 8,
+          "total": 8,
+          "catchRatePct": 100
+        }
+      ]
+    },
+    "data/reference/pre-root-migration-20261130/DYNBUILD.lsp": {
+      "id": 13,
+      "key": "DYNBUILD-PRE",
+      "file": "data/reference/pre-root-migration-20261130/DYNBUILD.lsp",
+      "caught": 59,
+      "total": 80,
+      "catchRatePct": 73.8,
+      "minSeedPct": 62.5,
+      "maxSeedPct": 87.5,
+      "uniqueMutantsTested": 44,
+      "candidatePool": 152,
+      "bySeed": [
+        {
+          "seed": 939540,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 281758,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 717601,
+          "caught": 5,
+          "total": 8,
+          "catchRatePct": 62.5
+        },
+        {
+          "seed": 299308,
+          "caught": 5,
+          "total": 8,
+          "catchRatePct": 62.5
+        },
+        {
+          "seed": 535234,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 328212,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        },
+        {
+          "seed": 899660,
+          "caught": 5,
+          "total": 8,
+          "catchRatePct": 62.5
+        },
+        {
+          "seed": 218457,
+          "caught": 5,
+          "total": 8,
+          "catchRatePct": 62.5
+        },
+        {
+          "seed": 812017,
+          "caught": 6,
+          "total": 8,
+          "catchRatePct": 75
+        },
+        {
+          "seed": 570862,
+          "caught": 7,
+          "total": 8,
+          "catchRatePct": 87.5
+        }
+      ]
+    }
+  }
+}
