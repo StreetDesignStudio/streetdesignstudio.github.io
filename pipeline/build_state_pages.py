@@ -26,6 +26,7 @@ SUPPLEMENT_NAMES = (
     'west-wsdot-m201004.json', 'west-wsdot-k801002.json', 'west-beaverton-2086.json',
     'west-beaverton-2303.json', 'west-beaverton-2304.json',
     'west-seattle-600-2023.json', 'west-seattle-700-2023.json', 'west-portland-sw304.json',
+    'west-portland-sw300-series.json',
 )
 ADDITIVE_NAMES = (
     'west-portland-sw302.json',
@@ -227,18 +228,24 @@ def load_index(index_path: Path = INDEX_PATH) -> dict:
     if not isinstance(raw, list) or not raw:
         raise ValueError(f'Expected non-empty JSON list in {index_path}')
 
+    seen = set()
     for name in SUPPLEMENT_NAMES:
         supplement_path = Path(index_path).with_name(name)
         if not supplement_path.is_file():
             continue
-        replacement = json.loads(supplement_path.read_text(encoding='utf-8'))
-        if not isinstance(replacement, dict):
-            raise ValueError(f'Expected one JSON object in {supplement_path}')
-        key = replacement.get('agency'), replacement.get('code')
-        matches = [i for i, rec in enumerate(raw) if (rec.get('agency'), rec.get('code')) == key]
-        if len(matches) != 1:
-            raise ValueError(f'Replacement {key!r} matched {len(matches)} rows in {index_path}; expected exactly one')
-        raw[matches[0]] = replacement
+        payload = json.loads(supplement_path.read_text(encoding='utf-8'))
+        replacements = payload if isinstance(payload, list) else [payload]
+        if not replacements or not all(isinstance(rec, dict) for rec in replacements):
+            raise ValueError(f'Expected one JSON object or a list of objects in {supplement_path}')
+        for replacement in replacements:
+            key = replacement.get('agency'), replacement.get('code')
+            if key in seen:
+                raise ValueError(f'Duplicate replacement {key!r} in {supplement_path}')
+            seen.add(key)
+            matches = [i for i, rec in enumerate(raw) if (rec.get('agency'), rec.get('code')) == key]
+            if len(matches) != 1:
+                raise ValueError(f'Replacement {key!r} matched {len(matches)} rows in {index_path}; expected exactly one')
+            raw[matches[0]] = replacement
 
     for name in ADDITIVE_NAMES:
         additive_path = Path(index_path).with_name(name)
