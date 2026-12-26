@@ -39,6 +39,8 @@ ADDITIVE_NAMES = (
     'west-lidi-curb-120.json',
     'west-sherwood-s3.json',
     'west-oakland-gi-8.json',
+    'west-pierce-pcg13-15.json',
+    'west-pierce-section-g-supports.json',
 )
 CSS_PATH = Path('public/css/state-pages.css')
 JS_PATH = Path('public/js/state-pages.js')

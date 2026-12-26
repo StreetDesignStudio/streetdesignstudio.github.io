@@ -1,14 +1,15 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "563211fe7195a32f5ccf9f551c8e7fba7fb052ae",
-  "purpose": "Index Oakland GI-8 with the exact City DWG, October 2025 Appendix F page 13, and the posted approval hold.",
+  "baseline_commit": "97255d4c487bbebdfc0c64ba6b6c31ed0b1c11d4",
+  "purpose": "Index the seven remaining original Pierce County Section G DWGs beside the signed issued sheets.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-oakland-gi-8.json",
+        "public/js/west-pierce-pcg13-15.json",
+        "public/js/west-pierce-section-g-supports.json",
         "public/js/west.js"
       ]
     },
@@ -19,7 +20,7 @@
     {
       "type": "state_pages",
       "expected_pages": 91,
-      "expected_records": 7529,
+      "expected_records": 7536,
       "minimum_sidebar_pages": 0
     },
     {
@@ -29,44 +30,48 @@
   ],
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "2549565248d56c7fe6d27824847dd292085d9afe09cb9dc34fecf24513c922ba",
-      "after": "eabc0efbc463f796e58d163be268af2f53f4ca9fb75fd9c1807e835509e4af2e"
+      "before": "eabc0efbc463f796e58d163be268af2f53f4ca9fb75fd9c1807e835509e4af2e",
+      "after": "7af112080497fd12843c29630adb3d24b179e5216545373382a10848fa4b5653"
     },
     "data/reference/pagefind-release.json": {
-      "before": "cb36b8d582db5cbfcd7b5a4b2a25d8e272d7324846d387567c1d9b1304722352",
-      "after": "6be213f40a49e6c85d8a2dda5ef140a70797d0e70113d15b703bbd2d4036f4ab"
+      "before": "6be213f40a49e6c85d8a2dda5ef140a70797d0e70113d15b703bbd2d4036f4ab",
+      "after": "177fd3e898b3767918b664c71ee9b036353ae840b1553d5700f88d83eceaca57"
     },
     "data/reference/targeted-release.json": {
-      "before": "685f7a0f1ae699522d5e70fb69c13cce1d8126894c9a57e35577e09ccd5b2db9",
+      "before": "c67bc3c6f671a2b223804fcc2e5ac9cdaee7c79f0e9e7a670eb630f79b18d7d9",
       "after": "$manifest"
     },
     "pipeline/build_state_pages.py": {
-      "before": "44ebd9874e1406930e94aad9c0301106bef9f75e9645f9db757c4746613fddba",
-      "after": "a0d33d1fcd89061a28a6f400de584210f000dfc5028aa097808e9360ed1e7520"
+      "before": "a0d33d1fcd89061a28a6f400de584210f000dfc5028aa097808e9360ed1e7520",
+      "after": "7714d6343e809ac34b7e48b5b81194a50eda4f12a485f3454f6075d7edd00ba0"
     },
     "pipeline/test_state_pages.py": {
-      "before": "090c90aa311efa348a19a694dcee789969570f84e3dede5534af35dd92db5050",
-      "after": "d6a72b3e6a65ff297ac0257140944c359462e945dcc5be39791c9421c8fe373c"
+      "before": "d6a72b3e6a65ff297ac0257140944c359462e945dcc5be39791c9421c8fe373c",
+      "after": "84c25272b7753120dd690a91e9c52bf2f5a179644cfd29c7fa669b82670e5c0f"
     },
     "pipeline/test_targeted_publish.py": {
-      "before": "5dfd66506034dccb58c79edf5ee2b23bd1b7917358fcfa6ee63e964ec003d260",
-      "after": "8e532c5dbdd3da98a395cc571c6f8dca9648c4fc236c282e949c841a3a3d1ffd"
+      "before": "8e532c5dbdd3da98a395cc571c6f8dca9648c4fc236c282e949c841a3a3d1ffd",
+      "after": "901526964339071b4cc88e8047c016f808f63291366cfd21e588676f168a5872"
     },
     "pipeline/test_west.mjs": {
-      "before": "b1a75c694630e81437ebc351fa0d05f79fa43c824006817609d72993627e9842",
-      "after": "c7f71a7f837c285c3514f9d696980db906fde52d4d4570d80f050ad9676a0ec5"
+      "before": "c7f71a7f837c285c3514f9d696980db906fde52d4d4570d80f050ad9676a0ec5",
+      "after": "74d70eea6a59c69735db3a6473ab0d2797317509072ed433deba056533e62aa8"
     },
     "public/js/library.js": {
-      "before": "428f975114e0d53f83ae1c0a4a6e2f2d38964ffbe1f2d995cb5190dc70e0cd7f",
-      "after": "9ae5ef844c2741432192e55623fe795fed6fc249059984de064df8c7a68c60fe"
+      "before": "9ae5ef844c2741432192e55623fe795fed6fc249059984de064df8c7a68c60fe",
+      "after": "32e0d34b18dbec013878bd9274f1e8f003690d713fd3bdf1bacee2d70da67945"
     },
-    "public/js/west-oakland-gi-8.json": {
+    "public/js/west-pierce-pcg13-15.json": {
       "before": null,
-      "after": "bc363195f4928eff0703e1f314a163e66b0e8a63c66f1c2c23f75de14e5bfa5e"
+      "after": "29973ae1788a24d92183df5c62fc2a001edf7084e7e6016eff98b31618dd4dff"
+    },
+    "public/js/west-pierce-section-g-supports.json": {
+      "before": null,
+      "after": "8f6f87931e1b9525ab3a2498299ffc03564f64a1e23d8cda09ae882490429078"
     },
     "public/js/west.js": {
-      "before": "48e9ec971fc7d9453e44c5b98d50e44efdcc98601bffaaa415f7bd2b709dc372",
-      "after": "f05eaa5355e3e2d2cb68885df185cce06aaa328e8c3678c0d492c8b4ba4fe706"
+      "before": "f05eaa5355e3e2d2cb68885df185cce06aaa328e8c3678c0d492c8b4ba4fe706",
+      "after": "01b56fbdd14ecbc87380481f1800c3b699e0e56dc90cfeaaafd10a93cece8baf"
     }
   },
   "source_inputs": {
@@ -81,6 +86,7 @@
     "public/js/west-lidi-curb-120.json": "6fbc53092865168a4c6dbbec4aec2e6e251e52c4952d69704b7aac560f15a135",
     "public/js/west-medford-cd972.json": "4ef76a268782450733c33771661d531a1da1bf6f25a1144ebdf6c62b27cdbafd",
     "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-oakland-gi-8.json": "bc363195f4928eff0703e1f314a163e66b0e8a63c66f1c2c23f75de14e5bfa5e",
     "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f",
     "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
     "public/js/west-pierce-pcg12.json": "3ff59e8edf2d1a2847c03994009fd478c601d8c708ffe50f684d9df7364bc929",
@@ -97,9 +103,9 @@
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "verification": {
-    "source": "Exact City October 2025 electronic duplicate, Appendix F page 13 of 19, and GI-8 AC1032 original from the issued City ZIP.",
-    "browser": "Reviewed Chromium checks at 390 and 1440 px for original download, original navigation PNG, mutated-byte rejection and the City approval hold.",
-    "native_autocad": "NOT RUN. The City public sheet is NOT FOR CONSTRUCTION. Approval, working DXF, full plot, scale and native insertion remain held."
+    "source": "Pierce County Section G index and issued March 12, 2025 PDF pages 3–9 with seven distinct AC1032 originals.",
+    "browser": "Original bytes, distinct issued-source links, embedded navigation PNGs, and modified-file rejection at 390 and 1440 pixels.",
+    "native_autocad": "NOT RUN. Preserve working DXF, scale, editability, full plot, and native insertion holds. The original files have no model records."
   },
-  "checksum": "3ef86d3d484aeb22925ed06cbe6bed674e161a9381b88bec7927979107d1c865"
+  "checksum": "35626d77c8f808bbf6a5797259f05389414281d86ef739e3e20781fb069725c2"
 }

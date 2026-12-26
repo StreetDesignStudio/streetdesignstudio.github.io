@@ -3,7 +3,7 @@
     "paths": [
       "guides/index.html"
     ],
-    "before": "/js/library.js?v=428f975114e0",
-    "after": "/js/library.js?v=9ae5ef844c27"
+    "before": "/js/library.js?v=9ae5ef844c27",
+    "after": "/js/library.js?v=32e0d34b18db"
   }
 ]

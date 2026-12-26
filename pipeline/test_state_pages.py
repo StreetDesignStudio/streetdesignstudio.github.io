@@ -92,13 +92,13 @@ class StatePagesTests(unittest.TestCase):
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7529)
+        self.assertEqual(self.model['total_records'], 7536)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
         self.assertEqual(by_code['CA']['agency_count'], 61)
         self.assertEqual(by_code['CA']['record_count'], 2910)
         self.assertEqual(by_code['WA']['agency_count'], 14)
-        self.assertEqual(by_code['WA']['record_count'], 3188)
+        self.assertEqual(by_code['WA']['record_count'], 3195)
         self.assertEqual(by_code['OR']['agency_count'], 12)
         self.assertEqual(by_code['OR']['record_count'], 1431)
         self.assertEqual(self.model['total_agencies'], 87)
@@ -182,12 +182,20 @@ class StatePagesTests(unittest.TestCase):
 
         pierce = next(a for a in by_code['WA']['agencies'] if a['name'] == 'Pierce County')
         pierce_drawings = {r['code']: r for c in pierce['categories'] for r in c['records']}
-        self.assertEqual(pierce['record_count'], 2)
-        self.assertEqual(set(pierce_drawings), {'PC.G1.1', 'PC.G1.2'})
+        self.assertEqual(pierce['record_count'], 9)
+        self.assertEqual(set(pierce_drawings), {f'PC.G1.{sheet}' for sheet in range(1, 6)} |
+                         {'PC.G2.1', 'PC.G2.2', 'PC.G3', 'PC.G4'})
         html = bsp.render_agency_body(by_code['WA'], pierce)
         for code, page, cad_path in (
             ('PC.G1.1', 1, '/83957/PCG11'),
             ('PC.G1.2', 2, '/83958/PCG12'),
+            ('PC.G1.3', 3, '/83959/PCG13'),
+            ('PC.G1.4', 4, '/83960/PCG14'),
+            ('PC.G1.5', 5, '/83961/PCG15'),
+            ('PC.G2.1', 6, '/83962/PCG21'),
+            ('PC.G2.2', 7, '/83963/PCG22'),
+            ('PC.G3', 8, '/83964/PCG3'),
+            ('PC.G4', 9, '/83965/PCG4'),
         ):
             drawing = pierce_drawings[code]
             self.assertEqual(drawing['category'], 'Sign drawing')
@@ -195,6 +203,17 @@ class StatePagesTests(unittest.TestCase):
             self.assertTrue(drawing['cad']['url'].endswith(cad_path))
             self.assertIn(drawing['pdf'], html)
             self.assertIn(drawing['cad']['url'], html)
+            if 3 <= page <= 5:
+                self.assertEqual(
+                    [dep['code'] for dep in drawing['sheetDependencies']],
+                    [f'PC.G1.{sheet}' for sheet in range(1, 6) if sheet != page],
+                )
+                self.assertIn('Working DXF and full plot withheld', drawing['cad']['exportHold'])
+                self.assertFalse(drawing['cad']['qa']['sheetContext']['insertionReadyDetail'])
+        self.assertEqual(pierce_drawings['PC.G2.2']['sheetDependencies'][0]['code'], 'PC.G2.1')
+        self.assertTrue(pierce_drawings['PC.G2.1']['sourceLinks'][0]['url'].endswith('#page=7'))
+        self.assertNotIn('sheetDependencies', pierce_drawings['PC.G3'])
+        self.assertNotIn('sheetDependencies', pierce_drawings['PC.G4'])
         first, overhead = (pierce_drawings[code] for code in ('PC.G1.1', 'PC.G1.2'))
         self.assertEqual(first['sheetHash'], overhead['sheetHash'])
         self.assertNotEqual(first['cad']['sha256'], overhead['cad']['sha256'])
@@ -483,7 +502,7 @@ class StatePagesTests(unittest.TestCase):
 
             result = bsp.publish_targeted(ROOT, dist, write)
             self.assertEqual(result['pages_written'], 91)
-            self.assertEqual(result['total_records'], 7529)
+            self.assertEqual(result['total_records'], 7536)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.
