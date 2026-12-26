@@ -34,6 +34,7 @@ ADDITIVE_NAMES = (
     'west-sfpuc-rwh.json',
     'west-washington-county-6111.json',
     'west-pierce-pcg11.json',
+    'west-seattle-400-2023.json',
     'west-seattle-500-2023.json',
     'west-pierce-pcg12.json',
     'west-oregon-city.json',

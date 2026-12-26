@@ -1,0 +1,350 @@
+{
+  "agency": "City of Seattle",
+  "code": "400 Series",
+  "title": "Street paving and appurtenances · 4 indexed DWGs",
+  "state": "WA",
+  "region": "sea",
+  "category": "CAD archive",
+  "edition": "2023 Standard Plans · original edition",
+  "keywords": [
+    "421",
+    "422a",
+    "422d",
+    "422e",
+    "Seattle",
+    "Sidewalk",
+    "Monolithic curb",
+    "Curb ramps",
+    "Historical source"
+  ],
+  "sourceUrl": "https://web.archive.org/web/20260131133246id_/https://www.seattle.gov/utilities/construction-resources/standards-and-guidelines/standard-specs-and-plans/cad-drawings",
+  "url": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=183",
+  "pdf": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=183",
+  "format": "PDF",
+  "sheetHash": "99956aeabbcab0f672ec46a0b7ccf72e4ecd9cc6a31f4d01cc97c6b16419cb31",
+  "sheetBytes": 16710068,
+  "contextNote": "Historical 2023 edition. The archive listing covers 421, 422a, 422d, and 422e. Current 2026 sheets are listed separately as PDFs.",
+  "cad": {
+    "format": "ZIP",
+    "url": "https://web.archive.org/web/20260201075910id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/400-Series.zip",
+    "sha256": "a1723cc4aeb74c8e6070e7d0e02ce1a8136b9a42d12f8a3c713d7fa82450cc03",
+    "bytes": 54385321,
+    "note": "Archived City-issued ZIP and 2023 manual. Extract the original by its full member path.",
+    "memberExportHold": "Working DXF withheld pending geometry and plot review. Use the original DWG.",
+    "officialUrl": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/400-Series.zip"
+  },
+  "members": [
+    {
+      "code": "421",
+      "title": "SIDEWALK WITH MONOLITHIC CURB",
+      "date": "AUG 2010",
+      "page": 202,
+      "member": [
+        "400 Series/421 SIDEWALK WITH MONOLITHIC CURB.dwg"
+      ],
+      "sha256": "4a63be7c374800b04c13b97f1c0b36d036d8be3ea3eedeb88537ea190726c3b1",
+      "bytes": 1085934,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "spec": "Standard Specifications §8-14",
+      "sheetNote": "Issued 2023 page 202. Neighboring pages are Plan 420, Concrete Sidewalk Details, and Plan 422a, Curb Ramp Details.",
+      "qa": {
+        "profile": "seattle-421-2023-source-only-v1",
+        "modelRecords": 36,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1495,
+          "sha256": "2c28f2962d2460c474bee790f1779eb7ee5109c20ac828a49b0b5144ba48939d",
+          "status": "NAVIGATION_ONLY",
+          "nonblank": true
+        },
+        "nativeAutoCAD": {
+          "insertion": "NOT RUN",
+          "scale": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 202",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · comparison with issued sheet required.",
+          "publishedPdfUrl": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=202"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG browser WASM",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 524
+        },
+        "browser": {
+          "preview": "PASS · navigation only",
+          "export": "Original DWG byte recovery",
+          "downloadMatch": "PASS",
+          "changedByteRejection": "PASS",
+          "testedWidths": [
+            390,
+            1440
+          ]
+        }
+      },
+      "contextNote": "The detail shows the sidewalk and monolithic curb section, thickened edge and grade point. The title block prints August 2010 and cites Standard Specifications §8-14."
+    },
+    {
+      "code": "422a",
+      "title": "CURB RAMP DETAILS",
+      "date": "MAR 2023",
+      "page": 203,
+      "member": [
+        "400 Series/422a CURB RAMP DETAILS.dwg"
+      ],
+      "sha256": "89aa4ce5f7ccff9fb0a201766c5983a4228bfac9b3df38cbacdd263340593e53",
+      "bytes": 1241991,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "spec": "Standard Specifications §8-14",
+      "sheetNote": "Perpendicular curb-ramp details. Seattle issued 2023 PDF · page 203.",
+      "contextNote": "The exact original 2023 archive member is paired with its issued historical sheet. The City’s separate 2026 PDF has its own index record.",
+      "exportHold": "Working DXF withheld. The browser diagnostic reports 585 unresolved dictionary references. Use the original City DWG with the issued 2023 PDF.",
+      "qa": {
+        "profile": "seattle-2023-series-400-curb-ramp-source-v1",
+        "modelRecords": 556,
+        "paperRecords": 56,
+        "entityTypes": {
+          "CIRCLE": 361,
+          "LINE": 98,
+          "MTEXT": 22,
+          "INSERT": 17,
+          "LWPOLYLINE": 14,
+          "MULTILEADER": 14,
+          "DIMENSION": 11,
+          "TEXT": 9,
+          "HATCH": 8,
+          "ARC": 2
+        },
+        "embeddedPreview": {
+          "format": "PNG",
+          "sha256": "a992fe2f6866130e8160d21ae22ee9bbf7491282627662afc29916c6ce29ab6e",
+          "bytes": 2032,
+          "width": 256,
+          "height": 142,
+          "status": "NAVIGATION_ONLY",
+          "nonblank": true
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG WASM worker",
+          "workerLayerCount": 108,
+          "missingDictionaryReferences": 585,
+          "invalidLeaderCoordinates": false
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 203",
+          "publishedPdfUrl": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=203",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · compare the full native plot to the issued PDF",
+          "scale": "NOT TO SCALE"
+        },
+        "browser": {
+          "preview": "PASS exact embedded navigation PNG at 390/1440",
+          "export": "Original bytes returned by the test worker · working DXF withheld",
+          "downloadMatch": "PASS exact original member bytes in the worker",
+          "alteredByteRejection": "PASS 390/1440",
+          "chromium": "138.0.7204.0"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scale": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN",
+          "repeatInsertion": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "422d",
+      "title": "CURB RAMP DETAILS",
+      "date": "MAR 2023",
+      "page": 206,
+      "member": [
+        "400 Series/422d CURB RAMP DETAILS.dwg"
+      ],
+      "sha256": "e6d5b516c7fc782b594ac61124c04e78ec4597c464918828a488c63a98ecd8f3",
+      "bytes": 1222746,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "spec": "Standard Specifications §8-14",
+      "sheetNote": "Directional curb-ramp details. Seattle issued 2023 PDF · page 206.",
+      "contextNote": "The exact original 2023 archive member is paired with its issued historical sheet. The City’s separate 2026 PDF has its own index record.",
+      "exportHold": "Working DXF withheld. The browser diagnostic reports 601 unresolved dictionary references. Use the original City DWG with the issued 2023 PDF.",
+      "qa": {
+        "profile": "seattle-2023-series-400-curb-ramp-source-v1",
+        "modelRecords": 692,
+        "paperRecords": 48,
+        "entityTypes": {
+          "CIRCLE": 490,
+          "LINE": 85,
+          "INSERT": 30,
+          "MTEXT": 24,
+          "LWPOLYLINE": 17,
+          "DIMENSION": 11,
+          "MULTILEADER": 11,
+          "TEXT": 9,
+          "ARC": 8,
+          "HATCH": 7
+        },
+        "embeddedPreview": {
+          "format": "PNG",
+          "sha256": "a9ae20cba13fb7395d64457fdc8108f536be059ac573267c5dab25cff7691040",
+          "bytes": 2231,
+          "width": 256,
+          "height": 142,
+          "status": "NAVIGATION_ONLY",
+          "nonblank": true
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG WASM worker",
+          "workerLayerCount": 108,
+          "missingDictionaryReferences": 601,
+          "invalidLeaderCoordinates": false
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 206",
+          "publishedPdfUrl": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=206",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · compare the full native plot to the issued PDF",
+          "scale": "NOT TO SCALE"
+        },
+        "browser": {
+          "preview": "PASS exact embedded navigation PNG at 390/1440",
+          "export": "Original bytes returned by the test worker · working DXF withheld",
+          "downloadMatch": "PASS exact original member bytes in the worker",
+          "alteredByteRejection": "PASS 390/1440",
+          "chromium": "138.0.7204.0"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scale": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN",
+          "repeatInsertion": "NOT RUN"
+        }
+      }
+    },
+    {
+      "code": "422e",
+      "title": "CURB RAMP DETAILS",
+      "date": "MAR 2023",
+      "page": 207,
+      "member": [
+        "400 Series/422e CURB RAMP DETAILS.dwg"
+      ],
+      "sha256": "c275884e11cd73b7444a22b1e90697a498e39e46325512c7c75ccb4c33eacddd",
+      "bytes": 1239602,
+      "version": "AC1032",
+      "insunits": 1,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "spec": "Standard Specifications §8-14",
+      "sheetNote": "Directional curb-ramp details and large-landing note. Seattle issued 2023 PDF · page 207.",
+      "contextNote": "The exact original 2023 archive member is paired with its issued historical sheet. The City’s separate 2026 PDF has its own index record.",
+      "exportHold": "Working DXF withheld. The browser diagnostic reports 609 unresolved dictionary references. The worker also withholds diagnostic DXF for invalid leader coordinates. Use the original City DWG with the issued 2023 PDF.",
+      "qa": {
+        "profile": "seattle-2023-series-400-curb-ramp-source-v1",
+        "modelRecords": 206,
+        "paperRecords": 59,
+        "entityTypes": {
+          "LINE": 76,
+          "INSERT": 31,
+          "LWPOLYLINE": 28,
+          "MTEXT": 26,
+          "DIMENSION": 13,
+          "MULTILEADER": 10,
+          "HATCH": 9,
+          "TEXT": 9,
+          "CIRCLE": 3,
+          "ARC": 1
+        },
+        "embeddedPreview": {
+          "format": "PNG",
+          "sha256": "da2024247a6e26b48fb51855f7578ebd889fc572beb3efcc19cea636c4cd5e6e",
+          "bytes": 2061,
+          "width": 256,
+          "height": 130,
+          "status": "NAVIGATION_ONLY",
+          "nonblank": true
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG WASM worker",
+          "workerLayerCount": 108,
+          "missingDictionaryReferences": 609,
+          "invalidLeaderCoordinates": true
+        },
+        "sheetContext": {
+          "publishedPdf": "Seattle 2023 Standard Plans page 207",
+          "publishedPdfUrl": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=207",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · compare the full native plot to the issued PDF",
+          "scale": "NOT TO SCALE"
+        },
+        "browser": {
+          "preview": "PASS exact embedded navigation PNG at 390/1440",
+          "export": "Original bytes returned by the test worker · working DXF withheld",
+          "downloadMatch": "PASS exact original member bytes in the worker",
+          "alteredByteRejection": "PASS 390/1440",
+          "chromium": "138.0.7204.0"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scale": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN",
+          "repeatInsertion": "NOT RUN"
+        }
+      }
+    }
+  ],
+  "sourceLinks": [
+    {
+      "url": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=202",
+      "label": "City PDF source"
+    },
+    {
+      "url": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/400-Series.zip",
+      "label": "City ZIP source"
+    }
+  ]
+}

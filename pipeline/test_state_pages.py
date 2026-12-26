@@ -128,13 +128,13 @@ class StatePagesTests(unittest.TestCase):
         self.assertIn('Post mounting assembly cited in note 7', page)
 
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7536)
+        self.assertEqual(self.model['total_records'], 7537)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
         self.assertEqual(by_code['CA']['agency_count'], 61)
         self.assertEqual(by_code['CA']['record_count'], 2910)
         self.assertEqual(by_code['WA']['agency_count'], 14)
-        self.assertEqual(by_code['WA']['record_count'], 3195)
+        self.assertEqual(by_code['WA']['record_count'], 3196)
         self.assertEqual(by_code['OR']['agency_count'], 12)
         self.assertEqual(by_code['OR']['record_count'], 1431)
         self.assertEqual(self.model['total_agencies'], 87)
@@ -468,6 +468,15 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn('Archive contents (35 drawings)', seattle)
             self.assertIn('2023-Standard-Plans.pdf#page=251', seattle)
             self.assertIn('525 — RECTANGULAR RAPID FLASHING BEACON</a>', seattle)
+            self.assertIn('421 — SIDEWALK WITH MONOLITHIC CURB</a>', seattle)
+            self.assertIn('Archive contents (4 drawings)', seattle)
+            self.assertIn('2023-Standard-Plans.pdf#page=202', seattle)
+            for code, page, current in (('422a', 203, 209), ('422d', 206, 212), ('422e', 207, 213)):
+                self.assertIn(f'{code} — CURB RAMP DETAILS</a>', seattle)
+                self.assertIn(f'2023-Standard-Plans.pdf#page={page}', seattle)
+                self.assertIn(f'2026-Standard-Plans.pdf#page={current}', seattle)
+            self.assertIn('2026-Standard-Plans.pdf#page=208', seattle)
+            self.assertIn('400 Series/421 SIDEWALK WITH MONOLITHIC CURB.dwg', seattle)
             self.assertIn('City ZIP source', seattle)
             wsdot = (docs_root / 'states/washington/wsdot/index.md').read_text(encoding='utf-8')
             self.assertIn('G-25.10-05', wsdot)
@@ -604,7 +613,7 @@ class StatePagesTests(unittest.TestCase):
 
             result = bsp.publish_targeted(ROOT, dist, write)
             self.assertEqual(result['pages_written'], 91)
-            self.assertEqual(result['total_records'], 7536)
+            self.assertEqual(result['total_records'], 7537)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.
