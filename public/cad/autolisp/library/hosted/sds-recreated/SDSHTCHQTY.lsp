@@ -26,8 +26,8 @@
   )
 )
 
-(defun sds:htchq-extract-loops (ed / rem pair code val pathType wantVerts wantEdges curLoop loops inBnd hasCurves)
-  (setq rem ed
+(defun sds:htchq-extract-loops (ed / remVal pair code val pathType wantVerts wantEdges curLoop loops inBnd hasCurves)
+  (setq remVal ed
         pathType 2
         wantVerts 0
         wantEdges 0
@@ -35,11 +35,11 @@
         loops nil
         inBnd nil
         hasCurves nil)
-  (while rem
-    (setq pair (car rem)
+  (while remVal
+    (setq pair (car remVal)
           code (car pair)
           val (cdr pair)
-          rem (cdr rem))
+          remVal (cdr remVal))
     (cond
       ((= code 91)
        (setq inBnd T)
@@ -221,15 +221,15 @@
   )
 )
 
-(defun sds:htchq-fold-groups (ordered / rem rec curKey curCnt curSF grouped)
-  (setq rem ordered
+(defun sds:htchq-fold-groups (ordered / remVal rec curKey curCnt curSF grouped)
+  (setq remVal ordered
         curKey nil
         curCnt 0
         curSF 0.0
         grouped nil)
-  (while rem
-    (setq rec (car rem)
-          rem (cdr rem))
+  (while remVal
+    (setq rec (car remVal)
+          remVal (cdr remVal))
     (if (and curKey (= curKey (cadr rec)))
       (setq curCnt (1+ curCnt)
             curSF (+ curSF (caddr rec)))

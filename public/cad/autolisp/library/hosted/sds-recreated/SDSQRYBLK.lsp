@@ -136,15 +136,15 @@
   )
 )
 
-(defun sds:qryblk-tally-runs (ordered / rem rec curBlk curVal curQty acc)
-  (setq rem ordered
+(defun sds:qryblk-tally-runs (ordered / remVal rec curBlk curVal curQty acc)
+  (setq remVal ordered
         curBlk nil
         curVal nil
         curQty 0
         acc nil)
-  (while rem
-    (setq rec (car rem)
-          rem (cdr rem))
+  (while remVal
+    (setq rec (car remVal)
+          remVal (cdr remVal))
     (if (and curBlk (= curBlk (cadr rec)) (= curVal (caddr rec)))
       (setq curQty (1+ curQty))
       (progn

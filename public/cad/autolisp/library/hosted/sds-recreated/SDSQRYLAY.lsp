@@ -122,16 +122,16 @@
   )
 )
 
-(defun sds:qrylay-fold-layers (ordered / rem rec curLay curCnt curLen curArea grouped)
-  (setq rem ordered
+(defun sds:qrylay-fold-layers (ordered / remVal rec curLay curCnt curLen curArea grouped)
+  (setq remVal ordered
         curLay nil
         curCnt 0
         curLen 0.0
         curArea 0.0
         grouped nil)
-  (while rem
-    (setq rec (car rem)
-          rem (cdr rem))
+  (while remVal
+    (setq rec (car remVal)
+          remVal (cdr remVal))
     (if (and curLay (= curLay (cadr rec)))
       (setq curCnt (1+ curCnt)
             curLen (+ curLen (caddr rec))

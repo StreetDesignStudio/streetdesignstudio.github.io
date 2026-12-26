@@ -47,15 +47,15 @@
   )
 )
 
-(defun sds:crbq-group-by-layer (ordered / rem rec curLay curCnt curSum grouped)
-  (setq rem ordered
+(defun sds:crbq-group-by-layer (ordered / remVal rec curLay curCnt curSum grouped)
+  (setq remVal ordered
         curLay nil
         curCnt 0
         curSum 0.0
         grouped nil)
-  (while rem
-    (setq rec (car rem)
-          rem (cdr rem))
+  (while remVal
+    (setq rec (car remVal)
+          remVal (cdr remVal))
     (if (and curLay (= curLay (cadr rec)))
       (setq curCnt (1+ curCnt)
             curSum (+ curSum (caddr rec)))

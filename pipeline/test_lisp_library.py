@@ -71,6 +71,16 @@ class Library(unittest.TestCase):
                         break
                 self.assertNotRegex(text[match.start():end], r'\(command\s', path.name)
 
+    def test_viewports_are_not_changed_with_entmod(self):
+        # Autodesk's AutoLISP reference: entmod cannot modify a viewport entity.
+        for name in ('SDSVPTWIST', 'SDSVPSET', 'SDSVPSYNC', 'SDSVPTHW', 'SDSVPFRZ', 'SDSXOVRLY', 'SDSXATTACH', 'SDSXREPATH'):
+            text = (LIBRARY / f'hosted/sds-recreated/{name}.lsp').read_text(encoding='latin1')
+            self.assertNotIn('(entmod', text, name)
+
+    def test_page_has_one_section_identity(self):
+        # check_atlas.py requires this of every page in the full build.
+        self.assertEqual((LIBRARY / 'index.html').read_text().count('data-section-identity='), 1)
+
     def test_counts_match_the_page(self):
         self.assertEqual(DATA['counts']['totalTools'], len(TOOLS))
         jobs = Counter(tool['job'] for tool in TOOLS)
