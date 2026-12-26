@@ -1463,7 +1463,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-oregon-city.json': release.digest((repo / 'public/js/west-oregon-city.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 87, 'expected_records': 7514, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 87, 'expected_records': 7518, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
