@@ -78,6 +78,11 @@ class Library(unittest.TestCase):
         page = (ROOT / 'src/content/docs/cad/autolisp.md').read_text()
         self.assertIn(f'{len(TOOLS)} tools sorted by {len(DATA["jobs"])} street design jobs', page)
 
+    def test_section_identity_is_unique(self):
+        page = (LIBRARY / 'index.html').read_text()
+        self.assertEqual(page.count('data-section-identity='), 1)
+        self.assertIn('<header class="lib-header" data-section-identity="CAD workspace">', page)
+
 
 if __name__ == '__main__':
     unittest.main()

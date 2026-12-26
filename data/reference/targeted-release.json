@@ -1,52 +1,2385 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "8d33624968ba5277040ddd910eb01b42e739e67c",
-  "purpose": "Match batch and existing-project schedule dimensions to the Sign Editor preview and CAD exporter. Reject unsupported rows before changing a batch.",
+  "baseline_commit": "13ae019731c2ee2ba953677beec88c6ccc1dbb90",
+  "purpose": "Publish the AutoLISP Library and the Esc fixes from #239. Give its standalone page the same section identity required of every SDS workspace.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/library.js",
-        "public/js/sign-editor.js"
+        "public/cad/autolisp/library/app.mjs",
+        "public/cad/autolisp/library/data/curated-ui.json",
+        "public/cad/autolisp/library/fonts/albert-sans-latin-wght-normal.woff2",
+        "public/cad/autolisp/library/hosted/gpl/clean-drawing/b74f2ada0cd2acec_cleanup.lsp",
+        "public/cad/autolisp/library/hosted/gpl/edit-linework/c2904361965d4815_polyline-tools.lsp",
+        "public/cad/autolisp/library/hosted/permissive/clean-drawing/373ba701240a71e7_BgGrayClean.lsp",
+        "public/cad/autolisp/library/hosted/permissive/clean-drawing/b6a6dd0aef0a7957_NXBYLAYER.lsp",
+        "public/cad/autolisp/library/hosted/permissive/dimensions/2c563caad164e947_putLengthText.lsp",
+        "public/cad/autolisp/library/hosted/permissive/edit-linework/079072a4252c388e_hatchdel.lsp",
+        "public/cad/autolisp/library/hosted/permissive/edit-linework/0959e9fe7d3be927_multi-offset.lsp",
+        "public/cad/autolisp/library/hosted/permissive/edit-linework/136ce7eea0d596c4_offset-to-layer.lsp",
+        "public/cad/autolisp/library/hosted/permissive/edit-linework/7e56016ee9c2503e_guidemiddle.lsp",
+        "public/cad/autolisp/library/hosted/permissive/edit-linework/8aad1e137a655e41_guideoffset.lsp",
+        "public/cad/autolisp/library/hosted/permissive/edit-linework/979dad2d367bb82c_NXBOUND.lsp",
+        "public/cad/autolisp/library/hosted/permissive/edit-linework/b1ef0102c1e6c86f_spline-to-pline.lsp",
+        "public/cad/autolisp/library/hosted/permissive/edit-linework/eacbb317e79a74ea_MultiHatchBoundary.lsp",
+        "public/cad/autolisp/library/hosted/permissive/edit-linework/efedc87b5277dd60_XTRIM.lsp",
+        "public/cad/autolisp/library/hosted/permissive/layers/3d90254e8bf09b8a_laytools.lsp",
+        "public/cad/autolisp/library/hosted/permissive/layers/a513b8410563bcd0_draworderCtrl.lsp",
+        "public/cad/autolisp/library/hosted/permissive/layers/be6803bfb9069787_FlattenLayer.lsp",
+        "public/cad/autolisp/library/hosted/permissive/layers/c337c64e979a0060_layer-manager.lsp",
+        "public/cad/autolisp/library/hosted/permissive/place-base-images/ad29b7583e5fe565_geom-import-xyz.lsp",
+        "public/cad/autolisp/library/hosted/permissive/place-base-images/dfaf97e82574ee4f_ptimp.lsp",
+        "public/cad/autolisp/library/hosted/permissive/place-base-images/e58deb3233873968_xyzlbl.lsp",
+        "public/cad/autolisp/library/hosted/permissive/plot-export/cd4ca53924ed6c4f_batch-plot.lsp",
+        "public/cad/autolisp/library/hosted/permissive/quantities/8e94d79d2760f6e1_ptexp.lsp",
+        "public/cad/autolisp/library/hosted/permissive/quantities/98904dccd99c822f_PLLENTAB-bgol.lsp",
+        "public/cad/autolisp/library/hosted/permissive/quantities/e1fd413d8032c56a_totlen.lsp",
+        "public/cad/autolisp/library/hosted/permissive/sheets-viewports/00f689dff756880a_vp-grid.lsp",
+        "public/cad/autolisp/library/hosted/permissive/signs-blocks/a49635a6988c2f98_att-extract.lsp",
+        "public/cad/autolisp/library/hosted/permissive/stationing/b3e36fd2f03f1057_chlbl.lsp",
+        "public/cad/autolisp/library/hosted/permissive/stationing/dfd7385654db2977_bdlbl.lsp",
+        "public/cad/autolisp/library/hosted/permissive/stationing/fc7e4fb211d7d48c_PLDIST-bgol.lsp",
+        "public/cad/autolisp/library/hosted/permissive/striping-curbs/a2bf6b6736d4fba2_NXTAPER.lsp",
+        "public/cad/autolisp/library/hosted/permissive/text-callouts/24cca2b996195b06_torient.lsp",
+        "public/cad/autolisp/library/hosted/permissive/text-callouts/2cc1d22c258d5909_tmerge.lsp",
+        "public/cad/autolisp/library/hosted/permissive/text-callouts/cb138e6867b3bd77_callout_move.en.lsp",
+        "public/cad/autolisp/library/hosted/permissive/text-callouts/d2407b598fdfb62a_MLeaderSmartAlign_Perimeter_v01_fix1.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSACL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSADAPARK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSADDVTX.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSALCURV.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSALNCSV.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSALTXT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSARCLEN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSAREA2T.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSARMSTA.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSARWARC.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSARWPLC.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSATT2MTXT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSATT2TXT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSATTCNT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSATTCOL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSATTCSV.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSATTFLIP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSATTIMP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSATTSYNC.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSAUTOLBL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBARSCL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBATSTA.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBDLBL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBIKEBOX.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBIKEBUF.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBKCONF.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBLKBP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBLKCNT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBLKROT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBLKSCL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBLKTBL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBORE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBULBOUT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBUSLANE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBUSTOP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSBYLAY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCABPAD.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCASETXT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCBRK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCHAINSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCHKDUP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCHKOVR.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCHKZ.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCHLEN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCLINE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCLNLAY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCONDFILL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCONDSCH.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCONDUIT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCPY2DWG.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCPYLAY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCTAN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCTBCHK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCTBTOG.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCURBQTY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCURBR.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCURBRMP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCURBTIK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCURVTXT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCWIP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSCYCTRACK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDASHQTY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDBLKCNT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDBLYEL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDEEPCLN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDELBLK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDELDUPL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDELLAY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDEMOPRP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDETLOOP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDEXT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDIMCHRD.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDIMOV.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDIMOVR.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDIMSPC.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDIVPT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDRVW.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSDTALIGN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSELL2ARC.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSEMPTTXT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSEVPCONE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSFILALL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSFIXUNIT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSFLATZ.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSFLGDIM.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSGAPCHK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSGORECHV.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSGRDINT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSGRID.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSGUTTR.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSHATCHB.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSHATCHM.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSHEADCFG.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSHTCHQTY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSHUMP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSICLINE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSINTLEN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSJBP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSKEYLBL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSKEYMAP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLANE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLANEDROP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYDXF.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYEXT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYFLD.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYISO.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYMATCH.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYMRG.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYON.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYPRN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYPS.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYSTATE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYSTD.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYTHW.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYULK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYXLT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLEGEND.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLENTBL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLGTPOLE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSLWDIM.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSMASTARM.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSMATATT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSMATCHLN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSMATTXT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSMEDNOSE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSMIDLEN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSMINLANE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSMINRAD.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSMISREF.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSMLALIGN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSNOPLTOG.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSNORTH.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSNUMINC.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSOFFLAY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSOFFSEC.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSOPENPL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSOUTSHT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPAVQTY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPC_PT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPDFALL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPEDHEAD.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPGSETUP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPHASDIA.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPHB.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPLCLS.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPLCPATH.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPLREV.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPLTAPER.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPLTAUD.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPLTSTMP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPOLESCH.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPRETXT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPSTALL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPTATSTA.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPTCRD.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPTELV.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPTEXP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPTIMP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSPULLBOX.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSQINFO.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSQRYBLK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSQRYLAY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSQUADLP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSRECT3P.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSREFUGE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSRENLAY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSREPBLK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSRRFB.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSRUMBLE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSCHFLSH.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSEGSCH.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSELCNT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSELINV.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSELLEN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSELTYP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSHARROW.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSHLDR.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSHTIDX.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSHTNUM.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGEQ.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGHT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGLEG.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGNLBL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGNQTY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGNSCH.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSKIP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSLOPE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSPLICE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSTAEQ.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSTAMAT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSTAOFF.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSTASEG.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSTASEL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSTASPLIT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSTATICK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSTOPBAR.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSTPLANE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSTRFMT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSTRPQTY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSUBPREP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSUMATT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSUMNUM.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSSWPTXT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTABSORT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTAPER.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTBSYNC.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTHINPL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTOTAREA.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTRIMBND.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTURNBAY.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTWLTL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTXTBOX.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTXTCSV.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTXTHCHK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSTXTOVL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSUNUSEDBLK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSVIDZONE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSVPSC.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSVPSCCHK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSVPULKCHK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSWIDSTA.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSWIRELEN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXABSCHK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXBIND.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXCLIPPL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXCSV.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXDATASTRIP.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXDETUNL.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXFADE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXLAYLCK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXREFLS.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXRELFLT.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXSECTLN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXTREE.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXUNLOAD.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXVISRST.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXWALK.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSXWLAD.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSYIELD.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSZAPZ.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSZEROLEN.lsp",
+        "public/cad/autolisp/library/hosted/sds-recreated/SDSZOOMALL.lsp",
+        "public/cad/autolisp/library/hosted/sds/check/ENTDUMP.lsp",
+        "public/cad/autolisp/library/hosted/sds/clean-drawing/COLBBB.lsp",
+        "public/cad/autolisp/library/hosted/sds/clean-drawing/D2B.lsp",
+        "public/cad/autolisp/library/hosted/sds/clean-drawing/D2F.lsp",
+        "public/cad/autolisp/library/hosted/sds/clean-drawing/LISPY.lsp",
+        "public/cad/autolisp/library/hosted/sds/dimensions/DCOMBO.lsp",
+        "public/cad/autolisp/library/hosted/sds/dimensions/DTAPER.lsp",
+        "public/cad/autolisp/library/hosted/sds/dimensions/RADLEN.lsp",
+        "public/cad/autolisp/library/hosted/sds/dimensions/RADPICK.lsp",
+        "public/cad/autolisp/library/hosted/sds/dimensions/RADTAG.lsp",
+        "public/cad/autolisp/library/hosted/sds/dimensions/RADTICK.lsp",
+        "public/cad/autolisp/library/hosted/sds/dimensions/TXT2DIM.lsp",
+        "public/cad/autolisp/library/hosted/sds/dimensions/XRADPICK.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/BAC.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/BOXBOUND.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/BRKALL.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/BRKATANGLES.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/BRKSPINE.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/CHORD.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/COPYINPLACE.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/CURVEBREAK.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/CURVETOSTRAIGHT.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/JOINRIGHTANGLES.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/MIDPOINTCONNECT.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/MPJ.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/MPJC.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/MPM.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/NEWLENGTH.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/PLDIVIDE.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/PLNSPLIT.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/PLOUTLINE.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/PLSPLIT.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/RNDCAP.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/SHARPCORNERS.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/SUPERBREAK.lsp",
+        "public/cad/autolisp/library/hosted/sds/edit-linework/TWINOFFSET.lsp",
+        "public/cad/autolisp/library/hosted/sds/layers/FLAYFREEZE.lsp",
+        "public/cad/autolisp/library/hosted/sds/layers/FLAYRENAME.lsp",
+        "public/cad/autolisp/library/hosted/sds/layers/FLAYTHAW.lsp",
+        "public/cad/autolisp/library/hosted/sds/layers/LAYCB.lsp",
+        "public/cad/autolisp/library/hosted/sds/layers/LCAPS.lsp",
+        "public/cad/autolisp/library/hosted/sds/layers/NOPLOTLAYFRZ.lsp",
+        "public/cad/autolisp/library/hosted/sds/layers/VPLAYFRZ.lsp",
+        "public/cad/autolisp/library/hosted/sds/layers/VPLAYTHAWALL.lsp",
+        "public/cad/autolisp/library/hosted/sds/layers/VPLAYTHW.lsp",
+        "public/cad/autolisp/library/hosted/sds/place-base-images/CPLAN.lsp",
+        "public/cad/autolisp/library/hosted/sds/place-base-images/CWORLD.lsp",
+        "public/cad/autolisp/library/hosted/sds/place-base-images/IMGD2B.lsp",
+        "public/cad/autolisp/library/hosted/sds/place-base-images/IMGSC.lsp",
+        "public/cad/autolisp/library/hosted/sds/place-base-images/IMGSR.lsp",
+        "public/cad/autolisp/library/hosted/sds/place-base-images/MRROT.lsp",
+        "public/cad/autolisp/library/hosted/sds/place-base-images/RROT.lsp",
+        "public/cad/autolisp/library/hosted/sds/place-base-images/RSCALE.lsp",
+        "public/cad/autolisp/library/hosted/sds/plot-export/EXPLAYALL.lsp",
+        "public/cad/autolisp/library/hosted/sds/plot-export/PSCTB.lsp",
+        "public/cad/autolisp/library/hosted/sds/quantities/QTYBASE.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/ANNOBSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/ANNOSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/ANNOSELA.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/ARCQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/ARCQSELA.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/ARRAYQSELECT.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/BDQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/BQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/BQSELA.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/DQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/DQSELA.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/FINDSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/FQS.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/GEOQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/GEOQSELA.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/HPQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/HQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/HQSELA.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/HSOLQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/LENGTHQUICKSELECT.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/LINQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/LINQSELA.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/LQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/LQSELA.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/PLQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/PLQSELA.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/SELECTBYCOLOR.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/SELECTBYLINETYPE.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/SELECTSIMILARBYCOLOR.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/TQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/TQSELA.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/TYLSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/select/WQSEL.lsp",
+        "public/cad/autolisp/library/hosted/sds/sheets-viewports/BOXVIEW.lsp",
+        "public/cad/autolisp/library/hosted/sds/sheets-viewports/DSTTREE.lsp",
+        "public/cad/autolisp/library/hosted/sds/sheets-viewports/VP2NV.lsp",
+        "public/cad/autolisp/library/hosted/sds/sheets-viewports/VP2PL.lsp",
+        "public/cad/autolisp/library/hosted/sds/sheets-viewports/VPL.lsp",
+        "public/cad/autolisp/library/hosted/sds/sheets-viewports/VPLA.lsp",
+        "public/cad/autolisp/library/hosted/sds/sheets-viewports/VPU.lsp",
+        "public/cad/autolisp/library/hosted/sds/sheets-viewports/VPUA.lsp",
+        "public/cad/autolisp/library/hosted/sds/signs-blocks/BLKMRG.lsp",
+        "public/cad/autolisp/library/hosted/sds/signs-blocks/BLKXP.lsp",
+        "public/cad/autolisp/library/hosted/sds/signs-blocks/BLKZERO.lsp",
+        "public/cad/autolisp/library/hosted/sds/signs-blocks/BLOCKCAPS.lsp",
+        "public/cad/autolisp/library/hosted/sds/signs-blocks/BN0.lsp",
+        "public/cad/autolisp/library/hosted/sds/signs-blocks/CB.lsp",
+        "public/cad/autolisp/library/hosted/sds/signs-blocks/DYNROTBLOCK.lsp",
+        "public/cad/autolisp/library/hosted/sds/signs-blocks/EZBLKZERO.lsp",
+        "public/cad/autolisp/library/hosted/sds/signs-blocks/RB.lsp",
+        "public/cad/autolisp/library/hosted/sds/striping-curbs/DWY.lsp",
+        "public/cad/autolisp/library/hosted/sds/striping-curbs/GDL.lsp",
+        "public/cad/autolisp/library/hosted/sds/striping-curbs/GORE.lsp",
+        "public/cad/autolisp/library/hosted/sds/striping-curbs/PLDASH.lsp",
+        "public/cad/autolisp/library/hosted/sds/striping-curbs/RCURVE.lsp",
+        "public/cad/autolisp/library/hosted/sds/striping-curbs/VBUF.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/ATT2M.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/CAPP.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/CREP.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/MTEXT2MLEADER.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/MTFIT.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/PSFR.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/QUICKMASK.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/RTA.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/RTAX.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/T2M.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/TEXTFLIP.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/TXTLIST.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/TXTMRG.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/TXTMRGROT.lsp",
+        "public/cad/autolisp/library/hosted/sds/text-callouts/UNWRAPTEXT.lsp",
+        "public/cad/autolisp/library/hosted/sds/xrefs/XRESETLAYERS.lsp",
+        "public/cad/autolisp/library/hosted/sds/xrefs/XRL.lsp",
+        "public/cad/autolisp/library/hosted/sds/xrefs/XRLA.lsp",
+        "public/cad/autolisp/library/index.html",
+        "public/cad/autolisp/library/licences/github.com__NazreenNasyuha_AutoLISP.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__OmegaBlurz_Autolisp-Scripts.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__ahmetcemkaraca_autocadlisp1.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__capskov_cad-callout-pair-layout.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__ch5721032-arch_cad-automation-scripts.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__ch5721032-arch_gstarcad-attribute-tools.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__ch5721032-arch_gstarcad-curve-tools.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__ch5721032-arch_gstarcad-offset-tools.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__ch5721032-arch_gstarcad-viewport-layout-tools.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__epfabian_autocad-lisp-tools.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__fantasy19hit-lab_basewash.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__harshaloza_Nexora-AutoCAD-Plugin.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__imtechboss_autocad-survey-lisp.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__ivashinpavel07_AutoCAD-AutoLISP-MLeaderSmartAlign.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__joseph-montanez_zephyr.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__lng255639-cpu_autocad-xtrim.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__mhnd7-ai_Geomatics-Toolkit.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__presscad_otools.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__thevijayparmar_bgol-cad-lisps.LICENSE.txt",
+        "public/cad/autolisp/library/licences/github.com__zxzenius_pnid_autolisps.LICENSE.txt",
+        "public/cad/autolisp/library/search-core.mjs",
+        "public/cad/autolisp/library/style.css",
+        "public/cad/autolisp/library/zips/community-gpl-family-clean-drawing.zip",
+        "public/cad/autolisp/library/zips/community-gpl-family-edit-linework.zip",
+        "public/cad/autolisp/library/zips/community-permissive-clean-drawing.zip",
+        "public/cad/autolisp/library/zips/community-permissive-dimensions.zip",
+        "public/cad/autolisp/library/zips/community-permissive-edit-linework.zip",
+        "public/cad/autolisp/library/zips/community-permissive-layers.zip",
+        "public/cad/autolisp/library/zips/community-permissive-place-base-images.zip",
+        "public/cad/autolisp/library/zips/community-permissive-plot-export.zip",
+        "public/cad/autolisp/library/zips/community-permissive-quantities.zip",
+        "public/cad/autolisp/library/zips/community-permissive-sheets-viewports.zip",
+        "public/cad/autolisp/library/zips/community-permissive-signs-blocks.zip",
+        "public/cad/autolisp/library/zips/community-permissive-stationing.zip",
+        "public/cad/autolisp/library/zips/community-permissive-striping-curbs.zip",
+        "public/cad/autolisp/library/zips/community-permissive-text-callouts.zip",
+        "public/cad/autolisp/library/zips/sds-check.zip",
+        "public/cad/autolisp/library/zips/sds-clean-drawing.zip",
+        "public/cad/autolisp/library/zips/sds-dimensions.zip",
+        "public/cad/autolisp/library/zips/sds-edit-linework.zip",
+        "public/cad/autolisp/library/zips/sds-layers.zip",
+        "public/cad/autolisp/library/zips/sds-place-base-images.zip",
+        "public/cad/autolisp/library/zips/sds-plot-export.zip",
+        "public/cad/autolisp/library/zips/sds-quantities.zip",
+        "public/cad/autolisp/library/zips/sds-select.zip",
+        "public/cad/autolisp/library/zips/sds-sheets-viewports.zip",
+        "public/cad/autolisp/library/zips/sds-signal-plans.zip",
+        "public/cad/autolisp/library/zips/sds-signs-blocks.zip",
+        "public/cad/autolisp/library/zips/sds-stationing.zip",
+        "public/cad/autolisp/library/zips/sds-striping-curbs.zip",
+        "public/cad/autolisp/library/zips/sds-text-callouts.zip",
+        "public/cad/autolisp/library/zips/sds-xrefs.zip",
+        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
+        "public/downloads/autolisp/EASYWORKFLOW.lsp",
+        "public/downloads/autolisp/EASYWORKFLOW.zip",
+        "public/downloads/autolisp/commands/BOXVIEW.lsp",
+        "public/downloads/autolisp/commands/VP2NV.lsp"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/library-nav-versions.json"
+      "source": "data/reference/autolisp-library-release-text.json"
     }
   ],
   "changes": {
-    "data/reference/library-nav-versions.json": {
-      "before": "7d389a671c334121a4d8a9d493269a66e2565966a2f63d508c31e4a07b290af2",
-      "after": "4c4f40df5769de858c699918461c64cb3a082dd5f689b2d9780c6410d73ebd6f"
+    "data/reference/autolisp-library-release-text.json": {
+      "before": null,
+      "after": "7229918b25764424c370642b3214bf8411d7e579fd5bc3cf138daeba7590e013"
     },
     "data/reference/targeted-release.json": {
-      "before": "52e1528fd40adee6b39eb8d5483a5714a30a6dd6cd587261c6c03404917595c5",
+      "before": "ecc4acc25331aee1e36a94d34e1cca2c7d2d4e6975dcaabfe2dafdb56a2a03e4",
       "after": "$manifest"
     },
-    "pipeline/test_sign_editor.mjs": {
-      "before": "030c363532c20b793b47901e9eab13477c0543003177f2695d0a816e0149e607",
-      "after": "1708e0a67d59361a4f736736663a7920fb682d9f82530069944d9b9789df31c1"
+    "pipeline/pr_checks.py": {
+      "before": "4aff062f90176a52a095eb7ebbd4d328a3c96e1e54ec38e835231658bcdbf7ac",
+      "after": "fd776f10d309c3efca820b95865779422f652106748a54259a4155f4d0b0de0b"
     },
-    "public/js/library.js": {
-      "before": "d4c90f6c280d94c6e205c1401146d787e1b69e635bef67cd6afdd27d67057662",
-      "after": "2f166ae5bd86fec38a07d6d56009e1541dd487b1a4ae83d3c537e7141ffc553e"
+    "pipeline/test_lisp_library.py": {
+      "before": null,
+      "after": "0c07a94c3f4fc376a13e31438a45f91b58686cacbbee4e5a2df1266681aab224"
     },
-    "public/js/sign-editor.js": {
-      "before": "e23f84d9902f9d9327290cefe8d50e261ee57db4232a499a0d1637abc67d0364",
-      "after": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6"
+    "public/cad/autolisp/library/app.mjs": {
+      "before": null,
+      "after": "a19abaa1b7665b4ed60b85f5b31c3307b9d73cca1a87ada0c5dbe22eb5349c46"
+    },
+    "public/cad/autolisp/library/data/curated-ui.json": {
+      "before": null,
+      "after": "e52ef13dada84faf491c6cf5ba52d95e12481d58acd34ac374bb8a905a94b65d"
+    },
+    "public/cad/autolisp/library/fonts/albert-sans-latin-wght-normal.woff2": {
+      "before": null,
+      "after": "c2fb6fda415c7bf5926c15aa98f759da45cdc5ac4ac6925a72a84db4eb3862a3"
+    },
+    "public/cad/autolisp/library/hosted/gpl/clean-drawing/b74f2ada0cd2acec_cleanup.lsp": {
+      "before": null,
+      "after": "b74f2ada0cd2acec6479b33a9c744e591c0d0aa8f9871b20e2b9b63ad611099d"
+    },
+    "public/cad/autolisp/library/hosted/gpl/edit-linework/c2904361965d4815_polyline-tools.lsp": {
+      "before": null,
+      "after": "c2904361965d4815b8d6b7d44f0da5b7890f5df13a577cdb39d1e5766083a47b"
+    },
+    "public/cad/autolisp/library/hosted/permissive/clean-drawing/373ba701240a71e7_BgGrayClean.lsp": {
+      "before": null,
+      "after": "373ba701240a71e756c315129897c137e9816921737f6d1763b475b2abddcfef"
+    },
+    "public/cad/autolisp/library/hosted/permissive/clean-drawing/b6a6dd0aef0a7957_NXBYLAYER.lsp": {
+      "before": null,
+      "after": "b6a6dd0aef0a7957eaf7579bd9e5e6d0d3793e1c1c0d96433c2c4f4d49d309a2"
+    },
+    "public/cad/autolisp/library/hosted/permissive/dimensions/2c563caad164e947_putLengthText.lsp": {
+      "before": null,
+      "after": "2c563caad164e94712c474a9c0454653fee105c9ee237985aacd32d8eb06ff15"
+    },
+    "public/cad/autolisp/library/hosted/permissive/edit-linework/079072a4252c388e_hatchdel.lsp": {
+      "before": null,
+      "after": "079072a4252c388e7095d1ec41d34d2248f6ca06c95c81f4e435a148ee20da46"
+    },
+    "public/cad/autolisp/library/hosted/permissive/edit-linework/0959e9fe7d3be927_multi-offset.lsp": {
+      "before": null,
+      "after": "0959e9fe7d3be927044e5bf3a4bcc3469c05ff850906d42b3c6cd5e649fe7cfe"
+    },
+    "public/cad/autolisp/library/hosted/permissive/edit-linework/136ce7eea0d596c4_offset-to-layer.lsp": {
+      "before": null,
+      "after": "136ce7eea0d596c414a189d45d9d2bd5c609f5dbbf0ae612a92dd292a9a8a2cd"
+    },
+    "public/cad/autolisp/library/hosted/permissive/edit-linework/7e56016ee9c2503e_guidemiddle.lsp": {
+      "before": null,
+      "after": "7e56016ee9c2503edb62535df0df3a237162e717efc1873d769843722bca17f4"
+    },
+    "public/cad/autolisp/library/hosted/permissive/edit-linework/8aad1e137a655e41_guideoffset.lsp": {
+      "before": null,
+      "after": "8aad1e137a655e41682ea7a149201b6f10e5f2bde962132c64565a88858c7ef4"
+    },
+    "public/cad/autolisp/library/hosted/permissive/edit-linework/979dad2d367bb82c_NXBOUND.lsp": {
+      "before": null,
+      "after": "979dad2d367bb82c6914b02fbc30efdbb346a7bb9b5637336d810e86b14011fb"
+    },
+    "public/cad/autolisp/library/hosted/permissive/edit-linework/b1ef0102c1e6c86f_spline-to-pline.lsp": {
+      "before": null,
+      "after": "b1ef0102c1e6c86fe17c30bea1bbc07d019cf8abf96e4ddb435db4c27d64a9e8"
+    },
+    "public/cad/autolisp/library/hosted/permissive/edit-linework/eacbb317e79a74ea_MultiHatchBoundary.lsp": {
+      "before": null,
+      "after": "eacbb317e79a74ea7365ace700a430ea34d0f3a00da086f10b2a4ca2ea88de89"
+    },
+    "public/cad/autolisp/library/hosted/permissive/edit-linework/efedc87b5277dd60_XTRIM.lsp": {
+      "before": null,
+      "after": "efedc87b5277dd60f68a939ef7b65eb5101e51ff057fb4c34d9474aa74d72e9e"
+    },
+    "public/cad/autolisp/library/hosted/permissive/layers/3d90254e8bf09b8a_laytools.lsp": {
+      "before": null,
+      "after": "3d90254e8bf09b8a7693364f5f3f66d20e219df9e4d1885b676441fd5c62747f"
+    },
+    "public/cad/autolisp/library/hosted/permissive/layers/a513b8410563bcd0_draworderCtrl.lsp": {
+      "before": null,
+      "after": "a513b8410563bcd0c130fcb41dcb84e4a4ecc8e917064a2af7f93ba66ac0cd3b"
+    },
+    "public/cad/autolisp/library/hosted/permissive/layers/be6803bfb9069787_FlattenLayer.lsp": {
+      "before": null,
+      "after": "be6803bfb9069787bd6e6672db13e02079f3279b4969627f77950ce2f3ed5358"
+    },
+    "public/cad/autolisp/library/hosted/permissive/layers/c337c64e979a0060_layer-manager.lsp": {
+      "before": null,
+      "after": "c337c64e979a0060f1623d2ff54e453eb3e3c0b5b012290c938a0ec5c59dc089"
+    },
+    "public/cad/autolisp/library/hosted/permissive/place-base-images/ad29b7583e5fe565_geom-import-xyz.lsp": {
+      "before": null,
+      "after": "ad29b7583e5fe56511983d01be0bc4e9f0e8ecc51e78424be0d4f51ebc2c6b28"
+    },
+    "public/cad/autolisp/library/hosted/permissive/place-base-images/dfaf97e82574ee4f_ptimp.lsp": {
+      "before": null,
+      "after": "dfaf97e82574ee4fae3728d9419e23db1c230abf0b126afb429626321f222f29"
+    },
+    "public/cad/autolisp/library/hosted/permissive/place-base-images/e58deb3233873968_xyzlbl.lsp": {
+      "before": null,
+      "after": "e58deb3233873968d524cd808e9355aea834d86b1ce086df3ce350e9c93214de"
+    },
+    "public/cad/autolisp/library/hosted/permissive/plot-export/cd4ca53924ed6c4f_batch-plot.lsp": {
+      "before": null,
+      "after": "cd4ca53924ed6c4f93cb72c1f571ee5703a0ce6bb6dd958bc6be5e41eacd8492"
+    },
+    "public/cad/autolisp/library/hosted/permissive/quantities/8e94d79d2760f6e1_ptexp.lsp": {
+      "before": null,
+      "after": "8e94d79d2760f6e1d595c70ab40139829622ab3c670cd925c0024b3e796a50a3"
+    },
+    "public/cad/autolisp/library/hosted/permissive/quantities/98904dccd99c822f_PLLENTAB-bgol.lsp": {
+      "before": null,
+      "after": "98904dccd99c822fd4dff3c22fe1d97b296b684d274aa4ddd5dfa0afe047494d"
+    },
+    "public/cad/autolisp/library/hosted/permissive/quantities/e1fd413d8032c56a_totlen.lsp": {
+      "before": null,
+      "after": "e1fd413d8032c56ade60bc7c6f1d5dd8128f913e47164b7771fedb9385f0e451"
+    },
+    "public/cad/autolisp/library/hosted/permissive/sheets-viewports/00f689dff756880a_vp-grid.lsp": {
+      "before": null,
+      "after": "00f689dff756880adf6b36c4f56806dd4bbba05d99eab837e2ba4aa71f1a4893"
+    },
+    "public/cad/autolisp/library/hosted/permissive/signs-blocks/a49635a6988c2f98_att-extract.lsp": {
+      "before": null,
+      "after": "a49635a6988c2f98107821c6aad656d3a67a9a8cd296f6d8b1fe084883a8769b"
+    },
+    "public/cad/autolisp/library/hosted/permissive/stationing/b3e36fd2f03f1057_chlbl.lsp": {
+      "before": null,
+      "after": "b3e36fd2f03f1057f6004757a68fc16478f61d7c801cf5e96f81dce02cbecc02"
+    },
+    "public/cad/autolisp/library/hosted/permissive/stationing/dfd7385654db2977_bdlbl.lsp": {
+      "before": null,
+      "after": "dfd7385654db297730b19daaefff4eff68636712823e5f8d89f52c42f208d538"
+    },
+    "public/cad/autolisp/library/hosted/permissive/stationing/fc7e4fb211d7d48c_PLDIST-bgol.lsp": {
+      "before": null,
+      "after": "fc7e4fb211d7d48cd0c73da2ee305c22c85c9ac2cfbecc4410b99b5171d12262"
+    },
+    "public/cad/autolisp/library/hosted/permissive/striping-curbs/a2bf6b6736d4fba2_NXTAPER.lsp": {
+      "before": null,
+      "after": "a2bf6b6736d4fba25febce7d68ea87061da6150adcfee1fd5dbb3b215b503452"
+    },
+    "public/cad/autolisp/library/hosted/permissive/text-callouts/24cca2b996195b06_torient.lsp": {
+      "before": null,
+      "after": "24cca2b996195b066cabca71a92490bfecc0d5e285b7d0b29408aad21c5a918f"
+    },
+    "public/cad/autolisp/library/hosted/permissive/text-callouts/2cc1d22c258d5909_tmerge.lsp": {
+      "before": null,
+      "after": "2cc1d22c258d5909f745da19feafd3a1f4be94b089f80dd49d6e97d4b6bd2f28"
+    },
+    "public/cad/autolisp/library/hosted/permissive/text-callouts/cb138e6867b3bd77_callout_move.en.lsp": {
+      "before": null,
+      "after": "cb138e6867b3bd772dbdd2779285830160cabf12b97155b22a4ce1890d316884"
+    },
+    "public/cad/autolisp/library/hosted/permissive/text-callouts/d2407b598fdfb62a_MLeaderSmartAlign_Perimeter_v01_fix1.lsp": {
+      "before": null,
+      "after": "d2407b598fdfb62aa769cc9f36604974180f2470c52e126b5dbde3402350a80e"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSACL.lsp": {
+      "before": null,
+      "after": "3b9ce65eaa32762d82df1ae7860dd4ebb9f71048b687b9cd987a7945ec310a39"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSADAPARK.lsp": {
+      "before": null,
+      "after": "923bc556cba7c003164cc15814a2f05a47a55b527f9defa09fc926112cceb3c5"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSADDVTX.lsp": {
+      "before": null,
+      "after": "57ae41939e2f77d5b5b6c7695bb56f3117ceba0b7c05af3ce654fe08507cb26d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSALCURV.lsp": {
+      "before": null,
+      "after": "8b3e16eb611c239c77408088cc4d90b312af769548bdeb9c032310d7b5bf1126"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSALNCSV.lsp": {
+      "before": null,
+      "after": "f566f9a51aae9fda355fc9940f1c9779c531635493d9d048d53529f3045255f7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSALTXT.lsp": {
+      "before": null,
+      "after": "90dfda602858c7aca730008efab1142aadd4e0d66c10e935bf7fa76b0537c715"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSARCLEN.lsp": {
+      "before": null,
+      "after": "0569852156877d4ea1794e8a6da1fa5a75b38dcb2f14cba53c365931665ab0e0"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSAREA2T.lsp": {
+      "before": null,
+      "after": "366a0db2c63d86d08afd1e4f0394ea5ee6bb29c1f3f413216cc2b6ab3dff9943"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSARMSTA.lsp": {
+      "before": null,
+      "after": "77037473a1c3dd9821e8e65c25c94062e03335e7ca3ffd310f5025a8c91a2e70"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSARWARC.lsp": {
+      "before": null,
+      "after": "131ceebcbdb919cc45705a53b4ff29aba786351720e9f7ecfbd692c6645b6d1d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSARWPLC.lsp": {
+      "before": null,
+      "after": "46833e1b639f4fc9469258d7a0da4a5ea063d016c69ec0bf504b43f0426544f1"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSATT2MTXT.lsp": {
+      "before": null,
+      "after": "615d6e4bb39bb0aab61f374af8bbabaab6a61ef01fbfdace1f98729b3e23e1d0"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSATT2TXT.lsp": {
+      "before": null,
+      "after": "9b20b3068130921b3c6a2c98a1c47b6bf29a7840019263bf9c6653c0e3eb8655"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSATTCNT.lsp": {
+      "before": null,
+      "after": "66eb8d315a7b3b8ef96b6fa1b152b4bbe2446d8d43566b8645a3cf9152c3e0d2"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSATTCOL.lsp": {
+      "before": null,
+      "after": "146034f81d9fdd66534513459ae6318ae8afb5d930b195549f24bd2ad22211e0"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSATTCSV.lsp": {
+      "before": null,
+      "after": "a7564aba5ebd3ed4f37af4501e08e2903ca8c1e1aa66ea5e8275574d46158995"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSATTFLIP.lsp": {
+      "before": null,
+      "after": "b2f5c88f65b294c492533f29181edcfce74289c9c5e3adf4854e4e5d187ce5ab"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSATTIMP.lsp": {
+      "before": null,
+      "after": "5fff51eb0943bfccdb9d684d8ec6614ea73da4b65d5cbb96e7a2de61d5ed068a"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSATTSYNC.lsp": {
+      "before": null,
+      "after": "cfbfc46aadfe3a2b6667ee9dd89ee40072dad0b593b431692ba7ca145e522626"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSAUTOLBL.lsp": {
+      "before": null,
+      "after": "58aae0f805421fd85c93beab37a92126dc0570a9d76d2e68ce4827b49bffc0b5"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBARSCL.lsp": {
+      "before": null,
+      "after": "2a1aafe4dcd417b31cbe198e0d105b4cb8353623a7522eaf5434f0383a87363d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBATSTA.lsp": {
+      "before": null,
+      "after": "3e3d72c6512dbd8bcd9f71a54cb9aa8994b3c2240f3ec5c5d5ffdfbc12995e08"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBDLBL.lsp": {
+      "before": null,
+      "after": "1da5993a40cb604ae316883667d1b90f2245feaff40c48df6d9a848fd3b79903"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBIKEBOX.lsp": {
+      "before": null,
+      "after": "0ba88c7ee5fb76861cb213310112ca34e2c39b861fca4ac095d2a25845d5cc2a"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBIKEBUF.lsp": {
+      "before": null,
+      "after": "b9bfac0fa57a14db3d69d0ca2cfee8abe0f2791f2c92be7f863292c8703aafb5"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBKCONF.lsp": {
+      "before": null,
+      "after": "ebc059176d9c53f8983c73e8305a7c1300cb403b79e8729532f2db818fd66cc3"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBLKBP.lsp": {
+      "before": null,
+      "after": "4a68f60214393a81e314e5a069cfe1e81fb4ecf841e3d94b617a9916d098156d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBLKCNT.lsp": {
+      "before": null,
+      "after": "aeef408049fd68b4c39d848ab112183d9c1215baf85e191deea762c2cb1e4b52"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBLKROT.lsp": {
+      "before": null,
+      "after": "90c17919e67a91352905e0e3073d35ac11d230771da6983060a453042c3cb5d5"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBLKSCL.lsp": {
+      "before": null,
+      "after": "93388a594e73f5299a66432d9d4f11931ef9e0cbc055a92fa2ab85ee67979df7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBLKTBL.lsp": {
+      "before": null,
+      "after": "907a1ec768d6448c5103e6de9dd3fa43b48274dac0f72fcd907e3d960be93669"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBORE.lsp": {
+      "before": null,
+      "after": "ad1e8a00d4813e202712fd61a06d20b511a1cbd4c82340044a69a4e41e3d0f13"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBULBOUT.lsp": {
+      "before": null,
+      "after": "96bf435cef8596ddbdd1aa866ed8c62387caf66f2fbf0ad97180bd4adcb8a69c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBUSLANE.lsp": {
+      "before": null,
+      "after": "1d0310942784d3703517a458436faff4497117c0d3dad9cedb96d07393fb5690"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBUSTOP.lsp": {
+      "before": null,
+      "after": "cb4202d2612448c5228b15a33216b4c0ca3f6f405ac564d1b6dd622a8cb94e1a"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSBYLAY.lsp": {
+      "before": null,
+      "after": "dedd55b07343897fd50d20c8b8a9b67aecd8b6a7f62d7f25eb394090d4a9b2c7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCABPAD.lsp": {
+      "before": null,
+      "after": "2fa73db985e134faaca9a19c87886ef0e9be6c7ab5d65a077f4960f4ec8a11e3"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCASETXT.lsp": {
+      "before": null,
+      "after": "6bbebb3e62bd79794ac3b1d8c44589364ec806850712e8a7cd5556d7737c5c82"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCBRK.lsp": {
+      "before": null,
+      "after": "6ec63e1d8337f4ce187479aca1b64aa313eac745637883459fd7c914438ad4d2"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCHAINSEL.lsp": {
+      "before": null,
+      "after": "309b4c1def1499243127573d42b62497884671e81c2c79edeec12681cb84e9ef"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCHKDUP.lsp": {
+      "before": null,
+      "after": "709123c0cfae51058f94f1d0518aac3b1343082954a7b2fecfa9e17f4f1a035a"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCHKOVR.lsp": {
+      "before": null,
+      "after": "463945a9cd15cfa19f16ed343a4f5889380e80d0fda68052316c2e7bd13067ee"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCHKZ.lsp": {
+      "before": null,
+      "after": "0d120ec553975f1c5ba4a06a30fe641bacef9f7a17209262b61b156b65eb070b"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCHLEN.lsp": {
+      "before": null,
+      "after": "39fe89890f5e70b6bb9b0948e6e08cbe7e455dd86e81330997f0f23a005318db"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCLINE.lsp": {
+      "before": null,
+      "after": "ddce403c646185a8558356b5bad42d7719d9adbbe39a1a7300a2b8ee0863c563"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCLNLAY.lsp": {
+      "before": null,
+      "after": "9f26496819fc6de6275fdc25bfa384c12751f18ae560861f3bc495107c138a0f"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCONDFILL.lsp": {
+      "before": null,
+      "after": "940eed38fffd3605e980cd0167aec4856552501817962a7b60e7c3c9a73f194c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCONDSCH.lsp": {
+      "before": null,
+      "after": "f3572a80272442ad6b445e446dfeccd08fcf9ff228bb9672d10bb4f4f58e73cc"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCONDUIT.lsp": {
+      "before": null,
+      "after": "73a6145e211cbb2a0db541a2b7c652c3654aeb5c5d58ae1a4bc12354a0c770af"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCPY2DWG.lsp": {
+      "before": null,
+      "after": "f8df072bdf2905aa01d360210b0526748fa1a53921534fd43d693b53dfc05049"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCPYLAY.lsp": {
+      "before": null,
+      "after": "02ff50a9355def920c19bd0709635873b46a4309521dda5d499cfb6aea24e866"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCTAN.lsp": {
+      "before": null,
+      "after": "9060219b1533f47015672a8c84a590da559174bb89c9b47154b53e388b723c14"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCTBCHK.lsp": {
+      "before": null,
+      "after": "9f3ebd7ebed290b32910592d32ddc40126db0ca9454a6943d0755c0321360178"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCTBTOG.lsp": {
+      "before": null,
+      "after": "e0bf260a1aee0678da074ca56fc774d69135ace28bf69eee93317fa758ebd236"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCURBQTY.lsp": {
+      "before": null,
+      "after": "4349a65c2fe2a3ad779497dfd08c2b55adb00eda380e2d2f50fb867979d12df1"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCURBR.lsp": {
+      "before": null,
+      "after": "9fa30e56a972b756ef3d86ab41506829419f29b75623ace0a41b782953d05f6e"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCURBRMP.lsp": {
+      "before": null,
+      "after": "1ecbf5d1e0b854816e1a760dc25c5f65be47e020fc4aa7cd6a9368ee813b0bf8"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCURBTIK.lsp": {
+      "before": null,
+      "after": "244701ace8e2b66425f60deee854b07d3dceb972ff4c494a65afeb3775488ae3"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCURVTXT.lsp": {
+      "before": null,
+      "after": "2e8265aa5d9f314a43f551f1c037aa200929f0850b76c0426ccfd1d5a1f0e6a5"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCWIP.lsp": {
+      "before": null,
+      "after": "4d3e805f40fecea54e56690d6bb1af6df6d87c71cfeda693b4ba4937250e56da"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSCYCTRACK.lsp": {
+      "before": null,
+      "after": "112628b1a65b9d58c2f1cc9873ba175ffaf3e48d192765ff941a89a095f8059a"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDASHQTY.lsp": {
+      "before": null,
+      "after": "b4bb9fcc3418742b766c1c3a89cc3176909dc7bb64814ebafb20db7d4ccc3bd2"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDBLKCNT.lsp": {
+      "before": null,
+      "after": "c8790b56efa32453e53eff31df03bfde949a311a17f1a68a73dfc31b681ecb83"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDBLYEL.lsp": {
+      "before": null,
+      "after": "06925dd6dd423c96af798579975e2dfdcb46853fde00b0a3353317696b74820d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDEEPCLN.lsp": {
+      "before": null,
+      "after": "f5e84c6409fcfdc404f10e7f79966b904b05a91de1c6c97496ce0558d6acb3ca"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDELBLK.lsp": {
+      "before": null,
+      "after": "6863acf2e57f26b482f4a8e4dd692351b0c61316315797f4c62c6bde95568d60"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDELDUPL.lsp": {
+      "before": null,
+      "after": "9e4e1452dc3b369c1648c9178f2d2995efe306ffdfc70f62367ea1579c3558e3"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDELLAY.lsp": {
+      "before": null,
+      "after": "ca77be026a92f7f009356a94e7682d7373b5e788e4820a6c7e45b6a359273311"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDEMOPRP.lsp": {
+      "before": null,
+      "after": "c5629f668d21c595b61a09bc06a407206966393d8535fb12efbe065c179ac482"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDETLOOP.lsp": {
+      "before": null,
+      "after": "efc1c2e70904596f01fe1f525eeb2b7fb8a52c339244bde21651865cfb18eb71"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDEXT.lsp": {
+      "before": null,
+      "after": "f942c53220dfdd4cde88a7fbde0ef22fe1c9fa4e3e30773beb22148f9d32ca3d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDIMCHRD.lsp": {
+      "before": null,
+      "after": "fd6de3f525764f5fa974365577460506b5345f9e53fa8ff3cc1e05dc24d91a99"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDIMOV.lsp": {
+      "before": null,
+      "after": "923dac41e01109e1d6c79ec28782f0c3d2173931032e6a4de2d11d22265d056c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDIMOVR.lsp": {
+      "before": null,
+      "after": "e06e9e45f5ccaf05ab2c75061078a33b1bf2817c8444fd18084dbcbadb7c97d3"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDIMSPC.lsp": {
+      "before": null,
+      "after": "31821dc0e58aa1877f6c27d90c6cda3e3b69c89d3ffb1fd49f6edc9500ca7d66"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDIVPT.lsp": {
+      "before": null,
+      "after": "f45b86589386b3d591032b117bfd067374418e18b69f38fef3e1e103caa04cf9"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDRVW.lsp": {
+      "before": null,
+      "after": "e8849c6f8d55fb5ac74e4d3d6f9377fa383c1beca15b6d32f60910f2eef72ee7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSDTALIGN.lsp": {
+      "before": null,
+      "after": "8c5028ff6d038739abcb3b0dae50257698b35ac476007b05b9d4fbcd83c41b8f"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSELL2ARC.lsp": {
+      "before": null,
+      "after": "e4371912939f7403557c89fb7c4ef49e3042f711a54c508367ee8df81a60e2f0"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSEMPTTXT.lsp": {
+      "before": null,
+      "after": "256b8a51e75dbe702369cb759af2858b343bffe24e57ae4f72ef3b147c1da72f"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSEVPCONE.lsp": {
+      "before": null,
+      "after": "3f69bd5f6592eaff446e4bf6af4c559612da5f948b1830382a301245d2c6ed93"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSFILALL.lsp": {
+      "before": null,
+      "after": "f0edc735c0f97e294ecaf493fe4cd1341ebbcd8f5fb0ce40be364f91088ec108"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSFIXUNIT.lsp": {
+      "before": null,
+      "after": "3ee926651afc63f261768e346caada36aeb050f7405c2a4bb676fb98f2636613"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSFLATZ.lsp": {
+      "before": null,
+      "after": "cd266f41983eb162ca457580cd66c8e37f167866c7bc76888f6e8c94807a286f"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSFLGDIM.lsp": {
+      "before": null,
+      "after": "2c1e9500aa5aa372b7c4e6107bfd8256b877def7cb91ed81112a9c06ef976961"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSGAPCHK.lsp": {
+      "before": null,
+      "after": "d7f3361d0cc700a1047cfc2f8053b4a92b7c691bd9f30bfdc6e47cd94f4b6290"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSGORECHV.lsp": {
+      "before": null,
+      "after": "3ca461370104b051ac549ff0a4caa9feb7567e29fda96b3feb22342663df8453"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSGRDINT.lsp": {
+      "before": null,
+      "after": "0ff0dbf65d51dcbc91dc0e39057d9644ceaf17f55d69b7cef7b74d871bb65b02"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSGRID.lsp": {
+      "before": null,
+      "after": "47fcc4642de47ce0e5bd117a11a41b3f0f1927fc16e0ee8e2589f4c307c9d378"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSGUTTR.lsp": {
+      "before": null,
+      "after": "6d66ca803fc9e0284a241bb541471dee87378370641367cbf1e7604d3d0da670"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSHATCHB.lsp": {
+      "before": null,
+      "after": "09f0c0b421adaa21855db2d11c30e33ff5f2c3fe9c6bfeda2ef1e7b28fb21599"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSHATCHM.lsp": {
+      "before": null,
+      "after": "dd46565ff2ca1714d445bfade38be18d68c921128c648a5786edbc5ce943ae6f"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSHEADCFG.lsp": {
+      "before": null,
+      "after": "28f8db73e3b3a34dac0eafe33423ed66f1d95e471c0101192bb1b691e06168e6"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSHTCHQTY.lsp": {
+      "before": null,
+      "after": "0cb3648fda3f9397930ce6d77382fde0e84e0ba198bd9ac141c10f67cb083656"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSHUMP.lsp": {
+      "before": null,
+      "after": "d50df3f3624416d362bb71a44dc17f92c2dd32865673c583e43f818e26eb8431"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSICLINE.lsp": {
+      "before": null,
+      "after": "da60438c1aada7016717338a0f9ee15a6a83629376d82f78bcff03cb661e5ba7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSINTLEN.lsp": {
+      "before": null,
+      "after": "e1059cdf0f6abf63c1f76d326ee142d616c90bbeee61fd1d91e88dc0fe4d3bc1"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSJBP.lsp": {
+      "before": null,
+      "after": "c22d4c89ff23e3687d4e16e12a637849647faeaea1c52e42d97597e5f649ba5b"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSKEYLBL.lsp": {
+      "before": null,
+      "after": "a700bedb6b8cc46878c0f14f01be56ac54d687531413c00cbb1254244674e4e3"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSKEYMAP.lsp": {
+      "before": null,
+      "after": "be0513e87e7eb43d8b00a29a759760d70e8c2b21239681ef98c191b0dc60f808"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLANE.lsp": {
+      "before": null,
+      "after": "47bc77ccc5d908d22c1a01117c42ef74909b8ef66fb7bd0eaa6e68ece9e61a0d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLANEDROP.lsp": {
+      "before": null,
+      "after": "5a913f5d67ff5b424071c323d4b2646493249fc29dd7cb40e7198bbcfeab2857"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYDXF.lsp": {
+      "before": null,
+      "after": "fc75d530ed81c93629acd66d3d34cb5d40bb46627964411b8a80c8e8ac776986"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYEXT.lsp": {
+      "before": null,
+      "after": "781acae59195762d16b33b252f3d5a7c2c6b451672c83a66438228c7b35fafb4"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYFLD.lsp": {
+      "before": null,
+      "after": "f5ab1b729bf60021a58e9fa27355c777058510e553689b409c482eff477d29c8"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYISO.lsp": {
+      "before": null,
+      "after": "d20ed77eaf72362c640442005119e20fbb178b45de5f48fb6977db382a6456dd"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYMATCH.lsp": {
+      "before": null,
+      "after": "7ef5a526ef6668913d4444c1b9fb8d744adf51b4b101e25134cb041cc43d552a"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYMRG.lsp": {
+      "before": null,
+      "after": "2192be678defbd3853065e546103660a4fa7c4fb7734ed8939ba35aa925ebdfc"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYON.lsp": {
+      "before": null,
+      "after": "62ae24645a514c5aee57d5fc6cab4ebf172d81e1f5edf3958a3481cfe67139ca"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYPRN.lsp": {
+      "before": null,
+      "after": "4971f916f2b9f2d2178f45fdc387a896ef80b1cbb0b3326b9639dc83e83e1af7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYPS.lsp": {
+      "before": null,
+      "after": "3510d53fec984cb0882be98c83e7b0e007c643b7b9f1bddcec4c1956cac37766"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYSTATE.lsp": {
+      "before": null,
+      "after": "c4df8ef1239aa618d04128df29bbf720cd1fe8a693835d9da8c04945d577b74c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYSTD.lsp": {
+      "before": null,
+      "after": "c59489dc2f42c6c5f46ebd2b5f143ecf114687d8ffa1e77929690d488384cbf8"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYTHW.lsp": {
+      "before": null,
+      "after": "93b7fdb8c63e6e1161e21dbf671c7a48456d0bb172bec3b2ef38be816f83ee87"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYULK.lsp": {
+      "before": null,
+      "after": "2404d5e4f840d3cccc182cab4a8462d1a9b7ad621d05ae1d4a5691e35147cc13"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLAYXLT.lsp": {
+      "before": null,
+      "after": "855c00ab981066cf2950696c99ee5aaa1791c26a15cb7e29cd42cea458b9f9fa"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLEGEND.lsp": {
+      "before": null,
+      "after": "7c69ccbba8ca0847b7f3acd75ff8ce2eddc1fdf7d550e15b12cf7d71ededc055"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLENTBL.lsp": {
+      "before": null,
+      "after": "f946205cfc009864f12a59893e3cbe28e3a90064b3d9195279559df74906c9c3"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLGTPOLE.lsp": {
+      "before": null,
+      "after": "429a319ec6f20205a08fde5a455542191f7928797861732ff00b1a918b8e83b4"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSLWDIM.lsp": {
+      "before": null,
+      "after": "4dba74754c7053293a07ab851cf7078cd7400b68b7681e86a42f72e68909084b"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSMASTARM.lsp": {
+      "before": null,
+      "after": "cc6246430cbc84e457a0101ff76197210406cc862086e4a55d4efbc533d2cf52"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSMATATT.lsp": {
+      "before": null,
+      "after": "ca58d4e94f549d0ab1e9ca771c3b0c19736f9011ff008336ae5bcbe0dc43a8ff"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSMATCHLN.lsp": {
+      "before": null,
+      "after": "7e26e9086e89d7948a95ae96d8edcb08be9bf693c90ff68f76821e2dd789f6b7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSMATTXT.lsp": {
+      "before": null,
+      "after": "b56346049712dce10a4ba6dc1214d2ad1c680aaabfbce26582b729a845604d65"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSMEDNOSE.lsp": {
+      "before": null,
+      "after": "ab30500a8c9509ee81063f6bab13f834ffae9bb6c00cefc68397da6e41f6158f"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSMIDLEN.lsp": {
+      "before": null,
+      "after": "d81960936837a43e1538ab79b42a05dab95c503fb9a24eb0666e475aa43ec32e"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSMINLANE.lsp": {
+      "before": null,
+      "after": "cea088800cd241632aba5bf779fd9cdf88f60914351f713aab2884bb03b0d2a9"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSMINRAD.lsp": {
+      "before": null,
+      "after": "0b9b3f69e175b596da2b2b702b3d3b3acbd705767c60065215733efb9a84a477"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSMISREF.lsp": {
+      "before": null,
+      "after": "9cfb319f339ff23ace308e6bd33732f80e05e128aa48a03785420c02d2ac106f"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSMLALIGN.lsp": {
+      "before": null,
+      "after": "0db4ad1b1d604bd95634ed4133bfb60d640131f8fb44764534b9c77616b35ac6"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSNOPLTOG.lsp": {
+      "before": null,
+      "after": "65ea33204c8f27a8df8700deca7f7ddc592cc80b25dee3bdcbd64c375dd7bfe9"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSNORTH.lsp": {
+      "before": null,
+      "after": "aa91dad61cba2f6b36a4a5a62216ef3cd05115a3bb23b0def460d1a4b5c7144e"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSNUMINC.lsp": {
+      "before": null,
+      "after": "0ffec093ce13bac984368a689172c65f6fda0289cc308bbc3aafb76c47a7ef28"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSOFFLAY.lsp": {
+      "before": null,
+      "after": "c65eb47737ed16a5935ab0b1bd8ccff3d30fd1c54b6be4f5863828b4b96f7675"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSOFFSEC.lsp": {
+      "before": null,
+      "after": "2b21a0eb22a7ab81159f406f9a448d70b8f21e2c70b5e848df378840aeea134d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSOPENPL.lsp": {
+      "before": null,
+      "after": "85fe8b96287efe85a594627a8f866f26702cfe152b00a6658f60c369d0cea222"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSOUTSHT.lsp": {
+      "before": null,
+      "after": "6448cba24a8f385a67ac6c30da2c9f054f25b822155d59bf319cc412b35c705d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPAVQTY.lsp": {
+      "before": null,
+      "after": "3b32d7848a3c6805a8f9b0573405bb7b5df5fb2b3d9d45c5f05ef1098a202b50"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPC_PT.lsp": {
+      "before": null,
+      "after": "b82c5377098356c9ca4bba2a4006487a41fcb323aed377bca648fb080d5735cd"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPDFALL.lsp": {
+      "before": null,
+      "after": "b6a5c934ed9447487e984ec8a648fb83397d7a13e77b875d38e84aacb810d0d6"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPEDHEAD.lsp": {
+      "before": null,
+      "after": "4503fdf741a159c59fc00b4cc3ac9b7fa057df38019fb49ceabe33c11769120c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPGSETUP.lsp": {
+      "before": null,
+      "after": "dd9dbc54597bf4cd4a05abf45bd2801ff319d5c0849cc28627d90d7773765594"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPHASDIA.lsp": {
+      "before": null,
+      "after": "bf65f21af294641af538ac72f0dbceff67c2305912f84bdff53b46bdcd5d9220"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPHB.lsp": {
+      "before": null,
+      "after": "190a662449f8213111938c41e41eae773f570dfe3b0d0471b945002c466a2062"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPLCLS.lsp": {
+      "before": null,
+      "after": "11a784fc3a6f5dd4eecde46bf61c8b6adace2b59c213d7bf4e77b616ec898fd2"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPLCPATH.lsp": {
+      "before": null,
+      "after": "12268109394eef67b9eb8e3ac745ccf192b55045c7ac0c2c141017382b51719c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPLREV.lsp": {
+      "before": null,
+      "after": "9fb596f9085411912c3307fcb7fbd366b0bc9e1d6a788a3afe36e0dd680e4863"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPLTAPER.lsp": {
+      "before": null,
+      "after": "7f21d3a9d544831d1db782a6495e25237a016bc248b642792cfd6f058d656105"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPLTAUD.lsp": {
+      "before": null,
+      "after": "1641bf2feef0fe95f3fad268a9c9aecd726efdb5d514d9514512a90936b66461"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPLTSTMP.lsp": {
+      "before": null,
+      "after": "4ee8d8fc2acd6d90ff082e952ee95deb4f3faf5e63e4b81ad35ce2867ad673dc"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPOLESCH.lsp": {
+      "before": null,
+      "after": "13d2559e16910557fcbca1a04ebe5a0647c624425b4685b422ee40bc8224ca75"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPRETXT.lsp": {
+      "before": null,
+      "after": "6eca2d2e21e88c273fa2bde44050d4d69d907d0997d79b683bd931d48890104a"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPSTALL.lsp": {
+      "before": null,
+      "after": "5f64ba72a1e8a9e689270f2eaada9367beafc57e7df62ca32d3a5de886a644d0"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPTATSTA.lsp": {
+      "before": null,
+      "after": "9291bd4a91a6b6be181201fcb18eec7f1a4f0ec4b4ab276f972dcc902372756f"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPTCRD.lsp": {
+      "before": null,
+      "after": "843506345f7d4d53987761e9b8845420d7dff6afe823b112d50541259c37df6e"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPTELV.lsp": {
+      "before": null,
+      "after": "5d8b9e654bdcb3bf5f3471c12da06ddbbb2ed695486d9768ddb28efd6152ae56"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPTEXP.lsp": {
+      "before": null,
+      "after": "eebb13452ffb5c4a0ec737a5e5c4c497cc28bc0300eef8979d88265990d8085b"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPTIMP.lsp": {
+      "before": null,
+      "after": "5e1a0bf3bdbb56f3afdde8bce79f9b2d55e94599dd0e6c651be1853fa58d65e7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSPULLBOX.lsp": {
+      "before": null,
+      "after": "1414f2830495b41043a2c42cbbc1b62cffdb5407c0fa42d52904160f7b87617c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSQINFO.lsp": {
+      "before": null,
+      "after": "bdfed0b67bc9b53c27b0b32d527303185560ae2888b51ddb6a23b6731691509d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSQRYBLK.lsp": {
+      "before": null,
+      "after": "2d22cae4ddfd4ae29d5cb1b474070983db25c1489315f9cdaa779f11eef03f9e"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSQRYLAY.lsp": {
+      "before": null,
+      "after": "ef1c939b76ff8a1faf77f9f3091fd28ef7681ad84df18ce3f2359e2d968181ce"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSQUADLP.lsp": {
+      "before": null,
+      "after": "290f22276bf17455c91515a3d1bbfbe2663d5e24242fff118654f2cb3b736e31"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSRECT3P.lsp": {
+      "before": null,
+      "after": "55a3a3e534aefb0ecc45a795c6c197d68ac013e7369942f1fe55b778cabe9c44"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSREFUGE.lsp": {
+      "before": null,
+      "after": "586ea18909525a080bb889ab43ba474dcea7eb9b883c34ca8722e346991438b0"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSRENLAY.lsp": {
+      "before": null,
+      "after": "d200ac6ca30f2f4d5168b43bdfeec94611035de4dbd1d4bd07502cce47188377"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSREPBLK.lsp": {
+      "before": null,
+      "after": "b868dde6c49180f2a7f2a3639264fd46c57b4e5ed9741111ffd17fa633cfa228"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSRRFB.lsp": {
+      "before": null,
+      "after": "b2db1352a8d6d133980a1561a653d52a0face4eb712ff2405fc918fcf286da4d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSRUMBLE.lsp": {
+      "before": null,
+      "after": "7a91675a429d58669247c5fe8d660fb713d25d3e0e79735dbc263dcec6783369"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSCHFLSH.lsp": {
+      "before": null,
+      "after": "44b8a5db1b0c11d871a3eb5f22e314eb22740a0cc05fd732ad09c337b435c131"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSEGSCH.lsp": {
+      "before": null,
+      "after": "fa42499b1e502fcf6b925734b7840dd9338ba967f82eb2e2c9bd653da12e73c7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSELCNT.lsp": {
+      "before": null,
+      "after": "7444442c718d15a18beff452e7b6ed8e62b933b0b945bd422c55fef0a3d4d3f7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSELINV.lsp": {
+      "before": null,
+      "after": "ff44bfce7c703735abfc43fd00f232e2989065400d5e7cb315fc23340cea4ac9"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSELLEN.lsp": {
+      "before": null,
+      "after": "baf48978e34dd923aa1166c3e1a3371ea38e8f9b611cac6b54cf70e3bc8d0b2f"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSELTYP.lsp": {
+      "before": null,
+      "after": "e4bf809095ba06e67bd3b4b0d63a481f76e031846140cef34c17a44aa4d6de2c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSHARROW.lsp": {
+      "before": null,
+      "after": "99f83f101fc46f21951daed55c2b1777e88d8f61c3e39d928033c97e3c88be73"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSHLDR.lsp": {
+      "before": null,
+      "after": "1808ee8830be9b99095b9139db4dc95021c91f06c052348c435f5b6577ed72d9"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSHTIDX.lsp": {
+      "before": null,
+      "after": "a30a1457353bc556dd42f2a35624025258a60554536f1f8c4ada431953a9b8c4"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSHTNUM.lsp": {
+      "before": null,
+      "after": "53b302edbe37722147fc20bcedddcb9ff9d179e05584d0f250392b32936d9380"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGEQ.lsp": {
+      "before": null,
+      "after": "707b222e12bbac083dfbff17909fa7c8d1595025323de914fbd9d87850484f3a"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGHT.lsp": {
+      "before": null,
+      "after": "6ebe3af93d3fd0dd8e8b62fe2f09d1e1cc346bf1038c61488b8de0550ec8b4d2"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGLEG.lsp": {
+      "before": null,
+      "after": "81572fe80c444b2256c2bf95b3c94b2c4f7cf55956cdad8f64a05791ed137a64"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGNLBL.lsp": {
+      "before": null,
+      "after": "70da23962fae37c6eb4eaf644f431dd881133ddc646df0f347bf6a6123c0f4ce"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGNQTY.lsp": {
+      "before": null,
+      "after": "3087534872c802cc5633fc15e7ee89f2f13e5395c186c0c5619a4206110a2ef5"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSIGNSCH.lsp": {
+      "before": null,
+      "after": "901fa9415175e14b0d82053cf257647053f7618a877e7ec4808edc2909a216db"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSKIP.lsp": {
+      "before": null,
+      "after": "66499278559dd837bcde15ad52ba3b2d10e3ad909c26e1df044b3b2be0fea0a3"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSLOPE.lsp": {
+      "before": null,
+      "after": "58b8193e188016f02cbe1f699253da5fee551fbf39096c6b2723d9ee0ea09dde"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSPLICE.lsp": {
+      "before": null,
+      "after": "fd363fdf9ad757a7740f2ae741d122cee539fdf4349513b342e0c7a3bdde1be2"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSTAEQ.lsp": {
+      "before": null,
+      "after": "fa75e2afb635878cb7d730f9d22dc41bdc22f809268545cc12f22b352d4de05b"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSTAMAT.lsp": {
+      "before": null,
+      "after": "88d923f1f56d91a72b0eaee4ba4c28b9f9741e5ad064a3778a0910236a7a1e77"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSTAOFF.lsp": {
+      "before": null,
+      "after": "6e488143bba3004f5800eb6bc0635f8626e70d77c34e27f05475b0d77c61fb8c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSTASEG.lsp": {
+      "before": null,
+      "after": "9c5982fce5ca904a792feeb1f13f2ab0892bef868ff8d1f1c2d5b7d2e8ece24e"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSTASEL.lsp": {
+      "before": null,
+      "after": "3604680e2eaa53b599485e1dae78bf66d71d663c0a5638dc51b614e4bd7dc9bb"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSTASPLIT.lsp": {
+      "before": null,
+      "after": "684a8cfb12490c8ef0091d1b7d3b70207a52c1ccda2919f9fce20d601665171f"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSTATICK.lsp": {
+      "before": null,
+      "after": "be8cbe00fb27d9f44e88a77cecf331f5f3617040a729d53661a3206bcc209e2c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSTOPBAR.lsp": {
+      "before": null,
+      "after": "c280282cf75cc3ebc3d6d080b83668fc0956843729278e0e22a275a151cc772c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSTPLANE.lsp": {
+      "before": null,
+      "after": "47d5dbd42dbaad89b2d043c724280a0eb200a1c0d28100326b772ee2ce274661"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSTRFMT.lsp": {
+      "before": null,
+      "after": "723d48feed6a70bc759c4c0f6fce6bafdb773c0346f3dc692c021b703107c96d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSTRPQTY.lsp": {
+      "before": null,
+      "after": "a7494686bdd9d72d0d2ebf028e9da7765c6bb1cf38858e270770d166a9cb85f4"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSUBPREP.lsp": {
+      "before": null,
+      "after": "06914c342a6c7823f61d849d30482657baf8d4f1852841ffe60a0ac684b773bd"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSUMATT.lsp": {
+      "before": null,
+      "after": "cc942754cbd25a25266a540d3834c1f701754628f4d888f12411fe3da817da51"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSUMNUM.lsp": {
+      "before": null,
+      "after": "5424c3d8cde91cbde5563a1979e9654195b3b270fcaa4a85bdc15a3f2e717e83"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSSWPTXT.lsp": {
+      "before": null,
+      "after": "0344456cdfcfb3e3f6de00815f79de4d2f34d7759b8e3d74fab7da8ed39b96d3"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTABSORT.lsp": {
+      "before": null,
+      "after": "b4876249ad78875de4ca233d4908d4b5fdbf561b22c4aa80d4523e1cae6baf45"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTAPER.lsp": {
+      "before": null,
+      "after": "de3f3fdb3ca387036ec0da5b59657937753a79e9bd61588be99423bbc45115bb"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTBSYNC.lsp": {
+      "before": null,
+      "after": "3f92025b82a5e9e31ab3afd1c82dd7529bd79b11148de087fa495fee9439bdff"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTHINPL.lsp": {
+      "before": null,
+      "after": "2a648ea732e14dfb3ab0515a71d6094693890b3ad306d06fceb7ff11c40e7e32"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTOTAREA.lsp": {
+      "before": null,
+      "after": "3d1c22fc4f35d5c41ea6fd821416052c44ff2abcd99ab87942f1993726ce7f95"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTRIMBND.lsp": {
+      "before": null,
+      "after": "88057c4a19d409b426d907ff4f2e3bca5f5890a0a870f9019ba5c77153d5a9d7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTURNBAY.lsp": {
+      "before": null,
+      "after": "1d35db67de936e108b8c151439b6f3d70975c6a2c6ce169da9eaadbd17f3ffc4"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTWLTL.lsp": {
+      "before": null,
+      "after": "9a45bf41b5d705120e1b3df6cdfd5012b8f06d8ac69321687e9b23aa33b58a40"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTXTBOX.lsp": {
+      "before": null,
+      "after": "4bcecd54c9c1b80d8c9e52aa6ae47e08473e864a21ea34911eef5b396b14878b"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTXTCSV.lsp": {
+      "before": null,
+      "after": "01a8143e8d3b921bc3d11df6d462e2e5b039051736685e7b802258a8ff33a086"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTXTHCHK.lsp": {
+      "before": null,
+      "after": "970714dd159832cf7f164425a9cbd5565cc5aff6c3c077670ddb8a722076fb6e"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSTXTOVL.lsp": {
+      "before": null,
+      "after": "4965b019ee2d4ebc42cb76a454ae31c9672eac819b6a4d87cd822c4bb09e1a22"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSUNUSEDBLK.lsp": {
+      "before": null,
+      "after": "c76dde8d1acbf37d4466677ed82521ef1c6b6507a72e607a54a2830ac8547c91"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSVIDZONE.lsp": {
+      "before": null,
+      "after": "8e8241a799939536be99eb4d0590b9307ddd6c8738da2703289ce3cafcfa5fc6"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSVPSC.lsp": {
+      "before": null,
+      "after": "8258375a715a07b7be662ec554553ae06e7964ec8749aaafcba90aa3d0337dec"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSVPSCCHK.lsp": {
+      "before": null,
+      "after": "baedfd2cc9e584955279a0245e49511217f9194804751b3b611314cbd228220b"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSVPULKCHK.lsp": {
+      "before": null,
+      "after": "b26984ec2086071250437cd885b134fb6f75371fae24960fe2e68bac6038df25"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSWIDSTA.lsp": {
+      "before": null,
+      "after": "69785be0ec5517b43083109254776ac90e5e9440a0124463977ba772af9390dc"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSWIRELEN.lsp": {
+      "before": null,
+      "after": "1b630ab2b8a4eb469a976cb9dbe87c9feae09024a128a15f6b668081db63b8c7"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXABSCHK.lsp": {
+      "before": null,
+      "after": "22b6449050a865d8b80ee8535c8b5e2b4779bedf2f1e6e91052b87a6f3b9dac5"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXBIND.lsp": {
+      "before": null,
+      "after": "35a97010641da2bbef11d7f30530f403977a761624af67d060b0e5d342bd2f29"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXCLIPPL.lsp": {
+      "before": null,
+      "after": "516ce3fcf3d2624c5579d692af6856a60423bb0206e0e98521123ac19383a8d5"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXCSV.lsp": {
+      "before": null,
+      "after": "173cb982b77c88085cc1bbe50a167c5228422d6c50f3c83d10a62614f8b03c60"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXDATASTRIP.lsp": {
+      "before": null,
+      "after": "744406519020d09f0eaaa759a79d0d2148505b3b0db8edb2032b8460b5701dec"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXDETUNL.lsp": {
+      "before": null,
+      "after": "89523eaf9b983b1cbd733cf27e022bb2e96b70272cd731f3e7fb369626841a85"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXFADE.lsp": {
+      "before": null,
+      "after": "265d509b064eeec2b3381b47e01e6f0c202b089609b9010381ff0ce990c67395"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXLAYLCK.lsp": {
+      "before": null,
+      "after": "468c05668bcba069a9c56dc8e70f1e07a6fa4f4f8f9d5e25d1a34ef69c7a7032"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXREFLS.lsp": {
+      "before": null,
+      "after": "5626c50e1ae4dfdeb1f84653596c33833f6c490d7c3df06afd53a446d0221f8d"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXRELFLT.lsp": {
+      "before": null,
+      "after": "9fc24f8edea4c058146e9388fcc164e7d82fc9365b6f45fe0b39c7d27973d768"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXSECTLN.lsp": {
+      "before": null,
+      "after": "8cbfe822a3660f0d409292c196483572ee92c4fa44b6fb070986771b3c259e9c"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXTREE.lsp": {
+      "before": null,
+      "after": "3ea58d91bbbc716dbd108d4ade9efe32e0cf0e1c478bdfe3a95b206f81cd8024"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXUNLOAD.lsp": {
+      "before": null,
+      "after": "5f8e941e23a7894e1a22796689e3c41a3fcb392cc6505fdb86a436fe4aea443a"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXVISRST.lsp": {
+      "before": null,
+      "after": "437256bfea1f23452e5ab31bdab33df55ab49ce364e3683dd6bbaed79efce4d9"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXWALK.lsp": {
+      "before": null,
+      "after": "9bec2f18a9477776219b4db8c2b9b87c2cec80ef467690300dfc84959708a07a"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSXWLAD.lsp": {
+      "before": null,
+      "after": "1e370d61969eb88aea360548e4805bbbb98adab92b6980f8ae348e6c2b0468a8"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSYIELD.lsp": {
+      "before": null,
+      "after": "af08589dcfed0aef3d495383c8dd5a301eaf7694c50fec637117b90a81ba54db"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSZAPZ.lsp": {
+      "before": null,
+      "after": "907074356b5f1ebb140d94304f235f25777be200146c40af0155c3297beaa530"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSZEROLEN.lsp": {
+      "before": null,
+      "after": "903c19943e9196e606a316abde2e221b890a95f05e58bc848caf3160c43a2342"
+    },
+    "public/cad/autolisp/library/hosted/sds-recreated/SDSZOOMALL.lsp": {
+      "before": null,
+      "after": "d01a1c2d810f6b25cd67ab67f7b94b5d61cb0998f9d89202cf90ea200f759ab2"
+    },
+    "public/cad/autolisp/library/hosted/sds/check/ENTDUMP.lsp": {
+      "before": null,
+      "after": "8de5e5b74e796712eae1a0bc419d5516d5dd87209733d48fc0e47cd8c33086f4"
+    },
+    "public/cad/autolisp/library/hosted/sds/clean-drawing/COLBBB.lsp": {
+      "before": null,
+      "after": "cd84b837d01fa3a18aef4e09c124b679844e0a13d201befdc0f27223f03b77d8"
+    },
+    "public/cad/autolisp/library/hosted/sds/clean-drawing/D2B.lsp": {
+      "before": null,
+      "after": "639f47ce9dd2b3f277c8ea9acb2e709625a8e4d0806cc439f6b38f88dc616b93"
+    },
+    "public/cad/autolisp/library/hosted/sds/clean-drawing/D2F.lsp": {
+      "before": null,
+      "after": "a9e409167b2203a7bdeedeed072d4f4d57e26b7cfd134ac83f6c152f425d3b3f"
+    },
+    "public/cad/autolisp/library/hosted/sds/clean-drawing/LISPY.lsp": {
+      "before": null,
+      "after": "b7de91a720886da0df753e5814c617d45ef0ab6f9ab83c6f630a1f04daf0353a"
+    },
+    "public/cad/autolisp/library/hosted/sds/dimensions/DCOMBO.lsp": {
+      "before": null,
+      "after": "0892fc208780659e8b7628003689642a48b8210d04cdf54ef6c3b9515f7654a1"
+    },
+    "public/cad/autolisp/library/hosted/sds/dimensions/DTAPER.lsp": {
+      "before": null,
+      "after": "2802894c9185172461f6f8b19c70500411ee6fc09077e76e3e4237c215220b9c"
+    },
+    "public/cad/autolisp/library/hosted/sds/dimensions/RADLEN.lsp": {
+      "before": null,
+      "after": "3da5a25e1fb2a22666b4233bb807606f68dc62f3e39227fd40ed73a110725561"
+    },
+    "public/cad/autolisp/library/hosted/sds/dimensions/RADPICK.lsp": {
+      "before": null,
+      "after": "b9012940b694ee174364e6ed86c61f3500ee0b33aa630daf3a50d5ae0b9c23ff"
+    },
+    "public/cad/autolisp/library/hosted/sds/dimensions/RADTAG.lsp": {
+      "before": null,
+      "after": "b0664038eb14c3d91c9767fb45493a44a2233acc3f068d90a324c43f5cb3cff6"
+    },
+    "public/cad/autolisp/library/hosted/sds/dimensions/RADTICK.lsp": {
+      "before": null,
+      "after": "71b4d9ac7f8f65edeb0ca0c665efb8278dead1ab6cc391f9574b08438304fa39"
+    },
+    "public/cad/autolisp/library/hosted/sds/dimensions/TXT2DIM.lsp": {
+      "before": null,
+      "after": "30900bb7b4aab9ff7df2f87cc470fab3ec3504414c527ab6f87151e3ea1c5da2"
+    },
+    "public/cad/autolisp/library/hosted/sds/dimensions/XRADPICK.lsp": {
+      "before": null,
+      "after": "23343211f7321f5c5b235f8a38393906da823f3be36c24e0075ffc62fb5d62ba"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/BAC.lsp": {
+      "before": null,
+      "after": "4381059af82c8a1a72608c9f1827cc12971fbaf4082860ab377bbab98798b635"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/BOXBOUND.lsp": {
+      "before": null,
+      "after": "46b9e61fa44671359d780ffc24f584f3f85919f3632211a4964bf2e8101b1045"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/BRKALL.lsp": {
+      "before": null,
+      "after": "997ff50faee7559ab1f234e499d3cf2a84fe1579a4ba9661d99f3f36bb5851be"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/BRKATANGLES.lsp": {
+      "before": null,
+      "after": "426df5aa8fc25fed7ec5cb63ffce1720a56f5a472d09d00d41aa87f606e8b99b"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/BRKSPINE.lsp": {
+      "before": null,
+      "after": "0bdf1444fcca7cfdcbb4ec3c2838162fbe84291b27559d15b4e9e3e55b30007c"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/CHORD.lsp": {
+      "before": null,
+      "after": "c2edc1c159237a95b36b9661ca82969cdcf413e809e7ece68d4ead0b52402897"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/COPYINPLACE.lsp": {
+      "before": null,
+      "after": "fdad52bb8a42558696ebede2110dea69eb2b856882a60353a7d5ccd89b0cd073"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/CURVEBREAK.lsp": {
+      "before": null,
+      "after": "e608a51972bbe631230a930d29bb383cb2d6970be9694c86220825df1af57344"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/CURVETOSTRAIGHT.lsp": {
+      "before": null,
+      "after": "8b5005b58813afd2538ba05dbef9d984975bc1575a592826e5903253ecca5bfa"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/JOINRIGHTANGLES.lsp": {
+      "before": null,
+      "after": "d339229a7bf5a74bd5741209487500fdf7d6ea44f94452422977001c574646b0"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/MIDPOINTCONNECT.lsp": {
+      "before": null,
+      "after": "651e0aa3ade08ca8381f0498d1d0c32b93808e274a41b04988b2b75a65e86eb8"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/MPJ.lsp": {
+      "before": null,
+      "after": "65ab071b5060a17f5fac27a7c0c5d595564003dfae6112851cbfd9b52b4112e8"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/MPJC.lsp": {
+      "before": null,
+      "after": "532ba16dbf478b329965fb0cce832f1252ea593382de94f9d19e010fe2864d36"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/MPM.lsp": {
+      "before": null,
+      "after": "b073b27ad2e2a74410eae0fde64101ffa69c240ddf9619d3cc28e916c771783d"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/NEWLENGTH.lsp": {
+      "before": null,
+      "after": "75b083fd1928b112b5ee65d522581a30c429b6acf417539e5cbd2b28124f029a"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/PLDIVIDE.lsp": {
+      "before": null,
+      "after": "4f6ded9f5a3b6600ce211adec8fc98b6090c641cd256ba0f9299aeb790f32ca3"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/PLNSPLIT.lsp": {
+      "before": null,
+      "after": "b2b2c03c8934fa008c41a2d86f7b2bca9dc32c39af1f8080d880925fb098cf65"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/PLOUTLINE.lsp": {
+      "before": null,
+      "after": "9e769dc2b6bef2e99344773c2edc97e7fe150cc9ba1c08191256add4a3a1ccef"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/PLSPLIT.lsp": {
+      "before": null,
+      "after": "8ab55247ec9ccd563b3a88c66110b145be17fff506297ac1b824e952aad29e80"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/RNDCAP.lsp": {
+      "before": null,
+      "after": "f840a936e06d276642358b5049b5fc14389152f552b1f9968150dd91bb5ef6f4"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/SHARPCORNERS.lsp": {
+      "before": null,
+      "after": "20d6356a3c3814f43c0ae683a4ac305ec02ac7ac9fc290bc818e2cb8297128e7"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/SUPERBREAK.lsp": {
+      "before": null,
+      "after": "75d17a5f82622796ff150835dbc2920e4e70023b98ac85fd46d149c3e5383172"
+    },
+    "public/cad/autolisp/library/hosted/sds/edit-linework/TWINOFFSET.lsp": {
+      "before": null,
+      "after": "f8613d62fd551c97fe25e942a2d0212479399ec4c995ce80a8b583551385ca5b"
+    },
+    "public/cad/autolisp/library/hosted/sds/layers/FLAYFREEZE.lsp": {
+      "before": null,
+      "after": "6db1decae12934692faed746ca01cd6288544168052c927221ad85989cdd5084"
+    },
+    "public/cad/autolisp/library/hosted/sds/layers/FLAYRENAME.lsp": {
+      "before": null,
+      "after": "495fde09bafd8c330dcd935551dabce2479b2a284ba416a3d0534d597108aeb5"
+    },
+    "public/cad/autolisp/library/hosted/sds/layers/FLAYTHAW.lsp": {
+      "before": null,
+      "after": "1374a98f209535a5481ba57884111d20d1f60f47a9ebfc0d0f0a1921337661d6"
+    },
+    "public/cad/autolisp/library/hosted/sds/layers/LAYCB.lsp": {
+      "before": null,
+      "after": "477b88860362747efb112c8191cad1a2a340d8183756295d9a481fc6a79344f6"
+    },
+    "public/cad/autolisp/library/hosted/sds/layers/LCAPS.lsp": {
+      "before": null,
+      "after": "8deede4074d48719737555f99b18866e51ca108146061dccc9da9207e7464d20"
+    },
+    "public/cad/autolisp/library/hosted/sds/layers/NOPLOTLAYFRZ.lsp": {
+      "before": null,
+      "after": "e7bc0d96942b45f4e74a48cddcb9e10aed3f3ea0b4c93e5b7e7cb63c793ac028"
+    },
+    "public/cad/autolisp/library/hosted/sds/layers/VPLAYFRZ.lsp": {
+      "before": null,
+      "after": "39ea28e0de915a5492afe97dd04ac7249027aa55309fadbd35e83624592dd60b"
+    },
+    "public/cad/autolisp/library/hosted/sds/layers/VPLAYTHAWALL.lsp": {
+      "before": null,
+      "after": "4055af564ecd9a6f86c1208f8af3f002d75920a9459e388fe7898c39bd20b5d8"
+    },
+    "public/cad/autolisp/library/hosted/sds/layers/VPLAYTHW.lsp": {
+      "before": null,
+      "after": "5dc30a5a1c86e6d3a7606f45dd6bd9b5b77612401cf56991f87e38207893a135"
+    },
+    "public/cad/autolisp/library/hosted/sds/place-base-images/CPLAN.lsp": {
+      "before": null,
+      "after": "5f58ee290132945029f28330086cbbe66e32865f8711053815de2aa8d5b35565"
+    },
+    "public/cad/autolisp/library/hosted/sds/place-base-images/CWORLD.lsp": {
+      "before": null,
+      "after": "db74966f724355dd84e4b02e51c65cb313d3e9daf85f7875ca2458c9ad4c3a21"
+    },
+    "public/cad/autolisp/library/hosted/sds/place-base-images/IMGD2B.lsp": {
+      "before": null,
+      "after": "92aa9d67ff842146b65e027935b940b06181f09b4f24555cbd46995cdf09d176"
+    },
+    "public/cad/autolisp/library/hosted/sds/place-base-images/IMGSC.lsp": {
+      "before": null,
+      "after": "499bfaae1498d4f4653aa378ac4f13c69fe12318f1c876d4eb17212114b5c874"
+    },
+    "public/cad/autolisp/library/hosted/sds/place-base-images/IMGSR.lsp": {
+      "before": null,
+      "after": "8be1fb659e7bf9435ac669dede1c43d4d105901fb2114b90823401a7f8c7145a"
+    },
+    "public/cad/autolisp/library/hosted/sds/place-base-images/MRROT.lsp": {
+      "before": null,
+      "after": "9c30b726d73f7577bd84921b58c7ccbfcd36b4df6dc75206338a5ce86a47d5a9"
+    },
+    "public/cad/autolisp/library/hosted/sds/place-base-images/RROT.lsp": {
+      "before": null,
+      "after": "c9213d472d9723185cda562e4191554cb771c9ad3eb97b73ec05ff2c4097ad39"
+    },
+    "public/cad/autolisp/library/hosted/sds/place-base-images/RSCALE.lsp": {
+      "before": null,
+      "after": "5f277673771924ae83b0bd1aaa87d392c8bcbd93a88e5f6527c3c9ccfd0d5b07"
+    },
+    "public/cad/autolisp/library/hosted/sds/plot-export/EXPLAYALL.lsp": {
+      "before": null,
+      "after": "03b9fb8a499df2258d22abe7e31755545b7ddcd3daad0d7f107c8b04dbfdbef0"
+    },
+    "public/cad/autolisp/library/hosted/sds/plot-export/PSCTB.lsp": {
+      "before": null,
+      "after": "79db29d705368f91222cca2f9a7666e76652cb30f8fee582201bba9b999140e5"
+    },
+    "public/cad/autolisp/library/hosted/sds/quantities/QTYBASE.lsp": {
+      "before": null,
+      "after": "493722a9f0ef8f9c8abba46ed18e7109adf540c0987675709ceaa53eccfb9d44"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/ANNOBSEL.lsp": {
+      "before": null,
+      "after": "a2f844602232e59ff73ab7404212d975d7d82b614efc9871735a06435930d50a"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/ANNOSEL.lsp": {
+      "before": null,
+      "after": "60ff457f4dadfd648f910f854764e818d5ba671ab60175cbcbe7c238aa982d47"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/ANNOSELA.lsp": {
+      "before": null,
+      "after": "5c5527ed7bfa5ae0aeb1b33f2615bed91122d75e2ff3a83dc93fb36b7f3ba868"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/ARCQSEL.lsp": {
+      "before": null,
+      "after": "7ed9b478b1e5bacd2c683e01cb1ecc6fb7e25200b15c3fcd3acdb04043a25f20"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/ARCQSELA.lsp": {
+      "before": null,
+      "after": "ce78876cdeea1d9416de988c38792d22d8185e366c425318187c78f8b0a69f57"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/ARRAYQSELECT.lsp": {
+      "before": null,
+      "after": "afbf01614ae90a59e0fc66d89911834e2d30abb38fcc3e99e0afea8087e48575"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/BDQSEL.lsp": {
+      "before": null,
+      "after": "ed6a434c576681c4006800c4d562c19f549f4c54c023569d4562e471ea2e9caf"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/BQSEL.lsp": {
+      "before": null,
+      "after": "3c227c7726d794f1ff0fa207260f02adc1c64b328916dcd241447ec1efe5dcf5"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/BQSELA.lsp": {
+      "before": null,
+      "after": "dc99cb3fef405f18975bf8dd4390771400b5fc41ad4417b481aa9e1ee450c3e5"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/DQSEL.lsp": {
+      "before": null,
+      "after": "3594c75cae0052f0ed522980b8b42affc389a3a37b0f6fc69026d1249bca93d8"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/DQSELA.lsp": {
+      "before": null,
+      "after": "f59dd33e15ae997ed92c630576eb9fada996f493ef9b39f732506c0cd84d08f9"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/FINDSEL.lsp": {
+      "before": null,
+      "after": "acec33d122c112066d8949af9340e1a3179759b1967521f0932598587dc6f713"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/FQS.lsp": {
+      "before": null,
+      "after": "6529a83af5550398e1b53196a2c791f088761dc0715572ef0cfe0b757598da29"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/GEOQSEL.lsp": {
+      "before": null,
+      "after": "ebc335ce8e0b50cd2b749052eaa1196e0343e112ba15f0c16a7272c43e0d546f"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/GEOQSELA.lsp": {
+      "before": null,
+      "after": "f05044e6feea711c6659ff77b6428845b5987bdd904c8fd05867a56cae1fae39"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/HPQSEL.lsp": {
+      "before": null,
+      "after": "39cd488ebe1d5ab263e5ef8e8ffb560084d956cb8e3dd81aefef4c307173ffd4"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/HQSEL.lsp": {
+      "before": null,
+      "after": "f470367a2ddeada03f0a9b0f4957ce0193632ae7f2ed2dcd1c6158f0e488de2d"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/HQSELA.lsp": {
+      "before": null,
+      "after": "43a79cb3ec86db9f4cc5dd60e877663959545080a918fffe162184d385470b79"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/HSOLQSEL.lsp": {
+      "before": null,
+      "after": "c3ab779e4521688164fc5bc3c027e9f00c79e06e4c44b55b05cdf4db6b757d74"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/LENGTHQUICKSELECT.lsp": {
+      "before": null,
+      "after": "42bc8e326e609b11199e7e10d1862de1930ebc6efd0c88654b3539e3d1f07369"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/LINQSEL.lsp": {
+      "before": null,
+      "after": "1e343b9dbb21a1f8344a2335747ae89b1f2dc3b53d559e112a96ebca4ec25146"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/LINQSELA.lsp": {
+      "before": null,
+      "after": "bf17aee13d3071fe7cf222a099e398d34f64267b3099e90713a11c3ade9d0aac"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/LQSEL.lsp": {
+      "before": null,
+      "after": "111f919d27aaac6db918cb90b802149a636ff224069218a685ab80bd2014117b"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/LQSELA.lsp": {
+      "before": null,
+      "after": "cfef7480c7a5858c6b9b4bb045fabfd901ea359bf2646c6f990b48bca32de2da"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/PLQSEL.lsp": {
+      "before": null,
+      "after": "4c11cd40584ed82d60c3648a4fa59dd663423a32888d3e081a756d234280dc13"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/PLQSELA.lsp": {
+      "before": null,
+      "after": "1fe99da74bcab5046bba2f6f1e4c4d108ebb33ebbacaeb453ee57d03b8f7ad2d"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/SELECTBYCOLOR.lsp": {
+      "before": null,
+      "after": "0d1aab014249e999863e4d1dc0f91c3aec8e8f61b5fe2de8492d36607979f875"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/SELECTBYLINETYPE.lsp": {
+      "before": null,
+      "after": "aa6a1c31ce7a599d469de9678d8c0f885d2ca4d538496348f6d7d03ad1d896b2"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/SELECTSIMILARBYCOLOR.lsp": {
+      "before": null,
+      "after": "f111a7a11741e3bc51f18b885904cfb8db7193e92f221a9aebb52e5463a9b483"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/TQSEL.lsp": {
+      "before": null,
+      "after": "4189e924a7fe79b864567f3831652b05fab73e300a35878bbdc1bb078f6e322f"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/TQSELA.lsp": {
+      "before": null,
+      "after": "6397ae02d45d642c106d6d90340eec4b7c2dfb930973ef956b355b05efdf5f0a"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/TYLSEL.lsp": {
+      "before": null,
+      "after": "17a7fb81f56a6bc239a5a8d72873f1763b8b0f988e5b10081a785f1d2f0f72e9"
+    },
+    "public/cad/autolisp/library/hosted/sds/select/WQSEL.lsp": {
+      "before": null,
+      "after": "2bb640a059aa3c753433680b7d49e4e5cacdfd4d6b9f0ae8fbd64574e38d3779"
+    },
+    "public/cad/autolisp/library/hosted/sds/sheets-viewports/BOXVIEW.lsp": {
+      "before": null,
+      "after": "6692e5631262c38ecf1313b40c7816e96d8cb46e410b92e7a075d4fe6e645418"
+    },
+    "public/cad/autolisp/library/hosted/sds/sheets-viewports/DSTTREE.lsp": {
+      "before": null,
+      "after": "a65236e566b649b2bb787f276049aa5da41b39547437f68a723ad94ba3518bd8"
+    },
+    "public/cad/autolisp/library/hosted/sds/sheets-viewports/VP2NV.lsp": {
+      "before": null,
+      "after": "65e478ce6b8bcc215f1beed2b56afdb1024120825092044906b1f1a5886baa24"
+    },
+    "public/cad/autolisp/library/hosted/sds/sheets-viewports/VP2PL.lsp": {
+      "before": null,
+      "after": "578be496c6365892151de7b5190527b7d582092133e7ed07a22cef96ae62b237"
+    },
+    "public/cad/autolisp/library/hosted/sds/sheets-viewports/VPL.lsp": {
+      "before": null,
+      "after": "08e381668fce57911397c11169834a90abe599a52b819b20cf39e7d00391d3b4"
+    },
+    "public/cad/autolisp/library/hosted/sds/sheets-viewports/VPLA.lsp": {
+      "before": null,
+      "after": "3e09ef2e0e21f45b51c1015c37d184dcf07f064d6f4ab6bc3bbe4bb7c61c0e83"
+    },
+    "public/cad/autolisp/library/hosted/sds/sheets-viewports/VPU.lsp": {
+      "before": null,
+      "after": "9b858c8825191d237bdfa73baf9b99009e07db3c47e5445a1c9cf02ff806d275"
+    },
+    "public/cad/autolisp/library/hosted/sds/sheets-viewports/VPUA.lsp": {
+      "before": null,
+      "after": "24c970ec062cef67c0a47a5e3c1784a59ab90b2553f33a956c889db5422e19f3"
+    },
+    "public/cad/autolisp/library/hosted/sds/signs-blocks/BLKMRG.lsp": {
+      "before": null,
+      "after": "82410df3e1f81add43cdbed0528c686ce4fbcdb2f5161c41bc50e41013485cd1"
+    },
+    "public/cad/autolisp/library/hosted/sds/signs-blocks/BLKXP.lsp": {
+      "before": null,
+      "after": "15b2813898994d9fc920f403bb50a2ae4c77c9bfaace868b20bd3346babafe37"
+    },
+    "public/cad/autolisp/library/hosted/sds/signs-blocks/BLKZERO.lsp": {
+      "before": null,
+      "after": "896d1e5f47b39821e55668436d54fafed10d4f85018ab9bbda95776d5107b28e"
+    },
+    "public/cad/autolisp/library/hosted/sds/signs-blocks/BLOCKCAPS.lsp": {
+      "before": null,
+      "after": "c816e021e8fc8279374bb765df59c49b82084614415d69f400e8b2c79aa12271"
+    },
+    "public/cad/autolisp/library/hosted/sds/signs-blocks/BN0.lsp": {
+      "before": null,
+      "after": "596767e4e48eb2369994ec23ccd722bc9df265739553964d197e68e2a6e7d7ee"
+    },
+    "public/cad/autolisp/library/hosted/sds/signs-blocks/CB.lsp": {
+      "before": null,
+      "after": "648db4f0e57da7d350d73a0e4c13e3a38b560a7c9ecf948632af9485fa895ee9"
+    },
+    "public/cad/autolisp/library/hosted/sds/signs-blocks/DYNROTBLOCK.lsp": {
+      "before": null,
+      "after": "b8949d9bc59c1e7b21f24c8d2724d0580495e7fe36e9ef80e9f4b3078b542366"
+    },
+    "public/cad/autolisp/library/hosted/sds/signs-blocks/EZBLKZERO.lsp": {
+      "before": null,
+      "after": "15e97322a124d5d6ea282c337fac73e7ef3bd5dfbe17758b692e37fef7ac263c"
+    },
+    "public/cad/autolisp/library/hosted/sds/signs-blocks/RB.lsp": {
+      "before": null,
+      "after": "5dbed76d0a21ba439d790ee29034aa9deb6b87bdbbb1736a289d7d57af59aebb"
+    },
+    "public/cad/autolisp/library/hosted/sds/striping-curbs/DWY.lsp": {
+      "before": null,
+      "after": "ce64e437ccf822f8d37d7f185e2e458969c41aaae7589a42df71515126a0c5a4"
+    },
+    "public/cad/autolisp/library/hosted/sds/striping-curbs/GDL.lsp": {
+      "before": null,
+      "after": "efa99e6f4003eb906ccfec19ab3bbeb5f871444fb93369683eb71437ea26c86a"
+    },
+    "public/cad/autolisp/library/hosted/sds/striping-curbs/GORE.lsp": {
+      "before": null,
+      "after": "965317d9380c94811bc9f29462c3b3255cdfc8efed9bf4beb1b2e7b411f29313"
+    },
+    "public/cad/autolisp/library/hosted/sds/striping-curbs/PLDASH.lsp": {
+      "before": null,
+      "after": "9ad9e523e78406f5c95c83612989dcec5fff49bde5a8fecf9c98eb57275782a4"
+    },
+    "public/cad/autolisp/library/hosted/sds/striping-curbs/RCURVE.lsp": {
+      "before": null,
+      "after": "9cf71b03ed72e7a87effbaf71e333977ccff67704cc12b93f82a7e461b545bd0"
+    },
+    "public/cad/autolisp/library/hosted/sds/striping-curbs/VBUF.lsp": {
+      "before": null,
+      "after": "a7be00a262c277a5944ede91be17060df22c47b5f2ff39b69578eb7b9e38499c"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/ATT2M.lsp": {
+      "before": null,
+      "after": "59e44378c9d7c3e9299fa474ee4c0fca0ba7639ea70c0918ae9f57539b5916df"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/CAPP.lsp": {
+      "before": null,
+      "after": "f96f9cef9a039c4c2b478798f3f1dad9c7b1d7e6f9c34fa9504963aa51ec7665"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/CREP.lsp": {
+      "before": null,
+      "after": "7a47f599177b0a7c7d6404bb1fd9e60ce41fd1c7d759bc6e5f735b20bdff7c75"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/MTEXT2MLEADER.lsp": {
+      "before": null,
+      "after": "3b6e76dc80181933bb6da5e8ae179e9b96a822b56604da562d8a08de3f280965"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/MTFIT.lsp": {
+      "before": null,
+      "after": "d050d1616ac3d02b131bde6e42a1232f5b6e924ebf40c06a496c0baedc062c0a"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/PSFR.lsp": {
+      "before": null,
+      "after": "c22117b9dbf10c872aa2916424e6da9d24be24dcbbd1610fcf9749362331af79"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/QUICKMASK.lsp": {
+      "before": null,
+      "after": "73feaedec08dd92e81fbcd6906d2e975a12b125cafae2a4692f537e0bb3ae4d4"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/RTA.lsp": {
+      "before": null,
+      "after": "69affede40698fa561e9a8c165f22a8f5e6592f91c41e20d7061d3fe085a2237"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/RTAX.lsp": {
+      "before": null,
+      "after": "18579fd0fead8324e66948d20a273a6081c6b71cb5d51648d16c4a6beb5d8fcf"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/T2M.lsp": {
+      "before": null,
+      "after": "757effcd17c626dcabd48c4805da5070bf807cabb4b0a0c4eb4fc6c2d414fba2"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/TEXTFLIP.lsp": {
+      "before": null,
+      "after": "cd1bf358cc92c9eabac311488da86502f6bc309175112dcf403dfcf31cf7d57e"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/TXTLIST.lsp": {
+      "before": null,
+      "after": "85aada6984778a20ed60954cf2f40ec246a5f70e4e59552d799e442c189a9b97"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/TXTMRG.lsp": {
+      "before": null,
+      "after": "8563dd02f517407efb2b4a004680f210fa0ba7a833bcf440a7cffa40f5e3ab1e"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/TXTMRGROT.lsp": {
+      "before": null,
+      "after": "bfe2d618454de93915faf6e630ce1014e9e71ced37ad8d383c44307a513c80d5"
+    },
+    "public/cad/autolisp/library/hosted/sds/text-callouts/UNWRAPTEXT.lsp": {
+      "before": null,
+      "after": "7087e0885c3cfccbcec8708b840ca2f870e11b9247b769371fdf08c8ea8a238f"
+    },
+    "public/cad/autolisp/library/hosted/sds/xrefs/XRESETLAYERS.lsp": {
+      "before": null,
+      "after": "cb7bfde58ffb473fb0769a8268f03a33151340b1bb2058f2f9613dd0a91a008e"
+    },
+    "public/cad/autolisp/library/hosted/sds/xrefs/XRL.lsp": {
+      "before": null,
+      "after": "1060325636b23ad1bb73164543ede45ee435324bed4370f75cc3896d0558aa9e"
+    },
+    "public/cad/autolisp/library/hosted/sds/xrefs/XRLA.lsp": {
+      "before": null,
+      "after": "70e888f3e59579391ba45da42412a16b584f76095e038e28d01a6dc52f2fc2de"
+    },
+    "public/cad/autolisp/library/index.html": {
+      "before": null,
+      "after": "8b93026b5660c9cb909ee998f214a56fa7ff942e038dec0e07a5ace6321a9c5e"
+    },
+    "public/cad/autolisp/library/licences/github.com__NazreenNasyuha_AutoLISP.LICENSE.txt": {
+      "before": null,
+      "after": "0905d2790120e4280eac761516e077e9492341513d547f452e83c6ea35eb9686"
+    },
+    "public/cad/autolisp/library/licences/github.com__OmegaBlurz_Autolisp-Scripts.LICENSE.txt": {
+      "before": null,
+      "after": "707ce2b6f2739fbd59837585aa258b8c50cc2914f7533280783b5bcebf99f147"
+    },
+    "public/cad/autolisp/library/licences/github.com__ahmetcemkaraca_autocadlisp1.LICENSE.txt": {
+      "before": null,
+      "after": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "public/cad/autolisp/library/licences/github.com__capskov_cad-callout-pair-layout.LICENSE.txt": {
+      "before": null,
+      "after": "3c08935a957398d34fbc6449ab7e64b27bac47db30a3680840e86bf5f29db53e"
+    },
+    "public/cad/autolisp/library/licences/github.com__ch5721032-arch_cad-automation-scripts.LICENSE.txt": {
+      "before": null,
+      "after": "8835d66e2e59cfa68884c4700dac62422bb79c391a58b29568e50c608693889e"
+    },
+    "public/cad/autolisp/library/licences/github.com__ch5721032-arch_gstarcad-attribute-tools.LICENSE.txt": {
+      "before": null,
+      "after": "da36a5bbeb948e4931325c3bc9fa1441809df194e5ccae67aec3d7c2a83ff06d"
+    },
+    "public/cad/autolisp/library/licences/github.com__ch5721032-arch_gstarcad-curve-tools.LICENSE.txt": {
+      "before": null,
+      "after": "da36a5bbeb948e4931325c3bc9fa1441809df194e5ccae67aec3d7c2a83ff06d"
+    },
+    "public/cad/autolisp/library/licences/github.com__ch5721032-arch_gstarcad-offset-tools.LICENSE.txt": {
+      "before": null,
+      "after": "da36a5bbeb948e4931325c3bc9fa1441809df194e5ccae67aec3d7c2a83ff06d"
+    },
+    "public/cad/autolisp/library/licences/github.com__ch5721032-arch_gstarcad-viewport-layout-tools.LICENSE.txt": {
+      "before": null,
+      "after": "da36a5bbeb948e4931325c3bc9fa1441809df194e5ccae67aec3d7c2a83ff06d"
+    },
+    "public/cad/autolisp/library/licences/github.com__epfabian_autocad-lisp-tools.LICENSE.txt": {
+      "before": null,
+      "after": "ff7a20225ec5996270722bf74a766f760d3d02519fc8f0c8ca6ddd942add01d7"
+    },
+    "public/cad/autolisp/library/licences/github.com__fantasy19hit-lab_basewash.LICENSE.txt": {
+      "before": null,
+      "after": "2152f1153963803e453ccc46dc17b5b951db0a03f5877a75fbf13a6d4bc8fae0"
+    },
+    "public/cad/autolisp/library/licences/github.com__harshaloza_Nexora-AutoCAD-Plugin.LICENSE.txt": {
+      "before": null,
+      "after": "c7aa7a64bfbac659e0c1210444b85eea4820b758c8365b99fff81843bee429a8"
+    },
+    "public/cad/autolisp/library/licences/github.com__imtechboss_autocad-survey-lisp.LICENSE.txt": {
+      "before": null,
+      "after": "f3a56f05797a2ab99e4f4a92cfb45fcb635565063a0c4cb0e3c11051cc983add"
+    },
+    "public/cad/autolisp/library/licences/github.com__ivashinpavel07_AutoCAD-AutoLISP-MLeaderSmartAlign.LICENSE.txt": {
+      "before": null,
+      "after": "1c0547ce5476443d7cffba6aea5aeb83c1c9752f8a8c6ec04126489039f98f24"
+    },
+    "public/cad/autolisp/library/licences/github.com__joseph-montanez_zephyr.LICENSE.txt": {
+      "before": null,
+      "after": "bb1a3cbb65b3dc3b2f7eab05e97e8e63a187afe72a3ee43331d18f3d71f5120d"
+    },
+    "public/cad/autolisp/library/licences/github.com__lng255639-cpu_autocad-xtrim.LICENSE.txt": {
+      "before": null,
+      "after": "5240ef667eb15001e63c21f7e9636d75820ee44c1ff4ceedff9a3e3c42ed3c40"
+    },
+    "public/cad/autolisp/library/licences/github.com__mhnd7-ai_Geomatics-Toolkit.LICENSE.txt": {
+      "before": null,
+      "after": "3d7408c0e37079f21b417d03df0a64034855930127971449e52c8c5cb616078e"
+    },
+    "public/cad/autolisp/library/licences/github.com__presscad_otools.LICENSE.txt": {
+      "before": null,
+      "after": "2dff8d659e959d4b9a5a6b9db3806bb93ddb490e1c45324c91cb95b6d130da62"
+    },
+    "public/cad/autolisp/library/licences/github.com__thevijayparmar_bgol-cad-lisps.LICENSE.txt": {
+      "before": null,
+      "after": "b04aa78b05cab4ddb43185e73cc80f321c08f712006e1c494885abfb2aadcad9"
+    },
+    "public/cad/autolisp/library/licences/github.com__zxzenius_pnid_autolisps.LICENSE.txt": {
+      "before": null,
+      "after": "174f7179cea8bb475cfc4e05939d7f4bced76fce50cd2f77d83a70989ee1b682"
+    },
+    "public/cad/autolisp/library/search-core.mjs": {
+      "before": null,
+      "after": "386838f71c951934a004f4b8f9399068f41a73701d42b35100e8819ef83f5551"
+    },
+    "public/cad/autolisp/library/style.css": {
+      "before": null,
+      "after": "4b5dce416e5a62e7d161b29003339f5c5bc85a76acb9ac8837a1a51a30f1a326"
+    },
+    "public/cad/autolisp/library/zips/community-gpl-family-clean-drawing.zip": {
+      "before": null,
+      "after": "2ddc53b5399ad4d56cd4f95b8ef3a5740d492c8f2da6fddf2b35b23381f6155a"
+    },
+    "public/cad/autolisp/library/zips/community-gpl-family-edit-linework.zip": {
+      "before": null,
+      "after": "e948f7816fa913023f7fdd021f087ca8c6e97c440823f917f2ff42bef743bc0a"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-clean-drawing.zip": {
+      "before": null,
+      "after": "da53e1d3e44f9c6a7bd9a751729056e750a5f8f385dbe3bca0691f2b4e8a62e2"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-dimensions.zip": {
+      "before": null,
+      "after": "c8255200d4d445fd28257da558af8e64ad524df2db1372e63b3a1e9e7170b330"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-edit-linework.zip": {
+      "before": null,
+      "after": "f7818c5637bc394b68d0ea61ae62c35308cbd4a91517b6581ea36ff1b5b7c761"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-layers.zip": {
+      "before": null,
+      "after": "14b1f389fbb0caa31e4d0abf1f04a593b3842b7154a44077508e66478188934d"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-place-base-images.zip": {
+      "before": null,
+      "after": "cc2e34a031549bc458b6ea4b11d20548e0dd07b52992d6ebfaf3d3b5e14e8d62"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-plot-export.zip": {
+      "before": null,
+      "after": "9a9b2f6787e3bac3e4760b8f9ef7285bfb939b89f4ed197f828d6c92e4594249"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-quantities.zip": {
+      "before": null,
+      "after": "e0746d720c8a54512cb4addb0326fa18c0ea628a429c3ebe5e556628abf385db"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-sheets-viewports.zip": {
+      "before": null,
+      "after": "167ef45b8b93808cd2fbf08158a4f612c42b147a00b6f71154a80c2a1f3f9f5f"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-signs-blocks.zip": {
+      "before": null,
+      "after": "05858657df2cf48fa74314a017aa68d48138d3e150c11bbbed68d98cb5b6a8af"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-stationing.zip": {
+      "before": null,
+      "after": "9306c06c28632864fa14ed3cae00c0a57dec16ae0e03d0b0d97598cb3c2729e5"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-striping-curbs.zip": {
+      "before": null,
+      "after": "f82d184db7b874a5285481d82d551536b7ef9a8b478add2562ef5a72a9af7a75"
+    },
+    "public/cad/autolisp/library/zips/community-permissive-text-callouts.zip": {
+      "before": null,
+      "after": "143c1e08dd7ee59f412b05af1ab4b463a2cc94c20d9048f1ea8d5675cdc05d94"
+    },
+    "public/cad/autolisp/library/zips/sds-check.zip": {
+      "before": null,
+      "after": "7a134132d46c286002848e63383f87bc94c5f20d61e92e635f8f8f3003a94d8d"
+    },
+    "public/cad/autolisp/library/zips/sds-clean-drawing.zip": {
+      "before": null,
+      "after": "62a51b56414dfff50768f134ac2fbe59d1d2f99dffa5c08cb31ffd4b56c0b92d"
+    },
+    "public/cad/autolisp/library/zips/sds-dimensions.zip": {
+      "before": null,
+      "after": "77ddc404fbd535d8abc9f18061a3586542a252a59ea33e713d0261bbe81dec89"
+    },
+    "public/cad/autolisp/library/zips/sds-edit-linework.zip": {
+      "before": null,
+      "after": "1437b65fd751cc7be62a1dcba7c54a6032cba62380c7286028928bf0e1bb88ba"
+    },
+    "public/cad/autolisp/library/zips/sds-layers.zip": {
+      "before": null,
+      "after": "0b95c8c2c85b5d2325a4bfbbbf2e8f953487d330805b849b4cdb9207bb08e64e"
+    },
+    "public/cad/autolisp/library/zips/sds-place-base-images.zip": {
+      "before": null,
+      "after": "30e24e4ec8d841e4b41d867e75637b0709a896eab1f7503be268f616c41fc7ad"
+    },
+    "public/cad/autolisp/library/zips/sds-plot-export.zip": {
+      "before": null,
+      "after": "47152688782d3ece14842a234abdf1bb9db6df9844815d4ae62e280f0ef6b137"
+    },
+    "public/cad/autolisp/library/zips/sds-quantities.zip": {
+      "before": null,
+      "after": "bd89f013a8550e111295dcf441426fac7cf13d715f15a006a987abe01cc6385e"
+    },
+    "public/cad/autolisp/library/zips/sds-select.zip": {
+      "before": null,
+      "after": "1050ed5e69b61eb3c17638c8a1450a94266aab10e184081f43f6df9d07c17663"
+    },
+    "public/cad/autolisp/library/zips/sds-sheets-viewports.zip": {
+      "before": null,
+      "after": "0932c777d01d6b833f266814b2519a0c8d61f1b2c20bbacba1e96df321af2486"
+    },
+    "public/cad/autolisp/library/zips/sds-signal-plans.zip": {
+      "before": null,
+      "after": "3f36b3ffc5b2388db432af352a8d9390f23a73feec58de272569fe08493c997b"
+    },
+    "public/cad/autolisp/library/zips/sds-signs-blocks.zip": {
+      "before": null,
+      "after": "12745ceb8c4d58830fede24c0bfe7fa7171f71054b7e9cbdba65aac7d9482160"
+    },
+    "public/cad/autolisp/library/zips/sds-stationing.zip": {
+      "before": null,
+      "after": "a9534837f018899091808f76c676ddf60c4211f5861242955553f7e020936132"
+    },
+    "public/cad/autolisp/library/zips/sds-striping-curbs.zip": {
+      "before": null,
+      "after": "cc2149861e792ac8528069672f4139c88ebb7b319de368b3af9400aab41b07ed"
+    },
+    "public/cad/autolisp/library/zips/sds-text-callouts.zip": {
+      "before": null,
+      "after": "d33d562a8e2d6b07c440ef7da2805ea728aa567481c56bc698a75c1d764a94f3"
+    },
+    "public/cad/autolisp/library/zips/sds-xrefs.zip": {
+      "before": null,
+      "after": "f3c6ce3931d8ecb4f99274f660f27546137d09e5932f36737f794b16a164b259"
+    },
+    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
+      "before": "afaead4861c1170c6745cb435d4bde70caa6c80c158833c839e32428d7552c09",
+      "after": "fa12b2de59446dde0fbcba58d56f96d3c4cff013df702d915c06c5b3284cf286"
+    },
+    "public/downloads/autolisp/EASYWORKFLOW.lsp": {
+      "before": "d02c562adbe607ba6461da2949ff841c1478df730920fea7cc483edbbf00741f",
+      "after": "bc11e368d843f89fff60f4b05f1cafe4e236c951322a7dd140feb90d56cbe702"
+    },
+    "public/downloads/autolisp/EASYWORKFLOW.zip": {
+      "before": "a70b4a69960b7676548545edc914c45b4f732c65145600cffd02640cd539e163",
+      "after": "c916cc3c49974aef6d696388a49566089a7b3dbc3c7c8691b7dfcad845639cdd"
+    },
+    "public/downloads/autolisp/commands/BOXVIEW.lsp": {
+      "before": "2774ca291cb88e58a0bdbe938b6b0cb6c204931d306c929f540b4f3cd9a30988",
+      "after": "6692e5631262c38ecf1313b40c7816e96d8cb46e410b92e7a075d4fe6e645418"
+    },
+    "public/downloads/autolisp/commands/VP2NV.lsp": {
+      "before": "25dca1b21e63959b1d2eea532e5f298c8e6b793d25438dea35203d36a6379585",
+      "after": "65e478ce6b8bcc215f1beed2b56afdb1024120825092044906b1f1a5886baa24"
+    },
+    "src/content/docs/cad/autolisp.md": {
+      "before": "21484f1b31f21cc79d46c4a59f481073e4310eb0d86a9a8b816082680e0b50e0",
+      "after": "3f81fc6ae413d50f7528f75dc3ba1f57a9a9c08b9735333f2f872baca839b38e"
     }
   },
-  "source_inputs": {
-    "public/js/sign-editor.css": "d2f49c5a7e7a9f8fcfb43e071f377f436bcdc907df2a9f1611f9ef1bbda5daa4",
-    "public/js/sign-official.json": "b0d81304e061dd3b1052f0324c679a5f0a56ce8b156c21cbdf6bb420aca663f3",
-    "public/js/sign-alphabets.json": "7dce3fd44a239ec1e14b4ad92f1d6ce18a796f4b425ee0b14c0059d8eca3fabd",
-    "public/cad-legend/template.dxf.in": "0852b9291fc8abf5c1c51ddee329db941d9178e49470734a394a7068677687cc"
-  },
   "verification": {
-    "browser": "Chromium 149 verifies an unvisited guide-sign row at 117 by 18 inches in the picker, schedule and set DXF, and a 42.75 sq ft project area. Unsupported lettering rejects the whole pasted batch. Stale version 2 project widths are remeasured.",
-    "native_autocad": "NOT RUN. Source CAD writer, drawing template and official face and lettering assets are unchanged."
+    "browser": "Chromium verifies 546 tools in 16 jobs, search, exact BOXVIEW and job ZIP downloads, and navigation at 390 and 1440 pixels.",
+    "native_autocad": "NOT RUN in this release environment. Published AutoLISP bytes are those reviewed in #239.",
+    "reader": "Full build 51877972685 found zero missing destinations and identified the missing CAD workspace section marker. This release adds the marker and tests its uniqueness without changing the reader gate."
   },
-  "checksum": "b7a903e38c67baa88497f862618594b71eaf0e05d4c8609297095aded1a35c8c"
+  "checksum": "951be8274c6a8af1ea47810e57b076f334495f2190b3bfdad4e03268e1c9a6eb"
 }

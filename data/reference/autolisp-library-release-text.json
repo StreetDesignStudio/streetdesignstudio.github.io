@@ -1,0 +1,7 @@
+[
+  {
+    "path": "cad/autolisp/index.html",
+    "before": "<p class=\"landing-lede\">130 AutoLISP commands for everyday AutoCAD drafting, grouped by what they do. Every command has a short animation of the drawing before and after, a plain explanation, the jobs it suits, and its own one-file download. The same commands also come as eight suite files, so you can load a whole set at once.</p>",
+    "after": "<p class=\"landing-lede\">130 AutoLISP commands for everyday AutoCAD drafting, grouped by what they do. Every command has a short animation of the drawing before and after, a plain explanation, the jobs it suits, and its own one-file download. The same commands also come as eight suite files, so you can load a whole set at once.</p>\n<p class=\"lisp-guide\"><a href=\"/cad/autolisp/library/\"><strong>AutoLISP Library</strong></a>: 546 tools sorted by 16 street design jobs, including these commands, new SDS tools and the Lee Mac programs. Each one downloads in one click.</p>"
+  }
+]
