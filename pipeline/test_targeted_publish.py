@@ -1372,14 +1372,14 @@ class PagefindReleaseTests(unittest.TestCase):
 
 
     def test_production_baseline_entry_is_exactly_pinned(self):
-        observed = ('{"version":"1.6.0","languages":{"en":{"hash":"en_14bca36e41",'
-                    '"wasm":"en","page_count":2857}},"include_characters":["_","‿","⁀",'
+        observed = ('{"version":"1.6.0","languages":{"en":{"hash":"en_0cd13d12ce",'
+                    '"wasm":"en","page_count":2858}},"include_characters":["_","‿","⁀",'
                     '"⁔","︳","︴","﹍","﹎","﹏","＿"]}').encode()
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         'bef8f2cda09a05bab2077d347c5abaef8c07006f9e3217a9a54fec6a19a704ac')
+                         '5a781e62174d81a4a533efdb17e7b6b94d14ca5200f8075288ca8190b373b4b3')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_14bca36e41', 'wasm': 'en', 'page_count': 2857})
+                         {'hash': 'en_0cd13d12ce', 'wasm': 'en', 'page_count': 2858})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))

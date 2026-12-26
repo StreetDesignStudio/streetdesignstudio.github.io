@@ -423,7 +423,7 @@
       pane.insertAdjacentHTML('afterbegin',streetscape());
       $('main').prepend(pane);
       document.title='Agency standards | Street Design Studio';
-      const script=document.createElement('script');script.src='/js/west.js?v=14460761c128';document.head.append(script);
+      const script=document.createElement('script');script.src='/js/west.js?v=f9650ca32c28';document.head.append(script);
       return;
     }
     if(path==='/guides/'){
@@ -452,7 +452,7 @@
         // The Tools menu entry opens the sign designer in place on sign pages.
         document.querySelector('.lib-menu a[href="/signs/?editor=1"]')?.setAttribute('data-sign-editor','');
         if(path==='/signs/')bar.insertAdjacentHTML('beforeend','<a href="/guides/?west=1&amp;place=signs">'+icon('west')+'Agency signs</a>');
-        enhance('/js/sign-editor.css?v=d2f49c5a7e7a','/js/sign-editor.js?v=e23f84d9902f');
+        enhance('/js/sign-editor.css?v=d2f49c5a7e7a','/js/sign-editor.js?v=ff05a125cf89');
         enhance('/js/sign-variants.css?v=028e814883d6','/js/sign-variants.js?v=16a4703ced6b');
       }
     }

@@ -610,21 +610,31 @@
   }
   const projectButtons=[...dialog.querySelectorAll('[data-set]')];
   let staging=false;
-  function projectFaces(){
+  function stagePanels(entries, collect, context='Panel'){
     // Reuse the actual preview geometry without committing temporary switches.
     const original=active, savedDrafts=new Map(drafts);
     try{
       staging=true;
-      return collection.map((entry,i)=>{
-        activate(i);
-        if(!design)throw Error('Panel '+(i+1)+': '+stage.textContent);
-        return {...design,label:(i+1)+'. '+entry.name+'  QTY '+entry.quantity+'  '+design.w+' x '+design.h+' IN  '+(design.official?design.drawingPrefix+' '+design.code:'CUSTOM')};
+      return entries.map((entry,i)=>{
+        loadEntry(entry);
+        if(!design)throw Error(context+' '+(i+1)+': '+stage.textContent);
+        return collect(design,entry,i);
       });
     }finally{
       staging=false;
       activate(original);
       for(const [key,draft] of savedDrafts)drafts.set(key,draft);
     }
+  }
+  function projectFaces(){
+    return stagePanels(collection,(face,entry,i)=>({
+      ...face,label:(i+1)+'. '+entry.name+'  QTY '+entry.quantity+'  '+face.w+' x '+face.h+' IN  '+(face.official?face.drawingPrefix+' '+face.code:'CUSTOM')
+    }));
+  }
+  function measurePanels(entries,context){
+    const sizes=stagePanels(entries,({w,h})=>[String(w),String(h)],context);
+    // Keep the collection untouched if any row failed the fit check.
+    sizes.forEach(([width,height],i)=>Object.assign(entries[i].settings,{width,height}));
   }
   projectButtons.forEach(button=>button.onclick=()=>download(button.dataset.set,true));
   async function download(format,sheet=false){
@@ -697,10 +707,12 @@
       count+' sign'+(count===1?'':'s')+' · '+area(total)+' ft²':
       !saved.name.trim()?'Enter a name.':!saved.quantity||!quantity.validity.valid?'Enter a quantity from 1 to 9,999.':'';
   }
-  function activate(index){
-    const entry=collection[index];
-    active=index;panelName.value=entry.name;quantity.value=entry.quantity;
+  function loadEntry(entry){
+    panelName.value=entry.name;quantity.value=entry.quantity;
     drafts.clear();type.value=entry.type;drafts.set(type.value,entry.settings);load();
+  }
+  function activate(index){
+    active=index;loadEntry(collection[index]);
   }
   panelName.oninput=quantity.oninput=summary;
   picker.onchange=()=>activate(picker.selectedIndex);
@@ -733,6 +745,8 @@
     return '"'+(unsafe?"'":'')+value.replaceAll('"','""')+'"';
   }
   field('csv').onclick=()=>{
+    try{measurePanels(collection);summary();}
+    catch(error){status.textContent=error.message;return;}
     const rows=[['Panel','Sign type','Text','Width (in)','Height (in)','Quantity','Each (sq ft)','Total (sq ft)','Color','Lettering','Size reference','Status']];
     let total=0,count=0;
     for(const entry of collection){
@@ -848,6 +862,7 @@
       field('append').onclick=()=>{
         try{
           const rows=parse(),first=collection.length;
+          measurePanels(rows,'Row');
           collection.push(...rows);activate(first);
           table.value='';feedback.textContent='Added '+rows.length+'.';
         }catch(error){feedback.textContent=error.message;}
