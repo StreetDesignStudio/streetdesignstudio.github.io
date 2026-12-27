@@ -51,10 +51,12 @@
   (and tb (/= 0 (logand 4 (cdr (assoc 70 tb)))))
 )
 
-(defun BXP:explode-one (en / before e ty ents)
+(defun BXP:explode-one (en / before e ty ents n)
   (setq before (entlast) ents nil)
   (command "_.EXPLODE" en)
-  (while (> (getvar "CMDACTIVE") 0) (command ""))
+  (setq n 0)
+  (while (and (> (getvar "CMDACTIVE") 0) (< n 12)) (command "") (setq n (1+ n)))
+  (repeat 3 (if (> (getvar "CMDACTIVE") 0) (command)))
   (if (equal (entlast) before)
     nil
     (progn

@@ -30,11 +30,16 @@
 
 (defun sss:finish (/ n)
   ;; answer any prompt a release adds (grip counts, action locations) with its default
-  (setq n 0)
+  (setq n 0 *sss-ask* (getvar "LASTPROMPT"))
   (while (and (> (getvar "CMDACTIVE") 0) (< n 12))
     (command "")
     (setq n (1+ n)))
+  (sss:cancel)
   n)
+
+(defun sss:cancel ()
+  ;; end a command that takes no default. Left open, it would swallow every later step.
+  (repeat 3 (if (> (getvar "CMDACTIVE") 0) (command))))
 
 (defun sss:cmd (args / r n)
   (setq r (vl-catch-all-apply 'vl-cmdf args))
@@ -43,8 +48,15 @@
          (sss:log (strcat "    error in " (vl-princ-to-string (car args)) ": " (vl-catch-all-error-message r)))
          nil)
         ((not r) (sss:log (strcat "    " (vl-princ-to-string (car args)) " was refused")) nil)
-        (t (if (> n 0) (sss:log (strcat "    " (car args) ": " (itoa n) " extra prompt(s) took the default")))
+        ((>= n 12) (sss:log (strcat "    " (car args) " did not finish and was cancelled at: " (sss:ask))) nil)
+        (t (if (> n 0) (sss:log (strcat "    " (car args) ": " (itoa n) " extra prompt(s) took the default: " (sss:ask))))
            t)))
+
+(defun sss:stop ()
+  ;; give up on this family only: a plain error, which sss:run catches. (exit) could end the whole run
+  (car 'family-stopped))
+
+(defun sss:ask () (vl-string-translate "\n\r" "  " (vl-princ-to-string *sss-ask*)))
 
 (defun sss:layer (name)
   (if (not (tblsearch "LAYER" name))
@@ -156,15 +168,15 @@
         (sss:ss+ made (sss:explode-into (cadr st) (strcat tag "$U")))   ; array units: plain geometry
         (ssadd (sss:place-at (cadr st) tag (if (nth 4 st) (nth 4 st) 1.0)) made)))
     (if (/= (caddr st) "") (sss:ss+ made (sss:explode-into (caddr st) (strcat tag "$L")))))
-  (if (= (sslength made) 0) (progn (sss:log "  FAIL nothing to place") (exit)))
+  (if (= (sslength made) 0) (progn (sss:log "  FAIL nothing to place") (sss:stop)))
   ;; 2. the block itself
   (if (tblsearch "BLOCK" name)
     (sss:cmd (list "_.-BLOCK" name "_Y" "0,0" made ""))
     (sss:cmd (list "_.-BLOCK" name "0,0" made "")))
-  (if (not (tblsearch "BLOCK" name)) (progn (sss:log "  FAIL block was not created") (exit)))
+  (if (not (tblsearch "BLOCK" name)) (progn (sss:log "  FAIL block was not created") (sss:stop)))
   ;; 3. parameters and actions in the Block Editor
   (sss:cmd (list "_.-BEDIT" name))
-  (if (/= (getvar "BLOCKEDITOR") 1) (progn (sss:log "  FAIL the Block Editor did not open") (exit)))
+  (if (/= (getvar "BLOCKEDITOR") 1) (progn (sss:log "  FAIL the Block Editor did not open") (sss:stop)))
   (command "_.ZOOM" "_E")
   (setq all (sss:sel '((-4 . "<OR") (8 . "DYN$STATE$*") (-4 . "OR>"))))
   ;; length grip and arrays (crosswalks, bike crossings)
@@ -232,7 +244,7 @@
   (if (setq ss (sss:sel '((8 . "DYN$STATE$*")))) (sss:cmd (list "_.CHPROP" ss "" "_LA" "0" "")))
   (sss:cmd (list "_.BSAVE"))
   (sss:cmd (list "_.BCLOSE"))
-  (if (= (getvar "BLOCKEDITOR") 1) (progn (sss:bclose-discard) (sss:log "  FAIL the Block Editor would not close") (exit)))
+  (if (= (getvar "BLOCKEDITOR") 1) (progn (sss:bclose-discard) (sss:log "  FAIL the Block Editor would not close") (sss:stop)))
   (vl-catch-all-apply 'vla-put-Comments
     (list (vla-item (vla-get-Blocks (vla-get-ActiveDocument (vlax-get-acad-object))) name) (sss:get f 301)))
   ;; 4. self-check on an inserted copy at the review slot
@@ -294,21 +306,32 @@
   (setq obj (vla-InsertBlock (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object)))
                              (vlax-3d-point '(0.0 0.0 0.0)) blk 1.0 1.0 1.0 0.0))
   (foreach p (vlax-invoke obj 'GetDynamicBlockProperties)
-    (if (wcmatch (strcase (vla-get-PropertyName p)) "VISIBILITY*")
-      (setq out (mapcar 'vlax-variant-value (vlax-get p 'AllowedValues)))))
+    (if (and (null out) (sss:vis-p p))
+      (setq out (mapcar 'sss:plain (vlax-get p 'AllowedValues)))))
   (vla-Delete obj)
   out)
+
+(defun sss:vis-p (p / v)
+  ;; a visibility property. Its label is free ("State" in the LA masters), so look at the values: a list of names
+  (or (wcmatch (strcase (vla-get-PropertyName p)) "VISIBILITY*")
+      (and (setq v (vl-catch-all-apply 'vlax-get (list p 'AllowedValues)))
+           (not (vl-catch-all-error-p v)) (listp v)
+           (= (type (sss:plain (car v))) 'STR))))
+
+(defun sss:plain (v)
+  ;; vlax-get gives a list of plain values, but some calls wrap each one in a variant
+  (if (= (type v) 'VARIANT) (vlax-variant-value v) v))
 
 (defun sss:extend (f / name master path states old new i tag made ss obj props names nvis rot)
   ;; keep the master as drawn; add each other member as a new visibility state; rename to the plain name
   (setq name (sss:get f 1) master (sss:get f 302) states (sss:states f))
   (sss:log (strcat "family " name " (master " master " + " (itoa (length states)) " states)"))
   (setq path (strcat (getvar "DWGPREFIX") "masters\\" (sss:get f 303)))
-  (if (not (sss:copy-block path master)) (progn (sss:log "  FAIL master not loaded") (exit)))
+  (if (not (sss:copy-block path master)) (progn (sss:log "  FAIL master not loaded") (sss:stop)))
   (setvar "INSUNITS" (sss:get f 70))
   (setq old (sss:vis-states master))
   (sss:cmd (list "_.-BEDIT" master))
-  (if (/= (getvar "BLOCKEDITOR") 1) (progn (sss:log "  FAIL the Block Editor did not open") (exit)))
+  (if (/= (getvar "BLOCKEDITOR") 1) (progn (sss:log "  FAIL the Block Editor did not open") (sss:stop)))
   (setq made (sss:geometry))
   ;; a master with no visibility list: its own drawing becomes the first state
   (if (null old)
@@ -345,7 +368,7 @@
   (if (setq ss (sss:sel '((8 . "DYN$STATE$*")))) (sss:cmd (list "_.CHPROP" ss "" "_LA" "0" "")))
   (sss:cmd (list "_.BSAVE"))
   (sss:cmd (list "_.BCLOSE"))
-  (if (= (getvar "BLOCKEDITOR") 1) (progn (sss:bclose-discard) (sss:log "  FAIL the Block Editor would not close") (exit)))
+  (if (= (getvar "BLOCKEDITOR") 1) (progn (sss:bclose-discard) (sss:log "  FAIL the Block Editor would not close") (sss:stop)))
   (if (not (tblsearch "BLOCK" name)) (sss:cmd (list "_.-RENAME" "_Block" master name)))
   (vl-catch-all-apply 'vla-put-Comments
     (list (vla-item (vla-get-Blocks (vla-get-ActiveDocument (vlax-get-acad-object))) name) (sss:get f 301)))
@@ -382,9 +405,12 @@
       (close fh)))
   rows)
 
+(defun sss:prop-p (p pattern)
+  (if (= pattern "VISIBILITY*") (sss:vis-p p) (wcmatch (strcase (vla-get-PropertyName p)) pattern)))
+
 (defun sss:set-prop (obj pattern value / done)
   (foreach p (vlax-invoke obj 'GetDynamicBlockProperties)
-    (if (and (wcmatch (strcase (vla-get-PropertyName p)) pattern) (= (vla-get-ReadOnly p) :vlax-false))
+    (if (and (sss:prop-p p pattern) (= (vla-get-ReadOnly p) :vlax-false))
       (if (not (vl-catch-all-error-p
                  (vl-catch-all-apply 'vla-put-Value
                    (list p (vlax-make-variant value (vlax-variant-type (vla-get-Value p)))))))
@@ -394,7 +420,7 @@
 (defun sss:get-prop (obj pattern / out)
   (if (= (vla-get-IsDynamicBlock obj) :vlax-true)
     (foreach p (vlax-invoke obj 'GetDynamicBlockProperties)
-      (if (and (null out) (wcmatch (strcase (vla-get-PropertyName p)) pattern))
+      (if (and (null out) (sss:prop-p p pattern))
         (setq out (vl-princ-to-string (vlax-variant-value (vla-get-Value p)))))))
   (if out out ""))
 
@@ -449,10 +475,11 @@
            (sss:sel (list (cons 8 (strcat tag "$U"))))))
 
 (defun sss:bclose-discard ()
-  ;; leave the Block Editor without saving a half-built family
+  ;; leave the Block Editor. Saved first, because closing with changes opens a dialog that a script can't answer
+  (sss:cancel)
   (if (= (getvar "BLOCKEDITOR") 1)
-    (progn (vl-catch-all-apply 'vl-cmdf '("_.BCLOSE"))
-           (while (> (getvar "CMDACTIVE") 0) (command "_Discard")))))
+    (progn (vl-catch-all-apply 'vl-cmdf '("_.BSAVE")) (sss:cancel)
+           (vl-catch-all-apply 'vl-cmdf '("_.BCLOSE")) (sss:cancel))))
 
 (defun sss:join (lst sep / out)
   (setq out "")

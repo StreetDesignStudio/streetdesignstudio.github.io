@@ -30,6 +30,8 @@
     (command "")
     (setq n (1+ n))
   )
+  ;; still waiting after 12 defaults: cancel it, or every later step would be typed into it
+  (repeat 3 (if (> (getvar "CMDACTIVE") 0) (command)))
 )
 
 (defun EE:cmd-DYNROTBLOCK ( / ss bn bp gp bpblk origin rawvec greplocal ssblk
@@ -85,7 +87,7 @@
               (command "_.CHPROP" blkref "" "_LA" "0" "")
               (command "_.undo" "_end")
 
-              (command "_.BEDIT" bn)
+              (command "_.-BEDIT" bn)
               (setq ssblk (ssget "_A"))
               (command "_.CHPROP" ssblk "" "_LA" "0" "")
               (setq oldosmode (getvar "OSMODE"))
