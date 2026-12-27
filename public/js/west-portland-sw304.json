@@ -1,0 +1,151 @@
+{
+  "agency": "Portland Bureau of Environmental Services",
+  "state": "OR",
+  "category": "Standard plan",
+  "code": "SW-304",
+  "title": "Curb Extension No Planting Strip",
+  "url": "https://www.portland.gov/bes/stormwater/documents/sw-304-curb-extension-no-planting-strip/download",
+  "sourceUrl": "https://www.portland.gov/bes/stormwater/2025-stormwater-management-manual/design-details-and-cad-support-files",
+  "format": "PDF",
+  "edition": "2025 SWMM · sheet 03/01/2025",
+  "keywords": [
+    "Oregon",
+    "Green Street",
+    "Portland BES stormwater",
+    "CAD",
+    "DWG",
+    "AutoCAD"
+  ],
+  "region": "nw",
+  "pdf": "https://www.portland.gov/bes/stormwater/documents/sw-304-curb-extension-no-planting-strip/download",
+  "cad": {
+    "format": "DWG",
+    "url": "https://www.portland.gov/bes/stormwater/documents/sw-304-curb-extension-no-planting-strip-dwg/download",
+    "sha256": "74961b4016a1b9f1be5ade01c930a1615313dc383b06c072c7bb6712bd2d4472",
+    "bytes": 1431895,
+    "version": "AC1032",
+    "note": "Original City plan-and-section sheet. The model-unit comparison conflicts with the feet header. Hold 1:1 insertion until native AutoCAD verifies the scale and object behavior.",
+    "insunits": 2,
+    "insbase": [
+      0,
+      0,
+      0
+    ],
+    "exportHold": "Working DXF and full plot withheld. One non-native reader decoded the original with 718 audit fixes, and the independent reader failed. Use the exact Portland DWG and issued PDF until native scale, plot and insertion are verified.",
+    "qa": {
+      "profile": "portland-sw-304-v1",
+      "modelRecords": 271,
+      "paperRecords": 10,
+      "layerCount": 200,
+      "paperLayouts": {
+        "SW-304": {
+          "VIEWPORT": 3,
+          "INSERT": 3,
+          "MTEXT": 4
+        }
+      },
+      "sheetContext": {
+        "publishedPdf": "2025 Green Street Typical Details · page 6 of 26 · 17 × 11 in",
+        "publishedPdfUrl": "https://www.portland.gov/bes/stormwater/documents/2025-green-street-typical-details-sw-300s/download#page=6",
+        "publishedPdfSha256": "3312420909998f2715bfac799eba501c269efaf8a23793e0c4f80257d89c3fc6",
+        "publishedPdfBytes": 3122700,
+        "parentPdfPage": 6,
+        "parentPdfTotalPages": 26,
+        "standaloneRasterMatchDpi": 100,
+        "drawingSpace": "model and paper",
+        "pairedPdfRequired": true,
+        "insertionReady": false
+      },
+      "geometry": {
+        "scaleStatus": "HOLD_NATIVE_VERIFICATION",
+        "controls": [
+          {
+            "handle": "DA438",
+            "role": "plan width",
+            "sheetCalloutFeet": 4,
+            "diagnosticLinearMeasurement": 48.0,
+            "units": "raw model units"
+          },
+          {
+            "handle": "DDD80",
+            "role": "section A-A width",
+            "sheetCalloutFeet": 4,
+            "diagnosticLinearMeasurement": 48.0,
+            "units": "raw model units"
+          }
+        ]
+      },
+      "embeddedPreview": {
+        "width": 256,
+        "height": 124,
+        "bytes": 2729,
+        "sha256": "3629a382eb6e3a4fff577a1d564bc77a1897c4367ba3f224c1e8c0eb7bb68b28",
+        "nonblank": true,
+        "format": "PNG",
+        "status": "NAVIGATION_ONLY"
+      },
+      "headlessInspection": {
+        "status": "PASS_NON_NATIVE",
+        "decoder": "LibreDWG through fp-cad-convert",
+        "workerLayerCount": 200
+      },
+      "independentReader": {
+        "name": "libdxfrw",
+        "status": "FAIL",
+        "message": "Conversion failed"
+      },
+      "inspectionDxf": {
+        "outputDxfVersion": "AC1032",
+        "outputBytes": 1901972,
+        "sha256": "8eca7520417d45b5ccdcde335814b1899f332c1c9ef7214088da977dc0ea6023",
+        "auditErrors": 0,
+        "auditFixes": 718,
+        "published": false
+      },
+      "preservationRisks": {
+        "3DSOLID": 1,
+        "FIELD": 15,
+        "MULTILEADER": 17,
+        "GEODATA": 1,
+        "ACAD_EVALUATION_GRAPH": 2,
+        "dynamic block metadata": 13
+      },
+      "browser": {
+        "preview": "PASS at 390 and 1440 px",
+        "export": "working DXF and plot withheld",
+        "downloadMatch": "PASS at 390 and 1440 px"
+      },
+      "nativeAutoCAD": {
+        "open": "NOT RUN",
+        "insertion": "NOT RUN",
+        "scaleCheck": "NOT RUN",
+        "layerEditability": "NOT RUN",
+        "plot": "NOT RUN",
+        "saveReopen": "NOT RUN",
+        "roundTrip": "NOT RUN",
+        "restartRepeatInsertion": "NOT RUN"
+      }
+    }
+  },
+  "sheetHash": "f10627fac54683ee80816ce5638e0dce5a46e6ad2f8144735e5b9a9d059376e5",
+  "sheetBytes": 565385,
+  "sourceLinks": [
+    {
+      "label": "2025 Green Street Typical Details · page 6 of 26",
+      "url": "https://www.portland.gov/bes/stormwater/documents/2025-green-street-typical-details-sw-300s/download#page=6"
+    }
+  ],
+  "sheetDependencies": [
+    {
+      "agency": "Portland Bureau of Environmental Services",
+      "code": "SW-309",
+      "role": "Infiltration facility check dam cited in note 10.1"
+    },
+    {
+      "agency": "Portland Bureau of Environmental Services",
+      "code": "SW-313",
+      "role": "Facility configuration sections cited in notes 4 and 10.5"
+    }
+  ],
+  "contextNote": "City drawing SW-304 pairs the curb-extension plan and section A-A without a planting strip. The one-page standalone PDF bears the March 1, 2025 SW-304 title block and matches page 6 of the 26-page 2025 Green Street Typical Details at 100 dpi. The City requires site-specific dimensions and elevations. Both 4 ft minimum width callouts correspond to 48 raw units in the diagnostic linear dimensions, although the source DWG header declares feet. Working DXF and full plot withheld. Verify scale in native AutoCAD before inserting this sheet composition."
+}

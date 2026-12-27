@@ -1,0 +1,32 @@
+[
+  {
+    "path": "cad/index.html",
+    "before": "<section class=\"sds-hub-intro\" aria-label=\"cad starting points\"><div><span class=\"sds-index\">CAD / PRODUCTION</span><h2>CAD blocks, linetypes &amp; drawing workspace</h2><p>Find a block by code or picture, download a whole library as one drawing, or draft in the CAD Workspace.</p></div><nav aria-label=\"Common tasks\"><a href=\"/signs/cad/\">Find a sign block <span aria-hidden=\"true\">↗</span></a><a href=\"/cad/#whole\">Whole libraries <span aria-hidden=\"true\">↗</span></a><a href=\"/blocklab/\">Open BlockLab <span aria-hidden=\"true\">↗</span></a><a href=\"/blocklab/#workspace\">Open CAD Workspace <span aria-hidden=\"true\">↗</span></a></nav></section>",
+    "after": "<section class=\"sds-hub-intro\" aria-label=\"cad starting points\"><div><span class=\"sds-index\">CAD / PRODUCTION</span><h2>CAD blocks, linetypes &amp; drawing workspace</h2><p>Find a block by code or picture, download a whole library as one drawing, or draft in the CAD Workspace.</p></div><nav aria-label=\"Common tasks\"><a href=\"/signs/cad/\">Find a sign block <span aria-hidden=\"true\">↗</span></a><a href=\"/cad/#whole\">Whole libraries <svg class=\"cad-hub-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M15.5 3H6a2 2 0 0 0-2 2v12m13.5-12H8a2 2 0 0 0-2 2v12m12-12H10a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-7 5h6m-6 4h4\"/></svg></a><a href=\"/blocklab/\">Open BlockLab <svg class=\"cad-hub-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.5 8-4.5M12 12v9m-4-15.75 8 4.5v4.1\"/></svg></a><a href=\"/blocklab/#workspace\">Open CAD Workspace <span aria-hidden=\"true\">↗</span></a></nav></section>",
+    "expectedCount": 1
+  },
+  {
+    "path": "cad/index.html",
+    "before": "<a class=\"cad-hub-card\" href=\"/cad/autolisp/\"><img src=\"/cad/autolisp/autolisp.svg\" alt=\"\" loading=\"lazy\"><strong>AutoLISP commands</strong><span>129 documented AutoLISP commands for selection, text, layers, linework and housekeeping</span></a>",
+    "after": "<a class=\"cad-hub-card\" href=\"/cad/autolisp/\"><svg class=\"cad-hub-icon cad-hub-command-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 8h18m-11 3c-1.25 1-1.25 4 0 5m4-5c1.25 1 1.25 4 0 5m-3-2.5h2\"/></svg><strong>AutoLISP commands</strong><span>Selection, text, layers, linework and drawing cleanup</span></a>",
+    "expectedCount": 1
+  },
+  {
+    "path": "cad/index.html",
+    "before": "<p><a href=\"/cad/tool-palettes/\"><strong>Tool palettes for every library</strong></a>: one AutoCAD palette per sign type and per library, with a picture and description on every block.</p>",
+    "after": "",
+    "expectedCount": 1
+  },
+  {
+    "path": "cad/index.html",
+    "before": "<div id=\"whole-libraries\">",
+    "after": "<div id=\"whole-libraries\">\n<p><a class=\"cad-hub-palettes\" href=\"/cad/tool-palettes/\"><svg class=\"cad-hub-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 8h18M10 8v12m3-8h4m-4 4h4M6.5 12h.01m-.01 4h.01\"/></svg><strong>Tool palettes for every library</strong></a>: one AutoCAD palette per sign type and per library, with a picture and description on every block.</p>",
+    "expectedCount": 1
+  },
+  {
+    "path": "cad/index.html",
+    "before": "</head>",
+    "after": "<style>/* CAD hub symbols distinguish library originals, palettes, blocks and commands. */\n.cad-hub-icon{display:block;flex:none;width:1.2rem;height:1.2rem;color:var(--sl-color-accent);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}\n.cad-hub-palettes{display:inline-flex;min-height:2rem;align-items:center;gap:.4rem}\n.cad-hub-palettes:focus-visible,.cad-hub-card:has(>.cad-hub-command-icon):focus-visible{outline:2px solid var(--sl-color-accent);outline-offset:2px}\n.cad-hub-grid .cad-hub-command-icon{grid-row:1 / span 2;align-self:center;width:2.75rem;height:2.75rem;padding:.3rem;border-radius:.35rem;background:var(--sl-color-accent-low)}\n\n/* Give the renderer's thumbnail wrapper the same grid cell as its image. */\n.cad-hub-grid .cad-hub-card>.catalog-thumb{grid-row:1 / span 2;align-self:center;width:100%;max-width:3.5rem;height:4rem}\n.cad-hub-grid .cad-hub-card>.catalog-thumb:not(.catalog-plot)>img{visibility:visible}\n@media(max-width:48rem){\n  .cad-hub-grid .cad-hub-command-icon{grid-row:auto;width:2.25rem;height:2.25rem}\n  .cad-hub-grid .cad-hub-card>.catalog-thumb{grid-row:auto;height:2.5rem}\n}</style></head>",
+    "expectedCount": 1
+  }
+]

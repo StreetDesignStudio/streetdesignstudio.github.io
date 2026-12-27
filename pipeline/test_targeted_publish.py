@@ -1372,20 +1372,30 @@ class PagefindReleaseTests(unittest.TestCase):
 
 
     def test_production_baseline_entry_is_exactly_pinned(self):
-        observed = ('{"version":"1.6.0","languages":{"en":{"hash":"en_14bca36e41",'
-                    '"wasm":"en","page_count":2857}},"include_characters":["_","‿","⁀",'
-                    '"⁔","︳","︴","﹍","﹎","﹏","＿"]}').encode()
+        observed = (
+            b'{"version":"1.6.0","languages":{"en":{"hash":'
+            b'"en_30c8799771","wasm":"en","page_count":2862'
+            b'}},"include_characters":["_","\xe2\x80\xbf","\xe2\x81\x80","\xe2\x81\x94'
+            b'","\xef\xb8\xb3","\xef\xb8\xb4","\xef\xb9\x8d","\xef\xb9\x8e","\xef\xb9\x8f","\xef\xbc\xbf"]}'
+        )
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         'bef8f2cda09a05bab2077d347c5abaef8c07006f9e3217a9a54fec6a19a704ac')
-        self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_14bca36e41', 'wasm': 'en', 'page_count': 2857})
+                         'feac4e7dcabbe59009cb52de6a2c9ee3e6951946cc981b43f526108f907c00b2')
+        self.assertEqual(json.loads(observed)['languages']['en'], {'hash': 'en_30c8799771', 'wasm': 'en', 'page_count': 2862})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
 
 
 class StatePagesReleaseTests(unittest.TestCase):
+    def test_active_state_pages_release_binds_its_renderer(self):
+        project = Path(__file__).resolve().parents[1]
+        manifest = json.loads((project / release.MANIFEST).read_text())
+        if not any(operation['type'] == 'state_pages' for operation in manifest['operations']):
+            return
+        release.checked_source(project, manifest, 'pipeline/build_state_pages.py')
+        release.checked_source(project, manifest, 'pipeline/state_parity.py')
+
     def test_state_pages_operation_runs_before_pagefind_reindex(self):
         with tempfile.TemporaryDirectory(prefix='sds-targeted-states-') as tmp:
             root = Path(tmp)
@@ -1404,7 +1414,24 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'public/js/west-sfpuc-rwh.json',
                 'public/js/west-washington-county-6111.json',
                 'public/js/west-pierce-pcg11.json',
+                'public/js/west-seattle-400-2023.json',
+                'public/js/west-seattle-500-2023.json',
+                'public/js/west-seattle-600-2023.json',
+                'public/js/west-seattle-700-2023.json',
                 'public/js/west-oregon-city.json',
+                'public/js/west-dublin-cd805.json',
+                'public/js/west-pierce-pcg12.json',
+                'public/js/west-sbmwd-w63.json',
+                'public/js/west-washington-county-6801.json',
+                'public/js/west-medford-cd972.json',
+                'public/js/west-lidi-curb-120.json',
+                'public/js/west-sherwood-s3.json',
+                'public/js/west-oakland-gi-8.json',
+                'public/js/west-pierce-pcg13-15.json',
+                'public/js/west-pierce-section-g-supports.json',
+                'public/js/west-portland-sw302.json',
+                'public/js/west-portland-sw304.json',
+                'public/js/west-portland-sw300-series.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
                 'package-lock.json',
@@ -1460,10 +1487,27 @@ class StatePagesReleaseTests(unittest.TestCase):
                     'public/js/west-sfpuc-rwh.json': release.digest((repo / 'public/js/west-sfpuc-rwh.json').read_bytes()),
                     'public/js/west-washington-county-6111.json': release.digest((repo / 'public/js/west-washington-county-6111.json').read_bytes()),
                     'public/js/west-pierce-pcg11.json': release.digest((repo / 'public/js/west-pierce-pcg11.json').read_bytes()),
+                    'public/js/west-seattle-400-2023.json': release.digest((repo / 'public/js/west-seattle-400-2023.json').read_bytes()),
+                    'public/js/west-seattle-500-2023.json': release.digest((repo / 'public/js/west-seattle-500-2023.json').read_bytes()),
+                    'public/js/west-seattle-600-2023.json': release.digest((repo / 'public/js/west-seattle-600-2023.json').read_bytes()),
+                    'public/js/west-seattle-700-2023.json': release.digest((repo / 'public/js/west-seattle-700-2023.json').read_bytes()),
                     'public/js/west-oregon-city.json': release.digest((repo / 'public/js/west-oregon-city.json').read_bytes()),
+                    'public/js/west-dublin-cd805.json': release.digest((repo / 'public/js/west-dublin-cd805.json').read_bytes()),
+                    'public/js/west-pierce-pcg12.json': release.digest((repo / 'public/js/west-pierce-pcg12.json').read_bytes()),
+                    'public/js/west-sbmwd-w63.json': release.digest((repo / 'public/js/west-sbmwd-w63.json').read_bytes()),
+                    'public/js/west-washington-county-6801.json': release.digest((repo / 'public/js/west-washington-county-6801.json').read_bytes()),
+                    'public/js/west-medford-cd972.json': release.digest((repo / 'public/js/west-medford-cd972.json').read_bytes()),
+                    'public/js/west-lidi-curb-120.json': release.digest((repo / 'public/js/west-lidi-curb-120.json').read_bytes()),
+                    'public/js/west-sherwood-s3.json': release.digest((repo / 'public/js/west-sherwood-s3.json').read_bytes()),
+                    'public/js/west-oakland-gi-8.json': release.digest((repo / 'public/js/west-oakland-gi-8.json').read_bytes()),
+                    'public/js/west-pierce-pcg13-15.json': release.digest((repo / 'public/js/west-pierce-pcg13-15.json').read_bytes()),
+                    'public/js/west-pierce-section-g-supports.json': release.digest((repo / 'public/js/west-pierce-section-g-supports.json').read_bytes()),
+                    'public/js/west-portland-sw302.json': release.digest((repo / 'public/js/west-portland-sw302.json').read_bytes()),
+                    'public/js/west-portland-sw304.json': release.digest((repo / 'public/js/west-portland-sw304.json').read_bytes()),
+                    'public/js/west-portland-sw300-series.json': release.digest((repo / 'public/js/west-portland-sw300-series.json').read_bytes()),
                 },
                 'operations': [
-                    {'type': 'state_pages', 'expected_pages': 87, 'expected_records': 7514, 'minimum_sidebar_pages': 1},
+                    {'type': 'state_pages', 'expected_pages': 91, 'expected_records': 7537, 'minimum_sidebar_pages': 1},
                     {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
                 ],
             }
@@ -1471,13 +1515,39 @@ class StatePagesReleaseTests(unittest.TestCase):
                 changed = release.apply_operations(repo, output, manifest)
             self.assertIn('states/index.html', changed)
             self.assertIn('states/washington/city-of-seattle/index.html', changed)
+            seattle = (output / 'states/washington/city-of-seattle/index.html').read_text()
+            for term in ('Historical 2023 edition', '#page=274', '#page=289', '#page=290', '#page=317',
+                         '421 — SIDEWALK WITH MONOLITHIC CURB', '2023-Standard-Plans.pdf#page=202',
+                         '2026-Standard-Plans.pdf#page=208'):
+                self.assertIn(term, seattle)
             self.assertIn('states/washington/pierce-county/index.html', changed)
+            pierce_html = (output / 'states/washington/pierce-county/index.html').read_text()
+            self.assertIn('6422#page=2', pierce_html)
+            self.assertIn('83958/PCG12', pierce_html)
+            for sheet,source in ((3, 83959), (4, 83960), (5, 83961)):
+                self.assertIn(f'6422#page={sheet}', pierce_html)
+                self.assertIn(f'{source}/PCG1{sheet}', pierce_html)
+            for sheet,source,stem in ((6, 83962, 'PCG21'), (7, 83963, 'PCG22'), (8, 83964, 'PCG3'), (9, 83965, 'PCG4')):
+                self.assertIn(f'6422#page={sheet}', pierce_html)
+                self.assertIn(f'{source}/{stem}', pierce_html)
             self.assertIn('states/oregon/oregon-city/index.html', changed)
+            self.assertIn('states/oregon/city-of-medford/index.html', changed)
+            self.assertIn('states/oregon/city-of-sherwood/index.html', changed)
             self.assertIn('states/oregon/pbot/index.html', changed)
+            portland_bes = 'states/oregon/portland-bureau-of-environmental-services/index.html'
+            self.assertIn(portland_bes, changed)
+            self.assertIn('2025-green-street-typical-details-sw-300s/download#page=4',
+                          (output / portland_bes).read_text(encoding='utf-8'))
             self.assertIn('states/oregon/oak-lodge-water-services/index.html', changed)
             self.assertIn('states/oregon/washington-county/index.html', changed)
-            self.assertIn('states/california/oakland/index.html', changed)
+            oakland_page = 'states/california/oakland/index.html'
+            self.assertIn(oakland_page, changed)
+            self.assertIn('app-f-gsi-details_10242025_final.pdf#page=13',
+                          (output / oakland_page).read_text(encoding='utf-8'))
+            self.assertIn('states/california/city-of-dublin/index.html', changed)
             self.assertIn('states/california/city-of-sacramento/index.html', changed)
+            self.assertIn('states/california/monterey-stormwater-education-alliance/index.html', changed)
+            self.assertIn('states/california/city-of-san-bernardino-municipal-water-department/index.html', changed)
             self.assertIn('regions/index.html', changed)
             self.assertIn('data/pagefind-release-coverage.json', changed)
             receipt = json.loads((output / 'data/pagefind-release-coverage.json').read_text())

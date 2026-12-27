@@ -1,0 +1,103 @@
+{
+  "agency": "City of Medford",
+  "state": "OR",
+  "category": "CAD archive",
+  "code": "CD972",
+  "title": "Type A and C Street Light Foundation",
+  "edition": "City Standard Drawings · revised January 2022",
+  "format": "PDF",
+  "url": "https://www.medfordoregon.gov/files/assets/public/v/1/public-works/engineering/documents/design-standards/standard-drawings/cd972_1.pdf#page=1",
+  "pdf": "https://www.medfordoregon.gov/files/assets/public/v/1/public-works/engineering/documents/design-standards/standard-drawings/cd972_1.pdf#page=1",
+  "sourceUrl": "https://www.medfordoregon.gov/Government/Departments/Public-Works/Design-Guidance",
+  "sheetHash": "7325059a4d81a12acea1fbdf1eade9b33c426b4fa77bc0245fa2688e2fd00f2d",
+  "sheetBytes": 237727,
+  "keywords": [
+    "Medford",
+    "Jackson County",
+    "Southern Oregon",
+    "traffic",
+    "street lighting",
+    "foundation",
+    "CD972"
+  ],
+  "contextNote": "CD972 is one City standard drawing in the linked ZIP. The published PDF title block records issue on September 27, 2005 and revision in January 2022. This record indexes only CD972. The original declares feet and a 0, 0, 0 insertion base. Verify scale, insertion and plotting in native AutoCAD before reuse. Working DXF withheld.",
+  "cad": {
+    "format": "ZIP",
+    "url": "https://www.medfordoregon.gov/files/assets/public/v/1/public-works/engineering/documents/design-standards/standard-drawings-cad-1.zip",
+    "sha256": "f944a74369c4b7f7a2c4db162e7bee0e9dec7cb5360ace2831f1e4e7c67e80a2",
+    "bytes": 4852946,
+    "note": "City Standard Drawings archive. Extract 2022 CAD/CD972.dwg and match that file to the issued CD972 PDF. Other members are outside this record.",
+    "memberExportHold": "Working DXF and full plot withheld. The diagnostic has 67 unresolved dictionary references. Verify scale and placement in native AutoCAD before reuse."
+  },
+  "members": [
+    {
+      "code": "CD972",
+      "title": "Type A and C Street Light Foundation",
+      "date": "Issued September 27, 2005",
+      "page": 1,
+      "member": [
+        "2022 CAD/CD972.dwg"
+      ],
+      "sha256": "5c27848bc298d36c3403b423e612b363b330c959c1a032da8b00331597641085",
+      "bytes": 220169,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "sheetNote": "The original declares feet with INSBASE at 0, 0, 0. Match dimensions against the issued sheet in the host drawing before placement.",
+      "qa": {
+        "profile": "medford-cd972-v1",
+        "modelRecords": 314,
+        "paperRecords": 1,
+        "layerCount": 16,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 143,
+          "bytes": 1546,
+          "sha256": "f33227ac3ab3b83c46eae735bfc2eb16ebea4b52f42fb13a0b33ce5032f7530c",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "City of Medford Standard Drawings, Traffic, CD972 page 1 of 1",
+          "publishedPdfUrl": "https://www.medfordoregon.gov/files/assets/public/v/1/public-works/engineering/documents/design-standards/standard-drawings/cd972_1.pdf#page=1",
+          "publishedPdfSha256": "7325059a4d81a12acea1fbdf1eade9b33c426b4fa77bc0245fa2688e2fd00f2d",
+          "publishedPdfBytes": 237727,
+          "issueDate": "2005-09-27",
+          "revisionDate": "2022-01",
+          "page": 1,
+          "sheetTotal": 1,
+          "drawingSpace": "model and Layout1 paper",
+          "pairedPdfRequired": true,
+          "insertionReady": false,
+          "plotStatus": "NOT RUN. Compare with the issued PDF."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG WASM",
+          "workerLayerCount": 16,
+          "missingDictionaryReferences": 67
+        },
+        "browser": {
+          "preview": "PASS_THUMBNAIL_ONLY",
+          "export": "WITHHELD",
+          "downloadMatch": "PASS_EXACT_ORIGINAL_BYTES",
+          "mismatchRejection": "PASS_ONE_BYTE_MUTATION"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    }
+  ]
+}

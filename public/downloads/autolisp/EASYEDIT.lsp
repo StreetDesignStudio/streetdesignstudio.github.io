@@ -3825,23 +3825,26 @@
   )
 )
 
-(defun EE:blockdef-contents (bn / btr ent ss)
-  (setq btr (tblobjname "BLOCK" bn))
-  (setq ss (ssadd))
-  (if btr
+(defun EE:space-ents (/ ss i out)
+  (if (setq ss (ssget "_A"))
     (progn
-      (setq ent (entnext btr))
-      (while ent
-        (ssadd ent ss)
-        (setq ent (entnext ent))
-      )
+      (setq i 0)
+      (repeat (sslength ss) (setq out (cons (ssname ss i) out) i (1+ i)))
     )
   )
-  ss
+  out
+)
+
+(defun EE:finish-cmd (/ n)
+  (setq n 0)
+  (while (and (> (getvar "CMDACTIVE") 0) (< n 12))
+    (command "")
+    (setq n (1+ n))
+  )
 )
 
 (defun EE:cmd-DYNROTBLOCK ( / ss bn bp gp bpblk origin rawvec greplocal ssblk
-                          blkref ssclip oldosmode pickosmode )
+                          blkref ssclip oldosmode pickosmode before param )
 
   (setq origin (list 0.0 0.0 0.0))
 
@@ -3894,14 +3897,29 @@
               (command "_.undo" "_end")
 
               (command "_.BEDIT" bn)
-              (setq ssblk (EE:blockdef-contents bn))
+              (setq ssblk (ssget "_A"))
               (command "_.CHPROP" ssblk "" "_LA" "0" "")
               (setq oldosmode (getvar "OSMODE"))
               (setvar "OSMODE" 0)
-              (command "_.BPARAMETER" "Rotation" origin greplocal "" "" "")
-              (command "_.BACTIONTOOL" "Rotate" greplocal ssblk "" greplocal)
+              (setq before (EE:space-ents))
+              (command "_.BPARAMETER" "_Rotation" origin greplocal "0" (mapcar '(lambda (v) (* 1.4 v)) greplocal))
+              (EE:finish-cmd)
+              (setq param nil)
+              (foreach e (EE:space-ents)
+                (if (and (not (member e before))
+                         (wcmatch (strcase (cdr (assoc 0 (entget e)))) "*PARAMETER*"))
+                  (setq param e)
+                )
+              )
+              (if param
+                (progn
+                  (command "_.BACTIONTOOL" "_Rotate" param ssblk "")
+                  (EE:finish-cmd)
+                )
+                (princ "\nThe rotation parameter was not created. The block was saved without it.")
+              )
               (setvar "OSMODE" oldosmode)
-              (command "_.BSAVE" bn)
+              (command "_.BSAVE")
               (command "_.BCLOSE")
 
               (if blkref

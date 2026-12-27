@@ -1,0 +1,405 @@
+[
+  {
+    "agency": "Pierce County",
+    "state": "WA",
+    "region": "nw",
+    "category": "Sign drawing",
+    "code": "PC.G1.3",
+    "title": "Large Overhead Street Name Sign",
+    "edition": "March 12, 2025",
+    "format": "PDF",
+    "url": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=3",
+    "pdf": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=3",
+    "sourceUrl": "https://www.piercecountywa.gov/6523/Section-G",
+    "sheetHash": "2b9a17bcbbb8be4b3b4f39aad9fed764ceded0e00f1ccb05b4e96653b9e5d766",
+    "sheetBytes": 8385997,
+    "keywords": [
+      "Pierce County",
+      "Washington",
+      "street name",
+      "street signage",
+      "Section G",
+      "AutoCAD DWG"
+    ],
+    "contextNote": "Sheet 3 of 5 in the street-name sign series, page 3 of 9 in the signed Section G PDF. The file check covers the complete Section G PDF. The non-scale signed sheet distinguishes the large overhead face and letter sizes from the standard overhead face on PC.G1.2. See PC.G1.5 for the related notes. Working DXF and full plot withheld. Native insertion remains unverified.",
+    "sheetDependencies": [
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.1",
+        "role": "Sheet 1 of 5 · Public-road street name sign"
+      },
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.2",
+        "role": "Sheet 2 of 5 · Standard overhead street name sign"
+      },
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.4",
+        "role": "Sheet 4 of 5 · Private-road street name sign"
+      },
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.5",
+        "role": "Sheet 5 of 5 · Governing lettering, materials, placement and installation notes"
+      }
+    ],
+    "cad": {
+      "format": "DWG",
+      "url": "https://www.piercecountywa.gov/DocumentCenter/View/83959/PCG13",
+      "sha256": "648a84d95e25888f67fe8f87e32534ea5963f3e512c1c41f47b53644f58f343d",
+      "bytes": 623649,
+      "version": "AC1032",
+      "insunits": 0,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "note": "Original County drawing. All inventoried entities are in paper space. The heading, layout and drawing number match the signed companion PDF.",
+      "exportHold": "Working DXF and full plot withheld. The DWG is a unitless, not-to-scale paper sheet. Use the signed County PDF for approval, lettering and application. Recovered sample legends use Arial Black. The signed sheets specify the agency lettering.",
+      "qa": {
+        "profile": "pierce-pcg13-v1",
+        "modelRecords": 0,
+        "paperRecords": 78,
+        "layerCount": 9,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 91,
+          "bytes": 1655,
+          "sha256": "6f76993ea3291126d242d4f40b47c6e6e686ac0fc2e0736c48e4786cc2f6959c",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Street-name sign sheet 3 of 5 · signed Section G page 3 of 9",
+          "drawingSpace": "paper",
+          "titleAndCodeMatch": true,
+          "pairedPdfRequired": true,
+          "completePublishedApprovalTitleBlock": false,
+          "insertionReadyDetail": false,
+          "plotStatus": "NOT RUN · The signed County PDF governs approval, lettering and sheet context."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS LibreDWG WASM worker",
+          "workerLayerCount": 9,
+          "missingDictionaryReferences": 541
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "paperLayouts": {
+          "PCG1.3": {
+            "CIRCLE": 2,
+            "DIMENSION": 8,
+            "HATCH": 2,
+            "LINE": 32,
+            "LWPOLYLINE": 12,
+            "MTEXT": 12,
+            "MULTILEADER": 6,
+            "TEXT": 3,
+            "VIEWPORT": 1
+          }
+        },
+        "inspectionDxf": {
+          "outputDxfVersion": "AC1032",
+          "outputBytes": 553305,
+          "sha256": "f834d2b57810d62c7ed4b197e0d1fbe2c7ae0180c638516878ce92e04792eabe",
+          "auditErrors": 0,
+          "auditFixes": 552,
+          "published": false
+        },
+        "dependencies": {
+          "xrefs": [],
+          "plotStyleFile": "PPW_Standard_Plans.ctb",
+          "plotStyleAvailability": "NOT VERIFIED"
+        },
+        "letteringEvidence": {
+          "inlineSampleFonts": [
+            "Arial Black"
+          ],
+          "fabricationPreset": "WITHHELD"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "WITHHELD · working DXF",
+          "downloadMatch": "PASS · exact County DWG"
+        }
+      }
+    }
+  },
+  {
+    "agency": "Pierce County",
+    "state": "WA",
+    "region": "nw",
+    "category": "Sign drawing",
+    "code": "PC.G1.4",
+    "title": "Street Name Sign, Private Road",
+    "edition": "March 12, 2025",
+    "format": "PDF",
+    "url": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=4",
+    "pdf": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=4",
+    "sourceUrl": "https://www.piercecountywa.gov/6523/Section-G",
+    "sheetHash": "2b9a17bcbbb8be4b3b4f39aad9fed764ceded0e00f1ccb05b4e96653b9e5d766",
+    "sheetBytes": 8385997,
+    "keywords": [
+      "Pierce County",
+      "Washington",
+      "street name",
+      "street signage",
+      "Section G",
+      "AutoCAD DWG"
+    ],
+    "contextNote": "Sheet 4 of 5 in the street-name sign series, page 4 of 9 in the signed Section G PDF. The file check covers the complete Section G PDF. The non-scale signed sheet shows the private-road panels and mounting holes. Use PC.G1.5 for the family’s lettering, designation placement and private-road installation notes. Working DXF and full plot withheld. Native insertion remains unverified.",
+    "sheetDependencies": [
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.1",
+        "role": "Sheet 1 of 5 · Public-road street name sign"
+      },
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.2",
+        "role": "Sheet 2 of 5 · Standard overhead street name sign"
+      },
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.3",
+        "role": "Sheet 3 of 5 · Large overhead street name sign"
+      },
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.5",
+        "role": "Sheet 5 of 5 · Governing lettering, materials, placement and installation notes"
+      }
+    ],
+    "cad": {
+      "format": "DWG",
+      "url": "https://www.piercecountywa.gov/DocumentCenter/View/83960/PCG14",
+      "sha256": "ad9272cdebf7bffec742f56bb06cc41c321f71bb1dd3fc02c69309e6c45d9af3",
+      "bytes": 630370,
+      "version": "AC1032",
+      "insunits": 0,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "note": "Original County drawing. All inventoried entities are in paper space. The heading, layout and drawing number match the signed companion PDF.",
+      "exportHold": "Working DXF and full plot withheld. The DWG is a unitless, not-to-scale paper sheet. Use the signed County PDF for approval, lettering and application. Recovered sample legends use Arial Black. The signed sheets specify the agency lettering.",
+      "qa": {
+        "profile": "pierce-pcg14-v1",
+        "modelRecords": 0,
+        "paperRecords": 69,
+        "layerCount": 8,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 88,
+          "bytes": 1894,
+          "sha256": "69b0070b0a9054f4d2220cf4d1783dd9e691481cb0f48900c13dd8a8965f70a2",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Street-name sign sheet 4 of 5 · signed Section G page 4 of 9",
+          "drawingSpace": "paper",
+          "titleAndCodeMatch": true,
+          "pairedPdfRequired": true,
+          "completePublishedApprovalTitleBlock": false,
+          "insertionReadyDetail": false,
+          "plotStatus": "NOT RUN · The signed County PDF governs approval, lettering and sheet context."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS LibreDWG WASM worker",
+          "workerLayerCount": 8,
+          "missingDictionaryReferences": 541
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "paperLayouts": {
+          "PCG1.4": {
+            "CIRCLE": 10,
+            "DIMENSION": 26,
+            "LWPOLYLINE": 7,
+            "MTEXT": 20,
+            "MULTILEADER": 2,
+            "TEXT": 3,
+            "VIEWPORT": 1
+          }
+        },
+        "inspectionDxf": {
+          "outputDxfVersion": "AC1032",
+          "outputBytes": 591035,
+          "sha256": "3197e04512e261cc624e7c5e1cb67ae870e274d6b96f0c3c6772400bf2b7e95c",
+          "auditErrors": 0,
+          "auditFixes": 551,
+          "published": false
+        },
+        "dependencies": {
+          "xrefs": [],
+          "plotStyleFile": "PPW_Standard_Plans.ctb",
+          "plotStyleAvailability": "NOT VERIFIED"
+        },
+        "letteringEvidence": {
+          "inlineSampleFonts": [
+            "Arial Black"
+          ],
+          "fabricationPreset": "WITHHELD"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "WITHHELD · working DXF",
+          "downloadMatch": "PASS · exact County DWG"
+        }
+      }
+    }
+  },
+  {
+    "agency": "Pierce County",
+    "state": "WA",
+    "region": "nw",
+    "category": "Sign drawing",
+    "code": "PC.G1.5",
+    "title": "Street Name Sign Notes and Details",
+    "edition": "March 12, 2025",
+    "format": "PDF",
+    "url": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=5",
+    "pdf": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=5",
+    "sourceUrl": "https://www.piercecountywa.gov/6523/Section-G",
+    "sheetHash": "2b9a17bcbbb8be4b3b4f39aad9fed764ceded0e00f1ccb05b4e96653b9e5d766",
+    "sheetBytes": 8385997,
+    "keywords": [
+      "Pierce County",
+      "Washington",
+      "street name",
+      "street signage",
+      "Section G",
+      "AutoCAD DWG"
+    ],
+    "contextNote": "Sheet 5 of 5 in the street-name sign series, page 5 of 9 in the signed Section G PDF. The file check covers the complete Section G PDF. The issued notes cover post-mounted lettering, the conditional Series B allowance, roadway and area abbreviations, sign materials, placement and installation. It is the cited companion to PC.G1.1 through PC.G1.4. Working DXF and full plot withheld. Native insertion remains unverified.",
+    "sheetDependencies": [
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.1",
+        "role": "Sheet 1 of 5 · Public-road street name sign"
+      },
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.2",
+        "role": "Sheet 2 of 5 · Standard overhead street name sign"
+      },
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.3",
+        "role": "Sheet 3 of 5 · Large overhead street name sign"
+      },
+      {
+        "agency": "Pierce County",
+        "code": "PC.G1.4",
+        "role": "Sheet 4 of 5 · Private-road street name sign"
+      }
+    ],
+    "cad": {
+      "format": "DWG",
+      "url": "https://www.piercecountywa.gov/DocumentCenter/View/83961/PCG15",
+      "sha256": "fc16029e54479b7c39c0a4c552154074082bb01c379754f002de7d132e7566aa",
+      "bytes": 611650,
+      "version": "AC1032",
+      "insunits": 0,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "note": "Original County drawing. All inventoried entities are in paper space. The heading, layout and drawing number match the signed companion PDF.",
+      "exportHold": "Working DXF and full plot withheld. The DWG is a unitless, not-to-scale paper sheet. Use the signed County PDF for approval, lettering and application.",
+      "qa": {
+        "profile": "pierce-pcg15-v1",
+        "modelRecords": 0,
+        "paperRecords": 63,
+        "layerCount": 12,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 84,
+          "bytes": 1536,
+          "sha256": "cadb934d0aee8a1fd2c5e0328f6471c92370f1bfe83f4c744932869f49893be5",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Street-name sign sheet 5 of 5 · signed Section G page 5 of 9",
+          "drawingSpace": "paper",
+          "titleAndCodeMatch": true,
+          "pairedPdfRequired": true,
+          "completePublishedApprovalTitleBlock": false,
+          "insertionReadyDetail": false,
+          "plotStatus": "NOT RUN · The signed County PDF governs approval, lettering and sheet context."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS LibreDWG WASM worker",
+          "workerLayerCount": 12,
+          "missingDictionaryReferences": 541
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "paperLayouts": {
+          "PCG1.5": {
+            "CIRCLE": 7,
+            "DIMENSION": 6,
+            "INSERT": 2,
+            "LINE": 23,
+            "LWPOLYLINE": 8,
+            "MTEXT": 12,
+            "MULTILEADER": 3,
+            "TEXT": 1,
+            "VIEWPORT": 1
+          }
+        },
+        "inspectionDxf": {
+          "outputDxfVersion": "AC1032",
+          "outputBytes": 537790,
+          "sha256": "d9b2ae7f94a75807ce417bc335cd752b3a02299a2c8f86cd4b9cf2d2f85e604d",
+          "auditErrors": 0,
+          "auditFixes": 555,
+          "published": false
+        },
+        "dependencies": {
+          "xrefs": [],
+          "plotStyleFile": "PPW_Standard_Plans.ctb",
+          "plotStyleAvailability": "NOT VERIFIED"
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "WITHHELD · working DXF",
+          "downloadMatch": "PASS · exact County DWG"
+        }
+      }
+    }
+  }
+]

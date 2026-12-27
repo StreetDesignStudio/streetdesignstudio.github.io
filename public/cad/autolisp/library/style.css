@@ -260,8 +260,8 @@ button, input, select { font-family: inherit; font-size: inherit; color: inherit
   margin-bottom: 10px;
 }
 .lib-tasks {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: 6px;
 }
 .lib-task-btn {
@@ -285,20 +285,62 @@ button, input, select { font-family: inherit; font-size: inherit; color: inherit
   border-color: var(--fp-emerald);
   color: #FFFFFF;
 }
+:root[data-theme="dark"] .lib-task-btn[aria-pressed="true"] {
+  background: var(--fp-light-green);
+  border-color: var(--fp-light-green);
+  color: var(--fp-slate);
+}
+.lib-job-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
 .lib-task-btn .cnt {
+  margin-inline-start: auto;
   font-size: 0.74rem;
   opacity: 0.85;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+.lib-job-picker { display: none; }
 @media (max-width: 720px) {
   .lib-tasks {
+    display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 4px;
     scrollbar-width: thin;
   }
   .lib-task-btn { flex: 0 0 auto; }
+  .lib-tasks.has-mobile-picker { display: none; }
+  .lib-job-picker {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    font-weight: 650;
+  }
+  .lib-job-choice { position: relative; }
+  #jobPickerIcon {
+    position: absolute;
+    inset-inline-start: 10px;
+    inset-block-start: 50%;
+    display: flex;
+    transform: translateY(-50%);
+    color: var(--accent);
+    pointer-events: none;
+  }
+  #jobSelect {
+    width: 100%;
+    min-height: 44px;
+    padding-inline-start: 34px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] #jobSelect { color-scheme: dark; }
 }
 
 /* ---------- Task ZIP Download Bar ---------- */

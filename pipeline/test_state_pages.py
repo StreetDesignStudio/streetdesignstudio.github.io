@@ -8,6 +8,7 @@ import re
 import sys
 import tempfile
 import unittest
+from urllib.parse import urldefrag
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
@@ -90,31 +91,72 @@ class StatePagesTests(unittest.TestCase):
         cls.raw = json.loads((ROOT / bsp.INDEX_PATH).read_text(encoding='utf-8'))
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
+    def test_beaverton_street_name_evidence_replaces_existing_records(self):
+        agency_name = 'City of Beaverton'
+        state = next(state for state in self.model['states'] if state['code'] == 'OR')
+        agency = next(agency for agency in state['agencies'] if agency['name'] == agency_name)
+        base = {record['code']: record for record in self.raw if record['agency'] == agency_name}
+        records = [record for category in agency['categories'] for record in category['records']]
+        page = bsp.render_agency_body(state, agency)
+        expected = (
+            ('2303', '410', 700855, '7ae1eacfba1126f7c8d570646de10d8adc69249157db4234400cf3a6f9e7fa20',
+             1340, '54e9c924bcb156b25fa2194c0053558d0aa4636c4279484a8f75e72131ff296e'),
+            ('2304', '411', 863670, 'a21c8710f02f1118af5ecde3ed3e2734889569725ca19182473156ccdd17c6e7',
+             1355, '6abd5c57b9481902075dfa3b7e1395b84fb63358087402cb2c785ed6eabb4bd4'),
+        )
+        for code, previous, pdf_bytes, pdf_hash, png_bytes, png_hash in expected:
+            [record] = [record for record in records if record['code'] == code]
+            self.assertEqual((record['sheetBytes'], record['sheetHash']), (pdf_bytes, pdf_hash))
+            self.assertEqual(record['previousDrawingNumber'], previous)
+            self.assertEqual(record['sourceUrl'], 'https://beavertonoregon.gov/2025-amended-engineering-standard-drawings')
+            self.assertEqual(record['pdf'], base[code]['pdf'])
+            cad = record['cad']
+            self.assertEqual({key: cad[key] for key in ('url', 'sha256', 'bytes', 'version', 'insunits', 'insbase')},
+                             {key: base[code]['cad'][key] for key in ('url', 'sha256', 'bytes', 'version', 'insunits', 'insbase')})
+            self.assertEqual(cad['qa']['embeddedPreview'], {
+                'format': 'PNG', 'width': 256, 'height': 118, 'bytes': png_bytes,
+                'sha256': png_hash, 'nonblank': True, 'status': 'NAVIGATION_ONLY',
+            })
+            self.assertEqual(set(cad['qa']['nativeAutoCAD'].values()), {'NOT RUN'})
+            self.assertIn('Working DXF withheld.', cad['exportHold'])
+            self.assertEqual([d['record']['code'] for d in record['_resolvedSheetDependencies']], ['2300'])
+            self.assertEqual(page.count(f'<td class="col-code">{code}</td>'), 1)
+            self.assertIn(record['pdf'], page)
+            self.assertIn(cad['url'], page)
+        self.assertIn(base['2300']['pdf'], page)
+        self.assertIn(base['2300']['cad']['url'], page)
+        self.assertIn('Post mounting assembly cited in note 7', page)
+
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7514)
+        self.assertEqual(self.model['total_records'], 7537)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
-        self.assertEqual(by_code['CA']['agency_count'], 59)
-        self.assertEqual(by_code['CA']['record_count'], 2905)
+        self.assertEqual(by_code['CA']['agency_count'], 61)
+        self.assertEqual(by_code['CA']['record_count'], 2910)
         self.assertEqual(by_code['WA']['agency_count'], 14)
-        self.assertEqual(by_code['WA']['record_count'], 3186)
-        self.assertEqual(by_code['OR']['agency_count'], 10)
-        self.assertEqual(by_code['OR']['record_count'], 1423)
-        self.assertEqual(self.model['total_agencies'], 83)
-        self.assertEqual(self.model['total_pages'], 87)
+        self.assertEqual(by_code['WA']['record_count'], 3196)
+        self.assertEqual(by_code['OR']['agency_count'], 12)
+        self.assertEqual(by_code['OR']['record_count'], 1431)
+        self.assertEqual(self.model['total_agencies'], 87)
+        self.assertEqual(self.model['total_pages'], 91)
 
         routes = [a['route'] for s in self.model['states'] for a in s['agencies']]
         self.assertEqual(len(routes), len(set(routes)))
         for expected in (
+            '/states/california/monterey-stormwater-education-alliance/',
             '/states/washington/city-of-seattle/',
             '/states/washington/pierce-county/',
             '/states/oregon/pbot/',
+            '/states/oregon/portland-bureau-of-environmental-services/',
             '/states/oregon/odot/',
             '/states/oregon/oak-lodge-water-services/',
             '/states/oregon/washington-county/',
             '/states/oregon/oregon-city/',
+            '/states/oregon/city-of-medford/',
+            '/states/oregon/city-of-sherwood/',
             '/states/california/oakland/',
             '/states/california/city-of-sacramento/',
+            '/states/california/city-of-san-bernardino-municipal-water-department/',
             '/states/california/caltrans/',
             '/states/california/stanford-university/',
         ):
@@ -162,28 +204,74 @@ class StatePagesTests(unittest.TestCase):
         self.assertEqual(drawing_6111['cad']['qa']['dependencies']['images'][0]['status'], 'MISSING_EXTERNAL')
         self.assertEqual(drawing_6111['referenceHold']['status'], 'COORDINATION REQUIRED')
 
+        washington_county = {r['code']: r for c in washco['categories'] for r in c['records']}
+        self.assertEqual(set(washington_county), {'6111', '6801'})
+        drawing_6801 = washington_county['6801']
+        self.assertEqual((drawing_6801['sheetBytes'], drawing_6801['cad']['bytes']), (228394, 596522))
+        self.assertEqual(drawing_6801['cad']['qa']['sheetContext']['control']['status'], 'SCALE_HELD')
+        html = bsp.render_agency_body(by_code['OR'], washco)
+        self.assertIn(drawing_6801['pdf'], html)
+        self.assertIn(drawing_6801['cad']['url'], html)
+        for related in drawing_6801['referenceHold']['links']:
+            self.assertIn(related['url'], html)
+        self.assertIn('Insertion scale remains unverified.', html)
+
         pierce = next(a for a in by_code['WA']['agencies'] if a['name'] == 'Pierce County')
-        drawing = next(r for c in pierce['categories'] for r in c['records'])
-        self.assertEqual((pierce['record_count'], drawing['category'], drawing['code']), (1, 'Sign drawing', 'PC.G1.1'))
-        self.assertTrue(drawing['pdf'].endswith('/6422#page=1'))
-        self.assertTrue(drawing['cad']['url'].endswith('/83957/PCG11'))
+        pierce_drawings = {r['code']: r for c in pierce['categories'] for r in c['records']}
+        self.assertEqual(pierce['record_count'], 9)
+        self.assertEqual(set(pierce_drawings), {f'PC.G1.{sheet}' for sheet in range(1, 6)} |
+                         {'PC.G2.1', 'PC.G2.2', 'PC.G3', 'PC.G4'})
         html = bsp.render_agency_body(by_code['WA'], pierce)
-        self.assertIn(drawing['pdf'], html)
-        self.assertIn(drawing['cad']['url'], html)
+        for code, page, cad_path in (
+            ('PC.G1.1', 1, '/83957/PCG11'),
+            ('PC.G1.2', 2, '/83958/PCG12'),
+            ('PC.G1.3', 3, '/83959/PCG13'),
+            ('PC.G1.4', 4, '/83960/PCG14'),
+            ('PC.G1.5', 5, '/83961/PCG15'),
+            ('PC.G2.1', 6, '/83962/PCG21'),
+            ('PC.G2.2', 7, '/83963/PCG22'),
+            ('PC.G3', 8, '/83964/PCG3'),
+            ('PC.G4', 9, '/83965/PCG4'),
+        ):
+            drawing = pierce_drawings[code]
+            self.assertEqual(drawing['category'], 'Sign drawing')
+            self.assertTrue(drawing['pdf'].endswith(f'/6422#page={page}'))
+            self.assertTrue(drawing['cad']['url'].endswith(cad_path))
+            self.assertIn(drawing['pdf'], html)
+            self.assertIn(drawing['cad']['url'], html)
+            if 3 <= page <= 5:
+                self.assertEqual(
+                    [dep['code'] for dep in drawing['sheetDependencies']],
+                    [f'PC.G1.{sheet}' for sheet in range(1, 6) if sheet != page],
+                )
+                self.assertIn('Working DXF and full plot withheld', drawing['cad']['exportHold'])
+                self.assertFalse(drawing['cad']['qa']['sheetContext']['insertionReadyDetail'])
+        self.assertEqual(pierce_drawings['PC.G2.2']['sheetDependencies'][0]['code'], 'PC.G2.1')
+        self.assertTrue(pierce_drawings['PC.G2.1']['sourceLinks'][0]['url'].endswith('#page=7'))
+        self.assertNotIn('sheetDependencies', pierce_drawings['PC.G3'])
+        self.assertNotIn('sheetDependencies', pierce_drawings['PC.G4'])
+        first, overhead = (pierce_drawings[code] for code in ('PC.G1.1', 'PC.G1.2'))
+        self.assertEqual(first['sheetHash'], overhead['sheetHash'])
+        self.assertNotEqual(first['cad']['sha256'], overhead['cad']['sha256'])
+        self.assertEqual(overhead['cad']['qa']['paperRecords'], 78)
+        self.assertFalse(overhead['cad']['qa']['sheetContext']['insertionReadyDetail'])
         self.assertIn('PC.G1.2 through PC.G1.5', html)
+        self.assertIn('Sheet 2 of 5 in the street-name sign series', html)
 
         oregon_city = next(a for a in by_code['OR']['agencies'] if a['name'] == 'Oregon City')
         records = {r['code']: r for c in oregon_city['categories'] for r in c['records']}
-        self.assertEqual(set(records), {'OC500', 'OC508', 'OC510'})
+        self.assertEqual(set(records), {'OC500', 'OC508', 'OC510', 'OC521', 'OC522', 'OC523', 'OC524'})
         archive = records['OC500']
         self.assertEqual((archive['category'], archive['cad']['format']), ('CAD archive', 'ZIP'))
-        self.assertEqual([m['page'] for m in archive['members']], [12, 14])
+        self.assertEqual([m['page'] for m in archive['members']], [12, 14, 24, 25, 26, 27])
         self.assertEqual([m['member'] for m in archive['members']], [
             ['5 - STREET/OC508_R2.DWG'], ['5 - STREET/OC510_R2.DWG'],
+            ['5 - STREET/OC521_R1.dwg'], ['5 - STREET/OC522_R1.dwg'],
+            ['5 - STREET/OC523.dwg'], ['5 - STREET/OC524.dwg'],
         ])
         html = bsp.render_agency_body(by_code['OR'], oregon_city)
         self.assertIn(archive['pdf'], html)
-        self.assertIn('Archive contents (2 drawings)', html)
+        self.assertIn('Archive contents (6 drawings)', html)
         for member in archive['members']:
             sheet = records[member['code']]
             self.assertEqual(sheet['format'], 'PDF')
@@ -192,6 +280,94 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn(sheet['pdf'], html)
             self.assertIn(member['member'][0], html)
             self.assertIn(f"OC500 page {member['page']}", html)
+            self.assertEqual(sheet['category'], 'Sign drawing' if member['page'] >= 24 else 'Standard plan')
+        self.assertEqual([d['record']['code'] for d in records['OC522']['_resolvedSheetDependencies']], [
+            'OC500', 'OC523', 'OC524',
+        ])
+        self.assertIn('COORDINATION REQUIRED · Series B and speed applicability', html)
+        self.assertIn('30 mph or greater', html)
+        self.assertIn(archive['pdf'] + '#page=25', html)
+
+    def test_portland_sw302_uses_verified_parent_page_and_original_dwg(self):
+        oregon = next(s for s in self.model['states'] if s['code'] == 'OR')
+        bes = next(a for a in oregon['agencies'] if a['name'] == 'Portland Bureau of Environmental Services')
+        drawings = [r for c in bes['categories'] for r in c['records'] if r['code'] == 'SW-302']
+        self.assertEqual(len(drawings), 1)
+        drawing = drawings[0]
+        self.assertEqual(drawing['pdf'], drawing['cad']['qa']['sheetContext']['publishedPdfUrl'])
+        self.assertTrue(drawing['pdf'].endswith('/2025-green-street-typical-details-sw-300s/download#page=4'))
+        self.assertEqual(drawing['cad']['sha256'], '79fe2d123d37835da490d4be6de81ef654d1d782ff153275e14728972e04cb07')
+        html = bsp.render_agency_body(oregon, bes)
+        self.assertIn(drawing['pdf'], html)
+        self.assertIn(drawing['cad']['url'], html)
+        self.assertNotIn(drawing['cad']['qa']['sheetContext']['rejectedStandalone']['url'], html)
+        self.assertIn('SW-302 standalone link serves SW-301', html)
+        self.assertIn('30 raw model units', html)
+
+    def test_portland_sw304_preserves_identity_and_adds_source_evidence(self):
+        oregon = next(state for state in self.model['states'] if state['code'] == 'OR')
+        bes = next(agency for agency in oregon['agencies'] if agency['name'] == 'Portland Bureau of Environmental Services')
+        drawing, = [record for category in bes['categories'] for record in category['records'] if record['code'] == 'SW-304']
+        base, = [record for record in json.loads((ROOT / bsp.INDEX_PATH).read_text())
+                 if (record['agency'], record['code']) == (drawing['agency'], drawing['code'])]
+        for key in ('agency', 'code', 'title', 'format', 'edition', 'url', 'pdf', 'sheetHash', 'sheetBytes'):
+            self.assertEqual(drawing[key], base[key])
+        for key in ('url', 'sha256', 'bytes', 'version', 'insunits', 'insbase'):
+            self.assertEqual(drawing['cad'][key], base['cad'][key])
+        qa = drawing['cad']['qa']
+        self.assertEqual(qa['sheetContext']['parentPdfPage'], 6)
+        self.assertEqual(qa['sheetContext']['standaloneRasterMatchDpi'], 100)
+        self.assertEqual(qa['paperLayouts'], {'SW-304': {'MTEXT': 4, 'VIEWPORT': 3, 'INSERT': 3}})
+        self.assertEqual(qa['geometry']['scaleStatus'], 'HOLD_NATIVE_VERIFICATION')
+        self.assertEqual([(item['sheetCalloutFeet'], item['diagnosticLinearMeasurement'])
+                          for item in qa['geometry']['controls']], [(4, 48), (4, 48)])
+        self.assertFalse(qa['inspectionDxf']['published'])
+        self.assertEqual([item['record']['code'] for item in drawing['_resolvedSheetDependencies']], ['SW-309', 'SW-313'])
+        html = bsp.render_agency_body(oregon, bes)
+        self.assertIn(drawing['pdf'], html)
+        self.assertIn(drawing['cad']['url'], html)
+        self.assertIn(qa['sheetContext']['publishedPdfUrl'], html)
+        self.assertIn('48 raw units', html)
+        self.assertIn('Working DXF and full plot withheld.', html)
+
+    def test_portland_sw300_series_preserves_source_and_specialized_records(self):
+        agency = 'Portland Bureau of Environmental Services'
+        oregon = next(state for state in self.model['states'] if state['code'] == 'OR')
+        bes = next(item for item in oregon['agencies'] if item['name'] == agency)
+        live = {row['code']: row for category in bes['categories'] for row in category['records']}
+        package = ROOT / bsp.INDEX_PATH
+        raw = {row['code']: row for row in json.loads(package.read_text()) if row['agency'] == agency}
+        expected = {f'SW-{number}' for number in range(300, 325)} - {'SW-302', 'SW-304', 'SW-305'}
+        series = {row['code']: row for row in live.values()
+                  if row.get('cad', {}).get('qa', {}).get('profile') == 'portland-sw300-issued-v1'}
+        self.assertEqual(set(series), expected)
+        for code, row in series.items():
+            for field in ('title', 'edition', 'pdf', 'sheetHash', 'sheetBytes'):
+                self.assertEqual(row[field], raw[code][field])
+            for field in ('url', 'sha256', 'bytes', 'version', 'insunits', 'insbase'):
+                self.assertEqual(row['cad'][field], raw[code]['cad'][field])
+            qa = row['cad']['qa']
+            self.assertEqual(qa['sheetContext']['parentPdfPage'], int(code[-3:]) - 298)
+            self.assertEqual(qa['sheetContext']['standaloneRasterMatchDpi'], 60)
+            self.assertTrue(qa['embeddedPreview']['nonblank'])
+            self.assertEqual(set(qa['nativeAutoCAD'].values()), {'NOT RUN'})
+            self.assertIn('Working DXF and full plot withheld.', row['cad']['exportHold'])
+        self.assertEqual(live['SW-302']['cad']['qa']['sheetContext']['parentPdfPage'], 4)
+        self.assertEqual(live['SW-304']['cad']['qa']['sheetContext']['standaloneRasterMatchDpi'], 100)
+        self.assertIn('cad', live['SW-305'])
+        with tempfile.TemporaryDirectory() as test_root:
+            folder = Path(test_root)
+            index = folder / package.name
+            index.write_text(json.dumps([raw['SW-300']]))
+            replacements = json.loads(package.with_name('west-portland-sw300-series.json').read_text())
+            replacement = next(row for row in replacements if row['code'] == 'SW-300')
+            (folder / 'west-portland-sw300-series.json').write_text(json.dumps([replacement, replacement]))
+            with self.assertRaisesRegex(ValueError, 'Duplicate replacement'):
+                bsp.load_index(index)
+            (folder / 'west-portland-sw300-series.json').write_text(json.dumps([replacement]))
+            (folder / 'west-portland-sw304.json').write_text(json.dumps(replacement))
+            with self.assertRaisesRegex(ValueError, 'Duplicate replacement'):
+                bsp.load_index(index)
 
     def test_state_pages_link_their_own_mutcd_reader(self):
         states = {state['code']: state for state in self.model['states']}
@@ -209,38 +385,33 @@ class StatePagesTests(unittest.TestCase):
 
     def test_markdown_generation_preserves_provenance_and_invents_no_urls(self):
         allowed_external = set()
-        for r in self.raw:
-            for key in ('url', 'pdf', 'sourceUrl', 'guide', 'amendments'):
-                val = r.get(key)
-                if isinstance(val, str) and val.startswith(('http://', 'https://')):
-                    allowed_external.add(val)
-            cad = r.get('cad')
-            if isinstance(cad, dict) and isinstance(cad.get('url'), str) and cad['url'].startswith(('http://', 'https://')):
-                allowed_external.add(cad['url'])
+        sources = list(self.raw)
         for name in (*bsp.SUPPLEMENT_NAMES, *bsp.ADDITIVE_NAMES):
             path = ROOT / bsp.INDEX_PATH.with_name(name)
-            if not path.is_file():
-                continue
-            payload = json.loads(path.read_text(encoding='utf-8'))
-            for r in payload if isinstance(payload, list) else [payload]:
-                for key in ('url', 'pdf', 'sourceUrl'):
-                    val = r.get(key)
-                    if isinstance(val, str) and val.startswith(('http://', 'https://')):
-                        allowed_external.add(val)
-                cad = r.get('cad')
-                if isinstance(cad, dict) and isinstance(cad.get('url'), str) and cad['url'].startswith(('http://', 'https://')):
-                    allowed_external.add(cad['url'])
-                hold = r.get('referenceHold')
-                if isinstance(hold, dict):
-                    for link in hold.get('links') or []:
-                        if isinstance(link, dict) and isinstance(link.get('url'), str) and link['url'].startswith(('http://', 'https://')):
-                            allowed_external.add(link['url'])
+            if path.is_file():
+                payload = json.loads(path.read_text(encoding='utf-8'))
+                sources.extend(payload if isinstance(payload, list) else [payload])
+        for record in sources:
+            candidates = [
+                *(record.get(key) for key in ('url', 'pdf', 'sourceUrl', 'guide', 'amendments')),
+                (record.get('cad') or {}).get('url'),
+                *(link['url'] for link in record.get('sourceLinks', [])),
+                *(link['url'] for link in (record.get('referenceHold') or {}).get('links', [])),
+            ]
+            pdf = record.get('pdf')
+            if isinstance(pdf, str):
+                for member in record.get('members', []):
+                    page = member.get('page')
+                    if type(page) is int and page > 0:
+                        candidates.append(f'{urldefrag(pdf).url}#page={page}')
+            allowed_external.update(val for val in candidates if isinstance(val, str) and
+                                    val.startswith(('http://', 'https://')))
 
         with tempfile.TemporaryDirectory(prefix='sds-state-md-') as tmp:
             docs_root = Path(tmp)
             bsp.build_markdown(docs_root, ROOT / bsp.INDEX_PATH)
             md_files = sorted((docs_root / 'states').rglob('*.md'))
-            self.assertEqual(len(md_files), 87)
+            self.assertEqual(len(md_files), 91)
             self.assertTrue((docs_root / 'states/index.md').is_file())
             self.assertTrue((docs_root / 'states/california/index.md').is_file())
             self.assertTrue((docs_root / 'states/washington/index.md').is_file())
@@ -250,6 +421,39 @@ class StatePagesTests(unittest.TestCase):
             ca_text = (docs_root / 'states/california/index.md').read_text(encoding='utf-8')
             for la_route in ('/regions/ladot/', '/regions/la-boe/', '/boe/street-design/', '/cities/', '/ca-mutcd/', '/caltrans/standard-plans-2026/'):
                 self.assertIn(f'href="{la_route}"', ca_text)
+
+            sbmwd = (docs_root / 'states/california/city-of-san-bernardino-municipal-water-department/index.md').read_text(encoding='utf-8')
+            self.assertIn('W6.3-1', sbmwd)
+            self.assertIn('W6.3-2', sbmwd)
+            self.assertEqual(sbmwd.count('Working DXF and full plot withheld.'), 2)
+            self.assertEqual(sbmwd.count('Cited drawings (1)'), 2)
+            self.assertIn('Companion sheet 1 of 2', sbmwd)
+            self.assertIn('Companion sheet 2 of 2', sbmwd)
+            self.assertIn('/1030/W63--Sheet-1-of-2-Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-PDF#page=1', sbmwd)
+            self.assertIn('/922/W63-Sheet-2-of-2--Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-PDF#page=1', sbmwd)
+            self.assertIn('/1031/W63--Sheet-1-of-2-Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-DWG', sbmwd)
+            self.assertIn('/923/W63--Sheet-2-of-2-Blue-Dot-Pavement-Markers-and-Fire-Hydrant-Marking-DWG', sbmwd)
+
+
+            sherwood = (docs_root / 'states/oregon/city-of-sherwood/index.md').read_text(encoding='utf-8')
+            self.assertEqual(sherwood.count('<td class="col-code">S-3</td>'), 1)
+            self.assertIn('Archive contents (1 drawings)', sherwood)
+            self.assertIn('Issued PDF in ZIP <code>Sign and Striping v_2024.10.29/S-3 Striping Details l_2016.pdf</code>', sherwood)
+            self.assertIn('Sign and Striping v_2024.10.29/S-3 Striping Details l_2016.dwg', sherwood)
+            self.assertIn('S-4 Striping Details ll_2016.pdf in the same ZIP folder', sherwood)
+            self.assertIn('SW-Sunset-Pavement-Rehab-Bid-Plans.pdf#page=6', sherwood)
+            self.assertIn('2026-ADA-Ramps-Bid-Plans.pdf#page=7', sherwood)
+            self.assertIn('Working DXF withheld', sherwood)
+            self.assertNotIn('S-2', sherwood)
+            lidi = (docs_root / 'states/california/monterey-stormwater-education-alliance/index.md').read_text(encoding='utf-8')
+            self.assertIn('Archive contents (1 drawings)', lidi)
+            self.assertIn('120 — Curb Cut Inlet for Planters</a>', lidi)
+            self.assertIn('LIDI-Details_V.2016-06-23.pdf#page=18', lidi)
+            self.assertIn('Complete 29-page PDF', lidi)
+            self.assertIn('LIDI-Details_V.2016-06-23.pdf#page=17', lidi)
+            self.assertIn('LIDI-Details_V.2016-06-23.pdf#page=19', lidi)
+            self.assertIn('LIDI-Details_2016.06.06.dwg', lidi)
+            self.assertIn('The CAD evidence covers detail 120 only.', lidi)
 
             # Spot-check Des Moines contextNote, ODOT DGN, Seattle archive members & amendments, Oakland & Sacramento PDFs.
             dm = (docs_root / 'states/washington/city-of-des-moines/index.md').read_text(encoding='utf-8')
@@ -261,6 +465,19 @@ class StatePagesTests(unittest.TestCase):
             seattle = (docs_root / 'states/washington/city-of-seattle/index.md').read_text(encoding='utf-8')
             self.assertIn('Amendment summary', seattle)
             self.assertIn('Archive contents (', seattle)
+            self.assertIn('Archive contents (35 drawings)', seattle)
+            self.assertIn('2023-Standard-Plans.pdf#page=251', seattle)
+            self.assertIn('525 — RECTANGULAR RAPID FLASHING BEACON</a>', seattle)
+            self.assertIn('421 — SIDEWALK WITH MONOLITHIC CURB</a>', seattle)
+            self.assertIn('Archive contents (4 drawings)', seattle)
+            self.assertIn('2023-Standard-Plans.pdf#page=202', seattle)
+            for code, page, current in (('422a', 203, 209), ('422d', 206, 212), ('422e', 207, 213)):
+                self.assertIn(f'{code} — CURB RAMP DETAILS</a>', seattle)
+                self.assertIn(f'2023-Standard-Plans.pdf#page={page}', seattle)
+                self.assertIn(f'2026-Standard-Plans.pdf#page={current}', seattle)
+            self.assertIn('2026-Standard-Plans.pdf#page=208', seattle)
+            self.assertIn('400 Series/421 SIDEWALK WITH MONOLITHIC CURB.dwg', seattle)
+            self.assertIn('City ZIP source', seattle)
             wsdot = (docs_root / 'states/washington/wsdot/index.md').read_text(encoding='utf-8')
             self.assertIn('G-25.10-05', wsdot)
             self.assertIn('g25.10-05_e.dwg', wsdot)
@@ -289,13 +506,39 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn('Native MicroStation open, display, edit, plot and save/reopen are NOT RUN', wsdot)
             oakland = (docs_root / 'states/california/oakland/index.md').read_text(encoding='utf-8')
             self.assertIn('>PDF<', oakland)
+            self.assertEqual(oakland.count('<td class="col-code">GSI 2025</td>'), 1)
+            for text in ('GI-8 — Bioretention Area: With Bike Lane Plan View',
+                         'app-f-gsi-details_10242025_final.pdf#page=13',
+                         'cad-files_final-gsi-details_10242025.zip',
+                         'GI-8_Bioretention Bike Lane Plan View.dwg',
+                         'Archive contents (19 drawings)', 'app-f-gsi-details_10242025_final.pdf#page=19',
+                         '<div class="state-note">NOT FOR CONSTRUCTION.', 'posted Appendix F is an electronic duplicate',
+                         'Engineering Design Manager approval line and revision date is blank',
+                         'directs readers to Contract Administration for the signed City standards set'):
+                self.assertIn(text, oakland)
             sacramento = (docs_root / 'states/california/city-of-sacramento/index.md').read_text(encoding='utf-8')
             self.assertIn('March 2025', sacramento)
+            medford = (docs_root / 'states/oregon/city-of-medford/index.md').read_text(encoding='utf-8')
+            self.assertEqual(medford.count('<td class="col-code">CD972</td>'), 1)
+            for text in ('Archive contents (1 drawings)', '2022 CAD/CD972.dwg', 'cd972_1.pdf#page=1',
+                         'standard-drawings-cad-1.zip', 'This record indexes only CD972', 'Working DXF withheld',
+                         'declares feet and a 0, 0, 0 insertion base', 'issue on September 27, 2005',
+                         'City Standard Drawings · revised January 2022'):
+                self.assertIn(text, medford)
+            self.assertNotIn('CD973', medford)
             dublin = (docs_root / 'states/california/city-of-dublin/index.md').read_text(encoding='utf-8')
             self.assertIn('GSI-2D', dublin)
             self.assertIn('metadata incorrectly names GSI-9', dublin)
             self.assertIn('Working DXF withheld.', dublin)
             self.assertIn('native AutoCAD insertion, scale, plot, save/reopen and round-trip are NOT RUN', dublin)
+            self.assertEqual(dublin.count('<td class="col-code">CD-805</td>'), 1)
+            for text in (
+                '/20939/CD-805_Pothole-Detail#page=1', '/20938/CD-805_Pothole-Detail',
+                'May 16, 2019', '6 in. diameter callout spans 20 model units',
+                'separate CD-837 index entry', 'CD-XXX',
+                'Working DXF, full plot and native AutoCAD acceptance remain open',
+            ):
+                self.assertIn(text, dublin)
             beaverton = (docs_root / 'states/oregon/city-of-beaverton/index.md').read_text(encoding='utf-8')
             self.assertEqual(beaverton.count('<td class="col-code">2086</td>'), 1)
             for text in (
@@ -369,8 +612,8 @@ class StatePagesTests(unittest.TestCase):
                 written[rel] = data
 
             result = bsp.publish_targeted(ROOT, dist, write)
-            self.assertEqual(result['pages_written'], 87)
-            self.assertEqual(result['total_records'], 7514)
+            self.assertEqual(result['pages_written'], 91)
+            self.assertEqual(result['total_records'], 7537)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.
@@ -393,7 +636,7 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn('href="/states/washington/city-of-seattle/"', regions_html)
             self.assertIn('href="/states/oregon/pbot/"', regions_html)
 
-            # Verify heading hierarchy (exactly one h1, never skips heading levels) on all 87 state pages.
+            # Verify heading hierarchy (exactly one h1, never skips heading levels) on all 91 state pages.
             for page in sorted((dist / 'states').rglob('index.html')):
                 text = page.read_text(encoding='utf-8')
                 main = re.search(r'<main.*?</main>', text, re.S)
@@ -407,15 +650,17 @@ class StatePagesTests(unittest.TestCase):
                 self.assertIn('data-pagefind-body', text)
                 self.assertIn(bsp.STATES_MARKER, text)
 
-            # Verify search-catalog.json preserved baseline index 0 and appended all 87 state/agency routes.
+            # Verify search-catalog.json preserved baseline index 0 and appended all 91 state/agency routes.
             merged = json.loads((dist / 'data/search-catalog.json').read_text(encoding='utf-8'))
             self.assertEqual(merged[0], baseline_catalog[0])
-            self.assertEqual(len(merged), 1 + 87)
+            self.assertEqual(len(merged), 1 + 91)
             urls = {row[0] for row in merged}
             self.assertIn('/states/washington/city-of-seattle/', urls)
             self.assertIn('/states/oregon/pbot/', urls)
             self.assertIn('/states/california/oakland/', urls)
             self.assertIn('/states/california/city-of-sacramento/', urls)
+            self.assertIn('/states/california/monterey-stormwater-education-alliance/', urls)
+            self.assertIn('/states/california/city-of-san-bernardino-municipal-water-department/', urls)
             self.assertIn('/states/california/stanford-university/', urls)
 
 

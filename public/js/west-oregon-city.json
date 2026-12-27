@@ -21,14 +21,14 @@
     "pdf": "https://orcity.org/DocumentCenter/View/16173/OC500---ENTIRE-SERIES---Street-Standard-Drawings",
     "sheetHash": "0f1913778be1a26b4b170f61ae1c6665b8196e02ac704dfc493b80f297cd5227",
     "sheetBytes": 4751912,
-    "contextNote": "The official City ZIP contains 139 DWGs. SDS indexed OC508 and OC510, revision 2. The issued 48-page OC500 PDF supplies sheet context on pages 12 and 14, respectively. Full plot, working DXF and native AutoCAD acceptance remain open for both.",
+    "contextNote": "The official City ZIP contains 139 DWGs. SDS indexed six original drawings. The 48-page OC500 Street Standard Drawings collection pairs the OC508 sidewalk and OC510 curb details with issued pages 12 and 14, and the OC521–OC524 street sign set with pages 24–27. Full plot, working DXF and native AutoCAD acceptance remain open for all six.",
     "cad": {
       "format": "ZIP",
       "url": "https://orcity.org/DocumentCenter/View/3230/City-Design-Details---AutoCAD-Format-ZIP",
       "sha256": "a513011731b3b981af791ce5b96676da02a6d5c049157cd9e5b77c82cb755266",
       "bytes": 39676130,
       "version": "AC1032",
-      "note": "Two verified original City DWG members in this unchanged archive. Use their issued OC500 PDF pages for sheet context.",
+      "note": "Six verified original City DWG members in this unchanged archive. Use their issued OC500 PDF pages for sheet context.",
       "nativeFormats": [
         "DWG"
       ]
@@ -270,6 +270,899 @@
             "restartRepeatInsertion": "NOT RUN"
           }
         }
+      },
+      {
+        "code": "OC521",
+        "title": "Street Name Sign with 4-inch Lettering for 25 MPH or Less Speed Limits",
+        "member": [
+          "5 - STREET/OC521_R1.dwg"
+        ],
+        "page": 24,
+        "date": "July 14, 2025",
+        "spec": "Revision 1 · full sheet · NTS",
+        "sheetNote": "Barclay Ave example with a 6-inch panel profile, 4-inch uppercase and 3-inch lowercase lettering, and a 24-inch minimum panel length. See OC523 for mounting hardware.",
+        "sha256": "31a5ea6fc29b9ede2f7a2348e7215194b8e43b589515e5c2d40269b3a598a3d2",
+        "bytes": 165572,
+        "version": "AC1032",
+        "insunits": 2,
+        "insbase": [
+          -0.3838733604632463,
+          9.028906609815769,
+          0.0
+        ],
+        "exportHold": "Working DXF and full plot withheld. The LibreDWG conversion needed 307 subsequent audit fixes, the independent reader failed, and the diagnostic differs from the issued sheet. Use the original City DWG with the paired issued PDF. Verify insertion units, scale and plot in native AutoCAD. Production lettering is held for City coordination.",
+        "contextNote": "The standalone City sheet matches OC500 page 24. The title block shows revision 1, JUL ’25 and NTS. Model space contains the composing geometry. Layout1 contains one viewport. The DWG header declares feet with a nonzero insertion base. The diagnostic plot retains the sign outline and dimension table but uses lighter sample lettering with altered spacing, reflows the notes, and omits the City logo. Chromium verified byte-exact original DWG recovery and the embedded navigation thumbnail. Native AutoCAD insertion and plot are NOT RUN. The issued detail specifies Series B. The source STREETSIGN style references framd.ttf, which the City ZIP omits. Hold lettering substitution and fabrication presets pending agency confirmation.",
+        "qa": {
+          "profile": "oregon-city-oc521-r1-v1",
+          "modelRecords": 85,
+          "paperRecords": 5,
+          "layerCount": 17,
+          "blockDefinitionCount": 8,
+          "modelEntityTypes": {
+            "ARC": 12,
+            "DIMENSION": 7,
+            "IMAGE": 1,
+            "INSERT": 2,
+            "LINE": 28,
+            "LWPOLYLINE": 4,
+            "MTEXT": 6,
+            "POINT": 2,
+            "TEXT": 23
+          },
+          "paperLayouts": {
+            "Layout1": {
+              "TEXT": 4,
+              "VIEWPORT": 1
+            }
+          },
+          "sheetContext": {
+            "publishedPdf": "one-page issued PDF · OC500 page 24 of 48",
+            "publishedPdfUrl": "https://orcity.org/DocumentCenter/View/16195/OC521---Street-Name-Sign-with-4-inch-Lettering-for-25-MPH-or-Less-Speed-Limits",
+            "publishedPdfSha256": "9fd25da15d56e608718848a6b3777868dba90315b33e89c3f0f24539b702b3e0",
+            "publishedPdfBytes": 79457,
+            "parentPdfPage": 24,
+            "parentPdfPageMatch": "PASS_RENDERED_PAGE_PARITY",
+            "parentPdfPageRender": {
+              "sha256": "fee93a6f9067590b602c822616219ddb856aeb9692e801333399e31f8939e13d",
+              "width": 918,
+              "height": 1188,
+              "dpi": 108
+            },
+            "drawingSpace": "model",
+            "completePublishedApprovalTitleBlock": false,
+            "pairedPdfRequired": true,
+            "insertionReady": false,
+            "notToScale": true,
+            "use": "sign face",
+            "companionDrawings": [
+              "OC523",
+              "OC524"
+            ],
+            "modelExtents": {
+              "minimum": [
+                -0.104264168,
+                -11.720772025,
+                0.0
+              ],
+              "maximum": [
+                95.958666233,
+                0.200058939,
+                0.0
+              ],
+              "units": "feet"
+            },
+            "modelHeaderExtents": {
+              "minimum": [
+                87.805928314,
+                -11.721404325,
+                -0.001525821
+              ],
+              "maximum": [
+                95.961594882,
+                -1.080572084,
+                3.5e-08
+              ],
+              "units": "feet"
+            },
+            "paperSize": "Letter",
+            "paperViewports": [
+              {
+                "id": 1,
+                "center": [
+                  8.971679313,
+                  6.048977433,
+                  0.0
+                ],
+                "wh": [
+                  36.66343325648565,
+                  16.93510742321421
+                ],
+                "model_target": [
+                  0,
+                  0,
+                  0
+                ],
+                "view_height": 16.93510742321421
+              }
+            ],
+            "revision": 1,
+            "paperStoredExtents": {
+              "minimum": [
+                0.083846994,
+                0.11347489,
+                0.0
+              ],
+              "maximum": [
+                7.923846994,
+                10.45347489,
+                0.0
+              ]
+            }
+          },
+          "dependencies": {
+            "xrefs": [],
+            "images": [
+              {
+                "path": "..\\..\\..\\Logos\\coc_logoINVERTED-K.jpg",
+                "status": "MISSING_EXTERNAL"
+              }
+            ],
+            "fonts": [
+              {
+                "style": "STREETSIGN",
+                "file": "framd.ttf",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ROMANS",
+                "file": "romans.shx",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ARIAL-BOLD",
+                "file": "arialbd.ttf",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ARIAL",
+                "file": "arial.ttf",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "STANDARD",
+                "file": "simplex.shx",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ARCH",
+                "file": "ARCH.shx",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              }
+            ],
+            "plot": [
+              {
+                "type": "plotter",
+                "file": "Adobe PDF.pc3",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              }
+            ]
+          },
+          "embeddedPreview": {
+            "format": "PNG",
+            "width": 256,
+            "height": 133,
+            "bytes": 1744,
+            "sha256": "748e8cfd99452542b48ff93f450620bf094beef9896324a20c1cb174bb82adb3",
+            "nonblank": true,
+            "status": "NAVIGATION_ONLY"
+          },
+          "headlessInspection": {
+            "status": "PASS_NON_NATIVE",
+            "decoder": "GNU LibreDWG through fp-cad-convert",
+            "auditErrors": 0,
+            "auditFixes": 307,
+            "diagnosticCount": 627
+          },
+          "independentReader": {
+            "name": "libdxfrw",
+            "status": "FAIL",
+            "message": "Conversion failed"
+          },
+          "inspectionDxf": {
+            "outputDxfVersion": "AC1032",
+            "outputBytes": 402131,
+            "sha256": "8dd86a9bf91e303937c5331f7d8ac2f7307e06814e6603ee9695dd8280c2d565",
+            "auditErrors": 0,
+            "auditFixes": 307,
+            "published": false
+          },
+          "browser": {
+            "preview": "PASS_THUMBNAIL_ONLY",
+            "export": "WITHHELD",
+            "downloadMatch": "PASS_EXACT_ORIGINAL_BYTES",
+            "mismatchRejection": "PASS_ONE_BYTE_MUTATION"
+          },
+          "nativeAutoCAD": {
+            "open": "NOT RUN",
+            "insertion": "NOT RUN",
+            "scaleCheck": "NOT RUN",
+            "layerEditability": "NOT RUN",
+            "missingReferenceResolution": "NOT RUN",
+            "plot": "NOT RUN",
+            "saveReopen": "NOT RUN",
+            "roundTrip": "NOT RUN",
+            "restartRepeatInsertion": "NOT RUN"
+          },
+          "lettering": {
+            "status": "COORDINATION_REQUIRED",
+            "issuedSeries": "B",
+            "dwgStyle": "STREETSIGN",
+            "dwgFont": "framd.ttf",
+            "sampleText": "Barclay Ave",
+            "uppercaseInches": 4,
+            "lowercaseInches": 3,
+            "productionPreset": "WITHHELD"
+          }
+        }
+      },
+      {
+        "code": "OC522",
+        "title": "Street Name Sign with 6-inch Lettering for 30–40 MPH Speed Limits",
+        "member": [
+          "5 - STREET/OC522_R1.dwg"
+        ],
+        "page": 25,
+        "date": "July 14, 2025",
+        "spec": "Revision 1 · full sheet · NTS",
+        "sheetNote": "Molalla Ave example with a 9-inch panel profile, 6-inch uppercase and 4½-inch lowercase lettering, and a 24-inch minimum panel length. See OC523 for mounting hardware.",
+        "sha256": "542b31c7fea6b939c13788265fd1e79a20efb47d7c96beebde783e33a0aabffc",
+        "bytes": 167749,
+        "version": "AC1032",
+        "insunits": 2,
+        "insbase": [
+          -0.3838733604632463,
+          9.028906609815769,
+          0.0
+        ],
+        "exportHold": "Working DXF and full plot withheld. The LibreDWG conversion needed 307 subsequent audit fixes, the independent reader failed, and the diagnostic differs from the issued sheet. Use the original City DWG with the paired issued PDF. Verify insertion units, scale and plot in native AutoCAD. Automatic speed selection and production lettering are held for City coordination.",
+        "contextNote": "The standalone City sheet matches OC500 page 25. The title block shows revision 1, JUL ’25 and NTS. Model space contains the composing geometry. Layout1 contains one viewport. The DWG header declares feet with a nonzero insertion base. The diagnostic plot retains the sign outline and dimension table but uses lighter sample lettering with altered spacing, changes note line breaks, and omits the City logo. Chromium verified byte-exact original DWG recovery and the embedded navigation thumbnail. Native AutoCAD insertion and plot are NOT RUN. The issued detail specifies Series B. The source STREETSIGN style references framd.ttf, which the City ZIP omits. Hold lettering substitution and fabrication presets pending agency confirmation. The title identifies 30–40 mph and note 1 identifies 30 mph or greater. Hold automatic speed selection pending City clarification.",
+        "qa": {
+          "profile": "oregon-city-oc522-r1-v1",
+          "modelRecords": 85,
+          "paperRecords": 5,
+          "layerCount": 21,
+          "blockDefinitionCount": 11,
+          "modelEntityTypes": {
+            "ARC": 12,
+            "DIMENSION": 7,
+            "IMAGE": 1,
+            "INSERT": 2,
+            "LINE": 28,
+            "LWPOLYLINE": 4,
+            "MTEXT": 7,
+            "POINT": 2,
+            "TEXT": 22
+          },
+          "paperLayouts": {
+            "Layout1": {
+              "TEXT": 4,
+              "VIEWPORT": 1
+            }
+          },
+          "sheetContext": {
+            "publishedPdf": "one-page issued PDF · OC500 page 25 of 48",
+            "publishedPdfUrl": "https://orcity.org/DocumentCenter/View/16196/OC522---Street-Name-Sign-with-6-inch-Lettering-for-30-40-MPH-Speed-Limits",
+            "publishedPdfSha256": "34294d3ae42b2f406c8a116cc741d81382ed8d3cb063cf9f10cfc4f33ba25368",
+            "publishedPdfBytes": 79565,
+            "parentPdfPage": 25,
+            "parentPdfPageMatch": "PASS_RENDERED_PAGE_PARITY",
+            "parentPdfPageRender": {
+              "sha256": "bf99b6a85410afa0a887c6b2b0f3626fff25d35839d8b09b322ba6b6c2681233",
+              "width": 918,
+              "height": 1188,
+              "dpi": 108
+            },
+            "drawingSpace": "model",
+            "completePublishedApprovalTitleBlock": false,
+            "pairedPdfRequired": true,
+            "insertionReady": false,
+            "notToScale": true,
+            "use": "sign face",
+            "companionDrawings": [
+              "OC523",
+              "OC524"
+            ],
+            "modelExtents": {
+              "minimum": [
+                -0.104264168,
+                -16.555567891,
+                0.0
+              ],
+              "maximum": [
+                103.319417525,
+                0.200058939,
+                0.0
+              ],
+              "units": "feet"
+            },
+            "modelHeaderExtents": {
+              "minimum": [
+                95.171914981,
+                -16.556347725,
+                -0.001525821
+              ],
+              "maximum": [
+                103.322570824,
+                -5.916643307,
+                3.5e-08
+              ],
+              "units": "feet"
+            },
+            "paperSize": "Letter",
+            "paperViewports": [
+              {
+                "id": 1,
+                "center": [
+                  4.003846808,
+                  6.941668954,
+                  0.0
+                ],
+                "wh": [
+                  26.80191018105265,
+                  13.98289258987028
+                ],
+                "model_target": [
+                  0,
+                  0,
+                  0
+                ],
+                "view_height": 13.98289258987028
+              }
+            ],
+            "revision": 1,
+            "paperStoredExtentsStatus": "UNSET_SENTINEL"
+          },
+          "dependencies": {
+            "xrefs": [],
+            "images": [
+              {
+                "path": "..\\..\\..\\Logos\\coc_logoINVERTED-K.jpg",
+                "status": "MISSING_EXTERNAL"
+              }
+            ],
+            "fonts": [
+              {
+                "style": "STREETSIGN",
+                "file": "framd.ttf",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ROMANS",
+                "file": "romans.shx",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ARIAL-BOLD",
+                "file": "arialbd.ttf",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ARIAL",
+                "file": "arial.ttf",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "STANDARD",
+                "file": "simplex.shx",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ARCH",
+                "file": "ARCH.shx",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              }
+            ],
+            "plot": [
+              {
+                "type": "plotter",
+                "file": "Adobe PDF.pc3",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              }
+            ]
+          },
+          "embeddedPreview": {
+            "format": "PNG",
+            "width": 256,
+            "height": 133,
+            "bytes": 1715,
+            "sha256": "fccfd698f6da424d2ed29a3aef34ea95a4fc9c154bc1180f6258a115fdb0470e",
+            "nonblank": true,
+            "status": "NAVIGATION_ONLY"
+          },
+          "headlessInspection": {
+            "status": "PASS_NON_NATIVE",
+            "decoder": "GNU LibreDWG through fp-cad-convert",
+            "auditErrors": 0,
+            "auditFixes": 307,
+            "diagnosticCount": 627
+          },
+          "independentReader": {
+            "name": "libdxfrw",
+            "status": "FAIL",
+            "message": "Conversion failed"
+          },
+          "inspectionDxf": {
+            "outputDxfVersion": "AC1032",
+            "outputBytes": 414688,
+            "sha256": "f6fab6e9f266e635add59356ee563af9faef242ce1a2babfc1afd8b079ea4da9",
+            "auditErrors": 0,
+            "auditFixes": 307,
+            "published": false
+          },
+          "browser": {
+            "preview": "PASS_THUMBNAIL_ONLY",
+            "export": "WITHHELD",
+            "downloadMatch": "PASS_EXACT_ORIGINAL_BYTES",
+            "mismatchRejection": "PASS_ONE_BYTE_MUTATION"
+          },
+          "nativeAutoCAD": {
+            "open": "NOT RUN",
+            "insertion": "NOT RUN",
+            "scaleCheck": "NOT RUN",
+            "layerEditability": "NOT RUN",
+            "missingReferenceResolution": "NOT RUN",
+            "plot": "NOT RUN",
+            "saveReopen": "NOT RUN",
+            "roundTrip": "NOT RUN",
+            "restartRepeatInsertion": "NOT RUN"
+          },
+          "lettering": {
+            "status": "COORDINATION_REQUIRED",
+            "issuedSeries": "B",
+            "dwgStyle": "STREETSIGN",
+            "dwgFont": "framd.ttf",
+            "sampleText": "Molalla Ave",
+            "uppercaseInches": 6,
+            "lowercaseInches": 4.5,
+            "productionPreset": "WITHHELD"
+          },
+          "speedApplicability": {
+            "status": "COORDINATION_REQUIRED",
+            "title": "30–40 mph",
+            "note1": "30 mph or greater",
+            "automaticSelection": "WITHHELD"
+          }
+        }
+      },
+      {
+        "code": "OC523",
+        "title": "Typical Sign Assembly and Mounting Hardware",
+        "member": [
+          "5 - STREET/OC523.dwg"
+        ],
+        "page": 26,
+        "date": "January 6, 2023",
+        "spec": "Assembly detail · full sheet · NTS",
+        "sheetNote": "Assembly reference with post and socket, separate anchors for concrete and for earth or asphalt, and post-cap and crosspiece details for both lettering sizes.",
+        "sha256": "46de5edc2a3c70f91e7056eb782668e7351ba4ba2f81860d059f61e3ce73a999",
+        "bytes": 194924,
+        "version": "AC1032",
+        "insunits": 0,
+        "insbase": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "exportHold": "Working DXF and full plot withheld. The LibreDWG conversion needed 316 subsequent audit fixes, the independent reader failed, and the diagnostic differs from the issued sheet. Use the original City DWG with the paired issued PDF. Verify insertion units, scale and plot in native AutoCAD.",
+        "contextNote": "The standalone City sheet matches OC500 page 26. The title block shows JAN ’23, with the revision box blank and NTS. Model space contains the composing geometry. Layout1 contains one viewport. The DWG header is unitless with a zero insertion base. The diagnostic model view retains the assembly geometry but shows literal underline markup in ground-level labels, changes lettering and note line breaks, and omits the City logo. The diagnostic Layout1 plot is blank. Chromium verified byte-exact original DWG recovery and the embedded navigation thumbnail. Native AutoCAD insertion and plot are NOT RUN.",
+        "qa": {
+          "profile": "oregon-city-oc523-v1",
+          "modelRecords": 541,
+          "paperRecords": 6,
+          "layerCount": 19,
+          "blockDefinitionCount": 3,
+          "modelEntityTypes": {
+            "ARC": 28,
+            "CIRCLE": 2,
+            "DIMENSION": 2,
+            "ELLIPSE": 22,
+            "HATCH": 8,
+            "IMAGE": 1,
+            "LEADER": 18,
+            "LINE": 188,
+            "LWPOLYLINE": 151,
+            "MTEXT": 23,
+            "POINT": 11,
+            "TEXT": 87
+          },
+          "paperLayouts": {
+            "Layout1": {
+              "INSERT": 1,
+              "TEXT": 4,
+              "VIEWPORT": 1
+            }
+          },
+          "sheetContext": {
+            "publishedPdf": "one-page issued PDF · OC500 page 26 of 48",
+            "publishedPdfUrl": "https://orcity.org/DocumentCenter/View/16197/OC523---Typical-Sign-Assembly-and-Mounting-Hardware",
+            "publishedPdfSha256": "5cde03a89926a6c3ebe909762217d1cbeaacc5044a30bbf4287d748011d1bdeb",
+            "publishedPdfBytes": 99451,
+            "parentPdfPage": 26,
+            "parentPdfPageMatch": "PASS_RENDERED_PAGE_PARITY",
+            "parentPdfPageRender": {
+              "sha256": "3e110bbdc5e07496eca42c2e36fdc1f214339b41e5993e16f1f81073747454d5",
+              "width": 918,
+              "height": 1188,
+              "dpi": 108
+            },
+            "drawingSpace": "model",
+            "completePublishedApprovalTitleBlock": false,
+            "pairedPdfRequired": true,
+            "insertionReady": false,
+            "notToScale": true,
+            "use": "installation detail",
+            "companionDrawings": [
+              "OC521",
+              "OC522",
+              "OC524"
+            ],
+            "modelExtents": {
+              "minimum": [
+                -3.296991283,
+                4.488036541,
+                0.0
+              ],
+              "maximum": [
+                56.815440903,
+                25.900417339,
+                0.0
+              ],
+              "units": "unitless"
+            },
+            "modelHeaderExtents": {
+              "minimum": [
+                -3.385077763,
+                15.205080378,
+                -1.178e-06
+              ],
+              "maximum": [
+                4.873784209,
+                25.971680835,
+                0.013825101
+              ],
+              "units": "unitless"
+            },
+            "paperSize": "Letter",
+            "paperViewports": [
+              {
+                "id": 1,
+                "center": [
+                  -2.963628997,
+                  10.763968752,
+                  0.0
+                ],
+                "wh": [
+                  67.04271980139977,
+                  26.68135945212873
+                ],
+                "model_target": [
+                  0,
+                  0,
+                  0
+                ],
+                "view_height": 26.68135945212873
+              }
+            ],
+            "revision": null,
+            "paperStoredExtents": {
+              "minimum": [
+                0.093365789,
+                0.186044492,
+                0.0
+              ],
+              "maximum": [
+                7.933365789,
+                10.526044492,
+                0.0
+              ]
+            }
+          },
+          "dependencies": {
+            "xrefs": [],
+            "images": [
+              {
+                "path": "..\\..\\..\\Logos\\coc_logoINVERTED-K.jpg",
+                "status": "MISSING_EXTERNAL"
+              }
+            ],
+            "fonts": [
+              {
+                "style": "ARIAL",
+                "file": "arial.ttf",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ROMANS",
+                "file": "ROMANS.SHX",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ARIAL-BOLD",
+                "file": "arialbd.ttf",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ARCH",
+                "file": "ARCH.shx",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              }
+            ],
+            "plot": [
+              {
+                "type": "plotter",
+                "file": "Adobe PDF.pc3",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "type": "plot style",
+                "file": "COBStandardDtl.ctb",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              }
+            ]
+          },
+          "embeddedPreview": {
+            "format": "PNG",
+            "width": 256,
+            "height": 133,
+            "bytes": 2139,
+            "sha256": "3233dceee3d7e8eeb306b2862b74be5643a9c036941f0d6e80fbc0d0b7d58940",
+            "nonblank": true,
+            "status": "NAVIGATION_ONLY"
+          },
+          "headlessInspection": {
+            "status": "PASS_NON_NATIVE",
+            "decoder": "GNU LibreDWG through fp-cad-convert",
+            "auditErrors": 0,
+            "auditFixes": 316,
+            "diagnosticCount": 627
+          },
+          "independentReader": {
+            "name": "libdxfrw",
+            "status": "FAIL",
+            "message": "Conversion failed"
+          },
+          "inspectionDxf": {
+            "outputDxfVersion": "AC1032",
+            "outputBytes": 540535,
+            "sha256": "964dca6dde0cc67e6a43f95de89abd4c1241ff84f1f8af10131257b7d6a3cd49",
+            "auditErrors": 0,
+            "auditFixes": 316,
+            "published": false
+          },
+          "browser": {
+            "preview": "PASS_THUMBNAIL_ONLY",
+            "export": "WITHHELD",
+            "downloadMatch": "PASS_EXACT_ORIGINAL_BYTES",
+            "mismatchRejection": "PASS_ONE_BYTE_MUTATION"
+          },
+          "nativeAutoCAD": {
+            "open": "NOT RUN",
+            "insertion": "NOT RUN",
+            "scaleCheck": "NOT RUN",
+            "layerEditability": "NOT RUN",
+            "missingReferenceResolution": "NOT RUN",
+            "plot": "NOT RUN",
+            "saveReopen": "NOT RUN",
+            "roundTrip": "NOT RUN",
+            "restartRepeatInsertion": "NOT RUN"
+          }
+        }
+      },
+      {
+        "code": "OC524",
+        "title": "Street Sign General Notes",
+        "member": [
+          "5 - STREET/OC524.dwg"
+        ],
+        "page": 27,
+        "date": "January 6, 2023",
+        "spec": "Companion general notes · full sheet · NTS",
+        "sheetNote": "Companion notes for the OC521–OC523 set cover street name approval, supplied materials, staking and locates, hardware, and abbreviated street suffixes.",
+        "sha256": "33f498ada1b951170a2b7bce7f55c1738f3eada2695e794154d8105e8da1b1a9",
+        "bytes": 160256,
+        "version": "AC1032",
+        "insunits": 0,
+        "insbase": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "exportHold": "Working DXF and full plot withheld. The LibreDWG conversion needed 319 subsequent audit fixes, the independent reader failed, and the diagnostic differs from the issued sheet. Use the original City DWG with the paired issued PDF. Verify insertion units, scale and plot in native AutoCAD.",
+        "contextNote": "The standalone City sheet matches OC500 page 27. The title block shows JAN ’23, with the revision box blank and NTS. Model space contains the composing geometry. Layout1 contains one viewport. The DWG header is unitless with a zero insertion base. The diagnostic model view omits the City logo and collapses the abbreviation columns with visible placeholder glyphs. The diagnostic Layout1 plot is blank. Chromium verified byte-exact original DWG recovery and the embedded navigation thumbnail. Native AutoCAD insertion and plot are NOT RUN.",
+        "qa": {
+          "profile": "oregon-city-oc524-v1",
+          "modelRecords": 94,
+          "paperRecords": 4,
+          "layerCount": 9,
+          "blockDefinitionCount": 1,
+          "modelEntityTypes": {
+            "IMAGE": 1,
+            "LINE": 7,
+            "LWPOLYLINE": 3,
+            "MTEXT": 5,
+            "TEXT": 78
+          },
+          "paperLayouts": {
+            "Layout1": {
+              "INSERT": 1,
+              "TEXT": 2,
+              "VIEWPORT": 1
+            }
+          },
+          "sheetContext": {
+            "publishedPdf": "one-page issued PDF · OC500 page 27 of 48",
+            "publishedPdfUrl": "https://orcity.org/DocumentCenter/View/16198/OC524---Street-Sign-General-Notes",
+            "publishedPdfSha256": "6da9af7789aeb9770f7b51dc5134e10f20e56cfdff410ca515e50259b9d5b132",
+            "publishedPdfBytes": 70394,
+            "parentPdfPage": 27,
+            "parentPdfPageMatch": "PASS_RENDERED_PAGE_PARITY",
+            "parentPdfPageRender": {
+              "sha256": "9da7eceab56047e5c1970ca33864be60e6b12ef82ed20d735282469f9ecc68cf",
+              "width": 918,
+              "height": 1188,
+              "dpi": 108
+            },
+            "drawingSpace": "model",
+            "completePublishedApprovalTitleBlock": false,
+            "pairedPdfRequired": true,
+            "insertionReady": false,
+            "notToScale": true,
+            "use": "companion general notes",
+            "companionDrawings": [
+              "OC521",
+              "OC522",
+              "OC523"
+            ],
+            "modelExtents": {
+              "minimum": [
+                -15.03080514,
+                -6.821403538,
+                0.0
+              ],
+              "maximum": [
+                56.815440903,
+                5.546401808,
+                0.0
+              ],
+              "units": "unitless"
+            },
+            "modelHeaderExtents": {
+              "minimum": [
+                -15.048456165,
+                -6.838858495,
+                -3.5e-08
+              ],
+              "maximum": [
+                -6.833239104,
+                3.857402947,
+                8.1e-08
+              ],
+              "units": "unitless"
+            },
+            "paperSize": "Letter",
+            "paperViewports": [
+              {
+                "id": 1,
+                "center": [
+                  4.013497646,
+                  5.355793849,
+                  0.0
+                ],
+                "wh": [
+                  26.80165263947581,
+                  10.66640091725542
+                ],
+                "model_target": [
+                  0,
+                  0,
+                  0
+                ],
+                "view_height": 10.66640091725542
+              }
+            ],
+            "revision": null,
+            "paperStoredExtentsStatus": "UNSET_SENTINEL"
+          },
+          "dependencies": {
+            "xrefs": [],
+            "images": [
+              {
+                "path": "J:\\Logos\\All OC Logos\\logos-b&w\\coc_logoINVERTED-K.jpg",
+                "status": "MISSING_EXTERNAL"
+              }
+            ],
+            "fonts": [
+              {
+                "style": "ARIAL",
+                "file": "arial.ttf",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ROMANS",
+                "file": "ROMANS.SHX",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "EBE-LD",
+                "file": "arial.ttf",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "style": "ARCH",
+                "file": "ARCH.shx",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              }
+            ],
+            "plot": [
+              {
+                "type": "plotter",
+                "file": "Adobe PDF.pc3",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              },
+              {
+                "type": "plot style",
+                "file": "COBStandardDtl.ctb",
+                "status": "UNBUNDLED_FROM_CITY_ZIP"
+              }
+            ]
+          },
+          "embeddedPreview": {
+            "format": "PNG",
+            "width": 256,
+            "height": 118,
+            "bytes": 1399,
+            "sha256": "cfad16e01da1b7bd0e7b76b340d381327bb08e5fe6a4515a6136f8ef7318aa2b",
+            "nonblank": true,
+            "status": "NAVIGATION_ONLY"
+          },
+          "headlessInspection": {
+            "status": "PASS_NON_NATIVE",
+            "decoder": "GNU LibreDWG through fp-cad-convert",
+            "auditErrors": 0,
+            "auditFixes": 319,
+            "diagnosticCount": 633
+          },
+          "independentReader": {
+            "name": "libdxfrw",
+            "status": "FAIL",
+            "message": "Conversion failed"
+          },
+          "inspectionDxf": {
+            "outputDxfVersion": "AC1032",
+            "outputBytes": 380574,
+            "sha256": "39111a263f06d4dbf3120457fb156c1f8f621a8fce1a8c84575071fa05d3efa0",
+            "auditErrors": 0,
+            "auditFixes": 319,
+            "published": false
+          },
+          "browser": {
+            "preview": "PASS_THUMBNAIL_ONLY",
+            "export": "WITHHELD",
+            "downloadMatch": "PASS_EXACT_ORIGINAL_BYTES",
+            "mismatchRejection": "PASS_ONE_BYTE_MUTATION"
+          },
+          "nativeAutoCAD": {
+            "open": "NOT RUN",
+            "insertion": "NOT RUN",
+            "scaleCheck": "NOT RUN",
+            "layerEditability": "NOT RUN",
+            "missingReferenceResolution": "NOT RUN",
+            "plot": "NOT RUN",
+            "saveReopen": "NOT RUN",
+            "roundTrip": "NOT RUN",
+            "restartRepeatInsertion": "NOT RUN"
+          }
+        }
       }
     ]
   },
@@ -317,5 +1210,171 @@
     "sheetHash": "26695a48980b1cedc1b6b71974e09cf9c552bf62d37b836d2531bde7803e3920",
     "sheetBytes": 80029,
     "contextNote": "The standalone City PDF visually matches OC500 page 14. Both show 510, Standard Curb and revision 2, JUL ’26. Standard curb cross-section with expansion and contraction joints, drainage weepholes, and catch-basin exposure. The original DWG is indexed separately in the City AutoCAD archive under 5 - STREET/OC510_R2.DWG."
+  },
+  {
+    "agency": "Oregon City",
+    "state": "OR",
+    "sourceUrl": "https://orcity.org/907/Design-Standards-Drawings",
+    "category": "Sign drawing",
+    "code": "OC521",
+    "title": "Street Name Sign with 4-inch Lettering for 25 MPH or Less Speed Limits",
+    "url": "https://orcity.org/DocumentCenter/View/16195/OC521---Street-Name-Sign-with-4-inch-Lettering-for-25-MPH-or-Less-Speed-Limits",
+    "format": "PDF",
+    "edition": "Street Standard Drawings · July 14, 2025 · Revision 1",
+    "keywords": [
+      "street name sign",
+      "Barclay Ave",
+      "25 mph or less",
+      "4-inch lettering",
+      "Series B"
+    ],
+    "region": "other",
+    "pdf": "https://orcity.org/DocumentCenter/View/16195/OC521---Street-Name-Sign-with-4-inch-Lettering-for-25-MPH-or-Less-Speed-Limits",
+    "sheetHash": "9fd25da15d56e608718848a6b3777868dba90315b33e89c3f0f24539b702b3e0",
+    "sheetBytes": 79457,
+    "contextNote": "The standalone issued sheet matches OC500 page 24 of 48. Barclay Ave example with a 6-inch panel profile, 4-inch uppercase and 3-inch lowercase lettering, and a 24-inch minimum panel length. See OC523 for mounting hardware. The original DWG is indexed in the City AutoCAD archive as 5 - STREET/OC521_R1.dwg.",
+    "sheetDependencies": [
+      {
+        "agency": "Oregon City",
+        "code": "OC500",
+        "role": "Ordered OC500 street standards and original City CAD archive"
+      },
+      {
+        "agency": "Oregon City",
+        "code": "OC523",
+        "role": "Mounting hardware and installation for both lettering sizes"
+      },
+      {
+        "agency": "Oregon City",
+        "code": "OC524",
+        "role": "Companion signing notes and street suffix abbreviations"
+      }
+    ],
+    "referenceHold": {
+      "status": "COORDINATION REQUIRED",
+      "title": "Series B specification and source font",
+      "text": "The issued sheet specifies Series B. The original street sign lettering uses the STREETSIGN style with the unbundled framd.ttf font. Hold automatic font substitution and fabrication presets pending City confirmation.",
+      "links": [
+        {
+          "label": "Issued OC500 page 24",
+          "url": "https://orcity.org/DocumentCenter/View/16173/OC500---ENTIRE-SERIES---Street-Standard-Drawings#page=24"
+        }
+      ]
+    }
+  },
+  {
+    "agency": "Oregon City",
+    "state": "OR",
+    "sourceUrl": "https://orcity.org/907/Design-Standards-Drawings",
+    "category": "Sign drawing",
+    "code": "OC522",
+    "title": "Street Name Sign with 6-inch Lettering for 30–40 MPH Speed Limits",
+    "url": "https://orcity.org/DocumentCenter/View/16196/OC522---Street-Name-Sign-with-6-inch-Lettering-for-30-40-MPH-Speed-Limits",
+    "format": "PDF",
+    "edition": "Street Standard Drawings · July 14, 2025 · Revision 1",
+    "keywords": [
+      "street name sign",
+      "Molalla Ave",
+      "30–40 mph",
+      "6-inch lettering",
+      "Series B"
+    ],
+    "region": "other",
+    "pdf": "https://orcity.org/DocumentCenter/View/16196/OC522---Street-Name-Sign-with-6-inch-Lettering-for-30-40-MPH-Speed-Limits",
+    "sheetHash": "34294d3ae42b2f406c8a116cc741d81382ed8d3cb063cf9f10cfc4f33ba25368",
+    "sheetBytes": 79565,
+    "contextNote": "The standalone issued sheet matches OC500 page 25 of 48. Molalla Ave example with a 9-inch panel profile, 6-inch uppercase and 4½-inch lowercase lettering, and a 24-inch minimum panel length. See OC523 for mounting hardware. The original DWG is indexed in the City AutoCAD archive as 5 - STREET/OC522_R1.dwg.",
+    "sheetDependencies": [
+      {
+        "agency": "Oregon City",
+        "code": "OC500",
+        "role": "Ordered OC500 street standards and original City CAD archive"
+      },
+      {
+        "agency": "Oregon City",
+        "code": "OC523",
+        "role": "Mounting hardware and installation for both lettering sizes"
+      },
+      {
+        "agency": "Oregon City",
+        "code": "OC524",
+        "role": "Companion signing notes and street suffix abbreviations"
+      }
+    ],
+    "referenceHold": {
+      "status": "COORDINATION REQUIRED",
+      "title": "Series B and speed applicability",
+      "text": "The issued sheet specifies Series B. The original street sign lettering uses the STREETSIGN style with the unbundled framd.ttf font. Hold automatic font substitution and fabrication presets pending City confirmation. The title states 30–40 mph and note 1 states 30 mph or greater. Hold automatic speed selection pending City clarification.",
+      "links": [
+        {
+          "label": "Issued OC500 page 25",
+          "url": "https://orcity.org/DocumentCenter/View/16173/OC500---ENTIRE-SERIES---Street-Standard-Drawings#page=25"
+        }
+      ]
+    }
+  },
+  {
+    "agency": "Oregon City",
+    "state": "OR",
+    "sourceUrl": "https://orcity.org/907/Design-Standards-Drawings",
+    "category": "Sign drawing",
+    "code": "OC523",
+    "title": "Typical Sign Assembly and Mounting Hardware",
+    "url": "https://orcity.org/DocumentCenter/View/16197/OC523---Typical-Sign-Assembly-and-Mounting-Hardware",
+    "format": "PDF",
+    "edition": "Street Standard Drawings · January 6, 2023",
+    "keywords": [
+      "street sign assembly",
+      "mounting hardware",
+      "post cap",
+      "crosspiece",
+      "anchor"
+    ],
+    "region": "other",
+    "pdf": "https://orcity.org/DocumentCenter/View/16197/OC523---Typical-Sign-Assembly-and-Mounting-Hardware",
+    "sheetHash": "5cde03a89926a6c3ebe909762217d1cbeaacc5044a30bbf4287d748011d1bdeb",
+    "sheetBytes": 99451,
+    "contextNote": "The standalone issued sheet matches OC500 page 26 of 48. Assembly reference with post and socket, separate anchors for concrete and for earth or asphalt, and post-cap and crosspiece details for both lettering sizes. The original DWG is indexed in the City AutoCAD archive as 5 - STREET/OC523.dwg.",
+    "sheetDependencies": [
+      {
+        "agency": "Oregon City",
+        "code": "OC500",
+        "role": "Ordered OC500 street standards and original City CAD archive"
+      }
+    ]
+  },
+  {
+    "agency": "Oregon City",
+    "state": "OR",
+    "sourceUrl": "https://orcity.org/907/Design-Standards-Drawings",
+    "category": "Sign drawing",
+    "code": "OC524",
+    "title": "Street Sign General Notes",
+    "url": "https://orcity.org/DocumentCenter/View/16198/OC524---Street-Sign-General-Notes",
+    "format": "PDF",
+    "edition": "Street Standard Drawings · January 6, 2023",
+    "keywords": [
+      "street sign",
+      "general signing notes",
+      "street suffix",
+      "abbreviations"
+    ],
+    "region": "other",
+    "pdf": "https://orcity.org/DocumentCenter/View/16198/OC524---Street-Sign-General-Notes",
+    "sheetHash": "6da9af7789aeb9770f7b51dc5134e10f20e56cfdff410ca515e50259b9d5b132",
+    "sheetBytes": 70394,
+    "contextNote": "The standalone issued sheet matches OC500 page 27 of 48. Companion notes for the OC521–OC523 set cover street name approval, supplied materials, staking and locates, hardware, and abbreviated street suffixes. The original DWG is indexed in the City AutoCAD archive as 5 - STREET/OC524.dwg.",
+    "sheetDependencies": [
+      {
+        "agency": "Oregon City",
+        "code": "OC500",
+        "role": "Ordered OC500 street standards and original City CAD archive"
+      },
+      {
+        "agency": "Oregon City",
+        "code": "OC523",
+        "role": "Mounting hardware and installation for both lettering sizes"
+      }
+    ]
   }
 ]

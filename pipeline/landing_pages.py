@@ -224,18 +224,29 @@ HUBS = {
       [('Crosswalks','/topics/crosswalks/'), ('Bikeways','/topics/bikeways/'),
        ('Signals','/topics/signals/'), ('Pavement markings','/markings/')]),
 }
+
+CAD_HUB_ACTION_ICONS = {
+    '/cad/#whole': '<path d="M15.5 3H6a2 2 0 0 0-2 2v12m13.5-12H8a2 2 0 0 0-2 2v12m12-12H10a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-7 5h6m-6 4h4"/>',
+    '/blocklab/': '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.5 8-4.5M12 12v9m-4-15.75 8 4.5v4.1"/>',
+}
+
+
 def enhance_hub_landings(root):
     for route,(kicker,heading,description,actions) in HUBS.items():
         page = root / route / 'index.md'
         if not page.is_file(): continue
         source = page.read_text()
         if 'sds-hub-intro' in source: continue
-        links = ''.join(f'<a href="{url}">{escape(label)} <span aria-hidden="true">↗</span></a>'
-                        for label,url in actions)
+        links = []
+        for label, url in actions:
+            icon = CAD_HUB_ACTION_ICONS.get(url) if route == 'cad' else None
+            marker = (f'<svg class="cad-hub-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{icon}</svg>'
+                      if icon else '<span aria-hidden="true">↗</span>')
+            links.append(f'<a href="{url}">{escape(label)} {marker}</a>')
         intro = (f'<section class="sds-hub-intro" aria-label="{escape(route)} starting points">'
                  f'<div><span class="sds-index">{escape(kicker)}</span>'
                  f'<h2>{escape(heading)}</h2><p>{escape(description)}</p></div>'
-                 f'<nav aria-label="Common tasks">{links}</nav></section>\n')
+                 '<nav aria-label="Common tasks">' + ''.join(links) + '</nav></section>\n')
         head,sep,body=source.partition('\n---\n')
         if sep: page.write_text(head+sep+'\n'+intro+body)
 

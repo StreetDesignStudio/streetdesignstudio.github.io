@@ -1,0 +1,251 @@
+{
+  "agency": "Portland Bureau of Environmental Services",
+  "state": "OR",
+  "category": "Standard plan",
+  "code": "SW-302",
+  "title": "Planter With Parking, 2.5 ft Step-Out",
+  "url": "https://www.portland.gov/bes/stormwater/documents/2025-green-street-typical-details-sw-300s/download#page=4",
+  "sourceUrl": "https://www.portland.gov/bes/stormwater/2025-stormwater-management-manual/design-details-and-cad-support-files",
+  "format": "PDF",
+  "edition": "2025 SWMM · effective March 1, 2025",
+  "keywords": [
+    "Oregon",
+    "Green Street",
+    "Portland BES stormwater",
+    "planter",
+    "parking",
+    "2.5 ft step-out",
+    "CAD",
+    "DWG",
+    "AutoCAD"
+  ],
+  "region": "nw",
+  "pdf": "https://www.portland.gov/bes/stormwater/documents/2025-green-street-typical-details-sw-300s/download#page=4",
+  "sheetHash": "3312420909998f2715bfac799eba501c269efaf8a23793e0c4f80257d89c3fc6",
+  "sheetBytes": 3122700,
+  "contextNote": "The issued SW-302 sheet is page 4 of the 26-page 2025 Green Street Typical Details. It contains the plan and section A-A for a parking-side planter with a 2.5 ft minimum step-out, plus the SW-302 title block, effective date and site-specific design notes. The City’s standalone SW-302 PDF link returns SW-301 Planter No Parking. Upload the complete parent PDF for file verification. The original DWG declares feet. The 2 ft 6 in plan callout spans 30 raw model units, the matching section callout spans approximately 29.334 raw units, and a 4 in wall-reveal callout spans 4 raw units. Treat the source as a sheet composition and verify geometry scale in native AutoCAD before insertion.",
+  "referenceHold": {
+    "status": "COORDINATION REQUIRED",
+    "title": "SW-302 standalone link serves SW-301",
+    "text": "The City’s PDF labeled SW-302 is byte-identical to its SW-301 Planter No Parking PDF. Use page 4 of the official 2025 Green Street Typical Details for SW-302.",
+    "links": [
+      {
+        "label": "Issued SW-302 · Parent page 4",
+        "url": "https://www.portland.gov/bes/stormwater/documents/2025-green-street-typical-details-sw-300s/download#page=4"
+      }
+    ]
+  },
+  "cad": {
+    "format": "DWG",
+    "url": "https://www.portland.gov/bes/stormwater/documents/sw-302-planter-parking-25ft-step-out-dwg/download",
+    "sha256": "79fe2d123d37835da490d4be6de81ef654d1d782ff153275e14728972e04cb07",
+    "bytes": 1434509,
+    "version": "AC1032",
+    "insunits": 2,
+    "insbase": [
+      0,
+      0,
+      0
+    ],
+    "note": "The exact City DWG is a full plan-and-section sheet composition. The feet header differs from displayed dimension scale. Hold 1:1 insertion until native AutoCAD verifies independently known distances, intended view scale and layer and object behavior.",
+    "exportHold": "Working DXF and full plot withheld. The one-reader diagnostic conversion required 596 audit fixes and the independent reader failed. The diagnostic layout retains the original plan, section and title block but changes hatching, solid shading, lineweights and note layout. Section labels overlap and the diagnostic did not use the source BES_HALF.ctb plot style. Use the original City DWG with the issued PDF on page 4 of the official parent.",
+    "qa": {
+      "profile": "portland-sw-302-v1",
+      "modelRecords": 532,
+      "paperRecords": 10,
+      "layerCount": 202,
+      "blockDefinitions": 111,
+      "paperLayouts": {
+        "SW-302": {
+          "VIEWPORT": 3,
+          "MTEXT": 4,
+          "INSERT": 3
+        }
+      },
+      "sheetContext": {
+        "publishedPdf": "2025 Green Street Typical Details · page 4 of 26 · 17 × 11 in",
+        "publishedPdfUrl": "https://www.portland.gov/bes/stormwater/documents/2025-green-street-typical-details-sw-300s/download#page=4",
+        "publishedPdfSha256": "3312420909998f2715bfac799eba501c269efaf8a23793e0c4f80257d89c3fc6",
+        "publishedPdfBytes": 3122700,
+        "publishedPdfHashScope": "full 26-page agency document",
+        "parentPdfPage": 4,
+        "parentPdfTotalPages": 26,
+        "parentPdfPageRender": {
+          "sha256": "2b10ea71d4474a66b2798c63a3e4a6029b5ea444df371e16c46b82dfa114669d",
+          "bytes": 439394,
+          "width": 1700,
+          "height": 1100,
+          "dpi": 100
+        },
+        "drawingSpace": "model with SW-302 paper layout",
+        "completePublishedApprovalTitleBlock": true,
+        "digitallySigned": false,
+        "pairedPdfRequired": true,
+        "insertionReady": false,
+        "rejectedStandalone": {
+          "url": "https://www.portland.gov/bes/stormwater/documents/sw-302-planter-parking-25ft-step-out/download",
+          "sha256": "346cb5ee4f81828ee731f31894084b182b1bed154d06727f95f8b09adff0139e",
+          "bytes": 518978,
+          "status": "WRONG_SHEET",
+          "observedDrawing": "SW-301 Planter No Parking",
+          "matchesUrl": "https://www.portland.gov/bes/stormwater/documents/sw-301-planter-no-parking/download"
+        }
+      },
+      "textAgreement": {
+        "title": "PLANTER - WITH PARKING 2.5 FT STEP-OUT PLAN AND SECTION VIEWS",
+        "code": "SW-302",
+        "effectiveDate": "03-01-2025",
+        "matchesPdf": true
+      },
+      "geometry": {
+        "scaleStatus": "HOLD_NATIVE_VERIFICATION",
+        "paperCanvasViewport": 1,
+        "drawingViewports": [
+          {
+            "id": 2,
+            "role": "plan",
+            "viewHeight": 277.3423339006222
+          },
+          {
+            "id": 3,
+            "role": "section A-A",
+            "viewHeight": 106.1291947090827
+          }
+        ],
+        "modelHeaderExtents": {
+          "minimum": [
+            1066.486677509515,
+            -1338.519411984789,
+            -210.6993017236761
+          ],
+          "maximum": [
+            2681.601441443398,
+            635.8367784670478,
+            1.13686837721616e-13
+          ]
+        },
+        "decodedModelExtents": {
+          "minimum": [
+            -284.3245697605201,
+            -2353.248029062691,
+            -210.6993017236761
+          ],
+          "maximum": [
+            13742.938990694784,
+            905.7725988755614,
+            5.684341886080802e-14
+          ]
+        },
+        "dimensionChecks": [
+          {
+            "handle": "1252C7",
+            "view": "plan",
+            "label": "2 ft 6 in minimum",
+            "rawMeasurement": 29.99999999704596
+          },
+          {
+            "handle": "987E4",
+            "view": "section A-A",
+            "label": "2 ft 6 in minimum step-out",
+            "rawMeasurement": 29.334332880697957
+          },
+          {
+            "handle": "9886D",
+            "view": "section A-A",
+            "label": "4 in planter wall reveal",
+            "rawMeasurement": 4.0
+          }
+        ],
+        "measurementUnits": "raw model units; DWG header declares feet"
+      },
+      "dependencies": {
+        "xrefs": [],
+        "images": [],
+        "pdfUnderlays": [],
+        "dgnUnderlays": [],
+        "layoutPlotStyle": "BES_HALF.ctb",
+        "layoutPlotConfiguration": "AutoCAD PDF (High Quality Print).pc3",
+        "layoutPlotStyleUsedInDiagnostic": false
+      },
+      "embeddedPreview": {
+        "format": "PNG",
+        "width": 256,
+        "height": 124,
+        "sha256": "c0d9fe93ed4de530ff9284d842d0442a94659c2ac9609efa94c51dab3aa9ea53",
+        "bytes": 2522,
+        "nonblank": true,
+        "status": "NAVIGATION_ONLY"
+      },
+      "headlessInspection": {
+        "status": "PASS_NON_NATIVE",
+        "decoder": "GNU LibreDWG through fp-cad-convert",
+        "auditErrors": 0,
+        "auditFixes": 596,
+        "diagnosticCount": 13037
+      },
+      "independentReader": {
+        "name": "libdxfrw",
+        "status": "FAIL",
+        "message": "Conversion failed"
+      },
+      "inspectionDxf": {
+        "outputDxfVersion": "AC1032",
+        "outputBytes": 1963456,
+        "sha256": "027894ab3d3cf36ed22dadabe37c3f526f1c5ac8366f06a58fa4cfa8decee5c3",
+        "auditErrors": 0,
+        "auditFixes": 596,
+        "published": false
+      },
+      "preservationRisks": {
+        "3DSOLID": 1,
+        "ACAD_ENHANCEDBLOCK": 1,
+        "ACAD_EVALUATION_GRAPH": 2,
+        "ACDB_ALDIMOBJECTCONTEXTDATA_CLASS": 14,
+        "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION": 1,
+        "ACDB_MTEXTOBJECTCONTEXTDATA_CLASS": 18,
+        "ACSH_HISTORY_CLASS": 1,
+        "BLOCKBASEPOINTPARAMETER": 1,
+        "DIMASSOC": 5,
+        "FIELD": 15,
+        "GEODATA": 1,
+        "MULTILEADER": 12,
+        "dynamic block metadata": 13
+      },
+      "browser": {
+        "preview": "PASS_THUMBNAIL_ONLY",
+        "export": "WITHHELD",
+        "downloadMatch": "PASS_EXACT_ORIGINAL_BYTES",
+        "mismatchRejection": "PASS_ONE_BYTE_MUTATION",
+        "receipt": {
+          "file": "SW-302-browser-check.log",
+          "sha256": "2468a0c5e0fd024a74a3d65a7d32762f4f6ee2f9234a7dadf415e0375eaaa0f4",
+          "bytes": 268
+        }
+      },
+      "nativeAutoCAD": {
+        "open": "NOT RUN",
+        "insertion": "NOT RUN",
+        "scaleCheck": "NOT RUN",
+        "layerEditability": "NOT RUN",
+        "missingReferenceResolution": "NOT RUN",
+        "plot": "NOT RUN",
+        "saveReopen": "NOT RUN",
+        "roundTrip": "NOT RUN",
+        "restartRepeatInsertion": "NOT RUN"
+      },
+      "entityTypes": {
+        "LWPOLYLINE": 322,
+        "LINE": 102,
+        "HATCH": 31,
+        "CIRCLE": 24,
+        "MTEXT": 19,
+        "DIMENSION": 14,
+        "MULTILEADER": 12,
+        "INSERT": 3,
+        "TEXT": 2,
+        "WIPEOUT": 2,
+        "ARC": 1
+      }
+    }
+  }
+}

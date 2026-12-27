@@ -15,20 +15,38 @@ import json
 from pathlib import Path
 import re
 import unicodedata
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urldefrag, urlencode
 
 from state_parity import apply as apply_state_parity
 
 BASE = ''
 ORIGIN = 'https://streetdesignstudio.github.io'
 INDEX_PATH = Path('public/js/west-index.json')
-SUPPLEMENT_NAMES = ('west-wsdot-m201004.json', 'west-wsdot-k801002.json', 'west-beaverton-2086.json')
+SUPPLEMENT_NAMES = (
+    'west-wsdot-m201004.json', 'west-wsdot-k801002.json', 'west-beaverton-2086.json',
+    'west-beaverton-2303.json', 'west-beaverton-2304.json',
+    'west-seattle-600-2023.json', 'west-seattle-700-2023.json', 'west-portland-sw304.json',
+    'west-portland-sw300-series.json',
+)
 ADDITIVE_NAMES = (
+    'west-portland-sw302.json',
     'west-oak-lodge.json',
     'west-sfpuc-rwh.json',
     'west-washington-county-6111.json',
     'west-pierce-pcg11.json',
+    'west-seattle-400-2023.json',
+    'west-seattle-500-2023.json',
+    'west-pierce-pcg12.json',
     'west-oregon-city.json',
+    'west-dublin-cd805.json',
+    'west-sbmwd-w63.json',
+    'west-washington-county-6801.json',
+    'west-medford-cd972.json',
+    'west-lidi-curb-120.json',
+    'west-sherwood-s3.json',
+    'west-oakland-gi-8.json',
+    'west-pierce-pcg13-15.json',
+    'west-pierce-section-g-supports.json',
 )
 CSS_PATH = Path('public/css/state-pages.css')
 JS_PATH = Path('public/js/state-pages.js')
@@ -211,18 +229,24 @@ def load_index(index_path: Path = INDEX_PATH) -> dict:
     if not isinstance(raw, list) or not raw:
         raise ValueError(f'Expected non-empty JSON list in {index_path}')
 
+    seen = set()
     for name in SUPPLEMENT_NAMES:
         supplement_path = Path(index_path).with_name(name)
         if not supplement_path.is_file():
             continue
-        replacement = json.loads(supplement_path.read_text(encoding='utf-8'))
-        if not isinstance(replacement, dict):
-            raise ValueError(f'Expected one JSON object in {supplement_path}')
-        key = replacement.get('agency'), replacement.get('code')
-        matches = [i for i, rec in enumerate(raw) if (rec.get('agency'), rec.get('code')) == key]
-        if len(matches) != 1:
-            raise ValueError(f'Replacement {key!r} matched {len(matches)} rows in {index_path}; expected exactly one')
-        raw[matches[0]] = replacement
+        payload = json.loads(supplement_path.read_text(encoding='utf-8'))
+        replacements = payload if isinstance(payload, list) else [payload]
+        if not replacements or not all(isinstance(rec, dict) for rec in replacements):
+            raise ValueError(f'Expected one JSON object or a list of objects in {supplement_path}')
+        for replacement in replacements:
+            key = replacement.get('agency'), replacement.get('code')
+            if key in seen:
+                raise ValueError(f'Duplicate replacement {key!r} in {supplement_path}')
+            seen.add(key)
+            matches = [i for i, rec in enumerate(raw) if (rec.get('agency'), rec.get('code')) == key]
+            if len(matches) != 1:
+                raise ValueError(f'Replacement {key!r} matched {len(matches)} rows in {index_path}; expected exactly one')
+            raw[matches[0]] = replacement
 
     for name in ADDITIVE_NAMES:
         additive_path = Path(index_path).with_name(name)
@@ -544,7 +568,10 @@ def render_agency_body(state: dict, agency: dict) -> str:
             edition = (rec.get('edition') or '').strip()
             files = record_files(rec)
             fmt_tokens = ' '.join(sorted({f['kind'] for f in files}))
-            search_hay = ' '.join(filter(None, [code, title, edition, cat['name']]))
+            members = rec.get('members')
+            member_terms = (' '.join((m.get('code') or '', m.get('title') or ''))
+                            for m in (members if isinstance(members, list) else ()))
+            search_hay = ' '.join(filter(None, [code, title, edition, cat['name'], *member_terms]))
 
             title_parts = [escape(title)]
             extras = []
@@ -554,6 +581,8 @@ def render_agency_body(state: dict, agency: dict) -> str:
                 extras.append(_external_link(rec['guide'], 'Design guide'))
             if rec.get('amendments'):
                 extras.append(_external_link(rec['amendments'], 'Amendment summary'))
+            for source in rec.get('sourceLinks', []):
+                extras.append(_external_link(source['url'], source['label']))
             if extras:
                 title_parts.append(f'<div class="state-extra-links">{" · ".join(extras)}</div>')
             if rec.get('contextNote'):
@@ -597,9 +626,9 @@ def render_agency_body(state: dict, agency: dict) -> str:
                     f'<details class="state-members state-sheet-dependencies"><summary>Cited drawings ({len(dep_items)})</summary>'
                     f'<ul>{"".join(dep_items)}</ul></details>'
                 )
-            members = rec.get('members')
             if isinstance(members, list) and members:
                 member_items = []
+                parent_pdf = urldefrag(rec.get('pdf') or '').url
                 for member in members:
                     m_code = (member.get('code') or '').strip()
                     m_title = (member.get('title') or '').strip()
@@ -608,7 +637,13 @@ def render_agency_body(state: dict, agency: dict) -> str:
                         names = member.get('member') if isinstance(member.get('member'), list) else []
                         filenames = ' / '.join(str(name).strip() for name in names if str(name).strip())
                         suffix = f' <code>{escape(filenames)}</code>' if filenames else ''
-                        member_items.append(f'<li>{escape(m_label)}{suffix}</li>')
+                        sheet_names = member.get('sheetMember')
+                        if isinstance(sheet_names, list) and sheet_names:
+                            suffix += f' · Issued PDF in ZIP <code>{escape(" / ".join(sheet_names))}</code>'
+                        page = member.get('page')
+                        label = (_external_link(f'{parent_pdf}#page={page}', m_label)
+                                 if parent_pdf and not sheet_names and type(page) is int and page > 0 else escape(m_label))
+                        member_items.append(f'<li>{label}{suffix}</li>')
                 if member_items:
                     title_parts.append(
                         f'<details class="state-members"><summary>Archive contents ({len(member_items)} drawings)</summary>'

@@ -13,6 +13,7 @@ assert(loader.includes('/js/sign-editor.css?v='+shortHash(root+'/sign-editor.css
 assert(loader.includes('/js/sign-editor.js?v='+shortHash(root+'/sign-editor.js')));
 const editorSource=readFileSync(root+'/sign-editor.js','utf8');
 assert(editorSource.includes('/js/sign-official.json?v='+shortHash(root+'/sign-official.json')));
+assert(editorSource.includes('/js/sign-alphabets.json?v='+shortHash(root+'/sign-alphabets.json')));
 assert(!/Arial bold|Arial regular|Unverified concept/.test(editorSource),'non-FHWA lettering or concept wording remains');
 const official=JSON.parse(readFileSync(root+'/sign-official.json'));
 const alphabet=JSON.parse(readFileSync(root+'/sign-alphabets.json')).series;
@@ -76,7 +77,9 @@ try{
         if(key==='10')x=+value;
         else if(key==='20'&&x!==null){points.push([x,+value]);x=null;}
       }
-      result.push({layer:entity.find(([key])=>key==='8')?.[1],points});
+      result.push({layer:entity.find(([key])=>key==='8')?.[1],points,
+        width:Number(entity.find(([key])=>key==='43')?.[1]??0),
+        bulges:entity.filter(([key])=>key==='42').map(([,value])=>Number(value))});
     };
     for(let i=0;i<lines.length-1;i+=2){if(lines[i]==='0'){flush();entity=[];}entity.push([lines[i],lines[i+1]]);}
     flush();return result;
@@ -370,8 +373,8 @@ try{
   assert.equal(await field('totals').textContent(),'4 signs · 42.75 ft²','schedule export corrects legacy cached sizes');
   assert.equal(await field('picker').inputValue(),'1','schedule export leaves the active row selected');
   // Old projects with generic types open as labeled custom panels in FHWA lettering.
-  const legacy={format:'SDS-sign-v1',type:'Parking',settings:{text:'NO PARKING\n7 AM - 9 AM',width:'12',height:'18',layout:'first',color:'Red on white',
-    scale:'95',font:'700',border:true,caps:false,margin:'10.5',spacing:'80',radius:'0.5',ref:'',styles:[]}};
+  const legacy={format:'SDS-sign-v1',type:'Parking',settings:{text:'NO PARKING\n7 AM - 9 AM',width:'24',height:'18',layout:'first',color:'Red on white',
+    scale:'95',font:'700',border:true,caps:false,margin:'10.5',spacing:'80',radius:'2',ref:'',styles:[]}};
   await input.setInputFiles({name:'legacy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacy))});
   await d.getByText('Opened legacy.json').waitFor();
   assert.equal(await field('type').inputValue(),'Custom (not a standard sign)');
@@ -381,7 +384,110 @@ try{
   assert.equal(await d.locator('.se-stage svg text').count(),0);
   const custom=(await download('svg')).toString();
   assert(custom.includes('Not an SHS layout')&&custom.includes('#bf311a'));
+  assert.match(custom,/width="24in" height="18in"/);
+  const svgBorder=Number(await svg().locator('rect[stroke-width]').getAttribute('stroke-width'));
+  assert(Math.abs(svgBorder-.396)<1e-9);
+  const cutAndBorder=data=>polylines(data).filter(entity=>entity.layer==='P-SIGN');
+  const checkBorders=data=>{
+    const [edge,border,...other]=cutAndBorder(data);
+    assert.equal(other.length,0);
+    assert.deepEqual(bounds([edge]),[0,0,24,18],'custom rounded panel keeps its cut dimensions');
+    assert.equal(edge.width,0,'cut edge has no stroke width');
+    assert(Math.abs(border.width-svgBorder)<1e-9,'inner border preserves the SVG stroke width');
+    for(const contour of [edge,border]){
+      assert.equal(contour.bulges.filter(value=>Math.abs(value)>.01).length,4,
+        'rounded edge and inset border keep all four corners');
+    }
+  };
+  checkBorders((await download('dxf')).toString());
+  const customDwg=await download('dwg',60000);
+  assert.equal(customDwg.subarray(0,6).toString(),'AC1015');
+  const customDecoded=await page.evaluate(async bytes=>{
+    const {decodeDwg}=await import('/cad-codec/codec.js');
+    return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
+  },[...customDwg]);
+  checkBorders(customDecoded);
+  const layout=d.getByText('Layout and lettering',{exact:true});
+  await layout.click();
+  await field('border').uncheck();
+  assert.deepEqual(cutAndBorder((await download('dxf')).toString()).map(entity=>entity.width),[0],
+    'borderless export keeps only the cut edge');
+  await field('border').check();
+  await layout.click();
+  console.log('PASS 24 × 18 custom rounded panel and .396 in border in DXF and decoded AC1015 DWG.');
   assert.equal(letterRequests,1);
+  await d.getByText('Layout and lettering',{exact:true}).click();
+  await field('panel').selectOption('SF1');
+  assert.equal(await field('panel-source').locator('a').getAttribute('href'),'https://www.sfmta.com/media/44463/download?inline#page=8');
+  const bevOptions=field('panel').locator('optgroup[label="Beaverton street name · size only"] option');
+  const stock=[
+    [2303,24,8],[2303,30,8],[2303,36,8],[2304,24,10],
+    [2304,30,10],[2304,36,10],[2304,42,10],[2304,48,10]
+  ];
+  assert.deepEqual(await bevOptions.evaluateAll(options=>options.map(option=>option.value)),
+    stock.map(([code,w])=>'BEAVERTON-'+code+'-'+w));
+  for(const [code,w,h] of stock){
+    await field('panel').selectOption('BEAVERTON-'+code+'-'+w);
+    assert.equal(await field('size').textContent(),w+' × '+h+' in');
+    assert.match(await field('panel-source').textContent(),new RegExp('Beaverton '+code+' · Jan 2025, page 1 · Panel dimensions only'));
+    assert.equal(await field('kind').textContent(),'Custom · not a standard sign');
+  }
+  await field('panel').selectOption('BEAVERTON-2304-42');
+  assert.equal(await field('panel-source').locator('a').getAttribute('href'),
+    'https://www.beavertonoregon.gov/asset/5cecf23c-af5e-49d4-b454-7815e97cc382#page=1');
+  const stockSvg=(await download('svg')).toString();
+  assert.match(stockSvg,/width="42in" height="10in"/);
+  assert.match(stockSvg,/Custom panel · Not an SHS layout/);
+  const [stockSave]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  const stockProject=readFileSync(await stockSave.path());
+  const refSettings=JSON.parse(stockProject).panels[0].settings;
+  assert.deepEqual([refSettings.ref,refSettings.width,refSettings.height],['BEAVERTON-2304-42','42','10']);
+  await field('width').fill('43');
+  assert(await field('panel-source').isHidden());
+  await input.setInputFiles({name:'beaverton-stock.json',mimeType:'application/json',buffer:stockProject});
+  await d.getByText('Opened beaverton-stock.json').waitFor();
+  assert.equal(await field('panel').inputValue(),'BEAVERTON-2304-42');
+  const forgedStock=JSON.parse(stockProject);
+  forgedStock.panels[0].settings.width='43';
+  await input.setInputFiles({name:'wrong-stock-size.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(forgedStock))});
+  await d.getByText(/Cannot open/).waitFor();
+  assert.equal(await field('size').textContent(),'42 × 10 in');
+  console.log('PASS eight Beaverton stock panels, issued-source links, generic preview, saved size reference and mismatched dimensions rejection.');
+  // January 2025 Beaverton 2303 and 2304, page 1 note 2A, supply the
+  // exact custom test heights. The panel picker remains a size reference.
+  await field('font').selectOption('C');
+  await d.getByText('Adjust individual lines',{exact:true}).click();
+  const customText=d.getByRole('textbox',{name:'Sign text',exact:true});
+  const exactCap=d.getByRole('textbox',{name:'Line 1 letter height in inches'});
+  for(const [code,w,h,cap,value] of [[2303,36,8,4,'CANYON'],[2304,42,10,6,'DENNEY']]){
+    await field('panel').selectOption('BEAVERTON-'+code+'-'+w);
+    await customText.fill(value);
+    const legend=svg().locator('g[data-series="C"]');
+    const autoTransform=await legend.getAttribute('transform');
+    await exactCap.fill(String(cap));
+    assert.equal(await status(),'');
+    assert.equal(await field('size').textContent(),w+' × '+h+' in');
+    assert.equal(await field('kind').textContent(),'Custom · not a standard sign');
+    const scale=await legend.evaluate(g=>g.transform.baseVal.consolidate().matrix.a);
+    assert(Math.abs(scale*1000-cap)<1e-6,code+' exact Series C cap height in preview');
+    assert(!(await d.locator('[data-export=dxf]').isDisabled()));
+    await exactCap.fill(String(cap+2));
+    assert.match(await status(),/does not fit this panel/);
+    assert(await d.locator('[data-export=dxf]').isDisabled());
+    await exactCap.fill('');
+    assert.equal(await legend.getAttribute('transform'),autoTransform);
+  }
+  await exactCap.fill('6');
+  await customText.fill('WWWWWWWWWWWWWWWW');
+  assert.match(await status(),/does not fit this panel/,'Exact height still enforces usable width');
+  assert(await d.locator('[data-export=dxf]').isDisabled());
+  await customText.fill('DENNEY');
+  await exactCap.fill('8/3');
+  const fractionTransform=await svg().locator('g[data-series="C"]').getAttribute('transform');
+  const fractionCap=Number(fractionTransform.match(/scale\(([^)]+)\)/)[1])*1000;
+  assert(Math.abs(fractionCap-8/3)<1e-12,'single run uses the full fractional cap height');
+  await exactCap.fill('');
+  console.log('PASS Exact Series C cap heights fit Beaverton-sized custom panels, with width and height overflow blocked.');
   // Layout: no overflow from desktop to phone.
   for(const [width,height] of [[1440,900],[768,860],[390,844],[320,568]]){
     await page.setViewportSize({width,height});
@@ -407,7 +513,7 @@ try{
     ['Avenue 59','500',9,30],['Sierra Bonita Av','1100 S',16,36],['Beverly Estate Dr','1100',17,42],
     ['Calle Pedro Infante','2900',19,48],['Paseo de las Lomas Altas','1300',24,54],['Gabriel Garcia Marquez St','100 N',25,60]
   ]);
-  const openTypeBPage=async()=>{
+  const openEditorPage=async signType=>{
     const p=await browser.newPage({viewport:{width:1120,height:870}}),pageErrors=[],consoleErrors=[],requestFailures=[];
     p.setDefaultTimeout(15000);p.on('pageerror',e=>pageErrors.push(e.message));
     p.on('console',message=>{if(message.type()==='error')consoleErrors.push(message.text());});
@@ -425,11 +531,202 @@ try{
     const dialog=p.locator('#se-dialog'),get=k=>dialog.locator('[data-'+k+']');
     await p.evaluate(()=>{const gate=document.querySelector('#access');gate.close();gate.remove();});
     await dialog.waitFor();await dialog.locator('.se-stage svg').waitFor();
-    await get('type').selectOption('S-438.0-B');
+    await get('type').selectOption(signType);
     return {p,dialog,get,pageErrors,consoleErrors,requestFailures};
   };
+  const stockSchedule=await openEditorPage('Custom (not a standard sign)');
+  await stockSchedule.dialog.getByRole('textbox',{name:'Sign text',exact:true}).fill('DENNEY');
+  await stockSchedule.dialog.getByText('Layout and lettering',{exact:true}).click();
+  await stockSchedule.dialog.getByText('Several signs',{exact:true}).click();
+  for(const [panel,source] of [['SF1','SFMTA SF1'],['BEAVERTON-2304-42','Beaverton 2304 · Jan 2025, page 1']]){
+    await stockSchedule.get('panel').selectOption(panel);
+    const [schedule]=await Promise.all([stockSchedule.p.waitForEvent('download'),stockSchedule.get('csv').click()]);
+    const csv=readFileSync(await schedule.path(),'utf8');
+    assert(csv.includes(',"'+source+'","Custom panel, not an SHS layout"'));
+    assert(!csv.includes('SFMTA BEAVERTON'));
+  }
+  assert.deepEqual(stockSchedule.pageErrors,[]);
+  await stockSchedule.p.close();
+  console.log('PASS SFMTA and Beaverton stock references stay attributed separately in schedule CSV.');
+  const mixed=await openEditorPage('Custom (not a standard sign)');
+  await mixed.p.setViewportSize({width:390,height:844});
+  const mixedControl=(role,name)=>mixed.dialog.getByRole(role,{name,exact:true});
+  await mixedControl('textbox','Sign text').fill('RAIL EXIT');
+  await mixed.dialog.getByText('Adjust individual lines',{exact:true}).click();
+  await mixedControl('checkbox','Line 1 mix lettering runs').check();
+  const mixedDxf=mixed.get('export=dxf');
+  assert(await mixedDxf.isDisabled(),'incomplete mixed lettering cannot export');
+  await mixedControl('combobox','Line 1 split after character').selectOption('4');
+  await mixedControl('combobox','Line 1 first run series').selectOption('C');
+  await mixedControl('combobox','Line 1 second run series').selectOption('D');
+  await mixedControl('textbox','Line 1 letter height in inches').fill('3.25');
+  const mixedGap=mixedControl('spinbutton','Line 1 gap in inches');
+  await mixedGap.fill('120');
+  assert(await mixedDxf.isDisabled(),'mixed lettering cannot export beyond the usable width');
+  await mixedGap.fill('1.125');
+  await mixed.dialog.getByText('Layout and lettering',{exact:true}).click();
+  await mixed.get('contours').uncheck();
+  const mixedSvg=mixed.dialog.locator('.se-stage svg');
+  const measureMixed=()=>mixedSvg.locator('g[data-series]').evaluateAll(groups=>groups.map(group=>{
+    const model=group.ownerSVGElement.getCTM().inverse().multiply(group.getCTM());
+    const bound=group.getBBox();
+    return {
+      series:group.getAttribute('data-series'),
+      legend:group.getAttribute('aria-label'),
+      left:bound.x*model.a+model.e,
+      right:(bound.x+bound.width)*model.a+model.e,
+      cap:bound.height*model.d,
+      nominalCap:1000*model.d,
+      baseline:model.f,
+    };
+  }));
+  const ink=await measureMixed();
+  const closeTo=(actual,expected)=>assert(Math.abs(actual-expected)<1e-5,`${actual} differs from ${expected}`);
+  assert.deepEqual(ink.map(run=>[run.legend,run.series]),[['RAIL','C'],['EXIT','D']]);
+  ink.forEach(run=>closeTo(run.cap,3.25));
+  closeTo(ink[0].baseline,ink[1].baseline);
+  closeTo(ink[1].left-ink[0].right,1.125);
+  const mixedDownload=async(control,timeout=15000)=>{
+    const [file]=await Promise.all([mixed.p.waitForEvent('download',{timeout}),control.click()]);
+    await mixed.p.waitForFunction(()=>!document.querySelector('#se-dialog [data-export="dxf"]').disabled);
+    return readFileSync(await file.path());
+  };
+  const projectMixed=await mixedDownload(mixed.get('save'));
+  const dxfMixed=await mixedDownload(mixedDxf);
+  const dwgMixed=await mixedDownload(mixed.get('export=dwg'),60000);
+  assert.equal(dwgMixed.subarray(0,6).toString(),'AC1015');
+  const decodedMixed=await mixed.p.evaluate(async bytes=>{
+    const {decodeDwg}=await import('/cad-codec/codec.js');
+    return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
+  },[...dwgMixed]);
+  const mixedContours=data=>polylines(data).filter(shape=>shape.layer==='P-SIGN-TEXT');
+  const mixedGeometry=mixedContours(dxfMixed.toString());
+  const mixedDecodedGeometry=mixedContours(decodedMixed);
+  assert.equal(mixedGeometry.length,10,'the mixed line exports outlines in editable-text mode');
+  assert.equal(mixedDecodedGeometry.length,mixedGeometry.length);
+  for(const [i,shape] of mixedGeometry.entries()){
+    const decodedPoints=mixedDecodedGeometry[i].points;
+    assert.equal(decodedPoints.length,shape.points.length);
+    shape.points.forEach(([x,y],j)=>{closeTo(decodedPoints[j][0],x);closeTo(decodedPoints[j][1],y);});
+  }
+  const leftInk=bounds(mixedGeometry.slice(0,6)),rightInk=bounds(mixedGeometry.slice(6));
+  closeTo(rightInk[0]-leftInk[2],1.125);
+  for(const region of [leftInk,rightInk])closeTo(region[3]-region[1],3.25);
+  await mixed.dialog.locator('input[type=file]').setInputFiles({name:'mixed-line.json',mimeType:'application/json',buffer:projectMixed});
+  await mixed.dialog.getByText('Opened mixed-line.json',{exact:true}).waitFor();
+  assert.deepEqual(await mixedDownload(mixedDxf),dxfMixed);
+  const secondCap=mixedControl('textbox','Line 1 second run height in inches');
+  const vertical=mixedControl('combobox','Line 1 run alignment');
+  await secondCap.fill('2.3');
+  assert(await mixedDxf.isDisabled(),'invalid second cap increment cannot export');
+  await secondCap.fill('24');
+  assert(await mixedDxf.isDisabled(),'a large second run must fit the same row');
+  await secondCap.fill('2.5');
+  const [baseFirst,baseSecond]=await measureMixed();
+  closeTo(baseFirst.nominalCap,3.25);
+  closeTo(baseSecond.nominalCap,2.5);
+  closeTo(baseFirst.baseline,baseSecond.baseline);
+  await vertical.selectOption('cap-top');
+  const [topFirst,topSecond]=await measureMixed();
+  closeTo(topFirst.baseline-topFirst.nominalCap,topSecond.baseline-topSecond.nominalCap);
+  closeTo(topSecond.left-topFirst.right,1.125);
+  const unequalProject=await mixedDownload(mixed.get('save'));
+  assert.deepEqual(JSON.parse(unequalProject).panels[0].settings.styles[0].mixed,
+    {split:4,first:'C',second:'D',gap:1.125,secondHeight:2.5,verticalAlignment:'cap-top'});
+  const unequalDxf=await mixedDownload(mixedDxf);
+  await mixed.dialog.locator('input[type=file]').setInputFiles({name:'unequal-mixed-line.json',mimeType:'application/json',buffer:unequalProject});
+  await mixed.dialog.getByText('Opened unequal-mixed-line.json',{exact:true}).waitFor();
+  assert.equal(await secondCap.inputValue(),'2.5');
+  assert.equal(await vertical.inputValue(),'cap-top');
+  assert.deepEqual(await mixedDownload(mixedDxf),unequalDxf);
+  assert.deepEqual(mixed.pageErrors,[]);
+  await mixed.p.close();
+  console.log('PASS Mixed FHWA defaults and both independent-height alignments at 390 px preserve gap and CAD geometry after reopening.');
+
+  const fraction=await openEditorPage('Custom (not a standard sign)');
+  await fraction.p.setViewportSize({width:390,height:844});
+  const fractionControl=(role,name)=>fraction.dialog.getByRole(role,{name,exact:true});
+  await fraction.dialog.getByText('Layout and lettering',{exact:true}).click();
+  await fraction.get('width').fill('48');await fraction.get('height').fill('8');
+  await fraction.get('spacing').fill('100');
+  await fractionControl('textbox','Sign text').fill('RAIL EXIT');
+  await fraction.dialog.getByText('Adjust individual lines',{exact:true}).click();
+  await fractionControl('checkbox','Line 1 mix lettering runs').check();
+  await fractionControl('combobox','Line 1 split after character').selectOption('4');
+  await fractionControl('combobox','Line 1 first run series').selectOption('C');
+  await fractionControl('combobox','Line 1 second run series').selectOption('D');
+  await fractionControl('spinbutton','Line 1 gap in inches').fill('2');
+  const firstFraction=fractionControl('textbox','Line 1 letter height in inches');
+  const secondFraction=fractionControl('textbox','Line 1 second run height in inches');
+  await firstFraction.pressSequentially('8/3');
+  assert.equal(await firstFraction.inputValue(),'8/3');
+  for(const invalid of ['8/0','1/3','97/4','8//3']){
+    await secondFraction.fill(invalid);
+    assert(await fraction.get('export=dxf').isDisabled(),invalid+' rejected');
+  }
+  await secondFraction.fill('7/3');
+  const fractionSvg=fraction.dialog.locator('.se-stage svg');
+  assert.equal(await fractionSvg.getAttribute('viewBox'),'0 0 48 8');
+  const caps=await fractionSvg.locator('g[data-series]').evaluateAll(groups=>groups.map(g=>g.transform.baseVal.consolidate().matrix.d*1000));
+  closeTo(caps[0],8/3);closeTo(caps[1],7/3);
+  await fraction.get('width').fill('12');
+  assert(await fraction.get('export=dxf').isDisabled(),'fractions keep width overflow checks');
+  await fraction.get('width').fill('48');
+  await fraction.get('height').fill('6');
+  await secondFraction.fill('17/3');
+  assert(await fraction.get('export=dxf').isDisabled(),'fractions keep height overflow checks');
+  await fraction.get('height').fill('8');
+  await secondFraction.fill('7/3');
+  const downloadFraction=async name=>{
+    const [file]=await Promise.all([fraction.p.waitForEvent('download'),fraction.get(name).click()]);
+    await fraction.p.waitForFunction(()=>!document.querySelector('#se-dialog [data-export="dxf"]').disabled);
+    return readFileSync(await file.path());
+  };
+  const fractionalSvgText=await downloadFraction('export=svg');
+  const savedSvg=await fraction.p.evaluate(text=>{
+    const doc=new DOMParser().parseFromString(text,'image/svg+xml');
+    const svg=document.importNode(doc.documentElement,true);
+    svg.style.cssText='position:fixed;left:-10000px';
+    document.body.append(svg);
+    try{
+      const runs=[...svg.querySelectorAll('g[data-series]')].map(group=>{
+        const m=svg.getCTM().inverse().multiply(group.getCTM()),b=group.getBBox();
+        return {left:b.x*m.a+m.e,right:(b.x+b.width)*m.a+m.e,cap:b.height*m.d};
+      });
+      return {viewBox:svg.getAttribute('viewBox'),runs};
+    }finally{svg.remove();}
+  },fractionalSvgText.toString());
+  assert.equal(savedSvg.viewBox,'0 0 48 8');
+  closeTo(savedSvg.runs[0].cap,8/3);closeTo(savedSvg.runs[1].cap,7/3);
+  closeTo(savedSvg.runs[1].left-savedSvg.runs[0].right,2);
+  const fractionalProject=await downloadFraction('save');
+  const fractionalDXF=await downloadFraction('export=dxf');
+  const fractionalDWG=await downloadFraction('export=dwg');
+  assert.equal(fractionalDWG.subarray(0,6).toString(),'AC1015');
+  const decodedFraction=await fraction.p.evaluate(async bytes=>{
+    const {decodeDwg}=await import('/cad-codec/codec.js');
+    return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
+  },[...fractionalDWG]);
+  for(const drawing of [fractionalDXF.toString(),decodedFraction]){
+    const geometry=mixedContours(drawing);
+    assert.equal(geometry.length,10);
+    const left=bounds(geometry.slice(0,6)),right=bounds(geometry.slice(6));
+    closeTo(left[3]-left[1],8/3);closeTo(right[3]-right[1],7/3);
+    closeTo(right[0]-left[2],2);
+    const panel=bounds(polylines(drawing).filter(shape=>shape.layer==='P-SIGN').slice(0,1));
+    assert.deepEqual(panel,[0,0,48,8]);
+  }
+  const stored=JSON.parse(fractionalProject).panels[0].settings.styles[0];
+  assert.equal(stored.height,'8/3');assert.equal(stored.mixed.secondHeight,'7/3');
+  await fraction.dialog.locator('input[type=file]').setInputFiles({name:'fractions.json',mimeType:'application/json',buffer:fractionalProject});
+  await fraction.dialog.getByText('Opened fractions.json',{exact:true}).waitFor();
+  assert.equal(await firstFraction.inputValue(),'8/3');assert.equal(await secondFraction.inputValue(),'7/3');
+  assert.deepEqual(await downloadFraction('export=dxf'),fractionalDXF);
+  assert.deepEqual(fraction.pageErrors,[]);
+  await fraction.p.close();
+  console.log('PASS fractional caps, exact gap, SVG/DXF/DWG contour measurements, project reopen and overflow guards.');
   // Keep the intentional invalid-accent state in its own clean editor session.
-  const validation=await openTypeBPage(),vd=validation.dialog,vget=validation.get;
+  const validation=await openEditorPage('S-438.0-B'),vd=validation.dialog,vget=validation.get;
   assert.equal(await vget('source').textContent(),'LADOT MPP 531 PDF · pp. 91–93');
   assert.equal(await vget('source').getAttribute('href'),ladotTypeB.page);
   const validationStreet=vd.locator('input[data-slot=street]');
@@ -450,7 +747,7 @@ try{
   // Export in two fresh editor batches so Chromium never accumulates more
   // than seven downloads on one page. All six fixtures and endpoint DWGs remain covered.
   const runTypeBExportBatch=async fixtures=>{
-  const exportRun=await openTypeBPage(),ep=exportRun.p,ed=exportRun.dialog,eget=exportRun.get;
+  const exportRun=await openEditorPage('S-438.0-B'),ep=exportRun.p,ed=exportRun.dialog,eget=exportRun.get;
   const exportStreet=ed.locator('input[data-slot=street]'),exportBlock=ed.locator('input[data-slot=block]');
   const exportLegends=()=>ed.locator('.se-stage svg g[data-slot]').evaluateAll(gs=>gs.map(g=>g.getAttribute('aria-label')));
   const typeBDownload=async(format,label,timeout=15000)=>{

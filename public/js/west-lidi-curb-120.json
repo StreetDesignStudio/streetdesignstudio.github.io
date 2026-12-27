@@ -1,0 +1,106 @@
+{
+  "agency": "Monterey Stormwater Education Alliance",
+  "code": "LIDI 2016",
+  "title": "Central Coast bioretention details · one multi-layout DWG",
+  "state": "CA",
+  "category": "CAD archive",
+  "region": "ca",
+  "edition": "Central Coast LIDI · June 23, 2016",
+  "keywords": ["Monterey", "Central Coast", "LIDI", "stormwater", "curb cut", "planter", "bioretention", "green street"],
+  "sourceUrl": "https://montereysea.org/low-impact-development/",
+  "url": "https://montereysea.org/wp-content/uploads/2021/03/LIDI-Details_V.2016-06-23.pdf#page=18",
+  "pdf": "https://montereysea.org/wp-content/uploads/2021/03/LIDI-Details_V.2016-06-23.pdf#page=18",
+  "format": "PDF",
+  "sheetHash": "ebff9b2b6a76dc8938a221236b2affa9896c31ffa072a469fd2915c646ff277e",
+  "sheetBytes": 3800825,
+  "sourceLinks": [
+    {
+      "url": "https://montereysea.org/wp-content/uploads/2021/03/LIDI-Details_V.2016-06-23.pdf",
+      "label": "Complete 29-page PDF"
+    },
+    {
+      "url": "https://montereysea.org/wp-content/uploads/2021/03/LIDI-Details_V.2016-06-23.pdf#page=17",
+      "label": "Previous sheet · 114"
+    },
+    {
+      "url": "https://montereysea.org/wp-content/uploads/2021/03/LIDI-Details_V.2016-06-23.pdf#page=19",
+      "label": "Next sheet · 121"
+    }
+  ],
+  "contextNote": "Regional design guidance. The archive contains one original DWG with 29 named detail layouts and two default layouts. The CAD evidence covers detail 120 only. Confirm local adoption and project requirements with the reviewing agency.",
+  "cad": {
+    "format": "ZIP",
+    "url": "https://montereysea.org/wp-content/uploads/2021/03/LIDI-Bioretention-Details-DWG.zip",
+    "sha256": "de2bc450d3de886634cbf49b4dc191b0c018801130e254a2c44e7a586fd45cc4",
+    "bytes": 1925766,
+    "note": "Extract the original DWG, PlantingZones.tif and both PlotCfgs files together. Match the original drawing to page 18 of the companion PDF.",
+    "memberExportHold": "Working DXF withheld pending plot comparison and native CAD checks. Use the original DWG with the paired PDF."
+  },
+  "members": [
+    {
+      "code": "120",
+      "title": "Curb Cut Inlet for Planters",
+      "date": "June 23, 2016",
+      "page": 18,
+      "member": ["LIDI-Details_2016.06.06.dwg"],
+      "sha256": "9b4389e55bbaede0adb03f0ceea1ff4420cbde3bb87b1b364507d70e4314eafb",
+      "bytes": 2051672,
+      "version": "AC1027",
+      "insunits": 2,
+      "insbase": [0, 0, 0],
+      "sheetNote": "Open paper layout 120 Curb planter in the original DWG. Page 18 shows how the curb opening brings runoff into the planter in plan, perspective and section A–A. The detail is marked N.T.S. and cites details 100, 110 and 111.",
+      "contextNote": "The embedded thumbnail is a whole-drawing navigation aid. The original includes a PDF definition for Lidi Logo.pdf, which the source ZIP does not include.",
+      "qa": {
+        "profile": "central-coast-lidi-120-v1",
+        "modelRecords": 3733,
+        "paperRecords": 380,
+        "paperLayouts": {
+          "120 Curb planter": {"MTEXT": 5, "VIEWPORT": 3, "LINE": 2, "LWPOLYLINE": 2, "INSERT": 1}
+        },
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 111,
+          "nonblank": true,
+          "bytes": 1325,
+          "sha256": "6f025bdf2d472e6f4a1b9749133f804790295f5ce222473c7d68defd35ce3710",
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "LIDI details June 23, 2016, page 18 of 29",
+          "drawingSpace": "model and paper",
+          "pairedPdfRequired": true,
+          "plotStatus": "NOT RUN · Compare layout 120 with the companion PDF in native CAD."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS pinned LibreDWG worker",
+          "workerLayerCount": 75,
+          "missingDictionaryReferences": 607
+        },
+        "inspectionDxf": {
+          "outputDxfVersion": "AC1027",
+          "outputBytes": 8749898,
+          "sha256": "e370e2b59b62f10d4ae8912556ec42d22260c2e41e6958c91833f1c214a268d1",
+          "auditErrors": 0,
+          "auditFixes": 609,
+          "published": false
+        },
+        "browser": {
+          "preview": "PASS · original navigation thumbnail",
+          "export": "PASS · original DWG only",
+          "downloadMatch": "PASS · exact ZIP member bytes"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    }
+  ]
+}

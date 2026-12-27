@@ -1,0 +1,343 @@
+[
+  {
+    "agency": "Pierce County",
+    "state": "WA",
+    "region": "nw",
+    "category": "Sign drawing",
+    "code": "PC.G2.1",
+    "title": "Stop Sign Installation",
+    "edition": "March 12, 2025",
+    "format": "PDF",
+    "url": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=6",
+    "pdf": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=6",
+    "sourceUrl": "https://www.piercecountywa.gov/6523/Section-G",
+    "sheetHash": "2b9a17bcbbb8be4b3b4f39aad9fed764ceded0e00f1ccb05b4e96653b9e5d766",
+    "sheetBytes": 8385997,
+    "keywords": [
+      "Pierce County",
+      "Washington",
+      "Section G",
+      "traffic sign",
+      "AutoCAD DWG"
+    ],
+    "contextNote": "Page 6 of 9 in the signed Section G PDF. The file check covers the complete PDF. Shows the R1-1 face, placement and installation. The companion installation sheet PC.G2.2 cites this drawing for mounting hardware. Working DXF and full plot withheld. Native insertion remains unverified.",
+    "cad": {
+      "format": "DWG",
+      "url": "https://www.piercecountywa.gov/DocumentCenter/View/83962/PCG21",
+      "sha256": "abccbe400b4a12fc099a6369a722211c8ff6873b83a62d5c17cf2f1fe43c2874",
+      "bytes": 629698,
+      "version": "AC1032",
+      "insunits": 0,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "note": "Original County DWG. The header is unitless and the decoded drawing contains only paper-layout entities. Use the signed County PDF for the published drawing.",
+      "exportHold": "Working DXF and full plot withheld. The non-native conversion has unresolved references. Verify native geometry, units and insertion before reuse.",
+      "qa": {
+        "profile": "pierce-pcg21-v1",
+        "modelRecords": 0,
+        "paperRecords": 64,
+        "layerCount": 16,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 81,
+          "bytes": 1551,
+          "sha256": "c5d50678205edb7f4afa437e9932096a6ba14b7b2f93173b37313547cc610879",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Signed Pierce County Section G PDF page 6 of 9",
+          "drawingSpace": "paper",
+          "paperLayout": "PCG2.1",
+          "titleAndCodeMatch": true,
+          "pairedPdfRequired": true,
+          "insertionReadyDetail": false,
+          "plotStatus": "NOT RUN · Compare the original sheet with the signed PDF in native CAD."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS LibreDWG WASM worker",
+          "workerLayerCount": 16,
+          "missingDictionaryReferences": 541
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "WITHHELD · working DXF",
+          "downloadMatch": "PASS · exact County DWG"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    "sourceLinks": [
+      {
+        "label": "Related installation sheet · PC.G2.2",
+        "url": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=7"
+      }
+    ]
+  },
+  {
+    "agency": "Pierce County",
+    "state": "WA",
+    "region": "nw",
+    "category": "Sign drawing",
+    "code": "PC.G2.2",
+    "title": "Sign Installation Detail",
+    "edition": "March 12, 2025",
+    "format": "PDF",
+    "url": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=7",
+    "pdf": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=7",
+    "sourceUrl": "https://www.piercecountywa.gov/6523/Section-G",
+    "sheetHash": "2b9a17bcbbb8be4b3b4f39aad9fed764ceded0e00f1ccb05b4e96653b9e5d766",
+    "sheetBytes": 8385997,
+    "keywords": [
+      "Pierce County",
+      "Washington",
+      "Section G",
+      "traffic sign",
+      "AutoCAD DWG"
+    ],
+    "contextNote": "Page 7 of 9 in the signed Section G PDF. The file check covers the complete PDF. Covers sign posts and installation. Note 5 cites PC.G2.1 for mounting hardware and separately specifies the steel-post fastener. Working DXF and full plot withheld. Native insertion remains unverified.",
+    "cad": {
+      "format": "DWG",
+      "url": "https://www.piercecountywa.gov/DocumentCenter/View/83963/PCG22",
+      "sha256": "7d89e8c4ebb98568f77a0e3ae8d078df9a0f130ae673fc7aa367a8d2da66faee",
+      "bytes": 616615,
+      "version": "AC1032",
+      "insunits": 0,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "note": "Original County DWG. The header is unitless and the decoded drawing contains only paper-layout entities. Use the signed County PDF for the published drawing.",
+      "exportHold": "Working DXF and full plot withheld. The non-native conversion has unresolved references. Verify native geometry, units and insertion before reuse.",
+      "qa": {
+        "profile": "pierce-pcg22-v1",
+        "modelRecords": 0,
+        "paperRecords": 49,
+        "layerCount": 13,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 77,
+          "bytes": 1685,
+          "sha256": "d28b3af10036b122fda83fe1f736e45c04432e75d25534d4c9c07ebd905c99e0",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Signed Pierce County Section G PDF page 7 of 9",
+          "drawingSpace": "paper",
+          "paperLayout": "PCG2.2",
+          "titleAndCodeMatch": true,
+          "pairedPdfRequired": true,
+          "insertionReadyDetail": false,
+          "plotStatus": "NOT RUN · Compare the original sheet with the signed PDF in native CAD."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS LibreDWG WASM worker",
+          "workerLayerCount": 13,
+          "missingDictionaryReferences": 541
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "WITHHELD · working DXF",
+          "downloadMatch": "PASS · exact County DWG"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    },
+    "sheetDependencies": [
+      {
+        "agency": "Pierce County",
+        "code": "PC.G2.1",
+        "role": "Mounting hardware standard cited in note 5 on PC.G2.2"
+      }
+    ]
+  },
+  {
+    "agency": "Pierce County",
+    "state": "WA",
+    "region": "nw",
+    "category": "Sign drawing",
+    "code": "PC.G3",
+    "title": "Notice Sign for Temporary Road Closure",
+    "edition": "March 12, 2025",
+    "format": "PDF",
+    "url": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=8",
+    "pdf": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=8",
+    "sourceUrl": "https://www.piercecountywa.gov/6523/Section-G",
+    "sheetHash": "2b9a17bcbbb8be4b3b4f39aad9fed764ceded0e00f1ccb05b4e96653b9e5d766",
+    "sheetBytes": 8385997,
+    "keywords": [
+      "Pierce County",
+      "Washington",
+      "Section G",
+      "traffic sign",
+      "AutoCAD DWG"
+    ],
+    "contextNote": "Page 8 of 9 in the signed Section G PDF. The file check covers the complete PDF. Shows the County notice sign for a temporary road closure. Working DXF and full plot withheld. Native insertion remains unverified.",
+    "cad": {
+      "format": "DWG",
+      "url": "https://www.piercecountywa.gov/DocumentCenter/View/83964/PCG3",
+      "sha256": "2b2fea62d3e9c0f57c326188650fb7339789a6431f3b8341b1d7b5f3c2c0fc09",
+      "bytes": 605883,
+      "version": "AC1032",
+      "insunits": 0,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "note": "Original County DWG. The header is unitless and the decoded drawing contains only paper-layout entities. Use the signed County PDF for the published drawing.",
+      "exportHold": "Working DXF and full plot withheld. The non-native conversion has unresolved references. Verify native geometry, units and insertion before reuse.",
+      "qa": {
+        "profile": "pierce-pcg3-v1",
+        "modelRecords": 0,
+        "paperRecords": 87,
+        "layerCount": 11,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 102,
+          "bytes": 1456,
+          "sha256": "9499ea8b29c42f3f2e5e0e06b44d084f1468c0e299628e396a32b81ba0e8011b",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Signed Pierce County Section G PDF page 8 of 9",
+          "drawingSpace": "paper",
+          "paperLayout": "PC.G3",
+          "titleAndCodeMatch": true,
+          "pairedPdfRequired": true,
+          "insertionReadyDetail": false,
+          "plotStatus": "NOT RUN · Compare the original sheet with the signed PDF in native CAD."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS LibreDWG WASM worker",
+          "workerLayerCount": 11,
+          "missingDictionaryReferences": 578
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "WITHHELD · working DXF",
+          "downloadMatch": "PASS · exact County DWG"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    }
+  },
+  {
+    "agency": "Pierce County",
+    "state": "WA",
+    "region": "nw",
+    "category": "Sign drawing",
+    "code": "PC.G4",
+    "title": "PR-112 Notice Sign for Future Road Extension",
+    "edition": "March 12, 2025",
+    "format": "PDF",
+    "url": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=9",
+    "pdf": "https://www.piercecountywa.gov/ArchiveCenter/ViewFile/Item/6422#page=9",
+    "sourceUrl": "https://www.piercecountywa.gov/6523/Section-G",
+    "sheetHash": "2b9a17bcbbb8be4b3b4f39aad9fed764ceded0e00f1ccb05b4e96653b9e5d766",
+    "sheetBytes": 8385997,
+    "keywords": [
+      "Pierce County",
+      "Washington",
+      "Section G",
+      "traffic sign",
+      "AutoCAD DWG"
+    ],
+    "contextNote": "Page 9 of 9 in the signed Section G PDF. The file check covers the complete PDF. Shows the PR-112 notice sign for a future road extension. Working DXF and full plot withheld. Native insertion remains unverified.",
+    "cad": {
+      "format": "DWG",
+      "url": "https://www.piercecountywa.gov/DocumentCenter/View/83965/PCG4",
+      "sha256": "b60b381f32cab0dfeed62c907651b48901db54066d0a90f6a9fad1eaa48d2534",
+      "bytes": 585059,
+      "version": "AC1032",
+      "insunits": 0,
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "note": "Original County DWG. The header is unitless and the decoded drawing contains only paper-layout entities. Use the signed County PDF for the published drawing.",
+      "exportHold": "Working DXF and full plot withheld. The non-native conversion has unresolved references. Verify native geometry, units and insertion before reuse.",
+      "qa": {
+        "profile": "pierce-pcg4-v1",
+        "modelRecords": 0,
+        "paperRecords": 51,
+        "layerCount": 11,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 105,
+          "bytes": 1370,
+          "sha256": "37eaca1bfdcb11b888390c5220839d96ab9151c48f4ea5d1b8139b47f76cc4a9",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "sheetContext": {
+          "publishedPdf": "Signed Pierce County Section G PDF page 9 of 9",
+          "drawingSpace": "paper",
+          "paperLayout": "PC.G4",
+          "titleAndCodeMatch": true,
+          "pairedPdfRequired": true,
+          "insertionReadyDetail": false,
+          "plotStatus": "NOT RUN · Compare the original sheet with the signed PDF in native CAD."
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "decoder": "SDS LibreDWG WASM worker",
+          "workerLayerCount": 11,
+          "missingDictionaryReferences": 578
+        },
+        "browser": {
+          "preview": "PASS · original navigation PNG at 390 and 1440 px",
+          "export": "WITHHELD · working DXF",
+          "downloadMatch": "PASS · exact County DWG"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        }
+      }
+    }
+  }
+]

@@ -152,6 +152,20 @@ body:has([data-concept-export]) .concept-export{width:100%;max-width:none!import
 :root[data-theme=dark] .sds-hub-intro .sds-index{color:#91e2b5}
 :root[data-theme=dark] .sds-hub-intro nav a{background:#1c3735;color:#e2f4e8;border-color:#4b796b;box-shadow:none}
 
+/* CAD hub symbols distinguish library originals, palettes, blocks and commands. */
+.cad-hub-icon{display:block;flex:none;width:1.2rem;height:1.2rem;color:var(--sl-color-accent);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cad-hub-palettes{display:inline-flex;min-height:2rem;align-items:center;gap:.4rem}
+.cad-hub-palettes:focus-visible,.cad-hub-card:has(>.cad-hub-command-icon):focus-visible{outline:2px solid var(--sl-color-accent);outline-offset:2px}
+.cad-hub-grid .cad-hub-command-icon{grid-row:1 / span 2;align-self:center;width:2.75rem;height:2.75rem;padding:.3rem;border-radius:.35rem;background:var(--sl-color-accent-low)}
+
+/* Give the renderer's thumbnail wrapper the same grid cell as its image. */
+.cad-hub-grid .cad-hub-card>.catalog-thumb{grid-row:1 / span 2;align-self:center;width:100%;max-width:3.5rem;height:4rem}
+.cad-hub-grid .cad-hub-card>.catalog-thumb:not(.catalog-plot)>img{visibility:visible}
+@media(max-width:48rem){
+  .cad-hub-grid .cad-hub-command-icon{grid-row:auto;width:2.25rem;height:2.25rem}
+  .cad-hub-grid .cad-hub-card>.catalog-thumb{grid-row:auto;height:2.5rem}
+}
+
 
 /* Technical-figure legibility audit 2026-12-04
    Images are engineering information: use full available width, not 480px cards. */

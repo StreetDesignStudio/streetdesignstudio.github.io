@@ -1,0 +1,912 @@
+{
+  "agency": "City of Seattle",
+  "code": "600 Series",
+  "title": "Sign installation · 16 archived DWGs",
+  "state": "WA",
+  "category": "CAD archive",
+  "region": "sea",
+  "edition": "2023 Standard Plans · original edition",
+  "keywords": [
+    "Seattle",
+    "SDOT",
+    "SPU",
+    "DWG",
+    "Signs"
+  ],
+  "sourceUrl": "https://www.seattle.gov/utilities/construction-resources/standards-and-guidelines/standard-specs-and-plans/cad-drawings",
+  "url": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=274",
+  "pdf": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=274",
+  "format": "PDF",
+  "sheetHash": "99956aeabbcab0f672ec46a0b7ccf72e4ecd9cc6a31f4d01cc97c6b16419cb31",
+  "sheetBytes": 16710068,
+  "cad": {
+    "format": "ZIP",
+    "url": "https://web.archive.org/web/20260201075944id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/600-Series.zip",
+    "sha256": "331e5015fc9516acf7402644de5f42a99682ecf1797a4d58f4ac13989208eeb2",
+    "bytes": 13029901,
+    "note": "Original 2023 archive only. Check the issued sheet and project edition. Some CAD title blocks say Proposed. Verify units, scale and insertion in AutoCAD.",
+    "officialUrl": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/600-Series.zip",
+    "memberExportHold": "Working DXF withheld pending full plot and geometry comparison. Use the exact original DWG with its issued sheet. Native AutoCAD insertion remains open."
+  },
+  "members": [
+    {
+      "code": "601a",
+      "title": "SPAN WIRE INSTALLATION",
+      "date": "DEC 2013",
+      "page": 274,
+      "member": [
+        "600 Series/601a SPAN WIRE INSTALLATION.dwg"
+      ],
+      "sha256": "fa8894d0b757721e5ad8ee6ca96a635223cd168a573c2cfa050845573c347aa2",
+      "bytes": 1138020,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21, SCL MATERIAL STANDARD 6901.1",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 570,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1634,
+          "sha256": "a6feeaa7517767de7329d1fccac1367cd07e71ae4ff2281aab2db11a57a66a8a",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 545,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "601b",
+      "title": "OVERHEAD SIGNS SPANWIRE MOUNTED",
+      "date": "FEB 2014",
+      "page": 275,
+      "member": [
+        "600 Series/601b OVERHEAD SIGNS SPANWIRE MOUNTED.dwg"
+      ],
+      "sha256": "b64eedcf9939f7d4ce9335be3223a48125eaca4e2f3851e874cc539ddceea9cf",
+      "bytes": 1110464,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 386,
+        "paperRecords": 34,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1549,
+          "sha256": "98498e73c27a531e8b7dbacd5a16eeb06eb71efeeea4809e91aea24a6677590a",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 526,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "601c",
+      "title": "SIGN INSTALLATION (NON-SPANWIRE MOUNTING)",
+      "date": "AUG 2010",
+      "page": 276,
+      "member": [
+        "600 Series/601c SIGN INSTALLATION (NON-SPANWIRE MOUNTING).dwg"
+      ],
+      "sha256": "d83dc0c1b69c6d9a91da1daa819b869f86d838b9a8a8ef8ebf1ea19c1372abda",
+      "bytes": 651107,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 121,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 142,
+          "bytes": 1438,
+          "sha256": "e0edc1359b6fcd4fe10bbde529d2dcb1aa51935c0e485c5874bf7c9e2b194749",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 525,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "610",
+      "title": "STANDARD SIGN INSTALLATION STEEL POLES",
+      "date": "SEP 2016",
+      "page": 277,
+      "member": [
+        "600 Series/610 STANDARD SIGN INSTALLATION STEEL POLES.dwg"
+      ],
+      "sha256": "ac584347efe54f2617abc12755e3292335264a93088a9473d4a90fe3efea007d",
+      "bytes": 1085372,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 54,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1319,
+          "sha256": "4c4ab9fc5c2b533fc92ce56505330057c04d0a63c3bbc168152243b8b2893e84",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 522,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "615",
+      "title": "SNS BRACKET FOR STEEL POLES",
+      "date": "JAN 2017",
+      "page": 278,
+      "member": [
+        "600 Series/615 SNS BRACKET FOR STEEL POLES.dwg"
+      ],
+      "sha256": "36a8ae079aafd106d70300299470a59f1d224a640f590fd54b6d2e893a5b0c2e",
+      "bytes": 1173435,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 439,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1613,
+          "sha256": "9b0260cac85d312c26ec9525af70a518947e370a848493abeb0e3c068a726e71",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 532,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "616",
+      "title": "TRAFFIC SIGN MOUNTING ON METAL POLES",
+      "date": "AUG 2019",
+      "page": 279,
+      "member": [
+        "600 Series/616 TRAFFIC SIGN MOUNTING ON METAL POLES.dwg"
+      ],
+      "sha256": "1f7cdb23a538a0f40f8f40f2ec411213986ff812835155c951aa1809ab087cea",
+      "bytes": 1094102,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 180,
+        "paperRecords": 34,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1658,
+          "sha256": "f947fb0be3d9833b206a6afede0c5340b679f5645e33da5b5d42a3386986486d",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 531,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "620",
+      "title": "STOP AND YIELD SIGN POST AND ANCHOR INSTALLATION",
+      "date": "AUG 2019",
+      "page": 280,
+      "member": [
+        "600 Series/620 STOP AND YIELD SIGN WOOD POST.dwg"
+      ],
+      "sha256": "8624c7951a81e110413c61a7a21ad848bedbd8e0ca870b6a676e81165ea91171",
+      "bytes": 1160389,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet. Member label differs from printed title. Use printed title. File labeled WOOD POST. Check full post and anchor installation detail.",
+      "exportHold": "Working DXF withheld. The conversion lost the curb reference and sleeve notes. Check the original DWG and page 280.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 139,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1477,
+          "sha256": "fa22aee1e59296109c4b5f9d8f7e9153cf59bac63d49e7b937a88984ebd0acb3",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 534,
+          "invalidLeader": true
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "621a",
+      "title": "WARNING AND REGULATORY SIGN POST",
+      "date": "AUG 2019",
+      "page": 281,
+      "member": [
+        "600 Series/621a WARNING AND REGULATORY SIGN POST.dwg"
+      ],
+      "sha256": "ae5d8a9e437050fb88bc752e31fbef466962256ab7b054757093a3f325eaa882",
+      "bytes": 1150841,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 184,
+        "paperRecords": 33,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1673,
+          "sha256": "1a82a02249b9f7f185f6dac2d688fc9fb94702ce48783dc0df6f5cbd61b9bc6e",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 157,
+          "missingDictionaryReferences": 534,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "621b",
+      "title": "WARNING AND REGULATORY SIGN POST ANCHOR INSTALLATIONS",
+      "date": "JAN 2017",
+      "page": 282,
+      "member": [
+        "600 Series/621b WARNING AND REGULATORY SIGN POST.dwg"
+      ],
+      "sha256": "ee23ae96138642fcf808c72d7ba489ff3244b88d3a132f5bcf672ef64fb24ca5",
+      "bytes": 727993,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet. Member label differs from printed title. Use printed title. Member title identical to 621a. Use 621b for anchor installations.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 265,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1518,
+          "sha256": "9387dc8333299c18471fc56a22499344d3822073f98125b13fd7137cb825bb94",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 535,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "622",
+      "title": "STREET NAME SIGN INSTALLATION",
+      "date": "DEC 2019",
+      "page": 283,
+      "member": [
+        "600 Series/622 STREET NAME SIGN.dwg"
+      ],
+      "sha256": "e7f79c5a113af0e1f55f786a71bc182c5a995c0d2cd1cd2e016e3050a886d8af",
+      "bytes": 727870,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 405,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1631,
+          "sha256": "def1ae4680adc732126f63e6b5c054da3acbcdaaedfb7f37caa8e59868f43b93",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 522,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "623",
+      "title": "STREET NAME SIGN PEDESTAL INSTALLATION",
+      "date": "JAN 2017",
+      "page": 284,
+      "member": [
+        "600 Series/623 STREET NAME SIGN PEDESTAL INSTALLATION.dwg"
+      ],
+      "sha256": "2d18934de244cd1ab4d7ebe50825f75ed3d7ba31cc27aaa3aabeed63cf475322",
+      "bytes": 1139483,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 198,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1476,
+          "sha256": "622d14b81c2073a68252d289cac5ae85b38d2b5c7ed54a8da8148c0a7ef310dd",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 524,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "624",
+      "title": "POST CAP",
+      "date": "2003",
+      "page": 285,
+      "member": [
+        "600 Series/624 POST CAP.dwg"
+      ],
+      "sha256": "80cd4150f71eb54a503ef8247ca7af0ef76bed5073ab31484ca87a91dbd5f75b",
+      "bytes": 1107186,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 68,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1469,
+          "sha256": "1b6aa64baa4e7a39d86caeddc57bfa007bd422d5fb93fd626e9c619eded9ec91",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 521,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "625",
+      "title": "TRAFFIC SIGN POSTS",
+      "date": "DEC 2019",
+      "page": 286,
+      "member": [
+        "600 Series/625 TRAFFIC SIGN POSTS.dwg"
+      ],
+      "sha256": "1f84f5a4f1defc649ff393d02cec57b7839b5366ce9bfbe2b8b73d6900f21eb5",
+      "bytes": 1112101,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 80,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1200,
+          "sha256": "3c8204897c696d925659c6008f8f63e459207de6e1ec6001fed5147c1585af81",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 105,
+          "missingDictionaryReferences": 518,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "626",
+      "title": "OBJECT MARKER INSTALLATION IN TRAFFIC CIRCLE",
+      "date": "2005",
+      "page": 287,
+      "member": [
+        "600 Series/626 OBJECT MARKER INSTALLATION.dwg"
+      ],
+      "sha256": "34477d2736ece73ed061f1cf5380473c5048828d8bb57758aae5de673df100cd",
+      "bytes": 1112254,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 191,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1500,
+          "sha256": "1ae4dc2b4b9c051d2f09e7f363ffe45e7ad703192bc6c6d871dc4fde6e981b45",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 524,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "630",
+      "title": "METRO BUS ZONE SIGN INSTALLATION",
+      "date": "JAN 2017",
+      "page": 288,
+      "member": [
+        "600 Series/630 METRO BUS ZONE SIGN INSTALLATION.dwg"
+      ],
+      "sha256": "950f3fa6f2456a0201285a708b40005dd3da93a4b2f2e585b0b595ea2e9ebebd",
+      "bytes": 1159848,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 1,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 260,
+        "paperRecords": 35,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1748,
+          "sha256": "c7d1621d48b42ca9e962d41411ad488b776585cfe31767915f7db0c90dadc03e",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 105,
+          "missingDictionaryReferences": 538,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    },
+    {
+      "code": "631",
+      "title": "PEDESTRIAN WAYFINDING SIGN",
+      "date": "JUL 2019",
+      "page": 289,
+      "member": [
+        "600 Series/631 WAYFINDING SIGN.dwg"
+      ],
+      "sha256": "e4929a4f93aadb0fde0227225ae5cddb8aae31f0eda7317f77cd30c1018af54d",
+      "bytes": 721050,
+      "version": "AC1032",
+      "spec": "REF STD SPEC SEC 8-21",
+      "insunits": 0,
+      "insbase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheetNote": "DWG marked Proposed. Verify against the issued 2023 sheet.",
+      "qa": {
+        "profile": "seattle-600-series-2023-v1",
+        "modelRecords": 279,
+        "paperRecords": 32,
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 136,
+          "bytes": 1621,
+          "sha256": "56e12221926e5d81a578184ad317b527f35bdc2ccca822ae211d59fb47821adf",
+          "nonblank": true,
+          "status": "NAVIGATION_ONLY"
+        },
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE_WITH_LIMITS",
+          "workerLayerCount": 104,
+          "missingDictionaryReferences": 532,
+          "invalidLeader": false
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN"
+        },
+        "browser": {
+          "preview": "PASS · navigation PNG",
+          "export": "PASS · exact original download",
+          "downloadMatch": "PASS · byte-identical archive member"
+        }
+      }
+    }
+  ],
+  "sourceLinks": [
+    {
+      "url": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=274",
+      "label": "City PDF source"
+    },
+    {
+      "url": "https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/600-Series.zip",
+      "label": "City ZIP source"
+    },
+    {
+      "url": "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf",
+      "label": "Complete 2023 issued PDF, recovered City copy"
+    }
+  ],
+  "contextNote": "Historical 2023 edition. All 16 archived City DWGs matched the corresponding issued sheet numbers. The browser checked original recovery, navigation thumbnails and model/paper inventory. Check the project’s governing edition and amendments. Full plot, working DXF and native AutoCAD acceptance remain open."
+}

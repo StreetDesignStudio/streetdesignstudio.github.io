@@ -27,13 +27,13 @@ tableOfContents: false
 
 <div id="whole-libraries">
 
+<p><a class="cad-hub-palettes" href="/cad/tool-palettes/"><svg class="cad-hub-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M10 8v12m3-8h4m-4 4h4M6.5 12h.01m-.01 4h.01"/></svg><strong>Tool palettes for every library</strong></a>: one AutoCAD palette per sign type and per library, with a picture and description on every block.</p>
+
 <!-- cad-libraries:start -->
 <!-- cad-libraries:end -->
 
 <!-- block-catalog:start -->
 <!-- block-catalog:end -->
-
-<p><a href="/cad/tool-palettes/"><strong>Tool palettes for every library</strong></a>: one AutoCAD palette per sign type and per library, with a picture and description on every block.</p>
 
 </div>
 
@@ -51,7 +51,7 @@ tableOfContents: false
 
 <div class="cad-hub-grid">
 <a class="cad-hub-card" href="/details/?agency=LADOT"><img src="/thumbs/figs/ladot/mpp-531/p0168.webp" alt="" loading="lazy"><strong>Agency standard drawings</strong><span>Reference MPP 531, MPP 521 and Red Book drawings as DWG sheets</span></a>
-<a class="cad-hub-card" href="/cad/autolisp/"><img src="/cad/autolisp/autolisp.svg" alt="" loading="lazy"><strong>AutoLISP commands</strong><span>129 documented AutoLISP commands for selection, text, layers, linework and housekeeping</span></a>
+<a class="cad-hub-card" href="/cad/autolisp/"><svg class="cad-hub-icon cad-hub-command-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18m-11 3c-1.25 1-1.25 4 0 5m4-5c1.25 1 1.25 4 0 5m-3-2.5h2"/></svg><strong>AutoLISP commands</strong><span>Selection, text, layers, linework and drawing cleanup</span></a>
 
 <!-- burbank-cad:store:start -->
 <a class="cad-hub-card" href="/cad/burbank/"><img src="/cad/burbank/BURBANK-BT-404.svg" alt="" loading="lazy"><strong>Burbank standard details</strong><span>27 editable DWG and DXF sheets, with independent MTEXT and SVG previews; schematic / NTS</span></a>
