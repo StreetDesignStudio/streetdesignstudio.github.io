@@ -1,0 +1,22 @@
+AUTOCAD CHECK FOR THE 13 DRIVER LISP FILES
+
+Needs full AutoCAD or Civil 3D, 2022 to 2027, on Windows. DWG TrueView and AutoCAD LT will not work.
+
+1. Before extracting: right-click the ZIP, Properties, tick Unblock if it is there, OK.
+2. Extract the whole ZIP. Save your work and close Civil 3D and AutoCAD.
+3. Double-click RUN-ME.
+4. Civil 3D opens and closes several times, about 10 to 20 minutes in all. Do not click or type in it.
+   If it asks whether to load a file from this folder, choose Load.
+5. When the black window says FINISHED, zip the "out" folder that opens and send it back.
+
+If one command gets stuck, that Civil 3D is closed and the check goes on with the next command.
+Civil 3D may offer to recover a drawing afterward. It is a test drawing, so you can close that panel.
+
+It works on copies inside this folder and does not touch other drawings.
+While it runs it turns file dialogs off (FILEDIA) and the command history on (LOGFILEMODE), then puts both back.
+The history files in "out" cover only these test sessions.
+
+Expected: rows 1 to 12 pass. Row 13 is an old archived copy with a known fault and should fail.
+DSTTREE's file dialog is answered automatically and Notepad is not opened, so those two parts are not tested.
+Version r5 ran CB, RB and DSTTREE in Civil 3D 2027 and stopped on DYNROTBLOCK.
+This version has a corrected DYNROTBLOCK, which has not been run in Civil 3D yet.

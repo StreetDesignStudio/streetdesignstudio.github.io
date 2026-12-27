@@ -1,0 +1,367 @@
+{
+  "generatedAt": "2026-12-24T07:36:11.402Z",
+  "aggregate": {
+    "caught": 1885,
+    "totalMutations": 2856,
+    "catchRatePct": 66
+  },
+  "seeds": [
+    {
+      "seed": 1,
+      "commandsTested": 123,
+      "caught": 624,
+      "totalMutations": 952,
+      "catchRatePct": 65.5,
+      "levels": {
+        "Strong": 31,
+        "Partial": 76,
+        "Weak": 16
+      },
+      "zeroCatchCommands": [],
+      "under50": [
+        {
+          "command": "BOXBOUND",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "CWORLD",
+          "caught": 2,
+          "total": 6,
+          "pct": 33.3
+        },
+        {
+          "command": "DTAPER",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "ENTDUMP",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "EXPLAYALL",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "LAYCB",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "LCAPS",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "MPJ",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "PLNSPLIT",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "PLOUTLINE",
+          "caught": 1,
+          "total": 8,
+          "pct": 12.5
+        },
+        {
+          "command": "QTYBASE",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "RADPICK",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "RADTAG",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "TXTMRGROT",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "XRL",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "XRLA",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "commandsTested": 123,
+      "caught": 633,
+      "totalMutations": 952,
+      "catchRatePct": 66.5,
+      "levels": {
+        "Strong": 35,
+        "Partial": 69,
+        "Weak": 19
+      },
+      "zeroCatchCommands": [],
+      "under50": [
+        {
+          "command": "BLKMRG",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "BLKXP",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "CWORLD",
+          "caught": 2,
+          "total": 6,
+          "pct": 33.3
+        },
+        {
+          "command": "ENTDUMP",
+          "caught": 1,
+          "total": 8,
+          "pct": 12.5
+        },
+        {
+          "command": "JOINRIGHTANGLES",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "LAYCB",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "LCAPS",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "MPJC",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "MTEXT2MLEADER",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "NOPLOTLAYFRZ",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "QUICKMASK",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "RADPICK",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "RADTAG",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "UNWRAPTEXT",
+          "caught": 1,
+          "total": 8,
+          "pct": 12.5
+        },
+        {
+          "command": "VBUF",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "VPLAYFRZ",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "XRADPICK",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "XRESETLAYERS",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "XRLA",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "commandsTested": 123,
+      "caught": 628,
+      "totalMutations": 952,
+      "catchRatePct": 66,
+      "levels": {
+        "Strong": 35,
+        "Partial": 71,
+        "Weak": 17
+      },
+      "zeroCatchCommands": [],
+      "under50": [
+        {
+          "command": "ATT2M",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "BLKMRG",
+          "caught": 1,
+          "total": 8,
+          "pct": 12.5
+        },
+        {
+          "command": "BOXBOUND",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "CWORLD",
+          "caught": 2,
+          "total": 6,
+          "pct": 33.3
+        },
+        {
+          "command": "DCOMBO",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "DTAPER",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "ENTDUMP",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "EXPLAYALL",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "IMGSC",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "LAYCB",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        },
+        {
+          "command": "LCAPS",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "MTEXT2MLEADER",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "PLNSPLIT",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "RADPICK",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "TWINOFFSET",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "VPLAYFRZ",
+          "caught": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        {
+          "command": "VPLAYTHW",
+          "caught": 2,
+          "total": 8,
+          "pct": 25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+--- a/public/downloads/autolisp/commands/PLOUTLINE.lsp
++++ b/public/downloads/autolisp/commands/PLOUTLINE.lsp
+@@ -91,12 +91,12 @@
+   )
+ )
+ 
+-(defun c:PLOUTLINE ( / *error* oldce ss i e w res ok bad doc)
+-  (vl-load-com)
+-  (setq oldce (getvar "CMDECHO") doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+-  (defun *error* (msg)
+-    (if oldce (setvar "CMDECHO" oldce))
+-    (vla-EndUndoMark doc)
++(defun c:PLOUTLINE ( / *error* oldce ss i e w res ok bad doc undo-open)
++  (vl-load-com)
++  (setq oldce (getvar "CMDECHO") doc (vla-get-ActiveDocument (vlax-get-acad-object)) undo-open nil)
++  (defun *error* (msg)
++    (if oldce (setvar "CMDECHO" oldce))
++    (if undo-open (progn (vla-EndUndoMark doc) (setq undo-open nil)))
+     (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*")))
+       (princ (strcat "\nPLOUTLINE: " msg)))
+     (princ)
+@@ -111,8 +111,8 @@
+   )
+   (if ss
+     (progn
+-      (vla-StartUndoMark doc)
+-      (setq i 0 ok 0 bad 0)
++      (vla-StartUndoMark doc)
++      (setq undo-open T i 0 ok 0 bad 0)
+       (repeat (sslength ss)
+         (setq e (ssname ss i) w (PLO:maxwidth e))
+         (if (> w 0.0)
+@@ -126,8 +126,9 @@
+         )
+         (setq i (1+ i))
+       )
+-      (vla-EndUndoMark doc)
+-      (princ (strcat "\nPLOUTLINE: " (itoa ok) " outlined"
++      (vla-EndUndoMark doc)
++      (setq undo-open nil)
++      (princ (strcat "\nPLOUTLINE: " (itoa ok) " outlined"
+                      (if (> bad 0) (strcat ", " (itoa bad) " skipped (no width or offset failed)") "") "."))
+     )
+   )
+--- a/public/downloads/autolisp/EASYEDIT.lsp
++++ b/public/downloads/autolisp/EASYEDIT.lsp
+@@ -5394,12 +5394,12 @@
+   )
+ )
+ 
+-(defun c:PLOUTLINE ( / *error* oldce ss i e w res ok bad doc)
+-  (vl-load-com)
+-  (setq oldce (getvar "CMDECHO") doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+-  (defun *error* (msg)
+-    (if oldce (setvar "CMDECHO" oldce))
+-    (vla-EndUndoMark doc)
++(defun c:PLOUTLINE ( / *error* oldce ss i e w res ok bad doc undo-open)
++  (vl-load-com)
++  (setq oldce (getvar "CMDECHO") doc (vla-get-ActiveDocument (vlax-get-acad-object)) undo-open nil)
++  (defun *error* (msg)
++    (if oldce (setvar "CMDECHO" oldce))
++    (if undo-open (progn (vla-EndUndoMark doc) (setq undo-open nil)))
+     (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*")))
+       (princ (strcat "\nPLOUTLINE: " msg)))
+     (princ)
+@@ -5414,8 +5414,8 @@
+   )
+   (if ss
+     (progn
+-      (vla-StartUndoMark doc)
+-      (setq i 0 ok 0 bad 0)
++      (vla-StartUndoMark doc)
++      (setq undo-open T i 0 ok 0 bad 0)
+       (repeat (sslength ss)
+         (setq e (ssname ss i) w (PLO:maxwidth e))
+         (if (> w 0.0)
+@@ -5429,8 +5429,9 @@
+         )
+         (setq i (1+ i))
+       )
+-      (vla-EndUndoMark doc)
+-      (princ (strcat "\nPLOUTLINE: " (itoa ok) " outlined"
++      (vla-EndUndoMark doc)
++      (setq undo-open nil)
++      (princ (strcat "\nPLOUTLINE: " (itoa ok) " outlined"
+                      (if (> bad 0) (strcat ", " (itoa bad) " skipped (no width or offset failed)") "") "."))
+     )
+   )

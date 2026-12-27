@@ -1,0 +1,4 @@
+# Third-party scraped LISP sources whose license does not allow redistribution stay local only
+corpus/.cache/
+node_modules/
+*.tmp
