@@ -114,7 +114,7 @@
 )
 
 (defun bb-entity-wcs-extents (ent / obj etype minpt maxpt bb bbmin bbmax
-                              corners c curveobj sp ep totparam nsamp k
+                              corners c curveobj sp ep startparam totparam nsamp k
                               pparam pt result)
   (setq result nil)
   (setq obj (vl-catch-all-apply 'vlax-ename->vla-object (list ent)))
@@ -133,6 +133,9 @@
            (progn
              (setq totparam (vl-catch-all-apply 'vlax-curve-getEndParam (list curveobj)))
              (if (vl-catch-all-error-p totparam) (setq totparam nil))
+             ;; an arc's parameters are angles, so they do not start at 0
+             (setq startparam (vl-catch-all-apply 'vlax-curve-getStartParam (list curveobj)))
+             (if (or (null startparam) (vl-catch-all-error-p startparam)) (setq startparam 0.0))
              (setq nsamp 24)
              (setq c sp)
              (setq minpt (list (car c) (cadr c)) maxpt (list (car c) (cadr c)))
@@ -143,9 +146,9 @@
                (progn
                  (setq k 0)
                  (repeat (1+ nsamp)
-                   (setq pparam (* totparam (/ (float k) nsamp)))
+                   (setq pparam (+ startparam (* (- totparam startparam) (/ (float k) nsamp))))
                    (setq pt (vl-catch-all-apply 'vlax-curve-getPointAtParam (list curveobj pparam)))
-                   (if (not (vl-catch-all-error-p pt))
+                   (if (and pt (not (vl-catch-all-error-p pt)))
                      (progn
                        (setq c pt)
                        (setq minpt (car (bb-fold c minpt maxpt)))
