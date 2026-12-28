@@ -88,24 +88,82 @@
     (progn (setq i 0) (repeat (sslength ss) (setq out (cons (ssname ss i) out) i (1+ i)))))
   out)
 
-(defun sss:param (before / found)
-  (foreach e (sss:ents)
-    (if (and (not (member e before)) (wcmatch (strcase (cdr (assoc 0 (entget e)))) "*PARAMETER*"))
-      (setq found e)))
-  (if (null found) (sss:log "    WARN parameter not found after BPARAMETER"))
-  found)
+;; What an object in the Block Editor is. A parameter or a grip has a name there but may have no readable data.
+(defun sss:kind (e / k)
+  (cond ((setq k (cdr (assoc 0 (entget e)))) (strcase k))
+        ((and (setq k (vl-catch-all-apply 'vla-get-ObjectName (list (vlax-ename->vla-object e)))) (= (type k) 'STR)) (strcase k))
+        ("")))
 
-(defun sss:make-param (args / before)
+;; the parameter a BPARAMETER call just made, among the objects that are new since then (it brings its grip along)
+(defun sss:param (before / new named)
+  (foreach e (sss:ents) (if (not (member e before)) (setq new (cons e new))))
+  (setq named (vl-remove-if-not '(lambda (e) (wcmatch (sss:kind e) "*PARAMETER*")) new)
+        new (vl-remove-if '(lambda (e) (wcmatch (sss:kind e) "*GRIP*")) new))
+  (cond (named (car named))
+        ((nth (min (cdr *sss-way*) (max 0 (1- (length new)))) new))
+        (t (sss:log "    WARN parameter not found after BPARAMETER") nil)))
+
+(defun sss:make-param (args / before e)
   (setq before (sss:ents))
   (sss:cmd args)
-  (sss:param before))
+  ;; a point on it, for picking: the label of a length, the grip of a rotation, the line of a flip
+  (if (setq e (sss:param before))
+    (setq *sss-at* (cons (cons e (nth (cond ((wcmatch (cadr args) "*Linear") 4) ((wcmatch (cadr args) "*Rotation") 3) (2)) args)) *sss-at*)))
+  e)
+
+;; add an action to a parameter. "Select parameter:" is a pick, so it wants (object point), as entsel gives
+(defun sss:action (kind e more / at)
+  (setq at (cdr (assoc e *sss-at*)) *sss-acts* (1+ *sss-acts*))
+  (sss:cmd (append (list "_.BACTIONTOOL" kind (nth (car *sss-way*) (list (list e at) at e))) more)))
+
+;; the actions a saved block really has, from its own data. A name check alone would miss a lost action
+(defun sss:actions (name / b n)
+  (setq n 0 b (vla-item (vla-get-Blocks (vla-get-ActiveDocument (vlax-get-acad-object))) name))
+  (if (= (vla-get-HasExtensionDictionary b) :vlax-true)
+    (foreach g (dictsearch (vlax-vla-object->ename (vla-GetExtensionDictionary b)) "ACAD_ENHANCEDBLOCK")
+    (if (and (= (car g) 360) (wcmatch (strcase (cond ((cdr (assoc 0 (entget (cdr g))))) (""))) "BLOCK*ACTION")) (setq n (1+ n)))))
+  n)
+
+(defun sss:repeats (name / obj lo hi ok)
+  (setq obj (vla-InsertBlock (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object)))
+                             (vlax-3d-point '(0.0 0.0 0.0)) name 1.0 1.0 1.0 0.0))
+  (if (sss:set-prop obj "DISTANCE*" 40.0)
+    (progn (vla-GetBoundingBox obj 'lo 'hi)
+           (setq ok (> (- (car (vlax-safearray->list hi)) (car (vlax-safearray->list lo))) 10.0))))
+  (vla-Delete obj)
+  ok)
+
+;; Once in a run: find out, on a small block, how this release lets a script pick a parameter
+(defun sss:learn (/ ways name ss e done)
+  (setq ways '((0 . 0) (0 . 1) (1 . 0) (2 . 0) (2 . 1)))
+  (while (and ways (not done))
+    (setq *sss-way* (car ways) *sss-at* nil *sss-acts* 0 name (strcat "DYN$TRY$" (itoa (length ways))) ss (ssadd))
+    (entmake '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 0.0 10.0 0.0)))
+    (ssadd (entlast) ss)
+    (sss:cmd (if (tblsearch "BLOCK" name) (list "_.-BLOCK" name "_Y" "0,0" ss "") (list "_.-BLOCK" name "0,0" ss "")))
+    (sss:cmd (list "_.-BEDIT" name))
+    (if (= (getvar "BLOCKEDITOR") 1)
+      (progn
+        (setq ss (ssget "_A"))
+        (if (setq e (sss:make-param (list "_.BPARAMETER" "_Linear" '(0.0 0.0 0.0) '(20.0 0.0 0.0) '(10.0 -4.0 0.0) "1")))
+          (progn (command "_.ZOOM" "_E") (sss:action "_Array" e (list ss "" "5.0000"))))
+        (sss:cmd (list "_.BSAVE"))
+        (sss:cmd (list "_.BCLOSE"))
+        (sss:bclose-discard)))
+    ;; the proof is the drawing: made longer, the line must repeat
+    (setq done (sss:repeats name) *sss-count* (> (sss:actions name) 0))
+    (sss:log (strcat "  parameter pick, way " (itoa (car *sss-way*)) "." (itoa (cdr *sss-way*)) (if done " works" " gives no action")))
+    (setq ways (cdr ways)))
+  (sss:cmd (list "_.-PURGE" "_B" "DYN$TRY$*" "_N"))
+  done)
 
 ;; one build step: an error is logged and the build goes on, so the block is always saved
 (defun sss:step (label fn / step-res)
   (setq step-res (vl-catch-all-apply fn nil))
   (if (vl-catch-all-error-p step-res)
     (progn (sss:log (strcat "    STEP " label " stopped: " (vl-catch-all-error-message step-res))) (sss:finish) nil)
-    step-res))
+    ;; in the Block Editor a caught error can come back as plain nil. Every step ends with t
+    (progn (if (null step-res) (progn (sss:log (strcat "    STEP " label " stopped without a message")) (sss:finish))) step-res)))
 
 ;; ---------------------------------------------------------------- family list
 (defun sss:dict ()
@@ -155,6 +213,7 @@
   (setq name (sss:get f 1) states (sss:states f) n (length states)
         r (sss:get f 40) len (sss:get f 12) axis (sss:get f 73) slot (sss:get f 11) scale (sss:get f 41))
   (sss:bclose-discard)                     ; never start a family inside the Block Editor
+  (setq *sss-at* nil *sss-acts* 0)
   (sss:log (strcat "family " name " (" (itoa n) " states)"))
   (setvar "INSUNITS" (sss:get f 70))
   ;; 1. place every state at the base point, each on its own temporary layer
@@ -188,9 +247,9 @@
       (setq sp 0.0)
       (foreach st states (if (> (cadddr st) 0) (setq sp (cadddr st))))
       (if (and lin (> sp 0) (setq ss (sss:sel '((8 . "DYN$STATE$*$U")))))
-        (sss:cmd (list "_.BACTIONTOOL" "_Array" lin ss "" (rtos sp 2 4))))
+        (sss:action "_Array" lin (list ss "" (rtos sp 2 4))))
       (if (and lin (setq ss (sss:sel '((8 . "DYN$STATE$*$L")))))
-        (sss:cmd (list "_.BACTIONTOOL" "_Stretch" lin ""
+        (sss:action "_Stretch" lin (list ""
                        (if (= axis 0) (list (- (car len) 0.5) -2.0 0.0) (list -2.0 (- (cadr len) 0.5) 0.0))
                        (if (= axis 0) (list (+ (car len) 0.5) 14.0 0.0) (list 14.0 (+ (cadr len) 0.5) 0.0))
                        ss "")))
@@ -203,18 +262,18 @@
             (progn
               (setq wid (sss:make-param (list "_.BPARAMETER" "_Linear" '(0.0 0.0 0.0) (list 0.0 w 0.0) (list (- (* 1.5 r)) (/ w 2.0) 0.0) "1")))
               (if (and wid (setq ss (sss:sel '((8 . "DYN$STATE$*")))))
-                (sss:cmd (list "_.BACTIONTOOL" "_Stretch" wid "" (list -1.0 (- w 1.25) 0.0) (list (+ (car len) 1.0) (+ w 0.5) 0.0) ss ""))))
+                (sss:action "_Stretch" wid (list "" (list -1.0 (- w 1.25) 0.0) (list (+ (car len) 1.0) (+ w 0.5) 0.0) ss ""))))
             (progn
               (setq wid (sss:make-param (list "_.BPARAMETER" "_Linear" '(0.0 0.0 0.0) (list w 0.0 0.0) (list (/ w 2.0) (- (* 1.5 r)) 0.0) "1")))
               (if (and wid (setq ss (sss:sel '((8 . "DYN$STATE$*$U")))))
-                (sss:cmd (list "_.BACTIONTOOL" "_Stretch" wid "" (list (- w 0.5) -1.0 0.0) (list (+ w 0.5) 3.0 0.0) ss "")))))))
+                (sss:action "_Stretch" wid (list "" (list (- w 0.5) -1.0 0.0) (list (+ w 0.5) 3.0 0.0) ss "")))))))
       t)))
   ;; flip about the lane center (lane arrows)
   (if (= (sss:get f 71) 1)
     (sss:step "flip" '(lambda ()
       (setq fx (car (sss:get f 10)))
       (setq flp (sss:make-param (list "_.BPARAMETER" "_Flip" (list fx 0.0 0.0) (list fx (* 2.0 r) 0.0) (list (+ fx r) (* 2.5 r) 0.0))))
-      (if flp (sss:cmd (list "_.BACTIONTOOL" "_Flip" flp all "")))
+      (if flp (sss:action "_Flip" flp (list all "")))
       t)))
   ;; rotation about the base point: geometry plus the length and flip grips
   (sss:step "rotation" '(lambda ()
@@ -223,7 +282,7 @@
     (if lin (ssadd lin ss))
     (if wid (ssadd wid ss))
     (if flp (ssadd flp ss))
-    (if rot (sss:cmd (list "_.BACTIONTOOL" "_Rotate" rot ss "")))
+    (if rot (sss:action "_Rotate" rot (list ss "")))
     t))
   ;; visibility last, so every grip shows in every state
   (if (> n 1)
@@ -264,9 +323,11 @@
                        (if (= (sss:get f 72) 1) (vl-some '(lambda (s) (wcmatch (strcase s) "DISTANCE*")) names) t)
                        (if (> (car (sss:get f 13)) 0)
                          (> (length (vl-remove-if-not '(lambda (s) (wcmatch (strcase s) "DISTANCE*")) names)) 1) t)
-                       (if (= (sss:get f 71) 1) (vl-some '(lambda (s) (wcmatch (strcase s) "FLIP*")) names) t)))
+                       (if (= (sss:get f 71) 1) (vl-some '(lambda (s) (wcmatch (strcase s) "FLIP*")) names) t)
+                       (or (null *sss-count*) (= (sss:actions name) *sss-acts*))))
       (sss:log (strcat (if (vl-every 'eval want) "  PASS " "  FAIL ") name
                        "  visibility " (itoa nvis) "/" (itoa (if (> n 1) n 0))
+                       "  actions " (itoa (sss:actions name)) "/" (itoa *sss-acts*)
                        "  properties: " (sss:join (reverse names) ", ")))))
   (sss:cmd (list "_.-PURGE" "_LA" "DYN$STATE$*" "_N"))
   name)
@@ -297,9 +358,12 @@
           (vlax-release-object dbx)
           (if (tblsearch "BLOCK" blk) t (progn (sss:log (strcat "  " blk " is not in " path)) nil)))))))
 
-(defun sss:geometry ()
+(defun sss:geometry (/ out)
   ;; drawing objects in the Block Editor: everything but parameters, grips and actions
-  (sss:sel '((-4 . "<NOT") (0 . "*PARAMETER*,*GRIP*,*ACTION*") (-4 . "NOT>"))))
+  (setq out (ssadd))
+  (foreach e (sss:ents)
+    (if (and (entget e) (not (wcmatch (sss:kind e) "*PARAMETER*,*GRIP*,*ACTION*"))) (ssadd e out)))
+  (if (> (sslength out) 0) out))
 
 (defun sss:vis-states (blk / obj props out)
   ;; visibility states of a dynamic block, read from a temporary insert
@@ -322,14 +386,15 @@
   ;; vlax-get gives a list of plain values, but some calls wrap each one in a variant
   (if (= (type v) 'VARIANT) (vlax-variant-value v) v))
 
-(defun sss:extend (f / name master path states old new i tag made ss obj props names nvis rot)
+(defun sss:extend (f / name master path states old new i tag made ss obj props names nvis rot has acts)
   ;; keep the master as drawn; add each other member as a new visibility state; rename to the plain name
   (setq name (sss:get f 1) master (sss:get f 302) states (sss:states f))
   (sss:log (strcat "family " name " (master " master " + " (itoa (length states)) " states)"))
   (setq path (strcat (getvar "DWGPREFIX") "masters\\" (sss:get f 303)))
   (if (not (sss:copy-block path master)) (progn (sss:log "  FAIL master not loaded") (sss:stop)))
   (setvar "INSUNITS" (sss:get f 70))
-  (setq old (sss:vis-states master))
+  ;; read before the Block Editor opens: an insert made while it is open fails
+  (setq old (sss:vis-states master) has (sss:params master) acts (sss:actions master) *sss-at* nil *sss-acts* 0)
   (sss:cmd (list "_.-BEDIT" master))
   (if (/= (getvar "BLOCKEDITOR") 1) (progn (sss:log "  FAIL the Block Editor did not open") (sss:stop)))
   (setq made (sss:geometry))
@@ -358,11 +423,11 @@
     (sss:cmd (list "_.-BVSTATE" "_Set" (car old)))
     t))
   ;; a master with no rotation grip gets one over everything
-  (if (not (member "ROTATION" (sss:params master)))
+  (if (not (member "ROTATION" has))
     (sss:step "rotation" '(lambda ()
       (setq rot (sss:make-param (list "_.BPARAMETER" "_Rotation" '(0.0 0.0 0.0) (list (sss:get f 40) 0.0 0.0) "0"
                                       (list (* 1.4 (sss:get f 40)) (* 1.4 (sss:get f 40)) 0.0))))
-      (if rot (sss:cmd (list "_.BACTIONTOOL" "_Rotate" rot (sss:geometry) "")))
+      (if rot (sss:action "_Rotate" rot (list (sss:geometry) "")))
       t))
     (sss:log "  NOTE the master's own grips act on its own states; the added states turn with the block"))
   (if (setq ss (sss:sel '((8 . "DYN$STATE$*")))) (sss:cmd (list "_.CHPROP" ss "" "_LA" "0" "")))
@@ -373,8 +438,10 @@
   (vl-catch-all-apply 'vla-put-Comments
     (list (vla-item (vla-get-Blocks (vla-get-ActiveDocument (vlax-get-acad-object))) name) (sss:get f 301)))
   (setq nvis (length (sss:vis-states name)))
-  (sss:log (strcat (if (= nvis (+ (length old) (length states))) "  PASS " "  FAIL ") name
-                   "  visibility " (itoa nvis) "/" (itoa (+ (length old) (length states)))))
+  (setq acts (+ acts *sss-acts*))
+  (sss:log (strcat (if (and (= nvis (+ (length old) (length states))) (or (null *sss-count*) (= (sss:actions name) acts))) "  PASS " "  FAIL ") name
+                   "  visibility " (itoa nvis) "/" (itoa (+ (length old) (length states)))
+                   "  actions " (itoa (sss:actions name)) "/" (itoa acts)))
   (sss:cmd (list "_.-PURGE" "_LA" "DYN$STATE$*" "_N"))
   name)
 
@@ -500,13 +567,14 @@
           '(0 0 0 5 0 0 0 1 0 0))
   (setvar "CLAYER" "0")
   (setq fams (sss:families) done 0 failed '())
+  (if (and fams (not (sss:learn))) (progn (sss:log "FAIL no way to give a parameter its action was found. Nothing was built.") (setq fams nil)))
   (foreach f fams
     (if (or (null pick) (member (sss:get f 1) pick))
       (progn
         (setq r (vl-catch-all-apply 'sss:build (list f)))
-        (if (vl-catch-all-error-p r)
+        (if (or (null r) (vl-catch-all-error-p r))
           (progn
-            (sss:log (strcat "  FAIL " (sss:get f 1) ": " (vl-catch-all-error-message r)))
+            (sss:log (strcat "  FAIL " (sss:get f 1) ": " (if r (vl-catch-all-error-message r) "stopped without a message")))
             (setq failed (cons (sss:get f 1) failed))
             (sss:finish)
             (sss:bclose-discard))

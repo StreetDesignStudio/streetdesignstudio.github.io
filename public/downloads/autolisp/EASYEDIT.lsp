@@ -3848,8 +3848,53 @@
   (repeat 3 (if (> (getvar "CMDACTIVE") 0) (command)))
 )
 
+;; What an object in the Block Editor is. A parameter or a grip there may have no readable data
+(defun EE:kind (e / k)
+  (cond
+    ((setq k (cdr (assoc 0 (entget e)))) (strcase k))
+    ((and (setq k (vl-catch-all-apply 'vla-get-ObjectName (list (vlax-ename->vla-object e)))) (= (type k) 'STR))
+     (strcase k)
+    )
+    ("")
+  )
+)
+
+;; the drawn objects of the open block, without its parameters and grips
+(defun EE:drawn (/ ss)
+  (setq ss (ssadd))
+  (foreach e (EE:space-ents)
+    (if (and (entget e) (not (wcmatch (EE:kind e) "*PARAMETER*,*GRIP*"))) (ssadd e ss))
+  )
+  ss
+)
+
+;; the parameter of the open block; n picks one when the drawing does not say which object it is
+(defun EE:param (n / all named)
+  (foreach e (EE:space-ents)
+    (cond
+      ((wcmatch (EE:kind e) "*PARAMETER*") (setq named e))
+      ((wcmatch (EE:kind e) "*GRIP*"))
+      ((not (entget e)) (setq all (cons e all)))
+    )
+  )
+  (cond (named) ((nth (min n (max 0 (1- (length all)))) all)))
+)
+
+;; does the saved block have an action? Read from the data of the block itself
+(defun EE:has-action (name / b found)
+  (setq b (vla-item (vla-get-Blocks (vla-get-ActiveDocument (vlax-get-acad-object))) name))
+  (if (= (vla-get-HasExtensionDictionary b) :vlax-true)
+    (foreach g (dictsearch (vlax-vla-object->ename (vla-GetExtensionDictionary b)) "ACAD_ENHANCEDBLOCK")
+      (if (and (= (car g) 360) (wcmatch (strcase (cond ((cdr (assoc 0 (entget (cdr g))))) (""))) "BLOCK*ACTION"))
+        (setq found t)
+      )
+    )
+  )
+  found
+)
+
 (defun EE:cmd-DYNROTBLOCK ( / ss bn bp gp bpblk origin rawvec greplocal ssblk
-                          blkref ssclip oldosmode pickosmode before param )
+                          blkref ssclip oldosmode pickosmode try param )
 
   (setq origin (list 0.0 0.0 0.0))
 
@@ -3901,31 +3946,40 @@
               (command "_.CHPROP" blkref "" "_LA" "0" "")
               (command "_.undo" "_end")
 
-              (command "_.-BEDIT" bn)
-              (setq ssblk (ssget "_A"))
-              (command "_.CHPROP" ssblk "" "_LA" "0" "")
-              (setq oldosmode (getvar "OSMODE"))
-              (setvar "OSMODE" 0)
-              (setq before (EE:space-ents))
-              (command "_.BPARAMETER" "_Rotation" origin greplocal "0" (mapcar '(lambda (v) (* 1.4 v)) greplocal))
-              (EE:finish-cmd)
-              (setq param nil)
-              (foreach e (EE:space-ents)
-                (if (and (not (member e before))
-                         (wcmatch (strcase (cdr (assoc 0 (entget e)))) "*PARAMETER*"))
-                  (setq param e)
+              ;; "Select parameter:" is a pick. Releases differ in what they take from a script, so the
+              ;; saved block is looked at, and the next way is tried only when it has no rotate action
+              (setq oldosmode (getvar "OSMODE") try 0)
+              (while (and (< try 5) (not (EE:has-action bn)))
+                (command "_.-BEDIT" bn)
+                (setvar "OSMODE" 0)
+                (setq ssblk (EE:drawn))
+                (if (= try 0)
+                  (progn
+                    (command "_.CHPROP" ssblk "" "_LA" "0" "")
+                    (EE:finish-cmd)
+                    (command "_.BPARAMETER" "_Rotation" origin greplocal "0" (mapcar '(lambda (v) (* 1.4 v)) greplocal))
+                    (EE:finish-cmd)
+                  )
                 )
-              )
-              (if param
-                (progn
-                  (command "_.BACTIONTOOL" "_Rotate" param ssblk "")
-                  (EE:finish-cmd)
+                (setq param (EE:param (cdr (nth try '((0 . 0) (0 . 1) (1 . 0) (2 . 0) (2 . 1))))))
+                (if param
+                  (progn
+                    (command "_.BACTIONTOOL" "_Rotate"
+                      (nth (car (nth try '((0 . 0) (0 . 1) (1 . 0) (2 . 0) (2 . 1)))) (list (list param greplocal) greplocal param))
+                      ssblk "")
+                    (EE:finish-cmd)
+                  )
                 )
-                (princ "\nThe rotation parameter was not created. The block was saved without it.")
+                (command "_.BSAVE")
+                (EE:finish-cmd)
+                (command "_.BCLOSE")
+                (EE:finish-cmd)
+                (setq try (1+ try))
               )
               (setvar "OSMODE" oldosmode)
-              (command "_.BSAVE")
-              (command "_.BCLOSE")
+              (if (not (EE:has-action bn))
+                (princ "\nThe rotation grip could not be added. The block was saved without it.")
+              )
 
               (if blkref
                 (progn
