@@ -127,7 +127,22 @@
   (princ "\n====================================================================")
 )
 
-(defun C:SDSCURBQTY (/ *error* old-ce ss rawRows ordered groups)
+;; Groups on curb, gutter and sidewalk layers first, the others second. All count when no layer has such a name.
+(defun sds:crbq-split (groups / row in out)
+  (foreach row groups
+    (if (and (wcmatch (strcase (car row)) "*CURB*,*GUTTER*,*FLOW*LINE*,*SIDEWALK*,*SDWK*,*SWLK*,*C&G*,*BERM*")
+             (not (wcmatch (strcase (car row)) "*TEXT*,*ANNO*,*DIM*,*NOTE*")))
+      (setq in (cons row in))
+      (setq out (cons row out))
+    )
+  )
+  (if in
+    (list (reverse in) (reverse out))
+    (list groups nil)
+  )
+)
+
+(defun C:SDSCURBQTY (/ *error* old-ce ss rawRows ordered groups row)
   (setq old-ce (getvar "CMDECHO"))
   (defun *error* (msg)
     (if old-ce (setvar "CMDECHO" old-ce))
@@ -147,8 +162,16 @@
     (T
      (setq rawRows (sds:crbq-read-selection ss)
            ordered (sds:crbq-sort-rows rawRows)
-           groups (sds:crbq-group-by-layer ordered))
-     (sds:crbq-emit-summary groups)
+           groups (sds:crbq-split (sds:crbq-group-by-layer ordered)))
+     (sds:crbq-emit-summary (car groups))
+     (if (cadr groups)
+       (progn
+         (princ "\n Not counted, the layer is not curb, gutter or sidewalk:")
+         (foreach row (cadr groups)
+           (princ (strcat "\n " (sds:crbq-pad-r (car row) 28) (sds:crbq-pad-l (itoa (cadr row)) 6) (sds:crbq-pad-l (rtos (caddr row) 2 2) 14)))
+         )
+       )
+     )
     )
   )
   (if old-ce (setvar "CMDECHO" old-ce))
