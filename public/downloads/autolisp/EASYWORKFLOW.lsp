@@ -162,6 +162,16 @@
   (if bd (cdr (assoc 1 bd)) nil)
 )
 
+;; AutoCAD saves most xref paths relative to the host drawing, and findfile alone does not look there.
+(defun xra:find-xref (path / dir)
+  (setq dir (getvar "DWGPREFIX"))
+  (cond
+    ((findfile path))
+    ((findfile (strcat dir path)))
+    ((findfile (strcat dir (vl-filename-base path) (cond ((vl-filename-extension path)) ("")))))
+  )
+)
+
 (defun xra:reload-and-report (names / oknames skipnames xname xpath)
   (setq oknames nil skipnames nil)
   (foreach xname names
@@ -171,7 +181,7 @@
        (princ (strcat "\n  [SKIP] " xname " - no path on record; check in XREF manager."))
        (setq skipnames (cons xname skipnames))
       )
-      ((not (findfile xpath))
+      ((not (xra:find-xref xpath))
        (princ (strcat "\n  [SKIP] " xname " - file not found: \"" xpath "\"; resolve path manually."))
        (setq skipnames (cons xname skipnames))
       )
