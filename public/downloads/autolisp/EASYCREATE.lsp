@@ -959,8 +959,13 @@
         rc-a2-e (angle (list (car rc-c2) (cadr rc-c2)) (list (car rc-ep) (cadr rc-ep)))
   )
 
-  (setq rc-ang1a (min rc-a1-s rc-a1-e)  rc-ang1b (max rc-a1-s rc-a1-e)
-        rc-ang2a (min rc-a2-s rc-a2-e)  rc-ang2b (max rc-a2-s rc-a2-e)
+  ;; Arcs run counterclockwise from start to end angle, also across 0 degrees:
+  ;; a curve to the left turns counterclockwise first, one to the right clockwise first.
+  (if (> rc-sign 0.0)
+    (setq rc-ang1a rc-a1-s  rc-ang1b rc-a1-e
+          rc-ang2a rc-a2-e  rc-ang2b rc-a2-s)
+    (setq rc-ang1a rc-a1-e  rc-ang1b rc-a1-s
+          rc-ang2a rc-a2-s  rc-ang2b rc-a2-e)
   )
 
   (setvar "CMDECHO" 0)
@@ -1024,7 +1029,7 @@
       )
       (if rc-join-ok
         (princ (strcat "\n  R = " (rtos rc-R 2 4) "   Sweep (each arc) = "
-                       (rtos (* (/ (abs (- rc-a1-e rc-a1-s)) pi) 180.0) 2 2) " deg"
+                       (rtos (* (/ (rem (+ (- rc-ang1b rc-ang1a) (* 2.0 pi)) (* 2.0 pi)) pi) 180.0) 2 2) " deg"
                        "\n  RCURVE complete - reverse curve joined into a single polyline."))
         (princ "\n  WARNING: JOIN did not produce a single polyline -- arc1/arc2 left as drawn, verify and join manually.")
       )
