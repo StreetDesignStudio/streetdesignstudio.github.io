@@ -1,91 +1,39 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "4a48665bdf9b650828566d2ca414fb5ecf894dd2",
-  "purpose": "Find agency references by location, issuer and project date. Preserve West Coast drawings, scope and report provenance.",
+  "baseline_commit": "c14a768a010886aa2b5dbc33960a3094d5d40a34",
+  "purpose": "Integrate project tools, evidence checks and home page navigation for ten jurisdictions.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/agency/finder.js",
         "public/agency/index.html",
-        "public/agency/places.json",
-        "public/js/home-workbench.js",
-        "public/js/site.js",
-        "public/js/west-index.json",
-        "public/js/west.js"
+        "public/engineering/index.html",
+        "public/js/library.js"
       ]
     }
   ],
   "changes": {
     "data/reference/targeted-release.json": {
-      "before": "6c7127620f608269f52d9a6e7e325bd70e0cd3cba20c7cb263d3e57543285153",
+      "before": "625d6b74b26f5d9c31f8c1f6eed80735bbd6cdcbb7915ecb59edf5386128ba2e",
       "after": "$manifest"
     },
-    "docs/quality/west-phase1-evidence.md": {
-      "before": null,
-      "after": "811521bf5b684e4de457a1cff063f21cdaada6fe0b6626315f05fa39eb03a488"
-    },
-    "pipeline/build_state_pages.py": {
-      "before": "2a27db188c1c154a31edb1e377385e7195d374d6b471a1e7b5fc30499fdd2e20",
-      "after": "a74193025df01d28d004a7a920aaa5b56c1ead968325d9b77ad095f5abe2ab01"
-    },
-    "pipeline/long_beach_links.py": {
-      "before": null,
-      "after": "131151f4d86f33f51567905dc65da0ab36dc0d3c674979c71c52fec36abac6e1"
-    },
-    "pipeline/pbot_reports.py": {
-      "before": null,
-      "after": "b770238f9defab5b97d86522e648946c457dd8617e7481142368ea817116325f"
-    },
-    "pipeline/san_diego_scope.py": {
-      "before": null,
-      "after": "b78a60289299ec1158c7b9d179901eebd1b9900e0d6e0f336f05aaa7457ce1b3"
-    },
-    "pipeline/test_agency.mjs": {
-      "before": null,
-      "after": "67011c8afa69f9d49d396c39a43e7b97d8e758aa38245c08b537300e80b60e52"
-    },
-    "pipeline/test_homepage_workbench_browser.py": {
-      "before": "8f71713a6b173a71a3803d376f509ea1754017cd749d9b7efbe9748d005d3a19",
-      "after": "d17e52211a01f50e7cb9ff72a094aabc6c6af1732803d68284991adab52b8d9e"
-    },
-    "pipeline/test_pbot_reports.py": {
-      "before": null,
-      "after": "0ed3aa6f2555b728be863018217052e5b70e799a1d047d245bf3b3b63f035a23"
-    },
-    "pipeline/test_west_scope.py": {
-      "before": null,
-      "after": "897e1ee63e77b74c5aac3f5436f28289710e886c90481c69ba3d992f42482c00"
-    },
-    "public/agency/finder.js": {
-      "before": null,
-      "after": "b69b9ed96a21439d715fe29b41e4934148a7d6ddd596c58a43298cdd322593cd"
+    "pipeline/test_library_shell.mjs": {
+      "before": "2fd6fc9871baf7f2470849044b1ae2f317c46e14c2e9d7eed2e9036d5b321d34",
+      "after": "eab0bd7f77856c14ae4b436e6c47bc37b29301760c534aadb45355fd61192038"
     },
     "public/agency/index.html": {
+      "before": "5ac2799d3ac839d7664ce392d838a2bba1214d3519cadf93ec2a9142a4ba132d",
+      "after": "1e00a0f70e79d41c40e933599ed5111660c755be41cc4f9063216662dd38045e"
+    },
+    "public/engineering/index.html": {
       "before": null,
-      "after": "5ac2799d3ac839d7664ce392d838a2bba1214d3519cadf93ec2a9142a4ba132d"
+      "after": "ad298f6506db64d5ebf61f8cb69d1998eac4335edbc4287f82ccd4a35a62364b"
     },
-    "public/agency/places.json": {
-      "before": null,
-      "after": "17019d4e749aa799dc5916122ce5e7fa0ec41a1f92b76e0e77a810cdad8384d8"
-    },
-    "public/js/home-workbench.js": {
-      "before": "8fd872c525cb03d956e638e0b179e651a4a8f9760b717748cf94485a187cfcce",
-      "after": "b944d56f8941c83a53d8371bbf4047a999806b420bc770206a818dc2361b1529"
-    },
-    "public/js/site.js": {
-      "before": "8654aec1dc07465c0a5afc8367a34e49ff682067a459b1143b9b61b3cb547edd",
-      "after": "357593fa4b31b3c4f1d56b4bc31a92659cd3c4a0913478b128db11ca0ee7ef15"
-    },
-    "public/js/west-index.json": {
-      "before": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
-      "after": "e8da004743f69e7768baea4f96ead06ad66dad5c9b96e1938a18153e7c2f19fc"
-    },
-    "public/js/west.js": {
-      "before": "8a9621226c5c810843dc8fef9715ce226a38cf8b6b9b6bd3640bb3c6d841c394",
-      "after": "1cda2274df17af7e29da171c4c8aa0380abdcb83acb1c1af0a6dd8a24b0c8008"
+    "public/js/library.js": {
+      "before": "5ee46f0bf290fcbc23e01428e1cec815a88cf0e0a171195e78baf8a671bdc8a8",
+      "after": "3e06a1c5ce93e8cb5b1f340b2c4e4a060742cc3b88535631fd6913b02f699ef0"
     }
   },
-  "checksum": "a7797fd64fe10649cae5265e9dce24b01139593ab00d4bb7ca8fb82020c54365"
+  "checksum": "5ff13422c29e32a392916c327ff315922851bbf5614d6407c851ef0b206cc8fe"
 }
