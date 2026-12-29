@@ -107,18 +107,21 @@
     ['Standards','/guides/','Manuals, standard plans and details from state DOTs and cities.','book',
       [['By agency','/regions/'],['By topic','/topics/'],['Drawings and details','/details/'],['Pavement markings','/markings/']]],
     ['Signs','/signs/','Every sign face with its sizes, layout and governing sections.','signs',
-      [['Sign blocks','/signs/cad/'],['Legend creator','/signs/?legend=1'],['Design a sign','/signs/?editor=1'],['Agency signs','/guides/?west=1&place=signs']]],
+      [['Sign blocks','/signs/cad/'],['Legend creator','/signs/?legend=1'],['Design a sign','/signs/?editor=1'],['Agency signs','/guides/?subject=4']]],
     ['CAD blocks','/cad/','DWG blocks for signs, markings and signals, one at a time or as a library.','blocks',
-      [['Sign blocks','/signs/cad/'],['Pavement markings','/markings/cad/'],['Signals and survey','/signals/cad/'],['Agency DWG files','/guides/?west=1&files=dwg']]]];
+      [['Sign blocks','/signs/cad/'],['Pavement markings','/markings/cad/'],['Signals and survey','/signals/cad/'],['Agency DWG files','/guides/?subject=6']]]];
   // Equal entry points for the three states; each lists four of its agencies.
   const states=[
     ['California','/states/california/',[['Caltrans','/states/california/caltrans/'],['LADOT','/regions/ladot/'],['SFMTA','/states/california/sfmta/'],['San Diego','/states/california/city-of-san-diego/']]],
     ['Washington','/states/washington/',[['WSDOT','/states/washington/wsdot/'],['Seattle','/states/washington/city-of-seattle/'],['Bellevue','/states/washington/city-of-bellevue/'],['King County','/states/washington/king-county/']]],
     ['Oregon','/states/oregon/',[['ODOT','/states/oregon/odot/'],['Washington County','/states/oregon/washington-county/'],['Portland','/states/oregon/pbot/'],['Eugene','/states/oregon/city-of-eugene/'],['Bend','/states/oregon/city-of-bend/']]]];
-  const stateBand=()=>`<section class="lib-states" aria-labelledby="lib-states-title"><h2 id="lib-states-title">West Coast collections</h2><div>${
-    states.map(([name,url,agencies])=>`<div class="lib-state"><a class="lib-state-name" href="${url}">${icon('agency')}<strong>${name}</strong>${icon('next')}</a>`+
-      `<nav aria-label="${name} agencies">${agencies.map(([a,u])=>`<a href="${u}">${a}</a>`).join('')}</nav></div>`).join('')
-  }</div></section>`;
+  const stateBand=()=>{
+    const urls=['/regions/','/guides/','/details/','/signs/','/markings/','/cad/','/guides/','/transit/'];
+    return '<section class="lib-states" aria-labelledby="lib-states-title"><h2 id="lib-states-title">States and district</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px">'+
+    Object.entries(projectData.names).sort((a,b)=>a[1].localeCompare(b[1])).map(([code,name])=>{
+      return '<div class="lib-state" style="min-width:0;width:auto"><a class="lib-state-name" href="/guides/?area='+code+'&amp;subject=0">'+icon('agency')+'<strong>'+name+'</strong>'+icon('next')+'</a><nav aria-label="'+name+' subjects">'+projectData.topics.map((label,i)=>'<a href="'+urls[i]+'?area='+code+'&amp;subject='+(i+1)+'">'+label+'</a>').join('')+'</nav></div>';
+    }).join('')+'</div><details style="margin-top:12px"><summary style="cursor:pointer">West Coast agency shortcuts</summary>'+states.map(([name,url,agencies])=>'<p><a href="'+url+'">'+name+'</a> · '+agencies.map(([a,u])=>'<a href="'+u+'">'+a+'</a>').join(' · ')+'</p>').join('')+'</details></section>';
+  };
   const libraryBand=()=>`<div class="lib-main">${libraries.map(([name,url,desc,kind,next])=>
     `<section class="lib-lead"><a class="lib-lead-link" href="${url}">${sample(kind)}<strong>${name} ${icon('next')}</strong><span>${desc}</span></a>`+
     `<nav aria-label="${name} shortcuts">${next.map(([label,u])=>`<a href="${u}">${label}</a>`).join('')}</nav></section>`).join('')}</div>`;
@@ -211,10 +214,10 @@
       ${cad?'':`<section style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 18px;margin:12px 0 24px;border:1px solid #a6c9bb;background:#eef7f3;color:#073e37;border-radius:10px" aria-label="Project tools">
         <a style="font-size:18px;font-weight:750;color:#00594d;text-decoration:underline" href="/engineering/">Project workbench</a>
         <a style="color:#065a52" href="/agency/">Find an agency</a>
-        <a style="color:#065a52" href="/engineering/?check=CA03">Compare drawings</a>
-        <a style="color:#065a52" href="/engineering/?check=OR05">Draw striping</a>
-        <a style="color:#065a52" href="/engineering/?check=CA07">Calculations</a>
-        <a style="color:#065a52" href="/engineering/?check=DC08">Check a stop</a>
+        <a style="color:#065a52" href="/details/?subject=3">Compare drawings</a>
+        <a style="color:#065a52" href="/markings/?subject=5">Draw striping</a>
+        <a style="color:#065a52" href="/guides/?subject=7">Calculations</a>
+        <a style="color:#065a52" href="/transit/?subject=8">Check a stop</a>
       </section>`}
       ${cad?cards(categories)+toolBand([palettes,dynamic,lisp,tools[5],tools[1],['Custom palette','/signs/cad/?palette=1','Build a palette from the blocks you pick.','palette']]):
         libraryBand()+stateBand()+toolBand(tools)+'<nav aria-label="Manuals" class="lib-refs">'+choices(refs)+'</nav>'}`;
@@ -554,17 +557,17 @@
     "/guides/?west=1&state=CA&agency=Caltrans"
    ],
    [
-    "City",
+    "City of Long Beach",
     "302 · Bike lane markings",
     "/long-beach/standard-plans/#lb-302"
    ],
    [
-    "City",
+    "City of Long Beach",
     "308 · Traffic striping and arrow markings",
     "/long-beach/standard-plans/#lb-308"
    ],
    [
-    "City",
+    "City of Long Beach",
     "312 · Parking lot",
     "https://longbeach.gov/globalassets/pw/media-library/documents/resources/engineering/standard-plans/300-traffic-striping-pavement-markers-and-traffic-control/parking-lot-striping--marking-and-signing"
    ],
@@ -584,22 +587,22 @@
     "https://www.octa.net/pdf/Bus%20Stop%20Safety%20and%20Design%20Guidelines.pdf#page=6"
    ],
    [
-    "City",
+    "City of Riverside",
     "303-5 · p58",
     "/regions/city-of-riverside/a796eca97cad/#p-58"
    ],
    [
-    "County",
+    "Riverside County",
     "207 · Residential driveway · Ordinance 461.11 · p85",
     "/regions/riverside-county/d089ee2c439b/#p-85"
    ],
    [
-    "City",
+    "City of San Diego",
     "G-15 · 2021 · p223",
     "/regions/city-of-san-diego/810374993c6e/#p-223"
    ],
    [
-    "Regional",
+    "San Diego Regional",
     "Section G · Driveway approaches and alley aprons · p15",
     "/regions/san-diego-regional-standards/b60a6a9bdd01/#p-15"
    ],
@@ -644,12 +647,12 @@
     "https://www.sfmta.com/reports/construction-regulations-blue-book"
    ],
    [
-    "City",
+    "City of San José",
     "E-01C · 1 of 2",
     "https://www.sanjoseca.gov/home/showpublisheddocument/36595/639039081577370000"
    ],
    [
-    "City",
+    "City of San José",
     "E-01D · 2 of 2 · 20 Apr 2017",
     "https://www.sanjoseca.gov/home/showpublisheddocument/36597/638947500443400000"
    ],
@@ -664,7 +667,7 @@
     "/guides/?west=1&state=CA&agency=Santa%20Clara%20County"
    ],
    [
-    "City",
+    "City of Walnut Creek",
     "CC-7 / CC-8 · two sheets each",
     "https://www.walnutcreekca.gov/Home/ShowDocument?id=934"
    ],
@@ -674,12 +677,12 @@
     "/guides/?west=1&state=CA&agency=Contra%20Costa%20County"
    ],
    [
-    "City",
+    "City of Petaluma",
     "201.3 · p6",
     "https://storage.googleapis.com/proudcity/petalumaca/2024/06/Street-standards-series-200.pdf#page=6"
    ],
    [
-    "City",
+    "City of Petaluma",
     "Signing and marking note · p3",
     "https://storage.googleapis.com/proudcity/petalumaca/2024/06/Street-standards-series-200.pdf#page=3"
    ],
@@ -689,17 +692,17 @@
     "/guides/?west=1&state=CA&agency=Sonoma%20County"
    ],
    [
-    "City",
+    "City of Roseville",
     "2026 standards and updates",
     "https://www.roseville.ca.gov/development_services/engineering_land_development/construction_management_inspection/design_construction_standards.php"
    ],
    [
-    "City",
+    "City of Sacramento",
     "Section 15 · p12",
     "https://www.cityofsacramento.gov/content/dam/portal/dou/utilities/development-standards/Section%2015%20Street%20Design%20Standards.pdf#page=12"
    ],
    [
-    "City",
+    "City of Sacramento",
     "Section 15 · p17",
     "https://www.cityofsacramento.gov/content/dam/portal/dou/utilities/development-standards/Section%2015%20Street%20Design%20Standards.pdf#page=17"
    ],
@@ -709,7 +712,7 @@
     "https://www.sacrt.com/wp-content/uploads/SacRT-Bus-Light-Rail-Design-Guidelines-2023-03.pdf#page=30"
    ],
    [
-    "City",
+    "City of Stockton",
     "Improvement plan checklist · p1",
     "https://cms3.revize.com/revize/stockton/Documents/Business/Planning%20%26%20Engineering/Transportation/E_ImprovementPlanChecklist.pdf#page=1"
    ],
@@ -741,17 +744,17 @@
   ],
   "WA": [
    [
-    "City",
+    "City of Seattle",
     "525 · 2026 · p259",
     "https://www.seattle.gov/documents/Departments/SPU/Construction-Resources/standards-guidelines/specifications-plans/2026-Standard-Plans.pdf#page=259"
    ],
    [
-    "City",
+    "City of Seattle",
     "525 · 2023 archive · p251",
     "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=251"
    ],
    [
-    "City",
+    "City of Seattle",
     "Historical CAD inspection",
     "/guides/?west=1&state=WA&q=525"
    ],
@@ -2178,23 +2181,76 @@
       '#project-library button{background:white;border:1px solid #a5beb8;padding:8px 14px;border-radius:6px;margin-top:10px}#project-library [hidden]{display:none!important}'+
       '@media(max-width:720px){#project-library .pj-filter{grid-template-columns:repeat(2,minmax(0,1fr))}#project-library .pj-filter label:last-child{grid-column:1/-1}#project-library .pj-card{padding:12px}}';
     document.head.append(css);
-    section.innerHTML='<div class="pj-title">'+(search?'Jurisdiction results':wide?'Browse 10 jurisdictions':(west?'Other jurisdictions':topics[topic-1]+' by jurisdiction'))+'</div><div class="pj-filter"><label>Jurisdiction<select id="pj-state"><option value="">All jurisdictions</option>'+makeOptions(names)+'</select></label><label>Subject<select id="pj-topic"><option value="0">All subjects</option>'+makeOptions(Object.fromEntries(topics.map((x,i)=>[i+1,x])))+'</select></label><label>Search sources<input id="pj-find" type="text" placeholder="Agency, city or sheet number"></label></div><div class="pj-count" role="status"></div><div class="pj-results"></div><button type="button" hidden>Show more</button>';
+    section.innerHTML='<div class="pj-title">'+(search?'Jurisdiction results':wide?'Browse 10 jurisdictions':(west?'Other jurisdictions':topics[topic-1]+' by jurisdiction'))+'</div><div class="pj-filter"><label>Jurisdiction<select id="pj-state"><option value="">All jurisdictions</option>'+makeOptions(Object.fromEntries(Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1]))))+'</select></label><label>Subject<select id="pj-topic"><option value="0">All subjects</option>'+makeOptions(Object.fromEntries(topics.map((x,i)=>[i+1,x])))+'</select></label><label>Search sources<input id="pj-find" type="text" placeholder="Agency, city or sheet number"></label></div><div class="pj-count" role="status"></div><div class="pj-results"></div><button type="button" hidden>Show more</button>';
     const find=s=>section.querySelector(s),state=find('#pj-state'),task=find('#pj-topic'),q=find('#pj-find'),result=find('.pj-results'),more=find('button');
     const local=({'/states/california/':'CA','/states/washington/':'WA','/states/oregon/':'OR','/ca-mutcd/':'CA','/wa-mutcd/':'WA','/or-mutcd/':'OR'})[path];
-    state.value=codes.includes(params.get('area'))?params.get('area'):local||'';
-    task.value=String(/^[0-8]$/.test(params.get('subject')||'')?params.get('subject'):west?3:topic);
-    q.value=search?params.get('q')||'':params.get('source')||'';
-    const drawLink=([agency,title,url])=>'<a href="'+html(url)+'" target="_blank" rel="noopener noreferrer">'+html(agency+' · '+title)+'</a>';
+    state.value=codes.includes(params.get('area'))?params.get('area'):west&&codes.includes(params.get('state'))?params.get('state'):local||'';
+    task.value=String(/^[0-8]$/.test(params.get('subject')||'')?params.get('subject'):west?3:path==='/regions/'?0:topic);
+    // /search/ owns "source" for its full-text collection selector.
+    const referenceQuery=search?'referenceQuery':'source';
+    q.value=params.get(referenceQuery)??(search?params.get('q')||'':'');
+    
+    // URL associations from public/agency/places.json, checked by test_library_shell.
+    const locationRefs={"CA":{"Los Angeles":[0,1,2,3],"Long Beach":[4,5,6,2,3],"Irvine":[7,8,9,3],"Riverside":[10,11,3],"San Diego":[12,13,14,15,3],"Oakland":[16,17,3,18,19],"San Francisco":[20,21,3],"San José":[22,23,3,24,25],"Walnut Creek":[26,3,27],"Petaluma":[28,29,3,30],"Roseville":[31,3],"Sacramento":[32,33,34,3],"Stockton":[35,3]},"WA":{"Seattle":[0,1,2,3,4,5,6,7],"Tacoma":[8,9,10,3,6]},"OR":{"Portland":[0,1,2,3,4,5,6]},"CO":{"Denver":[0,1,2,3,4,5,6],"Boulder":[7,8,9,10,1,2,3,4,6,11]},"FL":{"Orlando":[0,1,2,3,4,5,6,7,8,9,10],"Tampa":[11,12,13,6,14,8,9,15]},"AZ":{"Tempe":[0,1,2,3,4,5,6,7]},"ID":{"Boise":[0,1,2,3,4,5,6]},"TX":{"Dallas":[0,1,2,3,4,5,6]},"UT":{"Salt Lake City":[0,1,2,3,4]},"DC":{"Washington":[0,1,2,3,4,5,6]}};
+    const extra={"CA01":[3,19,25,27,30],"CA02":[21],"CA08":[15],"WA01":[4],"OR01":[4],"CO01":[11],"FL05":[21],"AZ02":[8],"ID05":[7,8],"TX03":[7],"TX05":[8]};
+    const routes=['/regions/','/guides/','/details/','/signs/','/markings/','/cad/','/guides/','/transit/'];
+    const alphabetical=[...codes].sort((a,b)=>names[a].localeCompare(names[b]));
+    const chooser=document.createElement('nav');chooser.id='pj-areas';chooser.setAttribute('aria-label','Select jurisdiction');
+    chooser.style.cssText='display:flex;gap:6px 14px;flex-wrap:wrap;margin:9px 0;font-size:14px';
+    const directory=document.createElement('details');directory.id='pj-directory';
+    const jump=document.createElement('nav');jump.setAttribute('aria-label','Related collections');jump.id='pj-jump';jump.style.cssText='display:flex;gap:5px 14px;flex-wrap:wrap;font-size:14px;margin:9px 0';
+    const groups=document.createElement('details');groups.id='pj-groups';
+    const summary=document.createElement('summary');groups.append(summary,result,more);
+    section.append(chooser,jump,directory,groups);
+    directory.innerHTML='<summary></summary><label style="display:block;padding:6px 0">Location references <select id="pj-location" style="max-width:100%"></select></label><label style="display:block;padding:6px 0">Source group <select id="pj-issuer" style="max-width:100%"></select></label><div id="pj-docs" style="max-height:24rem;overflow:auto"></div>';
+    const placeFilter=find('#pj-location'),issuer=find('#pj-issuer'),docs=find('#pj-docs');
+    const scope=document.createElement('p');scope.style.cssText='font-size:13px;color:#415956;margin:8px 0';section.append(scope);
+    const navLink=(route,s,i)=>route+'?area='+s+'&amp;subject='+i;
+    const self=(s,i)=>{const u=new URL(location.href);if(west&&s&&s!==u.searchParams.get('state')){for(const k of ['agency','state','west','place'])u.searchParams.delete(k)}for(const [k,v] of [['area',s],['subject',i],[referenceQuery,q.value.trim()]]){if(v!==''||k===referenceQuery&&search)u.searchParams.set(k,v);else u.searchParams.delete(k)}u.searchParams.delete('issuerGroup');u.searchParams.delete('sourcePlace');return u.pathname+u.search+u.hash};
+    function remember(){const url=new URL(self(state.value,task.value),location.href);if(placeFilter.value)url.searchParams.set('sourcePlace',placeFilter.value);if(issuer.value)url.searchParams.set('issuerGroup',issuer.value);history.replaceState(history.state,'',url)}
+    function decorate(selected,words,reset){
+      const s=state.value,i=task.value;
+      chooser.innerHTML=alphabetical.map(k=>'<a href="'+html(self(k,i))+'"'+(k===s?' aria-current="true" style="text-decoration:underline;font-weight:800"':'')+'>'+html(names[k])+'</a>').join('');
+      jump.innerHTML=s?topics.map((label,j)=>'<a href="'+navLink(routes[j],s,j+1)+'">'+label+'</a>').join('')+'<a href="/search/?area='+s+'">Search '+s+'</a>':'';
+      const unique=new Map();
+      for(const row of selected)for(const r of row.r){const key=row.s+'|'+r[2];if(!unique.has(key))unique.set(key,{s:row.s,r,ids:[]});unique.get(key).ids.push(row.id)}
+      const prior=placeFilter.options.length?placeFilter.value:params.get('sourcePlace');
+      const places=offices.filter(([code])=>!s||code===s).map(([code,name])=>[code+' · '+name,code,name]);
+      placeFilter.replaceChildren(new Option('All locations',''),...places.map(([key])=>new Option(key,key)));
+      const match=places.find(([key])=>key===prior);
+      if(match)placeFilter.value=prior;
+      const localURLs=match&&new Set(locationRefs[match[1]][match[2]].map(n=>sources[match[1]][n][2]));
+      const list=[...unique.values()].filter(x=>!match||(x.s===match[1]&&localURLs.has(x.r[2]))).sort((a,b)=>names[a.s].localeCompare(names[b.s])||a.r[0].localeCompare(b.r[0])||a.r[1].localeCompare(b.r[1]));
+      const prev=issuer.value||(!issuer.options.length?params.get('issuerGroup'):'');
+      const labels=[...new Set(list.map(x=>x.s+' · '+x.r[0]))];
+      issuer.replaceChildren(new Option('All source groups',''),...labels.map(x=>new Option(x,x)));
+      if(labels.includes(prev))issuer.value=prev;
+      const score=x=>words.filter(w=>cleanText(x.r[0]+' '+x.r[1]).includes(w)).length;
+      const shown=list.filter(x=>!issuer.value||issuer.value===x.s+' · '+x.r[0]).sort((a,b)=>score(b)-score(a));
+      directory.querySelector('summary').textContent='Browse source links ('+shown.length+')'+(issuer.value?' · '+issuer.value:'');
+      docs.innerHTML=shown.map(x=>'<div style="border-top:1px solid #d6e4e0;padding:8px 2px" data-source="'+x.s+'">'+x.s+' · '+drawLink(x.r)+'<div style="font-size:13px">'+x.ids.map(id=>'<a href="/engineering/?check='+id+'">'+topics[+id[3]-1]+'</a>').join(' · ')+'</div></div>').join('');
+      if(!shown.length)docs.textContent='No indexed links for these filters. Try all locations or a different subject.';
+      docs.scrollTop=0;
+      if(placeFilter.value||issuer.value||path==='/regions/'||words.length)directory.open=true;
+      summary.textContent='Subject notes and tools ('+selected.length+')';
+      if(reset)groups.open=!!s||wide||words.length>0;
+      scope.textContent=(s?names[s]+' · ':'')+'These filters apply to references above. Location and source group filter the link list only. Shared references may cover several places. Check local adoption separately. '+(path==='/signs/'||path==='/cad/tool-palettes/'?'Sign and palette availability depends on the exact code, size and variant. ':'')+(path==='/cad/'||path.includes('/cad/')?'The standalone DWG catalog has separate coverage. A source link does not guarantee a block.':path==='/transit/'?'The original operator guides below cover Southern California.':path==='/markings/'?'The marking catalog below uses Caltrans details.':path==='/details/'||search?'The full-text index below has separate filters.':path==='/regions/'||path==='/states/'?'The indexed collections below cover California, Oregon and Washington.':'');
+      for(const anchor of document.querySelectorAll('#library-bar nav a,.lib-find-link')){const u=new URL(anchor.href);if(!['/guides/','/cad/','/signs/','/search/'].includes(u.pathname)||u.origin!==location.origin)continue;if(s)u.searchParams.set('area',s);else u.searchParams.delete('area');anchor.setAttribute('href',u.pathname+u.search+u.hash)}
+      const form=document.querySelector('#library-bar form.lib-find');if(form){form.querySelector('[name=area]')?.remove();if(s){const field=document.createElement('input');field.type='hidden';field.name='area';field.value=s;form.append(field)}}
+    }
+    const drawLink=([agency,title,url,status])=>'<a href="'+html(url)+'" target="_blank" rel="noopener noreferrer">'+html(agency+' · '+title)+'</a>'+(status?' <small style="color:#91420c">'+html(status)+'</small>':'');
     const all=Object.entries(records).map(([id,{refs,note}])=>{
-      const s=id.slice(0,2),i=+id[3],r=refs.map(k=>sources[s][k]);
+      const s=id.slice(0,2),i=+id[3],r=[...new Set([...refs,...(extra[id]||[])])].map(k=>sources[s][k]);
       const namesHere=offices.filter(o=>o[0]===s).map(o=>o[1]);
       return {id,s,i,r,note,terms:[id,s,names[s],...namesHere,topics[i-1],note,...r.map(x=>x.slice(0,2).join(' '))].map(cleanText)};
     });
     let limit;
     function paint(reset=true){
-      if(reset)limit=wide?10:search?4:2;
+      if(reset)limit=10;
       const words=q.value.trim().split(/\s+/).map(cleanText).filter(Boolean);
       const selected=all.filter(x=>(!state.value||x.s===state.value)&&(!+task.value||x.i===+task.value)&&words.every(w=>x.terms.some(t=>w.length===2&&codes.includes(w.toUpperCase())?x.s===w.toUpperCase():t.includes(w))));
+      selected.sort((a,b)=>names[a.s].localeCompare(names[b.s])||a.i-b.i);
+      decorate(selected,words,reset);
       find('.pj-count').textContent=selected.length?selected.length+' matching subjects · '+new Set(selected.map(x=>x.s)).size+' jurisdictions':'No matching references. Clear a filter or try another sheet number.';
       result.innerHTML=selected.slice(0,limit).map(({s,i,r,note,id})=>{
         const ranked=[...r].sort((a,b)=>words.filter(w=>cleanText(b[1]).includes(w)).length-words.filter(w=>cleanText(a[1]).includes(w)).length);
@@ -2202,14 +2258,34 @@
       }).join('');
       more.hidden=limit>=selected.length;more.textContent='Show '+Math.min(10,Math.max(0,selected.length-limit))+' more';
     }
-    state.onchange=task.onchange=q.oninput=()=>paint();more.onclick=()=>{limit+=10;paint(false)};paint();
+    placeFilter.onchange=()=>{issuer.value='';paint(false);remember()};
+    task.onchange=q.oninput=()=>{issuer.value='';paint();remember()};
+    state.onchange=()=>{
+      placeFilter.value='';
+      if(west&&params.has('state')&&state.value!==params.get('state')){
+        const next=new URL(self(state.value,task.value),location.href);
+        for(const k of ['agency','state','west','place'])next.searchParams.delete(k);
+        location.assign(next);return;
+      }
+      task.onchange();
+    };issuer.onchange=()=>{paint(false);remember()};more.onclick=()=>{limit+=10;paint(false)};paint();
     const heading=$('main .section-heading'),homePane=$('#library-home');
     if(west&&homePane){const wrap=document.createElement('details');wrap.style.cssText='clear:both;margin:12px 0';wrap.innerHTML='<summary style="cursor:pointer;font-weight:700;color:#00574a">Compare references across 10 jurisdictions</summary>';wrap.append(section);homePane.insertBefore(wrap,$('#west-sources'))}
     else if(path==='/cad/'&&homePane)homePane.querySelector('form').after(section);
     else if(heading)heading.after(section);
     else $('main')?.append(section);
     if(path==='/states/'&&heading){heading.querySelector('h1').textContent='State and district standards';const p=heading.querySelector('p');if(p)p.textContent='Browse issuing agencies and published documents. The full West Coast collections follow below.';document.title='State and district standards | Street Design Studio'}
-    if(search){const sync=e=>{if(e.target.matches('main input[type=search]')&&!section.contains(e.target)){q.value=e.target.value;paint()}};document.addEventListener('input',sync)}
+    if(search){
+      const sync=e=>{
+        if(!e.target.matches('main input[type=search]')||section.contains(e.target))return;
+        q.value=e.target.value;issuer.value='';paint();remember();
+      };
+      document.addEventListener('input',sync);
+      document.addEventListener('search',sync,true);
+      document.getElementById('standards-clear')?.addEventListener('click',()=>{
+        q.value='';issuer.value='';paint();remember();
+      });
+    }
   }
 
   function render(){

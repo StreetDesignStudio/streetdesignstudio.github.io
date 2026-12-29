@@ -1,9 +1,15 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "2f736c4f0135fb9eb501fd7ca60e43e929035dba",
-  "purpose": "Refresh script URLs on existing library pages so returning users see the same jurisdiction data as the workbench.",
+  "baseline_commit": "323d921fbcb685be03764be0d6498394286e92f3",
+  "purpose": "Give all ten jurisdictions direct access to project sources, retain filters, and refresh all affected pages.",
   "operations": [
+    {
+      "type": "copy_public",
+      "paths": [
+        "public/js/library.js"
+      ]
+    },
     {
       "type": "text_replacements",
       "source": "data/reference/library-page-versions.json"
@@ -11,13 +17,21 @@
   ],
   "changes": {
     "data/reference/targeted-release.json": {
-      "before": "0e5fe1d7de8179d8c2dce7d4b0d826f9f76b9118083a3aba57e82523060d8d69",
+      "before": "6c01f5a1a1bdedb2e93666bd87d9fccbb79c7174c7309567b2886e1f6e14dd6a",
       "after": "$manifest"
     },
     "data/reference/library-page-versions.json": {
-      "before": null,
-      "after": "e73515934624aee5d6c4b106cfad8a7a3d51e57f5d7c80ab44f165f85100bb97"
+      "before": "e73515934624aee5d6c4b106cfad8a7a3d51e57f5d7c80ab44f165f85100bb97",
+      "after": "f70b13505779cf92aa3a1e0764174d2c85ebf940fd09fdd1155d6e890a79e2ed"
+    },
+    "public/js/library.js": {
+      "before": "04dc56a89e85ad596448ebb4bb11d0e03474445848f2453854d88eef20188db9",
+      "after": "d2498150f35ac0075639b2371a025ed40905d7bc54216e609d7e47c9fdf1f5b4"
+    },
+    "pipeline/test_library_shell.mjs": {
+      "before": "d0d65321133298f3ad6ab217e7710986c65fef91230c86c2e4b2583059bc4ad2",
+      "after": "9e5f8c06c00d3c4ed59acd3a86a04259287ac39b8f09fb251d1731960b80e9c0"
     }
   },
-  "checksum": "071450212c1e2928046385e0736f0dde1eaa53c13fa2011ce59c50549c7c5ae0"
+  "checksum": "81eba517b5be733e609443e302f961984d12f171123cc357bc1c12750b03cda5"
 }

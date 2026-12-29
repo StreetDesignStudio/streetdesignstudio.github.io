@@ -55,9 +55,75 @@ try{
   assert.equal(await page.locator('[data-case=FL03] a[href*="522-002.pdf"]').count(),1);
   await page.goto('https://sds.test/search/?q=P-548');
   assert(await page.locator('[data-case=OR03]').count());
+  await page.goto('https://sds.test/search/?q=P-548&source=Signs&area=OR');
+  assert.equal(await page.inputValue('#pj-find'),'P-548');
+  await page.fill('#pj-find','P-400');
+  await page.reload();
+  assert.equal(await page.inputValue('#pj-find'),'P-400');
+  const preserved=new URL(page.url()).searchParams;
+  assert.equal(preserved.get('q'),'P-548');
+  assert.equal(preserved.get('source'),'Signs');
+  assert.equal(preserved.get('area'),'OR');
   await page.goto('https://sds.test/guides/?area=DC&subject=8');
   assert.equal(await page.locator('.pj-card').count(),1);
   assert((await page.locator('.pj-card').innerText()).includes('expired'));
+  // Check the complete scoped source register independently from subject-card counts.
+  const register=JSON.parse(source.split('const projectData = ')[1].split(';\n')[0]);
+  const expectedLinks=Object.entries(register.sources).flatMap(([area,rows])=>rows.map(([agency,title,url,status])=>
+    JSON.stringify([area,agency+' · '+title,url,status||'']))).sort();
+  assert.equal(new Set(expectedLinks).size,180);
+  for(const width of [390,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('https://sds.test/regions/');
+    const rendered=await page.locator('#pj-docs [data-source]').evaluateAll(rows=>rows.map(row=>{
+      const a=row.querySelector('a');
+      return JSON.stringify([row.dataset.source,a.textContent,a.getAttribute('href'),row.querySelector('small')?.textContent||'']);
+    }).sort());
+    assert.deepEqual(rendered,expectedLinks,'register at '+width);
+    assert(await page.locator('#pj-directory').evaluate(el=>el.open&&el.scrollWidth<=el.clientWidth+1));
+  }
+  assert.equal(await page.locator('#pj-docs [data-source]').count(),180);
+  assert.equal(await page.locator('#pj-docs small').count(),12);
+  const places=JSON.parse(readFileSync('public/agency/places.json','utf8'));
+  assert.equal(places.length,25);
+  for(const [area,name,,,refs] of places){
+    await page.selectOption('#pj-location',area+' · '+name);
+    const urls=await page.locator('#pj-docs [data-source] > a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')).sort());
+    assert.deepEqual(urls,refs.map(r=>r[2]).sort(),name);
+  }
+  await page.selectOption('#pj-location','CA · Riverside');
+  await page.selectOption('#pj-issuer','CA · City of Riverside');
+  await page.reload();
+  assert.equal(await page.inputValue('#pj-location'),'CA · Riverside');
+  assert.equal(await page.locator('#pj-docs [data-source]').count(),1);
+  assert.match(await page.innerText('#pj-docs'),/303-5/);
+  for(const [area,total] of Object.entries({"CA":41,"WA":15,"OR":16,"CO":25,"FL":22,"AZ":12,"ID":13,"TX":16,"UT":11,"DC":9})){
+    await page.selectOption('#pj-state',area);
+    assert.equal(await page.locator('#pj-docs [data-source]').count(),total,area);
+    assert.equal(await page.locator('#pj-docs [data-source='+area+']').count(),total,area);
+    assert.equal(await page.locator('#pj-jump a').count(),9);
+    assert.equal(await page.locator('.pj-card').count(),8);
+    assert.equal(new URL(page.url()).searchParams.get('area'),area);
+  }
+  await page.selectOption('#pj-state','ID');
+  await page.selectOption('#pj-issuer','ID · ACHD');
+  await page.reload();
+  assert.equal(await page.inputValue('#pj-issuer'),'ID · ACHD');
+  assert.match(await page.innerText('#pj-docs'),/Lane use symbols/);
+  await page.locator('#pj-jump a').nth(4).click();
+  await page.waitForSelector('[data-case=ID05]');
+  assert.equal(await page.inputValue('#pj-state'),'ID');
+  assert.equal(await page.locator('[data-case=CA05]').count(),0);
+  await page.goto('https://sds.test/guides/?west=1&state=OR&agency=ODOT');
+  const compare=page.getByText('Compare references across 10 jurisdictions',{exact:true});
+  if(await compare.count())await compare.click();
+  assert.equal(await page.inputValue('#pj-state'),'OR');
+  await page.selectOption('#pj-state','TX');
+  await page.waitForURL(url=>url.searchParams.get('area')==='TX'&&!['agency','west','state'].some(k=>url.searchParams.has(k)));
+  assert.equal(await page.locator('[data-case=TX03]').count(),1);
+  await page.goto('https://sds.test/cad/');
+  assert.equal(await page.locator('#pj-areas a').count(),10);
+  assert.equal(await page.locator('.pj-card').count(),10);
   await page.goto('https://sds.test/search/');
   assert.deepEqual(await bar.locator('[aria-current=page]').evaluateAll(n=>n.map(a=>a.getAttribute('aria-label'))),['Search']);
   // Header: three libraries, then tools, then search and the cart.
@@ -95,8 +161,12 @@ try{
   await page.goto('https://sds.test/');
   const home=page.locator('#library-home');
   assert.deepEqual(await home.locator('.lib-lead-link strong').evaluateAll(n=>n.map(e=>e.textContent.trim())),['Standards','Signs','CAD blocks']);
-  assert.deepEqual(await home.locator('.lib-state-name strong').allTextContents(),['California','Washington','Oregon']);
-  assert.deepEqual(await home.locator('.lib-state nav').evaluateAll(n=>n.map(e=>e.children.length)),[4,4,5]);
+  assert.deepEqual(await home.locator('.lib-state-name strong').allTextContents(),["Arizona","California","Colorado","District of Columbia","Florida","Idaho","Oregon","Texas","Utah","Washington"]);
+  assert.deepEqual(await home.locator('.lib-state nav').evaluateAll(n=>n.map(e=>e.children.length)),Array(10).fill(8));
+  const shortcuts=home.locator('.lib-states details > summary');
+  assert.equal(await shortcuts.innerText(),'West Coast agency shortcuts');
+  await shortcuts.press('Enter');
+  assert(await home.getByRole('link',{name:'Washington County',exact:true}).isVisible());
   assert.equal(await home.getByRole('link',{name:'Washington County',exact:true}).getAttribute('href'),'/states/oregon/washington-county/');
   assert.deepEqual(await home.locator('.lib-toolband a strong').allTextContents(),tools);
   const order=await home.evaluate(el=>['.lib-main','.lib-states','.lib-toolband','.lib-refs'].map(s=>el.querySelector(s).getBoundingClientRect().top));
