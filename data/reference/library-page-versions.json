@@ -23,8 +23,8 @@
       "transit/index.html",
       "wa-mutcd/index.html"
     ],
-    "before": "/js/library.js?v=10d5d94d468b",
-    "after": "/js/library.js?v=04dc56a89e85",
+    "before": "/js/library.js?v=04dc56a89e85",
+    "after": "/js/library.js?v=6faa971ce9ab",
     "expectedCount": 1
   }
 ]
