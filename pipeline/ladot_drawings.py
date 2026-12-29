@@ -167,7 +167,14 @@ def prepare(root, details, look):
             sheets=f'{len(numbers)} sheet'+('s' if len(numbers)>1 else '')
             if (key,code,3) in SHEET_LABELS:sheets='2 sheets and 1 supplement'
             native=f'{BASE}/ladot-publications/{key}.pdf'
-            body=['---','title: '+json.dumps(code+' '+title),'description: '+json.dumps(f'{doc["short"]} drawing {code}. {title}. {sheets}.'),'tableOfContents: false','---','',
+            description=f'{doc["short"]} drawing {code}. {title}. {sheets}.'
+            if key=='mpp-531':
+                from ladot_search import drawings
+                item=drawings()[href]
+                if item['pages'] != numbers:
+                    raise ValueError('MPP 531 editorial source pages changed: '+code)
+                description=item['description']
+            body=['---','title: '+json.dumps(code+' '+title),'description: '+json.dumps(description,ensure_ascii=False),'tableOfContents: false','---','',
                   f'<div class="dwg-head" data-native-pdf="{native}" data-native-pages="{",".join(map(str,numbers))}"><div><span class="dwg-num">{code}</span><span class="dwg-src">{escape(doc["short"])} · {escape(doc["edition"])}</span></div><div class="dwg-facts"><span>{sheets}</span><span>PDF '+('page '+str(numbers[0]) if len(numbers)==1 else f'pages {numbers[0]}–{numbers[-1]}')+'</span>'+ (f'<span>Dated {escape(date)}</span>' if date else '')+'</div></div>','',
                   f'<a class="drawing-open" href="#sheet-1">View drawing</a> · <a href="{BASE}/ladot/{key}/">Browse {escape(doc["short"])}</a>', '', '## Sheets' if len(numbers)>1 else '## Sheet','']
             row=by_url.get(href,{})

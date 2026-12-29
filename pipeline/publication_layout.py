@@ -52,6 +52,9 @@ def build(root, ladot_sets=None):
             if owned and drawing:
                 c,pos,_=drawing[0]
                 if (manual,c,pos) in SHEET_LABELS:rows[-1]['sheetLabel']=SHEET_LABELS[manual,c,pos]
+        if key == 'ladot/mpp-531':
+            import ladot_search
+            ladot_search.index_pages(rows)
         out = Path('public/data/publications') / (key+'.json')
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(rows, ensure_ascii=False, separators=(',', ':')))
@@ -78,6 +81,8 @@ def build(root, ladot_sets=None):
         if owned:
             extra=''
             reader=manual_index(manual,doc,owned,editions[manual],reader)
+            if manual == 'mpp-531':
+                reader=ladot_search.manual_terms(reader)
         index.write_text(header+'\n'+marker.group()+reader+
                          f'<div class="book-reader" data-book="{key}" hidden></div>\n'+extra+'\n'+'\n'.join(filters))
         for chapter in doc['chapters']:

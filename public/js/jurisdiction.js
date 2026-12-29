@@ -179,7 +179,17 @@
         if(current!==revision)return;
         const words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
         if(!words.length && !browsed)return;
-        const found=entries.filter(([path,title,tag,keys])=>words.every(t=>(title+' '+keys.join(' ')+' '+path).toLowerCase().includes(t)));
+        const ranks=new Map();
+        const found=entries.filter(row=>{
+          const [path,title,tag,keys]=row;
+          if(words.length && path.startsWith('/details/ladot/mpp-531-') && window.SSSSearch?.drawingIndex){
+            row.drawing ||= window.SSSSearch.drawingIndex(title,keys);
+            const rank=row.drawing(input.value);
+            if(rank){ranks.set(row,rank);return true;}
+          }
+          return words.every(t=>(title+' '+keys.join(' ')+' '+path).toLowerCase().includes(t));
+        });
+        if(ranks.size)found.sort((a,b)=>(ranks.get(b)||0)-(ranks.get(a)||0));
         list.replaceChildren(...found.slice(0,limit).map(([path,title])=>{
           const li=document.createElement('li'),a=document.createElement('a');a.href=base+path;a.textContent=title;li.append(a);return li;
         }));

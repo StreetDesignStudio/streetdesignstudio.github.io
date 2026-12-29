@@ -173,7 +173,7 @@ def extract_sections(root: Path) -> list[dict[str, str]]:
         # Optional page intro section before the first H2 when it carries real prose.
         intro = clean_body(body[:matches[0].start()])
         if len(intro) >= 40 or (description and len(matches) == 1):
-            lead = f'{description}. {intro}' if description and description not in intro[:200] else (intro or description)
+            lead = f'{description}. {intro}' if description and description not in intro[:max(200, len(description))] else (intro or description)
             embed_text = f'{page_title} ({source}). {lead[:EMBED_BODY_CHARS]}'.strip()
             push(rel_url, page_title, page_title, source, make_excerpt(lead or page_title), embed_text)
 

@@ -95,8 +95,35 @@
     {url:'/details/pasadena/', label:'City of Pasadena Standard Plans & Drawings', tag:'Municipal',
      triggers:['pasadena standard plan','pasadena standard drawing']},
     {url:'/signs/w1-4/', label:'Sign W1-4 · Horizontal Alignment — Reverse Curve warning sign', tag:'Signs',
-     triggers:['reverse curve','reverse curve sign']}
+     score:134, triggers:['reverse curve','reverse curve sign','reverse curve warning sign']}
   ];
+  // Keep numeric designations intact. Normalize only ordinary search language,
+  // including plurals, common compounds and questions around a design task.
+  const mppDrawing = '/details/ladot/mpp-531-';
+  const drawingTerms = {chevrons:'chevron',bends:'bend',turns:'turn',arrows:'arrow',
+    pockets:'pocket',islands:'island',bars:'bar',stalls:'stall',spaces:'space',
+    signs:'sign',signing:'sign',signage:'sign',humps:'hump',bulbs:'bulb',posts:'post',
+    parties:'party',stripes:'stripe',circles:'circle',crossings:'crossing',barriers:'barrier',
+    intersections:'intersection',extensions:'extension',setbacks:'setback',long:'length',lengths:'length',put:'placement',place:'placement',around:'on'};
+  const drawingFiller=new Set(['where','when','find','need','needed','use','on','at','in','my','you','ladot','detail','details']);
+  function drawingWords(value) {
+    return taskWords(value.replace(/\b(?:bulb|bump)outs?\b/gi, t=>t.slice(0,4)+' out')
+      .replace(/\bstop(bar|line)s?\b/gi,'stop $1').replace(/\bW1[ -]?(\d+)\b/gi,'W1-$1'))
+      .map(w=>drawingTerms[w] || w).filter(w=>!drawingFiller.has(w));
+  }
+  function drawingIndex(label, keys) {
+    const exact=new Set(keys.map(clean));
+    const phrases=[label,...keys].map(k=>drawingWords(k).sort().join(' '));
+    const words=new Set(phrases.join(' ').split(' '));
+    return query=>{
+      if(exact.has(clean(query)))return 4;
+      const tokens=drawingWords(query);
+      if(!tokens.length)return 0;
+      if(phrases.includes(tokens.sort().join(' ')))return 3;
+      if(tokens.every(w=>words.has(w)))return 2;
+      return tokens.every(w=>words.has(w)||(w.length>=3 && [...words].some(t=>t.startsWith(w))))?1:0;
+    };
+  }
   const taskTriggers = new Map();
   for (const item of curatedTasks) for (const trigger of item.triggers) {
     for (const key of [taskKey(trigger), taskKey('figure ' + trigger)]) {
@@ -138,7 +165,8 @@
       }
       for(const row of records)for(const code of new Set(row.exact)){
         const found=signIds.get(code);
-        if(found)found.push(row);
+        // A related sign on an MPP sheet is not another sign face or CAD block.
+        if(found && !row.url.startsWith(base+mppDrawing) && !row.url.startsWith(base+'/ladot/mpp-531/#p'))found.push(row);
       }
       const withdrawn = new Map(Object.entries(retired.codes).map(([code, name]) =>
         [designation(code), {label: code + ' · ' + name + ' · Caltrans deletion notice', url: retired.source, tag: 'Retired', cls: 'sup'}]));
@@ -158,6 +186,7 @@
     row.keys = rawKeys.map(compact);
     row.taskWords = [...new Set(taskWords(row.hay))];
     row.taskKeys = rawKeys.map(taskKey);
+    if (url.startsWith(base+mppDrawing)) row.drawing = drawingIndex(label,rawKeys);
     if (tag === 'Signs') {
       const face = url.includes('/signs/cad/#block-') ? label.split(' · ')[2] : label.match(/^Sign \S+ (.+)$/i)?.[1];
       if (face) row.face = taskWords(face.replace(/(?:regulatory|warning|guide|school|work zone)?\s*sign$/i,'')).join(' ');
@@ -223,11 +252,14 @@
     if (!request) return [];
     sheetPromise ||= json('search-sheets').catch(error => { sheetPromise = null; throw error; });
     const key = compact(request[1]), bySheet = request[2].toLowerCase() === 'sheet';
+    // S501 is a shorthand for S-501, distinct from S-50.1.
+    const sheetKey = value => value.toLowerCase().replace(/[\s-]/g,'');
+    const drawingCode = /^(?:mpp\s*\d+\s+)?s[\s-]*\d+(?:\.\d+)*[a-z]?$/i.test(request[1]);
     const number = Number(request[3]);
     const hits = [], available = [];
     for (const doc of await sheetPromise) {
       if (window.SSSAgency && !window.SSSAgency.inScope(base+doc.route)) continue;
-      if ((scope && scope !== doc.tag) || !doc.keys.some(alias => compact(alias) === key)) continue;
+      if ((scope && scope !== doc.tag) || !doc.keys.some(alias => drawingCode ? sheetKey(alias)===sheetKey(request[1]) : compact(alias) === key)) continue;
       const index = bySheet ? number-1 : doc.sheets.findIndex(([,page]) => page === number);
       if (!doc.sheets[index]) {
         const note = bySheet ? 'Available sheets 1–'+doc.sheets.length : 'Page '+number+' is outside this drawing';
@@ -249,7 +281,7 @@
       if (sheets.length) return sheets.filter(hit=>!issuer||window.SSSAgency.inScope(hit.url,issuer)).slice(0, limit);
     }
     const {records, withdrawn, synonyms, signIds} = await catalog();
-    const sign = (!scope || scope === 'Signs') && signRequest(raw, query, signIds, match);
+    const sign = issuer !== 'ladot' && (!scope || scope === 'Signs') && signRequest(raw, query, signIds, match);
     if (sign?.missing) return [];
     const code = compact(query), phrase = clean(query);
     if (!code) return [];
@@ -263,7 +295,8 @@
     const qualified = partial && (/\(/.test(query) || id.endsWith('CA'));
     const natural = !/\d/.test(query) && !signCode, intentWords = natural ? taskWords(query) : [];
     const intent = natural ? taskKey(query) : '';
-    const wantDrawing = /\b(?:dwgs?|cad|blocks?)\b/i.test(query);
+    // A block party is a street closure, even in the CAD-enabled library.
+    const wantDrawing = /\b(?:dwgs?|cad|blocks?)\b/i.test(query.replace(/\bblock[ -]part(?:y|ies)\b/ig,''));
     const signPhrase = natural && (scope === 'Signs' || wantDrawing || /\bsigns?\b/i.test(query))
       ? intentWords.filter(w=>!['sign','cad','block','download'].includes(w)).join(' ') : '';
     const priority = {'CA MUTCD': 6, LADOT: 5, Caltrans: 5, 'LA BOE': 4};
@@ -272,6 +305,8 @@
     const pool=sign ? [...signIds.get(id), ...(sign.companion ? signIds.get(sign.companion) : [])] : records;
     for (const record of pool) {
       if (scope && scope !== record.tag) continue;
+      if (record.url.startsWith(base+mppDrawing) && /^[a-z]{1,4}\d+-\d+[a-z]?$/i.test(query)
+          && !record.exact.includes(id)) continue;
       if (partial && record.tag === 'Signs' && (qualified || !record.exact.some(k=>k.startsWith(id) || k.startsWith('CAD' + id)))) continue;
       const companion = !!sign?.companion && record.exact.includes(sign.companion);
       const exact=companion || record.exact.includes(id);
@@ -279,9 +314,11 @@
       if(match==='exact' && !exact && designation(record.label)!==id)continue;
       if (!exact) indexTitle(record);
       const taskAlias=!exact && natural && intentWords.length>=2 && record.taskKeys.includes(intent);
+      const drawing = !exact && !sign && !wantDrawing && record.drawing?.(query);
       let score;
       const faceMatch = signPhrase && record.face && (record.face === signPhrase || record.face.startsWith(signPhrase + ' '));
       if (exact) score = companion ? 144 : record.tag==='Signs' && signCode ? 155 : 135;
+      else if (drawing >= 3) score = 128;
       else if (faceMatch) {
         score = record.face === signPhrase ? 130 : 104;
         if (wantDrawing === record.url.includes('/signs/cad/#block-')) score += 10;
@@ -290,6 +327,9 @@
       else if (taskAlias) score = 118;
       else if (record.names === phrase) score = 110;
       else if (record.names.includes(phrase)) score = 78;
+      else if (drawing === 2 && words.length>=2 && record.rawKeys.some(k=>(' '+clean(k)+' ').includes(' '+phrase+' '))) score = 94;
+      else if (drawing === 2) score = 61;
+      else if (drawing === 1) score = 54;
       else if (words.every(w => record.words.some(term=>term===w || (w.length>=3 && term.startsWith(w))))) score = 55;
       else if (intentWords.length && intentWords.every(w=>record.taskWords.some(term=>term===w || (w.length>=3 && term.startsWith(w))))) score = 53;
       else if (expanded && record.hay.includes(expanded)) score = 43;
@@ -508,7 +548,7 @@
     );
   }
 
-  window.SSSSearch = {direct, full, fullRow, semantic, blendResults, urlFor, designation, signRequest};
+  window.SSSSearch = {drawingIndex, direct, full, fullRow, semantic, blendResults, urlFor, designation, signRequest};
   window.__openSiteSearch = q => {
     if (location.pathname === base+'/search/' && !q) { document.getElementById('standards-query')?.focus(); return; }
     location.assign(urlFor(q || ''));
