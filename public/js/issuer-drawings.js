@@ -1077,7 +1077,8 @@
         }
       }
     }
-    return rows.filter(r=>r.cad||['Sign drawing','CAD template','CAD archive'].includes(r.category)).map(signDetail);
+    const flag=area==='CA'?await window.SDSSignHolds():null;
+    return rows.map(r=>flag&&r.cad?.sds?{...r,companionFlags:flag(r.cad)||null}:r).filter(r=>r.cad||['Sign drawing','CAD template','CAD archive'].includes(r.category)).map(signDetail);
   }
   const adoption={
   "CA": [
@@ -1491,13 +1492,15 @@
       const excluded=Object.entries(counts||{}).filter(([type,n])=>
         n>0&&!['HATCH','LWPOLYLINE','POLYLINE','MTEXT','VERTEX','SEQEND','BLOCK','ENDBLK'].includes(type));
       const warnings=[];
+      const companion=file===r.cad?r.companionFlags:null;
+      if(companion)warnings.push('DXF companion conflict · '+Object.entries(companion).map(([type,n])=>type+' × '+n).join(', ')+' · native DWG inspection outstanding');
       if(excluded.length)warnings.push('Outside sign entity rules · '+excluded.map(([t,n])=>t+' × '+n).join(', '));
       if(qa.lettering)warnings.push('Issued series '+qa.lettering.issuedSeries+' · DWG font '+qa.lettering.dwgFont+' · verify lettering before use');
       if(file.exportHold)warnings.push(file.exportHold);
       if(file.memberExportHold)warnings.push(file.memberExportHold);
       if(r.agency==='City of Seattle'&&r.code==='700 Series'&&file===r.cad)warnings.push('Missing external PDF underlays. Hold native use.');
       reports.push({code:file.code||r.code,member:file.member,sha256:file.sha256,
-        state:excluded.length?'EXCLUDED':'HOLD',counts:counts||null,scope:qa.entityTypes?'reported entities':qa.modelEntityTypes?'reported model only':'no type counts',
+        state:(excluded.length||companion)?'EXCLUDED':'HOLD',counts:counts||null,scope:qa.entityTypes?'reported entities':qa.modelEntityTypes?'reported model only':'no type counts',
         nativeChecks:qa.nativeAutoCAD||'NOT RUN',lettering:qa.lettering||null,warnings});
     }
     return reports;

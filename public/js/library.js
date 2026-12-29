@@ -2218,7 +2218,7 @@
       const start=()=>{refreshDrawings=window.SDSIssuerDrawings(drawings,projectData,()=>state.value)};
       if(window.SDSIssuerDrawings){start();return}
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=9ef561e0e90e';
+      script.src='/js/issuer-drawings.js?v=40d714b67ad3';
       script.onload=start;
       script.onerror=()=>{
         loadingDrawings=false;script.remove();

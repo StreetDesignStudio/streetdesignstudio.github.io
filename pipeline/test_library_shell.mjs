@@ -18,7 +18,7 @@ try{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -144,6 +144,10 @@ try{
     assert((await drawings.locator('[role=status]').innerText()).startsWith(count+' records'),area);
     await drawings.locator('[data-kind]').selectOption('');
     if(area==='CA'){
+      await drawings.locator('[data-kind]').selectOption('Entity conflicts');
+      await drawings.locator('[data-code]').fill('R26(CA)');
+      assert.match(await resultText(),/DXF companion conflict/);
+      await drawings.locator('[data-code]').fill('');
       await drawings.locator('[data-kind]').selectOption('Revision history');
       assert.match(await drawings.locator('[role=status]').innerText(),/^321 records/);
       await drawings.locator('[data-code]').fill('G26-1(CA)');
