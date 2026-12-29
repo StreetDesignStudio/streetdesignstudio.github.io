@@ -413,31 +413,73 @@
     },
     "CO": {
       "status": "OPEN",
-      "next": "Trace one S drawing to the state supplement and a DOTI example. Hold missing variants."
+      "next": "Trace one S drawing to the state supplement and a DOTI example. Hold missing variants.",
+      "issuerInventory": {
+        "addedRows": 128,
+        "directDgnOrArchiveLinks": 0,
+        "source": "public/js/issuer-sheets.json",
+        "nativeFilesAccepted": 0
+      }
     },
     "FL": {
       "status": "OPEN",
-      "next": "Recover R1-1 and 30 × 30 in from the project. Keep support CAD separate."
+      "next": "Recover R1-1 and 30 × 30 in from the project. Keep support CAD separate.",
+      "issuerInventory": {
+        "addedRows": 21,
+        "directDgnOrArchiveLinks": 21,
+        "source": "public/js/issuer-sheets.json",
+        "nativeFilesAccepted": 0
+      }
     },
     "AZ": {
       "status": "OPEN",
-      "next": "Compare an ADOT sign with its authorized local variant through legend and export."
+      "next": "Compare an ADOT sign with its authorized local variant through legend and export.",
+      "issuerInventory": {
+        "addedRows": 122,
+        "directDgnOrArchiveLinks": 0,
+        "source": "public/js/issuer-sheets.json",
+        "nativeFilesAccepted": 0
+      }
     },
     "ID": {
       "status": "OPEN",
-      "next": "Test a state sign against the district sign record and suppress unsupported art."
+      "next": "Test a state sign against the district sign record and suppress unsupported art.",
+      "issuerInventory": {
+        "addedRows": 9,
+        "directDgnOrArchiveLinks": 9,
+        "source": "public/js/issuer-sheets.json",
+        "nativeFilesAccepted": 0
+      }
     },
     "TX": {
       "status": "OPEN",
-      "next": "Verify D3-1 blank versus full bleed in recognition, legend, vector, DWG and palette."
+      "next": "Verify D3-1 blank versus full bleed in recognition, legend, vector, DWG and palette.",
+      "issuerInventory": {
+        "addedRows": 1502,
+        "directDgnOrArchiveLinks": 14,
+        "source": "public/js/issuer-sheets.json",
+        "nativeFilesAccepted": 0
+      }
     },
     "UT": {
       "status": "OPEN",
-      "next": "Check a state sign against [Utah MUTCD] before enabling the face."
+      "next": "Check a state sign against [Utah MUTCD] before enabling the face.",
+      "issuerInventory": {
+        "addedRows": 30,
+        "directDgnOrArchiveLinks": 0,
+        "source": "public/js/issuer-sheets.json",
+        "nativeFilesAccepted": 0
+      }
     },
     "DC": {
       "status": "OPEN",
-      "next": "Distinguish a WMATA stop flag from a DDOT regulatory sign."
+      "next": "Distinguish a WMATA stop flag from a DDOT regulatory sign.",
+      "issuerInventory": {
+        "addedRows": 29,
+        "directDgnOrArchiveLinks": 0,
+        "source": "public/js/issuer-sheets.json",
+        "nativeFilesAccepted": 0
+      }
     }
   },
   "faces": {}
