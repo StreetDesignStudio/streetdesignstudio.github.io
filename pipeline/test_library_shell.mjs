@@ -132,6 +132,17 @@ try{
   await drawings.locator('[data-code]').fill('R1-1');
   assert.match(await resultText(),/PDF p. 329/);
   assert.equal(await drawings.locator('[data-list] a[href$="#page=329"]').count(),1);
+  await drawings.locator('[data-code]').fill('EM1-2A');
+  assert.match(await resultText(),/30x24/);
+  assert.equal(await drawings.locator('[data-list] a[href$="SeriesEM.pdf"]').count(),1);
+  await drawings.locator('[data-code]').fill('S4-102P');
+  const school=drawings.locator('[data-schedule]');
+  await school.locator('summary').click();
+  assert.match(await school.innerText(),/2 11\/16/);
+  assert.equal(await school.locator('tr').count(),3);
+  await drawings.locator('[data-code]').fill('R2-1');
+  assert.match(await resultText(),/does not establish a speed variant/);
+  assert.equal(await drawings.locator('[data-schedule]').count(),0);
   await drawings.locator('[data-code]').fill('R1-1-UNKNOWN');
   assert.equal(await resultText(),'');
   assert(await drawings.locator('[data-save]').isDisabled());
@@ -176,6 +187,15 @@ try{
         const target=drawings.locator('[data-list] a[href*="drawingCode="]').first();
         assert.equal(new URL(await target.getAttribute('href'),'https://sds.test').searchParams.get('drawingCode'),code);
       }
+      assert.match(await resultText(),/Discontinued 2025-05/);
+      assert.match(await resultText(),/R4-21/);
+      assert.equal(await drawings.locator('[data-list] a[href$="#page=28"]').count(),1);
+      const turn=drawings.locator('[data-schedule]');
+      await turn.locator('summary').click();
+      assert.deepEqual(await turn.locator('td').allTextContents(),['30','24','0.375','0.625','3','5D','2','5','15','1.5']);
+      await drawings.locator('[data-code]').fill('OW22-16');
+      assert.match(await resultText(),/Discontinued 2025-12/);
+      assert.match(await resultText(),/OW22-16a/);
       await drawings.locator('[data-code]').fill('OR3-5');
       assert.equal(await resultText(),'');
       await drawings.locator('[data-code]').fill('CG20-21RA');
@@ -245,6 +265,8 @@ try{
       assert.ok(await drawings.locator('[data-list] a[href*="drawingCode=R1-5bR"]').count());
     }
     if(area==='ID'){
+      await drawings.locator('[data-code]').fill('R5-201a');
+      assert.match(await resultText(),/Deleted 2020-04/);
       await drawings.locator('[data-code]').fill('R12-501');
       assert.match(await resultText(),/Trailer Length Limit/);
     }

@@ -282,6 +282,12 @@
         "sample": "R2-1(25)",
         "url": "https://streetdesignstudio.github.io/engineering/?check=WA04",
         "state": "Pending original and native verification"
+      },
+      "dimensionReview": {
+        "sheets": 63,
+        "rows": 89,
+        "source": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/sign-fabrication-manual",
+        "hold": "R2-1 requires independent review of full manual pp. 340 and 352."
       }
     },
     "WA05": {
@@ -337,7 +343,14 @@
       "scopeReview": {
         "figures": 11,
         "source": "ODOT Sign Policy January 2026",
-        "rule": "Not for use on state highways. Verify local authority separately. Preserve grouped sheet suffixes."
+        "rule": "Not for use on state highways. Verify local authority separately. Preserve grouped sheet suffixes.",
+        "tables": 68,
+        "discontinuedDesignations": 15,
+        "discontinuedMonths": [
+          "2025-05",
+          "2025-12"
+        ],
+        "detail": "Use printed page numbers and links to the dimensions separately from the figure."
       }
     },
     "OR05": {
@@ -571,7 +584,17 @@
         "url": "https://streetdesignstudio.github.io/engineering/?check=ID04",
         "state": "Pending original and native verification"
       },
-      "ruleRecords": 27
+      "ruleRecords": 27,
+      "supplementHistory": {
+        "source": "https://apps.itd.idaho.gov/apps/manuals/Sign_Supplement.pdf",
+        "deleted": [
+          "OM5",
+          "R5-201",
+          "R5-201a",
+          "R16-101",
+          "OM6"
+        ]
+      }
     },
     "ID05": {
       "criterion": "Compare one stripe cycle and symbol against the approved owner detail.",
