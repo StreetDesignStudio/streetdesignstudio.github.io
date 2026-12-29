@@ -15,8 +15,18 @@ const source = path.resolve(process.argv[3] || 'public');
 const origin = 'https://streetdesignstudio.github.io';
 const readJson = name => JSON.parse(fs.readFileSync(path.join(site, name)));
 const index = readJson('data/cad-block-entities/index.json');
-const signRecord = readJson('data/sign-block-options.json').find(row => row.id === 'official-r1-1');
-assert.ok(signRecord, 'rendered sign catalog must publish official-r1-1');
+const catalog = readJson('data/sign-block-options.json');
+const {holds} = readJson('js/sign-companion-holds.json');
+const blocked = catalog.find(row=>row.id==='official-r1-1');
+assert.ok(blocked && holds.some(([id])=>id===blocked.id), 'R1-1 must exercise the companion hold');
+const signIndex = readJson('data/cad-sign-entities/index.json');
+// Use real, non-flagged catalog bytes for the legacy packaging test only.
+const candidates = catalog.filter(row=>row.sha256 && row.file && /^[A-Z0-9_-]+$/i.test(row.blockName||'') &&
+  (signIndex.records?.[row.id] || signIndex[row.id]) &&
+  !holds.some(([id,hash])=>id===row.id || hash===row.sha256));
+const signRecord = candidates.find(row=>row.id.startsWith('official-')) || candidates[0];
+assert.ok(signRecord,'missing sign for the mixed original-byte test');
+const signName = 'SN-' + signRecord.blockName;
 const codes = ['CT-ES1A-AB', 'CT-A24A-TYPE-I-10FT', 'PM-ARROW-SET-DYN'];
 for (const code of codes) {
   assert.ok(index[code], 'rendered block catalog must publish ' + code);
@@ -24,11 +34,11 @@ for (const code of codes) {
   assert.notEqual(index[code].originalSha, index[code].sha256, code + ' original and compressed geometry checksums must stay distinct');
 }
 assert.equal(index['PM-ARROW-SET-DYN'].dynamic, true);
-const names = [...codes, 'SN-R1-1'];
+const names = [...codes, signName];
 const originalPaths = new Map(codes.map(code => [code, 'individual/' + index[code].file]));
-originalPaths.set('SN-R1-1', 'individual/sign-blocks/' + signRecord.file);
+originalPaths.set(signName, 'individual/sign-blocks/' + signRecord.file);
 const expectedSha = new Map(codes.map(code => [code, index[code].originalSha]));
-expectedSha.set('SN-R1-1', signRecord.sha256);
+expectedSha.set(signName, signRecord.sha256);
 
 const fflate = path.join(site, 'vendor/atlas/fflate.js');
 assert.ok(fs.existsSync(fflate) && fs.statSync(fflate).isFile(), 'rendered fflate runtime is missing');
@@ -107,7 +117,7 @@ function inspect(download, folder) {
       .replace(/&amp;/g, '&');
     assert.equal(sourceFile, expectedSource);
     assert.match(body, name === 'PM-ARROW-SET-DYN' ? /<BlockTypeEx>1<\/BlockTypeEx>/ : /<BlockTypeEx>0<\/BlockTypeEx>/);
-    assert.match(body, name === 'SN-R1-1' ? /<PromptRotation>0<\/PromptRotation>/ : /<PromptRotation>1<\/PromptRotation>/);
+    assert.match(body, name === signName ? /<PromptRotation>0<\/PromptRotation>/ : /<PromptRotation>1<\/PromptRotation>/);
   }
   assert.deepEqual([...toolIds.keys()].sort(), [...names].sort());
   const dxf = text(zip['BLOCK-LIBRARY.dxf']);
@@ -127,8 +137,8 @@ function inspect(download, folder) {
     const png = zip['TOOL-PALETTES/Palettes/Images/' + name + '.png'];
     assert.ok(png && Buffer.from(png).subarray(0, 4).equals(Buffer.from([137, 80, 78, 71])), name + ' PNG');
   }
-  assert.equal((atc.match(/<BlockName>SN-R1-1<\/BlockName>/g) || []).length, 1, 'duplicate manual/imported sign must yield one tool');
-  assert.equal(entries.filter(name => name.toLowerCase() === originalPaths.get('SN-R1-1').toLowerCase()).length, 1,
+  assert.equal(atc.split('<BlockName>'+signName+'</BlockName>').length - 1, 1, 'duplicate manual/imported sign must yield one tool');
+  assert.equal(entries.filter(name => name.toLowerCase() === originalPaths.get(signName).toLowerCase()).length, 1,
     'duplicate manual/imported sign must yield one original');
   return {atc, catalog, xpg, paletteId, catalogId, toolIds, readme:text(zip['README.txt'])};
 }
@@ -176,6 +186,20 @@ try {
   await go('signs');
   await page.locator('.cad-find input[name=q]').fill('R1-1');
   await page.locator('[data-cart-select="official-r1-1"]').locator('..').click();
+  await go('markings');
+  const rejected=page.locator('#block-cart');
+  await page.locator('.lib-build button').click();
+  await rejected.locator('[name=folder]').fill('D:\\Held');
+  let downloads=0;
+  page.on('download',()=>downloads++);
+  await rejected.locator('.bc-primary').click();
+  await rejected.locator('.bc-status').filter({hasText:/official-r1-1.*Companion conflict/}).waitFor({timeout:120000});
+  assert.equal(downloads,0,'a flagged original must never reach the ZIP');
+  await go('signs');
+  await page.evaluate(id=>{
+    window.SSSSignCart.toggle('official-r1-1',false);
+    window.SSSSignCart.toggle(id,true);
+  },signRecord.id);
   // Leave the sign page so its live legend controller does not mask the
   // imported-sheet storage mutation used to exercise duplicate suppression.
   await go('markings');
@@ -185,7 +209,7 @@ try {
     groups.push({sheetId:'S-2', label:'Imported sheet', records:[id]});
     localStorage.setItem(key, JSON.stringify(groups));
     window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true}));
-  }, 'official-r1-1');
+  }, signRecord.id);
   const builder = page.locator('.lib-build button'), drawer = page.locator('#block-cart');
   assert.match(await builder.innerText(), /\(4\)/, 'duplicate sign must not inflate the selection count');
   await builder.click();

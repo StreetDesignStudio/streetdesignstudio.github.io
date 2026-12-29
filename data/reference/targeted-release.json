@@ -69,10 +69,14 @@
       "before": "dc9b5ec65ad3f470ba22bd6241d57a77d6c552a98bbb7344fac2f409f25db67e",
       "after": "ac7a3342ab19c18b3de8eca82d7d4b7415f37221971f6c3cd48034043bc343d0"
     },
+    "pipeline/test_mixed_palette.mjs": {
+      "before": "25a0b56013ca9bb4155c1c88aa8a49a58d200c0eae9fa6e628375bf49b0d9d98",
+      "after": "120a1184cf78c15c6a9b12b1479b0ba4f9147e8ab979ac08d089458c327eacee"
+    },
     "data/reference/targeted-release.json": {
       "before": "c5c046830f7458cfb657d970002738f726758288196a87e23ca15e3b6676bdd1",
       "after": "$manifest"
     }
   },
-  "checksum": "a2d12c20f3a7ea1fb8d46f4d9d4b39f230154e016d3ce7b95fb12ab081b6070e"
+  "checksum": "b6a4ef3fd8be2a241cf1df070703a958739d3f7b099d75d7743c0e8c75807fb9"
 }
