@@ -143,6 +143,10 @@ def verify(site, published=False):
         f'Missing catalog IDs: {sorted(expected_ids - by_id.keys())[:10]}; '
         f'unregistered BlockLab IDs: {sorted(by_id.keys() - expected_ids)[:10]}'
     )
+    hold_register = read(site, 'js/sign-companion-holds.json')
+    expected_holds = {identity: (sha, flags) for identity, sha, flags in hold_register['holds']}
+    assert len(expected_holds) == len(hold_register['holds']), 'Duplicate companion hold identity'
+    actual_holds = {}
     companions = conflicts = 0
     types, findings, text_styles = Counter(), Counter(), Counter()
     offloaded = 0
@@ -175,6 +179,7 @@ def verify(site, published=False):
                 text_styles.update(styles)
                 conflicts += bool(flags)
                 if flags:
+                    actual_holds[identity] = (actual['sha256'], dict(flags))
                     print('SIGN-HOLD', json.dumps([identity, actual['sha256'], flags], sort_keys=True))
         if identity == 'SV-IRRIGATION-CONTROL-VALVE':
             content = gzip.decompress((site / local_path(actual['geometry'], storage)).read_bytes()).decode().splitlines()
@@ -191,6 +196,14 @@ def verify(site, published=False):
     print('SIGN-SCREEN', json.dumps(dict(dxfCompanions=companions, flagged=conflicts, entities=types,
                                          flags=findings, mtextStyles=text_styles, nativeChecks=0,
                                          verifiedFonts=0), sort_keys=True))
+    delta = sorted(k for k in set(expected_holds) | set(actual_holds)
+                   if expected_holds.get(k) != actual_holds.get(k))
+    assert not delta, f'Companion hold register differs from the catalog: {delta[:15]}'
+    assert companions == sum(r['kind'] == 'sign' for r in records), 'Missing sign geometry companions'
+    summary = hold_register['summary']
+    assert summary == dict(dxfCompanions=companions, flagged=conflicts, entities=types,
+                           flags=findings, mtextStyles=text_styles, nativeChecks=0, verifiedFonts=0), (
+        'Reconcile the sign companion totals before release')
     print('Verified registry and local asset hashes:', dict(Counter(r['kind'] for r in records)),
           f'({offloaded} files published separately on declared media shards)')
 

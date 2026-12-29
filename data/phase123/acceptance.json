@@ -47,7 +47,29 @@
     },
     "SITE12": {
       "criterion": "Deliver individual DWGs and jurisdiction masters. Recursively inspect all graphical content including nested definitions and hatch boundaries. Permit only polylines, hatches and authorized federal or state font MTEXT. Quarantine violations.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "companionScreen": {
+        "dxfCompanions": 2065,
+        "entities": {
+          "HATCH": 61293,
+          "LINE": 9218,
+          "LWPOLYLINE": 2617,
+          "SPLINE": 5793
+        },
+        "flagged": 1153,
+        "flags": {
+          "missing or nonpolyline hatch path": 16839,
+          "open polyline": 2492,
+          "type LINE": 9218,
+          "type SPLINE": 5793,
+          "unconfirmed hatch closure": 16839
+        },
+        "mtextStyles": {},
+        "nativeChecks": 0,
+        "verifiedFonts": 0,
+        "source": "public/js/sign-companion-holds.json",
+        "method": "Flat DXF companions only. No DWG clearance."
+      }
     },
     "SITE13": {
       "criterion": "Check true units, Layer 0, base points, widths, contours, draw order, colors, fonts, insertion, reopen and plotted dimensions against original drawings. Record native evidence per file.",
@@ -91,7 +113,12 @@
     },
     "CA04": {
       "criterion": "Check city and state variants in recognition, legend, DWG and palette.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "issuerReview": {
+        "sample": "R1-1",
+        "url": "https://streetdesignstudio.github.io/engineering/?check=CA04",
+        "state": "Pending original and native verification"
+      }
     },
     "CA05": {
       "criterion": "Measure LB street patterns and verify parking-lot exclusion.",
@@ -123,7 +150,12 @@
     },
     "WA04": {
       "criterion": "Check a Washington sign variant against the federal face through native output.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "issuerReview": {
+        "sample": "R2-1(25)",
+        "url": "https://streetdesignstudio.github.io/engineering/?check=WA04",
+        "state": "Pending original and native verification"
+      }
     },
     "WA05": {
       "criterion": "Measure a WSDOT cycle and local counterpart on a plot.",
@@ -155,7 +187,12 @@
     },
     "OR04": {
       "criterion": "Confirm Oregon variant and authority in every output path.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "issuerReview": {
+        "sample": "R1-1",
+        "url": "https://streetdesignstudio.github.io/engineering/?check=OR04",
+        "state": "Pending original and native verification"
+      }
     },
     "OR05": {
       "criterion": "Verify an Oregon stripe cycle and city variant on a plot.",
@@ -187,7 +224,12 @@
     },
     "CO04": {
       "criterion": "Trace one S drawing to the state supplement and a DOTI example. Hold missing variants.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "issuerReview": {
+        "sample": "R2-5qP_CO",
+        "url": "https://streetdesignstudio.github.io/engineering/?check=CO04",
+        "state": "Pending original and native verification"
+      }
     },
     "CO05": {
       "criterion": "Compare one issued S-series stripe with DOTI artwork and its plotted lengths.",
@@ -219,7 +261,12 @@
     },
     "FL04": {
       "criterion": "Recover R1-1 and 30 × 30 in from the project. Keep support CAD separate.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "issuerReview": {
+        "sample": "R1-1",
+        "url": "https://streetdesignstudio.github.io/engineering/?check=FL04",
+        "state": "Pending original and native verification"
+      }
     },
     "FL05": {
       "criterion": "Trace an El Prado marking to the applicable 711-series drawing and verify pattern and offsets.",
@@ -251,7 +298,12 @@
     },
     "AZ04": {
       "criterion": "Compare an ADOT sign with its authorized local variant through legend and export.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "issuerReview": {
+        "sample": "R1-5bR",
+        "url": "https://streetdesignstudio.github.io/engineering/?check=AZ04",
+        "state": "Pending original and native verification"
+      }
     },
     "AZ05": {
       "criterion": "Measure a published SMS pattern, offsets and rotation in the plotted result.",
@@ -283,7 +335,12 @@
     },
     "ID04": {
       "criterion": "Test a state sign against the district sign record and suppress unsupported art.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "issuerReview": {
+        "sample": "R12-501",
+        "url": "https://streetdesignstudio.github.io/engineering/?check=ID04",
+        "state": "Pending original and native verification"
+      }
     },
     "ID05": {
       "criterion": "Compare one stripe cycle and symbol against the approved owner detail.",
@@ -315,7 +372,12 @@
     },
     "TX04": {
       "criterion": "Verify D3-1 blank versus full bleed in recognition, legend, vector, DWG and palette.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "issuerReview": {
+        "sample": "D3-1",
+        "url": "https://streetdesignstudio.github.io/engineering/?check=TX04",
+        "state": "Pending original and native verification"
+      }
     },
     "TX05": {
       "criterion": "Check one district pavement pattern and compare issue dates with the city version.",
@@ -347,7 +409,12 @@
     },
     "UT04": {
       "criterion": "Check a state sign against [Utah MUTCD] before enabling the face.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "issuerReview": {
+        "sample": "DS10-6",
+        "url": "https://streetdesignstudio.github.io/engineering/?check=UT04",
+        "state": "Pending original and native verification"
+      }
     },
     "UT05": {
       "criterion": "Verify an issued pattern and symbol with the correct units and plot scale.",
@@ -379,7 +446,12 @@
     },
     "DC04": {
       "criterion": "Distinguish a WMATA stop flag from a DDOT regulatory sign.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "issuerReview": {
+        "sample": "WMATA stop flag",
+        "url": "https://streetdesignstudio.github.io/engineering/?check=DC04",
+        "state": "Pending original and native verification"
+      }
     },
     "DC05": {
       "criterion": "Check the curb restriction and stop marking extents against the approved plan.",

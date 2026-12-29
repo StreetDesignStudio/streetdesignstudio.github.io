@@ -432,6 +432,14 @@ try{
   await project.goto('https://sds.test/engineering/?check=AZ02&issuer=Tempe');
   await project.selectOption('#overlay','Both confirmed');assert.match(await project.textContent('#manual'),/12 ft/);
   await project.selectOption('#overlay','Outside or separate');assert.doesNotMatch(await project.textContent('#manual'),/12 ft/);
+  await project.goto('https://sds.test/engineering/?check=AZ04');
+  await project.fill('#plan','D1-1\nR1-5bR\nD1-1-UNKNOWN');
+  await project.click('#resolveIssuer');
+  await project.locator('#issuerMatches a[href$="d01-001.sgn"]').waitFor();
+  assert.match(await project.innerText('#issuerMatches'),/Stop Here For Peds/);
+  assert.match(await project.innerText('#issuerMatches'),/D1-1-UNKNOWN · Unresolved/);
+  await project.fill('#plan','R1-1');
+  assert.equal(await project.innerText('#issuerMatches'),'');
   await project.goto('https://sds.test/engineering/?check=TX04');
   await project.fill('#panelW','36');await project.click('#dimensions');assert.match(await project.textContent('#result'),/Matches/);
   await project.fill('#panelH','9.30');await project.click('#dimensions');assert.match(await project.textContent('#result'),/Hold/);
