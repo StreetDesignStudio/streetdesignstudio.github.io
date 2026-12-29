@@ -85,6 +85,50 @@ def expected_artifacts(site):
         }
 
 
+def sign_candidate_digest(payload, row):
+    """Exact companion equality screen. Never approves reuse or normalized equivalence."""
+    pairs = gzip.decompress(payload).splitlines()
+    if not pairs or len(pairs) % 2:
+        return None
+    # Preserve units, size, coordinates, layer, colors, text, style names, draw
+    # order, widths and all boundary data. Strip entity identity only. Do not
+    # round dimensions or change MTEXT whitespace. Exclude unsupported streams.
+    stream = hashlib.sha256()
+    stream.update(json.dumps([row['units'], row['width'], row['height'], row['bounds']],
+                              sort_keys=True, separators=(',', ':')).encode())
+    entity = None
+    seen = False
+    for key, value in zip(pairs[::2], pairs[1::2]):
+        code = key.strip()
+        if not code.isdigit():
+            return None
+        code = int(code)
+        if code == 0:
+            entity = value.strip()
+            if entity not in {b'LWPOLYLINE', b'HATCH', b'MTEXT', b'POLYLINE',
+                              b'VERTEX', b'SEQEND', b'LINE', b'SPLINE',
+                              b'SECTION', b'ENDSEC', b'EOF'}:
+                return None
+            if entity not in {b'SECTION', b'ENDSEC', b'EOF'}:
+                seen = True
+        if entity is None:
+            return None
+        if code in {5, 330, 999}:
+            continue
+        stream.update(str(code).encode() + b'\n' + value + b'\n')
+    return stream.hexdigest() if seen else None
+
+
+def report_sign_candidates(groups):
+    for kind, index in groups.items():
+        matches = [rows for rows in index.values() if len(rows) > 1]
+        print('SIGN-CANDIDATE-TOTAL', json.dumps(dict(kind=kind, groups=len(matches),
+              records=sum(map(len, matches)), screened=sum(map(len, index.values())))))
+        for digest, rows in index.items():
+            if len(rows) > 1:
+                print('SIGN-CANDIDATE', json.dumps([kind, digest, rows]))
+
+
 def companion_screen(payload):
     """Flag conflicts in flat catalog entity streams. This cannot clear native DWGs."""
     raw = gzip.decompress(payload).decode('utf-8', errors='replace').splitlines()
@@ -147,6 +191,7 @@ def verify(site, published=False):
     expected_holds = {identity: (sha, flags) for identity, sha, flags in hold_register['holds']}
     assert len(expected_holds) == len(hold_register['holds']), 'Duplicate companion hold identity'
     actual_holds = {}
+    candidates = {'catalog-dwg-hash': {}, 'ordered-companion': {}}
     companions = conflicts = 0
     types, findings, text_styles = Counter(), Counter(), Counter()
     offloaded = 0
@@ -174,6 +219,11 @@ def verify(site, published=False):
             if key == 'geometry' and actual['kind'] == 'sign':
                 entities, flags, styles = companion_screen(payload)
                 companions += 1
+                record = [identity, actual['code'], actual['width'], actual['height']]
+                candidates['catalog-dwg-hash'].setdefault(actual['sha256'], []).append(record)
+                signature = sign_candidate_digest(payload, actual)
+                if signature:
+                    candidates['ordered-companion'].setdefault(signature, []).append(record)
                 types.update(entities)
                 findings.update(flags)
                 text_styles.update(styles)
@@ -193,6 +243,7 @@ def verify(site, published=False):
             assert groups == [['VERTEX', 'VERTEX', 'SEQEND'], ['VERTEX', 'VERTEX', 'VERTEX', 'SEQEND']], (
                 f'{identity}: CAD polylines lost child vertices or their end marker'
             )
+    report_sign_candidates(candidates)
     print('SIGN-SCREEN', json.dumps(dict(dxfCompanions=companions, flagged=conflicts, entities=types,
                                          flags=findings, mtextStyles=text_styles, nativeChecks=0,
                                          verifiedFonts=0), sort_keys=True))

@@ -43,7 +43,12 @@
     },
     "SITE11": {
       "criterion": "Reconcile every sign code, size and variant. Use one canonical face for identical geometry, lettering, colors and dimensions. Preserve aliases throughout search, recognition, cart, legend, editor and palettes.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "aliasReview": {
+        "test": "pipeline/test_blocklab_catalog_parity.py",
+        "method": "Group matching reported DWG digests and exact ordered companion geometry independent of handles. Review normalized issuer contours, dimensions, colors, lettering and variants separately before reuse.",
+        "approvedAliases": 0
+      }
     },
     "SITE12": {
       "criterion": "Deliver individual DWGs and jurisdiction masters. Recursively inspect all graphical content including nested definitions and hatch boundaries. Permit only polylines, hatches and authorized federal or state font MTEXT. Quarantine violations.",
