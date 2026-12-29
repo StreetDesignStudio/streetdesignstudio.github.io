@@ -37,6 +37,25 @@ class DescriptionTests(unittest.TestCase):
 
 
 class CompanionTests(unittest.TestCase):
+    def test_provenance_does_not_change_sign_candidate_geometry(self):
+        import gzip
+        from test_blocklab_catalog_parity import sign_candidate_digest
+        row = dict(units='in', width=24, height=36, bounds=[0, 0, 24, 36])
+        text = '0\nMTEXT\n5\nAC1\n8\n0\n7\nSeriesC\n1\nA B\n62\n1\n10\n12\n'
+        def screen(data=text, **changes):
+            return sign_candidate_digest(gzip.compress(data.encode()), {**row, **changes})
+        ref = screen()
+        self.assertIsNotNone(ref)
+        self.assertEqual(ref, screen(text.replace('AC1', 'FF3'), code='other', id='alias'))
+        for old, new in [('A B', 'A  B'), ('SeriesC', 'SeriesD'), ('10\n12', '10\n13'),
+                         ('62\n1', '62\n2'), ('8\n0', '8\n1')]:
+            self.assertNotEqual(ref, screen(text.replace(old, new)))
+        self.assertNotEqual(ref, screen(units='ft'))
+        self.assertNotEqual(ref, screen(width=30))
+        self.assertNotEqual(ref, screen(height=48))
+        self.assertIsNone(screen(text + '1\n'))
+        self.assertIsNone(screen('0\nINSERT\n'))
+
     def test_catalog_screen_separates_vertex_records_from_graphics(self):
         import gzip
         from test_blocklab_catalog_parity import companion_screen

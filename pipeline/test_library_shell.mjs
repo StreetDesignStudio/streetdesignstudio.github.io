@@ -190,6 +190,13 @@ try{
       assert.match(await resultText(),/Discontinued 2025-05/);
       assert.match(await resultText(),/R4-21/);
       assert.equal(await drawings.locator('[data-list] a[href$="#page=28"]').count(),1);
+      const [codesFile]=await Promise.all([page.waitForEvent('download'),drawings.locator('[data-save]').click()]);
+      const inventoryReview=JSON.parse(readFileSync(await codesFile.path(),'utf8')).review;
+      assert.deepEqual(inventoryReview.crosswalk.map(row=>row.code),['OR3-5L','OR3-5R']);
+      assert(inventoryReview.crosswalk.every(row=>row.recordIndex===0&&!row.exportApproved&&row.canonicalFace===null&&row.superseded==='2025-05'));
+      assert.equal(inventoryReview.primarySourceCount,1);
+      assert.equal(inventoryReview.signSheetRows,1);
+      assert.deepEqual(inventoryReview.approvedAliases,[]);
       const turn=drawings.locator('[data-schedule]');
       await turn.locator('summary').click();
       assert.deepEqual(await turn.locator('td').allTextContents(),['30','24','0.375','0.625','3','5D','2','5','15','1.5']);

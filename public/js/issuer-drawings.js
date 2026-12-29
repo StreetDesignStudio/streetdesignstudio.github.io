@@ -1539,6 +1539,36 @@
     }
     return reports;
   }
+  // Each posted designation points back to an inventory record. Grouped codes
+  // and repeated file hashes are evidence for review, never geometry approvals.
+  function inventoryReview(records,area){
+    const sources=new Set(),byDrawing=new Map(),crosswalk=[];
+    let signSheets=0;
+    records.forEach((r,index)=>{
+      if(r.url)sources.add(r.url.split('#')[0]);
+      if(r.category==='Sign drawing')signSheets++;
+      const flags=r.inspection.filter(v=>v.state==='EXCLUDED');
+      const codes=[...new Set(sheetCodes(r))];
+      if(codes.length){
+        for(const code of codes){
+          crosswalk.push({area,recordIndex:index,agency:r.agency,code,postedAs:r.code,
+            item:r.commodity||null,category:r.category,sheet:r.sheet||null,
+            sizes:r.sizes||[],source:r.url,superseded:r.superseded||null,
+            warning:r.warning||window.SDSIssuerHold(area,code)||r.referenceHold||r.contextNote||null,
+            flaggedFiles:flags.length,canonicalFace:null,exportApproved:false});
+        }
+      }
+      for(const file of r.inspection){
+        const digest=String(file.sha256||'').toLowerCase();
+        if(!/^[a-f0-9]{64}$/.test(digest))continue;
+        if(!byDrawing.has(digest))byDrawing.set(digest,[]);
+        byDrawing.get(digest).push({recordIndex:index,member:file.member||null,code:file.code,state:file.state});
+      }
+    });
+    return {primarySourceCount:sources.size,signSheetRows:signSheets,reportedFileDigests:byDrawing.size,
+      repeatedFiles:[...byDrawing].filter(([,uses])=>uses.length>1).map(([sha256,uses])=>({sha256,uses})),
+      crosswalk,approvedAliases:[],note:'Record indexes start at zero. Equal file hashes do not establish issuer approval. Verify each edition, size, lettering and normalized design.'};
+  }
   function mount(box,data,getArea){
     const $=selector=>box.querySelector(selector);
     const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text||'';return el};
@@ -1681,6 +1711,7 @@
       if(save.disabled||area!==getArea())return;
       const content={area,scope:'Issuer inventory · partial coverage',nativeAcceptance:'NOT RUN',redistribution:'NOT CLEARED',
         records:shown.map(({cad,...r})=>({...r,inspection:inspection({...r,cad}),cad:cad?.sds?{sds:true,format:cad.format,sha256:cad.sha256,bytes:cad.bytes,note:cad.note}:cad}))};
+      content.review=inventoryReview(content.records,area);
       const url=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));
       const a=node('a');a.href=url;a.download='SDS-'+area+'-issuer-inventory.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     };
