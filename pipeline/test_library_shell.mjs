@@ -58,6 +58,30 @@ try{
   await page.goto('https://sds.test/guides/?area=DC&subject=8');
   assert.equal(await page.locator('.pj-card').count(),1);
   assert((await page.locator('.pj-card').innerText()).includes('expired'));
+  // Check the complete scoped source register independently from subject-card counts.
+  await page.goto('https://sds.test/regions/');
+  assert.equal(await page.locator('#pj-docs [data-source]').count(),180);
+  assert.equal(await page.locator('#pj-docs small').count(),12);
+  for(const [area,total] of Object.entries({"CA":41,"WA":15,"OR":16,"CO":25,"FL":22,"AZ":12,"ID":13,"TX":16,"UT":11,"DC":9})){
+    await page.selectOption('#pj-state',area);
+    assert.equal(await page.locator('#pj-docs [data-source]').count(),total,area);
+    assert.equal(await page.locator('#pj-docs [data-source='+area+']').count(),total,area);
+    assert.equal(await page.locator('#pj-jump a').count(),9);
+    assert.equal(await page.locator('.pj-card').count(),8);
+    assert.equal(new URL(page.url()).searchParams.get('area'),area);
+  }
+  await page.selectOption('#pj-state','ID');
+  await page.selectOption('#pj-issuer','ID · ACHD');
+  await page.reload();
+  assert.equal(await page.inputValue('#pj-issuer'),'ID · ACHD');
+  assert.match(await page.innerText('#pj-docs'),/Lane use symbols/);
+  await page.locator('#pj-jump a').nth(4).click();
+  await page.waitForSelector('[data-case=ID05]');
+  assert.equal(await page.inputValue('#pj-state'),'ID');
+  assert.equal(await page.locator('[data-case=CA05]').count(),0);
+  await page.goto('https://sds.test/cad/');
+  assert.equal(await page.locator('#pj-areas a').count(),10);
+  assert.equal(await page.locator('.pj-card').count(),10);
   await page.goto('https://sds.test/search/');
   assert.deepEqual(await bar.locator('[aria-current=page]').evaluateAll(n=>n.map(a=>a.getAttribute('aria-label'))),['Search']);
   // Header: three libraries, then tools, then search and the cart.
@@ -95,8 +119,8 @@ try{
   await page.goto('https://sds.test/');
   const home=page.locator('#library-home');
   assert.deepEqual(await home.locator('.lib-lead-link strong').evaluateAll(n=>n.map(e=>e.textContent.trim())),['Standards','Signs','CAD blocks']);
-  assert.deepEqual(await home.locator('.lib-state-name strong').allTextContents(),['California','Washington','Oregon']);
-  assert.deepEqual(await home.locator('.lib-state nav').evaluateAll(n=>n.map(e=>e.children.length)),[4,4,5]);
+  assert.deepEqual(await home.locator('.lib-state-name strong').allTextContents(),["Arizona","California","Colorado","District of Columbia","Florida","Idaho","Oregon","Texas","Utah","Washington"]);
+  assert.deepEqual(await home.locator('.lib-state nav').evaluateAll(n=>n.map(e=>e.children.length)),Array(10).fill(8));
   assert.equal(await home.getByRole('link',{name:'Washington County',exact:true}).getAttribute('href'),'/states/oregon/washington-county/');
   assert.deepEqual(await home.locator('.lib-toolband a strong').allTextContents(),tools);
   const order=await home.evaluate(el=>['.lib-main','.lib-states','.lib-toolband','.lib-refs'].map(s=>el.querySelector(s).getBoundingClientRect().top));
