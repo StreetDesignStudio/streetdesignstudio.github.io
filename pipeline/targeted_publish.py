@@ -754,6 +754,14 @@ def apply_operations(repo, destination, manifest):
                 require(path.startswith('public/'), 'Copy must come from public assets')
                 source = checked_source(repo, manifest, path)
                 write(path.removeprefix('public/'), source.read_bytes())
+        elif kind == 'ladot_drawing_search':
+            module = release_module(repo, manifest, 'pipeline/ladot_search.py', 'targeted_ladot_search')
+            checked_source(repo, manifest, module.SOURCE)
+            for name in ('search', 'site', 'reference-tools', 'jurisdiction'):
+                path = f'js/{name}.js'
+                require(checked_source(repo, manifest, 'public/' + path).read_bytes() ==
+                        (destination / path).read_bytes(), 'LADOT search runtime was not staged')
+            module.publish(destination, write)
         elif kind == 'expanded_tool_pack':
             # Keep the large native master in one place. Rebuild the offline ZIP
             # from this exact deployed drawing and the two reviewed archives.

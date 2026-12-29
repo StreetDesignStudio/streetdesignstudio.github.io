@@ -41,7 +41,7 @@ STATIC = [
       for path in sorted(glob.glob(pattern))),
     *(['node', '--check', f'public/blocklab/catalog-{name}.js'] for name in ('runtime', 'vectors', 'workspace')),
     *(['node', f'pipeline/test_{name}.mjs'] for name in (
-        'palette_pack', 'blocklab_dwg_units', 'search_tasks', 'search_semantic', 'ladot_type_b')),
+        'palette_pack', 'blocklab_dwg_units', 'search_tasks', 'ladot_search', 'search_semantic', 'ladot_type_b')),
     *([PY, f'pipeline/test_{name}.py'] for name in (
         'ladot_type_b', 'family_plots_exact', 'svg_sign_faces', 'caltrans_sign_faces')),
     [PY, '-m', 'py_compile', *(f'pipeline/{name}.py' for name in (

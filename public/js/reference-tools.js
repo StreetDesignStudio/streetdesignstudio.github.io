@@ -33,14 +33,24 @@
     const expand=drawingIndex.querySelector('[data-expand-drawings]');let expanded=false;
     const clear=document.createElement('button');clear.type='button';clear.textContent='Clear search';clear.dataset.clearDrawings='';filter.after(clear);
     filter.hidden=false;
+    const topics=new Map();
+    for(const row of rows)if(row.dataset.terms && window.SSSSearch?.drawingIndex){
+      topics.set(row,window.SSSSearch.drawingIndex(row.querySelector('a').textContent,row.dataset.terms.split('|')));
+    }
     function match(){
       const q=filter.value.trim().toLowerCase(), code=/^s[\s-]*\d+(?:[.\s-]\d+)*[a-z]?$/i.test(q);
       let n=0;
+      const scores=new Map();
       rows.forEach(row=>{
         const key=row.querySelector('strong').textContent;
-        row.hidden=code?!(compactCode(key)===compactCode(q)||compactCode(key.replace(/\.0$/,''))===compactCode(q)):!q.split(/\s+/).every(t=>row.querySelector('a').textContent.toLowerCase().includes(t));
+        const score=q&&!code ? topics.get(row)?.(q)||0 : 0;
+        scores.set(row,score);
+        const label=row.querySelector('a').textContent.toLowerCase();
+        row.hidden=code?!(compactCode(key)===compactCode(q)||compactCode(key.replace(/\.0$/,''))===compactCode(q)):
+          !score && !q.split(/\s+/).every(t=>label.includes(t));
         if(!row.hidden){n++;if(!q && !expanded && n>8)row.hidden=true;}
       });
+      if(topics.size) drawingIndex.querySelector('ul').append(...[...rows].sort((a,b)=>scores.get(b)-scores.get(a)));
       expand.hidden=Boolean(q)||n<=8;expand.textContent=expanded?'Show fewer drawings':'Show all '+n+' drawings';
       const shown=rows.filter(row=>!row.hidden).length;
       count.textContent=q?n+' of '+rows.length+' drawings match':shown===n?n+' drawing'+(n===1?'':'s'):shown+' of '+n+' drawings shown';
@@ -232,15 +242,22 @@
     const disclosure=publication.closest('.ladot-manual-pages');
     let selected,sequence=0,loadedPath,cached,matchingRows=[],illustrationIndex;
     const drawingOf=row=>row.drawings?.length===1?row.drawings[0]:null;
+    const pageTopics = new Map();
+    if(publication.dataset.publication==='ladot/mpp-531' && window.SSSSearch?.drawingIndex){
+      for(const row of rows)if(row.lookup)pageTopics.set(row,window.SSSSearch.drawingIndex(row.title,row.lookup));
+    }
     function options(){
       const query=filter.value.toLowerCase().trim(),tokens=query.split(/\s+/);
       const exactDrawing=query && rows.some(row=>row.drawings?.some(d=>d[0].toLowerCase()===query));
       list.replaceChildren();matchingRows=[];let group,groupName=null,count=0;
-      for(const row of rows){
+      const scores=new Map();
+      if(query && !exactDrawing)for(const [row,match] of pageTopics)scores.set(row,match(query));
+      const ordered=scores.size ? [...rows].sort((a,b)=>(scores.get(b)||0)-(scores.get(a)||0)) : rows;
+      for(const row of ordered){
         const drawing=drawingOf(row);
         const label=row.page+' · '+row.title+(drawing && drawing[2]>1?' · '+(row.sheetLabel||'Sheet '+drawing[1]+' of '+drawing[2]):'');
         const words=[label,row.chapter,...row.codes,...(row.drawings||[]).map(d=>d[0]),row.terms].join(' ').toLowerCase();
-        if(exactDrawing?!row.drawings?.some(d=>d[0].toLowerCase()===query):!tokens.every(t=>words.includes(t)))continue;
+        if(exactDrawing?!row.drawings?.some(d=>d[0].toLowerCase()===query):!tokens.every(t=>words.includes(t)) && !scores.get(row))continue;
         const groupLabel=drawing && drawing[2]>1?drawing[0]+' · '+drawing[2]+' sheets':row.chapter;
         if(groupLabel!==groupName){groupName=groupLabel;group=groupLabel?create('optgroup'):list;if(groupLabel){group.label=groupLabel;list.append(group);}}
         group.append(new Option(label,row.page));count++;

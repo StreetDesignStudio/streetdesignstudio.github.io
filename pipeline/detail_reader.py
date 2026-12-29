@@ -242,9 +242,12 @@ def enrich(root,details,lookup):
             details.append(record);images.add(src)
             return raw
         file.write_text(re.sub(r'<figure\b[^>]*>.*?</figure>',municipal,file.read_text(),flags=re.S))
+    import ladot_search
+    ladot_search.update_details(details)
     by_page=defaultdict(dict)
     for r in details:
-        r['description']=describe(r,pages)
+        if r['url'] not in ladot_search.drawings():
+            r['description']=describe(r,pages)
         route,_,fragment=r['url'].removeprefix(BASE).strip('/').partition('#')
         by_page[route.rstrip('/')][fragment]=r
     for route,items in by_page.items():
@@ -252,14 +255,15 @@ def enrich(root,details,lookup):
         if not file.exists():file=root/route/'index.md'
         if not file.exists():continue
         body=file.read_text()
-        def note(r):
-            return '<p class="detail-description">'+escape(r['description'])+'</p>'
+        def note(r, show_terms=False):
+            item=ladot_search.drawings().get(r['url']) if show_terms else None
+            return '<p class="detail-description">'+escape(r['description'])+'</p>' + (ladot_search.search_note(item) if item else '')
         if '' in items:
             r=items['']
             if 'class="dwg-summary"' in body:
-                body=re.sub(r'<div class="dwg-summary">.*?</div>',lambda _:note(r),body,count=1,flags=re.S)
+                body=re.sub(r'<div class="dwg-summary">.*?</div>',lambda _:note(r, True),body,count=1,flags=re.S)
             else:
-                i=body.find('\n---\n')+5;body=body[:i]+'\n'+note(r)+'\n'+body[i:]
+                i=body.find('\n---\n')+5;body=body[:i]+'\n'+note(r, True)+'\n'+body[i:]
         # Attach prose to its own sheet, table, marking card or source-page anchor.
         def figure(m):
             raw=m[0]; a=re.search(r'\bid="([^"]+)"',raw)
@@ -288,5 +292,5 @@ def enrich(root,details,lookup):
         row=by_url.get(m[2])
         return m[0].replace('<div class="msrc">',note(row)+'<div class="msrc">') if row else m[0]
     text=re.sub(r'(<div class="mcard"[^>]*><a class="mimg" href="([^"]+)">.*?<div class="msrc">)',local_card,markings.read_text())
-    markings.write_text(text)
+    markings.write_text(ladot_search.marking_terms(text))
     save(PUBLIC/'details.json',details)

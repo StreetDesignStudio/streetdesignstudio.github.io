@@ -189,6 +189,8 @@ def build(root,lookup,details):
         marker='<span hidden data-pagefind-filter="source:'+escape(scope_for(url),quote=True)+'"></span>'
         head,sep,article=body.partition('\n---\n')
         if sep:path.write_text(head+sep+'\n'+marker+'\n'+article)
+    import ladot_search
+    ladot_search.index_sheets(sheet_sets)
     save(PUBLIC/'search-sheets.json',sheet_sets)
 
     rows=[[url.removeprefix(BASE),*fields] for url,fields in records.items()]
@@ -249,6 +251,7 @@ def build(root,lookup,details):
             for code in re.findall(r'\b(?:OBR1-1|OBR1-2|OBR4-19|OR4-19|OBD1-1c|OBD1-2c|OBD1-3c)\b', p.get('full_text', '')):
                 keys.append(code)
             upsert_row(dest, label, 'OR MUTCD', keys)
+    ladot_search.index_rows(rows)
     save(PUBLIC/'search-catalog.json', rows)
     folder=PUBLIC/'collections'
     folder.mkdir(exist_ok=True)

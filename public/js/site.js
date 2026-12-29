@@ -324,6 +324,9 @@ window.__ready(() => {
       i._h = hay(i);
       i._na = alnum(i.num);
       i._tl = (i.title || '').toLowerCase();
+      if(i.src==='MPP 531' && window.SSSSearch?.drawingIndex){
+        i._drawing=window.SSSSearch.drawingIndex(i.num+' '+i.title,(i.kw||'').split(', '));
+      }
     });
 
     function parse(raw) {
@@ -366,7 +369,13 @@ window.__ready(() => {
       ${i.date ? `<div class="dx-meta">${esc(i.date)}</div>` : ''}</div></a>`;
 
     function scoreItem(i, pq) {
-      let sc = 0;
+      let sc = (i._topicScore||0)*35;
+      // A typed decimal is significant for S-50.1 versus S-501.0.
+      const typed=pq.rawLow.replace(/[\s-]/g,'');
+      if(/^s\d+(?:\.\d+)*$/.test(typed)){
+        const code=(i.num||'').toLowerCase().replace(/[\s-]/g,'');
+        if(typed===code || typed===code.replace(/\.0$/,''))sc+=200;
+      }
       if (pq.rawA) {
         if (i._na && i._na === pq.rawA) sc += 120;
         else if (i._na && pq.rawA.length >= 2 && i._na.startsWith(pq.rawA)) sc += 70;
@@ -408,13 +417,14 @@ window.__ready(() => {
         }
       }
 
+      for(const i of all)if(i._drawing)i._topicScore=rawQ.trim()?i._drawing(rawQ):0;
       list = all.filter((i) => (!sg || i.sg === sg) && (!src || i.src === src) && (!ty || i.type === ty) && (!tp || (i.topics || []).includes(tp))
         && (!nf || i.src !== 'Federal MUTCD')
-        && pq.ids.every(([id, t]) => (i.c || []).includes(id) || i._h.includes(t))
+        && (i._topicScore || (pq.ids.every(([id, t]) => (i.c || []).includes(id) || i._h.includes(t))
         && pq.words.every((w) => {
           const wa = alnum(w);
           return i._h.includes(w) || (wa.length >= 2 && i._na && i._na.includes(wa));
-        }));
+        }))));
 
       if (sort === 'num') {
         list.sort((a, b) => (a.num || '').localeCompare(b.num || '', undefined, { numeric: true, sensitivity: 'base' }));

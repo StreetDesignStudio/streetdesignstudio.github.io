@@ -1,93 +1,130 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "3f0cf032da97e1c798244ed4dc020f23a4f32e88",
-  "purpose": "Preserve Sign Editor CAD borders, stock attribution and independent cap heights in a mixed lettering row.",
+  "baseline_commit": "22b2b5cebb2c028cd3dade8348eaa20d9501ff64",
+  "purpose": "Find all 63 LADOT MPP 531 drawings by design task, field terminology or code. Carry forward the merged RCURVE fix from #268.",
   "operations": [
-    {
-      "type": "text_replacements",
-      "source": "data/reference/sign-editor-versions.json"
-    },
     {
       "type": "copy_public",
       "paths": [
-        "public/js/library.js",
-        "public/js/sign-editor.css",
-        "public/js/sign-editor.js"
+        "public/cad/autolisp/library/data/curated-ui.json",
+        "public/cad/autolisp/library/hosted/sds/striping-curbs/RCURVE.lsp",
+        "public/cad/autolisp/library/zips/sds-striping-curbs.zip",
+        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
+        "public/downloads/autolisp/EASYCREATE.lsp",
+        "public/downloads/autolisp/EASYCREATE.zip",
+        "public/downloads/autolisp/commands/RCURVE.lsp",
+        "public/js/jurisdiction.js",
+        "public/js/reference-tools.js",
+        "public/js/search.js",
+        "public/js/site.js"
       ]
+    },
+    {
+      "type": "ladot_drawing_search"
+    },
+    {
+      "type": "reindex_pagefind",
+      "source": "data/reference/pagefind-release.json"
     }
   ],
   "changes": {
-    "data/reference/sign-editor-versions.json": {
+    "data/reference/ladot-mpp-531-search.json": {
       "before": null,
-      "after": "304607759bf6d6c7fed2eee78c0ef0b1d90ac6db8f49f66d7b2fca9e2979fac2"
+      "after": "f3d41a0724a95b92b1393bcdecbe07c0fdd8dee30fc01828ba158c78f929f18a"
+    },
+    "data/reference/pagefind-release.json": {
+      "before": "5071a34c9d758267b10d52f160080ef5bc261caa3621002b9a850f6f29d38f74",
+      "after": "03a5ad99c4d1ef0f6970fd415d9180e9b3b0afe7a536b42a1d7089ba3622f64a"
     },
     "data/reference/targeted-release.json": {
-      "before": "ecf0feb7a63d2e7dca8df95d39bde4573dff9a469c5b83eb8dc19e6a8ef6a9a5",
+      "before": "5eb5fd2d2f8b5729f06dfef508e0988120847132dd7856bbad4d1473dec8d4ab",
       "after": "$manifest"
     },
-    "pipeline/test_ladot_type_b.mjs": {
-      "before": "892a14aee61c93fda714683a69a601573c7171c627967a2afa893923d8361508",
-      "after": "25bfbb0cde45d005444c9c7075e544fd6c8fc39d8357958850c5be4519c8c3f2"
+    "pipeline/detail_reader.py": {
+      "before": "88e475abaca09312a47fae77e0e97eed6d7072693bee1cf6b231d143089f6c4e",
+      "after": "755044405f15bdf863da4300ee275182f245d4064459056a0aa20fdddf324e97"
     },
-    "pipeline/test_sign_editor.mjs": {
-      "before": "1708e0a67d59361a4f736736663a7920fb682d9f82530069944d9b9789df31c1",
-      "after": "b8b41161366924d1e6d7c51f7f76e67ba69a3efe8545bc30086d4ba6f9e8f72a"
+    "pipeline/ladot_drawings.py": {
+      "before": "7fe6acfe49312a0461ed1be47a6eeb97f86d5dd2c11b36eff8d64f690a03f002",
+      "after": "6f3eb1d2558f1e6d60722a548ad98ec47e2ef0ae6490998806f8397cb6463baa"
     },
-    "public/js/library.js": {
-      "before": "76d376e4229a7b02df40b50f9cbcc09e5a0727ae7d95b39ad913d4beb08c33f8",
-      "after": "10d5d94d468bbc725a90edb9c70360fbb542cf230d2ef8d96c59e5a315f2bc1d"
+    "pipeline/ladot_search.py": {
+      "before": null,
+      "after": "ce08241f67a45f67f23bdb16b6a0678bf60b73090811490b00ca4b7d551dea6d"
     },
-    "public/js/sign-editor.css": {
-      "before": "d2f49c5a7e7a9f8fcfb43e071f377f436bcdc907df2a9f1611f9ef1bbda5daa4",
-      "after": "3932427989fb5712435c8cb6966f60b8a2a6da3eb73987c1d25482326a20a53b"
+    "pipeline/pr_checks.py": {
+      "before": "fd776f10d309c3efca820b95865779422f652106748a54259a4155f4d0b0de0b",
+      "after": "63fb0dacfc03083f5546ce6a04511fffb136ad97db67c3c402876ef6ea3ac1b8"
     },
-    "public/js/sign-editor.js": {
-      "before": "ff05a125cf899376a541e92fc60ac06c23da1a7a4f179bdf51709fb9686c54f6",
-      "after": "35e6925353800d406671eb31c36fb349f3bdce162b449172020935df39c4d3f0"
+    "pipeline/publication_layout.py": {
+      "before": "cb36e1a38bb92bc5f3b04de0ce4d1d151e26c7d59ffedf79ea855d22a12c2f95",
+      "after": "2ee0eabb206530707b3c1abc5a1b715771a26fa15097c04b6712e7ec10750061"
+    },
+    "pipeline/search_catalog.py": {
+      "before": "34f99df5f3b9155b454b4ba38ea6804890a372ad1992028e004346fa715823c5",
+      "after": "b8044951e1cdf8ebe50606664802eeca9c82a79819350b3355737c8a2cd2a45e"
+    },
+    "pipeline/search_embeddings.py": {
+      "before": "33df9201cfa704fdfb31468e2627a3518a4ed38226725436818ec57c5ae932b0",
+      "after": "574c11f7393d366c95d3a90e6c080f8c5b632a8eb78e22f29043071dc37e69f3"
+    },
+    "pipeline/targeted_publish.py": {
+      "before": "cb6a71405d8ba504d8cd93a961d38446025c8de2b5e0b042cbd992d672cdd6d5",
+      "after": "bfba0a7f116f13395b5145097507efe2e54cd8e38e40e21f2e2b8816a5fc2189"
+    },
+    "pipeline/test_ladot_search.mjs": {
+      "before": null,
+      "after": "f0ba9fb2ac2bbb94a78710f7a50334910b5df0bab90cb1c68147dfeefe16a98f"
+    },
+    "pipeline/test_targeted_publish.py": {
+      "before": "e844fe1d451b9262d5080f251dd31c14aeae5272bcf7ab6d48238777fb4552de",
+      "after": "e1c7a126e44098a616041223cfb166a9c0bd9f3bddf5f5bf4a05c53e93087482"
+    },
+    "public/cad/autolisp/library/data/curated-ui.json": {
+      "before": "40735b232a3c5eda10cd708d5b73e85c76f30e82f046577412e60aa739c2af9b",
+      "after": "d62cf9f3d5d8bfc186f18c8d0351f6213d75bac280ad29ccef62cd0e4f335052"
+    },
+    "public/cad/autolisp/library/hosted/sds/striping-curbs/RCURVE.lsp": {
+      "before": "9cf71b03ed72e7a87effbaf71e333977ccff67704cc12b93f82a7e461b545bd0",
+      "after": "72571bb66e82d396467db6d1d8988e3cedce99864fe177a31696ef84b46fcc45"
+    },
+    "public/cad/autolisp/library/zips/sds-striping-curbs.zip": {
+      "before": "cc2149861e792ac8528069672f4139c88ebb7b319de368b3af9400aab41b07ed",
+      "after": "4e15683e00db94761c5678dfd33ff6d591333544a4a43563ead5de3bfbb7b997"
+    },
+    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
+      "before": "53da51c8b9dfd44f20c08e35499e72d8f1c827f1dcca6fa07febdcef79d573c4",
+      "after": "6a46d00f2802e185778655f389cf5cb3d219612ffb8d40087355755c591d2a18"
+    },
+    "public/downloads/autolisp/EASYCREATE.lsp": {
+      "before": "47dd9db81f002d1a4899fcb02b6c43fb0e8314870b6a6529fa43d3e5cd9e2b8d",
+      "after": "e16923bb46c011305891419f24c5394081db336d6e7f5c2d6dd837ae22d2958d"
+    },
+    "public/downloads/autolisp/EASYCREATE.zip": {
+      "before": "b012642f9269460165a24963bea2a08a87b674238fb04936bd24024463096be4",
+      "after": "ce7944275f63cc2d992a4b295ac3fae81a08c1afd77b9262ea9a0d4b3b1e65cc"
+    },
+    "public/downloads/autolisp/commands/RCURVE.lsp": {
+      "before": "9cf71b03ed72e7a87effbaf71e333977ccff67704cc12b93f82a7e461b545bd0",
+      "after": "72571bb66e82d396467db6d1d8988e3cedce99864fe177a31696ef84b46fcc45"
+    },
+    "public/js/jurisdiction.js": {
+      "before": "80051102d44b3a6b2099230e552b2b88656bac5505638ebfef4d6692857a580d",
+      "after": "c91173bd18f4af64454ab2742c44a64f11832365192c8ad40b776713961c32f7"
+    },
+    "public/js/reference-tools.js": {
+      "before": "e42a3277797637a61e93e8e30d4f1d26eda5cddcd8e87f68530a4097db9c8bfc",
+      "after": "baf3205c1bb0cba5220f698d930aa0d8f07ebcb15a9ac789c747d819d2636893"
+    },
+    "public/js/search.js": {
+      "before": "964f687185bba9d21e4408c4906b44a34f88fbe54f8ce0b550d3f58e51d00e53",
+      "after": "f624504e25e8cdd02c805d6882b10b6c35c6b1f072047dcefdc8add4caaebf0d"
+    },
+    "public/js/site.js": {
+      "before": "3c50823d861edb73524b36191a76d4c3b6d7a1322c112084f7170e7a6e45c492",
+      "after": "8654aec1dc07465c0a5afc8367a34e49ff682067a459b1143b9b61b3cb547edd"
     }
   },
-  "source_inputs": {
-    "public/js/library.css": "9863c2a7f0a25192b03514d7a13396ea9155128f508c371efca65b30f4d9d6f1",
-    "public/js/sign-alphabets.json": "7dce3fd44a239ec1e14b4ad92f1d6ce18a796f4b425ee0b14c0059d8eca3fabd",
-    "public/js/sign-official.json": "b0d81304e061dd3b1052f0324c679a5f0a56ce8b156c21cbdf6bb420aca663f3",
-    "public/js/site.js": "3c50823d861edb73524b36191a76d4c3b6d7a1322c112084f7170e7a6e45c492",
-    "public/js/west-pierce-pcg13-15.json": "29973ae1788a24d92183df5c62fc2a001edf7084e7e6016eff98b31618dd4dff",
-    "public/js/west-pierce-section-g-supports.json": "8f6f87931e1b9525ab3a2498299ffc03564f64a1e23d8cda09ae882490429078",
-    "public/js/west.js": "8a9621226c5c810843dc8fef9715ce226a38cf8b6b9b6bd3640bb3c6d841c394",
-    "public/js/west-beaverton-2303.json": "f121ef07cf08ebaca7b8d17cf370f6450aebf1cbf10f8ae78b36b2f5dea53d3c",
-    "public/js/west-beaverton-2304.json": "717c5508084c7276fcbe8eec11dd7b1d0a0ee7c239f5e455293cb47195b3e898",
-    "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
-    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
-    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
-    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
-    "public/js/west-seattle-400-2023.json": "ade08e9679fb977bab24379c50f113862d104a43c634f09710ad4f3449ebf8f1",
-    "public/js/west-seattle-500-2023.json": "1d5a8a6b27e942701359ddf3571b8a351d683cfefa5343eb4083e95614529776",
-    "public/js/west-seattle-600-2023.json": "5f22c2d1e4c4ba9b32414a1f19c8c701a60f0bceb4a23cf4258b63846bf37259",
-    "public/js/west-seattle-700-2023.json": "d49ed44ab10e897d8148becc21e36a3d7babe4b8da0170588aceded12cec1cef",
-    "public/js/west-portland-sw302.json": "91ce1382ca19844d982f4827fd4fbae4cf5544985e88511bfbb8fb7f77e7c5d6",
-    "public/js/west-portland-sw304.json": "48a62bb80c01916ec51e6aa205683a605c82c9d9d1a827fc6b56b71e3be3e274",
-    "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
-    "public/js/west-portland-sw300-series.json": "3014952f0141fa9086e590df6522a1a6d7c9fbf467078c6c541f29d658e6be2b",
-    "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44",
-    "public/js/west-wsdot-k801002.json": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec",
-    "public/js/west-beaverton-2086.json": "f789991020b79b7b8938c11002bd45a90412618ef7718941f88696b88762dfc1",
-    "public/js/west-washington-county-6111.json": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1",
-    "public/js/west-pierce-pcg11.json": "1842f4edaaf8d26587264d4ba26aff19fe680f0a0eae0ceffde0a71cae6e5828",
-    "public/js/west-pierce-pcg12.json": "3ff59e8edf2d1a2847c03994009fd478c601d8c708ffe50f684d9df7364bc929",
-    "public/js/west-oregon-city.json": "f7403c5022a3d22a22fda90e94e1ac049bfbd6a13c1151873aaa34449839b61f",
-    "public/js/west-dublin-cd805.json": "24da06dcfb24efb6a2cc03428e5dd95990de958ccf35cd77d431ae5340b127c1",
-    "public/js/west-sbmwd-w63.json": "ea91c3294819bb17902364cf03a3f771129a3d2ed0f57277997f7fcff69218c1",
-    "public/js/west-washington-county-6801.json": "7cf10006331c5f45cfdbd6ef69cc425eb3ddefdc3cec52e867924e1da0fe4e06",
-    "public/js/west-medford-cd972.json": "4ef76a268782450733c33771661d531a1da1bf6f25a1144ebdf6c62b27cdbafd",
-    "public/js/west-lidi-curb-120.json": "6fbc53092865168a4c6dbbec4aec2e6e251e52c4952d69704b7aac560f15a135",
-    "public/js/west-sherwood-s3.json": "d69e8450b63484038317db1687dbdc9d92905f9ecde8fc1c46dadbd61895446a",
-    "public/js/west-oakland-gi-8.json": "a1e240529948353e59f88f28adfd2c72e97fcce93287069b44587c33dd422ad7"
-  },
-  "verification": {
-    "browser": "Two actual Seattle Pages launch fragments, 390/1440 px with pinned runtime, guest access gate and no browser errors. Verify 8/3 in and 7/3 in lettering, panel dimensions, exact gap, SVG/DXF/decoded DWG and prior project compatibility.",
-    "protected": "Preserve CAD hub, Guides, West runtime, thirty West source pins, Pagefind, three state agency pages, sign datasets and the published styles.",
-    "native_autocad": "NOT RUN. Native AutoCAD and fabrication approval remain outside this release."
-  },
-  "checksum": "0879c825c27f969dea894193f4eca12adb4a13b225dacf434370a8ca4577675d"
+  "checksum": "ead883247da55ac441738057dfebf193e7e8cbd85c0b99abdb732a67e1828157"
 }
