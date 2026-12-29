@@ -103,12 +103,12 @@
   const drawingTerms = {chevrons:'chevron',bends:'bend',turns:'turn',arrows:'arrow',
     pockets:'pocket',islands:'island',bars:'bar',stalls:'stall',spaces:'space',
     signs:'sign',signing:'sign',signage:'sign',humps:'hump',bulbs:'bulb',posts:'post',
-    intersections:'intersection',extensions:'extension',setbacks:'setback'};
+    intersections:'intersection',extensions:'extension',setbacks:'setback',long:'length',lengths:'length',put:'placement',place:'placement',around:'on'};
+  const drawingFiller=new Set(['where','when','find','need','needed','use','on','at','in','my','you','ladot','detail','details']);
   function drawingWords(value) {
     return taskWords(value.replace(/\b(?:bulb|bump)outs?\b/gi, t=>t.slice(0,4)+' out')
       .replace(/\bstop(bar|line)s?\b/gi,'stop $1').replace(/\bW1[ -]?(\d+)\b/gi,'W1-$1'))
-      .filter(w=>!['where','find','need','needed','use','on','at','in','my','ladot','detail','details'].includes(w))
-      .map(w=>drawingTerms[w] || w);
+      .map(w=>drawingTerms[w] || w).filter(w=>!drawingFiller.has(w));
   }
   function drawingIndex(label, keys) {
     const exact=new Set(keys.map(clean));

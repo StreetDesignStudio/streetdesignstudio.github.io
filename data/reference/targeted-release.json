@@ -31,7 +31,7 @@
   "changes": {
     "data/reference/ladot-mpp-531-search.json": {
       "before": null,
-      "after": "f3d41a0724a95b92b1393bcdecbe07c0fdd8dee30fc01828ba158c78f929f18a"
+      "after": "10e04a53e8d6e92408add3c16a114dc22594ba52037d76a7fa0c0145db0a73f0"
     },
     "data/reference/pagefind-release.json": {
       "before": "5071a34c9d758267b10d52f160080ef5bc261caa3621002b9a850f6f29d38f74",
@@ -75,7 +75,7 @@
     },
     "pipeline/test_ladot_search.mjs": {
       "before": null,
-      "after": "f0ba9fb2ac2bbb94a78710f7a50334910b5df0bab90cb1c68147dfeefe16a98f"
+      "after": "6ce2f6066a8f55094dfe5cb5c11434015bae5c4e1bfa4d8396d1ccaf163febfa"
     },
     "pipeline/test_targeted_publish.py": {
       "before": "e844fe1d451b9262d5080f251dd31c14aeae5272bcf7ab6d48238777fb4552de",
@@ -119,12 +119,12 @@
     },
     "public/js/search.js": {
       "before": "964f687185bba9d21e4408c4906b44a34f88fbe54f8ce0b550d3f58e51d00e53",
-      "after": "f624504e25e8cdd02c805d6882b10b6c35c6b1f072047dcefdc8add4caaebf0d"
+      "after": "f4bba18657018534a440d086d5f53b3ea25ab10e1f766484ed8e98798d052ddd"
     },
     "public/js/site.js": {
       "before": "3c50823d861edb73524b36191a76d4c3b6d7a1322c112084f7170e7a6e45c492",
       "after": "8654aec1dc07465c0a5afc8367a34e49ff682067a459b1143b9b61b3cb547edd"
     }
   },
-  "checksum": "ead883247da55ac441738057dfebf193e7e8cbd85c0b99abdb732a67e1828157"
+  "checksum": "7d9b018a3070c34c9175e007c8fe934e19ef0ecd65a92723c9513eb60f88950d"
 }

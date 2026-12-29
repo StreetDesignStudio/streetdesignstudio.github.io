@@ -85,7 +85,13 @@ const tasks={
   'reverse curve striping':'401.0','offset intersection':'100.0','cat tracks':'405.0',
   'street sweeping':'511.0','turn arrow spacing':'456.0','curb bulb out':'527.0',
   'crosswalk bar spacing':'481.1','lane drop taper':'485.0','pedestrian refuge island':'525.0',
-  'stop bar setback':'493.0','stopbar setback':'493.0','road narrows':'444.0'
+  'stop bar setback':'493.0','stopbar setback':'493.0','road narrows':'444.0',
+  'how long is a parking stall':'404.1','how long should a parking space be':'404.1',
+  'how long should a turn pocket be':'401.0','how far apart do you place chevrons':'501.0',
+  'chevrons around curves':'501.0','when to use chevrons':'501.0',
+  'how long is a lane drop taper':'485.0','where to put a stop line':'493.0',
+  'turn lane arrows':'456.0','crosswalk detail':'481.1','bus island':'523.0',
+  'how many arrows in a turn lane':'456.0','how wide is a crosswalk':'490.0'
 };
 for(const lookup of [global,local]){
   for(const [query,code] of Object.entries(tasks))await first(lookup,query,route('S-'+code));

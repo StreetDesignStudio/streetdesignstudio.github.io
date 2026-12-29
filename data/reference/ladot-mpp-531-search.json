@@ -114,7 +114,12 @@
       "reverse curve length",
       "reverse curve taper",
       "painted reverse curve",
-      "two way left turn lane width"
+      "two way left turn lane width",
+      "turn pocket length",
+      "left turn pocket length",
+      "how long should a turn pocket be",
+      "bike lane striping on major highways",
+      "turn lane storage length"
     ]
   },
   "S-401.1": {
@@ -148,7 +153,9 @@
       "parking restrictions near turn pocket",
       "continuous median channelization",
       "reverse curve taper",
-      "turn pocket reversal"
+      "turn pocket reversal",
+      "secondary highway turn pocket length",
+      "left turn bay length"
     ]
   },
   "S-404.1": {
@@ -179,7 +186,14 @@
       "parking T bars",
       "parallel parking",
       "parking stall dimensions",
-      "parallel parking space length"
+      "parallel parking space length",
+      "how long is a parking stall",
+      "how long is a parking space",
+      "parking space length",
+      "parallel parking space dimensions",
+      "parking stall length",
+      "parking stall size",
+      "parallel parking stall size"
     ]
   },
   "S-404.2": {
@@ -281,7 +295,10 @@
       "cat track striping",
       "intersection lane lines",
       "lane extension lines",
-      "cat tracks through intersection"
+      "cat tracks through intersection",
+      "how to stripe a double left turn",
+      "where to start cat tracks",
+      "dotted line spacing through intersection"
     ]
   },
   "S-410.4.1": {
@@ -416,7 +433,11 @@
       "reverse curve taper length",
       "reverse curve striping layout",
       "median striping",
-      "turn pocket reversal length"
+      "turn pocket reversal length",
+      "left turn pocket striping",
+      "left turn lane transition",
+      "left turn lane taper",
+      "turn lane taper length"
     ]
   },
   "S-418.5": {
@@ -617,7 +638,9 @@
       "angled parking",
       "angle parking dimensions",
       "diagonal parking",
-      "parking stall angle"
+      "parking stall angle",
+      "angled parking stall dimensions",
+      "angle parking space length"
     ]
   },
   "S-444.0": {
@@ -707,7 +730,10 @@
       "sign mounting",
       "sign post setback",
       "sign post",
-      "sign mounting height above sidewalk"
+      "sign mounting height above sidewalk",
+      "how high to mount signs",
+      "how deep to set a sign post",
+      "traffic sign mounting height"
     ]
   },
   "S-454.2": {
@@ -767,7 +793,16 @@
       "pavement arrows",
       "arrow spacing",
       "left turn arrow placement",
-      "right turn arrow placement"
+      "right turn arrow placement",
+      "turn lane arrows",
+      "turn lane arrow",
+      "turn arrows in a turn lane",
+      "where to put turn arrows",
+      "where to place arrows in a turn lane",
+      "how many arrows in a turn lane",
+      "how far apart are turn arrows",
+      "left turn lane arrows",
+      "right turn lane arrows"
     ]
   },
   "S-473.0": {
@@ -862,7 +897,11 @@
       "uncontrolled crosswalk signs",
       "marked crosswalk",
       "marked crosswalk signs",
-      "red curb before crosswalk"
+      "red curb before crosswalk",
+      "uncontrolled crosswalk detail",
+      "where to put pedestrian crossing signs",
+      "midblock pedestrian crossing",
+      "daylighting at crosswalks"
     ]
   },
   "S-481.1": {
@@ -893,7 +932,13 @@
       "controlled crosswalk",
       "crosswalk bars",
       "ladder crosswalk spacing",
-      "high visibility crosswalk spacing"
+      "high visibility crosswalk spacing",
+      "crosswalk detail",
+      "high visibility crosswalk detail",
+      "how far apart are crosswalk bars",
+      "how wide are crosswalk bars",
+      "how to stripe a continental crosswalk",
+      "ladder crosswalk bar spacing"
     ]
   },
   "S-483.0": {
@@ -994,7 +1039,11 @@
       "lane drop striping",
       "lane drop signs",
       "merge taper length",
-      "lane reduction signs"
+      "lane reduction signs",
+      "lane drop taper length",
+      "how long is a lane drop taper",
+      "how long should a merge taper be",
+      "lane drop sign spacing"
     ]
   },
   "S-486.0": {
@@ -1078,7 +1127,10 @@
       "high pedestrian volume",
       "dual left turn receiving leg",
       "15 foot crosswalk",
-      "20 foot crosswalk"
+      "20 foot crosswalk",
+      "how wide is a crosswalk",
+      "standard crosswalk width",
+      "crosswalk ramp alignment"
     ]
   },
   "S-491.0": {
@@ -1167,7 +1219,14 @@
       "crosswalk to stop bar",
       "stop bar location",
       "limit line to crosswalk distance",
-      "stop bar at limit line"
+      "stop bar at limit line",
+      "where to put a stop line",
+      "where to place a stop bar",
+      "how far back is a stop bar",
+      "how far back from the crosswalk is the stop line",
+      "how far behind a crosswalk is a limit line",
+      "setback from crosswalk",
+      "stop line placement"
     ]
   },
   "S-494.0": {
@@ -1262,7 +1321,11 @@
       "landscaped median obstruction",
       "parked cars blocking view",
       "left turn study",
-      "MPP 521"
+      "MPP 521",
+      "protected left turn",
+      "protected left turn phasing",
+      "when to use a protected left turn",
+      "left turn visibility"
     ]
   },
   "S-498.0": {
@@ -1417,7 +1480,18 @@
       "reverse curve warning",
       "W1 8 chevrons",
       "W1-6 large arrow",
-      "OM1-3 object marker"
+      "OM1-3 object marker",
+      "when to use chevrons",
+      "when are chevrons recommended",
+      "how far apart do you place chevrons",
+      "how far apart should chevron signs be",
+      "chevrons around curves",
+      "chevrons on a curve",
+      "curve warning sign placement",
+      "when to use curve warning signs",
+      "where to place chevron signs",
+      "how many chevrons should be visible",
+      "where to put curve signs"
     ]
   },
   "S-502.0": {
@@ -1907,7 +1981,10 @@
       "bus stop island",
       "floating bus island",
       "bus boarding pad",
-      "bus bulb dimensions"
+      "bus bulb dimensions",
+      "bus island",
+      "floating bus bulb",
+      "bus stop with protected bike lane"
     ]
   },
   "S-524.0": {
@@ -1981,7 +2058,8 @@
       "pedestrian island",
       "median refuge island",
       "pedestrian refuge island width",
-      "crossing island width"
+      "crossing island width",
+      "how wide is a pedestrian refuge island"
     ]
   },
   "S-526.0": {
@@ -2047,7 +2125,10 @@
       "quick build curb extension",
       "painted safety zone",
       "paint and post curb extension",
-      "intersection daylighting"
+      "intersection daylighting",
+      "curb extensions at intersections",
+      "curb extension dimensions",
+      "bulb out dimensions"
     ]
   }
 }
