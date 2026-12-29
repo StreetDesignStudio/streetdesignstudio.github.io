@@ -151,14 +151,49 @@ try{
   await project.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!=='https://sds.test')return route.abort();
-    const file=u.pathname==='/engineering/'?'/engineering/index.html':u.pathname;
-    if(!/^\/(engineering|agency|vendor|js|cad-codec|cad-legend|brand)\//.test(file))return route.fulfill({status:404,body:''});
+    const file=['/agency/','/engineering/'].includes(u.pathname)?u.pathname+'index.html':u.pathname;
+    if(!/^\/(engineering|agency|vendor|js|cad-codec|cad-legend|brand|blocklab\/fonts)\//.test(file))return route.fulfill({status:404,body:''});
     try{
       const body=readFileSync('public'+file);
-      const contentType=/\.m?js$/.test(file)?'application/javascript':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':file.endsWith('.json')?'application/json':'application/octet-stream';
+      const contentType=/\.m?js$/.test(file)?'application/javascript':file.endsWith('.woff2')?'font/woff2':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':file.endsWith('.json')?'application/json':'application/octet-stream';
       return route.fulfill({body,contentType});
     }catch{return route.fulfill({status:404,body:''})}
   });
+  // Exercise the actual public pages. The empty shell fixture cannot detect a missing mount.
+  async function projectHeader(tab) {
+    const bar=project.locator('header.header #library-bar');
+    await bar.waitFor({state:'visible',timeout:5000});
+    assert.equal(await bar.count(),1);
+    assert.equal(await bar.locator('.lib-brand img').getAttribute('src'),'/brand/wordmark.svg');
+    assert.equal(await bar.locator('nav [aria-current=page]').innerText(),tab);
+    assert.equal(await bar.locator('.lib-find').getAttribute('action'),'/search/');
+    assert(await project.evaluate(async()=>{
+      await document.fonts.ready;
+      const h=document.querySelector('header.header');
+      return getComputedStyle(h).backgroundColor==='rgb(255, 255, 255)' &&
+        document.fonts.check('16px "Albert Sans"') && document.documentElement.scrollWidth<=innerWidth+1;
+    }),'white header, local font and no horizontal overflow');
+    await bar.locator('.lib-tools-toggle').focus();
+    assert(await bar.locator('.lib-menu').isVisible());
+    await bar.locator('.lib-cart').focus();
+    await project.keyboard.press('Enter');
+    await project.locator('#block-cart').waitFor({state:'visible',timeout:4000});
+    await project.locator('#block-cart .bc-close').click();
+    assert(await project.locator('#block-cart').isHidden());
+  }
+  for(const width of [390,1440]){
+    await project.setViewportSize({width,height:900});
+    await project.goto('https://sds.test/agency/?city=portland&agency=PBOT&date=2026-07-01');
+    await project.waitForSelector('#list .active',{timeout:5000});
+    await projectHeader('Standards');
+    await project.click('#openProject');
+    await project.waitForSelector('#caseid',{timeout:5000});
+    assert.equal(await project.inputValue('#state'),'OR');
+    assert.equal(await project.inputValue('#issuer'),'PBOT');
+    assert.equal(await project.inputValue('#date'),'2026-07-01');
+    await projectHeader('Tools');
+  }
+  console.log('PASS agency and engineering shared header, Tools, Cart and Portland handoff at 390 and 1440 px');
   await project.goto('https://sds.test/engineering/?check=OR05&run=all');
   await project.waitForSelector('#export:visible');
   const batch=await project.locator('#cases summary').allTextContents();
