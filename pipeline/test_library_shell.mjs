@@ -35,6 +35,29 @@ try{
     await bar.waitFor();
     assert.deepEqual(await current(),expected,path);
   }
+  // Exercise references where people already look for them, including mobile search.
+  for(const route of ['guides','states','regions','topics','details','markings','transit','signs','cad','search']){
+    await page.goto('https://sds.test/'+route+'/');
+    const pane=page.locator('#project-library');
+    await pane.waitFor({state:'visible',timeout:4500});
+    assert.equal(await pane.locator('#pj-state option').count(),11,route);
+    assert.equal(await pane.locator('#pj-topic option').count(),9,route);
+    assert(await pane.locator('.pj-card a[target=_blank]').count()>=2,route);
+  }
+  await page.goto('https://sds.test/guides/');
+  assert.equal(await page.locator('.pj-card').count(),10);
+  await page.selectOption('#pj-state','TX');
+  assert.equal(await page.locator('[data-case=TX02] a[href*=revision-2]').count(),1);
+  await page.selectOption('#pj-topic','0');
+  assert.equal(await page.locator('.pj-card').count(),8);
+  await page.selectOption('#pj-state','FL');
+  await page.fill('#pj-find','522-002');
+  assert.equal(await page.locator('[data-case=FL03] a[href*="522-002.pdf"]').count(),1);
+  await page.goto('https://sds.test/search/?q=P-548');
+  assert(await page.locator('[data-case=OR03]').count());
+  await page.goto('https://sds.test/guides/?area=DC&subject=8');
+  assert.equal(await page.locator('.pj-card').count(),1);
+  assert((await page.locator('.pj-card').innerText()).includes('expired'));
   await page.goto('https://sds.test/search/');
   assert.deepEqual(await bar.locator('[aria-current=page]').evaluateAll(n=>n.map(a=>a.getAttribute('aria-label'))),['Search']);
   // Header: three libraries, then tools, then search and the cart.
@@ -232,6 +255,30 @@ try{
   await project.selectOption('#state','ID');
   assert.equal(await project.locator('#method option').count(),1);
   assert.equal(await project.textContent('#result'),'');
+  // Rendered outputs must be scoped to the selected issuer, market and date.
+  await project.goto('https://sds.test/engineering/?check=TX02');
+  for(const [date,key] of [['2026-01-17','revision-2.pdf'],['2026-01-18','2025_tmutcd.pdf'],['2026-11-17','2025_tmutcd.pdf'],['2026-11-18','tmutcd-revision-1-2026-10-12.pdf']]){
+    await project.fill('#date',date);await project.dispatchEvent('#date','change');
+    assert((await project.locator('#books a').first().getAttribute('href')).endsWith(key));
+  }
+  await project.goto('https://sds.test/engineering/?check=DC07');
+  for(const [x,y,caption] of [[8,5,'Fits example'],[5,8,'Hold'],[7.99,5,'Hold'],[8,4.99,'Hold']]){
+    await project.fill('#perp',String(x));await project.fill('#parallel',String(y));await project.click('#axes');
+    assert((await project.textContent('#result')).includes(caption));
+  }
+  await project.goto('https://sds.test/engineering/?check=AZ02&issuer=Tempe');
+  await project.selectOption('#overlay','Both confirmed');assert.match(await project.textContent('#manual'),/12 ft/);
+  await project.selectOption('#overlay','Outside or separate');assert.doesNotMatch(await project.textContent('#manual'),/12 ft/);
+  await project.goto('https://sds.test/engineering/?check=TX04');
+  await project.fill('#panelW','36');await project.click('#dimensions');assert.match(await project.textContent('#result'),/Matches/);
+  await project.fill('#panelH','9.30');await project.click('#dimensions');assert.match(await project.textContent('#result'),/Hold/);
+  await project.goto('https://sds.test/engineering/?check=FL01');
+  await project.selectOption('#kind','State facility');await project.fill('#road','Hillsborough');assert.match(await project.textContent('#candidate'),/Conflict/);
+  await project.selectOption('#city','Tampa');await project.selectOption('#kind','State facility');await project.fill('#road','Hillsborough');assert.match(await project.textContent('#candidate'),/District 7/);
+  await project.goto('https://sds.test/engineering/?check=OR05');
+  await project.fill('#angle','30');await project.fill('#offset','5');await project.selectOption('#side','Right');
+  assert.match(await project.textContent('#takeoff'),/plot 0.5 in long .*30° .*offset -5 ft/);
+  console.log('PASS agency source integration, archive cutovers, boarding axes, overlay exit, face dimensions, district conflicts and SVG measurements');
   assert.deepEqual(faults,[]);
   console.log('PASS project tools: 80 routes at phone and desktop sizes, 70 offline checks, DWG reopened and stale outputs cleared.');
 }finally{await browser.close();}
