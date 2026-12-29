@@ -18,6 +18,7 @@ try{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
     const url=new URL(route.request().url());
+    if(url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -121,6 +122,50 @@ try{
   await page.selectOption('#pj-state','TX');
   await page.waitForURL(url=>url.searchParams.get('area')==='TX'&&!['agency','west','state'].some(k=>url.searchParams.has(k)));
   assert.equal(await page.locator('[data-case=TX03]').count(),1);
+  await page.goto('https://sds.test/signs/cad/?area=WA');
+  const drawings=page.locator('#pj-drawings');
+  await drawings.locator('summary').first().click();
+  const issuerReady=()=>drawings.locator('[data-save]:enabled').waitFor({timeout:15000});
+  const resultText=()=>drawings.locator('[data-list]').innerText();
+  await issuerReady();
+  await drawings.locator('[data-agency]').selectOption('WSDOT');
+  await drawings.locator('[data-code]').fill('R1-1');
+  assert.match(await resultText(),/PDF p. 329/);
+  assert.equal(await drawings.locator('[data-list] a[href$="#page=329"]').count(),1);
+  await drawings.locator('[data-code]').fill('R1-1-UNKNOWN');
+  assert.equal(await resultText(),'');
+  assert(await drawings.locator('[data-save]').isDisabled());
+  for(const [area,count] of [['CA',519],['OR',207],['WA',1023]]){
+    await page.selectOption('#pj-state',area);
+    await issuerReady();
+    assert.equal(await drawings.locator('[data-agency]').inputValue(),'');
+    assert.equal(await drawings.locator('[data-code]').inputValue(),'');
+    await drawings.locator('[data-kind]').selectOption('Sign drawing');
+    assert((await drawings.locator('[role=status]').innerText()).startsWith(count+' records'),area);
+    await drawings.locator('[data-kind]').selectOption('');
+    if(area==='OR'){
+      await drawings.locator('[data-code]').fill('SW-302');
+      assert.match(await resultText(),/Planter With Parking/i);
+      assert.equal(await drawings.locator('[data-list] a[href*="P-548"]').count(),0);
+    }
+  }
+  for(const area of ['CO','FL','AZ','ID','TX','UT','DC']){
+    await page.selectOption('#pj-state',area);
+    await issuerReady();
+    assert.equal(await drawings.locator('[data-agency] option[value=WSDOT]').count(),0);
+    assert.equal(await drawings.locator('[data-list] a[href$=".dwg" i]').count(),0);
+    if(area==='FL'||area==='TX'){
+      await drawings.locator('[data-code]').fill(area==='FL'?'R1-1':'D3-1');
+      assert.match(await resultText(),area==='FL'?/30 × 30 in/:/9 in finished blank · 9.30 in full bleed/);
+    }
+  }
+  await page.goto('https://sds.test/cad/?area=CA');
+  await page.route('**/js/west-index.json*',route=>route.fulfill({body:'[]',contentType:'application/json'}));
+  await drawings.locator('summary').first().click();
+  await drawings.locator('[data-retry]').waitFor({state:'visible'});
+  assert(await drawings.locator('[data-save]').isDisabled());
+  await page.unroute('**/js/west-index.json*');
+  await drawings.locator('[data-retry]').click();await issuerReady();
   await page.goto('https://sds.test/cad/');
   assert.equal(await page.locator('#pj-areas a').count(),10);
   assert.equal(await page.locator('.pj-card').count(),10);
