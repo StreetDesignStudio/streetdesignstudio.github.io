@@ -55,6 +55,15 @@ try{
   assert.equal(await page.locator('[data-case=FL03] a[href*="522-002.pdf"]').count(),1);
   await page.goto('https://sds.test/search/?q=P-548');
   assert(await page.locator('[data-case=OR03]').count());
+  await page.goto('https://sds.test/search/?q=P-548&source=Signs&area=OR');
+  assert.equal(await page.inputValue('#pj-find'),'P-548');
+  await page.fill('#pj-find','P-400');
+  await page.reload();
+  assert.equal(await page.inputValue('#pj-find'),'P-400');
+  const preserved=new URL(page.url()).searchParams;
+  assert.equal(preserved.get('q'),'P-548');
+  assert.equal(preserved.get('source'),'Signs');
+  assert.equal(preserved.get('area'),'OR');
   await page.goto('https://sds.test/guides/?area=DC&subject=8');
   assert.equal(await page.locator('.pj-card').count(),1);
   assert((await page.locator('.pj-card').innerText()).includes('expired'));

@@ -2186,7 +2186,9 @@
     const local=({'/states/california/':'CA','/states/washington/':'WA','/states/oregon/':'OR','/ca-mutcd/':'CA','/wa-mutcd/':'WA','/or-mutcd/':'OR'})[path];
     state.value=codes.includes(params.get('area'))?params.get('area'):west&&codes.includes(params.get('state'))?params.get('state'):local||'';
     task.value=String(/^[0-8]$/.test(params.get('subject')||'')?params.get('subject'):west?3:path==='/regions/'?0:topic);
-    q.value=params.get('source')??(search?params.get('q')||'':'');
+    // /search/ owns "source" for its full-text collection selector.
+    const referenceQuery=search?'referenceQuery':'source';
+    q.value=params.get(referenceQuery)??(search?params.get('q')||'':'');
     
     // URL associations from public/agency/places.json, checked by test_library_shell.
     const locationRefs={"CA":{"Los Angeles":[0,1,2,3],"Long Beach":[4,5,6,2,3],"Irvine":[7,8,9,3],"Riverside":[10,11,3],"San Diego":[12,13,14,15,3],"Oakland":[16,17,3,18,19],"San Francisco":[20,21,3],"San José":[22,23,3,24,25],"Walnut Creek":[26,3,27],"Petaluma":[28,29,3,30],"Roseville":[31,3],"Sacramento":[32,33,34,3],"Stockton":[35,3]},"WA":{"Seattle":[0,1,2,3,4,5,6,7],"Tacoma":[8,9,10,3,6]},"OR":{"Portland":[0,1,2,3,4,5,6]},"CO":{"Denver":[0,1,2,3,4,5,6],"Boulder":[7,8,9,10,1,2,3,4,6,11]},"FL":{"Orlando":[0,1,2,3,4,5,6,7,8,9,10],"Tampa":[11,12,13,6,14,8,9,15]},"AZ":{"Tempe":[0,1,2,3,4,5,6,7]},"ID":{"Boise":[0,1,2,3,4,5,6]},"TX":{"Dallas":[0,1,2,3,4,5,6]},"UT":{"Salt Lake City":[0,1,2,3,4]},"DC":{"Washington":[0,1,2,3,4,5,6]}};
@@ -2204,7 +2206,7 @@
     const placeFilter=find('#pj-location'),issuer=find('#pj-issuer'),docs=find('#pj-docs');
     const scope=document.createElement('p');scope.style.cssText='font-size:13px;color:#415956;margin:8px 0';section.append(scope);
     const navLink=(route,s,i)=>route+'?area='+s+'&amp;subject='+i;
-    const self=(s,i)=>{const u=new URL(location.href);if(west&&s&&s!==u.searchParams.get('state')){for(const k of ['agency','state','west','place'])u.searchParams.delete(k)}for(const [k,v] of [['area',s],['subject',i],['source',q.value.trim()]]){if(v!==''||k==='source'&&search&&params.has('q'))u.searchParams.set(k,v);else u.searchParams.delete(k)}u.searchParams.delete('issuerGroup');u.searchParams.delete('sourcePlace');return u.pathname+u.search+u.hash};
+    const self=(s,i)=>{const u=new URL(location.href);if(west&&s&&s!==u.searchParams.get('state')){for(const k of ['agency','state','west','place'])u.searchParams.delete(k)}for(const [k,v] of [['area',s],['subject',i],[referenceQuery,q.value.trim()]]){if(v!==''||k===referenceQuery&&search)u.searchParams.set(k,v);else u.searchParams.delete(k)}u.searchParams.delete('issuerGroup');u.searchParams.delete('sourcePlace');return u.pathname+u.search+u.hash};
     function remember(){const url=new URL(self(state.value,task.value),location.href);if(placeFilter.value)url.searchParams.set('sourcePlace',placeFilter.value);if(issuer.value)url.searchParams.set('issuerGroup',issuer.value);history.replaceState(history.state,'',url)}
     function decorate(selected,words,reset){
       const s=state.value,i=task.value;
@@ -2273,7 +2275,17 @@
     else if(heading)heading.after(section);
     else $('main')?.append(section);
     if(path==='/states/'&&heading){heading.querySelector('h1').textContent='State and district standards';const p=heading.querySelector('p');if(p)p.textContent='Browse issuing agencies and published documents. The full West Coast collections follow below.';document.title='State and district standards | Street Design Studio'}
-    if(search){const sync=e=>{if(e.target.matches('main input[type=search]')&&!section.contains(e.target)){q.value=e.target.value;issuer.value='';paint();remember()}};document.addEventListener('input',sync)}
+    if(search){
+      const sync=e=>{
+        if(!e.target.matches('main input[type=search]')||section.contains(e.target))return;
+        q.value=e.target.value;issuer.value='';paint();remember();
+      };
+      document.addEventListener('input',sync);
+      document.addEventListener('search',sync,true);
+      document.getElementById('standards-clear')?.addEventListener('click',()=>{
+        q.value='';issuer.value='';paint();remember();
+      });
+    }
   }
 
   function render(){
