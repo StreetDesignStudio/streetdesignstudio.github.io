@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
-CHROME_PATH = "/usr/bin/google-chrome"
+CHROME_PATH = os.environ.get("CHROME_BIN", "/usr/bin/google-chrome")
 SHOT_DIR = Path(os.environ.get("SDS_HOME_QA_SHOT_DIR", "")) if os.environ.get("SDS_HOME_QA_SHOT_DIR") else None
 
 
@@ -209,6 +209,40 @@ class HomepageWorkbenchBrowserTests(unittest.TestCase):
                 self.assertIn("270.0 ft", out_45)
                 self.assertIn("180.0 ft", out_45)
 
+                # P1-REG-01: 12 ft offset must match calculations.js at every tested speed.
+                page.fill("#sds-taper-w", "12")
+                for speed, expected in (("35", "245.0 ft"), ("37", None), ("40", "320.0 ft"), ("45", "540.0 ft")):
+                    page.fill("#sds-taper-s", speed)
+                    page.wait_for_timeout(100)
+                    text = page.locator("#sds-taper-out").inner_text()
+                    if expected is None:
+                        self.assertIn("not in the published table", text)
+                        self.assertNotIn("Merging", text)
+                    else:
+                        self.assertIn(expected, text)
+                self.assertIn("Table 6B-4", page.locator("#sds-taper-out a").inner_text())
+                self.assertTrue(page.locator("#sds-taper-out a").get_attribute("href").endswith("2026-camutcd-2026-6b-a11y.pdf#page=14"))
+                # Width bounds match the input min and message.
+                for width in ("0.5", "0.1"):
+                    page.fill("#sds-taper-w", width)
+                    self.assertIn("between 1 and 48 ft", page.locator("#sds-taper-out").inner_text())
+                page.fill("#sds-taper-w", "12")
+                page.fill("#sds-taper-s", "35")
+                # California-only and unverified values must not appear for Washington or Oregon.
+                self.assertTrue(page.locator("#sds-local-rules").is_visible())
+                for code, reader in (("WA", "/wa-mutcd/"), ("OR", "/or-mutcd/")):
+                    page.select_option("#sds-check-state", code)
+                    self.assertFalse(page.locator("#sds-local-rules").is_visible())
+                    self.assertTrue(page.locator("#sds-taper-w").is_disabled())
+                    checks_text = page.locator("#sds-pane-checks").inner_text()
+                    for banned in ("AB 413", "S-481.0", "CA MUTCD", "245.0", "Merging"):
+                        self.assertNotIn(banned, checks_text)
+                    self.assertEqual(page.locator("#sds-check-manual").get_attribute("href"), reader)
+                page.evaluate("document.querySelector('#sds-check-state').add(new Option('x','XX'))")
+                page.select_option("#sds-check-state", "XX")
+                self.assertNotIn("ft", page.locator("#sds-taper-out").inner_text().replace("jurisdiction", ""))
+                page.select_option("#sds-check-state", "CA")
+                self.assertTrue(page.locator("#sds-local-rules").is_visible())
                 # 6. Verify Saved Workbench References
                 page.evaluate("window.SDSFavorites.toggle('Lane Width Comparison', '/bulletins/lane-widths/')")
                 page.wait_for_selector("#sds-saved-panel:not([hidden])", timeout=3000)

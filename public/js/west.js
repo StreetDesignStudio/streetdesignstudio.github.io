@@ -5,7 +5,7 @@
   const $=s=>root.querySelector(s), params=new URLSearchParams(location.search);
   root.innerHTML='<div class="eyebrow"><a href="/guides/">Standards</a></div><h1>Agency standards</h1>'+
     '<p>Standard plans, details and CAD files from state DOTs, cities and transit agencies in California, Washington and Oregon.</p>'+
-    '<nav aria-label="Featured collections"></nav>'+
+    '<a href="/agency/">Find standards by location and agency</a><nav aria-label="Featured collections"></nav>'+
     '<div class="wc-filters"><label>Search by number or topic<input type="search" placeholder="Try curb ramps, signs or unitless"></label>'+
     '<label>State<select id="wc-state"><option value="">All states</option><option value="CA">California</option><option value="OR">Oregon</option><option value="WA">Washington</option></select></label>'+
     '<label>Agency<select id="wc-agency"></select></label><label>Collection<select id="wc-type"></select></label></div>'+
@@ -796,7 +796,7 @@
       const [streetName4,streetName6,res,oak,sfpuc,seattle,seattle400,seattle500,seattle600,seattle700,portlandSW302,portlandSW304,portlandSW305,portlandSW300Series,wsdotM201004,wsdotK801002,beaverton2086,washingtonCounty6111,piercePCG11,piercePCG12,oregonCity,dublinCD805,sbmwdW63,washingtonCounty6801,medfordCD972,lidi120,sherwoodS3,oaklandGI8,pierceStreetName,pierceSupports]=await Promise.all([
         fetch('/js/west-beaverton-2303.json?v=f121ef07cf08'),
         fetch('/js/west-beaverton-2304.json?v=717c5508084c'),
-        fetch('/js/west-index.json?v=1d35c27c3f9e'),
+        fetch('/js/west-index.json?v=e8da004743f6'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c'),

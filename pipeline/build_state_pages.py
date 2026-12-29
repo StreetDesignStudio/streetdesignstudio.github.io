@@ -132,6 +132,20 @@ EXISTING_CA_PROFILES = {
     'Riverside': '/regions/city-of-riverside/',
 }
 
+# Agencies whose street sheets already have one canonical SDS home. The state page links to it
+# instead of duplicating the sheets in the catalog.
+AGENCY_SDS_SHEETS = {
+    ('CA', 'Long Beach'): {
+        'title': '22 Long Beach sheets are embedded once, on the SDS Long Beach page.',
+        'text': 'Bikeway, crosswalk, striping, speed hump, signing, curb ramp, driveway and bus pad sheets (LB 302-311, 313, 315, 317, 318, 105, 107, 112, 113, 122-1, 133) are not repeated below. Record 312 is parking-lot striping only.',
+        'links': (
+            ('All 22 sheets', '/long-beach/standard-plans/'),
+            ('LB 302 Bike Lane Markings', '/long-beach/standard-plans/#lb-302'),
+            ('LB 308 Traffic Striping and Arrow Markings', '/long-beach/standard-plans/#lb-308'),
+            ('Detail index', '/details/?sg=Long+Beach'),
+        ),
+    },
+}
 REGION_LABELS = {
     'bay': 'Bay Area',
     'sf': 'San Francisco',
@@ -530,6 +544,14 @@ def render_agency_body(state: dict, agency: dict) -> str:
         '</section>'
     )
 
+    sheet_home = AGENCY_SDS_SHEETS.get((state['code'], agency['name']))
+    if sheet_home:
+        links = ' · '.join(f'<a href="{escape(href, quote=True)}">{escape(label)}</a>' for label, href in sheet_home['links'])
+        parts.append(
+            '<section class="state-agency-summary state-sds-sheets" aria-label="Sheets embedded in Street Design Studio">'
+            f'<p><strong>{escape(sheet_home["title"])}</strong> {escape(sheet_home["text"])}</p>'
+            f'<p class="state-source-links">{links}</p></section>'
+        )
     if len(agency['categories']) > 1:
         nav_links = ''.join(
             f'<a href="#cat-{c["slug"]}">{escape(c["name"])} ({len(c["records"]):,})</a>'

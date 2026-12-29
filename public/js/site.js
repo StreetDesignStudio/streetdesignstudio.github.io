@@ -931,10 +931,19 @@ window.__ready(() => {
 window.__ready(() => {
   if (document.querySelector('.sds-workbench-home')) {
     if (!document.querySelector('script[src*="/js/home-workbench.js"]')) {
-      const s = document.createElement('script');
-      s.src = '/js/home-workbench.js';
-      s.defer = true;
-      document.head.appendChild(s);
+      const loadWorkbench = () => {
+        const s = document.createElement('script');
+        s.src = '/js/home-workbench.js';
+        s.async = false;
+        document.head.appendChild(s);
+      };
+      if (globalThis.SSSCalculations) loadWorkbench();
+      else {
+        const calc = document.createElement('script');
+        calc.src = document.querySelector('script[src*="/js/calculations.js"]')?.src || '/js/calculations.js';
+        calc.onload = calc.onerror = loadWorkbench;
+        document.head.appendChild(calc);
+      }
     }
     return;
   }
@@ -966,4 +975,17 @@ window.__ready(() => {
   });
   sync();
   (h1.closest('.section-heading') || h1.parentElement).append(btn);
+});
+
+window.__ready(()=>{
+  if(!['/','/guides/','/regions/','/states/','/search/'].includes(location.pathname))return;
+  const target=document.querySelector('main h1, article h1, .sds-workbench-home');
+  if(!target||document.getElementById('agency-finder-link'))return;
+  const a=document.createElement('a');
+  a.id='agency-finder-link';
+  const q=new URLSearchParams(location.search).get('q');
+  a.href='/agency/'+(q?'?q='+encodeURIComponent(q):'');
+  a.textContent='Agency finder · 25 locations across 10 jurisdictions';
+  a.style.cssText='display:inline-block;margin:0 0 1em;font-size:15px;font-weight:650';
+  target.after(a);
 });

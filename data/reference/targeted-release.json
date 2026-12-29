@@ -1,95 +1,91 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "70a0c124151f188f392e1366aab3aa787381ddbc",
-  "purpose": "Find all 63 LADOT MPP 531 drawings by design task, field terminology or code.",
+  "baseline_commit": "4a48665bdf9b650828566d2ca414fb5ecf894dd2",
+  "purpose": "Find agency references by location, issuer and project date. Preserve West Coast drawings, scope and report provenance.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/jurisdiction.js",
-        "public/js/reference-tools.js",
-        "public/js/search.js",
-        "public/js/site.js"
+        "public/agency/finder.js",
+        "public/agency/index.html",
+        "public/agency/places.json",
+        "public/js/home-workbench.js",
+        "public/js/site.js",
+        "public/js/west-index.json",
+        "public/js/west.js"
       ]
-    },
-    {
-      "type": "ladot_drawing_search"
-    },
-    {
-      "type": "reindex_pagefind",
-      "source": "data/reference/pagefind-release.json"
     }
   ],
   "changes": {
-    "data/reference/ladot-mpp-531-search.json": {
-      "before": null,
-      "after": "71c9b3fe500fbfefe295aa23a7b24898553e525d3548ea149200ccf961f462fe"
-    },
-    "data/reference/pagefind-release.json": {
-      "before": "5071a34c9d758267b10d52f160080ef5bc261caa3621002b9a850f6f29d38f74",
-      "after": "88160713dd4e2ecfeb2280f75cd8f1575a9c916dfe3ca107ea29f78e0830572e"
-    },
     "data/reference/targeted-release.json": {
-      "before": "5eb5fd2d2f8b5729f06dfef508e0988120847132dd7856bbad4d1473dec8d4ab",
+      "before": "6c7127620f608269f52d9a6e7e325bd70e0cd3cba20c7cb263d3e57543285153",
       "after": "$manifest"
     },
-    "pipeline/detail_reader.py": {
-      "before": "88e475abaca09312a47fae77e0e97eed6d7072693bee1cf6b231d143089f6c4e",
-      "after": "755044405f15bdf863da4300ee275182f245d4064459056a0aa20fdddf324e97"
-    },
-    "pipeline/ladot_drawings.py": {
-      "before": "7fe6acfe49312a0461ed1be47a6eeb97f86d5dd2c11b36eff8d64f690a03f002",
-      "after": "6f3eb1d2558f1e6d60722a548ad98ec47e2ef0ae6490998806f8397cb6463baa"
-    },
-    "pipeline/ladot_search.py": {
+    "docs/quality/west-phase1-evidence.md": {
       "before": null,
-      "after": "ce08241f67a45f67f23bdb16b6a0678bf60b73090811490b00ca4b7d551dea6d"
+      "after": "811521bf5b684e4de457a1cff063f21cdaada6fe0b6626315f05fa39eb03a488"
     },
-    "pipeline/pr_checks.py": {
-      "before": "fd776f10d309c3efca820b95865779422f652106748a54259a4155f4d0b0de0b",
-      "after": "faf4df69373a10295f9b9a535ab39f29608ab656b730b73b946a48634fa23fb2"
+    "pipeline/build_state_pages.py": {
+      "before": "2a27db188c1c154a31edb1e377385e7195d374d6b471a1e7b5fc30499fdd2e20",
+      "after": "a74193025df01d28d004a7a920aaa5b56c1ead968325d9b77ad095f5abe2ab01"
     },
-    "pipeline/publication_layout.py": {
-      "before": "cb36e1a38bb92bc5f3b04de0ce4d1d151e26c7d59ffedf79ea855d22a12c2f95",
-      "after": "2ee0eabb206530707b3c1abc5a1b715771a26fa15097c04b6712e7ec10750061"
-    },
-    "pipeline/search_catalog.py": {
-      "before": "34f99df5f3b9155b454b4ba38ea6804890a372ad1992028e004346fa715823c5",
-      "after": "436a28283267d86016887535a3ccd9101e720756f4a1bf2537f733e9110dc40e"
-    },
-    "pipeline/search_embeddings.py": {
-      "before": "33df9201cfa704fdfb31468e2627a3518a4ed38226725436818ec57c5ae932b0",
-      "after": "574c11f7393d366c95d3a90e6c080f8c5b632a8eb78e22f29043071dc37e69f3"
-    },
-    "pipeline/targeted_publish.py": {
-      "before": "cb6a71405d8ba504d8cd93a961d38446025c8de2b5e0b042cbd992d672cdd6d5",
-      "after": "bfba0a7f116f13395b5145097507efe2e54cd8e38e40e21f2e2b8816a5fc2189"
-    },
-    "pipeline/test_ladot_search.mjs": {
+    "pipeline/long_beach_links.py": {
       "before": null,
-      "after": "3ad24210fb80e3d3b258329748243a22e14d06e76b43724036092ff7a72e874b"
+      "after": "131151f4d86f33f51567905dc65da0ab36dc0d3c674979c71c52fec36abac6e1"
     },
-    "pipeline/test_targeted_publish.py": {
-      "before": "e844fe1d451b9262d5080f251dd31c14aeae5272bcf7ab6d48238777fb4552de",
-      "after": "bd8725b5d99922eb40bd3bcffc61470e1f42bc3da52e59892e424346714e23c2"
+    "pipeline/pbot_reports.py": {
+      "before": null,
+      "after": "b770238f9defab5b97d86522e648946c457dd8617e7481142368ea817116325f"
     },
-    "public/js/jurisdiction.js": {
-      "before": "80051102d44b3a6b2099230e552b2b88656bac5505638ebfef4d6692857a580d",
-      "after": "c91173bd18f4af64454ab2742c44a64f11832365192c8ad40b776713961c32f7"
+    "pipeline/san_diego_scope.py": {
+      "before": null,
+      "after": "b78a60289299ec1158c7b9d179901eebd1b9900e0d6e0f336f05aaa7457ce1b3"
     },
-    "public/js/reference-tools.js": {
-      "before": "e42a3277797637a61e93e8e30d4f1d26eda5cddcd8e87f68530a4097db9c8bfc",
-      "after": "baf3205c1bb0cba5220f698d930aa0d8f07ebcb15a9ac789c747d819d2636893"
+    "pipeline/test_agency.mjs": {
+      "before": null,
+      "after": "e180343bcd03a30c594624caf592eb54fafff76e6bdae415fbbd18c814cee4ec"
     },
-    "public/js/search.js": {
-      "before": "964f687185bba9d21e4408c4906b44a34f88fbe54f8ce0b550d3f58e51d00e53",
-      "after": "600e66878030df0e653b0f9117ad9e875e9be86e4fb6362b443dd0cf30264f35"
+    "pipeline/test_homepage_workbench_browser.py": {
+      "before": "8f71713a6b173a71a3803d376f509ea1754017cd749d9b7efbe9748d005d3a19",
+      "after": "d17e52211a01f50e7cb9ff72a094aabc6c6af1732803d68284991adab52b8d9e"
+    },
+    "pipeline/test_pbot_reports.py": {
+      "before": null,
+      "after": "0ed3aa6f2555b728be863018217052e5b70e799a1d047d245bf3b3b63f035a23"
+    },
+    "pipeline/test_west_scope.py": {
+      "before": null,
+      "after": "897e1ee63e77b74c5aac3f5436f28289710e886c90481c69ba3d992f42482c00"
+    },
+    "public/agency/finder.js": {
+      "before": null,
+      "after": "b69b9ed96a21439d715fe29b41e4934148a7d6ddd596c58a43298cdd322593cd"
+    },
+    "public/agency/index.html": {
+      "before": null,
+      "after": "30c63eba5a2fb88b84cfac9c74a10989aae0b1ffff90c40d8522c43594aa8bb1"
+    },
+    "public/agency/places.json": {
+      "before": null,
+      "after": "5d31b425d0ed9261cb8200e75ced9a34dc91db4135ae2e7424d5787b5c8c2e5c"
+    },
+    "public/js/home-workbench.js": {
+      "before": "8fd872c525cb03d956e638e0b179e651a4a8f9760b717748cf94485a187cfcce",
+      "after": "b944d56f8941c83a53d8371bbf4047a999806b420bc770206a818dc2361b1529"
     },
     "public/js/site.js": {
-      "before": "3c50823d861edb73524b36191a76d4c3b6d7a1322c112084f7170e7a6e45c492",
-      "after": "8654aec1dc07465c0a5afc8367a34e49ff682067a459b1143b9b61b3cb547edd"
+      "before": "8654aec1dc07465c0a5afc8367a34e49ff682067a459b1143b9b61b3cb547edd",
+      "after": "357593fa4b31b3c4f1d56b4bc31a92659cd3c4a0913478b128db11ca0ee7ef15"
+    },
+    "public/js/west-index.json": {
+      "before": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
+      "after": "e8da004743f69e7768baea4f96ead06ad66dad5c9b96e1938a18153e7c2f19fc"
+    },
+    "public/js/west.js": {
+      "before": "8a9621226c5c810843dc8fef9715ce226a38cf8b6b9b6bd3640bb3c6d841c394",
+      "after": "1cda2274df17af7e29da171c4c8aa0380abdcb83acb1c1af0a6dd8a24b0c8008"
     }
   },
-  "checksum": "bf9a6057ecdbc49c21d3e95633acf66ad336b8ad258912c2dfe42b309f190da3"
+  "checksum": "2e4cc455706de2b81a80a5f692eedd8ee1df4b73666b7b827391cdff8419af8c"
 }
