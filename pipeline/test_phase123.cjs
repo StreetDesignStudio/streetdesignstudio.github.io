@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {inspection,audit}=require('./phase123.cjs');
+const {inspection,audit,reconcile}=require('./phase123.cjs');
 const ledger=require('../data/phase123/acceptance.json');
 const changes=edit=>{
   const copy=structuredClone(ledger);
@@ -32,4 +32,28 @@ invalid(r=>r.spaces.pop());
 invalid(r=>r.native=false);
 invalid(r=>r.reopen=false);
 invalid(r=>r.frozen=false);
+invalid(r=>r.independentHost=' a ');
+invalid(r=>r.spaces[2].kind='model');
+const issued=structuredClone(report);
+const designs=[['face',{text:['STOP'],fontSeries:['C']}]];
+Object.assign(issued,{mtextCount:1,definitionCount:1});
+issued.spaces.forEach((s,i)=>Object.assign(s.graphics[0],{handle:String(i+1),faceId:'face'}));
+Object.assign(issued.spaces[2].graphics[0],{literal:'STOP',series:'C',issuerSeries:'C',fontSha256:'a'.repeat(64),inlineSubstitution:false});
+reconcile(issued,designs);
+for(const edit of [
+  r=>r.spaces[2].graphics[0].literal='S TOP',
+  r=>r.spaces[2].graphics[0].series='D',
+  r=>r.spaces[2].graphics[0].inlineSubstitution=true,
+  r=>delete r.spaces[2].graphics[0].fontSha256,
+  r=>r.spaces[2].graphics[0].faceId='unrelated',
+  r=>r.spaces[2].graphics[0].handle='1',
+  r=>{r.spaces[2].graphics=[];r.mtextCount=0},
+  r=>r.definitionCount=0,
+  r=>{r.spaces.push({...r.spaces[2],name:'UNUSED ',graphics:[]});r.definitionCount++}
+]){
+  const copy=structuredClone(issued);
+  edit(copy);
+  assert.throws(()=>reconcile(copy,designs));
+}
+assert.throws(()=>reconcile(issued,[...designs,['absent',{text:[],fontSeries:[]}]]));
 console.log('Phase acceptance negative controls passed');

@@ -2,7 +2,7 @@
 (() => {
   const pins = {
  "sign-companion-holds.json": ["e523a8253e3407bdd608f5d40d432885517349ae744a47ecf172b7fe20f7dd7d","","holds"],
- "issuer-sheets.json": ["0176754e6c9f9b3babfb77c3579ae6a0333f580a34c54ab0597adf92ef502312","","issuer"],
+ "issuer-sheets.json": ["24831cefad1dd9d03d682706c141af3255adebf553cb800087da240eb795adc6","","issuer"],
  "west-index.json": [
   "e8da004743f69e7768baea4f96ead06ad66dad5c9b96e1938a18153e7c2f19fc",
   "CAWAOR",
@@ -1035,10 +1035,17 @@
       return local.concat(texas.rows.map(([code,title,sheet])=>{
         const section=sheet.split('-')[0];
         const stop=code==='R1-1'&&sheet==='1-1';
-        return {agency:'TxDOT',category:'Sign drawing',code,title,sheet,
+        const schedule=texas.schedules[sheet];
+        const street=sheet==='3-67'||sheet==='3-68';
+        const mount=street?(sheet==='3-67'?'Ground mount':'Overhead mount'):'';
+        const details=street?' · '+mount+' · D3-1G printed on drawing · variable width':sheet==='3-69'?' · Ground mount · off roadway, outside motorist view':'';
+        const dimensions=street?schedule.tables.flatMap(t=>t.values.map(row=>'VARx'+row[1])):[];
+        return {agency:'TxDOT',category:'Sign drawing',code,title,sheet,schedule,
+          variants:street?['D3-1G']:undefined,
+          keywords:schedule?[...schedule.notes,...schedule.colors,...schedule.tables.flatMap(t=>t.values.flat())]:[],
           edition:'SHSD · September 2026',sourceUrl:texas.index,url:texas.sections[section],
-          detail:'Printed sheet '+sheet+(stop?' · 18, 30, 36, 48 in · Series C · reduce spacing 40%':''),
-          sizes:stop?['18x18','30x30','36x36','48x48']:[]};
+          detail:'Printed sheet '+sheet+details+(stop?' · 18, 30, 36, 48 in · Series C · reduce spacing 40%':''),
+          sizes:stop?['18x18','30x30','36x36','48x48']:[...new Set(dimensions)]};
       }));
     }
     const [base,...parts]=await Promise.all(files.map(read));
@@ -1116,8 +1123,8 @@
   "DC": [
     "District traffic control standard",
     "",
-    "https://comp.ddot.dc.gov/SitePages/Traffic%20Calming.aspx",
-    "Confirm the controlling edition and DDOT changes. Treat transit operator signs separately."
+    "https://ddotwiki.atlassian.net/wiki/spaces/COM/pages/2069270096/Traffic+Signs",
+    "DDOT cites 18 DCMR §2100. The standards index lists 2023. Confirm the controlling edition, amendments and effective date. Keep operator signs separate."
   ]
 };
   const idahoChanges=[
@@ -1453,7 +1460,7 @@
       '<p data-caption></p><p>Partial index. Check the edition and issuing authority before use. A drawing may cover installation or support. CAD summaries can flag conflicts. Every file remains on hold for sign use until native inspection and rights review.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px">'+
       '<label>Drawing issuer<select data-agency></select></label>'+
-      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Reference</option></select></label>'+
+      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Reference</option></select></label>'+
       '<label>Exact code<input data-code type="text" placeholder="Include suffixes"></label>'+
       '<label>Title or keyword<input data-title type="search"></label></div>'+
       '<p role="status"></p><button type="button" data-retry hidden>Retry issuer files</button> '+
@@ -1469,6 +1476,34 @@
       card.append(node('strong',[r.agency,r.code,r.title].filter(Boolean).join(' · ')));
       const page=r.page||String(r.url).match(/#page=(\d+)/)?.[1];
       card.append(node('div',[r.category,r.edition||'Check edition at source',page?'PDF p. '+page:'',r.detail].filter(Boolean).join(' · ')));
+      if(r.schedule){
+        const view=node('details');
+        view.style.cssText='min-width:0;max-width:100%;margin:6px 0';
+        view.dataset.schedule=r.sheet;
+        view.append(node('summary','Drawing dimensions · sheet '+r.sheet));
+        view.append(node('p','Compare each letter with the diagram for your variant. These sheet values need review before CAD use. VAR means variable and MIN means minimum.'));
+        for(const [i,t] of r.schedule.tables.entries()){
+          const wrap=node('div'),table=node('table');
+          wrap.tabIndex=0;
+          wrap.style.cssText='overflow-x:auto;max-width:100%';
+          table.style.cssText='width:max-content;min-width:100%;font-variant-numeric:tabular-nums';
+          table.append(node('caption',r.code+' · '+r.sheet+' · table '+(i+1)));
+          for(const [index,values] of [t.columns,...t.values].entries()){
+            const tr=node('tr');
+            for(const value of values){
+              const cell=node(index?'td':'th',value);
+              if(!index)cell.scope='col';
+              cell.style.cssText='text-align:right;white-space:nowrap;padding:4px 8px;border-bottom:1px solid #bfd3cf';
+              tr.append(cell);
+            }
+            table.append(tr);
+          }
+          wrap.append(table);
+          view.append(wrap);
+        }
+        for(const note of [...r.schedule.colors,...r.schedule.notes])view.append(node('div',note));
+        card.append(view);
+      }
       card.append(link('Open source',r.url));
       if(r.sourceUrl&&r.sourceUrl!==r.url)card.append(' · ',link('Parent publication',r.sourceUrl));
       if(r.code && r.category!=='Reference' && (!r.code.includes(',') || r.variants?.length)){
@@ -1480,7 +1515,7 @@
         target.searchParams.set('drawingArea',area);
         const variant=r.variants?.find(v=>norm(v)===norm(code.value));
         target.searchParams.set('drawingCode',variant||r.code.split(' (')[0].trim());
-        if(!variant&&!r.variants?.length)target.searchParams.set('drawingCode',r.code);
+        if(!variant&&!r.variants?.length)target.searchParams.set('drawingCode',r.commodity||r.code);
         target.hash='pj-drawings';
         card.append(' · ',link(label+' issuer records',target.pathname+target.search+target.hash));
         }
@@ -1511,7 +1546,7 @@
       }
       return card;
     }
-    const hasCode=(r,key)=>[...(r.variants?.length?[r.code.split(' (')[0],...r.variants]:String(r.code||'').split(','))].some(c=>norm(c)===key);
+    const hasCode=(r,key)=>(r.commodity&&norm(r.commodity)===key)||[...(r.variants?.length?[r.code.split(' (')[0],...r.variants]:String(r.code||'').split(','))].some(c=>norm(c)===key);
     function paint(reset=true){
       if(reset)limit=20;
       const key=norm(code.value),terms=norm(title.value).split(/\s+/).filter(Boolean);
@@ -1580,10 +1615,11 @@
     const key=value=>String(value||'').trim().toUpperCase();
     for(const r of records){
       const codes=r.variants?.length?[r.code.split(' (')[0],...r.variants]:String(r.code||'').split(',');
+      if(r.commodity)codes.push(r.commodity);
       for(const c of new Set(codes.map(key).filter(Boolean))){
         if(!index.has(c))index.set(c,[]);
         index.get(c).push({agency:r.agency,code:r.code,title:r.title,category:r.category,
-          sheet:r.sheet,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,
+          sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,schedule:r.schedule,
           source:r.url,original:r.cadSource,warning:r.warning||r.referenceHold||r.contextNote});
       }
     }

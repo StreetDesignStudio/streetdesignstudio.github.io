@@ -18,13 +18,14 @@ function file(ref){
 }
 function inspection(r){
   words(r,'inspector authoringHost independentHost units');
-  assert.notEqual(r.authoringHost,r.independentHost);
+  assert.notEqual(r.authoringHost.trim().toUpperCase(),r.independentHost.trim().toUpperCase());
   passed(r,'native independent insert save reopen plot overlay dimensions origin widths fills order weights corners offsets extents legibility metrics hidden frozen recursive allDefinitions allLayouts');
   assert.deepEqual(r.violations,[]);
   exact(r.spaces.map(s=>s.name),r.spaceInventory);
   assert.equal(new Set(r.spaceInventory).size,r.spaces.length);
   for(const kind of ['model','paper'])assert(r.spaces.some(s=>s.kind===kind),kind);
   let count=0;
+  assert.equal(r.spaces.filter(s=>s.kind==='model').length,1,'model space');
   for(const s of r.spaces){
     assert(['model','paper','definition'].includes(s.kind));
     assert.equal(s.graphics.length,s.graphicCount);
@@ -33,7 +34,7 @@ function inspection(r){
       assert.equal(e.layer,'0');
       switch(e.type){
         case 'LWPOLYLINE': case 'POLYLINE': passed(e,'closed planar'); break;
-        case 'HATCH': assert(e.boundaries.length && e.boundaries.every(b=>b.type==='polyline' && b.closed===true)); break;
+        case 'HATCH': assert(Array.isArray(e.boundaries) && e.boundaries.length && e.boundaries.every(b=>b.type==='polyline' && b.closed===true)); break;
         case 'MTEXT':
           words(e,'font issuerFont series fontSource');
           passed(e,'editable fontVerified metricsVerified');
@@ -45,18 +46,67 @@ function inspection(r){
   }
   assert(count>0 && count===r.graphicCount,'empty or incomplete inspection');
 }
-function drawing(d,faces){
+// Reconcile a native report with the normalized design. A block name or an
+// MTEXT elsewhere in the file cannot establish lettering on the selected face.
+function reconcile(report,designs){
+  const inventory=new Map();
+  for(const [face,design] of designs){
+    assert(Array.isArray(design.text)&&Array.isArray(design.fontSeries),'run arrays');
+    assert.equal(design.text.length,design.fontSeries.length,'series per text run');
+    const required=design.text.map((text,i)=>{
+      const series=design.fontSeries[i];
+      words({text,series},'text series');
+      return JSON.stringify([text,series]);
+    });
+    inventory.set(face,{required,actual:[],contours:0});
+  }
+  const handles=new Set(),definitions=new Set();
+  let fonts=0;
+  for(const space of report.spaces){
+    if(space.kind==='definition'){
+      const name=space.name.trim().toUpperCase();
+      assert(name&&!definitions.has(name),'duplicate definition');
+      definitions.add(name);
+    }
+    for(const entity of space.graphics){
+      words(entity,'handle faceId');
+      assert(/^[1-9A-F][A-F0-9]*$/i.test(entity.handle),'native handle');
+      const handle=entity.handle.toUpperCase();
+      assert(!handles.has(handle),'duplicate handle');
+      handles.add(handle);
+      const entry=inventory.get(entity.faceId);
+      assert(entry,'unmapped graphic');
+      if(entity.type==='MTEXT'){
+        words(entity,'literal issuerSeries fontSha256');
+        assert.equal(entity.series,entity.issuerSeries,'wrong series');
+        assert(/^[a-f0-9]{64}$/.test(entity.fontSha256),'font file digest');
+        assert.equal(entity.inlineSubstitution,false,'inline font substitution');
+        entry.actual.push(JSON.stringify([entity.literal,entity.series]));
+        fonts++;
+      }else if(['POLYLINE','LWPOLYLINE'].includes(entity.type))entry.contours++;
+    }
+  }
+  for(const entry of inventory.values()){
+    assert(entry.contours>0,'missing face contours');
+    exact(entry.actual,entry.required);
+  }
+  assert.equal(report.mtextCount,fonts,'MTEXT count');
+  assert.equal(report.definitionCount,definitions.size,'definition count');
+}
+function drawing(d,faces,designs){
   assert(d.path.endsWith('.dwg') && /^AC10\d\d/.test(file(d).toString('ascii',0,6)),d.path);
   const report=JSON.parse(file(d.report));
   assert.equal(report.dwgSha256,d.sha256);
   exact(report.faceIds,faces);
   inspection(report);
+  reconcile(report,faces.map(id=>[id,designs.get(id)]));
   file(report.nativeLog); file(report.plotOverlay);
 }
 function audit(m){
   exact(Object.keys(m.criteria),ids);
   exact(Object.keys(m.jurisdictions),areas);
   assert.equal(typeof m.complete,'boolean');
+  const designs=new Map();
   const gaps=[], used=new Set(), hashes=new Set();
   for(const [face,d] of Object.entries(m.faces)){
     const normalized=JSON.parse(file(d.design));
@@ -68,7 +118,8 @@ function audit(m){
       ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v)),'design fingerprint');
     assert(!hashes.has(d.sha256),'duplicate DWG');
     hashes.add(d.sha256);
-    drawing(d,[face]);
+    designs.set(face,normalized);
+    drawing(d,[face],designs);
   }
   for(const a of areas){
     const j=m.jurisdictions[a];
@@ -85,7 +136,7 @@ function audit(m){
       assert(!keys.has(key) && Object.hasOwn(m.faces,s.face),key);
       keys.add(key);faces.add(s.face);used.add(s.face);
     }
-    drawing(j.master,[...faces]);
+    drawing(j.master,[...faces],designs);
     for(const route of 'cad signsCad palettes editor recognition planImport legend cart search'.split(' ')){
       const test=JSON.parse(file(j.routes[route]));
       assert.equal(test.area,a); assert.equal(test.route,route);
@@ -98,6 +149,9 @@ function audit(m){
     words(item,'criterion');
     if(item.status==='OPEN'){gaps.push(id);continue}
     assert.equal(item.status,'PASS');
+    if(['SITE11','SITE12','SITE13'].includes(id)){
+      for(const area of areas)assert.equal(m.jurisdictions[area].status,'PASS',id+' needs '+area);
+    }
     const proof=JSON.parse(file(item.evidence));
     assert.equal(proof.id,id);assert.equal(proof.criterion,item.criterion);
     words(proof,'reviewer expected observed productionUrl deployedCommit');
@@ -110,7 +164,7 @@ function audit(m){
   if(m.complete)assert.equal(gaps.length,0,'premature completion');
   return gaps;
 }
-module.exports={audit,inspection};
+module.exports={audit,inspection,reconcile};
 if(require.main===module){
   const gaps=audit(require('../data/phase123/acceptance.json'));
   const summary='SDS Phase 1–3 engineering acceptance '+(gaps.length?'OPEN — missing evidence for '+gaps.join(', '):'PASS');
