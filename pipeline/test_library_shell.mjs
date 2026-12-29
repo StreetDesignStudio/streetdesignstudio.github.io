@@ -144,4 +144,59 @@ try{
   }
   assert.deepEqual(externalFontRequests,[]);
   console.log('PASS shell: '+routes.length+' routes highlight the right tab, 3 libraries and 7 tools match the home page, hover menu and cart sidebar, plain wording, 320 to 3840 px.');
+
+  // Use the same authenticated offline context as the shared library checks.
+  const project=await context.newPage(),faults=[];
+  project.on('pageerror',e=>faults.push(e.message));
+  await project.route('**/*',route=>{
+    const u=new URL(route.request().url());
+    if(u.origin!=='https://sds.test')return route.abort();
+    const file=u.pathname==='/engineering/'?'/engineering/index.html':u.pathname;
+    if(!/^\/(engineering|agency|vendor|js|cad-codec|brand)\//.test(file))return route.fulfill({status:404,body:''});
+    try{
+      const body=readFileSync('public'+file);
+      const contentType=/\.m?js$/.test(file)?'application/javascript':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':file.endsWith('.json')?'application/json':'application/octet-stream';
+      return route.fulfill({body,contentType});
+    }catch{return route.fulfill({status:404,body:''})}
+  });
+  await project.goto('https://sds.test/engineering/?check=OR05&run=all');
+  await project.waitForSelector('#export:visible');
+  const batch=await project.locator('#cases summary').allTextContents();
+  assert.equal(batch.length,80);
+  // The generated sign catalog is only available after the site build.
+  const failed=await project.locator('#cases details').evaluateAll(rows=>rows.filter(x=>x.querySelector('summary').textContent.includes('Review required')&&!/^[A-Z]{2}04 /.test(x.querySelector('summary').textContent)).map(x=>x.textContent));
+  console.log('Offline component differences',failed);
+  assert.deepEqual(failed,[]);
+  for(const width of [390,1440]){
+    await project.setViewportSize({width,height:900});
+    for(const state of ['CA','WA','OR','CO','FL','AZ','ID','TX','UT','DC']){
+      await project.selectOption('#state',state);
+      for(let i=0;i<8;i++){
+        await project.locator('#nav button').nth(i).click();
+        assert((await project.textContent('#caseid')).includes(state+'0'+(i+1)));
+        assert(await project.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),state+' task '+(i+1)+' at '+width);
+      }
+    }
+  }
+  await project.selectOption('#state','OR');
+  await project.locator('#nav button').nth(4).click();
+  await project.click('#dw');
+  await project.waitForFunction(()=>!document.querySelector('#dw').disabled);
+  const outcome=await project.textContent('#result');
+  console.log('Oregon DWG inspection',outcome);
+  assert.match(outcome,/LibreDWG readback/);
+  await project.fill('#width','6');
+  assert.equal(await project.locator('#downloads a').count(),0);
+  await project.selectOption('#state','CA');
+  await project.selectOption('#issuer','Caltrans');
+  await project.fill('#date','2026-01-18');
+  await project.locator('#nav button').nth(6).click();
+  await project.selectOption('#method','Taper');
+  await project.click('#compute');
+  assert.match(await project.textContent('#result'),/245 ft/);
+  await project.selectOption('#state','ID');
+  assert.equal(await project.locator('#method option').count(),1);
+  assert.equal(await project.textContent('#result'),'');
+  assert.deepEqual(faults,[]);
+  console.log('PASS project tools: 80 routes at phone and desktop sizes, 70 offline checks, DWG reopened and stale outputs cleared.');
 }finally{await browser.close();}
