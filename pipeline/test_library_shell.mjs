@@ -18,7 +18,7 @@ try{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -166,6 +166,19 @@ try{
     await issuerReady();
     assert.equal(await drawings.locator('[data-agency] option[value=WSDOT]').count(),0);
     assert.equal(await drawings.locator('[data-list] a[href$=".dwg" i]').count(),0);
+    const [sheet,expected]={
+      CO:['R2-5qP_CO',/24x24 and 30x30/],FL:['700-010',/Issuer DGN archive/],
+      AZ:['S-2 (1/2)',/Breakaway Post Selection Chart/],ID:['616-1',/Punching Schedule/],
+      TX:['R1-1',/Series C · reduce spacing 40%/],UT:['DS10-6',/Enhanced Ramp Location/],
+      DC:['R4-7',/Printed p. 8/]
+    }[area];
+    await drawings.locator('[data-code]').fill(sheet);
+    assert.match(await resultText(),expected);
+    if(area==='TX'){
+      await drawings.locator('[data-code]').fill('D3-1');
+      assert.match(await resultText(),/Printed sheet 3-67/);
+      assert.match(await resultText(),/Printed sheet 3-68/);
+    }
     if(area==='FL'||area==='TX'){
       await drawings.locator('[data-code]').fill(area==='FL'?'R1-1':'D3-1');
       assert.match(await resultText(),area==='FL'?/30 × 30 in/:/9 in finished blank · 9.30 in full bleed/);
