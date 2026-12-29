@@ -23,74 +23,38 @@
       "transit/index.html",
       "wa-mutcd/index.html"
     ],
-    "before": "/js/library.js?v=c4439f4188b3",
-    "after": "/js/library.js?v=a58729a0d22f",
+    "before": "/js/library.js?v=a58729a0d22f",
+    "after": "/js/library.js?v=f5509aad7015",
     "expectedCount": 1
   },
   {
     "path": "engineering/index.html",
-    "before": "<script src=\"/js/library.js?v=04dc56a89e85\"></script>",
-    "after": "<script src=\"/js/library.js?v=a58729a0d22f\"></script>\n<script src=\"/js/issuer-drawings.js?v=e83dcd4051b3\"></script>",
+    "before": "/js/issuer-drawings.js?v=e83dcd4051b3",
+    "after": "/js/issuer-drawings.js?v=124c54d9ff57",
     "expectedCount": 1
   },
   {
     "path": "engineering/index.html",
-    "before": "btn('scan','Read callouts')",
-    "after": "btn('resolveIssuer','Check exact issuer codes')+btn('scan','Read shared catalog callouts')",
+    "before": "/js/library.js?v=a58729a0d22f",
+    "after": "/js/library.js?v=f5509aad7015",
     "expectedCount": 1
   },
   {
     "path": "engineering/index.html",
-    "before": "id=\"found\"></div>",
-    "after": "id=\"found\"></div><div id=\"issuerMatches\" aria-live=\"polite\"></div>",
+    "before": "$('issuerMatches').innerHTML=rows.map(row=>{",
+    "after": "const rule=rows[0]?.adoption;\n  const heading=rule?'<p>'+href(rule.url,rule.title)+' · '+esc(rule.edition)+' · '+esc(rule.detail)+'</p>':'';\n  $('issuerMatches').innerHTML=heading+rows.map(row=>{",
     "expectedCount": 1
   },
   {
     "path": "engineering/index.html",
-    "before": " let choices=[];\n $('plan').oninput=()=>{choices=[];$('found').replaceChildren()};\n",
-    "after": " let choices=[];\n $('plan').oninput=()=>{invalidate();choices=[];$('found').replaceChildren();$('issuerMatches').replaceChildren()};\n action('resolveIssuer',async ep=>{\n  const request=v('plan'),jurisdiction=state;\n  $('issuerMatches').replaceChildren();\n  const rows=await window.SDSIssuerLookup(jurisdiction,request.split(/\\r?\\n/),library);\n  if(ep!==version||v('plan')!==request||state!==jurisdiction)return;\n  const found=rows.filter(r=>r.matches.length).length;\n  $('issuerMatches').innerHTML=rows.map(row=>{\n    const params=new URLSearchParams({area:state,drawingArea:state,drawingCode:row.input});\n    return '<div class=\"item\"><strong>'+esc(row.line+' · '+row.input+' · '+row.disposition)+'</strong>'+\n      row.matches.map(r=>'<p>'+esc([r.agency,r.category,r.code,r.title,r.edition,r.page?'p. '+r.page:'',r.detail,r.warning].filter(Boolean).join(' · '))+\n      (r.source&&/^https:\\/\\/|^\\/(?!\\/)/.test(r.source)?' '+href(r.source,'Issuer source'):'')+\n      (r.original&&/^https:\\/\\//.test(r.original)?' '+href(r.original,'Original CAD source'):'')+'</p>').join('')+\n      (row.matches.length?href('/signs/cad/?'+params+'#pj-drawings','Compare in sign CAD'):'')+'</div>';\n  }).join('');\n  result(found+' of '+rows.length+' lines have issuer records. Check every edition, size and variant. No artwork selected.',found!==rows.length);\n });\n",
+    "before": "  const rejected=list.filter(held);",
+    "after": "  const restricted=choices.filter(r=>window.SDSIssuerHold(state,r.key)||r.choices.some(c=>selected.has(c)&&window.SDSIssuerHold(state,c.code)));\n  ok(!restricted.length,'Issuer rule requires review. No shared substitute for '+restricted.map(r=>r.key).join(', '));\n  const rejected=list.filter(held);",
     "expectedCount": 1
   },
   {
     "path": "engineering/index.html",
-    "before": "const sourceSamples={CA:'R1-1',WA:'R2-1(25)',OR:'R1-1',CO:'R1-1',FL:'R1-1',TX:'D3-1',AZ:'R1-1',ID:'R2-1(35)',UT:'R1-1',DC:'WMATA stop flag'};",
-    "after": "const sourceSamples={CA:'R1-1',WA:'R2-1(25)',OR:'R1-1',CO:'R1-1',FL:'R1-1',TX:'D3-1',AZ:'R1-1',ID:'R2-1(35)',UT:'R1-1',DC:'WMATA stop flag'};\nconst issuerSamples={...sourceSamples,CO:'R2-5qP_CO',AZ:'R1-5bR',ID:'R12-501',UT:'DS10-6'};",
-    "expectedCount": 1
-  },
-  {
-    "path": "engineering/index.html",
-    "before": "(state==='TX'?'D3-1':state==='DC'?'WMATA stop flag':'R1-1')",
-    "after": "esc(issuerSamples[state])",
-    "expectedCount": 1
-  },
-  {
-    "path": "engineering/index.html",
-    "before": "if(s==='TX')note({heightIn:9,bleedIn:9.30,extraIn:fmt(9.3-9)});",
-    "after": "const [issuer]=await window.SDSIssuerLookup(s,[issuerSamples[s]],library);note({issuer});\n  if(s==='TX')note({heightIn:9,bleedIn:9.30,extraIn:fmt(9.3-9)});",
-    "expectedCount": 1
-  },
-  {
-    "path": "engineering/index.html",
-    "before": "const index=parser.makeCatalog(records);",
-    "after": "const held=await window.SDSSignHolds();if(ep!==version)return;\n  const index=parser.makeCatalog(records);",
-    "expectedCount": 1
-  },
-  {
-    "path": "engineering/index.html",
-    "before": "const x=records.find(z=>String(z.id)===v('face'+i));",
-    "after": "const x=records.find(z=>String(z.id)===v('face'+i));\n    if(x&&held(x)){$('info'+i).textContent='CAD hold · '+Object.entries(held(x)).map(([reason,n])=>n+' '+reason).join(' · ');return}",
-    "expectedCount": 1
-  },
-  {
-    "path": "engineering/index.html",
-    "before": "result('Preparing verified catalog files…');",
-    "after": "const held=await window.SDSSignHolds();if(ep!==version)return;\n  const rejected=list.filter(held);\n  ok(!rejected.length,'Companion geometry conflicts. Export held for '+rejected.map(x=>x.id).join(', '));\n  ok(new Set(list.map(r=>r.blockName.toUpperCase())).size===list.length,'Duplicate block names. Resolve the selected variants.');\n  ok(new Set(list.map(r=>r.sha256.toLowerCase())).size===list.length,'Duplicate block files. Use one canonical drawing.');\n  result('Preparing shared catalog files…');",
-    "expectedCount": 1
-  },
-  {
-    "path": "engineering/index.html",
-    "before": "note({code:sourceSamples[s],catalogRecords:",
-    "after": "const checkHold=await window.SDSSignHolds();note({companionHolds:exact.filter(checkHold).map(x=>[x.id,checkHold(x)])});\n  note({code:sourceSamples[s],catalogRecords:",
+    "before": "if(x&&held(x))",
+    "after": "const exception=window.SDSIssuerHold(state,r.key)||window.SDSIssuerHold(state,x?.code);\n    if(exception){$('info'+i).textContent='Issuer hold · '+exception;return}\n    if(x&&held(x))",
     "expectedCount": 1
   }
 ]

@@ -1058,13 +1058,369 @@
     }
     return rows.filter(r=>r.cad||['Sign drawing','CAD template','CAD archive'].includes(r.category));
   }
+  const adoption={
+  "CA": [
+    "CA MUTCD 2026",
+    "2026-01-18",
+    "https://dot.ca.gov/programs/safety-programs/camutcd",
+    "Replaces CA MUTCD 2014 Revision 9."
+  ],
+  "WA": [
+    "11th Edition with Washington amendments",
+    "2025-10-27",
+    "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/manual-uniform-traffic-control-devices-mutcd",
+    "Check WAC 468-95 for the applicable amendment."
+  ],
+  "OR": [
+    "Oregon Supplement · 11th Edition including Revision 1",
+    "2026-06-01",
+    "https://www.oregon.gov/odot/Get-Involved/OTCDC/MUTCD11R1-OR-Supplement.pdf",
+    "OAR 734-020-0005."
+  ],
+  "CO": [
+    "11th Edition and Colorado State Supplement",
+    "2026-01-18",
+    "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf",
+    "Transportation Commission resolution 20251203. The S-plan edition is a separate date."
+  ],
+  "FL": [
+    "Florida Rule 14-15.010",
+    "",
+    "https://fdot.gov/traffic/trafficservices/manual-on-uniform-traffic-control-devices",
+    "FDOT lists 11th Edition Revision 1. Confirm the incorporated edition and effective date."
+  ],
+  "AZ": [
+    "Arizona Supplement · 2026",
+    "",
+    "https://azdot.gov/business/engineering-and-construction/traffic/traffic-engineering-references",
+    "Check the adoption date. Sign post dates do not establish the effective date."
+  ],
+  "ID": [
+    "IDAPA 39.03.41 §004",
+    "2025-07-01",
+    "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "Incorporates the 11th Edition effective federally January 18, 2024 with Idaho changes."
+  ],
+  "TX": [
+    "2025 TMUTCD Revision 1",
+    "2026-11-18",
+    "https://www.txdot.gov/business/resources/traffic-design-standards/tmutcd.html",
+    "Supersedes the original 2025 TMUTCD. The SHSD has a separate publication date."
+  ],
+  "UT": [
+    "Utah rule R920-1",
+    "",
+    "https://adminrules.utah.gov/Rule/2122/51/2117/920-1",
+    "Confirm the incorporated edition. Historical SGN files cannot establish adoption."
+  ],
+  "DC": [
+    "District traffic control standard",
+    "",
+    "https://comp.ddot.dc.gov/SitePages/Traffic%20Calming.aspx",
+    "Confirm the controlling edition and DDOT changes. Treat transit operator signs separately."
+  ]
+};
+  const idahoChanges=[
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R1-5b",
+    "title": "Removed from Idaho figure 2B-2",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.10 · MUTCD p. 82 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R1-5e",
+    "title": "Removed from Idaho figure 2B-2",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.10 · MUTCD p. 82 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R1-6a",
+    "title": "Removed from Idaho figure 2B-2",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.10 · MUTCD p. 82 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R1-6e",
+    "title": "Removed from Idaho figure 2B-2",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.10 · MUTCD p. 82 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R1-9a",
+    "title": "Removed from Idaho figure 2B-2",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.10 · MUTCD p. 82 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R1-9e",
+    "title": "Removed from Idaho figure 2B-2",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.10 · MUTCD p. 82 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R2-2aP",
+    "title": "Removed from Idaho figure 2B-3",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.12 · MUTCD p. 86 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R2-2bP",
+    "title": "Removed from Idaho figure 2B-3",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.12 · MUTCD p. 86 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R2-2cP",
+    "title": "Removed from Idaho figure 2B-3",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.12 · MUTCD p. 86 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R2-6aP",
+    "title": "Removed from Idaho figure 2B-3",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.12 · MUTCD p. 86 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R2-10",
+    "title": "Removed from Idaho figure 2B-3",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.12 · MUTCD p. 86 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "S5-3",
+    "title": "Removed from Idaho figure 7B-1",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.67 · MUTCD p. 973 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R2-10",
+    "title": "Removed from Idaho figure 7B-1",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.67 · MUTCD p. 973 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R2-11",
+    "title": "Removed from Idaho figure 7B-1",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.67 · MUTCD p. 973 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R2-6aP",
+    "title": "Removed from Idaho figure 7B-1",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.67 · MUTCD p. 973 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R1-5c",
+    "title": "Removed from Idaho figure 7B-1",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.67 · MUTCD p. 974 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R1-6a",
+    "title": "Removed from Idaho figure 7B-1",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.67 · MUTCD p. 974 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R1-6c",
+    "title": "Removed from Idaho figure 7B-1",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.67 · MUTCD p. 974 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R1-9c",
+    "title": "Removed from Idaho figure 7B-1",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.67 · MUTCD p. 974 · Do not infer applicability from the federal figure",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R13-1",
+    "title": "Weigh Station · replaced by R13-101",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.18–19 · MUTCD p. 138–139 · Replacement design required",
+    "sizes": []
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R13-101",
+    "title": "Weigh Station",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.06.i · MUTCD p. 73 · 108x48 replaces 72x54 in both entries, 144x60 replaces 96x72 and 180x84 replaces 132x90",
+    "sizes": [
+      "108x48",
+      "144x60",
+      "180x84"
+    ]
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R12-501",
+    "title": "Trailer Length Limit",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.06.j · MUTCD p. 73 · 60x42 · conventional road · §2B.64",
+    "sizes": [
+      "60x42"
+    ]
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R12-501",
+    "title": "Trailer Length Limit · temporary traffic control",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.54 · MUTCD p. 796 · 36x48 · conventional road · §6G.06",
+    "sizes": [
+      "36x48"
+    ]
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "R16-201",
+    "title": "Chains Required on Non-Exempt Commercial Vehicles",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.06.k · MUTCD p. 73 · 132x72 · conventional road and freeway",
+    "sizes": [
+      "132x72"
+    ]
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "W8-1301",
+    "title": "Chains Recommended When Icy",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.21.a · MUTCD p. 149 · 30x30 single lane, 36x36 multi-lane, 48x48 expressway and freeway",
+    "sizes": [
+      "30x30",
+      "36x36",
+      "48x48"
+    ]
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "W16-901P",
+    "title": "Open Range plaque",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.21.b · MUTCD p. 150 · 30x24 · all road types",
+    "sizes": [
+      "30x24"
+    ]
+  },
+  {
+    "agency": "ITD",
+    "category": "Provision",
+    "code": "D17-701",
+    "title": "Slow Vehicle Turn Out",
+    "edition": "IDAPA 39.03.41 · July 1, 2025",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "detail": "§004.27 · MUTCD p. 208 · 72x36 conventional road, 96x60 oversized",
+    "sizes": [
+      "72x36",
+      "96x60"
+    ]
+  }
+];
   function references(area,data){
     const ids=[...new Set([...data.records[area+'04'].refs,...data.records[area+'06'].refs,...extra[area]])];
-    return ids.map(i=>{
+    const [title,effective,url,detail]=adoption[area];
+    const rule={category:'Adoption',agency:data.names[area],title,url,detail,effective,
+      edition:effective?'Effective '+effective:'Effective date unresolved'};
+    return [rule,...(area==='ID'?idahoChanges:[]),...ids.map(i=>{
       const [agency,title,url,warning]=data.sources[area][i];
       const [code,detail]=examples[area]?.[i]||[];
       return {agency,title,url,warning,code,detail,category:'Reference'};
-    }).concat(provisions[area]||[]);
+    }).concat(provisions[area]||[])];
   }
   // Negative evidence only. A summary never proves recursive entity or font compliance.
   function inspection(r){
@@ -1097,7 +1453,7 @@
       '<p data-caption></p><p>Partial index. Check the edition and issuing authority before use. A drawing may cover installation or support. CAD summaries can flag conflicts. Every file remains on hold for sign use until native inspection and rights review.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px">'+
       '<label>Drawing issuer<select data-agency></select></label>'+
-      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Provision</option><option>Reference</option></select></label>'+
+      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Reference</option></select></label>'+
       '<label>Exact code<input data-code type="text" placeholder="Include suffixes"></label>'+
       '<label>Title or keyword<input data-title type="search"></label></div>'+
       '<p role="status"></p><button type="button" data-retry hidden>Retry issuer files</button> '+
@@ -1212,6 +1568,11 @@
     return row=>flags.get(String(row.sha256).toLowerCase());
   };
   // Preserve exact suffixes. A lookup can identify a source, never authorize artwork.
+  window.SDSIssuerHold=(area,code)=>{
+    if(area!=='ID')return '';
+    const key=String(code||'').toUpperCase().split('(')[0].trim();
+    return idahoChanges.filter(r=>r.code.toUpperCase()===key).map(r=>r.title+' · '+r.detail).join(' / ');
+  };
   window.SDSIssuerLookup=async(area,lines,data)=>{
     if(!Object.hasOwn(data.names,area)||!Array.isArray(lines))throw Error('Choose a supported jurisdiction.');
     const records=[...references(area,data),...await sheets(area)];
@@ -1228,7 +1589,7 @@
     }
     return lines.map((value,i)=>{
       const input=value.trim(),matches=index.get(key(input))||[];
-      return {line:i+1,area,input,matches,disposition:matches.length?'Check issuer drawing and variant':'Unresolved',
+      return {line:i+1,area,input,matches,adoption:records[0],disposition:matches.length?'Check issuer drawing and variant':'Unresolved',
         exportApproved:false};
     }).filter(r=>r.input);
   };

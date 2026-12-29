@@ -1,13 +1,12 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "29231c8c5f680140707e22238a716758a8f231cb",
-  "purpose": "Hold workbench exports with known companion conflicts and resolve exact plan codes by issuer.",
+  "baseline_commit": "3ac540178695c5d3bff839d9c7dc3ff98f92d06a",
+  "purpose": "Add ten adoption records and distinguish Idaho sign amendments, conditional sizes and exclusions.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/sign-companion-holds.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
@@ -18,42 +17,34 @@
     }
   ],
   "changes": {
-    "public/js/sign-companion-holds.json": {
-      "before": null,
-      "after": "e523a8253e3407bdd608f5d40d432885517349ae744a47ecf172b7fe20f7dd7d"
-    },
     "public/js/issuer-drawings.js": {
-      "before": "cea4b2362755d4c76b04f865887657d7e42585ed89e4c506006321e382722c9d",
-      "after": "e83dcd4051b3fbb5b79601fe5b12a4d84d4b73a46bda640821468916e06315bc"
+      "before": "e83dcd4051b3fbb5b79601fe5b12a4d84d4b73a46bda640821468916e06315bc",
+      "after": "124c54d9ff57ac933a0a5fdf133bc1fcb2899bd75728a869b381aac5c365e701"
     },
     "public/js/library.js": {
-      "before": "c4439f4188b36d15ad508dc10410ac52bd552c9f59c0e78c4034f738601b9c52",
-      "after": "a58729a0d22f499f4ed84d0ce9e8fb24f6dd8400b05fe31050a80c66d0721316"
-    },
-    "public/engineering/index.html": {
-      "before": "1a343c296a2266324017ce005cf4253c59e1730af36e744cb339ecbd27a1eae3",
-      "after": "b37542ed7551b9ba0cd9ff3f6b268e3b71aca27f9c7db2e6345cf073c387f7c4"
+      "before": "a58729a0d22f499f4ed84d0ce9e8fb24f6dd8400b05fe31050a80c66d0721316",
+      "after": "f5509aad7015f3095779cd8f8f1a224045a9ab11ef288f58b3a1e7920075c920"
     },
     "data/reference/library-page-versions.json": {
-      "before": "1671d057ac28160e7b9d2dc45b17beed4c93faf35b5953d993af96ca92a1de12",
-      "after": "2f45569eb02d345a96e67e70758e532563b20233dd130fdb1c4506c1b1892b88"
+      "before": "2f45569eb02d345a96e67e70758e532563b20233dd130fdb1c4506c1b1892b88",
+      "after": "0f707a8da5517cb3f6751be4a8435748148db2a4365e5c183defa6327eaab0fc"
+    },
+    "public/engineering/index.html": {
+      "before": "b37542ed7551b9ba0cd9ff3f6b268e3b71aca27f9c7db2e6345cf073c387f7c4",
+      "after": "ec4003322d1f1bf7a82769bbd29afa691c23645407db06862be7dd06ae2364a6"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "e7782c5cbc31837793618ef055f24c9e9f6516a02272b867c963c7fb7fe6ca81",
-      "after": "2532e304834db8546b2996064ce73a5c02b2fd445e57beb2622e5949682d6a35"
+      "before": "2532e304834db8546b2996064ce73a5c02b2fd445e57beb2622e5949682d6a35",
+      "after": "187d8533ad25707d5faceaa39cef99039240939a4c48261708798f165bc4d3c8"
     },
     "data/phase123/acceptance.json": {
-      "before": "161d196219373ad59a00d7acf2dde3f2980ad409970dc4656ddc22fefb1b72d7",
-      "after": "ed7726f826a78154c7447dc7fa7ea4bde0bc0a2a5e867303e8044bee850e3833"
-    },
-    "pipeline/test_blocklab_catalog_parity.py": {
-      "before": "b159f6d39412ba2ae586fc82efe73e48fc45fbb455b7965dcc79a498825078ad",
-      "after": "d0b3e67924514edb9206b8c8d798c3d659f100201b3673d50c060b011ac12502"
+      "before": "ed7726f826a78154c7447dc7fa7ea4bde0bc0a2a5e867303e8044bee850e3833",
+      "after": "6be9b4de5c4766f8f39d53689a08ae17d48b98ed04d18aa1bb9d2f1814fa6e5f"
     },
     "data/reference/targeted-release.json": {
-      "before": "16aee4617b9562f9a39cef865451ba5cc2ba47af7dc0e700afdb89ca12ba28d4",
+      "before": "8d83d94299df6da22c668e88da98089288db3079736ae5ce1fd893e773abffdf",
       "after": "$manifest"
     }
   },
-  "checksum": "1ddb76704648f8d2cf2d91f722cbbdc05fb4c6b69a05e578f6d598337014c0b5"
+  "checksum": "d47d79bf87e1a11eab2e2e1204feed0c64cb5a04b50ff92d3cef14e2dd4415e0"
 }

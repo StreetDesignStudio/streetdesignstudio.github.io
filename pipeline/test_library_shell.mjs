@@ -440,6 +440,12 @@ try{
   assert.match(await project.innerText('#issuerMatches'),/D1-1-UNKNOWN · Unresolved/);
   await project.fill('#plan','R1-1');
   assert.equal(await project.innerText('#issuerMatches'),'');
+  await project.goto('https://sds.test/engineering/?check=ID04');
+  await project.fill('#plan','R12-501\nR1-5b\nR13-1');
+  await project.click('#resolveIssuer');
+  await project.locator('#issuerMatches a[href*="390341.pdf"]').first().waitFor();
+  const idaho=await project.innerText('#issuerMatches');
+  for(const expected of ['2025-07-01','60x42','36x48','Removed from Idaho figure 2B-2','replaced by R13-101'])assert.ok(idaho.includes(expected),expected);
   await project.goto('https://sds.test/engineering/?check=TX04');
   await project.fill('#panelW','36');await project.click('#dimensions');assert.match(await project.textContent('#result'),/Matches/);
   await project.fill('#panelH','9.30');await project.click('#dimensions');assert.match(await project.textContent('#result'),/Hold/);
