@@ -115,7 +115,7 @@
     ['California','/states/california/',[['Caltrans','/states/california/caltrans/'],['LADOT','/regions/ladot/'],['SFMTA','/states/california/sfmta/'],['San Diego','/states/california/city-of-san-diego/']]],
     ['Washington','/states/washington/',[['WSDOT','/states/washington/wsdot/'],['Seattle','/states/washington/city-of-seattle/'],['Bellevue','/states/washington/city-of-bellevue/'],['King County','/states/washington/king-county/']]],
     ['Oregon','/states/oregon/',[['ODOT','/states/oregon/odot/'],['Washington County','/states/oregon/washington-county/'],['Portland','/states/oregon/pbot/'],['Eugene','/states/oregon/city-of-eugene/'],['Bend','/states/oregon/city-of-bend/']]]];
-  const stateBand=()=>`<section class="lib-states" aria-labelledby="lib-states-title"><h2 id="lib-states-title">Standards by state</h2><div>${
+  const stateBand=()=>`<section class="lib-states" aria-labelledby="lib-states-title"><h2 id="lib-states-title">West Coast collections</h2><div>${
     states.map(([name,url,agencies])=>`<div class="lib-state"><a class="lib-state-name" href="${url}">${icon('agency')}<strong>${name}</strong>${icon('next')}</a>`+
       `<nav aria-label="${name} agencies">${agencies.map(([a,u])=>`<a href="${u}">${a}</a>`).join('')}</nav></div>`).join('')
   }</div></section>`;
@@ -202,12 +202,20 @@
       script.onerror=()=>{$('#families').textContent='Could not load the family list. Refresh to retry.'};
       document.head.append(script);return;
     }
-    pane.innerHTML=`<div class="eyebrow">${cad?'<a href="/">Street design library</a>':'California · Washington · Oregon'}</div>
+    pane.innerHTML=`<div class="eyebrow">${cad?'<a href="/">Street design library</a>':'Project tools · 10 jurisdictions'}</div>
       <h1>${cad?'CAD blocks':'Street design library'}</h1>
-      <p class="lib-purpose">${cad?'Download a block, a whole library or a ready-made tool palette.':'Look up a standard, find a sign or get the CAD blocks for a plan set.'}</p>
+      <p class="lib-purpose">${cad?'Download a block, a whole library or a ready-made tool palette.':'Find a standard, compare drawings or prepare a design file.'}</p>
       <form action="/search/" role="search">${cad?'<input type="hidden" name="source" value="CAD">':''}
         <input type="search" name="q" required aria-label="${cad?'Find a CAD block':'Search library'}" placeholder="${cad?'Find a sign, marking or signal block':'Search a sign code, drawing number or topic'}">
         <button>${icon('search')}Search</button></form>
+      ${cad?'':`<section style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 18px;margin:12px 0 24px;border:1px solid #a6c9bb;background:#eef7f3;color:#073e37;border-radius:10px" aria-label="Project tools">
+        <a style="font-size:18px;font-weight:750;color:#00594d;text-decoration:underline" href="/engineering/">Project workbench</a>
+        <a style="color:#065a52" href="/agency/">Find an agency</a>
+        <a style="color:#065a52" href="/engineering/?check=CA03">Compare drawings</a>
+        <a style="color:#065a52" href="/engineering/?check=OR05">Draw striping</a>
+        <a style="color:#065a52" href="/engineering/?check=CA07">Calculations</a>
+        <a style="color:#065a52" href="/engineering/?check=DC08">Check a stop</a>
+      </section>`}
       ${cad?cards(categories)+toolBand([palettes,dynamic,lisp,tools[5],tools[1],['Custom palette','/signs/cad/?palette=1','Build a palette from the blocks you pick.','palette']]):
         libraryBand()+stateBand()+toolBand(tools)+'<nav aria-label="Manuals" class="lib-refs">'+choices(refs)+'</nav>'}`;
     pane.insertAdjacentHTML('afterbegin',streetscape());
@@ -484,4 +492,3 @@
   }
   document.addEventListener('DOMContentLoaded',()=>{unlock();render()});
 })();
-
