@@ -1,13 +1,13 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "a36d5f3ad9c74905a0fc8598842bea79586e7327",
-  "purpose": "Match issuer drawing records across catalog pages and screen published sign entity streams for conflicts.",
+  "baseline_commit": "29231c8c5f680140707e22238a716758a8f231cb",
+  "purpose": "Hold workbench exports with known companion conflicts and resolve exact plan codes by issuer.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/issuer-sheets.json",
+        "public/js/sign-companion-holds.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
@@ -18,42 +18,42 @@
     }
   ],
   "changes": {
-    "public/js/issuer-sheets.json": {
-      "before": "baf867b979a4eadf9633c556015b89323b33dbe6f539e90b344d5a95558b7147",
-      "after": "0176754e6c9f9b3babfb77c3579ae6a0333f580a34c54ab0597adf92ef502312"
+    "public/js/sign-companion-holds.json": {
+      "before": null,
+      "after": "e523a8253e3407bdd608f5d40d432885517349ae744a47ecf172b7fe20f7dd7d"
     },
     "public/js/issuer-drawings.js": {
-      "before": "9258accf2f13a6aa63ac71945f1083b0214b70a5cd4d4fc028c7afeb8ef61668",
-      "after": "cea4b2362755d4c76b04f865887657d7e42585ed89e4c506006321e382722c9d"
+      "before": "cea4b2362755d4c76b04f865887657d7e42585ed89e4c506006321e382722c9d",
+      "after": "e83dcd4051b3fbb5b79601fe5b12a4d84d4b73a46bda640821468916e06315bc"
     },
     "public/js/library.js": {
-      "before": "1b92b055a4704e52faca8e9b89519124e2e0e7a0a174356b4eb34dbff6e7d9a1",
-      "after": "c4439f4188b36d15ad508dc10410ac52bd552c9f59c0e78c4034f738601b9c52"
+      "before": "c4439f4188b36d15ad508dc10410ac52bd552c9f59c0e78c4034f738601b9c52",
+      "after": "a58729a0d22f499f4ed84d0ce9e8fb24f6dd8400b05fe31050a80c66d0721316"
     },
-    "pipeline/test_library_shell.mjs": {
-      "before": "4b6f95464b4aaed746ed02cb3685abfa476ca9525d9e2516acabfcf57465cb33",
-      "after": "e7782c5cbc31837793618ef055f24c9e9f6516a02272b867c963c7fb7fe6ca81"
+    "public/engineering/index.html": {
+      "before": "1a343c296a2266324017ce005cf4253c59e1730af36e744cb339ecbd27a1eae3",
+      "after": "b37542ed7551b9ba0cd9ff3f6b268e3b71aca27f9c7db2e6345cf073c387f7c4"
     },
     "data/reference/library-page-versions.json": {
-      "before": "65f3e024e4fd45082a16097df5f2c42518871da5c5d2f0446959987c1355dcf9",
-      "after": "1671d057ac28160e7b9d2dc45b17beed4c93faf35b5953d993af96ca92a1de12"
+      "before": "1671d057ac28160e7b9d2dc45b17beed4c93faf35b5953d993af96ca92a1de12",
+      "after": "2f45569eb02d345a96e67e70758e532563b20233dd130fdb1c4506c1b1892b88"
+    },
+    "pipeline/test_library_shell.mjs": {
+      "before": "e7782c5cbc31837793618ef055f24c9e9f6516a02272b867c963c7fb7fe6ca81",
+      "after": "2532e304834db8546b2996064ce73a5c02b2fd445e57beb2622e5949682d6a35"
     },
     "data/phase123/acceptance.json": {
-      "before": "a4afdb5a6450a6de3fa6c40086dff188b11c7a1221351293caebcab0e862596d",
-      "after": "161d196219373ad59a00d7acf2dde3f2980ad409970dc4656ddc22fefb1b72d7"
+      "before": "161d196219373ad59a00d7acf2dde3f2980ad409970dc4656ddc22fefb1b72d7",
+      "after": "ed7726f826a78154c7447dc7fa7ea4bde0bc0a2a5e867303e8044bee850e3833"
     },
     "pipeline/test_blocklab_catalog_parity.py": {
-      "before": "9329ab1b462b16c8cfc47a4e98ba333265135ce7a10287d08765e3a3d6f4b09f",
-      "after": "b159f6d39412ba2ae586fc82efe73e48fc45fbb455b7965dcc79a498825078ad"
-    },
-    "pipeline/test_pr_checks.py": {
-      "before": "c870302f686e89c28d779456d39278b34d77e341802a0431c3819de314b329d6",
-      "after": "6ce29ef081ab9dc5a47f9b1ac0cf6008ab08185955a773792f2c85b635ef8644"
+      "before": "b159f6d39412ba2ae586fc82efe73e48fc45fbb455b7965dcc79a498825078ad",
+      "after": "d0b3e67924514edb9206b8c8d798c3d659f100201b3673d50c060b011ac12502"
     },
     "data/reference/targeted-release.json": {
-      "before": "bf21310cc411d0e6c63bced3b25b54f7f7c5a4d10f47d337b3c506316d5d125a",
+      "before": "16aee4617b9562f9a39cef865451ba5cc2ba47af7dc0e700afdb89ca12ba28d4",
       "after": "$manifest"
     }
   },
-  "checksum": "70c0f913a13c213b32dcafa23c4e55d6bd2d5b57096372505f988edc5b3dd63a"
+  "checksum": "1ddb76704648f8d2cf2d91f722cbbdc05fb4c6b69a05e578f6d598337014c0b5"
 }
