@@ -15,7 +15,7 @@
 .sds-desk-tab:hover{background:rgba(255,255,255,.1);color:#fff}
 .sds-desk-tab.active{background:#00574a;border-color:#bcefc7;color:#fff}
 .sds-desk-pane,.sds-desk-fallback{padding:.7rem .8rem;display:grid;gap:.5rem;font-size:.84rem}
-.sds-desk-pane[hidden]{display:none!important}
+.sds-desk-pane[hidden],.sds-criteria-list[hidden],.sds-desk-empty[hidden]{display:none!important}
 .sds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sds-desk-input-row{display:flex;align-items:center;gap:.4rem}
 .sds-desk-input-row input{flex:1;min-width:0;border:1px solid #9eb5ae;border-radius:.3rem;padding:.38rem .55rem;font-size:.84rem;background:var(--sl-color-bg,#fff);color:var(--sl-color-text,#00242e);min-height:2.15rem}
@@ -138,21 +138,31 @@
     }
   };
 
+  // Taper lengths come from the shared SSSCalculations.workZone table (same code the
+  // calculators page uses), so the homepage cannot accept a speed those tables reject.
   function calcTaper(widthFt, speedMph) {
-    const w = Math.max(1, Math.min(48, Number(widthFt) || 12));
-    const s = Math.max(15, Math.min(75, Number(speedMph) || 35));
-    // CA MUTCD Section 3B.09 / Table 6C-4: L = WS^2/60 for S <= 40 mph, L = WS for S >= 45 mph
-    const highSpeed = s >= 45;
-    const L = highSpeed ? (w * s) : (w * s * s / 60);
+    const calc = globalThis.SSSCalculations;
+    if (!calc || typeof calc.workZone !== 'function') return { error: 'Calculation tables are still loading. Try again in a moment.' };
+    const w = Number(widthFt), s = Number(speedMph);
+    if (!Number.isFinite(w) || w < 1 || w > 48) return { error: 'Enter an offset width between 1 and 48 ft.' };
+    const z = calc.workZone(s, w);
+    if (!z) return { error: 'Speed ' + (Number.isFinite(s) ? s : '—') + ' mph is not in the published table. Use 20 to 75 mph in 5 mph steps.' };
     return {
       width: w, speed: s,
-      formula: highSpeed ? 'L = W × S (S ≥ 45 mph)' : 'L = W × S² / 60 (S ≤ 40 mph)',
-      merging: Math.ceil(L),
-      shifting: Math.ceil(L * 0.5),
-      shoulder: Math.ceil(L / 3)
+      formula: s >= 45 ? 'L = W × S (S ≥ 45 mph)' : 'L = W × S² / 60 (S ≤ 40 mph)',
+      merging: z.merge, shifting: z.shift, shoulder: z.shoulder
     };
   }
 
+  // Only California has a verified taper source on this page. Washington and Oregon values are
+  // withheld until their adopted tables are checked; those states show links to the readers only.
+  const JURISDICTIONS = {
+    CA: { label: 'California', calc: true, local: true,
+      cite: 'CA MUTCD 2026 Table 6B-4', citeUrl: 'https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/nmutcd/part6/2026-camutcd-2026-6b-a11y.pdf#page=14',
+      manual: '/ca-mutcd/3b/', manualLabel: 'CA MUTCD Ch. 3B' },
+    WA: { label: 'Washington', calc: false, local: false, manual: '/wa-mutcd/', manualLabel: 'Washington MUTCD', federal: '/mutcd/?state=wa' },
+    OR: { label: 'Oregon', calc: false, local: false, manual: '/or-mutcd/', manualLabel: 'Oregon MUTCD Supplement', federal: '/mutcd/?state=or' }
+  };
   function workbenchMarkup() {
     return `
       <div class="sds-desk-head">
@@ -186,7 +196,7 @@
           </div>
         </form>
         <div class="sds-loc-chips" aria-label="Common Southern California cities">
-          <span>Jump to city:</span>
+          <a href="/agency/">Agency finder</a><span>Jump to city:</span>
           <a href="/map/?city=0644000">Los Angeles</a>
           <a href="/map/?city=0656000">Pasadena</a>
           <a href="/map/?city=0670000">Santa Monica</a>
@@ -200,22 +210,25 @@
       </div>
 
       <div class="sds-desk-pane" id="sds-pane-checks" role="tabpanel" aria-labelledby="sds-tab-checks" hidden>
+        <label class="sds-desk-field-label" for="sds-check-state">Jurisdiction
+          <select id="sds-check-state"><option value="CA">California</option><option value="WA">Washington</option><option value="OR">Oregon</option></select>
+        </label>
         <div class="sds-calc-grid">
           <label>Offset W (ft)<input id="sds-taper-w" type="number" min="1" max="48" step="0.5" value="12" /></label>
-          <label>Speed S (mph)<input id="sds-taper-s" type="number" min="15" max="75" step="5" value="35" /></label>
+          <label>Speed S (mph)<input id="sds-taper-s" type="number" min="20" max="75" step="5" value="35" /></label>
         </div>
         <div class="sds-calc-out" id="sds-taper-out" aria-live="polite"></div>
-        <dl class="sds-criteria-list">
+        <dl class="sds-criteria-list" id="sds-local-rules">
           <div><dt>Daylighting (AB 413)</dt><dd><strong>20 ft</strong> approach · <strong>15 ft</strong> w/ curb extension</dd></div>
           <div><dt>Stop line setback</dt><dd><strong>5 ft</strong> min ahead of crosswalk (<a href="/details/ladot/mpp-531-s-481-0/">S-481.0</a>)</dd></div>
           <div><dt>Class II / IV bikeway</dt><dd><strong>6 ft</strong> pref (5 min) · Class IV <strong>7 ft</strong> + 3 ft buffer (<a href="/bulletins/lane-widths/">compare</a>)</dd></div>
         </dl>
+        <p class="sds-desk-empty" id="sds-local-note" hidden></p>
         <div class="sds-desk-foot">
-          <a href="/ca-mutcd/3b/">CA MUTCD Ch. 3B ↗</a>
+          <a id="sds-check-manual" href="/ca-mutcd/3b/">CA MUTCD Ch. 3B ↗</a>
           <a href="/tools/#calculators">All calculators ↗</a>
         </div>
-      </div>
-    `;
+      </div>    `;
   }
 
   function renderFavorites() {
@@ -344,19 +357,47 @@
     const wInput = panel.querySelector('#sds-taper-w');
     const sInput = panel.querySelector('#sds-taper-s');
     const taperOut = panel.querySelector('#sds-taper-out');
+    const stateSel = panel.querySelector('#sds-check-state');
+    const rules = panel.querySelector('#sds-local-rules');
+    const note = panel.querySelector('#sds-local-note');
+    const manual = panel.querySelector('#sds-check-manual');
     function updateTaper() {
+      const j = Object.hasOwn(JURISDICTIONS, stateSel.value) ? JURISDICTIONS[stateSel.value] : null;
+      // Unknown jurisdictions never fall back to California values.
+      rules.hidden = !(j && j.local);
+      note.hidden = !!(j && j.local);
+      wInput.disabled = sInput.disabled = !(j && j.calc);
+      if (!j) {
+        note.textContent = 'Choose California, Washington or Oregon.';
+        manual.removeAttribute('href'); manual.textContent = '';
+        taperOut.innerHTML = '<p class="sds-desk-empty" role="alert">Choose a jurisdiction to calculate a taper.</p>';
+        return;
+      }
+      manual.href = j.manual;
+      manual.textContent = j.manualLabel + ' ?';
+      if (!j.calc) {
+        note.textContent = j.label + ' taper, daylighting, stop-line and bikeway values are not verified here. Use the ' + j.manualLabel + ' and the agency standards.';
+        taperOut.innerHTML = `<p class="sds-desk-empty">No ${esc(j.label)} values shown. <a href="${esc(j.manual)}">${esc(j.manualLabel)}</a> · <a href="${esc(j.federal)}">Federal MUTCD, ${esc(j.label)} view</a></p>`;
+        return;
+      }
+      note.textContent = '';
       const r = calcTaper(wInput.value, sInput.value);
+      if (r.error) {
+        taperOut.innerHTML = `<p class="sds-desk-empty" role="alert">${esc(r.error)}</p>`;
+        if (!globalThis.SSSCalculations) setTimeout(updateTaper, 250);
+        return;
+      }
       const half = v => (Math.round(Number(v) * 2) / 2).toFixed(1);
       taperOut.innerHTML = `
         <div class="sds-calc-metrics">
           <div><span>Merging (L)</span><strong>${half(r.merging)} ft</strong></div>
           <div><span>Shifting (½L)</span><strong>${half(r.shifting)} ft</strong></div>
-          <div><span>Shoulder (⅓L)</span><strong>${half(r.shoulder)} ft</strong></div>
+          <div><span>Shoulder (?L)</span><strong>${half(r.shoulder)} ft</strong></div>
         </div>
-        <small class="sds-calc-formula">${esc(r.formula)} · CA MUTCD §3B.09 / Table 6C-4</small>
+        <small class="sds-calc-formula">${esc(r.formula)} · <a href="${esc(j.citeUrl)}" target="_blank" rel="noopener noreferrer">${esc(j.cite)} (PDF p. 14)</a></small>
       `;
-    }
-    wInput.addEventListener('input', updateTaper);
+    }    stateSel.addEventListener('change', updateTaper);
+    window.addEventListener('load', updateTaper);    wInput.addEventListener('input', updateTaper);
     sInput.addEventListener('input', updateTaper);
     updateTaper();
   }
