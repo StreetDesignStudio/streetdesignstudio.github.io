@@ -207,14 +207,25 @@ function svg(paths,scale=0){
  const x=Math.min(...xs)-pad,y=Math.min(...ys)-pad,w=Math.max(...xs)+pad-x,h=Math.max(...ys)+pad-y;
  return '<svg xmlns="http://www.w3.org/2000/svg" '+(scale?'width="'+w/scale+'in" height="'+h/scale+'in"':'id="drawing" style="min-height:125px;max-height:340px"')+' viewBox="'+[x,y,w,h].join(' ')+'">'+paths.map(p=>'<polygon fill="'+(scale?'black':'white')+'" points="'+p.map(([x,y])=>x+','+(-y)).join(' ')+'"/>').join('')+'</svg>'
 }
-function dxf(paths){
- const out=[0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1015',9,'$INSUNITS',70,2,0,'ENDSEC',0,'SECTION',2,'ENTITIES'];
- let h=256;
+let cadTemplate;
+async function drawingTemplate(){
+ if(!cadTemplate){
+  const r=await fetch('/cad-legend/template.dxf.in');ok(r.ok,'SDS drawing template unavailable.');
+  const raw=(await r.text()).replace(/\r\n/g,'\n');
+  ok(raw.includes('$INSUNITS\n70\n1\n')&&raw.includes('@ENTITIES@'),'Unexpected SDS template version.');
+  cadTemplate=raw.replace('$INSUNITS\n70\n1\n','$INSUNITS\n70\n2\n')
+ }
+ return cadTemplate
+}
+function dxf(paths,template){
+ const out=[];let h=256;
  for(const p of paths)for(let i=0;i<4;i++){
   const [x,y]=p[i],[a,b]=p[(i+1)%4];
-  out.push(0,'LINE',5,(h++).toString(16).toUpperCase(),100,'AcDbEntity',8,'0',62,7,100,'AcDbLine',10,x,20,y,30,0,11,a,21,b,31,0)
+  out.push(0,'LINE',5,(h++).toString(16).toUpperCase(),330,'17',100,'AcDbEntity',8,'0',62,7,100,'AcDbLine',10,x,20,y,30,0,11,a,21,b,31,0)
  }
- return out.concat(0,'ENDSEC',0,'EOF','').join('\r\n')
+ const pts=paths.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys),X=Math.max(...xs),Y=Math.max(...ys);
+ const vals={RECORDS:'',BLOCKS:'',ENTITIES:out.join('\n')+'\n',COUNT:2,NEXT:h.toString(16).toUpperCase(),EXTMINX:x,EXTMINY:y,LIMMINX:x,LIMMINY:y,EXTMAXX:X,EXTMAXY:Y,LIMMAXX:X,LIMMAXY:Y,ZERO:0,CENTERX:(X+x)/2,CENTERY:(Y+y)/2,VHEIGHT:Math.max(1,Y-y,(X-x)/1.34)*1.08};
+ return template.replace(/@([A-Z]+)@(\n?)/g,(_,k,nl)=>{ok(Object.hasOwn(vals,k),'Unknown template parameter');return String(vals[k])+(['RECORDS','BLOCKS','ENTITIES'].includes(k)?'':nl)})
 }
 function readDXF(raw){
  const words=raw.trim().split(/\r?\n/).map(t=>t.trim());let entities=false,line,units,edges=[];
@@ -227,14 +238,14 @@ function readDXF(raw){
 }
 function compare(paths,raw){
  const {units,edges}=readDXF(raw),expected=paths.flatMap(p=>p.map((xy,i)=>[...xy,...p[(i+1)%4]]));
- ok(edges.length===expected.length,'Reopened edge count differs. DWG withheld.');
+ ok(edges.length===expected.length,'Read '+edges.length+' of '+expected.length+' edges. DWG withheld.');
  let delta=0;for(let i=0;i<edges.length;i++)for(let j=0;j<4;j++)delta=Math.max(delta,Math.abs(edges[i][j]-expected[i][j]));
- ok(delta<1e-6,'Reopened endpoints differ. DWG withheld.');ok(units===2,'Feet not preserved. DWG withheld.');
+ ok(delta<1e-6,'Reopened endpoints differ. DWG withheld.');ok(units===2,'Reopened INSUNITS '+units+' instead of 2. DWG withheld.');
  return {edges:edges.length,units:'feet',maxErrorFt:delta}
 }
 async function nativeRoundTrip(paths){
  const {convertDrawing}=await import('/cad-codec/engine.js');
- let dwg=await convertDrawing(new TextEncoder().encode(dxf(paths)),true);
+ let dwg=await convertDrawing(new TextEncoder().encode(dxf(paths,await drawingTemplate())),true);
  const readback=await convertDrawing(dwg,false);return {dwg,report:compare(paths,new TextDecoder().decode(readback))}
 }
 function striping(){
@@ -247,9 +258,9 @@ function striping(){
  function paint(){try{const p=geometry(),m=metrics(p);$('graphic').innerHTML=svg(p);$('takeoff').textContent=([width,dash,gap].some((n,i)=>n!==num(['width','dash','gap'][i]))?'Custom study · ':'Reference dimensions · ')+m.count+' segments · '+m.paintFt+' ft painted · '+fmt(m.paintFt*m.widthIn/12)+' ft² · '+m.widthIn+' in wide'}catch(e){$('graphic').replaceChildren();$('takeoff').textContent=e.message}}
  for(const el of $('stage').querySelectorAll('input,select'))el.oninput=paint;paint();
  for(const id of ['vector','dx','dw'])action(id,async ep=>{
-  const p=geometry();let file,type,report=compare(p,dxf(p));let ext='dxf';
+  const p=geometry();await drawingTemplate();if(ep!==version)return;let file,type,report=compare(p,dxf(p,await drawingTemplate()));let ext='dxf';
   if(id==='vector'){ok(num('scale')>0,'Enter a positive plot scale.');file=svg(p,num('scale'));ext='svg';type='image/svg+xml'}
-  else if(id==='dx'){file=dxf(p);type='application/dxf'}
+  else if(id==='dx'){file=dxf(p,await drawingTemplate());type='application/dxf'}
   else{result('Building and reopening the drawing in LibreDWG…');const r=await nativeRoundTrip(p);file=r.dwg;report=r.report;type='application/acad';ext='dwg'}
   if(ep!==version)return;
   const blob=new Blob([file],{type}),digest=await hash(await blob.arrayBuffer());if(ep!==version)return;
@@ -441,7 +452,7 @@ async function check(id){
   expect(m.count,g?3:1);expect(m.widthIn,w);expect(m.paintFt,3*d);
   const right=lines(150,w+1,d,g+1,90,5,-1),left=lines(150,w+1,d,g+1,90,5,1);
   expect(metrics(right).widthIn,w+1);expect(fmt(right[0][0][0]-left[0][0][0]),10);
-  const rt=compare(input,dxf(input));ok(svg(input,20).includes('in"'),'Missing SVG scale');
+  const rt=compare(input,dxf(input,await drawingTemplate()));ok(svg(input,20).includes('in"'),'Missing SVG scale');
   return name+' · '+m.count+' segments, '+m.paintFt+' ft painted · '+rt.edges+' DXF edges · width, spacing, rotation and side changes tested'
  }
  if(i===6){
@@ -452,7 +463,7 @@ async function check(id){
    }
    if(s==='CO')expect(extra.CO.filter(x=>/\.dgn$/i.test(x[2])).length,4);
    if(s==='FL'){has('700-010');ok(!refs.some(r=>/curbramp2\.dgn/i.test(r[2])),'Inferred DGN')}
-   const p=lines(12,4,3,3,0,0,1);expect(compare(p,dxf(p)).edges,8);
+   const p=lines(12,4,3,3,0,0,1);expect(compare(p,dxf(p,await drawingTemplate())).edges,8);
    return 'Shared synthetic host test · 2 outlines, 8 edges and INSUNITS 2 read back from DXF. Agency member not verified.'
  }
  if(i===7){
