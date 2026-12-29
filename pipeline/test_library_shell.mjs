@@ -174,6 +174,18 @@ try{
     }[area];
     await drawings.locator('[data-code]').fill(sheet);
     assert.match(await resultText(),expected);
+    if(area==='AZ'){
+      await drawings.locator('[data-code]').fill('D1-1');
+      assert.match(await resultText(),/Issuer SignCAD/);
+      assert.equal(await drawings.locator('[data-list] a[href$="d01-001.sgn"]').count(),1);
+      await drawings.locator('[data-code]').fill('R1-5bR');
+      assert.match(await resultText(),/Stop Here For Peds/);
+      assert.ok(await drawings.locator('[data-list] a[href*="drawingCode=R1-5bR"]').count());
+    }
+    if(area==='ID'){
+      await drawings.locator('[data-code]').fill('R12-501');
+      assert.match(await resultText(),/Trailer Length Limit/);
+    }
     if(area==='TX'){
       await drawings.locator('[data-code]').fill('D3-1');
       assert.match(await resultText(),/Printed sheet 3-67/);
@@ -183,6 +195,17 @@ try{
       await drawings.locator('[data-code]').fill(area==='FL'?'R1-1':'D3-1');
       assert.match(await resultText(),area==='FL'?/30 × 30 in/:/9 in finished blank · 9.30 in full bleed/);
     }
+  }
+  for(const route of ['search','signs','signs/cad','cad/tool-palettes']){
+    await page.goto('https://sds.test/'+route+'/?area=AZ&drawingArea=AZ&drawingCode=D1-1#pj-drawings');
+    await issuerReady();
+    assert.equal(await drawings.locator('[data-code]').inputValue(),'D1-1');
+    assert.match(await resultText(),/Issuer SignCAD/);
+    await page.selectOption('#pj-state','ID');
+    await issuerReady();
+    assert.equal(await drawings.locator('[data-code]').inputValue(),'');
+    assert.equal(new URL(page.url()).searchParams.has('drawingCode'),false);
+    assert.doesNotMatch(await resultText(),/Issuer SignCAD/);
   }
   await page.goto('https://sds.test/cad/?area=CA');
   await page.route('**/js/west-index.json*',route=>route.fulfill({body:'[]',contentType:'application/json'}));

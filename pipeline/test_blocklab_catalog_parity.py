@@ -85,6 +85,51 @@ def expected_artifacts(site):
         }
 
 
+def companion_screen(payload):
+    """Flag conflicts in flat catalog entity streams. This cannot clear native DWGs."""
+    raw = gzip.decompress(payload).decode('utf-8', errors='replace').splitlines()
+    counts, flags, styles = Counter(), Counter(), Counter()
+    if len(raw) % 2:
+        flags['unpaired DXF group'] += 1
+    current, attrs = '', {}
+    structural = {'SECTION', 'ENDSEC', 'BLOCK', 'ENDBLK', 'SEQEND', 'VERTEX', 'EOF'}
+
+    def finish():
+        if not current or current in structural:
+            return
+        counts[current] += 1
+        if current not in {'LWPOLYLINE', 'POLYLINE', 'HATCH', 'MTEXT'}:
+            flags['type ' + current] += 1
+        if attrs.get('8', ['0'])[0] != '0':
+            flags['nonzero layer'] += 1
+        if current in {'LWPOLYLINE', 'POLYLINE'}:
+            if not int(attrs.get('70', ['0'])[0]) & 1:
+                flags['open polyline'] += 1
+        if current == 'HATCH':
+            loops = attrs.get('92', [])
+            if not loops or any(not int(v) & 2 for v in loops):
+                flags['missing or nonpolyline hatch path'] += 1
+            if len(attrs.get('73', [])) != len(loops) or any(v != '1' for v in attrs.get('73', [])):
+                flags['unconfirmed hatch closure'] += 1
+        if current == 'MTEXT':
+            styles[attrs.get('7', ['STANDARD'])[0]] += 1
+
+    try:
+        for group, value in zip(raw[::2], raw[1::2]):
+            group = str(int(group))
+            if group == '0':
+                finish()
+                current, attrs = value.strip().upper(), {}
+            else:
+                attrs.setdefault(group, []).append(value.strip())
+        finish()
+    except ValueError:
+        flags['malformed group'] += 1
+    if not counts:
+        flags['empty entity stream'] += 1
+    return counts, flags, styles
+
+
 def verify(site, published=False):
     storage = json.loads((ROOT / 'data/reference/storage.json').read_text())['shards']
     check_retired_routes(site)
@@ -98,6 +143,8 @@ def verify(site, published=False):
         f'Missing catalog IDs: {sorted(expected_ids - by_id.keys())[:10]}; '
         f'unregistered BlockLab IDs: {sorted(by_id.keys() - expected_ids)[:10]}'
     )
+    companions = conflicts = 0
+    types, findings, text_styles = Counter(), Counter(), Counter()
     offloaded = 0
     for identity, expected in expected_records:
         actual = by_id[identity]
@@ -120,6 +167,15 @@ def verify(site, published=False):
             if key == 'dwg':
                 assert payload.startswith(b'AC10'), f'{identity}: download is not a DWG'
             assert hashlib.sha256(payload).hexdigest() == actual[digest], f'{identity}: {key} hash differs'
+            if key == 'geometry' and actual['kind'] == 'sign':
+                entities, flags, styles = companion_screen(payload)
+                companions += 1
+                types.update(entities)
+                findings.update(flags)
+                text_styles.update(styles)
+                conflicts += bool(flags)
+                if flags:
+                    print('SIGN-HOLD', json.dumps([identity, actual['sha256'], flags], sort_keys=True))
         if identity == 'SV-IRRIGATION-CONTROL-VALVE':
             content = gzip.decompress((site / local_path(actual['geometry'], storage)).read_bytes()).decode().splitlines()
             entity_types = [v.strip() for k, v in zip(content[::2], content[1::2]) if int(k) == 0]
@@ -132,6 +188,9 @@ def verify(site, published=False):
             assert groups == [['VERTEX', 'VERTEX', 'SEQEND'], ['VERTEX', 'VERTEX', 'VERTEX', 'SEQEND']], (
                 f'{identity}: CAD polylines lost child vertices or their end marker'
             )
+    print('SIGN-SCREEN', json.dumps(dict(dxfCompanions=companions, flagged=conflicts, entities=types,
+                                         flags=findings, mtextStyles=text_styles, nativeChecks=0,
+                                         verifiedFonts=0), sort_keys=True))
     print('Verified registry and local asset hashes:', dict(Counter(r['kind'] for r in records)),
           f'({offloaded} files published separately on declared media shards)')
 
