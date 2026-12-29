@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "578cf5fcb92cd8d36736b1da2ab46912cb722cf0",
-  "purpose": "Separate withdrawn Caltrans designs and agency variants, record drawing dimensions and keep ODOT restrictions on exact lookups.",
+  "baseline_commit": "dd631063895fa61bb05dd4114ef2f7609d8da21b",
+  "purpose": "Record Washington and Oregon dimension tables, issuer directions on discontinued signs and Idaho withdrawal dates.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,38 +13,38 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/sign-history-patches.json"
+      "source": "data/reference/regional-dimension-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "70138c8f49cf89e3994c8775d0f430f3e28ed8be83e04450e0384bafe026bc96",
-      "after": "40d714b67ad36a029c24e4906c16aee4c9c2f22ca65390889ee09e982198e84a"
+      "before": "40d714b67ad36a029c24e4906c16aee4c9c2f22ca65390889ee09e982198e84a",
+      "after": "a8d5f82a760347e95811c14e11bfb13070aa08b6e3f0799b84ab0aabb6a680c0"
     },
     "public/js/library.js": {
-      "before": "443f647a43d90786bbd6a4c2f6e36787c780797d73f7624e0dd72f7f461c638e",
-      "after": "d04ca57b2a773b416ec1050acc9e9cd14b94d7e36339b056edb16c839a3393c2"
+      "before": "d04ca57b2a773b416ec1050acc9e9cd14b94d7e36339b056edb16c839a3393c2",
+      "after": "0b46530cf759eb6daf4e472a6f93fdcbb81fec4b2644f6f2a6604a29c74ba610"
     },
     "public/engineering/index.html": {
-      "before": "8fcd3674bb24c41c3be480e259e3df6ebc17240fbd73f4ae47b326d604652be0",
-      "after": "64617f715f73ff8b76bedaa58f274401d55229e08814a599502e2392f6d152bd"
+      "before": "64617f715f73ff8b76bedaa58f274401d55229e08814a599502e2392f6d152bd",
+      "after": "cac36eb6ae014b98262ae586c8606e2b90142e787e88bf08f0e2cc78fa569a0a"
     },
-    "data/reference/sign-history-patches.json": {
+    "data/reference/regional-dimension-patches.json": {
       "before": null,
-      "after": "963d8ebd687177a59b5cac54a831a2804efde8d413837cbab5b4fd194092384f"
+      "after": "d701b65a60226cc5cf3215667521e22b50f24ca98e9945b1df2f1e2f5f94a4e9"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "253015905e39cd54d8302b1d7ae8013f600980fcbebd994849b948fed1deae9d",
-      "after": "51e5c64059adce8356e9c4bc1272eceeb1356188e570cc8232fbae81dfa82c9c"
+      "before": "51e5c64059adce8356e9c4bc1272eceeb1356188e570cc8232fbae81dfa82c9c",
+      "after": "063a94803c85deb9d22b5cdc932419a9f6db9167364900d4c123cc030d7cd598"
     },
     "data/phase123/acceptance.json": {
-      "before": "6e5ac16d1f35bc4585155d81847b265043310015fcd973be5373e9dbc24f42eb",
-      "after": "ad284605e53d9b839877ae3559dcc85a180f74fc770606d9feb51e06fe3b8626"
+      "before": "ad284605e53d9b839877ae3559dcc85a180f74fc770606d9feb51e06fe3b8626",
+      "after": "b1d656f24324cae1a0eff360b6632ec4ab9e8010d15ea678ef3301472670bd7f"
     },
     "data/reference/targeted-release.json": {
-      "before": "2585f5a7c3b39af69d05efff5009ba0bee0ebea55eb536906ade42ff6a8548d7",
+      "before": "e79d6322043eb61437d4fdb3a96a0d21041c3283901a1d0eecbaa6b979dd3acf",
       "after": "$manifest"
     }
   },
-  "checksum": "df15299eca5860519aad576ada603d1194f2ab537f00dc50435c4a9db5fbc97a"
+  "checksum": "84eed33b5d05a4c8354cc19af83ffb3e6dfa312e649167e1792ded29efffcb37"
 }
