@@ -2184,7 +2184,7 @@
     section.innerHTML='<div class="pj-title">'+(search?'Jurisdiction results':wide?'Browse 10 jurisdictions':(west?'Other jurisdictions':topics[topic-1]+' by jurisdiction'))+'</div><div class="pj-filter"><label>Jurisdiction<select id="pj-state"><option value="">All jurisdictions</option>'+makeOptions(Object.fromEntries(Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1]))))+'</select></label><label>Subject<select id="pj-topic"><option value="0">All subjects</option>'+makeOptions(Object.fromEntries(topics.map((x,i)=>[i+1,x])))+'</select></label><label>Search sources<input id="pj-find" type="text" placeholder="Agency, city or sheet number"></label></div><div class="pj-count" role="status"></div><div class="pj-results"></div><button type="button" hidden>Show more</button>';
     const find=s=>section.querySelector(s),state=find('#pj-state'),task=find('#pj-topic'),q=find('#pj-find'),result=find('.pj-results'),more=find('button');
     const local=({'/states/california/':'CA','/states/washington/':'WA','/states/oregon/':'OR','/ca-mutcd/':'CA','/wa-mutcd/':'WA','/or-mutcd/':'OR'})[path];
-    state.value=codes.includes(params.get('area'))?params.get('area'):local||'';
+    state.value=codes.includes(params.get('area'))?params.get('area'):west&&codes.includes(params.get('state'))?params.get('state'):local||'';
     task.value=String(/^[0-8]$/.test(params.get('subject')||'')?params.get('subject'):west?3:path==='/regions/'?0:topic);
     q.value=params.get('source')??(search?params.get('q')||'':'');
     
@@ -2202,7 +2202,7 @@
     const issuer=find('#pj-issuer'),docs=find('#pj-docs');
     const scope=document.createElement('p');scope.style.cssText='font-size:13px;color:#415956;margin:8px 0';section.append(scope);
     const navLink=(route,s,i)=>route+'?area='+s+'&amp;subject='+i;
-    const self=(s,i)=>{const u=new URL(location.href);for(const [k,v] of [['area',s],['subject',i],['source',q.value.trim()]]){if(v!==''||k==='source'&&search&&params.has('q'))u.searchParams.set(k,v);else u.searchParams.delete(k)}u.searchParams.delete('issuerGroup');return u.pathname+u.search+u.hash};
+    const self=(s,i)=>{const u=new URL(location.href);if(west&&s&&s!==u.searchParams.get('state')){for(const k of ['agency','state','west','place'])u.searchParams.delete(k)}for(const [k,v] of [['area',s],['subject',i],['source',q.value.trim()]]){if(v!==''||k==='source'&&search&&params.has('q'))u.searchParams.set(k,v);else u.searchParams.delete(k)}u.searchParams.delete('issuerGroup');return u.pathname+u.search+u.hash};
     function remember(){const url=new URL(self(state.value,task.value),location.href);if(issuer.value)url.searchParams.set('issuerGroup',issuer.value);history.replaceState(history.state,'',url)}
     function decorate(selected,words,reset){
       const s=state.value,i=task.value;
@@ -2223,7 +2223,7 @@
       if(issuer.value||path==='/regions/'||words.length)directory.open=true;
       summary.textContent='Subject notes and tools ('+selected.length+')';
       if(reset)groups.open=!!s||wide||words.length>0;
-      scope.textContent=(s?names[s]+' · ':'')+'These filters apply to references above. '+(path==='/cad/'||path.includes('/cad/')?'The standalone DWG catalog has separate coverage. A source link does not guarantee a block.':path==='/transit/'?'The original operator guides below cover Southern California.':path==='/markings/'?'The marking catalog below uses Caltrans details.':path==='/details/'||search?'The full-text index below has separate filters.':path==='/regions/'||path==='/states/'?'The indexed collections below cover California, Oregon and Washington.':'');
+      scope.textContent=(s?names[s]+' · ':'')+'These filters apply to references above. A location match identifies the jurisdiction only. Confirm the issuing agency and local adoption. '+(path==='/signs/'||path==='/cad/tool-palettes/'?'Sign and palette availability depends on the exact code, size and variant. ':'')+(path==='/cad/'||path.includes('/cad/')?'The standalone DWG catalog has separate coverage. A source link does not guarantee a block.':path==='/transit/'?'The original operator guides below cover Southern California.':path==='/markings/'?'The marking catalog below uses Caltrans details.':path==='/details/'||search?'The full-text index below has separate filters.':path==='/regions/'||path==='/states/'?'The indexed collections below cover California, Oregon and Washington.':'');
       for(const anchor of document.querySelectorAll('#library-bar nav a,.lib-find-link')){const u=new URL(anchor.href);if(!['/guides/','/cad/','/signs/','/search/'].includes(u.pathname)||u.origin!==location.origin)continue;if(s)u.searchParams.set('area',s);else u.searchParams.delete('area');anchor.setAttribute('href',u.pathname+u.search+u.hash)}
       const form=document.querySelector('#library-bar form.lib-find');if(form){form.querySelector('[name=area]')?.remove();if(s){const field=document.createElement('input');field.type='hidden';field.name='area';field.value=s;form.append(field)}}
     }
@@ -2247,14 +2247,22 @@
       }).join('');
       more.hidden=limit>=selected.length;more.textContent='Show '+Math.min(10,Math.max(0,selected.length-limit))+' more';
     }
-    state.onchange=task.onchange=q.oninput=()=>{issuer.value='';paint();remember()};issuer.onchange=()=>{paint(false);remember()};more.onclick=()=>{limit+=10;paint(false)};paint();
+    task.onchange=q.oninput=()=>{issuer.value='';paint();remember()};
+    state.onchange=()=>{
+      if(west&&params.has('state')&&state.value!==params.get('state')){
+        const next=new URL(self(state.value,task.value),location.href);
+        for(const k of ['agency','state','west','place'])next.searchParams.delete(k);
+        location.assign(next);return;
+      }
+      task.onchange();
+    };issuer.onchange=()=>{paint(false);remember()};more.onclick=()=>{limit+=10;paint(false)};paint();
     const heading=$('main .section-heading'),homePane=$('#library-home');
     if(west&&homePane){const wrap=document.createElement('details');wrap.style.cssText='clear:both;margin:12px 0';wrap.innerHTML='<summary style="cursor:pointer;font-weight:700;color:#00574a">Compare references across 10 jurisdictions</summary>';wrap.append(section);homePane.insertBefore(wrap,$('#west-sources'))}
     else if(path==='/cad/'&&homePane)homePane.querySelector('form').after(section);
     else if(heading)heading.after(section);
     else $('main')?.append(section);
     if(path==='/states/'&&heading){heading.querySelector('h1').textContent='State and district standards';const p=heading.querySelector('p');if(p)p.textContent='Browse issuing agencies and published documents. The full West Coast collections follow below.';document.title='State and district standards | Street Design Studio'}
-    if(search){const sync=e=>{if(e.target.matches('main input[type=search]')&&!section.contains(e.target)){q.value=e.target.value;issuer.value='';paint()}};document.addEventListener('input',sync)}
+    if(search){const sync=e=>{if(e.target.matches('main input[type=search]')&&!section.contains(e.target)){q.value=e.target.value;issuer.value='';paint();remember()}};document.addEventListener('input',sync)}
   }
 
   function render(){

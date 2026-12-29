@@ -59,7 +59,20 @@ try{
   assert.equal(await page.locator('.pj-card').count(),1);
   assert((await page.locator('.pj-card').innerText()).includes('expired'));
   // Check the complete scoped source register independently from subject-card counts.
-  await page.goto('https://sds.test/regions/');
+  const register=JSON.parse(source.split('const projectData = ')[1].split(';\n')[0]);
+  const expectedLinks=Object.entries(register.sources).flatMap(([area,rows])=>rows.map(([agency,title,url,status])=>
+    JSON.stringify([area,agency+' · '+title,url,status||'']))).sort();
+  assert.equal(new Set(expectedLinks).size,180);
+  for(const width of [390,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('https://sds.test/regions/');
+    const rendered=await page.locator('#pj-docs [data-source]').evaluateAll(rows=>rows.map(row=>{
+      const a=row.querySelector('a');
+      return JSON.stringify([row.dataset.source,a.textContent,a.getAttribute('href'),row.querySelector('small')?.textContent||'']);
+    }).sort());
+    assert.deepEqual(rendered,expectedLinks,'register at '+width);
+    assert(await page.locator('#pj-directory').evaluate(el=>el.open&&el.scrollWidth<=el.clientWidth+1));
+  }
   assert.equal(await page.locator('#pj-docs [data-source]').count(),180);
   assert.equal(await page.locator('#pj-docs small').count(),12);
   for(const [area,total] of Object.entries({"CA":41,"WA":15,"OR":16,"CO":25,"FL":22,"AZ":12,"ID":13,"TX":16,"UT":11,"DC":9})){
@@ -79,6 +92,13 @@ try{
   await page.waitForSelector('[data-case=ID05]');
   assert.equal(await page.inputValue('#pj-state'),'ID');
   assert.equal(await page.locator('[data-case=CA05]').count(),0);
+  await page.goto('https://sds.test/guides/?west=1&state=OR&agency=ODOT');
+  const compare=page.getByText('Compare references across 10 jurisdictions',{exact:true});
+  if(await compare.count())await compare.click();
+  assert.equal(await page.inputValue('#pj-state'),'OR');
+  await page.selectOption('#pj-state','TX');
+  await page.waitForURL(url=>url.searchParams.get('area')==='TX'&&!['agency','west','state'].some(k=>url.searchParams.has(k)));
+  assert.equal(await page.locator('[data-case=TX03]').count(),1);
   await page.goto('https://sds.test/cad/');
   assert.equal(await page.locator('#pj-areas a').count(),10);
   assert.equal(await page.locator('.pj-card').count(),10);
@@ -121,6 +141,10 @@ try{
   assert.deepEqual(await home.locator('.lib-lead-link strong').evaluateAll(n=>n.map(e=>e.textContent.trim())),['Standards','Signs','CAD blocks']);
   assert.deepEqual(await home.locator('.lib-state-name strong').allTextContents(),["Arizona","California","Colorado","District of Columbia","Florida","Idaho","Oregon","Texas","Utah","Washington"]);
   assert.deepEqual(await home.locator('.lib-state nav').evaluateAll(n=>n.map(e=>e.children.length)),Array(10).fill(8));
+  const shortcuts=home.locator('.lib-states details > summary');
+  assert.equal(await shortcuts.innerText(),'West Coast agency shortcuts');
+  await shortcuts.press('Enter');
+  assert(await home.getByRole('link',{name:'Washington County',exact:true}).isVisible());
   assert.equal(await home.getByRole('link',{name:'Washington County',exact:true}).getAttribute('href'),'/states/oregon/washington-county/');
   assert.deepEqual(await home.locator('.lib-toolband a strong').allTextContents(),tools);
   const order=await home.evaluate(el=>['.lib-main','.lib-states','.lib-toolband','.lib-refs'].map(s=>el.querySelector(s).getBoundingClientRect().top));
