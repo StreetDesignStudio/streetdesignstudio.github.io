@@ -48,7 +48,7 @@
     },
     "pipeline/pr_checks.py": {
       "before": "fd776f10d309c3efca820b95865779422f652106748a54259a4155f4d0b0de0b",
-      "after": "63fb0dacfc03083f5546ce6a04511fffb136ad97db67c3c402876ef6ea3ac1b8"
+      "after": "faf4df69373a10295f9b9a535ab39f29608ab656b730b73b946a48634fa23fb2"
     },
     "pipeline/publication_layout.py": {
       "before": "cb36e1a38bb92bc5f3b04de0ce4d1d151e26c7d59ffedf79ea855d22a12c2f95",
@@ -56,7 +56,7 @@
     },
     "pipeline/search_catalog.py": {
       "before": "34f99df5f3b9155b454b4ba38ea6804890a372ad1992028e004346fa715823c5",
-      "after": "b8044951e1cdf8ebe50606664802eeca9c82a79819350b3355737c8a2cd2a45e"
+      "after": "436a28283267d86016887535a3ccd9101e720756f4a1bf2537f733e9110dc40e"
     },
     "pipeline/search_embeddings.py": {
       "before": "33df9201cfa704fdfb31468e2627a3518a4ed38226725436818ec57c5ae932b0",
@@ -91,5 +91,5 @@
       "after": "8654aec1dc07465c0a5afc8367a34e49ff682067a459b1143b9b61b3cb547edd"
     }
   },
-  "checksum": "b8857513f49ec68f56f28f9d3ba1e91a86301e086eed256c6972338d95c41351"
+  "checksum": "bf9a6057ecdbc49c21d3e95633acf66ad336b8ad258912c2dfe42b309f190da3"
 }

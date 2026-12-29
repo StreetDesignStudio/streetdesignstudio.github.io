@@ -43,7 +43,7 @@ STATIC = [
     *(['node', f'pipeline/test_{name}.mjs'] for name in (
         'palette_pack', 'blocklab_dwg_units', 'search_tasks', 'ladot_search', 'search_semantic', 'ladot_type_b')),
     *([PY, f'pipeline/test_{name}.py'] for name in (
-        'ladot_type_b', 'family_plots_exact', 'svg_sign_faces', 'caltrans_sign_faces')),
+        'ladot_type_b', 'municipal_scope', 'family_plots_exact', 'svg_sign_faces', 'caltrans_sign_faces')),
     [PY, '-m', 'py_compile', *(f'pipeline/{name}.py' for name in (
         'search_embeddings', 'test_search_embeddings', 'blocklab_design_vectors', 'blocklab_catalog',
         'blocklab_legacy_assets', 'test_blocklab_catalog_parity', 'test_blocklab_catalog_parity_browser',
