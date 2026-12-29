@@ -2,7 +2,7 @@
 (() => {
   const pins = {
  "sign-companion-holds.json": ["e523a8253e3407bdd608f5d40d432885517349ae744a47ecf172b7fe20f7dd7d","","holds"],
- "issuer-sheets.json": ["ed56a0c982eb60bf8f0a5d5cc35c4cb6aba254e7ed6a9c821a96da1d17ad8fa7","","issuer"],
+ "issuer-sheets.json": ["24831cefad1dd9d03d682706c141af3255adebf553cb800087da240eb795adc6","","issuer"],
  "west-index.json": [
   "e8da004743f69e7768baea4f96ead06ad66dad5c9b96e1938a18153e7c2f19fc",
   "CAWAOR",
@@ -1460,7 +1460,7 @@
       '<p data-caption></p><p>Partial index. Check the edition and issuing authority before use. A drawing may cover installation or support. CAD summaries can flag conflicts. Every file remains on hold for sign use until native inspection and rights review.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px">'+
       '<label>Drawing issuer<select data-agency></select></label>'+
-      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Reference</option></select></label>'+
+      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Reference</option></select></label>'+
       '<label>Exact code<input data-code type="text" placeholder="Include suffixes"></label>'+
       '<label>Title or keyword<input data-title type="search"></label></div>'+
       '<p role="status"></p><button type="button" data-retry hidden>Retry issuer files</button> '+
@@ -1515,7 +1515,7 @@
         target.searchParams.set('drawingArea',area);
         const variant=r.variants?.find(v=>norm(v)===norm(code.value));
         target.searchParams.set('drawingCode',variant||r.code.split(' (')[0].trim());
-        if(!variant&&!r.variants?.length)target.searchParams.set('drawingCode',r.code);
+        if(!variant&&!r.variants?.length)target.searchParams.set('drawingCode',r.commodity||r.code);
         target.hash='pj-drawings';
         card.append(' · ',link(label+' issuer records',target.pathname+target.search+target.hash));
         }
@@ -1546,7 +1546,7 @@
       }
       return card;
     }
-    const hasCode=(r,key)=>[...(r.variants?.length?[r.code.split(' (')[0],...r.variants]:String(r.code||'').split(','))].some(c=>norm(c)===key);
+    const hasCode=(r,key)=>(r.commodity&&norm(r.commodity)===key)||[...(r.variants?.length?[r.code.split(' (')[0],...r.variants]:String(r.code||'').split(','))].some(c=>norm(c)===key);
     function paint(reset=true){
       if(reset)limit=20;
       const key=norm(code.value),terms=norm(title.value).split(/\s+/).filter(Boolean);
@@ -1615,10 +1615,11 @@
     const key=value=>String(value||'').trim().toUpperCase();
     for(const r of records){
       const codes=r.variants?.length?[r.code.split(' (')[0],...r.variants]:String(r.code||'').split(',');
+      if(r.commodity)codes.push(r.commodity);
       for(const c of new Set(codes.map(key).filter(Boolean))){
         if(!index.has(c))index.set(c,[]);
         index.get(c).push({agency:r.agency,code:r.code,title:r.title,category:r.category,
-          sheet:r.sheet,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,schedule:r.schedule,
+          sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,schedule:r.schedule,
           source:r.url,original:r.cadSource,warning:r.warning||r.referenceHold||r.contextNote});
       }
     }

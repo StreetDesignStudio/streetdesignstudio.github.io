@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "533ea1af4c91fb057546f5ff9a3056466dc77fd5",
-  "purpose": "Show TxDOT sheet dimensions and mount distinctions, DDOT rule citations and Arizona supplement editions.",
+  "purpose": "Show TxDOT sheet dimensions and mount distinctions, DDOT rule citations Arizona supplement editions and FDOT commodity dimensions.",
   "operations": [
     {
       "type": "copy_public",
@@ -20,31 +20,31 @@
   "changes": {
     "public/js/issuer-drawings.js": {
       "before": "3ec7e6fcac14a879689f366cc16979d3b79091bc49d69225b3efa8e87a46f209",
-      "after": "03bbfd17c1df8bb820e6076a46de28c476fdbe0f3e1e3f3acdec356a62667920"
+      "after": "70138c8f49cf89e3994c8775d0f430f3e28ed8be83e04450e0384bafe026bc96"
     },
     "public/js/issuer-sheets.json": {
       "before": "0176754e6c9f9b3babfb77c3579ae6a0333f580a34c54ab0597adf92ef502312",
-      "after": "ed56a0c982eb60bf8f0a5d5cc35c4cb6aba254e7ed6a9c821a96da1d17ad8fa7"
+      "after": "24831cefad1dd9d03d682706c141af3255adebf553cb800087da240eb795adc6"
     },
     "public/js/library.js": {
       "before": "2d9b53c915559c1c82ae7b9874d9053548c70d7749eee8afde4b208d15c084a3",
-      "after": "b3cd2c231add33ea88306772262501de09ca3ffae52332e0703375f66c7a63db"
+      "after": "443f647a43d90786bbd6a4c2f6e36787c780797d73f7624e0dd72f7f461c638e"
     },
     "public/engineering/index.html": {
       "before": "c9fe5f49c6d41d2f5655e2c63280949eca48427e0781b6dd48b331b58b3bea39",
-      "after": "1de850f99fb646430648b348438d518ab0fd36114442a261364533c3a984b448"
+      "after": "8fcd3674bb24c41c3be480e259e3df6ebc17240fbd73f4ae47b326d604652be0"
     },
     "data/reference/tx-schedule-patches.json": {
       "before": null,
-      "after": "2dbd5febd436ef6116cefbdfbd884268ac1b12cd04661b17f7daa2ccc13ce939"
+      "after": "7167f6bb3df96c5045be7d51e479ccb49fb7c5f00bb40b89f6428962a5fb8935"
     },
     "pipeline/test_library_shell.mjs": {
       "before": "d2d0304825e11e8fc527ff6b21118d7722cfb4b548e87db2b214b1938880337d",
-      "after": "acdcd2ab39c8878fb14a090fe1e73beafc6c61514769399c8f8ace07dc345499"
+      "after": "253015905e39cd54d8302b1d7ae8013f600980fcbebd994849b948fed1deae9d"
     },
     "data/phase123/acceptance.json": {
       "before": "ac7a3342ab19c18b3de8eca82d7d4b7415f37221971f6c3cd48034043bc343d0",
-      "after": "b36775ba9655e1ef1bdd672331950d083b140ba262a784b75785069620e6ee4d"
+      "after": "6e5ac16d1f35bc4585155d81847b265043310015fcd973be5373e9dbc24f42eb"
     },
     "pipeline/phase123.cjs": {
       "before": "205b5765b085e063fd525b40548b28bdf8e2b64df3c5bcec8b8348854abfcc57",
@@ -63,5 +63,5 @@
       "after": "$manifest"
     }
   },
-  "checksum": "d4b37f8da96de9474b5fbb7bad46cd230b66dfd7462f2adfc1eb94f04d47ac21"
+  "checksum": "c5f32440a71df95d3e5337085d5472743617de08918fd4510ae565b5b9c3b52e"
 }

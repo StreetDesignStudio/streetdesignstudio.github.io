@@ -166,6 +166,15 @@ try{
     await issuerReady();
     assert.equal(await drawings.locator('[data-agency] option[value=WSDOT]').count(),0);
     assert.equal(await drawings.locator('[data-list] a[href$=".dwg" i]').count(),0);
+    if(area==='FL'){
+      await drawings.locator('[data-code]').fill('802-002');
+      assert.match(await resultText(),/listed size 30 in/);
+      assert.match(await resultText(),/needs visual review/);
+      await drawings.locator('[data-code]').fill('R2-1');
+      assert.match(await resultText(),/Speed Limit 45/);
+      assert.match(await resultText(),/802-554/);
+      await drawings.locator('[data-code]').fill('');
+    }
     if(area==='DC'){
       await drawings.locator('[data-code]').fill('18-2100');
       assert.match(await resultText(),/18 DCMR §2100/);
