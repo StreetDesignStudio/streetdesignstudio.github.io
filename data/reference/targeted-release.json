@@ -1,19 +1,12 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "22b2b5cebb2c028cd3dade8348eaa20d9501ff64",
-  "purpose": "Find all 63 LADOT MPP 531 drawings by design task, field terminology or code. Carry forward the merged RCURVE fix from #268.",
+  "baseline_commit": "70a0c124151f188f392e1366aab3aa787381ddbc",
+  "purpose": "Find all 63 LADOT MPP 531 drawings by design task, field terminology or code.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/cad/autolisp/library/data/curated-ui.json",
-        "public/cad/autolisp/library/hosted/sds/striping-curbs/RCURVE.lsp",
-        "public/cad/autolisp/library/zips/sds-striping-curbs.zip",
-        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
-        "public/downloads/autolisp/EASYCREATE.lsp",
-        "public/downloads/autolisp/EASYCREATE.zip",
-        "public/downloads/autolisp/commands/RCURVE.lsp",
         "public/js/jurisdiction.js",
         "public/js/reference-tools.js",
         "public/js/search.js",
@@ -31,11 +24,11 @@
   "changes": {
     "data/reference/ladot-mpp-531-search.json": {
       "before": null,
-      "after": "10e04a53e8d6e92408add3c16a114dc22594ba52037d76a7fa0c0145db0a73f0"
+      "after": "71c9b3fe500fbfefe295aa23a7b24898553e525d3548ea149200ccf961f462fe"
     },
     "data/reference/pagefind-release.json": {
       "before": "5071a34c9d758267b10d52f160080ef5bc261caa3621002b9a850f6f29d38f74",
-      "after": "03a5ad99c4d1ef0f6970fd415d9180e9b3b0afe7a536b42a1d7089ba3622f64a"
+      "after": "88160713dd4e2ecfeb2280f75cd8f1575a9c916dfe3ca107ea29f78e0830572e"
     },
     "data/reference/targeted-release.json": {
       "before": "5eb5fd2d2f8b5729f06dfef508e0988120847132dd7856bbad4d1473dec8d4ab",
@@ -75,39 +68,11 @@
     },
     "pipeline/test_ladot_search.mjs": {
       "before": null,
-      "after": "6ce2f6066a8f55094dfe5cb5c11434015bae5c4e1bfa4d8396d1ccaf163febfa"
+      "after": "3ad24210fb80e3d3b258329748243a22e14d06e76b43724036092ff7a72e874b"
     },
     "pipeline/test_targeted_publish.py": {
       "before": "e844fe1d451b9262d5080f251dd31c14aeae5272bcf7ab6d48238777fb4552de",
-      "after": "e1c7a126e44098a616041223cfb166a9c0bd9f3bddf5f5bf4a05c53e93087482"
-    },
-    "public/cad/autolisp/library/data/curated-ui.json": {
-      "before": "40735b232a3c5eda10cd708d5b73e85c76f30e82f046577412e60aa739c2af9b",
-      "after": "d62cf9f3d5d8bfc186f18c8d0351f6213d75bac280ad29ccef62cd0e4f335052"
-    },
-    "public/cad/autolisp/library/hosted/sds/striping-curbs/RCURVE.lsp": {
-      "before": "9cf71b03ed72e7a87effbaf71e333977ccff67704cc12b93f82a7e461b545bd0",
-      "after": "72571bb66e82d396467db6d1d8988e3cedce99864fe177a31696ef84b46fcc45"
-    },
-    "public/cad/autolisp/library/zips/sds-striping-curbs.zip": {
-      "before": "cc2149861e792ac8528069672f4139c88ebb7b319de368b3af9400aab41b07ed",
-      "after": "4e15683e00db94761c5678dfd33ff6d591333544a4a43563ead5de3bfbb7b997"
-    },
-    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
-      "before": "53da51c8b9dfd44f20c08e35499e72d8f1c827f1dcca6fa07febdcef79d573c4",
-      "after": "6a46d00f2802e185778655f389cf5cb3d219612ffb8d40087355755c591d2a18"
-    },
-    "public/downloads/autolisp/EASYCREATE.lsp": {
-      "before": "47dd9db81f002d1a4899fcb02b6c43fb0e8314870b6a6529fa43d3e5cd9e2b8d",
-      "after": "e16923bb46c011305891419f24c5394081db336d6e7f5c2d6dd837ae22d2958d"
-    },
-    "public/downloads/autolisp/EASYCREATE.zip": {
-      "before": "b012642f9269460165a24963bea2a08a87b674238fb04936bd24024463096be4",
-      "after": "ce7944275f63cc2d992a4b295ac3fae81a08c1afd77b9262ea9a0d4b3b1e65cc"
-    },
-    "public/downloads/autolisp/commands/RCURVE.lsp": {
-      "before": "9cf71b03ed72e7a87effbaf71e333977ccff67704cc12b93f82a7e461b545bd0",
-      "after": "72571bb66e82d396467db6d1d8988e3cedce99864fe177a31696ef84b46fcc45"
+      "after": "bd8725b5d99922eb40bd3bcffc61470e1f42bc3da52e59892e424346714e23c2"
     },
     "public/js/jurisdiction.js": {
       "before": "80051102d44b3a6b2099230e552b2b88656bac5505638ebfef4d6692857a580d",
@@ -119,12 +84,12 @@
     },
     "public/js/search.js": {
       "before": "964f687185bba9d21e4408c4906b44a34f88fbe54f8ce0b550d3f58e51d00e53",
-      "after": "f4bba18657018534a440d086d5f53b3ea25ab10e1f766484ed8e98798d052ddd"
+      "after": "600e66878030df0e653b0f9117ad9e875e9be86e4fb6362b443dd0cf30264f35"
     },
     "public/js/site.js": {
       "before": "3c50823d861edb73524b36191a76d4c3b6d7a1322c112084f7170e7a6e45c492",
       "after": "8654aec1dc07465c0a5afc8367a34e49ff682067a459b1143b9b61b3cb547edd"
     }
   },
-  "checksum": "7d9b018a3070c34c9175e007c8fe934e19ef0ecd65a92723c9513eb60f88950d"
+  "checksum": "b8857513f49ec68f56f28f9d3ba1e91a86301e086eed256c6972338d95c41351"
 }

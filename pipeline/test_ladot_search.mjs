@@ -91,7 +91,11 @@ const tasks={
   'chevrons around curves':'501.0','when to use chevrons':'501.0',
   'how long is a lane drop taper':'485.0','where to put a stop line':'493.0',
   'turn lane arrows':'456.0','crosswalk detail':'481.1','bus island':'523.0',
-  'how many arrows in a turn lane':'456.0','how wide is a crosswalk':'490.0'
+  'how many arrows in a turn lane':'456.0','how wide is a crosswalk':'490.0',
+  'residential block parties':'519.0','small traffic circle':'524.0',
+  'pedestrian barrier at intersection':'454.2','sign post offset from curb':'452.0',
+  'high visibility crosswalk stripes':'481.1','stop pavement legend':'517.0',
+  'lane extensions through intersection':'405.0'
 };
 for(const lookup of [global,local]){
   for(const [query,code] of Object.entries(tasks))await first(lookup,query,route('S-'+code));

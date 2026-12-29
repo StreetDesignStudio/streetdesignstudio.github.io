@@ -103,6 +103,7 @@
   const drawingTerms = {chevrons:'chevron',bends:'bend',turns:'turn',arrows:'arrow',
     pockets:'pocket',islands:'island',bars:'bar',stalls:'stall',spaces:'space',
     signs:'sign',signing:'sign',signage:'sign',humps:'hump',bulbs:'bulb',posts:'post',
+    parties:'party',stripes:'stripe',circles:'circle',crossings:'crossing',barriers:'barrier',
     intersections:'intersection',extensions:'extension',setbacks:'setback',long:'length',lengths:'length',put:'placement',place:'placement',around:'on'};
   const drawingFiller=new Set(['where','when','find','need','needed','use','on','at','in','my','you','ladot','detail','details']);
   function drawingWords(value) {
@@ -294,7 +295,8 @@
     const qualified = partial && (/\(/.test(query) || id.endsWith('CA'));
     const natural = !/\d/.test(query) && !signCode, intentWords = natural ? taskWords(query) : [];
     const intent = natural ? taskKey(query) : '';
-    const wantDrawing = /\b(?:dwgs?|cad|blocks?)\b/i.test(query);
+    // A block party is a street closure, even in the CAD-enabled library.
+    const wantDrawing = /\b(?:dwgs?|cad|blocks?)\b/i.test(query.replace(/\bblock[ -]part(?:y|ies)\b/ig,''));
     const signPhrase = natural && (scope === 'Signs' || wantDrawing || /\bsigns?\b/i.test(query))
       ? intentWords.filter(w=>!['sign','cad','block','download'].includes(w)).join(' ') : '';
     const priority = {'CA MUTCD': 6, LADOT: 5, Caltrans: 5, 'LA BOE': 4};

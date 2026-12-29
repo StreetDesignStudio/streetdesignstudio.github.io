@@ -298,7 +298,8 @@
       "cat tracks through intersection",
       "how to stripe a double left turn",
       "where to start cat tracks",
-      "dotted line spacing through intersection"
+      "dotted line spacing through intersection",
+      "lane extensions through intersection"
     ]
   },
   "S-410.4.1": {
@@ -733,7 +734,9 @@
       "sign mounting height above sidewalk",
       "how high to mount signs",
       "how deep to set a sign post",
-      "traffic sign mounting height"
+      "traffic sign mounting height",
+      "sign post offset from curb",
+      "curb offset for parking signs"
     ]
   },
   "S-454.2": {
@@ -761,7 +764,9 @@
       "post anchorage detail",
       "sidewalk base plate",
       "expansion anchors",
-      "barricade curb setback"
+      "barricade curb setback",
+      "pedestrian barrier at intersection",
+      "pedestrian fencing at closed crossings"
     ]
   },
   "S-456.0": {
@@ -938,7 +943,8 @@
       "how far apart are crosswalk bars",
       "how wide are crosswalk bars",
       "how to stripe a continental crosswalk",
-      "ladder crosswalk bar spacing"
+      "ladder crosswalk bar spacing",
+      "high visibility crosswalk stripes"
     ]
   },
   "S-483.0": {
@@ -1824,7 +1830,8 @@
       "stop legend setback",
       "shark teeth dimensions",
       "school xing marking",
-      "SLOW SCHOOL XING distance"
+      "SLOW SCHOOL XING distance",
+      "STOP pavement legend"
     ]
   },
   "S-518.0": {
@@ -1873,7 +1880,8 @@
       "R11-2 road closed",
       "block party fire lane",
       "Bureau of Street Services barricades",
-      "temporary parking signs"
+      "temporary parking signs",
+      "residential block party"
     ]
   },
   "S-520.0": {
@@ -2018,7 +2026,9 @@
       "W2-6",
       "mini-roundabouts",
       "mini traffic circle",
-      "mini roundabout design"
+      "mini roundabout design",
+      "small traffic circle",
+      "neighborhood roundabout"
     ]
   },
   "S-525.0": {
