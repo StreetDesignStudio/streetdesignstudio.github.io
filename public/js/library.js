@@ -404,6 +404,1814 @@
       if(wording.has(text)){node.textContent=wording.get(text);if(!wording.get(text))node.classList.add('lib-blank');}
     }
   }
+
+// Jurisdiction-specific records shared by the library, search and project workbench.
+  const projectData = {
+ "names": {
+  "CA": "California",
+  "WA": "Washington",
+  "OR": "Oregon",
+  "CO": "Colorado",
+  "FL": "Florida",
+  "AZ": "Arizona",
+  "ID": "Idaho",
+  "TX": "Texas",
+  "UT": "Utah",
+  "DC": "District of Columbia"
+ },
+ "topics": [
+  "Road authority",
+  "Manuals",
+  "Drawings",
+  "Signs",
+  "Markings",
+  "CAD",
+  "Calculations",
+  "Transit"
+ ],
+ "offices": [
+  [
+   "CA",
+   "Los Angeles"
+  ],
+  [
+   "CA",
+   "Long Beach"
+  ],
+  [
+   "CA",
+   "Irvine"
+  ],
+  [
+   "CA",
+   "Riverside"
+  ],
+  [
+   "CA",
+   "San Diego"
+  ],
+  [
+   "CA",
+   "Oakland"
+  ],
+  [
+   "CA",
+   "San Francisco"
+  ],
+  [
+   "CA",
+   "San José"
+  ],
+  [
+   "CA",
+   "Walnut Creek"
+  ],
+  [
+   "CA",
+   "Petaluma"
+  ],
+  [
+   "CA",
+   "Roseville"
+  ],
+  [
+   "CA",
+   "Sacramento"
+  ],
+  [
+   "CA",
+   "Stockton"
+  ],
+  [
+   "WA",
+   "Seattle"
+  ],
+  [
+   "WA",
+   "Tacoma"
+  ],
+  [
+   "OR",
+   "Portland"
+  ],
+  [
+   "CO",
+   "Denver"
+  ],
+  [
+   "CO",
+   "Boulder"
+  ],
+  [
+   "FL",
+   "Orlando"
+  ],
+  [
+   "FL",
+   "Tampa"
+  ],
+  [
+   "AZ",
+   "Tempe"
+  ],
+  [
+   "ID",
+   "Boise"
+  ],
+  [
+   "TX",
+   "Dallas"
+  ],
+  [
+   "UT",
+   "Salt Lake City"
+  ],
+  [
+   "DC",
+   "Washington"
+  ]
+ ],
+ "sources": {
+  "CA": [
+   [
+    "LADOT",
+    "Traffic signs and striping",
+    "/regions/ladot/"
+   ],
+   [
+    "BOE",
+    "Street Design Manual",
+    "/boe/street-design/"
+   ],
+   [
+    "LA Metro",
+    "Transit service policy · 2025 · p31",
+    "https://busstophub.metro.net/wp-content/uploads/2025/10/TSP-2025-Adopted-7-17-2025.pdf#page=31"
+   ],
+   [
+    "Caltrans",
+    "Browse agency collection · CA",
+    "/guides/?west=1&state=CA&agency=Caltrans"
+   ],
+   [
+    "City",
+    "302 · Bike lane markings",
+    "/long-beach/standard-plans/#lb-302"
+   ],
+   [
+    "City",
+    "308 · Traffic striping and arrow markings",
+    "/long-beach/standard-plans/#lb-308"
+   ],
+   [
+    "City",
+    "312 · Parking lot",
+    "https://longbeach.gov/globalassets/pw/media-library/documents/resources/engineering/standard-plans/300-traffic-striping-pavement-markers-and-traffic-control/parking-lot-striping--marking-and-signing"
+   ],
+   [
+    "Irvine",
+    "101.4 · Street design · p11",
+    "/regions/irvine/e30fd272b2c0/#p-11"
+   ],
+   [
+    "Orange County CA",
+    "1115 · Curb ramp · p199",
+    "/regions/orange-county-public-works/295a58ce17d9/#p-199"
+   ],
+   [
+    "OCTA",
+    "Bus stop safety and design · p6",
+    "https://www.octa.net/pdf/Bus%20Stop%20Safety%20and%20Design%20Guidelines.pdf#page=6"
+   ],
+   [
+    "City",
+    "303-5 · p58",
+    "/regions/city-of-riverside/a796eca97cad/#p-58"
+   ],
+   [
+    "County",
+    "207 · Residential driveway · Ordinance 461.11 · p85",
+    "/regions/riverside-county/d089ee2c439b/#p-85"
+   ],
+   [
+    "City",
+    "G-15 · 2021 · p223",
+    "/regions/city-of-san-diego/810374993c6e/#p-223"
+   ],
+   [
+    "Regional",
+    "Section G · Driveway approaches and alley aprons · p15",
+    "/regions/san-diego-regional-standards/b60a6a9bdd01/#p-15"
+   ],
+   [
+    "MTS",
+    "Designing for transit · §4 · 2018",
+    "https://www.sdmts.com/sites/default/files/attachments/mts_designingfortransit_2018-02-02web.pdf#page=62"
+   ],
+   [
+    "SANDAG",
+    "Regional plan · 2021 Appendix L · historical",
+    "https://www.sandag.org/-/media/SANDAG/Documents/PDF/regional-plan/2021-regional-plan/final-2021-regional-plan-appendix-l-2021-05-01.pdf#page=138"
+   ],
+   [
+    "Oakland",
+    "GI-8 · p13",
+    "https://www.oaklandca.gov/files/assets/city/v/1/public-works/documents/watershed/app-f-gsi-details_10242025_final.pdf#page=13"
+   ],
+   [
+    "Oakland",
+    "Original DWG archive and inspection",
+    "/guides/?west=1&state=CA&agency=Oakland&q=GI-8"
+   ],
+   [
+    "AC Transit",
+    "Browse agency collection · CA",
+    "/guides/?west=1&state=CA&agency=AC%20Transit"
+   ],
+   [
+    "Alameda County",
+    "Browse agency collection · CA",
+    "/guides/?west=1&state=CA&agency=Alameda%20County"
+   ],
+   [
+    "SFMTA",
+    "Striping diagrams",
+    "https://www.sfmta.com/Striping"
+   ],
+   [
+    "SFMTA",
+    "Blue Book · temporary controls",
+    "https://www.sfmta.com/reports/construction-regulations-blue-book"
+   ],
+   [
+    "City",
+    "E-01C · 1 of 2",
+    "https://www.sanjoseca.gov/home/showpublisheddocument/36595/639039081577370000"
+   ],
+   [
+    "City",
+    "E-01D · 2 of 2 · 20 Apr 2017",
+    "https://www.sanjoseca.gov/home/showpublisheddocument/36597/638947500443400000"
+   ],
+   [
+    "Santa Clara Valley Transportation Authority",
+    "Browse agency collection · CA",
+    "/guides/?west=1&state=CA&agency=Santa%20Clara%20Valley%20Transportation%20Authority"
+   ],
+   [
+    "Santa Clara County",
+    "Browse agency collection · CA",
+    "/guides/?west=1&state=CA&agency=Santa%20Clara%20County"
+   ],
+   [
+    "City",
+    "CC-7 / CC-8 · two sheets each",
+    "https://www.walnutcreekca.gov/Home/ShowDocument?id=934"
+   ],
+   [
+    "Contra Costa County",
+    "Browse agency collection · CA",
+    "/guides/?west=1&state=CA&agency=Contra%20Costa%20County"
+   ],
+   [
+    "City",
+    "201.3 · p6",
+    "https://storage.googleapis.com/proudcity/petalumaca/2024/06/Street-standards-series-200.pdf#page=6"
+   ],
+   [
+    "City",
+    "Signing and marking note · p3",
+    "https://storage.googleapis.com/proudcity/petalumaca/2024/06/Street-standards-series-200.pdf#page=3"
+   ],
+   [
+    "Sonoma County",
+    "Browse agency collection · CA",
+    "/guides/?west=1&state=CA&agency=Sonoma%20County"
+   ],
+   [
+    "City",
+    "2026 standards and updates",
+    "https://www.roseville.ca.gov/development_services/engineering_land_development/construction_management_inspection/design_construction_standards.php"
+   ],
+   [
+    "City",
+    "Section 15 · p12",
+    "https://www.cityofsacramento.gov/content/dam/portal/dou/utilities/development-standards/Section%2015%20Street%20Design%20Standards.pdf#page=12"
+   ],
+   [
+    "City",
+    "Section 15 · p17",
+    "https://www.cityofsacramento.gov/content/dam/portal/dou/utilities/development-standards/Section%2015%20Street%20Design%20Standards.pdf#page=17"
+   ],
+   [
+    "SacRT",
+    "Bus and light rail design · 2023 · check adoption",
+    "https://www.sacrt.com/wp-content/uploads/SacRT-Bus-Light-Rail-Design-Guidelines-2023-03.pdf#page=30"
+   ],
+   [
+    "City",
+    "Improvement plan checklist · p1",
+    "https://cms3.revize.com/revize/stockton/Documents/Business/Planning%20%26%20Engineering/Transportation/E_ImprovementPlanChecklist.pdf#page=1"
+   ],
+   [
+    "Caltrans",
+    "CA MUTCD 2026 · effective 18 Jan",
+    "https://dot.ca.gov/programs/safety-programs/camutcd"
+   ],
+   [
+    "Sacramento",
+    "Section 15 amendment process · review status",
+    "https://www.cityofsacramento.gov/public-works/mobility-and-sustainability/transportation-planning/current_transportation_planning_efforts/street_design_standards_amendment"
+   ],
+   [
+    "Long Beach",
+    "308 · original sheet · 2019",
+    "/figs/long-beach/standard-plans/lb-308.webp"
+   ],
+   [
+    "Caltrans",
+    "CA MUTCD 2014 Revision 9",
+    "https://dot.ca.gov/programs/safety-programs/camutcd/camutcd-2014"
+   ],
+   [
+    "Caltrans",
+    "LA28 Supplement to CA MUTCD 2026 (PDF)",
+    "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-la28-supplement.pdf"
+   ]
+  ],
+  "WA": [
+   [
+    "City",
+    "525 · 2026 · p259",
+    "https://www.seattle.gov/documents/Departments/SPU/Construction-Resources/standards-guidelines/specifications-plans/2026-Standard-Plans.pdf#page=259"
+   ],
+   [
+    "City",
+    "525 · 2023 archive · p251",
+    "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=251"
+   ],
+   [
+    "City",
+    "Historical CAD inspection",
+    "/guides/?west=1&state=WA&q=525"
+   ],
+   [
+    "WSDOT",
+    "Browse agency collection · WA",
+    "/guides/?west=1&state=WA&agency=WSDOT"
+   ],
+   [
+    "King County",
+    "Browse agency collection · WA",
+    "/guides/?west=1&state=WA&agency=King%20County"
+   ],
+   [
+    "King County Metro",
+    "Browse agency collection · WA",
+    "/guides/?west=1&state=WA&agency=King%20County%20Metro"
+   ],
+   [
+    "Sound Transit",
+    "Browse agency collection · WA",
+    "/guides/?west=1&state=WA&agency=Sound%20Transit"
+   ],
+   [
+    "Seattle Department of Transportation (SDOT)",
+    "Browse agency collection · WA",
+    "/guides/?west=1&state=WA&agency=Seattle%20Department%20of%20Transportation%20(SDOT)"
+   ],
+   [
+    "Tacoma",
+    "SU-34 · 11 Apr 2024",
+    "https://cms.tacoma.gov/PublicWorks/Engineering/DesignManual/Plans/SU-34,%2004112024.pdf"
+   ],
+   [
+    "Pierce County",
+    "Section G",
+    "https://www.piercecountywa.gov/6523/Section-G"
+   ],
+   [
+    "Pierce Transit",
+    "Bus stop manual · 2025 · §1",
+    "https://piercetransit.org/wp-content/uploads/public-documents/Transit-Related/2025-Bus-Stop-Manual-v3.pdf#page=4"
+   ],
+   [
+    "WSDOT",
+    "11th edition adoption · 27 Oct 2025",
+    "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/manual-uniform-traffic-control-devices-mutcd"
+   ],
+   [
+    "WSDOT",
+    "Traffic Manual · M 51-02",
+    "https://wsdot.wa.gov/publications/manuals/fulltext/M51-02/Traffic.pdf#page=15"
+   ],
+   [
+    "Striping",
+    "WSDOT M-20.10-04 · broken lane line",
+    "https://wsdot.wa.gov/publications/fulltext/Standards/english/PDF/m20.10-04_e.pdf#page=1"
+   ],
+   [
+    "WSDOT",
+    "Current WAC modifications list",
+    "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95"
+   ]
+  ],
+  "OR": [
+   [
+    "PBOT",
+    "P-548 · original",
+    "https://www.portland.gov/transportation/engineering/documents/p-548/download"
+   ],
+   [
+    "PBOT",
+    "P-548 · report · 4 pages",
+    "https://www.portland.gov/transportation/engineering/documents/standard-drawing-report-p-548/download"
+   ],
+   [
+    "PBOT",
+    "Drawing register",
+    "https://www.portland.gov/transportation/engineering/standard-details-and-drawings"
+   ],
+   [
+    "TriMet",
+    "Bus stop guidelines · p5",
+    "https://trimet.org/pdfs/publications/bus-stop-guidelines.pdf#page=5"
+   ],
+   [
+    "ODOT",
+    "Browse agency collection · OR",
+    "/guides/?west=1&state=OR&agency=ODOT"
+   ],
+   [
+    "City of Beaverton",
+    "Browse agency collection · OR",
+    "/guides/?west=1&state=OR&agency=City%20of%20Beaverton"
+   ],
+   [
+    "Portland Bureau of Environmental Services",
+    "Browse agency collection · OR",
+    "/guides/?west=1&state=OR&agency=Portland%20Bureau%20of%20Environmental%20Services"
+   ],
+   [
+    "ODOT",
+    "11th edition R1 + Oregon supplement · 1 Jun 2026",
+    "https://www.oregon.gov/odot/Engineering/Pages/MUTCD.aspx"
+   ],
+   [
+    "ODOT",
+    "DOD 1-2026 administrative order",
+    "https://www.oregon.gov/odot/Get-Involved/OAR%20folders/2025-AONs/DOD_1-2026.pdf#page=1"
+   ],
+   [
+    "Washington County",
+    "CAD and drawing search",
+    "/guides/?west=1&state=OR&agency=Washington%20County"
+   ],
+   [
+    "BES",
+    "SW-302 · original DWG · 1,434,509 bytes",
+    "https://www.portland.gov/bes/stormwater/documents/sw-302-planter-parking-25ft-step-out-dwg/download"
+   ],
+   [
+    "Striping",
+    "ODOT TM500B · WB · July 2026",
+    "https://www.oregon.gov/odot/engineering/202607/TM500B.pdf#page=1"
+   ],
+   [
+    "ODOT",
+    "Oregon Supplement to the MUTCD 11th Edition Revision 1",
+    "https://www.oregon.gov/odot/Get-Involved/OTCDC/MUTCD11R1-OR-Supplement.pdf"
+   ],
+   [
+    "ODOT",
+    "Oregon Temporary Traffic Control Handbook",
+    "https://www.oregon.gov/odot/Engineering/pages/ottch.aspx"
+   ],
+   [
+    "PBOT",
+    "P-400 · Sign Placement",
+    "https://www.portland.gov/transportation/engineering/documents/p-400-0/download"
+   ],
+   [
+    "PBOT",
+    "P-434 · Pavement Markings Standard Detail Blocks Lane Lines and Parking",
+    "https://www.portland.gov/transportation/engineering/documents/p-434/download"
+   ]
+  ],
+  "CO": [
+   [
+    "Denver DOTI",
+    "Transportation details · May 2026 · p5",
+    "https://denvergov.org/files/assets/public/v/1/doti/documents/permits/row/dpw-transportation-standards-details-may-2026.pdf#page=5",
+    "Access unconfirmed"
+   ],
+   [
+    "CDOT",
+    "Highway Data Explorer",
+    "https://dtdapps.codot.gov/otis/HighwayData"
+   ],
+   [
+    "CDOT",
+    "CDOT M standards",
+    "https://www.codot.gov/business/designsupport/mstandards/m-standards-plans-and-details"
+   ],
+   [
+    "CDOT",
+    "S standards",
+    "https://www.codot.gov/safety/traffic-safety/design/s-standards"
+   ],
+   [
+    "CDOT",
+    "Colorado MUTCD adoption resolution",
+    "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf#page=1"
+   ],
+   [
+    "CDOT",
+    "CDOT’s Colfax project",
+    "https://www.codot.gov/news/2017-news/december/cdot-completes-colfax-resurfacing-and-pedestrian-improvements-project"
+   ],
+   [
+    "RTD",
+    "§1.11.0 · 2016 reference",
+    "https://cdn.rtd-denver.com/image/upload/v1694642682/RTD%20Web/Doing%20Business/Construction%20Engineering/Bus-Infrastructure-Design-Guidelines-and-Criteria-2016_cwyq9j.pdf#page=37"
+   ],
+   [
+    "Boulder",
+    "city drawing 2.04b",
+    "https://bouldercolorado.gov/media/13467/download?inline=#page=1"
+   ],
+   [
+    "Boulder",
+    "Chapter 11",
+    "https://bouldercolorado.gov/design-and-construction-standards-and-related-files"
+   ],
+   [
+    "Boulder",
+    "Boulder Revised Code §7-6-21",
+    "https://library.municode.com/co/boulder/codes/municipal_code?nodeId=TIT7VEPEPA_CH6PAIN",
+    "Access unconfirmed"
+   ],
+   [
+    "Boulder County",
+    "Boulder County standards",
+    "https://assets.bouldercounty.gov/wp-content/uploads/2019/10/multimodaltransstds_bookmarked.pdf#page=91"
+   ],
+   [
+    "Policy context",
+    "curbside implementation guide",
+    "https://www.fehrandpeers.com/wp-content/uploads/2025/04/Final-Boulder-Curbside-Implementation-Guidebook_062823-1.pdf#page=31",
+    "Access unconfirmed"
+   ],
+   [
+    "CDOT",
+    "Download the 2026 M Standards Book",
+    "https://oitco.hylandcloud.com/cdotrmpop/docpop/docpop.aspx?docid=65112550"
+   ],
+   [
+    "CDOT",
+    "Download the 2019 M Standards Book",
+    "https://www.codot.gov/business/designsupport/mstandards/assets/2019-m-standard-files/web-2019-m-standards-originals-ada-7-7-2026.pdf"
+   ],
+   [
+    "CDOT",
+    "Access the 2019 M Standard Plans by Section",
+    "https://www.codot.gov/business/designsupport/mstandards/2019-m-standard-plans-by-section"
+   ],
+   [
+    "CDOT",
+    "Download the 2019 M Standards Addenda",
+    "https://oitco.hylandcloud.com/cdotrmpop/docpop/docpop.aspx?docid=65004162"
+   ],
+   [
+    "CDOT",
+    "2026 · Download the 11x17 Sheet (DGN)",
+    "https://www.codot.gov/business/designsupport/mstandards/assets/standard-plans-list_july-2026_11x17_latest-version.dgn"
+   ],
+   [
+    "CDOT",
+    "2026 · Download the 11x17 Sheet (PDF)",
+    "https://oitco.hylandcloud.com/cdotrmpop/docpop/docpop.aspx?docid=65112538"
+   ],
+   [
+    "CDOT",
+    "2026 · Download the 8.5x11 Sheet (DGN)",
+    "https://www.codot.gov/business/designsupport/mstandards/assets/standard-plans-list_july-2026_8-5x11_latest-version.dgn"
+   ],
+   [
+    "CDOT",
+    "2026 · Download the 8.5x11 Sheet (PDF)",
+    "https://oitco.hylandcloud.com/cdotrmpop/docpop/docpop.aspx?docid=65112541"
+   ],
+   [
+    "CDOT",
+    "2019 · Download the 11x17 Sheet (DGN)",
+    "https://www.codot.gov/business/designsupport/mstandards/assets/2019-m-standard-files/2019-m-s-std-plans-list_w-stamp-box_2026-01-16-1.dgn"
+   ],
+   [
+    "CDOT",
+    "2019 · Download the 11x17 Sheet (PDF)",
+    "https://www.codot.gov/business/designsupport/mstandards/assets/2019-m-standard-files/2019-m-s-std-plans-list_w-stamp-box_2026-01-16.pdf"
+   ],
+   [
+    "CDOT",
+    "2019 · Download the 8.5x11 Sheet (DGN)",
+    "https://www.codot.gov/business/designsupport/mstandards/assets/2019-m-standard-files/2019_write-up_m-s-std-plans-list_w-stamp-box_2026-01-16.dgn"
+   ],
+   [
+    "CDOT",
+    "2019 · Download the 8.5x11 Sheet (PDF)",
+    "https://www.codot.gov/business/designsupport/mstandards/assets/2019-m-standard-files/2019_write-up_m-s-std-plans-list_w-stamp-box_2026-01-16-2.pdf"
+   ],
+   [
+    "Striping",
+    "CDOT S-627-1 · broken white · 4 in option",
+    "https://www.codot.gov/safety/traffic-safety/assets/s-standard-plans/2019/s-627-1/s-627-1_20230414.pdf#page=1"
+   ]
+  ],
+  "FL": [
+   [
+    "Orlando",
+    "Orlando’s fifth-edition engineering manual",
+    "https://www.orlando.gov/files/sharedassets/public/v/3/documents/engineering/platting/2026_engineeringstandardsmanual.pdf#page=69"
+   ],
+   [
+    "Orlando",
+    "5A on PDF page 7",
+    "https://www.orlando.gov/files/sharedassets/public/v/2/documents/engineering/standard-engineering-details/paving-and-drainage-details-pdf.pdf#page=7"
+   ],
+   [
+    "Orlando",
+    "5B on page 8",
+    "https://www.orlando.gov/files/sharedassets/public/v/2/documents/engineering/standard-engineering-details/paving-and-drainage-details-pdf.pdf#page=8"
+   ],
+   [
+    "Orlando",
+    "5C · CR-9 · PDF p9",
+    "https://www.orlando.gov/files/sharedassets/public/v/2/documents/engineering/standard-engineering-details/paving-and-drainage-details-pdf.pdf#page=9"
+   ],
+   [
+    "Orlando",
+    "city engineering documents",
+    "https://www.orlando.gov/Our-Government/Records-and-Documents/Engineering-Documents"
+   ],
+   [
+    "Orange County FL",
+    "Orange County engineering",
+    "https://newsroom.ocfl.net/directory/public-works-engineering-division/"
+   ],
+   [
+    "FDOT District 5",
+    "FY 2026–27 · 522-002 ramps and detectable warnings / 522-001 sidewalks",
+    "https://fdot.gov/design/standardplans/2027"
+   ],
+   [
+    "FDOT District 5",
+    "District Five",
+    "https://www.fdot.gov/info/moredot/districts/dist5.shtm"
+   ],
+   [
+    "FDOT District 5",
+    "FDOT’s MUTCD reference",
+    "https://fdot.gov/traffic/trafficservices/manual-on-uniform-traffic-control-devices"
+   ],
+   [
+    "FDOT District 5",
+    "FDOT GIS",
+    "https://www.fdot.gov/statistics/gis/"
+   ],
+   [
+    "LYNX",
+    "LYNX’s description of its stop guidelines",
+    "https://www.golynx.com/file/207703/FY26_annual-budget-book-updated-final.pdf#page=49"
+   ],
+   [
+    "Tampa",
+    "El Prado Boulevard signing plan, PDF page 9",
+    "https://www.tampa.gov/sites/default/files/bid/docs/24-c-00015-segment-1-plan-2.pdf#page=9"
+   ],
+   [
+    "Hillsborough County",
+    "Hillsborough technical manuals",
+    "https://hcfl.gov/government/cip-projects-and-resources/publications-and-technical-bulletins/ttm-for-subdivisions-and-site-development"
+   ],
+   [
+    "FDOT District 7",
+    "District Seven",
+    "https://www.fdot.gov/info/moredot/districts/dist7.shtm"
+   ],
+   [
+    "FDOT District 7",
+    "DGN listing",
+    "https://www.fdot.gov/design/standardplans/2027/Standard-Plans-FY2026-27CADD%28DGN-CEL%29"
+   ],
+   [
+    "HART",
+    "HART GSOP-0010",
+    "https://gohart.org/Style%20Library/goHART/pdfs/SOPS/operations_GSOP.pdf#page=199",
+    "Access unconfirmed"
+   ],
+   [
+    "FDOT",
+    "FY 2026–27 · 522-001",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/522-001.pdf?sfvrsn=a3e039ed_1"
+   ],
+   [
+    "FDOT",
+    "FY 2026–27 · 522-002",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/522-002.pdf?sfvrsn=d89fa765_1"
+   ],
+   [
+    "FDOT",
+    "FY 2026–27 · 522-003",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/522-003.pdf?sfvrsn=569417ea_1"
+   ],
+   [
+    "FDOT",
+    "FY 2026–27 · 700-010",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/700-010.pdf?sfvrsn=f2bf6d_2"
+   ],
+   [
+    "FDOT",
+    "FY 2026–27 · 711-001-1 · interim pavement markings",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/interim/711-001-1.pdf?sfvrsn=9bbe57b6_2"
+   ],
+   [
+    "Striping",
+    "2018 FDM · express-lane example only · verify 711-001-1",
+    "https://www.fdot.gov/docs/default-source/roadway/FDM/2018/2018FDMPart2Complete.pdf#page=115"
+   ]
+  ],
+  "AZ": [
+   [
+    "Tempe",
+    "Tempe engineering standards",
+    "https://www.tempe.gov/government/public-works/engineering/standards-details",
+    "Access unconfirmed"
+   ],
+   [
+    "Tempe",
+    "city criteria, item 35",
+    "https://www.tempe.gov/home/showpublisheddocument/108904/639118624155500000#page=49",
+    "Access unconfirmed"
+   ],
+   [
+    "Tempe",
+    "overlay boundary",
+    "https://www.tempe.gov/government/community-development/planning/maps",
+    "Access unconfirmed"
+   ],
+   [
+    "MAG",
+    "2026 MAG book",
+    "https://azmag.gov/Portals/0/Documents/MagContent/2026-MAG-Details-for-Public-Works-Construction.pdf?ver=OnhWKN-iqrurs-yqFJKLRg%3D%3D#page=1",
+    "Access unconfirmed"
+   ],
+   [
+    "Phoenix",
+    "Phoenix supplement updated March 2026",
+    "https://www.phoenix.gov/content/dam/phoenix/cityengineersite/documents/2024%20Supplements%20to%20MAG%202023%20Standard%20Specifications_March%202026%20Update.pdf#page=8"
+   ],
+   [
+    "ADOT",
+    "ADOT’s 2026 supplement and references",
+    "https://azdot.gov/business/engineering-and-construction/traffic/traffic-engineering-references"
+   ],
+   [
+    "ADOT",
+    "ADOT signing and marking drawings",
+    "https://azdot.gov/business/engineering-and-construction/traffic/signing-and-marking-standard-sms-drawings"
+   ],
+   [
+    "Valley Metro",
+    "Valley Metro",
+    "https://drupal.valleymetro.org/about/working-valley-metro/standards"
+   ],
+   [
+    "ADOT",
+    "Arizona supplement · 2026 · p2",
+    "https://azdot.gov/sites/default/files/2026-02/Arizona-Supplement-MUTCD.pdf#page=2"
+   ],
+   [
+    "Striping",
+    "ADOT M-17 · lane drop · 08/2020",
+    "https://apps.azdot.gov/files/Traffic/SigningMarking/current/m-17.pdf#page=1"
+   ],
+   [
+    "ADOT",
+    "Arizona Supplement to the Manual on Uniform Traffic Control Devices",
+    "https://azdot.gov/sites/default/files/2026-02/Arizona-Supplement-MUTCD.pdf"
+   ],
+   [
+    "ADOT",
+    "ADOT Temporary Traffic Control Design Guidelines",
+    "https://azdot.gov/sites/default/files/2025-05/TempTrafficCtrlDesignGuidelines.pdf"
+   ]
+  ],
+  "ID": [
+   [
+    "ACHD",
+    "ACHD traffic standards",
+    "https://www.achdidaho.org/projects/development-resources/traffic-standards",
+    "Access unconfirmed"
+   ],
+   [
+    "ITD",
+    "ITD HPMS ownership, layer 12",
+    "https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/MapServer/12"
+   ],
+   [
+    "ITD",
+    "ITD design resources",
+    "https://itd.idaho.gov/guide/design-traffic-resources/"
+   ],
+   [
+    "ITD",
+    "Idaho MUTCD",
+    "https://apps.itd.idaho.gov/Apps/Design/Idaho_MUTCD.pdf#page=80",
+    "Access unconfirmed"
+   ],
+   [
+    "ITD",
+    "ITD Traffic Manual p15",
+    "https://apps.itd.idaho.gov/apps/manuals/traffic_manual.pdf#page=15"
+   ],
+   [
+    "Boise",
+    "Boise downtown study, agency roles",
+    "https://www.cityofboise.org/media/5921/downtown-boise-mobility-study.pdf#page=9",
+    "Access unconfirmed"
+   ],
+   [
+    "Valley Regional Transit",
+    "Valley Regional Transit guidelines",
+    "https://www.valleyregionaltransit.org/wp-content/uploads/2021/01/vrt_bus_stop_location_and_transit_amenities_development_guidelines.pdf#page=11"
+   ],
+   [
+    "ACHD",
+    "Lane use symbols · sheet 1",
+    "https://www.achdidaho.org/home/showpublisheddocument/784/638501747878300000#page=1"
+   ],
+   [
+    "ACHD",
+    "Pavement markings · sheet 3",
+    "https://www.achdidaho.org/home/showpublisheddocument/784/638501747878300000#page=3"
+   ],
+   [
+    "Striping",
+    "ITD 630-1 · broken white · 4 in option",
+    "https://apps.itd.idaho.gov/apps/StandardDrawings/630-1_0426.pdf#page=1"
+   ],
+   [
+    "ACHD",
+    "Street Name Sign (Mast Arm and Post Mounted) Details",
+    "https://www.achdidaho.org/home/showpublisheddocument/2485/639161683022200000"
+   ],
+   [
+    "ACHD",
+    "Lane Use Pavement Marking Details",
+    "https://www.achdidaho.org/home/showpublisheddocument/2465/639161682989770000"
+   ],
+   [
+    "ACHD",
+    "Special Sign Details",
+    "https://www.achdidaho.org/home/showpublisheddocument/2471/639161710519470000"
+   ]
+  ],
+  "TX": [
+   [
+    "Dallas",
+    "Dallas D3-1 examples, PDF page 5",
+    "https://www.dallascityhall.com/departments/transportation/Documents/TRAFFIC%20SIGNS%20STANDARDS%2012-4-2025%20%28part%201%29%20-%20signed.pdf#page=5"
+   ],
+   [
+    "Dallas",
+    "Dallas city manual",
+    "https://dallascityhall.com/departments/sustainabledevelopment/land-management/DCH%20Documents/4.%20The%20Street%20Design%20Manual%20of%20the%20city%20of%20Dallas.%20%20%20%28September%202019%29.pdf#page=19",
+    "Access unconfirmed"
+   ],
+   [
+    "TxDOT Dallas",
+    "TxDOT adoption and archive page",
+    "https://www.txdot.gov/business/resources/traffic-design-standards/tmutcd.html"
+   ],
+   [
+    "TxDOT Dallas",
+    "TxDOT Dallas District traffic standards",
+    "https://www.txdot.gov/about/districts/dallas-district/traffic-design-standards.html"
+   ],
+   [
+    "TxDOT Dallas",
+    "TxDOT planning map",
+    "https://www.txdot.gov/projects/planning/statewide-planning-map.html"
+   ],
+   [
+    "Dallas County",
+    "county subdivision regulations §G",
+    "https://www.dallascounty.org/Assets/uploads/docs/duas/Subdivision-Regulations2017-Court-Order-2017-1621.pdf#page=36"
+   ],
+   [
+    "DART",
+    "DART’s improvement process",
+    "https://www.dart.org/guide/transit-and-use/bus-routes/bus-stop-improvement"
+   ],
+   [
+    "TxDOT",
+    "Dallas design standards",
+    "https://www.txdot.gov/about/districts/dallas-district/design-standards.html"
+   ],
+   [
+    "TxDOT",
+    "Part 3 · 2025 original · check revisions",
+    "https://ftp.txdot.gov/pub/txdot-info/trf/tmutcd/2025/3.pdf#page=3"
+   ],
+   [
+    "Striping",
+    "Dallas 251-D · Dec 2021 · contract p195",
+    "https://ftp.txdot.gov/plans/State-Let-Construction/2025/06%20June/06%20Contract%20Plans/Dallas%200581-01-165.pdf#page=195"
+   ],
+   [
+    "TxDOT Dallas",
+    "Horizontal Signing",
+    "https://ftp.txdot.gov/pub/txdot-info/dal/specinfo/trfstds/horizontalsigning.pdf"
+   ],
+   [
+    "TxDOT Dallas",
+    "Pavement Marking (Shield)",
+    "https://ftp.txdot.gov/pub/txdot-info/dal/specinfo/trfstds/horizontalsigning_shield.pdf"
+   ],
+   [
+    "TxDOT Dallas",
+    "Contrast Lane Lines",
+    "https://ftp.txdot.gov/pub/txdot-info/dal/specinfo/trfstds/pavmarkingscontrastlanelines.pdf"
+   ],
+   [
+    "TxDOT",
+    "2025 TMUTCD Revision 1",
+    "https://www.txdot.gov/content/dam/docs/division/trf/tmutcd/tmutcd-revision-1-2026-10-12.pdf"
+   ],
+   [
+    "TxDOT",
+    "2025 TMUTCD (Effective Jan. 18, 2026)",
+    "https://ftp.txdot.gov/pub/txdot-info/trf/tmutcd/2025/2025_tmutcd.pdf"
+   ],
+   [
+    "TxDOT",
+    "2011 TMUTCD - Revision 2 (Effective Oct. 9, 2014)",
+    "https://ftp.txdot.gov/pub/txdot-info/trf/tmutcd/2011-rev-2/revision-2.pdf"
+   ]
+  ],
+  "UT": [
+   [
+    "Salt Lake City",
+    "Salt Lake City design guidance",
+    "https://www.slc.gov/transportation/design-standards/"
+   ],
+   [
+    "UDOT",
+    "UDOT’s standards archive",
+    "https://connect.udot.utah.gov/business/standards/"
+   ],
+   [
+    "UDOT",
+    "Utah MUTCD",
+    "https://connect.udot.utah.gov/docs/utah-manual-on-uniform-traffic-control-devices/"
+   ],
+   [
+    "UDOT",
+    "UDOT map",
+    "https://central.udot.utah.gov/portal/home/index.html"
+   ],
+   [
+    "UTA",
+    "UTA BUS-01, PDF page 7",
+    "https://www.rideuta.com/-/media/Files/Doing-Business/Design-Info/UTA_Standard_Drawings_Priority_2026.pdf#page=7"
+   ],
+   [
+    "UDOT",
+    "2027 Standard Specification and Drawing Books",
+    "https://drive.google.com/drive/folders/1tqQ_X1DnD8WaIPiWJXKESWFtUKLfvXhE?usp=drive_link"
+   ],
+   [
+    "UDOT",
+    "2027 Drawing Updates",
+    "https://drive.google.com/file/d/1AQlYHxXZooTT6jzfuajp-gFcjL-MZIU-/view?usp=drive_link"
+   ],
+   [
+    "UDOT",
+    "2026 Standard Specification and Drawing Books",
+    "https://drive.google.com/drive/folders/1N9yXr7OJmtYVG3nNtpxoo3vMEP6b0QXi?usp=drive_link"
+   ],
+   [
+    "UDOT",
+    "2026 Drawing Updates",
+    "https://drive.google.com/file/d/1DV0AiYBxJq07vJivEUW76-Ei0KI0m5Tl/view?usp=drive_link"
+   ],
+   [
+    "UDOT",
+    "Standard Highway Signs supplement · SGN",
+    "https://connect.udot.utah.gov/docs/utah-standard-highway-signs-supplement-sgn-files/"
+   ],
+   [
+    "UDOT",
+    "Pavement marking program",
+    "https://connect.udot.utah.gov/public/pavement-markings/"
+   ]
+  ],
+  "DC": [
+   [
+    "DDOT",
+    "DDOT project",
+    "https://buspriority.ddot.dc.gov/pages/a9f788c2398f46ba85659809dad85739"
+   ],
+   [
+    "DDOT",
+    "DDOT standards portal",
+    "https://ddot.dc.gov/page/standards-and-guidelines"
+   ],
+   [
+    "DDOT",
+    "DC GIS",
+    "https://opendata.dc.gov/"
+   ],
+   [
+    "DDOT",
+    "2009 DDOT manual · historical only",
+    "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/ddot_design_and_engineering_manual_04-2009.pdf#page=287"
+   ],
+   [
+    "WMATA",
+    "WMATA’s C53 advisory",
+    "https://www.wmata.com/ride/alerts-and-advisories/bus-stop-relocation-8th-st-ne-and-c-st.html"
+   ],
+   [
+    "WMATA",
+    "current WMATA stop feed documentation",
+    "https://www.wmata.com/about/developers/gtfs-enhancements.html"
+   ],
+   [
+    "WMATA",
+    "WMATA stop guidelines",
+    "https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=34"
+   ],
+   [
+    "DDOT",
+    "2024 transportation review guidance",
+    "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/CTR%20Guidelines%20-%20May%202024%20Version%202.1%5B71%5D.pdf#page=66"
+   ],
+   [
+    "Striping",
+    "L Street cycle track · 2012 project only · dotted white",
+    "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/l_street_cycle_track_final_08-07-2012.pdf#page=3"
+   ]
+  ]
+ },
+ "records": {
+  "CA01": {
+   "note": "Use LADOT for striping and BOE for street details. Irvine 101.4, Riverside 303-5 and San Diego G-15 are municipal. Confirm the actual limits before using a county or regional sheet.",
+   "refs": [
+    0,
+    1,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  "CA02": {
+   "note": "Caltrans replaced 2014 Revision 9 on 18 Jan 2026. Treat LA28 separately. Check the adopted Sacramento amendments and both San José title blocks.",
+   "refs": [
+    36,
+    39,
+    40,
+    1,
+    32,
+    37,
+    22,
+    23
+   ]
+  },
+  "CA03": {
+   "note": "Long Beach 302 covers bike lanes and 308 covers roadway striping. Exclude 312 from roadway quantities. Stockton’s checklist alone supplies no construction sheet.",
+   "refs": [
+    4,
+    5,
+    6,
+    12,
+    13,
+    26,
+    28,
+    29,
+    31,
+    35
+   ]
+  },
+  "CA04": {
+   "note": "Keep local sign suffixes and dimensions with the issuing agency. Compare each face to its artwork before fabrication.",
+   "refs": [
+    0,
+    36,
+    20
+   ]
+  },
+  "CA05": {
+   "note": "Long Beach 308 shows solid striping. Measure the continuous length separately from markers and parking lot 312.",
+   "refs": [
+    38,
+    4,
+    6
+   ]
+  },
+  "CA06": {
+   "note": "Oakland GI-8 uses feet. Check the Appendix F detail against the matching block. Roseville needs its own template.",
+   "refs": [
+    16,
+    17,
+    31
+   ]
+  },
+  "CA07": {
+   "note": "For the 12 ft offset test use the Caltrans project context. Do not transfer Sacramento widths outside the cited plates.",
+   "refs": [
+    36,
+    32,
+    33,
+    37
+   ]
+  },
+  "CA08": {
+   "note": "Use the operator for the selected market. A design guide cannot establish a stop coordinate.",
+   "refs": [
+    2,
+    9,
+    14,
+    18,
+    24,
+    34
+   ]
+  },
+  "WA01": {
+   "note": "Tacoma SU-34 and Pierce County Section G are separate authorities. Check any state route agreement with WSDOT.",
+   "refs": [
+    8,
+    9,
+    11
+   ]
+  },
+  "WA02": {
+   "note": "Washington adopted the 11th edition on 27 Oct 2025. Apply chapter 468-95 WAC and check the applicable municipality.",
+   "refs": [
+    11,
+    14,
+    12
+   ]
+  },
+  "WA03": {
+   "note": "Seattle 525 is the RRFB plan. Use PDF page 259 for 2026 and page 251 for 2023. The indexed DWG is historical.",
+   "refs": [
+    0,
+    1,
+    2
+   ]
+  },
+  "WA04": {
+   "note": "Compare the WSDOT fabrication drawing with the federal designation before selecting a local face.",
+   "refs": [
+    3,
+    14
+   ]
+  },
+  "WA05": {
+   "note": "WSDOT M-20.10-04 broken line. Check the local companion drawing separately.",
+   "refs": [
+    13,
+    7
+   ]
+  },
+  "WA06": {
+   "note": "Use the 2023 original with the 2023 sheet only. The indexed DWG uses inches. Hold the failed DXF.",
+   "refs": [
+    1,
+    2,
+    0
+   ]
+  },
+  "WA07": {
+   "note": "Consult Washington revisions before using a state method. California taper and sight distance tables are excluded.",
+   "refs": [
+    11,
+    14,
+    12
+   ]
+  },
+  "WA08": {
+   "note": "Separate Metro, Sound Transit and Pierce Transit. Verify each boarding location on its own service date.",
+   "refs": [
+    5,
+    6,
+    10
+   ]
+  },
+  "OR01": {
+   "note": "PBOT street details, BES drainage, Beaverton and Washington County have separate scopes. Check ODOT for state facilities.",
+   "refs": [
+    2,
+    6,
+    5,
+    9,
+    7
+   ]
+  },
+  "OR02": {
+   "note": "Effective 1 Jun 2026, Oregon uses federal Revision 1, the June supplement and January temporary traffic control handbook. The P-548 report predates its drawing.",
+   "refs": [
+    7,
+    12,
+    13,
+    8,
+    0,
+    1
+   ]
+  },
+  "OR03": {
+   "note": "Portland lists P-548 Corner Curb Ramp dated 29 Jun 2023 with a report dated 17 Mar 2022. Retain both dates and confirm the report’s applicability.",
+   "refs": [
+    0,
+    1,
+    2
+   ]
+  },
+  "OR04": {
+   "note": "P-400 controls placement. Check the ODOT supplement separately for the face and lettering.",
+   "refs": [
+    14,
+    12,
+    7
+   ]
+  },
+  "OR05": {
+   "note": "Compare ODOT TM500B WB with Portland P-434, Lane Lines and Parking. Keep the state pattern separate.",
+   "refs": [
+    11,
+    15
+   ]
+  },
+  "OR06": {
+   "note": "SW-302 is BES planter CAD. P-548 is a PBOT PDF. Do not pair the two as a CAD match.",
+   "refs": [
+    10,
+    0,
+    6
+   ]
+  },
+  "OR07": {
+   "note": "Use the adopted Oregon handbook for temporary traffic control. Do not use the California tables.",
+   "refs": [
+    7,
+    13
+   ]
+  },
+  "OR08": {
+   "note": "Check a dated TriMet boarding point against the street owner and independent geometry.",
+   "refs": [
+    3,
+    2
+   ]
+  },
+  "CO01": {
+   "note": "CDOT’s Colfax project covers US 40 from Galapago to Colorado Boulevard. Check the present agreement. Denver local streets and unincorporated Boulder County use separate records.",
+   "refs": [
+    0,
+    5,
+    1,
+    10
+   ]
+  },
+  "CO02": {
+   "note": "The traffic manual and M book have different dates. Before 1 Sep 2026 the 2019 book may apply by contract. The 2026 book is mandatory from that bid date.",
+   "refs": [
+    4,
+    2,
+    12,
+    13,
+    15
+   ]
+  },
+  "CO03": {
+   "note": "Boulder 2.04b covers cross sections. Compare city and state requirements by bid date without substituting the plan list for a detail.",
+   "refs": [
+    7,
+    8,
+    2,
+    12,
+    13,
+    14
+   ]
+  },
+  "CO04": {
+   "note": "Trace state S plans to the Colorado supplement and compare Denver DOTI requirements. Withhold unconfirmed artwork.",
+   "refs": [
+    3,
+    4,
+    0
+   ]
+  },
+  "CO05": {
+   "note": "S-627-1 has a 4 in option. Confirm DOTI striping artwork and contract revision before use.",
+   "refs": [
+    24,
+    0,
+    3
+   ]
+  },
+  "CO06": {
+   "note": "CDOT lists separate 11×17 and letter PDF and DGN indexes for both editions. These are checklists, not dimensioned plans.",
+   "refs": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  "CO07": {
+   "note": "Posted duration and loading use govern. Do not infer passenger or freight limits from the statewide book.",
+   "refs": [
+    9,
+    8,
+    4
+   ]
+  },
+  "CO08": {
+   "note": "Confirm RTD boarding area, road owner, source coordinates and permitted reuse. Treat the 2016 guide as a reference.",
+   "refs": [
+    6,
+    1,
+    0
+   ]
+  },
+  "FL01": {
+   "note": "FDOT District Five lists Orange County, Florida. District Seven lists Hillsborough. Exclude California Orange County records.",
+   "refs": [
+    5,
+    7,
+    12,
+    13
+   ]
+  },
+  "FL02": {
+   "note": "FDOT cites Rule 14-15.010 and identifies federal Revision 1 as current. Orlando manual p69 and the FDOT plan year are separate.",
+   "refs": [
+    8,
+    0,
+    4,
+    6
+   ]
+  },
+  "FL03": {
+   "note": "Orlando 5A, 5B and 5C are PDF pages 7, 8 and 9. FDOT 522-002 covers detectable warnings and ramps. Sidewalks use 522-001.",
+   "refs": [
+    1,
+    2,
+    3,
+    17,
+    16,
+    18,
+    6
+   ]
+  },
+  "FL04": {
+   "note": "El Prado stations 522+40–528+00 call for R1-1 at 30 × 30 in. Index 700-010 is a single-column support.",
+   "refs": [
+    11,
+    19,
+    6
+   ]
+  },
+  "FL05": {
+   "note": "Compare El Prado with interim 711-001-1. The older express-lane example cannot establish this project’s pattern.",
+   "refs": [
+    11,
+    20,
+    6
+   ]
+  },
+  "FL06": {
+   "note": "Check FDOT 700-010 references in the CADD package. A CURBRAMP2.DGN label on Orlando 5A supplies no downloadable member.",
+   "refs": [
+    14,
+    19,
+    1
+   ]
+  },
+  "FL07": {
+   "note": "Check Florida’s applicable method and both boundaries before enabling a numeric rule.",
+   "refs": [
+    8,
+    6
+   ]
+  },
+  "FL08": {
+   "note": "Separate FDOT GIS from LYNX and HART. The budget document alone does not establish stop geometry.",
+   "refs": [
+    9,
+    10,
+    15
+   ]
+  },
+  "AZ01": {
+   "note": "Check the Tempe Southwest Overlay polygon before applying city criteria. Phoenix and ADOT have distinct requirements.",
+   "refs": [
+    0,
+    2,
+    4,
+    5
+   ]
+  },
+  "AZ02": {
+   "note": "ADOT publishes a 2026 supplement. The MAG 2026 compilation and the year incorporated by a municipality are separate fields.",
+   "refs": [
+    5,
+    10,
+    3,
+    4,
+    1
+   ]
+  },
+  "AZ03": {
+   "note": "Item 35 refers to Tempe T-351 and MAG 220-1 Type A. Retain the MAG sheet year of 2021 separately from the book.",
+   "refs": [
+    1,
+    0,
+    3,
+    4
+   ]
+  },
+  "AZ04": {
+   "note": "Match the ADOT SMS designation to city authorization. Do not convert a federal face into a local variant by changing its label.",
+   "refs": [
+    6,
+    10,
+    0
+   ]
+  },
+  "AZ05": {
+   "note": "Use the M-17 lane-drop example only for its stated scope. Check rotation and lateral offset on the scaled output.",
+   "refs": [
+    9,
+    6
+   ]
+  },
+  "AZ06": {
+   "note": "Obtain the issued municipal or MAG drawing before conversion. Confirm drawing units from an independent callout.",
+   "refs": [
+    3,
+    0,
+    4
+   ]
+  },
+  "AZ07": {
+   "note": "Tempe’s 12 ft aligned joints apply only inside the overlay under the stated joined-curb condition. Leaving either condition removes the value.",
+   "refs": [
+    1,
+    2,
+    11
+   ]
+  },
+  "AZ08": {
+   "note": "Check the dated Valley Metro stop and the adopted overlay boundary independently.",
+   "refs": [
+    7,
+    2
+   ]
+  },
+  "ID01": {
+   "note": "Front and Myrtle require an ITD ownership check. A historical Boise study or ACHD maintenance role cannot establish title.",
+   "refs": [
+    1,
+    5,
+    0
+   ]
+  },
+  "ID02": {
+   "note": "Separate IDAPA 39.03.41 adoption, Idaho MUTCD modifications and the supporting ITD Traffic Manual p15.",
+   "refs": [
+    3,
+    4,
+    2
+   ]
+  },
+  "ID03": {
+   "note": "Use ACHD’s current lane-use details alongside ITD 630-1. Record the issue of each drawing independently.",
+   "refs": [
+    0,
+    11,
+    9,
+    2
+   ]
+  },
+  "ID04": {
+   "note": "ACHD publishes special sign and street-name details. Require matching state and district evidence before local export.",
+   "refs": [
+    12,
+    10,
+    3
+   ]
+  },
+  "ID05": {
+   "note": "Compare ITD 630-1 with ACHD’s lane-use detail. Symbols and broken lines require separate checks.",
+   "refs": [
+    9,
+    11,
+    0
+   ]
+  },
+  "ID06": {
+   "note": "ITD drawing sheets and native files require an exact issue and a dependency check before reopening.",
+   "refs": [
+    2,
+    9
+   ]
+  },
+  "ID07": {
+   "note": "Withhold unsupported ITD and ACHD values, including imported California defaults.",
+   "refs": [
+    3,
+    4
+   ]
+  },
+  "ID08": {
+   "note": "HPMS layer 12 addresses ownership. It cannot locate a Valley Regional Transit stop.",
+   "refs": [
+    1,
+    6
+   ]
+  },
+  "TX01": {
+   "note": "Dallas city, Dallas County subdivision regulations and TxDOT Dallas District each require separate jurisdiction evidence.",
+   "refs": [
+    1,
+    5,
+    3
+   ]
+  },
+  "TX02": {
+   "note": "TMUTCD 2011 Revision 2 was superseded on 18 Jan 2026. The 2025 original was superseded by Revision 1 on 18 Nov 2026.",
+   "refs": [
+    2,
+    13,
+    14,
+    15
+   ]
+  },
+  "TX03": {
+   "note": "Dallas District publishes separate horizontal signing, shield and contrast-line sheets. Compare each against city 251-D and the contract date.",
+   "refs": [
+    3,
+    10,
+    11,
+    12,
+    9,
+    1
+   ]
+  },
+  "TX04": {
+   "note": "D3-1 city example uses a 9 in finished blank. Full bleed is 9.30 in, an additional 0.30 in overall. Keep the two outlines distinct.",
+   "refs": [
+    0,
+    1,
+    3
+   ]
+  },
+  "TX05": {
+   "note": "Compare the district contrast-line sheet with Dallas 251-D, Dec 2021. The contract PDF date is not the sheet revision.",
+   "refs": [
+    12,
+    9,
+    3
+   ]
+  },
+  "TX06": {
+   "note": "Measure the finished face, not the bleed, after reopening. Check INSUNITS and insertion scale.",
+   "refs": [
+    0,
+    3
+   ]
+  },
+  "TX07": {
+   "note": "Clear results on date, issuer or jurisdiction changes. Check the active edition before using a value.",
+   "refs": [
+    2,
+    13,
+    14,
+    15
+   ]
+  },
+  "TX08": {
+   "note": "Use the TxDOT planning map for route context. A DART stop needs independent coordinates and permission.",
+   "refs": [
+    4,
+    6
+   ]
+  },
+  "UT01": {
+   "note": "Use Salt Lake City or UDOT for roadway authority. UTA infrastructure guidance does not assign road ownership.",
+   "refs": [
+    0,
+    3,
+    1
+   ]
+  },
+  "UT02": {
+   "note": "Choose the contract year explicitly. UDOT publishes separate book folders and drawing update lists for 2026 and 2027.",
+   "refs": [
+    1,
+    7,
+    8,
+    5,
+    6,
+    2
+   ]
+  },
+  "UT03": {
+   "note": "Match the named archive member to that year’s update list. UTA BUS-01 applies to off-street stations or turnouts.",
+   "refs": [
+    7,
+    8,
+    5,
+    6,
+    4
+   ]
+  },
+  "UT04": {
+   "note": "Check the UDOT SGN source and Utah MUTCD before choosing a state face.",
+   "refs": [
+    9,
+    2
+   ]
+  },
+  "UT05": {
+   "note": "No default pattern is supported. Identify the signed drawing, symbol and project units before plotting.",
+   "refs": [
+    10,
+    1
+   ]
+  },
+  "UT06": {
+   "note": "Verify DGN working units, resolution, model, attachments and plot scale in the authoring workspace.",
+   "refs": [
+    1,
+    7,
+    5
+   ]
+  },
+  "UT07": {
+   "note": "Withhold unconfirmed dimensions and unit conversions. Keep UTA exceptions outside roadway checks.",
+   "refs": [
+    2,
+    4
+   ]
+  },
+  "UT08": {
+   "note": "Use a UDOT map reference and independent dated UTA stop. Confirm reuse terms before exporting.",
+   "refs": [
+    3,
+    4
+   ]
+  },
+  "DC01": {
+   "note": "WMATA’s 26 Aug–26 Oct 2026 notice placed C53 stop 1000904 northbound toward Woodley Park on the far side of C Street NE at 8th Street NE. Confirm current placement separately.",
+   "refs": [
+    4,
+    0,
+    2
+   ]
+  },
+  "DC02": {
+   "note": "Use the DDOT portal for current standards. Separate 2024 review guidance, historical 2009 material and WMATA criteria.",
+   "refs": [
+    1,
+    7,
+    6,
+    3
+   ]
+  },
+  "DC03": {
+   "note": "Check the District boarding detail against its revision and the curb condition. Separate operator boarding dimensions from through clearance.",
+   "refs": [
+    1,
+    6,
+    7
+   ]
+  },
+  "DC04": {
+   "note": "A WMATA stop flag supplies transit information. It is not a DDOT regulatory sign.",
+   "refs": [
+    4,
+    6,
+    1
+   ]
+  },
+  "DC05": {
+   "note": "Confirm restriction limits on the approved plan. The 2012 L Street drawing is unrelated to C53.",
+   "refs": [
+    0,
+    1,
+    8
+   ]
+  },
+  "DC06": {
+   "note": "Check the District original, model units and plotted dimension after reopening. No matching CAD file is inferred.",
+   "refs": [
+    1,
+    0
+   ]
+  },
+  "DC07": {
+   "note": "Check 8 ft perpendicular to the curb and 5 ft parallel as separate boarding dimensions. Equal area does not resolve an axis reversal.",
+   "refs": [
+    6,
+    7
+   ]
+  },
+  "DC08": {
+   "note": "The relocation advisory expired 26 Oct 2026. It does not supply a current point, independent GIS confirmation or export rights.",
+   "refs": [
+    4,
+    5,
+    2
+   ]
+  }
+ }
+};
+  if(path==='/engineering/')window.SDSProjectSources=projectData;
+  function addProjectLibrary(){
+    const home=path==='/',west=path==='/guides/'&&on('west');
+    const topic=({'/guides/':2,'/states/':2,'/regions/':1,'/details/':3,'/topics/':3,'/markings/':5,'/signs/':4,'/cad/':6,'/transit/':8,'/search/':0,'/markings/cad/':5,'/signs/cad/':4,'/cad/tool-palettes/':4,'/mutcd/':2,'/ca-mutcd/':2,'/wa-mutcd/':2,'/or-mutcd/':2,'/states/california/':2,'/states/washington/':2,'/states/oregon/':2})[path];
+    if(home){
+      const band=$('#library-home [aria-label="Project tools"]');
+      if(band){const all=document.createElement('a');all.href='/guides/';all.textContent='Standards by jurisdiction';all.style.color='#00574a';band.prepend(all);const areas=document.createElement('div');areas.style.cssText='display:flex;flex-wrap:wrap;gap:8px 16px;width:100%;padding-top:9px;border-top:1px solid #c5ded5';for(const [code,label] of Object.entries(projectData.names)){const a=document.createElement('a');a.href='/guides/?area='+code+'&subject=0';a.textContent=label;a.style.cssText='font:600 14px Albert Sans,Arial,sans-serif;color:#00574a';areas.append(a)}band.append(areas)}
+      return;
+    }
+    if(topic===undefined||path==='/cad/'&&params.has('dynamic')||document.getElementById('project-library'))return;
+    const {names,topics,sources,records,offices}=projectData;
+    const codes=Object.keys(names),search=path==='/search/',wide=path==='/guides/'&&!west||path==='/states/'||path==='/regions/';
+    const section=document.createElement('section');section.id='project-library';section.setAttribute('aria-label','Jurisdiction references');
+    const html=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+    const cleanText=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const makeOptions=o=>Object.entries(o).map(([k,v])=>'<option value="'+k+'">'+html(v)+'</option>').join('');
+    const css=document.createElement('style');css.textContent=
+      '#project-library{font:400 15px/1.46 "Albert Sans",Arial,sans-serif;color:#00242e;margin:18px 0 24px;clear:both;min-width:0;max-width:100%;text-align:left;overflow-wrap:anywhere;scroll-margin-top:110px}'+
+      '#project-library *{box-sizing:border-box;margin:0}#project-library .pj-title{font-size:21px;font-weight:750;letter-spacing:-.025em;line-height:1.2;color:#00242e}'+
+      '#project-library .pj-filter{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:10px;background:#eff5f3;border-radius:10px;padding:12px;margin:12px 0 8px}'+
+      '#project-library label{min-width:0;display:grid;gap:4px;font-size:13px;font-weight:650}#project-library :is(select,input){width:100%;max-width:100%;min-width:0;height:40px;border:1px solid #b2c8c3;background:white;color:#00242e;border-radius:6px;padding:0 9px;font:500 15px "Albert Sans",Arial,sans-serif}'+
+      '#project-library .pj-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;margin-top:8px}'+
+      '#project-library .pj-card{border:1px solid #d4e2df;border-top:3px solid #147464;padding:14px 16px;border-radius:8px;background:white;min-width:0;display:flex;flex-direction:column;gap:8px}'+
+      '#project-library .pj-card strong{font-size:18px;line-height:1.2;letter-spacing:-.02em}#project-library .pj-card p{color:#304b51;font:inherit}'+
+      '#project-library a{color:#00574a;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:3px;display:block;padding:3px 0}#project-library a:hover{color:#00242e}'+
+      '#project-library :is(summary,button){cursor:pointer;color:#00574a;font:700 14px/1.4 "Albert Sans",Arial,sans-serif;padding:5px 0}#project-library details{border:none;padding:0;background:none}'+
+      '#project-library .pj-action{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:auto;padding-top:9px;border-top:1px solid #e4ebe9;font-size:14px}#project-library .pj-count{font-size:13px;color:#49676a}'+
+      '#project-library button{background:white;border:1px solid #a5beb8;padding:8px 14px;border-radius:6px;margin-top:10px}#project-library [hidden]{display:none!important}'+
+      '@media(max-width:720px){#project-library .pj-filter{grid-template-columns:repeat(2,minmax(0,1fr))}#project-library .pj-filter label:last-child{grid-column:1/-1}#project-library .pj-card{padding:12px}}';
+    document.head.append(css);
+    section.innerHTML='<div class="pj-title">'+(search?'Jurisdiction results':wide?'Browse 10 jurisdictions':(west?'Other jurisdictions':topics[topic-1]+' by jurisdiction'))+'</div><div class="pj-filter"><label>Jurisdiction<select id="pj-state"><option value="">All jurisdictions</option>'+makeOptions(names)+'</select></label><label>Subject<select id="pj-topic"><option value="0">All subjects</option>'+makeOptions(Object.fromEntries(topics.map((x,i)=>[i+1,x])))+'</select></label><label>Search sources<input id="pj-find" type="text" placeholder="Agency, city or sheet number"></label></div><div class="pj-count" role="status"></div><div class="pj-results"></div><button type="button" hidden>Show more</button>';
+    const find=s=>section.querySelector(s),state=find('#pj-state'),task=find('#pj-topic'),q=find('#pj-find'),result=find('.pj-results'),more=find('button');
+    const local=({'/states/california/':'CA','/states/washington/':'WA','/states/oregon/':'OR','/ca-mutcd/':'CA','/wa-mutcd/':'WA','/or-mutcd/':'OR'})[path];
+    state.value=codes.includes(params.get('area'))?params.get('area'):local||'';
+    task.value=String(/^[0-8]$/.test(params.get('subject')||'')?params.get('subject'):west?3:topic);
+    q.value=search?params.get('q')||'':params.get('source')||'';
+    const drawLink=([agency,title,url])=>'<a href="'+html(url)+'" target="_blank" rel="noopener noreferrer">'+html(agency+' · '+title)+'</a>';
+    const all=Object.entries(records).map(([id,{refs,note}])=>{
+      const s=id.slice(0,2),i=+id[3],r=refs.map(k=>sources[s][k]);
+      const namesHere=offices.filter(o=>o[0]===s).map(o=>o[1]);
+      return {id,s,i,r,note,terms:[id,s,names[s],...namesHere,topics[i-1],note,...r.map(x=>x.slice(0,2).join(' '))].map(cleanText)};
+    });
+    let limit;
+    function paint(reset=true){
+      if(reset)limit=wide?10:search?4:2;
+      const words=q.value.trim().split(/\s+/).map(cleanText).filter(Boolean);
+      const selected=all.filter(x=>(!state.value||x.s===state.value)&&(!+task.value||x.i===+task.value)&&words.every(w=>x.terms.some(t=>w.length===2&&codes.includes(w.toUpperCase())?x.s===w.toUpperCase():t.includes(w))));
+      find('.pj-count').textContent=selected.length?selected.length+' matching subjects · '+new Set(selected.map(x=>x.s)).size+' jurisdictions':'No matching references. Clear a filter or try another sheet number.';
+      result.innerHTML=selected.slice(0,limit).map(({s,i,r,note,id})=>{
+        const ranked=[...r].sort((a,b)=>words.filter(w=>cleanText(b[1]).includes(w)).length-words.filter(w=>cleanText(a[1]).includes(w)).length);
+        return '<div class="pj-card" data-case="'+id+'"><strong>'+html(names[s])+' · '+html(topics[i-1])+'</strong><p>'+html(note)+'</p><div>'+ranked.slice(0,2).map(drawLink).join('')+'</div>'+(r.length>2?'<details><summary>'+ (r.length-2)+' more sources</summary>'+ranked.slice(2).map(drawLink).join('')+'</details>':'')+'<div class="pj-action"><a href="/engineering/?check='+id+'">'+['Check authority','Compare editions','Compare drawings','Check a sign','Measure striping','Inspect a file','Check a calculation','Check a stop'][i-1]+'</a><a href="/guides/?area='+s+'&amp;subject=0">All '+s+' subjects</a></div></div>';
+      }).join('');
+      more.hidden=limit>=selected.length;more.textContent='Show '+Math.min(10,Math.max(0,selected.length-limit))+' more';
+    }
+    state.onchange=task.onchange=q.oninput=()=>paint();more.onclick=()=>{limit+=10;paint(false)};paint();
+    const heading=$('main .section-heading'),homePane=$('#library-home');
+    if(west&&homePane){const wrap=document.createElement('details');wrap.style.cssText='clear:both;margin:12px 0';wrap.innerHTML='<summary style="cursor:pointer;font-weight:700;color:#00574a">Compare references across 10 jurisdictions</summary>';wrap.append(section);homePane.insertBefore(wrap,$('#west-sources'))}
+    else if(path==='/cad/'&&homePane)homePane.querySelector('form').after(section);
+    else if(heading)heading.after(section);
+    else $('main')?.append(section);
+    if(path==='/states/'&&heading){heading.querySelector('h1').textContent='State and district standards';const p=heading.querySelector('p');if(p)p.textContent='Browse issuing agencies and published documents. The full West Coast collections follow below.';document.title='State and district standards | Street Design Studio'}
+    if(search){const sync=e=>{if(e.target.matches('main input[type=search]')&&!section.contains(e.target)){q.value=e.target.value;paint()}};document.addEventListener('input',sync)}
+  }
+
   function render(){
     const header=$('header.header');
     if(!header)return;
@@ -445,7 +2253,7 @@
       const title=path==='/guides/'?'Standards':'Sign library';
       $('main h1').textContent=title;document.title=title+' | Street Design Studio';
       const sub=$('.section-heading p');
-      if(sub)sub.textContent=path==='/guides/'?'Pick a manual, or browse by agency, topic or drawing.':'Open a sign for its sizes and layout. Add signs to the cart for a legend or DWGs.';
+      if(sub)sub.textContent=path==='/guides/'?'Compare adopted editions, agency details and project examples. Federal and national guides follow below.':'Open a sign for its sizes and layout. Add signs to the cart for a legend or DWGs.';
     }
     document.querySelectorAll('.sign-chart-actions a[href*=import]').forEach(a=>a.textContent='Import plan');
     function enhance(cssURL,scriptURL){
@@ -490,5 +2298,5 @@
       }
     }).observe(document.body,{childList:true,subtree:true});
   }
-  document.addEventListener('DOMContentLoaded',()=>{unlock();render()});
+  document.addEventListener('DOMContentLoaded',()=>{unlock();render();addProjectLibrary()});
 })();
