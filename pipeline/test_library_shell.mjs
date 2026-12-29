@@ -143,7 +143,44 @@ try{
     await drawings.locator('[data-kind]').selectOption('Sign drawing');
     assert((await drawings.locator('[role=status]').innerText()).startsWith(count+' records'),area);
     await drawings.locator('[data-kind]').selectOption('');
+    if(area==='CA'){
+      await drawings.locator('[data-kind]').selectOption('Revision history');
+      assert.match(await drawings.locator('[role=status]').innerText(),/^321 records/);
+      await drawings.locator('[data-code]').fill('G26-1(CA)');
+      assert.match(await resultText(),/English units/);
+      assert.match(await resultText(),/Metric units/);
+      assert.match(await resultText(),/Deleted 2026-07-01/);
+      await drawings.locator('[data-code]').fill('G26-1');
+      assert.equal(await resultText(),'');
+      await drawings.locator('[data-code]').fill('SC6A(CA)');
+      assert.match(await resultText(),/Confirm the status/);
+      await drawings.locator('[data-kind]').selectOption('');
+      await drawings.locator('[data-code]').fill('C50A(CA)');
+      assert.match(await resultText(),/replaced this specification with C50C\(CA\)/);
+      await drawings.locator('[data-code]').fill('C50C(CA)');
+      assert.match(await resultText(),/Drawing 2025-03-01 · update list 2025-04-01/);
+      assert.match(await resultText(),/Arial Bold Italic/);
+      await drawings.locator('[data-code]').fill('W20-8');
+      assert.match(await resultText(),/24x24 in/);
+      await drawings.locator('[data-code]').fill('R70B(CA)');
+      assert.match(await resultText(),/R70A\(CA\)/);
+    }
     if(area==='OR'){
+      for(const code of ['OR3-5L','OR3-5R']){
+        await drawings.locator('[data-code]').fill(code);
+        assert.match(await resultText(),/Not for use on state highways/);
+        const target=drawings.locator('[data-list] a[href*="drawingCode="]').first();
+        assert.equal(new URL(await target.getAttribute('href'),'https://sds.test').searchParams.get('drawingCode'),code);
+      }
+      await drawings.locator('[data-code]').fill('OR3-5');
+      assert.equal(await resultText(),'');
+      await drawings.locator('[data-code]').fill('CG20-21RA');
+      assert.match(await resultText(),/Bicycle Event Route/);
+      assert.deepEqual(await page.evaluate(()=>[
+        !!window.SDSIssuerHold('OR','OR3-5L'),!!window.SDSIssuerHold('WA','OR3-5L'),
+        !!window.SDSIssuerHold('CA','G26-1(CA)'),!!window.SDSIssuerHold('CA','G26-1'),
+        !!window.SDSIssuerHold('CA','SC6A(CA)')
+      ]),[true,false,true,false,true]);
       await drawings.locator('[data-code]').fill('SW-302');
       assert.match(await resultText(),/Planter With Parking/i);
       assert.equal(await drawings.locator('[data-list] a[href*="P-548"]').count(),0);

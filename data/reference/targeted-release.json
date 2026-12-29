@@ -1,67 +1,50 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "533ea1af4c91fb057546f5ff9a3056466dc77fd5",
-  "purpose": "Show TxDOT sheet dimensions and mount distinctions, DDOT rule citations Arizona supplement editions and FDOT commodity dimensions.",
+  "baseline_commit": "578cf5fcb92cd8d36736b1da2ab46912cb722cf0",
+  "purpose": "Separate withdrawn Caltrans designs and agency variants, record drawing dimensions and keep ODOT restrictions on exact lookups.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/issuer-drawings.js",
-        "public/js/issuer-sheets.json",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/tx-schedule-patches.json"
+      "source": "data/reference/sign-history-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "3ec7e6fcac14a879689f366cc16979d3b79091bc49d69225b3efa8e87a46f209",
-      "after": "70138c8f49cf89e3994c8775d0f430f3e28ed8be83e04450e0384bafe026bc96"
-    },
-    "public/js/issuer-sheets.json": {
-      "before": "0176754e6c9f9b3babfb77c3579ae6a0333f580a34c54ab0597adf92ef502312",
-      "after": "24831cefad1dd9d03d682706c141af3255adebf553cb800087da240eb795adc6"
+      "before": "70138c8f49cf89e3994c8775d0f430f3e28ed8be83e04450e0384bafe026bc96",
+      "after": "9ef561e0e90e7f7735e4aee4e6624ced588eb1b09051b75365a6dc45386f17bb"
     },
     "public/js/library.js": {
-      "before": "2d9b53c915559c1c82ae7b9874d9053548c70d7749eee8afde4b208d15c084a3",
-      "after": "443f647a43d90786bbd6a4c2f6e36787c780797d73f7624e0dd72f7f461c638e"
+      "before": "443f647a43d90786bbd6a4c2f6e36787c780797d73f7624e0dd72f7f461c638e",
+      "after": "f73f224c4eddb578770e8db5fb7b0f8b61eee2be8914f20a58594ba98dc388ae"
     },
     "public/engineering/index.html": {
-      "before": "c9fe5f49c6d41d2f5655e2c63280949eca48427e0781b6dd48b331b58b3bea39",
-      "after": "8fcd3674bb24c41c3be480e259e3df6ebc17240fbd73f4ae47b326d604652be0"
+      "before": "8fcd3674bb24c41c3be480e259e3df6ebc17240fbd73f4ae47b326d604652be0",
+      "after": "dffe387cbb38fe2d0e311b3847e32b762fe97212009a57634d924627603c5ef6"
     },
-    "data/reference/tx-schedule-patches.json": {
+    "data/reference/sign-history-patches.json": {
       "before": null,
-      "after": "7167f6bb3df96c5045be7d51e479ccb49fb7c5f00bb40b89f6428962a5fb8935"
+      "after": "fed3815d2310effcf95d37806b9150651381e2736385460f5a0014e656af9db3"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "d2d0304825e11e8fc527ff6b21118d7722cfb4b548e87db2b214b1938880337d",
-      "after": "253015905e39cd54d8302b1d7ae8013f600980fcbebd994849b948fed1deae9d"
+      "before": "253015905e39cd54d8302b1d7ae8013f600980fcbebd994849b948fed1deae9d",
+      "after": "f886168d29a7f56036e0a423576b83f7770eaa8c204a19a4cec64650e845ec08"
     },
     "data/phase123/acceptance.json": {
-      "before": "ac7a3342ab19c18b3de8eca82d7d4b7415f37221971f6c3cd48034043bc343d0",
-      "after": "6e5ac16d1f35bc4585155d81847b265043310015fcd973be5373e9dbc24f42eb"
-    },
-    "pipeline/phase123.cjs": {
-      "before": "205b5765b085e063fd525b40548b28bdf8e2b64df3c5bcec8b8348854abfcc57",
-      "after": "fcae12731f6e781309a4359e65608256452ee0028d978d723b97226e6a1df4bf"
-    },
-    "pipeline/test_phase123.cjs": {
-      "before": "bfd86bfc2d85e3f848b507ac144f34955c9fcc9b30eebc570f7657248228b54e",
-      "after": "331ccbb081dd0de95fd97c23e39244c1e63ca7e065efb5a8ff6a9ac4f1456267"
-    },
-    "data/phase123/drawing-review.md": {
-      "before": null,
-      "after": "4540e8c4187754d663ee8ebe3a273dcf669186fb088c0cd47b4924cfeaad2ada"
+      "before": "6e5ac16d1f35bc4585155d81847b265043310015fcd973be5373e9dbc24f42eb",
+      "after": "ad284605e53d9b839877ae3559dcc85a180f74fc770606d9feb51e06fe3b8626"
     },
     "data/reference/targeted-release.json": {
-      "before": "d2b77679ec2fd62fb855a102ca77613116d603cee5d2e3ea95337badb415e1ac",
+      "before": "2585f5a7c3b39af69d05efff5009ba0bee0ebea55eb536906ade42ff6a8548d7",
       "after": "$manifest"
     }
   },
-  "checksum": "c5f32440a71df95d3e5337085d5472743617de08918fd4510ae565b5b9c3b52e"
+  "checksum": "157b1efbe584e02d7eb55449b183b0d33e28de45fc73b4c892151f090f046853"
 }

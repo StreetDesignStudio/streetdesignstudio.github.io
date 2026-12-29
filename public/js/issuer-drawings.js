@@ -1017,6 +1017,20 @@
     })().catch(err=>{cache.delete(name);throw err}));
     return cache.get(name);
   }
+  const fundingDates={'C48B(CA)':'2024-12-11','C49D(CA)':'2024-12-11','C50C(CA)':'2025-03-01','C50D(CA)':'2025-03-31'};
+  function signDetail(row){
+    if(row.agency!=='Caltrans'||row.category!=='Sign drawing')return row;
+    if(Object.hasOwn(fundingDates,row.code))return {...row,page:1,drawingDate:fundingDates[row.code],
+      sizes:['132x78','96x60','48x30'],detail:'Drawing '+fundingDates[row.code]+' · update list 2025-04-01 · 132x78, 96x60 and 48x30 in · header in Arial Bold Italic. Smaller panels use different horizontal and vertical factors. Check note 1 for spacing.',
+      panelScaleApprox:[{size:'96x60',horizontal:0.728,vertical:0.769},{size:'48x30',horizontal:0.364,vertical:0.385}],
+      warning:'Hold artwork until original logos, font and distribution rights are verified.'};
+    if(row.code==='W20-8')return {...row,page:1,drawingDate:'2021-07-19',sizes:['24x24'],
+      detail:'California STOP/SLOW paddle · 24x24 in · 40% spacing reduction at marked dimensions · check both faces.',
+      warning:window.SDSIssuerHold('CA',row.code)};
+    if(row.code==='R70A(CA) & R70B(CA)')return {...row,page:1,drawingDate:'2023-03-29',sizes:['72x30'],
+      detail:'Two separate 72x30 in panels · R70A(CA) TRUCKS and R70B(CA) OK · 12 in series D · black nonreflective legend on retroreflective white.'};
+    return row;
+  }
   async function sheets(area){
     const files=Object.keys(pins).filter(n=>pins[n][1].includes(area));
     if(!files.length){
@@ -1063,7 +1077,7 @@
         }
       }
     }
-    return rows.filter(r=>r.cad||['Sign drawing','CAD template','CAD archive'].includes(r.category));
+    return rows.filter(r=>r.cad||['Sign drawing','CAD template','CAD archive'].includes(r.category)).map(signDetail);
   }
   const adoption={
   "CA": [
@@ -1418,12 +1432,51 @@
     ]
   }
 ];
+  const withdrawn=[["G1-1(CA)","Destination",1],["G1-7(CA)","Destination",1],["G7-1(CA)","Street Name",1],["G7-2(CA)","Advance Street Name Plaque",1],["G8-1(CA)","Destination & Street Name with Arrow",1],["G8-7(CA)","Destination & Street Name with Arrow",1],["G8-16(CA)","Destination & Street Name with Arrow",1],["G10(CA)","County Line",1],["G10-3(CA)","County Line Sign",1],["G12-2(CA)","Memorial Sign (2-Line)",1],["G13-1(CA)","Historical Landmark",1],["G13-2(CA)","Historical Landmark",1],["G14(CA)","Advance Historical Landmark",1],["G15(CA)","POINT OF HISTORICAL INTEREST",1],["G20-9(CA)","HOV Advance Lane Assignment",1],["G23-1(CA)","Interchange Sequence",1],["G23-2(CA)","Interchange Sequence",1],["G23-3(CA)","Interchange Sequence",1],["G23-4(CA)","Interchange Sequence",1],["G23-5(CA)","Interchange Sequence",1],["G23-6(CA)","Interchange Sequence",1],["G26-1(CA)","U.S. Route Shield (English units)",1],["G26-1(CA)","U.S. Route Shield (Metric units)",1],["G26-2(CA)","U.S. Route Marker",1],["G27-1(CA)","Interstate Route Shield",1],["G27-2(CA)","Interstate Route Marker",1],["G30C(CA)","Begin Plate",1],["G30D(CA)","End Plate",1],["G32(CA)","Directional Arrow Auxiliary",1],["G33(CA)","Directional Arrow Auxiliary",2],["G34(CA)","Directional Arrow Auxiliary",2],["G35(CA)","Directional Arrow Auxiliary",2],["G36(CA)","Directional Arrow Auxiliary",2],["G37(CA)","Directional Arrow Auxiliary",2],["G38(CA)","Directional Arrow Auxiliary",2],["G43(CA)","Directional Arrow Auxiliary",2],["G44(CA)","Directional Arrow Auxiliary",2],["G45(CA)","Advance Turn Arrow Auxiliary",2],["G46(CA)","Advance Turn Arrow Auxiliary",2],["G47(CA)","NORTH",2],["G48(CA)","SOUTH",2],["G49(CA)","EAST",2],["G50(CA)","WEST",2],["G51(CA)","TEMPORARY",2],["G53(CA)","ALTERNATE",2],["G55(CA)","BUSINESS",2],["G56(CA)","JCT",2],["G57(CA)","END",2],["G59(CA)","TO",2],["G66-11(CA)","Methanol Fuel",2],["G66-11A(CA)","METHANOL",2],["G66-12A(CA)","DIESEL",2],["G66-21(CA)","ELECTRIC VEHICLE CHARGING STATION",2],["G66-21B(CA)","Electric Vehicle Charging Station Symbol",2],["G66-21B GRID(CA)","Electric Vehicle Charging Station Symbol Grid",2],["G66-22A(CA)","Compressed Natural Gas",2],["G66-22B(CA)","Liquefied Natural Gas",2],["G66-22C(CA)","Biodiesel",2],["G66-22D(CA)","BIODIESEL",2],["G66-22E(CA)","Ethanol E85",2],["G66-22F(CA)","ETHANOL",2],["G66-22G(CA)","Hydrogen",2],["G66-22H(CA)","HYDROGEN",3],["G66-22J(CA)","Alternative ALT",3],["G66-22K(CA)","Alternative Fuels",3],["G66-57(CA)","Highway Patrol",3],["G66-59(CA)","BRAKE CHECK AREA with Arrow",3],["G66-60(CA)","BRAKE CHECK AREA (X MILE)",3],["G66-61(CA)","Sheriff",3],["G66-62(CA)","Police",3],["G69(CA)","PASSING LANE (X MILES) or AHEAD",3],["G79(CA)","REST AREA (X MILE)",3],["G80A(CA)","REST AREA",3],["G81-52(CA)","LP GAS",3],["G81-62(CA)","EMERGENCY CALL 9-1-1",3],["G83-1(CA)","Advance Guide",3],["G84(CA)","EXIT with Arrow",3],["G84-2(CA)","EXIT (XX) with Arrow",3],["G84-3(CA)","EXIT (XXXX) with Arrow",3],["G85-1(CA)","Exit Direction",3],["G87(CA)","NEXT X EXITS",3],["G93C(CA)","Bike PARKING",3],["G94 Grid(CA)","Airport Symbol Grid",3],["G94-1(CA)","Conventional Airport",3],["G95A(CA)","PARK - RIDE",3],["G95B(CA)","PARK - RIDE NEXT RIGHT",3],["G95B-1(CA)","Park & Ride Courtesy Plaque",3],["G95F(CA)","Train Station NEXT RIGHT",3],["G95G(CA)","Specific Train Station NEXT RIGHT",3],["G96(CA)","Light Rail Station",3],["G98(CA)","Intersection Number",3],["G200-80(CA)","Golf Course",3],["G200-81(CA)","Wildlife Viewing",3],["G200-81B(CA)","Wildlife Viewing Symbol Grid",4],["SG8(CA)","NO PICKUPS",4],["SG25A(CA)","Call Box Adoption Plaque",4],["SG28(Lt)(CA)","Coastal Access",4],["SG28(Rt)(CA)","Coastal Access",4],["SG28Grid(CA)","Coastal Access Symbol Grid",4],["SG38(CA)","CAL FIRE STATION NEXT RIGHT",4],["SG39(CA)","CAL FIRE STATION with Arrow",4],["SG44-1(CA)","Tourist Oriented Directional Sign (TODS)",4],["SG44-2(CA)","Tourist Oriented Directional Sign (TODS)",4],["SG44A(CA)","TODS Logo - Bed & Breakfast",4],["SG44C(CA)","TODS Logo - Fuel",4],["SG44D(CA)","TODS Logo - Food",4],["SG44E(CA)","TODS Logo - Lodging",4],["SG44F(CA)","TODS Logo - Trailer Park",4],["SG44G(CA)","TODS Logo - Winery",4],["SG44H(CA)","TODS Logo - Gift Shop",4],["SG44J(CA)","TODS Logo - Camp Grounds/Trailer Park",4],["SG44K(CA)","TODS Logo - Art Studio",4],["SG45(CA)","Bicycle Route Number Marker",4],["SG49A(CA)","TRAVEL INFO CALL 511",4],["SG49B(CA)","Travel Info Call 511 Symbol Grid",4],["SG49C(CA)","FREEWAY ASSIST CALL ###",4],["SG60(CA)","POST OFFICE with Arrow",4],["S17(CA)","Bicycle Route Name Marker",4],["S30-2(CA)","TURN ON HEADLIGHTS NEXT X MILES",4],["S30-3(CA)","END DAYLIGHT HEADLIGHT SECTION",4],["S30-4(CA)","TURN ON HEADLIGHTS",4],["S30-5(CA)","CHECK HEADLIGHTS",4],["S33(CA)","Safety Corridor Sign (for Safety Awareness Zones)",4],["R6-3(CA)","TRUCKS, 3 ALXELS OR MORE 55 MAXIMUM",5],["R6-4(CA)","ALL VEHICLES WHEN TOWING 55 MAXIMUM",5],["R11(CA)","DO NOT ENTER",5],["R11A(CA)","WRONG WAY",5],["R13A(CA)","No Right Turn on Red",5],["R13B(CA)","No Left Turn on Red",5],["R18A(CA)","RIGHT (LEFT) LANE MUST EXIT",5],["R20A(CA)","Weight Limit",5],["R25A(CA)","LOADING ONLY 7AM TO 6PM EXCEPT SUNDAY 30 MINUTE LIMIT w/ Double Arrow",5],["R25B(CA)","Passenger Loading ONLY 5 MINUTE LIMIT w/ Double Arrow",5],["R25D(CA)","School Passenger Loading ONLY 7AM TO 4PM SCHOOL DAYS 5 MINUTE LIMIT w/ Double Arrow",5],["R25H(CA)","Tour Bus Passenger Loading ONLY w/ Double Arrow",5],["R33(CA)","NO LEFT TURN Specific Hours",5],["R33A(CA)","NO LEFT TURN Specific Hours",5],["R40(CA)","TWO WAY TRAFFIC AHEAD",5],["R44A(CA)","Bike Path Exclusion",5],["R44C(CA)","BICYCLES MUST EXIT",5],["R53A(CA)","END TRUCK LANE",5],["R53B(CA)","TRUCKS RIGHT LANE ONLY",5],["R60A(CA)","Optional Movement Lane Control",5],["R62A(CA)","PUSH BUTTON FOR WALK SIGNAL",5],["R62B(CA)","PUSH BUTTON FOR GREEN LIGHT",5],["R62C(CA)","Bike/Push Button for Green Light",5],["R62E(CA)","PUSH BUTTON FOR PEDESTRIAN WARNING LIGHTS - CROSS WITH CAUTION",5],["R73-9(CA)","AT SIGNAL",5],["R81(CA)","Bike Lane",5],["R81A(CA)","BEGIN",5],["R81B(CA)","END",5],["R82-1(CA)","HOV 2+ LANE AHEAD ___ MILE",6],["R86-3(CA)","LEFT LANE CARPOOLS ONLY Specific Hours/Days",6],["R86-4(CA)","LEFT LANE HOV___+ ONLY 24 HOURS",6],["R87-3(CA)","HOV___+ ONLY Specific Hours/Days",6],["R87-4(CA)","Route Shield HOV___+ ONLY Specific Hours/Days",6],["R87-5(CA)","Route Shield HOV___+ ONLY 24 HOURS",6],["R89(CA)","1 CAR (2 CARS) PER GREEN",6],["R89-1(CA)","1 CAR (2 CARS) PER GREEN EACH LANE",6],["R89-2(CA)","1 CAR (2 CARS) PER GREEN THIS LANE",6],["R89-3(CA)","RIGHT (LEFT) LANE THIS SIGNAL",6],["R93-2(CA)","HOV___+ IS ___ OR MORE PERSONS PER VEHICLE",6],["R93A(CA)","VEHICLES WITH DMV CLEAN AIR DECAL OK",6],["R102(CA)","Hazardous Waste Prohibited",6],["R103(CA)","Hazardous Waste Permitted",6],["R104(CA)","Hazardous Material Prohibited",6],["R105(CA)","Hazardous Material Permitted",6],["R110(CA)","MOVE OVER OR SLOW FOR STOPPED EMERGENCY AND MAINTENANCE VEHICLES",6],["R117(CA)","PASS Bicycle (symbol) 3 FT MIN",6],["R118(CA)","EXCEPT Bicycle (symbol)",6],["SR27-1(CA)","ONE LANE BRIDGE FOR TRUCKS AND BUSES",6],["SR39A(CA)","LEFT TURN ON GREEN ARROW ONLY - NO U TURN",6],["SR56(CA)","Traffic Signal PHOTO ENFORCED",6],["SR57(CA)","ALL TRUCKS - 2 AXLE AND MORE - STOP AT SCALE",6],["SR60-3(CA)","RIGHT LANE BUSES TAXIS ONLY 6AM - 9PM MON - FRI",6],["SR60-5(CA)","RIGHT LANE BUSES ONLY 24 HOURS",6],["SR60-7(CA)","RIGHT LANE BUS LANE ENDS",6],["SR60-9(CA)","RIGHT LANE BUSES TAXIS ONLY 24 HOURS w/Downward Arrow",6],["SR61(CA)","MINOR CRASH NO INJURIES – SAFELY MOVE VEHICLES FROM TRAVEL LANES",6],["C9A(CA)","Flagger Symbol",7],["C9B(CA)","Flagger Symbol Grid",7],["C11(CA)","ROAD WORK NEXT XX MILES",7],["C14(CA)","END ROAD WORK",7],["C26(CA)","PILOT CAR FOLLOW ME",7],["C29(CA)","XXX FT",7],["C31A(CA)","NO SHOULDER",7],["C36(CA)","TRAFFIC CONTROL – WAIT AND FOLLOW TRAFFIC",7],["SC6B(CA)","Time Plaque",7],["SC6-3(CA)","RAMP CLOSED (Not more than one day)",7],["SC6-4(CA)","RAMP CLOSED (More than one day)",7],["W4-1(CA)","Combination Turn/Advisory Speed",7],["W4-4(CA)","Combination Turn/Advisory Speed",7],["W4-7(CA)","Combination Turn/Advisory Speed",7],["W4-10(CA)","Combination Turn/Advisory Speed",7],["W4-14(CA)","Combination Turn/Advisory Speed",7],["W4-18(CA)","Combination Turn/Advisory Speed",7],["W4-22(CA)","Combination Turn/Advisory Speed",7],["W29A(CA)","___ % GRADE Plaque",7],["W29B(CA)","___ % GRADE Plaque",7],["W29C(CA)","TRUCKS USE LOWER GEAR Plaque",7],["W30(CA)","RUNAWAY TRUCK RAMP (X MILE)",7],["W30A(CA)","RUNAWAY TRUCK RAMP Arrow",7],["W31A(CA)","ROAD ENDS ___ FT",7],["W34A(CA)","Distance Ahead Plaque",7],["W50-1(CA)","Rock Slide Area",7],["W61 Series(CA)","Lane Drop Panels (Includes W61A(CA) through W61H(CA))",8],["W69(CA)","END FREEWAY (X MILE)",8],["W71(CA)","Next distance Plaque",8],["W79A(CA)","SHARE THE ROAD",8],["W82(CA)","Light Rail Transit (Trolley) Crossing",8],["W82-1(CA)","Light Rail Transit (Trolley) Crossing / LOOK BOTH WAYS",8],["W87(CA)","WHEN FLOODED TURN AROUND DON’T DROWN",8],["SW17-1(CA)","TRAILERS-CAMPERS-GUSTY WIND AREA NEXT ___ MILES",8],["SW22-1(CA)","WINDING LEVEE ROAD",8],["SW22-1A(CA)","Speed/Distance Plaque",8],["SW26(CA)","SIGNAL/STOP AHEAD Arrow",8],["SW36(CA)","END FREEWAY",8],["SW44(CA)","Downward Arrow",8],["SW46(CA)","WATCH FOR SNOW SLIPPERY",8],["SW47(CA)","OFF HIGHWAY VEHICLES",8],["SW50(CA)","SENIOR CITIZEN FACILITY",8],["SW52(CA)","EMERGENCY VEHICLES",8],["SW54(CA)","(HOV) Lane Selection (Left or Right Arrow)",8],["SW54-1(CA)","(HOV) Lane Selection (Left or Right and Vertical Arrow)",8],["SW54C(CA)","HOV 2+ IS 2 OR MORE PER VEHICLES WHEN METERED",8],["SW59(CA)","Migrating Bears",8],["SW59Grid(CA)","Migrating Bears Symbol Grid",8],["SW60(CA)","WATCH FOR STOPPED VEHICLES",8],["Type N(CA)","Object Marker",8],["Type P(CA)","Object Marker",8],["Type R(CA)","Object Marker",8]];
+  const oregonLocal=["OR3-5L","OR3-5R","OR3-7a","OR4-16","OR4-17","OR4-18","OR4-19","OR4-20a","OR10-15","OR22-20","OW15-19","OW22-16","OBW1-9","OBW8-19L","OBW8-19R"];
+  const changeSource="https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/202607-2026-camutcd-deleted-ca-signs-list-v1-0--a11y.pdf";
+  const changeIndex="https://dot.ca.gov/programs/safety-programs/sign-specs/updates";
+  const designation=value=>String(value||'').trim().toUpperCase().replace(/\s+\(CA\)$/,'(CA)');
+  const earlier=[["C48B(CA)","New","2025-04-01",1,"C48A(CA)"],["C49D(CA)","New","2025-04-01",1,"C49C(CA)"],["C50C(CA)","New","2025-04-01",1,"C50A(CA)"],["C50D(CA)","New","2025-04-01",1,"C50B(CA)"],["C50A(CA)","Revised","2023-04-27",1],["C50B(CA)","Revised","2023-04-27",1],["C47A(CA)","Deleted","2023-03-20",1],["C47B(CA)","Deleted","2023-03-20",1],["C48(CA)","Deleted","2023-03-20",1],["C49(CA)","Deleted","2023-03-20",1],["C49A(CA)","Deleted","2023-03-20",1],["S32(CA)","Revised","2022-09-19",1],["S32A(CA)","Revised","2022-09-19",1],["S32B(CA)","Revised","2022-09-19",1],["R74(CA)","Revised","2021-11-03",1],["R75(CA)","Revised","2021-11-03",1],["R76(CA)","Revised","2021-11-03",2],["R76-1(CA)","Revised","2021-11-03",2],["R77(CA)","Revised","2021-11-03",2],["R78(CA)","Revised","2021-11-03",2],["R79(CA)","Revised","2021-11-03",2],["R80-1(CA)","Revised","2021-11-03",2],["C49(CA)","New","2021-10-20",2],["C49A(CA)","New","2021-10-20",2],["W20-8","New","2021-07-19",2],["G86-13(CA)","Revised","2021-06-23",2],["G86-14(CA)","Revised","2021-06-23",2],["G86-16(CA)","Revised","2021-06-23",2],["G23-1(CA)","Revised","2021-06-07",2],["G23-2(CA)","Revised","2021-06-07",2],["G23-3(CA)","Revised","2021-06-07",2],["G23-4(CA)","Revised","2021-06-07",3],["G23-5(CA)","Revised","2021-06-07",3],["G23-6(CA)","Revised","2021-06-07",3],["G24-1(CA)","Revised","2021-06-07",3],["G24-3(CA)","Revised","2021-06-07",3],["G24-4(CA)","Revised","2021-06-07",3],["G24-5(CA)","Revised","2021-06-07",3],["G24-6(CA)","Revised","2021-06-07",3],["G83-1(CA)","Revised","2021-06-07",3],["G83-2(CA)","Revised","2021-06-07",3],["G83-5(CA)","Revised","2021-06-07",3],["G83-6(CA)","Revised","2021-06-07",3],["G85-1(CA)","Revised","2021-06-07",3],["G85-2(CA)","Revised","2021-06-07",3],["G85-3(CA)","Revised","2021-06-07",3],["G85-4(CA)","Revised","2021-06-07",3],["G85-5(CA)","Revised","2021-06-07",3],["G85-6(CA)","Revised","2021-06-07",3],["G85-11(CA)","Revised","2021-06-07",3],["G85-12(CA)","Revised","2021-06-07",4],["R10-3j(CA)","New","2021-03-30",4],["R24F(CA)","New","2021-03-30",4],["G70-2(CA)","Deleted","2021-03-30",4],["G70-3(CA)","Deleted","2021-03-30",4],["G70-4(CA)","Deleted","2021-03-30",4],["G70-5(CA)","Deleted","2021-03-30",4],["G92(CA)","Deleted","2020-10-29",4],["C36(CA)","New","2020-09-23",4],["SC12(CA)","Deleted","2020-05-20",4],["R10-3e(CA)","New","2020-03-27",4],["R10-3i(CA)","New","2020-03-27",4],["G86-16(CA)","New","2019-03-29",4],["R39-3(CA)","New","2019-03-29",4],["C48(CA)","New","2019-01-11",4],["C47A(CA)","Revised","2019-01-11",4],["C47B(CA)","Revised","2019-01-11",4],["C47C(CA)","Revised","2018-09-19",4],["C28C(CA)","Revised","2018-05-10",4],["SW60(CA)","Revised","2018-04-04",4],["S32(CA)","Revised","2018-02-28",4],["R115(CA)","Revised","2017-07-21",4],["R116(CA)","Revised","2017-07-21",5],["R117(CA)","Revised","2017-07-21",5],["R118(CA)","Revised","2017-07-21",5],["R82-1(CA)","Revised","2017-07-19",5],["S1-1(CA)","Revised","2017-06-20",5],["PREP-Series (CA) [1-line]","New","2017-04-07",5],["PREP-Series (CA) [2-line]","New","2017-04-07",5],["PS-Series Grids (CA)","New","2017-04-07",5],["RS-Series Grids [MUTCD]","New","2017-04-07",5],["G86-14(CA)","Revised","2017-04-07",5],["R49(CA)","Revised","2016-04-08",5],["C47A(CA)","New","2015-12-09",5],["C47B(CA)","New","2015-12-09",5],["W90(CA)","New","2015-12-09",5],["W88-2(CA)","New","2015-07-07",5],["W88-3(CA)","New","2015-07-07",5],["W89(CA)","New","2015-07-07",5]];
+  const previousSource="https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/202608-2014-camutcd-consolidated-ca-sign-spec-updates--a11y.pdf";
+  const caStatus=new Set(withdrawn.map(([code])=>designation(code)));
+  const localOnly=new Set(oregonLocal.map(designation));
+  const retired=new Map();
+  for(const [code,status,date,,old] of earlier){
+    if(status==='Deleted')retired.set(designation(code),'Caltrans deleted this specification on '+date+'.');
+    if(old)retired.set(designation(old),'Caltrans replaced this specification with '+code+' on '+date+'. Verify the revised drawing separately.');
+  }
+  function priorRows(){
+    return earlier.map(([code,status,date,page,old])=>{
+      const paddle=code==='W20-8';
+      return {agency:'Caltrans',category:'Revision history',code,page,
+        title:paddle?'California STOP/SLOW paddle':old?'Replaces '+old:'Specification update',
+        edition:'CA MUTCD 2014 · '+status+' '+date,detail:'Historical edition · confirm current applicability',
+        sizes:paddle?['24x24']:[],superseded:status==='Deleted'?date:null,
+        previousCode:old,changeDate:date,url:previousSource+'#page='+page,sourceUrl:changeIndex,
+        warning:window.SDSIssuerHold('CA',code)};
+    });
+  }
+  function historyRows(){
+    return [...withdrawn,['SC6A(CA)','Day/Month Plaque',7]].map(([code,title,page])=>{
+      const deleted=caStatus.has(designation(code));
+      return {agency:'Caltrans',category:'Revision history',title,code,page,
+        url:changeSource+'#page='+page,sourceUrl:changeIndex,
+        edition:deleted?'Deleted 2026-07-01':'Review status · 2026-07-01',
+        superseded:deleted?'2026-07-01':null,
+        detail:deleted?'CA MUTCD 2026 deletion list':'No explicit deletion marker in the extracted row',
+        warning:window.SDSIssuerHold('CA',code)};
+    });
+  }
+  // Multiple designations on one sheet are separate candidates. No geometry alias is implied.
+  const sheetCodes=r=>r.variants?.length?[r.code.split(' (')[0],...r.variants]:
+    String(r.code||'').split(/\s*(?:,\s*&?|\s+&\s+)\s*/).map(c=>c.trim()).filter(Boolean);
   function references(area,data){
     const ids=[...new Set([...data.records[area+'04'].refs,...data.records[area+'06'].refs,...extra[area]])];
     const [title,effective,url,detail]=adoption[area];
     const rule={category:'Adoption',agency:data.names[area],title,url,detail,effective,
       edition:effective?'Effective '+effective:'Effective date unresolved'};
-    return [rule,...(area==='ID'?idahoChanges:[]),...ids.map(i=>{
+    return [rule,...(area==='CA'?[...historyRows(),...priorRows()]:[]),...(area==='ID'?idahoChanges:[]),...ids.map(i=>{
       const [agency,title,url,warning]=data.sources[area][i];
       const [code,detail]=examples[area]?.[i]||[];
       return {agency,title,url,warning,code,detail,category:'Reference'};
@@ -1460,7 +1513,7 @@
       '<p data-caption></p><p>Partial index. Check the edition and issuing authority before use. A drawing may cover installation or support. CAD summaries can flag conflicts. Every file remains on hold for sign use until native inspection and rights review.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px">'+
       '<label>Drawing issuer<select data-agency></select></label>'+
-      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Reference</option></select></label>'+
+      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Revision history</option><option>Reference</option></select></label>'+
       '<label>Exact code<input data-code type="text" placeholder="Include suffixes"></label>'+
       '<label>Title or keyword<input data-title type="search"></label></div>'+
       '<p role="status"></p><button type="button" data-retry hidden>Retry issuer files</button> '+
@@ -1481,7 +1534,7 @@
         view.style.cssText='min-width:0;max-width:100%;margin:6px 0';
         view.dataset.schedule=r.sheet;
         view.append(node('summary','Drawing dimensions · sheet '+r.sheet));
-        view.append(node('p','Compare each letter with the diagram for your variant. These sheet values need review before CAD use. VAR means variable and MIN means minimum.'));
+        view.append(node('p','Compare each letter with the diagram. Extracted values require review before fabrication. VAR means variable and MIN means minimum.'));
         for(const [i,t] of r.schedule.tables.entries()){
           const wrap=node('div'),table=node('table');
           wrap.tabIndex=0;
@@ -1506,14 +1559,14 @@
       }
       card.append(link('Open source',r.url));
       if(r.sourceUrl&&r.sourceUrl!==r.url)card.append(' · ',link('Parent publication',r.sourceUrl));
-      if(r.code && r.category!=='Reference' && (!r.code.includes(',') || r.variants?.length)){
+      if(r.code && r.category!=='Revision history' && r.category!=='Reference' && (sheetCodes(r).length===1 || sheetCodes(r).some(c=>norm(c)===norm(code.value)) || r.variants?.length)){
         const current=location.pathname;
         for(const [path,label] of [['/search/','Search'],['/signs/','Signs'],['/signs/cad/','Sign CAD'],['/cad/tool-palettes/','Palettes']]){
         if(current===path)continue;
         const target=new URL(path,location.origin);
         target.searchParams.set('area',area);
         target.searchParams.set('drawingArea',area);
-        const variant=r.variants?.find(v=>norm(v)===norm(code.value));
+        const variant=(r.previousCode&&norm(r.previousCode)===norm(code.value)?r.previousCode:'')||r.commodity||sheetCodes(r).find(v=>norm(v)===norm(code.value));
         target.searchParams.set('drawingCode',variant||r.code.split(' (')[0].trim());
         if(!variant&&!r.variants?.length)target.searchParams.set('drawingCode',r.commodity||r.code);
         target.hash='pj-drawings';
@@ -1546,7 +1599,7 @@
       }
       return card;
     }
-    const hasCode=(r,key)=>(r.commodity&&norm(r.commodity)===key)||[...(r.variants?.length?[r.code.split(' (')[0],...r.variants]:String(r.code||'').split(','))].some(c=>norm(c)===key);
+    const hasCode=(r,key)=>(r.previousCode&&norm(r.previousCode)===key)||(r.commodity&&norm(r.commodity)===key)||sheetCodes(r).some(c=>norm(c)===key);
     function paint(reset=true){
       if(reset)limit=20;
       const key=norm(code.value),terms=norm(title.value).split(/\s+/).filter(Boolean);
@@ -1582,6 +1635,7 @@
         const records=await sheets(area);
         if(id!==request)return;
         rows.push(...records);
+        if(area==='CA')rows.sort((a,b)=>Number(a.category==='Revision history')-Number(b.category==='Revision history'));
       }catch{if(id===request)retry.hidden=false}
       if(id===request){pending=false;setRows()}
     }
@@ -1604,6 +1658,13 @@
   };
   // Preserve exact suffixes. A lookup can identify a source, never authorize artwork.
   window.SDSIssuerHold=(area,code)=>{
+    const id=designation(code);
+    if(area==='CA'&&caStatus.has(id))return 'Deleted by Caltrans on 2026-07-01. Review alternatives individually. No automatic substitution.';
+    if(area==='CA'&&id==='SC6A(CA)')return 'Confirm the status with Caltrans before use.';
+    if(area==='CA'&&retired.has(id))return retired.get(id);
+    if(area==='CA'&&Object.hasOwn(fundingDates,id))return 'Verify the original logos, issuer typeface and panel size before export.';
+    if(area==='CA'&&id==='W20-8')return 'California specifies a 24 × 24 in paddle. Verify the original California drawing before selection.';
+    if(area==='OR'&&localOnly.has(id))return 'Not for use on state highways. Verify local authority separately.';
     if(area!=='ID')return '';
     const key=String(code||'').toUpperCase().split('(')[0].trim();
     return idahoChanges.filter(r=>r.code.toUpperCase()===key).map(r=>r.title+' · '+r.detail).join(' / ');
@@ -1614,13 +1675,14 @@
     const index=new Map();
     const key=value=>String(value||'').trim().toUpperCase();
     for(const r of records){
-      const codes=r.variants?.length?[r.code.split(' (')[0],...r.variants]:String(r.code||'').split(',');
+      const codes=sheetCodes(r);
       if(r.commodity)codes.push(r.commodity);
+      if(r.previousCode)codes.push(r.previousCode);
       for(const c of new Set(codes.map(key).filter(Boolean))){
         if(!index.has(c))index.set(c,[]);
         index.get(c).push({agency:r.agency,code:r.code,title:r.title,category:r.category,
-          sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,schedule:r.schedule,
-          source:r.url,original:r.cadSource,warning:r.warning||r.referenceHold||r.contextNote});
+          drawingDate:r.drawingDate,panelScaleApprox:r.panelScaleApprox,changeDate:r.changeDate,previousCode:r.previousCode,superseded:r.superseded,sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,schedule:r.schedule,
+          source:r.url,original:r.cadSource,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
       }
     }
     return lines.map((value,i)=>{
