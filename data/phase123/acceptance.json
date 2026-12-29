@@ -215,6 +215,16 @@
         "sample": "R1-1",
         "url": "https://streetdesignstudio.github.io/engineering/?check=CA04",
         "state": "Pending original and native verification"
+      },
+      "history": {
+        "source": "https://dot.ca.gov/programs/safety-programs/sign-specs/updates",
+        "deletedRows": 231,
+        "distinctDeletedCodes": 230,
+        "unresolved": [
+          "SC6A(CA)"
+        ],
+        "priorUpdates": 89,
+        "note": "Caltrans index lists 50 revised. The five-page consolidated PDF has 53 revised rows, including repeat revisions. Review each date. Confirm W20-8, R70A/B and the four funding panels in native CAD."
       }
     },
     "CA05": {
@@ -323,6 +333,11 @@
         "sample": "R1-1",
         "url": "https://streetdesignstudio.github.io/engineering/?check=OR04",
         "state": "Pending original and native verification"
+      },
+      "scopeReview": {
+        "figures": 11,
+        "source": "ODOT Sign Policy January 2026",
+        "rule": "Not for use on state highways. Verify local authority separately. Preserve grouped sheet suffixes."
       }
     },
     "OR05": {
