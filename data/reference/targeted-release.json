@@ -44,7 +44,7 @@
     },
     "pipeline/test_agency.mjs": {
       "before": null,
-      "after": "bc75130ccd60d4d302d213cd48c0c034534f97b859a48b172c36e7658e06614a"
+      "after": "67011c8afa69f9d49d396c39a43e7b97d8e758aa38245c08b537300e80b60e52"
     },
     "pipeline/test_homepage_workbench_browser.py": {
       "before": "8f71713a6b173a71a3803d376f509ea1754017cd749d9b7efbe9748d005d3a19",
@@ -64,11 +64,11 @@
     },
     "public/agency/index.html": {
       "before": null,
-      "after": "4b205595d7ec454468fbc0d49ff257d214516c54091665ebf6603ee7c0171183"
+      "after": "5ac2799d3ac839d7664ce392d838a2bba1214d3519cadf93ec2a9142a4ba132d"
     },
     "public/agency/places.json": {
       "before": null,
-      "after": "7f79ee8ca53b9db1664ae8716434bd8bfd6733d53e8374d976e8031c33dfaf54"
+      "after": "17019d4e749aa799dc5916122ce5e7fa0ec41a1f92b76e0e77a810cdad8384d8"
     },
     "public/js/home-workbench.js": {
       "before": "8fd872c525cb03d956e638e0b179e651a4a8f9760b717748cf94485a187cfcce",
@@ -87,5 +87,5 @@
       "after": "1cda2274df17af7e29da171c4c8aa0380abdcb83acb1c1af0a6dd8a24b0c8008"
     }
   },
-  "checksum": "6aaeced56364a8c6c60f75dada9ff12c76fdb04b85b38f1012f1fbf216a317c6"
+  "checksum": "a7797fd64fe10649cae5265e9dce24b01139593ab00d4bb7ca8fb82020c54365"
 }

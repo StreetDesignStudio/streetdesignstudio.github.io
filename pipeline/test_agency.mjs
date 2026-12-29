@@ -16,6 +16,7 @@ try{
  });
  await page.goto(url);
  await page.waitForSelector('dialog#access[open]');
+ assert.equal(await page.locator('[data-section-identity]').count(),1);
  await page.route('https://sds.test/js/library.js*',r=>r.fulfill({contentType:'application/javascript',body:'/* standalone component fixture */'}));
  const rows=JSON.parse(readFileSync('public/agency/places.json'));
  assert.equal(rows.length,25);
