@@ -17,8 +17,8 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 @media print{header,:where(main) aside,:where(main) button,:where(main) #directory,:where(main) #matrix,:where(main) details,:where(main) form{display:none}body,:where(main) section{background:white}:where(main) .frame{display:block}:where(main) a{color:black}:where(main) #drawing{print-color-adjust:exact}}
 
 </style>
-<script src="/js/library.js?v=a58729a0d22f"></script>
-<script src="/js/issuer-drawings.js?v=e83dcd4051b3"></script>
+<script src="/js/library.js?v=2d9b53c91555"></script>
+<script src="/js/issuer-drawings.js?v=3ec7e6fcac14"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js"></script>
 </head>
@@ -349,7 +349,9 @@ function signs(){
   const rows=await window.SDSIssuerLookup(jurisdiction,request.split(/\r?\n/),library);
   if(ep!==version||v('plan')!==request||state!==jurisdiction)return;
   const found=rows.filter(r=>r.matches.length).length;
-  $('issuerMatches').innerHTML=rows.map(row=>{
+  const rule=rows[0]?.adoption;
+  const heading=rule?'<p>'+href(rule.url,rule.title)+' · '+esc(rule.edition)+' · '+esc(rule.detail)+'</p>':'';
+  $('issuerMatches').innerHTML=heading+rows.map(row=>{
     const params=new URLSearchParams({area:state,drawingArea:state,drawingCode:row.input});
     return '<div class="item"><strong>'+esc(row.line+' · '+row.input+' · '+row.disposition)+'</strong>'+
       row.matches.map(r=>'<p>'+esc([r.agency,r.category,r.code,r.title,r.edition,r.page?'p. '+r.page:'',r.detail,r.warning].filter(Boolean).join(' · '))+
@@ -366,6 +368,8 @@ function signs(){
   choices=parser.pastedPages(v('plan')).flatMap(p=>parser.scanLines(p.lines,index).map(r=>({...r,sheet:p.label})));
   $('found').innerHTML=choices.map((r,i)=>'<div class="item"><small>'+esc(r.sheet+' · '+r.evidence)+'</small>'+sel('face'+i,esc(r.key+' · '+r.status),[['','Hold · no drawing selected'],...r.choices.map(c=>[c.id,[c.code,c.sizeLabel,c.variant,c.blockName].filter(Boolean).join(' · ')])])+'<div id="info'+i+'"></div></div>').join('');
   choices.forEach((r,i)=>{$('face'+i).onchange=()=>{const x=records.find(z=>String(z.id)===v('face'+i));
+    const exception=window.SDSIssuerHold(state,r.key)||window.SDSIssuerHold(state,x?.code);
+    if(exception){$('info'+i).textContent='Issuer hold · '+exception;return}
     if(x&&held(x)){$('info'+i).textContent='CAD hold · '+Object.entries(held(x)).map(([reason,n])=>n+' '+reason).join(' · ');return}$('info'+i).textContent=x?x.file+' · '+x.bytes+' bytes · '+x.sha256:''}});
   result(choices.length?choices.length+' designations. Confirm each variant explicitly. Only selected original records enter the export. Review the input for unmatched text.':'No supported callout detected. Use the issuer reference. Unsupported artwork withheld.',!choices.length)
  });
@@ -376,6 +380,8 @@ function signs(){
   ok(choices.every((_,i)=>v('face'+i)),'Resolve each recognized callout before export.');const list=[...selected];ok(list.length,'Read callouts and confirm at least one exact catalog record.');
   const stem='SDS-REFERENCE',folder=v('folder'),grouped=[...groups].map(([label,x])=>({label,records:[...x]}));
   const held=await window.SDSSignHolds();if(ep!==version)return;
+  const restricted=choices.filter(r=>window.SDSIssuerHold(state,r.key)||r.choices.some(c=>selected.has(c)&&window.SDSIssuerHold(state,c.code)));
+  ok(!restricted.length,'Issuer rule requires review. No shared substitute for '+restricted.map(r=>r.key).join(', '));
   const rejected=list.filter(held);
   ok(!rejected.length,'Companion geometry conflicts. Export held for '+rejected.map(x=>x.id).join(', '));
   ok(new Set(list.map(r=>r.blockName.toUpperCase())).size===list.length,'Duplicate block names. Resolve the selected variants.');

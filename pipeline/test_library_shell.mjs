@@ -166,6 +166,12 @@ try{
     await issuerReady();
     assert.equal(await drawings.locator('[data-agency] option[value=WSDOT]').count(),0);
     assert.equal(await drawings.locator('[data-list] a[href$=".dwg" i]').count(),0);
+    if(area==='UT'||area==='FL'){
+      await drawings.locator('[data-kind]').selectOption('Adoption');
+      assert.match(await resultText(),area==='UT'?/2015-08-24/:/2025-01-01/);
+      assert.match(await resultText(),area==='UT'?/June 30, 2015/:/31435971/);
+      await drawings.locator('[data-kind]').selectOption('');
+    }
     const [sheet,expected]={
       CO:['R2-5qP_CO',/24x24 and 30x30/],FL:['700-010',/Issuer DGN archive/],
       AZ:['S-2 (1/2)',/Breakaway Post Selection Chart/],ID:['616-1',/Punching Schedule/],
@@ -440,6 +446,12 @@ try{
   assert.match(await project.innerText('#issuerMatches'),/D1-1-UNKNOWN · Unresolved/);
   await project.fill('#plan','R1-1');
   assert.equal(await project.innerText('#issuerMatches'),'');
+  await project.goto('https://sds.test/engineering/?check=ID04');
+  await project.fill('#plan','R12-501\nR1-5b\nR13-1');
+  await project.click('#resolveIssuer');
+  await project.locator('#issuerMatches a[href*="390341.pdf"]').first().waitFor();
+  const idaho=await project.innerText('#issuerMatches');
+  for(const expected of ['2025-07-01','60x42','36x48','Removed from Idaho figure 2B-2','replaced by R13-101'])assert.ok(idaho.includes(expected),expected);
   await project.goto('https://sds.test/engineering/?check=TX04');
   await project.fill('#panelW','36');await project.click('#dimensions');assert.match(await project.textContent('#result'),/Matches/);
   await project.fill('#panelH','9.30');await project.click('#dimensions');assert.match(await project.textContent('#result'),/Hold/);

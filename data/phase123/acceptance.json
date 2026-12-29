@@ -101,11 +101,97 @@
     },
     "CA01": {
       "criterion": "Compare LADOT with BOE and verify boundaries in Irvine, Riverside and San Diego.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "locationBaseline": [
+        {
+          "location": "Los Angeles",
+          "references": 4,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "Long Beach",
+          "references": 5,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "Irvine",
+          "references": 4,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "Riverside",
+          "references": 3,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "San Diego",
+          "references": 5,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "Oakland",
+          "references": 5,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "San Francisco",
+          "references": 3,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "San José",
+          "references": 5,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "Walnut Creek",
+          "references": 3,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "Petaluma",
+          "references": 4,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "Roseville",
+          "references": 2,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "Sacramento",
+          "references": 4,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "Stockton",
+          "references": 2,
+          "warnings": 0,
+          "unmatched": 0
+        }
+      ]
     },
     "CA02": {
       "criterion": "Check BOE and state manual revisions, Sacramento amendments and San José title blocks.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "adoptionReview": {
+        "title": "CA MUTCD 2026",
+        "effective": "2026-01-18",
+        "url": "https://dot.ca.gov/programs/safety-programs/camutcd",
+        "note": "Replaces CA MUTCD 2014 Revision 9."
+      }
     },
     "CA03": {
       "criterion": "Reconcile LB 302/308/312, city versus regional pages, specialist pages, missing city sets and Stockton drawings.",
@@ -138,11 +224,31 @@
     },
     "WA01": {
       "criterion": "Separate Tacoma SU-34 from Pierce County G and check state routes.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "locationBaseline": [
+        {
+          "location": "Seattle",
+          "references": 8,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "Tacoma",
+          "references": 5,
+          "warnings": 0,
+          "unmatched": 0
+        }
+      ]
     },
     "WA02": {
       "criterion": "Confirm Washington adoption and local amendments.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "adoptionReview": {
+        "title": "11th Edition with Washington amendments",
+        "effective": "2025-10-27",
+        "url": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/manual-uniform-traffic-control-devices-mutcd",
+        "note": "Check WAC 468-95 for the applicable amendment."
+      }
     },
     "WA03": {
       "criterion": "Keep Seattle 525 p259 (2026) separate from p251 (2023).",
@@ -175,11 +281,25 @@
     },
     "OR01": {
       "criterion": "Differentiate Portland, BES, Beaverton, Washington County and ODOT.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "locationBaseline": [
+        {
+          "location": "Portland",
+          "references": 7,
+          "warnings": 0,
+          "unmatched": 0
+        }
+      ]
     },
     "OR02": {
       "criterion": "Check Oregon adoption and resolve P-548 report date discrepancy.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "adoptionReview": {
+        "title": "Oregon Supplement · 11th Edition including Revision 1",
+        "effective": "2026-06-01",
+        "url": "https://www.oregon.gov/odot/Get-Involved/OTCDC/MUTCD11R1-OR-Supplement.pdf",
+        "note": "OAR 734-020-0005."
+      }
     },
     "OR03": {
       "criterion": "Preserve 243 PBOT originals and associate 28 reports. Inspect P-548.",
@@ -212,11 +332,31 @@
     },
     "CO01": {
       "criterion": "Denver local, Colfax US 40 and unincorporated Boulder County return distinct owners.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "locationBaseline": [
+        {
+          "location": "Denver",
+          "references": 7,
+          "warnings": 1,
+          "unmatched": 0
+        },
+        {
+          "location": "Boulder",
+          "references": 10,
+          "warnings": 2,
+          "unmatched": 0
+        }
+      ]
     },
     "CO02": {
       "criterion": "Test Jan 17/18 adoption independently of the September M-book change.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "adoptionReview": {
+        "title": "11th Edition and Colorado State Supplement",
+        "effective": "2026-01-18",
+        "url": "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf",
+        "note": "Transportation Commission resolution 20251203. The S-plan edition is a separate date."
+      }
     },
     "CO03": {
       "criterion": "Test both bid dates and Boulder 2.04b.",
@@ -249,11 +389,31 @@
     },
     "FL01": {
       "criterion": "Orange County FL excludes CA. Hillsborough switches D5 to D7.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "locationBaseline": [
+        {
+          "location": "Orlando",
+          "references": 11,
+          "warnings": 0,
+          "unmatched": 0
+        },
+        {
+          "location": "Tampa",
+          "references": 8,
+          "warnings": 1,
+          "unmatched": 0
+        }
+      ]
     },
     "FL02": {
       "criterion": "Open [FDOT’s MUTCD reference] and city manual p69 separately. Confirm applicable revision dates.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "adoptionReview": {
+        "title": "Florida Rule 14-15.010",
+        "effective": "2025-01-01",
+        "url": "https://flrules.org/gateway/RuleNo.asp?ID=14-15.010&title=INCORPORATION%20BY%20REFERENCE",
+        "note": "Technical change October 1, 2026 · notice 31435971. FDOT separately lists 11th Edition Revision 1. Verify edition applicability."
+      }
     },
     "FL03": {
       "criterion": "Return city 5A–5C by page and 522-002 by index.",
@@ -286,11 +446,25 @@
     },
     "AZ01": {
       "criterion": "Tempe inside and outside Southwest Overlay, Phoenix city and ADOT are distinct.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "locationBaseline": [
+        {
+          "location": "Tempe",
+          "references": 8,
+          "warnings": 4,
+          "unmatched": 0
+        }
+      ]
     },
     "AZ02": {
       "criterion": "Resolve ADOT supplement, adopted MAG year and applicable municipal edition.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "adoptionReview": {
+        "title": "Arizona Supplement · 2026",
+        "effective": null,
+        "url": "https://azdot.gov/business/engineering-and-construction/traffic/traffic-engineering-references",
+        "note": "Check the adoption date. Sign post dates do not establish the effective date."
+      }
     },
     "AZ03": {
       "criterion": "Retrieve T-351 and MAG 220-1 Type A with separate revision fields.",
@@ -323,11 +497,25 @@
     },
     "ID01": {
       "criterion": "Switch ACHD to ITD on Front or Myrtle and confirm legal ownership separately from maintenance.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "locationBaseline": [
+        {
+          "location": "Boise",
+          "references": 7,
+          "warnings": 3,
+          "unmatched": 0
+        }
+      ]
     },
     "ID02": {
       "criterion": "Show Idaho MUTCD and ITD guidance with different authority labels.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "adoptionReview": {
+        "title": "IDAPA 39.03.41 §004",
+        "effective": "2025-07-01",
+        "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+        "note": "Incorporates the 11th Edition effective federally January 18, 2024 with Idaho changes."
+      }
     },
     "ID03": {
       "criterion": "Compare a district drawing with the relevant ITD original by edition.",
@@ -340,7 +528,8 @@
         "sample": "R12-501",
         "url": "https://streetdesignstudio.github.io/engineering/?check=ID04",
         "state": "Pending original and native verification"
-      }
+      },
+      "ruleRecords": 27
     },
     "ID05": {
       "criterion": "Compare one stripe cycle and symbol against the approved owner detail.",
@@ -360,11 +549,25 @@
     },
     "TX01": {
       "criterion": "Switch city, county and TxDOT Dallas District on separately confirmed roads.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "locationBaseline": [
+        {
+          "location": "Dallas",
+          "references": 7,
+          "warnings": 1,
+          "unmatched": 0
+        }
+      ]
     },
     "TX02": {
       "criterion": "Exercise all four TMUTCD dates and keep superseded editions retrievable.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "adoptionReview": {
+        "title": "2025 TMUTCD Revision 1",
+        "effective": "2026-11-18",
+        "url": "https://www.txdot.gov/business/resources/traffic-design-standards/tmutcd.html",
+        "note": "Supersedes the original 2025 TMUTCD. The SHSD has a separate publication date."
+      }
     },
     "TX03": {
       "criterion": "Compare district and city sheet numbers and contract dates.",
@@ -397,11 +600,25 @@
     },
     "UT01": {
       "criterion": "Resolve local versus UDOT ownership without inheriting UTA design rules.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "locationBaseline": [
+        {
+          "location": "Salt Lake City",
+          "references": 5,
+          "warnings": 0,
+          "unmatched": 0
+        }
+      ]
     },
     "UT02": {
       "criterion": "Select 2026 or 2027 by project documents and preserve supersession evidence.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "adoptionReview": {
+        "title": "Utah rule R920-1-2",
+        "effective": "2015-08-24",
+        "url": "https://adminrules.utah.gov/Rule/2122/51/2117/920-1",
+        "note": "The current rule identifies the Utah 2009 Edition revised through June 30, 2015. Confirm project requirements and subsequent directives before use."
+      }
     },
     "UT03": {
       "criterion": "Match a book, individual revision and actual archive member.",
@@ -434,11 +651,25 @@
     },
     "DC01": {
       "criterion": "Match stop 1000904, northbound C53 and the correct intersection corner.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "locationBaseline": [
+        {
+          "location": "Washington",
+          "references": 7,
+          "warnings": 0,
+          "unmatched": 0
+        }
+      ]
     },
     "DC02": {
       "criterion": "Confirm current DDOT guidance and separate operator criteria from historical guidance.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "adoptionReview": {
+        "title": "District traffic control standard",
+        "effective": null,
+        "url": "https://comp.ddot.dc.gov/SitePages/Traffic%20Calming.aspx",
+        "note": "Confirm the controlling edition and DDOT changes. Treat transit operator signs separately."
+      }
     },
     "DC03": {
       "criterion": "Open the applicable District boarding detail with correct page and revision.",
