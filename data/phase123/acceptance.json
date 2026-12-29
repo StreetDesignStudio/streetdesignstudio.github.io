@@ -79,7 +79,12 @@
     },
     "SITE13": {
       "criterion": "Check true units, Layer 0, base points, widths, contours, draw order, colors, fonts, insertion, reopen and plotted dimensions against original drawings. Record native evidence per file.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "nativeReportContract": {
+        "source": "data/phase123/drawing-review.md",
+        "test": "pipeline/test_phase123.cjs",
+        "scope": "Per-face text, series, resolved font digest, entity handles and definition count. No native evidence accepted."
+      }
     },
     "SITE14": {
       "criterion": "Build per-issuer marking, signal, survey, dynamic block and palette coverage. Verify selection, properties and matching downloads.",
@@ -469,7 +474,11 @@
         "title": "Arizona Supplement · 2026",
         "effective": null,
         "url": "https://azdot.gov/business/engineering-and-construction/traffic/traffic-engineering-references",
-        "note": "Check the adoption date. Sign post dates do not establish the effective date."
+        "note": "Check the adoption date. Sign post dates do not establish the effective date.",
+        "listedPdfs": [
+          "https://azdot.gov/sites/default/files/2026-02/Arizona-Supplement-MUTCD.pdf",
+          "https://azdot.gov/sites/default/files/2026-01/MUTCD-wAZ-Supplement.pdf"
+        ]
       }
     },
     "AZ03": {
@@ -586,6 +595,14 @@
         "sample": "D3-1",
         "url": "https://streetdesignstudio.github.io/engineering/?check=TX04",
         "state": "Pending original and native verification"
+      },
+      "dimensionReview": {
+        "source": "public/js/issuer-sheets.json",
+        "edition": "TxDOT SHSD September 2026",
+        "sheets": 197,
+        "tables": 198,
+        "rows": 474,
+        "context": "Printed 3-67 ground and 3-68 overhead retain separate variable widths. 3-69 is off-roadway. Dallas 9 in blank and 9.30 in bleed remain local. Verify the selected variant, current edition, all notes and native dimensions independently."
       }
     },
     "TX05": {
@@ -673,8 +690,10 @@
       "adoptionReview": {
         "title": "District traffic control standard",
         "effective": null,
-        "url": "https://comp.ddot.dc.gov/SitePages/Traffic%20Calming.aspx",
-        "note": "Confirm the controlling edition and DDOT changes. Treat transit operator signs separately."
+        "url": "https://ddotwiki.atlassian.net/wiki/spaces/COM/pages/2069270096/Traffic+Signs",
+        "note": "DDOT cites 18 DCMR §2100. The standards index lists 2023. Confirm the controlling edition, amendments and effective date. Keep operator signs separate.",
+        "rule": "https://dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=18-2100",
+        "index": "https://ddotwiki.atlassian.net/wiki/spaces/COM/pages/2069271070"
       }
     },
     "DC03": {

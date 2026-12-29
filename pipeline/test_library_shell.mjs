@@ -166,6 +166,12 @@ try{
     await issuerReady();
     assert.equal(await drawings.locator('[data-agency] option[value=WSDOT]').count(),0);
     assert.equal(await drawings.locator('[data-list] a[href$=".dwg" i]').count(),0);
+    if(area==='DC'){
+      await drawings.locator('[data-code]').fill('18-2100');
+      assert.match(await resultText(),/18 DCMR §2100/);
+      assert.equal(await drawings.locator('[data-list] a[href*="SectionNumber=18-2100"]').count(),1);
+      await drawings.locator('[data-code]').fill('');
+    }
     if(area==='UT'||area==='FL'){
       await drawings.locator('[data-kind]').selectOption('Adoption');
       assert.match(await resultText(),area==='UT'?/2015-08-24/:/2025-01-01/);
@@ -193,6 +199,35 @@ try{
       assert.match(await resultText(),/Trailer Length Limit/);
     }
     if(area==='TX'){
+      const stop=drawings.locator('[data-schedule="1-1"]');
+      await stop.locator('summary').click();
+      assert.equal(await stop.locator('tr').count(),5);
+      assert.deepEqual(await stop.locator('tr').nth(2).locator('td').allTextContents(),['30','0.75','10','10C*','5','12.335','12.426']);
+      assert.match(await stop.innerText(),/BACKGROUND - RED/);
+      await drawings.locator('[data-code]').fill('R5-4');
+      assert.equal(await drawings.locator('[data-schedule]').count(),0,'split columns need review');
+      await drawings.locator('[data-code]').fill('D3-1G');
+      assert.match(await resultText(),/off roadway/);
+      assert.match(await resultText(),/Ground mount/);
+      assert.match(await resultText(),/Overhead mount/);
+      const mast=drawings.locator('[data-schedule="3-68"]');
+      await mast.locator('summary').click();
+      assert.equal(await mast.locator('table').count(),2);
+      assert.match(await mast.innerText(),/10\.67CV-3W/);
+      assert.match(await mast.innerText(),/5 MIN/);
+      assert.equal(await drawings.locator('[data-schedule="3-67"] table').count(),1);
+      const tx=JSON.parse(readFileSync('public/js/issuer-sheets.json','utf8')).texas;
+      const tables=Object.values(tx.schedules).flatMap(row=>row.tables);
+      assert.equal(Object.keys(tx.schedules).length,197);
+      assert.equal(tables.length,198);
+      assert.equal(tables.flatMap(t=>t.values).length,474);
+      for(const [key,schedule] of Object.entries(tx.schedules)){
+        assert(tx.rows.some(row=>row[2]===key));
+        for(const table of schedule.tables){
+          assert(table.columns.length>0&&table.values.length>0);
+          for(const row of table.values)assert.equal(row.length,table.columns.length);
+        }
+      }
       await drawings.locator('[data-code]').fill('D3-1');
       assert.match(await resultText(),/Printed sheet 3-67/);
       assert.match(await resultText(),/Printed sheet 3-68/);

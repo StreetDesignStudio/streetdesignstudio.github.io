@@ -1,82 +1,67 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "07959fb60c6f85d1f16e6768d3b548a85b8345f4",
-  "purpose": "Verify held identities and prevent incompatible scoped sign assemblies in cart, legend and palette workers.",
+  "baseline_commit": "533ea1af4c91fb057546f5ff9a3056466dc77fd5",
+  "purpose": "Show TxDOT sheet dimensions and mount distinctions, DDOT rule citations and Arizona supplement editions.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/sign-export-review.js",
-        "public/js/sign-cart-worker.js",
-        "public/js/sign-cart-zip.js",
-        "public/js/sign-cart.js",
-        "public/js/block-library-worker.js",
-        "public/js/block-cart.js"
+        "public/js/issuer-drawings.js",
+        "public/js/issuer-sheets.json",
+        "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/sign-export-patches.json"
+      "source": "data/reference/tx-schedule-patches.json"
     }
   ],
   "changes": {
-    "public/js/sign-export-review.js": {
-      "before": null,
-      "after": "82e91bec4fede498529016ff20a7725b8f47acb34eb1ac514331280c35464812"
+    "public/js/issuer-drawings.js": {
+      "before": "3ec7e6fcac14a879689f366cc16979d3b79091bc49d69225b3efa8e87a46f209",
+      "after": "03bbfd17c1df8bb820e6076a46de28c476fdbe0f3e1e3f3acdec356a62667920"
     },
-    "public/js/sign-cart-worker.js": {
-      "before": "e65d089346e1ee0a7c725ed443e9811804324f42ec3175918d568c99ea808b24",
-      "after": "0f3414ee119080b31f41e663eb05d742cf8ce08a7f2aa26935186c83169a987c"
+    "public/js/issuer-sheets.json": {
+      "before": "0176754e6c9f9b3babfb77c3579ae6a0333f580a34c54ab0597adf92ef502312",
+      "after": "ed56a0c982eb60bf8f0a5d5cc35c4cb6aba254e7ed6a9c821a96da1d17ad8fa7"
     },
-    "public/js/sign-cart-zip.js": {
-      "before": "b802d19a2521ab711dac0c273ddb6ff7cfd284349438a757df45aeabacb222be",
-      "after": "e3e7e3b4327533ce28d2c6283e6f60d9d35f09caa55d97fa78b110b52a2e1bb2"
-    },
-    "public/js/sign-cart.js": {
-      "before": "fcc94ea891b2b51a0a19d1c39f319bf07367d152eeef931f592125170a4d2172",
-      "after": "16e532494ed2b93138b196992e69962805998e991e7563fa91bf325ebb21d6c5"
-    },
-    "public/js/block-library-worker.js": {
-      "before": "fce867906ada4bf9fce2fd61abb27db3ca9bb512e0f1604405ebda5e0c842386",
-      "after": "a0a1c8c48d07b0fc1a4f66b6d88749ad9ee00c3ca0e3b5ff68833bffdf9b849f"
-    },
-    "public/js/block-cart.js": {
-      "before": "9be0835f71adaafc1c40dfb406fe2d51dd7e48a1c70942070dcce9f4bb73b17f",
-      "after": "14b29f4a85b4b6cb9978ce0e07c72afc64a9adcee3cde94976662d797e7298d8"
-    },
-    "pipeline/pr_checks.py": {
-      "before": "eb6c29001f776096e15ad961f81492139d93564e027ba9e43ecba9959aee31ac",
-      "after": "f30351e187ae544ba10a16f4430364f30be0571990e1d75e632942a435278435"
-    },
-    "pipeline/test_sign_cart_worker.mjs": {
-      "before": "d330ad3c39cc66f48a885b1a0839b8f66bf6cdbf544fba217fa2cb85a76bf7af",
-      "after": "6cfef681875b7d6f814ff1a51f35d64df17a85fd98c2f35e2cf1e04ac4529dde"
-    },
-    "pipeline/test_sign_export_review.mjs": {
-      "before": null,
-      "after": "3ea1f6aa8590b291448a4febcb8ae94c587a47e7661fbb0cb0a27d326d4c6f5b"
+    "public/js/library.js": {
+      "before": "2d9b53c915559c1c82ae7b9874d9053548c70d7749eee8afde4b208d15c084a3",
+      "after": "b3cd2c231add33ea88306772262501de09ca3ffae52332e0703375f66c7a63db"
     },
     "public/engineering/index.html": {
-      "before": "b3c2a6e448832eb212e145e0f5931d236885ec3e7b7e5314a087e6d27f3c5d39",
-      "after": "c9fe5f49c6d41d2f5655e2c63280949eca48427e0781b6dd48b331b58b3bea39"
+      "before": "c9fe5f49c6d41d2f5655e2c63280949eca48427e0781b6dd48b331b58b3bea39",
+      "after": "1de850f99fb646430648b348438d518ab0fd36114442a261364533c3a984b448"
     },
-    "data/reference/sign-export-patches.json": {
+    "data/reference/tx-schedule-patches.json": {
       "before": null,
-      "after": "55e60414d8d347d546a9f670bd19477225d5017fc0d583856be8ab10a76666c2"
+      "after": "2dbd5febd436ef6116cefbdfbd884268ac1b12cd04661b17f7daa2ccc13ce939"
+    },
+    "pipeline/test_library_shell.mjs": {
+      "before": "d2d0304825e11e8fc527ff6b21118d7722cfb4b548e87db2b214b1938880337d",
+      "after": "acdcd2ab39c8878fb14a090fe1e73beafc6c61514769399c8f8ace07dc345499"
     },
     "data/phase123/acceptance.json": {
-      "before": "dc9b5ec65ad3f470ba22bd6241d57a77d6c552a98bbb7344fac2f409f25db67e",
-      "after": "ac7a3342ab19c18b3de8eca82d7d4b7415f37221971f6c3cd48034043bc343d0"
+      "before": "ac7a3342ab19c18b3de8eca82d7d4b7415f37221971f6c3cd48034043bc343d0",
+      "after": "b36775ba9655e1ef1bdd672331950d083b140ba262a784b75785069620e6ee4d"
     },
-    "pipeline/test_mixed_palette.mjs": {
-      "before": "25a0b56013ca9bb4155c1c88aa8a49a58d200c0eae9fa6e628375bf49b0d9d98",
-      "after": "120a1184cf78c15c6a9b12b1479b0ba4f9147e8ab979ac08d089458c327eacee"
+    "pipeline/phase123.cjs": {
+      "before": "205b5765b085e063fd525b40548b28bdf8e2b64df3c5bcec8b8348854abfcc57",
+      "after": "fcae12731f6e781309a4359e65608256452ee0028d978d723b97226e6a1df4bf"
+    },
+    "pipeline/test_phase123.cjs": {
+      "before": "bfd86bfc2d85e3f848b507ac144f34955c9fcc9b30eebc570f7657248228b54e",
+      "after": "331ccbb081dd0de95fd97c23e39244c1e63ca7e065efb5a8ff6a9ac4f1456267"
+    },
+    "data/phase123/drawing-review.md": {
+      "before": null,
+      "after": "4540e8c4187754d663ee8ebe3a273dcf669186fb088c0cd47b4924cfeaad2ada"
     },
     "data/reference/targeted-release.json": {
-      "before": "c5c046830f7458cfb657d970002738f726758288196a87e23ca15e3b6676bdd1",
+      "before": "d2b77679ec2fd62fb855a102ca77613116d603cee5d2e3ea95337badb415e1ac",
       "after": "$manifest"
     }
   },
-  "checksum": "b6a4ef3fd8be2a241cf1df070703a958739d3f7b099d75d7743c0e8c75807fb9"
+  "checksum": "d4b37f8da96de9474b5fbb7bad46cd230b66dfd7462f2adfc1eb94f04d47ac21"
 }
