@@ -152,7 +152,7 @@ try{
     const u=new URL(route.request().url());
     if(u.origin!=='https://sds.test')return route.abort();
     const file=u.pathname==='/engineering/'?'/engineering/index.html':u.pathname;
-    if(!/^\/(engineering|agency|vendor|js|cad-codec|brand)\//.test(file))return route.fulfill({status:404,body:''});
+    if(!/^\/(engineering|agency|vendor|js|cad-codec|cad-legend|brand)\//.test(file))return route.fulfill({status:404,body:''});
     try{
       const body=readFileSync('public'+file);
       const contentType=/\.m?js$/.test(file)?'application/javascript':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':file.endsWith('.json')?'application/json':'application/octet-stream';
