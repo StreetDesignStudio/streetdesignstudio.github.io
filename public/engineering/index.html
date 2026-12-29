@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project workbench | Street Design Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f3;color:#143735;font:16px/1.48 system-ui,sans-serif}a{color:#00685d;text-underline-offset:3px;overflow-wrap:anywhere}header{background:#092e32}header div,main{max-width:1350px;margin:auto;padding:20px 4%}header a{color:#fff}header div,.row,.buttons{display:flex;gap:12px;flex-wrap:wrap;align-items:center}header a:first-child{font-weight:750;margin-right:auto;text-decoration:none}.row{align-items:flex-end;margin:12px 0}.row>label{flex:1 1 135px;min-width:0}main{padding-bottom:60px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.045em}h2{font-size:24px;letter-spacing:-.025em}h3{font-size:18px}label,small,.hint,summary{font-size:14px;font-weight:600}label{display:block}small,.hint{color:#496766}input,select,textarea,button{font:inherit;color:inherit;border:1px solid #95afab;background:white;border-radius:5px;max-width:100%;padding:9px}input,select,textarea{width:100%;font-size:16px;font-weight:400;margin-top:3px}input[type=checkbox]{width:auto}button,summary{cursor:pointer}button{font-weight:650;font-size:14px}button:hover{background:#ebf7f3}button.primary,button[aria-current=true]{color:white;background:#006250;border-color:#006250}button:disabled{opacity:.6;cursor:wait}.frame{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px;margin-top:22px}nav button{display:block;text-align:left;width:100%;margin-bottom:6px}section,details.card{background:white;border:1px solid #d1ded9;border-radius:10px;padding:clamp(14px,2.2vw,26px);margin-bottom:14px;min-width:0}details{margin:14px 0}summary{padding:5px 0}small{display:block}output,.note,.warn{display:block;white-space:pre-line;background:#edf6f2;border-left:4px solid #25816b;padding:13px;margin:12px 0;overflow-wrap:anywhere}.warn{border-color:#b36c21;background:#fff6e7;color:#673905}#result:empty{display:none}#stage,.wrap{min-width:0;overflow-wrap:anywhere}.buttons{margin:12px 0}#proof a{font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:9px}.item{border:1px solid #d8e2de;border-radius:6px;padding:11px;min-width:0}.item a{font-weight:650}#matrix{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%}td,th{text-align:left;padding:6px}td a{display:block;padding:6px;background:#e9f3ef;border-radius:4px}tr+tr{border-top:1px solid #dae5e0}#drawing{display:block;width:100%;background:#233e43;margin:16px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}code{font-size:14px}.pills{display:flex;flex-wrap:wrap;gap:6px}#caseid{color:#006250;letter-spacing:.06em}.muted{font-size:14px}#cases{max-height:50vh;overflow:auto}#map{max-width:100%;background:#f0f5f3}#photo{max-width:100%}
+@media(max-width:780px){.frame{grid-template-columns:minmax(0,1fr);gap:10px}nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}nav button{margin:0;padding:7px;font-size:13px}.row{gap:8px}main,header div{padding:14px 4%}.row>label{flex-basis:128px}header div{font-size:14px}td{padding:4px}.item{padding:9px}}
+@media print{header,aside,button,#directory,#matrix,details,form{display:none}body,section{background:white}.frame{display:block}a{color:black}#drawing{print-color-adjust:exact}}
+</style>
+<script src="/js/library.js?v=1"></script>
+<script src="/js/calculations.js"></script>
+<script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js"></script>
+</head>
+<body><header data-section-identity="Engineering"><div><a href="/">Street Design Studio</a><a href="/agency/">Agency finder</a><a href="/cad/">CAD</a><a href="/signs/">Signs</a><a href="/map/">Map</a></div></header>
+<main><h1>Project workbench</h1>
+<p>Choose the road authority, check a detail and keep the source with the output.</p>
+<div class="row"><label>State or district<select id="state"></select></label><label>Market<select id="city"></select></label><label>Project date<input type="date" id="date"></label><label>Review context<select id="issuer"></select></label></div>
+<div class="buttons"><a id="share">Link to this check</a><a id="finder">Agency references</a><button id="save">Save project evidence</button><button id="all">All 80 checks</button></div>
+<div id="matrix" hidden></div>
+<div class="frame"><aside><nav aria-label="Project tasks" id="nav"></nav><p class="muted">Changes to location or authority reset dependent results. Files are processed in this browser. Private notes stay out of shared URLs.</p><div id="context"></div></aside>
+<div class="wrap"><section><small id="caseid"></small><h2 id="title"></h2><div id="stage">Loading sources…</div><output id="result" aria-live="polite"></output><div id="downloads"></div></section>
+<section id="proof"><h3>Verification</h3><p id="criterion"></p><div id="observed"></div><div id="remaining" class="warn"></div><div class="buttons"><button id="run">Run 80 browser checks</button><button id="export" hidden>Save results</button></div><div id="summary" role="status"></div><div id="cases"></div></section>
+<section id="directory"><h3>Source documents</h3><p class="muted">Publisher editions and project examples have different scopes. Confirm the applicable issue and local amendments.</p><label>Find a sheet, issuer or topic<input type="search" id="filter" placeholder="525, T-351, 522-002, GI-8…"></label><div id="refcount" class="hint"></div><div id="refs" class="grid"></div></section></div></div>
+</main>
+<script type="module">
+const criteria=[["CA01","Location","Compare LADOT with BOE and verify boundaries in Irvine, Riverside and San Diego."],["CA02","Manuals","Check BOE and state manual revisions, Sacramento amendments and San José title blocks."],["CA03","Drawings","Reconcile LB 302/308/312, city versus regional pages, specialist pages, missing city sets and Stockton drawings."],["CA04","Signs","Check city and state variants in recognition, legend, DWG and palette."],["CA05","Markings","Measure LB street patterns and verify parking-lot exclusion."],["CA06","CAD","Insert Oakland GI-8, confirm feet, measure, plot, save and reopen. Check Roseville template."],["CA07","Calculations","Test taper at 35, 37, 40 and 45 mph with a 12 ft offset and verify remaining rule families."],["CA08","Maps and transit","Confirm rights, CRS and a dated stop per applicable operator before export."],["WA01","Location","Separate Tacoma SU-34 from Pierce County G and check state routes."],["WA02","Manuals","Confirm Washington adoption and local amendments."],["WA03","Drawings","Keep Seattle 525 p259 (2026) separate from p251 (2023)."],["WA04","Signs","Check a Washington sign variant against the federal face through native output."],["WA05","Markings","Measure a WSDOT cycle and local counterpart on a plot."],["WA06","CAD","Verify original 2023 DWG and withhold invalid DXF. Test host reopening."],["WA07","Calculations","Prevent California taper results and verify locally supported methods."],["WA08","Maps and transit","Compare Metro, Sound Transit and Pierce Transit guidance to dated stop data."],["OR01","Location","Differentiate Portland, BES, Beaverton, Washington County and ODOT."],["OR02","Manuals","Check Oregon adoption and resolve P-548 report date discrepancy."],["OR03","Drawings","Preserve 243 PBOT originals and associate 28 reports. Inspect P-548."],["OR04","Signs","Confirm Oregon variant and authority in every output path."],["OR05","Markings","Verify an Oregon stripe cycle and city variant on a plot."],["OR06","CAD","Distinguish drawing PDFs and BES CAD. Verify scale and round trip of an issued native member."],["OR07","Calculations","Reject California taper results and verify locally supported methods."],["OR08","Maps and transit","Match a dated TriMet location with owner, geometry and allowed export."],["CO01","Location and search","Denver local, Colfax US 40 and unincorporated Boulder County return distinct owners."],["CO02","Manuals","Test Jan 17/18 adoption independently of the September M-book change."],["CO03","Drawings","Test both bid dates and Boulder 2.04b."],["CO04","Signs","Trace one S drawing to the state supplement and a DOTI example. Hold missing variants."],["CO05","Markings","Compare one issued S-series stripe with DOTI artwork and its plotted lengths."],["CO06","CAD","Check 11×17 and letter-size CDOT plan lists separately, then measure a dimensioned sheet."],["CO07","Calculations","Suppress LA rules, posted-duration guesses and unverified taper inputs."],["CO08","Maps and transit","Match RTD boarding area to the correct owner, log source CRS and verify exported coordinates."],["FL01","Location and search","Orange County FL excludes CA. Hillsborough switches D5 to D7."],["FL02","Manuals","Open [FDOT’s MUTCD reference] and city manual p69 separately. Confirm applicable revision dates."],["FL03","Drawings","Return city 5A–5C by page and 522-002 by index."],["FL04","Signs","Recover R1-1 and 30 × 30 in from the project. Keep support CAD separate."],["FL05","Markings","Trace an El Prado marking to the applicable 711-series drawing and verify pattern and offsets."],["FL06","CAD","Check 700-010 DGN dependencies. Suppress any inferred Orlando DGN."],["FL07","Calculations","Suppress CA timing and taper defaults. Test the adopted Florida method at both boundaries before enabling."],["FL08","Maps and transit","Separate [FDOT GIS], LYNX and HART. Confirm one stop per operator and export rights."],["AZ01","Search","Tempe inside and outside Southwest Overlay, Phoenix city and ADOT are distinct."],["AZ02","Manuals","Resolve ADOT supplement, adopted MAG year and applicable municipal edition."],["AZ03","Drawings","Retrieve T-351 and MAG 220-1 Type A with separate revision fields."],["AZ04","Signs","Compare an ADOT sign with its authorized local variant through legend and export."],["AZ05","Markings","Measure a published SMS pattern, offsets and rotation in the plotted result."],["AZ06","CAD","Verify original MAG or municipal member and units before enabling conversion."],["AZ07","Calculations","Disable LA rules and remove overlay-only joint spacing on boundary exit."],["AZ08","Maps and transit","Verify the overlay polygon and one Valley Metro stop against a dated source."],["ID01","Search","Switch ACHD to ITD on Front or Myrtle and confirm legal ownership separately from maintenance."],["ID02","Manuals","Show Idaho MUTCD and ITD guidance with different authority labels."],["ID03","Drawings","Compare a district drawing with the relevant ITD original by edition."],["ID04","Signs","Test a state sign against the district sign record and suppress unsupported art."],["ID05","Markings","Compare one stripe cycle and symbol against the approved owner detail."],["ID06","CAD","Preserve an issued ITD member, dependencies and scale through reopening."],["ID07","Calculations","Reject unsupported state or district values and CA-only checks."],["ID08","Maps and transit","Check HPMS layer 12 against a VRT stop and confirm exported coordinates."],["TX01","Search","Switch city, county and TxDOT Dallas District on separately confirmed roads."],["TX02","Manuals","Exercise all four TMUTCD dates and keep superseded editions retrievable."],["TX03","Drawings","Compare district and city sheet numbers and contract dates."],["TX04","Signs","Verify D3-1 blank versus full bleed in recognition, legend, vector, DWG and palette."],["TX05","Markings","Check one district pavement pattern and compare issue dates with the city version."],["TX06","CAD","Reopen the native sign and measure physical face dimensions."],["TX07","Calculations","Check for stale methods after changing date, owner or state."],["TX08","Maps and transit","Compare [TxDOT planning map] to a DART stop and verify coordinate export."],["UT01","Search","Resolve local versus UDOT ownership without inheriting UTA design rules."],["UT02","Manuals","Select 2026 or 2027 by project documents and preserve supersession evidence."],["UT03","Drawings","Match a book, individual revision and actual archive member."],["UT04","Signs","Check a state sign against [Utah MUTCD] before enabling the face."],["UT05","Markings","Verify an issued pattern and symbol with the correct units and plot scale."],["UT06","CAD","Record DGN model, references, resolution, insertion, plot, save and reopen evidence."],["UT07","Calculations","Reject unsupported local parameters including inferred feet-to-inch conversions."],["UT08","Maps and transit","Confirm one [UDOT map] reference and UTA stop with permitted export."],["DC01","Search","Match stop 1000904, northbound C53 and the correct intersection corner."],["DC02","Manuals","Confirm current DDOT guidance and separate operator criteria from historical guidance."],["DC03","Drawings","Open the applicable District boarding detail with correct page and revision."],["DC04","Signs","Distinguish a WMATA stop flag from a DDOT regulatory sign."],["DC05","Markings","Check the curb restriction and stop marking extents against the approved plan."],["DC06","CAD","Check the District original, host units and dimensions after reopening."],["DC07","Calculations","Reject unsupported values and dimensions applied on the wrong axis."],["DC08","Maps and transit","Compare dated stop coordinates with [DC GIS], verify CRS, licensing and export."]],extra={"CA":[["Caltrans","CA MUTCD 2026 · effective 18 Jan","https://dot.ca.gov/programs/safety-programs/camutcd"],["Sacramento","Section 15 amendment process · review status","https://www.cityofsacramento.gov/public-works/mobility-and-sustainability/transportation-planning/current_transportation_planning_efforts/street_design_standards_amendment"],["Long Beach","308 · original sheet · 2019","/figs/long-beach/standard-plans/lb-308.webp"],["Striping","Long Beach 308 · 4 in solid · 50 ft minimum segment, markers excluded","/figs/long-beach/standard-plans/lb-308.webp"]],"WA":[["WSDOT","11th edition adoption · 27 Oct 2025","https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/manual-uniform-traffic-control-devices-mutcd"],["WSDOT","Traffic Manual · M 51-02","https://wsdot.wa.gov/publications/manuals/fulltext/M51-02/Traffic.pdf#page=15"],["Striping","WSDOT M-20.10-04 · broken lane line","https://wsdot.wa.gov/publications/fulltext/Standards/english/PDF/m20.10-04_e.pdf#page=1"]],"OR":[["ODOT","11th edition R1 + Oregon supplement · 1 Jun 2026","https://www.oregon.gov/odot/Engineering/Pages/MUTCD.aspx"],["ODOT","DOD 1-2026 administrative order","https://www.oregon.gov/odot/Get-Involved/OAR%20folders/2025-AONs/DOD_1-2026.pdf#page=1"],["Washington County","CAD and drawing search","/guides/?west=1&state=OR&agency=Washington%20County"],["BES","SW-302 · original DWG · 1,434,509 bytes","https://www.portland.gov/bes/stormwater/documents/sw-302-planter-parking-25ft-step-out-dwg/download"],["Striping","ODOT TM500B · WB · July 2026","https://www.oregon.gov/odot/engineering/202607/TM500B.pdf#page=1"]],"CO":[["CDOT","Download the 2026 M Standards Book","https://oitco.hylandcloud.com/cdotrmpop/docpop/docpop.aspx?docid=65112550"],["CDOT","Download the 2019 M Standards Book","https://www.codot.gov/business/designsupport/mstandards/assets/2019-m-standard-files/web-2019-m-standards-originals-ada-7-7-2026.pdf"],["CDOT","Access the 2019 M Standard Plans by Section","https://www.codot.gov/business/designsupport/mstandards/2019-m-standard-plans-by-section"],["CDOT","Download the 2019 M Standards Addenda","https://oitco.hylandcloud.com/cdotrmpop/docpop/docpop.aspx?docid=65004162"],["CDOT","2026 · Download the 11x17 Sheet (DGN)","https://www.codot.gov/business/designsupport/mstandards/assets/standard-plans-list_july-2026_11x17_latest-version.dgn"],["CDOT","2026 · Download the 11x17 Sheet (PDF)","https://oitco.hylandcloud.com/cdotrmpop/docpop/docpop.aspx?docid=65112538"],["CDOT","2026 · Download the 8.5x11 Sheet (DGN)","https://www.codot.gov/business/designsupport/mstandards/assets/standard-plans-list_july-2026_8-5x11_latest-version.dgn"],["CDOT","2026 · Download the 8.5x11 Sheet (PDF)","https://oitco.hylandcloud.com/cdotrmpop/docpop/docpop.aspx?docid=65112541"],["CDOT","2019 · Download the 11x17 Sheet (DGN)","https://www.codot.gov/business/designsupport/mstandards/assets/2019-m-standard-files/2019-m-s-std-plans-list_w-stamp-box_2026-01-16-1.dgn"],["CDOT","2019 · Download the 11x17 Sheet (PDF)","https://www.codot.gov/business/designsupport/mstandards/assets/2019-m-standard-files/2019-m-s-std-plans-list_w-stamp-box_2026-01-16.pdf"],["CDOT","2019 · Download the 8.5x11 Sheet (DGN)","https://www.codot.gov/business/designsupport/mstandards/assets/2019-m-standard-files/2019_write-up_m-s-std-plans-list_w-stamp-box_2026-01-16.dgn"],["CDOT","2019 · Download the 8.5x11 Sheet (PDF)","https://www.codot.gov/business/designsupport/mstandards/assets/2019-m-standard-files/2019_write-up_m-s-std-plans-list_w-stamp-box_2026-01-16-2.pdf"],["Striping","CDOT S-627-1 · broken white · 4 in option","https://www.codot.gov/safety/traffic-safety/assets/s-standard-plans/2019/s-627-1/s-627-1_20230414.pdf#page=1"]],"FL":[["FDOT","FY 2026–27 · 522-001","https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/522-001.pdf?sfvrsn=a3e039ed_1"],["FDOT","FY 2026–27 · 522-002","https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/522-002.pdf?sfvrsn=d89fa765_1"],["FDOT","FY 2026–27 · 522-003","https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/522-003.pdf?sfvrsn=569417ea_1"],["FDOT","FY 2026–27 · 700-010","https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/700-010.pdf?sfvrsn=f2bf6d_2"],["FDOT","FY 2026–27 · 711-001-1 · interim pavement markings","https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/interim/711-001-1.pdf?sfvrsn=9bbe57b6_2"],["Striping","2018 FDM · express-lane example only · verify 711-001-1","https://www.fdot.gov/docs/default-source/roadway/FDM/2018/2018FDMPart2Complete.pdf#page=115"]],"AZ":[["ADOT","Arizona supplement · 2026 · p2","https://azdot.gov/sites/default/files/2026-02/Arizona-Supplement-MUTCD.pdf#page=2"],["Tempe","T-351 applicability · item 35 · p49","https://www.tempe.gov/home/showpublisheddocument/108904/639118624155500000#page=49"],["Striping","ADOT M-17 · lane drop · 08/2020","https://apps.azdot.gov/files/Traffic/SigningMarking/current/m-17.pdf#page=1"]],"ID":[["ACHD","Lane use symbols · sheet 1","https://www.achdidaho.org/home/showpublisheddocument/784/638501747878300000#page=1"],["ACHD","Pavement markings · sheet 3","https://www.achdidaho.org/home/showpublisheddocument/784/638501747878300000#page=3"],["Striping","ITD 630-1 · broken white · 4 in option","https://apps.itd.idaho.gov/apps/StandardDrawings/630-1_0426.pdf#page=1"]],"TX":[["TxDOT","Dallas design standards","https://www.txdot.gov/about/districts/dallas-district/design-standards.html"],["TxDOT","Part 3 · 2025 original · check revisions","https://ftp.txdot.gov/pub/txdot-info/trf/tmutcd/2025/3.pdf#page=3"],["Striping","Dallas 251-D · Dec 2021 · contract p195","https://ftp.txdot.gov/plans/State-Let-Construction/2025/06%20June/06%20Contract%20Plans/Dallas%200581-01-165.pdf#page=195"]],"UT":[["UDOT","2027 Standard Specification and Drawing Books","https://drive.google.com/drive/folders/1tqQ_X1DnD8WaIPiWJXKESWFtUKLfvXhE?usp=drive_link"],["UDOT","2027 Drawing Updates","https://drive.google.com/file/d/1AQlYHxXZooTT6jzfuajp-gFcjL-MZIU-/view?usp=drive_link"],["UDOT","2026 Standard Specification and Drawing Books","https://drive.google.com/drive/folders/1N9yXr7OJmtYVG3nNtpxoo3vMEP6b0QXi?usp=drive_link"],["UDOT","2026 Drawing Updates","https://drive.google.com/file/d/1DV0AiYBxJq07vJivEUW76-Ei0KI0m5Tl/view?usp=drive_link"],["UDOT","Standard Highway Signs supplement · SGN","https://connect.udot.utah.gov/docs/utah-standard-highway-signs-supplement-sgn-files/"],["UDOT","Pavement marking program","https://connect.udot.utah.gov/public/pavement-markings/"],["Striping","Custom comparison only · no verified UDOT dimensions","https://connect.udot.utah.gov/public/pavement-markings/"]],"DC":[["DDOT","2024 transportation review guidance","https://ddot.dc.gov/sites/default/files/dc/sites/ddot/CTR%20Guidelines%20-%20May%202024%20Version%202.1%5B71%5D.pdf#page=66"],["Striping","L Street cycle track · 2012 project only · dotted white","https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/l_street_cycle_track_final_08-07-2012.pdf#page=3"]]},patterns={"CA":["Long Beach 308 · 4 in solid · 50 ft minimum segment, markers excluded",4,50,0,"/figs/long-beach/standard-plans/lb-308.webp"],"WA":["WSDOT M-20.10-04 · broken lane line",4,10,30,"https://wsdot.wa.gov/publications/fulltext/Standards/english/PDF/m20.10-04_e.pdf#page=1"],"OR":["ODOT TM500B · WB · July 2026",4,10,30,"https://www.oregon.gov/odot/engineering/202607/TM500B.pdf#page=1"],"CO":["CDOT S-627-1 · broken white · 4 in option",4,10,30,"https://www.codot.gov/safety/traffic-safety/assets/s-standard-plans/2019/s-627-1/s-627-1_20230414.pdf#page=1"],"FL":["2018 FDM · express-lane example only · verify 711-001-1",6,10,30,"https://www.fdot.gov/docs/default-source/roadway/FDM/2018/2018FDMPart2Complete.pdf#page=115"],"AZ":["ADOT M-17 · lane drop · 08/2020",6,10,30,"https://apps.azdot.gov/files/Traffic/SigningMarking/current/m-17.pdf#page=1"],"ID":["ITD 630-1 · broken white · 4 in option",4,12,38,"https://apps.itd.idaho.gov/apps/StandardDrawings/630-1_0426.pdf#page=1"],"TX":["Dallas 251-D · Dec 2021 · contract p195",4,10,30,"https://ftp.txdot.gov/plans/State-Let-Construction/2025/06%20June/06%20Contract%20Plans/Dallas%200581-01-165.pdf#page=195"],"UT":["Custom comparison only · no verified UDOT dimensions",null,null,null,"https://connect.udot.utah.gov/public/pavement-markings/"],"DC":["L Street cycle track · 2012 project only · dotted white",4,2,4,"https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/l_street_cycle_track_final_08-07-2012.pdf#page=3"]};
+const names={CA:'California',WA:'Washington',OR:'Oregon',CO:'Colorado',FL:'Florida',AZ:'Arizona',ID:'Idaho',TX:'Texas',UT:'Utah',DC:'District of Columbia'};
+const tasks=['Road authority','Manual editions','Drawing comparison','Sign legend','Striping studio','CAD inspection','Calculations','Transit & coordinates'];
+const $=id=>document.getElementById(id),v=id=>$(id)?.value.trim()||'',num=id=>v(id)===''?NaN:Number(v(id)),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),slug=s=>s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
+const ops=a=>a.map(x=>{let [key,t]=Array.isArray(x)?x:[x,x];return '<option value="'+esc(key)+'">'+esc(t)+'</option>'}).join('');
+const sel=(id,label,a)=>'<label>'+label+'<select id="'+id+'">'+ops(a)+'</select></label>';
+const input=(id,label,value='',type='text')=>'<label>'+label+'<input type="'+type+'" id="'+id+'" step="any" value="'+esc(value)+'"></label>';
+const field=(id,label,n='')=>input(id,label,n,'number'),btn=(id,t)=>'<button id="'+id+'">'+t+'</button>',row=(...a)=>'<div class="row">'+a.join('')+'</div>',href=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>';
+const ok=(cond,msg)=>{if(!cond)throw Error(msg)},fmt=n=>Math.round(n*10000)/10000;
+const hash=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
+const get=async url=>{let r=await fetch(url);ok(r.ok,'Could not retrieve '+url);return r.json()};
+const sample={CA:['Los Angeles','Sacramento','Long Beach','Los Angeles','Long Beach','Oakland','Sacramento','Los Angeles'],WA:['Tacoma','Seattle','Seattle','Seattle','Seattle','Seattle','Seattle','Tacoma'],CO:['Denver','Denver','Boulder'],FL:['Orlando','Orlando','Orlando','Tampa','Tampa','Tampa']};
+let places=[],state,market,task,current,historyLog=[],version=0,results=[],catalog,west,urls=[];
+const phase=s=>['CA','WA','OR'].includes(s)?1:['CO','FL'].includes(s)?2:3;
+const offices=s=>places.filter(r=>r[0]===s),allRefs=s=>[...offices(s).flatMap(r=>r[4]),...extra[s]];
+const unique=rs=>Array.from(new Map(rs.map(r=>[r.slice(0,3).join('|'),r])).values());
+function invalidate(){version++;$('result').textContent='';$('result').className='';$('downloads').replaceChildren();for(const url of urls)URL.revokeObjectURL(url);urls=[]}
+function result(msg,warn=false){$('result').className=warn?'warn':'';$('result').textContent=msg}
+function log(action,values){historyLog.push({case:current,market:market[1],authority:v('issuer'),date:v('date'),action,values,at:new Date().toISOString()})}
+function save(data,file,type='application/json',target=false){
+ const blob=data instanceof Blob?data:new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;a.textContent='Download '+file;
+ if(target){urls.push(a.href);$('downloads').append(a,document.createElement('br'))}else{a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+}
+function action(id,fn){$(id).onclick=async e=>{const b=e.currentTarget;invalidate();const epoch=version;b.disabled=true;
+ try{await fn(epoch)}catch(err){if(version===epoch)result(err.message,true)}finally{b.disabled=false}}}
+function cards(refs){return refs.map(([a,t,url,status])=>'<div class="item"><small>'+esc(a)+'</small>'+href(url,t)+(status?'<small>'+esc(status)+'</small>':'')+'</div>').join('')}
+function directory(){const q=slug(v('filter')),refs=unique([...market[4],...extra[state],...allRefs(state)]).filter(x=>!q||slug(x.slice(0,2).join(' ')).includes(q));$('refs').innerHTML=cards(refs);$('refcount').textContent=refs.length+' matching references in '+state}
+function urlFor(id,city='',date='',issuer=''){let p=new URLSearchParams({check:id});if(city)p.set('city',slug(city));if(date)p.set('date',date);if(issuer)p.set('issuer',issuer);return '/engineering/?'+p}
+function init(){
+ $('state').innerHTML=ops(Object.entries(names));$('filter').oninput=directory;
+ $('matrix').innerHTML='<table><thead><tr><th>Area</th>'+tasks.map((t,i)=>'<th>'+(i+1)+' · '+t+'</th>').join('')+'</tr></thead><tbody>'+Object.keys(names).map(s=>'<tr><th>'+s+'</th>'+tasks.map((t,i)=>{let id=s+'0'+(i+1);return '<td><a href="'+urlFor(id)+'">'+id+'</a></td>'}).join('')+'</tr>').join('')+'</tbody></table>';
+ $('all').onclick=()=>{$('matrix').hidden=!$('matrix').hidden};
+ $('state').onchange=()=>choose(v('state'),task);$('city').onchange=()=>choose(state,task,v('city'));
+ $('issuer').onchange=()=>render();$('date').onchange=()=>render();
+ $('stage').oninput=()=>invalidate();
+ $('save').onclick=()=>save({status:'Review record only',selection:$('share').href,references:unique(allRefs(state)),history:historyLog,tests:results},'SDS-'+current+'.json');
+ $('run').onclick=runAll;$('export').onclick=()=>save(results,'SDS-80-checks.json');
+ const p=new URLSearchParams(location.search),k=p.get('check')||'CA01',id=criteria.some(x=>x[0]===k)?k:'CA01';
+ $('date').value=p.get('date')||'';choose(id.slice(0,2),+id[3],p.get('city'),p.get('issuer'));
+ if(p.get('run')==='all')runAll()
+}
+function choose(st,i,city,issuer){
+ state=st;task=i;$('state').value=st;const options=offices(st);market=options.find(r=>slug(r[1])===slug(city||sample[st]?.[i-1]||''))||options[0];
+ $('city').innerHTML=ops(options.map(r=>r[1]));$('city').value=market[1];
+ $('issuer').innerHTML=ops(['Unconfirmed',...new Set(market[4].map(x=>x[0]))]);if(issuer&&market[4].some(r=>r[0]===issuer))$('issuer').value=issuer;
+ render()
+}
+function render(){
+ $('stage').oninput=()=>invalidate();invalidate();current=state+'0'+task;$('share').href=urlFor(current,market[1],v('date'),v('issuer'));
+ $('finder').href='/agency/?city='+slug(market[1]);$('caseid').textContent='PHASE '+phase(state)+'    /    '+current+'    /    '+market[1];
+ $('context').innerHTML='<small>'+esc(market[2])+'</small><p class="muted">'+esc(market[3])+'</p>';
+ $('title').textContent=tasks[task-1];$('nav').innerHTML=tasks.map((x,i)=>'<button aria-current="'+(task===i+1)+'">0'+(i+1)+' &nbsp; '+x+'</button>').join('');
+ Array.from($('nav').children).forEach((b,i)=>b.onclick=()=>{task=i+1;render()});
+ $('criterion').textContent=criteria.find(r=>r[0]===current)[2];$('observed').textContent='';$('remaining').textContent=limits[current]||holds[task-1];
+ $('filter').value='';directory();$('stage').replaceChildren();[owners,manuals,drawings,signs,striping,cad,calculations,transit][task-1]();
+ const epoch=version;testOne(current).then(r=>{if(epoch===version)$('observed').textContent=r.status+' · '+r.actual})
+}
+
+// Road authority and effective dates are independent of the active reference.
+const stateRoad={CA:'Caltrans',WA:'WSDOT',OR:'ODOT',CO:'CDOT',FL:'FDOT',AZ:'ADOT',ID:'ITD',TX:'TxDOT Dallas',UT:'UDOT',DC:'DDOT'};
+const counties={Irvine:'Orange County CA',Riverside:'Riverside County',Tacoma:'Pierce County',Seattle:'King County',Portland:'Washington County candidate · check county line',Boulder:'Boulder County',Orlando:'Orange County FL',Tampa:'Hillsborough County',Dallas:'Dallas County',Denver:'Confirm adjacent county · Denver is consolidated',Boise:'ACHD candidate · check district'};
+function suggest(city,kind,road){
+ const s=places.find(r=>r[1]===city)[0];
+ if(kind==='Border or uncertain')return 'Unresolved · split at the ownership boundary';
+ if(kind==='State facility')return stateRoad[s]+(city==='Orlando'?' · District 5':city==='Tampa'?' · District 7':'');
+ if(kind==='Unincorporated')return counties[city]||'Confirm county or special district';
+ if(city==='Boise')return /\b(front|myrtle)\b/i.test(road)?'ITD candidate · historic segment, verify HPMS':'ACHD candidate · local road';
+ if(city==='Denver'&&/colfax|us\s*40/i.test(road))return 'Check CDOT inventory and Denver agreement';
+ return ({'Los Angeles':'City of Los Angeles · LADOT / BOE by work item',Portland:'PBOT',Denver:'Denver DOTI',Washington:'DDOT'})[city]||'City of '+city
+}
+function owners(){
+ $('stage').innerHTML=row(input('road','Street and limits'),sel('kind','Facility',['Border or uncertain','Municipal street','State facility','Unincorporated']))+
+ '<div class="note" id="candidate"></div>'+row(input('owner','Documented owner'),input('maint','Maintainer'),input('operator','Operator, if any'))+input('basis','Agreement or inventory reference')+btn('accept','Record authority decision');
+ const suggestNow=()=>{$('candidate').textContent='Candidate only · '+suggest(market[1],v('kind'),v('road'));for(const id of ['owner','maint','operator','basis'])$(id).value=''};
+ $('kind').onchange=suggestNow;$('road').oninput=suggestNow;suggestNow();
+ action('accept',()=>{ok(v('road')&&v('owner')&&v('maint')&&v('basis')&&v('date'),'Enter street limits, owner, maintainer, evidence and project date.');log('Reviewer authority record',Object.fromEntries(['road','kind','owner','maint','operator','basis'].map(id=>[id,v(id)])));result('Recorded as reviewer-supplied evidence. Operator standards remain separate.')})
+}
+function edition(s,date,issuer,bid='',book='',overlay=false){
+ let rule='Verify the adopted project edition with the issuer.';
+ if(s==='CA'&&date)rule=date>='2026-01-18'?'CA MUTCD 2026':'Check prior California edition and revisions.';
+ if(s==='TX'&&date>='2014-10-09')rule=date<'2026-01-18'?'TMUTCD 2011 Revision 2':date<'2026-11-18'?'TMUTCD 2025 original':'TMUTCD 2025 Revision 1';
+ if(s==='WA'&&date>='2025-10-27')rule='11th edition · Washington revisions effective 27 Oct 2025. Confirm applicable state amendments.';
+ if(s==='OR'&&date>='2026-06-01')rule='11th edition Revision 1 · June 2026 Oregon supplement · January 2026 temporary traffic control handbook.';
+ if(s==='CO'){
+   if(date>='2026-01-18')rule='11th edition and Colorado supplement';
+   if(issuer==='CDOT')rule+=' · '+(!bid?'Enter bid date.':bid<'2026-09-01'?'2019 M book eligible subject to contract':'2026 M book required on new bids');
+ }
+ if(s==='AZ')rule='ADOT 2026 supplement with national 11th edition. Verify local adoption. MAG 220-1 has a 2021 sheet year in the 2026 book. Phoenix’s March 2026 update cites 2023 specifications.'+(issuer==='Tempe'&&overlay?' Tempe item 35 · T-351 and MAG 220-1 Type A · 12 ft aligned joints.':'');
+ if(s==='ID')rule='Adoption rule · IDAPA 39.03.41. Check Idaho MUTCD for modifications. ITD Traffic Manual p15 is supporting guidance.';
+ if(s==='UT')rule=issuer==='UDOT'&&book?'UDOT '+book+' · contract selection. Check drawing updates and special provisions.':'Confirm the contract book. No automatic substitution of 2027 for 2026.';
+ if(s==='FL')rule='Check FDOT adoption separately from the FY 2026–27 plan index. Orlando manual, printed p69, and the legacy 5A–5C details have separate revision histories.';
+ if(s==='DC')rule='DDOT controls street design. Check WMATA boarding guidance separately. The 2009 manual is historical.';
+ return rule
+}
+function manuals(){
+ $('stage').innerHTML='<p>Project date selects the reference where a cutover is documented. A bid date or contract book can control a different set of drawings.</p>'+
+ row(state==='CO'?input('bid','CDOT bid date','','date'):'',state==='UT'?sel('book','UDOT contract book',['','2026','2027']):'',state==='AZ'?sel('overlay','Tempe overlay and joined curb',['Unconfirmed','Both confirmed','Outside or separate']):'',
+ input('override','Contract edition and clause'))+'<div class="note" id="manual"></div>'+btn('record','Record edition')+'<div id="books" class="grid"></div>';
+ function refresh(){
+  const s=edition(state,v('date'),v('issuer'),v('bid'),v('book'),v('overlay')==='Both confirmed');
+  $('manual').textContent=(v('override')?'Contract claim · '+v('override')+'\nReconcile with published criteria before use.\n':'')+s;
+  $('books').innerHTML=cards(unique(allRefs(state)).filter(r=>/MUTCD|supplement|adoption|manual|archive|amendment|Traffic Manual|UDOT|M Standards Book/i.test(r[1])||r[0]==='UDOT').filter(r=>!(state==='CO'&&v('bid')>='2026-09-01'&&/2019/.test(r[1]))&&!(state==='UT'&&v('book')&&/202[67]/.test(r[1])&&!r[1].includes(v('book')))))
+ }
+ for(const e of $('stage').querySelectorAll('input,select'))e.oninput=refresh;refresh();
+ action('record',()=>{log('Edition comparison',{text:$('manual').textContent,bid:v('bid'),book:v('book')});result('Edition comparison saved to project evidence.')})
+}
+const westData=()=>west??=get('/js/west-index.json?v=e8da004743f6').catch(e=>{west=null;throw e});
+function summary(r){return [r.agency,r.code,r.title,r.edition,r.category].filter(Boolean).join(' · ')}
+function drawings(){
+ let data=unique([...market[4],...allRefs(state)]).map(([agency,title,url,status])=>({agency,title,url,status}));
+ $('stage').innerHTML='<p>Compare two records without transferring a CAD file across editions. State and project references are listed together.</p>'+row(input('dq','Filter choices by code, issuer or page'),btn('loadWest','Include indexed drawings'))+
+ '<div id="dcount" class="hint"></div><div class="grid">'+[0,1].map(i=>'<div>'+sel('pick'+i,'Record '+(i+1),[])+'<div id="sheet'+i+'"></div></div>').join('')+'</div>'+row(input('contractA','Issue required by contract'),btn('pair','Save comparison'));
+ const show=i=>{
+  let r=data[Number(v('pick'+i))];$('sheet'+i).innerHTML=!v('pick'+i)||!r?'No selection':'<p>'+esc(summary(r))+'</p>'+href(r.url,'Open source')+'<p>'+esc(r.contextNote||r.status||'')+'</p>'+cards((r.sourceLinks||[]).map(x=>[r.agency,x.label,x.url]))+(r.cad?.url?href(r.cad.url,'Source associated with record · check holds'):'<small>No native match offered here</small>');
+ };
+ function filter(){const q=slug(v('dq')),m=data.map((r,i)=>[String(i),summary(r)]).filter(x=>slug(x[1]).includes(q));$('dcount').textContent=m.length+' source records. Keep specialist and historical records in their stated scope.';
+ for(let i=0;i<2;i++){let e=$('pick'+i);e.innerHTML=ops(m);e.selectedIndex=m.length?Math.min(i,m.length-1):-1;e.onchange=()=>show(i);show(i)}}
+ $('dq').oninput=filter;filter();$('loadWest').hidden=phase(state)!==1;
+ action('loadWest',async ep=>{let list=await westData();if(ep!==version)return;data=data.filter(r=>!r.indexed).concat(list.filter(r=>r.state===state).map(r=>({...r,indexed:true})));filter();result('Base index loaded. Additional CAD archives are in the West Coast catalog.')});
+ action('pair',()=>{ok(v('pick0')&&v('pick1')&&v('pick0')!==v('pick1'),'Select two distinct records.');const rows=[0,1].map(i=>data[+v('pick'+i)]);log('Comparison',{rows,contract:v('contractA')});result('Saved independently. No revision or native member has been inherited.')})
+}
+
+const signData=()=>catalog??=get('/data/sign-block-options.json').catch(e=>{catalog=null;throw e});
+const signNote={TX:'Dallas D3-1 · Dec 2025 example · 9 in blank, 9.30 in bleed. Never use bleed as fabrication height.',FL:'Tampa El Prado · stations 522+40 to 528+00 · R1-1 30 × 30 in. FDOT 700-010 is a support, not a panel specification.',DC:'WMATA stop flag and DDOT traffic sign are separate products. No substitution.',WA:'Compare WSDOT and federal faces before use.',OR:'Verify ODOT supplement and code suffix. Retain unsupported variants as unresolved.'};
+function signs(){
+ $('stage').innerHTML='<p>'+esc(signNote[state]||'Use the original catalog drawing for each exact code, size and hand.')+'</p><p class="warn">Shared SDS sign catalog. These are reference exports. No local approval or modified artwork is inferred. A WMATA flag has no generic replacement.</p>'+
+ '<label>Plan callouts · one per line<textarea id="plan" rows="4" spellcheck="false">'+(state==='TX'?'D3-1':state==='DC'?'WMATA stop flag':'R1-1')+'</textarea></label>'+
+ '<div class="buttons">'+btn('scan','Read callouts')+href('/signs/','Open sign library')+href('/cad/tool-palettes/','Palette setup')+'</div><div id="found"></div>'+
+ input('folder','Windows palette folder','C:\\CAD\\SDS-Reference')+
+ '<div class="buttons">'+btn('pdf','Vector legend PDF')+btn('native','Legend DWG')+btn('package','Originals, legend & palette ZIP')+'</div>';
+ let choices=[];
+ $('plan').oninput=()=>{choices=[];$('found').replaceChildren()};
+ action('scan',async ep=>{
+  const [parser,records]=await Promise.all([import('/js/sign-import-parser.mjs'),signData()]);if(ep!==version)return;
+  const index=parser.makeCatalog(records);
+  choices=parser.pastedPages(v('plan')).flatMap(p=>parser.scanLines(p.lines,index).map(r=>({...r,sheet:p.label})));
+  $('found').innerHTML=choices.map((r,i)=>'<div class="item"><small>'+esc(r.sheet+' · '+r.evidence)+'</small>'+sel('face'+i,esc(r.key+' · '+r.status),[['','Hold · no drawing selected'],...r.choices.map(c=>[c.id,[c.code,c.sizeLabel,c.variant,c.blockName].filter(Boolean).join(' · ')])])+'<div id="info'+i+'"></div></div>').join('');
+  choices.forEach((r,i)=>{$('face'+i).onchange=()=>{const x=records.find(z=>String(z.id)===v('face'+i));$('info'+i).textContent=x?x.file+' · '+x.bytes+' bytes · '+x.sha256:''}});
+  result(choices.length?choices.length+' designations. Confirm each variant explicitly. Only selected original records enter the export. Review the input for unmatched text.':'No supported callout detected. Use the issuer reference. Unsupported artwork withheld.',!choices.length)
+ });
+ for(const [id,kind] of [['pdf','pdf'],['native','native-dwg'],['package','zip']])action(id,async ep=>{
+  const records=await signData();if(ep!==version)return;
+  const groups=new Map(),selected=new Set();
+  choices.forEach((r,i)=>{let rec=records.find(z=>String(z.id)===v('face'+i));if(!rec)return;ok(r.choices.some(c=>c.id===rec.id),'Unmatched variant.');selected.add(rec);if(!groups.has(r.sheet))groups.set(r.sheet,new Set());groups.get(r.sheet).add(rec)});
+  const list=[...selected];ok(list.length,'Read callouts and confirm at least one exact catalog record.');
+  const stem='SDS-REFERENCE',folder=v('folder'),grouped=[...groups].map(([label,x])=>({label,records:[...x]}));
+  result('Preparing verified catalog files…');let blob=await window.SSSBuildSignZip(list,()=>{},grouped,{title:'SDS REFERENCE',columns:2,rows:14,page:'tabloid-landscape',cellScale:1},kind);
+  if(ep!==version)return;
+  if(kind==='zip'){
+    const files=fflate.unzipSync(new Uint8Array(await blob.arrayBuffer())),tools=[],used=new Set();
+    for(const rec of list){
+
+      let match;
+      for(const k of Object.keys(files))if(k.startsWith('individual/')&&!used.has(k)&&files[k].length===rec.bytes&&(await hash(files[k]))===rec.sha256.toLowerCase()){match=k;break}
+      ok(match&&rec.blockName,'No exact original and block identity. Palette withheld.');used.add(match);
+      tools.push({name:rec.blockName,label:rec.code,description:rec.name,group:'Reference',layer:'P-SIGN',file:match.slice(11),dynamic:true})
+    }
+    ok(new Set(tools.map(x=>x.name)).size===tools.length,'Duplicate block names. Use separate packages.');
+    const info=await SSSPalettePack.add(files,tools,{stem,folder,title:'SDS reference'});
+    files['REFERENCE.txt']=new TextEncoder().encode(info.text+'\nReference faces only. Verify local approvals. Native palette host test outstanding.\n'+list.map(r=>r.code+' '+r.sha256).join('\n'));
+    blob=new Blob([fflate.zipSync(files)],{type:'application/zip'})
+  }
+  const digest=await hash(await blob.arrayBuffer());if(ep!==version)return;
+  log('Sign reference export',{kind,digest,files:list.map(r=>[r.id,r.file,r.sha256])});result(list.length+' catalog originals selected · '+blob.size+' bytes · SHA-256 '+digest);save(blob,stem+'.'+(kind==='native-dwg'?'dwg':kind),'',true)
+ })
+}
+// The same feet-based vertices drive screen, scale plot, DXF and DWG.
+function lines(length,width,dash,gap,angle,offset,side){
+ ok([length,width,dash,gap,angle,offset].every(Number.isFinite)&&length>0&&length<=50000&&width>0&&width<=120&&dash>0&&gap>=0&&length/(dash+gap)<=2000&&Math.abs(offset)<=10000,'Check positive length, width and dash. Limit to 2,000 cycles and 50,000 ft.');
+ const a=angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a),h=width/24;
+ const xy=(x,y)=>[+(c*x-s*y).toFixed(8),+(s*x+c*y).toFixed(8)],base=offset*side;
+ let paths=[];for(let i=0;i*(dash+gap)<length-1e-8;i++){
+  const x=i*(dash+gap),end=gap===0?length:Math.min(x+dash,length);
+  paths.push([xy(x,base-h),xy(end,base-h),xy(end,base+h),xy(x,base+h)]);if(!gap)break
+ }
+ return paths
+}
+function metrics(paths){const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);return {count:paths.length,widthIn:fmt(12*dist(paths[0][0],paths[0][3])),paintFt:fmt(paths.reduce((s,p)=>s+dist(p[0],p[1]),0)),firstFt:fmt(dist(paths[0][0],paths[0][1]))}}
+function svg(paths,scale=0){
+ const pts=paths.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>-p[1]),pad=scale?2:1.5;
+ const x=Math.min(...xs)-pad,y=Math.min(...ys)-pad,w=Math.max(...xs)+pad-x,h=Math.max(...ys)+pad-y;
+ return '<svg xmlns="http://www.w3.org/2000/svg" '+(scale?'width="'+w/scale+'in" height="'+h/scale+'in"':'id="drawing" style="min-height:125px;max-height:340px"')+' viewBox="'+[x,y,w,h].join(' ')+'">'+paths.map(p=>'<polygon fill="'+(scale?'black':'white')+'" points="'+p.map(([x,y])=>x+','+(-y)).join(' ')+'"/>').join('')+'</svg>'
+}
+let cadTemplate;
+async function drawingTemplate(){
+ if(!cadTemplate){
+  const r=await fetch('/cad-legend/template.dxf.in');ok(r.ok,'SDS drawing template unavailable.');
+  const raw=(await r.text()).replace(/\r\n/g,'\n');
+  ok(raw.includes('$INSUNITS\n70\n1\n')&&raw.includes('@ENTITIES@'),'Unexpected SDS template version.');
+  cadTemplate=raw.replace('$INSUNITS\n70\n1\n','$INSUNITS\n70\n2\n')
+ }
+ return cadTemplate
+}
+function dxf(paths,template){
+ const out=[];let h=256;
+ for(const p of paths)for(let i=0;i<4;i++){
+  const [x,y]=p[i],[a,b]=p[(i+1)%4];
+  out.push(0,'LINE',5,(h++).toString(16).toUpperCase(),330,'17',100,'AcDbEntity',8,'0',62,7,100,'AcDbLine',10,x,20,y,30,0,11,a,21,b,31,0)
+ }
+ const pts=paths.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys),X=Math.max(...xs),Y=Math.max(...ys);
+ const vals={RECORDS:'',BLOCKS:'',ENTITIES:out.join('\n')+'\n',COUNT:2,NEXT:h.toString(16).toUpperCase(),EXTMINX:x,EXTMINY:y,LIMMINX:x,LIMMINY:y,EXTMAXX:X,EXTMAXY:Y,LIMMAXX:X,LIMMAXY:Y,ZERO:0,CENTERX:(X+x)/2,CENTERY:(Y+y)/2,VHEIGHT:Math.max(1,Y-y,(X-x)/1.34)*1.08};
+ return template.replace(/@([A-Z]+)@(\n?)/g,(_,k,nl)=>{ok(Object.hasOwn(vals,k),'Unknown template parameter');return String(vals[k])+(['RECORDS','BLOCKS','ENTITIES'].includes(k)?'':nl)})
+}
+function readDXF(raw){
+ const words=raw.trim().split(/\r?\n/).map(t=>t.trim());let entities=false,line,units,edges=[];
+ for(let i=0;i<words.length-1;i+=2){let key=+words[i],val=words[i+1];
+  if(key===9&&val==='$INSUNITS')units=+words[i+3];
+  if(key===2&&val==='ENTITIES')entities=true;
+  if(key===0){if(line)edges.push([line[10],line[20],line[11],line[21]]);if(val==='ENDSEC')entities=false;line=entities&&val==='LINE'?{}:null}
+  if(line)line[key]=Number(val)
+ }return {units,edges}
+}
+function compare(paths,raw){
+ const {units,edges}=readDXF(raw),expected=paths.flatMap(p=>p.map((xy,i)=>[...xy,...p[(i+1)%4]]));
+ ok(edges.length===expected.length,'Read '+edges.length+' of '+expected.length+' edges. DWG withheld.');
+ let delta=0;for(let i=0;i<edges.length;i++)for(let j=0;j<4;j++)delta=Math.max(delta,Math.abs(edges[i][j]-expected[i][j]));
+ ok(delta<1e-6,'Reopened endpoints differ. DWG withheld.');ok(units===2,'Reopened INSUNITS '+units+' instead of 2. DWG withheld.');
+ return {edges:edges.length,units:'feet',maxErrorFt:delta}
+}
+async function nativeRoundTrip(paths){
+ const {convertDrawing}=await import('/cad-codec/engine.js');
+ let dwg=await convertDrawing(new TextEncoder().encode(dxf(paths,await drawingTemplate())),true);
+ const readback=await convertDrawing(dwg,false);return {dwg,report:compare(paths,new TextDecoder().decode(readback))}
+}
+function striping(){
+ const [label,width,dash,gap,link]=patterns[state];
+ $('stage').innerHTML='<p>'+href(link,label)+'</p><p>White marking geometry in feet. SVG shows paint. Editable CAD outlines use Layer 0. Custom changes are study variants. Confirm the reference applies to your project.</p>'+
+ row(field('length','Length · ft',120),field('width','Width · in',width),field('dash','Stripe · ft',dash),field('gap','Gap · ft',gap))+
+ row(field('angle','Rotation · °',0),field('offset','Offset · ft',0),sel('side','Side',['Left','Right']),field('scale','Plot · ft per inch',20))+
+ '<div id="graphic"></div><div id="takeoff" class="note"></div><div class="buttons">'+btn('vector','Scale SVG')+btn('dx','Editable DXF')+btn('dw','Build & reopen DWG')+'</div>';
+ function geometry(){return lines(...['length','width','dash','gap','angle','offset'].map(num),v('side')==='Right'?-1:1)}
+ function paint(){try{const p=geometry(),m=metrics(p);$('graphic').innerHTML=svg(p);$('takeoff').textContent=([width,dash,gap].some((n,i)=>n!==num(['width','dash','gap'][i]))?'Custom study · ':'Reference dimensions · ')+m.count+' segments · '+m.paintFt+' ft painted · '+fmt(m.paintFt*m.widthIn/12)+' ft² · '+m.widthIn+' in wide'}catch(e){$('graphic').replaceChildren();$('takeoff').textContent=e.message}}
+ for(const el of $('stage').querySelectorAll('input,select'))el.oninput=paint;paint();
+ for(const id of ['vector','dx','dw'])action(id,async ep=>{
+  const p=geometry();await drawingTemplate();if(ep!==version)return;let file,type,report=compare(p,dxf(p,await drawingTemplate()));let ext='dxf';
+  if(id==='vector'){ok(num('scale')>0,'Enter a positive plot scale.');file=svg(p,num('scale'));ext='svg';type='image/svg+xml'}
+  else if(id==='dx'){file=dxf(p,await drawingTemplate());type='application/dxf'}
+  else{result('Building and reopening the drawing in LibreDWG…');const r=await nativeRoundTrip(p);file=r.dwg;report=r.report;type='application/acad';ext='dwg'}
+  if(ep!==version)return;
+  const blob=new Blob([file],{type}),digest=await hash(await blob.arrayBuffer());if(ep!==version)return;
+  log('Marking study',{label,link,report,metrics:metrics(p),ext,digest,scale:num('scale'),vertices:p});result((id==='dw'?'LibreDWG readback':'DXF geometry check')+' · '+report.edges+' edges · '+report.units+' · max error '+report.maxErrorFt+' ft. Review only.');save(blob,current+'-study.'+ext,'',true)
+ })
+}
+
+const nativeFiles={CA:['Oakland GI-8 · Appendix F · Oct 2025 · p13 · not for construction','/js/west-oakland-gi-8.json','GI-8'],WA:['Seattle 525 · 2023 archive only · p251 · DXF withheld','/js/west-seattle-500-2023.json','525'],OR:['BES SW-302 · separate from PBOT P-548','/js/west-portland-sw302.json','SW-302']};
+async function original(s){
+ const [title,path,code]=nativeFiles[s];const o=await get(path),r=o.members?.find(m=>m.code===code)||o.cad;
+ ok(r?.bytes&&r?.sha256,'Source identity missing.');return {title,code,bytes:r.bytes,digest:r.sha256,units:r.insunits,base:r.insbase,file:r.member?.join(' / '),url:o.cad.url,sheet:o.pdf||o.url,hold:r.exportHold||r.contextNote||o.contextNote,qa:r.qa}
+}
+function cad(){
+ $('stage').innerHTML='<p>Compare an original with a reopened file. Byte identity checks the original. A resaved file can differ even when geometry matches. No DGN conversion or historical substitution.</p>'+
+ (nativeFiles[state]?btn('nativeSource','Inspect '+esc(nativeFiles[state][0])):'')+'<div id="original"></div>'+
+ row(input('source','Issued DWG, DGN or DXF','','file'),input('reopen','Saved and reopened file','','file'))+
+ row(input('unit','Documented master units'),input('subunit','Subunits / resolution'),input('model','Model and sheet scales'))+
+ row(input('xrefs','Reference files and dependencies'),input('proofFile','Host, version and plot reference'))+
+ row(field('known','Published dimension'),field('measured','Measured after reopening'),field('tol','Allowed error in same units',0))+
+ btn('inspect','Compare files and dimensions')+'<p class="hint">A file digest cannot establish native host operation. Record actual insert, plot and reopen results separately.</p>';
+ if($('nativeSource'))action('nativeSource',async ep=>{const o=await original(state);if(ep!==version)return;$('original').innerHTML='<div class="note">'+esc(o.file||o.title)+'<br>'+esc(o.bytes)+' bytes · INSUNITS '+esc(o.units)+' · '+esc(o.units===1?'inches':o.units===2?'feet':'confirm')+'<br>'+esc(o.digest)+'<br>'+esc(o.hold)+'</div>'+href(o.sheet,'Publisher sheet')+' · '+href(o.url,'Original source file or archive');log('Indexed original',o)});
+ action('inspect',async ep=>{
+ const src=$('source').files[0],dst=$('reopen').files[0];ok(src,'Choose the issued original first.');
+ const docs=[];for(const f of [src,dst].filter(Boolean)){
+  ok(f.size<=100*1024*1024,'Use a single file under 100 MB.');
+  const buf=await f.arrayBuffer(),head=new TextDecoder().decode(buf.slice(0,8));
+  const kind=/^AC10\d\d/.test(head)?'DWG '+head.slice(0,6):/\.dgn$/i.test(f.name)?'DGN extension · format unverified':/\.dxf$/i.test(f.name)?'DXF extension · format unverified':'Unrecognized';
+  docs.push({file:f.name,bytes:f.size,kind,sha256:await hash(buf)})
+ }
+ let o=nativeFiles[state]?await original(state):null;if(ep!==version)return;
+ const match=o&&docs[0].sha256===o.digest&&docs[0].bytes===o.bytes;
+ const a=num('known'),b=num('measured'),tol=num('tol'),meas=dst&&a>0&&b>0&&tol>=0&&v('unit')?Math.abs(a-b):null;
+ const notes=Object.fromEntries(['unit','subunit','model','xrefs','proofFile'].map(k=>[k,v(k)]));
+ log('Reviewer file comparison',{docs,match,meas,a,b,tol,notes});
+ result((match?'Original matches '+o.code:'Original identity unverified')+'\n'+docs.map(x=>x.file+' · '+x.kind+' · '+x.bytes+' bytes\n'+x.sha256).join('\n')+'\n'+(meas===null?'Measurement incomplete.':'Reported difference '+fmt(meas)+' '+v('unit')+' · '+(meas<=tol?'within entered tolerance':'outside tolerance'))+'\nNative host verification remains open.',!match||meas===null||meas>tol)
+ })
+}
+function calc(s,method,x,date,city,issuer){
+ const c=window.SSSCalculations;
+ if(method==='Slope geometry'){ok(x[0]>0&&x[1]>0&&x[1]<=100,'Use positive rise and slope up to 100%.');return {runFeet:c.rampRun(x[0],x[1]),scope:'Geometric conversion only. No accessibility approval.'}}
+ if(s==='CA'&&method==='Sacramento widths'&&city==='Sacramento'&&issuer==='City'){
+  ok(date&&x.every(n=>n>0),'Enter date and positive widths.');
+  return {lane:x[0]>=11?'Meets 11 ft minimum':'City Traffic Engineer approval needed',bike:x[1]===6?'6 ft as specified':'Review variance from 6 ft',asphalt:x[2]>=3?'At least 3 ft':'Below 3 ft',scope:'§15.6.7 · plates 15-5 through 15-8 only. Verify adopted amendments.'}
+ }
+ if(s!=='CA'||date<'2026-01-18'||issuer!=='Caltrans')return null;
+ if(method==='Taper'&&x[1]>=1&&x[1]<=48)return c.workZone(...x);
+ if(method==='Pedestrian timing')return c.pedestrian(...x);
+ if(method==='Sight distance'){let n=c.levelRoadSightDistance(x[0]);return n?{levelRoadFeet:n}:null}
+ return null
+}
+function calculations(){
+ const config={'Slope geometry':[['Rise · in',6],['Slope · %',7.5]]};
+ if(state==='CA')Object.assign(config,{Taper:[['Speed · mph',35],['Offset · ft',12]],'Pedestrian timing':[['Distance · ft',60],['Walk · s',7],['Speed · ft/s',3.5],['Buffer · s',2],['Offset · ft',6]],'Sight distance':[['Speed · mph',35]],'Sacramento widths':[['Lane · ft',11],['Bike lane · ft',6],['Asphalt · ft',3]]});
+ $('stage').innerHTML='<p>'+(state==='CA'?'CA MUTCD 2026 · Tables 6B-2 through 6B-4, 6K-101(CA) and §4I.06. Select Caltrans and an applicable date. For Sacramento §15.6.7 choose Sacramento and City.':'Local rules are withheld pending adoption and method checks. Slope conversion is independent of jurisdiction.')+'</p>'+sel('method','Method',Object.keys(config))+'<div id="fields"></div>'+btn('compute','Calculate');
+ const build=()=>{$('fields').innerHTML=row(...config[v('method')].map(([t,n],i)=>field('x'+i,t,n)))};
+ $('method').onchange=build;build();
+ action('compute',()=>{const method=v('method'),inputs=config[method].map((_,i)=>num('x'+i));ok(inputs.every(Number.isFinite),'Complete each input.');const answer=calc(state,method,inputs,v('date'),market[1],v('issuer'));ok(answer,'Withheld · verify issuer, date and method range. Speed must be a listed 5 mph value from 20 to 75.');log(method,{inputs,answer});result(Object.entries(answer).map(([k,n])=>k+' · '+(typeof n==='number'?fmt(n)+(method==='Taper'?' ft':method==='Pedestrian timing'?' s':''):n)).join('\n'))})
+}
+// GTFS text is processed locally. Never infer a surveyed coordinate from an advisory.
+function table(s){
+ let list=[],r=[],a='',q=false;
+ for(let i=0;i<s.length;i++){let c=s[i];
+  if(c==='"'){if(q&&s[i+1]==='"'){a+='"';i++}else q=!q}
+  else if(!q&&(c===','||c==='\n')){r.push(a.trim());a='';if(c==='\n'){list.push(r);r=[]}}
+  else a+=c
+ }
+ ok(!q,'Unclosed quote in file.');if(a||r.length)list.push([...r,a.trim()]);
+ const columns=list.shift()||[];ok(['stop_id','stop_lat','stop_lon'].every(k=>columns.includes(k)),'Expected GTFS stops.txt fields stop_id, stop_lat and stop_lon.');
+ return list.filter(x=>x.length===columns.length).map(x=>Object.fromEntries(columns.map((k,i)=>[k,x[i]])))
+}
+function point(id,data){
+ const rows=data.filter(r=>r.stop_id===id);ok(rows.length===1,'Need one exact stop ID in this operator feed.');
+ const r=rows[0],lat=Number(r.stop_lat),lon=Number(r.stop_lon);
+ ok(String(r.stop_lat).trim()&&String(r.stop_lon).trim()&&Math.abs(lat)<=90&&Math.abs(lon)<=180,'Coordinates missing or out of range.');
+ return {type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},properties:{id,name:r.stop_name||'',sourceCRS:'WGS 84 · EPSG:4326',precision:'Feed precision only · no survey accuracy implied'}}
+}
+function distance([lon,lat],[x,y]){const rad=Math.PI/180;return 12742000*Math.asin(Math.min(1,Math.hypot(Math.sin((y-lat)*rad/2),Math.sqrt(Math.cos(lat*rad)*Math.cos(y*rad))*Math.sin((x-lon)*rad/2))))}
+const operators={CA:['LA Metro','OCTA','MTS','AC Transit','SFMTA','VTA','SacRT'],WA:['King County Metro','Sound Transit','Pierce Transit'],OR:['TriMet'],CO:['RTD'],FL:['LYNX','HART'],AZ:['Valley Metro'],ID:['Valley Regional Transit'],TX:['DART'],UT:['UTA'],DC:['WMATA']};
+function transit(){
+ $('stage').innerHTML='<p>Read one operator’s GTFS stops.txt or static GTFS ZIP. Compare the point with an independent plan or field reference in WGS 84. A feed point is not a curb survey.</p>'+
+ row(sel('op','Operator',operators[state]),input('stop','Exact stop ID',state==='DC'?'1000904':''),input('asof','Feed date','','date'))+
+ input('gtfs','GTFS text or ZIP','','file')+row(input('provider','Feed URL'),input('license','Permitted use and license URL'))+
+ row(field('lat','Check latitude'),field('lon','Check longitude'),field('limit','Review tolerance · m'))+
+ row(input('ground','Dated independent evidence and direction'),input('control','Road authority and agreement'))+
+ '<label><input type="checkbox" id="rights"> I verified export rights, stop identity, direction and current location.</label>'+btn('locate','Compare and prepare GeoJSON')+'<div id="plot"></div>';
+
+ $('stage').oninput=e=>{invalidate();$('plot')?.replaceChildren();if(e.target.id!=='rights'&&$('rights'))$('rights').checked=false};
+ $('op').onchange=()=>{for(let k of ['stop','gtfs','provider','license','ground','control','lat','lon','asof'])$(k).value=''};
+ action('locate',async ep=>{
+ const file=$('gtfs').files[0];ok(file&&file.size<=80000000,'Select one GTFS file up to 80 MB.');
+ const bytes=new Uint8Array(await file.arrayBuffer());if(ep!==version)return;
+ let data=bytes;
+ if(bytes[0]===80&&bytes[1]===75){
+ const files=fflate.unzipSync(bytes,{filter:f=>f.name==='stops.txt'&&f.originalSize<30000000});data=files['stops.txt'];ok(data,'Missing root stops.txt or over 30 MB.')}
+ ok(data.length<30000000,'Select a smaller stop file.');
+ const feature=point(v('stop'),table(new TextDecoder().decode(data))),pos=feature.geometry.coordinates;
+ const [x,y]=[num('lon'),num('lat')];const valid=Math.abs(x)<=180&&Math.abs(y)<=90;
+ const diff=valid?distance(pos,[x,y]):null;
+ const permitted=valid&&num('limit')>=0&&diff<=num('limit')&&v('asof')&&v('asof')<=new Date().toISOString().slice(0,10)&&/^https?:\/\//i.test(v('provider'))&&/https?:\/\//i.test(v('license'))&&v('ground')&&v('control')&&$('rights').checked;
+ const digest=await hash(bytes);if(ep!==version)return;
+ result(feature.properties.name+' · '+pos.join(', ')+' · '+(valid?fmt(diff)+' m from check point':'No independent check point')+'\n'+(permitted?'Reviewer-confirmed reference export.':'Export withheld. Check tolerance, authority, dated feed, rights and independent source.'),!permitted);
+ if(valid){
+ const dx=(pos[0]-x)*Math.cos(y*Math.PI/180),dy=pos[1]-y,scale=70/Math.max(Math.abs(dx),Math.abs(dy),1e-10);
+ $('plot').innerHTML='<svg id="map" width="460" height="195" viewBox="0 0 460 195"><path d="M20 95H210 M115 5V185" stroke="#9cb3ad"/><circle cx="115" cy="95" r="7" fill="#006250"/><circle cx="'+(115+scale*dx)+'" cy="'+(95-scale*dy)+'" r="10" stroke="#ba5a19" fill="none" stroke-width="3"/><text x="230" y="50">North up · relative view</text><text x="230" y="83" fill="#006250">Dot · reference</text><text x="230" y="111" fill="#994000">Ring · feed position</text><text x="230" y="144">'+fmt(diff)+' m apart</text></svg>'}
+ if(!permitted)return;
+ Object.assign(feature.properties,{operator:v('op'),feed:v('provider'),date:v('asof'),sourceHash:digest,rights:v('license'),independent:v('ground'),authority:v('control'),differenceMetres:diff,reviewTolerance:num('limit'),reference:[x,y],status:'Operator feed · reviewer checked · not surveyed'});
+ const dataOut=JSON.stringify(feature);ok(JSON.parse(dataOut).geometry.coordinates.every((n,i)=>n===pos[i]),'Coordinate mismatch.');log('Transit export',feature);save(dataOut,current+'-reference.geojson','application/geo+json',true)
+ })
+}
+
+const holds=[
+ 'Open · Verify ownership and boundary limits against current agreements. The selection is a candidate.',
+ 'Open · Confirm agency amendments and the project contract. A dated reference is not a project approval.',
+ 'Open · Verify the complete issuer inventory, effective revision and individual CAD member.',
+ 'Open · Sign parsing and common catalog exports do not prove approval of the requested local face. Verify plan, legend, palette, fonts and native dimensions.',
+ 'Open · The test checks generated line geometry. Compare the owner detail, companion symbols and measured plot before issue.',
+ 'Open · Browser inspection cannot certify native insertion, dependency resolution, plotted scale, save or reopen in the authoring host.',
+ 'Open · Disabled methods remain unavailable until issuer-specific limits are documented.',
+ 'Open · Synthetic coordinate checks do not validate an actual stop, boundary or export license. Supply a dated feed and independent evidence.'
+];
+const limits={
+ CA02:'Open · San José E-01D title block reads 20 Apr 2017. Confirm E-01C separately. Sacramento restarted amendment work in fall 2026. Verify adoption before using §15.6.7.',
+ CA03:'Open · Confirm Stockton signal and striping sheets, Walnut Creek currency and Roseville template. LB 312 is excluded from roadway striping.',
+ WA03:'Check the historical DWG only with the 2023 sheet. No 2026 DWG or converted DXF is offered. Confirm the applicable contract year.',
+ OR02:'Open · P-548 was issued 29 June 2023. The report is dated 17 March 2022. Confirm whether it covers the later issue with PBOT.',
+ CO06:'Open · The four files per version are plan lists. Confirm dimension, references and model units on an actual sheet.',
+ FL05:'Open · The 2018 comparison is not an El Prado pattern. Check the contract against FY 2026–27 interim 711-001-1.',
+ TX04:'Open · D3-1 at 9 in finished height and 9.30 in bleed is a Dallas example only. Generic faces cannot verify it.',
+ AZ03:'Open · Item 35 locates the requirement. Confirm the adopted MAG supplement and original Tempe drawing revision.',
+ UT05:'Open · No UDOT pattern preset. Input custom geometry only after checking the current signed sheet.',
+ DC05:'Open · L Street is a historic project example. No C53 stop marking is inferred.',
+ DC08:'Open · August–October 2026 service information cannot establish today’s stop position. Use a dated feed and field or plan confirmation.'
+};
+const expectations={
+ CA01:['Irvine|Orange County CA','City|County','Regional|City','LADOT|BOE'],WA01:['Tacoma|Pierce County|WSDOT'],OR01:['PBOT|ODOT|City of Beaverton|Portland Bureau of Environmental Services|Washington County'],
+ CO01:['Denver DOTI|CDOT|Boulder County'],FL01:['Orange County FL|FDOT District 5|FDOT District 7|Hillsborough County'],AZ01:['Tempe|Phoenix|ADOT'],ID01:['ACHD|ITD'],TX01:['Dallas|Dallas County|TxDOT Dallas'],UT01:['Salt Lake City|UDOT|UTA'],DC01:['DDOT|WMATA'],
+ CA03:['302','308','312','G-15','CC-7','201.3','Stockton'],WA03:['2026-Standard-Plans.pdf#page=259','2023-Standard-Plans.pdf#page=251'],OR03:['P-548','report','SW-302'],
+ CO03:['2.04b','11x17','8.5x11'],FL03:['5A','5B','5C','522-002','522-001','711-001-1'],AZ03:['T-351','220-1'],ID03:['ACHD','630-1'],TX03:['251-D','D3-1','TxDOT Dallas'],UT03:['2026 Drawing Updates','2027 Drawing Updates','BUS-01'],DC03:['DDOT','WMATA']};
+const tests2={CA:['2026-01-17','2026-01-18'],WA:['2025-10-26','2025-10-27'],OR:['2026-05-31','2026-06-01'],CO:['2026-01-17','2026-01-18'],TX:['2026-01-17','2026-01-18','2026-11-17','2026-11-18']};
+const sourceSamples={CA:'R1-1',WA:'R2-1(25)',OR:'R1-1',CO:'R1-1',FL:'R1-1',TX:'D3-1',AZ:'R1-1',ID:'R2-1(35)',UT:'R1-1',DC:'WMATA stop flag'};
+async function check(id){
+ const s=id.slice(0,2),i=Number(id[3]),refs=allRefs(s),rows=offices(s),contents=JSON.stringify([...refs,...rows]);
+ const expect=(a,b)=>ok(a===b,'Expected '+b+' and found '+a);
+ const has=t=>ok(contents.toLowerCase().includes(t.toLowerCase()),'Missing reference · '+t);
+ if(i===1){
+  const agencies=new Set(refs.map(x=>x[0]));
+  for(const group of expectations[id])for(const name of group.split('|'))ok(agencies.has(name),'Missing '+name);
+  for(const r of rows){ok(suggest(r[1],'Border or uncertain','').startsWith('Unresolved'),'Border auto-assigned');ok(suggest(r[1],'State facility','').startsWith(stateRoad[s]),'State route mismatch')}
+  if(s==='FL'){expect(agencies.has('Orange County CA'),false);expect(suggest('Orlando','State facility',''),'FDOT · District 5');expect(suggest('Tampa','State facility',''),'FDOT · District 7')}
+  if(s==='ID'){ok(suggest('Boise','Municipal street','Myrtle').startsWith('ITD')&&suggest('Boise','Municipal street','Local').startsWith('ACHD'),'Boise routing')}
+  if(s==='CO'){expect(suggest('Boulder','Unincorporated',''),'Boulder County');ok(suggest('Denver','Municipal street','US 40').includes('CDOT'),'US 40')}
+  if(s==='DC'){has('1000904');has('northbound');has('8th Street NE')}
+  return rows.length+' markets · '+expectations[id].join(', ').replaceAll('|',' / ')+' · border remains unresolved'
+ }
+ if(i===2){
+  let out=(tests2[s]||[]).map(d=>edition(s,d,stateRoad[s]));
+  if(out.length)ok(out[0]!==out[1],'Effective-date result did not reset.');
+  if(s==='TX')expect(out.join('|'),'TMUTCD 2011 Revision 2|TMUTCD 2025 original|TMUTCD 2025 original|TMUTCD 2025 Revision 1');
+  if(s==='CO'){for(const [d,y] of [['2026-08-31','2019'],['2026-09-01','2026 M']]){const m=edition('CO','2026-01-18','CDOT',d);ok(m.includes(y),'Bid cutoff');out.push(m)}}
+  if(s==='UT'){out=['2026','2027'].map(b=>edition('UT','','UDOT','',b));ok(out[0]!==out[1],'Book selection stale')}
+  if(!out.length){out=[edition(s,'',stateRoad[s])];has(({AZ:'MAG',FL:'FDOT',ID:'IDAPA',DC:'DDOT'})[s])}
+  return out.join(' / ')
+ }
+ if(i===3){
+  expectations[id].forEach(has);
+  if(s==='OR'){
+   const a=(await westData()).filter(x=>x.agency==='PBOT'&&/^P-/.test(x.code)),reports=a.filter(x=>x.sourceLinks?.some(y=>/report/i.test(y.label)));
+   expect(a.length,243);expect(reports.length,28);ok(reports.find(x=>x.code==='P-548'),'Missing P-548 report');return '243 PBOT drawings · 28 companion reports · P-548 retained'
+  }
+  if(s==='CA'){
+   const list=await westData();const a=list.filter(x=>x.agency==='City of San Diego'&&/specialist/i.test(x.category));expect(a.length,255);ok(list.find(x=>x.agency==='Long Beach'&&x.code==='312'&&/parking-lot/i.test(x.contextNote)),'Parking-lot scope');return '255 specialist records retained · Long Beach 312 parking only · 302 and 308 linked'
+  }
+  if(s==='WA'){let o=await original(s);expect(o.bytes,1143528);ok(/withheld/i.test(o.hold),'Missing hold')}
+  return 'Source bindings · '+expectations[id].join(' / ')
+ }
+ if(i===4){
+  const parser=await import('/js/sign-import-parser.mjs'),data=await signData(),index=parser.makeCatalog(data),sample=sourceSamples[s];
+  const matches=parser.scanLines([sample],index),ids=matches.flatMap(r=>r.choices.map(c=>c.id)),found=data.filter(r=>ids.includes(r.id));
+  if(s==='DC')expect(found.length,0);
+  if(sample==='R1-1')ok(found.length>0,'R1-1 not recognized');
+  ok(found.every(r=>r.sha256?.length===64&&r.bytes>0&&r.file.endsWith('.dwg')),'Incomplete CAD identity');
+  if(s==='TX'){has('9.30');has('9 in blank')}
+  if(s==='FL'){has('30 × 30');has('700-010')}
+  return sample+' · '+found.length+' catalog candidates · explicit selection required. '+(signNote[s]||'Local variants held.')
+ }
+ if(i===5){
+  let [name,w,d,g]=patterns[s];if(!w){expect(w,null);return 'No UDOT preset. Automatic geometry withheld.'}
+  const input=lines(3*(d+g),w,d,g,0,0,1),m=metrics(input);
+  expect(m.count,g?3:1);expect(m.widthIn,w);expect(m.paintFt,3*d);
+  const right=lines(150,w+1,d,g+1,90,5,-1),left=lines(150,w+1,d,g+1,90,5,1);
+  expect(metrics(right).widthIn,w+1);expect(fmt(right[0][0][0]-left[0][0][0]),10);
+  const rt=compare(input,dxf(input,await drawingTemplate()));ok(svg(input,20).includes('in"'),'Missing SVG scale');
+  return name+' · '+m.count+' segments, '+m.paintFt+' ft painted · '+rt.edges+' DXF edges · width, spacing, rotation and side changes tested'
+ }
+ if(i===6){
+   if(nativeFiles[s]){
+    const o=await original(s);expect(o.bytes,({CA:775116,WA:1143528,OR:1434509})[s]);expect(o.units,s==='WA'?1:2);
+    ok(/^[a-f0-9]{64}$/.test(o.digest),'Missing digest');
+    return o.title+' · catalog metadata '+o.bytes+' bytes · INSUNITS '+o.units+' · '+o.digest
+   }
+   if(s==='CO')expect(extra.CO.filter(x=>/\.dgn$/i.test(x[2])).length,4);
+   if(s==='FL'){has('700-010');ok(!refs.some(r=>/curbramp2\.dgn/i.test(r[2])),'Inferred DGN')}
+   const p=lines(12,4,3,3,0,0,1);expect(compare(p,dxf(p,await drawingTemplate())).edges,8);
+   return 'Shared synthetic host test · 2 outlines, 8 edges and INSUNITS 2 read back from DXF. Agency member not verified.'
+ }
+ if(i===7){
+  const test=(s,m,x,city='Sacramento',iss='Caltrans',date='2026-01-18')=>calc(s,m,x,date,city,iss);
+  if(s==='CA'){
+   for(const [mph,n] of [[35,245],[37,null],[40,320],[45,540]])expect(test('CA','Taper',[mph,12])?.merge??null,n);
+   expect(test('CA','Taper',[35,12],'Sacramento','City'),null);
+   expect(test('CA','Taper',[35,12],'Sacramento','Caltrans','2026-01-17'),null);
+   for(const w of [10.99,11,11.01])expect(test('CA','Sacramento widths',[w,6,3],'Sacramento','City').lane.startsWith('Meets'),w>=11);
+   for(const n of [1,2,3])expect(!!test('CA','Pedestrian timing',[60,7,3.5,n,6]),n>=2);
+   for(const n of [19,20,25,75,76])expect(!!test('CA','Sight distance',[n]),n>=20&&n<=75);
+   return '12 ft offset · 35 → 245 ft, 37 withheld, 40 → 320 ft, 45 → 540 ft. Lane, timing, date, owner and sight boundaries tested.'
+  }
+  for(const m of ['Taper','Sight distance','Pedestrian timing','Sacramento widths'])expect(test(s,m,[35,12]),null);
+  if(s==='AZ')for(const flag of [true,false])expect(edition(s,'','Tempe','','',flag).includes('12 ft'),flag);
+  expect(fmt(test(s,'Slope geometry',[6,7.5]).runFeet),6.6667);
+  return 'Four out-of-scope methods blocked · 6 in rise at 7.5% yields 6.6667 ft of geometric run only.'+(s==='AZ'?' Overlay reset confirmed.':'')
+ }
+ if(i===8){
+   for(const op of operators[s]){
+    const id='TEST-'+op,rows=table('stop_id,stop_name,stop_lat,stop_lon\n"'+id+'","Synthetic, '+op+'",10.125,-20.625');
+    const p=JSON.parse(JSON.stringify(point(id,rows)));expect(p.geometry.coordinates.join(','),'-20.625,10.125');expect(distance(p.geometry.coordinates,[-20.625,10.125]),0);
+    let rejected=false;try{point(id,[...rows,...rows])}catch{rejected=true}ok(rejected,'Duplicate accepted')
+   }
+   return 'Synthetic GTFS readback · longitude then latitude · duplicate ID rejected · '+operators[s].join(', ')+'. No site coordinate claimed.'
+ }
+}
+async function testOne(id){
+ const t=criteria.find(r=>r[0]===id);try{return {id,status:'Component passed',criterion:t[2],actual:await check(id),remaining:limits[id]||holds[+id[3]-1],url:location.origin+urlFor(id)}}catch(e){return {id,status:'Review required',criterion:t[2],actual:e.message,remaining:limits[id]||holds[+id[3]-1],url:location.origin+urlFor(id)}}
+}
+async function runAll(){
+ $('run').disabled=true;$('export').hidden=true;results=[];$('cases').replaceChildren();
+ try{
+ for(const [id] of criteria){
+  $('summary').textContent='Checking '+id+'…';const record=await testOne(id);results.push(record);
+  const el=document.createElement('details');el.innerHTML='<summary>'+esc(id+' · '+record.status)+'</summary><p>'+esc(record.criterion)+'</p><p>'+esc(record.actual)+'</p><p>'+esc(record.remaining)+'</p>'+href(record.url,'Open case');$('cases').append(el)
+ }
+ $('summary').textContent=results.filter(x=>x.status==='Component passed').length+' of 80 component checks passed. Expand each row for the remaining engineering criteria.';$('export').hidden=false;
+ }finally{$('run').disabled=false}
+}
+get('/agency/places.json').then(data=>{places=data;init()}).catch(e=>result('Could not load the workbench. '+e.message,true))
+</script></body></html>
