@@ -44,7 +44,7 @@
     },
     "pipeline/test_agency.mjs": {
       "before": null,
-      "after": "e180343bcd03a30c594624caf592eb54fafff76e6bdae415fbbd18c814cee4ec"
+      "after": "bc75130ccd60d4d302d213cd48c0c034534f97b859a48b172c36e7658e06614a"
     },
     "pipeline/test_homepage_workbench_browser.py": {
       "before": "8f71713a6b173a71a3803d376f509ea1754017cd749d9b7efbe9748d005d3a19",
@@ -64,11 +64,11 @@
     },
     "public/agency/index.html": {
       "before": null,
-      "after": "30c63eba5a2fb88b84cfac9c74a10989aae0b1ffff90c40d8522c43594aa8bb1"
+      "after": "4b205595d7ec454468fbc0d49ff257d214516c54091665ebf6603ee7c0171183"
     },
     "public/agency/places.json": {
       "before": null,
-      "after": "5d31b425d0ed9261cb8200e75ced9a34dc91db4135ae2e7424d5787b5c8c2e5c"
+      "after": "7f79ee8ca53b9db1664ae8716434bd8bfd6733d53e8374d976e8031c33dfaf54"
     },
     "public/js/home-workbench.js": {
       "before": "8fd872c525cb03d956e638e0b179e651a4a8f9760b717748cf94485a187cfcce",
@@ -87,5 +87,5 @@
       "after": "1cda2274df17af7e29da171c4c8aa0380abdcb83acb1c1af0a6dd8a24b0c8008"
     }
   },
-  "checksum": "2e4cc455706de2b81a80a5f692eedd8ee1df4b73666b7b827391cdff8419af8c"
+  "checksum": "6aaeced56364a8c6c60f75dada9ff12c76fdb04b85b38f1012f1fbf216a317c6"
 }

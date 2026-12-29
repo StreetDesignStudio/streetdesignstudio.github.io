@@ -7,10 +7,16 @@ try{
  const page=await browser.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  const url='https://sds.test/agency/';
+ // Exercise the shared access dialog separately from the isolated component.
+ await page.route('**/*',r=>r.abort());
+ await page.route('https://sds.test/js/library.js*',r=>r.fulfill({path:'public/js/library.js'}));
  await page.route(url+'**',r=>{
   const file=new URL(r.request().url()).pathname.slice(8)||'index.html';
   return r.fulfill({path:'public/agency/'+file});
  });
+ await page.goto(url);
+ await page.waitForSelector('dialog#access[open]');
+ await page.route('https://sds.test/js/library.js*',r=>r.fulfill({contentType:'application/javascript',body:'/* standalone component fixture */'}));
  const rows=JSON.parse(readFileSync('public/agency/places.json'));
  assert.equal(rows.length,25);
  assert.equal(new Set(rows.map(r=>r[0])).size,10);

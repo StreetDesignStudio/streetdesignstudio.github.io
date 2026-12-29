@@ -14,6 +14,16 @@
         "BOE",
         "Street Design Manual",
         "/boe/street-design/"
+      ],
+      [
+        "LA Metro",
+        "Transit service policy · 2025 · p31",
+        "https://busstophub.metro.net/wp-content/uploads/2025/10/TSP-2025-Adopted-7-17-2025.pdf#page=31"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
       ]
     ]
   ],
@@ -37,6 +47,16 @@
         "City",
         "312 · Parking lot",
         "https://longbeach.gov/globalassets/pw/media-library/documents/resources/engineering/standard-plans/300-traffic-striping-pavement-markers-and-traffic-control/parking-lot-striping--marking-and-signing"
+      ],
+      [
+        "LA Metro",
+        "Transit service policy · 2025 · p31",
+        "https://busstophub.metro.net/wp-content/uploads/2025/10/TSP-2025-Adopted-7-17-2025.pdf#page=31"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
       ]
     ]
   ],
@@ -55,6 +75,16 @@
         "Orange County CA",
         "1115 · p199",
         "/regions/orange-county-public-works/295a58ce17d9/#p-199"
+      ],
+      [
+        "OCTA",
+        "Bus stop safety and design · p6",
+        "https://www.octa.net/pdf/Bus%20Stop%20Safety%20and%20Design%20Guidelines.pdf#page=6"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
       ]
     ]
   ],
@@ -73,6 +103,11 @@
         "County",
         "Ordinance 461.11 · p85",
         "/regions/riverside-county/d089ee2c439b/#p-85"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
       ]
     ]
   ],
@@ -91,6 +126,21 @@
         "Regional",
         "Section G · p15",
         "/regions/san-diego-regional-standards/b60a6a9bdd01/#p-15"
+      ],
+      [
+        "MTS",
+        "Designing for transit · §4 · 2018",
+        "https://www.sdmts.com/sites/default/files/attachments/mts_designingfortransit_2018-02-02web.pdf#page=62"
+      ],
+      [
+        "SANDAG",
+        "Regional plan · 2021 Appendix L · historical",
+        "https://www.sandag.org/-/media/SANDAG/Documents/PDF/regional-plan/2021-regional-plan/final-2021-regional-plan-appendix-l-2021-05-01.pdf#page=138"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
       ]
     ]
   ],
@@ -109,6 +159,21 @@
         "Oakland",
         "Original DWG archive and inspection",
         "/guides/?west=1&state=CA&agency=Oakland&q=GI-8"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
+      ],
+      [
+        "AC Transit",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=AC%20Transit"
+      ],
+      [
+        "Alameda County",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Alameda%20County"
       ]
     ]
   ],
@@ -127,6 +192,11 @@
         "SFMTA",
         "Blue Book · temporary controls",
         "https://www.sfmta.com/reports/construction-regulations-blue-book"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
       ]
     ]
   ],
@@ -134,7 +204,7 @@
     "CA",
     "San José",
     "Signal and streetlight legend",
-    "Keep both pages together. Verify the title-block revisions with the issuer before use.",
+    "Keep both pages together. The title-block date applies to E-01D. Verify E-01C separately.",
     [
       [
         "City",
@@ -143,8 +213,23 @@
       ],
       [
         "City",
-        "E-01D · 2 of 2",
+        "E-01D · 2 of 2 · 20 Apr 2017",
         "https://www.sanjoseca.gov/home/showpublisheddocument/36597/638947500443400000"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
+      ],
+      [
+        "Santa Clara Valley Transportation Authority",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Santa%20Clara%20Valley%20Transportation%20Authority"
+      ],
+      [
+        "Santa Clara County",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Santa%20Clara%20County"
       ]
     ]
   ],
@@ -158,6 +243,16 @@
         "City",
         "CC-7 / CC-8 · two sheets each",
         "https://www.walnutcreekca.gov/Home/ShowDocument?id=934"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
+      ],
+      [
+        "Contra Costa County",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Contra%20Costa%20County"
       ]
     ]
   ],
@@ -176,6 +271,16 @@
         "City",
         "Signing and marking note · p3",
         "https://storage.googleapis.com/proudcity/petalumaca/2024/06/Street-standards-series-200.pdf#page=3"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
+      ],
+      [
+        "Sonoma County",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Sonoma%20County"
       ]
     ]
   ],
@@ -189,6 +294,11 @@
         "City",
         "2026 standards and updates",
         "https://www.roseville.ca.gov/development_services/engineering_land_development/construction_management_inspection/design_construction_standards.php"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
       ]
     ]
   ],
@@ -207,6 +317,16 @@
         "City",
         "Section 15 · p17",
         "https://www.cityofsacramento.gov/content/dam/portal/dou/utilities/development-standards/Section%2015%20Street%20Design%20Standards.pdf#page=17"
+      ],
+      [
+        "SacRT",
+        "Bus and light rail design · 2023 · check adoption",
+        "https://www.sacrt.com/wp-content/uploads/SacRT-Bus-Light-Rail-Design-Guidelines-2023-03.pdf#page=30"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
       ]
     ]
   ],
@@ -220,6 +340,11 @@
         "City",
         "Improvement plan checklist · p1",
         "https://cms3.revize.com/revize/stockton/Documents/Business/Planning%20%26%20Engineering/Transportation/E_ImprovementPlanChecklist.pdf#page=1"
+      ],
+      [
+        "Caltrans",
+        "Browse agency collection · CA",
+        "/guides/?west=1&state=CA&agency=Caltrans"
       ]
     ]
   ],
@@ -243,6 +368,31 @@
         "City",
         "Historical CAD inspection",
         "/guides/?west=1&state=WA&q=525"
+      ],
+      [
+        "WSDOT",
+        "Browse agency collection · WA",
+        "/guides/?west=1&state=WA&agency=WSDOT"
+      ],
+      [
+        "King County",
+        "Browse agency collection · WA",
+        "/guides/?west=1&state=WA&agency=King%20County"
+      ],
+      [
+        "King County Metro",
+        "Browse agency collection · WA",
+        "/guides/?west=1&state=WA&agency=King%20County%20Metro"
+      ],
+      [
+        "Sound Transit",
+        "Browse agency collection · WA",
+        "/guides/?west=1&state=WA&agency=Sound%20Transit"
+      ],
+      [
+        "Seattle Department of Transportation (SDOT)",
+        "Browse agency collection · WA",
+        "/guides/?west=1&state=WA&agency=Seattle%20Department%20of%20Transportation%20(SDOT)"
       ]
     ]
   ],
@@ -261,6 +411,21 @@
         "Pierce County",
         "Section G",
         "https://www.piercecountywa.gov/6523/Section-G"
+      ],
+      [
+        "Pierce Transit",
+        "Bus stop manual · 2025 · §1",
+        "https://piercetransit.org/wp-content/uploads/public-documents/Transit-Related/2025-Bus-Stop-Manual-v3.pdf#page=4"
+      ],
+      [
+        "WSDOT",
+        "Browse agency collection · WA",
+        "/guides/?west=1&state=WA&agency=WSDOT"
+      ],
+      [
+        "Sound Transit",
+        "Browse agency collection · WA",
+        "/guides/?west=1&state=WA&agency=Sound%20Transit"
       ]
     ]
   ],
@@ -284,6 +449,26 @@
         "PBOT",
         "Drawing register",
         "https://www.portland.gov/transportation/engineering/standard-details-and-drawings"
+      ],
+      [
+        "TriMet",
+        "Bus stop guidelines · p5",
+        "https://trimet.org/pdfs/publications/bus-stop-guidelines.pdf#page=5"
+      ],
+      [
+        "ODOT",
+        "Browse agency collection · OR",
+        "/guides/?west=1&state=OR&agency=ODOT"
+      ],
+      [
+        "City of Beaverton",
+        "Browse agency collection · OR",
+        "/guides/?west=1&state=OR&agency=City%20of%20Beaverton"
+      ],
+      [
+        "Portland Bureau of Environmental Services",
+        "Browse agency collection · OR",
+        "/guides/?west=1&state=OR&agency=Portland%20Bureau%20of%20Environmental%20Services"
       ]
     ]
   ],
