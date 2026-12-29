@@ -1,30 +1,34 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "858e1a61623dfa95149ffa84c3acd2e4cd742d50",
-  "purpose": "Refresh cached shared navigation for Agency finder and Project workbench.",
+  "baseline_commit": "6320f8a16be9b11df83da238c1e00f8570d59bda",
+  "purpose": "Integrate issuer documents across the existing SDS library and verify engineering evidence independently of component tests.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/agency/index.html",
-        "public/engineering/index.html"
+        "public/engineering/index.html",
+        "public/js/library.js"
       ]
     }
   ],
   "changes": {
     "data/reference/targeted-release.json": {
-      "before": "d3d24e56d1f3fff577df089756428f55b6429b68498ce5c19b788d27f4752047",
+      "before": "df933b109d6e38e142008fccd89abc5f0b7db3f7404cd507e1676469b60a3ce1",
       "after": "$manifest"
     },
-    "public/agency/index.html": {
-      "before": "1a11e0b360ce690f5e0eb9f1a5a188af0af2b3d38bae6b1920c2c2790142f23d",
-      "after": "d7dcb7acf851af57f3aa112f9112eb4ec4cb3983dfd5568400f8fed832ae787b"
+    "pipeline/test_library_shell.mjs": {
+      "before": "af411ced4aef0a309a13f25ad434acf229b75118941db9280c9935d06de9c53d",
+      "after": "d0d65321133298f3ad6ab217e7710986c65fef91230c86c2e4b2583059bc4ad2"
     },
     "public/engineering/index.html": {
-      "before": "0e12db3d9c3d7b8e65dc1b40e80f501007716d12e6a8fffda77ba96beb4e23e5",
-      "after": "28918156ad72df9b1316208331245efbdea108606bfdc5b07aad301734ba01de"
+      "before": "28918156ad72df9b1316208331245efbdea108606bfdc5b07aad301734ba01de",
+      "after": "1a343c296a2266324017ce005cf4253c59e1730af36e744cb339ecbd27a1eae3"
+    },
+    "public/js/library.js": {
+      "before": "0b49e4da3994d2c05bd552cc70b70cd9da95ef0b7ddcfacf0229d79ae907fd8d",
+      "after": "04dc56a89e85ad596448ebb4bb11d0e03474445848f2453854d88eef20188db9"
     }
   },
-  "checksum": "651a2be9c10ac54eb9efda63969107500cc2ed67cd78e71b2b734866e4543d91"
+  "checksum": "4393cd0d2375de2a8cd027543924f0f0a96ef2ba9102a324feda6f66f1638c85"
 }
