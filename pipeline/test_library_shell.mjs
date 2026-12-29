@@ -75,6 +75,19 @@ try{
   }
   assert.equal(await page.locator('#pj-docs [data-source]').count(),180);
   assert.equal(await page.locator('#pj-docs small').count(),12);
+  const places=JSON.parse(readFileSync('public/agency/places.json','utf8'));
+  assert.equal(places.length,25);
+  for(const [area,name,,,refs] of places){
+    await page.selectOption('#pj-location',area+' · '+name);
+    const urls=await page.locator('#pj-docs [data-source] > a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')).sort());
+    assert.deepEqual(urls,refs.map(r=>r[2]).sort(),name);
+  }
+  await page.selectOption('#pj-location','CA · Riverside');
+  await page.selectOption('#pj-issuer','CA · City of Riverside');
+  await page.reload();
+  assert.equal(await page.inputValue('#pj-location'),'CA · Riverside');
+  assert.equal(await page.locator('#pj-docs [data-source]').count(),1);
+  assert.match(await page.innerText('#pj-docs'),/303-5/);
   for(const [area,total] of Object.entries({"CA":41,"WA":15,"OR":16,"CO":25,"FL":22,"AZ":12,"ID":13,"TX":16,"UT":11,"DC":9})){
     await page.selectOption('#pj-state',area);
     assert.equal(await page.locator('#pj-docs [data-source]').count(),total,area);

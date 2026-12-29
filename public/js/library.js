@@ -557,17 +557,17 @@
     "/guides/?west=1&state=CA&agency=Caltrans"
    ],
    [
-    "City",
+    "City of Long Beach",
     "302 · Bike lane markings",
     "/long-beach/standard-plans/#lb-302"
    ],
    [
-    "City",
+    "City of Long Beach",
     "308 · Traffic striping and arrow markings",
     "/long-beach/standard-plans/#lb-308"
    ],
    [
-    "City",
+    "City of Long Beach",
     "312 · Parking lot",
     "https://longbeach.gov/globalassets/pw/media-library/documents/resources/engineering/standard-plans/300-traffic-striping-pavement-markers-and-traffic-control/parking-lot-striping--marking-and-signing"
    ],
@@ -587,22 +587,22 @@
     "https://www.octa.net/pdf/Bus%20Stop%20Safety%20and%20Design%20Guidelines.pdf#page=6"
    ],
    [
-    "City",
+    "City of Riverside",
     "303-5 · p58",
     "/regions/city-of-riverside/a796eca97cad/#p-58"
    ],
    [
-    "County",
+    "Riverside County",
     "207 · Residential driveway · Ordinance 461.11 · p85",
     "/regions/riverside-county/d089ee2c439b/#p-85"
    ],
    [
-    "City",
+    "City of San Diego",
     "G-15 · 2021 · p223",
     "/regions/city-of-san-diego/810374993c6e/#p-223"
    ],
    [
-    "Regional",
+    "San Diego Regional",
     "Section G · Driveway approaches and alley aprons · p15",
     "/regions/san-diego-regional-standards/b60a6a9bdd01/#p-15"
    ],
@@ -647,12 +647,12 @@
     "https://www.sfmta.com/reports/construction-regulations-blue-book"
    ],
    [
-    "City",
+    "City of San José",
     "E-01C · 1 of 2",
     "https://www.sanjoseca.gov/home/showpublisheddocument/36595/639039081577370000"
    ],
    [
-    "City",
+    "City of San José",
     "E-01D · 2 of 2 · 20 Apr 2017",
     "https://www.sanjoseca.gov/home/showpublisheddocument/36597/638947500443400000"
    ],
@@ -667,7 +667,7 @@
     "/guides/?west=1&state=CA&agency=Santa%20Clara%20County"
    ],
    [
-    "City",
+    "City of Walnut Creek",
     "CC-7 / CC-8 · two sheets each",
     "https://www.walnutcreekca.gov/Home/ShowDocument?id=934"
    ],
@@ -677,12 +677,12 @@
     "/guides/?west=1&state=CA&agency=Contra%20Costa%20County"
    ],
    [
-    "City",
+    "City of Petaluma",
     "201.3 · p6",
     "https://storage.googleapis.com/proudcity/petalumaca/2024/06/Street-standards-series-200.pdf#page=6"
    ],
    [
-    "City",
+    "City of Petaluma",
     "Signing and marking note · p3",
     "https://storage.googleapis.com/proudcity/petalumaca/2024/06/Street-standards-series-200.pdf#page=3"
    ],
@@ -692,17 +692,17 @@
     "/guides/?west=1&state=CA&agency=Sonoma%20County"
    ],
    [
-    "City",
+    "City of Roseville",
     "2026 standards and updates",
     "https://www.roseville.ca.gov/development_services/engineering_land_development/construction_management_inspection/design_construction_standards.php"
    ],
    [
-    "City",
+    "City of Sacramento",
     "Section 15 · p12",
     "https://www.cityofsacramento.gov/content/dam/portal/dou/utilities/development-standards/Section%2015%20Street%20Design%20Standards.pdf#page=12"
    ],
    [
-    "City",
+    "City of Sacramento",
     "Section 15 · p17",
     "https://www.cityofsacramento.gov/content/dam/portal/dou/utilities/development-standards/Section%2015%20Street%20Design%20Standards.pdf#page=17"
    ],
@@ -712,7 +712,7 @@
     "https://www.sacrt.com/wp-content/uploads/SacRT-Bus-Light-Rail-Design-Guidelines-2023-03.pdf#page=30"
    ],
    [
-    "City",
+    "City of Stockton",
     "Improvement plan checklist · p1",
     "https://cms3.revize.com/revize/stockton/Documents/Business/Planning%20%26%20Engineering/Transportation/E_ImprovementPlanChecklist.pdf#page=1"
    ],
@@ -744,17 +744,17 @@
   ],
   "WA": [
    [
-    "City",
+    "City of Seattle",
     "525 · 2026 · p259",
     "https://www.seattle.gov/documents/Departments/SPU/Construction-Resources/standards-guidelines/specifications-plans/2026-Standard-Plans.pdf#page=259"
    ],
    [
-    "City",
+    "City of Seattle",
     "525 · 2023 archive · p251",
     "https://web.archive.org/web/20260201075721id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/specifications-plans/2023-Standard-Plans.pdf#page=251"
    ],
    [
-    "City",
+    "City of Seattle",
     "Historical CAD inspection",
     "/guides/?west=1&state=WA&q=525"
    ],
@@ -2188,6 +2188,8 @@
     task.value=String(/^[0-8]$/.test(params.get('subject')||'')?params.get('subject'):west?3:path==='/regions/'?0:topic);
     q.value=params.get('source')??(search?params.get('q')||'':'');
     
+    // URL associations from public/agency/places.json, checked by test_library_shell.
+    const locationRefs={"CA":{"Los Angeles":[0,1,2,3],"Long Beach":[4,5,6,2,3],"Irvine":[7,8,9,3],"Riverside":[10,11,3],"San Diego":[12,13,14,15,3],"Oakland":[16,17,3,18,19],"San Francisco":[20,21,3],"San José":[22,23,3,24,25],"Walnut Creek":[26,3,27],"Petaluma":[28,29,3,30],"Roseville":[31,3],"Sacramento":[32,33,34,3],"Stockton":[35,3]},"WA":{"Seattle":[0,1,2,3,4,5,6,7],"Tacoma":[8,9,10,3,6]},"OR":{"Portland":[0,1,2,3,4,5,6]},"CO":{"Denver":[0,1,2,3,4,5,6],"Boulder":[7,8,9,10,1,2,3,4,6,11]},"FL":{"Orlando":[0,1,2,3,4,5,6,7,8,9,10],"Tampa":[11,12,13,6,14,8,9,15]},"AZ":{"Tempe":[0,1,2,3,4,5,6,7]},"ID":{"Boise":[0,1,2,3,4,5,6]},"TX":{"Dallas":[0,1,2,3,4,5,6]},"UT":{"Salt Lake City":[0,1,2,3,4]},"DC":{"Washington":[0,1,2,3,4,5,6]}};
     const extra={"CA01":[3,19,25,27,30],"CA02":[21],"CA08":[15],"WA01":[4],"OR01":[4],"CO01":[11],"FL05":[21],"AZ02":[8],"ID05":[7,8],"TX03":[7],"TX05":[8]};
     const routes=['/regions/','/guides/','/details/','/signs/','/markings/','/cad/','/guides/','/transit/'];
     const alphabetical=[...codes].sort((a,b)=>names[a].localeCompare(names[b]));
@@ -2198,19 +2200,25 @@
     const groups=document.createElement('details');groups.id='pj-groups';
     const summary=document.createElement('summary');groups.append(summary,result,more);
     section.append(chooser,jump,directory,groups);
-    directory.innerHTML='<summary></summary><label style="display:block;padding:6px 0">Source group <select id="pj-issuer" style="max-width:100%"></select></label><div id="pj-docs" style="max-height:24rem;overflow:auto"></div>';
-    const issuer=find('#pj-issuer'),docs=find('#pj-docs');
+    directory.innerHTML='<summary></summary><label style="display:block;padding:6px 0">Location references <select id="pj-location" style="max-width:100%"></select></label><label style="display:block;padding:6px 0">Source group <select id="pj-issuer" style="max-width:100%"></select></label><div id="pj-docs" style="max-height:24rem;overflow:auto"></div>';
+    const placeFilter=find('#pj-location'),issuer=find('#pj-issuer'),docs=find('#pj-docs');
     const scope=document.createElement('p');scope.style.cssText='font-size:13px;color:#415956;margin:8px 0';section.append(scope);
     const navLink=(route,s,i)=>route+'?area='+s+'&amp;subject='+i;
-    const self=(s,i)=>{const u=new URL(location.href);if(west&&s&&s!==u.searchParams.get('state')){for(const k of ['agency','state','west','place'])u.searchParams.delete(k)}for(const [k,v] of [['area',s],['subject',i],['source',q.value.trim()]]){if(v!==''||k==='source'&&search&&params.has('q'))u.searchParams.set(k,v);else u.searchParams.delete(k)}u.searchParams.delete('issuerGroup');return u.pathname+u.search+u.hash};
-    function remember(){const url=new URL(self(state.value,task.value),location.href);if(issuer.value)url.searchParams.set('issuerGroup',issuer.value);history.replaceState(history.state,'',url)}
+    const self=(s,i)=>{const u=new URL(location.href);if(west&&s&&s!==u.searchParams.get('state')){for(const k of ['agency','state','west','place'])u.searchParams.delete(k)}for(const [k,v] of [['area',s],['subject',i],['source',q.value.trim()]]){if(v!==''||k==='source'&&search&&params.has('q'))u.searchParams.set(k,v);else u.searchParams.delete(k)}u.searchParams.delete('issuerGroup');u.searchParams.delete('sourcePlace');return u.pathname+u.search+u.hash};
+    function remember(){const url=new URL(self(state.value,task.value),location.href);if(placeFilter.value)url.searchParams.set('sourcePlace',placeFilter.value);if(issuer.value)url.searchParams.set('issuerGroup',issuer.value);history.replaceState(history.state,'',url)}
     function decorate(selected,words,reset){
       const s=state.value,i=task.value;
       chooser.innerHTML=alphabetical.map(k=>'<a href="'+html(self(k,i))+'"'+(k===s?' aria-current="true" style="text-decoration:underline;font-weight:800"':'')+'>'+html(names[k])+'</a>').join('');
       jump.innerHTML=s?topics.map((label,j)=>'<a href="'+navLink(routes[j],s,j+1)+'">'+label+'</a>').join('')+'<a href="/search/?area='+s+'">Search '+s+'</a>':'';
       const unique=new Map();
       for(const row of selected)for(const r of row.r){const key=row.s+'|'+r[2];if(!unique.has(key))unique.set(key,{s:row.s,r,ids:[]});unique.get(key).ids.push(row.id)}
-      const list=[...unique.values()].sort((a,b)=>names[a.s].localeCompare(names[b.s])||a.r[0].localeCompare(b.r[0])||a.r[1].localeCompare(b.r[1]));
+      const prior=placeFilter.options.length?placeFilter.value:params.get('sourcePlace');
+      const places=offices.filter(([code])=>!s||code===s).map(([code,name])=>[code+' · '+name,code,name]);
+      placeFilter.replaceChildren(new Option('All locations',''),...places.map(([key])=>new Option(key,key)));
+      const match=places.find(([key])=>key===prior);
+      if(match)placeFilter.value=prior;
+      const localURLs=match&&new Set(locationRefs[match[1]][match[2]].map(n=>sources[match[1]][n][2]));
+      const list=[...unique.values()].filter(x=>!match||(x.s===match[1]&&localURLs.has(x.r[2]))).sort((a,b)=>names[a.s].localeCompare(names[b.s])||a.r[0].localeCompare(b.r[0])||a.r[1].localeCompare(b.r[1]));
       const prev=issuer.value||(!issuer.options.length?params.get('issuerGroup'):'');
       const labels=[...new Set(list.map(x=>x.s+' · '+x.r[0]))];
       issuer.replaceChildren(new Option('All source groups',''),...labels.map(x=>new Option(x,x)));
@@ -2219,11 +2227,12 @@
       const shown=list.filter(x=>!issuer.value||issuer.value===x.s+' · '+x.r[0]).sort((a,b)=>score(b)-score(a));
       directory.querySelector('summary').textContent='Browse source links ('+shown.length+')'+(issuer.value?' · '+issuer.value:'');
       docs.innerHTML=shown.map(x=>'<div style="border-top:1px solid #d6e4e0;padding:8px 2px" data-source="'+x.s+'">'+x.s+' · '+drawLink(x.r)+'<div style="font-size:13px">'+x.ids.map(id=>'<a href="/engineering/?check='+id+'">'+topics[+id[3]-1]+'</a>').join(' · ')+'</div></div>').join('');
+      if(!shown.length)docs.textContent='No indexed links for these filters. Try all locations or a different subject.';
       docs.scrollTop=0;
-      if(issuer.value||path==='/regions/'||words.length)directory.open=true;
+      if(placeFilter.value||issuer.value||path==='/regions/'||words.length)directory.open=true;
       summary.textContent='Subject notes and tools ('+selected.length+')';
       if(reset)groups.open=!!s||wide||words.length>0;
-      scope.textContent=(s?names[s]+' · ':'')+'These filters apply to references above. A location match identifies the jurisdiction only. Confirm the issuing agency and local adoption. '+(path==='/signs/'||path==='/cad/tool-palettes/'?'Sign and palette availability depends on the exact code, size and variant. ':'')+(path==='/cad/'||path.includes('/cad/')?'The standalone DWG catalog has separate coverage. A source link does not guarantee a block.':path==='/transit/'?'The original operator guides below cover Southern California.':path==='/markings/'?'The marking catalog below uses Caltrans details.':path==='/details/'||search?'The full-text index below has separate filters.':path==='/regions/'||path==='/states/'?'The indexed collections below cover California, Oregon and Washington.':'');
+      scope.textContent=(s?names[s]+' · ':'')+'These filters apply to references above. Location and source group filter the link list only. Shared references may cover several places. Check local adoption separately. '+(path==='/signs/'||path==='/cad/tool-palettes/'?'Sign and palette availability depends on the exact code, size and variant. ':'')+(path==='/cad/'||path.includes('/cad/')?'The standalone DWG catalog has separate coverage. A source link does not guarantee a block.':path==='/transit/'?'The original operator guides below cover Southern California.':path==='/markings/'?'The marking catalog below uses Caltrans details.':path==='/details/'||search?'The full-text index below has separate filters.':path==='/regions/'||path==='/states/'?'The indexed collections below cover California, Oregon and Washington.':'');
       for(const anchor of document.querySelectorAll('#library-bar nav a,.lib-find-link')){const u=new URL(anchor.href);if(!['/guides/','/cad/','/signs/','/search/'].includes(u.pathname)||u.origin!==location.origin)continue;if(s)u.searchParams.set('area',s);else u.searchParams.delete('area');anchor.setAttribute('href',u.pathname+u.search+u.hash)}
       const form=document.querySelector('#library-bar form.lib-find');if(form){form.querySelector('[name=area]')?.remove();if(s){const field=document.createElement('input');field.type='hidden';field.name='area';field.value=s;form.append(field)}}
     }
@@ -2247,8 +2256,10 @@
       }).join('');
       more.hidden=limit>=selected.length;more.textContent='Show '+Math.min(10,Math.max(0,selected.length-limit))+' more';
     }
+    placeFilter.onchange=()=>{issuer.value='';paint(false);remember()};
     task.onchange=q.oninput=()=>{issuer.value='';paint();remember()};
     state.onchange=()=>{
+      placeFilter.value='';
       if(west&&params.has('state')&&state.value!==params.get('state')){
         const next=new URL(self(state.value,task.value),location.href);
         for(const k of ['agency','state','west','place'])next.searchParams.delete(k);
