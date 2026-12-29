@@ -1,0 +1,30 @@
+[
+  {
+    "paths": [
+      "ca-mutcd/index.html",
+      "cad/index.html",
+      "cad/tool-palettes/index.html",
+      "details/index.html",
+      "guides/index.html",
+      "index.html",
+      "markings/cad/index.html",
+      "markings/index.html",
+      "mutcd/index.html",
+      "or-mutcd/index.html",
+      "regions/index.html",
+      "search/index.html",
+      "signs/cad/index.html",
+      "signs/index.html",
+      "states/california/index.html",
+      "states/index.html",
+      "states/oregon/index.html",
+      "states/washington/index.html",
+      "topics/index.html",
+      "transit/index.html",
+      "wa-mutcd/index.html"
+    ],
+    "before": "/js/library.js?v=10d5d94d468b",
+    "after": "/js/library.js?v=04dc56a89e85",
+    "expectedCount": 1
+  }
+]
