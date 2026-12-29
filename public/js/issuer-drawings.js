@@ -1085,9 +1085,9 @@
   ],
   "FL": [
     "Florida Rule 14-15.010",
-    "",
-    "https://fdot.gov/traffic/trafficservices/manual-on-uniform-traffic-control-devices",
-    "FDOT lists 11th Edition Revision 1. Confirm the incorporated edition and effective date."
+    "2025-01-01",
+    "https://flrules.org/gateway/RuleNo.asp?ID=14-15.010&title=INCORPORATION%20BY%20REFERENCE",
+    "Technical change October 1, 2026 · notice 31435971. FDOT separately lists 11th Edition Revision 1. Verify edition applicability."
   ],
   "AZ": [
     "Arizona Supplement · 2026",
@@ -1108,10 +1108,10 @@
     "Supersedes the original 2025 TMUTCD. The SHSD has a separate publication date."
   ],
   "UT": [
-    "Utah rule R920-1",
-    "",
+    "Utah rule R920-1-2",
+    "2015-08-24",
     "https://adminrules.utah.gov/Rule/2122/51/2117/920-1",
-    "Confirm the incorporated edition. Historical SGN files cannot establish adoption."
+    "The current rule identifies the Utah 2009 Edition revised through June 30, 2015. Confirm project requirements and subsequent directives before use."
   ],
   "DC": [
     "District traffic control standard",

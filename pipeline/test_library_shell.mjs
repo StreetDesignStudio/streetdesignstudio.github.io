@@ -166,6 +166,12 @@ try{
     await issuerReady();
     assert.equal(await drawings.locator('[data-agency] option[value=WSDOT]').count(),0);
     assert.equal(await drawings.locator('[data-list] a[href$=".dwg" i]').count(),0);
+    if(area==='UT'||area==='FL'){
+      await drawings.locator('[data-kind]').selectOption('Adoption');
+      assert.match(await resultText(),area==='UT'?/2015-08-24/:/2025-01-01/);
+      assert.match(await resultText(),area==='UT'?/June 30, 2015/:/31435971/);
+      await drawings.locator('[data-kind]').selectOption('');
+    }
     const [sheet,expected]={
       CO:['R2-5qP_CO',/24x24 and 30x30/],FL:['700-010',/Issuer DGN archive/],
       AZ:['S-2 (1/2)',/Breakaway Post Selection Chart/],ID:['616-1',/Punching Schedule/],

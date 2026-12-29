@@ -410,9 +410,9 @@
       "status": "OPEN",
       "adoptionReview": {
         "title": "Florida Rule 14-15.010",
-        "effective": null,
-        "url": "https://fdot.gov/traffic/trafficservices/manual-on-uniform-traffic-control-devices",
-        "note": "FDOT lists 11th Edition Revision 1. Confirm the incorporated edition and effective date."
+        "effective": "2025-01-01",
+        "url": "https://flrules.org/gateway/RuleNo.asp?ID=14-15.010&title=INCORPORATION%20BY%20REFERENCE",
+        "note": "Technical change October 1, 2026 · notice 31435971. FDOT separately lists 11th Edition Revision 1. Verify edition applicability."
       }
     },
     "FL03": {
@@ -614,10 +614,10 @@
       "criterion": "Select 2026 or 2027 by project documents and preserve supersession evidence.",
       "status": "OPEN",
       "adoptionReview": {
-        "title": "Utah rule R920-1",
-        "effective": null,
+        "title": "Utah rule R920-1-2",
+        "effective": "2015-08-24",
         "url": "https://adminrules.utah.gov/Rule/2122/51/2117/920-1",
-        "note": "Confirm the incorporated edition. Historical SGN files cannot establish adoption."
+        "note": "The current rule identifies the Utah 2009 Edition revised through June 30, 2015. Confirm project requirements and subsequent directives before use."
       }
     },
     "UT03": {
