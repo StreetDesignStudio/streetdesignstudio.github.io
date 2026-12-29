@@ -69,6 +69,12 @@
         "verifiedFonts": 0,
         "source": "public/js/sign-companion-holds.json",
         "method": "Flat DXF companions only. No DWG clearance."
+      },
+      "exportReview": {
+        "test": "pipeline/test_sign_export_review.mjs",
+        "source": "public/js/sign-companion-holds.json",
+        "nativeApproval": false,
+        "scope": "Cart and block-library worker checks. Current jurisdiction legend layouts use INSERT. Standalone prebuilt files and other consumers require separate review."
       }
     },
     "SITE13": {

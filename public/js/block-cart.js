@@ -39,6 +39,11 @@
   function save() { persist(); render(); }
   const keyOf = item => item.kind === 'custom' ? 'custom:' + item.gen + ':' + JSON.stringify(item.params) : item.code;
   const has = code => state.items.some(i => i.code === code);
+  const scopedArea = () => {
+    const params = new URL(location.href).searchParams;
+    const area = (params.get('area') || params.get('state') || '').toUpperCase();
+    return ['CA','WA','OR','CO','FL','AZ','ID','TX','UT','DC'].includes(area) ? area : '';
+  };
   function signGroups() {
     if (window.SSSSignCart) return window.SSSSignCart.getGroups();
     const stored = localStorage.getItem(signKey);
@@ -160,7 +165,11 @@
     const groups = merge ? signGroups() : [];
     for (const group of project.groups || []) {
       const sheet = groups.find(g => g.sheetId === group.sheetId);
-      if (sheet) sheet.records = [...new Set([...sheet.records, ...group.records])];
+      if (sheet) {
+        sheet.records = [...new Set([...sheet.records, ...group.records])];
+        const areas = [...new Set([...(sheet.issuerAreas || []), ...(group.issuerAreas || [])])];
+        if (areas.length) sheet.issuerAreas = areas;
+      }
       else groups.push(group);
     }
     const previous = state, original = localStorage.getItem(key);
@@ -351,6 +360,9 @@
     if (!items.length) return;
     busy = true; render(); status.textContent = 'Building the library…';
     const options = {...state.options, title: title.value};
+    if (items.some(item=>item.kind==='sign')) {
+      options.issuerAreas = [...new Set([scopedArea(), ...signGroups().flatMap(g=>g.issuerAreas || [])].filter(Boolean))];
+    }
     let images = {}, missing = [];
     if (options.palette) {
       const where = (options.folder || '').trim() || 'C:\\CAD\\' + stemOf(options.title);
@@ -365,7 +377,7 @@
       }
       options.folder = where;
     }
-    const worker = new Worker(base + '/js/block-library-worker.js?v=a66d8699471e');
+    const worker = new Worker(base + '/js/block-library-worker.js?v=a0a1c8c48d07');
     worker.onerror = () => {
       worker.terminate(); busy = false; render();
       status.textContent = 'Download failed. Reload the page and try again. Your selections are saved.';
@@ -450,7 +462,7 @@
   function downloadOne(gen, params, status) {
     const made = G().make(gen, params);
     status.textContent = 'Building ' + made.name + '.dwg…';
-    const worker = new Worker(base + '/js/block-library-worker.js?v=a66d8699471e');
+    const worker = new Worker(base + '/js/block-library-worker.js?v=a0a1c8c48d07');
     worker.onmessage = ({data}) => {
       worker.terminate();
       if (data.error) { status.textContent = 'Download failed. ' + data.error; return; }

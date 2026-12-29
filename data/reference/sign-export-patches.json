@@ -1,0 +1,14 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "src=\"/js/sign-cart-zip.js\"",
+    "after": "src=\"/js/sign-cart-zip.js?v=e3e7e3b43275\"",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "grouped,{title:'SDS REFERENCE',columns:2",
+    "after": "grouped,{issuerArea:state,title:'SDS REFERENCE',columns:2",
+    "expectedCount": 1
+  }
+]

@@ -1,5 +1,5 @@
 'use strict';
-importScripts('../vendor/atlas/fflate.js','sign-legend-dxf.js','sign-legend-pdf.js');
+importScripts('sign-export-review.js?v=82e91bec4fed','../vendor/atlas/fflate.js','sign-legend-dxf.js','sign-legend-pdf.js');
 
 // Keep the root-relative spelling: media_shards.py rewrites it during a full build.
 // Focused releases and older catalogs can still use the original spelling, so
@@ -124,9 +124,18 @@ async function selectedArchive(records, groups, layout) {
 
 self.onmessage = async ({data}) => {
   try {
-    if (!['pdf','zip','dwg','native-dwg'].includes(data.kind || 'zip')) throw Error('The download format is not supported.');
+    if (!['review','pdf','zip','dwg','native-dwg'].includes(data.kind || 'zip')) throw Error('The download format is not supported.');
     prepareRecords(data.records);
     const groups = orderedGroups(data.records,data.sheets);
+    if (data.kind !== 'pdf') {
+      const report = await self.SDSSignReview.review(data.records, data.sheets, data.areas);
+      if (data.kind === 'review') {
+        const bytes = new TextEncoder().encode(JSON.stringify(report, null, 2));
+        self.postMessage({buffer:bytes.buffer}, [bytes.buffer]);
+        return;
+      }
+      self.SDSSignReview.enforce(report);
+    }
     const archive = data.kind === 'pdf' ? await selectedChart(data.records,data.sheets,data.layout) :
       data.kind === 'native-dwg' ? (await nativeLegend(data.records,groups,data.layout)).native :
       await selectedArchive(data.records,groups,data.layout);

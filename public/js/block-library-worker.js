@@ -4,7 +4,7 @@
 // title strip; encoded to DWG in the browser (LibreDWG). The ZIP also holds the original DWG of every
 // block (dynamic grips intact) and ASSEMBLE.scr, which inserts those originals in AutoCAD at the
 // same positions.
-importScripts('../vendor/atlas/fflate.js', 'pavement-alphabet.js', 'block-generators.js', 'palette-pack.js?v=e1cee63cc17c');
+importScripts('sign-export-review.js?v=82e91bec4fed', '../vendor/atlas/fflate.js', 'pavement-alphabet.js', 'block-generators.js', 'palette-pack.js?v=e1cee63cc17c');
 
 const root = new URL('../', self.location.href);
 const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
@@ -164,7 +164,19 @@ function script(placed, options) {
 }
 
 // One edited block as its own drawing: the block inserted once at 0,0 on its layer.
+async function reviewSigns(items, options) {
+  const signs = items.filter(item => item.kind === 'sign');
+  if (!signs.length) return;
+  const catalog = JSON.parse(new TextDecoder().decode(await get(new URL('data/sign-block-options.json', root))));
+  const byId = new Map(catalog.map(r=>[r.id, r]));
+  const records = signs.map(item => byId.get(item.id));
+  if (records.some(r=>!r)) throw Error('Missing sign identity. Review the selected variants.');
+  const report = await self.SDSSignReview.review(records, [], options.issuerAreas);
+  self.SDSSignReview.enforce(report);
+}
+
 async function single(item, options) {
+  await reviewSigns([item], options);
   const list = await blocks([item], options);
   const template = new TextDecoder().decode(await get(new URL('cad-library/template.dxf.in', root)));
   const {dxf} = compose(template, list, {...options, origin: true});
@@ -198,6 +210,7 @@ async function originalDrawing(b) {
 }
 
 async function build({items, options}) {
+  await reviewSigns(items, options);
   const list = await blocks(items, options);
   if (!list.length) throw Error('The cart is empty.');
   for (const b of list) if (b.file && !/^[0-9a-f]{64}$/i.test(b.originalSha || ''))

@@ -1,50 +1,78 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "3ac540178695c5d3bff839d9c7dc3ff98f92d06a",
-  "purpose": "Add ten adoption records and distinguish Idaho sign amendments, conditional sizes and exclusions.",
+  "baseline_commit": "07959fb60c6f85d1f16e6768d3b548a85b8345f4",
+  "purpose": "Verify held identities and prevent incompatible scoped sign assemblies in cart, legend and palette workers.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/issuer-drawings.js",
-        "public/js/library.js"
+        "public/js/sign-export-review.js",
+        "public/js/sign-cart-worker.js",
+        "public/js/sign-cart-zip.js",
+        "public/js/sign-cart.js",
+        "public/js/block-library-worker.js",
+        "public/js/block-cart.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/library-page-versions.json"
+      "source": "data/reference/sign-export-patches.json"
     }
   ],
   "changes": {
-    "public/js/issuer-drawings.js": {
-      "before": "e83dcd4051b3fbb5b79601fe5b12a4d84d4b73a46bda640821468916e06315bc",
-      "after": "3ec7e6fcac14a879689f366cc16979d3b79091bc49d69225b3efa8e87a46f209"
+    "public/js/sign-export-review.js": {
+      "before": null,
+      "after": "82e91bec4fede498529016ff20a7725b8f47acb34eb1ac514331280c35464812"
     },
-    "public/js/library.js": {
-      "before": "a58729a0d22f499f4ed84d0ce9e8fb24f6dd8400b05fe31050a80c66d0721316",
-      "after": "2d9b53c915559c1c82ae7b9874d9053548c70d7749eee8afde4b208d15c084a3"
+    "public/js/sign-cart-worker.js": {
+      "before": "e65d089346e1ee0a7c725ed443e9811804324f42ec3175918d568c99ea808b24",
+      "after": "0f3414ee119080b31f41e663eb05d742cf8ce08a7f2aa26935186c83169a987c"
     },
-    "data/reference/library-page-versions.json": {
-      "before": "2f45569eb02d345a96e67e70758e532563b20233dd130fdb1c4506c1b1892b88",
-      "after": "0aca355f3d3916dab0a5f6fdeb777f134874d2df03bb62cea1e85fe730112baa"
+    "public/js/sign-cart-zip.js": {
+      "before": "b802d19a2521ab711dac0c273ddb6ff7cfd284349438a757df45aeabacb222be",
+      "after": "e3e7e3b4327533ce28d2c6283e6f60d9d35f09caa55d97fa78b110b52a2e1bb2"
+    },
+    "public/js/sign-cart.js": {
+      "before": "fcc94ea891b2b51a0a19d1c39f319bf07367d152eeef931f592125170a4d2172",
+      "after": "d46ee3690b47856b15acf5decc0d848baa1a8ffb11e2773e756013877bd48fd5"
+    },
+    "public/js/block-library-worker.js": {
+      "before": "fce867906ada4bf9fce2fd61abb27db3ca9bb512e0f1604405ebda5e0c842386",
+      "after": "a0a1c8c48d07b0fc1a4f66b6d88749ad9ee00c3ca0e3b5ff68833bffdf9b849f"
+    },
+    "public/js/block-cart.js": {
+      "before": "9be0835f71adaafc1c40dfb406fe2d51dd7e48a1c70942070dcce9f4bb73b17f",
+      "after": "5a04eadcef1f1019eb6d92b03c41e870d802358ef2497d32f1622e51f43b2e75"
+    },
+    "pipeline/pr_checks.py": {
+      "before": "eb6c29001f776096e15ad961f81492139d93564e027ba9e43ecba9959aee31ac",
+      "after": "f30351e187ae544ba10a16f4430364f30be0571990e1d75e632942a435278435"
+    },
+    "pipeline/test_sign_cart_worker.mjs": {
+      "before": "d330ad3c39cc66f48a885b1a0839b8f66bf6cdbf544fba217fa2cb85a76bf7af",
+      "after": "6cfef681875b7d6f814ff1a51f35d64df17a85fd98c2f35e2cf1e04ac4529dde"
+    },
+    "pipeline/test_sign_export_review.mjs": {
+      "before": null,
+      "after": "0eea9d33737b4461457c12dd86bfb7cdd05dc139e8c8e4378bd3b7e6186be72d"
     },
     "public/engineering/index.html": {
-      "before": "b37542ed7551b9ba0cd9ff3f6b268e3b71aca27f9c7db2e6345cf073c387f7c4",
-      "after": "b3c2a6e448832eb212e145e0f5931d236885ec3e7b7e5314a087e6d27f3c5d39"
+      "before": "b3c2a6e448832eb212e145e0f5931d236885ec3e7b7e5314a087e6d27f3c5d39",
+      "after": "c9fe5f49c6d41d2f5655e2c63280949eca48427e0781b6dd48b331b58b3bea39"
     },
-    "pipeline/test_library_shell.mjs": {
-      "before": "2532e304834db8546b2996064ce73a5c02b2fd445e57beb2622e5949682d6a35",
-      "after": "d2d0304825e11e8fc527ff6b21118d7722cfb4b548e87db2b214b1938880337d"
+    "data/reference/sign-export-patches.json": {
+      "before": null,
+      "after": "55e60414d8d347d546a9f670bd19477225d5017fc0d583856be8ab10a76666c2"
     },
     "data/phase123/acceptance.json": {
-      "before": "ed7726f826a78154c7447dc7fa7ea4bde0bc0a2a5e867303e8044bee850e3833",
-      "after": "dc9b5ec65ad3f470ba22bd6241d57a77d6c552a98bbb7344fac2f409f25db67e"
+      "before": "dc9b5ec65ad3f470ba22bd6241d57a77d6c552a98bbb7344fac2f409f25db67e",
+      "after": "ac7a3342ab19c18b3de8eca82d7d4b7415f37221971f6c3cd48034043bc343d0"
     },
     "data/reference/targeted-release.json": {
-      "before": "8d83d94299df6da22c668e88da98089288db3079736ae5ce1fd893e773abffdf",
+      "before": "c5c046830f7458cfb657d970002738f726758288196a87e23ca15e3b6676bdd1",
       "after": "$manifest"
     }
   },
-  "checksum": "4f62ca8043ee257a8f56bba2f01e62fba77390d0881ad6c031c7712b066404fc"
+  "checksum": "f0c3aeacd51361166627852873ca629435cceb129206c568589942f8d8dd6d31"
 }

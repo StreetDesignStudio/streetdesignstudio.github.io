@@ -25,6 +25,7 @@ SETUP = [
 SAFEGUARDS = [
     ['node', 'pipeline/phase123.cjs', '--ci'],
     ['node', 'pipeline/test_phase123.cjs'],
+    ['node', 'pipeline/test_sign_export_review.mjs'],
     [PY, '-m', 'unittest', *(f'pipeline/test_{name}.py' for name in (
         'targeted_publish', 'pages_snapshot', 'mutcd_arrows', 'illustration_layout', 'lane_placement_qa',
         'search_embeddings', 'tool_palettes', 'block_catalog', 'pr_checks', 'drawing_fingerprints',
