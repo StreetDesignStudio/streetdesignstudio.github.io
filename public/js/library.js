@@ -27,7 +27,7 @@
   const activeTool=path==='/signs/'&&on('legend')?'Legend creator':path==='/signs/'&&on('editor')?'Design a sign':
     path==='/signs/'&&on('import')?'Import a plan':palette||catalog&&on('palette')?'Tool Palettes':
     path.startsWith('/cad/autolisp/')?'AutoLISP':path==='/cad/'&&params.has('dynamic')?'Dynamic blocks':'';
-  const active=activeTool?'Tools':catalog||path.startsWith('/cad/')?'CAD blocks':
+  const active=(activeTool||path==='/engineering/')?'Tools':catalog||path.startsWith('/cad/')?'CAD blocks':
     path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
   const links=[['Standards','/guides/','book'],['Signs','/signs/','signs'],['CAD blocks','/cad/','blocks']];
   const glyphs={
