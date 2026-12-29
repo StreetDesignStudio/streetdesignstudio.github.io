@@ -23,20 +23,20 @@
     },
     "data/reference/library-page-versions.json": {
       "before": "f70b13505779cf92aa3a1e0764174d2c85ebf940fd09fdd1155d6e890a79e2ed",
-      "after": "294be2f8b33d315cb70b763ab85518cc369698c3635c289eedd92af2696802d7"
+      "after": "10fe57adf9161a416183ca75197eccfd54d902011c1cf48881cc9c3963f92607"
     },
     "public/js/library.js": {
       "before": "d2498150f35ac0075639b2371a025ed40905d7bc54216e609d7e47c9fdf1f5b4",
-      "after": "8589071d8470486ff1a0b87eccaf923d205aab8d430d3fc0de3a53c75767b00f"
+      "after": "5ab2c7d416962e83029824d3e6fcfa6f2513ab92745c4b39d4c023f623e9d81d"
     },
     "pipeline/test_library_shell.mjs": {
       "before": "9e5f8c06c00d3c4ed59acd3a86a04259287ac39b8f09fb251d1731960b80e9c0",
-      "after": "a59a2e1e1827427f525ac5dd38349f8fac902f15c9e132301b9b6d1821dfaea8"
+      "after": "2f194a934b3bac64303dce0b96f7cd66b186173be08c85790617cb6f57f73ccc"
     },
     "public/js/issuer-drawings.js": {
       "before": null,
-      "after": "32b7e79abcb55c5564a6643bb3c0511ef3870256bc35c16dfb6438e0f26d7c6b"
+      "after": "2beb8eb7e42be5d21bf9136136384b1a9a4baefd018dfa7c622ab3e63ad88007"
     }
   },
-  "checksum": "7cace69bb953bcd001b201089f80579680bd031ea2faa638649b7e4c12cf39e7"
+  "checksum": "9e9b94db316d3f3e23f10bdf41b635055d1097cc794b8a019ab6044c78483f6f"
 }

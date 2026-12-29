@@ -1043,6 +1043,26 @@
       return {agency,title,url,warning,code,detail,category:'Reference'};
     }).concat(provisions[area]||[]);
   }
+  // Negative evidence only. A summary never proves recursive entity or font compliance.
+  function inspection(r){
+    const reports=[];
+    for(const file of [r.cad,...r.members||[]]){
+      if(!file)continue;
+      const qa=file.qa||{}, counts=qa.entityTypes||qa.modelEntityTypes;
+      const excluded=Object.entries(counts||{}).filter(([type,n])=>
+        n>0&&!['HATCH','LWPOLYLINE','POLYLINE','MTEXT','VERTEX','SEQEND','BLOCK','ENDBLK'].includes(type));
+      const warnings=[];
+      if(excluded.length)warnings.push('Outside sign entity rules · '+excluded.map(([t,n])=>t+' × '+n).join(', '));
+      if(qa.lettering)warnings.push('Issued series '+qa.lettering.issuedSeries+' · DWG font '+qa.lettering.dwgFont+' · verify lettering before use');
+      if(file.exportHold)warnings.push(file.exportHold);
+      if(file.memberExportHold)warnings.push(file.memberExportHold);
+      if(r.agency==='City of Seattle'&&r.code==='700 Series'&&file===r.cad)warnings.push('Missing external PDF underlays. Hold native use.');
+      reports.push({code:file.code||r.code,member:file.member,sha256:file.sha256,
+        state:excluded.length?'EXCLUDED':'HOLD',counts:counts||null,scope:qa.entityTypes?'reported entities':qa.modelEntityTypes?'reported model only':'no type counts',
+        nativeChecks:qa.nativeAutoCAD||'NOT RUN',lettering:qa.lettering||null,warnings});
+    }
+    return reports;
+  }
   function mount(box,data,getArea){
     const $=selector=>box.querySelector(selector);
     const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text||'';return el};
@@ -1051,10 +1071,10 @@
       const a=node('a',label);a.href=path;a.target='_blank';a.rel='noopener noreferrer';return a;
     };
     box.innerHTML='<summary style="cursor:pointer;font-weight:700">Issuer drawings and CAD files</summary>'+
-      '<p data-caption></p><p>Check the edition and issuing authority before use. A drawing may cover installation or support. No sign block or master in this index has passed native acceptance.</p>'+
+      '<p data-caption></p><p>Check the edition and issuing authority before use. A drawing may cover installation or support. CAD summaries can flag conflicts. Every file remains on hold for sign use until native inspection and rights review.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px">'+
       '<label>Drawing issuer<select data-agency></select></label>'+
-      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>CAD file</option><option>Provision</option><option>Reference</option></select></label>'+
+      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Provision</option><option>Reference</option></select></label>'+
       '<label>Exact code<input data-code type="text" placeholder="Include suffixes"></label>'+
       '<label>Title or keyword<input data-title type="search"></label></div>'+
       '<p role="status"></p><button type="button" data-retry hidden>Retry issuer files</button> '+
@@ -1085,8 +1105,15 @@
         if(c.note)panel.append(node('p',c.note));
         for(const m of r.members||[])panel.append(node('p',[m.code,m.title,m.member?.join(' / '),m.date,m.sha256,m.exportHold].filter(Boolean).join(' · ')));
         card.append(panel);
-        for(const hold of [c.exportHold,c.memberExportHold,c.hatchNote])if(hold)card.append(node('p',hold));
-        if(r.agency==='City of Seattle'&&r.code==='700 Series')card.append(node('p','Missing external PDF underlays. Hold native use.'));
+        if(c.hatchNote)card.append(node('p',c.hatchNote));
+        for(const finding of inspection(r)){
+          if(finding.warnings.length){
+            const warning=node('div');warning.style.cssText='color:#843908;margin:6px 0';
+            warning.append(node('strong',finding.code+' · '+finding.state));
+            for(const w of finding.warnings)warning.append(node('div',w));
+            card.append(warning);
+          }
+        }
       }
       return card;
     }
@@ -1095,7 +1122,7 @@
       if(reset)limit=20;
       const key=norm(code.value),terms=norm(title.value).split(/\s+/).filter(Boolean);
       shown=rows.filter(r=>(!agency.value||agency.value===r.agency)&&
-        (!kind.value||(kind.value==='CAD file'?!!r.cad:r.category===kind.value))&&
+        (!kind.value||(kind.value==='CAD file'?!!r.cad:kind.value==='Entity conflicts'?inspection(r).some(f=>f.state==='EXCLUDED'):kind.value==='Lettering review'?inspection(r).some(f=>f.lettering):r.category===kind.value))&&
         (!key||hasCode(r,key)||r.members?.some(m=>hasCode(m,key)))&&
         terms.every(t=>norm([r.agency,r.title,r.edition,r.code,r.detail,...r.keywords||[]].join(' ')).includes(t)));
       status.textContent=!area?'Select a jurisdiction above.':(pending?'Loading drawing index. ':retry.hidden?'':'Drawing index unavailable. Showing references only. ')+
@@ -1130,7 +1157,7 @@
     save.onclick=()=>{
       if(save.disabled||area!==getArea())return;
       const content={area,scope:'Issuer references only',nativeAcceptance:'NOT RUN',redistribution:'NOT CLEARED',
-        records:shown.map(({cad,...r})=>({...r,cad:cad?.sds?{sds:true,format:cad.format,sha256:cad.sha256,bytes:cad.bytes,note:cad.note}:cad}))};
+        records:shown.map(({cad,...r})=>({...r,inspection:inspection({...r,cad}),cad:cad?.sds?{sds:true,format:cad.format,sha256:cad.sha256,bytes:cad.bytes,note:cad.note}:cad}))};
       const url=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));
       const a=node('a');a.href=url;a.download='SDS-'+area+'-issuer-inventory.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     };

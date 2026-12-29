@@ -24,7 +24,7 @@
       "wa-mutcd/index.html"
     ],
     "before": "/js/library.js?v=d2498150f35a",
-    "after": "/js/library.js?v=8589071d8470",
+    "after": "/js/library.js?v=5ab2c7d41696",
     "expectedCount": 1
   }
 ]

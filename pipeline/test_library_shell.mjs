@@ -147,6 +147,18 @@ try{
       await drawings.locator('[data-code]').fill('SW-302');
       assert.match(await resultText(),/Planter With Parking/i);
       assert.equal(await drawings.locator('[data-list] a[href*="P-548"]').count(),0);
+      assert.match(await resultText(),/Outside sign entity rules/);
+      await drawings.locator('[data-code]').fill('OC521');
+      await drawings.locator('[data-kind]').selectOption('Lettering review');
+      assert.match(await resultText(),/Issued series B · DWG font framd.ttf/);
+      const [inventory]=await Promise.all([page.waitForEvent('download'),drawings.locator('[data-save]').click()]);
+      const report=JSON.parse(readFileSync(await inventory.path(),'utf8'));
+      assert.equal(report.area,'OR');
+      assert.equal(report.records.length,1);
+      const member=report.records[0].inspection.find(f=>f.code==='OC521');
+      assert.equal(member.state,'EXCLUDED');
+      assert.equal(member.lettering.productionPreset,'WITHHELD');
+      assert.equal(report.nativeAcceptance,'NOT RUN');
     }
   }
   for(const area of ['CO','FL','AZ','ID','TX','UT','DC']){
