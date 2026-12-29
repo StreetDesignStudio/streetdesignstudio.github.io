@@ -47,10 +47,40 @@
     // browser policy requires a fresh click after asynchronous CAD generation.
     try{saveLink.click();}catch{status.textContent=prepared.filename+' is ready. Use the Save link below to download it.';}
   }
-  const selectionSignature=(list,settings)=>JSON.stringify({groups:list,layout:settings});
+  const selectionSignature=(list,settings)=>JSON.stringify({groups:list,layout:settings,area:scopedArea()});
   const idsOf=group=>group.records.map(r=>typeof r==='string'?r:r?.id).filter(id=>typeof id==='string'&&id);
+  const scopedArea = () => {
+    const params = new URL(location.href).searchParams;
+    const area = (params.get('area') || params.get('state') || '').toUpperCase();
+    return ['CA','WA','OR','CO','FL','AZ','ID','TX','UT','DC'].includes(area) ? area : '';
+  };
+  // Both standalone carts preserve scope by selection across saves and removals.
+  function selectionScope(sheet, incoming, area) {
+    const map = new Map();
+    for (const group of [sheet, incoming]) {
+      if (!group) continue;
+      for (const id of group.records) {
+        const byId = group.issuerById;
+        const tags = byId && Object.hasOwn(byId,id) ? byId[id] : group.issuerAreas;
+        const areas = [...(map.get(id)||[]), ...(Array.isArray(tags)?tags:[])];
+        if (group === incoming && area) areas.push(area);
+        map.set(id,[...new Set(areas.filter(a=>['CA','WA','OR','CO','FL','AZ','ID','TX','UT','DC'].includes(a)))]);
+      }
+    }
+    sheet.records = [...map.keys()];
+    const tags = [...new Set([...map.values()].flat())];
+    if (tags.length) {
+      sheet.issuerById = Object.fromEntries(map);
+      sheet.issuerAreas = tags;
+    } else {
+      delete sheet.issuerById;
+      delete sheet.issuerAreas;
+    }
+    return sheet;
+  }
   const cleaned=list=>(Array.isArray(list)?list:[]).filter(g=>g&&typeof g.sheetId==='string'&&Array.isArray(g.records))
-    .map(g=>({sheetId:g.sheetId,label:g.sheetId===manual?'Sign legend':String(g.label||g.sheetId),records:[...new Set(idsOf(g))]})).filter(g=>g.records.length);
+    .map(g=>selectionScope({sheetId:g.sheetId,issuerById:g.issuerById,issuerAreas:g.issuerAreas,
+      label:g.sheetId===manual?'Sign legend':String(g.label||g.sheetId),records:idsOf(g)})).filter(g=>g.records.length);
   // Every legend is kept in sign-code order (R1-1, R1-2, R1-10P, R2-1 ...), so charts are always alphabetized.
   const natural=code=>String(code).toUpperCase().match(/\d+|[^\d]+/g)||[];
   function compareCodes(a,b){
@@ -144,7 +174,10 @@
     layoutFields.append(fit,pdfOptions);
     const feedback=el('div');feedback.className='cart-feedback';footer.before(feedback);
     retry=button('Retry','Reload sign list');retry.hidden=true;retry.addEventListener('click',show);
-    feedback.append(status,retry,saveLink);
+    const audit=button('CAD report','Save the sign selection and CAD hold reasons');
+    audit.dataset.cartAudit='';
+    audit.addEventListener('click',()=>exportLegend('review'));
+    feedback.append(status,retry,saveLink,audit);
     pdf.textContent='PDF';pdf.title='Download PDF chart';pdf.setAttribute('aria-label',pdf.title);
     download.replaceChildren(el('span','Download sign legend '),'ZIP');
     download.title='Download sign legend ZIP with individual DWGs, legend DWG and DXF';
@@ -220,7 +253,7 @@
     let g=list.find(group=>group.sheetId===sheetId);
     if(!g&&sheetId===manual){g={sheetId:manual,label:'Sign legend',records:[]};list.unshift(g);}
     if(!g||g.records.includes(id))return;
-    remember();g.records.push(id);
+    remember();selectionScope(g,{records:[id]},scopedArea());
     search.value='';
     tableIndex=tablesFor(alphabetize(list)).findIndex(t=>t.group.sheetId===sheetId&&t.records.includes(id));
     store(list);search.focus();
@@ -301,6 +334,8 @@
     const missing=catalog&&[...selected].some(id=>!catalog.has(id));
     clear.disabled=busy||!selected.size;
     download.disabled=busy||!selected.size||!catalog||missing;
+    const audit=pick('data-cart-audit');
+    if(audit)audit.disabled=download.disabled;
     if(pdf)pdf.disabled=download.disabled;
     if(dwg)dwg.disabled=download.disabled;
     const layoutFields=pick('data-legend-layout');if(layoutFields)layoutFields.disabled=busy;
@@ -339,7 +374,7 @@
     const list=stored();
     if(on){
       let g=list.find(x=>x.sheetId===manual);if(!g){g={sheetId:manual,label:'Sign legend',records:[]};list.unshift(g);}
-      if(!g.records.includes(id))g.records.push(id);
+      if(!g.records.includes(id))selectionScope(g,{records:[id]},scopedArea());
     }else {
       const g=list.find(x=>x.sheetId===manual);
       if(g)g.records=g.records.filter(x=>x!==id);
@@ -379,8 +414,8 @@
     for(const g of incoming){
       if(g.sheetId===manual)throw Error('Use a sheet identifier for imported signs.');
       const existing=list.find(x=>x.sheetId===g.sheetId);
-      if(existing){existing.records=[...new Set([...existing.records,...g.records])];existing.label=g.label;}
-      else list.push(g);
+      if(existing){existing.label=g.label;selectionScope(existing,g,scopedArea());}
+      else list.push(selectionScope({sheetId:g.sheetId,label:g.label,records:[]},g,scopedArea()));
     }
     setUndo(null);tableIndex=0;store(list);if(openCart)await show();
     return cleaned(groups);
@@ -431,14 +466,14 @@
     if(prepared?.kind===kind&&prepared.selection===selection){savePrepared();return;}
     clearPrepared();busy=true;review();
     dialog.setAttribute('aria-busy','true');
-    status.textContent=kind==='pdf'?'Preparing PDF chart…':kind==='native-dwg'?'Preparing native DWG legend…':'Preparing sign legend ZIP…';
+    status.textContent=kind==='review'?'Checking selected sign files…':kind==='pdf'?'Preparing PDF chart…':kind==='native-dwg'?'Preparing native DWG legend…':'Preparing sign legend ZIP…';
     try{
       const catalog=await options(),ordered=alphabetize(snapshot).map(g=>({...g,records:g.records.map(id=>catalog.get(id))}));
       const records=[...new Set(ordered.flatMap(g=>g.records))];if(records.some(r=>!r))throw Error('Remove unavailable drawings and try again.');
       const blob=await window.SSSBuildSignZip(records,(n,total)=>{status.textContent='Preparing legend · '+n+' of '+total+' drawing files';},ordered,settings,kind);
       if(selection!==selectionSignature(groups,layout()))throw Error('The selection changed while the file was being prepared. Try again.');
-      const extension=kind==='pdf'?'pdf':kind==='native-dwg'?'dwg':'zip';
-      const filename=fileStem(settings.title,kind==='pdf'?'SIGN-LEGEND-CHART':'LADOT-SIGN-LEGEND')+'.'+extension;
+      const extension=kind==='review'?'json':kind==='pdf'?'pdf':kind==='native-dwg'?'dwg':'zip';
+      const filename=kind==='review'?'SDS-sign-CAD-report.json':fileStem(settings.title,kind==='pdf'?'SIGN-LEGEND-CHART':'LADOT-SIGN-LEGEND')+'.'+extension;
       const url=URL.createObjectURL(blob);
       const message='File ready. If the download did not start, use the Save link.';
       prepared={url,selection,message,kind,filename};

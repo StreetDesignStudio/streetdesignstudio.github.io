@@ -32,6 +32,7 @@ let drawingMode = 'shard';
 async function fixtureFetch(url) {
   const u = new URL(url);
   requests.push(u.href);
+  if (u.pathname === '/js/sign-companion-holds.json') return new Response(fs.readFileSync(path.join(root,'public/js/sign-companion-holds.json')));
   if (u.pathname === '/data/cad-sign-entities/index.json') return Response.json(index);
   if (u.pathname === '/data/cad-sign-entities/'+fixture.id+'.dxf.gz') return new Response(fragment);
   if (u.pathname === '/cad-legend/template.dxf.in') return new Response(fs.readFileSync(path.join(root,'public/cad-legend/template.dxf.in')));
