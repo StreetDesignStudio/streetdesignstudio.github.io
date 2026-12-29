@@ -24,19 +24,19 @@
     },
     "public/js/issuer-drawings.js": {
       "before": "9258accf2f13a6aa63ac71945f1083b0214b70a5cd4d4fc028c7afeb8ef61668",
-      "after": "bc9242451ee9c81b19b5cc1e25ccb16cd929a9cac923aaa1d078b6949899fd17"
+      "after": "cea4b2362755d4c76b04f865887657d7e42585ed89e4c506006321e382722c9d"
     },
     "public/js/library.js": {
       "before": "1b92b055a4704e52faca8e9b89519124e2e0e7a0a174356b4eb34dbff6e7d9a1",
-      "after": "9a27729da19bc85ae7fda2a86c01ee948f15e78266b2828c4795065ad511940f"
+      "after": "c4439f4188b36d15ad508dc10410ac52bd552c9f59c0e78c4034f738601b9c52"
     },
     "pipeline/test_library_shell.mjs": {
       "before": "4b6f95464b4aaed746ed02cb3685abfa476ca9525d9e2516acabfcf57465cb33",
-      "after": "7042fbae68a0e8e133eedf9aca0c19c29277fc94816413e2fe77652a66d5c111"
+      "after": "e7782c5cbc31837793618ef055f24c9e9f6516a02272b867c963c7fb7fe6ca81"
     },
     "data/reference/library-page-versions.json": {
       "before": "65f3e024e4fd45082a16097df5f2c42518871da5c5d2f0446959987c1355dcf9",
-      "after": "0f604c90d6651fa91a677d545f255b127987494cb4ef9defdfbead3ec6b6e2ff"
+      "after": "1671d057ac28160e7b9d2dc45b17beed4c93faf35b5953d993af96ca92a1de12"
     },
     "data/phase123/acceptance.json": {
       "before": "a4afdb5a6450a6de3fa6c40086dff188b11c7a1221351293caebcab0e862596d",
@@ -55,5 +55,5 @@
       "after": "$manifest"
     }
   },
-  "checksum": "c1f185ec46621e59a4379b49c497e5dd8140aaaefdab932d6a306a12fc80a399"
+  "checksum": "70c0f913a13c213b32dcafa23c4e55d6bd2d5b57096372505f988edc5b3dd63a"
 }

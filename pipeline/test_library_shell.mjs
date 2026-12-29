@@ -180,6 +180,7 @@ try{
       assert.equal(await drawings.locator('[data-list] a[href$="d01-001.sgn"]').count(),1);
       await drawings.locator('[data-code]').fill('R1-5bR');
       assert.match(await resultText(),/Stop Here For Peds/);
+      assert.ok(await drawings.locator('[data-list] a[href*="drawingCode=R1-5bR"]').count());
     }
     if(area==='ID'){
       await drawings.locator('[data-code]').fill('R12-501');

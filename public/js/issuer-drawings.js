@@ -1121,7 +1121,9 @@
         const target=new URL(path,location.origin);
         target.searchParams.set('area',area);
         target.searchParams.set('drawingArea',area);
-        target.searchParams.set('drawingCode',r.variants?.length?r.code.split(' (')[0]:r.code.split(',')[0].trim());
+        const variant=r.variants?.find(v=>norm(v)===norm(code.value));
+        target.searchParams.set('drawingCode',variant||r.code.split(' (')[0].trim());
+        if(!variant&&!r.variants?.length)target.searchParams.set('drawingCode',r.code);
         target.hash='pj-drawings';
         card.append(' · ',link(label+' issuer records',target.pathname+target.search+target.hash));
         }
