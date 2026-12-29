@@ -23,6 +23,8 @@ SETUP = [
     ['npm', 'install', '--prefix', str(TOOLS), '--no-audit', '--no-fund', '--ignore-scripts', 'playwright-core@1.62.1'],
 ]
 SAFEGUARDS = [
+    ['node', 'pipeline/phase123.cjs', '--ci'],
+    ['node', 'pipeline/test_phase123.cjs'],
     [PY, '-m', 'unittest', *(f'pipeline/test_{name}.py' for name in (
         'targeted_publish', 'pages_snapshot', 'mutcd_arrows', 'illustration_layout', 'lane_placement_qa',
         'search_embeddings', 'tool_palettes', 'block_catalog', 'pr_checks', 'drawing_fingerprints',
