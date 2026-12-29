@@ -438,7 +438,13 @@
         "addedRows": 122,
         "directDgnOrArchiveLinks": 0,
         "source": "public/js/issuer-sheets.json",
-        "nativeFilesAccepted": 0
+        "nativeFilesAccepted": 0,
+        "moas": {
+          "rows": 1176,
+          "linkedPdf": 1034,
+          "linkedSignCAD": 251,
+          "redirects": 3
+        }
       }
     },
     "ID": {
@@ -448,7 +454,11 @@
         "addedRows": 9,
         "directDgnOrArchiveLinks": 9,
         "source": "public/js/issuer-sheets.json",
-        "nativeFilesAccepted": 0
+        "nativeFilesAccepted": 0,
+        "april2020Supplement": {
+          "entries": 50,
+          "editionReview": "OPEN"
+        }
       }
     },
     "TX": {

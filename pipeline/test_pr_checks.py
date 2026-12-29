@@ -36,6 +36,28 @@ class DescriptionTests(unittest.TestCase):
         self.assertTrue(check_pr_body.problems(template))
 
 
+class CompanionTests(unittest.TestCase):
+    def test_catalog_screen_separates_vertex_records_from_graphics(self):
+        import gzip
+        from test_blocklab_catalog_parity import companion_screen
+        stream = ('0\nPOLYLINE\n70\n1\n0\nVERTEX\n0\nSEQEND\n0\nHATCH\n92\n2\n73\n1\n'
+                  '0\nMTEXT\n7\nSeriesB\n0\nENDSEC\n')
+        counts, flags, styles = companion_screen(gzip.compress(stream.encode()))
+        self.assertEqual(counts, {'POLYLINE': 1, 'HATCH': 1, 'MTEXT': 1})
+        self.assertFalse(flags)
+        self.assertEqual(styles, {'SeriesB': 1})
+
+    def test_open_and_unsupported_geometry(self):
+        import gzip
+        from test_blocklab_catalog_parity import companion_screen
+        stream = b'0\nLWPOLYLINE\n70\n0\n0\nHATCH\n92\n0\n0\nARC\n8\nHidden\n'
+        _, flags, _ = companion_screen(gzip.compress(stream))
+        self.assertEqual(flags['type ARC'], 1)
+        self.assertEqual(flags['nonzero layer'], 1)
+        self.assertEqual(flags['open polyline'], 1)
+        self.assertEqual(flags['missing or nonpolyline hatch path'], 1)
+
+
 class RunnerTests(unittest.TestCase):
     def test_every_failure_is_reported_in_one_run(self):
         commands = [[sys.executable, '-c', f'print("seen {n}"); raise SystemExit({n})'] for n in (0, 1, 2)]
