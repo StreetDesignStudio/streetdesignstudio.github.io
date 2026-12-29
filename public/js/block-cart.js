@@ -44,12 +44,36 @@
     const area = (params.get('area') || params.get('state') || '').toUpperCase();
     return ['CA','WA','OR','CO','FL','AZ','ID','TX','UT','DC'].includes(area) ? area : '';
   };
+  // Both standalone carts preserve scope by selection across saves and removals.
+  function selectionScope(sheet, incoming, area) {
+    const map = new Map();
+    for (const group of [sheet, incoming]) {
+      if (!group) continue;
+      for (const id of group.records) {
+        const byId = group.issuerById;
+        const tags = byId && Object.hasOwn(byId,id) ? byId[id] : group.issuerAreas;
+        const areas = [...(map.get(id)||[]), ...(Array.isArray(tags)?tags:[])];
+        if (group === incoming && area) areas.push(area);
+        map.set(id,[...new Set(areas.filter(a=>['CA','WA','OR','CO','FL','AZ','ID','TX','UT','DC'].includes(a)))]);
+      }
+    }
+    sheet.records = [...map.keys()];
+    const tags = [...new Set([...map.values()].flat())];
+    if (tags.length) {
+      sheet.issuerById = Object.fromEntries(map);
+      sheet.issuerAreas = tags;
+    } else {
+      delete sheet.issuerById;
+      delete sheet.issuerAreas;
+    }
+    return sheet;
+  }
   function signGroups() {
     if (window.SSSSignCart) return window.SSSSignCart.getGroups();
     const stored = localStorage.getItem(signKey);
     const groups = stored === null ? [{sheetId:'@manual', label:'Sign legend',
       records: JSON.parse(localStorage.getItem('sss-selected-sign-dwgs-v1') || '[]')}] : JSON.parse(stored);
-    return groups.map(g => ({...g, records: g.records.map(r => typeof r === 'string' ? r : r.id)}))
+    return groups.map(g => selectionScope({...g, records: g.records.map(r => typeof r === 'string' ? r : r.id)}))
       .filter(g => g.records.length);
   }
   function signIds() {
@@ -165,12 +189,8 @@
     const groups = merge ? signGroups() : [];
     for (const group of project.groups || []) {
       const sheet = groups.find(g => g.sheetId === group.sheetId);
-      if (sheet) {
-        sheet.records = [...new Set([...sheet.records, ...group.records])];
-        const areas = [...new Set([...(sheet.issuerAreas || []), ...(group.issuerAreas || [])])];
-        if (areas.length) sheet.issuerAreas = areas;
-      }
-      else groups.push(group);
+      if (sheet) selectionScope(sheet, group);
+      else groups.push(selectionScope({...group}));
     }
     const previous = state, original = localStorage.getItem(key);
     const signs = customPalette || (merge && state.options.signs) || project.groups !== null;
@@ -300,7 +320,7 @@
           const groups = window.SSSSignCart || stored === null ? signGroups() : JSON.parse(stored);
           const next = groups.map(g => g.sheetId === '@manual' ? {...g, records:g.records.filter(r => (typeof r === 'string' ? r : r.id) !== id)} : g);
           if (window.SSSSignCart) window.SSSSignCart.restoreProject(next);
-          else localStorage.setItem(signKey, JSON.stringify(next));
+          else localStorage.setItem(signKey, JSON.stringify(next.map(g=>selectionScope({...g,records:g.records.map(r=>typeof r === "string"?r:r.id)}))));
           status.textContent = sheetIds.has(id) ? 'Manual copy removed. The imported sheet still includes this sign.' : 'Sign removed from the manual legend and palette.';
           render();
           drawer.querySelector('.bc-close')?.focus();

@@ -54,13 +54,33 @@
     const area = (params.get('area') || params.get('state') || '').toUpperCase();
     return ['CA','WA','OR','CO','FL','AZ','ID','TX','UT','DC'].includes(area) ? area : '';
   };
-  function tagGroup(group, extra = []) {
-    const areas = [...new Set([...(group.issuerAreas || []), ...extra, scopedArea()].filter(Boolean))];
-    if (areas.length) group.issuerAreas = areas;
-    return group;
+  // Both standalone carts preserve scope by selection across saves and removals.
+  function selectionScope(sheet, incoming, area) {
+    const map = new Map();
+    for (const group of [sheet, incoming]) {
+      if (!group) continue;
+      for (const id of group.records) {
+        const byId = group.issuerById;
+        const tags = byId && Object.hasOwn(byId,id) ? byId[id] : group.issuerAreas;
+        const areas = [...(map.get(id)||[]), ...(Array.isArray(tags)?tags:[])];
+        if (group === incoming && area) areas.push(area);
+        map.set(id,[...new Set(areas.filter(a=>['CA','WA','OR','CO','FL','AZ','ID','TX','UT','DC'].includes(a)))]);
+      }
+    }
+    sheet.records = [...map.keys()];
+    const tags = [...new Set([...map.values()].flat())];
+    if (tags.length) {
+      sheet.issuerById = Object.fromEntries(map);
+      sheet.issuerAreas = tags;
+    } else {
+      delete sheet.issuerById;
+      delete sheet.issuerAreas;
+    }
+    return sheet;
   }
   const cleaned=list=>(Array.isArray(list)?list:[]).filter(g=>g&&typeof g.sheetId==='string'&&Array.isArray(g.records))
-    .map(g=>({sheetId:g.sheetId,...(Array.isArray(g.issuerAreas)?{issuerAreas:[...g.issuerAreas]}:{}),label:g.sheetId===manual?'Sign legend':String(g.label||g.sheetId),records:[...new Set(idsOf(g))]})).filter(g=>g.records.length);
+    .map(g=>selectionScope({sheetId:g.sheetId,issuerById:g.issuerById,issuerAreas:g.issuerAreas,
+      label:g.sheetId===manual?'Sign legend':String(g.label||g.sheetId),records:idsOf(g)})).filter(g=>g.records.length);
   // Every legend is kept in sign-code order (R1-1, R1-2, R1-10P, R2-1 ...), so charts are always alphabetized.
   const natural=code=>String(code).toUpperCase().match(/\d+|[^\d]+/g)||[];
   function compareCodes(a,b){
@@ -233,7 +253,7 @@
     let g=list.find(group=>group.sheetId===sheetId);
     if(!g&&sheetId===manual){g={sheetId:manual,label:'Sign legend',records:[]};list.unshift(g);}
     if(!g||g.records.includes(id))return;
-    remember();tagGroup(g).records.push(id);
+    remember();selectionScope(g,{records:[id]},scopedArea());
     search.value='';
     tableIndex=tablesFor(alphabetize(list)).findIndex(t=>t.group.sheetId===sheetId&&t.records.includes(id));
     store(list);search.focus();
@@ -354,7 +374,7 @@
     const list=stored();
     if(on){
       let g=list.find(x=>x.sheetId===manual);if(!g){g={sheetId:manual,label:'Sign legend',records:[]};list.unshift(g);}
-      if(!g.records.includes(id))tagGroup(g).records.push(id);
+      if(!g.records.includes(id))selectionScope(g,{records:[id]},scopedArea());
     }else {
       const g=list.find(x=>x.sheetId===manual);
       if(g)g.records=g.records.filter(x=>x!==id);
@@ -394,8 +414,8 @@
     for(const g of incoming){
       if(g.sheetId===manual)throw Error('Use a sheet identifier for imported signs.');
       const existing=list.find(x=>x.sheetId===g.sheetId);
-      if(existing){existing.records=[...new Set([...existing.records,...g.records])];existing.label=g.label;tagGroup(existing,g.issuerAreas);}
-      else list.push(tagGroup(g));
+      if(existing){existing.label=g.label;selectionScope(existing,g,scopedArea());}
+      else list.push(selectionScope({sheetId:g.sheetId,label:g.label,records:[]},g,scopedArea()));
     }
     setUndo(null);tableIndex=0;store(list);if(openCart)await show();
     return cleaned(groups);

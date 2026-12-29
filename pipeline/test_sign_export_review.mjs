@@ -95,3 +95,32 @@ assert.deepEqual([...jobs.at(-1).areas],['UT','AZ']);
 bridge.window.location.href=origin+'/engineering/';
 await bridge.window.SSSBuildSignZip([record],null,null,{issuerArea:'DC'},'native-dwg');
 assert.deepEqual([...jobs.at(-1).areas],['DC']);
+
+// A saved multi-area project must lose only the removed placement's scope.
+{
+  const memory=new Map();
+  function boot(area) {
+    const window={addEventListener(){},dispatchEvent(){}};
+    const context=vm.createContext({window,URL,location:new URL('https://sds.test/signs/?area='+area),
+      document:{querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}},
+      localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},
+      fetch:async()=>({ok:true,json:async()=>['a','b','c'].map(id=>({id,code:id}))}),
+      Event:class{},CustomEvent:class{}});
+    vm.runInContext(read('sign-cart.js'),context);
+    return window.SSSSignCart;
+  }
+  const first=boot('CA');
+  first.toggle('a',true);
+  await first.importGroups([{sheetId:'S1',label:'Sheet',records:['b']}],{open:false});
+  const cart=boot('OR');
+  cart.restoreProject(first.getGroups());
+  cart.toggle('c',true);
+  cart.toggle('a',false);
+  const restored=JSON.parse(JSON.stringify(boot('').getGroups()));
+  assert.deepEqual(restored.map(g=>g.issuerAreas),[['OR'],['CA']]);
+  assert.deepEqual(restored[0].issuerById,{c:['OR']});
+  await cart.importGroups([{sheetId:'S1',records:['c']}],{open:false});
+  assert.deepEqual(JSON.parse(JSON.stringify(cart.getGroups()[1].issuerById)),{b:['CA'],c:['OR']});
+  const scope=name=>read(name).match(/  function selectionScope[\s\S]*?\n  }/)[0];
+  assert.equal(scope('block-cart.js'),scope('sign-cart.js'));
+}
