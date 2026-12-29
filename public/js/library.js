@@ -2205,6 +2205,27 @@
     directory.innerHTML='<summary></summary><label style="display:block;padding:6px 0">Location references <select id="pj-location" style="max-width:100%"></select></label><label style="display:block;padding:6px 0">Source group <select id="pj-issuer" style="max-width:100%"></select></label><div id="pj-docs" style="max-height:24rem;overflow:auto"></div>';
     const placeFilter=find('#pj-location'),issuer=find('#pj-issuer'),docs=find('#pj-docs');
     const scope=document.createElement('p');scope.style.cssText='font-size:13px;color:#415956;margin:8px 0';section.append(scope);
+    // Load issuer records only on request. Never use a code match as a CAD substitution.
+    const drawings=document.createElement('details');
+    drawings.id='pj-drawings';
+    drawings.style.cssText='margin:12px 0;overflow-wrap:anywhere';
+    drawings.innerHTML='<summary style="cursor:pointer;font-weight:700">Issuer drawings and CAD files</summary><p role="status">Loading issuer index…</p>';
+    section.insertBefore(drawings,directory);
+    let refreshDrawings,loadingDrawings=false;
+    drawings.ontoggle=()=>{
+      if(!drawings.open||loadingDrawings)return;
+      loadingDrawings=true;
+      const start=()=>{refreshDrawings=window.SDSIssuerDrawings(drawings,projectData,()=>state.value)};
+      if(window.SDSIssuerDrawings){start();return}
+      const script=document.createElement('script');
+      script.src='/js/issuer-drawings.js?v=2beb8eb7e42b';
+      script.onload=start;
+      script.onerror=()=>{
+        loadingDrawings=false;script.remove();
+        drawings.querySelector('p').textContent='Issuer index unavailable. Close and reopen to retry.';
+      };
+      document.head.append(script);
+    };
     const navLink=(route,s,i)=>route+'?area='+s+'&amp;subject='+i;
     const self=(s,i)=>{const u=new URL(location.href);if(west&&s&&s!==u.searchParams.get('state')){for(const k of ['agency','state','west','place'])u.searchParams.delete(k)}for(const [k,v] of [['area',s],['subject',i],[referenceQuery,q.value.trim()]]){if(v!==''||k===referenceQuery&&search)u.searchParams.set(k,v);else u.searchParams.delete(k)}u.searchParams.delete('issuerGroup');u.searchParams.delete('sourcePlace');return u.pathname+u.search+u.hash};
     function remember(){const url=new URL(self(state.value,task.value),location.href);if(placeFilter.value)url.searchParams.set('sourcePlace',placeFilter.value);if(issuer.value)url.searchParams.set('issuerGroup',issuer.value);history.replaceState(history.state,'',url)}
@@ -2251,6 +2272,7 @@
       const selected=all.filter(x=>(!state.value||x.s===state.value)&&(!+task.value||x.i===+task.value)&&words.every(w=>x.terms.some(t=>w.length===2&&codes.includes(w.toUpperCase())?x.s===w.toUpperCase():t.includes(w))));
       selected.sort((a,b)=>names[a.s].localeCompare(names[b.s])||a.i-b.i);
       decorate(selected,words,reset);
+      refreshDrawings?.();
       find('.pj-count').textContent=selected.length?selected.length+' matching subjects · '+new Set(selected.map(x=>x.s)).size+' jurisdictions':'No matching references. Clear a filter or try another sheet number.';
       result.innerHTML=selected.slice(0,limit).map(({s,i,r,note,id})=>{
         const ranked=[...r].sort((a,b)=>words.filter(w=>cleanText(b[1]).includes(w)).length-words.filter(w=>cleanText(a[1]).includes(w)).length);
