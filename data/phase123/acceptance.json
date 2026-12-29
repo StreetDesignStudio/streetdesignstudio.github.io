@@ -1,0 +1,444 @@
+{
+  "complete": false,
+  "criteria": {
+    "SITE01": {
+      "criterion": "Home displays ten equal jurisdiction cards with eight working subject links per card. Retain the existing local shortcuts.",
+      "status": "OPEN"
+    },
+    "SITE02": {
+      "criterion": "Replace shortcuts that silently select a state with a choice of jurisdiction.",
+      "status": "OPEN"
+    },
+    "SITE03": {
+      "criterion": "Show all ten places on subject pages without making users page past California and Washington.",
+      "status": "OPEN"
+    },
+    "SITE04": {
+      "criterion": "Reconcile the original 180 reference entries and surface all 12 access warnings.",
+      "status": "OPEN"
+    },
+    "SITE05": {
+      "criterion": "Preserve area, subject, source group and query on reload. Carry area across the primary tools.",
+      "status": "OPEN"
+    },
+    "SITE06": {
+      "criterion": "Reconcile each DOT, district, municipality, county, transit operator and special authority with the complete issuer inventory. Track unavailable or withdrawn records separately.",
+      "status": "OPEN"
+    },
+    "SITE07": {
+      "criterion": "Match the California reader for chapters, individual sheets, thumbnails, full text, page citations, original downloads, revisions, effective dates and supersession.",
+      "status": "OPEN"
+    },
+    "SITE08": {
+      "criterion": "Integrate every issuer into the full-text, drawing, code and geographic indexes. Test local aliases, collisions, zero results and neighboring jurisdictions.",
+      "status": "OPEN"
+    },
+    "SITE09": {
+      "criterion": "Verify posted agency records, legal ownership, maintenance and operator boundaries separately.",
+      "status": "OPEN"
+    },
+    "SITE10": {
+      "criterion": "Reconcile current federal adoption, supplements, exceptions, local drawings and sign-size tables. Retain prior editions by project date.",
+      "status": "OPEN"
+    },
+    "SITE11": {
+      "criterion": "Reconcile every sign code, size and variant. Use one canonical face for identical geometry, lettering, colors and dimensions. Preserve aliases throughout search, recognition, cart, legend, editor and palettes.",
+      "status": "OPEN"
+    },
+    "SITE12": {
+      "criterion": "Deliver individual DWGs and jurisdiction masters. Recursively inspect all graphical content including nested definitions and hatch boundaries. Permit only polylines, hatches and authorized federal or state font MTEXT. Quarantine violations.",
+      "status": "OPEN"
+    },
+    "SITE13": {
+      "criterion": "Check true units, Layer 0, base points, widths, contours, draw order, colors, fonts, insertion, reopen and plotted dimensions against original drawings. Record native evidence per file.",
+      "status": "OPEN"
+    },
+    "SITE14": {
+      "criterion": "Build per-issuer marking, signal, survey, dynamic block and palette coverage. Verify selection, properties and matching downloads.",
+      "status": "OPEN"
+    },
+    "SITE15": {
+      "criterion": "Prove coordinate reference, operating date, route, direction, stop, curb side and independent position. Document redistribution rights.",
+      "status": "OPEN"
+    },
+    "SITE16": {
+      "criterion": "Test adopted calculation boundaries for each owner. Reject unsupported values and clear results after changes of date, market and agency.",
+      "status": "OPEN"
+    },
+    "SITE17": {
+      "criterion": "Verify keyboard access, mobile layout, contrast, stale caches, direct links, back navigation, downloads and empty results on each production route.",
+      "status": "OPEN"
+    },
+    "SITE18": {
+      "criterion": "Compare the release with issuer registers. Report available, missing, restricted, duplicate and verified counts per jurisdiction and content type.",
+      "status": "OPEN"
+    },
+    "SITE19": {
+      "criterion": "Verify live URLs and file hashes against the release. Recheck home last.",
+      "status": "OPEN"
+    },
+    "CA01": {
+      "criterion": "Compare LADOT with BOE and verify boundaries in Irvine, Riverside and San Diego.",
+      "status": "OPEN"
+    },
+    "CA02": {
+      "criterion": "Check BOE and state manual revisions, Sacramento amendments and San José title blocks.",
+      "status": "OPEN"
+    },
+    "CA03": {
+      "criterion": "Reconcile LB 302/308/312, city versus regional pages, specialist pages, missing city sets and Stockton drawings.",
+      "status": "OPEN"
+    },
+    "CA04": {
+      "criterion": "Check city and state variants in recognition, legend, DWG and palette.",
+      "status": "OPEN"
+    },
+    "CA05": {
+      "criterion": "Measure LB street patterns and verify parking-lot exclusion.",
+      "status": "OPEN"
+    },
+    "CA06": {
+      "criterion": "Insert Oakland GI-8, confirm feet, measure, plot, save and reopen. Check Roseville template.",
+      "status": "OPEN"
+    },
+    "CA07": {
+      "criterion": "Test taper at 35, 37, 40 and 45 mph with a 12 ft offset and verify remaining rule families.",
+      "status": "OPEN"
+    },
+    "CA08": {
+      "criterion": "Confirm rights, CRS and a dated stop per applicable operator before export.",
+      "status": "OPEN"
+    },
+    "WA01": {
+      "criterion": "Separate Tacoma SU-34 from Pierce County G and check state routes.",
+      "status": "OPEN"
+    },
+    "WA02": {
+      "criterion": "Confirm Washington adoption and local amendments.",
+      "status": "OPEN"
+    },
+    "WA03": {
+      "criterion": "Keep Seattle 525 p259 (2026) separate from p251 (2023).",
+      "status": "OPEN"
+    },
+    "WA04": {
+      "criterion": "Check a Washington sign variant against the federal face through native output.",
+      "status": "OPEN"
+    },
+    "WA05": {
+      "criterion": "Measure a WSDOT cycle and local counterpart on a plot.",
+      "status": "OPEN"
+    },
+    "WA06": {
+      "criterion": "Verify original 2023 DWG and withhold invalid DXF. Test host reopening.",
+      "status": "OPEN"
+    },
+    "WA07": {
+      "criterion": "Prevent California taper results and verify locally supported methods.",
+      "status": "OPEN"
+    },
+    "WA08": {
+      "criterion": "Compare Metro, Sound Transit and Pierce Transit guidance to dated stop data.",
+      "status": "OPEN"
+    },
+    "OR01": {
+      "criterion": "Differentiate Portland, BES, Beaverton, Washington County and ODOT.",
+      "status": "OPEN"
+    },
+    "OR02": {
+      "criterion": "Check Oregon adoption and resolve P-548 report date discrepancy.",
+      "status": "OPEN"
+    },
+    "OR03": {
+      "criterion": "Preserve 243 PBOT originals and associate 28 reports. Inspect P-548.",
+      "status": "OPEN"
+    },
+    "OR04": {
+      "criterion": "Confirm Oregon variant and authority in every output path.",
+      "status": "OPEN"
+    },
+    "OR05": {
+      "criterion": "Verify an Oregon stripe cycle and city variant on a plot.",
+      "status": "OPEN"
+    },
+    "OR06": {
+      "criterion": "Distinguish drawing PDFs and BES CAD. Verify scale and round trip of an issued native member.",
+      "status": "OPEN"
+    },
+    "OR07": {
+      "criterion": "Reject California taper results and verify locally supported methods.",
+      "status": "OPEN"
+    },
+    "OR08": {
+      "criterion": "Match a dated TriMet location with owner, geometry and allowed export.",
+      "status": "OPEN"
+    },
+    "CO01": {
+      "criterion": "Denver local, Colfax US 40 and unincorporated Boulder County return distinct owners.",
+      "status": "OPEN"
+    },
+    "CO02": {
+      "criterion": "Test Jan 17/18 adoption independently of the September M-book change.",
+      "status": "OPEN"
+    },
+    "CO03": {
+      "criterion": "Test both bid dates and Boulder 2.04b.",
+      "status": "OPEN"
+    },
+    "CO04": {
+      "criterion": "Trace one S drawing to the state supplement and a DOTI example. Hold missing variants.",
+      "status": "OPEN"
+    },
+    "CO05": {
+      "criterion": "Compare one issued S-series stripe with DOTI artwork and its plotted lengths.",
+      "status": "OPEN"
+    },
+    "CO06": {
+      "criterion": "Check 11×17 and letter-size CDOT plan lists separately, then measure a dimensioned sheet.",
+      "status": "OPEN"
+    },
+    "CO07": {
+      "criterion": "Suppress LA rules, posted-duration guesses and unverified taper inputs.",
+      "status": "OPEN"
+    },
+    "CO08": {
+      "criterion": "Match RTD boarding area to the correct owner, log source CRS and verify exported coordinates.",
+      "status": "OPEN"
+    },
+    "FL01": {
+      "criterion": "Orange County FL excludes CA. Hillsborough switches D5 to D7.",
+      "status": "OPEN"
+    },
+    "FL02": {
+      "criterion": "Open [FDOT’s MUTCD reference] and city manual p69 separately. Confirm applicable revision dates.",
+      "status": "OPEN"
+    },
+    "FL03": {
+      "criterion": "Return city 5A–5C by page and 522-002 by index.",
+      "status": "OPEN"
+    },
+    "FL04": {
+      "criterion": "Recover R1-1 and 30 × 30 in from the project. Keep support CAD separate.",
+      "status": "OPEN"
+    },
+    "FL05": {
+      "criterion": "Trace an El Prado marking to the applicable 711-series drawing and verify pattern and offsets.",
+      "status": "OPEN"
+    },
+    "FL06": {
+      "criterion": "Check 700-010 DGN dependencies. Suppress any inferred Orlando DGN.",
+      "status": "OPEN"
+    },
+    "FL07": {
+      "criterion": "Suppress CA timing and taper defaults. Test the adopted Florida method at both boundaries before enabling.",
+      "status": "OPEN"
+    },
+    "FL08": {
+      "criterion": "Separate [FDOT GIS], LYNX and HART. Confirm one stop per operator and export rights.",
+      "status": "OPEN"
+    },
+    "AZ01": {
+      "criterion": "Tempe inside and outside Southwest Overlay, Phoenix city and ADOT are distinct.",
+      "status": "OPEN"
+    },
+    "AZ02": {
+      "criterion": "Resolve ADOT supplement, adopted MAG year and applicable municipal edition.",
+      "status": "OPEN"
+    },
+    "AZ03": {
+      "criterion": "Retrieve T-351 and MAG 220-1 Type A with separate revision fields.",
+      "status": "OPEN"
+    },
+    "AZ04": {
+      "criterion": "Compare an ADOT sign with its authorized local variant through legend and export.",
+      "status": "OPEN"
+    },
+    "AZ05": {
+      "criterion": "Measure a published SMS pattern, offsets and rotation in the plotted result.",
+      "status": "OPEN"
+    },
+    "AZ06": {
+      "criterion": "Verify original MAG or municipal member and units before enabling conversion.",
+      "status": "OPEN"
+    },
+    "AZ07": {
+      "criterion": "Disable LA rules and remove overlay-only joint spacing on boundary exit.",
+      "status": "OPEN"
+    },
+    "AZ08": {
+      "criterion": "Verify the overlay polygon and one Valley Metro stop against a dated source.",
+      "status": "OPEN"
+    },
+    "ID01": {
+      "criterion": "Switch ACHD to ITD on Front or Myrtle and confirm legal ownership separately from maintenance.",
+      "status": "OPEN"
+    },
+    "ID02": {
+      "criterion": "Show Idaho MUTCD and ITD guidance with different authority labels.",
+      "status": "OPEN"
+    },
+    "ID03": {
+      "criterion": "Compare a district drawing with the relevant ITD original by edition.",
+      "status": "OPEN"
+    },
+    "ID04": {
+      "criterion": "Test a state sign against the district sign record and suppress unsupported art.",
+      "status": "OPEN"
+    },
+    "ID05": {
+      "criterion": "Compare one stripe cycle and symbol against the approved owner detail.",
+      "status": "OPEN"
+    },
+    "ID06": {
+      "criterion": "Preserve an issued ITD member, dependencies and scale through reopening.",
+      "status": "OPEN"
+    },
+    "ID07": {
+      "criterion": "Reject unsupported state or district values and CA-only checks.",
+      "status": "OPEN"
+    },
+    "ID08": {
+      "criterion": "Check HPMS layer 12 against a VRT stop and confirm exported coordinates.",
+      "status": "OPEN"
+    },
+    "TX01": {
+      "criterion": "Switch city, county and TxDOT Dallas District on separately confirmed roads.",
+      "status": "OPEN"
+    },
+    "TX02": {
+      "criterion": "Exercise all four TMUTCD dates and keep superseded editions retrievable.",
+      "status": "OPEN"
+    },
+    "TX03": {
+      "criterion": "Compare district and city sheet numbers and contract dates.",
+      "status": "OPEN"
+    },
+    "TX04": {
+      "criterion": "Verify D3-1 blank versus full bleed in recognition, legend, vector, DWG and palette.",
+      "status": "OPEN"
+    },
+    "TX05": {
+      "criterion": "Check one district pavement pattern and compare issue dates with the city version.",
+      "status": "OPEN"
+    },
+    "TX06": {
+      "criterion": "Reopen the native sign and measure physical face dimensions.",
+      "status": "OPEN"
+    },
+    "TX07": {
+      "criterion": "Check for stale methods after changing date, owner or state.",
+      "status": "OPEN"
+    },
+    "TX08": {
+      "criterion": "Compare [TxDOT planning map] to a DART stop and verify coordinate export.",
+      "status": "OPEN"
+    },
+    "UT01": {
+      "criterion": "Resolve local versus UDOT ownership without inheriting UTA design rules.",
+      "status": "OPEN"
+    },
+    "UT02": {
+      "criterion": "Select 2026 or 2027 by project documents and preserve supersession evidence.",
+      "status": "OPEN"
+    },
+    "UT03": {
+      "criterion": "Match a book, individual revision and actual archive member.",
+      "status": "OPEN"
+    },
+    "UT04": {
+      "criterion": "Check a state sign against [Utah MUTCD] before enabling the face.",
+      "status": "OPEN"
+    },
+    "UT05": {
+      "criterion": "Verify an issued pattern and symbol with the correct units and plot scale.",
+      "status": "OPEN"
+    },
+    "UT06": {
+      "criterion": "Record DGN model, references, resolution, insertion, plot, save and reopen evidence.",
+      "status": "OPEN"
+    },
+    "UT07": {
+      "criterion": "Reject unsupported local parameters including inferred feet-to-inch conversions.",
+      "status": "OPEN"
+    },
+    "UT08": {
+      "criterion": "Confirm one [UDOT map] reference and UTA stop with permitted export.",
+      "status": "OPEN"
+    },
+    "DC01": {
+      "criterion": "Match stop 1000904, northbound C53 and the correct intersection corner.",
+      "status": "OPEN"
+    },
+    "DC02": {
+      "criterion": "Confirm current DDOT guidance and separate operator criteria from historical guidance.",
+      "status": "OPEN"
+    },
+    "DC03": {
+      "criterion": "Open the applicable District boarding detail with correct page and revision.",
+      "status": "OPEN"
+    },
+    "DC04": {
+      "criterion": "Distinguish a WMATA stop flag from a DDOT regulatory sign.",
+      "status": "OPEN"
+    },
+    "DC05": {
+      "criterion": "Check the curb restriction and stop marking extents against the approved plan.",
+      "status": "OPEN"
+    },
+    "DC06": {
+      "criterion": "Check the District original, host units and dimensions after reopening.",
+      "status": "OPEN"
+    },
+    "DC07": {
+      "criterion": "Reject unsupported values and dimensions applied on the wrong axis.",
+      "status": "OPEN"
+    },
+    "DC08": {
+      "criterion": "Compare dated stop coordinates with [DC GIS], verify CRS, licensing and export.",
+      "status": "OPEN"
+    }
+  },
+  "jurisdictions": {
+    "CA": {
+      "status": "OPEN",
+      "next": "Check city and state variants in recognition, legend, DWG and palette."
+    },
+    "WA": {
+      "status": "OPEN",
+      "next": "Check a Washington sign variant against the federal face through native output."
+    },
+    "OR": {
+      "status": "OPEN",
+      "next": "Confirm Oregon variant and authority in every output path."
+    },
+    "CO": {
+      "status": "OPEN",
+      "next": "Trace one S drawing to the state supplement and a DOTI example. Hold missing variants."
+    },
+    "FL": {
+      "status": "OPEN",
+      "next": "Recover R1-1 and 30 × 30 in from the project. Keep support CAD separate."
+    },
+    "AZ": {
+      "status": "OPEN",
+      "next": "Compare an ADOT sign with its authorized local variant through legend and export."
+    },
+    "ID": {
+      "status": "OPEN",
+      "next": "Test a state sign against the district sign record and suppress unsupported art."
+    },
+    "TX": {
+      "status": "OPEN",
+      "next": "Verify D3-1 blank versus full bleed in recognition, legend, vector, DWG and palette."
+    },
+    "UT": {
+      "status": "OPEN",
+      "next": "Check a state sign against [Utah MUTCD] before enabling the face."
+    },
+    "DC": {
+      "status": "OPEN",
+      "next": "Distinguish a WMATA stop flag from a DDOT regulatory sign."
+    }
+  },
+  "faces": {}
+}

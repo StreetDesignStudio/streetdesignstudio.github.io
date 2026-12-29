@@ -75,3 +75,19 @@ Canonical policy: https://github.com/StreetDesignStudio/streetdesignstudio.githu
 Canonical SDS and BlockLab. Preserve all existing requirements about authentic MUTCD traffic arrows, engineering dimension readability, and orphaned sheets / blind-man text. Before UI changes, prioritize failing build/CI and existing PRs. Test journey: jurisdiction/source → exact edition/figure/sheet → usable CAD/DWG, sign legend, map data or download. Respect 1 GB Pages/storage shards and immutable asset paths. Current eight-round ledger is issue #60; never infer a successful deploy from a main push.
 
 The [SDS product brief](docs/quality/sds-product-operating-brief.md) gives representative standards, CAD and map tasks for testing interface changes. The [December 4 campaign handoff](docs/quality/recurring-agent-handoff.md) links its schedule, original build failures and current work ledger.
+
+## Task ownership and completion
+
+- Use the user's requested end state as the definition of done. Preserve scope and constraints. Do not add limitations, substitute a smaller deliverable or treat the existing repository as the limit of the work.
+- Research missing data, implement missing functionality and correct test failures. A PR, passing build, deployment, checklist or intermediate phase is a milestone. Continue automatically with the next authorized requirement.
+- A blocker applies only to the work it prevents. Pursue independent work and permitted recovery paths. Keep a persistent checklist with per-item evidence and resume it at the start of every subsequent session.
+- Never claim acceptance from a placeholder, link, card, download, proxy metric or unrelated check. Keep implementation, review, merge, deployment, live verification and engineering acceptance separate.
+- Before ending a turn, consider what you would do if asked to keep going. Do that work now when authorized. Stop only at completion, an unavoidable dependency that requires user action after all independent work is exhausted, or an explicit stop request. Document any remaining dependency and the first executable recovery step.
+
+## SDS Phase 1–3 acceptance
+
+Resume the 19 sitewide revisions and 80 engineering cases in #276, the file holds in #277 and the evidence register in `data/phase123/acceptance.json`. Keep those records current. Scope is CA, WA, OR, CO, FL, AZ, ID, TX, UT and DC with shared federal MUTCD and SHS only. Run `node pipeline/phase123.cjs` before claiming completion. A nonzero result means the phase remains open. The build may publish incremental corrections while the engineering gate is open.
+
+For this sign work the following stricter requirements govern any new block, master or export. Inventory each issuer, adoption, exception, effective and superseded date, source page, code, size, variant and redistribution authority. Compare normalized geometry, design dimensions, borders, radii, colors, symbols, lettering, font series, spacing and layout. Share a single canonical geometry and DWG across identical artwork, preserve meaningful differences and explicit sizes, and keep IDs and aliases outside the artwork. Never substitute federal art for a missing exception.
+
+Only closed polylines, HATCH with closed polyline boundaries and editable MTEXT in the verified issuer font may be graphical entities. Distinguish structural records. Inspect model and paper spaces, all definitions, hidden and frozen layers, and nested contents. Prohibit INSERT in delivered geometry and hold incompatible masters. Verify Layer 0, true units, origin, dimensions, widths, fills, order, lineweights, corners, offsets, metrics, extents and legibility against originals. Require independent native open, insertion, save, reopen, plot and measured overlay per file. Quarantine failures. Never count browser round trips as native proof. Verify all downstream tools, then check home last.
