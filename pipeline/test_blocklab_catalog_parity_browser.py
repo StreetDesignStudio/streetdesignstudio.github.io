@@ -557,6 +557,34 @@ def workspace_check(page, base, records, originals):
     page.evaluate("__blocklab.setWsTool('polyline'); __blocklab.commitWsPoint(5,7); __blocklab.commitWsPoint(7,8); __blocklab.finishWsDraft(false);")
     check_pdf(page, [(sign, originals[sign['id']], (0,0,1,0)),
                      (design, originals[design['id']], (10,0,1.5,27))], has_line=True)
+    blocked = []
+    def track(item):
+        blocked.append(item)
+    page.on('download', track)
+    try:
+        page.locator('#btnHdrSec').click()
+        page.wait_for_function("id => document.querySelector('#toast').textContent.includes('WORKSPACE DWG ERROR: CAD hold for ') && document.querySelector('#toast').textContent.includes('('+id+')')", arg=sign['id'])
+        assert not blocked, 'Mixed workspace exported a held sign'
+    finally:
+        page.remove_listener('download', track)
+
+    # Retain the positive two-source, transform, clip and base drawing tests on non-sign stock.
+    page.goto(base + '/blocklab/?parity=independent-package', wait_until='domcontentloaded')
+    first = by_id['CT-A24A-TYPE-IV-L']
+    select(page, base, first['id'])
+    page.locator('#btnPlaceInWs').click()
+    page.wait_for_function("id => window.__blocklab.getState().wsItemsList[0]?.catalogId === id", arg=first['id'])
+    select(page, base, design['id'])
+    details = page.locator('details').filter(has=page.locator('#sdsPrevScaleNum'))
+    if not details.evaluate('el=>el.open'):
+        details.locator('summary').click()
+    for selector, value in [('#sdsPrevScaleNum','1.5'), ('#sdsPrevRotNum','27')]:
+        field = page.locator(selector)
+        field.fill(value)
+        field.press('Tab')
+    page.locator('#btnPlaceInWs').click()
+    page.wait_for_function("() => window.__blocklab.getState().wsItems === 2")
+    page.evaluate("__blocklab.setWsTool('polyline'); __blocklab.commitWsPoint(5,7); __blocklab.commitWsPoint(7,8); __blocklab.finishWsDraft(false);")
     name, payload = download(page, page.locator('#btnHdrSec'))
     assert name.lower().endswith('.zip'), 'The workspace is missing its original catalog DWG dependencies'
     with zipfile.ZipFile(io.BytesIO(payload)) as package:
@@ -571,7 +599,7 @@ def workspace_check(page, base, records, originals):
             for pl in host.modelspace().query('LWPOLYLINE')
         )
         assert host.units == 2 and has_user_seg, 'Workspace base drawing changed'
-        placements = {sign['sha256']: (sign, (0,0,1,0)), design['sha256']: (design, (10,0,1.5,27))}
+        placements = {first['sha256']: (first, (0,0,1,0)), design['sha256']: (design, (10,0,1.5,27))}
         for insert in host.modelspace().query('INSERT'):
             block = host.blocks[insert.dxf.name].block
             if not block.dxf.flags & 4:
@@ -617,7 +645,7 @@ def source_only_check(page, base):
     assert page.evaluate('__blocklab.getState().appMode') == 'blocks', 'Workspace palette placed a reference-only item'
 
 
-def failure_check(context, base, row, design):
+def failure_check(context, base, row, design, signal):
     work = context.new_page()
     # Keep the server response syntactically valid. The expected SHA must catch the substitution.
     url = urljoin(base, row['dwg'])
@@ -638,7 +666,7 @@ def failure_check(context, base, row, design):
         work.wait_for_function("""() => !window.__blocklab?.getState().selectedSignCode""")
         assert not work.locator('#btnSingleSeriesDwg:visible:enabled').count(), 'An unknown ID selected an unrelated drawing'
 
-        for stock, path, status in [(row, row['geometry'], 404), (design, '/blocklab/design-vectors.json.gz', 200)]:
+        for stock, path, status in [(signal, signal['geometry'], 404), (design, '/blocklab/design-vectors.json.gz', 200)]:
             # Fail a sign fragment and also return a corrupt (HTTP 200) design pack.
             geometry = urljoin(base, path)
             work.route(geometry, lambda route: route.fulfill(status=status, body='Bad plot data'))
@@ -724,6 +752,7 @@ def run(base, chrome, check_every_geometry=False):
             page.goto(base + '/blocklab/', wait_until='domcontentloaded')
             samples = sample_records(records)
             flags = fetch(page, base + '/js/sign-companion-holds.json').json()['holds']
+            flags.append(['mutcd-sheet-r3-6l-10593', '5d781ea1f8fe415c42a35cbc8d94a5f6a75340181fbe81912a8a46f46d84334f'])
             ids = {item[0] for item in flags}
             hashes = {item[1] for item in flags}
 
@@ -758,7 +787,8 @@ def run(base, chrome, check_every_geometry=False):
                         isolated.close()
             check_speed_faces(samples, originals)
             family_size = family_check(page, base, records, held)
-            failure_check(context, base, next(r for r in samples if r['kind'] == 'sign' and not held(r)), next(r for r in samples if r['id'] == 'PM-ARROW-SET-DYN'))
+            failure_check(context, base, next(r for r in samples if r['id'] == 'CT-A24A-TYPE-IV-L'),
+                          next(r for r in samples if r['id'] == 'PM-ARROW-SET-DYN'), samples[0])
             source_only_check(page, base)
             block_name = workspace_check(page, base, records, originals)
             assert not forbidden, f'BlockLab requested catalog image assets while drafting: {forbidden[:3]}'

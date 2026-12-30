@@ -91,13 +91,15 @@
     if (!restrictions) {
       restrictions = verified('/js/sign-companion-holds.json', 'e523a8253e3407bdd608f5d40d432885517349ae744a47ecf172b7fe20f7dd7d').then(bytes => {
         const {holds} = JSON.parse(new TextDecoder().decode(bytes));
+        // Additional decoded DWG violation, job 162910287955. The companion alone did not catch INSERT.
+        holds.push(['mutcd-sheet-r3-6l-10593', '5d781ea1f8fe415c42a35cbc8d94a5f6a75340181fbe81912a8a46f46d84334f']);
         return {ids: new Set(holds.map(h => h[0])), hashes: new Set(holds.map(h => h[1]))};
       }).catch(error => { restrictions = undefined; throw error; });
     }
     const {ids, hashes} = await restrictions;
     for (const row of rows) {
       if (ids.has(row.id) || hashes.has(row.sha256)) {
-        throw Error('CAD hold for ' + row.code + ' (' + row.id + '). Companion geometry failed inspection. Remove this item to export.');
+        throw Error('CAD hold for ' + row.code + ' (' + row.id + '). Drawing or companion failed inspection. Remove this item to export.');
       }
     }
   }

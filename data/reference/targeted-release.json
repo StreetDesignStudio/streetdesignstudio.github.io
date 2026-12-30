@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "ec8d0419f1f2f07a81c5b21501bf37e2f59df3c9",
-  "purpose": "Apply pinned companion holds to single downloads, family archives and workspace packages in BlockLab.",
+  "purpose": "Block sign exports with companion or decoded file violations and verify rejection of mixed packages.",
   "operations": [
     {
       "type": "copy_public",
@@ -18,28 +18,28 @@
   "changes": {
     "public/blocklab/catalog-runtime.js": {
       "before": "25ae47c780103d9d9fbbfd782e03c35a018c67122e5cb5e7a5636a45b800d407",
-      "after": "19bd605be2c8a736b4f7de0e5a40a529d9482de08d98270c4c108c82398065b3"
+      "after": "388d94693902c425cd0b7cef9238efdac2217be4c0044de6890990dc19447122"
     },
     "public/blocklab/index.html": {
       "before": "5162a43c5b46d4819cb734fc0eefcef724ccc685363590d6aac8174ba4f039e7",
-      "after": "0fe574c0a51fa1b734d994fed676612f03903e0371705756d361ce2cbf63feb6"
+      "after": "a1a9a0f2920c6e5c8d808ac58c70631bc3b6966e88bb3815ebbb602f000b200c"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
       "before": "542b279199ecad90f717997459f71e80b2a8f1031a58ec7a4fe322b6b8bad2d8",
-      "after": "c3740cefb4143872113fabee6b4d8fe5b846627b79524c0d6e2672c2cebccb07"
+      "after": "4cde1bb704999dd31cc875d7423688716d50bd9d63fa0e6a62d011420f05ab7e"
     },
     "data/reference/blocklab-hold-patches.json": {
       "before": null,
-      "after": "d6c1c7b59a969a55ef598d429b597f807cdc774ffab1cb3871dd6d1091a0dcb6"
+      "after": "b7a2a79bd69de053b3a377ac8a77d360c895eb126ea177133138fbba59df23ff"
     },
     "data/phase123/acceptance.json": {
       "before": "046f723fd0ce5ab1ec6cfc447ce3d254571335ab46b0947e87850e07c68cb6d9",
-      "after": "c7efa1ab58139539c229a321bf2496ae33176519dc8825c5237aa49da2133215"
+      "after": "a7dfc85ef30ad4647c85147a2343d8f61ba19a70336afc5a9c177f47bfdd4dab"
     },
     "data/reference/targeted-release.json": {
       "before": "77354e5a2410fd0c545867419a5102d86bfc8f2d78d0770a9fd2ef03d64fa27b",
       "after": "$manifest"
     }
   },
-  "checksum": "69668138a077f39d5b3f1012bef80afa79519da1bb9256ee4d53fcf6f20767e5"
+  "checksum": "94bbf1844cab28532dc84b0b273962c11b77db29027d22236ce64a7a2efcb9b9"
 }

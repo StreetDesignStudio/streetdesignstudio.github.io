@@ -89,7 +89,14 @@
       "blocklab": {
         "screen": "Check the pinned companion hold register by identity and DWG digest for single, family and workspace downloads. Report decoded entity types, layers, hatch closure, units, origin and unverified styles for test samples.",
         "test": "pipeline/test_blocklab_catalog_parity_browser.py",
-        "remaining": "Decoded samples cannot establish native file compliance. Complete the file inventory, quarantine further failures and require independent native inspection and plots."
+        "remaining": "Decoded samples cannot establish native file compliance. Complete the file inventory, quarantine further failures and require independent native inspection and plots.",
+        "decodedScreen": {
+          "job": 162910287955,
+          "files": 15,
+          "insertViolations": 15,
+          "additionalHold": "mutcd-sheet-r3-6l-10593",
+          "nativeChecks": 0
+        }
       }
     },
     "SITE13": {
