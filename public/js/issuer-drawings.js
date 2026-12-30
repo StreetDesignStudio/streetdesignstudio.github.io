@@ -1575,6 +1575,46 @@
         'Flat signs up to 9 square feet use 0.080 in tempered aluminum alloy. Check public green and private blue street-name backgrounds and Type III or IV sheeting.',['sign blank','aluminum'])
     ];
   }
+  const stopSources=[
+    ['WMATA','C53 relocation notice · August 26 to October 26, 2026','https://www.wmata.com/ride/alerts-and-advisories/bus-stop-relocation-8th-st-ne-and-c-st.html'],
+    ['DC GIS','Metro Bus Stops · REG_ID 1000904','https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Rail_Bus_WebMercator/MapServer/53/query?where=REG_ID%3D1000904&outFields=REG_ID,BSTP_GEO_ID,BSTP_EFF_DATE,AT_STR,ON_STR,BSTP_MSG_TEXT,BSTP_LON,BSTP_LAT,ROUTEID&outSR=4326&f=pjson'],
+    ['DDOT','Intersection · MAR 905759','https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_WebMercator/MapServer/35/query?where=MAR_ID%3D905759&outFields=NAME,MAR_ID,STATUS,SOURCE,ROUTEID_1,ROUTEID_2&outSR=4326&f=pjson'],
+    ['DDOT Signworks','Nearby Metrobus sign on C Street','https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/1/query?where=SIGNID%3D%27%7BD6D8A33C-D1FD-4B38-A208-58C7CF74D440%7D%27&outFields=SIGNID,SIGNCODE,SIGNSTATUS,LASTEDITDATETIME,ROUTEID&outSR=4326&f=pjson'],
+    ['WMATA','December 2026 stop ID changes','https://www.wmata.com/about/developers/gtfs-enhancements.html']
+  ];
+  const stopCase={
+    agency:'WMATA',category:'Stop location',code:'1000904',title:'C53 northbound to Woodley Park · 8th Street NE at C Street NE',
+    edition:'Relocation notice · August 26 to October 26, 2026',
+    detail:'Far side of C Street, on the northeast corner. The DC GIS stop record has a June 29, 2025 service date. A separate Metrobus sign is on C Street.',
+    keywords:['C53','northbound','far side','Washington DC','8th St NE','WMATA Metrobus'],
+    url:stopSources[0][2],sourceLinks:stopSources.slice(1).map(([,label,url])=>({label,url})),
+    warning:'Historical notice. Confirm current stop position and service before design or export.'
+  };
+  window.SDSStopSources=()=>stopSources.map(row=>row.slice());
+  window.SDSCheckStop=async()=>{
+    const [stops,corners,signs]=await Promise.all(stopSources.slice(1,4).map(async([,,url])=>{
+      const response=await fetch(url,{signal:AbortSignal.timeout(12000),credentials:'omit'});
+      if(!response.ok)throw Error('DC GIS unavailable');
+      const data=await response.json();
+      if(data.spatialReference?.wkid!==4326||data.exceededTransferLimit||!data.features?.length||
+        data.features.some(r=>!Number.isFinite(r.geometry?.x)||!Number.isFinite(r.geometry?.y)))throw Error('Check GIS response');
+      return data.features;
+    }));
+    const stop=stops[0].attributes,corner=corners[0],sign=signs[0].attributes;
+    if(stops.length!==1||stop.REG_ID!==1000904||stop.ON_STR!=='8 St NE'||stop.AT_STR!=='C St NE'||
+      stop.ROUTEID!=='12000802'||stop.BSTP_EFF_DATE!==1751169600000||
+      !corners.every(c=>c.attributes.MAR_ID===905759&&c.attributes.STATUS==='ACTIVE'&&
+        c.attributes.SOURCE==='DDOT'&&c.geometry.x===corner.geometry.x&&c.geometry.y===corner.geometry.y&&
+        [c.attributes.ROUTEID_1,c.attributes.ROUTEID_2].sort().join() === '12000802,12019822'&&
+        c.attributes.NAME.split(' AND ').sort().join()==='8TH STREET NE,C STREET NE')||
+      signs.length!==1||sign.SIGNCODE!=='r-dc-metrobus-symbols'||sign.ROUTEID!=='12019822'||sign.SIGNSTATUS!==1||
+      sign.SIGNID!=='{D6D8A33C-D1FD-4B38-A208-58C7CF74D440}')throw Error('Changed stop or road record');
+    const anchor=corner.geometry,point=stops[0].geometry;
+    const east=(point.x-anchor.x)*111320*Math.cos(anchor.y*Math.PI/180),north=(point.y-anchor.y)*111320;
+    if(!(east>0&&east<20&&north>0&&north<100))throw Error('Review stop position');
+    return {stop:stop.REG_ID,intersection:corner.attributes.MAR_ID,street:stop.ROUTEID,signStreet:sign.ROUTEID,
+      eastMetres:Math.round(east),northMetres:Math.round(north),serviceDate:'2025-06-29',crs:'EPSG:4326',exportApproved:false};
+  };
   function districtSigns(local){
     const rows=local.map(r=>{
       if(r.title!=='Traffic Calming Application')return r;
@@ -2915,6 +2955,7 @@
   function detailSet(area,data){
     if(!detailSets.has(area))detailSets.set(area,(async()=>{
       const refs=references(area,data);
+      if(area==='DC'){const i=refs.findIndex(r=>r.url===stopCase.url);if(i>=0)refs.splice(i,1);refs.unshift(stopCase)}
       const seen=new Set(refs.map(r=>r.url));
       for(const [agency,title,url,warning] of data.sources[area]){
         if(!seen.has(url)){refs.push({agency,title,url,warning,category:'Reference'});seen.add(url)}

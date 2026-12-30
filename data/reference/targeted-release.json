@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "2947fd55b30794bfd7f8f0bddedbb546c9fc180c",
-  "purpose": "Find Tempe street name, overlay, ramp and transit criteria directly by code and description.",
+  "baseline_commit": "6df2f553b72a8dfea58fd871da22704ee4104c6d",
+  "purpose": "Distinguish the historic C53 stop from the nearby sign on a different street.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,46 +13,38 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/tempe-criteria-patches.json"
+      "source": "data/reference/district-stop-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "f5c572274bee3af3f622122b832cdf563835b6fa7a8debee2a5e362c7f69050e",
-      "after": "7b8b59d9061f6b8cd6e041a9541ec43e2878abb9f328765bd50bc10d3e400819"
-    },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "ba7a8e69dd0da08e34cfb89b8b09b038bec8f682cc2c1184ff743c33525abb4c",
-      "after": "00c5136983851d05a8bcec32d38eb66803b68570549bd849d9b7ba94e83a71ac"
-    },
-    "pipeline/tempe_review.py": {
-      "before": null,
-      "after": "d849d9891728d69e025d3370c4af279fe7229fb798f299e871abb1d484444803"
+      "before": "7b8b59d9061f6b8cd6e041a9541ec43e2878abb9f328765bd50bc10d3e400819",
+      "after": "7f839bbea208c2395a086317a0dfbdbce1537f953d4eab583ddc281ba88db8f3"
     },
     "public/js/library.js": {
-      "before": "85d7b2799ec8f40e5c290a8661e2ebb2f2f3a3c917e37154eb47fbad022c87a8",
-      "after": "237ecb8451ece3e09f2f80c59da3b6f327a5b4f6a0c7f6481d9d82cf97ce8550"
+      "before": "237ecb8451ece3e09f2f80c59da3b6f327a5b4f6a0c7f6481d9d82cf97ce8550",
+      "after": "2314e2634c7a0490d8ef4c84581db3f7cc0bce00a7c9617df4dc03bbb05f94cc"
     },
     "public/engineering/index.html": {
-      "before": "41fb5e52ed929855945aa734cf5068198b8a06b51e872b5bd3e395b37331f00a",
-      "after": "51591c0ac06d26a57e103f1d82b9647a69acba32858c280b5eded7e449324541"
+      "before": "51591c0ac06d26a57e103f1d82b9647a69acba32858c280b5eded7e449324541",
+      "after": "4f121c8b30f1a3b7acca4f7971f2fe0d274ecf185151ed40823000d8e0bb49b3"
     },
-    "data/reference/tempe-criteria-patches.json": {
+    "data/reference/district-stop-patches.json": {
       "before": null,
-      "after": "405fbf1896a6dffedd911becbc955979af9010944607b46c2673e2a4f7380696"
+      "after": "4587caae4384a63cc95cfece365756e47a6aa082dd8a82eb1c41be98b86fb4fc"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "9840a2f42d5806a330752b05319f307251d08ada53091a9c812a2c2be4441a5f",
-      "after": "c6899590984783ac21f91c61a760001e66410a550565518500630564eb71c9fa"
+      "before": "c6899590984783ac21f91c61a760001e66410a550565518500630564eb71c9fa",
+      "after": "eadb6eea48d73190ba34940892655f802af2587c125598d17dfe2885d0a62089"
     },
     "data/phase123/acceptance.json": {
-      "before": "cc10218a5fc529754bc6c430e5081530a8600f47371b79f51127158271120f8e",
-      "after": "4a511da98110229aea5c270a041f6fd2acb319a10bcfdc9eb18435ae2de8e04b"
+      "before": "4a511da98110229aea5c270a041f6fd2acb319a10bcfdc9eb18435ae2de8e04b",
+      "after": "8b7792c73e1b7ebdcc0ea7c16c29eefee85b045860f80321faa04d4b34aedfd7"
     },
     "data/reference/targeted-release.json": {
-      "before": "57e58a783ce298dd4e08a9828110a44ad54c8e90f7366e2f0235a2f329ce92c1",
+      "before": "a88e5e0534721d5b53bce09568ae4d270e572cfc4acb132f22edc978ca5c7712",
       "after": "$manifest"
     }
   },
-  "checksum": "b9c71879187ab96ddbe04eb30030f5fd94a1019840cdc98a5da844bc940d793b"
+  "checksum": "aa02f15695bc9986e792857ed171e3a5c046eae2bcdda208a9d5286850585f1e"
 }

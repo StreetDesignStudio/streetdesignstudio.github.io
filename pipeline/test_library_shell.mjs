@@ -1080,6 +1080,27 @@ try{
   assert.equal(await project.locator('#issuerMatches img').count(),0);
   assert.equal(await project.locator('#issuerMatches .item').count(),5);
   assert.equal(await project.locator('#found select').count(),0);
+  await project.goto('https://sds.test/engineering/?check=DC01');
+  await project.fill('#detail-query','1000904');
+  await project.locator('.df-result a[href*="bus-stop-relocation"]').first().waitFor();
+  assert.match(await project.locator('.df-result').first().innerText(),/northeast corner/);
+  const dcLayer=/^https:\/\/maps2[.]dcgis[.]dc[.]gov\/.*\/(53|35|1)\/query[?]/;
+  let mismatch=false;
+  await project.route(dcLayer,route=>{
+    const url=route.request().url(),corner=url.includes('/35/'),sign=url.includes('/1/');
+    const attributes=corner?{NAME:'8TH STREET NE AND C STREET NE',MAR_ID:905759,STATUS:'ACTIVE',SOURCE:'DDOT',ROUTEID_1:'12000802',ROUTEID_2:'12019822'}:
+      sign?{SIGNID:'{D6D8A33C-D1FD-4B38-A208-58C7CF74D440}',SIGNCODE:'r-dc-metrobus-symbols',ROUTEID:mismatch?'12000802':'12019822',SIGNSTATUS:1}:
+      {REG_ID:1000904,ON_STR:'8 St NE',AT_STR:'C St NE',ROUTEID:'12000802',BSTP_EFF_DATE:1751169600000};
+    const geometry=corner?{x:-77,y:39}:{x:-76.99993,y:39.00036};
+    return route.fulfill({json:{spatialReference:{wkid:4326},features:[{attributes,geometry}]},headers:{'access-control-allow-origin':'*'}});
+  });
+  await project.locator('#dcCheck').locator('..').locator('summary').click();
+  await project.click('#dcCheck');
+  await project.locator('#dcResult').filter({hasText:/6 m east and 40 m north/}).waitFor({timeout:5000});
+  mismatch=true;
+  await project.click('#dcCheck');
+  await project.locator('#dcResult').filter({hasText:/Position held/}).waitFor({timeout:5000});
+  await project.unroute(dcLayer);
   await project.goto('https://sds.test/engineering/?check=DC03');
   await project.locator('#sheet0 a[href$="#page=70"]').waitFor();
   await project.locator('#sheet1 a[href$="#page=68"]').waitFor();

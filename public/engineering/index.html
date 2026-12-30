@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=7b8b59d9061f"></script>
+<script src="/js/issuer-drawings.js?v=7f839bbea208"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -175,7 +175,11 @@ async function evaluateCriterion(id){
   }
   if(s==='CO')note(scope(s,'Denver','Municipal street','Colfax US 40'));
   if(s==='ID')note(['Front','Myrtle'].map(x=>scope(s,'Boise','Municipal street',x)));
-  if(s==='DC')note(scope(s,'Washington','Municipal street','1000904'));
+  if(s==='DC'){
+    note(scope(s,'Washington','Municipal street','1000904'));
+    item.sources=window.SDSStopSources();
+    note('WMATA identified the far side of C Street toward Woodley Park. District REG_ID 1000904 on 8th Street, MAR 905759. Separate Signworks record on C Street. Verify current boarding point independently.');
+   }
   if(s==='OR')note(['Beaverton','BES planter','Local'].map(x=>scope(s,'Portland','Municipal street',x)));
  }
  if(i===2){
@@ -380,6 +384,22 @@ function owners(){
  '<div class="note" id="candidate"></div>'+row(input('owner','Documented owner'),input('maint','Maintainer'),input('operator','Operator, if any'))+input('basis','Agreement or inventory reference')+btn('accept','Record authority decision');
  const suggestNow=()=>{$('candidate').textContent='Candidate only · '+scope(state,market[1],v('kind'),v('road'));for(const id of ['owner','maint','operator','basis'])$(id).value=''};
  $('kind').onchange=suggestNow;$('road').oninput=suggestNow;suggestNow();
+ if(state==='DC'){
+  const check=document.createElement('details');
+  check.innerHTML='<summary>Check C53 stop 1000904 at 8th and C NE</summary>'+
+   '<p>WMATA identified the northbound stop toward Woodley Park on the far side of C Street in its August 26–October 26, 2026 notice. The city stop layer carries an earlier service date.</p>'+
+   btn('dcCheck','Compare DC GIS records')+'<p id="dcResult" role="status"></p>'+cards(window.SDSStopSources());
+  $('stage').append(check);
+  action('dcCheck',async ep=>{
+    const target=$('dcResult');
+    target.textContent='Reading the stop, intersection and sign records…';
+    try{
+     const point=await window.SDSCheckStop();
+     if(ep!==version){target.textContent='Run again to update this comparison.';return}
+     target.textContent='Stop '+point.stop+' on 8th Street plots about '+point.eastMetres+' m east and '+point.northMetres+' m north of intersection '+point.intersection+' (northeast). The nearby sign belongs to the C Street record. '+point.crs+' · service date '+point.serviceDate+'. Check a current feed and survey before use. No export.';
+    }catch{target.textContent='Could not confirm the three records. Open the sources to check for changes. Position held.'}
+  });
+ }
  action('accept',()=>{ok(v('kind')!=='Border or uncertain'&&!scope(state,market[1],v('kind'),v('road')).startsWith('Conflict')&&v('road')&&v('owner')&&v('maint')&&v('basis')&&v('date'),'Enter street limits, owner, maintainer, evidence and project date.');log('Reviewer authority record',Object.fromEntries(['road','kind','owner','maint','operator','basis'].map(id=>[id,v(id)])));result('Recorded as reviewer-supplied evidence. Operator standards remain separate.')})
 }
 function edition(s,date,issuer,bid='',book='',overlay=false){
@@ -795,6 +815,7 @@ const holds=[
  'Open · Synthetic coordinate checks do not validate an actual stop, boundary or export license. Supply a dated feed and independent evidence.'
 ];
 const limits={
+ DC01:'Open · The 2025 stop layer and 2026 northbound relocation notice identify the northeast corner. Confirm current position, property and maintenance separately.',
  CA02:'Open · San José E-01D title block reads 20 Apr 2017. Confirm E-01C separately. Sacramento restarted amendment work in fall 2026. Verify adoption before using §15.6.7.',
  CA03:'Open · Confirm Stockton signal and striping sheets, Walnut Creek currency and Roseville template. LB 312 is excluded from roadway striping.',
  WA03:'Check the historical DWG only with the 2023 sheet. No 2026 DWG or converted DXF is offered. Confirm the applicable contract year.',

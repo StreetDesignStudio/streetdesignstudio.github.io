@@ -1,0 +1,26 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=7b8b59d9061f",
+    "after": "/js/issuer-drawings.js?v=7f839bbea208",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " $('kind').onchange=suggestNow;$('road').oninput=suggestNow;suggestNow();",
+    "after": " $('kind').onchange=suggestNow;$('road').oninput=suggestNow;suggestNow();\n if(state==='DC'){\n  const check=document.createElement('details');\n  check.innerHTML='<summary>Check C53 stop 1000904 at 8th and C NE</summary>'+\n   '<p>WMATA identified the northbound stop toward Woodley Park on the far side of C Street in its August 26–October 26, 2026 notice. The city stop layer carries an earlier service date.</p>'+\n   btn('dcCheck','Compare DC GIS records')+'<p id=\"dcResult\" role=\"status\"></p>'+cards(window.SDSStopSources());\n  $('stage').append(check);\n  action('dcCheck',async ep=>{\n    const target=$('dcResult');\n    target.textContent='Reading the stop, intersection and sign records…';\n    try{\n     const point=await window.SDSCheckStop();\n     if(ep!==version){target.textContent='Run again to update this comparison.';return}\n     target.textContent='Stop '+point.stop+' on 8th Street plots about '+point.eastMetres+' m east and '+point.northMetres+' m north of intersection '+point.intersection+' (northeast). The nearby sign belongs to the C Street record. '+point.crs+' · service date '+point.serviceDate+'. Check a current feed and survey before use. No export.';\n    }catch{target.textContent='Could not confirm the three records. Open the sources to check for changes. Position held.'}\n  });\n }",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " if(s==='DC')note(scope(s,'Washington','Municipal street','1000904'));",
+    "after": " if(s==='DC'){\n    note(scope(s,'Washington','Municipal street','1000904'));\n    item.sources=window.SDSStopSources();\n    note('WMATA identified the far side of C Street toward Woodley Park. District REG_ID 1000904 on 8th Street, MAR 905759. Separate Signworks record on C Street. Verify current boarding point independently.');\n   }",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "const limits={",
+    "after": "const limits={\n DC01:'Open · The 2025 stop layer and 2026 northbound relocation notice identify the northeast corner. Confirm current position, property and maintenance separately.',",
+    "expectedCount": 1
+  }
+]
