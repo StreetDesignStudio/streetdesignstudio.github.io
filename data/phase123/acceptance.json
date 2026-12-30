@@ -260,6 +260,38 @@
           "additionalHold": "mutcd-sheet-r3-6l-10593",
           "nativeChecks": 0
         }
+      },
+      "fileScreen": {
+        "files": 2065,
+        "digests": 2065,
+        "definitions": 6195,
+        "graphics": 83040,
+        "types": {
+          "HATCH": 61293,
+          "INSERT": 2065,
+          "LINE": 9207,
+          "MTEXT": 2065,
+          "SPLINE": 5793,
+          "LWPOLYLINE": 2617
+        },
+        "flags": {
+          "nonzero layer": 4130,
+          "open or nonpolyline hatch boundary": 23353,
+          "type INSERT": 2065,
+          "type LINE": 9207,
+          "type SPLINE": 5793,
+          "unverified font": 2065,
+          "open contour": 2492
+        },
+        "styles": {
+          "ROMANS": 2065
+        },
+        "held": 2065,
+        "source": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52649959740/job/162932537317",
+        "perFile": "public/js/sign-companion-holds.json#decoded",
+        "nativeChecks": 0,
+        "verifiedFonts": 0,
+        "scope": "Checksums matched archived sign DWGs. Decoded geometry supports rejection only. No issuer approval, native proof or redistribution authorization."
       }
     },
     "SITE13": {

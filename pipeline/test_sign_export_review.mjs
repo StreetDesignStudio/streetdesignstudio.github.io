@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const read = name=>fs.readFileSync(new URL('../public/js/'+name,import.meta.url),'utf8');
 const register=read('sign-companion-holds.json');
-const {holds}=JSON.parse(register);
+const {holds,decoded}=JSON.parse(register);
 const [id,sha256]=holds[0];
 const record={id,sha256,bytes:40,blockName:'SOURCE',code:'SOURCE',file:'individual/sign.dwg'};
 const clean={...record,id:'test',sha256:'1'.repeat(64)};
@@ -43,6 +43,10 @@ for(const kind of ['native-dwg','zip','dwg']){
   assert.match((await sign.send({...data,kind})).error,/Companion conflict/);
 }
 const guard=sign.context.SDSSignReview;
+const flagged=decoded.filter(row=>Object.keys(row[6]).length);
+const drawings=await guard.review(flagged.map(([id,sha256])=>({...record,id,sha256,blockName:id,file:id})),[]);
+assert.equal(drawings.rows.length,flagged.length);
+assert.ok(drawings.rows.every((r,i)=>r.reasons.includes('Decoded drawing conflict') && r.sha256===flagged[i][1]));
 const all=await guard.review(holds.map(([id,sha256])=>({...record,id,sha256,blockName:id,file:id})),[]);
 assert.equal(all.rows.length,holds.length);
 assert.ok(all.rows.every((r,i)=>r.reasons.includes('Companion conflict') && r.sha256===holds[i][1]));

@@ -296,6 +296,14 @@
   window.sdsLibraryExcludes=url=>excluded.test(new URL(url,location.href).pathname);
   function clean(a){
     if(a.origin!==location.origin)return;
+    // Every currently published sign cell has a decoded INSERT. Keep originals available for inspection only.
+    if(/^\/(?:streetdesign-media-\d+\/)?downloads\/sign-blocks\/.*\.(dwg|zip)$/i.test(a.pathname)){
+      a.dataset.heldDrawing=a.getAttribute('href');
+      a.removeAttribute('href');a.removeAttribute('download');a.setAttribute('aria-disabled','true');
+      a.textContent='CAD hold';
+      a.title='This legacy sign library uses block references. Native sign drawing verification is outstanding.';
+      a.setAttribute('aria-label',a.title);return;
+    }
     if(a.closest('.collections-nav')&&path===a.pathname)a.setAttribute('aria-current','page');
     if(excluded.test(a.pathname)||a.pathname==='/cad/'&&['#setup','#make'].includes(a.hash)){
       (a.closest('li:has(>a:only-child),.search-result,article.result')||a).classList.add('withheld');
@@ -2157,7 +2165,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=bed736a1cd34';
+      script.src='/js/issuer-drawings.js?v=03f37e93f82e';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);

@@ -16,17 +16,16 @@ const origin = 'https://streetdesignstudio.github.io';
 const readJson = name => JSON.parse(fs.readFileSync(path.join(site, name)));
 const index = readJson('data/cad-block-entities/index.json');
 const catalog = readJson('data/sign-block-options.json');
-const {holds} = readJson('js/sign-companion-holds.json');
+const {holds, decoded} = readJson('js/sign-companion-holds.json');
 const blocked = catalog.find(row=>row.id==='official-r1-1');
 assert.ok(blocked && holds.some(([id])=>id===blocked.id), 'R1-1 must exercise the companion hold');
 const signIndex = readJson('data/cad-sign-entities/index.json');
-// Use real, non-flagged catalog bytes for the legacy packaging test only.
+// Select a sign caught by the DWG screen that the companion alone missed.
 const candidates = catalog.filter(row=>row.sha256 && row.file && /^[A-Z0-9_-]+$/i.test(row.blockName||'') &&
   (signIndex.records?.[row.id] || signIndex[row.id]) &&
-  !holds.some(([id,hash])=>id===row.id || hash===row.sha256));
+  decoded.some(([id,sha])=>id===row.id && sha===row.sha256) && !holds.some(([id,hash])=>id===row.id || hash===row.sha256));
 const signRecord = candidates.find(row=>row.id.startsWith('official-')) || candidates[0];
-assert.ok(signRecord,'missing sign for the mixed original-byte test');
-const signName = 'SN-' + signRecord.blockName;
+assert.ok(signRecord,'missing independently held sign');
 const codes = ['CT-ES1A-AB', 'CT-A24A-TYPE-I-10FT', 'PM-ARROW-SET-DYN'];
 for (const code of codes) {
   assert.ok(index[code], 'rendered block catalog must publish ' + code);
@@ -34,11 +33,9 @@ for (const code of codes) {
   assert.notEqual(index[code].originalSha, index[code].sha256, code + ' original and compressed geometry checksums must stay distinct');
 }
 assert.equal(index['PM-ARROW-SET-DYN'].dynamic, true);
-const names = [...codes, signName];
+const names = [...codes];
 const originalPaths = new Map(codes.map(code => [code, 'individual/' + index[code].file]));
-originalPaths.set(signName, 'individual/sign-blocks/' + signRecord.file);
 const expectedSha = new Map(codes.map(code => [code, index[code].originalSha]));
-expectedSha.set(signName, signRecord.sha256);
 
 const fflate = path.join(site, 'vendor/atlas/fflate.js');
 assert.ok(fs.existsSync(fflate) && fs.statSync(fflate).isFile(), 'rendered fflate runtime is missing');
@@ -105,7 +102,7 @@ function inspect(download, folder) {
   const catalogId = xmlId(catalog, /<Catalog\b[^>]*><ItemID idValue="([^"]+)"\/>/, 'catalog ItemID');
   const tools = [...atc.matchAll(/<Tool\b[^>]*>(.*?)<\/Tool>/gs)]
     .filter(match => /<ToolType>1<\/ToolType>/.test(match[1]));
-  assert.equal(tools.length, 4, 'palette must contain four block tools');
+  assert.equal(tools.length, 3, 'palette must contain the three non-sign tools');
   const toolIds = new Map();
   for (const [, body] of tools) {
     const name = xmlId(body, /<BlockName>([^<]+)<\/BlockName>/, 'tool BlockName');
@@ -117,14 +114,14 @@ function inspect(download, folder) {
       .replace(/&amp;/g, '&');
     assert.equal(sourceFile, expectedSource);
     assert.match(body, name === 'PM-ARROW-SET-DYN' ? /<BlockTypeEx>1<\/BlockTypeEx>/ : /<BlockTypeEx>0<\/BlockTypeEx>/);
-    assert.match(body, name === signName ? /<PromptRotation>0<\/PromptRotation>/ : /<PromptRotation>1<\/PromptRotation>/);
+    assert.match(body, /<PromptRotation>1<\/PromptRotation>/);
   }
   assert.deepEqual([...toolIds.keys()].sort(), [...names].sort());
   const dxf = text(zip['BLOCK-LIBRARY.dxf']);
   const definitions = blockDefinitions(dxf).filter(name => names.includes(name));
   assert.deepEqual(definitions.sort(), [...names].sort(), 'combined DXF needs one definition per selected record');
-  assert.match(dxf, /SHEET 1 OF 4/);
-  assert.match(dxf, /SHEET 4 OF 4/, 'the four source groups must retain separate sheet context');
+  assert.match(dxf, /SHEET 1 OF 3/);
+  assert.match(dxf, /SHEET 3 OF 3/, 'the three source groups must retain separate sheet context');
   const script = text(zip['ASSEMBLE.scr']);
   for (const name of names) {
     const original = originalPaths.get(name);
@@ -137,9 +134,8 @@ function inspect(download, folder) {
     const png = zip['TOOL-PALETTES/Palettes/Images/' + name + '.png'];
     assert.ok(png && Buffer.from(png).subarray(0, 4).equals(Buffer.from([137, 80, 78, 71])), name + ' PNG');
   }
-  assert.equal(atc.split('<BlockName>'+signName+'</BlockName>').length - 1, 1, 'duplicate manual/imported sign must yield one tool');
-  assert.equal(entries.filter(name => name.toLowerCase() === originalPaths.get(signName).toLowerCase()).length, 1,
-    'duplicate manual/imported sign must yield one original');
+  assert.ok(!atc.includes('<BlockName>SN-') && !entries.some(name=>name.includes('/sign-blocks/')),
+    'removed sign must leave no residual tool or original');
   return {atc, catalog, xpg, paletteId, catalogId, toolIds, readme:text(zip['README.txt'])};
 }
 
@@ -215,6 +211,16 @@ try {
   await builder.click();
   await drawer.locator('.bc-signs').waitFor();
   assert.equal(await drawer.locator('.bc-items > li').count(), 4);
+  await drawer.locator('[name=folder]').fill('D:\\Held');
+  await drawer.locator('.bc-primary').click();
+  await drawer.locator('.bc-status').filter({hasText:/Decoded drawing conflict/}).waitFor({timeout:120000});
+  assert.equal(downloads,0,'a repeated sign with a decoded violation must block the entire selection');
+  await go('signs');
+  await page.evaluate(()=>{localStorage.setItem('sss-sign-legends-v2','[]')});
+  await go('markings');
+  assert.match(await builder.innerText(), /\(3\)/);
+  await builder.click();
+  assert.equal(await drawer.locator('.bc-items > li').count(),3);
   const build = async folder => {
     await drawer.locator('[name=folder]').fill(folder);
     const download = page.waitForEvent('download', {timeout:120000});
@@ -238,7 +244,7 @@ try {
   assert.equal(unc.readme.replaceAll(uncFolder, '<ROOT>'), drive.readme.replaceAll(driveFolder, '<ROOT>'),
     'only install roots may change in README');
   assert.deepEqual(pageErrors, []);
-  console.log('mixed palette: four distinct records, exact originals, ATC/XPG identity, D:/UNC relocation, PNG/script/duplicate checks: PASS');
+  console.log('mixed palette: held sign rejected, three distinct eligible records, exact originals, ATC/XPG identity, D:/UNC relocation, PNG/script/duplicate checks: PASS');
 } finally {
   await browser.close();
 }
