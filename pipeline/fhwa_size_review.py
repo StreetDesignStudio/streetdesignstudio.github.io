@@ -35,6 +35,14 @@ def verify_sizes():
                         pages[number] = compact(page.get_text())
                         if number in (70, 148):
                             words = page.get_text('words')
+                            anchors = {'R7-21aP': [267, 277, 283, 311, 321, 328],
+                                       'W4-7': [263, 274, 280, 311, 322, 328, 363, 374, 380, 411, 422, 428, 462],
+                                       'W5-2a': [263, 274, 280, 311, 322, 328, 363, 374, 380, 411, 422, 428, 452, 462, 469]}
+                            anchors['W5-3a'] = anchors['W5-2a']
+                            for code in (['R7-21aP'] if number == 70 else ['W4-7', 'W5-2a', 'W5-3a']):
+                                y, = [w[1] for w in words if w[4] == code]
+                                measured = sorted(round(w[0]) for w in words if w[0] > 255 and abs(w[1]-y) < 3)
+                                assert measured == anchors[code], (number, code, measured)
                             for x, y, _, _, token, *_ in words:
                                 if token in ('R7-21aP', 'R7-21', 'W4-7', 'W5-2a', 'W5-3a', 'W5-2', 'W5-3'):
                                     print('SIZE_COLUMNS', token, [(round(a), t) for a, b, _, _, t, *_ in words

@@ -3,7 +3,7 @@
   const pins = {
  "fhwa-sizes.json":["2a4b7073d3397724df0bac0b7291c8d10484ee7beb9bf57f28e2f88d727b2265","","issuer"],
  "fhwa-letters.json":["7f9e5dc3cf941ef6a727018458ea3aa751f89e41bd66199693b8ebdb83b7c0c7","","issuer"],
- "fhwa-sign-releases.json": ["7b0886db3a6bc3e79dfb7fe5ee8ccb614006b95d0be6596e56f5b88a11ebeb19","","issuer"],
+ "fhwa-sign-releases.json": ["a973579379223ee349ec8b6d3c3a5f3720fbfafd8f1d77dfefaa0836cce49e89","","issuer"],
  "florida-sign-packages.json": ["542d40f75b59b5a6c74ab860884d18684ebe9822ada514b68f841d5880b51ed2","","issuer"],
  "utah-sign-sheets.json": ["f435149fea7cc79863ba4ff0bb2ecaa1060499acd26dc389606f19111f7cfc6c","","issuer"],
  "sign-companion-holds.json": ["0265a1ea0125a2fb961839eae55c10281aa62382f610b58514d01981120c134d","","holds"],
@@ -2624,9 +2624,11 @@
       if(!same&&(exact||!tokens.length||!tokens.every(t=>words.includes(t))))continue;
       const page=number-table.start+1;
       const complete=table.columns.length===cells.length;
+      const aligned=!complete&&['R7-21aP','W4-7','W5-2a','W5-3a'].includes(issued);
+      const conflict=issued==='R10-20aP'&&title.startsWith('MON');
       matches.push({title,issued,codes,section,page,number,table:table.id,source:table.url+'#page='+page,
-        values:complete?cells.map((cell,i)=>[table.columns[i],cell]):[],
-        note:complete?(cells.some(c=>c.includes('*'))?table.note:'')+(book==='S'?' For multi-lane conventional roads use the Conventional road column as the minimum.':'')+(book==='L'?' For shared-use paths and pedestrian facilities see Table 9A-1.':'')+(book==='Y'?' If the sign also applies to motorists, check the conventional road tables. See notes 1, 2 and 5.':''):'Incomplete row. Check column alignment on the issued page before using any size.',
+        values:complete||aligned?cells.map((cell,i)=>[table.columns[i],cell]):[],
+        note:(conflict?'Hold the three-line layout. Table 2B-1 gives 24 × 24 in. SHS sheet 2-347-2 gives 24 × 18 in. ':'')+(aligned?'No printed value for '+table.columns.slice(cells.length).join(', ')+'. Check the original before use. ':'')+(complete||aligned?(cells.some(c=>c.includes('*'))?table.note:'')+(book==='S'?' For multi-lane conventional roads use the Conventional road column as the minimum.':'')+(book==='L'?' For shared-use paths and pedestrian facilities see Table 9A-1.':'')+(book==='Y'?' If the sign also applies to motorists, check the conventional road tables. See notes 1, 2 and 5.':''):'Incomplete row. Check column alignment on the issued page before using any size.'),
         notesPage:table.url+'#page='+table.notesPage,exportApproved:false});
     }
     return matches;
@@ -2652,7 +2654,8 @@
         const key=group===0&&release==='6.0'?'regulatory6':String(Number(release));
         const pdf=discontinued?null:index.releases[key];
         const pages=discontinued?[]:code==='R10-20aP'?index.byTitle[title]||[]:index.destinations[key]?.[code]||[];
-        const callout=discontinued?'':index.callouts[code]||'';
+        const callout=discontinued?'':code==='R10-20aP'&&title.startsWith('MON')?
+          'Hold · size conflict. SHS sheet 2-347-2 gives 24 × 18 in. MUTCD Table 2B-1 gives 24 × 24 in for three lines.':index.callouts[code]||'';
         const description=index.markerNotes.pages[code];
         const dimensionGuide=description?index.markerNotes.url+'#page='+description:null;
         const layouts=selected?[selected]:variants.length?variants:[[code,null]];
