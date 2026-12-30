@@ -3,300 +3,2404 @@
     "Regulatory",
     "5 BHP Prohibited",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/5-bhp-prohibited-sign.zip?sfvrsn=fefe769c_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "4eef9b7f596170f9d30d87df5bfcc0a47624427f172e514a712508b3f2a8c023",
+      "bytes": 301895,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access Ramps (30\"x30\")/5_bhp_prohibited-dxf.dxf",
+          "sha256": "abaee87bba8cf245a36c449160bc70e373ba2d7e308b1104170991c5bed1ae23",
+          "folderSize": "30x30",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 380,
+            "LINE": 194
+          },
+          "styles": {},
+          "flags": {
+            "open": 380
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Bicycle Passing Clearance and Florida Law Plaque (FTP-037-25) TEM 2.11.4",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/bicycle-passing-clearance-sign-and-florida-law-plaque-(ftp-037-25).zip?sfvrsn=b85dd7e9_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "fda004696172cb7324032954a18dcb6e02764cc75647958c3b79891b484cbd40",
+      "bytes": 210846,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Give Bicycle 3 Feet Clearance sign/give-bicycles-3-ft-dxf.dxf",
+          "sha256": "4e504237bd8d8b5ce6e99447537d37bc525b80bef0b7354fe2b66dc0e237810e",
+          "folderSize": null,
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 2953,
+            "LINE": 5284
+          },
+          "styles": {},
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Standard Safety Belt (FTP-005-25, FTP-005A-25) TEM 2.13",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/standard-safety-belt-sign-(ftp-005-25-ftp-005a-25).zip?sfvrsn=43a56bad_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "e8725b9d7bb2d335f30ec1370cb7877ace977ee0a72a05ea88d5620f71bb324e",
+      "bytes": 1068292,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (36\"x48\")/Standard Safety Belt - FTP-005A-25-dxf.dxf",
+          "sha256": "0c3418d072069cade530291d57cd5ab91c6c74ca03d12f67ab178184418742f3",
+          "folderSize": "36x48",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 1000,
+            "LINE": 156
+          },
+          "styles": {},
+          "flags": {
+            "open": 1000
+          },
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (24\"x30\")/Standard Safety Belt-FTP-005-25-dxf.dxf",
+          "sha256": "65d5a1249a058f3096748f54e555816e42544db1b0d51904de623722b19d54a9",
+          "folderSize": "24x30",
+          "definitions": 15,
+          "units": 0,
+          "entities": {
+            "INSERT": 12,
+            "TEXT": 323,
+            "LINE": 108,
+            "LWPOLYLINE": 1,
+            "HATCH": 4
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 282,
+            "Style-Highway E Plus": 39,
+            "Style-Highway Symbols": 2
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Florida Seatbelt and Child Restraint Law (FTP-004-25, FTP-004A-25) TEM 2.13",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/florida-seatbelt-and-child-restraint-law-sign-(ftp-004-25-ftp-004a-25).zip?sfvrsn=9e803474_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "067e1280af1f593da169ea8a67e5b96c84e863228f04305cfafdf03e98c99399",
+      "bytes": 733047,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (108\"x72\")/Florida Seatbelt and Child Restraint Law Sign - FTP-004A-25-dxf.dxf",
+          "sha256": "8c0794a60a0448457e55d2a7facbb1bdaddba3cb3fdf1e51af5b38be092bbda5",
+          "folderSize": "108x72",
+          "definitions": 13,
+          "units": 0,
+          "entities": {
+            "INSERT": 10,
+            "TEXT": 516,
+            "LINE": 197,
+            "LWPOLYLINE": 1,
+            "HATCH": 2
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 432,
+            "Style-Highway D Plus": 84
+          },
+          "flags": {},
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (48\"x36\")/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-dxf.dxf",
+          "sha256": "4396d0d737c6f18cc5b88b0553293e3912ee1297057cb1adf8484d77dd7dc0e5",
+          "folderSize": "48x36",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 627,
+            "LINE": 206
+          },
+          "styles": {},
+          "flags": {
+            "open": 627
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "In-Street Pedestrian Crossing (FTP-029-25) TEM 5.2.7.2",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/in-street-pedestrian-crossing-sign-(ftp-029-25).zip?sfvrsn=e30db816_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "db2c18d587bcbedc7dcc7352e556c6eaaed1233f099e10cec36ce87a2d9e8a1b",
+      "bytes": 352203,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Small Version R1-6a sign (9\"x27\")/small-in-street_ftp-86-21-dxf.dxf",
+          "sha256": "e79b054d0fe94d8664cccd5352f8622970b8928872fa9ff964d03a8b58ad0e67",
+          "folderSize": "9x27",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 1560,
+            "LINE": 5554,
+            "CIRCLE": 1
+          },
+          "styles": {},
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Traffic Infraction Detector (Traffic Signal Photo Enforced) and Includes Right Turn Plaque (R10-18a)",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/traffic-infraction-detector-(traffic-signal-photo-enforced)-sign-(r10-18a)-and-includes-right-turn-plaque.zip?sfvrsn=b1002dc7_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "9eecc8b970815129fdefccdeade8df2d2990237eef83e497d61c0bd5ddafd627",
+      "bytes": 305906,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "40 MPH or greater/r10-18a-dxf.dxf",
+          "sha256": "3de05c6924e730667e14c1722a1e3d15a7500e6e3e9f3b345137213bf65be1a9",
+          "folderSize": null,
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "TEXT": 73,
+            "LINE": 245,
+            "ARC": 24,
+            "POLYLINE": 17,
+            "CIRCLE": 3
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 42,
+            "HIGHWAYD2K": 31
+          },
+          "flags": {
+            "open": 17
+          },
+          "repeated": false
+        },
+        {
+          "name": "Less than 40 MPH/ftp-traffic-photo-enforced-min-dxf.dxf",
+          "sha256": "501fe61a9da1df6ce65f20cd10dadaddbb9d7a1a87ce7bb92b51d3b8830d3ca6",
+          "folderSize": null,
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "TEXT": 72,
+            "ARC": 24,
+            "LINE": 201,
+            "POLYLINE": 17,
+            "CIRCLE": 3
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 41,
+            "HIGHWAYC2K": 13,
+            "HIGHWAYD2K": 18
+          },
+          "flags": {
+            "open": 17
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Florida Litter Law (FTP-015-25, FTP-015A-25) TEM 2.21",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/florida-litter-law-sign-(ftp-015-25-ftp-015a-25).zip?sfvrsn=d3afcc7f_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "28ce458167969d7dbedde2e53821a77248f216ef4ddbf2fa07ec633788cbb032",
+      "bytes": 379478,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (42\"x48\")/FTP-015-25-dxf.dxf",
+          "sha256": "32c57cf166f838761147cbc0ec1ee69f795ae6f3c345e146b99a4b9707cee2c8",
+          "folderSize": "42x48",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 2428,
+            "LINE": 4338
+          },
+          "styles": {},
+          "flags": {},
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (30\"x36\")/FTP-015A-25-dxf.dxf",
+          "sha256": "b3a09e26bb5a3f6f848ad236489011c35fbef72a67e87eda14c26bb6cf50aee8",
+          "folderSize": "30x36",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 1876,
+            "LINE": 3931
+          },
+          "styles": {},
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Florida Law Plaque (FTP-037-25) TEM 2.11",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/florida-law-plaque-(ftp-037-25).zip?sfvrsn=6851f03c_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "577fd81dddd755f0edb5c2640cb09cf70907c9c9e5185a0e2d9ea45c82dd0d87",
+      "bytes": 69592,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Florida Law Plaque (30\"x12\")/Florida Law Plaque - FTP-037-25-dxf.dxf",
+          "sha256": "9a878d7cb603c199a0e4b5a340ac6731e26a0da6d8810caeb894d8ed90a361b9",
+          "folderSize": "30x12",
+          "definitions": 4,
+          "units": 0,
+          "entities": {
+            "INSERT": 1,
+            "TEXT": 115,
+            "LINE": 49,
+            "LWPOLYLINE": 1,
+            "HATCH": 2
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 104,
+            "Style-Highway C 2K": 11
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "High-Occupancy Vehicles Lane (R3-14a)",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/hov-lane-operation-sign-(r3-14a).zip?sfvrsn=8e6d4844_1&Status=Master",
-    2
+    2,
+    {
+      "sha256": "95123478eb02df5d5e082cc8e612e1b3918888ffbb4e3cfe102852c08e71c569",
+      "bytes": 1377448,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (96\"x72\")/r3-14a-dxf.dxf",
+          "sha256": "82c17c77df3018d164269c7891a85e9c71e4177c7ca8f9362c6f486a606aed18",
+          "folderSize": "96x72",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 14,
+            "POLYLINE": 604,
+            "LINE": 305
+          },
+          "styles": {},
+          "flags": {
+            "open": 604
+          },
+          "repeated": false
+        },
+        {
+          "name": "Limited Access (96\"x84\")/r3-14a_2_diff_times-dxf.dxf",
+          "sha256": "9a1e4a562dead6aba2ed7855b8a0b4dbebe56027334ae2be3f6eacf62994929e",
+          "folderSize": "96x84",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 14,
+            "POLYLINE": 702,
+            "LINE": 358
+          },
+          "styles": {},
+          "flags": {
+            "open": 702
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Swing-Style Pedestrian Gate on Moveable Bridges (FTP-036-25) TEM 2.6",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/swing-style-pedestrian-gate-signs-on-movable-bridges-(ftp-036-25).zip?sfvrsn=3d476ffd_1&Status=Master",
-    2
+    2,
+    {
+      "sha256": "c7c40774c816ef99776ebb5cd27ffdc4c57d3fbddeac2eedc732a6624ced1896",
+      "bytes": 174920,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "No Pedestrians or Bicycles Beyond Gate sign(36\"x18\")/no-pedestrians-or-bicycles-beyond-gate_final-dxf.dxf",
+          "sha256": "87f72f333cf128279919e88bc9a7dc37960452b885fc70d92535d8404183308a",
+          "folderSize": "36x18",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 1915,
+            "LINE": 3490
+          },
+          "styles": {},
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Turning Vehicles Stop for Pedestrians - Left Turn (R10-15a) TEM 2.44",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/turning-vehicles-stop-for-pedestrians-(r10-15a)-(left).zip?sfvrsn=8a258121_1&Status=Master",
-    2
+    2,
+    {
+      "sha256": "0fa65cec2e551b68dd85afe3c0af5381eb3b73ca9c10ead5f1cb70873cc12175",
+      "bytes": 489221,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Left Turning/R10-15l-dxf.dxf",
+          "sha256": "f078f8658c283c1690b223e659db9d279338046a61b0673c419b21b046ba0041",
+          "folderSize": null,
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "LINE": 5288,
+            "ARC": 1456,
+            "CIRCLE": 7
+          },
+          "styles": {},
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Turning Vehicles Stop for Pedestrians - Right Turn (R10-15a) TEM 2.44",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/turning-vehicles-stop-for-pedestrians-(r10-15a)-(right).zip?sfvrsn=a84e4003_1&Status=Master",
-    2
+    2,
+    {
+      "sha256": "75251b7955d00b526e50556cebb20c9e6c4368bc88be9a38fa4b9af257de0bc8",
+      "bytes": 315883,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Right Turning/r10-15r-dxf.dxf",
+          "sha256": "51d1cac0071f180d81beebd29fc0db42b4c78819dc1fa1f09a74d5c5061e58ec",
+          "folderSize": null,
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "LINE": 5772,
+            "ARC": 2188,
+            "CIRCLE": 1
+          },
+          "styles": {},
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Fender Bender (FTP-007-25, FTP-007A-25, FTP-007B-25) TEM 2.8",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/fender-bender-sign-(ftp-007-25-ftp-007a-25-ftp-007b-25).zip?sfvrsn=2c6af05c_1&Status=Master",
-    2
+    2,
+    {
+      "sha256": "d928645340c12474ca3a8b4af900c53f8fceeb1376a3104fdd2dcf75cfe196ae",
+      "bytes": 167459,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Move Vehicles From Travel Lane (120\"x54\")/r16-04-move-vehicles-from-travel-lane-120x54-dxf.dxf",
+          "sha256": "0ef9ccf161c91c703520eb09bfd800032b3bdfb13a3ab3734194e3a7c37ace9a",
+          "folderSize": "120x54",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 16,
+            "TEXT": 80,
+            "LINE": 228
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 37,
+            "HIGHWAYD2K": 43
+          },
+          "flags": {
+            "open": 16
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Florida Seatbelt Law - Rest Area (FTP-006-25) TEM 2.13",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/florida-seatbelt-law---rest-area-sign-(ftp-006-25).zip?sfvrsn=45a49ab2_1&Status=Master",
-    2
+    2,
+    {
+      "sha256": "66eb5752d0ceba505c4f3b6cdb9dd462920614b765551901f18025ca88f6b1c7",
+      "bytes": 126339,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access/restraint-law_06-dxf.dxf",
+          "sha256": "9a212272edea9711ab9a3e247841451ddff88bb59441bc79c279dff5a9abd10b",
+          "folderSize": null,
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 12,
+            "TEXT": 852,
+            "LINE": 1174
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 276,
+            "HIGHWAYBPLUS": 565,
+            "HIGHWAYCPLUS": 11
+          },
+          "flags": {
+            "open": 12
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Two-Axle Vehicles Only (FTP-009-25)",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/two-axle-vehicles-only-(ftp-009-25).zip?sfvrsn=5af39048_1&Status=Master",
-    2
+    2,
+    {
+      "sha256": "67e99eb7d8c11fd33ffb69f1ae353a3445fbb2bde9ab4299ec913f1e619533a8",
+      "bytes": 117654,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (156\"x66\")/two-axle-vehicles-only-dxf.dxf",
+          "sha256": "d2087f08d0455847c90e7b832e8f3228863663b7089141247eef866fbce5bce8",
+          "folderSize": "156x66",
+          "definitions": 6,
+          "units": 0,
+          "entities": {
+            "TEXT": 290,
+            "LINE": 172,
+            "INSERT": 3,
+            "LWPOLYLINE": 4,
+            "HATCH": 4
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 256,
+            "Style-Highway E 2K": 34
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "Stop for Pedestrians in Crosswalks (FTP-027-25, FTP-027A-25) TEM 5.2",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/stop-for-pedestrians-in-crosswalks-sign-(ftp-027-25-ftp-027a-25).zip?sfvrsn=3dc84eb3_1&Status=Master",
-    2
+    2,
+    {
+      "sha256": "2d65a308476f70a83d44c17efac0ece0e9d9b377d47a9cffa20a837e608c71e0",
+      "bytes": 235110,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Stop for Pedestrians in Crosswalks sign/Stop for Pedestrians in Crosswalks Sign - FTP-027-25, FTP-027A-25-dxf.dxf",
+          "sha256": "0484fe44a55603731e2683d83e309561e34c8086b5c508fdc42f69a24f70ffc9",
+          "folderSize": null,
+          "definitions": 9,
+          "units": 0,
+          "entities": {
+            "TEXT": 911,
+            "LINE": 543,
+            "INSERT": 6,
+            "LWPOLYLINE": 10,
+            "HATCH": 10
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 833,
+            "Style-Highway D 2K": 70,
+            "Style-Highway E Mod 2K": 8
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Regulatory",
     "School Bus Regulation (FTP-026-25)",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/school-bus-regulation-sign-(ftp-026-25).zip?sfvrsn=ef811990_1&Status=Master",
-    3
+    3,
+    {
+      "sha256": "35851f93fb1fce379632fc80b66a44a315d5058fd5c8b8da12a4552293b700a4",
+      "bytes": 145892,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "All Traffic Both Directions (36\"x36\")/all_traffic_both-dxf.dxf",
+          "sha256": "92a38189f64ec6ab172b8829560f52b57b7d972a1e7f11e83b4d6667fc2e7053",
+          "folderSize": "36x36",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 12,
+            "TEXT": 111,
+            "LINE": 191
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 50,
+            "HIGHWAYCPLUS": 57,
+            "HIGHWAYDPLUS": 4
+          },
+          "flags": {
+            "open": 12
+          },
+          "repeated": false
+        },
+        {
+          "name": "Stop This Roadway (36\"x36\")/stop_this_roadway-dxf.dxf",
+          "sha256": "df20c3280f36c34f2a77a87ce93cc159bb1884116ce6ed95a5cb9b5b41e0ebfb",
+          "folderSize": "36x36",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 12,
+            "TEXT": 89,
+            "LINE": 182
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 42,
+            "HIGHWAYDPLUS": 4,
+            "HIGHWAYCPLUS": 43
+          },
+          "flags": {
+            "open": 12
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Warning",
     "Prescribed Burn (FTP-207-25, FTP-207A-25) TEM 2.15",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/prescribed-burn-ahead-sign-(ftp-207-25-ftp-207a-25).zip?sfvrsn=8718e5fa_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "dad33de5400374182fc48409e2c7bcf964ab6dc0e4c9a7d5815cc05402d25fab",
+      "bytes": 214444,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (48\"x48\")/prescribed-burn_48-dxf.dxf",
+          "sha256": "e2ed27c5047fc9ce89b8ecab72496870eb2b15cc41f9cf493d5c83dbc35d88b1",
+          "folderSize": "48x48",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "LINE": 128,
+            "POLYLINE": 8,
+            "TEXT": 39
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 20,
+            "HIGHWAYD2K": 19
+          },
+          "flags": {
+            "open": 8
+          },
+          "repeated": false
+        },
+        {
+          "name": "Non-Limited Access (36\"x36\")/prescribed-burn_36-dxf.dxf",
+          "sha256": "784bc6459ebfc1441b1451968ef3272bb8bdfb6bc07a485562af1f1967e2841d",
+          "folderSize": "36x36",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "LINE": 140,
+            "POLYLINE": 8,
+            "TEXT": 39
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 20,
+            "HIGHWAYC2K": 19
+          },
+          "flags": {
+            "open": 8
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Warning",
     "Motorcycle Use Caution (FTP-206-25, FTP-206A-25, FTP-206B-25) TEM 2.19",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/motorcycles-use-caution-sign-(ftp-206-25-ftp-206a-25-ftp-206b.zip?sfvrsn=16ac83f0_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "23df140b7d3c2d37336c1801d4ae2cd7ba35d90a75ca7de69c1cf54032991f80",
+      "bytes": 809387,
+      "formats": {
+        "SGN": 3,
+        "DGN": 3,
+        "DXF": 3,
+        "PDF": 3
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (30\"x30\")/w12-55 30X30-dxf.dxf",
+          "sha256": "4f4af01175c7b31bd306648edf7a5cad4920a005dc3d36f9fc91095a90268caf",
+          "folderSize": "30x30",
+          "definitions": 64,
+          "units": 2,
+          "entities": {
+            "LWPOLYLINE": 80,
+            "HATCH": 58,
+            "TEXT": 409,
+            "INSERT": 67,
+            "LINE": 45,
+            "SOLID": 22,
+            "POINT": 2,
+            "SPLINE": 25
+          },
+          "styles": {
+            "Style-CHAR_FAST_FONT": 390,
+            "TSText": 18,
+            "Style-ENGINEERING": 1
+          },
+          "flags": {
+            "layer": 705,
+            "open": 34,
+            "boundary": 14
+          },
+          "repeated": false
+        },
+        {
+          "name": "Limited Access (36\"x36\")/w12-55 36x36-dxf.dxf",
+          "sha256": "6a04c0f0e75c5d4e6c9af76c92839a55bf751ce1a5e01f305358c9b23b98cc5f",
+          "folderSize": "36x36",
+          "definitions": 63,
+          "units": 2,
+          "entities": {
+            "LWPOLYLINE": 77,
+            "HATCH": 56,
+            "TEXT": 409,
+            "INSERT": 67,
+            "LINE": 56,
+            "SOLID": 24,
+            "POINT": 3,
+            "SPLINE": 25
+          },
+          "styles": {
+            "Style-CHAR_FAST_FONT": 390,
+            "TSText": 18,
+            "Style-ENGINEERING": 1
+          },
+          "flags": {
+            "layer": 714,
+            "open": 34,
+            "boundary": 14
+          },
+          "repeated": false
+        },
+        {
+          "name": "Limited Access (48\"x48\")/w12-55 48x48-dxf.dxf",
+          "sha256": "abd0f2e8a2dc6e6dc59ce8cd0c5038dc2e9ec521ac974003427b3933e7d631d6",
+          "folderSize": "48x48",
+          "definitions": 69,
+          "units": 2,
+          "entities": {
+            "LWPOLYLINE": 80,
+            "HATCH": 58,
+            "TEXT": 409,
+            "LINE": 49,
+            "SOLID": 26,
+            "POINT": 6,
+            "INSERT": 71,
+            "SPLINE": 6
+          },
+          "styles": {
+            "Style-CHAR_FAST_FONT": 390,
+            "TSText": 19
+          },
+          "flags": {
+            "layer": 702,
+            "open": 34,
+            "boundary": 4
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Warning",
     "Motorcycle Plaque (W8-15aP) TEM 2.1",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/motorcycle-plaque-(w8-15ap).zip?sfvrsn=e0f33cf3_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "f5aa625428e9450208a4f61108cb1f8cf686221d9951d7ae8065609617d4cad2",
+      "bytes": 138593,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (36\"x30\")/Motorcycle Plaque - W8-15aP-dxf.dxf",
+          "sha256": "f168e4357bc01156c9442c9fb14d4a28ed1f45e8a88c65d7001a13cab934094f",
+          "folderSize": "36x30",
+          "definitions": 4,
+          "units": 0,
+          "entities": {
+            "INSERT": 1,
+            "TEXT": 110,
+            "LINE": 41,
+            "LWPOLYLINE": 1,
+            "HATCH": 2
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 109,
+            "Style-Highway Symbols": 1
+          },
+          "flags": {},
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (30\"x24\")/Motorcycle Plaque NL- W8-15aP-dxf.dxf",
+          "sha256": "5d359cf335420997f8222658b7708919dac033bb9ca2e810f94f342fc6357287",
+          "folderSize": "30x24",
+          "definitions": 4,
+          "units": 0,
+          "entities": {
+            "INSERT": 1,
+            "TEXT": 110,
+            "LINE": 41,
+            "LWPOLYLINE": 1,
+            "HATCH": 2
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 109,
+            "Style-Highway Symbols": 1
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Warning",
     "Golf Cart On Sidewalk Plaque (FTP-205-25) TEM 5.1.6",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/golf-cart-on-sidewalk-plaque-(ftp-102-25).zip?sfvrsn=6f6be739_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "52822fadc8a6baf83cc36fe08cd02fd4d70ef77d96fe1c4498bfe551a0b29798",
+      "bytes": 81734,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (12\"x42\")/Golf Cart On Sidewalk Plaque - FTP-205-25-dxf.dxf",
+          "sha256": "c78974e794b4b462028c4fcb92150a29a02956628a5630364eb3c5915ba3d096",
+          "folderSize": "12x42",
+          "definitions": 4,
+          "units": 0,
+          "entities": {
+            "INSERT": 1,
+            "TEXT": 177,
+            "LINE": 67,
+            "LWPOLYLINE": 1,
+            "HATCH": 2
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 167,
+            "Style-Highway C 2K": 10
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Warning",
     "Temporary Smoke on Highway (TTC-019-25, TTC-019A-25) TEM 2.15",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/temporary-smoke-on-highway-sign-(ttc-019-25-ttc-019a-25).zip?sfvrsn=1b21a2d4_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "10dba2da9c6be89f0d01a2686afafbbd1eeb63a66c32629c4a805e04ebcf3b5e",
+      "bytes": 279545,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (48\"x48\")/smoke-ahead_48-dxf.dxf",
+          "sha256": "7f938cb947e8ccc5270c444538cf0e847318a388a4bc014c03a5cfd7febc334f",
+          "folderSize": "48x48",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "LINE": 159,
+            "POLYLINE": 8,
+            "TEXT": 47
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 26,
+            "HIGHWAYD2K": 21
+          },
+          "flags": {
+            "open": 8
+          },
+          "repeated": false
+        },
+        {
+          "name": "Non-Limited Access (36\"x36\")/smoke-ahead_36-dxf.dxf",
+          "sha256": "11a696a5560160adfb0b01e01ddfff20cc3720f7b6f1a2a17488d112f7ab17c6",
+          "folderSize": "36x36",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "LINE": 177,
+            "POLYLINE": 8,
+            "TEXT": 46
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 25,
+            "HIGHWAYC2K": 21
+          },
+          "flags": {
+            "open": 8
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Warning",
     "Reduced Speed Limit Ahead (W3-5) TEM 2.39",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/reduced-speed-limit-ahead-sign-(w3-5).zip?sfvrsn=dbaa7cac_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "444eb481cb2dfa7e088c9dbe9a72047d021902fe08a14dabcaf7ef8d7cdbc7a1",
+      "bytes": 1103891,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (48\"x48\")/w3-5-48-dxf.dxf",
+          "sha256": "4a9e80e12703e8793b7b9026b42473a54a57af63eaa1b01ddc6db4c94384358f",
+          "folderSize": "48x48",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 44,
+            "LINE": 196,
+            "POLYLINE": 667
+          },
+          "styles": {},
+          "flags": {
+            "open": 667
+          },
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (36\"x36\")/w3-5-36-dxf.dxf",
+          "sha256": "52a9352b6f8c333fb54af42985838eb1da193d9c2ae8aebbc97057f7cbba05ed",
+          "folderSize": "36x36",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 38,
+            "POLYLINE": 482,
+            "LINE": 179
+          },
+          "styles": {},
+          "flags": {
+            "open": 482
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Warning",
     "Truck Entering Highway (TTC-003-25, TTC-003A-25)",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/trucks-entering-highway-sign-(ttc-003-25-ttc-003a-25).zip?sfvrsn=5d093657_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "144f855c75b683afcaec08a88bdc0f2178559e75671d6cb49e73015daf058bb6",
+      "bytes": 118780,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Non-Limited Access (36\"x36\")/trucks-entering-highway-36-dxf.dxf",
+          "sha256": "4e78acf358b3bb5a0891aa38551f70f87769c6c8d1a8404deefff96eb0d370e7",
+          "folderSize": "36x36",
+          "definitions": 10,
+          "units": 0,
+          "entities": {
+            "INSERT": 7,
+            "TEXT": 354,
+            "LINE": 151,
+            "LWPOLYLINE": 1,
+            "HATCH": 2
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 312,
+            "Style-Highway C Plus": 42
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Warning",
     "Golf Cart Crossing Plaque (FTP-204-25) TEM 5.1.5",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/golf-cart-crossing-plaque-(ftp-204-25).zip?sfvrsn=8d47b876_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "1b2df7b6281badac5fc6dd06dcfc78adcd251d0e03d65dd554bac80578aafecb",
+      "bytes": 70859,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (12\"x24\")/Golf Cart Crossing Plaque - FTP-204-25-dxf.dxf",
+          "sha256": "3bda97d1bf8355c7cf6be2b0886efb4a3a5a53e264d86a77e7c5f5f11e59f724",
+          "folderSize": "12x24",
+          "definitions": 4,
+          "units": 0,
+          "entities": {
+            "INSERT": 1,
+            "TEXT": 133,
+            "LINE": 53,
+            "LWPOLYLINE": 1,
+            "HATCH": 2
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 128,
+            "Style-Highway C 2K": 5
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Motorist Service",
     "Try Vanpooling (FTP-419-25, FTP-419A-25) TEM 2.27",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/try-vanpooling-sign-(ftp-419-25-ftp-419a-25).zip?sfvrsn=381a2ae3_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "4019ba7cbbed7432062494d08184f80dc16cfcde26c33be26b6b78b413655c6e",
+      "bytes": 268745,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (78\"x48\")/ftp-57-04-dxf.dxf",
+          "sha256": "3d569d6506e00836c1e2b1d02930a9f09f52adaffb9768c93c41fb776f57d731",
+          "folderSize": "78x48",
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 217,
+            "LINE": 147,
+            "LWPOLYLINE": 1,
+            "HATCH": 2,
+            "ARC": 8
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 190,
+            "Style-Highway D Plus": 27
+          },
+          "flags": {},
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (36\"x24\")/ftp-58-04-dxf.dxf",
+          "sha256": "73d09ffb48b915955b15156ab3621f7879df203e886f887e11fc49aebc574154",
+          "folderSize": "36x24",
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 220,
+            "LINE": 100,
+            "LWPOLYLINE": 1,
+            "HATCH": 2,
+            "ARC": 8
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 193,
+            "Style-Highway C Plus": 27
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Motorist Service",
     "Try Transit (FTP-420-25, FTP-420A-25) TEM 2.27",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/try-transit-sign-(ftp-420-25-ftp-420a-25).zip?sfvrsn=d04cb311_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "76d3b22d05698593af41ec7d9b9b636f0c930e7b694247165d02859316f68d93",
+      "bytes": 255707,
+      "formats": {
+        "SGN": 2,
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (78\"x48\")/ftp-59-04-dxf.dxf",
+          "sha256": "38d49ebff81b6f697dd51122d7e7fbcacd430e121e9ebdeff7a88d4f9e9b257d",
+          "folderSize": "78x48",
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 219,
+            "LINE": 147,
+            "LWPOLYLINE": 1,
+            "HATCH": 2,
+            "ARC": 8
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 192,
+            "Style-Highway D Plus": 27
+          },
+          "flags": {},
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (36\"x24\")/ftp-60-04-dxf.dxf",
+          "sha256": "084347104edcd00b93f423296ce9f3db4ede2564a4811e6fa4a9e952276c73d1",
+          "folderSize": "36x24",
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 210,
+            "LINE": 117,
+            "LWPOLYLINE": 1,
+            "HATCH": 2,
+            "ARC": 8
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 186,
+            "Style-Highway C Plus": 24
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Motorist Service",
     "Try Carpooling (FTP-418-25, FTP-418A-25) TEM 2.27",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/try-carpooling-sign-(ftp-418-25-ftp-418a-25).zip?sfvrsn=d7603f5_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "60e5c7159b6e96291a99570285f2c93c92dcd053cc7a35a570adffba9c31d5bb",
+      "bytes": 254549,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (48\"x48\")/ftp-56-04-dxf.dxf",
+          "sha256": "5f6511d08dacd6bb5758f6a557ee5ded9e71389914ef36d23c5ee40d16ff277f",
+          "folderSize": "48x48",
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 217,
+            "LINE": 141,
+            "LWPOLYLINE": 1,
+            "HATCH": 2,
+            "ARC": 8
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 190,
+            "Style-Highway D Plus": 27
+          },
+          "flags": {},
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (36\"x24\")/try_carpooling_nlim-dxf.dxf",
+          "sha256": "5030e10c6a2ed72b31d8a42f65d0079dffe82af5aae7ec5e246c7388f8f3e497",
+          "folderSize": "36x24",
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 216,
+            "LINE": 117,
+            "LWPOLYLINE": 1,
+            "HATCH": 2,
+            "ARC": 8
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 189,
+            "Style-Highway C Plus": 27
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Motorist Service",
     "Florida Travel Info Call 511 (FTP-414-25, FTP-414A-25) TEM 2.32",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/florida-travel-info-call-511-sign-(ftp-414-25-ftp-414a-25).zip?sfvrsn=3ac94fe2_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "cdcab01944c84b2cab76e715292a26a98219012fdbc20231570d476fa953358a",
+      "bytes": 465516,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (48\"x60\")/ftp-66-21_48x60-dxf.dxf",
+          "sha256": "face2ca4672837a29489e220d53d71c87b4ce42fe96064f0a5e0f372de6577b1",
+          "folderSize": "48x60",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 2225,
+            "LINE": 3155
+          },
+          "styles": {},
+          "flags": {},
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (66\"x72\")/ftp-67-21_66x72-dxf.dxf",
+          "sha256": "38cc7af3bb98cdb0aa1b2e22eb7a53f37bb3368c14c9b8f9a4667b8f75ef6672",
+          "folderSize": "66x72",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 2288,
+            "LINE": 3132
+          },
+          "styles": {},
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Motorist Service",
     "Florida Highway Patrol (FTP-413-25) TEM 2.18.1",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/florida-highway-patrol-sign-(ftp-413-25).zip?sfvrsn=bf9900ed_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "0f9732e105d0ea74bddd32420aaf0fce9167eb0d8d0f44609aa02641acd41926",
+      "bytes": 286219,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Limited and Non-limited Access (48\"x48\")/ftp-43-04-dxf.dxf",
+          "sha256": "4ec19fa9b7ab0343ffc0dc9df549d06a2e78d088ebe914ec93922e71b52b7ed6",
+          "folderSize": "48x48",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 398,
+            "LINE": 247
+          },
+          "styles": {},
+          "flags": {
+            "open": 398
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Motorist Service",
     "Evacuation Route (Straight Arrow) (FTP-415-25, FTP-415A-25) TEM 2.14.4",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/evacuation-route-sign-(straight-arrow)-(ftp-415-25-ftp-415a-25).zip?sfvrsn=384df9b7_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "a35d76f9f4399bfa863b15ed697773c7540980c98e112dc9906ff9e1b6268ebb",
+      "bytes": 263133,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (36\"x36\")/Evacuation Route Sign (Straight Arrow) - FTP-415A-25-dxf.dxf",
+          "sha256": "6352f54f6b194e058860039d345964944685430033ac0d8d388fb64e6cae807b",
+          "folderSize": "36x36",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 18,
+            "LINE": 66,
+            "POLYLINE": 175
+          },
+          "styles": {},
+          "flags": {
+            "open": 175
+          },
+          "repeated": false
+        },
+        {
+          "name": "Non-Limited Access (24\"x24\")/Evacuation Route Sign (Straight Arrow) - FTP-415-25-dxf.dxf",
+          "sha256": "fa434fe1b370ba5cf130a1203a59414d18dd7baa60a5961871ba4a56ff1a8ab2",
+          "folderSize": "24x24",
+          "definitions": 4,
+          "units": 0,
+          "entities": {
+            "INSERT": 1,
+            "TEXT": 127,
+            "LINE": 65,
+            "LWPOLYLINE": 3,
+            "HATCH": 4
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 112,
+            "Style-Highway C 2K": 15
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Motorist Service",
     "Evacuation Route (Left Arrow) (FTP-415-25, FTP-415A-25) TEM 2.14.4",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/evacuation-route-markers-(left-arrow)-(em-1)-(ftp-415-25).zip?sfvrsn=bd5bddcd_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "40c7ed5ffc0e7b49b3aefca8060780d5952d8ccb2415efefd2d73506aed21cf6",
+      "bytes": 178534,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (36\"x36\")/Evacuation Route Sign (Left Arrow) - FTP-415A-25-dxf.dxf",
+          "sha256": "1b2764d37536d4ff5e6f4cda5fc5d1270878803716b1545e168f95fc573f984a",
+          "folderSize": "36x36",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 18,
+            "LINE": 66,
+            "POLYLINE": 14,
+            "TEXT": 25
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 10,
+            "HIGHWAYC2K": 15
+          },
+          "flags": {
+            "open": 14
+          },
+          "repeated": false
+        },
+        {
+          "name": "NonLimited Access (24\"x24\")/Evacuation Route Sign (Left Arrow) - FTP-415-25-dxf.dxf",
+          "sha256": "f12e7ac0904b0b55f97f2b2fe50624194d88e2e5529df0563a17f547940c9c99",
+          "folderSize": "24x24",
+          "definitions": 4,
+          "units": 0,
+          "entities": {
+            "INSERT": 1,
+            "TEXT": 127,
+            "LINE": 65,
+            "LWPOLYLINE": 3,
+            "HATCH": 4
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 112,
+            "Style-Highway C 2K": 15
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Motorist Service",
     "Evacuation Route (Right Arrow) (FTP-415-25, FTP-415A-25) TEM 2.14.4",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/evacuation-route-markers-(right-arrow)-(em-1)-(ftp-415-25).zip?sfvrsn=baaeeeea_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "b22e2a0dfdf61c96c8319b74d43edd07004866c3932d852c58f1191ea8bf9156",
+      "bytes": 197000,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (36\"x36\")/Evacuation Route Sign (Right Arrow) - FTP-415A-25-dxf.dxf",
+          "sha256": "eb90b1cdb056db202f7325948d12ec6fb7749f920c89a1dd9cb3e6adeba585a6",
+          "folderSize": "36x36",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 18,
+            "LINE": 66,
+            "POLYLINE": 14,
+            "TEXT": 25
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 10,
+            "HIGHWAYC2K": 15
+          },
+          "flags": {
+            "open": 14
+          },
+          "repeated": false
+        },
+        {
+          "name": "Non Limited Access (24\"x24\")/Evacuation Route Sign (Right Arrow) - FTP-415-25-dxf.dxf",
+          "sha256": "b7f4287e6d01bc877d5f7135bf52155633048093419925774e782b14bd23dbe3",
+          "folderSize": "24x24",
+          "definitions": 4,
+          "units": 0,
+          "entities": {
+            "INSERT": 1,
+            "TEXT": 127,
+            "LINE": 65,
+            "LWPOLYLINE": 3,
+            "HATCH": 4
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 112,
+            "Style-Highway C 2K": 15
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Motorist Service",
     "Radio Frequency Information (FTP-422-25, FTP-422A-25, FTP-422B-25) TEM 2.14",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/radio-frequency-information-sign-(ftp-422-25-ftp-422a-25-and-ftp-422b-25).zip?sfvrsn=44233474_1&Status=Master",
-    2
+    2,
+    {
+      "sha256": "c1386dec924ed052c93bb3d0ea22d640400e331c389868a5aee2716a9e091dd1",
+      "bytes": 343175,
+      "formats": {
+        "DGN": 3,
+        "DXF": 3,
+        "PDF": 3,
+        "SGN": 3
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (36\"x24\")/Radio Frequency Information Sign - FTP-422A-25-dxf.dxf",
+          "sha256": "dc66b10287df4d1eab3ad6facfaf6b0ec1a7e3bc562278a35ac3e2e378aee654",
+          "folderSize": "36x24",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 202,
+            "LINE": 138
+          },
+          "styles": {},
+          "flags": {
+            "open": 202
+          },
+          "repeated": false
+        },
+        {
+          "name": "Limited Access Large (42x30)/Radio Frequency Information Sign - FTP-422B-25-dxf.dxf",
+          "sha256": "68cb75caedf302b7276da6f2adb2883f95097fde46ab3185c9674176d9a7dfc7",
+          "folderSize": "42x30",
+          "definitions": 4,
+          "units": 0,
+          "entities": {
+            "INSERT": 1,
+            "TEXT": 172,
+            "LINE": 141,
+            "LWPOLYLINE": 1,
+            "HATCH": 2
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 152,
+            "Style-Highway C Plus": 20
+          },
+          "flags": {},
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (24\"x18\")/Radio Frequency Information Sign - FTP-422-25-dxf.dxf",
+          "sha256": "fb3a4bc0c52eeb4c3bc926117aa15f5c979a0258c515814d213c41abda2ab0c0",
+          "folderSize": "24x18",
+          "definitions": 4,
+          "units": 0,
+          "entities": {
+            "INSERT": 1,
+            "TEXT": 168,
+            "LINE": 117,
+            "LWPOLYLINE": 1,
+            "HATCH": 2
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 148,
+            "Style-Highway C Plus": 20
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Motorist Service",
     "Vending Machine Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25) TEM 2.10",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/vending-machines-plaques-(ftp-409-25-ftp-412-25-ftp-411-25-ftp-410-25).zip?sfvrsn=9db5477b_1&Status=Master",
-    2
+    2,
+    {
+      "sha256": "5717d30d58c167a82f06a92653e0c2cfdafc79c6d917a557476d832fad04c756",
+      "bytes": 210429,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (66\"x30\")/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-dxf.dxf",
+          "sha256": "6d0ef26180359835392cf952f24e6bf7a8477e501647f62d0a798c600d7a9883",
+          "folderSize": "66x30",
+          "definitions": 20,
+          "units": 0,
+          "entities": {
+            "INSERT": 17,
+            "TEXT": 932,
+            "LINE": 353,
+            "LWPOLYLINE": 6,
+            "HATCH": 6
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 828,
+            "Style-Highway D Plus": 104
+          },
+          "flags": {
+            "open": 2
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Guide",
     "Winery Symbol",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/winery-symbol-sign.zip?sfvrsn=d318087b_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "f13272d8e6c7276914286ec8622ad9116cdebfb58f4c670af0bd6218265fc4d9",
+      "bytes": 326497,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Non-limited Access (24\"x24\")/winery_sign_24x24-dxf.dxf",
+          "sha256": "54bd7e181bb4735518ffce0861029b071bc957ada3a2a573587230f28630616a",
+          "folderSize": "24x24",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "LINE": 42,
+            "POLYLINE": 35,
+            "TEXT": 9
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 9
+          },
+          "flags": {
+            "open": 35
+          },
+          "repeated": false
+        },
+        {
+          "name": "Non-Limited Access (30\"x30\")/winery_sign_30x30-dxf.dxf",
+          "sha256": "e8154204f288437b7ca492d605ecc3373767bd39b487c1b36c67b5b593fce2f2",
+          "folderSize": "30x30",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "LINE": 42,
+            "POLYLINE": 35,
+            "TEXT": 9
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 9
+          },
+          "flags": {
+            "open": 35
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Guide",
     "Recycling Collection Center (FTP-607-25) TEM 2.12",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/recycling-collection-center-sign-(ftp-607-25).zip?sfvrsn=126a52d3_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "d56c46751070e2cb328c2041a42b0feef307652f2d0c0646884cdc6e2f4b05b6",
+      "bytes": 118224,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Non-limited Access (42\"x60\")/Recycling Collection Center Sign - FTP-607-25-dxf.dxf",
+          "sha256": "0cfc5fa990739ab1dd3c11017dcc814a47190b8b31e92e3df40da6e1e9e479c9",
+          "folderSize": "42x60",
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 244,
+            "LINE": 128,
+            "LWPOLYLINE": 4,
+            "HATCH": 5
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 219,
+            "Style-Highway C Plus": 25
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Guide",
     "Recycling Collection Center (With Municipality Name) (FTP-608-25) TEM 2.12",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/recycling-collection-center-sign-(with-municipality-name)-(ftp-608-25).zip?sfvrsn=2e875804_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "cfa0029db2cf5e4c9f73083f243e5eef2802aa37ae48b3db5040409ba98a8555",
+      "bytes": 126169,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)/Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)-dxf.dxf",
+          "sha256": "30fb5eef3830729472cca668dcff9a358ec064c4fe40e830667c2d275d133674",
+          "folderSize": null,
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 300,
+            "LINE": 149,
+            "LWPOLYLINE": 4,
+            "HATCH": 5
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 266,
+            "Style-Highway C Plus": 34
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Guide",
     "One-Stop Career Center (FTP-606-25) TEM 2.30",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/one-stop-career-center-sign-(ftp-606-25).zip?sfvrsn=4484fbe9_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "76f6c98ab753a9358b33f3741cb81724daead55f56a1075015fb6f73c78f346f",
+      "bytes": 113387,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Non-limited Access (36\"x36\")/FTP-606-25-dxf.dxf",
+          "sha256": "ac4bc7a7e2fbefa9df14924c7c93c8064ea1b0f1d589824427075f2e0afbeea4",
+          "folderSize": "36x36",
+          "definitions": 4,
+          "units": 0,
+          "entities": {
+            "INSERT": 1,
+            "TEXT": 261,
+            "LINE": 122,
+            "LWPOLYLINE": 2,
+            "HATCH": 3
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 241,
+            "Style-Highway D Plus": 20
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Guide",
     "Passenger Ship (FTP-616-25, FTP-616A-25) TEM 2.31.5",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/passenger-ship-sign-(ftp-616-25-ftp-616a-25).zip?sfvrsn=d4f84610_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "acf4bae0dadfa930d1dafe9115d173429714763cc8399f09eeff94f93e75d8d3",
+      "bytes": 171192,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (30\"x30\")/passenger_ship_lim-dxf.dxf",
+          "sha256": "4caa89bfdf535bf5906508e20ae95cacfc9904c9f6d4696d2f184332d184ec04",
+          "folderSize": "30x30",
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 88,
+            "LINE": 65,
+            "LWPOLYLINE": 1,
+            "HATCH": 3
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 88
+          },
+          "flags": {},
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (24\"x24\")/passenger_ship_nlim-dxf.dxf",
+          "sha256": "378c647c5a6a1c28b246150bec548283bb9190685c8f1be449e3c684376553e4",
+          "folderSize": "24x24",
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 88,
+            "LINE": 33,
+            "LWPOLYLINE": 1,
+            "HATCH": 3
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 88
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Guide",
     "Amtrak (FTP-614-25, FTP-614A-25) TEM 2.31.6",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/amtrak-sign-(ftp-614-25-ftp-614a-25).zip?sfvrsn=324d1c36_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "f3bb64661bfc16c62fa19e96a3f37c637de597d74b6b6fbbd495d7712ae8f5df",
+      "bytes": 188384,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (30\"x30\")/amtrak_lim-dxf.dxf",
+          "sha256": "6dd45896f30a9caa1288f3ff8e4acaee0aaf15f0c1a824ebf726f93699f78e42",
+          "folderSize": "30x30",
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 88,
+            "LINE": 65,
+            "LWPOLYLINE": 13,
+            "HATCH": 14
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 88
+          },
+          "flags": {},
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (24\"x24\")/amtrak_nlim-dxf.dxf",
+          "sha256": "caf08ec0a6a6d69b226d4bbe39e401069be453bc681005468249524e8f30117c",
+          "folderSize": "24x24",
+          "definitions": 5,
+          "units": 0,
+          "entities": {
+            "INSERT": 2,
+            "TEXT": 87,
+            "LINE": 65,
+            "LWPOLYLINE": 13,
+            "HATCH": 14
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 87
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Guide",
     "Greyhound (FTP-615-25, FTP-615A-25) TEM 2.31",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/greyhound-(ftp-615-25-ftp-615a-25).zip?sfvrsn=7ae8832f_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "2c5598afcaca909e44a5d534557e82e51d22e5d096fda625f52b23075b45c191",
+      "bytes": 460441,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (30\"x30\")/Greyhound - FTP-615A-25-dxf.dxf",
+          "sha256": "bb779e280e05d5a9b39318eaaeeb2d322ed7cd9af6cc7824e2daf39589e90afe",
+          "folderSize": "30x30",
+          "definitions": 6,
+          "units": 0,
+          "entities": {
+            "INSERT": 3,
+            "TEXT": 89,
+            "LINE": 65,
+            "LWPOLYLINE": 11,
+            "HATCH": 8,
+            "REGION": 7
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 89
+          },
+          "flags": {},
+          "repeated": true
+        },
+        {
+          "name": "Non-limited Access (24\"x24\")/Greyhound - FTP-615A-25-dxf.dxf",
+          "sha256": "bb779e280e05d5a9b39318eaaeeb2d322ed7cd9af6cc7824e2daf39589e90afe",
+          "folderSize": "24x24",
+          "definitions": 6,
+          "units": 0,
+          "entities": {
+            "INSERT": 3,
+            "TEXT": 89,
+            "LINE": 65,
+            "LWPOLYLINE": 11,
+            "HATCH": 8,
+            "REGION": 7
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 89
+          },
+          "flags": {},
+          "repeated": true
+        }
+      ]
+    }
   ],
   [
     "Guide",
     "Location Reference (D10-5, FTP-609-25) TEM 2.28",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/location-reference-sign-(d10-5-ftp-609-25).zip?sfvrsn=4df4371_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "3ddbd25f77f4401bf44a40bbe2259a392acf574f3a895befe3a2ad625190af8f",
+      "bytes": 119552,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (18\"x60\")/Location Reference Sign (D10-5, FTP-609-25)-dxf.dxf",
+          "sha256": "4ed3b75d2064a085edbce27bab3a701dee736395a914f5ac1f3863e3c8156a0c",
+          "folderSize": "18x60",
+          "definitions": 6,
+          "units": 0,
+          "entities": {
+            "INSERT": 3,
+            "TEXT": 244,
+            "LINE": 215,
+            "LWPOLYLINE": 3,
+            "HATCH": 4
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 229,
+            "Style-Highway B 2K": 7,
+            "Style-Highway C 2K": 6,
+            "Style-Highway D 2K": 2
+          },
+          "flags": {},
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Recreational and Cultural",
     "Wildlife Viewing (RS-076)",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/recreational-and-cultural/wildlife-viewing-sign-(rs-076).zip?sfvrsn=17230c33_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "07eb4f9d7206759e14822cbc68bfaec5c1bea76eaf01a7a5b9132c65488bbd68",
+      "bytes": 113464,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "Limited Access (30\"x30\")/rs-076_30x30-dxf.dxf",
+          "sha256": "d249e51e71eb5aee1bd5cddd2787a46de1a5a2613391f16d8f28d21c3e5f0fe5",
+          "folderSize": "30x30",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "LINE": 42,
+            "POLYLINE": 13,
+            "TEXT": 11
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 11
+          },
+          "flags": {
+            "open": 13
+          },
+          "repeated": false
+        },
+        {
+          "name": "Non-limited Access (24\"x24\")/rs-076_24x24-dxf.dxf",
+          "sha256": "09babb14b86e6285935af19484c482495266d2109e8624352f9c88d94272662e",
+          "folderSize": "24x24",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "LINE": 66,
+            "POLYLINE": 13,
+            "TEXT": 11
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 11
+          },
+          "flags": {
+            "open": 13
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Recreational and Cultural",
     "Birding Trail TEM 2.33",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/recreational-and-cultural/birding-trail-sign.zip?sfvrsn=cc2d47fa_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "d6a4c75bbc30ec17c172463fd7f64d625503501b5018f16c290f0dc0121e7f33",
+      "bytes": 278974,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Non-limited Access (24\"x24\")/birding_trail-dxf.dxf",
+          "sha256": "1a01130bee6e11413ea2223948189dacb535bf0f593aa429689a5726a627b04c",
+          "folderSize": "24x24",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 122,
+            "LINE": 1053,
+            "POLYLINE": 263
+          },
+          "styles": {},
+          "flags": {
+            "open": 263
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Miscellaneous",
     "Share-A-Ride (FTP-421-25, FTP-421A-25, FTP-421B-25)",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/misc/share-a-ride-sign-(ftp-421-25-ftp-421a-25-ftp-421b-25).zip?sfvrsn=ba9bf6c7_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "12bde75e087cc94df1d34fa2377e5696a94a4cd0484c35ddb3064f91daa5464c",
+      "bytes": 832872,
+      "formats": {
+        "DGN": 2,
+        "DXF": 2,
+        "PDF": 2,
+        "SGN": 2
+      },
+      "dxfs": [
+        {
+          "name": "LimitedAccess72x42/share_a_ride_lim-dxf.dxf",
+          "sha256": "2dca3707cb95202fe64de6ca0a25bbdc5d941acf9edfa45567fe36a296609438",
+          "folderSize": "72x42",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 454,
+            "LINE": 187
+          },
+          "styles": {},
+          "flags": {
+            "open": 454
+          },
+          "repeated": true
+        },
+        {
+          "name": "Non-limitedAccess36x30/share_a_ride_nlim-dxf.dxf",
+          "sha256": "2dca3707cb95202fe64de6ca0a25bbdc5d941acf9edfa45567fe36a296609438",
+          "folderSize": "36x30",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 454,
+            "LINE": 187
+          },
+          "styles": {},
+          "flags": {
+            "open": 454
+          },
+          "repeated": true
+        }
+      ]
+    }
   ],
   [
     "Miscellaneous",
     "Memorial Roadway Designation (FTP-800-25, FTP-800A-25) TEM 2.35",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/misc/memorial-roadway-designation-sign-(ftp-800-25-ftp-800a-25).zip?sfvrsn=d111e92_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "c0afbb7e6e5feebde0fc52609434a149c01a00a28446e61a593ad77ea1cb33f7",
+      "bytes": 76567,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "LimitedandNon-limitedAccess54x24/memorial_rdwy_desig-dxf.dxf",
+          "sha256": "9566beb04895ab86bf73aff22b2cda0668bddc7e988d7a6eaa54740975e34fbc",
+          "folderSize": "54x24",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 12,
+            "POLYLINE": 12,
+            "TEXT": 97,
+            "LINE": 177
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 36,
+            "HIGHWAYBPLUS": 20,
+            "HIGHWAYCPLUS": 41
+          },
+          "flags": {
+            "open": 12
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Miscellaneous",
     "Adopt-A-Highway (FTP-801-25)",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/misc/adopt-a-highway-sign-(ftp-801-25).zip?sfvrsn=37db147b_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "ac4c904ecbdf2536f28ff4c2d142f90cd47b04d43794c3844860b717ac26635b",
+      "bytes": 590431,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "_LimitedandNon-limitedAccess48x30/ftp-42-04-dxf.dxf",
+          "sha256": "7bad56a30978d0ea62fe4cd122b71fc0e330fb1e700ed539bd3e011d91633a72",
+          "folderSize": "48x30",
+          "definitions": 10,
+          "units": 0,
+          "entities": {
+            "TEXT": 539,
+            "LINE": 380,
+            "INSERT": 7,
+            "LWPOLYLINE": 60,
+            "HATCH": 62,
+            "SPLINE": 1,
+            "ARC": 4
+          },
+          "styles": {
+            "Style-Highway SignCAD Plus": 478,
+            "Style-Highway E Mod 2K": 46,
+            "Style-Highway C 2K": 15
+          },
+          "flags": {
+            "open": 2,
+            "boundary": 3
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Miscellaneous",
     "Scenic Highway (FTP-802-25, FTP-802A-25) TEM 2.34",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/misc/scenic-highway-sign-(ftp-802-25-ftp-802a-25).zip?sfvrsn=4a9cb16f_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "1dff3e69dd709e7e1a8c9ac3dab92df3d85b9e90d91c64550ddc721360fda2ce",
+      "bytes": 4744516,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "Non-limitedAccess38x26.75/scenic_highway-dxf.dxf",
+          "sha256": "b5ff01ad9278d14ce4fd7530fee174e645e5da71b14317004270caeab9fa0bd1",
+          "folderSize": "38x26.75",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "LINE": 4,
+            "POLYLINE": 598
+          },
+          "styles": {},
+          "flags": {
+            "open": 598
+          },
+          "repeated": false
+        }
+      ]
+    }
   ],
   [
     "Miscellaneous",
     "Noise Barrier Fire-Access Opening-Fire Hydrant TEM 4.3.4",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/misc/noise-barrier-fire-access-opening---fire-hydrant-sign.zip?sfvrsn=ebed973c_1&Status=Master",
-    1
+    1,
+    {
+      "sha256": "2105f4d289ab9e4e27a28a2db047e52b8a6998ff84b1ba0d3765322916f8eac9",
+      "bytes": 85470,
+      "formats": {
+        "DGN": 1,
+        "DXF": 1,
+        "PDF": 1,
+        "SGN": 1
+      },
+      "dxfs": [
+        {
+          "name": "LimitedandNon-LimitedAccess18X24/fire-hydr-dxf.dxf",
+          "sha256": "ed96bf44356dee7736941ebe2a987ae7bf86c668bf2b0baee1c54fe53d736246",
+          "folderSize": "18x24",
+          "definitions": 2,
+          "units": null,
+          "entities": {
+            "ARC": 24,
+            "POLYLINE": 25,
+            "TEXT": 30,
+            "LINE": 102
+          },
+          "styles": {
+            "HIGHWAYSIGNCADPLUS": 21,
+            "HIGHWAYC2K": 9
+          },
+          "flags": {
+            "open": 25
+          },
+          "repeated": false
+        }
+      ]
+    }
   ]
 ]

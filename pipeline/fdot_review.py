@@ -79,6 +79,10 @@ def audit(browser):
             result = inspect_package(url)
         except (OSError, ValueError, zipfile.BadZipFile) as exc:
             return ['HELD', type(exc).__name__]
+        assert result[0] == row[4]['sha256'], 'review changed FDOT archive'
+        assert [x[1] for x in result[3]] == [x['sha256'] for x in row[4]['dxfs']]
+        for (_, _, screen), expected in zip(result[3], row[4]['dxfs']):
+            assert screen == [expected[k] for k in ('definitions','units','entities','styles','flags')]
         return result
     with ThreadPoolExecutor(max_workers=3) as workers:
         for index, result in enumerate(workers.map(check, records)):

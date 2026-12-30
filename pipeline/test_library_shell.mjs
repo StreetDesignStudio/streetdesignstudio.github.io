@@ -270,6 +270,21 @@ try{
       assert.equal(await drawings.locator('[data-list] a[href*=".zip?"]').count(),2);
       await drawings.locator('[data-code]').fill('FTP-005A-25');
       assert.match(await resultText(),/Standard Safety Belt/);
+      assert.match(await resultText(),/36x48/);
+      await drawings.locator('[data-code]').fill('FTP-615A-25');
+      assert.match(await resultText(),/Identical DXF bytes/);
+      await drawings.locator('[data-code]').fill('R10-15a');
+      assert.match(await resultText(),/Left Turn/);
+      assert.match(await resultText(),/Right Turn/);
+      const packages=JSON.parse(readFileSync('public/js/florida-sign-packages.json','utf8'));
+      const files=packages.flatMap(row=>row[4].dxfs);
+      assert.equal(packages.length,50);
+      assert.equal(files.length,77);
+      assert.equal(new Set(files.map(x=>x.sha256)).size,75);
+      for(const file of files){
+        assert.equal(file.repeated,files.filter(f=>f.sha256===file.sha256).length>1);
+        assert(Object.keys(file.entities).some(e=>!['HATCH','MTEXT','POLYLINE','LWPOLYLINE'].includes(e)));
+      }
       await drawings.locator('[data-kind]').selectOption('');
       await drawings.locator('[data-code]').fill('802-002');
       assert.match(await resultText(),/listed size 30 in/);

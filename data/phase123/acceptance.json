@@ -827,6 +827,11 @@
       "packageReview": {
         "source": "https://fdot.gov/traffic/trafficservices/sign_library/highway-sign-library",
         "records": 50,
+        "dxfs": 77,
+        "distinctDxfHashes": 75,
+        "definitions": 483,
+        "graphics": 90423,
+        "held": 77,
         "index": "public/js/florida-sign-packages.json",
         "review": "Distinguish FDOT regulatory ZIP files from sign shop commodities. FTP-037-25 is listed in two packages. No equivalence, release or rights approval."
       }
