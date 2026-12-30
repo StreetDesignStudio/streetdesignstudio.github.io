@@ -2426,6 +2426,19 @@
     }).concat(provisions[area]||[])]);
   }
   // Negative evidence only. A summary never proves recursive entity or font compliance.
+  function issuerAsset(r){
+    if(r.category==='Sign package'&&r.packageUrl&&r.agency==='FDOT')
+      return {format:'FDOT package (ZIP)',url:r.packageUrl};
+    if(r.category!=='Sign drawing')return null;
+    if(r.agency==='ADOT'&&r.cadSource?.startsWith('https://apps.azdot.gov/files/traffic/moas/sgn/')&&r.cadSource.endsWith('.sgn'))
+      return {format:'SignCAD (SGN)',url:r.cadSource,warnings:['Automated download failed. Try the ADOT index if this link is unavailable.']};
+    const c=r.cad;
+    if(c&&!c.sds&&c.format==='DWG'&&c.url?.startsWith('https://')){
+      const units=({1:'inches',2:'feet',4:'millimeters',6:'meters'})[c.insunits]||'unspecified units';
+      return {format:'DWG',url:c.url,units,version:c.version,warnings:inspection(r).flatMap(f=>f.warnings)};
+    }
+    return null;
+  }
   function inspection(r){
     const reports=[];
     for(const file of [r.cad,...r.members||[]]){
@@ -3142,6 +3155,77 @@
     })().catch(e=>{detailSets.delete(area);throw e}));
     return detailSets.get(area);
   }
+  // A sign schedule identifies the exact issuer record. It cannot supply a CAD face.
+  function scheduleOptions(row){
+    const r=row.r;
+    if(!r.code||row.inactive||r.superseded||!row.source?.startsWith('https://')||
+       !/^Sign (drawing|specification|use|provision)$/.test(r.category))return null;
+    const codes=[...new Set(row.codes.filter(c=>c!==r.previousCode&&c!==r.commodity))];
+    if(!codes.length)return null;
+    const sizes=[...new Set(r.sizes||[])];
+    if(!sizes.length&&r.schedule?.tables?.length===1){
+      const table=r.schedule.tables[0];
+      for(const [i,values] of table.values.entries()){
+        sizes.push('Row '+(i+1)+' · '+table.columns.map((letter,j)=>letter+'='+values[j]).join(' '));
+      }
+    }
+    return {codes,sizes:sizes.length?sizes:['Check drawing']};
+  }
+  function codesNotice(selection,size){
+    if(size.startsWith('Row '))return 'Lettered dimensions. Check the drawing key, size and applicable variant.';
+    if(size==='Check drawing')return 'Size pending issuer review';
+    if(selection.codes.length>1)return 'Sheet dimensions in inches. Confirm applicability to the selected code.';
+    return 'Listed dimensions in inches. Design review required';
+  }
+  function scheduleLine(row,code,size){
+    const selection=scheduleOptions(row);
+    if(!selection?.codes.includes(code)||!selection.sizes.includes(size))throw Error('Choose a listed code and size.');
+    const r=row.r;
+    return {area:row.area,issuer:r.agency,code,size,title:r.title,record:r.category,
+      printed:r.code,edition:r.edition||'',sheet:r.sheet||'',page:String(r.page||''),
+      source:row.source,detail:r.detail||'',warning:[row.warning,...row.asset?.warnings||[]].filter(Boolean).join(' · '),file:row.asset?.url||'',
+      fileType:row.asset?.format||'',status:codesNotice(selection,size)};
+  }
+  window.SDSSignSchedule={
+    options:scheduleOptions,line:scheduleLine,
+    csv(entries){
+      const field=value=>{
+        const raw=String(value??'').replace(/[\u0000-\u001f]/g,' ');
+        return '"'+(/^\s*[=+@-]/.test(raw)?"'":'')+raw.replaceAll('"','""')+'"';
+      };
+      const keys=['area','issuer','code','size','qty','title','record','printed','edition','sheet','page','source','detail','warning','fileType','file','status'];
+      return [keys,...entries.map(({line,qty})=>keys.map(k=>k==='qty'?qty:line[k]))]
+        .map(row=>row.map(field).join(',')).join('\r\n')+'\r\n';
+    },
+    async verify(data,entries){
+      if(!entries.length)throw Error('Add a sign first.');
+      const areas=[...new Set(entries.map(e=>e.line.area))];
+      const review=new Map();
+      for(const area of areas){
+        if(!Object.hasOwn(data.names,area))throw Error('Invalid area.');
+        const reply=await window.SDSFindDetails(data,area,'',true);
+        if(reply.missing.length)throw Error('Could not verify '+area+'. Retry before export.');
+        const index=new Map();
+        for(const {row} of reply.hits){
+          if(!index.has(row.source))index.set(row.source,[]);
+          index.get(row.source).push(row);
+        }
+        review.set(area,index);
+      }
+      const used=new Set();
+      for(const {line,qty} of entries){
+        const key=JSON.stringify(line);
+        if(!Number.isInteger(qty)||qty<1||qty>9999||used.has(key))throw Error('Check quantities and duplicate entries.');
+        used.add(key);
+        const current=(review.get(line.area).get(line.source)||[]).filter(row=>{
+          const choices=scheduleOptions(row);
+          return choices?.codes.includes(line.code)&&choices.sizes.includes(line.size)&&
+            JSON.stringify(scheduleLine(row,line.code,line.size))===key;
+        });
+        if(current.length!==1)throw Error('Review '+line.area+' '+line.code+'. Its source changed or is ambiguous. Remove and reselect it.');
+      }
+    }
+  };
   window.SDSFindDetails=async(data,area,value,signsOnly=false)=>{
     const states=Object.keys(data.names).filter(s=>!area||area===s);
     if(!states.length)throw Error('Unsupported area');
@@ -3150,6 +3234,9 @@
     const records=parts.flatMap(part=>part.value||[]);
     const dcOffline=states.includes('DC')&&!records.some(row=>row.r.liveOnly);
     if(dcOffline)detailSets.delete('DC');
+    for(const row of records){
+      if(!Object.hasOwn(row,'asset'))row.asset=issuerAsset(row.r);
+    }
     const selected=signsOnly?records.filter(({r})=>/^Sign (drawing|specification|use|package|provision)$/.test(r.category)):records;
     const hits=signsOnly&&!value.trim()?selected.map(row=>({row,score:0})):detailMatches(selected,value);
     return {hits,missing,total:selected.length,notice:dcOffline?dcUnavailable:''};

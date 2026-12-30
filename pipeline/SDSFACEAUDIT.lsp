@@ -1,0 +1,126 @@
+;;; SDSFACEAUDIT v1.0 - read-only sign DWG inventory, AutoCAD for Windows 2021+
+;;; v1.0 CHANGE: traverse all block records, including unused and hidden content.
+;;; Writes UTF-8 tab-separated evidence beside a saved drawing. No drawing edits.
+;;; No UCS transformation: coordinates in this report are the stored DXF values.
+(vl-load-com)
+
+(defun sdsfa:row (out cells / cell msg)
+  (setq msg "")
+  (foreach cell cells
+    (if (not (eq (type cell) 'STR)) (setq cell (vl-princ-to-string cell)))
+    (if (or (vl-string-search "\t" cell) (vl-string-search "\n" cell) (vl-string-search "\r" cell))
+      (setq cell "!INVALID!"))
+    (setq msg (strcat msg (if (= msg "") "" "\t") cell)))
+  (write-line msg out))
+
+(defun sdsfa:get (num data fallback / pair)
+  (if (setq pair (assoc num data)) (cdr pair) fallback))
+
+(defun sdsfa:hatch (data / tail left row loops count ok)
+  (setq tail (member (assoc 91 data) data) loops (cdar tail)
+        left loops tail (cdr tail) ok (and (numberp loops) (> loops 0)))
+  (while (and ok (> left 0))
+    (setq row (assoc 92 tail) tail (cdr (member row tail)))
+    (setq ok (and row (= 2 (logand 2 (cdr row)))
+                  (= (caar tail) 72) (= (caadr tail) 73) (= (cdadr tail) 1)))
+    (if ok
+      (progn
+        (setq tail (cddr tail) count (cdar tail))
+        (setq ok (and (= 93 (caar tail)) (>= count 2)))
+        (setq tail (cdr tail))
+        (while (and ok (> count 0))
+          (setq ok (= 10 (caar tail)) tail (cdr tail))
+          (if (= (caar tail) 42) (setq tail (cdr tail)))
+          (setq count (1- count)))))
+    (setq left (1- left)))
+  (if (and ok (not (assoc 92 tail))) loops -1))
+
+(defun sdsfa:entity (out obj / data kind handle layer name flags test font txt style)
+  (setq data (entget (vlax-vla-object->ename obj))
+        kind (sdsfa:get 0 data "!INVALID!")
+        handle (vla-get-Handle obj)
+        name (sdsfa:get 8 data "!INVALID!")
+        layer (tblsearch "LAYER" name)
+        flags (sdsfa:get 70 data 0)
+        test -1 font "-" txt "-")
+  (cond
+    ((= kind "HATCH") (setq test (sdsfa:hatch data)))
+    ((member kind '("LWPOLYLINE" "POLYLINE"))
+     (if (and (= 1 (logand 1 flags))
+              (= 0 (logand 126 flags))
+              (or (= kind "POLYLINE") (>= (sdsfa:get 90 data 0) 2)))
+       (setq test 1)))
+    ((= kind "MTEXT")
+     (setq style (tblsearch "STYLE" (sdsfa:get 7 data "STANDARD"))
+           font (sdsfa:get 3 style "!INVALID!")
+           txt (vla-get-TextString obj))
+     (if (and style (/= font "") (= (sdsfa:get 4 style "") "")
+              (not (vl-string-search "\\F" (strcase txt))))
+       (setq test 1))))
+  (sdsfa:row out (list "G" handle kind name test
+    (if (and layer (> (sdsfa:get 62 layer -1) 0)
+             (= 0 (logand 1 (sdsfa:get 70 layer 1)))
+             (= 0 (sdsfa:get 60 data 0))
+             (= :vlax-true (vla-get-Visible obj))) 1 0)
+    (sdsfa:get 370 data -1) (sdsfa:get 62 data 256) (sdsfa:get 420 data "-")
+    font txt)))
+
+(defun sdsfa:block (out blk / kind obj err qty)
+  (setq qty 0 kind (if (= :vlax-true (vla-get-IsLayout blk))
+    (if (= :vlax-true (vla-get-ModelType (vla-get-Layout blk))) "model" "paper")
+    "definition"))
+  (sdsfa:row out (list "S" kind (vla-get-Name blk) (vla-get-Count blk)
+    (if (= :vlax-true (vla-get-IsXRef blk)) 1 0)))
+  (vlax-for obj blk
+    (setq err (vl-catch-all-apply 'sdsfa:entity (list out obj)))
+    (if (vl-catch-all-error-p err) (sdsfa:row out (list "ERROR" (vl-catch-all-error-message err))))
+    (setq qty (1+ qty)))
+  qty)
+
+(defun c:SDSFACEAUDIT (/ *error* doc blocks out path attempt blk err qty check lastrow footer)
+  (defun *error* (msg)
+    (if out (progn (close out) (setq out nil)))
+    (if (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*"))
+      (princ (strcat "\nIncomplete audit: " msg)))
+    (princ))
+  (cond
+    ((or (= 0 (getvar "DWGTITLED")) (/= 0 (getvar "DBMOD")))
+     (princ "\nOpen a saved, unmodified drawing before capture."))
+    ((/= (getvar "TILEMODE") 1) (princ "\nOpen the saved file in model space."))
+    (T
+     (setq doc (vla-get-ActiveDocument (vlax-get-acad-object))
+           blocks (vla-get-Blocks doc)
+           path (strcat (getvar "DWGPREFIX") (getvar "DWGNAME") ".sds.tsv")
+           qty 0)
+     (if (findfile path)
+       (princ "\nReport exists. Archive it before capturing again.")
+       (progn
+         (setq attempt (vl-catch-all-apply 'open (list path "w" "utf8")))
+         (if (or (vl-catch-all-error-p attempt) (not attempt))
+           (princ "\nCannot open a new UTF-8 report.")
+           (progn
+             (setq out attempt)
+             (sdsfa:row out (list "SDS1" (getvar "DWGNAME") (getvar "ACADVER")
+               (getvar "INSUNITS") (if (equal (getvar "INSBASE") '(0.0 0.0 0.0) 1e-9) 1 0)
+               (vla-get-Count blocks)))
+             (vlax-for blk blocks
+               (setq err (vl-catch-all-apply 'sdsfa:block (list out blk)))
+               (if (vl-catch-all-error-p err)
+                 (sdsfa:row out (list "ERROR" (vl-catch-all-error-message err)))
+                 (setq qty (+ qty err))))
+             (setq footer (strcat "END\t" (itoa qty)))
+             (write-line footer out)
+             (close out)
+             (setq out nil out (open path "r" "utf8"))
+             (if out
+               (progn
+                 (while (setq check (read-line out)) (setq lastrow check))
+                 (close out)
+                 (setq out nil)))
+             (if (equal lastrow footer)
+               (princ (strcat "\nCaptured " (itoa qty) " graphics for review. No approval. " path))
+               (princ "\nIncomplete report. Quarantine this file."))))))))
+  (princ))
+
+(princ "\nSDSFACEAUDIT v1.0 loaded. Type SDSFACEAUDIT for a read-only inventory.")
+(princ)

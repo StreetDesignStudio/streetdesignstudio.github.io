@@ -557,6 +557,11 @@
         "scope": "Group candidate outline and paint matches after one common translation and scale. Preserve orientation, dimensions, curves and draw order. No use of identifiers to decide shape equality.",
         "remaining": "Inspect issuer artwork, symbols, legend metrics, design exceptions, dates, units, CAD and rights before sharing any block.",
         "approvedAliases": 0
+      },
+      "schedule": {
+        "source": "public/js/issuer-drawings.js",
+        "test": "pipeline/test_library_shell.mjs",
+        "review": "Exact issuer, designation, sheet, revision, size and source. Recheck before CSV. Draft requests are ineligible for geometry or DWG export."
       }
     },
     "SITE12": {
@@ -776,6 +781,11 @@
         "scope": "OM3-R, OM3-C and OM3-L. 6 × 18 and 12 × 36 in. Closed contours, explicit black and yellow color category. No Texas substitution.",
         "nativeChecks": 0,
         "hold": "Endpoint measurements are diagnostic. Independent insertion, save, reopening, plot, measured overlay, color and rights review required."
+      },
+      "nativeHandoff": {
+        "guide": "pipeline/native_sign_review.md",
+        "audit": "pipeline/SDSFACEAUDIT.lsp",
+        "status": "Quarantine only. Native review outstanding."
       }
     },
     "SITE13": {
@@ -1523,6 +1533,11 @@
         "code": "T-655",
         "scope": "Private streets in new subdivisions. Developer installs, neighborhood association maintains. Public street signs use separate procedures.",
         "remaining": "Locate original drawing, lettering, variants, dates, rights and native output."
+      },
+      "signCadProbe": {
+        "rows": 251,
+        "review": "pipeline/arizona_sign_review.py",
+        "scope": "Issuer originals only. Check SGN format, lettering, dimensions and redistribution separately."
       }
     },
     "AZ05": {

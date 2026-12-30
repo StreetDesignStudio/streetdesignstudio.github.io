@@ -389,9 +389,121 @@
   }
   // One cart for the page: a sidebar that opens when the pointer reaches the
   // cart button or the tab on the right edge, and stays open after a click.
+  // Keep unresolved sign requests out of native legend selection and file export.
+  function issuerSchedule(dialog){
+    const key='sds-issuer-schedule-v1';
+    let entries=[],readable=true,stored='',version=0;
+    const node=(tag,label)=>{const el=document.createElement(tag);if(label)el.textContent=label;return el};
+    const button=(text,fn)=>{const b=node('button',text);b.type='button';b.onclick=fn;return b};
+    const pack=node('details'),summary=node('summary'),list=node('ol'),notice=node('div');
+    const message='Quantity schedule for review. No sign artwork or DWGs are included.';
+    const save=button('Save schedule CSV',exportRows);
+    pack.id='issuer-schedule';notice.setAttribute('role','status');
+    pack.append(summary,node('p',message),list,save,notice);
+    const body=dialog.querySelector('.cart-body');
+    if(body)body.before(pack);else dialog.append(pack);
+    const css=node('style');
+    css.textContent='#issuer-schedule{flex:none;max-height:45vh;padding:10px 15px;overflow:auto;border-bottom:1px solid #abc4bf;background:#edf7f4;color:#123937;overflow-wrap:anywhere;font:14px/1.45 Arial,sans-serif}#issuer-schedule[hidden]{display:none!important}#issuer-schedule summary{font-weight:700;cursor:pointer}#issuer-schedule :is(ol,p){margin:7px 0;padding:0}#issuer-schedule li{display:grid;gap:3px;padding:9px 0;border-top:1px solid #b5cdc6}#issuer-schedule button,#issuer-schedule input{padding:6px;border-radius:6px;background:white;color:#104943;border:1px solid #62928b;min-height:36px;font:inherit}#issuer-schedule button{cursor:pointer}#issuer-schedule button:hover{background:#00584f;color:white}#issuer-schedule input{width:78px;margin:0 8px}#issuer-schedule :focus-visible{outline:3px solid #007067;outline-offset:2px}#detail-search .df-line select{max-width:100%;min-width:0;height:37px;border-radius:6px;padding:0 5px;background:white;color:#173837;border:1px solid #799f98;font:inherit}';
+    document.head.append(css);
+    function read(){
+      try{
+        stored=localStorage.getItem(key)||'[]';
+        const rows=JSON.parse(stored);
+        if(!Array.isArray(rows)||!rows.every(x=>x?.line&&typeof x.line.code==='string'&&
+          Object.hasOwn(projectData.names,x.line.area)&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=9999))
+          throw Error('invalid stored rows');
+        entries=rows;readable=true;
+      }catch{entries=[];readable=false}
+      version++;render();
+    }
+    function update(next){
+      if(!readable)throw Error('Schedule storage unavailable. Existing data has been preserved.');
+      if((localStorage.getItem(key)||'[]')!==stored){read();throw Error('The schedule changed in another tab. Check it and retry.')}
+      const value=JSON.stringify(next);
+      localStorage.setItem(key,value);
+      entries=next;stored=value;version++;render();
+    }
+    function render(){
+      save.disabled=!entries.length;
+      pack.hidden=!entries.length&&readable;
+      summary.textContent=readable?'Issuer schedule · '+entries.length:'Schedule unavailable';
+      notice.textContent=readable?'':'Could not read your saved schedule. No changes were made.';
+      list.replaceChildren();
+      entries.forEach(({line:r,qty},i)=>{
+        const li=node('li'),controls=node('div'),field=node('input'),label=node('label','Qty ');
+        field.type='number';field.min='1';field.max='9999';field.step='1';field.value=qty;
+        field.setAttribute('aria-label','Quantity for '+r.area+' '+r.code+' '+r.size);
+        field.onchange=()=>{
+          if(!field.value||!field.checkValidity()){field.value=qty;notice.textContent='Use a whole quantity from 1 to 9999.';return}
+          try{update(entries.map((x,j)=>i===j?{line:x.line,qty:Number(field.value)}:x))}
+          catch(error){field.value=qty;notice.textContent=error.message}
+        };
+        label.append(field);
+        const remove=button('Remove',()=>{
+          try{update(entries.filter((_,j)=>i!==j))}catch(error){notice.textContent=error.message}
+        });
+        remove.setAttribute('aria-label','Remove '+r.area+' '+r.code+' '+r.size);
+        controls.append(label,remove);
+        li.append(node('strong',[r.area,r.issuer,r.code,r.size==='Check drawing'||r.size.startsWith('Row ')?r.size:r.size+' in'].join(' · ')),
+          node('span',[r.title,r.sheet,r.edition,r.page?'p. '+r.page:''].filter(Boolean).join(' · ')));
+        if(r.warning)li.append(node('small',r.warning));
+        li.append(controls);list.append(li);
+      });
+    }
+    async function exportRows(){
+      const before=version;
+      save.disabled=true;
+      try{
+        await loadDetails();
+        await window.SDSSignSchedule.verify(projectData,entries);
+        if(before!==version||(localStorage.getItem(key)||'[]')!==stored)throw Error('Schedule changed. Review it before saving.');
+        const url=URL.createObjectURL(new Blob(['\ufeff',window.SDSSignSchedule.csv(entries)],{type:'text/csv;charset=utf-8'}));
+        const a=node('a');a.href=url;a.download='SDS-issuer-schedule.csv';a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+        notice.textContent='Saved '+entries.length+' review rows. Confirm the current edition and dimensions.';
+      }catch(error){notice.textContent=error.message}
+      finally{save.disabled=!entries.length}
+    }
+    function controls(item,row,sizeFilter){
+      const api=window.SDSSignSchedule,choices=api?.options(row);
+      if(!choices)return;
+      const bar=node('div'),state=node('span');
+      bar.className='df-tools df-line';state.setAttribute('role','status');
+      function picker(values,label,preferred){
+        const select=node('select');
+        select.setAttribute('aria-label',label+' for '+row.r.code);
+        if(values.length>1)select.add(new Option('Choose '+label.toLowerCase(),''));
+        for(const v of values)select.add(new Option(v,v));
+        if(values.includes(preferred))select.value=preferred;
+        if(values.length>1)bar.append(select);
+        select.onchange=()=>{state.textContent=''};
+        return select;
+      }
+      const code=picker(choices.codes,'Code'),size=picker(choices.sizes,'Size',sizeFilter);
+      const add=button('Add to schedule',()=>{
+        try{
+          const line=api.line(row,code.value,size.value);
+          const i=entries.findIndex(entry=>JSON.stringify(entry.line)===JSON.stringify(line));
+          if(i!==-1){state.textContent='Already in cart. Change quantity there.';return}
+          update([...entries,{line,qty:1}]);pack.open=true;
+          state.textContent=line.area+' '+line.code+' added to cart.';
+        }catch(error){state.textContent=error.message}
+      });
+      if(choices.sizes.length===1&&size.value==='Check drawing')bar.append(node('small','Confirm size from drawing'));
+      if(size.value.startsWith('Row ')&&choices.sizes.length===1)bar.append(node('small',size.value));
+      bar.append(add,state);item.append(bar);
+    }
+    read();
+    if(entries.length)pack.open=true;
+    addEventListener('storage',event=>{if(!event.key||event.key===key)read()});
+    addEventListener('pageshow',event=>{if(event.persisted)read()});
+    return {controls,count:()=>entries.length};
+  }
+  let schedule;
   function cartRail(){
     const button=$('.lib-cart'),label=button.querySelector('b');
     const signDialog=$('dialog[data-cart-dialog]');
+    if(signDialog)schedule=issuerSchedule(signDialog);
     const blocks=()=>$('#block-cart'),launcher=()=>$('.bc-launch');
     const useSigns=()=>signDialog&&(path.startsWith('/signs/')||!blocks());
     const panel=()=>useSigns()?signDialog:blocks();
@@ -412,7 +524,7 @@
       let signs=0,items=0;
       try{signs=new Set(JSON.parse(localStorage.getItem('sss-sign-legends-v2')||'[]').flatMap(g=>g.records.map(r=>typeof r==='string'?r:r.id))).size;}catch{}
       try{items=(JSON.parse(localStorage.getItem('sss-block-cart-v1')||'{}').items||[]).length;}catch{}
-      const total=signs+items;
+      const total=signs+items+(schedule?.count()||0);
       for(const node of [label,tab.querySelector('b')])node.textContent=total;
       button.toggleAttribute('data-empty',!total);tab.toggleAttribute('data-empty',!total);
       const float=launcher();
@@ -2234,7 +2346,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=7e18943986cd';
+      script.src='/js/issuer-drawings.js?v=2b4043fadc93';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2251,7 +2363,7 @@
     css.textContent='#detail-search{font:400 15px/1.5 "Albert Sans",Arial,sans-serif;color:#173837;overflow-wrap:anywhere;min-width:0;margin:8px 0 18px}'+
       '#detail-search .df-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}'+
       '#detail-search button{display:inline-block;width:auto;min-height:36px;margin:0;padding:6px 12px;font-family:inherit;font-size:14px;font-weight:600;background:#fff;color:#06584f;border:1px solid #9ebcb5;border-radius:20px;cursor:pointer}'+
-      '#detail-search button:hover{background:#e4f3eb}#detail-search :focus-visible{outline:3px solid #007067;outline-offset:2px}'+
+      '#detail-search button:hover{background:#e4f3eb}#detail-search a.df-original:hover{background:#00322e!important;box-shadow:0 0 0 2px #00322e}#detail-search :focus-visible{outline:3px solid #007067;outline-offset:2px}'+
       '#detail-search .df-result{padding:15px 4px;display:grid;gap:5px;border-bottom:1px solid #bfd4ce}'+
       '#detail-search a{color:#005c51;text-decoration:underline;text-underline-offset:3px}#detail-search .df-main{font-size:18px;font-weight:750;line-height:1.28}'+
       '#detail-search .df-meta{font-size:13px;font-weight:650;color:#415f5b}#detail-search .df-note{color:#804112}'+
@@ -2338,6 +2450,18 @@
     };
     const agency=makeFilter('Filter results by agency','agency');
     const kind=makeFilter('Filter results by type','type');
+    const fileFilter=makeFilter('Filter by original file','file');
+    const sizeFilter=makeFilter('Filter by listed size in inches','size');
+    const sizeText=v=>v.replace('VARx','variable × ').replace(/(\d)x(?=\d)/,'$1 × ')+' in';
+    function choicesFor(field,rows,list,label){
+      const chosen=field.value,counts=new Map();
+      for(const {row} of rows)for(const key of new Set(list(row)))counts.set(key,(counts.get(key)||0)+1);
+      field.replaceChildren(new Option(label,''));
+      for(const [key,count] of [...counts].sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true})))
+        field.add(new Option((field===sizeFilter?sizeText(key):key)+' ('+count+')',key));
+      field.hidden=!counts.size;
+      if(counts.has(chosen))field.value=chosen;
+    }
     results.before(filters);
     const persist=path==='/engineering/';
     const start=persist?new URL(location.href).searchParams:null;
@@ -2364,10 +2488,14 @@
         const subset=all.filter(({row:{r}})=>!agency.value||r.agency===agency.value);
         options(kind,subset,'category','All types',kind.value||requestedKind);
         requestedKind='';
-        hits=subset.filter(({row:{r}})=>!kind.value||r.category===kind.value);
-        filters.hidden=all.length<=10||(kind.hidden&&agency.hidden);
+        const typed=subset.filter(({row:{r}})=>!kind.value||r.category===kind.value);
+        choicesFor(fileFilter,typed,row=>row.asset?[row.asset.format]:[],'All records · filter by file');
+        const files=typed.filter(({row})=>!fileFilter.value||row.asset?.format===fileFilter.value);
+        choicesFor(sizeFilter,files,row=>row.r.sizes||[],'All listed sizes');
+        hits=files.filter(({row})=>!sizeFilter.value||row.r.sizes?.includes(sizeFilter.value));
+        filters.hidden=(all.length<=10||(kind.hidden&&agency.hidden))&&(fileFilter.hidden&&sizeFilter.hidden||all.length<2);
         results.replaceChildren();shown=0;
-        status.textContent=all.length?((agency.value||kind.value)?hits.length+' of '+all.length:all.length)+' matching '+(all.length===1?'record':'records')+' · Open a title to see the source.':
+        status.textContent=all.length?((agency.value||kind.value||fileFilter.value||sizeFilter.value)?hits.length+' of '+all.length:all.length)+' matching '+(all.length===1?'record':'records')+' · Open a title to see the source.':
           'No matching detail. Try a shorter phrase or the drawing number.';
         if(signBrowse&&!reply.missing.length&&!all.length)status.textContent='No indexed sign for this search. Try a code or choose another jurisdiction.';
         if(reply.notice)status.textContent+=' '+reply.notice;
@@ -2378,7 +2506,7 @@
       requestedAgency='';
       if(all.length<=10)requestedKind='';
       agency.onchange=()=>{kind.value='';redraw()};
-      kind.onchange=redraw;
+      kind.onchange=fileFilter.onchange=sizeFilter.onchange=redraw;
       redraw();
     }
     function inspectResult(item,r){
@@ -2438,26 +2566,37 @@
     const render=()=>{
       const end=Math.min(shown+10,hits.length);
       for(;shown<end;shown++){
-        const {r,area,warning,inactive,source,codes,codeKeys}=hits[shown].row;
+        const {r,area,warning,inactive,source,codes,codeKeys,asset}=hits[shown].row;
         const item=node('div');item.className='df-result';item.style.gridTemplateColumns='minmax(0,1fr)';item.dataset.area=area;
         const label=[r.code,r.title].filter(Boolean).join(' · ');
         const meta=node('div',[r.agency,projectData.names[area],r.category,r.edition,
           r.sheet,r.page?'PDF p. '+r.page:''].filter(Boolean).join(' · '));meta.className='df-meta';
         const primary=source?link(label,source):node('strong',label);primary.className='df-main';
         item.append(meta,primary);
+        if(asset){
+          const file=link((asset.format==='SignCAD (SGN)'?'Try ADOT ':'Open original ')+asset.format,asset.url);
+          file.className='df-original';
+          file.style.cssText='justify-self:start;display:inline-block;padding:8px 12px;border-radius:7px;color:white;background:#00584f;font-weight:700';
+          item.append(file);
+          const note=node('div',[asset.version,asset.units,...asset.warnings||[],
+            'Issuer file. Check applicability, native compatibility and rights before use.'].filter(Boolean).join(' · '));
+          note.className='df-note';item.append(note);
+        }
+        if(r.sizes?.length)item.append(node('div','Listed dimensions · '+[...new Set(r.sizes)].map(sizeText).join(' / ')));
         if(r.detail)item.append(node('div',r.detail));
         inspectResult(item,r);
         if(warning||inactive){const alert=node('div',warning||'Historical record. Confirm the applicable revision.');alert.className='df-note';item.append(alert)}
         const links=node('div');links.className='df-tools';
         if(r.sourceUrl&&r.sourceUrl!==source&&/^https:\/\//.test(r.sourceUrl))links.append(link('Agency index',r.sourceUrl));
         if(r.chapter)links.append(link('Dimension source',r.chapter));
-        for(const extra of r.sourceLinks||[])if(/^https:\/\//.test(extra.url))links.append(link(extra.label,extra.url));
+        for(const extra of r.sourceLinks||[])if(extra.url!==asset?.url&&/^https:\/\//.test(extra.url))links.append(link(extra.label,extra.url));
         const exact=codes[codeKeys.indexOf(q.value.toLowerCase().replace(/[^a-z0-9]/g,''))];
         if((exact||r.commodity||codes.length===1)&&r.code&&['Sign drawing','Commodity','Archive member'].includes(r.category)){
           const query=new URLSearchParams({area,drawingArea:area,drawingCode:exact||r.commodity||codes[0]});
           links.append(link('View sizes and revisions','/signs/cad/?'+query+'#pj-drawings'));
         }
         if(links.childElementCount)item.append(links);
+        if(signBrowse&&schedule)schedule.controls(item,hits[shown].row,sizeFilter.value);
         results.append(item);
       }
       more.hidden=shown===hits.length;
@@ -2466,7 +2605,7 @@
     function update(){
       const id=++epoch,term=q.value.trim(),area=state.value;
       baseline.replaceChildren();suggest(area);clearTimeout(timer);more.hidden=true;results.replaceChildren();actions.replaceChildren();status.textContent='';
-      hits=[];shown=0;filters.hidden=true;agency.replaceChildren();kind.replaceChildren();
+      hits=[];shown=0;filters.hidden=true;agency.replaceChildren();kind.replaceChildren();fileFilter.replaceChildren();sizeFilter.replaceChildren();
       if(id>1||!term){requestedAgency=requestedKind='';rememberFilters()}
       if(!term&&!(signBrowse&&area))return;
       const compare=button(actions,'Check federal signs',async()=>{
