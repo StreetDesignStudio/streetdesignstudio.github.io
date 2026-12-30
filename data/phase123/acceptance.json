@@ -280,7 +280,56 @@
         "rows": 1060,
         "codes": 1059,
         "discontinued": 27,
-        "scope": "FHWA phased release status register. Never assign to a local sign. Reconcile earlier SHS editions, pages, active variants, drawings and rights separately."
+        "scope": "FHWA phased release status register. Never assign to a local sign. Reconcile earlier SHS editions, pages, active variants, drawings and rights separately.",
+        "pageReview": {
+          "test": "pipeline/fhwa_sign_review.py",
+          "byBook": {
+            "1": {
+              "entries": 44,
+              "pageLinks": 44
+            },
+            "2": {
+              "entries": 138,
+              "pageLinks": 144
+            },
+            "3": {
+              "entries": 456,
+              "pageLinks": 466
+            },
+            "4": {
+              "entries": 98,
+              "pageLinks": 101
+            },
+            "5": {
+              "entries": 96,
+              "pageLinks": 139
+            },
+            "6": {
+              "entries": 214,
+              "pageLinks": 280
+            },
+            "regulatory6": {
+              "entries": 8,
+              "pageLinks": 16
+            }
+          },
+          "remaining": "Check each dimension table, multiple layout designations, publication conflicts and matching effective editions. Never substitute a federal design for a local exception."
+        },
+        "markerReview": {
+          "source": {
+            "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf",
+            "pages": {
+              "OM1-3": 168,
+              "OM2-2V": 171,
+              "OM2-2H": 172,
+              "OM4-3": 178
+            }
+          },
+          "application": "Only federal OM2-2H uses the 90 degree rotation of the OM2-2V draft. Texas type 2 corners remain unresolved. Federal and Texas type 1 and 4 solid panels are comparison candidates.",
+          "drafts": 3,
+          "nativeApprovals": 0,
+          "approvedAliases": 0
+        }
       }
     },
     "SITE11": {
@@ -429,7 +478,12 @@
             "url": "https://www.txdot.gov/business/resources/standard-plan-sheets-cad.html",
             "locator": "TxDOT CAD standard plan sheets, Modifying standard files",
             "evidence": "Record changes and dates, append (MOD) to the plan name, and obtain a licensed engineer signature and seal for modified standard files.",
-            "remaining": "Check title-block authority, file disclaimer and any separate SHSD rights."
+            "remaining": "Check title-block authority, file disclaimer and any separate SHSD rights.",
+            "deviceRule": {
+              "url": "https://www.txdot.gov/content/dam/docs/division/trf/tmutcd/part-1-general.pdf#page=38",
+              "locator": "Texas MUTCD 2025 §1D.06 ¶¶01–04",
+              "scope": "Check the design and its components separately. FHWA and State of Texas ownership or stewardship is an explicit exception. No grant for a specific SHSD file inferred."
+            }
           },
           "UT": {
             "url": "https://udot.utah.gov/connect/business/standards",
@@ -1072,6 +1126,11 @@
         "tables": 198,
         "rows": 474,
         "context": "Printed 3-67 ground and 3-68 overhead retain separate variable widths. 3-69 is off-roadway. Dallas 9 in blank and 9.30 in bleed remain local. Verify the selected variant, current edition, all notes and native dimensions independently."
+      },
+      "markerComparison": {
+        "source": "https://www.txdot.gov/content/dam/docs/division/trf/tmutcd/part-2c.pdf#page=64",
+        "locator": "Texas MUTCD 2025 §2C.70 ¶02, printed p. 227",
+        "scope": "OM1-3 and OM4-3 use borderless diamonds at least 18 inches on each side. OM2-2V and OM2-2H require at least 6 by 12 inches. Resolve radius leaders and material before native tests."
       }
     },
     "TX05": {

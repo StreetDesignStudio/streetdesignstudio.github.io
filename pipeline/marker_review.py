@@ -1,4 +1,4 @@
-"""Private TxDOT SHSD (September 2026) section 10 draft generation.
+"""Private solid marker drafts. TxDOT SHSD September 2026 and FHWA Release 3.
 
 Source https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf
 Only single-color panels with no letters, symbols, border or reflectors.
@@ -16,6 +16,8 @@ import math
 PANELS = (
     ('10-1', 4, 'OM1-3', 18, 18, 1.5, 45, 2),
     ('10-5', 8, 'OM4-3', 18, 18, 1.5, 45, 1),
+    # FHWA only. Release 3 pp. 402-403, Appendix B3 pp. 171-172.
+    ('3-239', 402, 'OM2-2V', 6, 12, 1, 0, 2),
 )
 
 
@@ -98,9 +100,28 @@ def review(page, decode, screen):
         doc, _ = decode(page, payload)
         row = dict(id=code, sha256=hashlib.sha256(payload).hexdigest())
         report = screen(doc, row, compact=True)
-        print('TX_DRAFT_HELD', sheet, pdf_page, json.dumps(report))
+        federal = code == 'OM2-2V'
+        print('FHWA_DRAFT_HELD' if federal else 'TX_DRAFT_HELD', sheet, pdf_page, json.dumps(report))
         size = inspect(doc, report, *design)
-        print('TX_GEOMETRY', code, design, size, 'nativeVerified=false rightsVerified=false')
+        print('FHWA_GEOMETRY' if federal else 'TX_GEOMETRY', code, design, size, 'nativeVerified=false rightsVerified=false')
+        if federal:
+            # H is the same blank rotated around the same origin, with explicit
+            # oriented dimensions. Do not add an INSERT or encode a second DWG.
+            from ezdxf import bbox
+            from ezdxf.math import Matrix44
+            placement = Matrix44.z_rotate(math.pi / 2)
+            fill, edge = [item.copy().transform(placement) for item in doc.modelspace()]
+            for entity in (fill, edge):
+                box = bbox.extents([entity])
+                assert math.dist(tuple(box.size), (12, 6, 0)) < 0.001
+                assert math.dist(tuple(box.center), (0, 0, 0)) < 0.001
+            assert edge.closed and fill.paths[0].is_closed
+            for point, boundary in zip(edge.get_points('xyb'), fill.paths[0].vertices, strict=True):
+                assert math.dist(point, boundary) < 0.000001
+            print('FHWA_ROTATED_HELD', 'OM2-2H', 403, 'rotation=90', '12x6', row['sha256'])
+        else:
+            print('SHARED_DESIGN_CANDIDATE', code, 'FHWA', 399 if code == 'OM1-3' else 409,
+                  'TX', pdf_page, row['sha256'], 'nativeVerified=false')
 
 def measure_source():
     """Report only issuer page geometry. Never copy the source into the site."""
@@ -134,6 +155,13 @@ def measure_source():
                     curves = [round(abs(a[-1]-a[1]), 3) for a in items if a[0] == 'c']
                     panels.append([list(map(round, rect)), [round(x, 3) for x in fill],
                                    lengths[:8], curves[:8]])
+                if i == 4:
+                    print('TX_MARKER_DIMENSIONS', [(round(x), round(y), word) for x, y, _, _, word, *_ in sheet.get_text('words')
+                                                   if word.replace('.', '').isdigit() or word.startswith('OM2-')])
+                    for shape in sheet.get_drawings():
+                        rect = shape['rect']
+                        if rect.y0 > 510 and rect.y1 < 680 and len(shape['items']) <= 3:
+                            print('TX_MARKER_LEADER', list(map(round, rect)))
                 if i in [3, 7]:
                     # Dimensions control. Compare printed proportions only as diagnostics.
                     assert '18' in sheet.get_text().split() and '1.5' in sheet.get_text().split()

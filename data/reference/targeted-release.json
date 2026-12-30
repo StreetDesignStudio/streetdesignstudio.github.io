@@ -1,63 +1,67 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "1d58fadb25024108c30f099aab3138d33fc2a860",
-  "purpose": "Open DDOT boarding layouts directly and distinguish modified traffic signs.",
+  "baseline_commit": "837033ccfc357b53071f0e24d0fc790b350d6713",
+  "purpose": "Open verified FHWA sign release pages from the separate federal search.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/fhwa-sign-releases.json",
         "public/js/issuer-drawings.js",
-        "public/js/library.js",
-        "public/js/fhwa-sign-releases.json"
+        "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/district-bike-patches.json"
+      "source": "data/reference/federal-page-patches.json"
     }
   ],
   "changes": {
+    "public/js/fhwa-sign-releases.json": {
+      "before": "66dde781bea4cdf7eacdc160e25fcb6a87e6bfedb91d4cfd5b95eedebf0cfa53",
+      "after": "7b0886db3a6bc3e79dfb7fe5ee8ccb614006b95d0be6596e56f5b88a11ebeb19"
+    },
     "public/js/issuer-drawings.js": {
-      "before": "f11d851fa6acdb4bce3cb08afde5f1546ab96ca15fe578b8951c57f45b329248",
-      "after": "521fa8e7b274414e0e15c480ce562a93281cc9c8e0ff033cdbc406eecf464969"
+      "before": "521fa8e7b274414e0e15c480ce562a93281cc9c8e0ff033cdbc406eecf464969",
+      "after": "4107f31cc52cdf0e80e5235c4494cac1566126c1bd7b15b288de51e95e1b4514"
     },
     "public/js/library.js": {
-      "before": "bd55d033d2a4aa53460a23f847b9c31bb8734c884928a0f8a951dcaca30d8ace",
-      "after": "b11928d457bbeff64f7ed493aaa1c2ae7e31b542bf3cee6537e9fba363d6428e"
+      "before": "b11928d457bbeff64f7ed493aaa1c2ae7e31b542bf3cee6537e9fba363d6428e",
+      "after": "83382eb642dbb93b501858b118d83d9e000460ab7999002aab5287939ccccfd0"
     },
     "public/engineering/index.html": {
-      "before": "52cfea557ce1b370da93018228e8a215b7f450a96e7285f614d5ab5085c0c431",
-      "after": "af411d15194a6582a6c93124abad01471a156397ee9e4cf122d1805bc07663ed"
+      "before": "af411d15194a6582a6c93124abad01471a156397ee9e4cf122d1805bc07663ed",
+      "after": "81fc88c6a873ba5d9c9eb0c0a5a415809a927ac5a0ceae49103c947573808968"
     },
-    "data/reference/district-bike-patches.json": {
+    "data/reference/federal-page-patches.json": {
       "before": null,
-      "after": "b3e3892320a622d616361be9ef7ac9ccc363b064aabb470580be51ba8eec073b"
+      "after": "338468f39e2cc70ec238ef81862b534e71e20826c4f7d0b3121c6230ffe47778"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "2c425fa0dff020fc1e02e31cbab484f6923c9bb73f345d512bd51cc07ff5e7d3",
-      "after": "fe674cdf0c41b3f0868dd0cece16e51609f98bfd6f09b141d318e6c1a55c1866"
+      "before": "fe674cdf0c41b3f0868dd0cece16e51609f98bfd6f09b141d318e6c1a55c1866",
+      "after": "6cddb0c9c4458b6e52f494d496ba12b961b3e14603f2015894f21841928ff90e"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "7cddfc7eb711142cb4c2d162697c03b4641e4f9a4affba8eaf447c4093d1248b",
-      "after": "36d19443c3748096fb75e5ce00e7e1190e32ecf52bb8b766e736474d244d0c0a"
+      "before": "36d19443c3748096fb75e5ce00e7e1190e32ecf52bb8b766e736474d244d0c0a",
+      "after": "be85c87187d4a77652432fd45ac1ff3996b06678c05e5d6dde8422b8519f9ca4"
     },
-    "pipeline/bicycle_review.py": {
+    "pipeline/fhwa_sign_review.py": {
       "before": null,
-      "after": "6de462197c55d2e3cb1e6494641d43258cad938a5f30734eb2eb5d94dabadf98"
-    },
-    "public/js/fhwa-sign-releases.json": {
-      "before": null,
-      "after": "66dde781bea4cdf7eacdc160e25fcb6a87e6bfedb91d4cfd5b95eedebf0cfa53"
+      "after": "1ec4318728c480a61a76e4e5e57406fc18b3da06444987d11699365200881f4a"
     },
     "data/phase123/acceptance.json": {
-      "before": "84af2f24ee9222c9de5be829a142d0f84c5aa1a65819a6854ea8d4daf272df78",
-      "after": "29742da9adf5bbf0e60d158886f0bacd8cba7a13cdb71561bd1898c2cdfd916c"
+      "before": "29742da9adf5bbf0e60d158886f0bacd8cba7a13cdb71561bd1898c2cdfd916c",
+      "after": "5e185342dfee24f6854d810fbb851e53e1fff9b7e687f979b8f8874a0d259a98"
+    },
+    "pipeline/marker_review.py": {
+      "before": "64d7ad9adca3c2a6129a47265033efa699025802d4c4ef33c9150a313f171d6c",
+      "after": "d076a1a4ea8b5451613f3510117ffe68fd07b310cd419aaccfbb385c54ab93b8"
     },
     "data/reference/targeted-release.json": {
-      "before": "4aaf7da0640f0be535fef273737ea199d6c7ccdce68fccb2a4c517c4c7b1e56b",
+      "before": "9c12000a14ef23f57b21b0c0becc6aaeaee6b293eca6431e3cb8520453292af9",
       "after": "$manifest"
     }
   },
-  "checksum": "eebdcc0551e4d1ee40b14637beb0a86245daf5044c9fe7ec179dedd274f9ccbf"
+  "checksum": "9eda848c88610250854de44ac97f993b0e01e38430d9a084a503d4924a9fa561"
 }

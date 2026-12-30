@@ -2173,7 +2173,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=521fa8e7b274';
+      script.src='/js/issuer-drawings.js?v=4107f31cc52c';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2279,7 +2279,17 @@
               const r=rows[count],item=node('div');item.className='df-federal';item.style.padding='10px 0';
               item.append(node('strong',r.code+' · '+r.title));
               item.append(node('div',[r.group,r.notes,r.date?'Issued '+r.date:''].filter(Boolean).join(' · ')));
-              if(r.pdf)item.append(link('FHWA release '+r.release+' · PDF',r.pdf));
+              if(r.dimensionGuide)item.append(link('Dimension definitions',r.dimensionGuide));
+              if(r.callout)item.append(node('div',r.callout));
+              if(r.pdf){
+                if(r.pages.length){
+                  const pages=node('div');pages.className='df-tools';
+                  for(const page of r.pages)pages.append(link('FHWA release '+r.release+' · PDF p. '+page,r.pdf+'#page='+page));
+                  item.append(pages);
+                }else{
+                  item.append(link('No verified page · inspect FHWA release '+r.release+' book',r.pdf));
+                }
+              }
               item.append(link('Check designation history',r.register));
               baseline.append(item);
             }
