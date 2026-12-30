@@ -1,66 +1,45 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "ef86896a80c7a25239c713e5c796ce9fa2ebc11d",
-  "purpose": "Show hand-specific stripe sizes and check private Type 3 DWGs against dimensioned contours.",
+  "baseline_commit": "e1f501ee091ca64c87032f6819785a1e1fe0ca4d",
+  "purpose": "Keep project evidence within the selected location, issuer and date and clear stale calculations.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/stripe-profile-patches.json"
+      "source": "data/reference/calculation-scope-patches.json"
     }
   ],
   "changes": {
-    "public/js/issuer-drawings.js": {
-      "before": "299f57fd726a4f199d10bedd6185eea88dba1fb237301bda1b0e4376357aeb3b",
-      "after": "369deea3ebc61123be577871017c449666f3d44eec11f9fe2f3f43d50ed5b44e"
+    "public/engineering/index.html": {
+      "before": "e8cc3345d00d94c9c8c625543f904d5a6cd8f99281ed09eb24ba7446e59d81de",
+      "after": "072f9b094adfbc913de3c43b801df6f2ca1ab58b82ec83ac1c7cb573f49d0b42"
+    },
+    "data/reference/calculation-scope-patches.json": {
+      "before": null,
+      "after": "7e3d17fd95404f4d2e923fc7ab357e7f203f0baf2485916e9d9fef37a5fda23a"
     },
     "public/js/library.js": {
-      "before": "c27f75a3b4da0a774a3f7344bf8e411eb2cf785d369f8274425827c14067c7f5",
-      "after": "070b192b35891d4091b6bbd08cb289ba01af0e903f0d383a850e10deb7f8d6ef"
-    },
-    "public/engineering/index.html": {
-      "before": "ab68fc3062b8a7f42fa95d0fa65e1442fafa38c129294b9e8e9e6cbfee271fe8",
-      "after": "e8cc3345d00d94c9c8c625543f904d5a6cd8f99281ed09eb24ba7446e59d81de"
-    },
-    "data/reference/stripe-profile-patches.json": {
-      "before": null,
-      "after": "9a084d2d47e8ffc96ff0deb69ba428882660d2dadb8a4323a7d414e36450115c"
+      "before": "070b192b35891d4091b6bbd08cb289ba01af0e903f0d383a850e10deb7f8d6ef",
+      "after": "176e39a1cb059f4278bc23eff5b7471f9d347d99b3610625316167b4fc9621a7"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "8768ab2cb9caf088e3c9a77e7b1bcc9a7ecba2e2d334ef7270cb023ed094b42a",
-      "after": "b25b714740cb299603b52d5c93e4c18ae03fc688743deb30c09c11d3e6821cb6"
-    },
-    "pipeline/stripe_review.py": {
-      "before": null,
-      "after": "17a97d1956697a53cc41d3d7b5fce0c990338878c1dfeabb456ac4993d96ebb7"
-    },
-    "pipeline/marker_review.py": {
-      "before": "27490ae76158d16ebae216fd07b7dce231e39e0ff0c5b1298f275d0553135f54",
-      "after": "4b7b4582aa5086db807b56f1270b5ea97d52b3169c711d3ac341f9b2bbf9dca7"
-    },
-    "pipeline/marker_color_review.py": {
-      "before": "f712bca6e5d7a75b2a2b5e6009c576e3ee8761b027fa46e4bd37ed497203774f",
-      "after": "3cba6ba342e234869672cb6c85d41b1e821d09e126efc3e8752449de5c2fc550"
-    },
-    "pipeline/MarkerColor.cs": {
-      "before": "19721056c0ecbad7560a0143b97464864c6b71e03d94ca3d9f908ed870dfe2f0",
-      "after": "fb44b9849997422f69ed446d40701cadd8ab5c2e3a637da8d1674aa59965b984"
+      "before": "b25b714740cb299603b52d5c93e4c18ae03fc688743deb30c09c11d3e6821cb6",
+      "after": "2055e050b46e6169724186f224dcded9ada037667a73c5b75a3cc21f5fda11ca"
     },
     "data/phase123/acceptance.json": {
-      "before": "c88894e5a6a43ab1b7181b771af4a83b2fb1b703b6a4d48ee27f4c2aea924d0f",
-      "after": "78e53ba5e7d71d68e20bbce410ecf497f894edf1aaded896fd0f676f4746b5b9"
+      "before": "78e53ba5e7d71d68e20bbce410ecf497f894edf1aaded896fd0f676f4746b5b9",
+      "after": "c37705659ed69d6560e867664f8ecca67fe66da2d07e375d1d6b53c12339d5c7"
     },
     "data/reference/targeted-release.json": {
-      "before": "c1f5502ef3fb089463d013a15b1c0a71adf6993d51417a9d28fec148a6026e9a",
+      "before": "5c899c1a404a87b6e739f3ea461c921ba68197b01afcb3c8a5d25f9b48a0a15c",
       "after": "$manifest"
     }
   },
-  "checksum": "1e7989fe3cd65ee58f3a58308d2fc67ef64a08a5fb11eb4280d5695ef651c5e7"
+  "checksum": "e51994662ac863be521789d7c6aa4147054659e3becdf5b235462ce4e477e306"
 }

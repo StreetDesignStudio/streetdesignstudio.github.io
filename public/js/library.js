@@ -2081,7 +2081,7 @@
    ]
   },
   "TX07": {
-   "note": "Clear results on date, issuer or jurisdiction changes. Check the active edition before using a value.",
+   "note": "Save a calculation before changing its inputs, issuer, date or state. The project file includes only the current calculation. Check the applicable Texas edition.",
    "refs": [
     2,
     13,

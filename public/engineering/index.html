@@ -31,7 +31,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 <details id="project-review"><summary>Project checks and tools</summary>
 <p>Choose the project location separately to check road ownership, editions and local requirements.</p>
 <div class="row"><label>State or district<select id="state"></select></label><label>City<select id="city"></select></label><label>Project date<input type="date" id="date"></label><label>Agency (optional)<select id="issuer"></select></label></div>
-<div class="buttons"><a id="share">Link to this check</a><a id="finder">Agency references</a><button id="save">Save project evidence</button><button id="all">All 80 checks</button></div>
+<div class="buttons"><a id="share">Link to this check</a><a id="finder">Agency references</a><button id="save">Save project evidence</button><small>Includes matching location, issuer and date only. Save calculations before changing inputs.</small><button id="all">All 80 checks</button></div>
 <div id="matrix" hidden></div>
 <div class="frame"><aside><nav aria-label="Project tasks" id="nav"></nav><p class="muted">Changes to location or authority reset dependent results. Files are processed in this browser. Private notes stay out of shared URLs.</p><div id="context"></div></aside>
 <div class="wrap"><section><small id="caseid"></small><h2 id="title"></h2><div id="binding" class="note"></div><div id="stage">Loading sources…</div><output id="result" aria-live="polite"></output><div id="downloads"></div></section>
@@ -63,7 +63,7 @@ const offices=s=>places.filter(r=>r[0]===s),allRefs=s=>[...offices(s).flatMap(r=
 const unique=rs=>Array.from(new Map(rs.map(r=>[r.slice(0,3).join('|'),r])).values());
 function invalidate(){version++;$('result').textContent='';$('result').className='';$('downloads').replaceChildren();for(const url of urls)URL.revokeObjectURL(url);urls=[]}
 function result(msg,warn=false){$('result').className=warn?'warn':'';$('result').textContent=msg}
-function log(action,values){historyLog.push({case:current,market:market[1],authority:v('issuer'),date:v('date'),action,values,at:new Date().toISOString()})}
+function log(action,values,calculationVersion){historyLog.push({calculationVersion,case:current,market:market[1],authority:v('issuer'),date:v('date'),action,values,at:new Date().toISOString()})}
 function save(data,file,type='application/json',target=false){
  const blob=data instanceof Blob?data:new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;a.textContent='Download '+file;
@@ -318,6 +318,21 @@ async function evaluateCriterion(id){
   const rejected=['Taper','Pedestrian timing','Sight distance','Sacramento widths'].filter(m=>calc(s,m,[35,12],'2026-01-18',offices(s)[0][1],stateRoad[s])===null);
   if(s!=='CA')ok(rejected.length===4,'Out-of-area rule enabled');note({unavailable:rejected});
   if(s==='CA'){note([35,37,40,45].map(n=>({mph:n,offsetFt:12,mergeFt:calc(s,'Taper',[n,12],'2026-01-18','Los Angeles','Caltrans')?.merge??'withheld'})));item.remaining='Check method-specific exceptions, local amendments and independent timing and sight-distance examples.'}
+  if(s==='TX'||s==='CO'){
+   const changes=await checkReset(s);note({clearedAfter:changes});
+   if(s==='TX'){
+    for(const issuer of ['TxDOT Dallas','Dallas County','Dallas'])for(const date of ['2026-01-17','2026-01-18','2026-11-17','2026-11-18']){
+     ok(calc(s,'Taper',[35,12],date,'Dallas',issuer)===null,'Stale Texas method');
+    }
+    accept('Texas dates, issuer and state changes clear the displayed result. The Caltrans taper is removed on return to Texas.');
+   }else{
+    const blocked=['Posted duration','Passenger loading','Freight loading','Los Angeles','Taper','Pedestrian timing','Sight distance','Sacramento widths'];
+    for(const [city,issuer] of [['Denver','Denver DOTI'],['Boulder','Boulder'],['Boulder','CDOT']]){
+     for(const method of blocked)ok(calc(s,method,[35,12],'2026-12-01',city,issuer)===null,'Out-of-scope Colorado value');
+    }
+    note({blocked});accept('Only geometric slope conversion is available. No posted time, loading period, Los Angeles rule or taper is inferred for Boulder or Denver.');
+   }
+  }
   if(s==='AZ'){const a=[true,false].map(flag=>edition(s,'','Tempe','','',flag));ok(a[0].includes('12 ft')&&!a[1].includes('12 ft')&&!edition(s,'','Phoenix','','',true).includes('12 ft'),'Stale overlay condition');note(a);accept('The joined-curb value clears outside the overlay and for Phoenix. California methods are unavailable.')}
   if(s==='DC'){const tests=[[8,5],[5,8],[7.99,5],[8,4.99]];note(tests.map(v=>boarding(...v)));ok(tests.every((v,k)=>boarding(...v).fitsExample===(k===0)),'Axis reversal');accept('The two curb axes are checked independently. Equal area, swapped axes and both undersize cases fail. No site approval implied.')}
   if(s==='ID'||s==='UT'){ok(calc(s,'Unlisted',[1,12],'2026-12-01','',stateRoad[s])===null,'Unsupported input');accept('Unsupported rules produce no number. Rise in inches and slope in percent are explicitly labelled geometric inputs only.')}
@@ -336,14 +351,67 @@ async function reviewAll(){
  }finally{$('evidenceRun').disabled=false}
 }
 
+function projectRecord(){
+ const city=market[1],date=v('date'),authority=v('issuer');
+ const history=historyLog.filter(row=>row.case.startsWith(state)&&row.market===city&&row.authority===authority&&row.date===date&&
+  (row.calculationVersion===undefined||row.calculationVersion===version));
+ return {status:'Review record only',selection:new URL(urlFor(current,city,date,authority),location.href).href,
+  references:unique(allRefs(state)),history,tests:results.filter(row=>row.id===current)};
+}
+async function checkReset(area){
+ const tx=area==='TX',office=tx?'TxDOT Dallas':'Boulder';
+ // Exercise the real page with its own controls. Never overwrite the project being reviewed.
+ const frame=document.createElement('iframe');
+ frame.hidden=true;frame.title='Calculation reset test';frame.src=urlFor(area+'07',tx?'Dallas':'Boulder','2026-11-17',office);
+ const until=Date.now()+15000;
+ const steps=[];
+ try{
+  document.body.append(frame);
+  const field=id=>frame.contentDocument?.getElementById(id);
+  while(!field('compute')){
+   ok(Date.now()<until,'Calculation controls unavailable');
+   await new Promise(resolve=>setTimeout(resolve,50));
+  }
+  const change=(id,value,event='change')=>{
+   const el=field(id);el.value=value;ok(el.value===value,'Missing '+id+' option '+value);
+   el.dispatchEvent(new frame.contentWindow.Event(event,{bubbles:true}));
+  };
+  const cleared=name=>{
+   ok(!field('result').textContent&&!field('downloads').children.length,'Stale output after '+name);
+   steps.push(name);
+  };
+  const compute=async expected=>{
+   field('compute').click();await Promise.resolve();
+   ok(field('result').textContent.includes(expected),'Missing control result '+expected);
+  };
+  ok(field('state').value===area&&field('issuer').value===office,'Missing calculation starting selection');
+  const local=()=>ok(field('method').options.length===1&&field('method').value==='Slope geometry','Unsupported method shown');
+  local();
+  await compute('6.6667');change('date','2026-11-18','input');cleared('date input');
+  change('date','2026-11-18');cleared('date change');
+  await compute('6.6667');change('issuer',tx?'Dallas County':'Boulder County');cleared('issuer');local();
+  await compute('6.6667');change('state','CA');cleared('state');
+  change('issuer','Caltrans');change('method','Taper');
+  await compute('245 ft');change('state',area);cleared('return to '+area);
+  ok(field('method').options.length===1&&field('method').value==='Slope geometry','California method still available');
+  if(!tx){
+   change('city','Boulder');local();
+   change('issuer','Boulder');local();
+   change('city','Denver');local();
+   change('issuer','Denver DOTI');local();
+   steps.push('Boulder and Denver · no duration, loading or taper estimate');
+  }
+  return steps;
+ }finally{frame.remove()}
+}
 function init(){
  $('state').innerHTML=ops(Object.entries(names));$('filter').oninput=directory;
  $('matrix').innerHTML='<table><thead><tr><th>Area</th>'+tasks.map((t,i)=>'<th>'+(i+1)+' · '+t+'</th>').join('')+'</tr></thead><tbody>'+Object.keys(names).map(s=>'<tr><th>'+s+'</th>'+tasks.map((t,i)=>{let id=s+'0'+(i+1);return '<td>'+href(urlFor(id),id,false)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';
  $('all').onclick=()=>{$('matrix').hidden=!$('matrix').hidden};
  $('state').onchange=()=>choose(v('state'),task);$('city').onchange=()=>choose(state,task,v('city'));
- $('issuer').onchange=()=>render();$('date').onchange=()=>render();$('date').oninput=()=>{invalidate();$('manual')?.replaceChildren();$('books')?.replaceChildren()};
+ $('issuer').onchange=()=>render();$('date').onchange=()=>render();$('date').oninput=()=>{invalidate();$('share').href=urlFor(current,market[1],v('date'),v('issuer'));$('manual')?.replaceChildren();$('books')?.replaceChildren()};
  $('stage').oninput=()=>invalidate();
- $('save').onclick=()=>save({status:'Review record only',selection:$('share').href,references:unique(allRefs(state)),history:historyLog,tests:results},'SDS-'+current+'.json');
+ $('save').onclick=()=>save(projectRecord(),'SDS-'+current+'.json');
  $('run').onclick=runAll;$('export').onclick=()=>save(results,'SDS-80-checks.json');
  const p=new URLSearchParams(location.search),k=p.get('check')||p.get('area')+'03',id=criteria.some(x=>x[0]===k)?k:'CA03';
  $('date').value=p.get('date')||'';choose(id.slice(0,2),+id[3],p.get('city'),p.get('issuer'));
@@ -729,10 +797,10 @@ function calc(s,method,x,date,city,issuer){
 function calculations(){
  const config={'Slope geometry':[['Rise · in',6],['Slope · %',7.5]]};
  if(state==='CA')Object.assign(config,{Taper:[['Speed · mph',35],['Offset · ft',12]],'Pedestrian timing':[['Distance · ft',60],['Walk · s',7],['Speed · ft/s',3.5],['Buffer · s',2],['Offset · ft',6]],'Sight distance':[['Speed · mph',35]],'Sacramento widths':[['Lane · ft',11],['Bike lane · ft',6],['Asphalt · ft',3]]});
- $('stage').innerHTML='<p>'+(state==='CA'?'CA MUTCD 2026 · Tables 6B-2 through 6B-4, 6K-101(CA) and §4I.06. Select Caltrans and an applicable date. For Sacramento §15.6.7 choose Sacramento and City.':'Local rules are withheld pending adoption and method checks. Slope conversion is independent of jurisdiction.')+'</p>'+sel('method','Method',Object.keys(config))+'<div id="fields"></div>'+btn('compute','Calculate');
+ $('stage').innerHTML='<p>'+(state==='CA'?'CA MUTCD 2026 · Tables 6B-2 through 6B-4, 6K-101(CA) and §4I.06. Select Caltrans and an applicable date. For Sacramento §15.6.7 choose Sacramento and City.':state==='CO'?'Check the posted sign and loading use. No passenger or freight duration or taper is assumed. Slope is geometric only.':state==='TX'?'Choose the applicable Texas edition for local rules. A change of date or issuer clears the calculation. Slope is geometric only.':'Local rules are withheld pending adoption and method checks. Slope conversion is independent of jurisdiction.')+'</p>'+sel('method','Method',Object.keys(config))+'<div id="fields"></div>'+btn('compute','Calculate');
  const build=()=>{$('fields').innerHTML=row(...config[v('method')].map(([t,n],i)=>field('x'+i,t,n)))};
  $('method').onchange=build;build();
- action('compute',()=>{const method=v('method'),inputs=config[method].map((_,i)=>num('x'+i));ok(inputs.every(Number.isFinite),'Complete each input.');const answer=calc(state,method,inputs,v('date'),market[1],v('issuer'));ok(answer,'Withheld · verify issuer, date and method range. Speed must be a listed 5 mph value from 20 to 75.');log(method,{inputs,answer});result(Object.entries(answer).map(([k,n])=>k+' · '+(typeof n==='number'?fmt(n)+(method==='Taper'?' ft':method==='Pedestrian timing'?' s':''):n)).join('\n'))})
+ action('compute',()=>{const method=v('method'),inputs=config[method].map((_,i)=>num('x'+i));ok(inputs.every(Number.isFinite),'Complete each input.');const answer=calc(state,method,inputs,v('date'),market[1],v('issuer'));ok(answer,'Withheld · verify issuer, date and method range. Speed must be a listed 5 mph value from 20 to 75.');log(method,{inputs,answer},version);result(Object.entries(answer).map(([k,n])=>k+' · '+(typeof n==='number'?fmt(n)+(method==='Taper'?' ft':method==='Pedestrian timing'?' s':''):n)).join('\n'))})
 }
 // GTFS text is processed locally. Never infer a surveyed coordinate from an advisory.
 
