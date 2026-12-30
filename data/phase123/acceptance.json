@@ -110,10 +110,10 @@
             "externalReview": "Denver PDF timed out twice."
           },
           "FL": {
-            "rows": 142,
-            "primaryUrls": 35,
+            "rows": 171,
+            "primaryUrls": 40,
             "missing": 0,
-            "warnings": 51,
+            "warnings": 80,
             "plans": 21,
             "signs": 0,
             "query": "curb ramps",
@@ -841,11 +841,37 @@
         "held": 77,
         "index": "public/js/florida-sign-packages.json",
         "review": "Distinguish FDOT regulatory ZIP files from sign shop commodities. FTP-037-25 is listed in two packages. No equivalence, release or rights approval."
+      },
+      "projectReview": {
+        "proof": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52679368512/job/163029470109",
+        "sha256": "946588ba25ead9c822e6e0e9364f0061ec75d2655cc614e382573521517333da",
+        "pageCodeSizes": 29,
+        "pairedOccurrences": 45,
+        "source": "https://www.tampa.gov/sites/default/files/bid/docs/24-c-00015-segment-1-plan-2.pdf#page=9",
+        "sheet": "S-9",
+        "panel": "R1-1 30x30 in",
+        "stations": [
+          "522+40",
+          "528+00"
+        ],
+        "support": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/700-010.pdf?sfvrsn=f2bf6d_2",
+        "check": "pipeline/el_prado_review.py",
+        "scope": "Project sign only. No support-to-face linkage or DWG acceptance."
       }
     },
     "FL05": {
       "criterion": "Trace an El Prado marking to the applicable 711-series drawing and verify pattern and offsets.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "projectReview": {
+        "item": "711-16-131",
+        "sheets": [
+          "S-3",
+          "S-9"
+        ],
+        "pattern": "White 6 in, 10 ft stripe and 30 ft gap with W/R markers at 40 ft centers",
+        "comparison": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/interim/711-001-1.pdf?sfvrsn=9bbe57b6_2#page=2",
+        "remaining": "Verify contract edition, lateral offsets, markers and plotted native output."
+      }
     },
     "FL06": {
       "criterion": "Check 700-010 DGN dependencies. Suppress any inferred Orlando DGN.",

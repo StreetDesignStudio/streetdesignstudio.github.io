@@ -134,7 +134,7 @@ export function scanLines(lines,catalog) {
 
 // Add a stacked qualifier only when the source coordinates identify one immediate
 // callout above it. Text from another column, page or sign remains independent.
-export function joinCalloutLines(lines) {
+export function joinCalloutLines(lines,withGeometry=false) {
   const result=lines.map(line=>({...line}));
   const head=new RegExp('^(?:'+family+')\\s*'+number+'(?:\\s*\\([^()]+\\))*$','i');
   const qualifier=/^\((?:CA|MOD(?:[ -][A-Z0-9]+)?|LT|RT|LEFT|RIGHT|L\/?R|L|R|\d{1,3})\)$/i;
@@ -149,6 +149,7 @@ export function joinCalloutLines(lines) {
     });
     if(candidates.length===1){candidates[0].text+=row.text.trim();row.text='';}
   }
+  if(withGeometry)return result.filter(row=>row.text);
   return result.map(row=>row.text).filter(Boolean);
 }
 export function pastedPages(raw) {
@@ -173,7 +174,7 @@ export function pdfSheetLabel(raw, page) {
   if(repeated && Number(repeated[1])===page && Number(repeated[2])===page)return repeated[3].trim();
   return label && label!==String(page)?label:'Sheet '+page;
 }
-export function pdfLines(items) {
+export function pdfLines(items,withGeometry=false) {
   // Reconstruct nearby runs on the same baseline, including rotated plot callouts.
   const groups=new Map();
   for(const item of items){
@@ -207,5 +208,51 @@ export function pdfLines(items) {
       flush();
     }
   }
-  return joinCalloutLines(result);
+  return joinCalloutLines(result,withGeometry);
+}
+
+// Return text with sheet provenance. A size must have a single neighboring
+// code and vice versa, in the same rotation and at a compatible text height.
+export function planText(items,page){
+  const rows=pdfLines(items,true);
+  const isCode=/^(?:[A-Z]{1,5}\d*[A-Za-z]*-(?:[A-Z]+-)?\d+[A-Z]*(?:-\d+[A-Z]*)*(?:_[A-Z]{2})?|[A-Z]{1,4}\d+\(CA\))(?:\s*\([^()]+\))?$/i;
+  const size=/^(\d+(?:\.\d+)?)\s*["″]\s*[x×]\s*(\d+(?:\.\d+)?)\s*["″]$/i;
+  const signs=rows.filter(r=>isCode.test(r.text));
+  const dimensions=rows.filter(r=>size.test(r.text));
+  function near(top,bottom){
+    const h=Math.max(top.height,bottom.height),dy=top.baseline-bottom.baseline;
+    return bottom.turn===top.turn&&dy>h*.35&&dy<2.6*h&&
+      Math.min(top.height,bottom.height)>.45*h&&
+      Math.abs(top.left+top.right-bottom.left-bottom.right)<3*h;
+  }
+  // A stand-alone S-n on the matching sheet is commonly a page label.
+  // Retain any dimensioned callout and school codes such as S1-1.
+  return signs.filter(s=>s.text!=='S-'+page||dimensions.some(d=>near(s,d))).map(sign=>{
+    const possible=dimensions.filter(d=>near(sign,d));
+    const paired=possible.length===1&&signs.filter(s=>near(s,possible[0])).length===1;
+    const label=paired?' '+possible[0].text:possible.length?' [check size]':'';
+    return 'PDF p. '+page+' · '+sign.text+label;
+  });
+}
+
+export async function readPlan(file,requested,active){
+  const home=new URL('../vendor/pdfjs-5.6.205/',import.meta.url);
+  const js=await import(new URL('pdf.min.mjs',home).href);
+  js.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.min.mjs',home).href;
+  const task=js.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,enableXfa:false,
+    wasmUrl:new URL('wasm/',home).href,cMapUrl:new URL('cmaps/',home).href,cMapPacked:true,
+    standardFontDataUrl:new URL('standard_fonts/',home).href});
+  try{
+    const doc=await task.promise;
+    if(requested!==null&&(!Number.isInteger(requested)||requested<1||requested>doc.numPages))
+      throw Error('Choose a PDF page from 1 to '+doc.numPages+'.');
+    const out=[];
+    for(let n=requested??1;n<=(requested??doc.numPages);n++){
+      if(!active())return [];
+      const sheet=await doc.getPage(n);
+      try{out.push(...planText((await sheet.getTextContent()).items,n))}
+      finally{sheet.cleanup()}
+    }
+    return out;
+  }finally{await task.destroy()}
 }
