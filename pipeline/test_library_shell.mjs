@@ -759,6 +759,10 @@ try{
     await project.selectOption('#detail-area','');
     await project.selectOption('#detail-area','TX');
     for(const [query,path,description] of [
+      ['W10-2R','section2.pdf#page=130','Crossroad with grade crossing'],
+      ['RS-031','section11.pdf#page=128','Bus Stop'],
+      ['CW20-5a[D]L','section8.pdf#page=94','left'],
+      ['EV charger','section11.pdf#page=110','Electric vehicle charging'],
       ['12-52','section12.pdf#page=54','Lane drop arrow'],
       ['A-15','section13.pdf#page=17','Series B'],
       ['yield line layout','section12.pdf#page=41','Yield line layout']

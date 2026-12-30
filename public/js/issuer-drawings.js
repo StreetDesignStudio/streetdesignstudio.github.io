@@ -7,7 +7,7 @@
  "florida-sign-packages.json": ["a277eb0ca2d5a928e239a56c2bdaf6cab87b5f8e83f643ff116974ef944612c6","","issuer"],
  "utah-sign-sheets.json": ["f435149fea7cc79863ba4ff0bb2ecaa1060499acd26dc389606f19111f7cfc6c","","issuer"],
  "sign-companion-holds.json": ["0265a1ea0125a2fb961839eae55c10281aa62382f610b58514d01981120c134d","","holds"],
- "issuer-sheets.json": ["24831cefad1dd9d03d682706c141af3255adebf553cb800087da240eb795adc6","","issuer"],
+ "issuer-sheets.json": ["1326d4b5893242e2bd282d0549fef03b6ed6fa8b94509ed1e0717116d8468fab","","issuer"],
  "west-index.json": [
   "e8da004743f69e7768baea4f96ead06ad66dad5c9b96e1938a18153e7c2f19fc",
   "CAWAOR",
@@ -1616,97 +1616,33 @@
       eastMetres:Math.round(east),northMetres:Math.round(north),serviceDate:'2025-06-29',crs:'EPSG:4326',exportApproved:false};
   };
   function texasReferenceSheets(texas){
-    const markings=[
-      "Letters A–E",
-      "Letters F–K",
-      "Letters L–P",
-      "Letters Q–U",
-      "Letters V–Z",
-      "Numerals 1–5",
-      "Numerals 6–9 and 0",
-      "AHEAD and BUS · word marking",
-      "ENDS and EXIT · word marking",
-      "EXIT · oversized · word marking",
-      "EXPRESS and HOV · word marking",
-      "HWY and IH · word marking",
-      "LANE and LEFT · word marking",
-      "MERGE and MPH · word marking",
-      "NEXT and ONLY · word marking",
-      "PED and RIGHT · word marking",
-      "ROUTE and SCHOOL · word marking",
-      "SIGNAL and STATE · word marking",
-      "STOP · word marking",
-      "STOP · oversized · word marking",
-      "TEXAS and TOLL · word marking",
-      "TRUCKS and TURN · word marking",
-      "US and XING · word marking",
-      "YIELD and ZONE · word marking",
-      "NORTH and SOUTH · word marking",
-      "EAST and WEST · word marking",
-      "Bicycle lane words · ENDS, LANE, BIKE, HWY, XING and ONLY",
-      "Bicycle lane directions · NORTH, EAST, WEST and SOUTH",
-      "Bicycle route · U.S. and non-numbered",
-      "Pedestrian symbol at bicycle lane",
-      "Bicycle symbol and detector marking",
-      "Bicycle lane-use arrow and shared-lane marking",
-      "Accessible parking space · International Symbol of Accessibility",
-      "Bicycle lane railroad crossing symbol",
-      "Railroad crossing symbol",
-      "Highway-rail grade crossing · narrow alternative",
-      "Hurricane evacuation route symbol",
-      "Yield ahead triangles",
-      "Yield line layout",
-      "Speed hump markings",
-      "Left, through and right · wide · lane-use arrow",
-      "Left, through and right · narrow · lane-use arrow",
-      "U-turn · lane-use arrow",
-      "Turn · lane-use arrow",
-      "Turn and through · lane-use arrow",
-      "Through · lane-use arrow",
-      "Curved stem · lane-use arrow",
-      "Curved stem · turn and through · lane-use arrow",
-      "Curved stem · through and turn · lane-use arrow",
-      "Curved stem · turn · lane-use arrow",
-      "Curved stem · through · lane-use arrow",
-      "Lane drop arrow · right, mirror for left",
-      "Freeway, expressway and ramp arrow · preferential lane symbol",
-      "Wrong way arrow and 4-inch stripe arrow",
-      "Interstate and U.S. route shields",
-      "State route shields"
+    const groups=[
+      ['11','Symbol and arrow',texas.symbols],
+      ['12','Pavement marking',texas.markings.map((title,i)=>['12-'+(i+1),title])],
+      ['13','Sign specification',texas.appendix.map((title,i)=>['A-'+(i+1),title])]
     ];
-    const appendix=[
-      "Sign border specifications · radius and width",
-      "Square sign blanks",
-      "Horizontal rectangle sign blanks",
-      "Horizontal rectangle sign blanks · mounting hole patterns",
-      "Vertical rectangle sign blanks",
-      "Diamond sign blanks",
-      "Octagon sign blanks",
-      "Equilateral triangle sign blanks",
-      "Interstate and U.S. shield blanks",
-      "School pentagon and county shield blanks",
-      "Circle, national forest shield and isosceles triangle blanks",
-      "Folding sign hinge details",
-      "Fraction dimensions",
-      "Standard alphabet and numeral charts",
-      "Series B · letter and numeral widths and spacing",
-      "Series C · letter and numeral widths and spacing",
-      "Series D · letter and numeral widths and spacing",
-      "Series E · letter and numeral widths and spacing",
-      "Series E(M) · letter and numeral widths and spacing",
-      "Series F · letter and numeral widths and spacing",
-      "Lowercase alphabet spacing"
-    ];
-    return [markings,appendix].flatMap((titles,book)=>titles.map((title,i)=>{
-      const sheet=(book?'A-':'12-')+(i+1),page=i+3;
-      const speed=!book&&(i===37||i===38);
-      return {agency:'TxDOT',category:book?'Sign specification':'Pavement marking',title,
-        code:sheet,sheet,page,edition:'SHSD · September 2026',sourceUrl:texas.index,
-        url:texas.sections[book?'13':'12']+'#page='+page,
-        keywords:book?(i>=13?['font','lettering','alphabet','typeface']:['panel','fabrication']):['striping','road marking','pavement markings'],
-        detail:(book?'Sign design appendix':'Pavement markings')+' · Sheet '+sheet+
-          (speed?' · A for 45 mph or higher, B for 40 mph or lower':'')};
+    const rows=groups.flatMap(([section,category,items])=>items.map(([sheet,title])=>{
+      const page=texas.pageBySheet[sheet];
+      const note={
+        '12-38':'A for 45 mph or higher, B for 40 mph or lower',
+        '12-39':'A for 45 mph or higher, B for 40 mph or lower',
+        'A-16':'Check the original Series C metrics before use',
+        'A-18':'Stroke column has fewer extracted heights than the width table. Verify the original.',
+        '11-138':'Printed as Showshoeing'
+      }[sheet];
+      return {agency:'TxDOT',category,title,code:sheet,sheet,page,
+        variants:section==='11'?title.match(/RS-\d+T?/g)||undefined:undefined,
+        edition:'SHSD · September 2026',sourceUrl:texas.index,
+        url:texas.sections[section]+'#page='+page,
+        keywords:section==='11'?['symbols','pictogram']:section==='12'?['striping','road marking','pavement markings']:
+          (+sheet.slice(2)>=14?['font','lettering','alphabet','typeface']:['panel','fabrication']),
+        detail:category+' · Sheet '+sheet+(note?' · '+note:'')};
     }));
+    rows.push({agency:'TxDOT',category:'Symbol and arrow',code:'D9-11b',page:110,
+      title:'Electric vehicle charging symbol',keywords:['EV charger'],
+      edition:'SHSD · September 2026',sourceUrl:texas.index,
+      url:texas.sections['11']+'#page=110',detail:'Section 11 · Printed sheet number unresolved'});
+    return rows;
   }
   function districtSigns(local){
     const rows=local.map(r=>{
@@ -1844,8 +1780,9 @@
         const dimensions=street?schedule.tables.flatMap(t=>t.values.map(row=>'VARx'+row[1])):[];
         return {agency:'TxDOT',category:'Sign drawing',code,title,sheet,schedule,
           variants:street?['D3-1G']:undefined,
+          warning:code==='R10-20bPT [A]'?'Index entry. Verify the two-line identifier on the drawing.':undefined,
           keywords:schedule?[...schedule.notes,...schedule.colors,...schedule.tables.flatMap(t=>t.values.flat())]:[],
-          edition:'SHSD · September 2026',sourceUrl:texas.index,url:texas.sections[section],
+          edition:'SHSD · September 2026',sourceUrl:texas.index,page:texas.pageBySheet[sheet],url:texas.sections[section]+'#page='+texas.pageBySheet[sheet],
           detail:'Printed sheet '+sheet+details+(stop?' · 18, 30, 36, 48 in · Series C · reduce spacing 40%':''),
           sizes:stop?['18x18','30x30','36x36','48x48']:[...new Set(dimensions)]};
       }));
