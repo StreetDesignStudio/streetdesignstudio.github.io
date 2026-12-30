@@ -555,6 +555,11 @@ try{
       await input.fill(term);
       await top.waitFor();
       assert.match(await top.innerText(),expected);
+      const card=project.locator('.df-result').first();
+      const publication={TX:'December 2025',UT:'October 2026',DC:'December 2009',WA:'PDF p. 259',CO:'PDF p. 5'};
+      if(publication[area])assert((await card.innerText()).includes(publication[area]),area);
+      if(area==='AZ')assert.match(await card.innerText(),/HTTP 403/);
+      if(area==='WA')assert.equal(await project.locator('.df-main[href$="#page=259"]').count(),1);
       assert.equal(await project.locator('.df-result:not([data-area='+area+'])').count(),0);
       assert(await project.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     }

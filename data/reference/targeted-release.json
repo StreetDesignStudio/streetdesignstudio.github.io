@@ -1,53 +1,50 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "6e11a62e8a8b80c628d9699f5821ef6da8a61edf",
-  "purpose": "Verify all project cases with the assembled sign catalog, clarify detail page titles and hold legacy sign packages.",
+  "baseline_commit": "a0637fd616ec1e3cd63992de71674d95107c0f97",
+  "purpose": "Identify detail results by original publication, sheet page and exact source review. Avoid duplicate directory pointers.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/engineering-review-patches.json"
+      "source": "data/reference/detail-publication-patches.json"
     }
   ],
   "changes": {
+    "public/js/issuer-drawings.js": {
+      "before": "03f37e93f82ed51ab8b289e8d854202c031fbf515694a40bb761ceaba994916c",
+      "after": "5c4e483a9b63014312d7072ec3c2ee704118ae0507d02eed1562b4cbc3ba1a74"
+    },
     "public/js/library.js": {
-      "before": "65b2439e03acd656696c1c7ee673c4b5150265ba7fc5854dfe8ce82060fc16cd",
-      "after": "f32184c0aa46e813a4ddb9c6275cd4b775583fe0508963ee56ec11b0c0664d32"
-    },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "313f8942065a006aaf6f42f10b7b8e3593de6dd6a43b71a9e04fb092f3112863",
-      "after": "1968e15dcd2ae440beb5ac217ff357b70b247de4041401885a978bf673b4a5b7"
-    },
-    "pipeline/test_library_shell.mjs": {
-      "before": "6678a83d9f5c3e904e3e9ca0c737ffbb9cf5fbb347d5d521b0f62ebe372be670",
-      "after": "86ea84cb5bd44efd006531078871ab8a42193f8c93ca21ab18d30e423ac9bfe5"
-    },
-    "data/phase123/acceptance.json": {
-      "before": "62e3c341b6d2456c2ed5e4ab8645241640399004debb1f33b96fb5393b1cfad8",
-      "after": "c53094dc24ede22da34e09edf5cef0c80693e1cbafe87b83126ba13e7fe13392"
+      "before": "f32184c0aa46e813a4ddb9c6275cd4b775583fe0508963ee56ec11b0c0664d32",
+      "after": "87dd1a531186d2f6baae3d12771b59435aed155c501ad34290c339b91aa00e89"
     },
     "public/engineering/index.html": {
-      "before": "93089ffce06aaf1a5f78355c7b92d4e50f8d2a6b35cfb42766b36d8b36e8d2b9",
-      "after": "e640f2ebaf0c766434262fe0ace47f590918b6f6782a40f8a2ad651332830e02"
+      "before": "e640f2ebaf0c766434262fe0ace47f590918b6f6782a40f8a2ad651332830e02",
+      "after": "dea741ccfa4477a8d27c7e8468fe8de98a9ded6dd2fdb2c0cc9468d3e00a633f"
     },
-    "public/agency/index.html": {
-      "before": "486269eb4d4fad980db624e668ff2656f6ebd2c122ddc7cf9f6b6cab57e73ceb",
-      "after": "6502914efb545bace7470b5403a9c9863c35c913cc1297f7d987281373925206"
+    "data/phase123/acceptance.json": {
+      "before": "c53094dc24ede22da34e09edf5cef0c80693e1cbafe87b83126ba13e7fe13392",
+      "after": "6ad3f63ddecdfe5f9b025a78afc92398b7346cd7967556982e7511ef504c4d1a"
     },
-    "data/reference/engineering-review-patches.json": {
+    "pipeline/test_library_shell.mjs": {
+      "before": "86ea84cb5bd44efd006531078871ab8a42193f8c93ca21ab18d30e423ac9bfe5",
+      "after": "9df88a353a633ebc343e20f37f881dd80a513d97229114145cb2c19b07109f1d"
+    },
+    "data/reference/detail-publication-patches.json": {
       "before": null,
-      "after": "ac10e4165e3af0fc5f180732b073f2f7f312de2c71774586ade9f9f38676ee60"
+      "after": "f5a07bbc2b7288e8d12b4e7d249574bcba12540c6103a5209a6aa5ad9adfb901"
     },
     "data/reference/targeted-release.json": {
-      "before": "53bfad21ba4bbf1a3baeeeadf4a0e3bb46e6bb6b372f249a16962365f9d38fe2",
+      "before": "f56b636dd81afb29fba76863ad98f299a0e54270dedd413a31c8b7c368c04a9e",
       "after": "$manifest"
     }
   },
-  "checksum": "f2d82c146b59ebe2bddcd58057f28386a65daa32eb8ee5bcb890ef3ac0fdd4c0"
+  "checksum": "6c5e973a8cdec96c91188b6deddbaf74dbf895cbb73968aa70e27e454b22e2ae"
 }

@@ -51,7 +51,8 @@
               "code": "RD-10D",
               "title": "Curb Ramp Detectable Warning Surface Detail",
               "url": "https://www.cityofsantamaria.org/home/showpublisheddocument/6237/635530343369370000"
-            }
+            },
+            "externalReview": "Issuer file title includes RD-10D. No extractable sheet text."
           },
           "WA": {
             "rows": 3238,
@@ -61,13 +62,14 @@
             "plans": 1533,
             "signs": 1023,
             "query": "Seattle RRFB",
-            "matches": 4,
+            "matches": 2,
             "first": {
               "agency": "City of Seattle",
               "code": "525",
               "title": "Rectangular Rapid Flashing Beacon",
               "url": "https://www.seattle.gov/documents/Departments/SPU/Construction-Resources/standards-guidelines/specifications-plans/2026-Standard-Plans.pdf#page=259"
-            }
+            },
+            "externalReview": "Seattle consolidated PDF timed out twice."
           },
           "OR": {
             "rows": 1506,
@@ -83,7 +85,8 @@
               "code": "P-548",
               "title": "Corner Curb Ramp",
               "url": "https://www.portland.gov/transportation/engineering/documents/p-548/download"
-            }
+            },
+            "externalReview": "PBOT endpoint returned an unreadable text layer."
           },
           "CO": {
             "rows": 154,
@@ -99,7 +102,8 @@
               "code": null,
               "title": "Transportation details · May 2026 · p5",
               "url": "https://denvergov.org/files/assets/public/v/1/doti/documents/permits/row/dpw-transportation-standards-details-may-2026.pdf#page=5"
-            }
+            },
+            "externalReview": "Denver PDF timed out twice."
           },
           "FL": {
             "rows": 92,
@@ -115,7 +119,8 @@
               "code": null,
               "title": "FY 2026–27 · 522-002",
               "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/522-002.pdf?sfvrsn=d89fa765_1"
-            }
+            },
+            "externalReview": "FY 2026–27 522-002 title and detectable warnings and sidewalk curb ramp terms present."
           },
           "AZ": {
             "rows": 1313,
@@ -131,7 +136,8 @@
               "code": "M-17",
               "title": "Freeway Lane Drop Pavement Markings",
               "url": "https://apps.azdot.gov/files/Traffic/SigningMarking/current/m-17.pdf"
-            }
+            },
+            "externalReview": "ADOT original responded HTTP 403 to external review."
           },
           "ID": {
             "rows": 105,
@@ -147,7 +153,8 @@
               "code": null,
               "title": "Lane Use Pavement Marking Details",
               "url": "https://www.achdidaho.org/home/showpublisheddocument/2465/639161682989770000"
-            }
+            },
+            "externalReview": "ACHD document metadata returned. No extractable sheet text."
           },
           "TX": {
             "rows": 1519,
@@ -163,7 +170,8 @@
               "code": "D3-1",
               "title": "Dallas D3-1 examples, PDF page 5",
               "url": "https://www.dallascityhall.com/departments/transportation/Documents/TRAFFIC%20SIGNS%20STANDARDS%2012-4-2025%20%28part%201%29%20-%20signed.pdf#page=5"
-            }
+            },
+            "externalReview": "December 2025 and street name provisions present. D3-1 visual label not confirmed."
           },
           "UT": {
             "rows": 42,
@@ -179,7 +187,8 @@
               "code": null,
               "title": "UTA BUS-01, PDF page 7",
               "url": "https://www.rideuta.com/-/media/Files/Doing-Business/Design-Info/UTA_Standard_Drawings_Priority_2026.pdf#page=7"
-            }
+            },
+            "externalReview": "October 2026 UTA index contains BUS-01 and bus turnouts."
           },
           "DC": {
             "rows": 41,
@@ -195,7 +204,8 @@
               "code": null,
               "title": "WMATA stop guidelines",
               "url": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=34"
-            }
+            },
+            "externalReview": "December 2009 final report. Confirm current WMATA requirements."
           }
         },
         "method": "Count metadata rows and distinct primary targets across 31 verified index assets. Search examples check first-ranked results. Counts include historical material, shared documents and non-sign entries. Availability and approval are independent.",
@@ -219,6 +229,23 @@
             "/guides/"
           ],
           "observed": "Detail search headings on engineering and agency. 2,065 individual drawing targets, three existing masters. Seven Southern California transit guides. Legacy index scope remains incomplete."
+        },
+        "builtReview": {
+          "job": 162954497643,
+          "componentChecks": 80,
+          "evidenceMet": [
+            "WA03",
+            "OR03",
+            "FL01",
+            "FL03",
+            "AZ07",
+            "ID07",
+            "TX02",
+            "UT07",
+            "DC07"
+          ],
+          "open": 71,
+          "authenticatedProduction": false
         }
       }
     },
