@@ -291,7 +291,7 @@ try{
       assert.match(await resultText(),/Deleted 2020-04/);
       await drawings.locator('[data-code]').fill('R12-501');
       assert.match(await resultText(),/Trailer Length Limit/);
-      for(const [code,number] of [['R12-501',9],['R13-101',10],['R16-201',11],['D17-701',32]]){
+      for(const [code,number] of [['R12-501',10],['R13-101',11],['R16-201',12],['D17-701',33]]){
         await drawings.locator('[data-code]').fill(code);
         assert.match(await resultText(),/Size conflict/);
         assert.equal(await drawings.locator('[data-list] a[href$="Sign_Supplement.pdf#page='+number+'"]').count(),1);

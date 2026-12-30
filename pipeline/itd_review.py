@@ -24,17 +24,20 @@ def review_itd():
     assert sum(len(json.loads(items)) for _, items in groups) == 50
     with pymupdf.open(stream=data, filetype='pdf') as pdf:
         print('ITD_SUPPLEMENT', len(pdf), hashlib.sha256(data).hexdigest())
-        assert len(pdf) == 46, 'recheck page map'
+        assert len(pdf) == 47, 'recheck page map'
+        for n, page in enumerate(pdf, 1):
+            compact = re.sub(r'\s+', '', page.get_text().upper())
+            print('ITD_PAGE', n, compact[:14], compact[-25:])
+        for page in [10, 11, 12, 22, 33, 42]:
+            boxes = [(w[4], round(w[0]), round(w[1])) for w in pdf[page-1].get_text('words')
+                     if w[4] in 'A B 12 18 24 30 36 42 48 54 60 72 96 108 120 216'.split()]
+            print('ITD_TABLE', page, boxes[:24])
         for number, items in groups:
-            text = re.sub(r'\s+', '', pdf[int(number)-1].get_text().upper())
+            text = re.sub(r'\s+', '', pdf[int(number)].get_text().upper())
             for code in json.loads(items):
                 token = code.split(' (')[0].upper().replace(' ', '')
                 assert token in text, (number, code)
         for page, label in [(8, 'R8SERIES'), (38, 'I-2'), (39, 'I-3'), (40, 'I-3'),
                             (42, 'AUTOTOURPLAQUE'), (46, 'R5-201')]:
-            assert label in re.sub(r'\s+', '', pdf[page-1].get_text().upper()), (page, label)
-        for page in [9, 10, 11, 21, 32, 41]:
-            boxes = [(w[4], round(w[0]), round(w[1])) for w in pdf[page-1].get_text('words')
-                     if w[4] in 'A B 12 18 24 30 36 42 48 54 60 72 96 108 120 216'.split()]
-            print('ITD_TABLE', page, boxes[:24])
+            assert label in re.sub(r'\s+', '', pdf[page].get_text().upper()), (page+1, label)
         print('ITD_LINKS 50 contents entries, 5 additional pages and revision history')

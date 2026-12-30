@@ -1227,6 +1227,7 @@
   ]
 };
   // ITD April 2020 SHSM supplement. Keep examples distinct from standard signs.
+  // Contents order excluding the blank verso. PDF pages include that leaf.
   const itdPages={
     4:["R2-201P","R2-501P"],
     5:["R3-6 (Mod.)","R4-101"],
@@ -1283,7 +1284,7 @@
     const pages=new Map(Object.entries(itdPages).flatMap(([n,list])=>list.map(code=>[code,Number(n)])));
     const revisions={"6":"2018-12","9":"2020-03","18":"2018-05","19":"2018-12","20":"2018-12","25":"2018-12","26":"2018-12","28":"2019-06"};
     const rows=itd.rows.map(([code,title])=>{
-      const page=pages.get(code);
+      const page=pages.has(code)?pages.get(code)+1:null;
       if(!page)throw Error('Missing ITD drawing page '+code);
       const sizes=itdSizes[code]||[];
       const extra=code==='R8 Series'?'Chain-up area, snow plow turnaround and runaway vehicles':
@@ -1295,12 +1296,12 @@
     for(const [code,title,page] of [['R8 Series','No fishing or loitering on bridge',8],
         ['I-2','Jurisdictional boundary examples',38],['I-3','Geographical feature and miscellaneous information examples',39],
         ['I-3','Miscellaneous information examples',40],['Auto Tour Plaque','Auto tour plaque example',42]]){
-      rows.push({code,title,page,category:page===8?'Sign drawing':'Standard plan',extra:page===8?'Bridge restrictions':'Example only'});
+      rows.push({code,title,page:page+1,category:page===8?'Sign drawing':'Standard plan',extra:page===8?'Bridge restrictions':'Example only'});
     }
     return rows.map(({extra,...r})=>({
       ...r,agency:'ITD',sourceUrl:itd.url,url:itd.url+'#page='+r.page,
-      drawingDate:r.page===41?'2012-06-01':revisions[r.page]||'2016-12',
-      edition:'ITD April 2020 · '+(r.page===41?'issued 2012-06-01':'revised '+(revisions[r.page]||'2016-12')),
+      drawingDate:r.page===42?'2012-06-01':revisions[r.page-1]||'2016-12',
+      edition:'ITD April 2020 · '+(r.page===42?'issued 2012-06-01':'revised '+(revisions[r.page-1]||'2016-12')),
       detail:[extra,r.sizes?.length?'Drawing '+r.sizes.join(' or ')+' in':''].filter(Boolean).join(' · '),
       warning:itdWarning(r.code)||undefined
     }));
@@ -1309,7 +1310,7 @@
   ...['OM5','R5-201','R5-201a','R16-101','OM6'].map(code=>{
     const date=code==='OM5'?'2019-04':'2020-04';
     return {agency:'ITD',code,category:'Revision history',title:'Deleted from Idaho supplement',superseded:date,
-      edition:'SHSM supplement revision summary',page:46,url:'https://apps.itd.idaho.gov/apps/manuals/Sign_Supplement.pdf#page=46',
+      edition:'SHSM supplement revision summary',page:47,url:'https://apps.itd.idaho.gov/apps/manuals/Sign_Supplement.pdf#page=47',
       detail:'Deleted '+date+' · check subsequent rules and revisions before use.'};
   }),
   {
