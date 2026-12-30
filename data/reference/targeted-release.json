@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "39904c75758ad92ce48cf6dcafccfb223d088a1e",
-  "purpose": "Show exact per-file findings on held sign CAD controls.",
+  "baseline_commit": "eebf08d271652156c367387b7a21eff01d371f7c",
+  "purpose": "Screen legacy sign geometry separately from catalog labels and preserve unresolved variants.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,42 +13,46 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/sign-file-review-patches.json"
+      "source": "data/reference/sign-geometry-patches.json"
     }
   ],
   "changes": {
-    "public/js/issuer-drawings.js": {
-      "before": "4107f31cc52cdf0e80e5235c4494cac1566126c1bd7b15b288de51e95e1b4514",
-      "after": "904a687f7cfc564cc1441237a64e5149d8c8733f095d3a583e06e389773db464"
-    },
-    "public/js/library.js": {
-      "before": "83382eb642dbb93b501858b118d83d9e000460ab7999002aab5287939ccccfd0",
-      "after": "107e8c3ab07cbddac1a6ebfad4700451d918f4e4e58aeb1da1288c2f79e878f1"
-    },
-    "public/engineering/index.html": {
-      "before": "81fc88c6a873ba5d9c9eb0c0a5a415809a927ac5a0ceae49103c947573808968",
-      "after": "19978a69d690a43a2f0bf7a5fc082b05a6c911c674be63cb9351090a64418e4b"
-    },
-    "data/reference/sign-file-review-patches.json": {
-      "before": null,
-      "after": "045d7f172c016e075b31d4d9afb774fe6e226519bb89caa87273dbdec2c4900e"
-    },
-    "pipeline/test_library_shell.mjs": {
-      "before": "6cddb0c9c4458b6e52f494d496ba12b961b3e14603f2015894f21841928ff90e",
-      "after": "987a8640a2cb67db8f40c74a279e799584f28a97bc865f5163219f344cb011e2"
-    },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "be85c87187d4a77652432fd45ac1ff3996b06678c05e5d6dde8422b8519f9ca4",
-      "after": "5b3d4156e4d1a032791a3524e6c7ad95ba54f2dc99b4d25c678bb5ecc4ced78c"
+      "before": "5b3d4156e4d1a032791a3524e6c7ad95ba54f2dc99b4d25c678bb5ecc4ced78c",
+      "after": "9ecb7dd37ada87efbf3f265fb5995e03fafeafb7ae549ffbb4302f343ba13e73"
+    },
+    "pipeline/sign_geometry_review.py": {
+      "before": null,
+      "after": "75fd089252eaf32cad1811ee1c6dc38a8047760255fb36001c8cab540309b000"
     },
     "data/phase123/acceptance.json": {
-      "before": "5e185342dfee24f6854d810fbb851e53e1fff9b7e687f979b8f8874a0d259a98",
-      "after": "efdb4546f7bf8d671afd2554df746f62005a5d215673880d9e2511f212364c7d"
+      "before": "efdb4546f7bf8d671afd2554df746f62005a5d215673880d9e2511f212364c7d",
+      "after": "a2c96e7167f4abeafec1540caac32e7efa86872d37ce14298fbebbebbe2334d4"
+    },
+    "public/js/issuer-drawings.js": {
+      "before": "904a687f7cfc564cc1441237a64e5149d8c8733f095d3a583e06e389773db464",
+      "after": "43fd15a852b78c7fd3d5c4f6282d4ee28c702774d6f49f8edceb4ff01dc6ef39"
+    },
+    "public/js/library.js": {
+      "before": "107e8c3ab07cbddac1a6ebfad4700451d918f4e4e58aeb1da1288c2f79e878f1",
+      "after": "073c8429d01cf542da5f02c5b824643a606b6306714f88dea0cf40f6629e2a14"
+    },
+    "public/engineering/index.html": {
+      "before": "19978a69d690a43a2f0bf7a5fc082b05a6c911c674be63cb9351090a64418e4b",
+      "after": "82004d73cc4d1e4b9259bfaa311447450d58b2e2f5efe339221e5b4289c3e3a2"
+    },
+    "data/reference/sign-geometry-patches.json": {
+      "before": null,
+      "after": "e749cbb24fce5031265b45d2ba79703f9bc8f121acc0eb81a03f578a2dfb1444"
+    },
+    "pipeline/test_library_shell.mjs": {
+      "before": "987a8640a2cb67db8f40c74a279e799584f28a97bc865f5163219f344cb011e2",
+      "after": "6039b539a2cb7a026dacb379760dec449d21efb0eaf266e927dfdd8bc5a53eed"
     },
     "data/reference/targeted-release.json": {
-      "before": "b7d546249990de31850a60b5ce9f13f7e7df82244547477df1d1a502d37e7df2",
+      "before": "f5042c229cac39eaf4b206c2a882aa7fe8a73d987d0d0353405d29e66b13290e",
       "after": "$manifest"
     }
   },
-  "checksum": "8f4888a91b28ab04b979e5949909e6323b8bf36311b6684dd158e270ad3323b2"
+  "checksum": "862df39c681d8796296b518c4dd2f22bbca0d46af073cfaa8502c2b98ee9aa8c"
 }
