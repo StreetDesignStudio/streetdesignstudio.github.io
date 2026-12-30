@@ -32,7 +32,7 @@ try{
   await page.route('**/*',route=>{
     if(route.request().url()===dictionary)return ddot(route);
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -264,6 +264,28 @@ try{
     assert.equal(await drawings.locator('[data-agency] option[value=WSDOT]').count(),0);
     assert.equal(await drawings.locator('[data-list] a[href$=".dwg" i]').count(),0);
     if(area==='FL'){
+      await drawings.locator('[data-kind]').selectOption('Sign package');
+      await drawings.locator('[data-code]').fill('FTP-037-25');
+      assert.match(await resultText(),/TEM 2[.]11[.]4/);
+      assert.equal(await drawings.locator('[data-list] a[href*=".zip?"]').count(),2);
+      await drawings.locator('[data-code]').fill('FTP-005A-25');
+      assert.match(await resultText(),/Standard Safety Belt/);
+      assert.match(await resultText(),/36x48/);
+      await drawings.locator('[data-code]').fill('FTP-615A-25');
+      assert.match(await resultText(),/Identical DXF bytes/);
+      await drawings.locator('[data-code]').fill('R10-15a');
+      assert.match(await resultText(),/Left Turn/);
+      assert.match(await resultText(),/Right Turn/);
+      const packages=JSON.parse(readFileSync('public/js/florida-sign-packages.json','utf8'));
+      const files=packages.flatMap(row=>row[4].dxfs);
+      assert.equal(packages.length,50);
+      assert.equal(files.length,77);
+      assert.equal(new Set(files.map(x=>x.sha256)).size,75);
+      for(const file of files){
+        assert.equal(file.repeated,files.filter(f=>f.sha256===file.sha256).length>1);
+        assert(Object.keys(file.entities).some(e=>!['HATCH','MTEXT','POLYLINE','LWPOLYLINE'].includes(e)));
+      }
+      await drawings.locator('[data-kind]').selectOption('');
       await drawings.locator('[data-code]').fill('802-002');
       assert.match(await resultText(),/listed size 30 in/);
       assert.match(await resultText(),/needs visual review/);

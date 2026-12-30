@@ -977,6 +977,8 @@ def run(base, chrome, check_every_geometry=False):
                     from itd_review import review_itd
                     if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
                         review_public_base(browser)
+                        from fdot_review import audit
+                        audit(browser)
                     check_dc_dictionary(page)
                     review_itd()
                     measure_source()
