@@ -274,6 +274,13 @@
         "test": "pipeline/test_blocklab_catalog_parity.py",
         "method": "Group matching reported DWG digests and exact ordered companion geometry independent of handles. Review normalized issuer contours, dimensions, colors, lettering and variants separately before reuse.",
         "approvedAliases": 0
+      },
+      "planReview": {
+        "reader": "public/js/issuer-drawings.js",
+        "route": "/engineering/?check=ID04",
+        "test": "pipeline/test_library_shell.mjs",
+        "gate": "pipeline/phase123.cjs",
+        "remaining": "Compare actual resolved canonical files for each issuer, variant, size and alias across all nine routes. Plan text matches alone cannot clear CAD."
       }
     },
     "SITE12": {

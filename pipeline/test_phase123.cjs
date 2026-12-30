@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {inspection,audit,reconcile}=require('./phase123.cjs');
+const {inspection,audit,reconcile,routeFiles}=require('./phase123.cjs');
 const ledger=require('../data/phase123/acceptance.json');
 const changes=edit=>{
   const copy=structuredClone(ledger);
@@ -56,4 +56,28 @@ for(const edit of [
   assert.throws(()=>reconcile(copy,designs));
 }
 assert.throws(()=>reconcile(issued,[...designs,['absent',{text:[],fontSeries:[]}]]));
+// Size and handedness are part of the lookup key even when two issuers
+// legitimately reference the same artwork.
+const sameFile={faceId:'A',dwgSha256:'a'.repeat(64),file:'A.dwg'};
+const bindings=new Map([['first',sameFile],['alias',sameFile],
+  ['other',{faceId:'B',dwgSha256:'b'.repeat(64),file:'B.dwg'}]]);
+const route={signKeys:[...bindings.keys()],results:[...bindings].map(([signKey,b])=>({signKey,...b}))};
+routeFiles(route,bindings);
+for(const edit of [
+  r=>delete r.results,
+  r=>r.results.splice(1,1),
+  r=>r.results[1].signKey='first',
+  r=>r.results[1].faceId='B',
+  r=>r.results[1].dwgSha256='b'.repeat(64),
+  r=>r.results[1].file='copy.dwg'
+]){
+  const copy=structuredClone(route);
+  edit(copy);
+  assert.throws(()=>routeFiles(copy,bindings));
+}
+const duplicate=structuredClone(issued);
+duplicate.spaces.push({kind:'definition',name:'OTHER',graphicCount:1,
+  graphics:[{...duplicate.spaces[0].graphics[0],handle:'4'}]});
+duplicate.definitionCount++;
+assert.throws(()=>reconcile(duplicate,designs),/duplicate face definition/);
 console.log('Phase acceptance negative controls passed');

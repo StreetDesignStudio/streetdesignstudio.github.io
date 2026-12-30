@@ -1978,7 +1978,45 @@
     const key=String(code||'').toUpperCase().split('(')[0].trim();
     return (itdWarning(key)?itdWarning(key)+' ':'')+idahoChanges.filter(r=>r.code.toUpperCase()===key).map(r=>r.title+' · '+r.detail).join(' / ');
   };
-  window.SDSIssuerLookup=async(area,lines,data)=>{
+  // Never strip a variant to pick an available face. Keep the source line,
+  // group context and all matching issuer rows for manual comparison.
+  const planCode=/[A-Z][A-Z0-9_]*(?:-[A-Z0-9_]+)*(?:\s*\([^()\r\n]{1,55}\))?(?:\/(?:LT|RT|L|R)\b)?(?:[ \t]+(?:MOD(?:IFIED)?|LEFT|RIGHT|LT|RT)\b)?/gi;
+  function planParts(raw,index,key){
+    if(index.has(key(raw)))return [{input:raw,note:''}];
+    const parts=[];
+    for(const field of raw.split(/[;,|]/)){
+      const value=field.trim();
+      if(!value)continue;
+      if(index.has(key(value))){parts.push({input:value,note:''});continue}
+      const text=value.replace(/[‐‑‒–—−]/g,'-');
+      const found=[];
+      for(const match of text.matchAll(planCode)){
+        const code=match[0];
+        const before=text[match.index-1]||'',after=text[match.index+code.length]||'';
+        if(/[\w.-]/.test(before)||/[\w-]/.test(after))continue;
+        if(!/\d/.test(code)&&!index.has(key(code)))continue;
+        if(!code.includes('-')&&!index.has(key(code)))continue;
+        found.push({code,start:match.index,end:match.index+code.length});
+      }
+      if(!found.length){parts.push({input:value,note:''});continue}
+      for(const [i,item] of found.entries()){
+        const note=text.slice(item.end,found[i+1]?.start).trim();
+        parts.push({input:item.code,note});
+      }
+    }
+    return parts.length?parts:[{input:raw,note:''}];
+  }
+  function planSize(note,matches){
+    const size=note.match(/\b(\d+(?:\.\d+)?)\s*(?:"|″|in(?:ches)?\.?)?\s*[x×]\s*(\d+(?:\.\d+)?)\s*(?:"|″|in(?:ches)?\.?)?(?![\d.])/i);
+    if(!size)return '';
+    if(/\b(?:mm|cm|met(?:er|re)s?|ft|feet)\b|['′]/i.test(note))return 'Check units on the plan. No conversion applied.';
+    const printed=Number(size[1])+'x'+Number(size[2]);
+    const known=matches.flatMap(r=>r.sizes||[]).map(s=>String(s).replace(/\s/g,'').replace('×','x').toLowerCase());
+    if(!known.length)return 'Plan '+printed+' · verify dimensions on the original.';
+    const count=known.filter(v=>v===printed).length;
+    return 'Plan '+printed+' · '+(count?'listed size found. Verify units and variant.':'no exact listed size. Hold for review.');
+  }
+  window.SDSIssuerLookup=async(area,lines,data,annotated=false)=>{
     if(!Object.hasOwn(data.names,area)||!Array.isArray(lines))throw Error('Choose a supported jurisdiction.');
     const records=[...references(area,data),...await sheets(area)];
     const index=new Map();
@@ -1994,11 +2032,19 @@
           archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
       }
     }
-    return lines.map((value,i)=>{
-      const input=value.trim(),matches=index.get(key(input))||[];
-      return {line:i+1,area,input,matches,adoption:records[0],disposition:matches.length?'Check issuer drawing and variant':area==='DC'&&!records.some(r=>r.liveOnly)?dcUnavailable:'Unresolved',
-        exportApproved:false};
-    }).filter(r=>r.input);
+    const offline=area==='DC'&&!records.some(r=>r.liveOnly);
+    return lines.flatMap((value,i)=>{
+      const original=value.trim();
+      if(!original)return [];
+      const fields=annotated?planParts(original,index,key):[{input:original,note:''}];
+      return fields.map(({input,note})=>{
+        const matches=index.get(key(input))||[];
+        const sizeReview=annotated?planSize(note,matches):'';
+        return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
+          disposition:matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
+          exportApproved:false};
+      });
+    });
   };
   // Index publication rows, including sheets without a CAD companion.
   const detailSets=new Map();
