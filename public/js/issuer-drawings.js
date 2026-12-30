@@ -1077,11 +1077,45 @@
       detail:'Two separate 72x30 in panels · R70A(CA) TRUCKS and R70B(CA) OK · 12 in series D · black nonreflective legend on retroreflective white.'};
     return row;
   }
+  // Read the public field dictionary only. Never send project data, retrieve
+  // installation records, or copy this third-party dictionary into downloads.
+  const dcTable='https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/6';
+  const dcUnavailable='DDOT Signworks is unavailable. District rules and other sources remain searchable.';
+  let dcRequest;
+  function dcInventory(){
+    if(!dcRequest)dcRequest=(async()=>{
+      const response=await fetch(dcTable+'?f=json',{credentials:'omit',referrerPolicy:'no-referrer',
+        redirect:'error',signal:AbortSignal.timeout(8000)});
+      if(!response.ok)throw Error('DDOT table');
+      const table=await response.json();
+      const domain=table.fields?.find(f=>f.name==='MUTCD')?.domain;
+      const values=domain?.codedValues;
+      if(table.id!==6||table.name!=='Signs'||domain?.name!=='SignWorks_MUTCD'||
+         !Array.isArray(values)||!values.length||values.length>10000)throw Error('DDOT metadata');
+      const lookup=new Set();
+      return values.map(({name,code})=>{
+        if(typeof code!=='string'||!code.trim()||code.length>100||typeof name!=='string'||
+           !name.trim()||name.length>256||lookup.has(code))throw Error('DDOT code');
+        lookup.add(code);
+        const colon=name.indexOf(':');
+        const display=colon>0?name.slice(0,colon).trim():code;
+        const title=name.slice(colon+1).trim();
+        const older=/\bold(?:er)? (?:versions?|style)\b/i.test(title);
+        return {agency:'DDOT',category:'Inventory code',code:display,title,variants:[code],
+          keywords:[code],edition:'Signworks · live field dictionary',url:dcTable,
+          detail:'Stored value '+code+(older?' · historical label':''),
+          warning:(older?'Older version. ':'')+'Inventory label only. Confirm the current District drawing and size.',
+          liveOnly:true};
+      });
+    })().catch(()=>{dcRequest=null;return []});
+    return dcRequest;
+  }
   async function sheets(area,includePlans=false){
     const files=Object.keys(pins).filter(n=>pins[n][1].includes(area));
     if(!files.length){
       const {sheets,texas,moas,itd}=await read('issuer-sheets.json');
       const local=sheets[area]||[];
+      if(area==='DC')return local.concat(await dcInventory());
       if(area==='AZ')return local.concat(moas.flatMap(group=>group.rows.map(([code,title,date,pdf,variants,cadSource])=>({
         agency:'ADOT',category:date?'Sign drawing':'Provision',code,title,variants,cadSource,
         edition:date?'Posted '+date:'Redirect · check issuer instructions',
@@ -1716,7 +1750,7 @@
       '<p data-caption></p><p>Partial index. Check the edition and issuing authority before use. A drawing may cover installation or support. CAD summaries can flag conflicts. Every file remains on hold for sign use until native inspection and rights review.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px">'+
       '<label>Drawing issuer<select data-agency></select></label>'+
-      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Revision history</option><option>Reference</option></select></label>'+
+      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Inventory code</option><option>Revision history</option><option>Reference</option></select></label>'+
       '<label>Exact code<input data-code type="text" placeholder="Include suffixes"></label>'+
       '<label>Title or keyword<input data-title type="search"></label></div>'+
       '<p role="status"></p><button type="button" data-retry hidden>Retry issuer files</button> '+
@@ -1813,8 +1847,9 @@
         terms.every(t=>norm([r.agency,r.title,r.edition,r.code,r.detail,...r.sizes||[],...r.keywords||[]].join(' ')).includes(t)));
       status.textContent=!area?'Select a jurisdiction above.':(pending?'Loading drawing index. ':retry.hidden?'':'Drawing index unavailable. Showing references only. ')+
         (shown.length?shown.length+' records · '+shown.filter(r=>r.cad).length+' with CAD file metadata':'No matching records. No substitute selected.');
+      if(shown.some(r=>r.liveOnly))status.textContent+=' Live Signworks labels are excluded from saved inventories.';
       list.replaceChildren(...shown.slice(0,limit).map(render));
-      next.hidden=limit>=shown.length;save.disabled=pending||!shown.length||!retry.hidden;
+      next.hidden=limit>=shown.length;save.disabled=pending||!shown.some(r=>!r.liveOnly)||!retry.hidden;
     }
     function setRows(){
       const previous=agency.value;
@@ -1839,6 +1874,9 @@
         const records=await sheets(area);
         if(id!==request)return;
         rows.push(...records);
+        if(area==='DC'&&!records.some(r=>r.liveOnly)){
+          $('[data-caption]').textContent=dcUnavailable;
+        }
         if(area==='CA')rows.sort((a,b)=>Number(a.category==='Revision history')-Number(b.category==='Revision history'));
       }catch{if(id===request)retry.hidden=false}
       if(id===request){pending=false;setRows()}
@@ -1846,7 +1884,7 @@
     save.onclick=()=>{
       if(save.disabled||area!==getArea())return;
       const content={area,scope:'Issuer inventory · partial coverage',nativeAcceptance:'NOT RUN',redistribution:'NOT CLEARED',
-        records:shown.map(({cad,...r})=>({...r,inspection:inspection({...r,cad}),cad:cad?.sds?{sds:true,format:cad.format,sha256:cad.sha256,bytes:cad.bytes,note:cad.note}:cad}))};
+        records:shown.filter(r=>!r.liveOnly).map(({cad,...r})=>({...r,inspection:inspection({...r,cad}),cad:cad?.sds?{sds:true,format:cad.format,sha256:cad.sha256,bytes:cad.bytes,note:cad.note}:cad}))};
       content.review=inventoryReview(content.records,area);
       const url=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));
       const a=node('a');a.href=url;a.download='SDS-'+area+'-issuer-inventory.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -1901,7 +1939,7 @@
     }
     return lines.map((value,i)=>{
       const input=value.trim(),matches=index.get(key(input))||[];
-      return {line:i+1,area,input,matches,adoption:records[0],disposition:matches.length?'Check issuer drawing and variant':'Unresolved',
+      return {line:i+1,area,input,matches,adoption:records[0],disposition:matches.length?'Check issuer drawing and variant':area==='DC'&&!records.some(r=>r.liveOnly)?dcUnavailable:'Unresolved',
         exportApproved:false};
     }).filter(r=>r.input);
   };
@@ -2050,6 +2088,8 @@
       if(title.includes(raw)||expand(title).includes(query.join(' ')))score+=40;
       if(title.includes('curb ramp')&&query.includes('ramp')&&title.length<32)score+=8;
       if(r.category==='Standard plan'||r.category==='Sign drawing')score+=12;
+      // An installed sign label should not bury a design or construction detail.
+      if(r.liveOnly&&!exact&&!same)score-=400;
       if(row.inactive)score-=100;
       if(r.category==='Reference'||r.category==='Provision')score-=25;
       if(!row.source)score-=15;
@@ -2082,7 +2122,9 @@
     const parts=await Promise.allSettled(states.map(s=>detailSet(s,data)));
     const missing=states.filter((s,i)=>parts[i].status==='rejected');
     const records=parts.flatMap(part=>part.value||[]);
-    return {hits:detailMatches(records,value),missing,total:records.length};
+    const dcOffline=states.includes('DC')&&!records.some(row=>row.r.liveOnly);
+    if(dcOffline)detailSets.delete('DC');
+    return {hits:detailMatches(records,value),missing,total:records.length,notice:dcOffline?dcUnavailable:''};
   };
   window.SDSIssuerDrawings=mount;
 })();
