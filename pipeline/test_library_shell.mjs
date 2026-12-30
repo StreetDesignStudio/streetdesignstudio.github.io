@@ -189,6 +189,10 @@ try{
   await drawings.locator('[data-code]').fill('R1-1');
   assert.match(await resultText(),/PDF p. 329/);
   assert.equal(await drawings.locator('[data-list] a[href$="#page=329"]').count(),1);
+  await drawings.locator('[data-code]').fill('W8-1501');
+  assert.match(await resultText(),/Water over roadway/);
+  assert.equal(await drawings.locator('[data-schedule] tr').count(),3);
+  assert.equal(await drawings.locator('[data-list] a[href$="#page=680"]').count(),1);
   await drawings.locator('[data-code]').fill('EM1-2A');
   assert.match(await resultText(),/30x24/);
   assert.equal(await drawings.locator('[data-list] a[href$="SeriesEM.pdf"]').count(),1);
@@ -299,7 +303,7 @@ try{
       assert.equal(report.area,'OR');
       assert.equal(report.records.length,1);
       const member=report.records[0].inspection.find(f=>f.code==='OC521');
-      assert.equal(member.state,'EXCLUDED');
+      assert.equal(member.state,'FINDINGS');
       assert.equal(member.lettering.productionPreset,'WITHHELD');
       assert.equal(report.nativeAcceptance,'NOT RUN');
       assert.equal(report.redistribution,'NOT CLEARED');
@@ -312,7 +316,7 @@ try{
     await page.selectOption('#pj-state',area);
     await issuerReady();
     assert.equal(await drawings.locator('[data-agency] option[value=WSDOT]').count(),0);
-    assert.equal(await drawings.locator('[data-list] a[href$=".dwg" i]').count(),0);
+    assert.equal(await drawings.locator('[data-list] a[href$=".dwg" i]:not([href^="/downloads/sign-markers/"])').count(),0);
     if(area==='FL'){
       await drawings.locator('[data-kind]').selectOption('Sign package');
       await drawings.locator('[data-code]').fill('FTP-037-25');
@@ -500,6 +504,7 @@ try{
       assert.doesNotMatch(await resultText(),/Solid yellow panel/);
       await drawings.locator('[data-code]').fill('OM1-3');
       assert.match(await resultText(),/Solid yellow panel/);
+      assert.equal(await drawings.locator('[data-list] a[href$="/OM1-3.dwg"]').count(),1);
       assert.match(await resultText(),/1[.]5 in corner radius/);
       assert.equal(await drawings.locator('[data-list] a[href$="#page=399"]').count(),1);
       await drawings.locator('[data-code]').fill('OM2-1H');
@@ -549,6 +554,12 @@ try{
   assert.equal(await plaque.locator('a[href*="colorado-supplement-mutcd_final"]').count(),1);
   assert.equal(await plaque.locator('option[value="24x86"]').count(),0);
   await page.goto('https://sds.test/cad/?area=CA');
+  const publicDWG=page.locator('#object-markers');
+  await publicDWG.locator('summary').click();
+  assert.equal(await publicDWG.locator('a[download][href$=".dwg"]').count(),16);
+  assert.equal(await publicDWG.locator('a[href$="tx-markers.dwg"]').count(),1);
+  assert.equal(await publicDWG.locator('a[href$="OM4-2.dwg"]').count(),1);
+  await publicDWG.locator('summary').click();
   await page.route('**/js/west-index.json*',route=>route.fulfill({body:'[]',contentType:'application/json'}));
   await drawings.locator('summary').first().click();
   await drawings.locator('[data-retry]').waitFor({state:'visible'});
@@ -706,6 +717,8 @@ try{
   const horizontal=importer.locator('[data-code="OM2-1H"]');
   await horizontal.locator('summary').filter({hasText:'Compare source pages'}).click({timeout:12000});
   assert.match(await horizontal.innerText(),/0.75 in clear spacing/);
+  assert.match(await horizontal.locator('a[href$="OM2-1V.dwg"]').innerText(),/90°/);
+  assert.equal(await importer.locator('[data-code="OM3-C"] a[download]').count(),0);
   assert.equal(await horizontal.locator('a[href$="section10.pdf#page=5"]').count(),1);
   assert.equal(await horizontal.locator('a[href$="#page=401"]').count(),1);
   assert.equal(await horizontal.locator('a[href$="#page=400"]').count(),0);
@@ -779,6 +792,10 @@ try{
   await shortcuts.press('Enter');
   assert(await home.getByRole('link',{name:'Washington County',exact:true}).isVisible());
   assert.equal(await home.getByRole('link',{name:'Washington County',exact:true}).getAttribute('href'),'/states/oregon/washington-county/');
+  assert.equal(await home.locator('.sds-start a').count(),4);
+  assert.equal(await home.locator('.lib-toolband').isVisible(),false);
+  await home.locator('.sds-more-tools summary').press('Enter');
+  assert.equal(await home.locator('.lib-toolband').isVisible(),true);
   assert.deepEqual(await home.locator('.lib-toolband a strong').allTextContents(),tools);
   const order=await home.evaluate(el=>['.lib-main','.lib-states','.lib-toolband','.lib-refs'].map(s=>el.querySelector(s).getBoundingClientRect().top));
   assert.deepEqual(order,[...order].sort((a,b)=>a-b));
@@ -936,9 +953,23 @@ try{
       const row=(await lookup('WA',code)).hits[0].row;
       if(!row.source.endsWith('#page=665')||!schedule.options(row).codes.includes(code))throw Error(code);
     }
+    const grids=(await lookup('WA','')).hits.map(h=>h.row).filter(r=>r.r.schedule?.notes?.[0]?.startsWith('Read columns A through'));
+    if(grids.length!==193)throw Error('WSDOT measurements '+grids.length);
+    let values=0,warning=0,cells=0;
+    for(const row of grids){
+      const t=row.r.schedule.tables[0],opts=schedule.options(row);
+      if(!row.r.chapter||!row.source.endsWith('#page='+row.r.page)||!opts)throw Error(row.r.code);
+      values+=t.values.length;
+      cells+=t.values.length*t.columns.length;
+      if(row.r.schedule.conflict){
+        warning++;
+        if(opts.sizes.join()!=='Check drawing')throw Error('WSDOT unresolved row '+row.r.code);
+      }else if(opts.sizes.length!==t.values.length)throw Error(row.r.code);
+    }
+    if(values!==294||cells!==2486||warning!==28)throw Error('WSDOT dimension totals');
     const originals=(await lookup('WA','')).hits.map(h=>h.row).filter(r=>r.asset?.format==='DWG');
     if(originals.length!==25||originals.filter(r=>!schedule.options(r)).length!==9)throw Error('Washington supporting details');
-    if(originals.filter(r=>r.asset?.warnings.some(v=>v.includes('CAD hold ·'))).length!==3)throw Error('Missing WA definition audit');
+    if(originals.filter(r=>r.asset?.warnings.some(v=>v.includes('CAD inspection ·'))).length!==3)throw Error('Missing WA definition audit');
     const paper=originals.filter(r=>r.r.code.startsWith('PC.G'));
     if(paper.length!==9||!paper.every(r=>r.r.detail.includes('Paper space only')&&r.asset.warnings.some(w=>w.includes('No drawing unit'))))
       throw Error('Pierce layout warning');

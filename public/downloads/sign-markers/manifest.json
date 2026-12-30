@@ -1,0 +1,1043 @@
+{
+  "title": "SDS object markers",
+  "units": "inches",
+  "base": [
+    0,
+    0,
+    0
+  ],
+  "ownerAuthorized": true,
+  "nativeVerified": false,
+  "rights": {
+    "source": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part1r1.pdf#page=33",
+    "scope": "Original SDS geometric drawings from nominal dimensions. No source scans, third-party drawings, logos, sign fonts or proprietary components. Project owner cleared public release. Third-party files retain their terms."
+  },
+  "engineering": "Check native insertion, save, reopen, plot, construction details and issuer requirements independently. These markers contain no text. Colors identify categories. Check material and retroreflection on the issuer sheet.",
+  "versions": "FHWA SHS Release 3, Appendix B3 and TxDOT SHSD September 2026. Texas 10-3 and 10-4 stripes differ from FHWA and are excluded from the Texas sheet.",
+  "verification": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52822117460/job/163510232255",
+  "drawings": {
+    "OM1-3": {
+      "face": "d2b82b20e3e1a70106b3bd894b720c986fb11ba19f379b8bb4560da157d94ff7",
+      "file": "OM1-3.dwg",
+      "sha256": "2a7b24b2b7f149592c6532f6bb3af0171b00b58545958924f83262593fe8e90a",
+      "code": "OM1-3",
+      "panel": [
+        18,
+        18
+      ],
+      "comparison": {
+        "sheet": "10-1",
+        "page": 4,
+        "shs": 399,
+        "appendix": 168,
+        "nominal": {
+          "inches": [
+            18,
+            18
+          ],
+          "radius": 1.5,
+          "rotation": 45,
+          "background": "yellow",
+          "border": null,
+          "glyphs": [],
+          "font": null,
+          "legend": null,
+          "stripe": null,
+          "reflector": null,
+          "diameter": 0,
+          "centers": []
+        },
+        "approved": false,
+        "status": "Native overlay pending"
+      },
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=399",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=168",
+        "txdot": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=4"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 1,
+        "LWPOLYLINE": 1
+      },
+      "bytes": 8017,
+      "path": "/downloads/sign-markers/OM1-3.dwg"
+    },
+    "OM4-3": {
+      "face": "00f7139a0f21bed7d64825872922b965b21d5565e7d7e1003e89c93e1fb628e2",
+      "file": "OM4-3.dwg",
+      "sha256": "224e4de836667480294401d64099a50e9457c74bc933c53e86d1dbd38a6fc30b",
+      "code": "OM4-3",
+      "panel": [
+        18,
+        18
+      ],
+      "comparison": {
+        "sheet": "10-5",
+        "page": 8,
+        "shs": 409,
+        "appendix": 178,
+        "nominal": {
+          "inches": [
+            18,
+            18
+          ],
+          "radius": 1.5,
+          "rotation": 45,
+          "background": "red",
+          "border": null,
+          "glyphs": [],
+          "font": null,
+          "legend": null,
+          "stripe": null,
+          "reflector": null,
+          "diameter": 0,
+          "centers": []
+        },
+        "approved": false,
+        "status": "Native overlay pending"
+      },
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=409",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=178",
+        "txdot": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=8"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 1,
+        "LWPOLYLINE": 1
+      },
+      "bytes": 8017,
+      "path": "/downloads/sign-markers/OM4-3.dwg"
+    },
+    "OM1-1": {
+      "face": "bfeed4d2b7ac0f1e9516d3e48f570ebe1c0d171dfb3d556f05a3fd602476dedc",
+      "file": "OM1-1.dwg",
+      "sha256": "3094fc3991bc0f646082eb1a6f9870f5231030a55bde106ac74ae058a3d3ebe5",
+      "code": "OM1-1",
+      "panel": [
+        18,
+        18
+      ],
+      "comparison": {
+        "sheet": "10-1",
+        "page": 4,
+        "shs": 397,
+        "appendix": 166,
+        "nominal": {
+          "inches": [
+            18,
+            18
+          ],
+          "radius": 1.5,
+          "rotation": 45,
+          "background": "yellow",
+          "border": null,
+          "glyphs": [],
+          "font": null,
+          "legend": null,
+          "stripe": null,
+          "reflector": "yellow",
+          "diameter": 3,
+          "centers": [
+            [
+              -7.6,
+              0
+            ],
+            [
+              -3.8,
+              -3.8
+            ],
+            [
+              -3.8,
+              3.8
+            ],
+            [
+              0,
+              -7.6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7.6
+            ],
+            [
+              3.8,
+              -3.8
+            ],
+            [
+              3.8,
+              3.8
+            ],
+            [
+              7.6,
+              0
+            ]
+          ]
+        },
+        "approved": false,
+        "status": "Native overlay pending"
+      },
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=397",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=166",
+        "txdot": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=4"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 10,
+        "LWPOLYLINE": 10
+      },
+      "bytes": 8753,
+      "path": "/downloads/sign-markers/OM1-1.dwg"
+    },
+    "OM1-2": {
+      "face": "23dcc98a937a6c39139db2488f20d055b11bd4c68f12934b8ec51850c175e414",
+      "file": "OM1-2.dwg",
+      "sha256": "a8a6ed1834987f48254b55a8327bbe7f7b2d1f18f714ff6ac19f935538ea6ef4",
+      "code": "OM1-2",
+      "panel": [
+        18,
+        18
+      ],
+      "comparison": {
+        "sheet": "10-1",
+        "page": 4,
+        "shs": 398,
+        "appendix": 167,
+        "nominal": {
+          "inches": [
+            18,
+            18
+          ],
+          "radius": 1.5,
+          "rotation": 45,
+          "background": "black",
+          "border": null,
+          "glyphs": [],
+          "font": null,
+          "legend": null,
+          "stripe": null,
+          "reflector": "yellow",
+          "diameter": 3,
+          "centers": [
+            [
+              -7.6,
+              0
+            ],
+            [
+              -3.8,
+              -3.8
+            ],
+            [
+              -3.8,
+              3.8
+            ],
+            [
+              0,
+              -7.6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7.6
+            ],
+            [
+              3.8,
+              -3.8
+            ],
+            [
+              3.8,
+              3.8
+            ],
+            [
+              7.6,
+              0
+            ]
+          ]
+        },
+        "approved": false,
+        "status": "Native overlay pending"
+      },
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=398",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=167",
+        "txdot": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=4"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 10,
+        "LWPOLYLINE": 10
+      },
+      "bytes": 8785,
+      "path": "/downloads/sign-markers/OM1-2.dwg"
+    },
+    "OM4-1": {
+      "face": "667a3a26399041919a0cfa849c050bfc819fb3e9c769de13cab9fdbd61b98bce",
+      "file": "OM4-1.dwg",
+      "sha256": "e8b638f0d68001e1c3e7e2f2bcda83dd1f8a23e2155a41e3f6fd12764926d0bd",
+      "code": "OM4-1",
+      "panel": [
+        18,
+        18
+      ],
+      "comparison": {
+        "sheet": "10-5",
+        "page": 8,
+        "shs": 407,
+        "appendix": 176,
+        "nominal": {
+          "inches": [
+            18,
+            18
+          ],
+          "radius": 1.5,
+          "rotation": 45,
+          "background": "red",
+          "border": null,
+          "glyphs": [],
+          "font": null,
+          "legend": null,
+          "stripe": null,
+          "reflector": "red",
+          "diameter": 3,
+          "centers": [
+            [
+              -7.6,
+              0
+            ],
+            [
+              -3.8,
+              -3.8
+            ],
+            [
+              -3.8,
+              3.8
+            ],
+            [
+              0,
+              -7.6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7.6
+            ],
+            [
+              3.8,
+              -3.8
+            ],
+            [
+              3.8,
+              3.8
+            ],
+            [
+              7.6,
+              0
+            ]
+          ]
+        },
+        "approved": false,
+        "status": "Native overlay pending"
+      },
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=407",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=176",
+        "txdot": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=8"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 10,
+        "LWPOLYLINE": 10
+      },
+      "bytes": 8753,
+      "path": "/downloads/sign-markers/OM4-1.dwg"
+    },
+    "OM4-2": {
+      "face": "47ad00fe0d6d92eab82757eaf4642eb4b17030a0a62099d2cc7e3f5764427ddc",
+      "file": "OM4-2.dwg",
+      "sha256": "a81f168a3fa28bd2420be7a7e3c5cb2d006b3af860035c705443fbd14de24ff8",
+      "code": "OM4-2",
+      "panel": [
+        18,
+        18
+      ],
+      "comparison": {
+        "sheet": "10-5",
+        "page": 8,
+        "shs": 408,
+        "appendix": 177,
+        "nominal": {
+          "inches": [
+            18,
+            18
+          ],
+          "radius": 1.5,
+          "rotation": 45,
+          "background": "black",
+          "border": null,
+          "glyphs": [],
+          "font": null,
+          "legend": null,
+          "stripe": null,
+          "reflector": "red",
+          "diameter": 3,
+          "centers": [
+            [
+              -7.6,
+              0
+            ],
+            [
+              -3.8,
+              -3.8
+            ],
+            [
+              -3.8,
+              3.8
+            ],
+            [
+              0,
+              -7.6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7.6
+            ],
+            [
+              3.8,
+              -3.8
+            ],
+            [
+              3.8,
+              3.8
+            ],
+            [
+              7.6,
+              0
+            ]
+          ]
+        },
+        "approved": false,
+        "status": "Native overlay pending"
+      },
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=408",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=177",
+        "txdot": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=8"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 10,
+        "LWPOLYLINE": 10
+      },
+      "bytes": 8785,
+      "path": "/downloads/sign-markers/OM4-2.dwg"
+    },
+    "OM2-1V": {
+      "face": "faed76a9d3687ec11453c2b0f45c02f08e51b86f62c2aaf30c026f2cd1f78f6e",
+      "file": "OM2-1V.dwg",
+      "sha256": "bcb5603312c5d494154ce22f0e917398dd0ec3e1e1e1b5a8ea5305f6c8aed612",
+      "code": "OM2-1V",
+      "panel": [
+        6,
+        12
+      ],
+      "comparison": {
+        "sheet": "10-2",
+        "page": 5,
+        "shs": 400,
+        "appendix": 169,
+        "nominal": {
+          "inches": [
+            6,
+            12
+          ],
+          "radius": 1,
+          "rotation": 0,
+          "background": "white",
+          "border": null,
+          "glyphs": [],
+          "font": null,
+          "legend": null,
+          "stripe": null,
+          "reflector": "yellow",
+          "diameter": 3,
+          "centers": [
+            [
+              0,
+              -3.75
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3.75
+            ]
+          ]
+        },
+        "approved": false,
+        "status": "Native overlay pending",
+        "rotationReview": {
+          "code": "OM2-1H",
+          "inches": [
+            12,
+            6
+          ],
+          "turn": 90,
+          "shs": 401,
+          "appendix": 170,
+          "approved": false
+        }
+      },
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=400",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=169",
+        "txdot": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=5"
+      },
+      "quarterTurnReview": "OM2-1H",
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 4,
+        "LWPOLYLINE": 4
+      },
+      "bytes": 8241,
+      "path": "/downloads/sign-markers/OM2-1V.dwg"
+    },
+    "OM2-2V": {
+      "face": "0d14672437879e4b2ae6cfb0a9ac499bcbda1977395373053f6070d30959cb04",
+      "file": "OM2-2V.dwg",
+      "sha256": "a57408430ff4bc06af209abbf5c2ec100ee3bed9e43e2516b0b61928c6978590",
+      "code": "OM2-2V",
+      "panel": [
+        6,
+        12
+      ],
+      "comparison": {
+        "sheet": "10-2",
+        "page": 5,
+        "shs": 402,
+        "appendix": 171,
+        "nominal": {
+          "inches": [
+            6,
+            12
+          ],
+          "radius": 1,
+          "rotation": 0,
+          "background": "yellow",
+          "border": null,
+          "glyphs": [],
+          "font": null,
+          "legend": null,
+          "stripe": null,
+          "reflector": null,
+          "diameter": 0,
+          "centers": []
+        },
+        "approved": false,
+        "status": "Native overlay pending",
+        "rotationReview": {
+          "code": "OM2-2H",
+          "inches": [
+            12,
+            6
+          ],
+          "turn": 90,
+          "shs": 403,
+          "appendix": 172,
+          "approved": false
+        }
+      },
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=402",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=171",
+        "txdot": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=5"
+      },
+      "quarterTurnReview": "OM2-2H",
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 1,
+        "LWPOLYLINE": 1
+      },
+      "bytes": 7985,
+      "path": "/downloads/sign-markers/OM2-2V.dwg"
+    },
+    "OM3-R-6": {
+      "face": "16f635c9b179ec5c5330d61f5c27d8201e3c7d227224de2fa5664e572b535cbb",
+      "file": "OM3-R-6.dwg",
+      "sha256": "6b9104a11efa2601d1926552ef0aa01aa4494336f3f895a6532cc7b2b23cba9a",
+      "code": "OM3-R",
+      "panel": [
+        6,
+        18
+      ],
+      "comparison": null,
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=404",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=173"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 7,
+        "LWPOLYLINE": 7
+      },
+      "bytes": 8817,
+      "path": "/downloads/sign-markers/OM3-R-6.dwg"
+    },
+    "OM3-R-12": {
+      "face": "a7b1531b9044d3e756e27b7a555addca6cd5bea8df4fd3a35d465ee64838447b",
+      "file": "OM3-R-12.dwg",
+      "sha256": "5975b228df5de311412749cec7f2817169d99e4a0bfd0d38da99b3d7e432b2dd",
+      "code": "OM3-R",
+      "panel": [
+        12,
+        36
+      ],
+      "comparison": null,
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=404",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=173"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 7,
+        "LWPOLYLINE": 7
+      },
+      "bytes": 8817,
+      "path": "/downloads/sign-markers/OM3-R-12.dwg"
+    },
+    "OM3-C-6": {
+      "face": "2f37fe02f536ddbd8cf572f648ba0a55b0c04104a0b3edcf99c52e2c27798889",
+      "file": "OM3-C-6.dwg",
+      "sha256": "ec218dc8231a192e3a6db85847b1e76e2df4d621f391e4c632bcb3aded0fdfd2",
+      "code": "OM3-C",
+      "panel": [
+        6,
+        18
+      ],
+      "comparison": null,
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=405",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=174"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 7,
+        "LWPOLYLINE": 7
+      },
+      "bytes": 8882,
+      "path": "/downloads/sign-markers/OM3-C-6.dwg"
+    },
+    "OM3-C-12": {
+      "face": "5c0950ecce1c3d8602aa9753e87f1202425513771112fcba813a1ca8167b53c7",
+      "file": "OM3-C-12.dwg",
+      "sha256": "8dd9135ad5c9e7fadbee05758d37ce326fc7047b7c9477154e0ae722c458ac90",
+      "code": "OM3-C",
+      "panel": [
+        12,
+        36
+      ],
+      "comparison": null,
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=405",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=174"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 7,
+        "LWPOLYLINE": 7
+      },
+      "bytes": 8911,
+      "path": "/downloads/sign-markers/OM3-C-12.dwg"
+    },
+    "OM3-L-6": {
+      "face": "cb4e89cc5901e329ca645c6485041200cdbb28f4c8f996f0728c43916fb32196",
+      "file": "OM3-L-6.dwg",
+      "sha256": "e91bf1fa80a70ac1ff5bedc24e37e829b43712afee93ac308e4f605a290e41e1",
+      "code": "OM3-L",
+      "panel": [
+        6,
+        18
+      ],
+      "comparison": null,
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=406",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=175"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 7,
+        "LWPOLYLINE": 7
+      },
+      "bytes": 8817,
+      "path": "/downloads/sign-markers/OM3-L-6.dwg"
+    },
+    "OM3-L-12": {
+      "face": "d392bb6dcf078f8e882c741c97252972feee5dea458f1c76f774726d587af23c",
+      "file": "OM3-L-12.dwg",
+      "sha256": "46d07d104347cc1260823b00db73737eae13e0f1cad4c9f11bacce797c8d6df9",
+      "code": "OM3-L",
+      "panel": [
+        12,
+        36
+      ],
+      "comparison": null,
+      "citations": {
+        "federal": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=406",
+        "dimensions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=175"
+      },
+      "quarterTurnReview": null,
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 7,
+        "LWPOLYLINE": 7
+      },
+      "bytes": 8849,
+      "path": "/downloads/sign-markers/OM3-L-12.dwg"
+    },
+    "tx-markers": {
+      "file": "tx-markers.dwg",
+      "sha256": "47e30dd8dfccfb04a89325da6cdf75a09defd172a39477de2adf7954ddef64fb",
+      "placements": [
+        {
+          "face": "bfeed4d2b7ac0f1e9516d3e48f570ebe1c0d171dfb3d556f05a3fd602476dedc",
+          "position": [
+            16,
+            22,
+            0
+          ],
+          "start": 0,
+          "graphics": 20,
+          "singleSha256": "3094fc3991bc0f646082eb1a6f9870f5231030a55bde106ac74ae058a3d3ebe5",
+          "citation": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=4"
+        },
+        {
+          "face": "23dcc98a937a6c39139db2488f20d055b11bd4c68f12934b8ec51850c175e414",
+          "position": [
+            48,
+            22,
+            0
+          ],
+          "start": 20,
+          "graphics": 20,
+          "singleSha256": "a8a6ed1834987f48254b55a8327bbe7f7b2d1f18f714ff6ac19f935538ea6ef4",
+          "citation": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=4"
+        },
+        {
+          "face": "d2b82b20e3e1a70106b3bd894b720c986fb11ba19f379b8bb4560da157d94ff7",
+          "position": [
+            80,
+            22,
+            0
+          ],
+          "start": 40,
+          "graphics": 2,
+          "singleSha256": "2a7b24b2b7f149592c6532f6bb3af0171b00b58545958924f83262593fe8e90a",
+          "citation": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=4"
+        },
+        {
+          "face": "faed76a9d3687ec11453c2b0f45c02f08e51b86f62c2aaf30c026f2cd1f78f6e",
+          "position": [
+            112,
+            22,
+            0
+          ],
+          "start": 42,
+          "graphics": 8,
+          "singleSha256": "bcb5603312c5d494154ce22f0e917398dd0ec3e1e1e1b5a8ea5305f6c8aed612",
+          "citation": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=5"
+        },
+        {
+          "face": "0d14672437879e4b2ae6cfb0a9ac499bcbda1977395373053f6070d30959cb04",
+          "position": [
+            16,
+            66,
+            0
+          ],
+          "start": 50,
+          "graphics": 2,
+          "singleSha256": "a57408430ff4bc06af209abbf5c2ec100ee3bed9e43e2516b0b61928c6978590",
+          "citation": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=5"
+        },
+        {
+          "face": "667a3a26399041919a0cfa849c050bfc819fb3e9c769de13cab9fdbd61b98bce",
+          "position": [
+            48,
+            66,
+            0
+          ],
+          "start": 52,
+          "graphics": 20,
+          "singleSha256": "e8b638f0d68001e1c3e7e2f2bcda83dd1f8a23e2155a41e3f6fd12764926d0bd",
+          "citation": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=8"
+        },
+        {
+          "face": "47ad00fe0d6d92eab82757eaf4642eb4b17030a0a62099d2cc7e3f5764427ddc",
+          "position": [
+            80,
+            66,
+            0
+          ],
+          "start": 72,
+          "graphics": 20,
+          "singleSha256": "a81f168a3fa28bd2420be7a7e3c5cb2d006b3af860035c705443fbd14de24ff8",
+          "citation": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=8"
+        },
+        {
+          "face": "00f7139a0f21bed7d64825872922b965b21d5565e7d7e1003e89c93e1fb628e2",
+          "position": [
+            112,
+            66,
+            0
+          ],
+          "start": 92,
+          "graphics": 2,
+          "singleSha256": "224e4de836667480294401d64099a50e9457c74bc933c53e86d1dbd38a6fc30b",
+          "citation": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=8"
+        }
+      ],
+      "units": "in",
+      "base": [
+        0,
+        0,
+        0
+      ],
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 47,
+        "LWPOLYLINE": 47
+      },
+      "bytes": 12913,
+      "path": "/downloads/sign-markers/tx-markers.dwg"
+    },
+    "fhwa-markers": {
+      "file": "fhwa-markers.dwg",
+      "sha256": "6975560c9a678426beebf545f2c2f7a36b155331c5846aaced6d1ce01f532fe1",
+      "placements": [
+        {
+          "face": "d2b82b20e3e1a70106b3bd894b720c986fb11ba19f379b8bb4560da157d94ff7",
+          "position": [
+            16,
+            22,
+            0
+          ],
+          "start": 0,
+          "graphics": 2,
+          "singleSha256": "2a7b24b2b7f149592c6532f6bb3af0171b00b58545958924f83262593fe8e90a",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=399"
+        },
+        {
+          "face": "00f7139a0f21bed7d64825872922b965b21d5565e7d7e1003e89c93e1fb628e2",
+          "position": [
+            48,
+            22,
+            0
+          ],
+          "start": 2,
+          "graphics": 2,
+          "singleSha256": "224e4de836667480294401d64099a50e9457c74bc933c53e86d1dbd38a6fc30b",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=409"
+        },
+        {
+          "face": "bfeed4d2b7ac0f1e9516d3e48f570ebe1c0d171dfb3d556f05a3fd602476dedc",
+          "position": [
+            80,
+            22,
+            0
+          ],
+          "start": 4,
+          "graphics": 20,
+          "singleSha256": "3094fc3991bc0f646082eb1a6f9870f5231030a55bde106ac74ae058a3d3ebe5",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=397"
+        },
+        {
+          "face": "23dcc98a937a6c39139db2488f20d055b11bd4c68f12934b8ec51850c175e414",
+          "position": [
+            112,
+            22,
+            0
+          ],
+          "start": 24,
+          "graphics": 20,
+          "singleSha256": "a8a6ed1834987f48254b55a8327bbe7f7b2d1f18f714ff6ac19f935538ea6ef4",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=398"
+        },
+        {
+          "face": "667a3a26399041919a0cfa849c050bfc819fb3e9c769de13cab9fdbd61b98bce",
+          "position": [
+            16,
+            66,
+            0
+          ],
+          "start": 44,
+          "graphics": 20,
+          "singleSha256": "e8b638f0d68001e1c3e7e2f2bcda83dd1f8a23e2155a41e3f6fd12764926d0bd",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=407"
+        },
+        {
+          "face": "47ad00fe0d6d92eab82757eaf4642eb4b17030a0a62099d2cc7e3f5764427ddc",
+          "position": [
+            48,
+            66,
+            0
+          ],
+          "start": 64,
+          "graphics": 20,
+          "singleSha256": "a81f168a3fa28bd2420be7a7e3c5cb2d006b3af860035c705443fbd14de24ff8",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=408"
+        },
+        {
+          "face": "faed76a9d3687ec11453c2b0f45c02f08e51b86f62c2aaf30c026f2cd1f78f6e",
+          "position": [
+            80,
+            66,
+            0
+          ],
+          "start": 84,
+          "graphics": 8,
+          "singleSha256": "bcb5603312c5d494154ce22f0e917398dd0ec3e1e1e1b5a8ea5305f6c8aed612",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=400"
+        },
+        {
+          "face": "0d14672437879e4b2ae6cfb0a9ac499bcbda1977395373053f6070d30959cb04",
+          "position": [
+            112,
+            66,
+            0
+          ],
+          "start": 92,
+          "graphics": 2,
+          "singleSha256": "a57408430ff4bc06af209abbf5c2ec100ee3bed9e43e2516b0b61928c6978590",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=402"
+        },
+        {
+          "face": "16f635c9b179ec5c5330d61f5c27d8201e3c7d227224de2fa5664e572b535cbb",
+          "position": [
+            16,
+            110,
+            0
+          ],
+          "start": 94,
+          "graphics": 14,
+          "singleSha256": "6b9104a11efa2601d1926552ef0aa01aa4494336f3f895a6532cc7b2b23cba9a",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=404"
+        },
+        {
+          "face": "a7b1531b9044d3e756e27b7a555addca6cd5bea8df4fd3a35d465ee64838447b",
+          "position": [
+            48,
+            110,
+            0
+          ],
+          "start": 108,
+          "graphics": 14,
+          "singleSha256": "5975b228df5de311412749cec7f2817169d99e4a0bfd0d38da99b3d7e432b2dd",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=404"
+        },
+        {
+          "face": "2f37fe02f536ddbd8cf572f648ba0a55b0c04104a0b3edcf99c52e2c27798889",
+          "position": [
+            80,
+            110,
+            0
+          ],
+          "start": 122,
+          "graphics": 14,
+          "singleSha256": "ec218dc8231a192e3a6db85847b1e76e2df4d621f391e4c632bcb3aded0fdfd2",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=405"
+        },
+        {
+          "face": "5c0950ecce1c3d8602aa9753e87f1202425513771112fcba813a1ca8167b53c7",
+          "position": [
+            112,
+            110,
+            0
+          ],
+          "start": 136,
+          "graphics": 14,
+          "singleSha256": "8dd9135ad5c9e7fadbee05758d37ce326fc7047b7c9477154e0ae722c458ac90",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=405"
+        },
+        {
+          "face": "cb4e89cc5901e329ca645c6485041200cdbb28f4c8f996f0728c43916fb32196",
+          "position": [
+            16,
+            154,
+            0
+          ],
+          "start": 150,
+          "graphics": 14,
+          "singleSha256": "e91bf1fa80a70ac1ff5bedc24e37e829b43712afee93ac308e4f605a290e41e1",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=406"
+        },
+        {
+          "face": "d392bb6dcf078f8e882c741c97252972feee5dea458f1c76f774726d587af23c",
+          "position": [
+            48,
+            154,
+            0
+          ],
+          "start": 164,
+          "graphics": 14,
+          "singleSha256": "46d07d104347cc1260823b00db73737eae13e0f1cad4c9f11bacce797c8d6df9",
+          "citation": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=406"
+        }
+      ],
+      "units": "in",
+      "base": [
+        0,
+        0,
+        0
+      ],
+      "nativeVerified": false,
+      "redistribution": true,
+      "entities": {
+        "HATCH": 89,
+        "LWPOLYLINE": 89
+      },
+      "bytes": 18097,
+      "path": "/downloads/sign-markers/fhwa-markers.dwg"
+    }
+  }
+}

@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=5f0930528f8c"></script>
+<script src="/js/issuer-drawings.js?v=2a6f6617b620"></script>
 <script src="/js/calculations.js?v=9b073b9b9c79"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -28,8 +28,8 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 <p>Search by drawing number, city or everyday terms. Open a title to see the original source.</p>
 <div id="detail-start"><label>What are you looking for?<input type="search" id="detail-query" placeholder="Try Portland curb ramp or P-548"></label>
 <label>State or district (optional)<select id="detail-area"><option value="">All areas</option></select></label></div>
-<details id="project-review"><summary>Project checks and tools</summary>
-<p>Choose the project location separately to check road ownership, editions and local requirements.</p>
+<details id="project-review"><summary>Optional project checks</summary>
+<p>Check local requirements and editions here when needed.</p>
 <div class="row"><label>State or district<select id="state"></select></label><label>City<select id="city"></select></label><label>Project date<input type="date" id="date"></label><label>Agency (optional)<select id="issuer"></select></label></div>
 <div class="buttons"><a id="share">Link to this check</a><a id="finder">Agency references</a><button id="save">Save project evidence</button><small>Includes matching location, issuer and date only. Save calculations before changing inputs.</small><button id="all">All 80 checks</button></div>
 <div id="matrix" hidden></div>
@@ -607,7 +607,7 @@ function signs(){
  '<div class="row"><label>Plan PDF · read on this device<input type="file" id="planFile" accept=".pdf,application/pdf"></label>'+field('planPage','Page · blank for all')+btn('readPlan','Read PDF callouts')+'</div><p id="planStatus" role="status">Reading a PDF replaces the text below. Check symbols, sizes and scanned sheets visually.</p><label>Paste sign codes or plan notes. Separate callouts with commas, semicolons or new lines.<textarea id="plan" rows="4" spellcheck="false">'+esc(state==='DC'?'WMATA stop flag, R1-1':issuerSamples[state])+'</textarea></label>'+
  '<div class="buttons">'+btn('resolveIssuer','Find issuer drawings')+btn('scan','Check shared CAD catalog')+href('/signs/','Open sign library')+href('/cad/tool-palettes/','Palette setup')+'</div><div id="found"></div><div id="issuerMatches" aria-live="polite"></div>'+
  input('folder','Windows palette folder','C:\\CAD\\SDS-Reference')+
- '<div class="buttons">'+btn('pdf','Vector legend PDF')+btn('native','Legend DWG')+btn('package','Originals, legend & palette ZIP')+'</div>';
+ '<div class="buttons">'+btn('pdf','Vector legend PDF')+btn('native','Original DWG')+btn('package','DWGs & palette ZIP')+'</div>';
  let choices=[];
  $('plan').oninput=()=>{invalidate();choices=[];$('found').replaceChildren();$('issuerMatches').replaceChildren()};
  $('planFile').onchange=$('planPage').oninput=()=>{
@@ -664,20 +664,19 @@ function signs(){
   choices.forEach((r,i)=>{$('face'+i).onchange=()=>{const x=records.find(z=>String(z.id)===v('face'+i));
     const exception=window.SDSIssuerHold(state,r.key)||window.SDSIssuerHold(state,x?.code);
     if(exception){$('info'+i).textContent='Issuer hold · '+exception;return}
-    if(x&&held(x)){$('info'+i).textContent='CAD hold · '+Object.entries(held(x)).map(([reason,n])=>n+' '+reason).join(' · ');return}$('info'+i).textContent=x?x.file+' · '+x.bytes+' bytes · '+x.sha256:''}});
+    if(x&&held(x)){$('info'+i).textContent='CAD inspection · '+Object.entries(held(x)).map(([reason,n])=>n+' '+reason).join(' · ');return}$('info'+i).textContent=x?x.file+' · '+x.bytes+' bytes · '+x.sha256:''}});
   result(choices.length?choices.length+' designations. Confirm each variant explicitly. Only selected original records enter the export. Review the input for unmatched text.':'No supported callout detected. Use the issuer reference. Unsupported artwork withheld.',!choices.length)
  });
- for(const [id,kind] of [['pdf','pdf'],['native','native-dwg'],['package','zip']])action(id,async ep=>{
+ for(const [id,format] of [['pdf','pdf'],['native','native-dwg'],['package','zip']])action(id,async ep=>{
+  let kind=format;
   const records=await signData();if(ep!==version)return;
   const groups=new Map(),selected=new Set();
   choices.forEach((r,i)=>{let rec=records.find(z=>String(z.id)===v('face'+i));if(!rec)return;ok(r.choices.some(c=>c.id===rec.id),'Unmatched variant.');selected.add(rec);if(!groups.has(r.sheet))groups.set(r.sheet,new Set());groups.get(r.sheet).add(rec)});
   ok(choices.every((_,i)=>v('face'+i)),'Resolve each recognized callout before export.');const list=[...selected];ok(list.length,'Read callouts and confirm at least one exact catalog record.');
   const stem='SDS-REFERENCE',folder=v('folder'),grouped=[...groups].map(([label,x])=>({label,records:[...x]}));
-  const held=await window.SDSSignHolds();if(ep!==version)return;
   const restricted=choices.filter(r=>window.SDSIssuerHold(state,r.key)||r.choices.some(c=>selected.has(c)&&window.SDSIssuerHold(state,c.code)));
   ok(!restricted.length,'Issuer rule requires review. No shared substitute for '+restricted.map(r=>r.key).join(', '));
-  const rejected=list.filter(held);
-  ok(!rejected.length,'Companion geometry conflicts. Export held for '+rejected.map(x=>x.id).join(', '));
+  if(kind==='native-dwg'&&list.length>1)kind='zip';
   ok(new Set(list.map(r=>r.blockName.toUpperCase())).size===list.length,'Duplicate block names. Resolve the selected variants.');
   ok(new Set(list.map(r=>r.sha256.toLowerCase())).size===list.length,'Duplicate block files. Use one canonical drawing.');
   result('Preparing shared catalog files…');let blob=await window.SSSBuildSignZip(list,()=>{},grouped,{issuerArea:state,title:'SDS REFERENCE',columns:2,rows:14,page:'tabloid-landscape',cellScale:1},kind);

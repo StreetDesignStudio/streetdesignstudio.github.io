@@ -19,7 +19,7 @@ decoders cannot approve a sign or establish redistribution rights.
    AutoLISP enabled, load the reviewed SDSFACEAUDIT.lsp with APPLOAD and run
    `SDSFACEAUDIT` in model space. Expect a new .dwg.sds.tsv beside the file.
    A read-only scan needs no undo. Repeating it must preserve the first file.
-   Quarantine errors, unsupported graphics, unresolved styles and hidden objects.
+   Report errors, unsupported graphics, unresolved styles and hidden objects.
    Inspect symbol tables, external dependencies, draw order, fill, metrics and
    actual font resolution separately. A style filename alone proves none of these.
 3. Use SAVEAS to a fresh private name in the original file format. Close,

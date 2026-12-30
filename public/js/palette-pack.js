@@ -56,7 +56,7 @@
         tools.push(`<Tool Revision="${REV}" option="0"><ItemID idValue="${await gid(name, 'label', b.group)}"/><Properties><ItemName>${esc(String(b.group).toUpperCase())}</ItemName><Images option="0"/>${TIME}</Properties><ToolType>3</ToolType><StockToolRef/><Data/></Tool>`);
         last = b.group;
       }
-      const source = b.dynamic && b.file ? root + '\\individual\\' + b.file.replace(/\//g, '\\') : root + '\\' + stem + '.dwg';
+      const source = (b.dynamic || b.original) && b.file ? root + '\\individual\\' + b.file.replace(/\//g, '\\') : root + '\\' + stem + '.dwg';
       // Keep the tool usable when a thumbnail is unavailable. Never point
       // AutoCAD at a nonexistent image or another variant's sanitized name.
       let file;
@@ -85,7 +85,7 @@
       `1. Unzip this folder to ${root}.\r\n` +
       `2. In AutoCAD, open Options, Files, Tool Palettes File Locations, and add ${root}\\TOOL-PALETTES.\r\n` +
       `3. Open the Tool Palettes window (Ctrl+3), right-click its title bar, Customize Palettes, Import, and pick ${stem}-GROUP.xpg.\r\n` +
-      'Static blocks insert from the library drawing; dynamic blocks insert from their original drawing in individual\\.\r\n'};
+      'Static blocks insert from the library drawing; dynamic blocks and signs insert from their original drawing in individual\\.\r\n'};
   }
 
   self.SSSPalettePack = {add, folderOk, picture};

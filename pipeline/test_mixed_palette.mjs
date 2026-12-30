@@ -145,7 +145,10 @@ for (const code of codes) {
   remotePaths.add('/downloads/' + row.file);
   remotePaths.add('/streetdesign-media-2/downloads/' + row.file);
 }
-for (const value of [signRecord.downloadUrl, signRecord.preview]) if (value) remotePaths.add(new URL(value, origin).pathname);
+for(const row of [blocked,signRecord]){
+  for(const value of [row.downloadUrl,row.preview])if(value)remotePaths.add(new URL(value,origin).pathname);
+  for(const path of ['/downloads/sign-blocks/','/streetdesign-media-2/downloads/sign-blocks/'])remotePaths.add(path+row.file);
+}
 const browser = await chromium.launch({executablePath:process.env.CHROME_BIN});
 try {
   const context = await browser.newContext({viewport:{width:1280, height:920}, acceptDownloads:true});
@@ -185,12 +188,25 @@ try {
   await go('markings');
   const rejected=page.locator('#block-cart');
   await page.locator('.lib-build button').click();
-  await rejected.locator('[name=folder]').fill('D:\\Held');
-  let downloads=0;
-  page.on('download',()=>downloads++);
-  await rejected.locator('.bc-primary').click();
-  await rejected.locator('.bc-status').filter({hasText:/official-r1-1.*Companion conflict/}).waitFor({timeout:120000});
-  assert.equal(downloads,0,'a flagged original must never reach the ZIP');
+  await rejected.locator('[name=folder]').fill('D:\\Signs');
+  async function signPalette(drawer,record,reason){
+    const ready=page.waitForEvent('download',{timeout:120000});
+    await drawer.locator('.bc-primary').click();
+    const result=await Promise.race([ready,drawer.locator('.bc-status').filter({hasText:/failed|unavailable|try again|changed|could not|missing|error/i})
+      .waitFor({timeout:120000}).then(async()=>{throw Error(await drawer.locator('.bc-status').innerText())})]);
+    const zip=unzipSync(fs.readFileSync(await result.path()));
+    const records=Object.keys(zip).filter(n=>n.startsWith('individual/sign-blocks/'));
+    assert.equal(records.length,1);
+    assert.equal(sha256(zip[records[0]]),record.sha256);
+    const report=JSON.parse(text(zip['CAD-report.json']));
+    assert.equal(report.rows[0].id,record.id);
+    assert.ok(report.rows[0].reasons.includes(reason));
+    const atc=text(zip['TOOL-PALETTES/Palettes/BLOCK-LIBRARY.atc']);
+    assert.ok(atc.includes('<BlockName>'+record.blockName+'</BlockName>'));
+    assert.ok(atc.includes('individual\\sign-blocks\\'+record.file.replaceAll('/','\\')));
+    assert.ok(!atc.includes('<BlockName>SN-'));
+  }
+  await signPalette(rejected,blocked,'Companion conflict');
   await go('signs');
   await page.evaluate(id=>{
     window.SSSSignCart.toggle('official-r1-1',false);
@@ -211,10 +227,8 @@ try {
   await builder.click();
   await drawer.locator('.bc-signs').waitFor();
   assert.equal(await drawer.locator('.bc-items > li').count(), 4);
-  await drawer.locator('[name=folder]').fill('D:\\Held');
-  await drawer.locator('.bc-primary').click();
-  await drawer.locator('.bc-status').filter({hasText:/Decoded drawing conflict/}).waitFor({timeout:120000});
-  assert.equal(downloads,0,'a repeated sign with a decoded violation must block the entire selection');
+  await drawer.locator('[name=folder]').fill('D:\\Signs');
+  await signPalette(drawer,signRecord,'Decoded drawing conflict');
   await go('signs');
   await page.evaluate(()=>{localStorage.setItem('sss-sign-legends-v2','[]')});
   await go('markings');
@@ -246,7 +260,7 @@ try {
   assert.equal(unc.readme.replaceAll(uncFolder, '<ROOT>'), drive.readme.replaceAll(driveFolder, '<ROOT>'),
     'only install roots may change in README');
   assert.deepEqual(pageErrors, []);
-  console.log('mixed palette: held sign rejected, three distinct eligible records, exact originals, ATC/XPG identity, D:/UNC relocation, PNG/script/duplicate checks: PASS');
+  console.log('mixed palette: sign originals and advisory reports checked, three distinct eligible records, exact originals, ATC/XPG identity, D:/UNC relocation, PNG/script/duplicate checks: PASS');
 } finally {
   await browser.close();
 }

@@ -1,5 +1,5 @@
 'use strict';
-importScripts('sign-export-review.js?v=6912cd54fe9f','../vendor/atlas/fflate.js','sign-legend-dxf.js','sign-legend-pdf.js');
+importScripts('sign-export-review.js?v=318b05e6f1b2','../vendor/atlas/fflate.js','sign-legend-dxf.js','sign-legend-pdf.js');
 
 // Keep the root-relative spelling: media_shards.py rewrites it during a full build.
 // Focused releases and older catalogs can still use the original spelling, so
@@ -101,7 +101,7 @@ async function originalDrawing(record) {
   throw new Error('Could not download '+record.code+'. Refresh the sign chart and try again.');
 }
 
-async function selectedArchive(records, groups, layout) {
+async function selectedArchive(records, groups, layout, report) {
   records.sort(alphabetical);
   const files = new Array(records.length);
   let next = 0;
@@ -116,6 +116,10 @@ async function selectedArchive(records, groups, layout) {
   }
   await Promise.all(Array.from({length:Math.min(records.length, 4)}, download));
   const entries = Object.fromEntries(records.map((record, i) => [record.legendName ? `individual/${record.legendName}.dwg` : record.file, files[i]]));
+  if(report){
+    entries['CAD-report.json']=new TextEncoder().encode(JSON.stringify(report,null,2));
+    return fflate.zipSync(entries,{level:3,mtime:new Date(1980,0,1)});
+  }
   const {dxf,native} = await nativeLegend(records,groups,layout);
   entries['LADOT-SIGN-LEGENDS.dwg'] = native;
   entries['LADOT-SIGN-LEGENDS.dxf'] = new TextEncoder().encode(dxf);
@@ -135,6 +139,14 @@ self.onmessage = async ({data}) => {
         return;
       }
       self.SDSSignReview.enforce(report);
+      if(report.areas.length||report.rows.some(r=>r.reasons.length)){
+        if(data.kind==='native-dwg'&&data.records.length!==1)
+          throw Error('Choose ZIP for multiple original DWGs. The combined legend would require INSERTs.');
+        const bytes=data.kind==='native-dwg'?await originalDrawing(data.records[0]):
+          await selectedArchive(data.records,groups,data.layout,report);
+        self.postMessage({buffer:bytes.buffer}, [bytes.buffer]);
+        return;
+      }
     }
     const archive = data.kind === 'pdf' ? await selectedChart(data.records,data.sheets,data.layout) :
       data.kind === 'native-dwg' ? (await nativeLegend(data.records,groups,data.layout)).native :

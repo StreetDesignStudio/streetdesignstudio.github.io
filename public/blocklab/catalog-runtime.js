@@ -85,27 +85,10 @@
     return map.get(key);
   }
 
-  // A flagged companion disqualifies the whole selection. A missing flag grants no approval.
-  let restrictions;
-  async function screen(rows) {
-    if (!restrictions) {
-      restrictions = verified('/js/sign-companion-holds.json', '0265a1ea0125a2fb961839eae55c10281aa62382f610b58514d01981120c134d').then(bytes => {
-        const {holds, decoded} = JSON.parse(new TextDecoder().decode(bytes));
-        for (const row of decoded) if (Object.keys(row[6]).length) holds.push(row);
-        return {ids: new Set(holds.map(h => h[0])), hashes: new Set(holds.map(h => h[1]))};
-      }).catch(error => { restrictions = undefined; throw error; });
-    }
-    const {ids, hashes} = await restrictions;
-    for (const row of rows) {
-      if (ids.has(row.id) || hashes.has(row.sha256)) {
-        throw Error('CAD hold for ' + row.code + ' (' + row.id + '). Drawing or companion failed inspection. Remove this item to export.');
-      }
-    }
-  }
-
+  // Inspection is advisory. The catalog identity, DWG signature and byte hash
+  // below remain mandatory, so a bad or stale response never replaces a file.
   async function download(input) {
     const row = await record(input);
-    await screen([row]);
     const bytes = await verified(row.dwg, row.sha256);
     if (!/^AC10\d\d$/.test(String.fromCharCode(...bytes.subarray(0, 6)))) {
       throw Error('The catalog file for ' + row.code + ' is not a native DWG.');
@@ -118,7 +101,6 @@
     const entries = Object.create(null);
     const names = new Map();
     const records = [...new Set(await Promise.all(inputs.map(record)))];
-    await screen(records);
     let next = 0;
     async function worker() {
       while (next < records.length) {
@@ -208,7 +190,6 @@
     if (!placements.length) throw Error('Select a catalog block for the workspace package.');
     if (!/^[^<>:"/\\|?*\x00-\x1f]+\.dwg$/i.test(filename)) throw Error('Invalid workspace DWG filename.');
     const prepared = await Promise.all(placements.map(async p => ({...p, row: await record(p.row)})));
-    await screen(prepared.map(p => p.row));
     const files = Object.create(null);
     const sources = new Map(prepared.map(({row}) => [row.sha256, row]));
     const pending = [...sources.values()];
@@ -220,6 +201,15 @@
       }
     }
     await Promise.all(Array.from({length: Math.min(4, pending.length)}, worker));
+    if(pending.some(r=>r.dwg.includes('/sign-blocks/'))){
+      // Deliver the original files and external placement map. Do not synthesize
+      // a sign master with INSERTs or flatten lettering into a new drawing.
+      const map=prepared.map(({row,...position})=>({...position,id:row.id,source:'sources/'+row.sha256+'.dwg',sha256:row.sha256}));
+      files['placements.json']=new TextEncoder().encode(JSON.stringify(map,null,2));
+      if(baseDwg?.length)files[filename]=baseDwg;
+      files['README.txt']=new TextEncoder().encode('Original CAD files are in sources. See placements.json for transforms. Keep the user base drawing separate. Native sign checks are pending.');
+      return fflate.zipSync(files,{level:0,mtime:new Date(1980,0,1)});
+    }
     const {composeWorkspace} = await import('./catalog-workspace.js');
     files[filename] = await composeWorkspace(baseDwg, prepared);
     const readme = ['Extract the entire ZIP, then open ' + filename + '. Keep the sources folder beside the workspace DWG.',

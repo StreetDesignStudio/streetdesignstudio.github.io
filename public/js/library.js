@@ -252,26 +252,27 @@
       script.onerror=()=>{$('#families').textContent='Could not load the family list. Refresh to retry.'};
       document.head.append(script);return;
     }
-    pane.innerHTML=`<div class="eyebrow">${cad?'<a href="/">Street design library</a>':'Project tools · 10 jurisdictions'}</div>
+    pane.innerHTML=`<div class="eyebrow">${cad?'<a href="/">Street design library</a>':'9 states + District of Columbia'}</div>
       <h1>${cad?'CAD blocks':'Street design library'}</h1>
-      <p class="lib-purpose">${cad?'Download a block, a whole library or a ready-made tool palette.':'Find a standard, compare drawings or prepare a design file.'}</p>
+      <p class="lib-purpose">${cad?'Download a block, a whole library or a ready-made tool palette.':'Search by code, place or description. Choose a jurisdiction to narrow the results.'}</p>
       <form action="/search/" role="search">${cad?'<input type="hidden" name="source" value="CAD">':''}
         <input type="search" name="q" required aria-label="${cad?'Find a CAD block':'Search library'}" placeholder="${cad?'Find a sign, marking or signal block':'Search a sign code, drawing number or topic'}">
         <button>${icon('search')}Search</button></form>
-      ${cad?'':`<section style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 18px;margin:12px 0 24px;border:1px solid #a6c9bb;background:#eef7f3;color:#073e37;border-radius:10px" aria-label="Project tools">
-        <a style="font-size:18px;font-weight:750;color:#00594d;text-decoration:underline" href="/engineering/">Find a detail</a>
-        <a style="color:#065a52" href="/agency/">Find an agency</a>
-        <a style="color:#065a52" href="/details/?subject=3">Browse drawings</a>
-        <a style="color:#065a52" href="/signs/">Find a sign</a>
-        <a style="color:#065a52" href="/signs/?import=1">Import a plan</a>
-        <a style="color:#065a52" href="/markings/?subject=5">Draw striping</a>
-        <a style="color:#065a52" href="/guides/?subject=7">Calculations</a>
-        <a style="color:#065a52" href="/transit/?subject=8">Check a stop</a>
-      </section>`}
+      ${cad?'':`<nav aria-label="Project tools" class="sds-start">
+        <a href="/engineering/">Find a detail</a>
+        <a href="/signs/">Find a sign</a>
+        <a href="/signs/?import=1">Import a plan</a>
+        <a href="/cad/">Download CAD</a>
+      </nav>`}
       ${cad?cards(categories)+toolBand([palettes,dynamic,lisp,tools[5],tools[1],['Custom palette','/signs/cad/?palette=1','Build a palette from the blocks you pick.','palette']]):
-        libraryBand()+stateBand()+toolBand(tools)+'<nav aria-label="Manuals" class="lib-refs">'+choices(refs)+'</nav>'}`;
+        libraryBand()+stateBand()+'<details class="sds-more-tools"><summary>More design tools</summary>'+toolBand(tools)+'</details><nav aria-label="Manuals" class="lib-refs">'+choices(refs)+'</nav>'}`;
     pane.insertAdjacentHTML('afterbegin',streetscape());
     main.prepend(pane);
+    if(!cad){
+      const showTools=()=>{if(location.hash==='#tools'){pane.querySelector('.sds-more-tools').open=true;pane.querySelector('#tools').scrollIntoView()}};
+      showTools();
+      window.addEventListener('hashchange',showTools);
+    }
     const whole=cad&&document.getElementById('whole-libraries');
     if(whole){
       const box=document.createElement('div');box.className='whole-libraries';
@@ -2386,7 +2387,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=5f0930528f8c';
+      script.src='/js/issuer-drawings.js?v=2a6f6617b620';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2422,6 +2423,53 @@
     more.type='button';more.hidden=true;
     const baseline=node('div');baseline.id='df-baseline';baseline.setAttribute('aria-live','polite');
     box.append(tools,status,actions,baseline,results,more);host.after(box);
+    const markerRoot='/downloads/sign-markers/';
+    function markerLink(code,size,label){
+      const name=code+(code.startsWith('OM3-')?'-'+size:'');
+      const a=link(label,markerRoot+name+'.dwg');
+      a.className='sds-dwg-file';a.download=name+'.dwg';a.removeAttribute('target');
+      return a;
+    }
+    const stockMarkers={
+      'OM1-1':'Yellow reflectors on yellow', 'OM1-2':'Yellow reflectors on black', 'OM1-3':'Solid yellow',
+      'OM2-1V':'Yellow reflectors on white', 'OM2-2V':'Solid yellow',
+      'OM4-1':'Red reflectors on red','OM4-2':'Red reflectors on black','OM4-3':'Solid red'
+    };
+    function markerFiles(host,code,tx=false){
+      const set=node('div');set.className='sds-dwg-links';
+      if(Object.hasOwn(stockMarkers,code)){
+        const size=code.startsWith('OM2-')?'6 × 12':'18 × 18';
+        set.append(markerLink(code,0,code+' · '+size+' in DWG'));
+      }else if(!tx&&['OM3-C','OM3-R','OM3-L'].includes(code)){
+        for(const width of [6,12])set.append(markerLink(code,width,code+' · '+width+' × '+3*width+' in DWG'));
+      }
+      if(set.childElementCount){
+        host.append(set,node('small',tx?'SDS · Texas nominal dimensions. Confirm local use and the native plot.':'SDS · FHWA dimensions. Native plot review pending.'));
+      }
+    }
+    if(signBrowse||path==='/cad/'){
+      const panel=node('details');panel.id='object-markers';
+      const title=node('summary','Object marker DWGs · 14 drawings and 2 sheets');
+      panel.append(title,node('p','Download original SDS geometry at full size in inches. The Texas sheet excludes the striped designs. Federal stripe widths differ. Native insertion and plot checks are pending.'));
+      const group=node('div');group.className='sds-dwg-links';
+      const all=link('Download all · ZIP',markerRoot+'markers.zip');all.className='sds-dwg-file';all.download='markers.zip';
+      group.append(all,markerLink('fhwa-markers',0,'Federal · 14 designs'),markerLink('tx-markers',0,'Texas · 8 designs'),link('File checks and sources',markerRoot+'manifest.json'));
+      panel.append(group);
+      const grid=node('div');grid.className='sds-dwg-grid';
+      for(const [code,title] of Object.entries(stockMarkers)){
+        const item=node('div');item.append(node('div',title));
+        item.append(markerLink(code,0,code+(code.startsWith('OM2-')?' · 6 × 12':' · 18 × 18')+' in DWG'));grid.append(item);
+      }
+      for(const [hand,label] of [['L','Left'],['C','Center'],['R','Right']]){
+        const item=node('div');item.append(node('div',label+' stripes · federal only'));
+        for(const width of [6,12])item.append(markerLink('OM3-'+hand,width,'OM3-'+hand+' · '+width+' × '+3*width+' in DWG'));
+        grid.append(item);
+      }
+      panel.append(grid);
+      panel.open=location.hash==='#object-markers';
+      box.before(panel);
+    }
+    css.textContent+='#object-markers{margin:12px 0;padding:0 15px;background:#f3f8f7;color:#143d38;border:1px solid #accbc2;border-radius:10px;min-width:0}#object-markers summary{font-size:15px;line-height:1.45;font-weight:700;cursor:pointer;padding:14px 0;color:#00564d}#object-markers summary:is(:hover,:focus-visible){text-decoration:underline;color:#03352f}.sds-dwg-links,.sds-dwg-grid{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.sds-dwg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(208px,100%),1fr));align-items:start}.sds-dwg-grid>div{border-top:1px solid #c0d6d0;padding:10px 0;font-size:14px}body a.sds-dwg-file{display:inline-flex;align-items:center;justify-content:center;background:#006056!important;color:white!important;min-height:40px;max-width:100%;padding:8px 12px;border-radius:7px;margin:4px 4px 4px 0;font-size:14px;font-weight:700;text-decoration:none!important}body a.sds-dwg-file:is(:hover,:focus-visible){background:#003831!important;color:white!important;box-shadow:0 0 0 2px #003831;text-decoration:underline!important}body a.sds-dwg-file:focus-visible{outline:3px solid #c77700;outline-offset:3px}';
     function showSizes(rows){
       if(!rows.length)return;
       const group=node('details');group.className='df-sizes';
@@ -2659,6 +2707,8 @@
           const query=new URLSearchParams({area,drawingArea:area,drawingCode:exact||r.commodity||codes[0]});
           links.append(link('View sizes and revisions','/signs/cad/?'+query+'#pj-drawings'));
         }
+        if(r.sdsFile){const dwg=link('Original SDS DWG',r.sdsFile);dwg.download='';links.append(dwg)}
+        if(r.agency==='TxDOT'&&r.category==='Sign drawing')markerFiles(item,r.code,true);
         if(links.childElementCount)item.append(links);
         if(signBrowse&&schedule)schedule.controls(item,hits[shown].row,sizeFilter.value);
         results.append(item);
@@ -2692,6 +2742,7 @@
               const r=rows[count],item=node('div');item.className='df-federal';item.style.padding='10px 0';
               item.append(node('strong',r.code+' · '+r.title));
               item.append(node('div',[r.group,r.notes,r.date?'Issued '+r.date:''].filter(Boolean).join(' · ')));
+              if(!r.discontinued)markerFiles(item,r.code);
               if(r.code==='R1-1'&&!r.discontinued)letteringCheck(item);
               if(r.dimensionGuide)item.append(link('Dimension definitions',r.dimensionGuide));
               if(r.callout)item.append(node('div',r.callout));
@@ -2827,7 +2878,11 @@
         };
         choose();
         const css=document.createElement('style');
-        css.textContent='#library-home form{display:flex;gap:8px;flex-wrap:wrap;height:auto}#library-home form input{min-width:0;flex:1 1 240px}#library-home form select{background:white;border:1px solid #789e97;color:#073e37;font:600 16px Arial,sans-serif;border-radius:8px;padding:0 10px;min-height:46px;max-width:100%}'+
+        css.textContent='#library-home .sds-start{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 24px}#library-home .sds-start a{display:flex;min-height:46px;box-sizing:border-box;align-items:center;justify-content:center;background:#edf7f3;color:#004e44;border:1px solid #8abbb0;font-weight:700;text-decoration:none;text-align:center}'+
+          '#library-home .lib-lead{border-radius:14px;overflow:hidden}#library-home .lib-state{border:1px solid #aacdc3;border-radius:12px;box-sizing:border-box}#library-home .lib-state-name{background:#f2f8f6}#library-home .lib-state nav a:hover{text-decoration:underline}#library-home .lib-lead-link:hover{box-shadow:inset 0 0 0 2px #00584f}'+
+          '#library-home .sds-more-tools{margin:22px 0}#library-home .sds-more-tools summary{padding:14px 16px;background:#edf7f3;color:#00493f;font-size:17px;font-weight:700;border:1px solid #a4c9bf}#library-home .sds-more-tools[open] summary{background:#dcefe8}#library-home .sds-more-tools[open] summary:hover{background:#00584f}'+
+          '@media(max-width:700px){#library-home .sds-start{grid-template-columns:1fr 1fr;gap:6px}#library-home .sds-start a{font-size:14px}}'+
+          '#library-home form{display:flex;gap:8px;flex-wrap:wrap;height:auto}#library-home form input{min-width:0;flex:1 1 240px}#library-home form select{background:white;border:1px solid #789e97;color:#073e37;font:600 16px Arial,sans-serif;border-radius:8px;padding:0 10px;min-height:46px;max-width:100%}'+
           '#library-home :is(a,button,summary,select){cursor:pointer;border-radius:7px}#library-home [aria-label="Project tools"] a,#library-home .lib-state nav a{padding:7px 10px;min-height:36px;box-sizing:border-box}'+
           '#library-home form select.has-area{background:#e5f6ef;border:2px solid #006a5f}#library-home .lib-state-name{padding:7px 10px;min-height:44px;box-sizing:border-box}#library-home .lib-state-name[aria-current=true]::after{content:"✓";font-weight:800}#library-home .lib-state-name[aria-current=true] svg:last-child{display:none}#library-home form button:is(:hover,:focus-visible){background:#003733!important;box-shadow:0 0 0 3px #40b7a2!important}'+
           '#library-home .lib-state:is(:hover,:focus-within){box-shadow:0 0 0 2px #238570}#library-home .lib-state.is-chosen{box-shadow:0 0 0 3px #006a5f;background:#e5f6ef}'+

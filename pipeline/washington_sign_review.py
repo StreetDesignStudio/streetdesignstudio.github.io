@@ -23,6 +23,7 @@ def verify_washington():
         with pymupdf.open(stream=raw, filetype='pdf') as pdf:
             print('WA_SERIES', url, len(pdf), sha256(raw).hexdigest())
             if offset:
+                assert sha256(raw).hexdigest() == '8e1f74622ae3bdc86884861db60c30d932f5aafb0b3a6b07bed42f838426d205'
                 collect_tables(pdf)
             for index, labels in [(12, ('R2-1',)), (24, ('R3-6L', 'R3-6R')), (26, ('R3-7L', 'R3-7R'))]:
                 page = pdf[offset+index-1]
@@ -58,6 +59,11 @@ def collect_tables(pdf):
     reader = Path('public/js/issuer-drawings.js').read_text(encoding='utf8')
     expected = json.loads(reader.split('const waSheetRows=',1)[1].split(';\n',1)[0])
     layouts = json.loads(reader.split('const waLayoutNotes=', 1)[1].split(';\n', 1)[0])
+    measured = json.loads(reader.split('const waMeasured=',1)[1].split(';\n',1)[0])
+    assert len(measured) == 193
+    assert sum(len(t[2]) for t in measured.values()) == 294
+    assert sum(len(t[2])*len(t[1]) for t in measured.values()) == 2486
+    checked = set()
     assert len(layouts) == 27
     assert sum(len(row[2]) for row in layouts.values()) == 31
     assert sum(len(row[1])*len(row[2]) for row in layouts.values()) == 298
@@ -113,6 +119,68 @@ def collect_tables(pdf):
                 # Keep source text with every candidate. Some pages share several
                 # legends or measurements, and some have secondary tables.
                 content = ' '.join(page.get_text().split())
+                if str(number) in measured:
+                    code, key, values, title, spacing, hold = measured[str(number)]
+                    assert number not in checked and ' '+code+' ' in ' '+content+' ', number
+                    assert content.count('DIMENSIONS (INCHES)') == 1 and key == letters and values == rows
+                    assert all(len(r) == len(key) for r in values)
+                    flags = []
+                    if re.search('REDUCED? LETTER SPACING', content):
+                        flags.append('reduce')
+                    if 'INCREASE LETTER SPACING' in content:
+                        flags.append('increase')
+                    assert spacing == '+'.join(flags), code
+                    odd = any(re.search(r'(?:^| )(?:1/12|3/2|6/2)
+                    code = by_page[number]
+                    _, key, cells, *_ = layouts[code]
+                    ncols = splits.get(number, len(key))
+                    if letters == key[:ncols] and rows == [r[:ncols] for r in cells]:
+                        assert code in content and 'DIMENSIONS (INCHES)' in content, code
+                        assert ' '.join(list(letters)+[v for r in rows for v in r]) in content, code
+                        if number in splits:
+                            assert len(cells) == 1
+                            assert ' '.join(list(key[ncols:])+cells[0][ncols:]) in content, code
+                        if number == 665:
+                            assert all(label in content for label in ('W7-4DP', 'W7-4EP', 'W7-4FP'))
+                        matched.add(number)
+                if number in selected:
+                    code = selected[number]
+                    _, header, values, title, spacing, work_zone = expected[code]
+                    assert number not in verified and ' '+code+' ' in ' '+content+' ', code
+                    assert header == letters and rows == values, code
+                    assert 'DIMENSIONS (INCHES)' in content
+                    sequence = ' '.join(list(header)+[v for row in values for v in row])
+                    assert sequence in content, code
+                    assert ('LETTER SPACING' in content) == bool(spacing)
+                    if spacing:
+                        assert spacing+' LETTER SPACING' in content, code
+                    assert work_zone == ('PERMANENT: BACKGROUND - YELLOW (REFL) WORK ZONE: BACKGROUND - ORANGE (REFL)' in content)
+                    verified.add(number)
+                print('WA_TABLE_CONTEXT',json.dumps([number,content[:1100]], ensure_ascii=True))
+                print('WA_TABLE_SCAN',json.dumps([number,letters,rows],separators=(',',':')))
+                n+=1
+    assert checked == set(map(int,measured)), set(map(int,measured))-checked
+    print('WA_COORDINATES', len(checked), 'sheets, 294 rows, 2486 cells, 28 size warnings')
+    assert matched == set(by_page), set(by_page)-matched
+    print('WA_EXTRA_LAYOUTS', len(matched), 'pages, 31 rows, 298 cells including continuations')
+    assert verified == set(selected), set(selected)-verified
+    print('WA_DIMENSIONS_CHECKED', len(verified), 'pages, 68 rows, 457 cells')
+    print('WA_TABLES_FOR_REVIEW', n)
+,v) for r in values for v in r)
+                    following = 'ABCDEFGHJKLMNPRSTUVWXYZ'[len(key)]
+                    assert hold == ('fraction' if odd else 'key' if following in content.split() else ''), code
+                    if code.startswith('LG-'):
+                        assert 'BACK PANEL' in content and 'back panel' in title
+                    # Independently reconstruct cells by the actual header centers.
+                    for values_row in rows:
+                        anchors = [v for u,v,t in centers if t == values_row[0]
+                                   and abs(u-header[0][0]) < .34*pitch and 7 < v-y < 155]
+                        assert len(anchors) == 1, code
+                        for (u, letter), expected_cell in zip(header, values_row, strict=True):
+                            parts = sorted((a,t) for a,b,t in centers if abs(a-u)<.49*pitch
+                                           and abs(b-anchors[0])<=2.1)
+                            assert ' '.join(t for _,t in parts) == expected_cell, (code,letter,parts)
+                    checked.add(number)
                 if number in by_page:
                     code = by_page[number]
                     _, key, cells, *_ = layouts[code]

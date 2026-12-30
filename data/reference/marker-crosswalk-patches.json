@@ -1,8 +1,44 @@
 [
   {
     "path": "engineering/index.html",
-    "before": "/js/issuer-drawings.js?v=5635a5031d5f",
-    "after": "/js/issuer-drawings.js?v=5f0930528f8c",
+    "before": "<script src=\"/js/issuer-drawings.js?v=5635a5031d5f\"></script>",
+    "after": "<script src=\"/js/issuer-drawings.js?v=2a6f6617b620\"></script>",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "<details id=\"project-review\"><summary>Project checks and tools</summary>\n<p>Choose the project location separately to check road ownership, editions and local requirements.</p>",
+    "after": "<details id=\"project-review\"><summary>Optional project checks</summary>\n<p>Check local requirements and editions here when needed.</p>",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " '<div class=\"buttons\">'+btn('pdf','Vector legend PDF')+btn('native','Legend DWG')+btn('package','Originals, legend & palette ZIP')+'</div>';",
+    "after": " '<div class=\"buttons\">'+btn('pdf','Vector legend PDF')+btn('native','Original DWG')+btn('package','DWGs & palette ZIP')+'</div>';",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "    if(x&&held(x)){$('info'+i).textContent='CAD hold · '+Object.entries(held(x)).map(([reason,n])=>n+' '+reason).join(' · ');return}$('info'+i).textContent=x?x.file+' · '+x.bytes+' bytes · '+x.sha256:''}});",
+    "after": "    if(x&&held(x)){$('info'+i).textContent='CAD inspection · '+Object.entries(held(x)).map(([reason,n])=>n+' '+reason).join(' · ');return}$('info'+i).textContent=x?x.file+' · '+x.bytes+' bytes · '+x.sha256:''}});",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " for(const [id,kind] of [['pdf','pdf'],['native','native-dwg'],['package','zip']])action(id,async ep=>{",
+    "after": " for(const [id,format] of [['pdf','pdf'],['native','native-dwg'],['package','zip']])action(id,async ep=>{\n  let kind=format;",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  const held=await window.SDSSignHolds();if(ep!==version)return;\n  const restricted=choices.filter(r=>window.SDSIssuerHold(state,r.key)||r.choices.some(c=>selected.has(c)&&window.SDSIssuerHold(state,c.code)));",
+    "after": "  const restricted=choices.filter(r=>window.SDSIssuerHold(state,r.key)||r.choices.some(c=>selected.has(c)&&window.SDSIssuerHold(state,c.code)));",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  const rejected=list.filter(held);\n  ok(!rejected.length,'Companion geometry conflicts. Export held for '+rejected.map(x=>x.id).join(', '));",
+    "after": "  if(kind==='native-dwg'&&list.length>1)kind='zip';",
     "expectedCount": 1
   }
 ]

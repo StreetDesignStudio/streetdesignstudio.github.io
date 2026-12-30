@@ -579,7 +579,7 @@
       }
     },
     "SITE12": {
-      "criterion": "Deliver individual DWGs and jurisdiction masters. Recursively inspect all graphical content including nested definitions and hatch boundaries. Permit only polylines, hatches and authorized federal or state font MTEXT. Quarantine violations.",
+      "criterion": "Deliver individual DWGs and jurisdiction masters. Recursively inspect all graphical content including nested definitions and hatch boundaries. Permit only polylines, hatches and authorized federal or state font MTEXT. Report violations per file and retain download access.",
       "status": "OPEN",
       "companionScreen": {
         "dxfCompanions": 2065,
@@ -607,12 +607,12 @@
         "test": "pipeline/test_sign_export_review.mjs",
         "source": "public/js/sign-companion-holds.json",
         "nativeApproval": false,
-        "scope": "Cart and block-library worker checks. Current jurisdiction legend layouts use INSERT. Standalone prebuilt files and other consumers require separate review."
+        "scope": "Originals available in cart and palettes. Keep report, sheet references and aliases outside artwork. Never generate a composite sign master with INSERTs."
       },
       "blocklab": {
-        "screen": "Check the pinned companion hold register by identity and DWG digest for single, family and workspace downloads. Report decoded entity types, layers, hatch closure, units, origin and unverified styles for test samples.",
+        "screen": "Verify exact original bytes for individual and family downloads, retain sign sources and placements in workspace ZIPs. Report findings separately.",
         "test": "pipeline/test_blocklab_catalog_parity_browser.py",
-        "remaining": "Decoded samples cannot establish native file compliance. Complete the file inventory, quarantine further failures and require independent native inspection and plots.",
+        "remaining": "Independent CAD insertion, plots and file-by-file source checks.",
         "decodedScreen": {
           "job": 162910287955,
           "files": 15,
@@ -646,17 +646,17 @@
         "styles": {
           "ROMANS": 2065
         },
-        "held": 2065,
         "source": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52649959740/job/162932537317",
         "perFile": "public/js/sign-companion-holds.json#decoded",
         "nativeChecks": 0,
         "verifiedFonts": 0,
-        "scope": "Checksums matched archived sign DWGs. Decoded geometry supports rejection only. No issuer approval, native proof or redistribution authorization.",
+        "scope": "Legacy engineering findings only. Original downloads available. No independent native acceptance.",
         "reader": {
           "test": "pipeline/test_blocklab_catalog_parity_browser.py",
-          "detail": "Match the decoded report to the individual path, catalog ID and file SHA-256. Verify no download on failed review and keep bundles on hold.",
+          "detail": "Report the individual path, catalog ID and file hash separately. Keep original DWGs and bundles accessible with warnings.",
           "scope": "Diagnostic only. Static legacy media still requires replacement and independent native approval."
-        }
+        },
+        "advisory": 2065
       },
       "reuseReview": {
         "scope": "Issuer-level review. No per-file grant, native acceptance or sign font license inferred.",
@@ -750,7 +750,7 @@
           170
         ],
         "test": "pipeline/marker_review.py",
-        "status": "Transient only. Verify material, rights and native overlay before use."
+        "status": "Original release with nominal dimensions. Confirm the native overlay and materials."
       },
       "rightsReview": {
         "source": "public/js/issuer-drawings.js",
@@ -779,14 +779,14 @@
           177
         ],
         "test": "pipeline/marker_review.py",
-        "status": "Transient geometry checks. OM1-2 and OM4-2 quarantined for AC1015 loss of explicit black. Require a true-color-capable writer and an independent native overlay. No file cleared.",
+        "status": "AC1015 loses explicit black. The published AC1018 files use true black.",
         "colorReview": {
           "legacy": "AC1015 lost explicit black on HATCH 2F and LWPOLYLINE 30 in each draft.",
           "trial": "pipeline/marker_color_review.py",
           "writer": "ACadSharp 3.8.67 · AC1018",
-          "scope": "Temporary files only. Compare both readers and reject missing true color, open contours, substituted boundaries or altered geometry. Native proof still required.",
+          "scope": "Compare both readers and reject missing true color, open contours, substituted boundaries or altered geometry. Native proof still required.",
           "run": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52735119719/job/163214153377",
-          "result": "Each AC1018 trial reopened with two definitions, ten LWPOLYLINE, ten HATCH, no text and explicit RGB zero on the panel fill and edge in both readers. Native and rights approval pending. Legacy AC1015 remains quarantined."
+          "result": "Each AC1018 trial reopened with two definitions, ten LWPOLYLINE, ten HATCH, no text and explicit RGB zero on the panel fill and edge in both readers. Native and rights approval pending. AC1015 color findings remain visible."
         }
       },
       "stripeTrials": {
@@ -826,6 +826,19 @@
           "OM3-a 24x96 exact AZ sheet",
           "OM3 8x8 excluded"
         ]
+      },
+      "release": {
+        "manifest": "public/downloads/sign-markers/manifest.json",
+        "test": "pipeline/marker_public.py",
+        "individuals": 14,
+        "collections": 2,
+        "graphics": 450,
+        "uniqueGeometry": 14,
+        "txShared": 8,
+        "nativeApprovals": 0,
+        "verifiedFonts": 0,
+        "lettered": 0,
+        "clearance": "Project owner authorized full release. This set contains original SDS unlettered geometry only. MUTCD §1D.06. Do not substitute state exceptions."
       }
     },
     "SITE13": {
@@ -1066,8 +1079,8 @@
         "state": "Pending original and native verification"
       },
       "dimensionReview": {
-        "sheets": 105,
-        "rows": 162,
+        "sheets": 325,
+        "rows": 487,
         "source": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/sign-fabrication-manual",
         "hold": "R2-1 speed variants require independent native lettering and panel review.",
         "speedCheck": {
@@ -1121,7 +1134,7 @@
             ]
           ]
         },
-        "scope": "105 source pages with 162 rows, counted once per page. OM4 shares one page among three entries.",
+        "scope": "325 source pages with 487 primary dimension rows, counted once per page. OM4 shares one page among three entries.",
         "turnArrows": {
           "codes": [
             "R3-6L",
@@ -1172,6 +1185,23 @@
             570
           ],
           "review": "Compare primary rows to PDF text and coordinates, continued columns to text. Confirm visible keys, colors and signs independently."
+        },
+        "coordinates": {
+          "pages": 193,
+          "rows": 294,
+          "cells": 2486,
+          "descriptions": 118,
+          "spacingNotices": 55,
+          "reviewOnly": 28,
+          "fractions": [
+            221,
+            223,
+            224,
+            368,
+            805
+          ],
+          "test": "pipeline/washington_sign_review.py",
+          "review": "Compare two readings of the primary grid against the pinned publication. Use the figure to resolve additional keys, color and actual size."
         }
       }
     },

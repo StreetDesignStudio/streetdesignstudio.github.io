@@ -111,41 +111,7 @@ def write_package(root, designs, evidence, destination, masters):
     assert len(list(out.glob('*.dwg'))) == 16
     shutil.copyfile(Path(__file__).with_name('SDSFACEAUDIT.lsp'), out/'SDSFACEAUDIT.lsp')
     (out/'inspection.json').write_text(json.dumps(manifest, indent=2)+'\n')
-    share_public(out, manifest)
     print('SDS_DWG_CHECK', len(seen), sum(map(len,evidence.values())), 'NATIVE REVIEW PENDING')
-
-
-def share_public(out, manifest):
-    """Package only SDS-generated, unlettered geometry. No source scans or audit files."""
-    import base64
-    assert len(manifest['faces']) == 14
-    assert set(manifest['reviewSheets']) == {'tx-markers','fhwa-markers'}
-    rows = {}
-    rights = ('SDS geometry from nominal dimensions, released by project owner. '
-              'MUTCD 11th Edition section 1D.06. No logos, lettering, proprietary components or issuer CAD.')
-    for identity, row in manifest['faces'].items():
-        key = row['code'] + ('-'+str(int(row['panel'][0])) if row['code'].startswith('OM3-') else '')
-        assert key not in rows
-        rows[key] = dict(face=identity, **row)
-    rows.update(manifest['reviewSheets'])
-    assert len(rows) == 16
-    for key, row in rows.items():
-        assert len(row['checks']) == 4
-        for check in row['checks']:
-            _, _, count, units, origin, types, flags, styles = check['screen']
-            assert count == 2 and units == 1 and origin == [0,0,0] and not flags and not styles
-            assert set(types) == {'HATCH','LWPOLYLINE'} and types['HATCH'] == types['LWPOLYLINE']
-        raw = (out/row['file']).read_bytes()
-        assert raw.startswith(b'AC1018') and sha256(raw).hexdigest() == row['sha256']
-        assert all(r['screen'][1] == row['sha256'] for r in row['checks'] if r['stage'] == key)
-        row.update(file=key+'.dwg', nativeVerified=False, redistribution=True)
-        row['entities'] = row['checks'][0]['screen'][5]
-        row.pop('checks')
-        # Staging transfer of the public DWG bytes for the reviewed release commit.
-        for offset in range(0,len(raw),3072):
-            print('SDS_PUBLIC_MARKER', key, offset, base64.b64encode(raw[offset:offset+3072]).decode('ascii'))
-        print('SDS_PUBLIC_RECORD',key,json.dumps(row,separators=(',',':')))
-    print('SDS_PUBLIC_RIGHTS',rights)
 
 
 def main():

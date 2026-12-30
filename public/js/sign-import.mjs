@@ -117,7 +117,14 @@ function init(root) {
               const source=make(/^https:\/\//.test(match.source)?'a':'span',label);
               if(source.tagName==='A'){source.href=match.source;source.target='_blank';source.rel='noopener noreferrer'}
               card.append(source);
+              if(match.sdsFile?.startsWith('/streetdesign-media-2/downloads/sign-blocks/individual/')){
+                const a=make('a','Download original SDS DWG');a.href=match.sdsFile;a.download='';card.append(a);
+              }
               if(match.sizes?.length)card.append(make('small','Listed sizes in inches · '+match.sizes.join(', ')));
+              if(match.markerFile?.startsWith('/downloads/sign-markers/')){
+                const a=make('a',match.markerTurn?'Vertical DWG · rotate 90° for 12 × 6 in':'Download SDS marker DWG');
+                a.href=match.markerFile;a.download='';card.append(a);
+              }
               if(match.detail)card.append(make('small',match.detail));
               const links=(match.sourceLinks||match.comparison||[]).filter(l=>/^https:\/\//.test(l.url)&&l.url!==match.source);
               if(links.length){

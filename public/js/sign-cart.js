@@ -10,7 +10,7 @@
   // Upgrade already-published cart shells as well as newly built pages.
   let dwg=pick('data-cart-dwg'), saveLink=pick('data-cart-save');
   if(dialog){
-    download.textContent='Download sign legend ZIP';
+    download.textContent='Download original DWGs';
     if(!dwg){dwg=el('button','Download legend DWG');dwg.type='button';dwg.setAttribute('data-cart-dwg','');download.after(dwg);}
     if(!saveLink){saveLink=el('a');saveLink.setAttribute('data-cart-save','');saveLink.setAttribute('data-no-confirm','');saveLink.hidden=true;status.after(saveLink);}
   }
@@ -170,20 +170,20 @@
     const pdfOptions=el('details');pdfOptions.className='cart-pdf-options';
     const options=el('div');options.append(fields.page.parentElement,fields.cellScale.parentElement);
     pdfOptions.append(el('summary','PDF settings'),options);
-    dwg.title='Each DWG cell contains an editable sign block and its code in ROMANS.';
+    dwg.title='Download this original or use ZIP for several signs.';
     layoutFields.append(fit,pdfOptions);
     const feedback=el('div');feedback.className='cart-feedback';footer.before(feedback);
     retry=button('Retry','Reload sign list');retry.hidden=true;retry.addEventListener('click',show);
-    const audit=button('CAD report','Save the sign selection and CAD hold reasons');
+    const audit=button('CAD report','Save file checks for selected signs');
     audit.dataset.cartAudit='';
     audit.addEventListener('click',()=>exportLegend('review'));
     feedback.append(status,retry,saveLink,audit);
     pdf.textContent='PDF';pdf.title='Download PDF chart';pdf.setAttribute('aria-label',pdf.title);
-    download.replaceChildren(el('span','Download sign legend '),'ZIP');
-    download.title='Download sign legend ZIP with individual DWGs, legend DWG and DXF';
+    download.replaceChildren(el('span','Original DWGs · '),'ZIP');
+    download.title='ZIP with original DWGs and the inspection report';
     download.setAttribute('aria-label',download.title);
-    dwg.textContent='Download DWG';
-    const hint=el('small','ZIP includes the legend, DXF and individual DWGs.');
+    dwg.textContent='Original DWG';
+    const hint=el('small','ZIP contains original DWGs and file checks.');
     footer.replaceChildren(hint,pdf,download,dwg);
   }
   function describe(record){
@@ -337,7 +337,7 @@
     const audit=pick('data-cart-audit');
     if(audit)audit.disabled=download.disabled;
     if(pdf)pdf.disabled=download.disabled;
-    if(dwg)dwg.disabled=download.disabled;
+    if(dwg){dwg.disabled=download.disabled;dwg.hidden=selected.size!==1;}
     const layoutFields=pick('data-legend-layout');if(layoutFields)layoutFields.disabled=busy;
     if(missing)status.textContent='Remove signs that are no longer in the catalog, then export.';
     if(!persistent&&!status.textContent)status.textContent='Browser storage is unavailable. Your edits will only last on this page.';
@@ -466,14 +466,14 @@
     if(prepared?.kind===kind&&prepared.selection===selection){savePrepared();return;}
     clearPrepared();busy=true;review();
     dialog.setAttribute('aria-busy','true');
-    status.textContent=kind==='review'?'Checking selected sign files…':kind==='pdf'?'Preparing PDF chart…':kind==='native-dwg'?'Preparing native DWG legend…':'Preparing sign legend ZIP…';
+    status.textContent=kind==='review'?'Checking selected sign files…':kind==='pdf'?'Preparing PDF chart…':kind==='native-dwg'?'Preparing original DWG…':'Preparing original files…';
     try{
       const catalog=await options(),ordered=alphabetize(snapshot).map(g=>({...g,records:g.records.map(id=>catalog.get(id))}));
       const records=[...new Set(ordered.flatMap(g=>g.records))];if(records.some(r=>!r))throw Error('Remove unavailable drawings and try again.');
       const blob=await window.SSSBuildSignZip(records,(n,total)=>{status.textContent='Preparing legend · '+n+' of '+total+' drawing files';},ordered,settings,kind);
       if(selection!==selectionSignature(groups,layout()))throw Error('The selection changed while the file was being prepared. Try again.');
       const extension=kind==='review'?'json':kind==='pdf'?'pdf':kind==='native-dwg'?'dwg':'zip';
-      const filename=kind==='review'?'SDS-sign-CAD-report.json':fileStem(settings.title,kind==='pdf'?'SIGN-LEGEND-CHART':'LADOT-SIGN-LEGEND')+'.'+extension;
+      const filename=kind==='native-dwg'?records[0].file.split('/').pop():kind==='review'?'SDS-sign-CAD-report.json':fileStem(settings.title,kind==='pdf'?'SIGN-LEGEND-CHART':'LADOT-SIGN-LEGEND')+'.'+extension;
       const url=URL.createObjectURL(blob);
       const message='File ready. If the download did not start, use the Save link.';
       prepared={url,selection,message,kind,filename};
