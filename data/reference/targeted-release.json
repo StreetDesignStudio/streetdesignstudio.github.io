@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "ba4ff4db3e9c075661ae081449e5c65a69c3a907",
-  "purpose": "Locate individual PDF sheets and CAD source files inside Florida sign packages.",
+  "purpose": "Find Florida package drawings, Washington turn dimensions and Colorado plan lists by exact source.",
   "operations": [
     {
       "type": "copy_public",
@@ -28,32 +28,36 @@
     },
     "public/js/issuer-drawings.js": {
       "before": "ea6d393c618f42ee8cb0edb04da025c4af446b17b116cbee99de847e04592597",
-      "after": "11f5b61bdbd1c12069027b90c40ff72699809f1dd7931f6556e0113e813e9ffe"
+      "after": "f4d4d7b51d2c7c0f86df8939f444215844eadf1283931f454c9149abd10d28b9"
     },
     "data/phase123/acceptance.json": {
       "before": "d1d42cc32a67c1f447c20d86ffb84d87ca9fbb5997072b626089ad0494661192",
-      "after": "b74957447f5d64af0ae0484cb1fca1ee628e4619d08f533aa2984f56c7b5f788"
+      "after": "500446ed568348926cfbb1447b3958e99609ff0880a594a630326be148961beb"
     },
     "public/js/library.js": {
       "before": "4c0b4092ec815bb789dde295408a654ee846e67bbb2321725b4d416ad11e4ef4",
-      "after": "a42058795d5681f54d99692a8f39910758fca5181f78c3ce8a02f1456721a21e"
+      "after": "501cc541b4bb15001581436d79cd9950698e63d3318b7a27afadf8ee65951e4a"
     },
     "public/engineering/index.html": {
       "before": "7f26fa297106fab729185779ea4ba640c4e90d766155bed8f350203986ee8ac7",
-      "after": "abf5982103f72213af42b828987fabe2ae52f57f1242f95e1f44896283233c3f"
+      "after": "3c5df609e473430133accda14a7ef8d0d83b8edb87b47d2f44bc8297f5e5c784"
     },
     "data/reference/fl-files-patches.json": {
       "before": null,
-      "after": "de24a2471690e114901a7a6a6640267ee7385eee1038397b81932e13c6368436"
+      "after": "21c5243642a58c9021dda5a61b4a78cf2eb61a5d0dab589d144eca16346e12d1"
     },
     "pipeline/test_library_shell.mjs": {
       "before": "19e59af06ed02acbde72131ffc99cd6404a96288f33a3fd8ade7ce58d242b768",
-      "after": "8ea0fdfb076ae2af61aeb4042bbd1d8128739e2994823a6ccb2530029f4013da"
+      "after": "d3aa55921cdc61a7190ab87b41b188a9eb32ea200c3c21f5a6d79ded78aa46bc"
+    },
+    "pipeline/washington_sign_review.py": {
+      "before": "916c63912c7556377c878bb8d6251c4a74cf2660f81dfe008b97f4566688af7e",
+      "after": "3c43e9a619678959f6eadae688d6ae48825bb030a86ff9227a279f1e65608a98"
     },
     "data/reference/targeted-release.json": {
       "before": "0e0036c265d4d9f8eab5c230094b4771f54c40bf994495db4addb5866230d5cc",
       "after": "$manifest"
     }
   },
-  "checksum": "3ae82dac307feb0038d25c2e665b04cdbb8a5d8ede89e8f950523fba5b833c3f"
+  "checksum": "7b4b95e631e592ab7ce52e6b20b76a720224ced0b1c153ec2f1cf5e4a99de59f"
 }

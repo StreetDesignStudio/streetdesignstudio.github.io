@@ -2233,7 +2233,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=11f5b61bdbd1';
+      script.src='/js/issuer-drawings.js?v=f4d4d7b51d2c';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);

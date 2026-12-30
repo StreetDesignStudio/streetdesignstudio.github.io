@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=11f5b61bdbd1"></script>
+<script src="/js/issuer-drawings.js?v=f4d4d7b51d2c"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -232,7 +232,24 @@ async function evaluateCriterion(id){
    note({guide:island.r.edition,layout:island.source,raised:raised.r.title,clear:clear.r.detail});
    accept('DDOT Bicycle Facility Design Guide v2 (2020), printed 5-4. Figure 45 shows the island and 46 the raised protected lane. The accessible area on 5-2 is separate from through clearance. Verify the project curb condition.');
   }
-  if(s==='CO')for(const bid of ['2026-08-31','2026-09-01'])note({bid,rule:edition(s,'2026-01-18','CDOT',bid),boulder:src[0][2]});
+  if(s==='CO'){
+   const records=library.sources.CO.map(([agency,title,url])=>({agency,title,url}));
+   const boulder=(await window.SDSFindDetails(library,'CO','2.04b curb extension')).hits[0]?.row;
+   ok(boulder?.r.agency==='Boulder'&&boulder.r.category==='City detail'&&boulder.source===src[0][2]&&
+      boulder.source.endsWith('/media/13467/download?inline=#page=1')&&boulder.r.detail.includes('2% maximum'),'Boulder city sheet');
+   note({sheet:boulder.source,detail:boulder.r.detail});
+   for(const [bid,year,offset] of [['2026-08-31','2019',20],['2026-09-01','2026',16]]){
+    const rows=coloradoDrawings(records,bid);
+    const lists=rows.filter(r=>r.category==='Plan list');
+    const expected=library.sources.CO.slice(offset,offset+4);
+    ok(rows.some(r=>r.url===boulder.source)&&lists.length===4&&new Set(lists.map(r=>r.url)).size===4&&
+     lists.every((r,i)=>r.edition===year&&r.url===expected[i][2]&&r.size===(i<2?'11x17':'8.5x11')&&
+      r.format===(i%2?'PDF':'DGN')&&r.url!==boulder.source),'Check plan list, sheet size and format');
+    note({bid,rule:coloradoEditions('',bid).plans,urls:lists.map(r=>r.url)});
+    item.sources.push(...expected);
+   }
+   accept('Compared both bid dates against CDOT’s M standards register and Boulder Chapter 11. The city cross sections stay separate from the four plan-list options per edition. Check contract applicability and native file measurements separately.')
+  }
   if(s==='CA'){const list=await westData();note({specialist:list.filter(x=>x.agency==='City of San Diego'&&/specialist/i.test(x.category)).length,stockton:list.filter(x=>x.agency==='Stockton').map(x=>x.code).slice(0,30)})}
  }
  if(i===4){
@@ -426,6 +443,13 @@ function manuals(){
 }
 const westData=()=>west??=get('/js/west-index.json?v=e8da004743f6').catch(e=>{west=null;throw e});
 function summary(r){return [r.agency,r.code,r.title,r.edition,r.category].filter(Boolean).join(' · ')}
+function coloradoDrawings(data,bid){
+ const info=coloradoEditions('',bid);
+ const year=info.book?(info.book===library.sources.CO[12][2]?'2026':'2019'):'';
+ const rows=data.map(window.SDSColoradoList).map(r=>r.category==='Plan list'?{...r,status:r.detail}:
+    r.url===library.sources.CO[7][2]?{...r,title:'2.04b · Curb extension cross sections',status:'Steep and shallow slopes, landscaped areas and raised curb returns. Check the pedestrian route and drainage.'}:r);
+ return rows.filter(r=>r.category!=='Plan list'||!year||r.edition===year);
+}
 function drawings(){
  let data=unique([...recordsFor(current),...market[4],...allRefs(state)]).map(([agency,title,url,status])=>({agency,title,url,status}));
  if(state==='DC'){
@@ -443,6 +467,18 @@ function drawings(){
  };
  function filter(){const q=slug(v('dq')),m=data.map((r,i)=>[String(i),summary(r)]).filter(x=>slug(x[1]).includes(q));$('dcount').textContent=m.length+' source records. Keep specialist and historical records in their stated scope.';
  for(let i=0;i<2;i++){let e=$('pick'+i);e.innerHTML=ops(m);e.selectedIndex=m.length?Math.min(i,m.length-1):-1;e.onchange=()=>show(i);show(i)}}
+ if(state==='CO'){
+  const source=data;
+  $('dcount').insertAdjacentHTML('beforebegin',input('listBid','Filter CDOT plan lists by bid date','','date')+'<p id="listHelp"></p>');
+  const updateLists=()=>{
+   const bid=v('listBid');
+   data=coloradoDrawings(source,bid);
+   $('listHelp').textContent=bid?coloradoEditions('',bid).plans+' · Filter applies only to plan lists. Other sources stay visible.':'Both editions shown. Search for 2.04b for Boulder curb extensions or plans list for CDOT checklists.';
+   filter();
+  };
+  $('listBid').oninput=updateLists;
+  updateLists();
+ }
  $('dq').oninput=filter;filter();$('loadWest').hidden=phase(state)!==1;
  action('loadWest',async ep=>{let list=await westData();if(ep!==version)return;data=data.filter(r=>!r.indexed).concat(list.filter(r=>r.state===state).map(r=>({...r,indexed:true})));filter();result('Base index loaded. Additional CAD archives are in the West Coast catalog.')});
  action('pair',()=>{ok(v('pick0')&&v('pick1')&&v('pick0')!==v('pick1'),'Select two distinct records.');const rows=[0,1].map(i=>data[+v('pick'+i)]);ok(rows[0].url!==rows[1].url,'Select distinct source sheets.');log('Comparison',{rows,contract:v('contractA')});result('Saved independently. No revision or native member has been inherited.')})

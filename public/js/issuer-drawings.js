@@ -1073,6 +1073,9 @@
       if(row.code==='R2-1, R3-6L, R3-6R'&&row.url.endsWith('#page=352'))
         return {...row,code:'R3-6L, R3-6R',title:'Optional movement lane control · straight or turn arrows',
           page:352,chapter:'https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesR.pdf#page=24',
+          schedule:{tables:[{columns:'ABCDEFGHJKLMN'.split(''),values:[["30","36","1/2","3/4","3 7/8","3 1/2","14 1/4","16 3/8","8 7/8","11 1/4","1 7/8","5 5/8","14 1/2"]]}],
+            notes:['Inches · A through N. See the Standard Highway Sign Manual for arrow details. Confirm the direction on the drawing.'],
+            colors:['Black nonreflective arrow and border','White reflective background']},
           sizes:['30x36'],keywords:['straight','turn','arrows','lane control','R3-6L','R3-6R'],
           detail:'Left and right layouts. Black arrows and border on reflective white.',
           warning:'Check the selected arrow hand on the original. An extra code in the extracted text is unrelated to this layout.'};
@@ -2653,7 +2656,19 @@
     "Check for newer operator requirements before using this guide."
   ]
 };
+  function planList(r){
+    const match=r.agency==='CDOT'&&r.title?.match(/^(2019|2026) · Download the (11x17|8\.5x11) Sheet \((DGN|PDF)\)$/);
+    if(!match)return r;
+    const [,year,size,format]=match;
+    return {...r,category:'Plan list',edition:year,format,size,
+      title:year+' M standard plans list · '+size+' · '+format,
+      detail:(year==='2019'?'January 16, 2026 list for the 2019 book. Check contracts bid before September 1, 2026.':
+        '2026 book required for bids from September 1, 2026.')+' Mark applicable sheets on this checklist. Open the selected standard separately.',
+      keywords:['checkbox','checklist',size==='11x17'?'tabloid ledger 11 × 17':'letter 8.5 × 11']};
+  }
+  window.SDSColoradoList=planList;
   function detailEntry(area,r,names){
+    if(area==='CO')r=planList(r);
     // Describe the exact indexed document. Do not transfer applicability to another edition.
     const review=detailNotes[r.pdf||r.url];
     const [,edition,description,access]=review?.[0]===area?review:[];

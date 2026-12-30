@@ -2,7 +2,25 @@
   {
     "path": "engineering/index.html",
     "before": "/js/issuer-drawings.js?v=ea6d393c618f",
-    "after": "/js/issuer-drawings.js?v=11f5b61bdbd1",
+    "after": "/js/issuer-drawings.js?v=f4d4d7b51d2c",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "function drawings(){",
+    "after": "function coloradoDrawings(data,bid){\n const info=coloradoEditions('',bid);\n const year=info.book?(info.book===library.sources.CO[12][2]?'2026':'2019'):'';\n const rows=data.map(window.SDSColoradoList).map(r=>r.category==='Plan list'?{...r,status:r.detail}:\n    r.url===library.sources.CO[7][2]?{...r,title:'2.04b · Curb extension cross sections',status:'Steep and shallow slopes, landscaped areas and raised curb returns. Check the pedestrian route and drainage.'}:r);\n return rows.filter(r=>r.category!=='Plan list'||!year||r.edition===year);\n}\nfunction drawings(){",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  if(s==='CO')for(const bid of ['2026-08-31','2026-09-01'])note({bid,rule:edition(s,'2026-01-18','CDOT',bid),boulder:src[0][2]});",
+    "after": "  if(s==='CO'){\n   const records=library.sources.CO.map(([agency,title,url])=>({agency,title,url}));\n   const boulder=(await window.SDSFindDetails(library,'CO','2.04b curb extension')).hits[0]?.row;\n   ok(boulder?.r.agency==='Boulder'&&boulder.r.category==='City detail'&&boulder.source===src[0][2]&&\n      boulder.source.endsWith('/media/13467/download?inline=#page=1')&&boulder.r.detail.includes('2% maximum'),'Boulder city sheet');\n   note({sheet:boulder.source,detail:boulder.r.detail});\n   for(const [bid,year,offset] of [['2026-08-31','2019',20],['2026-09-01','2026',16]]){\n    const rows=coloradoDrawings(records,bid);\n    const lists=rows.filter(r=>r.category==='Plan list');\n    const expected=library.sources.CO.slice(offset,offset+4);\n    ok(rows.some(r=>r.url===boulder.source)&&lists.length===4&&new Set(lists.map(r=>r.url)).size===4&&\n     lists.every((r,i)=>r.edition===year&&r.url===expected[i][2]&&r.size===(i<2?'11x17':'8.5x11')&&\n      r.format===(i%2?'PDF':'DGN')&&r.url!==boulder.source),'Check plan list, sheet size and format');\n    note({bid,rule:coloradoEditions('',bid).plans,urls:lists.map(r=>r.url)});\n    item.sources.push(...expected);\n   }\n   accept('Compared both bid dates against CDOT’s M standards register and Boulder Chapter 11. The city cross sections stay separate from the four plan-list options per edition. Check contract applicability and native file measurements separately.')\n  }",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " $('dq').oninput=filter;filter();",
+    "after": " if(state==='CO'){\n  const source=data;\n  $('dcount').insertAdjacentHTML('beforebegin',input('listBid','Filter CDOT plan lists by bid date','','date')+'<p id=\"listHelp\"></p>');\n  const updateLists=()=>{\n   const bid=v('listBid');\n   data=coloradoDrawings(source,bid);\n   $('listHelp').textContent=bid?coloradoEditions('',bid).plans+' · Filter applies only to plan lists. Other sources stay visible.':'Both editions shown. Search for 2.04b for Boulder curb extensions or plans list for CDOT checklists.';\n   filter();\n  };\n  $('listBid').oninput=updateLists;\n  updateLists();\n }\n $('dq').oninput=filter;filter();",
     "expectedCount": 1
   }
 ]
