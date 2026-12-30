@@ -32,7 +32,7 @@ try{
   await page.route('**/*',route=>{
     if(route.request().url()===dictionary)return ddot(route);
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -692,6 +692,25 @@ try{
         await project.locator('#df-baseline a[href*="Release_3-"]').waitFor();
         assert.equal(await top.count(),0);
         assert.match(await project.innerText('#df-baseline'),/R1-1 · Stop/);
+        await project.locator('.df-letters summary').click();
+        const sizes=project.getByRole('combobox',{name:'Federal STOP size'});
+        await sizes.waitFor();
+        for(const [side,word] of [[18,'14.802'],[30,'24.67'],[36,'29.604'],[48,'39.472']]){
+          await sizes.selectOption(String(side));
+          assert((await project.locator('.df-letters').innerText()).includes('Word width '+word+' in'));
+          assert.equal(await project.locator('.df-letters tbody tr').count(),4);
+          assert(await project.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        }
+        assert.deepEqual(await project.evaluate(async()=>{
+          const results=[];
+          for(const series of ['B','C','D','E','E Modified','F']){
+            const line=await SDSWordMetrics(series,'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',4,0);
+            results.push(line.glyphs.length);
+          }
+          for(const args of [['ROMANS','STOP',4,0],['C','A?',4,0],['C','A',-1,0],['C','S',4,100]])
+            results.push(await SDSWordMetrics(...args).then(()=>false,()=>true));
+          return results;
+        }),[62,62,62,62,62,62,true,true,true,true]);
         await input.fill('R1-5c');
         await federal.click();
         await project.locator('.df-federal').nth(1).waitFor();

@@ -1,58 +1,63 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "eebf08d271652156c367387b7a21eff01d371f7c",
-  "purpose": "Screen legacy sign geometry separately from catalog labels and preserve unresolved variants.",
+  "baseline_commit": "713dab588ac0c67536634e3eea77818c39186eca",
+  "purpose": "Check federal STOP dimensions and word spacing against FHWA publication tables.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/fhwa-letters.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/sign-geometry-patches.json"
+      "source": "data/reference/sign-letter-patches.json"
     }
   ],
   "changes": {
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "5b3d4156e4d1a032791a3524e6c7ad95ba54f2dc99b4d25c678bb5ecc4ced78c",
-      "after": "9ecb7dd37ada87efbf3f265fb5995e03fafeafb7ae549ffbb4302f343ba13e73"
-    },
-    "pipeline/sign_geometry_review.py": {
+    "public/js/fhwa-letters.json": {
       "before": null,
-      "after": "75fd089252eaf32cad1811ee1c6dc38a8047760255fb36001c8cab540309b000"
+      "after": "7f9e5dc3cf941ef6a727018458ea3aa751f89e41bd66199693b8ebdb83b7c0c7"
+    },
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "9ecb7dd37ada87efbf3f265fb5995e03fafeafb7ae549ffbb4302f343ba13e73",
+      "after": "2edfc87b84065461dc2ba5aaab9339d142e7fbc2f9533f0a6feb758e89b8646d"
+    },
+    "pipeline/fhwa_letter_review.py": {
+      "before": null,
+      "after": "ac6aba4cd172b2218fe841fc3fdf34ce26dc4e716d6996870dfff6ae65eb63fb"
     },
     "data/phase123/acceptance.json": {
-      "before": "efdb4546f7bf8d671afd2554df746f62005a5d215673880d9e2511f212364c7d",
-      "after": "a2c96e7167f4abeafec1540caac32e7efa86872d37ce14298fbebbebbe2334d4"
+      "before": "a2c96e7167f4abeafec1540caac32e7efa86872d37ce14298fbebbebbe2334d4",
+      "after": "9da7b67a728f06603404bb50d6ac07f46ec879c4721a5c9772d425620bdaf529"
     },
     "public/js/issuer-drawings.js": {
-      "before": "904a687f7cfc564cc1441237a64e5149d8c8733f095d3a583e06e389773db464",
-      "after": "43fd15a852b78c7fd3d5c4f6282d4ee28c702774d6f49f8edceb4ff01dc6ef39"
+      "before": "43fd15a852b78c7fd3d5c4f6282d4ee28c702774d6f49f8edceb4ff01dc6ef39",
+      "after": "e981c17eb050d05f291b1eb0f2766aedc4a1ea56553f61cf4427370e6565f2aa"
     },
     "public/js/library.js": {
-      "before": "107e8c3ab07cbddac1a6ebfad4700451d918f4e4e58aeb1da1288c2f79e878f1",
-      "after": "073c8429d01cf542da5f02c5b824643a606b6306714f88dea0cf40f6629e2a14"
+      "before": "073c8429d01cf542da5f02c5b824643a606b6306714f88dea0cf40f6629e2a14",
+      "after": "a70ad89b41861824b6a5277da6673313b1bdfeb38ca5e00ae0e048f4611f0d6f"
     },
     "public/engineering/index.html": {
-      "before": "19978a69d690a43a2f0bf7a5fc082b05a6c911c674be63cb9351090a64418e4b",
-      "after": "82004d73cc4d1e4b9259bfaa311447450d58b2e2f5efe339221e5b4289c3e3a2"
+      "before": "82004d73cc4d1e4b9259bfaa311447450d58b2e2f5efe339221e5b4289c3e3a2",
+      "after": "2915dbeb939f98a2d66f7fc5fc6dca4c952d6c0e9c440555bd28d9a8e06d9f90"
     },
-    "data/reference/sign-geometry-patches.json": {
+    "data/reference/sign-letter-patches.json": {
       "before": null,
-      "after": "e749cbb24fce5031265b45d2ba79703f9bc8f121acc0eb81a03f578a2dfb1444"
+      "after": "980971eeabdb57e0e9191c94a830528c3f9acb74d89df34ca6ee8c88cdc77426"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "987a8640a2cb67db8f40c74a279e799584f28a97bc865f5163219f344cb011e2",
-      "after": "6039b539a2cb7a026dacb379760dec449d21efb0eaf266e927dfdd8bc5a53eed"
+      "before": "6039b539a2cb7a026dacb379760dec449d21efb0eaf266e927dfdd8bc5a53eed",
+      "after": "c35de3b73cc8b74b769d16b0fa1c733945d72359592e0f862e5fc55dd2622f69"
     },
     "data/reference/targeted-release.json": {
-      "before": "f5042c229cac39eaf4b206c2a882aa7fe8a73d987d0d0353405d29e66b13290e",
+      "before": "89bf33ee2f21b0e59dcf5afb2542b5d5a136114211abc60551f7e625a23b8631",
       "after": "$manifest"
     }
   },
-  "checksum": "862df39c681d8796296b518c4dd2f22bbca0d46af073cfaa8502c2b98ee9aa8c"
+  "checksum": "870970d5e5c80953ab8e3e2414a9278991872e33f08e416b896bc330bf7f35d5"
 }

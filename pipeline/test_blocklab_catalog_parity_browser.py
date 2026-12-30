@@ -998,6 +998,8 @@ def run(base, chrome, check_every_geometry=False):
                     from itd_review import review_itd
                     if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
                         review_public_base(browser)
+                        from fhwa_letter_review import verify_letters
+                        verify_letters()
                         from fhwa_sign_review import review_releases
                         review_releases()
                         from fdot_review import audit
