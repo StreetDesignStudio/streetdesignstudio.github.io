@@ -936,6 +936,18 @@ try{
         await project.locator('.df-federal').filter({hasText:'MON-FRI'}).locator('a[href$="#page=192"]').waitFor();
         assert.match(await project.locator('.df-federal').filter({hasText:'MON-FRI'}).innerText(),/Hold · size conflict/);
         assert.doesNotMatch(await sunday.innerText(),/size conflict/);
+        for(const [hand,pdf,guide] of [['R',404,173],['C',405,174],['L',406,175]]){
+          await input.fill('OM3-'+hand);
+          await federal.click();
+          const result=project.locator('.df-federal').filter({hasText:'OM3-'+hand});
+          await result.locator('a[href$="#page='+pdf+'"]').waitFor();
+          assert.equal(await result.locator('a[href$="#page='+guide+'"]').count(),1);
+          await result.locator('summary').click();
+          const lines=result.locator('tbody tr');
+          assert.equal(await lines.count(),2);
+          assert.deepEqual((await lines.first().locator('td').allTextContents()).slice(-3),['1.601','1.5','1']);
+          assert.deepEqual((await lines.last().locator('td').allTextContents()).slice(-3),['3.202','3','1.5']);
+        }
         const diamondNotes=await project.evaluate(async()=>Promise.all(['OM1-1','OM1-2','OM4-1','OM4-2'].map(async code=>{
           const [r]=await window.SDSFederalSigns(code);
           return [r.pages[0],r.callout.split('nine 3 in ')[1].split('.')[0],r.exportApproved];
