@@ -268,6 +268,123 @@
           },
           "checks": "Optional agency and type filters after broad queries. Preserve the engineering search link and clear filters after a new query or area. Keep original drawing links and warnings visible.",
           "remaining": "Confirm interactive production results and complete issuer indexing."
+        },
+        "pastedLabels": {
+          "base": "7423c07",
+          "priorRejected": 151,
+          "isolated": [
+            [
+              "Area",
+              "Indexed code associations",
+              "Exact labels",
+              "Compact collisions",
+              "Labels missed",
+              "Wrong compact match",
+              "Sheet references",
+              "Missed sheet references"
+            ],
+            [
+              "CA",
+              3122,
+              2708,
+              19,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              "WA",
+              3370,
+              3207,
+              53,
+              0,
+              0,
+              111,
+              0
+            ],
+            [
+              "OR",
+              1549,
+              1490,
+              2,
+              0,
+              0,
+              136,
+              0
+            ],
+            [
+              "CO",
+              129,
+              129,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              "FL",
+              225,
+              179,
+              0,
+              0,
+              0,
+              29,
+              0
+            ],
+            [
+              "AZ",
+              1323,
+              1320,
+              13,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              "ID",
+              105,
+              90,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              "TX",
+              1939,
+              1861,
+              2,
+              0,
+              0,
+              1858,
+              0
+            ],
+            [
+              "UT",
+              591,
+              558,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              "DC",
+              3721,
+              3689,
+              15,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "scope": "Per-label and compact collision groups, including DC field dictionary snapshot. Repeat browser searches on mobile and desktop. Does not verify issuer completeness or CAD."
         }
       },
       "shortcutReview": {

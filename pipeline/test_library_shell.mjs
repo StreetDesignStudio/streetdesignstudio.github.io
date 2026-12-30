@@ -716,6 +716,48 @@ try{
     await projectHeader('Tools');
   }
   console.log('PASS agency and engineering shared header, Tools, Cart and Portland handoff at 390 and 1440 px');
+  // Exercise the actual matcher with each label and its compact-key neighbours.
+  // Expose private functions in this disposable test page only.
+  await project.goto('https://sds.test/engineering/');
+  await project.addScriptTag({content:readFileSync('public/js/issuer-drawings.js','utf8')
+    .replace('  window.SDSFindDetails=', '  window.auditFinder={detailSet,detailMatches,printedKey};window.SDSFindDetails=')});
+  const counts=await project.evaluate(async data=>{
+    const {detailSet,detailMatches,printedKey}=window.auditFinder;
+    const totals={areas:0,codes:0,collisions:0,sheets:0};
+    for(const area of Object.keys(data.names)){
+      const rows=await detailSet(area,data), groups=new Map();
+      totals.areas++;
+      for(const row of rows){
+        for(const [i,code] of row.codes.entries()){
+          const key=row.codeKeys[i];
+          if(!groups.has(key))groups.set(key,new Set());
+          groups.get(key).add(row);
+          if(!detailMatches([row],code).length)throw Error(area+' missing exact code '+code);
+          totals.codes++;
+        }
+        for(const sheet of row.sheetKeys){
+          if(!detailMatches([row],sheet).length)throw Error(area+' missing sheet '+sheet);
+          totals.sheets++;
+        }
+      }
+      for(const [key,group] of groups){
+        const entries=[...group];
+        const labels=new Set(entries.flatMap(row=>row.codes.filter((c,i)=>row.codeKeys[i]===key)).map(printedKey));
+        if(labels.size<2)continue;
+        totals.collisions++;
+        for(const label of labels){
+          const hits=detailMatches(entries,label);
+          if(!hits.length||hits.some(h=>!h.row.codes.map(printedKey).includes(label)))
+            throw Error(area+' punctuation conflict '+label);
+        }
+      }
+    }
+    return totals;
+  },register);
+  assert.equal(counts.areas,10);
+  assert(counts.codes>12000&&counts.sheets>=2100&&counts.collisions>=80);
+  console.log('DETAIL_MATCH_AUDIT',counts);
+
   for(const width of [390,1440]){
     await project.setViewportSize({width,height:900});
     await project.goto('https://sds.test/engineering/');
@@ -786,6 +828,30 @@ try{
     await input.fill('OM3-C');
     await project.waitForSelector('.df-result[data-area=TX] a[href$="Signs.pdf#page=405"]',{state:'attached'});
     assert.match(await project.locator('.df-result').allTextContents().then(a=>a.join(' ')),/0\.75 in and FHWA lists 1 in/);
+    await project.selectOption('#detail-area','');
+    // Full labels, not just the first token. Verify collisions and sheet navigation.
+    for(const [place,query,expected] of [
+      ['CA','G14(CA)','Advance Historical Landmark'],['CA','G1-4(CA)','Destination'],
+      ['WA','D11-1 / D1-1a','Bicycle wayfinding'],['WA','M 55-05 · p. 36','Rest area'],
+      ['OR','Table 3','Figure 3'],['CO','S-614-1','Typical Ground Sign Placement'],
+      ['FL','S-5','El Prado Boulevard'],['AZ','S-18 (10/11)','Aluminum Graffiti Shield'],
+      ['ID','R3-6 (Mod.)','Optional Movement Lane Control'],
+      ['TX','R3-8 LS','Advance Intersection Lane Control'],['TX','3-67','Street Name'],
+      ['TX','1-254','Sheet 2 of 2'],['UT','DS10-6a','Wrong Way Side Sign'],
+      ['DC','18-2100','Traffic signs and pavement markings']
+    ]){
+      await project.selectOption('#detail-area',place);
+      await input.fill(query);
+      await project.waitForFunction(([area,text])=>{
+        const main=document.querySelector('.df-result .df-main');
+        return main?.closest('.df-result')?.dataset.area===area&&main.textContent.includes(text);
+      },[place,expected]);
+      if(query==='1-254'){
+        assert((await top.getAttribute('href')).endsWith('section1.pdf#page=281'));
+        assert.equal(await project.locator('.df-result a[href$="section1.pdf#page=280"]').count(),1);
+      }
+      if(query==='G14(CA)'||query==='G1-4(CA)')assert.equal(await project.locator('.df-result').count(),1);
+    }
     await project.selectOption('#detail-area','');
     await input.fill('Portland curb ramps');
     await project.waitForSelector('.df-result[data-area=OR] .df-main');
