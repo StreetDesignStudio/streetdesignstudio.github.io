@@ -1904,6 +1904,152 @@
     }
     return rows;
   }
+  // Downloads stay between FDOT and this browser. Only a pinned public archive
+  // can reach the decompressor. A path or code by itself is never a file match.
+  const fdotRoot='https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/';
+  let zipLibrary;
+  function localZip(){
+    if(window.fflate?.unzipSync)return Promise.resolve(window.fflate);
+    if(!zipLibrary)zipLibrary=new Promise((resolve,reject)=>{
+      const s=document.createElement('script');
+      s.src='/vendor/atlas/fflate.js';
+      const fail=()=>{zipLibrary=null;s.remove();reject(Error('ZIP reader unavailable. Open the FDOT ZIP directly.'))};
+      s.onerror=fail;s.onload=()=>window.fflate?.unzipSync?resolve(window.fflate):fail();
+      document.head.append(s);
+    });
+    return zipLibrary;
+  }
+  const fileHash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
+    v=>v.toString(16).padStart(2,'0')).join('');
+  async function fdotArchive(url){
+    const list=await read('florida-sign-packages.json');
+    const matches=list.filter(r=>r[2]===url);
+    if(!url.startsWith(fdotRoot)||matches.length!==1)throw Error('Select one indexed FDOT package.');
+    return matches[0][4];
+  }
+  async function getFdotZip(url,size){
+    let response;
+    try{response=await fetch(url,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)})}
+    catch{throw Error('The browser could not read the FDOT server.')}
+    if(!response.ok||!response.body)throw Error('FDOT did not return a ZIP.');
+    const reader=response.body.getReader(),bytes=new Uint8Array(size);
+    let offset=0;
+    try{
+      while(true){
+        const {done,value}=await reader.read();
+        if(done)break;
+        if(offset+value.length>size)throw Error('The FDOT file size changed.');
+        bytes.set(value,offset);offset+=value.length;
+      }
+    }finally{await reader.cancel().catch(()=>{})}
+    if(offset!==size)throw Error('The FDOT download was incomplete or changed.');
+    return bytes;
+  }
+  async function unpackFdot(url,local){
+    const archive=await fdotArchive(url);
+    if(!Number.isSafeInteger(archive.bytes)||archive.bytes<1||archive.bytes>16000000||
+        (local&&local.size!==archive.bytes))throw Error('File size differs from the reviewed FDOT ZIP.');
+    const bytes=local?new Uint8Array(await local.arrayBuffer()):await getFdotZip(url,archive.bytes);
+    if(bytes.length!==archive.bytes||await fileHash(bytes)!==archive.sha256)
+      throw Error('This ZIP differs from the reviewed FDOT package.');
+    const wanted=new Set(archive.members),seen=new Set();
+    let expanded=0;
+    const zip=await localZip();
+    const files=zip.unzipSync(bytes,{filter:entry=>{
+      const path=entry.name;
+      if(path.endsWith('/'))return false;
+      if(!wanted.has(path)||seen.has(path)||!/^([^/]+)\/[^/\\]+\.(dgn|dxf|sgn|pdf)$/i.test(path)||
+          path.split('/').includes('..')||!Number.isSafeInteger(entry.originalSize)||
+          entry.originalSize<=0||entry.originalSize>16000000||(expanded+=entry.originalSize)>64000000)
+        throw Error('Check the ZIP contents with FDOT.');
+      seen.add(path);return true;
+    }});
+    if(wanted.size!==archive.members.length||seen.size!==wanted.size||Object.keys(files).length!==wanted.size)
+      throw Error('The ZIP member list differs.');
+    for(const file of [...archive.pdfs,...archive.dxfs]){
+      if(!files[file.path]||await fileHash(files[file.path])!==file.sha256)throw Error('The drawing file differs from its recorded checksum.');
+    }
+    return new Map(archive.members.map(path=>[path,files[path]]));
+  }
+  function fdotFolders(archive){
+    const folders=new Map();
+    for(const path of archive.members){
+      const [folder,name]=path.split('/'),type=name.split('.').pop().toUpperCase();
+      if(!folders.has(folder))folders.set(folder,new Map());
+      const files=folders.get(folder);
+      if(files.has(type))throw Error('Multiple '+type+' files in '+folder);
+      files.set(type,path);
+    }
+    return folders;
+  }
+  function mountFdotFiles(parent,r){
+    if(!r.archive?.members||r.agency!=='FDOT'||!r.packageUrl?.startsWith(fdotRoot))return;
+    const el=(tag,value)=>{const n=document.createElement(tag);n.textContent=value||'';return n};
+    const panel=el('details'),status=el('p'),choose=el('input'),picker=el('label','Use the downloaded FDOT ZIP');
+    panel.className='fdot-files';
+    panel.style.cssText='min-width:0;max-width:100%;overflow-wrap:anywhere;margin:6px 0';
+    const title=el('summary','Individual files · PDF, DXF, DGN, SGN');
+    title.style.cssText='font-weight:700;cursor:pointer;color:#00584f';
+    panel.append(title,el('small','Original FDOT files. Folder labels describe the package. Confirm size and direction on the drawing.'));
+    let active=false,files,selected;
+    const buttons=[];
+    function save(path){
+      if(!files?.has(path)||!panel.isConnected)return;
+      const name=path.split('/').pop();
+      const link=el('a');
+      link.download=name;
+      const url=URL.createObjectURL(new Blob([files.get(path)],{type:/\.pdf$/i.test(name)?'application/pdf':'application/octet-stream'}));
+      link.href=url;
+      panel.append(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      status.textContent='Matched FDOT ZIP · '+name;
+    }
+    function busy(value){active=value;for(const b of buttons)b.disabled=value;choose.disabled=value}
+    async function loadFiles(local){
+      if(active)return;
+      busy(true);
+      status.textContent=local?'Checking your ZIP on this device…':'Reading the original ZIP from FDOT…';
+      try{
+        const next=await unpackFdot(r.packageUrl,local);
+        if(!panel.isConnected||!panel.open)return;
+        files=next;
+        if(selected)save(selected);
+        else status.textContent='Matched FDOT ZIP. Choose a file above.';
+        selected=null;
+      }catch(error){
+        status.textContent=error.message+' Use the original ZIP link and select that file below. Nothing is uploaded.';
+      }finally{busy(false);choose.value=''}
+    }
+    for(const [folder,entries] of fdotFolders(r.archive)){
+      const group=el('div'),name=folder.replaceAll('&#x22;','″');
+      group.style.cssText='border-top:1px solid #c9dad6;margin-top:8px;padding:8px 0';
+      group.append(el('strong',name));
+      const list=el('div');list.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-top:6px';
+      for(const type of ['PDF','DXF','DGN','SGN']){
+        const path=entries.get(type);
+        if(!path)continue;
+        const b=el('button',type);b.type='button';b.dataset.fileType=type;
+        b.title=path.replaceAll('&#x22;','″');
+        b.setAttribute('aria-label','Download '+type+' · '+name+' · '+r.title);
+        b.style.cssText='flex:0 0 auto;width:auto;min-height:40px;padding:7px 13px;cursor:pointer;font:inherit;font-weight:650';
+        b.onclick=()=>{if(active)return;if(files)return save(path);selected=path;loadFiles(null)};
+        list.append(b);buttons.push(b);
+      }
+      group.append(list);
+      const pdf=r.archive.pdfs.find(x=>x.path===entries.get('PDF'));
+      if(pdf)group.append(el('small',pdf.path.split('/').pop()));
+      if(pdf?.callout)group.append(el('small','Drawing labels · '+pdf.callout));
+      panel.append(group);
+    }
+    status.setAttribute('role','status');
+    choose.type='file';choose.accept='.zip,application/zip';choose.style.cssText='display:block;max-width:100%;font:inherit;margin-top:6px';
+    choose.onchange=()=>{const f=choose.files[0];if(f)loadFiles(f)};
+    picker.style.cssText='display:block;max-width:100%;font-size:14px';
+    picker.append(choose);panel.append(status,picker);
+    panel.ontoggle=()=>{if(!panel.open){files=null;selected=null;status.textContent=''}};
+    parent.append(panel);
+  }
+  window.SDSIssuerFiles={mount:mountFdotFiles,unpack:unpackFdot,folders:fdotFolders};
   async function floridaSigns(){
     const records=await read('florida-sign-packages.json');
     return records.map(([group,label,packageUrl,page,archive])=>{
@@ -1916,7 +2062,7 @@
         edition:'Highway Sign Library',url:'https://fdot.gov/traffic/trafficservices/sign_library/highway-sign-library',
         archive,keywords:[...archive.pdfs.flatMap(pdf=>[pdf.callout,pdf.symbol,...pdf.lettering]),...archive.members,...archive.dxfs.map(x=>x.name),...labels],
         packageUrl,sourceLinks:[{url:packageUrl,label:'FDOT package (ZIP)'}],
-        detail:[group+' · listing page '+page,tem,labels.length?'Folder sizes '+labels.join(' / '):'',archive.dxfs.length+' DXF on hold'].filter(Boolean).join(' · '),
+        detail:[group+' · listing page '+page,tem,labels.length?'Folder sizes '+labels.join(' / '):'',archive.dxfs.length+' original DXF'].filter(Boolean).join(' · '),
         warning:(archive.pdfWarning?archive.pdfWarning+' ':'')+(conflict?'Identical DXF bytes under different size labels. Do not infer scaling or aliases. ':'')+(codes.includes('FTP-029-25')?'Package DXF names FTP-86-21. Resolve the designation before use. ':'')+'Prohibited entities in source DXF. Verify the panel, edition and rights before CAD use.'};
     });
   }
@@ -3267,10 +3413,11 @@
       }
       card.append(link('Open source',r.url));
       if(r.archive){
+        mountFdotFiles(card,r);
         const files=node('details');
         files.style.overflowWrap='anywhere';
         files.setAttribute('data-package-paths','');
-        files.append(node('summary','Find the PDF in the ZIP'));
+        files.append(node('summary','Source paths and lettering'));
         files.append(node('p','Extract the FDOT package and use the exact path below. Some folder names contain the literal sequence &#x22;. Check each drawing against the listing. Folder sizes and filenames can differ from current designations.'));
         for(const pdf of r.archive.pdfs){
           files.append(node('strong',pdf.path),node('p','PDF p. '+pdf.page+' · '+(pdf.hasText?'Text extracted':'No extractable text. Inspect the original visually.')));

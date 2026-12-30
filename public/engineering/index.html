@@ -8,6 +8,8 @@
 <style>
 @font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url('/blocklab/fonts/albert-sans-latin-wght-normal.woff2') format('woff2')}
 header.header{position:sticky;top:0;z-index:100;background:white}
+.fdot-files button:is(:hover,:focus-visible){background:#00584f;color:white;border-color:#00584f}
+.fdot-files button:focus-visible{outline:3px solid #bb5000;outline-offset:3px}
 html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 .project-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 16px;font-size:14px;font-weight:650}
 .project-links a{text-decoration:none;padding:5px 0}.project-links a:is(:hover,:focus-visible){text-decoration:underline}
@@ -18,7 +20,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=001457d1d449"></script>
+<script src="/js/issuer-drawings.js?v=1041e09a3b2a"></script>
 <script src="/js/calculations.js?v=9b073b9b9c79"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -744,6 +746,7 @@ function signs(){
   $('issuerMatches').replaceChildren();
   const rows=await window.SDSIssuerLookup(jurisdiction,request.split(/\r?\n/),library,true);
   if(ep!==version||v('plan')!==request||state!==jurisdiction)return;
+  const archives=[];
   const found=rows.filter(r=>r.matches.length).length;
   const rule=rows[0]?.adoption;
   const heading=rule?'<p>'+href(rule.url,rule.title)+' · '+esc(rule.edition)+' · '+esc(rule.detail)+'</p>':'';
@@ -761,9 +764,14 @@ function signs(){
       (r.schoolFigure&&r.schoolFigure!==r.source?' '+href(r.schoolFigure,'School sign'):'')+
       (r.schoolIndex?' '+href(r.schoolIndex,'School zones · Rev. 2 index'):'')+
       (r.manual?' '+href(r.manual,'Utah MUTCD index'):'')+
-      (r.original&&/^https:\/\//.test(r.original)?' '+href(r.original,'Original CAD source'):'')+'</p>').join('')+
+      (r.original&&/^https:\/\//.test(r.original)?' '+href(r.original,'Original CAD source'):'')+'</p>'+
+      (r.archive&&r.original?'<div data-fdot="'+(archives.push(r)-1)+'"></div>':'')).join('')+
       (row.matches.some(r=>r.category!=='Operator guidance'&&r.category!=='Manual index'&&r.category!=='Index only'&&r.category!=='City criteria')?href('/signs/cad/?'+params+'#pj-drawings','Compare in sign CAD')+(row.matches.some(r=>/^Sign (drawing|specification|use|provision)$/.test(r.category))?' '+href('/signs/?'+new URLSearchParams({area:state,source:row.input})+'#project-library','Review for schedule'):''):'')+'</div>';
   }).join('')+heading;
+  for(const holder of $('issuerMatches').querySelectorAll('[data-fdot]')){
+   const match=archives[Number(holder.dataset.fdot)];
+   window.SDSIssuerFiles.mount(holder,{...match,packageUrl:match.original});
+  }
   result(rows.length?found+' of '+rows.length+' callouts have issuer records. Review all sizes and variants. No artwork selected.':'Enter at least one sign code.',!rows.length||found!==rows.length||rows.some(r=>/Hold for review|Size conflict/.test(r.sizeReview)));
  });
  action('scan',async ep=>{

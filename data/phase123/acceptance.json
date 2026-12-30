@@ -1806,6 +1806,24 @@
           "dimensionCallouts": 32,
           "warningPackages": 8,
           "remaining": "Verify text against graphics, direction in both R10-15a PDFs and FTP-037-25 width. Check border offsets, negative indents, differing labels, rights and actual font files."
+        },
+        "fileSelection": {
+          "source": "public/js/florida-sign-packages.json",
+          "packageCheck": "SHA-256, exact byte count and member paths before extracting a file.",
+          "check": "pipeline/fdot_review.py",
+          "members": {
+            "PDF": 77,
+            "DXF": 77,
+            "DGN": 77,
+            "SGN": 77
+          },
+          "routes": [
+            "/engineering/",
+            "/signs/cad/",
+            "/signs/?import=1&area=FL"
+          ],
+          "delivery": "Read the original ZIP from FDOT or a local copy. Retain every original link. Browser checks compare extracted bytes to the actual archive. No third-party files copied into SDS.",
+          "remaining": "Check current issuance, layout and rights. The original DGN, DXF and SGN files are not SDS DWGs. No new native approvals."
         }
       },
       "projectReview": {

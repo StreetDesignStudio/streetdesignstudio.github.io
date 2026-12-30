@@ -71,7 +71,7 @@ def inspect_package(url):
             except Exception as exc:
                 screen = ['HELD', type(exc).__name__]
             drawings.append([idx, hashlib.sha256(raw).hexdigest(), screen])
-    return [hashlib.sha256(data).hexdigest(), len(data), names, drawings, pages]
+    return [hashlib.sha256(data).hexdigest(), len(data), names, drawings, pages, data]
 
 
 def review_pdf_pages(records, manifest):
@@ -98,7 +98,70 @@ def review_pdf_pages(records, manifest):
                           list(page.rect),fonts,words[:550]],ensure_ascii=True))
 
 
-def audit(browser):
+
+def browser_members(browser, base, records, originals):
+    """Compare browser-extracted public files byte for byte with Python zipfile."""
+    from base64 import b64encode
+    assert urlsplit(base).hostname in {'localhost', '127.0.0.1', '::1'}
+    tab = browser.new_page(accept_downloads=True, viewport={'width': 390, 'height': 844})
+    checked = 0
+    try:
+        tab.goto(base+'/engineering/?check=FL04', wait_until='domcontentloaded')
+        tab.wait_for_function('!!window.SDSIssuerFiles && !!window.fflate')
+        for index, raw in enumerate(originals):
+            if raw is None:
+                continue
+            record = records[index]
+            with zipfile.ZipFile(io.BytesIO(raw)) as source:
+                names = [item for item in source.infolist() if not item.is_dir()]
+                assert all(0 < item.file_size <= 16000000 for item in names)
+                assert sum(item.file_size for item in names) <= 64000000
+                members = [[item.filename, item.file_size, hashlib.sha256(source.read(item)).hexdigest()]
+                           for item in names]
+            actual = tab.evaluate("""async ([url,b64])=>{
+                const bytes=Uint8Array.from(atob(b64),v=>v.charCodeAt(0));
+                const files=await SDSIssuerFiles.unpack(url,new Blob([bytes]));
+                const hashes=[];
+                for(const [name,member] of files){
+                    const digest=await crypto.subtle.digest('SHA-256',member);
+                    hashes.push([name,member.length,Array.from(new Uint8Array(digest),
+                        b=>b.toString(16).padStart(2,'0')).join('')]);
+                }
+                return hashes;
+            }""", [record[2], b64encode(raw).decode()])
+            assert actual == members, ('FDOT individual downloads', index)
+            checked += len(members)
+            print('FDOT_MEMBER_HASHES', index, json.dumps(members, ensure_ascii=True, separators=(',', ':')))
+        print('FDOT_BROWSER_FILES', checked, 'of', sum(len(r[4]['members']) for r in records))
+        # Exercise the actual picker and save the second variant, never the first.
+        if originals[2]:
+            source = originals[2]
+            record = records[2]
+            tab.locator('#plan').fill('FTP-005A-25')
+            tab.locator('#resolveIssuer').click()
+            picker = tab.locator('#issuerMatches .fdot-files')
+            picker.locator('summary').click()
+            choose = picker.locator('input')
+            def choose_zip(data):
+                choose.set_input_files({'name': 'FDOT.zip', 'mimeType': 'application/zip', 'buffer': data})
+            choose_zip(source[:-1]+bytes([source[-1]^1]))
+            picker.get_by_text('This ZIP differs').wait_for()
+            choose_zip(source)
+            picker.get_by_text('Matched FDOT ZIP. Choose').wait_for()
+            with zipfile.ZipFile(io.BytesIO(source)) as archive:
+                for ext in ('PDF','DXF','DGN','SGN'):
+                    path = [p for p in record[4]['members'] if p.lower().endswith('.'+ext.lower())][1]
+                    with tab.expect_download() as download:
+                        picker.locator('[data-file-type="'+ext+'"]').nth(1).click()
+                    file = download.value
+                    assert file.suggested_filename == path.split('/')[-1]
+                    assert file.path().read_bytes() == archive.read(path)
+                    file.delete()
+            print('FDOT_PICKER', '4 original downloads, second variant and corrupt ZIP checked')
+    finally:
+        tab.close()
+
+def audit(browser, base):
     from playwright.sync_api import Error
     from concurrent.futures import ThreadPoolExecutor
     records = json.loads(Path('public/js/florida-sign-packages.json').read_text(encoding='utf8'))
@@ -116,11 +179,14 @@ def audit(browser):
             assert screen == [expected[k] for k in ('definitions','units','entities','styles','flags')]
         return result
     sources = []
+    originals = []
     with ThreadPoolExecutor(max_workers=3) as workers:
         for index, result in enumerate(workers.map(check, records)):
+            originals.append(result.pop() if len(result) == 6 else None)
             sources.append(result.pop() if len(result) == 5 else [])
             print('FDOT_INSPECT', index, json.dumps(result, ensure_ascii=True))
     review_pdf_pages(sources, records)
+    browser_members(browser, base, records, originals)
     tab = browser.new_page()
     tab.set_default_timeout(12000)
     cards = {}

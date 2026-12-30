@@ -1,0 +1,32 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "  const found=rows.filter(r=>r.matches.length).length;",
+    "after": "  const archives=[];\n  const found=rows.filter(r=>r.matches.length).length;",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "      (r.original&&/^https:\\/\\//.test(r.original)?' '+href(r.original,'Original CAD source'):'')+'</p>').join('')+",
+    "after": "      (r.original&&/^https:\\/\\//.test(r.original)?' '+href(r.original,'Original CAD source'):'')+'</p>'+\n      (r.archive&&r.original?'<div data-fdot=\"'+(archives.push(r)-1)+'\"></div>':'')).join('')+",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  }).join('')+heading;",
+    "after": "  }).join('')+heading;\n  for(const holder of $('issuerMatches').querySelectorAll('[data-fdot]')){\n   const match=archives[Number(holder.dataset.fdot)];\n   window.SDSIssuerFiles.mount(holder,{...match,packageUrl:match.original});\n  }",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "header.header{position:sticky;top:0;z-index:100;background:white}",
+    "after": "header.header{position:sticky;top:0;z-index:100;background:white}\n.fdot-files button:is(:hover,:focus-visible){background:#00584f;color:white;border-color:#00584f}\n.fdot-files button:focus-visible{outline:3px solid #bb5000;outline-offset:3px}",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "<script src=\"/js/issuer-drawings.js?v=001457d1d449\"></script>",
+    "after": "<script src=\"/js/issuer-drawings.js?v=1041e09a3b2a\"></script>",
+    "expectedCount": 1
+  }
+]
