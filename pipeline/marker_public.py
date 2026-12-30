@@ -23,6 +23,10 @@ def check_public_markers(page, base, fetch, decode, screen):
     assert release['ownerAuthorized'] and not release['nativeVerified']
     assert release['rights']['source'].endswith('part1r1.pdf#page=33')
     assert len({records[k]['face'] for k in designs}) == len(designs)
+    from pathlib import Path
+    worker = Path('public/js/issuer-package.js').read_text(encoding='utf8')
+    contours = json.loads(worker.split('const contours=',1)[1].split(';',1)[0])
+    assert set(contours) == {records[k]['sha256'] for k in designs}
     originals = {}
     keys = {}
     total = 0
@@ -50,7 +54,9 @@ def check_public_markers(page, base, fetch, decode, screen):
                 if panels[key][0] == 6:
                     check_turned(doc)
             assert item['face'] == face_signature(doc)
-            print('SDS_CONTOURS', key, json.dumps(measured_contours(doc), separators=(',',':')))
+            preview = contours[item['sha256']]
+            assert preview['loops'] == measured_contours(doc), key
+            assert preview['extent'] == max(item['panel']) * (0.75 if item['panel'][0] == 18 else 0.55)
             keys[item['face']] = key
             originals[key] = [dict(geometry=item['face'])]
         else:

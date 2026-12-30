@@ -941,6 +941,44 @@ try{
     const {detailSet,detailMatches,printedKey}=window.auditFinder;
     const lookup=(area,query)=>window.SDSFindDetails(data,area,query,true);
     const schedule=window.SDSSignSchedule;
+    {
+
+    const selected=[];
+    for(const state of ['CA','TX','WA']){
+      const {hits}=await lookup(state,'');
+      for(const {row} of hits){
+        if(!row.r.markerFile&&!row.r.sdsFile)continue;
+        const choice=schedule.options(row);
+        if(!choice||choice.codes.length!==1)throw Error('Unresolved package variant '+row.r.code);
+        for(const size of choice.sizes)selected.push({line:schedule.line(row,choice.codes[0],size),qty:1});
+      }
+    }
+    const resolved=await schedule.packageRows(data,selected);
+    const independent=resolved.filter(p=>p.catalogOriginal);
+    if(independent.length!==12||independent.some(p=>p.sourceFile||p.matchedSize||!p.comparison)||new Set(independent.map(p=>p.catalogOriginal)).size!==4)
+      throw Error('Multi-size panels must link to their own originals without scaling');
+    const packages=resolved.filter(p=>!p.catalogOriginal);
+    if(packages.length!==414||packages.some(p=>!p.sourceFile)||new Set(packages.map(p=>p.sourceFile.sha256)).size!==412)
+      throw Error('Missing or extra original bindings');
+    const horizontal=packages.filter(p=>p.rotation);
+    if(horizontal.length!==2||!horizontal.every(p=>p.rotation===90&&p.line.size==='12x6'&&p.sourceFile.url.endsWith(p.line.code.slice(0,-1)+'V.dwg')))
+      throw Error('Rotated callouts lost orientation');
+    const invalid=[structuredClone(selected[0])];
+    invalid[0].line.file='/downloads/sign-markers/OM1-3.dwg';
+    const changed=await schedule.packageRows(data,invalid).then(()=>false,()=>true);
+    if(!changed)throw Error('Untrusted schedule file');
+    const alias=schedule.packageRows(data,[selected[0],selected[0]]);
+    if(!await alias.then(()=>false,()=>true))throw Error('Duplicate schedule identity');
+
+    const base=schedule.sharedMarkers();
+    const federal=await schedule.packageRows(data,base.map(row=>({line:schedule.line(row,row.r.code,row.r.sizes[0]),qty:1})));
+    if(federal.length!==16||new Set(federal.map(p=>p.sourceFile.sha256)).size!==14||
+       federal.filter(p=>p.rotation===90).length!==2||federal.some(p=>p.line.area!=='FHWA'||p.manual.name.includes('Texas')))
+      throw Error('Federal baseline identity');
+    const both=[...federal,...packages.filter(p=>p.line.area!=='CA')];
+    if(new Set(both.map(x=>x.sourceFile.face)).size!==14||new Set(both.map(x=>x.sourceFile.url)).size!==14)
+      throw Error('Issuer alias duplication');
+    }
     const panel=(await lookup('CO','R2-6qP_CO')).hits[0].row;
     if(schedule.options(panel).sizes.join()!=='24x36,36x48,48x60')throw Error('Colorado size hold');
     const plans=await window.SDSIssuerLookup('CO',['R2-6qP_CO 24×86','R2-6qP_CO 24x36'],data,true);

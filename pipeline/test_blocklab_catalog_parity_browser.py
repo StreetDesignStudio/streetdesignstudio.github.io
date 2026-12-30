@@ -869,6 +869,107 @@ def all_geometry(page):
           f'{result[0]:,} catalog blocks, including {result[3]:,} DWG-verified design plots.')
 
 
+
+def exercise_originals(tab, base):
+    """Positive download and negative identity tests against assembled site bytes."""
+    from io import BytesIO
+    from zipfile import ZipFile
+    from hashlib import sha256
+    from xml.etree import ElementTree as ET
+    import json
+    from pathlib import Path
+
+    def enter(area, codes):
+        tab.goto(base+'/signs/?import=1&area='+area, wait_until='domcontentloaded')
+        tab.locator('#si-area').wait_for(timeout=20000)
+        tab.locator('#si-paste').fill(codes)
+        tab.get_by_role('button', name='Check pasted codes', exact=True).click()
+        tab.locator('.si-local[data-code] article').first.wait_for(timeout=20000)
+
+    def add(code):
+        item = tab.locator('.si-local[data-code="'+code+'"]')
+        control = item.get_by_text('Add to schedule', exact=True)
+        assert control.count() == 1, (code, item.first.inner_text()[:230])
+        control.click()
+        assert 'added to cart' in item.inner_text(), code
+
+    tab.goto(base+'/signs/cad/#object-markers', wait_until='domcontentloaded')
+    chooser = tab.locator('#object-markers')
+    chooser.locator('.sds-marker-choice button').first.wait_for(timeout=15000)
+    assert chooser.locator('.sds-marker-choice button').count() == 16
+    for width in (390,1440):
+        tab.set_viewport_size({'width':width,'height':900})
+        assert chooser.evaluate('el=>el.scrollWidth<=el.clientWidth+2')
+    chooser.get_by_role('button', name='Add FHWA OM4-3 · 18 × 18 in to schedule',exact=True).click()
+    enter('CA', 'G1-4(CA)')
+    add('G1-4(CA)')
+    enter('TX', 'OM2-1V 6x12\nOM2-1H 12x6\nOM4-3 18x18\nOM3-C 6x18\nOM1-2 24x24')
+    for code in ('OM2-1V','OM2-1H','OM4-3'):
+        add(code)
+    assert not tab.locator('.si-local[data-code="OM3-C"] a[href$=".dwg"]').count()
+    wrong = tab.locator('.si-local[data-code="OM1-2"]')
+    assert 'no exact listed size' in wrong.inner_text() and not wrong.locator('button').count()
+    enter('WA', 'OM4-3 18x18\nOM4-1 18x18')
+    add('OM4-3')
+    add('OM4-1')
+    tab.goto(base+'/signs/?legend=1', wait_until='domcontentloaded')
+    panel = tab.locator('#issuer-schedule')
+    if not panel.is_visible():
+        tab.locator('#library-bar .lib-cart').first.dispatch_event('click')
+    panel.wait_for(timeout=15000)
+    assert panel.locator('li').count() == 7
+    qty = panel.locator('li input').nth(3)
+    qty.fill('3')
+    qty.press('Tab')
+    panel.get_by_text('Include a tool palette',exact=True).click()
+    panel.get_by_label('Palette folder').fill(r'C:\CAD\Signs')
+    export = panel.get_by_text('Save legend + DWGs',exact=True)
+    with tab.expect_download(timeout=45000) as pending:
+        export.click()
+        panel.locator('[role=status]').filter(has_not_text='Checking').wait_for(timeout=35000)
+        assert 'Saved legend' in panel.locator('[role=status]').inner_text(), panel.locator('[role=status]').inner_text()
+    blob = Path(pending.value.path()).read_bytes()
+    with ZipFile(BytesIO(blob)) as package:
+        assert len(package.namelist()) == len(set(package.namelist()))
+        inventory = json.loads(package.read('placements.json'))
+        assert inventory['uniqueDWGs'] == 3 and not inventory['nativeVerified']
+        baseline, *rows = inventory['rows']
+        assert baseline['line']['area']=='FHWA' and baseline['path']==rows[3]['path']
+        assert baseline['sourceFile']['face']==rows[3]['sourceFile']['face']
+        assert len(rows) == 6 and rows[2]['qty'] == 3
+        assert (rows[1]['rotation'],rows[2]['rotation']) == (0,90)
+        assert rows[1]['path'] == rows[2]['path'] == 'individual/OM2-1V.dwg'
+        assert rows[3]['path'] == 'individual/OM4-3.dwg'
+        assert rows[0]['path'] == 'individual/G1-4(CA).dwg'
+        assert rows[0]['sourceFile']['findings']['type INSERT'] > 0
+        assert rows[4]['line']['area']=='WA' and rows[4]['path'] == None
+        assert rows[5]['path'] is None
+        for row in rows:
+            if row['path']:
+                original = package.read(row['path'])
+                assert sha256(original).hexdigest() == row['sourceFile']['sha256']
+                assert original[:6] in (b'AC1015',b'AC1018')
+        assert len([p for p in package.namelist() if p.lower().endswith('.dwg')])==3
+        legend = package.read('legend.html').decode()
+        assert '90°' in legend and 'No matched SDS DWG' in legend and 'Signfab.pdf#page=325' in legend
+        assert 'Manuals and rules' in legend and '2026-11-18' in legend
+        assert legend.count('<svg ') == 4 and 'rotate(90)' in legend
+        assert legend.count('<path ') == 10
+        assert b'OM2-1H' in package.read('schedule.csv')
+        palette = ET.fromstring(package.read('TOOL-PALETTES/Palettes/SDS-SIGNS.atc'))
+        blocks = palette.findall('.//Block')
+        assert len(blocks) == 3
+        assert {b.findtext('BlockName') for b in blocks} == {'G1-4(CA)','OM2-1V','OM4-3'}
+        for block in blocks:
+            assert block.findtext('Scale')=='1' and block.findtext('Explode')=='0'
+            assert block.findtext('SourceFile') == 'C:\\CAD\\Signs\\individual\\'+block.findtext('BlockName')+'.dwg'
+    tab.route('**/downloads/sign-markers/OM2-1V.dwg',lambda route:route.fulfill(body=b'AC1018corrupt'))
+    export.click()
+    panel.locator('[role=status]').filter(has_text='File changed').wait_for(timeout=15000)
+    tab.unroute('**/downloads/sign-markers/OM2-1V.dwg')
+    print('ISSUER_PACKAGE', '7 selections, 3 DWGs, 3 tools, SHA256, exact rotation, unsupported row and corrupt file checks passed')
+
+
 def engineering_review(browser, base, prefix=''):
     """Run the complete component and evidence pages on the assembled local release."""
     tab = browser.new_page()
@@ -953,6 +1054,7 @@ def engineering_review(browser, base, prefix=''):
             assert not tab.locator('.si-local[data-code="R9-3(MOD)(2)"] a').count()
             assert not tab.locator('#sign-import-root input[type=checkbox]').count()
             print('PLAN_IMPORT_PAGE AZ marker and numbered hold PASS')
+            exercise_originals(tab, base)
         print(prefix+'ENGINEERING_COMPONENTS 80/80 completed with the built catalog. No native clearance.')
     finally:
         tab.close()

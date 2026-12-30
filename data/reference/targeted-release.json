@@ -8,7 +8,8 @@
       "type": "copy_public",
       "paths": [
         "public/js/issuer-drawings.js",
-        "public/js/library.js"
+        "public/js/library.js",
+        "public/js/issuer-package.js"
       ]
     },
     {
@@ -19,36 +20,48 @@
   "changes": {
     "pipeline/marker_public.py": {
       "before": "876a154189504ab8b20aeffdd0c720937c782a0a9ba348215da66d743100fa8c",
-      "after": "5a62909ec609cb069de53f9129e26e773f2053acc2abd380e71a75376f0718dc"
+      "after": "e158ab5861f897299ab554961ccfef2f65c81d1fd793fb6b893d2dca04cb21cd"
     },
     "pipeline/washington_sign_review.py": {
       "before": "77fde0c85fd0deaec5344570f05691a0bb4950836eaa64c64e8915b41cafe9c4",
-      "after": "8e1d2f8371d26466f02f4be859dc72f3f59af3ef64bc8d57fdd063571e9593ee"
+      "after": "a863e2c859e3910308af7e9633efd5f46e25decf306f698dae93f862b940f4e3"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
       "before": "3e869d44d17321dd772f0583187d94aa83b36fffb5509bd98202a78e8d3c6cb5",
-      "after": "68d90b21cbaa386ebddb436759c7613fbafeeff22193ff7a3c0256c6951ad86b"
+      "after": "9019ccc9976ed362486764c8a199c30ec9b1b6db5f1fcc56bf21364f5afb1d3f"
     },
     "public/js/issuer-drawings.js": {
       "before": "2a6f6617b620c6e2b1b2bbacf5faffd3baa50397fe98ba2061d954f57fe154e4",
-      "after": "de8bacb8f090beae1a22ddbf00adc6fb7cf10de4def4613f6b9ffae4af9fa898"
+      "after": "77df85735b72ad3a27eca3365b5475f5e51e4ba1a70da4e09d928dc426007bf0"
     },
     "public/js/library.js": {
       "before": "a72a0c8373e22b326a97e33ec9bdd7cbe09a4067ddbf2fc0fa2e2082581fd67d",
-      "after": "c73996682a4a83d6b911a5105d1811b0e1bf22b9afc9e638c0a03ffeb92f1a6a"
+      "after": "93dac41df8be1b89ddd802b3c101cf0b51eef73890011a98bf37e18735fbc5a9"
     },
     "public/engineering/index.html": {
       "before": "f6273e0f60600aefcd24b3c6f556a9a582820f4862553a0621a12a7a70cc325f",
-      "after": "23532987cd99ce7e402a5ba7735017a7387b461ef54a84e7fb10b69970f02d83"
+      "after": "ee6178a849787c168c9bd8bace23c5d8ecd03dddde71dc35cd7cde88ea1465c0"
+    },
+    "public/js/issuer-package.js": {
+      "before": null,
+      "after": "4ce7d5302886f175ff222e66cfd2bcbe1f539f23c89e55ed26dd47a1efdb5cba"
+    },
+    "pipeline/test_library_shell.mjs": {
+      "before": "26a3ea4dcc4c9bc44260c7ecd7ce1faee7a09d13d9c48a27cec8a3de09f0ecda",
+      "after": "5dfa1f3c9bdc6f949ba7aecf16bf5e3c5546b9caa272ec30ee0a07e302795fd7"
+    },
+    "data/phase123/acceptance.json": {
+      "before": "b787877729fa6f34c0bb84ccb65c547869e64df6553c22a0f5527bbe6a6e36cb",
+      "after": "fa9333b13c84db1295766f200cecc23f0315a782ba60d10992234482f74d5a2e"
     },
     "data/reference/issuer-package-patches.json": {
       "before": null,
-      "after": "e08b6f805cb7c1cc3d081ec6d8086cbc1fe671bebf15f48202820ed5c668ef85"
+      "after": "642641e285a1853b69c2378fa17865c4a4dba9cd3f5531cf7243cdaf73c0fd4e"
     },
     "data/reference/targeted-release.json": {
       "before": "8215d6233e2d7e2046c7160e7bcb7ca6ec063bbb7560d78356b5c9111a32c970",
       "after": "$manifest"
     }
   },
-  "checksum": "af224ddedd4ed2ccb8780c7635e0f44b70f9254cd3b715733740210dab018bae"
+  "checksum": "9c28f8d85f001a660538744c7d480efb9af8f41779b250bfb0fae39493b07e9a"
 }
