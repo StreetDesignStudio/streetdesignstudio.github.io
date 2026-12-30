@@ -682,6 +682,16 @@ try{
         assert.equal(await project.locator('.df-federal').count(),0);
         await input.fill('R10-20aP');
         await federal.click();
+        const sunday=project.locator('.df-federal').filter({hasText:'SUNDAY'});
+        await sunday.locator('a[href$="#page=191"]').waitFor();
+        assert.equal(await sunday.locator('a[href$="#page=192"]').count(),0);
+        await project.locator('.df-federal').filter({hasText:'MON-FRI'}).locator('a[href$="#page=192"]').waitFor();
+        await input.fill('OM4-3');
+        await federal.click();
+        await project.locator('.df-federal a[href$="#page=409"]').waitFor();
+        assert.match(await project.innerText('#df-baseline'),/retroreflective red/);
+        await input.fill('R10-20aP');
+        await federal.click();
         await project.locator('.df-federal').nth(1).waitFor();
         assert.match(await project.innerText('#df-baseline'),/MON-FRI/);
         assert.match(await project.innerText('#df-baseline'),/SUNDAY/);
