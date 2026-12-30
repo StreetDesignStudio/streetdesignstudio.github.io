@@ -7,7 +7,7 @@
  "florida-sign-packages.json": ["a277eb0ca2d5a928e239a56c2bdaf6cab87b5f8e83f643ff116974ef944612c6","","issuer"],
  "utah-sign-sheets.json": ["f435149fea7cc79863ba4ff0bb2ecaa1060499acd26dc389606f19111f7cfc6c","","issuer"],
  "sign-companion-holds.json": ["0265a1ea0125a2fb961839eae55c10281aa62382f610b58514d01981120c134d","","holds"],
- "issuer-sheets.json": ["24831cefad1dd9d03d682706c141af3255adebf553cb800087da240eb795adc6","","issuer"],
+ "issuer-sheets.json": ["1326d4b5893242e2bd282d0549fef03b6ed6fa8b94509ed1e0717116d8468fab","","issuer"],
  "west-index.json": [
   "e8da004743f69e7768baea4f96ead06ad66dad5c9b96e1938a18153e7c2f19fc",
   "CAWAOR",
@@ -1615,6 +1615,35 @@
     return {stop:stop.REG_ID,intersection:corner.attributes.MAR_ID,street:stop.ROUTEID,signStreet:sign.ROUTEID,
       eastMetres:Math.round(east),northMetres:Math.round(north),serviceDate:'2025-06-29',crs:'EPSG:4326',exportApproved:false};
   };
+  function texasReferenceSheets(texas){
+    const groups=[
+      ['11','Symbol and arrow',texas.symbols],
+      ['12','Pavement marking',texas.markings.map((title,i)=>['12-'+(i+1),title])],
+      ['13','Sign specification',texas.appendix.map((title,i)=>['A-'+(i+1),title])]
+    ];
+    const rows=groups.flatMap(([section,category,items])=>items.map(([sheet,title])=>{
+      const page=texas.pageBySheet[sheet];
+      const note={
+        '12-38':'A for 45 mph or higher, B for 40 mph or lower',
+        '12-39':'A for 45 mph or higher, B for 40 mph or lower',
+        'A-16':'Check the original Series C metrics before use',
+        'A-18':'Stroke column has fewer extracted heights than the width table. Verify the original.',
+        '11-138':'Printed as Showshoeing'
+      }[sheet];
+      return {agency:'TxDOT',category,title,code:sheet,sheet,page,
+        variants:section==='11'?title.match(/RS-\d+T?/g)||undefined:undefined,
+        edition:'SHSD · September 2026',sourceUrl:texas.index,
+        url:texas.sections[section]+'#page='+page,
+        keywords:section==='11'?['symbols','pictogram']:section==='12'?['striping','road marking','pavement markings']:
+          (+sheet.slice(2)>=14?['font','lettering','alphabet','typeface']:['panel','fabrication']),
+        detail:category+' · Sheet '+sheet+(note?' · '+note:'')};
+    }));
+    rows.push({agency:'TxDOT',category:'Symbol and arrow',code:'D9-11b',page:110,
+      title:'Electric vehicle charging symbol',keywords:['EV charger'],
+      edition:'SHSD · September 2026',sourceUrl:texas.index,
+      url:texas.sections['11']+'#page=110',detail:'Section 11 · Printed sheet number unresolved'});
+    return rows;
+  }
   function districtSigns(local){
     const rows=local.map(r=>{
       if(r.title!=='Traffic Calming Application')return r;
@@ -1751,8 +1780,9 @@
         const dimensions=street?schedule.tables.flatMap(t=>t.values.map(row=>'VARx'+row[1])):[];
         return {agency:'TxDOT',category:'Sign drawing',code,title,sheet,schedule,
           variants:street?['D3-1G']:undefined,
+          warning:code==='R10-20bPT [A]'?'Index entry. Verify the two-line identifier on the drawing.':undefined,
           keywords:schedule?[...schedule.notes,...schedule.colors,...schedule.tables.flatMap(t=>t.values.flat())]:[],
-          edition:'SHSD · September 2026',sourceUrl:texas.index,url:texas.sections[section],
+          edition:'SHSD · September 2026',sourceUrl:texas.index,page:texas.pageBySheet[sheet],url:texas.sections[section]+'#page='+texas.pageBySheet[sheet],
           detail:'Printed sheet '+sheet+details+(stop?' · 18, 30, 36, 48 in · Series C · reduce spacing 40%':''),
           sizes:stop?['18x18','30x30','36x36','48x48']:[...new Set(dimensions)]};
       }));
@@ -2955,6 +2985,7 @@
   function detailSet(area,data){
     if(!detailSets.has(area))detailSets.set(area,(async()=>{
       const refs=references(area,data);
+      if(area==='TX')refs.push(...texasReferenceSheets((await read('issuer-sheets.json')).texas));
       if(area==='DC'){const i=refs.findIndex(r=>r.url===stopCase.url);if(i>=0)refs.splice(i,1);refs.unshift(stopCase)}
       const seen=new Set(refs.map(r=>r.url));
       for(const [agency,title,url,warning] of data.sources[area]){
