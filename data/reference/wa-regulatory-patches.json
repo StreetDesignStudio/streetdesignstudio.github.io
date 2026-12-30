@@ -1,0 +1,14 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=ce8a45376255",
+    "after": "/js/issuer-drawings.js?v=09d73781e7a9",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "      row.matches.map(r=>'<p>'+esc([r.agency,r.category",
+    "after": "      (row.related?.length?'<p>Related sources only · '+row.related.map(r=>href(r.source,r.page===340?'R2-1 panel · p. 340':'Washington speed rule')).join(' · ')+'</p>':'')+\n      row.matches.map(r=>'<p>'+esc([r.agency,r.category",
+    "expectedCount": 1
+  }
+]

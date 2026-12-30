@@ -1058,8 +1058,26 @@
           detail:'Nonreflective black and reflective yellow stripes'+(page===321?' · 12x36 in':''),
           sizes:page===321?['12x36']:undefined};
       }
-      if(row.code==='R2-1'||row.code==='R2-1, R3-6L, R3-6R')return {...row,
-        warning:'Compare the speed-limit drawing on PDF page 340 with the grouped entry on page 352. The extracted table does not establish a speed variant. Do not borrow dimensions from the adjacent drawing.'};
+      if(row.code==='R2-1'&&row.url.endsWith('#page=340')){
+        return {...row,title:'Speed limit sign · panel and lettering',page:340,
+          chapter:'https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesR.pdf#page=12',
+          sheet:'M 55-05 · R2-1',sizes:['30x36','36x48','48x60'],
+          detail:'Black nonreflective legend and border on reflective white. The two larger rows specify 6E with 14E, and 8E with 16E. Check the 30 × 36 in row on the original.',
+          keywords:[...row.keywords,'speed limit','speed signs','mph','series E'],
+          sourceLinks:[{label:'Washington speed rule',url:'https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-045'}],
+          warning:'This table does not establish a speed variant. Confirm the legally established speed, panel and numeral layout. Page 352 covers turn arrows.'};
+      }
+      if(row.code==='R2-1, R3-6L, R3-6R'&&row.url.endsWith('#page=352'))
+        return {...row,code:'R3-6L, R3-6R',title:'Optional movement lane control · straight or turn arrows',
+          page:352,chapter:'https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesR.pdf#page=24',
+          sizes:['30x36'],keywords:['straight','turn','arrows','lane control','R3-6L','R3-6R'],
+          detail:'Left and right layouts. Black arrows and border on reflective white.',
+          warning:'Check the selected arrow hand on the original. An extra code in the extracted text is unrelated to this layout.'};
+      if(row.code==='R3-7L, R3-7R, R3-6L, R3-6R'&&row.url.endsWith('#page=354'))
+        return {...row,code:'R3-7L, R3-7R',title:'Mandatory turn · left lane or right lane must turn',
+          page:354,chapter:'https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesR.pdf#page=26',
+          keywords:['mandatory turn','left','right','lane control','R3-7L','R3-7R'],
+          detail:'Word messages. Check the reduced spacing note. The R3-6 arrow sheet is separate.'};
       if(!Object.hasOwn(waDimensions,row.code))return row;
       const [sizes,header,values,note,color]=waDimensions[row.code];
       const prefix=row.code.match(/^[A-Z]+/)[0],sheet='M 55-05 · p. '+row.url.split('#page=')[1];
@@ -2522,7 +2540,12 @@
       if(!original)return [];
       const fields=annotated?planParts(original,index,key):[{input:original,note:''}];
       return fields.map(({input,note})=>{
+        const speed=area==='WA'&&key(input).match(/^R2-1\s*\(([1-9]\d?)\)$/);
         const matches=index.get(key(input))||[];
+        const related=speed?(index.get('R2-1')||[]).filter(r=>r.page===340||r.source.endsWith('cite=468-95-045')):[];
+        if(speed)return {line:i+1,area,input,original,matches:[],related,adoption:records[0],
+          disposition:'Hold · '+speed[1]+' mph · '+(Number(speed[1])%5?'not a multiple of 5':'verify the posted speed and exact numeral layout'),
+          sizeReview:'No approved speed variant. '+(annotated?planSize(note,related):''),exportApproved:false};
         const sizeReview=annotated?planSize(note,matches):'';
         return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
           disposition:matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',

@@ -861,7 +861,23 @@
         "sheets": 63,
         "rows": 89,
         "source": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/sign-fabrication-manual",
-        "hold": "R2-1 requires independent review of full manual pp. 340 and 352."
+        "hold": "R2-1 requires independent review of full manual pp. 340 and 352.",
+        "speedCheck": {
+          "chapter": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesR.pdf",
+          "rule": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-045",
+          "chapterPages": [
+            12,
+            24,
+            26
+          ],
+          "bookPages": [
+            340,
+            352,
+            354
+          ],
+          "test": "pipeline/washington_sign_review.py",
+          "remaining": "Check actual posted value, complete dimensions and native numerals independently. Keep R2-1 off the arrow sheet and preserve the two R3 hands."
+        }
       }
     },
     "WA05": {
