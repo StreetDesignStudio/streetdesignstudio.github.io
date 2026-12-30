@@ -1015,6 +1015,8 @@ def run(base, chrome, check_every_geometry=False):
                         verify_sizes()
                         from ada_sign_review import verify_ada
                         verify_ada()
+                        from colorado_sign_review import verify_colorado
+                        verify_colorado()
                         from fhwa_sign_review import review_releases
                         review_releases()
                         from fdot_review import audit

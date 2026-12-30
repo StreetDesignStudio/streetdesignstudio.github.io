@@ -969,6 +969,12 @@
         "effective": "2026-01-18",
         "url": "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf",
         "note": "Transportation Commission resolution 20251203. The S-plan edition is a separate date."
+      },
+      "dateChecks": {
+        "adoption": "2026-01-18",
+        "bid": "2026-09-01",
+        "resolution": "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf",
+        "index": "https://www.codot.gov/business/designsupport/mstandards/m-standards-plans-and-details"
       }
     },
     "CO03": {
@@ -982,6 +988,22 @@
         "sample": "R2-5qP_CO",
         "url": "https://streetdesignstudio.github.io/engineering/?check=CO04",
         "state": "Pending original and native verification"
+      },
+      "originals": {
+        "source": "https://www.codot.gov/safety/traffic-safety/assets/documents/mutcd/colorado-standard-highway-signs",
+        "issued": "2026-01-18",
+        "test": "pipeline/colorado_sign_review.py",
+        "sheets": 88,
+        "sizeEntries": 146,
+        "noSizes": [
+          "D7-50_CO",
+          "D7-50aL_CO",
+          "D7-50aR_CO",
+          "D7-51_CO",
+          "D7-51L_CO",
+          "D7-51R_CO"
+        ],
+        "remaining": "Resolve 24x86 on R2-6qP_CO, missing sizes, supplement, S drawings and Denver examples."
       }
     },
     "CO05": {

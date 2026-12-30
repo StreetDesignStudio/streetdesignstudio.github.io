@@ -1,63 +1,58 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "a9e9e4a74e00d1d4b2ad5c7443eb93802d9ef3a5",
-  "purpose": "Check nine-reflector diamond layouts independently against four federal sheets.",
+  "baseline_commit": "8f4c51373f2ac16ac3eab0020ee50089bf77b9da",
+  "purpose": "Check Colorado sign sizes and separate the adoption date from CDOT bid dates.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/fhwa-sign-releases.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/nine-reflector-patches.json"
+      "source": "data/reference/co-sign-design-patches.json"
     }
   ],
   "changes": {
-    "public/js/fhwa-sign-releases.json": {
-      "before": "a973579379223ee349ec8b6d3c3a5f3720fbfafd8f1d77dfefaa0836cce49e89",
-      "after": "c0426f191b1b72ea1a24abaeb10bd41db97f1bad0402aa1aebc2474b2f6016c2"
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "4ce9d61e2fdc1c18da5bfc5cbf9872684db20c368bb3fd30cdfac0b586138407",
+      "after": "165addb39dd14137700931bb2d56f1588b03dd9527e21f59ab3dbc019716e758"
     },
-    "pipeline/fhwa_sign_review.py": {
-      "before": "95e3de46228439dafbfe1b2f0aa926a41b9e562a00f3307dbdb21b64edecc9f3",
-      "after": "94b42322cf15dc51ad8b54301d96d9f79910120ba4d35d0787a6137f50c414ff"
-    },
-    "pipeline/marker_review.py": {
-      "before": "c70e0e15b0deab70eba39cdd13c261abe698b01d6622b331ce83025cba558a4e",
-      "after": "89275841a47cf13994cde79f0e11b79241fa1ea4cb5aa94c90f6a61e1665dc74"
+    "pipeline/colorado_sign_review.py": {
+      "before": null,
+      "after": "475891207d782c5ffa980de6730ef974f699b7aa4b5336d8aaaa54cbf243c1c8"
     },
     "data/phase123/acceptance.json": {
-      "before": "048d530095eb7b95b5e30731be106deba7c1fc42810de484177bb33c80afe67e",
-      "after": "0b9cd403f801320ebd61d15bab644e5a3cebf5f7cacd00fc915ca411193cd5f0"
+      "before": "0b9cd403f801320ebd61d15bab644e5a3cebf5f7cacd00fc915ca411193cd5f0",
+      "after": "8b520b17f20edffd6b92b00bb8c10096df89d6b511c34d121bc5e5484c5fc151"
     },
     "public/js/issuer-drawings.js": {
-      "before": "f01df568c322cb3d18c0365d9206d66ad0c910402f38e7bf879b3dd357206bb6",
-      "after": "2ccfcba1054fb1a4a855819a4a5068c097aae9a329cef47b4dfbb35d8a717247"
+      "before": "2ccfcba1054fb1a4a855819a4a5068c097aae9a329cef47b4dfbb35d8a717247",
+      "after": "ce8a4537625530039f9e45514bbff5cce473d115053ab9b3a3b7363244ecabb8"
     },
     "public/js/library.js": {
-      "before": "12febebb1abb327d868edf7dbc7421a3f389c9d5944651b4068fd57399a1b10e",
-      "after": "e0c54ce6286b567d43c38da55e291d555a0e2afefd9851a29f1f1d55dfd2e0f9"
+      "before": "e0c54ce6286b567d43c38da55e291d555a0e2afefd9851a29f1f1d55dfd2e0f9",
+      "after": "2b6d94aff491993b06cc8cf132e8cabc332eeed77735f2d52c35d56f837671a5"
     },
     "public/engineering/index.html": {
-      "before": "8fbf33d8fbc865df740d729fae2582014c2c608007d0be0b75b2c735462a61be",
-      "after": "402a789cfc8d853f895ff9656ed95d8df0c78873b9430ea31d327270e20bbe4c"
+      "before": "402a789cfc8d853f895ff9656ed95d8df0c78873b9430ea31d327270e20bbe4c",
+      "after": "84f79e6f56e08fd5e539d06c5896972b41af135b71b1ad02552750c12f83aa41"
     },
-    "data/reference/nine-reflector-patches.json": {
+    "data/reference/co-sign-design-patches.json": {
       "before": null,
-      "after": "3b2280d84bf580e9b3fe3ad876a1dc2d12f32fe111d3b70bec7e887c5b2c2f1c"
+      "after": "c0ee8d2902b579c0bea38aa672488f098c0231946b14d83856e500c3e461eb65"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "fa11abeb57416b872c16e01f7a054ff5e81ca24733d575ebee866a8acef34a73",
-      "after": "8379dfa03abcbbfe77792bd8fb81fd67546f8416657a7fb50fcd34a6852102a1"
+      "before": "8379dfa03abcbbfe77792bd8fb81fd67546f8416657a7fb50fcd34a6852102a1",
+      "after": "890a265966023e2a97f1c621de7e8a62e0b12cac84ba6a4eea179c5a81e8be14"
     },
     "data/reference/targeted-release.json": {
-      "before": "71dc8f1c57bfcbea6346ebf26893e3a2fc688664154ea3c444ecc4b2233e0b54",
+      "before": "377277b375d623bde5edf634db371d917ff1f3da2490f02b2680d8faa3babce1",
       "after": "$manifest"
     }
   },
-  "checksum": "6826597d42db5c6f3a1da28140cb6dfff1f3034f984d25eb51be8e3662da6a01"
+  "checksum": "855b32d6bd4c542a719ba8f3be2136a66e24684779b25b63f45fd9337f1eb5f9"
 }
