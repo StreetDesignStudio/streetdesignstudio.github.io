@@ -1268,11 +1268,11 @@
     45:["A-3"]
   };
   const itdSizes={
-    'R12-501':['48x36','60x48'],'R13-101':['108x60','216x120'],'R16-201':['72x36','96x48'],
+    'R12-501':['36x48','48x60'],'R13-101':['108x60','216x120'],'R16-201':['72x36','96x48'],
     'W16-901P':['30x24'],'D17-701':['72x42','96x54'],'M1-9':['12x18','18x24']
   };
   const itdConflict={
-    'R12-501':'Check the conventional and work zone rules separately. Do not rotate or resize the old layout.',
+    'R12-501':'The 36x48 in drawing matches the temporary traffic control size. The 60x42 in conventional-road rule differs from both drawing sizes. Do not rotate or resize the layout.',
     'R13-101':'The 2025 rule changes the weigh station sizes. Do not substitute R13-1.',
     'R16-201':'The 2025 rule lists 132x72 in for conventional roads and freeways.',
     'D17-701':'The 2025 rule lists 72x36 and 96x60 in. The drawing lists 72x42 and 96x54 in.'

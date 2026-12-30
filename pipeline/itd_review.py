@@ -25,13 +25,21 @@ def review_itd():
     with pymupdf.open(stream=data, filetype='pdf') as pdf:
         print('ITD_SUPPLEMENT', len(pdf), hashlib.sha256(data).hexdigest())
         assert len(pdf) == 47, 'recheck page map'
-        for n, page in enumerate(pdf, 1):
-            compact = re.sub(r'\s+', '', page.get_text().upper())
-            print('ITD_PAGE', n, compact[:14], compact[-25:])
-        for page in [10, 11, 12, 22, 33, 42]:
-            boxes = [(w[4], round(w[0]), round(w[1])) for w in pdf[page-1].get_text('words')
-                     if w[4] in 'A B 12 18 24 30 36 42 48 54 60 72 96 108 120 216'.split()]
-            print('ITD_TABLE', page, boxes[:24])
+        assert not pdf[1].get_text().strip(), 'check blank verso'
+        for page, code, ax, bx, top in [
+            (10, 'R12-501', 86, 105, 566), (11, 'R13-101', 70, 92, 511),
+            (12, 'R16-201', 70, 92, 470), (33, 'D17-701', 59, 81, 620),
+            (42, 'M1-9', 87, 123, 589)
+        ]:
+            words = pdf[page-1].get_text('words')
+            def column(x):
+                return sorted((w[1], w[4]) for w in words
+                              if abs(w[0]-x) <= 5 and top+5 < w[1] < top+40 and w[4].isdigit())
+            pairs = list(zip(column(ax), column(bx), strict=True))
+            assert len(pairs) == 2 and all(abs(a[0]-b[0]) < 2 for a, b in pairs)
+            values = [a[1]+'x'+b[1] for a, b in pairs]
+            assert repr(code)+':'+repr(values).replace(' ', '') in script, (code, values)
+            print('ITD_TABLE', page, code, values)
         for number, items in groups:
             text = re.sub(r'\s+', '', pdf[int(number)].get_text().upper())
             for code in json.loads(items):
