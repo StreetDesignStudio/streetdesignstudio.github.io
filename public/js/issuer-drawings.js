@@ -10,7 +10,7 @@
  "florida-sign-packages.json": ["a277eb0ca2d5a928e239a56c2bdaf6cab87b5f8e83f643ff116974ef944612c6","","issuer"],
  "utah-sign-sheets.json": ["f435149fea7cc79863ba4ff0bb2ecaa1060499acd26dc389606f19111f7cfc6c","","issuer"],
  "sign-companion-holds.json": ["0265a1ea0125a2fb961839eae55c10281aa62382f610b58514d01981120c134d","","holds"],
- "issuer-sheets.json": ["87146a237973b213cb7d86435758f9a20237c390d994c6c4f81ed3f7450f9dcf","","issuer"],
+ "issuer-sheets.json": ["3228b5b120a19d650ce702e14d5982b8c9e552be72fb47a1174ceb18af1c8f45","","issuer"],
  "west-index.json": [
   "e8da004743f69e7768baea4f96ead06ad66dad5c9b96e1938a18153e7c2f19fc",
   "CAWAOR",
@@ -1827,10 +1827,15 @@
       if(area==='AZ')return local.concat(tempeCriteria(),moas.flatMap(group=>group.rows.map(([code,title,date,pdf,variants,cadSource])=>{
         const missing=group.category==='Recreational and Cultural Interest Signs';
         const direction=!date||/ - (Use |see signs)/i.test(title);
-        const warning=pdf?'':direction?'Follow the issuer direction. No separate drawing selected.':
+        const conflict=group.conflicts?.[code];
+        const shared=cadSource?group.rows.filter(x=>x[5]===cadSource&&x[0]!==code).map(x=>x[0]):[];
+        const warning=conflict?'ADOT lists two different PDFs. The title and thumbnail point to LRR. The code link points to LKR. Confirm lane arrows with ADOT before use.':
+          shared.length?'ADOT links the same SignCAD file for '+[code,...shared].join(', ')+'. Check the specific panel and legend.':
+          pdf?'':direction?'Follow the issuer direction. No separate drawing selected.':
           missing?'ADOT says new layouts are unavailable. Do not substitute federal artwork.':
           'No verified individual PDF in this index. Check the ADOT listing.';
-        return {agency:'ADOT',category:pdf?'Sign drawing':direction?'Provision':'Index only',code,title,variants,cadSource,
+        return {agency:'ADOT',sourceConflict:!!conflict,sizes:code==='OM2-2a'?['24x6']:undefined,
+          sourceLinks:conflict?[{label:'Conflicting ADOT code link',url:conflict}]:[],category:pdf?'Sign drawing':direction?'Provision':'Index only',code,title,variants,cadSource,
           edition:date?'Posted '+date:'Redirect · check issuer instructions',
           detail:'MOAS · '+group.category,sourceUrl:group.sourceUrl,url:pdf||group.sourceUrl,warning};
       })));
@@ -2709,6 +2714,8 @@
         card.append(' · ',link(label+' issuer records',target.pathname+target.search+target.hash));
         }
       }
+      if(r.agency==='ADOT'&&r.sourceConflict)for(const ref of r.sourceLinks)card.append(' · ',link(ref.label,ref.url));
+      if(r.agency==='ADOT'&&r.cadSource)card.append(node('p','SignCAD access unverified. Check the posted link on the ADOT index.'));
       if(r.cadSource)card.append(' · ',link(r.cadSource.endsWith('.sgn')?'Issuer SignCAD':r.cadSource.includes('.zip')?'Issuer DGN archive':'Issuer DGN',r.cadSource));
       if(r.reader)card.append(' · ',link('Read provision',r.reader));
       if(r.localUrl)card.append(' · ',link('Catalog reference',r.localUrl));
@@ -2909,7 +2916,7 @@
         if(!index.has(c))index.set(c,[]);
         index.get(c).push({agency:r.agency,code:r.code,title:r.title,category:r.category,
           drawingDate:r.drawingDate,panelScaleApprox:r.panelScaleApprox,changeDate:r.changeDate,previousCode:r.previousCode,superseded:r.superseded,sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,schedule:r.schedule,
-          comparison:r.comparison,archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,legendConflict:r.legendConflict,schoolIndex:r.schoolIndex,schoolSection:r.schoolSection,schoolFigure:r.schoolFigure,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
+          comparison:r.comparison,archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,sourceConflict:r.sourceConflict,legendConflict:r.legendConflict,schoolIndex:r.schoolIndex,schoolSection:r.schoolSection,schoolFigure:r.schoolFigure,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
       }
     }
     const offline=area==='DC'&&!records.some(r=>r.liveOnly);
@@ -2926,7 +2933,7 @@
           sizeReview:'No approved speed variant. '+(annotated?planSize(note,related):''),exportApproved:false};
         const sizeReview=annotated?planSize(note,matches):'';
         return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
-          disposition:matches.some(r=>r.category==='City criteria')?'City requirements · confirm original drawing':matches.some(r=>r.category==='Index only')?'Index only · artwork held':matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
+          disposition:matches.some(r=>r.category==='City criteria')?'City requirements · confirm original drawing':matches.some(r=>r.category==='Index only')?'Index only · artwork held':matches.some(r=>r.sourceConflict)?'Hold · conflicting issuer links':matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
           exportApproved:false};
       });
     });
@@ -3158,7 +3165,7 @@
   // A sign schedule identifies the exact issuer record. It cannot supply a CAD face.
   function scheduleOptions(row){
     const r=row.r;
-    if(!r.code||row.inactive||r.superseded||!row.source?.startsWith('https://')||
+    if(!r.code||row.inactive||r.sourceConflict||r.legendConflict||r.superseded||!row.source?.startsWith('https://')||
        !/^Sign (drawing|specification|use|provision)$/.test(r.category))return null;
     const codes=[...new Set(row.codes.filter(c=>c!==r.previousCode&&c!==r.commodity))];
     if(!codes.length)return null;

@@ -1,86 +1,59 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "9df3c359becc2698b396614e739072174477bdf9",
-  "purpose": "Open issuer files directly and preserve private marker geometry for native checks.",
+  "baseline_commit": "a1809f6d5fcdaf84ee8cfc819b6f18f6d8f7ae0d",
+  "purpose": "Restore ADOT guide files, marker drawings and shared designations from the eight original tables.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/issuer-sheets.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/sign-original-patches.json"
+      "source": "data/reference/arizona-shared-patches.json"
     }
   ],
   "changes": {
+    "public/js/issuer-sheets.json": {
+      "before": "87146a237973b213cb7d86435758f9a20237c390d994c6c4f81ed3f7450f9dcf",
+      "after": "3228b5b120a19d650ce702e14d5982b8c9e552be72fb47a1174ceb18af1c8f45"
+    },
     "public/js/issuer-drawings.js": {
-      "before": "7e18943986cd4602f903bdf5831fa2c2cbd1660677c4cbb1c43f4e0be6d28270",
-      "after": "2b4043fadc93800f92bde70f1bbc8e09ef4407a81eb552199c8dee9d66b31bc6"
+      "before": "2b4043fadc93800f92bde70f1bbc8e09ef4407a81eb552199c8dee9d66b31bc6",
+      "after": "e22f4187e44c1f2b3db6eb5a283cb9b326840a37da75ad263326bfdefbf84f83"
     },
     "public/js/library.js": {
-      "before": "9e96c964d57c4b5e5d610892d24d27430521813e16d5421fa811687a3501d771",
-      "after": "5b8b6fb81cb7795a2d66af12dbcb765f2e7d148aede83347fe08e3f935e1dab6"
+      "before": "5b8b6fb81cb7795a2d66af12dbcb765f2e7d148aede83347fe08e3f935e1dab6",
+      "after": "60156402306e0a283f82aded6fd5210a7f3f3daebb3d4b227a27d8a0f01c4f60"
     },
     "public/engineering/index.html": {
-      "before": "613d2b8b7c901df0a11c3b41dcfa033cded63b50715b0c09ab32d13d3f23dca3",
-      "after": "9c06b2903215d13032f053ec865815303265d6aa4a01fac7d264855e15c695de"
+      "before": "9c06b2903215d13032f053ec865815303265d6aa4a01fac7d264855e15c695de",
+      "after": "774b225a8edccd9c4e525f2a47a072bbe2f48dcf7d13e84ce096c854dd3f5076"
     },
-    "data/reference/sign-original-patches.json": {
+    "data/reference/arizona-shared-patches.json": {
       "before": null,
-      "after": "b13a98c2780061e946c8c34b47d857efe7b774a4da3c69c2bca451b3ac2f4fd6"
+      "after": "9ce18b4b6f91a0e93917cb22f6a03bc0dc98d0a243d709ef0ba4e52aea6dc7f1"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "e22b3d77f8f3f5739f2fd4068d7432d5c11b7819e1edf0665b628662f511c94b",
-      "after": "dba82689640d5fb3eea584bec0fa643afef54ac4109421e324c1c66bdef316c5"
+      "before": "dba82689640d5fb3eea584bec0fa643afef54ac4109421e324c1c66bdef316c5",
+      "after": "087fa7d4833afc1bd96debe58dd33ad933368d861c448b7db70bca298c280496"
     },
     "pipeline/arizona_sign_review.py": {
-      "before": "67b631aba8c9220dc2beedd408aa2ef525c80a294cee1c5ed5985d0c4726d539",
-      "after": "147b3933fe55102111e5f4a0c1c17925cf35f89ae9c9c6f03929ce2b5269e6fc"
-    },
-    "pipeline/marker_color_review.py": {
-      "before": "3cba6ba342e234869672cb6c85d41b1e821d09e126efc3e8752449de5c2fc550",
-      "after": "83d9146b2c535899cdbd908a9607edc2f1df1bc5f415542b8d8d00f01f698b81"
-    },
-    "pipeline/marker_handoff.py": {
-      "before": null,
-      "after": "fdc9dc05659e9963b6a70965eb1b28099ac67845639768bc03fea55accb4a2c8"
-    },
-    "pipeline/SDSFACEAUDIT.lsp": {
-      "before": null,
-      "after": "e04f33509bded2de6cd32e7794a87ab34e77b6eed89c01f43b6be72aae889196"
-    },
-    "pipeline/native_sign.cjs": {
-      "before": null,
-      "after": "6ff9e1743841f0956924eab56fe75e76f3b473de06a52737f102ba31b47e5123"
-    },
-    "pipeline/phase123.cjs": {
-      "before": "19ee7fcbce00dbd154035b332670b5e721e43bfe994d2d054e1ef0e7a83d7dc3",
-      "after": "211d930f4fe447970c90b54ea92113ba76a7ed7a8eac9c374a24d84c9521baa8"
-    },
-    "pipeline/test_phase123.cjs": {
-      "before": "68f231c8aba9038a39c710f31ae8feb391bdf80d81ea67248cdf22e63e36c598",
-      "after": "6f8d4c58606e9ae15b95d5fe7353dd4d6c9af4843aa9b16e6057b9465b9276fb"
-    },
-    "pipeline/native_sign_review.md": {
-      "before": null,
-      "after": "a9a587e102d3b1d5d5fb9e1b2d905fa39aa1fa8cd222924e2f9ce404a26c9094"
-    },
-    "AGENTS.md": {
-      "before": "dca1ffd560453675808b11d5bb8cf3525c93078c1c75c92e55b95fb6539e889d",
-      "after": "9001041d27ed0b7093a9295a19f667664ecb9d96236dcdef8a909c8875ba0cd0"
+      "before": "147b3933fe55102111e5f4a0c1c17925cf35f89ae9c9c6f03929ce2b5269e6fc",
+      "after": "faa2ee74dec10079e35d84c167b318249d8ed4aa48de619c97e0279659fb5a4c"
     },
     "data/phase123/acceptance.json": {
-      "before": "4c089c0dd8f6675a250e146112cdbef83ea5c4088fe165e4753cf10f9d75b7e7",
-      "after": "23122de0fe6cd07ea98a28013ffdd9e935ea65089c98c86a34a8639702f7f8a0"
+      "before": "23122de0fe6cd07ea98a28013ffdd9e935ea65089c98c86a34a8639702f7f8a0",
+      "after": "3bffa7999f32143271159cab7f262d8fa59a808ecdb7c22463c199cb6e8045ca"
     },
     "data/reference/targeted-release.json": {
-      "before": "b07446a6891c25695602676f3cc976878cbe309b01404c99479425ce25d1e486",
+      "before": "74692d71ed0474c73f50d591b16ee046778c26476f364af08a55a49ce843d5db",
       "after": "$manifest"
     }
   },
-  "checksum": "20ce94631cd8e48a3ef6348847634567647f4fe88eb4483033a49ae64d374c24"
+  "checksum": "b90ad4782adf1416543349f15f6b4337f241a9b113f763534edac733b4ba4c30"
 }
