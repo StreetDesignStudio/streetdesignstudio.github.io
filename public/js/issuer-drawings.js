@@ -1084,8 +1084,8 @@
   let dcRequest;
   function dcInventory(){
     if(!dcRequest)dcRequest=(async()=>{
-      const response=await fetch(dcTable+'?f=pjson',{credentials:'omit',referrerPolicy:'no-referrer',
-        redirect:'error',signal:AbortSignal.timeout(4500)});
+      const response=await fetch(dcTable+'?f=json',{credentials:'omit',referrerPolicy:'no-referrer',
+        redirect:'error',signal:AbortSignal.timeout(8000)});
       if(!response.ok)throw Error('DDOT table');
       const table=await response.json();
       const domain=table.fields?.find(f=>f.name==='MUTCD')?.domain;

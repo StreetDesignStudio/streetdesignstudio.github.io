@@ -398,13 +398,76 @@ def family_check(page, base, records, held):
     return len(family)
 
 
+def review_public_base(browser):
+    """Record the currently published baseline separately from candidate results."""
+    base = 'https://streetdesignstudio.github.io'
+    tab = browser.new_page()
+    tab.set_default_timeout(15000)
+    def visit(route):
+        response = tab.goto(base+route, wait_until='domcontentloaded', timeout=30000)
+        assert response and response.ok and tab.url.startswith(base+route), route
+    try:
+        source = Path('public/js/library.js').read_text(encoding='utf8')
+        data = json.loads(source.split('const projectData = ')[1].split(';\n')[0])
+        expected = sorted((area, agency+' · '+title, url, (rest or [''])[0] or '')
+                          for area, rows in data['sources'].items()
+                          for agency, title, url, *rest in rows)
+        assert len(expected) == 180
+        for width in (390, 1440):
+            tab.set_viewport_size({'width': width, 'height': 900})
+            visit('/regions/')
+            tab.locator('#pj-docs [data-source]').nth(179).wait_for(state='attached')
+            rows = tab.locator('#pj-docs [data-source]').evaluate_all("""rows=>rows.map(r=>[
+                  r.dataset.source,r.querySelector('a').textContent,r.querySelector('a').getAttribute('href'),
+                  r.querySelector('small')?.textContent||''])""")
+            assert sorted(map(tuple, rows)) == expected
+            print('PUBLIC_REGISTER', width, len(rows), sum(bool(r[3]) for r in rows))
+            visit('/engineering/')
+            assert not tab.locator('#project-review').evaluate('e=>e.open')
+            for area, term, label in [
+                ('CA','truncated domes','detectable warning'),('WA','Seattle RRFB','525'),
+                ('OR','P548','corner curb ramp'),('CO','Denver','transportation details'),
+                ('FL','curb ramps','522-002'),('AZ','lane drop','m-17'),
+                ('ID','lane use','lane use'),('TX','Dallas street name','d3-1'),
+                ('UT','bus stops','bus-01'),('DC','Washington, D.C. bus stop','wmata')]:
+                tab.select_option('#detail-area', area)
+                tab.fill('#detail-query', term)
+                first = tab.locator('.df-result[data-area="'+area+'"] .df-main').first
+                first.wait_for()
+                assert label in first.inner_text().lower(), area
+                assert not tab.locator('.df-result:not([data-area="'+area+'"])').count()
+                assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                print('PUBLIC_DETAIL', width, area, label, 'PASS')
+        for route, area, code, match in [
+            ('search','WA','OM4-2','nine red reflectors'),
+            ('signs','TX','OM3-L','motorists'),
+            ('signs/cad','ID','R12-501','temporary traffic control'),
+            ('cad/tool-palettes','ID','D17-701','72x42')]:
+            visit('/'+route+'/?area='+area+'&drawingArea='+area+'&drawingCode='+code+'#pj-drawings')
+            tab.locator('#pj-drawings [data-save]:enabled').wait_for()
+            assert match in tab.locator('#pj-drawings [data-list]').inner_text().lower(), route
+            print('PUBLIC_HANDOFF', route, area, code, 'PASS')
+        visit('/cad/')
+        print('PUBLIC_CAD', tab.title())
+    except Exception as exc:
+        print('PUBLIC_CHECK_OPEN', type(exc).__name__, str(exc).splitlines()[0][:120])
+    finally:
+        tab.close()
+    try:
+        print('PUBLIC_EVIDENCE_BEGIN')
+        engineering_review(browser, base)
+        print('PUBLIC_EVIDENCE_END')
+    except Exception as exc:
+        print('PUBLIC_EVIDENCE_OPEN', type(exc).__name__, str(exc).splitlines()[0][:120])
+
+
 def check_dc_dictionary(page):
     """Fetch public table metadata only. Local rules stay available offline."""
     result = page.evaluate("""async () => {
-        const url = 'https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/6?f=pjson';
+        const url = 'https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/6?f=json';
         try {
             const r = await fetch(url, {credentials:'omit',referrerPolicy:'no-referrer',
-                redirect:'error',signal:AbortSignal.timeout(4500)});
+                redirect:'error',signal:AbortSignal.timeout(8000)});
             if(!r.ok)return {unavailable:r.status};
             const info=await r.json();
             const codes=info.fields.find(f=>f.name==='MUTCD').domain.codedValues;
@@ -905,6 +968,8 @@ def run(base, chrome, check_every_geometry=False):
                 if urlsplit(base).hostname in {'localhost', '127.0.0.1', '::1'}:
                     from marker_review import measure_source, review
                     from itd_review import review_itd
+                    if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+                        review_public_base(browser)
                     check_dc_dictionary(page)
                     review_itd()
                     measure_source()

@@ -1118,7 +1118,7 @@
         "state": "Pending original and native verification"
       },
       "signworks": {
-        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/6?f=pjson",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/6?f=json",
         "field": "MUTCD",
         "observed": 1837,
         "caseFolded": 1836,

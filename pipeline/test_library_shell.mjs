@@ -16,7 +16,7 @@ try{
   await context.addInitScript(([key,value])=>{try{sessionStorage.setItem(key,value)}catch{}},[session,digest]);
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  const dictionary='https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/6?f=pjson';
+  const dictionary='https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/6?f=json';
   const ddot=route=>{
     assert.equal(route.request().method(),'GET');
     assert.equal(route.request().headers().referer,undefined);
