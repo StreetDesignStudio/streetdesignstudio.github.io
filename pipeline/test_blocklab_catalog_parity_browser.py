@@ -127,10 +127,43 @@ def wait_for_plot(page, row):
     assert not page.evaluate('window.stockRasterCalls'), f'{row["id"]}: stock drawing used a raster canvas operation'
 
 
+def screen_entities(doc, row):
+    """Inspect every decoded definition once, including layouts and unreferenced blocks."""
+    from ezdxf.entities.boundary_paths import PolylinePath
+    types, flags, fonts = Counter(), Counter(), Counter()
+    blocks = list(doc.blocks)
+    for block in blocks:
+        for entity in block:
+            kind = entity.dxftype()
+            types[kind] += 1
+            if entity.dxf.get('layer', '0') != '0':
+                flags['nonzero layer'] += 1
+            if kind not in {'LWPOLYLINE', 'POLYLINE', 'HATCH', 'MTEXT'}:
+                flags['type ' + kind] += 1
+            elif kind == 'HATCH':
+                if not len(entity.paths):
+                    flags['missing boundary'] += 1
+                for boundary in entity.paths:
+                    if not isinstance(boundary, PolylinePath) or not boundary.is_closed:
+                        flags['open or nonpolyline hatch boundary'] += 1
+            elif kind == 'MTEXT':
+                style = entity.dxf.style
+                fonts[style] += 1
+                flags['unverified font'] += 1
+            elif not entity.is_closed:
+                flags['open contour'] += 1
+    print('DECODED_SCREEN ' + json.dumps(dict(id=row['id'], sha256=row['sha256'],
+          definitions=len(blocks), units=doc.header.get('$INSUNITS'),
+          origin=list(doc.header.get('$INSBASE', ())), types=types, flags=flags,
+          fontStyles=fonts, nativeVerified=False), sort_keys=True))
+
+
 def native_art(page, row, dwg):
     """Decode the downloaded original independently of the browser's CAD parser and plotter."""
     from ezdxf import bbox, path
     doc, _ = decode_dwg(page, dwg)
+    if row['kind'] == 'sign':
+        screen_entities(doc, row)
     insert, = doc.modelspace().query('INSERT')
     entities = list(insert.virtual_entities())
     assert entities and all(e.dxftype() not in {'IMAGE', 'OLE2FRAME', 'PDFUNDERLAY'} for e in entities)
@@ -305,6 +338,29 @@ def download(page, button):
     return item.suggested_filename, Path(item.path()).read_bytes()
 
 
+def check_hold(page, button, row):
+    downloads = []
+    def track(item):
+        downloads.append(item)
+    page.on('download', track)
+    try:
+        button.click()
+        page.wait_for_function("id => document.querySelector('#toast').textContent.includes('CAD hold for ') && document.querySelector('#toast').textContent.includes('('+id+')')", arg=row['id'])
+        errors = page.evaluate("""async id => {
+            const api = window.BlockLabCatalog;
+            const messages = [];
+            for (const run of [() => api.archive([id]), () => api.workspaceDrawing(null,[{row:id}])]) {
+                try { await run(); messages.push('exported'); }
+                catch(e) { messages.push(e.message); }
+            }
+            return messages;
+        }""", row['id'])
+        assert all('CAD hold for ' in e and row['id'] in e for e in errors), errors
+        assert not downloads, 'A held drawing was offered for download'
+    finally:
+        page.remove_listener('download', track)
+
+
 def checked_download(page, button, row):
     filename, exported = download(page, button)
     assert filename.lower().endswith('.dwg') and exported.startswith(b'AC10'), (row['id'], filename)
@@ -325,11 +381,11 @@ def sample_records(records):
             by_id['PM-BIKE-XING-GREEN-5FT'], by_id['PM-ARROW-SET-DYN']]
 
 
-def family_check(page, base, records):
+def family_check(page, base, records, held):
     groups = defaultdict(list)
     for row in records:
         groups[row['kind'], row['group']].append(row)
-    family = min((members for members in groups.values() if len(members) >= 2), key=len)
+    family = min((members for members in groups.values() if len(members) >= 2 and not any(map(held, members))), key=len)
     select(page, base, family[0]['id'])
     _, archive = download(page, page.locator('#btnSeriesArchive'))
     with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
@@ -667,11 +723,25 @@ def run(base, chrome, check_every_geometry=False):
             context.route(lambda url: urlsplit(url).path in previews, abort_image)
             page.goto(base + '/blocklab/', wait_until='domcontentloaded')
             samples = sample_records(records)
+            flags = fetch(page, base + '/js/sign-companion-holds.json').json()['holds']
+            ids = {item[0] for item in flags}
+            hashes = {item[1] for item in flags}
+
+            def held(row):
+                return row['id'] in ids or row['sha256'] in hashes
+
+            assert held(samples[0]), 'STOP hold unexpectedly missing'
             originals = {}
             for row in samples:
                 button = select(page, base, row['id'])
                 check_catalog_links(page, base, row)
-                native = checked_download(page, button, row)
+                if held(row):
+                    check_hold(page, button, row)
+                    # Read source bytes only for independent inspection of the blocked item.
+                    native = fetch(page, urljoin(base, row['dwg'])).body()
+                    assert digest(native) == row['sha256']
+                else:
+                    native = checked_download(page, button, row)
                 assert not forbidden, f'{row["id"]}: drawing requested the catalog thumbnail {forbidden[0]}'
                 paths = originals[row['id']] = native_art(page, row, native)
                 cam = check_canvas(page, row, paths)
@@ -687,8 +757,8 @@ def run(base, chrome, check_every_geometry=False):
                     finally:
                         isolated.close()
             check_speed_faces(samples, originals)
-            family_size = family_check(page, base, records)
-            failure_check(context, base, samples[0], next(r for r in samples if r['id'] == 'PM-ARROW-SET-DYN'))
+            family_size = family_check(page, base, records, held)
+            failure_check(context, base, next(r for r in samples if r['kind'] == 'sign' and not held(r)), next(r for r in samples if r['id'] == 'PM-ARROW-SET-DYN'))
             source_only_check(page, base)
             block_name = workspace_check(page, base, records, originals)
             assert not forbidden, f'BlockLab requested catalog image assets while drafting: {forbidden[:3]}'

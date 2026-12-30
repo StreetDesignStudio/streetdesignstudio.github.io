@@ -85,6 +85,11 @@
         "source": "public/js/sign-companion-holds.json",
         "nativeApproval": false,
         "scope": "Cart and block-library worker checks. Current jurisdiction legend layouts use INSERT. Standalone prebuilt files and other consumers require separate review."
+      },
+      "blocklab": {
+        "screen": "Check the pinned companion hold register by identity and DWG digest for single, family and workspace downloads. Report decoded entity types, layers, hatch closure, units, origin and unverified styles for test samples.",
+        "test": "pipeline/test_blocklab_catalog_parity_browser.py",
+        "remaining": "Decoded samples cannot establish native file compliance. Complete the file inventory, quarantine further failures and require independent native inspection and plots."
       }
     },
     "SITE13": {

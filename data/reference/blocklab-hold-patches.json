@@ -1,0 +1,8 @@
+[
+  {
+    "path": "blocklab/index.html",
+    "before": "/blocklab/catalog-runtime.js?v=native-vectors-2",
+    "after": "/blocklab/catalog-runtime.js?v=19bd605be2c8",
+    "expectedCount": 1
+  }
+]
