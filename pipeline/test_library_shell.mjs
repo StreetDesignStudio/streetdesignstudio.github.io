@@ -787,6 +787,19 @@ try{
   assert.equal(await project.locator('#issuerMatches .item').count(),5);
   assert.equal(await project.locator('#found select').count(),0);
   await project.goto('https://sds.test/engineering/?check=FL04');
+  const paired=await project.evaluate(async()=>{
+    const {planText}=await import('/js/sign-import-parser.mjs');
+    const chunk=(str,x,y,width)=>({str,width,transform:[5,0,0,5,x,y]});
+    const code=chunk('R1-1',10,22,20),dimension=chunk('30" X 30"',5,15,30);
+    return [planText([code,dimension],9),planText([code,dimension,chunk('M6-3',11,26,20)],9),
+      planText([code,chunk('48" X 48"',55,15,30)],9)];
+  });
+  assert.deepEqual(paired,[['PDF p. 9 · R1-1 30" X 30"'],['PDF p. 9 · M6-3 [check size]','PDF p. 9 · R1-1 [check size]'],['PDF p. 9 · R1-1']]);
+  await project.fill('#plan','PDF p. 9 · R1-1 30" X 30"');
+  await project.click('#resolveIssuer');
+  await project.locator('#issuerMatches a[href*="24-c-00015-segment-1-plan-2.pdf#page=9"]').first().waitFor();
+  assert.match(await project.innerText('#issuerMatches'),/Plan 30x30/);
+  assert.equal(await project.locator('#issuerMatches a[href*="700-010.zip"]').count(),0);
   await project.fill('#plan','Install FTP-415A-25, R10-15a');
   await project.click('#resolveIssuer');
   await project.locator('#issuerMatches a[href*=".zip?"]').first().waitFor();

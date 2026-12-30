@@ -1,0 +1,50 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=ce8745005585",
+    "after": "/js/issuer-drawings.js?v=6c992b6527f5",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "<label>Paste sign codes or plan notes.",
+    "after": "<div class=\"row\"><label>Plan PDF · read on this device<input type=\"file\" id=\"planFile\" accept=\".pdf,application/pdf\"></label>'+field('planPage','Page · blank for all')+btn('readPlan','Read PDF callouts')+'</div><p id=\"planStatus\" role=\"status\">Reading a PDF replaces the text below. Check symbols, sizes and scanned sheets visually.</p><label>Paste sign codes or plan notes.",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " action('resolveIssuer',async ep=>{",
+    "after": " $('planFile').onchange=$('planPage').oninput=()=>{\n  invalidate();choices=[];$('found').replaceChildren();$('issuerMatches').replaceChildren();\n  $('planStatus').textContent='Read the selected pages to replace the plan text.';\n };\n action('readPlan',async ep=>{\n  const file=$('planFile').files[0],page=v('planPage');\n  ok(file,'Choose a plan PDF first.');\n  const status=$('planStatus');\n  choices=[];$('plan').value='';$('found').replaceChildren();$('issuerMatches').replaceChildren();\n  status.textContent='Reading text on this device…';\n  try{\n   const parser=await import('/js/sign-import-parser.mjs?v=f7b06aaca516');\n   const notes=await parser.readPlan(file,page===''?null:Number(page),()=>ep===version);\n   if(ep!==version)return;\n   $('plan').value=notes.join('\\n');\n   status.textContent=notes.length?notes.length+' possible callouts. Compare the page, sign and dimensions with the original before use.':'No text callouts found. Check scanned pages and paste codes manually.';\n   if(notes.length)$('resolveIssuer').click();\n  }catch(e){if(ep===version)status.textContent='Could not read the selected plan.';throw e}\n });\n action('resolveIssuer',async ep=>{",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  if(s==='FL')note(comparePanel(id,30,30,30));",
+    "after": "  if(s==='FL'){\n   const panel=issuer.matches.find(r=>r.category==='Project callout'&&r.page===9&&r.code==='R1-1');\n   const [support]=await window.SDSIssuerLookup(s,['700-010'],library);\n   const post=support.matches.find(r=>r.category==='Standard plan');\n   ok(panel?.source.endsWith('#page=9')&&post?.original?.includes('700-010.zip'),'Missing Tampa plan or FDOT support');\n   const [w,h]=panel.sizes[0].split('x').map(Number);\n   ok(comparePanel(id,w,h)?.matches&&!issuer.matches.some(r=>r.original===post.original),'Sign and support mismatch');\n   note({sheet:panel.source,code:panel.code,widthIn:w,heightIn:h,support:post.original,artworkApproved:false});\n  }",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "\"FL\":[\"2018 FDM · express-lane example only · verify 711-001-1\",6,10,30,\"https://www.fdot.gov/docs/default-source/roadway/FDM/2018/2018FDMPart2Complete.pdf#page=115\"]",
+    "after": "\"FL\":[\"El Prado S-9 · white 6 in skip · 711-16-131\",6,10,30,\"https://www.tampa.gov/sites/default/files/bid/docs/24-c-00015-segment-1-plan-2.pdf#page=9\"]",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "FL05:'Open · The 2018 comparison is not an El Prado pattern. Check the contract against FY 2026–27 interim 711-001-1.'",
+    "after": "FL05:'Open · Verify the contract edition and lateral offsets. S-3 item 711-16-131 and S-9 show the 6 in white skip. FY 2026–27 interim 711-001-1 is a later comparison.'",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " const [label,width,dash,gap,link]=patterns[state];",
+    "after": " const [label,width,dash,gap,link]=patterns[state];\n const trace=state==='FL'?'<p>'+href('https://www.tampa.gov/sites/default/files/bid/docs/24-c-00015-segment-1-plan-2.pdf#page=3','El Prado quantities · S-3')+' · '+href('https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/interim/711-001-1.pdf?sfvrsn=9bbe57b6_2#page=2','Later comparison · 711-001-1 p. 2')+'</p><p>S-9 calls for white/red markers at 40 ft centers. This drawing shows paint only. Confirm contract offsets and marker placement.</p>':'';",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "$('stage').innerHTML='<p>'+href(link,label)+'</p><p>White marking",
+    "after": "$('stage').innerHTML=trace+'<p>'+href(link,label)+'</p><p>White marking",
+    "expectedCount": 1
+  }
+]

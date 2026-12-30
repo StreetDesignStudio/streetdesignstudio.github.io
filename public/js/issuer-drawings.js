@@ -1150,12 +1150,23 @@
         warning:(conflict?'Identical DXF bytes under different size labels. Do not infer scaling or aliases. ':'')+(codes.includes('FTP-029-25')?'Package DXF names FTP-86-21. Resolve the designation before use. ':'')+'Prohibited entities in source DXF. Verify the panel, edition and rights before CAD use.'};
     });
   }
+  function tampaCallouts(){
+    const plan='https://www.tampa.gov/sites/default/files/bid/docs/24-c-00015-segment-1-plan-2.pdf';
+    const facts=[[5,"R2-1","24x30",2,["505+60"]],[5,"R5-2","24x24",2,["505+60"]],[5,"R7-1R","12x18",1,["505+60"]],[5,"R3-4","24x24",1,["505+60"]],[5,"R3-7R","30x30",2,["505+60"]],[8,"W11-2","36x36",1,["516+80","522+40"]],[9,"R1-1","30x30",1,["522+40","528+00"]],[9,"M6-3","21x15",1,["522+40","528+00"]],[9,"R5-2","24x24",1,["522+40","528+00"]],[9,"R4-11","30x30",1,["522+40","528+00"]],[9,"R3-7L","30x30",1,["522+40","528+00"]],[9,"R10-25P","9x12",1,["522+40","528+00"]],[9,"W11-2","36x36",3,["522+40","528+00"]],[10,"M6-3","21x15",2,["528+00","533+60"]],[10,"R5-2","24x24",2,["528+00","533+60"]],[10,"R3-7L","30x30",2,["528+00","533+60"]],[10,"R2-1","24x30",1,["528+00","533+60"]],[11,"R2-1","24x30",1,["533+60","539+20"]],[11,"R3-7L","30x30",1,["533+60","539+20"]],[12,"W11-2","36x36",1,["539+20","544+80"]]];
+    return facts.map(([page,code,size,occurrences,stations])=>({
+      agency:'Tampa',category:'Project callout',title:'El Prado Boulevard · '+code+' · '+size.replace('x',' × ')+' in',
+      code,sizes:[size],page,sheet:'S-'+page,edition:'24-C-00015 · 2024 plan',url:plan+'#page='+page,
+      sourceUrl:plan+'#page=1',detail:'Signing and pavement marking · matchline'+(stations.length>1?'s ':' ')+stations.join(' to ')+
+        ' · '+occurrences+' text occurrence'+(occurrences>1?'s':''),
+      warning:'Project dimensions only. Check the original placement and variant. Text counts are not quantities.'
+    }));
+  }
   async function sheets(area,includePlans=false){
     const files=Object.keys(pins).filter(n=>pins[n][1].includes(area));
     if(!files.length){
       const {sheets,texas,moas,itd}=await read('issuer-sheets.json');
       const local=sheets[area]||[];
-      if(area==='FL')return local.concat(await floridaSigns());
+      if(area==='FL')return local.concat(tampaCallouts(),await floridaSigns());
       if(area==='UT')return local.concat(await utahDrawings());
       if(area==='DC')return local.concat(await dcInventory());
       if(area==='AZ')return local.concat(moas.flatMap(group=>group.rows.map(([code,title,date,pdf,variants,cadSource])=>({
@@ -1792,7 +1803,7 @@
       '<p data-caption></p><p>Partial index. Check the edition and issuing authority before use. A drawing may cover installation or support. CAD summaries can flag conflicts. Every file remains on hold for sign use until native inspection and rights review.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px">'+
       '<label>Drawing issuer<select data-agency></select></label>'+
-      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Inventory code</option><option>Sign package</option><option>Revision history</option><option>Reference</option></select></label>'+
+      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Inventory code</option><option>Project callout</option><option>Sign package</option><option>Revision history</option><option>Reference</option></select></label>'+
       '<label>Exact code<input data-code type="text" placeholder="Include suffixes"></label>'+
       '<label>Title or keyword<input data-title type="search"></label></div>'+
       '<p role="status"></p><button type="button" data-retry hidden>Retry issuer files</button> '+

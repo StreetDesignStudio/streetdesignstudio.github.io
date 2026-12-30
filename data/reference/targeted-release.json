@@ -1,62 +1,63 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "9c291c9870a8741a0fcc883f65987af29231741f",
-  "purpose": "Find issuer drawings in annotated plan notes and require canonical drawing identity across all nine routes.",
+  "baseline_commit": "f634a51b4ed46324002b113573c3eef5c1e172e0",
+  "purpose": "Read plan PDFs locally and distinguish Tampa sign callouts and pavement markings from support drawings.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/issuer-drawings.js",
+        "public/js/sign-import-parser.mjs",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/issuer-callout-patches.json"
+      "source": "data/reference/project-plan-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "ea72d5c9ba224824489cc52c270036ab6e66a87522f4a4c6cf1b8b3ff2fbbefa",
-      "after": "ce87450055853d091aaf438ecc1ec786ff3bfc7a192c22cd52fe7b7e02c71f21"
+      "before": "ce87450055853d091aaf438ecc1ec786ff3bfc7a192c22cd52fe7b7e02c71f21",
+      "after": "6c992b6527f5d3f52c3acca0277e15bbd8a1b5fba14eda90c34092040c1f66ed"
+    },
+    "public/js/sign-import-parser.mjs": {
+      "before": "f6a829f53fc38ce0d1efebad292bf5bd6ef081c690741a311cc02f357ce8fb49",
+      "after": "f7b06aaca516d8e6fb02f4056f063ce7e7a2c1ea2c2b5ef14413a04c3af6f4a0"
     },
     "public/js/library.js": {
-      "before": "24d9cca7b84706dc40b0d66e8addc1d187eb288312a6c05ab69aab28e5be6c07",
-      "after": "e657860e096f954459b1e3c69732cbcc6def83051877a9b45243fdeef5ccd341"
+      "before": "e657860e096f954459b1e3c69732cbcc6def83051877a9b45243fdeef5ccd341",
+      "after": "5d0397dc71b428bc9c2b973b39f60f2de031ed3c5e9ef0529285becf7e49cfc9"
     },
     "public/engineering/index.html": {
-      "before": "003d6540096d9f58536c723c75976fb70eaa655db8122099d0ea2dd89657ba27",
-      "after": "7918abea39545b52c6a8ff2439519433bb0873944e65575f2b80aa7491368b47"
+      "before": "7918abea39545b52c6a8ff2439519433bb0873944e65575f2b80aa7491368b47",
+      "after": "1fdce18803e32a68a5d5b6821a56ecd4a745f0f0a696e88de756ad0a16736a89"
     },
-    "data/reference/issuer-callout-patches.json": {
+    "data/reference/project-plan-patches.json": {
       "before": null,
-      "after": "5cb0de39bb025b57911ea4f9ec7ecf2efae12e972b7ecb5499a0de60d2e34069"
+      "after": "98b8fd487368426607a727d210b6114e6aeefce2193bc75642aa020080f0997a"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "114510124090fa7d19bfd721ebdfa831e5fc7de4619d51af259d6b6675fde052",
-      "after": "7020f12b9739d2611551e2ba5def75107c05819f881dce291779abb5db64d9b3"
+      "before": "7020f12b9739d2611551e2ba5def75107c05819f881dce291779abb5db64d9b3",
+      "after": "54fcce12f5c221eeaf8b1a428edc726df51406ac46b01e02f4dd906e1b99fb23"
     },
-    "pipeline/phase123.cjs": {
-      "before": "fcae12731f6e781309a4359e65608256452ee0028d978d723b97226e6a1df4bf",
-      "after": "6930e20a4ab7469456d08c6a64b1af85c70355b4b8c38b4ccc0de0fc5af062a4"
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "1299490dd678f72e6aa658421e6c75b456c85570afa5d54ce3034c5dc2332cfc",
+      "after": "abaa5d5f92a9955a822571fd038993a0ce73fb0b6d3e220f9e4998e754040e42"
     },
-    "pipeline/test_phase123.cjs": {
-      "before": "331ccbb081dd0de95fd97c23e39244c1e63ca7e065efb5a8ff6a9ac4f1456267",
-      "after": "178f510e847eb732992a3396d7b2c62e33e126e2ce4d99da7dcac7e912389763"
-    },
-    "AGENTS.md": {
-      "before": "38fef7418f71d9351ab55d1d7e4625904ae147efcefd29af472b2bcb4af08206",
-      "after": "dca1ffd560453675808b11d5bb8cf3525c93078c1c75c92e55b95fb6539e889d"
+    "pipeline/el_prado_review.py": {
+      "before": null,
+      "after": "1950ce41bf49d28837f04b4cdf797aa5f9605a0fd9e776e9423ef3aa3bfcdfb1"
     },
     "data/phase123/acceptance.json": {
-      "before": "d51830064501d09b14edad9f8d6e8568a555fbb15e7d9a44ec58889d7ca42239",
-      "after": "041186ea6c9504eddfa9d3a132a5f173d8cbb21dcc4a39c9278e99757f272457"
+      "before": "041186ea6c9504eddfa9d3a132a5f173d8cbb21dcc4a39c9278e99757f272457",
+      "after": "ccb0b21546cb7d6dfa6e77de567ca77ed9423d4206547fb292c1172f5c07a7f6"
     },
     "data/reference/targeted-release.json": {
-      "before": "c45158e40e4d5bd7b03f2519e4748ca91baeda64fbac1cc028a99244c3903173",
+      "before": "fbf7eab49326636e85b33cbb316a1923d91fe0a724dada494feb88652ddb09d1",
       "after": "$manifest"
     }
   },
-  "checksum": "9703ce56de3674fcf781bae9ee31362988a31cf72cdd4df3f62b9c97ebbf0dc8"
+  "checksum": "41742a7a26f138b8ff4e77349a925ad5c05ff5d5a03e9494e52d95e8802f5ea9"
 }

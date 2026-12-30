@@ -979,6 +979,8 @@ def run(base, chrome, check_every_geometry=False):
                         review_public_base(browser)
                         from fdot_review import audit
                         audit(browser)
+                    from el_prado_review import check_el_prado
+                    check_el_prado(browser, base)
                     check_dc_dictionary(page)
                     review_itd()
                     measure_source()
