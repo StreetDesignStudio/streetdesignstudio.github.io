@@ -76,7 +76,13 @@ def serve_site(directory, shard_origin):
             self.end_headers()
             return response
 
-    with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server:
+    class CatalogServer(ThreadingHTTPServer):
+        # The intercepted Chrome sign grid can request a burst of SVGs over
+        # independent loopback connections. Queue them without changing the
+        # response bytes, the route timeout or the browser assertions.
+        request_queue_size = 256
+
+    with CatalogServer(('127.0.0.1', 0), Handler) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
