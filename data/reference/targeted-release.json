@@ -1,54 +1,59 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "e38834c54137f09209b4e0e6f7cad2bc00045ada",
-  "purpose": "Display and verify the Washington speed-limit lettering table against both originals.",
+  "baseline_commit": "ba4ff4db3e9c075661ae081449e5c65a69c3a907",
+  "purpose": "Locate individual PDF sheets and CAD source files inside Florida sign packages.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/florida-sign-packages.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/wa-size-patches.json"
+      "source": "data/reference/fl-files-patches.json"
     }
   ],
   "changes": {
-    "pipeline/washington_sign_review.py": {
-      "before": "71393c6e4f31840d6bdf22e29c11c55d9cb05691ddd8d612602d3b279aae3055",
-      "after": "916c63912c7556377c878bb8d6251c4a74cf2660f81dfe008b97f4566688af7e"
+    "public/js/florida-sign-packages.json": {
+      "before": "542d40f75b59b5a6c74ab860884d18684ebe9822ada514b68f841d5880b51ed2",
+      "after": "42b3f03cb380e7f7b0f63bb46dc7a97a6dae02f733a702d6c5204887de826f94"
     },
-    "data/phase123/acceptance.json": {
-      "before": "cedcc53574a598e7ba906c750b44991d363cbd0783b56fe9966e95f2d483045e",
-      "after": "d1d42cc32a67c1f447c20d86ffb84d87ca9fbb5997072b626089ad0494661192"
+    "pipeline/fdot_review.py": {
+      "before": "42666ea83f086400ff554f92ee305763f7bd149f91693d0fc62b369d5cbbf380",
+      "after": "0a4a3f1d55108bf7ae46191837eeb0beae456306c23a8013453c16e2698d4b3c"
     },
     "public/js/issuer-drawings.js": {
-      "before": "023cf4f8ca5f59b90b6b2053d5deafab7dfd234a0a8cbf7577a0820413ca0a90",
-      "after": "ea6d393c618f42ee8cb0edb04da025c4af446b17b116cbee99de847e04592597"
+      "before": "ea6d393c618f42ee8cb0edb04da025c4af446b17b116cbee99de847e04592597",
+      "after": "11f5b61bdbd1c12069027b90c40ff72699809f1dd7931f6556e0113e813e9ffe"
+    },
+    "data/phase123/acceptance.json": {
+      "before": "d1d42cc32a67c1f447c20d86ffb84d87ca9fbb5997072b626089ad0494661192",
+      "after": "b74957447f5d64af0ae0484cb1fca1ee628e4619d08f533aa2984f56c7b5f788"
     },
     "public/js/library.js": {
-      "before": "885c874334adea75ce7d4cd562a5ba0c3da876ee7586ae7286e434edf76faa88",
-      "after": "4c0b4092ec815bb789dde295408a654ee846e67bbb2321725b4d416ad11e4ef4"
+      "before": "4c0b4092ec815bb789dde295408a654ee846e67bbb2321725b4d416ad11e4ef4",
+      "after": "a42058795d5681f54d99692a8f39910758fca5181f78c3ce8a02f1456721a21e"
     },
     "public/engineering/index.html": {
-      "before": "906430ea9d071262a2f144c2e6d64a3778851b1ef742a8a03fc5bf408c28f0da",
-      "after": "7f26fa297106fab729185779ea4ba640c4e90d766155bed8f350203986ee8ac7"
+      "before": "7f26fa297106fab729185779ea4ba640c4e90d766155bed8f350203986ee8ac7",
+      "after": "abf5982103f72213af42b828987fabe2ae52f57f1242f95e1f44896283233c3f"
     },
-    "data/reference/wa-size-patches.json": {
+    "data/reference/fl-files-patches.json": {
       "before": null,
-      "after": "2d601a2ecd2af963190f2323f96802d8d7e2c4a2d186839c955e64a37005bfc3"
+      "after": "de24a2471690e114901a7a6a6640267ee7385eee1038397b81932e13c6368436"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "e22d3ab72f228f57dd10baa89ac68a0c631c49edb9e99936fa8789721a465021",
-      "after": "19e59af06ed02acbde72131ffc99cd6404a96288f33a3fd8ade7ce58d242b768"
+      "before": "19e59af06ed02acbde72131ffc99cd6404a96288f33a3fd8ade7ce58d242b768",
+      "after": "8ea0fdfb076ae2af61aeb4042bbd1d8128739e2994823a6ccb2530029f4013da"
     },
     "data/reference/targeted-release.json": {
-      "before": "4e3b200a600ed221e54ae5871b7498cdd6def978f38faa984cd9fd0fe65c6ddd",
+      "before": "0e0036c265d4d9f8eab5c230094b4771f54c40bf994495db4addb5866230d5cc",
       "after": "$manifest"
     }
   },
-  "checksum": "4d3ed14c6169131a5cc7a468649fa33dce2b4aaf0f470e5452b4484d5dacd3d6"
+  "checksum": "3ae82dac307feb0038d25c2e665b04cdbb8a5d8ede89e8f950523fba5b833c3f"
 }

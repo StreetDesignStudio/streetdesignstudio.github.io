@@ -4,7 +4,7 @@
  "fhwa-sizes.json":["2a4b7073d3397724df0bac0b7291c8d10484ee7beb9bf57f28e2f88d727b2265","","issuer"],
  "fhwa-letters.json":["7f9e5dc3cf941ef6a727018458ea3aa751f89e41bd66199693b8ebdb83b7c0c7","","issuer"],
  "fhwa-sign-releases.json": ["c0426f191b1b72ea1a24abaeb10bd41db97f1bad0402aa1aebc2474b2f6016c2","","issuer"],
- "florida-sign-packages.json": ["542d40f75b59b5a6c74ab860884d18684ebe9822ada514b68f841d5880b51ed2","","issuer"],
+ "florida-sign-packages.json": ["42b3f03cb380e7f7b0f63bb46dc7a97a6dae02f733a702d6c5204887de826f94","","issuer"],
  "utah-sign-sheets.json": ["f435149fea7cc79863ba4ff0bb2ecaa1060499acd26dc389606f19111f7cfc6c","","issuer"],
  "sign-companion-holds.json": ["0265a1ea0125a2fb961839eae55c10281aa62382f610b58514d01981120c134d","","holds"],
  "issuer-sheets.json": ["24831cefad1dd9d03d682706c141af3255adebf553cb800087da240eb795adc6","","issuer"],
@@ -1260,7 +1260,7 @@
       const conflict=archive.dxfs.some(x=>x.repeated);
       return {agency:'FDOT',category:'Sign package',title,code:codes.join(', '),
         edition:'Highway Sign Library',url:'https://fdot.gov/traffic/trafficservices/sign_library/highway-sign-library',
-        archive,keywords:archive.dxfs.flatMap(x=>[x.name,x.folderSize].filter(Boolean)),
+        archive,keywords:[...archive.members,...labels],
         packageUrl,sourceLinks:[{url:packageUrl,label:'FDOT package (ZIP)'}],
         detail:[group+' · listing page '+page,tem,labels.length?'Folder sizes '+labels.join(' / '):'',archive.dxfs.length+' DXF on hold'].filter(Boolean).join(' · '),
         warning:(conflict?'Identical DXF bytes under different size labels. Do not infer scaling or aliases. ':'')+(codes.includes('FTP-029-25')?'Package DXF names FTP-86-21. Resolve the designation before use. ':'')+'Prohibited entities in source DXF. Verify the panel, edition and rights before CAD use.'};
@@ -2305,10 +2305,18 @@
       }
       card.append(link('Open source',r.url));
       if(r.archive){
+        const files=node('details');
+        files.style.overflowWrap='anywhere';
+        files.setAttribute('data-package-paths','');
+        files.append(node('summary','Find the PDF in the ZIP'));
+        files.append(node('p','Extract the FDOT package and open the path below. Check each drawing against the listing. Folder sizes and filenames can differ from current designations.'));
+        for(const path of r.archive.members.filter(p=>/\.pdf$/i.test(p)))files.append(node('p',path));
+        card.append(files);
         const audit=node('details');
         audit.style.overflowWrap='anywhere';
         audit.append(node('summary','Package files and CAD inspection'));
         audit.append(node('p',Object.entries(r.archive.formats).map(([k,n])=>n+' '+k).join(' · ')));
+        for(const path of r.archive.members.filter(p=>!/\.(pdf|dxf)$/i.test(p)))audit.append(node('p',path));
         for(const file of r.archive.dxfs){
           audit.append(node('strong',file.name),node('p',file.definitions+' definitions including layouts · '+
             (file.units===null?'No unit header':'INSUNITS '+file.units)+' · '+

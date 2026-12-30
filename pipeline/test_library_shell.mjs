@@ -311,6 +311,10 @@ try{
       await drawings.locator('[data-code]').fill('FTP-005A-25');
       assert.match(await resultText(),/Standard Safety Belt/);
       assert.match(await resultText(),/36x48/);
+      const paths=drawings.locator('[data-package-paths]');
+      await paths.locator('summary').click();
+      assert.ok((await paths.innerText()).includes('Limited Access (36"x48")/Standard Safety Belt - FTP-005A-25-pdf.pdf'));
+      assert.ok((await paths.innerText()).includes('Non-limited Access (24"x30")/Standard Safety Belt-FTP-005-25-pdf.pdf'));
       await drawings.locator('[data-code]').fill('FTP-615A-25');
       assert.match(await resultText(),/Identical DXF bytes/);
       await drawings.locator('[data-code]').fill('R10-15a');
@@ -319,6 +323,10 @@ try{
       const packages=JSON.parse(readFileSync('public/js/florida-sign-packages.json','utf8'));
       const files=packages.flatMap(row=>row[4].dxfs);
       assert.equal(packages.length,50);
+      const members=packages.flatMap(row=>row[4].members);
+      assert.equal(members.length,308);
+      assert.equal(members.filter(p=>/\.pdf$/i.test(p)).length,77);
+      for(const row of packages)assert.ok(row[4].members.some(p=>/\.pdf$/i.test(p)));
       assert.equal(files.length,77);
       assert.equal(new Set(files.map(x=>x.sha256)).size,75);
       for(const file of files){

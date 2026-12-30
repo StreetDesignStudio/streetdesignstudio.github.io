@@ -54,6 +54,11 @@ def inspect_package(url):
         assert names and len(names) <= 500
         assert all(not name.startswith('/') and '..' not in name.split('/') for name in names)
         drawings = []
+        pages = []
+        for item in archive.infolist():
+            if item.filename.lower().endswith('.pdf'):
+                assert item.file_size <= 8000000 and len(pages) < 10
+                pages.append(archive.read(item))
         for idx, item in enumerate(z for z in archive.infolist() if not z.is_dir()):
             if not item.filename.lower().endswith('.dxf'):
                 continue
@@ -66,7 +71,22 @@ def inspect_package(url):
             except Exception as exc:
                 screen = ['HELD', type(exc).__name__]
             drawings.append([idx, hashlib.sha256(raw).hexdigest(), screen])
-    return [hashlib.sha256(data).hexdigest(), len(data), names, drawings]
+    return [hashlib.sha256(data).hexdigest(), len(data), names, drawings, pages]
+
+
+def review_pdf_pages(records):
+    # PyMuPDF must run on the main thread, after all parallel downloads.
+    import pymupdf
+    for package, files in enumerate(records):
+        for index, raw in enumerate(files):
+            digest = hashlib.sha256(raw).hexdigest()
+            with pymupdf.open(stream=raw, filetype='pdf') as pdf:
+                assert 0 < len(pdf) <= 50 and not pdf.needs_pass
+                for number, page in enumerate(pdf, 1):
+                    words = ' '.join(page.get_text().split())
+                    fonts = sorted(set(row[3] for row in page.get_fonts()))
+                    print('FDOT_PDF_PAGE', json.dumps([package,index,digest,number,
+                          list(page.rect),fonts,words[:550]],ensure_ascii=True))
 
 
 def audit(browser):
@@ -79,14 +99,18 @@ def audit(browser):
             result = inspect_package(url)
         except (OSError, ValueError, zipfile.BadZipFile) as exc:
             return ['HELD', type(exc).__name__]
+        assert result[2] == row[4]['members'], 'review changed package paths'
         assert result[0] == row[4]['sha256'], 'review changed FDOT archive'
         assert [x[1] for x in result[3]] == [x['sha256'] for x in row[4]['dxfs']]
         for (_, _, screen), expected in zip(result[3], row[4]['dxfs']):
             assert screen == [expected[k] for k in ('definitions','units','entities','styles','flags')]
         return result
+    sources = []
     with ThreadPoolExecutor(max_workers=3) as workers:
         for index, result in enumerate(workers.map(check, records)):
+            sources.append(result.pop() if len(result) == 5 else [])
             print('FDOT_INSPECT', index, json.dumps(result, ensure_ascii=True))
+    review_pdf_pages(sources)
     tab = browser.new_page()
     tab.set_default_timeout(12000)
     cards = {}

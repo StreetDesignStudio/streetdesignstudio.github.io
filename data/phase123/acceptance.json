@@ -1135,7 +1135,11 @@
         "graphics": 90423,
         "held": 77,
         "index": "public/js/florida-sign-packages.json",
-        "review": "Distinguish FDOT regulatory ZIP files from sign shop commodities. FTP-037-25 is listed in two packages. No equivalence, release or rights approval."
+        "review": "Distinguish FDOT regulatory ZIP files from sign shop commodities. FTP-037-25 is listed in two packages. No equivalence, release or rights approval.",
+        "members": 308,
+        "pdfMembers": 77,
+        "memberCheck": "pipeline/fdot_review.py",
+        "remaining": "Review each PDF against the current listing and resolve code and folder conflicts before assigning sizes or use."
       },
       "projectReview": {
         "proof": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52679368512/job/163029470109",
