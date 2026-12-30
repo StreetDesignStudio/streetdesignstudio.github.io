@@ -39,6 +39,7 @@ function conditions(initial=false){
   evaluate();
 }
 function pick(row,initial=false){
+  document.querySelector('article').hidden=false;
   current=row;
   const [st,city,task,note,refs]=row;
   for(const id of ['owner','maint','operator','contract'])$(id).value='';
@@ -58,23 +59,33 @@ function filter(initial=false){
     const hay=norm([states[st],st,city,task,note,...refs.map(x=>x[0]+x[1])].join(' '));
     return (!val('state')||st===val('state'))&&words.every(w=>hay.includes(w));
   });
-  $('count').textContent=rows.length?rows.length+' of 25 locations':'No matches. Clear search or change state.';
-  document.querySelector('article').hidden=!rows.length;
+  $('count').textContent=rows.length?rows.length+' of 25 locations':'No location matches. Drawing results appear separately above.';
+
   $('list').replaceChildren(...rows.map(row=>{
     const b=document.createElement('button');b.dataset.city=row[1];b.textContent=row[1]+' · '+row[0];
     b.append(Object.assign(document.createElement('span'),{textContent:row[2]}));b.onclick=()=>pick(row);return b;
   }));
   if(rows.length){
-    const choice=rows.find(r=>initial?norm(r[1])===params.get('city'):r===current)||rows[0];
+    const choice=rows.find(r=>initial?norm(r[1])===params.get('city'):r===current);
+    if(!choice){
+      current=null;
+      record=null;
+      document.querySelector('article').hidden=true;
+      return;
+    }
     if(choice!==current)pick(choice,initial);
     else for(const b of $('list').children)b.classList.toggle('active',b.dataset.city===choice[1]);
-    $('list').querySelector('.active')?.scrollIntoView({block:'nearest'});
-  }else current=null;
+    if(initial)$('list').querySelector('.active')?.scrollIntoView({block:'nearest'});
+  }else{
+    current=null;
+    record=null;
+    document.querySelector('article').hidden=true;
+  }
 }
 fetch('places.json').then(r=>r.json()).then(data=>{
   places=data;
   for(const [code,name] of Object.entries(states))$('state').add(new Option(name,code));
-  $('date').value=params.get('date')||'';$('q').value=params.get('q')||'';
+  $('date').value=params.get('date')||'';if(!$('q').value)$('q').value=params.get('q')||'';
   if(Object.hasOwn(states,params.get('state')))$('state').value=params.get('state');
   $('state').onchange=$('q').oninput=()=>filter();
   document.querySelector('article').oninput=e=>{
@@ -82,6 +93,7 @@ fetch('places.json').then(r=>r.json()).then(data=>{
     else evaluate();
   };
   $('save').onclick=()=>{
+    if(!current||!record)return;
     const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
     const a=link('',url);a.download='SDS-'+norm(record.city)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
   };

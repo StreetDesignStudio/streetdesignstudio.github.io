@@ -1,53 +1,92 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "ec8d0419f1f2f07a81c5b21501bf37e2f59df3c9",
-  "purpose": "Block sign exports with identified drawing violations and verify all generated project links.",
+  "baseline_commit": "5d12ad70e1c112d26d92ab20d9030022352bb65c",
+  "purpose": "Keep project selection explicit, improve plain-language drawing search, and extend sign evidence to exact archived files.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/blocklab/catalog-runtime.js"
+        "public/js/library.js",
+        "public/agency/finder.js",
+        "public/js/issuer-drawings.js",
+        "public/js/sign-export-review.js",
+        "public/js/sign-cart-worker.js",
+        "public/js/sign-cart-zip.js",
+        "public/js/block-library-worker.js",
+        "public/js/block-cart.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/blocklab-hold-patches.json"
+      "source": "data/reference/agency-selection-patches.json"
     }
   ],
   "changes": {
-    "public/blocklab/catalog-runtime.js": {
-      "before": "25ae47c780103d9d9fbbfd782e03c35a018c67122e5cb5e7a5636a45b800d407",
-      "after": "388d94693902c425cd0b7cef9238efdac2217be4c0044de6890990dc19447122"
+    "public/js/library.js": {
+      "before": "2db00402e51ce356926ca87152072fde1f90075fa3f9c434c49cf008035697fa",
+      "after": "e75e6a70de610e4deafd44af834587b33516a713d5f6cce2e56cceae555e0e05"
     },
-    "public/blocklab/index.html": {
-      "before": "5162a43c5b46d4819cb734fc0eefcef724ccc685363590d6aac8174ba4f039e7",
-      "after": "a1a9a0f2920c6e5c8d808ac58c70631bc3b6966e88bb3815ebbb602f000b200c"
+    "public/agency/finder.js": {
+      "before": "b69b9ed96a21439d715fe29b41e4934148a7d6ddd596c58a43298cdd322593cd",
+      "after": "9eb016c3f63ba917eca2db2df6eb6035290028b97ef0825ff16ff072cf137813"
     },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "542b279199ecad90f717997459f71e80b2a8f1031a58ec7a4fe322b6b8bad2d8",
-      "after": "4cde1bb704999dd31cc875d7423688716d50bd9d63fa0e6a62d011420f05ab7e"
+    "public/agency/index.html": {
+      "before": "3e3285f7c987d5477abd0f27d8f306e74cf0ed818327b1f86bccadb82e088528",
+      "after": "486269eb4d4fad980db624e668ff2656f6ebd2c122ddc7cf9f6b6cab57e73ceb"
     },
-    "data/reference/blocklab-hold-patches.json": {
+    "data/reference/agency-selection-patches.json": {
       "before": null,
-      "after": "6fb0751bb864278c6c71b608eac0771e6df018a57c86b86e8ad96eb7d7eeef00"
-    },
-    "data/phase123/acceptance.json": {
-      "before": "046f723fd0ce5ab1ec6cfc447ce3d254571335ab46b0947e87850e07c68cb6d9",
-      "after": "a7dfc85ef30ad4647c85147a2343d8f61ba19a70336afc5a9c177f47bfdd4dab"
-    },
-    "public/engineering/index.html": {
-      "before": "c626d3022b524b071e856ede18d83457bff33632e0fea66ffcfe8c7663bfa677",
-      "after": "af0bdcfe6a5c41c981ef51261e9a7bc4eb439f172e9a7171971f064b820da0ed"
+      "after": "c185a445d2323af034319d2a59abc36ab30b4622a50c8d1002c8b02cf57c29fb"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "b4dff7a6376d6239226c9fd4bb568d8b9c2d320b1ff5a5f44fdd75ae5f8b1a62",
-      "after": "9aa8d1236dd54c04371aa5b423b89996edacf8ccb48fb4c36e3ee2be6b0ff72e"
+      "before": "9aa8d1236dd54c04371aa5b423b89996edacf8ccb48fb4c36e3ee2be6b0ff72e",
+      "after": "5f42aea02d1c2925935e7c53a9f64c7cef287bc2adb0b931596300463a31d8c8"
+    },
+    "public/js/issuer-drawings.js": {
+      "before": "685a9b4f920146ed9b9bf80f8bb03a20df412aed20a434e0843567db8c3e0b3d",
+      "after": "bed736a1cd34622e6cae03c275f763e79e747f5bfd3c5359b4757ef81092352e"
+    },
+    "public/engineering/index.html": {
+      "before": "af0bdcfe6a5c41c981ef51261e9a7bc4eb439f172e9a7171971f064b820da0ed",
+      "after": "1600ed960fe804c78ab0236222b4257fdce797eb75e8342ab7a1edb735b58417"
+    },
+    "public/js/sign-export-review.js": {
+      "before": "82e91bec4fede498529016ff20a7725b8f47acb34eb1ac514331280c35464812",
+      "after": "cad23561973eab55844d721a9c1cfeb1b0e553f15669e6ea9bd954039ac9e5a9"
+    },
+    "public/js/sign-cart-worker.js": {
+      "before": "0f3414ee119080b31f41e663eb05d742cf8ce08a7f2aa26935186c83169a987c",
+      "after": "5162e164ee279f36154d6a873aa4888fe70f422b572688dc2a4be4120770f9de"
+    },
+    "public/js/sign-cart-zip.js": {
+      "before": "e3e7e3b4327533ce28d2c6283e6f60d9d35f09caa55d97fa78b110b52a2e1bb2",
+      "after": "77687d5de7caadaf46d66c3ccaed49a0b03bd8834f0e5268e973ce835d407ce6"
+    },
+    "public/js/block-library-worker.js": {
+      "before": "a0a1c8c48d07b0fc1a4f66b6d88749ad9ee00c3ca0e3b5ff68833bffdf9b849f",
+      "after": "07148eccc51800633f9dad391822f84ffc7fbd75882ab07719c3232ee7ebc72c"
+    },
+    "public/js/block-cart.js": {
+      "before": "14b29f4a85b4b6cb9978ce0e07c72afc64a9adcee3cde94976662d797e7298d8",
+      "after": "3822fb0e325ce718f8cafa6d815ba1302a8751ca9a03cd29bc1c456d2632ff1b"
+    },
+    "pipeline/test_sign_export_review.mjs": {
+      "before": "3ea1f6aa8590b291448a4febcb8ae94c587a47e7661fbb0cb0a27d326d4c6f5b",
+      "after": "cb7a6cca84b23a50a90591ec2a00069b22da6f2cd00aaf6431f0c1a5b071c15b"
+    },
+    "data/phase123/acceptance.json": {
+      "before": "a7dfc85ef30ad4647c85147a2343d8f61ba19a70336afc5a9c177f47bfdd4dab",
+      "after": "5990c887e12145942f0b37df62844ed011061d6929f8d8387cf3e85f61dc34c1"
+    },
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "4cde1bb704999dd31cc875d7423688716d50bd9d63fa0e6a62d011420f05ab7e",
+      "after": "6dc3e76a2b69719dbcdbc400399cea728547160526a914ec524260019f248094"
     },
     "data/reference/targeted-release.json": {
-      "before": "77354e5a2410fd0c545867419a5102d86bfc8f2d78d0770a9fd2ef03d64fa27b",
+      "before": "a20fae5f5ca4f2dee3494bdcb7eac585e013e42f16cdf921bdd1aefcaa37b683",
       "after": "$manifest"
     }
   },
-  "checksum": "f842862639f64f2f088b2be2028518db911324c11eb635758b632b5b31f97b3e"
+  "checksum": "393c40059bc7f9097b436cb9e7cf33e983c887ef778403c7198732a54b1f3d53"
 }

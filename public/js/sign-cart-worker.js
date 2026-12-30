@@ -1,5 +1,5 @@
 'use strict';
-importScripts('sign-export-review.js?v=82e91bec4fed','../vendor/atlas/fflate.js','sign-legend-dxf.js','sign-legend-pdf.js');
+importScripts('sign-export-review.js?v=cad23561973e','../vendor/atlas/fflate.js','sign-legend-dxf.js','sign-legend-pdf.js');
 
 // Keep the root-relative spelling: media_shards.py rewrites it during a full build.
 // Focused releases and older catalogs can still use the original spelling, so

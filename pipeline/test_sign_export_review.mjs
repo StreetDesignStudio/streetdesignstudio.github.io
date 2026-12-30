@@ -50,6 +50,11 @@ assert.match((await guard.review([{...record,sha256:clean.sha256}],[])).rows[0].
 assert.throws(()=>guard.enforce(report),/Companion conflict/);
 const alias=await guard.review([{...record,id:'alias'}],[]);
 assert.throws(()=>guard.enforce(alias),/Companion conflict/);
+for(const change of [{id:'mutcd-sheet-r3-6l-10593'},{sha256:'5d781ea1f8fe415c42a35cbc8d94a5f6a75340181fbe81912a8a46f46d84334f'}]){
+  const decoded=await guard.review([{...clean,...change}],[]);
+  assert(decoded.rows[0].reasons.includes('Decoded drawing conflict'));
+  assert.throws(()=>guard.enforce(decoded),/conflict|changed/);
+}
 const review=await guard.review([clean],[{ids:['test'],label:'A'},{ids:['test'],label:'B'}]);
 assert.equal(review.rows.length,1);
 assert.equal(review.rows[0].reasons.length,0);
