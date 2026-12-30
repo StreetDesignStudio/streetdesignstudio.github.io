@@ -208,6 +208,11 @@ try{
   const speedTable=drawings.locator('[data-schedule]');
   await speedTable.locator('summary').click();
   assert.deepEqual(await speedTable.locator('td').allTextContents(),["30","36","1/2","3/4","4","5E","3","12E","1 7/8","36","48","5/8","7/8","6","6E","5","14E","2 1/4","48","60","3/4","1 1/4","8","8E","6","16E","3"]);
+  await drawings.locator('[data-code]').fill('W5-1');
+  assert.match(await resultText(),/Road narrows/);
+  assert.match(await resultText(),/reflective orange/);
+  await drawings.locator('[data-schedule] summary').click();
+  assert.deepEqual(await drawings.locator('[data-schedule] td').allTextContents(),["36","5/8","7/8","6D","3 1/2","2 1/4","48","3/4","1 1/4","8D","4","3"]);
   await drawings.locator('[data-code]').fill('R3-6L');
   assert.match(await resultText(),/turn arrows/);
   assert.match(await drawings.locator('[data-schedule] summary').innerText(),/M 55-05 · p[.] 352/);
@@ -312,6 +317,7 @@ try{
       await drawings.locator('[data-kind]').selectOption('Sign package');
       await drawings.locator('[data-code]').fill('FTP-037-25');
       assert.match(await resultText(),/TEM 2[.]11[.]4/);
+      assert.match(await resultText(),/30x12 folder conflicts/);
       assert.equal(await drawings.locator('[data-list] a[href*=".zip?"]').count(),2);
       await drawings.locator('[data-code]').fill('FTP-005A-25');
       assert.match(await resultText(),/Standard Safety Belt/);
@@ -329,6 +335,14 @@ try{
       const files=packages.flatMap(row=>row[4].dxfs);
       assert.equal(packages.length,50);
       const members=packages.flatMap(row=>row[4].members);
+      const pdfs=packages.flatMap(row=>row[4].pdfs);
+      assert.equal(pdfs.length,77);
+      assert.equal(new Set(pdfs.map(p=>p.sha256)).size,77);
+      assert.equal(pdfs.filter(p=>p.hasText).length,36);
+      assert.equal(pdfs.filter(p=>p.callout).length,32);
+      assert.equal(pdfs.filter(p=>p.lettering.length).length,18);
+      assert.equal(packages.filter(row=>row[4].pdfWarning).length,8);
+      assert.equal(pdfs.filter(p=>p.symbol==='R10-15R_30x30').length,2);
       assert.equal(members.length,308);
       assert.equal(members.filter(p=>/\.pdf$/i.test(p)).length,77);
       for(const row of packages)assert.ok(row[4].members.some(p=>/\.pdf$/i.test(p)));
@@ -1057,6 +1071,7 @@ try{
   await project.locator('#issuerMatches a[href*=".zip?"]').first().waitFor();
   assert.equal(await project.locator('#issuerMatches a[href*=".zip?"]').count(),5);
   const florida=await project.innerText('#issuerMatches');
+  assert.match(florida,/Verify the actual arrow/);
   for(const s of ['Straight Arrow','Left Arrow','Right Arrow','Left Turn','Right Turn'])assert(florida.includes(s));
   await project.goto('https://sds.test/engineering/?check=UT04');
   await project.fill('#plan','RS1-6b, SS1-2, SS1-3');

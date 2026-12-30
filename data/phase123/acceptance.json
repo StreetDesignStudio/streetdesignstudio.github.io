@@ -858,8 +858,8 @@
         "state": "Pending original and native verification"
       },
       "dimensionReview": {
-        "sheets": 66,
-        "rows": 94,
+        "sheets": 105,
+        "rows": 162,
         "source": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/sign-fabrication-manual",
         "hold": "R2-1 speed variants require independent native lettering and panel review.",
         "speedCheck": {
@@ -913,7 +913,7 @@
             ]
           ]
         },
-        "scope": "66 source pages with 94 rows, counted once per page. OM4 shares one page among three entries.",
+        "scope": "105 source pages with 162 rows, counted once per page. OM4 shares one page among three entries.",
         "turnArrows": {
           "codes": [
             "R3-6L",
@@ -942,6 +942,14 @@
               ]
             ]
           ]
+        },
+        "additional": {
+          "pages": 39,
+          "rows": 68,
+          "cells": 457,
+          "source": "https://www.wsdot.wa.gov/publications/manuals/fulltext/M55-05/Signfab.pdf",
+          "hash": "8e1f74622ae3bdc86884861db60c30d932f5aafb0b3a6b07bed42f838426d205",
+          "review": "Coordinates, printed order, heading, units, code and page match. Check unresolved dimensions, symbols and actual font metrics on the drawing."
         }
       }
     },
@@ -1174,7 +1182,17 @@
         "members": 308,
         "pdfMembers": 77,
         "memberCheck": "pipeline/fdot_review.py",
-        "remaining": "Review each PDF against the current listing and resolve code and folder conflicts before assigning sizes or use."
+        "remaining": "Review each PDF against the current listing and resolve code and folder conflicts before assigning sizes or use.",
+        "pdfReview": {
+          "pages": 77,
+          "distinctHashes": 77,
+          "text": 36,
+          "noText": 41,
+          "letteringCallouts": 18,
+          "dimensionCallouts": 32,
+          "warningPackages": 8,
+          "remaining": "Verify text against graphics, direction in both R10-15a PDFs and FTP-037-25 width. Check border offsets, negative indents, differing labels, rights and actual font files."
+        }
       },
       "projectReview": {
         "proof": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52679368512/job/163029470109",
