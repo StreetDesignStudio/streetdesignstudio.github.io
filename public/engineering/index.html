@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=0168be22351f"></script>
+<script src="/js/issuer-drawings.js?v=73c90204a665"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -187,6 +187,15 @@ async function evaluateCriterion(id){
   }
   if(s==='CO')for(const bid of ['2026-08-31','2026-09-01'])for(const date of tests2.CO)note({bid,date,selection:edition(s,date,'CDOT',bid)});
   if(s==='UT')for(const book of ['2026','2027'])note({book,selection:edition('UT','','UDOT','',book),links:src.filter(x=>x[1].includes(book))});
+  if(s==='ID'){
+   const books=idahoBooks();
+   ok(books[0][2].endsWith('390341.pdf#page=3')&&books[1][0]==='State manual'&&
+     books[1][2].endsWith('/Design/Idaho_MUTCD.pdf')&&books[2][0]==='Supporting guidance'&&
+     books[2][2].endsWith('/manuals/traffic_manual.pdf#page=15')&&
+     books[4][0]==='District specification'&&books[4][2].endsWith('638245860502930000#page=2'),'Idaho document roles');
+   item.sources=books;
+   accept('ITD identifies the Idaho MUTCD as the state adoption with exceptions. Section 1A.05 of the July 2026 Traffic Manual describes supplementary ITD practices. Adoption and district requirements have separate labels. Project applicability still needs review.')
+  }
   if(!item.observations.length)note(edition(s,'',stateRoad[s]));
  }
  if(i===3){
@@ -356,11 +365,21 @@ function edition(s,date,issuer,bid='',book='',overlay=false){
    if(issuer==='CDOT')rule+=' · '+(!bid?'Enter bid date.':bid<'2026-09-01'?'2019 M book eligible subject to contract':'2026 M book required on new bids');
  }
  if(s==='AZ')rule='ADOT 2026 supplement with national 11th edition. Verify local adoption. MAG 220-1 has a 2021 sheet year in the 2026 book. Phoenix’s March 2026 update cites 2023 specifications.'+(issuer==='Tempe'&&overlay?' Tempe item 35 · T-351 and MAG 220-1 Type A · 12 ft aligned joints.':'');
- if(s==='ID')rule='Adoption rule · IDAPA 39.03.41. Check Idaho MUTCD for modifications. ITD Traffic Manual p15 is supporting guidance.';
+ if(s==='ID')rule='Adoption rule · IDAPA 39.03.41. Check Idaho MUTCD for modifications. The ITD Traffic Manual provides supporting guidance. PDF p. 15 opens printed p. 1.';
  if(s==='UT')rule=issuer==='UDOT'&&book?'UDOT '+book+' · contract selection. Check drawing updates and special provisions.':'Confirm the contract book. No automatic substitution of 2027 for 2026.';
  if(s==='FL')rule='FDOT identifies the 11th edition Revision 1 and Rule 14-15.010. Check project adoption separately from the FY 2026–27 plan index. Orlando manual, printed p69, and the legacy 5A–5C details have separate revision histories.';
  if(s==='DC')rule='DDOT controls street design. Check WMATA boarding guidance separately. The 2009 manual is historical.';
  return rule
+}
+function idahoBooks(){
+ const [, , ,manual,guide]=library.sources.ID;
+ return [
+  ['Adoption rule','IDAPA 39.03.41 §004 · effective July 1, 2025','https://adminrules.idaho.gov/rules/current/39/390341.pdf#page=3','11th Edition effective federally January 18, 2024 with Idaho changes. Check the project date.'],
+  ['State manual','Idaho MUTCD · state exceptions',manual[2].split('#')[0],manual[3]],
+  ['Supporting guidance','ITD Traffic Manual · July 2026 · §1A.05',guide[2],'Printed p. 1 · PDF p. 15. ITD practices supplement the Idaho MUTCD.'],
+  ['ITD publisher index','State manuals and current resources',library.sources.ID[2][2]],
+  ['District specification','ACHD §1135.01 · roadside signs','https://www.achdidaho.org/home/showpublisheddocument/794/638245860502930000#page=2','Revised July 17, 2018. Check district scope and final plans.']
+ ];
 }
 function manuals(){
  $('stage').innerHTML='<p>Project date selects the reference where a cutover is documented. A bid date or contract book can control a different set of drawings.</p>'+
@@ -369,7 +388,7 @@ function manuals(){
  function refresh(){
   const s=edition(state,v('date'),v('issuer'),v('bid'),v('book'),v('overlay')==='Both confirmed');
   $('manual').textContent=(v('override')?'Contract claim · '+v('override')+'\nReconcile with published criteria before use.\n':'')+s;
-  $('books').innerHTML=activeBook(state,v('date'))+cards(unique([...recordsFor(current),...allRefs(state)]).filter(r=>/MUTCD|supplement|adoption|manual|archive|amendment|Traffic Manual|UDOT|M Standards Book/i.test(r[1])||r[0]==='UDOT').filter(r=>!(state==='CO'&&v('bid')>='2026-09-01'&&/2019/.test(r[1]))&&!(state==='UT'&&v('book')&&/202[67]/.test(r[1])&&!r[1].includes(v('book')))))
+  $('books').innerHTML=state==='ID'?cards(idahoBooks()):activeBook(state,v('date'))+cards(unique([...recordsFor(current),...allRefs(state)]).filter(r=>/MUTCD|supplement|adoption|manual|archive|amendment|Traffic Manual|UDOT|M Standards Book/i.test(r[1])||r[0]==='UDOT').filter(r=>!(state==='CO'&&v('bid')>='2026-09-01'&&/2019/.test(r[1]))&&!(state==='UT'&&v('book')&&/202[67]/.test(r[1])&&!r[1].includes(v('book')))))
  }
  for(const e of $('stage').querySelectorAll('input,select'))e.oninput=refresh;refresh();
  action('record',()=>{log('Edition comparison',{text:$('manual').textContent,bid:v('bid'),book:v('book')});result('Edition comparison saved to project evidence.')})

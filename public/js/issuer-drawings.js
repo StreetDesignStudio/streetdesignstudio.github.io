@@ -1364,6 +1364,37 @@
     ])rows.push(entry(page,'Design guidance',title,'Printed p. 5-'+(page-66)+' · '+description));
     return rows;
   }
+  function adaSigns(){
+    const spec='https://www.achdidaho.org/home/showpublisheddocument/794/638245860502930000';
+    const edition='ACHD §1135.02 · revised 2016-01-29';
+    const add=(code,title,page,clause,detail,terms=[],warning='Check the project plans and current ACHD requirements.')=>({
+      agency:'ACHD',code,title,category:'District specification',edition,page,url:spec+'#page='+page,
+      detail:(['R1-1','R1-2','R2-1'].includes(code)?'Code used for lookup by sign name. ':'')+'§1135.02.'+clause+' · '+detail,keywords:['Ada County','Boise','roadside traffic signs','1135',...terms],
+      warning,sourceLinks:[{label:'Project requirements · §1135.01',url:spec+'#page=2'}]
+    });
+    const street='Public green, private blue. No periods in the prefix or suffix. Reduced spacing for names longer than 18 characters needs district review.';
+    return [
+      add('R1-1','STOP traffic sign · public roads and pathways',4,'D.1',
+        'Public intersection minimum 30 × 30 in. A 24 in sign is permitted on nonmotorized pathway approaches to ACHD-maintained facilities. See the separate 36 and 48 in sight distance, offset, speed and road class conditions. Check the plan or Traffic Engineer decision.', ['stop sign','stop signs','path']),
+      add('R1-4','All Way plaque · check legacy designation',4,'D.1',
+        'The mounting exception list says R1-4. Compare federal Table 2B-1, R1-3P.', ['all way'],
+        'Conflicting designations. Do not assign an alias or substitute artwork.'),
+      add('R1-2','Yield sign · public intersections and roundabouts',5,'D.2',
+        'At least 36 in point to point. Confirm actual size against the plans or direction of the Traffic Engineer.'),
+      add('R2-1','Speed limit sign · public roads in Ada County',5,'D.5',
+        'Minimum 24 in wide × 30 in high. Consider larger faces for speed and lane count. Check placement separately.', ['speed signs']),
+      add('TS-1114','Street name sign · post mounted',5,'D.3',
+        '9 in high, maximum length 48 in. Check §1135.02.C on PDF p. 3 for lettering.', ['street blade','street signs']),
+      add('TS-1109','Street name sign · mast arm',5,'D.4',
+        '30 in high, 48 to 120 in long unless otherwise specified by the Traffic Engineer. See §1135.02.C.4 on PDF p. 3.', ['street blade','overhead']),
+      add('TS-1114','Post lettering · street names',3,'C.2–3',
+        'FHWA B, 100% spacing. Initial and lowercase heights 6 and 4.5 in with 3 in affixes for public streets below 45 mph, any two-lane road or private street. Public multilane roads at 45 mph or above use 8 and 6 in with 5 in affixes. See short-name exception. '+street,['font','series B']),
+      add('TS-1109','Mast arm lettering · street names',3,'C.4',
+        'FHWA C, 100% spacing. Initial and lowercase heights 12 and 9 in. Prefix, suffix and block numbers 6 in. '+street,['font','series C']),
+      add('1135.02','Blank thickness and street name colors',2,'A–B',
+        'Flat signs up to 9 square feet use 0.080 in tempered aluminum alloy. Check public green and private blue street-name backgrounds and Type III or IV sheeting.',['sign blank','aluminum'])
+    ];
+  }
   function districtSigns(local){
     const rows=local.map(r=>{
       if(r.title!=='Traffic Calming Application')return r;
@@ -1439,7 +1470,7 @@
         edition:date?'Posted '+date:'Redirect · check issuer instructions',
         detail:'MOAS · '+group.category,sourceUrl:group.sourceUrl,url:pdf||group.sourceUrl
       }))));
-      if(area==='ID')return local.concat(itdDetails(itd));
+      if(area==='ID')return local.concat(itdDetails(itd),adaSigns());
       if(area!=='TX')return local;
       // TxDOT SHSD section 10. Sheet numbers and PDF pages differ by three.
       const markers=texas.rows.filter(r=>r[2].startsWith('10-')).map(([code,title,sheet])=>{

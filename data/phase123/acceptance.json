@@ -1133,6 +1133,11 @@
         "effective": "2025-07-01",
         "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
         "note": "Incorporates the 11th Edition effective federally January 18, 2024 with Idaho changes."
+      },
+      "sourceRoles": {
+        "publisher": "https://itd.idaho.gov/guide/design-traffic-resources/",
+        "guide": "https://apps.itd.idaho.gov/apps/manuals/traffic_manual.pdf#page=15",
+        "role": "July 2026 supplementary guidance, printed page 1, section 1A.05. Confirm project date and applicable Idaho amendments."
       }
     },
     "ID03": {
@@ -1170,6 +1175,18 @@
           "D17-701"
         ],
         "reason": "Resolve differing drawing and rule dimensions, district applicability and later revisions before CAD use."
+      },
+      "districtComparison": {
+        "source": "https://www.achdidaho.org/home/showpublisheddocument/794/638245860502930000",
+        "pages": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "test": "pipeline/ada_sign_review.py",
+        "districtRows": 9,
+        "remaining": "The district mounting exception calls the All Way plaque R1-4. Do not substitute federal R1-3P. No district approval for ITD R12-501 established."
       }
     },
     "ID05": {
