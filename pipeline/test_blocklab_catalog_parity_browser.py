@@ -1019,6 +1019,8 @@ def run(base, chrome, check_every_geometry=False):
                         verify_colorado()
                         from washington_sign_review import verify_washington
                         verify_washington()
+                        from wa_dwg_review import inspect_originals
+                        inspect_originals(page, decode_dwg, screen_entities)
                         from arizona_sign_review import verify_az
                         verify_az()
                         from texas_sheet_review import verify_texas_sheets

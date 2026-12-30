@@ -47,6 +47,8 @@ def make_files(root, designs):
     for code, design in designs.items():
         create = draft if code.startswith('OM3-') else drawing
         (root/(code+'.dxf')).write_bytes(create(*design))
+    from marker_sheets import assemble
+    layouts = assemble(root, designs)
     # Compile from a local pinned assembly only. No package hooks or online feeds.
     for args in [['build', '--nologo', '-v:q'], [f'bin/Debug/net{major}.0/Probe.dll']]:
         result = subprocess.run(['dotnet', *args], cwd=root, env=environment, timeout=75,
@@ -54,7 +56,7 @@ def make_files(root, designs):
         print('MARKER_WRITER', result.returncode, result.stdout[:6400], result.stderr[:600])
         if result.returncode:
             return False
-    return True
+    return layouts
 
 
 def compare(page, decode, screen, destination=None):
@@ -74,7 +76,8 @@ def compare(page, decode, screen, destination=None):
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         try:
-            assert make_files(root, designs), 'AC1018 writer failed'
+            layouts = make_files(root, designs)
+            assert layouts, 'AC1018 writer failed'
         except URLError as error:
             print('AC1018_HELD writer package unavailable', type(error).__name__)
             return
@@ -112,4 +115,6 @@ def compare(page, decode, screen, destination=None):
                         print('AC1018_QUARANTINE', stage, row['sha256'], engine, type(error).__name__,
                               str(error)[:140], traceback.extract_tb(error.__traceback__)[-1].lineno)
         assert not failures, failures
-        prepare(root, designs, evidence, destination or root/'private')
+        from marker_sheets import verify
+        masters = verify(root, layouts, evidence, page, decode, screen)
+        prepare(root, designs, evidence, destination or root/'private', masters)

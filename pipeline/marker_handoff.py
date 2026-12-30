@@ -9,16 +9,19 @@ TX = 'https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf'
 
 
 def face_signature(doc):
+    return shape_digest(list(doc.modelspace()))
+
+
+def shape_digest(items, offset=(0,0)):
     """Independent of handles, issuer, filenames, dates and codes. Lettering is prohibited here."""
     import math
 
     def loop(points):
-        pts = [(round(float(x), 6) or 0, round(float(y), 6) or 0, round(float(b), 7) or 0)
+        pts = [(round(float(x)-offset[0], 6) or 0, round(float(y)-offset[1], 6) or 0, round(float(b), 7) or 0)
                for x, y, b in points]
         assert len(pts) >= 3 and all(math.isfinite(n) for p in pts for n in p)
         return min(pts[i:]+pts[:i] for i in range(len(pts)))
 
-    items = list(doc.modelspace())
     shapes = []
     for hatch, poly in zip(items[::2], items[1::2], strict=True):
         assert poly.dxftype() == 'LWPOLYLINE' and hatch.dxftype() == 'HATCH'
@@ -41,7 +44,20 @@ def face_signature(doc):
     return sha256(json.dumps(['in', shapes], allow_nan=False).encode()).hexdigest()
 
 
-def prepare(root, designs, evidence, destination):
+def prepare(root, designs, evidence, destination, masters):
+    from tempfile import TemporaryDirectory
+    dest = Path(destination)
+    if dest.exists() or dest.is_symlink():
+        raise FileExistsError(dest)
+    with TemporaryDirectory(dir=dest.parent) as tmp:
+        out = Path(tmp)/'private'
+        write_package(root, designs, evidence, out, masters)
+        if dest.exists() or dest.is_symlink():
+            raise FileExistsError(dest)
+        out.rename(dest)
+
+
+def write_package(root, designs, evidence, destination, masters):
     """Exercise the same handoff in CI, but keep the CI copy temporary."""
     from marker_review import PANELS
     source = Path(__file__).resolve().parents[1]
@@ -83,6 +99,9 @@ def prepare(root, designs, evidence, destination):
             source='TxDOT' if code in tx else 'FHWA', citations=citations, checks=rows,
             quarterTurnReview=(code[:-1]+'H' if code in ('OM2-1V','OM2-2V') else None))
     assert len(seen) == len(manifest['faces']) == len(list(out.glob('*.dwg'))) == 14
+    from marker_sheets import attach
+    attach(root, out, manifest, masters)
+    assert len(list(out.glob('*.dwg'))) == 16
     shutil.copyfile(Path(__file__).with_name('SDSFACEAUDIT.lsp'), out/'SDSFACEAUDIT.lsp')
     (out/'HOLD.json').write_text(json.dumps(manifest, indent=2)+'\n')
     print('PRIVATE_DWG_CHECK', len(seen), sum(map(len,evidence.values())), 'QUARANTINE')
