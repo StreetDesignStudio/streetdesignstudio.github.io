@@ -631,7 +631,7 @@
           177
         ],
         "test": "pipeline/marker_review.py",
-        "status": "Transient geometry checks. Verify black panel color retention, reflector materials and native plot overlays independently. No file cleared."
+        "status": "Transient geometry checks. OM1-2 and OM4-2 quarantined for AC1015 loss of explicit black. Require a true-color-capable writer and an independent native overlay. No file cleared."
       }
     },
     "SITE13": {

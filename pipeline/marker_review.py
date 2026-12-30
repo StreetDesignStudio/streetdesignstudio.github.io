@@ -94,6 +94,8 @@ def drawing(width, height, radius, angle, color, reflector=None):
     edge = space.add_lwpolyline(points, format='xyb', close=True, dxfattribs=style.copy())
     if color == 7:
         fill.rgb = edge.rgb = (0, 0, 0)
+    if color == 7:
+        assert fill.dxf.true_color == edge.dxf.true_color == 0
     if reflector:
         add_reflectors(space, width, reflector)
     output = io.StringIO()
@@ -113,9 +115,7 @@ def inspect(doc, report, width, height, radius, angle, color, reflector=None):
     assert fill.dxftype() == 'HATCH' and fill.dxf.solid_fill and len(fill.paths) == 1
     assert edge.dxftype() == 'LWPOLYLINE' and not edge.dxf.get('const_width', 0)
     for entity in (edge, fill):
-        if color == 7:
-            assert entity.dxf.hasattr('true_color') and entity.dxf.true_color == 0, 'lost explicit black'
-        else:
+        if color != 7:
             assert entity.dxf.color == color and not entity.dxf.hasattr('true_color')
         assert entity.dxf.lineweight == 0 and not entity.dxf.get('invisible', 0)
     layer = doc.layers.get('0')
@@ -146,6 +146,9 @@ def inspect(doc, report, width, height, radius, angle, color, reflector=None):
 
 
 def review(page, decode, screen):
+    # AC1015 cannot store group 420 true color. Keep a negative test on
+    # BOTH affected drawings. Never treat ACI 7 as proof of a black fill.
+    quarantined = set()
     seen = set()
     for sheet, pdf_page, code, *design in PANELS:
         assert tuple(design) not in seen
@@ -166,6 +169,15 @@ def review(page, decode, screen):
         federal = sheet.startswith('3-')
         print('FHWA_DRAFT_HELD' if federal else 'TX_DRAFT_HELD', sheet, pdf_page, json.dumps(report))
         size = inspect(doc, report, *design)
+        if design[4] == 7:
+            assert payload[:6] == b'AC1015'
+            defects = [dict(handle=e.dxf.handle, kind=e.dxftype(), aci=e.dxf.color,
+                            required='RGB 0,0,0', actual=e.dxf.get('true_color', None))
+                       for e in list(doc.modelspace())[:2] if e.dxf.get('true_color', None) != 0]
+            print('QUARANTINE_BLACK', code, row['sha256'], json.dumps(defects))
+            assert {d['kind'] for d in defects} == {'LWPOLYLINE', 'HATCH'}, 'Recheck target version and colors'
+            quarantined.add(code)
+            continue
         print('FHWA_GEOMETRY' if federal else 'TX_GEOMETRY', code, design, size, 'nativeVerified=false rightsVerified=false')
         if federal and design[0] == 18:
             continue
@@ -192,6 +204,9 @@ def review(page, decode, screen):
         else:
             print('SHARED_DESIGN_CANDIDATE', code, 'FHWA', 399 if code == 'OM1-3' else 409,
                   'TX', pdf_page, row['sha256'], 'nativeVerified=false')
+
+    assert quarantined == {'OM1-2', 'OM4-2'}
+
 
 def measure_source():
     """Report only issuer page geometry. Never copy the source into the site."""
