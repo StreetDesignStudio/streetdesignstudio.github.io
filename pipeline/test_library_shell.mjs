@@ -205,7 +205,9 @@ try{
   assert.equal(await school.locator('tr').count(),3);
   await drawings.locator('[data-code]').fill('R2-1');
   assert.match(await resultText(),/does not establish a speed variant/);
-  assert.equal(await drawings.locator('[data-schedule]').count(),0);
+  const speedTable=drawings.locator('[data-schedule]');
+  await speedTable.locator('summary').click();
+  assert.deepEqual(await speedTable.locator('td').allTextContents(),["30","36","1/2","3/4","4","5E","3","12E","1 7/8","36","48","5/8","7/8","6","6E","5","14E","2 1/4","48","60","3/4","1 1/4","8","8E","6","16E","3"]);
   await drawings.locator('[data-code]').fill('R1-1-UNKNOWN');
   assert.equal(await resultText(),'');
   assert(await drawings.locator('[data-save]').isDisabled());
