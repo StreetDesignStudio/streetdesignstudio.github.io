@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "04423cb03951c4bdb272d193fefe343132f94a52",
-  "purpose": "Compare Texas and federal marker dimensions and inspect both versions of every AC1018 trial.",
+  "baseline_commit": "2947fd55b30794bfd7f8f0bddedbb546c9fc180c",
+  "purpose": "Find Tempe street name, overlay, ramp and transit criteria directly by code and description.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,50 +13,46 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/tx-marker-patches.json"
+      "source": "data/reference/tempe-criteria-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "256e30b73140e58be9ec59648197fc92ed7c5ea387b7ba9b973ac5d5ed3e4517",
-      "after": "f5c572274bee3af3f622122b832cdf563835b6fa7a8debee2a5e362c7f69050e"
+      "before": "f5c572274bee3af3f622122b832cdf563835b6fa7a8debee2a5e362c7f69050e",
+      "after": "7b8b59d9061f6b8cd6e041a9541ec43e2878abb9f328765bd50bc10d3e400819"
     },
-    "pipeline/marker_review.py": {
-      "before": "89275841a47cf13994cde79f0e11b79241fa1ea4cb5aa94c90f6a61e1665dc74",
-      "after": "93a817e3fa7dbd0d42df4849238ee5f97b87f2d2de404021acdfc4d3108e4306"
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "ba7a8e69dd0da08e34cfb89b8b09b038bec8f682cc2c1184ff743c33525abb4c",
+      "after": "00c5136983851d05a8bcec32d38eb66803b68570549bd849d9b7ba94e83a71ac"
     },
-    "pipeline/marker_color_review.py": {
-      "before": "cb867324747036ab2ea1be0b896c16214285937545bf01f80e393bce52c24c61",
-      "after": "dddadffbea1db5b3119b44491154018ee78a382738a21aa88c2faed0800ea8c9"
-    },
-    "pipeline/MarkerColor.cs": {
-      "before": "7fd45a9796122bf9ac1861b8ec07f734f710bab7368279648cc2cd105e887028",
-      "after": "19721056c0ecbad7560a0143b97464864c6b71e03d94ca3d9f908ed870dfe2f0"
+    "pipeline/tempe_review.py": {
+      "before": null,
+      "after": "d849d9891728d69e025d3370c4af279fe7229fb798f299e871abb1d484444803"
     },
     "public/js/library.js": {
-      "before": "aa398c1ef925e93450908842bc93bb36d2f1ec4aafcc65002c150342e7f11268",
-      "after": "85d7b2799ec8f40e5c290a8661e2ebb2f2f3a3c917e37154eb47fbad022c87a8"
+      "before": "85d7b2799ec8f40e5c290a8661e2ebb2f2f3a3c917e37154eb47fbad022c87a8",
+      "after": "237ecb8451ece3e09f2f80c59da3b6f327a5b4f6a0c7f6481d9d82cf97ce8550"
     },
     "public/engineering/index.html": {
-      "before": "2b4119b36d8cd206ecf6eebbd227ec215df6797060d6a094c29980f65f539a13",
-      "after": "41fb5e52ed929855945aa734cf5068198b8a06b51e872b5bd3e395b37331f00a"
+      "before": "41fb5e52ed929855945aa734cf5068198b8a06b51e872b5bd3e395b37331f00a",
+      "after": "51591c0ac06d26a57e103f1d82b9647a69acba32858c280b5eded7e449324541"
     },
-    "data/reference/tx-marker-patches.json": {
+    "data/reference/tempe-criteria-patches.json": {
       "before": null,
-      "after": "6985f1ba1c22072770d5fac7022664a68d260fffb3ca420c762d1de0311ddadc"
+      "after": "405fbf1896a6dffedd911becbc955979af9010944607b46c2673e2a4f7380696"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "2f97edca08ffdbfc75afc9d735ca7151fd575ccf7296fc3c773cbaf80af4306b",
-      "after": "9840a2f42d5806a330752b05319f307251d08ada53091a9c812a2c2be4441a5f"
+      "before": "9840a2f42d5806a330752b05319f307251d08ada53091a9c812a2c2be4441a5f",
+      "after": "c6899590984783ac21f91c61a760001e66410a550565518500630564eb71c9fa"
     },
     "data/phase123/acceptance.json": {
-      "before": "1e6306eec8adbc08b7ebfc8cbf47fd496a94064e35bbc1a4cc9795696fa70277",
-      "after": "cc10218a5fc529754bc6c430e5081530a8600f47371b79f51127158271120f8e"
+      "before": "cc10218a5fc529754bc6c430e5081530a8600f47371b79f51127158271120f8e",
+      "after": "4a511da98110229aea5c270a041f6fd2acb319a10bcfdc9eb18435ae2de8e04b"
     },
     "data/reference/targeted-release.json": {
-      "before": "1d320e3b5c4511bb48df4a2ce81c70ee805acacd41ffea3b86ca27762f1f12bc",
+      "before": "57e58a783ce298dd4e08a9828110a44ad54c8e90f7366e2f0235a2f329ce92c1",
       "after": "$manifest"
     }
   },
-  "checksum": "8e21e2dc9ec680b1235cd6d7470d36fa174b97ebc49bf9fea5ebe194f4f35197"
+  "checksum": "b9c71879187ab96ddbe04eb30030f5fd94a1019840cdc98a5da844bc940d793b"
 }

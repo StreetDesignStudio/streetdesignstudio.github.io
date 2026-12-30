@@ -421,6 +421,12 @@ try{
     await drawings.locator('[data-code]').fill(sheet);
     assert.match(await resultText(),expected);
     if(area==='AZ'){
+      await drawings.locator('[data-code]').fill('T-655');
+      assert.match(await resultText(),/neighborhood association/);
+      assert.equal(await drawings.locator('[data-list] a[href$="#page=50"]').count(),1);
+      assert.equal(await drawings.locator('[data-list] a[href*="drawingCode=T-655"]').count(),0);
+      await drawings.locator('[data-code]').fill('T-351');
+      assert.match(await resultText(),/Southwest Overlay/);
       await drawings.locator('[data-code]').fill('D1-1');
       assert.match(await resultText(),/Issuer SignCAD/);
       assert.equal(await drawings.locator('[data-list] a[href$="d01-001.sgn"]').count(),1);
@@ -989,6 +995,11 @@ try{
   await project.selectOption('#overlay','Both confirmed');assert.match(await project.textContent('#manual'),/12 ft/);
   await project.selectOption('#overlay','Outside or separate');assert.doesNotMatch(await project.textContent('#manual'),/12 ft/);
   await project.goto('https://sds.test/engineering/?check=AZ04');
+  await project.fill('#plan','T-655');
+  await project.click('#resolveIssuer');
+  await project.locator('#issuerMatches a[href$="#page=50"]').first().waitFor();
+  assert.match(await project.innerText('#issuerMatches'),/City requirements/);
+  assert.equal(await project.locator('#issuerMatches a[href*="signs/cad"]').count(),0);
   await project.fill('#plan','D1-1\nR1-5bR\nD1-1-UNKNOWN');
   await project.click('#resolveIssuer');
   await project.locator('#issuerMatches a[href$="d01-001.sgn"]').waitFor();

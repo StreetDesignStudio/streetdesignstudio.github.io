@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=f5c572274bee"></script>
+<script src="/js/issuer-drawings.js?v=7b8b59d9061f"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -535,7 +535,7 @@ function signs(){
       (r.schoolIndex?' '+href(r.schoolIndex,'School zones · Rev. 2 index'):'')+
       (r.manual?' '+href(r.manual,'Utah MUTCD index'):'')+
       (r.original&&/^https:\/\//.test(r.original)?' '+href(r.original,'Original CAD source'):'')+'</p>').join('')+
-      (row.matches.some(r=>r.category!=='Operator guidance'&&r.category!=='Manual index'&&r.category!=='Index only')?href('/signs/cad/?'+params+'#pj-drawings','Compare in sign CAD'):'')+'</div>';
+      (row.matches.some(r=>r.category!=='Operator guidance'&&r.category!=='Manual index'&&r.category!=='Index only'&&r.category!=='City criteria')?href('/signs/cad/?'+params+'#pj-drawings','Compare in sign CAD'):'')+'</div>';
   }).join('')+heading;
   result(rows.length?found+' of '+rows.length+' callouts have issuer records. Review all sizes and variants. No artwork selected.':'Enter at least one sign code.',!rows.length||found!==rows.length||rows.some(r=>r.sizeReview.includes('Hold for review')));
  });

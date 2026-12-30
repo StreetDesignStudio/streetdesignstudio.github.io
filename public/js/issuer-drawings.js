@@ -1424,6 +1424,126 @@
        keywords:['bulb out','curb extensions','cross slope','curb bulb','sidewalk'],sourceLinks:[{label:'Boulder Chapter 11',url:'https://bouldercolorado.gov/chapter-11-technical-drawings'}]}
     ]);
   }
+  function tempeCriteria(){
+    const book='https://www.tempe.gov/home/showpublisheddocument/108904/639197778602670000';
+    const sourceUrl='https://www.tempe.gov/government/public-works/engineering/standards-details';
+    const references=[
+ [
+  "T-320",
+  32,
+  "Driveway curb cuts · show and dimension existing and proposed entrances",
+  "Item 34. Review the roll-curb exception for single-family residential streets.",
+  "driveway apron vehicle access"
+ ],
+ [
+  "240",
+  39,
+  "Valley gutter parallel to an arterial",
+  "B.4–5. Use 6 ft for this condition. Other valley gutters use 3 ft unless the City Engineer or designee requires otherwise. No transverse valley gutter across collector or arterial centerlines.",
+  "MAG drainage"
+ ],
+ [
+  "T-326",
+  39,
+  "Curb ramp · local street at local street",
+  "B.7. At 90° use a 20 ft return and a single ramp. The footnote on the next page changes both for a skewed intersection.",
+  "ADA sidewalk ramp right angle"
+ ],
+ [
+  "236-5",
+  40,
+  "Curb ramp · skewed local intersection",
+  "B.7 footnote for the local–local row. At angles other than 90° use a 25 ft corner radius and a single ramp.",
+  "MAG ADA sidewalk ramp"
+ ],
+ [
+  "236-3",
+  39,
+  "Curb ramp · local street at collector",
+  "B.7. Corner radius 25 ft. Dual ramps at signalized intersections and a single ramp at unsignalized intersections.",
+  "MAG ADA sidewalk ramp"
+ ],
+ [
+  "237-3",
+  39,
+  "Curb ramp · local street at arterial or two collectors",
+  "B.7. For these intersections use a 25 ft radius. Dual ramps if signalized, single if unsignalized. See the continuation on the next page.",
+  "MAG ADA sidewalk ramp"
+ ],
+ [
+  "237-3",
+  40,
+  "Curb ramp · arterial at arterial",
+  "B.7 continuation. Use a 30 ft radius and dual ramps at this intersection type.",
+  "MAG ADA sidewalk ramp"
+ ],
+ [
+  "T-351",
+  45,
+  "Southwest Overlay · sidewalk in the right of way",
+  "Item 35. Check the zoning boundary. When the sidewalk joins the street curb, see MAG 220-1 Type A for joint alignment.",
+  "Tempe sidewalk Southwest Overlay Zoning District"
+ ],
+ [
+  "220-1",
+  45,
+  "Type A curb and gutter · Southwest Overlay",
+  "Item 35. Where the sidewalk joins the street curb, align contraction and expansion joints with the sidewalk at 12 ft spacing. Check T-351.",
+  "MAG sidewalk Tempe"
+ ],
+ [
+  "T-450",
+  45,
+  "Pavement replacement after excavation",
+  "Item 36. Backfill and replace pavement at public street excavations under the city detail.",
+  "street repair"
+ ],
+ [
+  "T-655",
+  46,
+  "Private street name sign · new subdivision",
+  "The developer prepares and installs the signs before occupancy clearance. The neighborhood association maintains them. The city handles maintenance for public streets separately.",
+  "private street signs developer maintenance"
+ ],
+ [
+  "",
+  46,
+  "Public street name signs · new subdivision",
+  "Community Development assigns names. Traffic Engineering bills the developer and initiates work after payment. The city maintains the signs.",
+  "public streets developer street name sign"
+ ],
+ [
+  "T-654",
+  47,
+  "Bus shelters and bus bays",
+  "B.3. Use the city detail for improvements. A.1 asks for existing transit facilities and easements within 250 ft. Check B.1 for far-side easement conditions.",
+  "bus stop transit"
+ ],
+ [
+  "T-656",
+  47,
+  "Multi-use path improvements",
+  "B.4. Review the current city bicycle plan before applying the easement provisions in B.2.",
+  "shared use path bike pedestrian"
+ ],
+ [
+  "T-578",
+  49,
+  "Bicycle rack placement and installation",
+  "D.1–3. Locate near the main entrance, use available building shade and provide direct access from adjoining bicycle facilities.",
+  "bike parking bicycle parking"
+ ]
+];
+    return references.map(([code,printed,title,summary,terms])=>{
+      const page=printed+4;
+      const sourceLinks=[{label:'Tempe supplement · scanned book',url:'https://www.tempe.gov/home/showpublisheddocument/30113/635554405840100000'}];
+      if(terms.includes('MAG'))sourceLinks.push({label:'MAG edition register',url:'https://azmag.gov/Programs/Public-Works/Specifications-and-Details/Historic-Specifications-and-Details-Publications'});
+      if(printed===39||printed===40)sourceLinks.push({label:'Ramp table · '+(printed===39?'continuation':'first page'),url:book+'#page='+(printed===39?44:43)});
+      return {agency:'Tempe',code,title,page,sourceUrl,sourceLinks,category:'City criteria',url:book+'#page='+page,
+        edition:'Engineering Design Criteria · July 2024',keywords:[terms],detail:'Printed p. '+printed+'. '+summary,
+        warning:code?'Check the original detail and applicable revision separately. This page gives city requirements.':'Confirm street status before assigning maintenance.'};
+    });
+  }
   function adaSigns(){
     const spec='https://www.achdidaho.org/home/showpublisheddocument/794/638245860502930000';
     const edition='ACHD §1135.02 · revised 2016-01-29';
@@ -1526,7 +1646,7 @@
       if(area==='FL')return local.concat(tampaCallouts(),await floridaSigns());
       if(area==='UT')return local.concat(withUtahManual(await utahDrawings()));
       if(area==='DC')return districtSigns(local).concat(districtBicycle(includePlans),await dcInventory());
-      if(area==='AZ')return local.concat(moas.flatMap(group=>group.rows.map(([code,title,date,pdf,variants,cadSource])=>{
+      if(area==='AZ')return local.concat(tempeCriteria(),moas.flatMap(group=>group.rows.map(([code,title,date,pdf,variants,cadSource])=>{
         const missing=group.category==='Recreational and Cultural Interest Signs';
         const direction=!date||/ - (Use |see signs)/i.test(title);
         const warning=pdf?'':direction?'Follow the issuer direction. No separate drawing selected.':
@@ -2286,7 +2406,7 @@
       '<p data-caption></p><details data-terms hidden></details><p>Partial index. Check the edition and issuing authority before use. A drawing may cover installation or support. CAD summaries can flag conflicts. Every file remains on hold for sign use until native inspection and rights review.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px">'+
       '<label>Drawing issuer<select data-agency></select></label>'+
-      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Index only</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Inventory code</option><option>Project callout</option><option>Sign package</option><option>Revision history</option><option>Reference</option></select></label>'+
+      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Index only</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>City criteria</option><option>Inventory code</option><option>Project callout</option><option>Sign package</option><option>Revision history</option><option>Reference</option></select></label>'+
       '<label>Exact code<input data-code type="text" placeholder="Include suffixes"></label>'+
       '<label>Title or keyword<input data-title type="search"></label></div>'+
       '<p role="status"></p><button type="button" data-retry hidden>Retry issuer files</button> '+
@@ -2367,9 +2487,10 @@
       if(r.schoolIndex)card.append(' · ',link('School zones · Rev. 2 index',r.schoolIndex));
       if(r.manual)card.append(' · ',link('Utah MUTCD index',r.manual));
       if(r.chapter)card.append(' · ',link(r.agency==='ODOT'?'Dimension table':'Fabrication chapter',r.chapter));
+      if(r.category==='City criteria')for(const ref of r.sourceLinks)card.append(' · ',link(ref.label,ref.url));
       for(const ref of r.comparison||[])card.append(' · ',link(ref.label,ref.url));
       if(r.sourceUrl&&r.sourceUrl!==r.url)card.append(' · ',link('Parent publication',r.sourceUrl));
-      if(r.code && r.category!=='Index only' && r.category!=='Manual index' && r.category!=='Revision history' && r.category!=='Reference' && (sheetCodes(r).length===1 || sheetCodes(r).some(c=>norm(c)===norm(code.value)) || r.variants?.length)){
+      if(r.code && r.category!=='City criteria' && r.category!=='Index only' && r.category!=='Manual index' && r.category!=='Revision history' && r.category!=='Reference' && (sheetCodes(r).length===1 || sheetCodes(r).some(c=>norm(c)===norm(code.value)) || r.variants?.length)){
         const current=location.pathname;
         for(const [path,label] of [['/search/','Search'],['/signs/','Signs'],['/signs/cad/','Sign CAD'],['/cad/tool-palettes/','Palettes']]){
         if(current===path)continue;
@@ -2600,7 +2721,7 @@
           sizeReview:'No approved speed variant. '+(annotated?planSize(note,related):''),exportApproved:false};
         const sizeReview=annotated?planSize(note,matches):'';
         return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
-          disposition:matches.some(r=>r.category==='Index only')?'Index only · artwork held':matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
+          disposition:matches.some(r=>r.category==='City criteria')?'City requirements · confirm original drawing':matches.some(r=>r.category==='Index only')?'Index only · artwork held':matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
           exportApproved:false};
       });
     });
@@ -2622,7 +2743,7 @@
     .replace(/\b(?:accessible pedestrian signals?|aps)\b/g,'aps')
     .replace(/\b(?:bicycle parking|bike parking)\b/g,'bike parking')
     .replace(/\b(?:kerb|curbs)\b/g,'curb')
-    .replace(/\bcurb cuts?\b/g,'curb ramp').replace(/\b(?:bikes?|bicycles?)\b/g,'bike')
+    .replace(/\bdriveway curb cuts?\b/g,'driveway curb opening').replace(/\bcurb cuts?\b/g,'curb ramp').replace(/\b(?:bikes?|bicycles?)\b/g,'bike')
     .replace(/\b(?:rain gardens?|bioretention|bioswales?)\b/g,'bioretention')
     .replace(/\b(?:rrfb|rectangular rapid flash(?:ing)? beacons?)\b/g,'rrfb')
     .replace(/\b(?:pedestrian crossings?|cross walks?|crosswalks?)\b/g,'crosswalk')
