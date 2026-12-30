@@ -1090,6 +1090,42 @@ try{
   await project.selectOption('#state','ID');
   assert.equal(await project.locator('#method option').count(),1);
   assert.equal(await project.textContent('#result'),'');
+  // A project download must not contain another selection's calculations.
+  await project.goto('https://sds.test/engineering/?check=TX07&city=dallas&date=2026-11-17&issuer=TxDOT%20Dallas');
+  await project.waitForSelector('#compute');
+  const readReport=async()=>{
+    const [file]=await Promise.all([project.waitForEvent('download'),project.click('#save')]);
+    return JSON.parse(readFileSync(await file.path(),'utf8'));
+  };
+  await project.click('#compute');
+  const texas=await readReport();
+  assert.equal(texas.history.length,1);
+  assert.equal(texas.history[0].authority,'TxDOT Dallas');
+  await project.fill('#date','2026-11-18');
+  await project.dispatchEvent('#date','change');
+  assert.equal(await project.innerText('#result'),'');
+  const dated=await readReport();
+  assert.equal(dated.history.length,0);
+  assert.equal(new URL(dated.selection).searchParams.get('date'),'2026-11-18');
+  await project.click('#compute');
+  await project.selectOption('#issuer','Dallas County');
+  assert.equal((await readReport()).history.length,0);
+  await project.click('#compute');
+  await project.fill('#x0','8');
+  assert.equal((await readReport()).history.length,0);
+  await project.click('#compute');
+  await project.selectOption('#state','CO');
+  assert.equal((await readReport()).history.length,0);
+  assert.deepEqual(await project.locator('#method option').allTextContents(),['Slope geometry']);
+  await project.selectOption('#city','Boulder');
+  await project.selectOption('#issuer','Boulder');
+  await project.click('#compute');
+  const colorado=await readReport();
+  assert.equal(colorado.history.length,1);
+  assert.equal(colorado.history[0].case,'CO07');
+  assert(!JSON.stringify(colorado).includes('TxDOT Dallas'));
+  await project.selectOption('#state','TX');
+  assert.equal((await readReport()).history.length,0);
   // Rendered outputs must be scoped to the selected issuer, market and date.
   await project.goto('https://sds.test/engineering/?check=TX02');
   for(const [date,key] of [['2026-01-17','revision-2.pdf'],['2026-01-18','2025_tmutcd.pdf'],['2026-11-17','2025_tmutcd.pdf'],['2026-11-18','tmutcd-revision-1-2026-10-12.pdf']]){

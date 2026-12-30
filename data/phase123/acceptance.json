@@ -1255,7 +1255,12 @@
     },
     "CO07": {
       "criterion": "Suppress LA rules, posted-duration guesses and unverified taper inputs.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "scopeCheck": {
+        "route": "/engineering/?check=CO07",
+        "method": "Repeat date, issuer and state changes in an isolated copy of the actual calculation page. Test exported JSON after input and scope changes.",
+        "scope": "No new local calculation enabled. Check the governing source before applying a value."
+      }
     },
     "CO08": {
       "criterion": "Match RTD boarding area to the correct owner, log source CRS and verify exported coordinates.",
@@ -1671,7 +1676,12 @@
     },
     "TX07": {
       "criterion": "Check for stale methods after changing date, owner or state.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "scopeCheck": {
+        "route": "/engineering/?check=TX07",
+        "method": "Repeat date, issuer and state changes in an isolated copy of the actual calculation page. Test exported JSON after input and scope changes.",
+        "scope": "No new local calculation enabled. Check the governing source before applying a value."
+      }
     },
     "TX08": {
       "criterion": "Compare [TxDOT planning map] to a DART stop and verify coordinate export.",

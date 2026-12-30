@@ -1,0 +1,50 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "function init(){",
+    "after": "function projectRecord(){\n const city=market[1],date=v('date'),authority=v('issuer');\n const history=historyLog.filter(row=>row.case.startsWith(state)&&row.market===city&&row.authority===authority&&row.date===date&&\n  (row.calculationVersion===undefined||row.calculationVersion===version));\n return {status:'Review record only',selection:new URL(urlFor(current,city,date,authority),location.href).href,\n  references:unique(allRefs(state)),history,tests:results.filter(row=>row.id===current)};\n}\nasync function checkReset(area){\n const tx=area==='TX',office=tx?'TxDOT Dallas':'Boulder';\n // Exercise the real page with its own controls. Never overwrite the project being reviewed.\n const frame=document.createElement('iframe');\n frame.hidden=true;frame.title='Calculation reset test';frame.src=urlFor(area+'07',tx?'Dallas':'Boulder','2026-11-17',office);\n const until=Date.now()+15000;\n const steps=[];\n try{\n  document.body.append(frame);\n  const field=id=>frame.contentDocument?.getElementById(id);\n  while(!field('compute')){\n   ok(Date.now()<until,'Calculation controls unavailable');\n   await new Promise(resolve=>setTimeout(resolve,50));\n  }\n  const change=(id,value,event='change')=>{\n   const el=field(id);el.value=value;ok(el.value===value,'Missing '+id+' option '+value);\n   el.dispatchEvent(new frame.contentWindow.Event(event,{bubbles:true}));\n  };\n  const cleared=name=>{\n   ok(!field('result').textContent&&!field('downloads').children.length,'Stale output after '+name);\n   steps.push(name);\n  };\n  const compute=async expected=>{\n   field('compute').click();await Promise.resolve();\n   ok(field('result').textContent.includes(expected),'Missing control result '+expected);\n  };\n  ok(field('state').value===area&&field('issuer').value===office,'Missing calculation starting selection');\n  const local=()=>ok(field('method').options.length===1&&field('method').value==='Slope geometry','Unsupported method shown');\n  local();\n  await compute('6.6667');change('date','2026-11-18','input');cleared('date input');\n  change('date','2026-11-18');cleared('date change');\n  await compute('6.6667');change('issuer',tx?'Dallas County':'Boulder County');cleared('issuer');local();\n  await compute('6.6667');change('state','CA');cleared('state');\n  change('issuer','Caltrans');change('method','Taper');\n  await compute('245 ft');change('state',area);cleared('return to '+area);\n  ok(field('method').options.length===1&&field('method').value==='Slope geometry','California method still available');\n  if(!tx){\n   change('city','Boulder');local();\n   change('issuer','Boulder');local();\n   change('city','Denver');local();\n   change('issuer','Denver DOTI');local();\n   steps.push('Boulder and Denver · no duration, loading or taper estimate');\n  }\n  return steps;\n }finally{frame.remove()}\n}\nfunction init(){",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " $('save').onclick=()=>save({status:'Review record only',selection:$('share').href,references:unique(allRefs(state)),history:historyLog,tests:results},'SDS-'+current+'.json');",
+    "after": " $('save').onclick=()=>save(projectRecord(),'SDS-'+current+'.json');",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "function log(action,values){historyLog.push({case:current,market:market[1],authority:v('issuer'),date:v('date'),action,values,at:new Date().toISOString()})}",
+    "after": "function log(action,values,calculationVersion){historyLog.push({calculationVersion,case:current,market:market[1],authority:v('issuer'),date:v('date'),action,values,at:new Date().toISOString()})}",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " $('issuer').onchange=()=>render();$('date').onchange=()=>render();$('date').oninput=()=>{invalidate();$('manual')?.replaceChildren();$('books')?.replaceChildren()};",
+    "after": " $('issuer').onchange=()=>render();$('date').onchange=()=>render();$('date').oninput=()=>{invalidate();$('share').href=urlFor(current,market[1],v('date'),v('issuer'));$('manual')?.replaceChildren();$('books')?.replaceChildren()};",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " action('compute',()=>{const method=v('method'),inputs=config[method].map((_,i)=>num('x'+i));ok(inputs.every(Number.isFinite),'Complete each input.');const answer=calc(state,method,inputs,v('date'),market[1],v('issuer'));ok(answer,'Withheld · verify issuer, date and method range. Speed must be a listed 5 mph value from 20 to 75.');log(method,{inputs,answer});result(Object.entries(answer).map(([k,n])=>k+' · '+(typeof n==='number'?fmt(n)+(method==='Taper'?' ft':method==='Pedestrian timing'?' s':''):n)).join('\\n'))})",
+    "after": " action('compute',()=>{const method=v('method'),inputs=config[method].map((_,i)=>num('x'+i));ok(inputs.every(Number.isFinite),'Complete each input.');const answer=calc(state,method,inputs,v('date'),market[1],v('issuer'));ok(answer,'Withheld · verify issuer, date and method range. Speed must be a listed 5 mph value from 20 to 75.');log(method,{inputs,answer},version);result(Object.entries(answer).map(([k,n])=>k+' · '+(typeof n==='number'?fmt(n)+(method==='Taper'?' ft':method==='Pedestrian timing'?' s':''):n)).join('\\n'))})",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  if(s==='AZ'){const a=[true,false].map(flag=>edition(s,'','Tempe','','',flag));ok(a[0].includes('12 ft')&&!a[1].includes('12 ft')&&!edition(s,'','Phoenix','','',true).includes('12 ft'),'Stale overlay condition');note(a);accept('The joined-curb value clears outside the overlay and for Phoenix. California methods are unavailable.')}",
+    "after": "  if(s==='TX'||s==='CO'){\n   const changes=await checkReset(s);note({clearedAfter:changes});\n   if(s==='TX'){\n    for(const issuer of ['TxDOT Dallas','Dallas County','Dallas'])for(const date of ['2026-01-17','2026-01-18','2026-11-17','2026-11-18']){\n     ok(calc(s,'Taper',[35,12],date,'Dallas',issuer)===null,'Stale Texas method');\n    }\n    accept('Texas dates, issuer and state changes clear the displayed result. The Caltrans taper is removed on return to Texas.');\n   }else{\n    const blocked=['Posted duration','Passenger loading','Freight loading','Los Angeles','Taper','Pedestrian timing','Sight distance','Sacramento widths'];\n    for(const [city,issuer] of [['Denver','Denver DOTI'],['Boulder','Boulder'],['Boulder','CDOT']]){\n     for(const method of blocked)ok(calc(s,method,[35,12],'2026-12-01',city,issuer)===null,'Out-of-scope Colorado value');\n    }\n    note({blocked});accept('Only geometric slope conversion is available. No posted time, loading period, Los Angeles rule or taper is inferred for Boulder or Denver.');\n   }\n  }\n  if(s==='AZ'){const a=[true,false].map(flag=>edition(s,'','Tempe','','',flag));ok(a[0].includes('12 ft')&&!a[1].includes('12 ft')&&!edition(s,'','Phoenix','','',true).includes('12 ft'),'Stale overlay condition');note(a);accept('The joined-curb value clears outside the overlay and for Phoenix. California methods are unavailable.')}",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " $('stage').innerHTML='<p>'+(state==='CA'?'CA MUTCD 2026 · Tables 6B-2 through 6B-4, 6K-101(CA) and §4I.06. Select Caltrans and an applicable date. For Sacramento §15.6.7 choose Sacramento and City.':'Local rules are withheld pending adoption and method checks. Slope conversion is independent of jurisdiction.')+'</p>'+sel('method','Method',Object.keys(config))+'<div id=\"fields\"></div>'+btn('compute','Calculate');",
+    "after": " $('stage').innerHTML='<p>'+(state==='CA'?'CA MUTCD 2026 · Tables 6B-2 through 6B-4, 6K-101(CA) and §4I.06. Select Caltrans and an applicable date. For Sacramento §15.6.7 choose Sacramento and City.':state==='CO'?'Check the posted sign and loading use. No passenger or freight duration or taper is assumed. Slope is geometric only.':state==='TX'?'Choose the applicable Texas edition for local rules. A change of date or issuer clears the calculation. Slope is geometric only.':'Local rules are withheld pending adoption and method checks. Slope conversion is independent of jurisdiction.')+'</p>'+sel('method','Method',Object.keys(config))+'<div id=\"fields\"></div>'+btn('compute','Calculate');",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "Save project evidence</button>",
+    "after": "Save project evidence</button><small>Includes matching location, issuer and date only. Save calculations before changing inputs.</small>",
+    "expectedCount": 1
+  }
+]
