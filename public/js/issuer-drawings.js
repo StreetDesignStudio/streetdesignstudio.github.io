@@ -1798,7 +1798,7 @@
         const next=texas.continuations[sheet];
         const links=next?[{label:'Sheet 2 of 2 · '+next,url:texas.sections[section]+'#page='+texas.pageBySheet[next]}]:[];
         return {agency:'TxDOT',category:'Sign drawing',code,title,sheet,schedule,
-          comparison:links,sourceLinks:links,
+          continuationSheet:next,comparison:links,sourceLinks:links,
           variants:street?['D3-1G']:undefined,
           keywords:[...(next?[next]:[]),...(schedule?[...schedule.notes,...schedule.colors,...schedule.tables.flatMap(t=>t.values.flat())]:[])],
           edition:'SHSD · September 2026',sourceUrl:texas.index,page:texas.pageBySheet[sheet],url:texas.sections[section]+'#page='+texas.pageBySheet[sheet],
@@ -2913,6 +2913,7 @@
       keywords:['checkbox','checklist',size==='11x17'?'tabloid ledger 11 × 17':'letter 8.5 × 11']};
   }
   window.SDSColoradoList=planList;
+  const printedKey=v=>String(v).toLowerCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,'');
   function detailEntry(area,r,names){
     if(area==='CO')r=planList(r);
     // Describe the exact indexed document. Do not transfer applicability to another edition.
@@ -2941,7 +2942,8 @@
     const source=issuerDgn?url:/\.(?:dwg|dgn|sgn|dxf|zip)(?:[?#]|$)/i.test(url)?r.sourceUrl:url;
     const direct=source&&/^(?:https:\/\/|\/(?!\/))/i.test(source)?source:null;
     const inactive=!!r.superseded||r.category==='Revision history'||/historical|superseded|expired|discontinued/i.test([r.edition,caution,r.detail].join(' '));
-    return {r,area,title,agency,codes,codeKeys,terms,raw,source:direct,warning:caution,inactive};
+    const sheetKeys=[r.sheet,r.continuationSheet,area==='OR'&&r.sheet?.split(' · ')[0]].filter(Boolean).map(printedKey);
+    return {r,area,title,agency,codes,codeKeys,sheetKeys,terms,raw,source:direct,warning:caution,inactive};
   }
   function detailMatches(records,value){
     const raw=fold(value).replace(/\b(?:washington d ?c|district of columbia)\b/g,'dc'),key=compact(value);
@@ -2949,21 +2951,33 @@
     const words=expand(raw).split(' ').filter(w=>!['the','a','for','of','in','and','detail','details','drawing','drawings','sheet','standard','plan'].includes(w));
     const query=words.length?words:raw.split(' ');
     const stopSign=expand(raw)==='stop sign';
-    const designation=v=>String(v).toLowerCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,'');
+
     const figureQuery=raw.match(/^(?:ddot )?fig(?:ure)? (\d+)$/);
     const number=String(value).toLowerCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s+\(mod\)/g,'(mod)').match(/(?:^|\s)([a-z]{1,5}\d{0,3}(?:[-–]\d+[a-z0-9]*)+(?:\([a-z0-9]+\)|\s*\[\s*[a-z0-9]+\s*\][a-z]*)?)(?=\s|$)/i);
     const requested=number?compact(number[1]):'';
+    // Keep suffixes, sheet fractions and digit boundaries when users paste a label.
+    // G14(CA) and G1-4(CA) share a compact key but refer to different records.
+    const printed=printedKey(value);
+    const exactAreas=new Set(records.filter(row=>row.codeKeys.includes(key)&&
+      row.codes.some(c=>printedKey(c)===printed)).map(row=>row.area));
+    const sheetAreas=new Set(records.filter(row=>row.sheetKeys.includes(printed)).map(row=>row.area));
     const unique=new Set(),hits=[];
     for(const row of records){
       const {r,area,terms,agency,title,codeKeys}=row;
       if(area==='DC'&&figureQuery&&r.figure!==Number(figureQuery[1]))continue;
       if(area==='DC'&&requested&&[39,51].includes(r.figure)&&!requested.endsWith('mod'))continue;
-      const exact=codeKeys.includes(key);
+      const sheetQuery=sheetAreas.has(area);
+      const continued=sheetQuery&&r.continuationSheet===printed;
+      const bySheet=sheetQuery&&row.sheetKeys.includes(printed);
+      if(sheetQuery&&!bySheet&&!row.codes.some(c=>printedKey(c)===printed))continue;
+      const exact=bySheet||codeKeys.includes(key);
+      const literal=exact&&row.codes.some(c=>printedKey(c)===printed);
+      if(exact&&!bySheet&&!literal&&exactAreas.has(area))continue;
       if(query.includes('dc')&&area!=='DC'&&!exact&&!(raw.includes('dc power')&&fold(value)===raw))continue;
-      const same=requested&&row.codes.some(c=>designation(c)===designation(number[1]));
-      const regulatory=stopSign&&row.codes.some(c=>designation(c)==='r1-1')&&/^(?:regulatory )?stop(?:$| traffic)|stop and yield signs/.test(title);
+      const same=requested&&row.codes.some(c=>printedKey(c)===printedKey(number[1]));
+      const regulatory=stopSign&&row.codes.some(c=>printedKey(c)==='r1-1')&&/^(?:regulatory )?stop(?:$| traffic)|stop and yield signs/.test(title);
       if(stopSign&&!regulatory&&!/^stop sign (installation|location|stop bar)/.test(title))continue;
-      if(requested&&!same&&codeKeys.length)continue;
+      if(requested&&!bySheet&&!same&&!literal&&codeKeys.length)continue;
       let score=exact?1000:same?400:0;
       if(area==='DC'&&r.category==='Operator guidance'&&raw.endsWith('bus stop'))score+=100;
       if(r.figure===45&&raw.includes('boarding island'))score+=85;
@@ -2993,7 +3007,14 @@
       const id=[area,r.agency,r.code,r.title,r.edition,row.source,r.sheet,r.commodity,r.packageUrl].join('|');
       if(unique.has(id))continue;
       unique.add(id);
-      hits.push({row,score});
+      if(continued){
+        // A printed continuation opens at that page. Keep the first sheet one click away.
+        const source=r.sourceLinks[0].url;
+        const second={...r,url:source,sheet:r.continuationSheet,page:Number(source.split('#page=')[1]),
+          title:r.title+' · Sheet 2 of 2',detail:'Continued from '+r.sheet,
+          sourceLinks:[{label:'Sheet 1 of 2 · '+r.sheet,url:row.source}]};
+        hits.push({row:{...row,r:second,source},score});
+      }else hits.push({row,score});
     }
     // Hide a repeated directory pointer only when the exact drawing target is already in these results.
     // The reference register retains all entries, including any repeated page.

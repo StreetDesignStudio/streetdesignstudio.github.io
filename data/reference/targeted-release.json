@@ -1,71 +1,50 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "36057b5bb0852622592f57900c56309ec0685ad9",
-  "purpose": "Connect Texas multi-sheet drawings and compare marker orientations and corner discrepancies.",
+  "baseline_commit": "7423c076c698d32f29ebcc0fc1ade7dbfead7b47",
+  "purpose": "Preserve printed code punctuation and take users directly to the requested sheet.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/issuer-sheets.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/texas-continuation-patches.json"
+      "source": "data/reference/printed-label-patches.json"
     }
   ],
   "changes": {
-    "public/js/issuer-sheets.json": {
-      "before": "1326d4b5893242e2bd282d0549fef03b6ed6fa8b94509ed1e0717116d8468fab",
-      "after": "87146a237973b213cb7d86435758f9a20237c390d994c6c4f81ed3f7450f9dcf"
-    },
     "public/js/issuer-drawings.js": {
-      "before": "573d4062dcf32766fe86ca84752235e26e5dee8f26d9b79283607cb9dbae0c6e",
-      "after": "e0565f11995b09dae2c7a2e585f0b0a57d479b037815e067667275935a4ff98b"
+      "before": "e0565f11995b09dae2c7a2e585f0b0a57d479b037815e067667275935a4ff98b",
+      "after": "f60d75b22f5ef373bd17711dd53ed326fce02cca1156844ecc907624b4fa30f1"
     },
     "public/js/library.js": {
-      "before": "e24ee35164f750fb2fc8651c7a4fd1411e23a3ba8b206129d525995b439129ab",
-      "after": "f43c2f67056fcd4b44fcb6b2c75df057874ea4b59ef02877b3bf000741fe3412"
+      "before": "f43c2f67056fcd4b44fcb6b2c75df057874ea4b59ef02877b3bf000741fe3412",
+      "after": "565b2b852399ceaf43a237f24b827a14bee2f0320f5ad9eafe25a0596e3cf4d0"
     },
     "public/engineering/index.html": {
-      "before": "9338801f586a48b865fc8111e673ba49c4e0df08ab7e6d5e22015c4a74fde857",
-      "after": "3756d97e1515ec45f9d637a61ea01d4e1074872050a3d6e66fda9d838697dd59"
+      "before": "3756d97e1515ec45f9d637a61ea01d4e1074872050a3d6e66fda9d838697dd59",
+      "after": "03c7095bca0a3f807bd93d6b34cf47f2c59096ca1ebfc2e06c53553660302671"
     },
-    "data/reference/texas-continuation-patches.json": {
+    "data/reference/printed-label-patches.json": {
       "before": null,
-      "after": "bb89288b52e376436ec4a3d66aab279acac647bd44798dc37ace8d61598e2160"
-    },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "c7418dd4cfdde59785390993e761d261f6924d6810fa02d6ae416884ac1f7bc9",
-      "after": "bb6aa366b0822d2f60bb0b28bb841ac78bde1a1fc284d707d040703c14a0d3dc"
-    },
-    "pipeline/texas_sheet_review.py": {
-      "before": "86c90ee633f1698244fdaf5b802f3d1fbab14ce5c4596b4b7d8a0eb2c915850e",
-      "after": "c00045c7fff6eb71d06594b1f7bf243a82e0da4e3dbc5253924bea5a1028fcff"
-    },
-    "pipeline/marker_review.py": {
-      "before": "93a817e3fa7dbd0d42df4849238ee5f97b87f2d2de404021acdfc4d3108e4306",
-      "after": "508ccdab56599ad481a88cd50d3976e8cf7b942f5ac4c967c8d452c4d79bbb0b"
-    },
-    "pipeline/marker_color_review.py": {
-      "before": "dddadffbea1db5b3119b44491154018ee78a382738a21aa88c2faed0800ea8c9",
-      "after": "f712bca6e5d7a75b2a2b5e6009c576e3ee8761b027fa46e4bd37ed497203774f"
+      "after": "6b98db170678b6ff8137a30a1c82cb505c80fc4e0fe1b7b4c29912bb026a5e77"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "5a1b8fb8a1974c6c4cbb99257dffc14b2988d89a8ca1be23d913ab7b5efbb3a3",
-      "after": "b457772afbcd3fed4764999610fd1cc62de8b7b486f8a78a0218d3429d81ba97"
+      "before": "b457772afbcd3fed4764999610fd1cc62de8b7b486f8a78a0218d3429d81ba97",
+      "after": "50f06efd60afa5e13669c8247a286ec994c3e02be0272490c56576d435482df5"
     },
     "data/phase123/acceptance.json": {
-      "before": "b86cc5eed69502eef8e08bf55971b70054184be78302dbac40f2ea9f999afd39",
-      "after": "8648405a820d6eebb757a5db48938e3f6bb1dd569ae3befc7a1fbec8cfbc94f7"
+      "before": "8648405a820d6eebb757a5db48938e3f6bb1dd569ae3befc7a1fbec8cfbc94f7",
+      "after": "178b6e84769a19c98e89ff52a94faf30c6d024ec3fcce933bdc4d7870c0ee5fc"
     },
     "data/reference/targeted-release.json": {
-      "before": "667a8c2e63bd810b70ed5273969160ba344cee4e51eae4f57e54d4270edfd8b6",
+      "before": "d0cb43d0b58bd5358122a0b8902f46c960098bc7b0a730a1e41aea884ddd5a43",
       "after": "$manifest"
     }
   },
-  "checksum": "0d8624fbbc2aaf5e730b93e4a12e42fe4aec85b22d53c938cf7adbd25fb70acc"
+  "checksum": "d6ca468fc107899ea64140d0f9d8a61b3efa55f5e2ffc16c9b6d82b9f94caf5a"
 }
