@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "db5f8a4e4d531146f4701311f813de205df528cc",
-  "purpose": "Compare shared marker geometry and expose exact source dimensions on plan import.",
+  "purpose": "Publish owner-cleared marker drawings with file-level inspection records and source dimensions.",
   "operations": [
     {
       "type": "copy_public",
@@ -21,7 +21,7 @@
   "changes": {
     "pipeline/marker_review.py": {
       "before": "4b7b4582aa5086db807b56f1270b5ea97d52b3169c711d3ac341f9b2bbf9dca7",
-      "after": "19c34ab5771517bd26de15b109426de036198b6d1c569f969c9c5d6f5eec0b8d"
+      "after": "90f8338b0a32d98baf9b53b232f8567e7fbfe749b6716e2fc4a86c45ff20a8a2"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
       "before": "b038b6c23c5d9e5bfd983e8fbd8ac82a6f11f9699d41d0289c7ffdb53da288c0",
@@ -33,23 +33,23 @@
     },
     "pipeline/marker_color_review.py": {
       "before": "1ed13f87d0a14b018af0eb4b9b3c8e4f333e71bf5510c4fb6ff9502519e870d4",
-      "after": "ec4b2e5b0c0f498498da2f9bdcbe328f7e14d91cb2a29e97f3eabeda7e1225a5"
+      "after": "0416199721d7ab8e5fa934ed672afb2b5a1b03933fca06a5aa7c3f86218c8412"
     },
     "pipeline/marker_handoff.py": {
       "before": "161dcad42fa594d2dd5f31df51115e5ef69da6ce254a74eca5536050f8444d92",
-      "after": "8920420ac1325823369f835db7d82f6e98777df011ce6578df049af9867dc3a4"
+      "after": "6fa29f460704809ba7b6153a222206b7a25143a50e33a6aeb82498256a1a6209"
     },
     "pipeline/marker_sheets.py": {
       "before": "0096a64731a15c90a4fee2da48eb157162b090c7f685c358f1abb37b23b3f85c",
-      "after": "c03a32d7f665699c0559d80c4ccb11a171dbd91deeb5ed093b0e7a8c5de87943"
+      "after": "f824774c74a33eaf45f0c2fd7ec8d645b1bd7d29b8ccda5446c5c2a5d44b655f"
     },
     "pipeline/native_sign_review.md": {
       "before": "b2c77fa77fb0dac1370e85f60b9aa7ebe3c89f9a69370c7351c6ae5e4c4321d3",
-      "after": "4a5d153581a1d2cb2a1bfdca0b76e4b2a22c7692f514b235e99f33ffeb97afa7"
+      "after": "00afce08be6db4d7346b73b47e3ddd4e018cd4c4e11c5b6ca09616053ea53b40"
     },
     "pipeline/marker_crosswalk.py": {
       "before": null,
-      "after": "2ea89f45b5ed15d5f4ea5be60560a82af5da7501859ce148e6da2f352fc3266c"
+      "after": "581572a991c3da75bc987acc1b16b9b5ed99b434c3a870262cfb2327dfb5aa2c"
     },
     "public/js/issuer-drawings.js": {
       "before": "5635a5031d5fec011eefd050c514e9e0d74a26c7f09eca1fed573f242ead89ad",
@@ -57,7 +57,7 @@
     },
     "public/js/library.js": {
       "before": "c35f2b113d0d5c93088305a461e23978c41a2ac1c3ef53e8ab14df3c5e909c44",
-      "after": "3d5b5f1030ba73423132c4d6256d7b5e46487e3c5d8c5f464e951e822e6b6ad9"
+      "after": "973960b4873c6b73447689f8b1935cc48d7102004380279474ee27626e27f767"
     },
     "public/engineering/index.html": {
       "before": "66a0b1b53f06686bbbc3d78cb1bbc4b791a7997f871a1abad03d32b1ee746053",
@@ -77,16 +77,20 @@
     },
     "pipeline/test_library_shell.mjs": {
       "before": "49e5d26d7f129f7fd50faaad31351bff587a6cb5cb0c962f4d5fa33f708fb8dd",
-      "after": "f7164c23875d44ce06ce1f592afce3d587e65661b7abe85729d46c1493e94d0a"
+      "after": "3c7496c0c08aeec4631da3b8ef96b9584b31c62ba98b2cc4ae7d52df81069ee4"
     },
     "data/phase123/acceptance.json": {
       "before": "5f9bdfe2cea30a11d0cb3502dbc144bfab67eee2a2bdfbccfa7bd5e13cd2034f",
-      "after": "833b67d45c0e83409a3852d329574f22d6fd73caf03a6d913915e248b2e18dfb"
+      "after": "83ad5ae4c19188d04dae15750228acbc784d6ad5393b06585f454c782861def5"
+    },
+    "AGENTS.md": {
+      "before": "9001041d27ed0b7093a9295a19f667664ecb9d96236dcdef8a909c8875ba0cd0",
+      "after": "355d76b636b68fed463f1cc1a18d0a606d3304c1ce018557a8f5e27878770ba7"
     },
     "data/reference/targeted-release.json": {
       "before": "ff1049640e893d63d7adcffe7d123223cb80eafbb7ebf3fc3fef5f8ddfc211cc",
       "after": "$manifest"
     }
   },
-  "checksum": "cb4fa38720d97f35a45c75c702053b77dd6ab96b83fb63753eb6782f4bb2ab2c"
+  "checksum": "e5c4e2caa115fb1a14f4845477b3b64de6443827691c45d0f0c855a222ec06c7"
 }

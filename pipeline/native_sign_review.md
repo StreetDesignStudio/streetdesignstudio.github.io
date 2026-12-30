@@ -1,20 +1,20 @@
 # Native sign drawing review
 
-This is a quarantine workflow. The public site receives no trial drawing.
-The 14 object marker designs have no lettering. The DWG writer and two
+SDS drawing release and engineering acceptance are separate. The owner has cleared release. Report issues beside downloads and keep DWGs available unless the owner asks for quarantine.
+The 14 SDS object marker designs have no lettering. The DWG writer and two
 decoders cannot approve a sign or establish redistribution rights.
 
 1. On the review machine with the repository's Python CAD test dependencies,
    Chromium for Playwright and .NET SDK 8 or newer, use
-   `python pipeline/marker_handoff.py --site-root public --quarantine ../private-marker-review`
+   `python pipeline/marker_handoff.py --site-root public --output ../marker-review`
    from the repository root with an unoccupied private destination. The site root
-   must contain the BlockLab page and CAD codec. Expect HOLD.json and one
+   must contain the BlockLab page and CAD codec. Expect inspection.json and one
    AC1018 file for each of 14 distinct geometry fingerprints, plus two
    geometry-only comparison sheets. Stop if the
    register is missing or the checks disagree. Only the handoff contains
    issuer names, designations and sheet references. A quarter turn requires
    review against the second original before accepting an alias.
-2. Check the file digest against HOLD.json. Open each unmodified trial drawing
+2. Check the file digest against inspection.json. Open each unmodified trial drawing
    in a separate native host. On Windows AutoCAD 2021 or newer with Unicode
    AutoLISP enabled, load the reviewed SDSFACEAUDIT.lsp with APPLOAD and run
    `SDSFACEAUDIT` in model space. Expect a new .dwg.sds.tsv beside the file.
@@ -40,7 +40,7 @@ decoders cannot approve a sign or establish redistribution rights.
 5. Run `node pipeline/test_phase123.cjs` for parser regression tests. Run
    `node pipeline/phase123.cjs` to check the actual acceptance register. An
    open result means more evidence is needed. Record findings per file,
-   quarantine failures and repeat after any byte change.
+   report discrepancies and repeat after any byte change.
 
 ## Geometry-only comparison sheets
 
@@ -56,7 +56,7 @@ The comparison records describe nominal dimensions and color categories.
 Verify reflector size, layout, clearances, corner geometry, material and
 visibility against each original. Reject a shared design on any difference. No collection is complete. On the sheets every contour
 is present once per face, translated in inch units without INSERTs or text.
-HOLD.json records the placement center, first graphic (zero based), graphic
+inspection.json records the placement center, first graphic (zero based), graphic
 count, geometry digest and the single-file hash. Keep this map outside the DWG.
 
 Confirm two structural spaces, no other definitions and an empty paper space.
@@ -64,7 +64,7 @@ Expect 94 graphics on tx-markers and 178 on fhwa-markers. Check every panel
 against its individual plot after subtracting its listed placement. Inspect
 the full sheet for overlap, clipping, draw order, true colors, output scale
 and any extra content. Record native evidence for each sheet as a separate
-drawing. Both the handoff and the sheets remain quarantined.
+drawing. Record native approval independently of download availability.
 
 ## Inventory contract
 

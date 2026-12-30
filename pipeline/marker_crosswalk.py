@@ -1,4 +1,4 @@
-"""Compare unlettered SHS and Texas marker schedules before assembling private sheets.
+"""Compare unlettered SHS and Texas marker schedules before assembling review sheets.
 
 Compare nominal design geometry, never regulatory equivalence, sheeting materials
 or manufacturing tolerances. Issuer IDs and page citations are kept outside DWG.
@@ -130,7 +130,7 @@ def compare(designs):
         trials = [key for key, spec in inventory.items() if spec == tx]
         assert trials == federal_rows == [code], (code, trials, federal_rows)
         info = dict(sheet=row[0], page=row[1], shs=SHS[code][0], appendix=SHS[code][1], nominal=tx,
-                    approved=False, status='HOLD for native overlay and rights')
+                    approved=False, status='Native overlay pending')
         if row[2] == 6:
             other = code[:-1]+'H'
             rotated = dict(tx, inches=[12,6], centers=sorted([-y,x] for x,y in tx['centers']))
@@ -149,5 +149,5 @@ def compare(designs):
     changed[-1] = .801
     assert state(changed) not in inventory.values()
     digest = sha256(json.dumps(compared, sort_keys=True).encode()).hexdigest()
-    print('MARKER_NOMINAL', len(compared), '2 rotated, 13 negative controls', digest, 'HOLD')
+    print('MARKER_NOMINAL', len(compared), '2 rotated, 13 negative controls', digest, 'native review pending')
     return compared

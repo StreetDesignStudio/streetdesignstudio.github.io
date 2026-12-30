@@ -1,4 +1,4 @@
-"""Geometry-only comparison sheets for the quarantined, unlettered marker trials."""
+"""Geometry-only comparison sheets for SDS unlettered markers."""
 from hashlib import sha256
 import json
 
@@ -131,7 +131,7 @@ def verify(root, layouts, evidence, page, decode, screen):
                             else:
                                 raise RuntimeError('sheet accepted changed placement')
                 except Exception as error:
-                    print('SHEET_QUARANTINE', stage, engine, info['sha256'], type(error).__name__, str(error)[:140])
+                    print('SHEET_INSPECTION_ERROR', stage, engine, info['sha256'], type(error).__name__, str(error)[:140])
                     failed.append((stage,engine))
         masters[name] = rows
     assert not failed, failed
@@ -164,9 +164,9 @@ def attach(root, out, manifest, masters):
         path.write_bytes(raw)
         assert sha256(path.read_bytes()).hexdigest() == digest
         manifest['reviewSheets'][name] = dict(file=path.name, sha256=digest, placements=parts,
-            checks=rows, units='in', base=[0,0,0], nativeVerified=False, redistribution=False)
+            checks=rows, units='in', base=[0,0,0], nativeVerified=False, redistribution=True)
     assert assigned['fhwa-markers'] == set(manifest['faces'])
     assert assigned['tx-markers'] == {k for k,v in manifest['faces'].items() if v.get('comparison')}
     assert len(assigned['tx-markers']) == 8
-    print('MARKER_SHEETS', len(masters), len(manifest['faces']), '8 inspections, QUARANTINE')
+    print('MARKER_SHEETS', len(masters), len(manifest['faces']), '8 inspections, NATIVE REVIEW PENDING')
     print('MARKER_REUSE', 22, 'placements', 14, 'files', 8, 'shared candidates', 0, 'approved')

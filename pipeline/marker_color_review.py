@@ -1,6 +1,6 @@
 """Compare temporary AC1018 marker files in separate decoders.
 
-CI keeps all output temporary. A private desktop handoff requires an explicit location. This does not provide native CAD proof.
+CI keeps all output temporary. A desktop handoff requires an explicit location. This does not provide native CAD proof.
 """
 import base64
 import hashlib
@@ -101,21 +101,21 @@ def compare(page, decode, screen, destination=None):
                         print('AC1018_SCREEN', engine, json.dumps(report), json.dumps(colors))
                         if code in stripes:
                             size = check_stripes(doc, report, *design)
-                            print('AC1018_STRIPE_HELD', stage, engine, size, 'nativeVerified=false')
+                            print('AC1018_STRIPE_REVIEW', stage, engine, size, 'nativeVerified=false')
                             continue
                         size = inspect(doc, report, *design)
                         assert report[2] == 2 and not list(doc.paperspace())
                         if design[0] == 6:
                             check_turned(doc)
-                            print('AC1018_ROTATED_HELD', stage, engine, code[:-1]+'H', row['sha256'], '12x6', '90deg')
+                            print('AC1018_ROTATED_REVIEW', stage, engine, code[:-1]+'H', row['sha256'], '12x6', '90deg')
                         if design[4] == 7:
                             assert len(colors) == 2 and all(r[-1] == 0 for r in colors), 'explicit black lost'
-                        print('AC1018_GEOMETRY_HELD', stage, engine, size, 'nativeVerified=false')
+                        print('AC1018_GEOMETRY_REVIEW', stage, engine, size, 'nativeVerified=false')
                     except Exception as error:
                         failures.append((stage, engine))
-                        print('AC1018_QUARANTINE', stage, row['sha256'], engine, type(error).__name__,
+                        print('AC1018_INSPECTION_ERROR', stage, row['sha256'], engine, type(error).__name__,
                               str(error)[:140], traceback.extract_tb(error.__traceback__)[-1].lineno)
         assert not failures, failures
         from marker_sheets import verify
         masters = verify(root, layouts, evidence, page, decode, screen)
-        prepare(root, designs, evidence, destination or root/'private', masters)
+        prepare(root, designs, evidence, destination or root/'release', masters)

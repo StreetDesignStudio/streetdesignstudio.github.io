@@ -1,9 +1,9 @@
-"""Private object marker drafts. TxDOT SHSD September 2026 and FHWA Release 3.
+"""SDS object marker geometry. TxDOT SHSD September 2026 and FHWA Release 3.
 
 Source https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf
 Solid panels and FHWA Type 1, 2 and 4 reflector markers. No lettering.
 Color numbers represent color categories, not material specifications.
-No release path. A codec round trip cannot establish native acceptance.
+A codec round trip cannot establish native acceptance.
 """
 import base64
 import hashlib
@@ -169,7 +169,7 @@ def check_turned(doc):
 def review(page, decode, screen):
     # AC1015 cannot store group 420 true color. Keep a negative test on
     # BOTH affected drawings. Never treat ACI 7 as proof of a black fill.
-    quarantined = set()
+    color_differences = set()
     seen = set()
     for sheet, pdf_page, code, *design in PANELS:
         assert tuple(design) not in seen
@@ -188,28 +188,28 @@ def review(page, decode, screen):
         row = dict(id=code, sha256=hashlib.sha256(payload).hexdigest())
         report = screen(doc, row, compact=True)
         federal = sheet.startswith('3-')
-        print('FHWA_DRAFT_HELD' if federal else 'TX_DRAFT_HELD', sheet, pdf_page, json.dumps(report))
+        print('FHWA_DRAFT_CHECK' if federal else 'TX_DRAFT_CHECK', sheet, pdf_page, json.dumps(report))
         size = inspect(doc, report, *design)
         if design[4] == 7:
             assert payload[:6] == b'AC1015'
             defects = [dict(handle=e.dxf.handle, kind=e.dxftype(), aci=e.dxf.color,
                             required='RGB 0,0,0', actual=e.dxf.get('true_color', None))
                        for e in list(doc.modelspace())[:2] if e.dxf.get('true_color', None) != 0]
-            print('QUARANTINE_BLACK', code, row['sha256'], json.dumps(defects))
+            print('COLOR_DIFFERENCE', code, row['sha256'], json.dumps(defects))
             assert {d['kind'] for d in defects} == {'LWPOLYLINE', 'HATCH'}, 'Recheck target version and colors'
-            quarantined.add(code)
+            color_differences.add(code)
             continue
         print('FHWA_GEOMETRY' if federal else 'TX_GEOMETRY', code, design, size, 'nativeVerified=false rightsVerified=false')
         if federal and design[0] == 18:
             continue
         if federal:
             check_turned(doc)
-            print('FHWA_ROTATED_HELD', code[:-1]+'H', pdf_page+1, 'rotation=90', '12x6', row['sha256'])
+            print('FHWA_ROTATED_CHECK', code[:-1]+'H', pdf_page+1, 'rotation=90', '12x6', row['sha256'])
         else:
             print('SHARED_DESIGN_CANDIDATE', code, 'FHWA', 399 if code == 'OM1-3' else 409,
                   'TX', pdf_page, row['sha256'], 'nativeVerified=false')
 
-    assert quarantined == {'OM1-2', 'OM4-2'}
+    assert color_differences == {'OM1-2', 'OM4-2'}
 
 
 def compare_stripes():

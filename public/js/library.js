@@ -344,7 +344,7 @@
   const excluded=/^\/(map|tools|poc|guide|cad\/(base-map|linelab|ctb|burbank)|markings\/line-types)(\/|$)/i;
   window.sdsLibraryExcludes=url=>excluded.test(new URL(url,location.href).pathname);
   let dialog,body,sequence=0;
-  async function explainSignHold(file,trigger){
+  async function explainSignReport(file,trigger){
       const request=++sequence;
       if(!dialog){
         dialog=document.createElement('dialog');dialog.id='sign-inspection';
@@ -357,11 +357,11 @@
       }
       body.replaceChildren();
       const add=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;body.append(el)};
-      add('h2','Sign CAD held');
+      add('h2','CAD inspection');
       add('p',file.split('/').pop());
       if(!dialog.open)dialog.showModal();
       if(!file.startsWith('individual/')){
-        add('p','This collection includes sign drawings with unsupported entities and unverified lettering. Open an individual sign to review its findings.');
+        add('p','Original files include unsupported entities and unverified lettering. Open an individual sign to review its findings.');
         add('p','The master has no independent native approval.');
         return;
       }
@@ -390,25 +390,24 @@
         body.append(review,document.createElement('br'));
         add('small','SHA-256 · '+hash);
       }catch{
-        if(request===sequence)status.textContent='Could not verify this exact file. Download stays on hold. Close and retry.';
+        if(request===sequence)status.textContent='Could not verify this exact file. The original link remains available. Retry the inspection.';
       }
     }
   function clean(a){
     if(a.origin!==location.origin)return;
-    // Every currently published sign cell has a decoded INSERT. Keep originals available for inspection only.
+    // Keep the exact download available. The report describes known limitations.
     if(/^\/(?:streetdesign-media-\d+\/)?downloads\/(?:sign-blocks\/.*\.(?:dwg|zip)|sign-legend-examples\/.*\.(?:dwg|zip)|cad-tools\/CAD-TOOL-PALETTES\.zip)$/i.test(a.pathname)){
-      a.dataset.heldDrawing=a.getAttribute('href');
-      a.removeAttribute('href');a.removeAttribute('download');a.setAttribute('aria-disabled','true');
-      a.textContent='CAD hold';
-      a.title='This legacy sign library uses block references. Native sign drawing verification is outstanding.';
-      a.setAttribute('aria-label',a.title);
-      const match=/\/downloads\/sign-blocks\/(individual\/.+\.dwg|master\.dwg|(?:CA-)?MUTCD-SIGN-CATALOG\.dwg|blocks\.zip)$/i.exec(new URL(a.dataset.heldDrawing,location.href).pathname);
+      if(a.dataset.inspectedDrawing===a.getAttribute('href'))return;
+      a.dataset.inspectedDrawing=a.getAttribute('href');
+      const note='Original CAD · native engineering review pending.';
+      a.title=[a.title,note].filter(Boolean).join(' · ');
+      const match=/\/downloads\/sign-blocks\/(individual\/.+\.dwg|master\.dwg|(?:CA-)?MUTCD-SIGN-CATALOG\.dwg|blocks\.zip)$/i.exec(new URL(a.dataset.inspectedDrawing,location.href).pathname);
       if(match){
         const button=document.createElement('button');button.type='button';
         button.textContent='View report';button.dataset.reviewSign=match[1];
         button.style.cssText='display:inline-block;color:#00574a;background:white;border:1px solid #799f98;border-radius:6px;font-size:14px;padding:6px;max-width:100%;min-height:38px;white-space:normal;cursor:pointer';
         button.setAttribute('aria-label','View CAD inspection for '+match[1].split('/').pop());
-        button.addEventListener('click',event=>{event.stopPropagation();explainSignHold(button.dataset.reviewSign,button)});
+        button.addEventListener('click',event=>{event.stopPropagation();explainSignReport(button.dataset.reviewSign,button)});
         a.after(button);
       }
       return;
@@ -2986,7 +2985,7 @@
       summary.textContent='Subject notes and tools ('+selected.length+')';
       if(reset)groups.open=!signBrowse&&!words.length&&(!!s||wide);
       scope.textContent=(s?names[s]+' · ':'')+'Topic, location and source group narrow references only. Check local adoption before use. '+(path==='/signs/'||path==='/cad/tool-palettes/'?'Sign and palette availability depends on the exact code, size and variant. ':'')+(path==='/cad/'||path.includes('/cad/')?'The standalone DWG catalog has separate coverage. A source link does not guarantee a block.':path==='/transit/'?'The original operator guides below cover Southern California.':path==='/markings/'?'The marking catalog below uses Caltrans details.':path==='/details/'||search?'The full-text index below has separate filters.':path==='/regions/'||path==='/states/'?'The indexed collections below cover California, Oregon and Washington.':'');
-      if(signBrowse)scope.textContent='The catalog below has federal and California blocks. Other issuer records show available agency files. No substitute block is selected.';
+      if(signBrowse)scope.textContent='Search all ten jurisdictions here. Original CAD downloads include inspection reports. Check local exceptions before using a federal design.';
       for(const anchor of document.querySelectorAll('#library-bar nav a,.lib-find-link')){const u=new URL(anchor.href);if(!['/guides/','/cad/','/signs/','/search/'].includes(u.pathname)||u.origin!==location.origin)continue;if(s)u.searchParams.set('area',s);else u.searchParams.delete('area');anchor.setAttribute('href',u.pathname+u.search+u.hash)}
       const form=document.querySelector('#library-bar form.lib-find');if(form){form.querySelector('[name=area]')?.remove();if(s){const field=document.createElement('input');field.type='hidden';field.name='area';field.value=s;form.append(field)}}
     }

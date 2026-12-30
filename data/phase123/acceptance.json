@@ -799,21 +799,22 @@
       "nativeHandoff": {
         "guide": "pipeline/native_sign_review.md",
         "audit": "pipeline/SDSFACEAUDIT.lsp",
-        "status": "Quarantine only. Native review outstanding.",
+        "status": "Publication authorized by project owner. Report observations beside downloads. Native verification pending.",
         "sheets": {
           "source": "pipeline/marker_sheets.py",
           "trial": {
             "txdot": 8,
             "fhwa": 14
           },
-          "review": "Quarantined comparison sheets only. Each placement must match a single geometry after reversing translation. Verify original and second save in both decoders. No INSERTs or labels. Independent native plots, issuer checks and rights required.",
+          "review": "Release geometry-only sheets. Verify each placement against individual artwork in both decoders. Separate native and issuer review remains open.",
           "distinctTrials": 14,
           "graphics": {
             "txdot": 94,
             "fhwa": 178
           },
           "sharedCandidates": 8
-        }
+        },
+        "release": "SDS-generated object markers use only nominal dimensions and unlettered geometry. No third-party files, logos or fonts included. MUTCD 1D.06. Never quarantine a DWG unless the owner specifically requests it."
       },
       "planImport": {
         "path": "/signs/?import=1",

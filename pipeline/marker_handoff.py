@@ -1,4 +1,4 @@
-"""Private object marker handoff. No rights grant and no publication path."""
+"""SDS marker release and separate native review records."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -50,7 +50,7 @@ def prepare(root, designs, evidence, destination, masters):
     if dest.exists() or dest.is_symlink():
         raise FileExistsError(dest)
     with TemporaryDirectory(dir=dest.parent) as tmp:
-        out = Path(tmp)/'private'
+        out = Path(tmp)/'review'
         write_package(root, designs, evidence, out, masters)
         if dest.exists() or dest.is_symlink():
             raise FileExistsError(dest)
@@ -63,7 +63,7 @@ def write_package(root, designs, evidence, destination, masters):
     source = Path(__file__).resolve().parents[1]
     catalog = json.loads((source/'public/js/fhwa-sign-releases.json').read_text())
     tx = compare(designs)
-    manifest = {'status':'QUARANTINE', 'nativeVerified':False, 'redistribution':False,
+    manifest = {'status':'CAD release · native checks pending', 'nativeVerified':False, 'redistribution':True,
                 'units':'in', 'base':[0, 0, 0], 'faces':{}}
     out = Path(destination)
     out.mkdir(mode=0o700)
@@ -110,8 +110,42 @@ def write_package(root, designs, evidence, destination, masters):
     attach(root, out, manifest, masters)
     assert len(list(out.glob('*.dwg'))) == 16
     shutil.copyfile(Path(__file__).with_name('SDSFACEAUDIT.lsp'), out/'SDSFACEAUDIT.lsp')
-    (out/'HOLD.json').write_text(json.dumps(manifest, indent=2)+'\n')
-    print('PRIVATE_DWG_CHECK', len(seen), sum(map(len,evidence.values())), 'QUARANTINE')
+    (out/'inspection.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    share_public(out, manifest)
+    print('SDS_DWG_CHECK', len(seen), sum(map(len,evidence.values())), 'NATIVE REVIEW PENDING')
+
+
+def share_public(out, manifest):
+    """Package only SDS-generated, unlettered geometry. No source scans or audit files."""
+    import base64
+    assert len(manifest['faces']) == 14
+    assert set(manifest['reviewSheets']) == {'tx-markers','fhwa-markers'}
+    rows = {}
+    rights = ('SDS geometry from nominal dimensions, released by project owner. '
+              'MUTCD 11th Edition section 1D.06. No logos, lettering, proprietary components or issuer CAD.')
+    for identity, row in manifest['faces'].items():
+        key = row['code'] + ('-'+str(int(row['panel'][0])) if row['code'].startswith('OM3-') else '')
+        assert key not in rows
+        rows[key] = dict(face=identity, **row)
+    rows.update(manifest['reviewSheets'])
+    assert len(rows) == 16
+    for key, row in rows.items():
+        assert len(row['checks']) == 4
+        for check in row['checks']:
+            _, _, count, units, origin, types, flags, styles = check['screen']
+            assert count == 2 and units == 1 and origin == [0,0,0] and not flags and not styles
+            assert set(types) == {'HATCH','LWPOLYLINE'} and types['HATCH'] == types['LWPOLYLINE']
+        raw = (out/row['file']).read_bytes()
+        assert raw.startswith(b'AC1018') and sha256(raw).hexdigest() == row['sha256']
+        assert all(r['screen'][1] == row['sha256'] for r in row['checks'] if r['stage'] == key)
+        row.update(file=key+'.dwg', nativeVerified=False, redistribution=True)
+        row['entities'] = row['checks'][0]['screen'][5]
+        row.pop('checks')
+        # Staging transfer of the public DWG bytes for the reviewed release commit.
+        for offset in range(0,len(raw),3072):
+            print('SDS_PUBLIC_MARKER', key, offset, base64.b64encode(raw[offset:offset+3072]).decode('ascii'))
+        print('SDS_PUBLIC_RECORD',key,json.dumps(row,separators=(',',':')))
+    print('SDS_PUBLIC_RIGHTS',rights)
 
 
 def main():
@@ -121,13 +155,13 @@ def main():
     from test_blocklab_catalog_parity_browser import serve_site, decode_dwg, screen_entities, sync_playwright
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--site-root', required=True, type=Path)
-    parser.add_argument('--quarantine', required=True, type=Path)
+    parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
-    dest = args.quarantine.resolve()
+    dest = args.output.resolve()
     repo = Path(__file__).resolve().parents[1]
     if (not __debug__ or os.getenv('CI') or dest.exists() or dest.is_relative_to(repo)
             or dest.is_relative_to(args.site_root.resolve()) or not dest.parent.is_dir()):
-        parser.error('Use normal Python outside CI with a new private directory outside the repository and site')
+        parser.error('Use normal Python outside CI with a new directory outside the repository and site')
     with serve_site(args.site_root, None) as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         try:
@@ -136,7 +170,7 @@ def main():
             compare(page, decode_dwg, screen_entities, dest)
         finally:
             browser.close()
-    if not (dest/'HOLD.json').exists():
+    if not (dest/'inspection.json').exists():
         raise RuntimeError('No complete review package')
 
 
