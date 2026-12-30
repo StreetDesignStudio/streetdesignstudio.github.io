@@ -1,0 +1,92 @@
+"""Compare two temporary AC1018 marker files in separate decoders.
+
+No output leaves the temporary directory. This does not provide native CAD proof.
+"""
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+from urllib.error import URLError
+from urllib.request import urlopen
+import zipfile
+
+# MIT, DomCR/ACadSharp. SHA-512 from NuGet's 3.8.67 catalog record.
+SOURCE = 'https://api.nuget.org/v3-flatcontainer/acadsharp/3.8.67/acadsharp.3.8.67.nupkg'
+HASH = '8MguiX9D9hgQtjLtVUjYvuuF8+ax8FB1NLW1pW/vuPbx375leyiZBoxy0glfiga7M6nbxAm2oLdYS+agFTc19Q=='
+
+
+def make_files(root, designs):
+    from marker_review import drawing
+    with urlopen(SOURCE, timeout=25) as response:
+        data = response.read(4194723)
+    assert len(data) == 4194722 and hashlib.sha512(data).digest() == base64.b64decode(HASH)
+    with zipfile.ZipFile(io.BytesIO(data)) as package:
+        (root/'ACadSharp.dll').write_bytes(package.read('lib/net8.0/ACadSharp.dll'))
+    shutil.copyfile(Path(__file__).with_name('MarkerColor.cs'), root/'Program.cs')
+    environment = dict(PATH=os.environ['PATH'], HOME=str(root), DOTNET_CLI_TELEMETRY_OPTOUT='1',
+                       DOTNET_NOLOGO='1', DOTNET_ROLL_FORWARD='Major')
+    sdk = subprocess.run(['dotnet', '--version'], cwd=root, env=environment, timeout=20,
+                         capture_output=True, text=True)
+    if sdk.returncode or not sdk.stdout.strip().split('.')[0].isdigit():
+        return False
+    major = int(sdk.stdout.strip().split('.')[0])
+    if major < 8:
+        return False
+    print('MARKER_SDK', major)
+    (root/'Probe.csproj').write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
+      <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net{major}.0</TargetFramework></PropertyGroup>
+      <ItemGroup><Reference Include="ACadSharp"><HintPath>ACadSharp.dll</HintPath></Reference></ItemGroup>
+    </Project>""")
+    (root/'NuGet.Config').write_text('<configuration><packageSources><clear /></packageSources></configuration>')
+    for code, design in designs.items():
+        (root/(code+'.dxf')).write_bytes(drawing(*design))
+    # Compile from a local pinned assembly only. No package hooks or online feeds.
+    for args in [['build', '--nologo', '-v:q'], [f'bin/Debug/net{major}.0/Probe.dll']]:
+        result = subprocess.run(['dotnet', *args], cwd=root, env=environment, timeout=75,
+                                capture_output=True, text=True)
+        print('MARKER_WRITER', result.returncode, result.stdout[:1300], result.stderr[:600])
+        if result.returncode:
+            return False
+    return True
+
+
+def compare(page, decode, screen):
+    import ezdxf
+    from marker_review import PANELS, inspect
+    designs = {code: design for _, _, code, *design in PANELS if design[4] == 7}
+    assert set(designs) == {'OM1-2', 'OM4-2'}
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        try:
+            if not make_files(root, designs):
+                print('AC1018_HELD writer failed. Neither candidate may be used.')
+                return
+        except (URLError, OSError, subprocess.TimeoutExpired) as error:
+            print('AC1018_HELD writer unavailable', type(error).__name__)
+            return
+        for code, design in designs.items():
+            raw = (root/(code+'.dwg')).read_bytes()
+            assert raw.startswith(b'AC1018')
+            row = dict(id=code, sha256=hashlib.sha256(raw).hexdigest())
+            for engine in ['ACadSharp', 'SDS']:
+                try:
+                    if engine == 'ACadSharp':
+                        doc = ezdxf.readfile(root/(code+'-reopen.dxf'))
+                    else:
+                        doc, _ = decode(page, raw)
+                    report = screen(doc, row, compact=True)
+                    face = list(doc.modelspace())[:2]
+                    colors = [[e.dxftype(), e.dxf.handle, e.dxf.color, e.dxf.get('true_color', None)] for e in face]
+                    print('AC1018_SCREEN', engine, json.dumps(report), json.dumps(colors))
+                    size = inspect(doc, report, *design)
+                    assert len(colors) == 2 and all(r[-1] == 0 for r in colors), 'explicit black lost'
+                    print('AC1018_GEOMETRY_HELD', code, engine, size, 'nativeVerified=false')
+                except Exception as error:
+                    import traceback
+                    print('AC1018_QUARANTINE', code, row['sha256'], engine, type(error).__name__,
+                          str(error)[:140], traceback.extract_tb(error.__traceback__)[-1].lineno)

@@ -2874,7 +2874,8 @@
         const pdf=discontinued?null:index.releases[key];
         const pages=discontinued?[]:code==='R10-20aP'?index.byTitle[title]||[]:index.destinations[key]?.[code]||[];
         const callout=discontinued?'':code==='R10-20aP'&&title.startsWith('MON')?
-          'Hold · size conflict. SHS sheet 2-347-2 gives 24 × 18 in. MUTCD Table 2B-1 gives 24 × 24 in for three lines.':index.callouts[code]||'';
+          'Hold · size conflict. SHS sheet 2-347-2 gives 24 × 18 in. MUTCD Table 2B-1 gives 24 × 24 in for three lines.':(index.callouts[code]||'')+
+          (['OM1-2','OM4-2'].includes(code)?' CAD hold · the AC1015 conversion loses explicit black on the panel fill and edge. Automatic foreground color can plot differently. Check both entities in the native host.':'');
         const description=index.markerNotes.pages[code];
         const dimensionGuide=description?index.markerNotes.url+'#page='+description:null;
         const layouts=selected?[selected]:variants.length?variants:[[code,null]];

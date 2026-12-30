@@ -805,6 +805,12 @@ try{
         })));
         assert.deepEqual(diamondNotes,[[397,'yellow reflectors on yellow',false],[398,'yellow reflectors on black',false],
           [407,'red reflectors on red',false],[408,'red reflectors on black',false]]);
+        for(const code of ['OM1-2','OM4-2']){
+          await input.fill(code);
+          await federal.click();
+          await project.locator('.df-federal a[href$="#page='+(code==='OM1-2'?398:408)+'"]').waitFor();
+          assert.match(await project.innerText('.df-federal'),/loses explicit black/);
+        }
         await input.fill('OM2-1V');
         await federal.click();
         await project.locator('.df-federal a[href$="#page=169"]').waitFor();
