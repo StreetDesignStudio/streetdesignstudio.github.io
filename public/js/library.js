@@ -5,6 +5,7 @@
   const $=s=>document.querySelector(s);
   const projectData=sourceRegister();
   let detailScript;
+  const signBrowse=['/signs/','/signs/cad/'].includes(path)&&!['legend','editor','import','palette','cart'].some(key=>params.get(key)==='1');
   if (['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
     if(path==='/engineering/')window.SDSProjectSources=projectData;
     if(path==='/engineering/'||path==='/agency/')document.addEventListener('DOMContentLoaded',standaloneDetails);
@@ -2240,7 +2241,6 @@
     });
     return detailScript;
   }
-  const signBrowse=['/signs/','/signs/cad/'].includes(path)&&!['legend','editor','import','palette','cart'].some(on);
   function installFinder(host,q,state){
     const node=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el};
     const link=(label,href)=>{
