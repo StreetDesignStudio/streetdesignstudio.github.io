@@ -1133,6 +1133,32 @@ try{
   assert(!JSON.stringify(colorado).includes('TxDOT Dallas'));
   await project.selectOption('#state','TX');
   assert.equal((await readReport()).history.length,0);
+  for(const [check,city,issuer,date,method] of [
+    ['OR07','portland','ODOT','2026-01-01','Oregon shift'],
+    ['FL07','orlando','FDOT District 5','2026-07-01','Florida merge']
+  ]){
+    const oregon=check==='OR07';
+    await project.goto('https://sds.test/engineering/?'+new URLSearchParams({check,city,issuer,date}));
+    await project.selectOption('#method',method);
+    await project.click('#compute');
+    assert.match(await project.innerText('#result'),/Confirm/);
+    await project.check('#applies');
+    await project.click('#compute');
+    assert.match(await project.innerText('#result'),oregon?/125 ft[\s\S]*cones · 5/:/320 ft/);
+    await project.fill(oregon?'#x2':'#x0',oregon?'4':'43');
+    assert.equal(await project.innerText('#result'),'');
+    await project.click('#compute');
+    assert.match(await project.innerText('#result'),/Withheld/);
+    await project.fill(oregon?'#x2':'#x0',oregon?'3':'45');
+    await project.click('#compute');
+    assert.match(await project.innerText('#result'),oregon?/125 ft/:/540 ft/);
+    await project.selectOption('#issuer','Unconfirmed');
+    assert.equal(await project.innerText('#result'),'');
+    await project.selectOption('#method',method);
+    await project.check('#applies');
+    await project.click('#compute');
+    assert.match(await project.innerText('#result'),/Withheld/);
+  }
   // Rendered outputs must be scoped to the selected issuer, market and date.
   await project.goto('https://sds.test/engineering/?check=TX02');
   for(const [date,key] of [['2026-01-17','revision-2.pdf'],['2026-01-18','2025_tmutcd.pdf'],['2026-11-17','2025_tmutcd.pdf'],['2026-11-18','tmutcd-revision-1-2026-10-12.pdf']]){

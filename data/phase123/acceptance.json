@@ -1170,7 +1170,16 @@
     },
     "OR07": {
       "criterion": "Reject California taper results and verify locally supported methods.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "method": {
+        "book": "https://oregon.gov/odot/Engineering/Docs_TrafficEng/OTTCH-2026.pdf",
+        "source": "https://oregon.gov/odot/engineering/pages/ottch.aspx",
+        "start": "2026-01-01",
+        "page": 15,
+        "table": "2-3",
+        "days": 3,
+        "review": "Short uncomplicated work only. Verify the actual TCP, site conditions and contract."
+      }
     },
     "OR08": {
       "criterion": "Match a dated TriMet location with owner, geometry and allowed export.",
@@ -1375,7 +1384,12 @@
           "FTP-415-25",
           "FTP-415A-25"
         ],
-        "open": "Compare prior numbering, notes and current handed labels independently. Never merge a DXF or SGN package by designation alone. Check every dimension, artwork, exception, effective date, license and native file."
+        "open": "Compare prior numbering, notes and current handed labels independently. Never merge a DXF or SGN package by designation alone. Check every dimension, artwork, exception, effective date, license and native file.",
+        "lettings": [
+          "2026-07-01",
+          "2027-06-30",
+          "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/bulletin/rdb25-02.pdf?sfvrsn=e6eba9b5_1"
+        ]
       }
     },
     "FL05": {
@@ -1398,7 +1412,17 @@
     },
     "FL07": {
       "criterion": "Suppress CA timing and taper defaults. Test the adopted Florida method at both boundaries before enabling.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "method": {
+        "quick": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/102-600-quickguide.pdf?sfvrsn=3d453f26_1",
+        "source": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/102-600.pdf?sfvrsn=b539f647_1",
+        "bulletins": [
+          "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/bulletin/rdb26-03.pdf?sfvrsn=d04da2c5_1",
+          "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/bulletin/rdb25-02.pdf?sfvrsn=e6eba9b5_1"
+        ],
+        "table": 2,
+        "scope": "FY 2026–27 contract letting. Work zone speed and listed offset examples. Whole feet rounded up shown separately."
+      }
     },
     "FL08": {
       "criterion": "Separate [FDOT GIS], LYNX and HART. Confirm one stop per operator and export rights.",
