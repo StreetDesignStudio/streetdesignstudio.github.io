@@ -134,6 +134,13 @@ def measure_source():
                     curves = [round(abs(a[-1]-a[1]), 3) for a in items if a[0] == 'c']
                     panels.append([list(map(round, rect)), [round(x, 3) for x in fill],
                                    lengths[:8], curves[:8]])
+                if i == 4:
+                    print('TX_MARKER_DIMENSIONS', [(round(x), round(y), word) for x, y, _, _, word, *_ in sheet.get_text('words')
+                                                   if word.replace('.', '').isdigit() or word.startswith('OM2-')])
+                    for shape in sheet.get_drawings():
+                        rect = shape['rect']
+                        if rect.y0 > 510 and rect.y1 < 680 and len(shape['items']) <= 3:
+                            print('TX_MARKER_LEADER', list(map(round, rect)))
                 if i in [3, 7]:
                     # Dimensions control. Compare printed proportions only as diagnostics.
                     assert '18' in sheet.get_text().split() and '1.5' in sheet.get_text().split()

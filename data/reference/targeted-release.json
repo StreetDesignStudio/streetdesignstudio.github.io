@@ -24,19 +24,19 @@
     },
     "public/js/issuer-drawings.js": {
       "before": "521fa8e7b274414e0e15c480ce562a93281cc9c8e0ff033cdbc406eecf464969",
-      "after": "4a7fd67647b8c0dccaeeb46679adbc43d50d3fa948ecf9653de07ecdce58cb4d"
+      "after": "bd9a27c8dd1ef18be32ea3b4d98ef66d0e5522b86b9c1d52d3e11c7da8a94b10"
     },
     "public/js/library.js": {
       "before": "b11928d457bbeff64f7ed493aaa1c2ae7e31b542bf3cee6537e9fba363d6428e",
-      "after": "bec2e3bbffd0ca5d2522741f3537faf5fb26f16607a1fa46c0da3326c886fcb7"
+      "after": "435dd289c438c3898f766c9ee22687afcbed9ff10f8962a8dcecf9904548b239"
     },
     "public/engineering/index.html": {
       "before": "af411d15194a6582a6c93124abad01471a156397ee9e4cf122d1805bc07663ed",
-      "after": "8ec665461c4cb1667dc1a7d953bb9616a5ee607e47590636ba489ce95edb779a"
+      "after": "dbd0f5821e4daf64224cc835656e207074fc5900ab0c2b529195ada3797623e5"
     },
     "data/reference/federal-page-patches.json": {
       "before": null,
-      "after": "6a658846e0c4a3d02a190b8944b8bc73f82d751c1cac0f26abecf15f89d3f29b"
+      "after": "b395079f8cbffdea04b71055972fd5ade2f90bfdf0b85b9cf2e9b9e5a8e484b3"
     },
     "pipeline/test_library_shell.mjs": {
       "before": "fe674cdf0c41b3f0868dd0cece16e51609f98bfd6f09b141d318e6c1a55c1866",
@@ -52,12 +52,16 @@
     },
     "data/phase123/acceptance.json": {
       "before": "29742da9adf5bbf0e60d158886f0bacd8cba7a13cdb71561bd1898c2cdfd916c",
-      "after": "471dc7e4e8987140c49713df95d24cc190f27f10108a274593f51be3f9401b7f"
+      "after": "5a0a031277797116d8a6a5980ffd482d0dcac65b631c3ae5f39f91aba9cc91f5"
+    },
+    "pipeline/marker_review.py": {
+      "before": "64d7ad9adca3c2a6129a47265033efa699025802d4c4ef33c9150a313f171d6c",
+      "after": "9c3f83587fc48044f6caf9d7ae0a9ae7b436611143221d0685e61321ffa7b1e8"
     },
     "data/reference/targeted-release.json": {
       "before": "9c12000a14ef23f57b21b0c0becc6aaeaee6b293eca6431e3cb8520453292af9",
       "after": "$manifest"
     }
   },
-  "checksum": "297139006816218d71640ac6b30dd8072dce58c5e709ea5c94106a83fcd1e9e9"
+  "checksum": "6c9cfd629acf3d64935389f18bfb52dc2d8c1a16a8dbf6e8c5338846571aa99c"
 }

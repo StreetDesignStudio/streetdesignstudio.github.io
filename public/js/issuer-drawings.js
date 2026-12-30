@@ -1468,7 +1468,9 @@
         const diamond=r.title.endsWith('diamond');
         return {agency:'TxDOT',category:'Sign drawing',...r,page,edition:'SHSD · September 2026',
           sourceUrl:texas.index,url:texas.sections['10']+'#page='+page,
-          keywords:r.variants||[],detail:'Printed sheet '+r.sheet+' · '+r.detail+' · '+r.sizes.join(' or ')+' in'+(diamond?' (side lengths)':''),
+          sourceLinks:r.code.startsWith('OM')?[{label:'Texas MUTCD §2C.70',url:'https://www.txdot.gov/content/dam/docs/division/trf/tmutcd/part-2c.pdf#page=64'}]:[],
+          keywords:r.variants||[],detail:'Printed sheet '+r.sheet+' · '+r.detail+' · '+r.sizes.join(' or ')+' in'+(diamond?' (side lengths)':'')+
+          (diamond?' · §2C.70 minimum 18 in per side. No border.':r.code.startsWith('OM2-')?' · §2C.70 minimum 6 × 12 in. No border.':''),
           warning:'Drawings may not be to scale. Do not photocopy for manufacturing.'};
       });
       return local.concat(panels,texas.rows.filter(r=>!r[2].startsWith('10-')).map(([code,title,sheet])=>{
