@@ -32,7 +32,7 @@ try{
   await page.route('**/*',route=>{
     if(route.request().url()===dictionary)return ddot(route);
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/fhwa-sizes.json'||url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/fhwa-sizes.json'||url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/florida-special-signs.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -795,6 +795,13 @@ try{
     assert(!new URL(project.url()).searchParams.has('detailType'));
     assert(await project.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await project.selectOption('#detail-area','FL');
+    for(const [code,page,title] of [['FTP-73-06',9,'Vending machines'],['FTP-415A-25',10,'Evacuation route'],['FTP-69-06',22,'No pedestrians']]){
+      await input.fill(code);
+      const entry=project.locator('.df-result[data-area=FL]').filter({has:project.locator('.df-main[href*="700-102ee.pdf"][href$="#page='+page+'"]')}).first();
+      await entry.waitFor();
+      assert((await entry.innerText()).includes(title));
+      assert.match(await entry.innerText(),page===22?/Deleted by the crosswalk/:/Dimensions corrected August 20, 2026/);
+    }
     await input.fill('FTP-005A-25');
     await project.locator('.df-result summary').first().click();
     assert.match(await project.locator('.df-result details').first().innerText(),/Standard Safety Belt - FTP-005A-25-pdf[.]pdf/);

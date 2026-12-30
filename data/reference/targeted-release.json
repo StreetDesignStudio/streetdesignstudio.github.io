@@ -1,45 +1,63 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "e1f501ee091ca64c87032f6819785a1e1fe0ca4d",
-  "purpose": "Keep project evidence within the selected location, issuer and date and clear stale calculations.",
+  "baseline_commit": "9bf42714f062916015841db2403ba464886c8cff",
+  "purpose": "Open the corrected Florida special sign drawings by current or former designation.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/florida-special-signs.json",
+        "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/calculation-scope-patches.json"
+      "source": "data/reference/florida-special-patches.json"
     }
   ],
   "changes": {
-    "public/engineering/index.html": {
-      "before": "e8cc3345d00d94c9c8c625543f904d5a6cd8f99281ed09eb24ba7446e59d81de",
-      "after": "072f9b094adfbc913de3c43b801df6f2ca1ab58b82ec83ac1c7cb573f49d0b42"
-    },
-    "data/reference/calculation-scope-patches.json": {
+    "public/js/florida-special-signs.json": {
       "before": null,
-      "after": "7e3d17fd95404f4d2e923fc7ab357e7f203f0baf2485916e9d9fef37a5fda23a"
+      "after": "0fdf217798d44066ab426130293207b00017a17b498cc33c7e3567485ca5f709"
+    },
+    "public/js/issuer-drawings.js": {
+      "before": "369deea3ebc61123be577871017c449666f3d44eec11f9fe2f3f43d50ed5b44e",
+      "after": "9434ce67de8792e4b31e09fefcf9f90b6cf45fd28506066b8fc8843d3d0bf57e"
     },
     "public/js/library.js": {
-      "before": "070b192b35891d4091b6bbd08cb289ba01af0e903f0d383a850e10deb7f8d6ef",
-      "after": "176e39a1cb059f4278bc23eff5b7471f9d347d99b3610625316167b4fc9621a7"
+      "before": "176e39a1cb059f4278bc23eff5b7471f9d347d99b3610625316167b4fc9621a7",
+      "after": "29c3498885e3edd83c66325eea71c150c953570bbbaeb2a93fe092ec6ada9a46"
+    },
+    "public/engineering/index.html": {
+      "before": "072f9b094adfbc913de3c43b801df6f2ca1ab58b82ec83ac1c7cb573f49d0b42",
+      "after": "484afd15afacd1e4eef9ab468d0bed41187056e24edd36309d7e7e1733cc47b9"
+    },
+    "data/reference/florida-special-patches.json": {
+      "before": null,
+      "after": "01921deecd3ba6ae4add3c6ef056537d8086d90a9fdad01f7ea82a0202fc8ceb"
+    },
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "bb6aa366b0822d2f60bb0b28bb841ac78bde1a1fc284d707d040703c14a0d3dc",
+      "after": "9a26729dc1c5e4853478956fa5ecd946b82a8dc40408da866582578ba2f9d0dd"
+    },
+    "pipeline/florida_special_review.py": {
+      "before": null,
+      "after": "f9959206eddb58709d9c912709fd9aecc8a186dd4990dda4f289c2cae85e0f08"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "b25b714740cb299603b52d5c93e4c18ae03fc688743deb30c09c11d3e6821cb6",
-      "after": "2055e050b46e6169724186f224dcded9ada037667a73c5b75a3cc21f5fda11ca"
+      "before": "2055e050b46e6169724186f224dcded9ada037667a73c5b75a3cc21f5fda11ca",
+      "after": "df263a71624b3fc0291a82784394721f36b92abe7b94973005fb872f7744ccfb"
     },
     "data/phase123/acceptance.json": {
-      "before": "78e53ba5e7d71d68e20bbce410ecf497f894edf1aaded896fd0f676f4746b5b9",
-      "after": "c37705659ed69d6560e867664f8ecca67fe66da2d07e375d1d6b53c12339d5c7"
+      "before": "c37705659ed69d6560e867664f8ecca67fe66da2d07e375d1d6b53c12339d5c7",
+      "after": "4e62138585e86405084150e74a7eac38e70aef9096f1b1fcf8bc545dd34b843d"
     },
     "data/reference/targeted-release.json": {
-      "before": "5c899c1a404a87b6e739f3ea461c921ba68197b01afcb3c8a5d25f9b48a0a15c",
+      "before": "0fe3d4b01ab2c19081cc5b5cf83a7b8c0f0ee1e2406d8a132202b32cfbaf2c74",
       "after": "$manifest"
     }
   },
-  "checksum": "e51994662ac863be521789d7c6aa4147054659e3becdf5b235462ce4e477e306"
+  "checksum": "444967dc32da1a45c74516bfaacd6c772e745039332d2f3af9c85fcb3c327f44"
 }
