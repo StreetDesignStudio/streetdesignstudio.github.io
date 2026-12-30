@@ -18,8 +18,8 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=9434ce67de87"></script>
-<script src="/js/calculations.js"></script>
+<script src="/js/issuer-drawings.js?v=8070b87c147c"></script>
+<script src="/js/calculations.js?v=e1daaa12e975"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
 <body><header class="header" data-section-identity="Engineering"><a href="/">Street Design Studio</a></header>
@@ -318,6 +318,26 @@ async function evaluateCriterion(id){
   const rejected=['Taper','Pedestrian timing','Sight distance','Sacramento widths'].filter(m=>calc(s,m,[35,12],'2026-01-18',offices(s)[0][1],stateRoad[s])===null);
   if(s!=='CA')ok(rejected.length===4,'Out-of-area rule enabled');note({unavailable:rejected});
   if(s==='CA'){note([35,37,40,45].map(n=>({mph:n,offsetFt:12,mergeFt:calc(s,'Taper',[n,12],'2026-01-18','Los Angeles','Caltrans')?.merge??'withheld'})));item.remaining='Check method-specific exceptions, local amendments and independent timing and sight-distance examples.'}
+  if(s==='OR'||s==='FL'){
+   const or=s==='OR',issuer=or?'ODOT':'FDOT District 5',city=or?'Portland':'Orlando';
+   const method=or?'Oregon merge':'Florida merge',start=or?'2026-01-01':'2026-07-01';
+   const calcAt=(speed,width=12,days=3,who=issuer,date=start,m=method)=>calc(s,m,or?[speed,width,days]:[speed,width],date,city,who);
+   ok(calcAt(35,12,3,'City')===null&&calcAt(35,12,3,issuer,or?'2025-12-31':'2026-06-30')===null,'Jurisdiction or edition leaked');
+   ok([37,41,42,43,44].every(speed=>calcAt(speed)===null),'Unlisted speed used');
+   const samples=[35,40,45].map(n=>calcAt(n));note({method,issuer,start,samples});
+   if(or){
+    ok(samples.map(v=>v.minimumFeet).join()==='245,320,540'&&samples.map(v=>v.cones).join()==='8,9,13','Oregon merge table');
+    ok(calcAt(35,12,3,issuer,start,'Oregon shift').minimumFeet===125,'Oregon shift');
+    ok(calcAt(35,10,3,issuer,start,'Oregon shoulder').minimumFeet===70&&!calcAt(35,12,3,issuer,start,'Oregon shoulder'),'Shoulder width');
+    ok(!calcAt(45,10,3.01)&&!calcAt(45,10,0)&&!calcAt(35,13),'Oregon scope exceeded');
+    accept('ODOT short-duration merge, shift and shoulder examples match Table 2-3. The California taper, unsupported widths and longer work are withheld.');
+   }else{
+    ok(samples.map(v=>v.formulaFeet).join()==='245,320,540','FDOT Table 2 transition');
+    ok(calcAt(40,12,3,issuer,start,'Florida shift').formulaFeet===160&&calcAt(45,12,3,issuer,start,'Florida shoulder').formulaFeet===180,'FDOT shift and shoulder factors');
+    ok(calcAt(45,12,3,issuer,'2027-06-30')&&!calcAt(45,12,3,issuer,'2027-07-01')&&!calcAt(45,0),'FDOT letting applicability');
+    accept('The FDOT formulas switch at the listed 40 and 45 mph boundaries. The letting window, offset examples and local issuer are checked. California timing and taper rules remain unavailable.');
+   }
+  }
   if(s==='TX'||s==='CO'){
    const changes=await checkReset(s);note({clearedAfter:changes});
    if(s==='TX'){
@@ -788,6 +808,7 @@ function calc(s,method,x,date,city,issuer){
   ok(date&&x.every(n=>n>0),'Enter date and positive widths.');
   return {lane:x[0]>=11?'Meets 11 ft minimum':'City Traffic Engineer approval needed',bike:x[1]===6?'6 ft as specified':'Review variance from 6 ft',asphalt:x[2]>=3?'At least 3 ft':'Below 3 ft',scope:'§15.6.7 · plates 15-5 through 15-8 only. Verify adopted amendments.'}
  }
+ if(s==='OR'||s==='FL')return c.regionalTaper(s,issuer,date,method,x);
  if(s!=='CA'||date<'2026-01-18'||issuer!=='Caltrans')return null;
  if(method==='Taper'&&x[1]>=1&&x[1]<=48)return c.workZone(...x);
  if(method==='Pedestrian timing')return c.pedestrian(...x);
@@ -797,10 +818,29 @@ function calc(s,method,x,date,city,issuer){
 function calculations(){
  const config={'Slope geometry':[['Rise · in',6],['Slope · %',7.5]]};
  if(state==='CA')Object.assign(config,{Taper:[['Speed · mph',35],['Offset · ft',12]],'Pedestrian timing':[['Distance · ft',60],['Walk · s',7],['Speed · ft/s',3.5],['Buffer · s',2],['Offset · ft',6]],'Sight distance':[['Speed · mph',35]],'Sacramento widths':[['Lane · ft',11],['Bike lane · ft',6],['Asphalt · ft',3]]});
- $('stage').innerHTML='<p>'+(state==='CA'?'CA MUTCD 2026 · Tables 6B-2 through 6B-4, 6K-101(CA) and §4I.06. Select Caltrans and an applicable date. For Sacramento §15.6.7 choose Sacramento and City.':state==='CO'?'Check the posted sign and loading use. No passenger or freight duration or taper is assumed. Slope is geometric only.':state==='TX'?'Choose the applicable Texas edition for local rules. A change of date or issuer clears the calculation. Slope is geometric only.':'Local rules are withheld pending adoption and method checks. Slope conversion is independent of jurisdiction.')+'</p>'+sel('method','Method',Object.keys(config))+'<div id="fields"></div>'+btn('compute','Calculate');
- const build=()=>{$('fields').innerHTML=row(...config[v('method')].map(([t,n],i)=>field('x'+i,t,n)))};
+ const or=state==='OR',fl=state==='FL';
+ if(or)for(const name of ['Oregon merge','Oregon shift','Oregon shoulder']){
+  config[name]=[['Posted or statutory speed · mph',35],[name.endsWith('shoulder')?'Shoulder width · ft':'Lane width · ft',name.endsWith('shoulder')?10:12],['Continuous days',1]];
+ }
+ if(fl)for(const name of ['Florida merge','Florida shift','Florida shoulder'])config[name]=[['Work zone speed · mph',40],['Offset · ft',12]];
+ const note=or?'OTTCH 2026 · Table 2-3. For uncomplicated Oregon public road work lasting up to three days. Select ODOT and a project date from January 1, 2026.':
+  fl?'FDOT 102 Series · Table 2. Select FDOT District 5 or 7 and use the project letting date for FY 2026–27.':'';
+ const guides=or?[['Taper lengths and cones · printed p. 15','https://oregon.gov/odot/Engineering/Docs_TrafficEng/OTTCH-2026.pdf#page=22'],['Handbook scope','https://oregon.gov/odot/engineering/pages/ottch.aspx']]:
+  fl?[['Table 2 · quick reference','https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/102-600-quickguide.pdf?sfvrsn=3d453f26_1'],['Index 102-600','https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/102-600.pdf?sfvrsn=b539f647_1'],['Letting dates','https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/bulletin/rdb25-02.pdf?sfvrsn=e6eba9b5_1']]:[];
+ $('stage').innerHTML='<p>'+(note|| (state==='CA'?'CA MUTCD 2026 · Tables 6B-2 through 6B-4, 6K-101(CA) and §4I.06. Select Caltrans and an applicable date. For Sacramento §15.6.7 choose Sacramento and City.':state==='CO'?'Check the posted sign and loading use. No passenger or freight duration or taper is assumed. Slope is geometric only.':state==='TX'?'Choose the applicable Texas edition for local rules. A change of date or issuer clears the calculation. Slope is geometric only.':'Local rules are withheld pending adoption and method checks. Slope conversion is independent of jurisdiction.'))+'</p>'+sel('method','Method',Object.keys(config))+'<div id="fields"></div>'+btn('compute','Calculate');
+ if(guides.length){
+  const links=document.createElement('p');
+  links.innerHTML=guides.map(([label,url])=>href(url,label)).join(' · ');
+  $('method').closest('label').before(links);
+ }
+ const build=()=>{
+  const method=v('method'),regional=(or||fl)&&method!=='Slope geometry';
+  $('fields').innerHTML=row(...config[method].map(([t,n],i)=>field('x'+i,t,n)))+(regional?
+   '<label><input type="checkbox" id="applies"> '+(or?'Uncomplicated public road work covered by this handbook.':'The project date is the letting date and the contract uses this table without an override.')+'</label>':'');
+  invalidate();
+ };
  $('method').onchange=build;build();
- action('compute',()=>{const method=v('method'),inputs=config[method].map((_,i)=>num('x'+i));ok(inputs.every(Number.isFinite),'Complete each input.');const answer=calc(state,method,inputs,v('date'),market[1],v('issuer'));ok(answer,'Withheld · verify issuer, date and method range. Speed must be a listed 5 mph value from 20 to 75.');log(method,{inputs,answer},version);result(Object.entries(answer).map(([k,n])=>k+' · '+(typeof n==='number'?fmt(n)+(method==='Taper'?' ft':method==='Pedestrian timing'?' s':''):n)).join('\n'))})
+ action('compute',()=>{const method=v('method'),inputs=config[method].map((_,i)=>num('x'+i));ok(inputs.every(Number.isFinite),'Complete each input.');if($('applies'))ok($('applies').checked,'Confirm the scope of this table before calculating.');const answer=calc(state,method,inputs,v('date'),market[1],v('issuer'));ok(answer,or?'Withheld · select ODOT, dates from January 2026, up to three continuous days, speeds 20–70 by 5 mph, lanes 10–12 ft or 10 ft shoulder.':fl?'Withheld · confirm FDOT, July 2026 through June 2027 letting, 25–70 mph in 5 mph steps and an offset of 4, 5, 8, 10 or 12 ft.':'Withheld · verify issuer, date and method range. Speed must be a listed 5 mph value from 20 to 75.');log(method,{inputs,answer},version);result(Object.entries(answer).map(([k,n])=>(({minimumFeet:'Minimum',formulaFeet:'Formula',wholeFeetUp:'Whole feet up'})[k]||k)+' · '+(typeof n==='number'?fmt(n)+(k.endsWith('Feet')&&k!=='runFeet'?' ft':method==='Taper'?' ft':method==='Pedestrian timing'?' s':''):n)).join('\n'))})
 }
 // GTFS text is processed locally. Never infer a surveyed coordinate from an advisory.
 

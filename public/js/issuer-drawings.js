@@ -1286,13 +1286,13 @@
     const caption=s=>s.toLowerCase().replace('pedistrian','pedestrian')
       .replace(/\b(?:mph|ev|fm|am|pm|xx|us|hov|i|ftp|ttc)\b/g,v=>v.toUpperCase())
       .replace(/^./,v=>v.toUpperCase());
-    const base={agency:'FDOT',edition:'FY 2026–27 · Index 700-102',sourceUrl:book.index};
+    const base={agency:'FDOT',edition:'FY 2026–27 · Index 700-102 · lettings July 1, 2026 through June 30, 2027',sourceUrl:book.index};
     const rows=Object.entries(book.sheets).map(([code,page])=>{
       const [old,,desc,ref]=entries.get(code)||[];
       const previousCode=old&&old!=='NEW'?old:undefined;
       const title=titles[code]||caption(desc.split(' (FTP-')[0]);
       const dims=book.sizes[code],corrected=book.corrected.includes(code);
-      const sourceLinks=[{label:'Index instructions',url:book.instructions}];
+      const sourceLinks=[{label:'Index instructions',url:book.instructions},{label:'Letting dates · RDB 25-02',url:'https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/bulletin/rdb25-02.pdf?sfvrsn=e6eba9b5_1'}];
       if(ref)sourceLinks.unshift({label:'Crosswalk · p. '+ref,url:pageLink(ref)});
       if(corrected)sourceLinks.unshift({label:'August 20 correction',url:book.errata});
       return {...base,code,title,previousCode,page,sheet:'700-102 · '+page,url:pageLink(page),

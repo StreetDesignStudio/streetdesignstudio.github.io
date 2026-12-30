@@ -1025,6 +1025,8 @@ def run(base, chrome, check_every_geometry=False):
                         verify_texas_sheets()
                         from florida_special_review import verify_florida_special
                         verify_florida_special()
+                        from taper_sources import verify_taper_pages
+                        verify_taper_pages()
                         from marker_review import compare_stripes
                         compare_stripes()
                         from tempe_review import review_tempe

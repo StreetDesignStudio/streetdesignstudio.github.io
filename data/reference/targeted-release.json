@@ -1,63 +1,63 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "9bf42714f062916015841db2403ba464886c8cff",
-  "purpose": "Open the corrected Florida special sign drawings by current or former designation.",
+  "baseline_commit": "9dcffaea0adb884860f95f5c335551c4c46cb410",
+  "purpose": "Check Oregon and Florida work-zone tapers within their scope and show Florida sign letting dates.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/florida-special-signs.json",
+        "public/js/calculations.js",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/florida-special-patches.json"
+      "source": "data/reference/issuer-taper-patches.json"
     }
   ],
   "changes": {
-    "public/js/florida-special-signs.json": {
-      "before": null,
-      "after": "0fdf217798d44066ab426130293207b00017a17b498cc33c7e3567485ca5f709"
+    "public/js/calculations.js": {
+      "before": "ef7cf729fc1b3e683578fb8b03f94ecffa11a7b019c6bfc031b3d2f5cad3bd55",
+      "after": "e1daaa12e9755bf3850803cb40651044c04bca663f0573e6e4d63d1160e4934e"
     },
     "public/js/issuer-drawings.js": {
-      "before": "369deea3ebc61123be577871017c449666f3d44eec11f9fe2f3f43d50ed5b44e",
-      "after": "9434ce67de8792e4b31e09fefcf9f90b6cf45fd28506066b8fc8843d3d0bf57e"
+      "before": "9434ce67de8792e4b31e09fefcf9f90b6cf45fd28506066b8fc8843d3d0bf57e",
+      "after": "8070b87c147cfc563a2a281749b8010bda658e3a5c594eacaced7f9432158e69"
     },
     "public/js/library.js": {
-      "before": "176e39a1cb059f4278bc23eff5b7471f9d347d99b3610625316167b4fc9621a7",
-      "after": "29c3498885e3edd83c66325eea71c150c953570bbbaeb2a93fe092ec6ada9a46"
+      "before": "29c3498885e3edd83c66325eea71c150c953570bbbaeb2a93fe092ec6ada9a46",
+      "after": "da8aa0a8f3a329abce1827067e91439d3958c5290ac19e6ba646928c283eacd8"
     },
     "public/engineering/index.html": {
-      "before": "072f9b094adfbc913de3c43b801df6f2ca1ab58b82ec83ac1c7cb573f49d0b42",
-      "after": "484afd15afacd1e4eef9ab468d0bed41187056e24edd36309d7e7e1733cc47b9"
+      "before": "484afd15afacd1e4eef9ab468d0bed41187056e24edd36309d7e7e1733cc47b9",
+      "after": "964373d0a14ab9e3e86b644da7b94375c213e1820be8a1d742359f62d5478c27"
     },
-    "data/reference/florida-special-patches.json": {
+    "data/reference/issuer-taper-patches.json": {
       "before": null,
-      "after": "01921deecd3ba6ae4add3c6ef056537d8086d90a9fdad01f7ea82a0202fc8ceb"
+      "after": "8a9e8465710d74a7ba7fdec0e6321da99849e7dd4fd640ef3f7f822af5eb8fe3"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "bb6aa366b0822d2f60bb0b28bb841ac78bde1a1fc284d707d040703c14a0d3dc",
-      "after": "9a26729dc1c5e4853478956fa5ecd946b82a8dc40408da866582578ba2f9d0dd"
+      "before": "9a26729dc1c5e4853478956fa5ecd946b82a8dc40408da866582578ba2f9d0dd",
+      "after": "1cd9aa2a95b1cc8673e55c76039b47a5220704b95db2ba71823a113867a3ebed"
     },
-    "pipeline/florida_special_review.py": {
+    "pipeline/taper_sources.py": {
       "before": null,
-      "after": "f9959206eddb58709d9c912709fd9aecc8a186dd4990dda4f289c2cae85e0f08"
+      "after": "c04015ed61ef6638617aa9adcb8f8ad1ef40b8229c2dec83d3bb289836bd915b"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "2055e050b46e6169724186f224dcded9ada037667a73c5b75a3cc21f5fda11ca",
-      "after": "df263a71624b3fc0291a82784394721f36b92abe7b94973005fb872f7744ccfb"
+      "before": "df263a71624b3fc0291a82784394721f36b92abe7b94973005fb872f7744ccfb",
+      "after": "4e594ba5dca7482b95e2a254fe2807eb8b9cef8a73258ec7427e7f36fa14a3b3"
     },
     "data/phase123/acceptance.json": {
-      "before": "c37705659ed69d6560e867664f8ecca67fe66da2d07e375d1d6b53c12339d5c7",
-      "after": "4e62138585e86405084150e74a7eac38e70aef9096f1b1fcf8bc545dd34b843d"
+      "before": "4e62138585e86405084150e74a7eac38e70aef9096f1b1fcf8bc545dd34b843d",
+      "after": "676751c9b7d3dc4b8ef1e73409078826ad5c58487b6daf10a8bb08d220bf4562"
     },
     "data/reference/targeted-release.json": {
-      "before": "0fe3d4b01ab2c19081cc5b5cf83a7b8c0f0ee1e2406d8a132202b32cfbaf2c74",
+      "before": "8ecae792a04c39816f9e09a47bc9fec23674df0bba4d61e13e755ba30098a2d4",
       "after": "$manifest"
     }
   },
-  "checksum": "444967dc32da1a45c74516bfaacd6c772e745039332d2f3af9c85fcb3c327f44"
+  "checksum": "20904726cd56a7faa383aef8d2d07cc5c39334cb91e6b99d1da9bda5e0e89920"
 }
