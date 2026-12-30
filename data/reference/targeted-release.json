@@ -1,12 +1,13 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "9dcffaea0adb884860f95f5c335551c4c46cb410",
-  "purpose": "Check Oregon and Florida work-zone tapers within their scope and show Florida sign letting dates.",
+  "baseline_commit": "4eb926be03818e312a7a8888e575cfa5f4102d35",
+  "purpose": "Index WSDOT typical traffic control drawings and check TC102 shoulder lengths.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/wsdot-work-zones.json",
         "public/js/calculations.js",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
@@ -14,50 +15,58 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/issuer-taper-patches.json"
+      "source": "data/reference/wsdot-typical-patches.json"
     }
   ],
   "changes": {
+    "public/js/wsdot-work-zones.json": {
+      "before": null,
+      "after": "244bc346da9e6637115f3694cb7c50f174c75697060c902f9f0133500bd613e3"
+    },
     "public/js/calculations.js": {
-      "before": "ef7cf729fc1b3e683578fb8b03f94ecffa11a7b019c6bfc031b3d2f5cad3bd55",
-      "after": "e1daaa12e9755bf3850803cb40651044c04bca663f0573e6e4d63d1160e4934e"
+      "before": "e1daaa12e9755bf3850803cb40651044c04bca663f0573e6e4d63d1160e4934e",
+      "after": "9b073b9b9c798370829f4b3c7bd387a34952541b5f692847fed3fc9ab0bdb5af"
     },
     "public/js/issuer-drawings.js": {
-      "before": "9434ce67de8792e4b31e09fefcf9f90b6cf45fd28506066b8fc8843d3d0bf57e",
-      "after": "8070b87c147cfc563a2a281749b8010bda658e3a5c594eacaced7f9432158e69"
+      "before": "8070b87c147cfc563a2a281749b8010bda658e3a5c594eacaced7f9432158e69",
+      "after": "d2dc842b17ac26c9a4fe1186d8be8ce3220d5356d9c0a837d632fcbe7e443d4b"
     },
     "public/js/library.js": {
-      "before": "29c3498885e3edd83c66325eea71c150c953570bbbaeb2a93fe092ec6ada9a46",
-      "after": "da8aa0a8f3a329abce1827067e91439d3958c5290ac19e6ba646928c283eacd8"
+      "before": "da8aa0a8f3a329abce1827067e91439d3958c5290ac19e6ba646928c283eacd8",
+      "after": "97bd16a5722f33365ea4be08cf7b4034d068c5fa59352b6567c083cb8dd0e319"
     },
     "public/engineering/index.html": {
-      "before": "484afd15afacd1e4eef9ab468d0bed41187056e24edd36309d7e7e1733cc47b9",
-      "after": "964373d0a14ab9e3e86b644da7b94375c213e1820be8a1d742359f62d5478c27"
+      "before": "964373d0a14ab9e3e86b644da7b94375c213e1820be8a1d742359f62d5478c27",
+      "after": "fced7d443c85039eb981507f0d019ff9ada4970e8d85805a17e5a4f46300094e"
     },
-    "data/reference/issuer-taper-patches.json": {
+    "data/reference/wsdot-typical-patches.json": {
       "before": null,
-      "after": "8a9e8465710d74a7ba7fdec0e6321da99849e7dd4fd640ef3f7f822af5eb8fe3"
+      "after": "3aa63f26ba9ab2dd92b71cbfa5dc8789f3e38aeee439c532143a46fdf8642215"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "9a26729dc1c5e4853478956fa5ecd946b82a8dc40408da866582578ba2f9d0dd",
-      "after": "1cd9aa2a95b1cc8673e55c76039b47a5220704b95db2ba71823a113867a3ebed"
+      "before": "1cd9aa2a95b1cc8673e55c76039b47a5220704b95db2ba71823a113867a3ebed",
+      "after": "433853b48ec5ca02475ca54ed89ff0cc46b3dbbbece9965fdad454673276cbb6"
     },
     "pipeline/taper_sources.py": {
+      "before": "c04015ed61ef6638617aa9adcb8f8ad1ef40b8229c2dec83d3bb289836bd915b",
+      "after": "8970e3136137685f0431832ea9639e219943ed5e4efd2c706c83aabcb9776054"
+    },
+    "pipeline/wsdot_plan_review.py": {
       "before": null,
-      "after": "c04015ed61ef6638617aa9adcb8f8ad1ef40b8229c2dec83d3bb289836bd915b"
+      "after": "94feab381085c7084432c5464381895eee277f7d40664286deab768cdf3aa5e7"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "df263a71624b3fc0291a82784394721f36b92abe7b94973005fb872f7744ccfb",
-      "after": "4e594ba5dca7482b95e2a254fe2807eb8b9cef8a73258ec7427e7f36fa14a3b3"
+      "before": "4e594ba5dca7482b95e2a254fe2807eb8b9cef8a73258ec7427e7f36fa14a3b3",
+      "after": "9eabf0fe85d1e48cbccbb20e6bd678c0095fdafef2f850d1cfdc3d13cc3f753e"
     },
     "data/phase123/acceptance.json": {
-      "before": "4e62138585e86405084150e74a7eac38e70aef9096f1b1fcf8bc545dd34b843d",
-      "after": "676751c9b7d3dc4b8ef1e73409078826ad5c58487b6daf10a8bb08d220bf4562"
+      "before": "676751c9b7d3dc4b8ef1e73409078826ad5c58487b6daf10a8bb08d220bf4562",
+      "after": "a0ddb7eafd584827438ccc2aa6fa92f2b5f282617b2a3f4fa4f2d0d6fa102632"
     },
     "data/reference/targeted-release.json": {
-      "before": "8ecae792a04c39816f9e09a47bc9fec23674df0bba4d61e13e755ba30098a2d4",
+      "before": "475b0a45cad233c024be6590ae26b1026ac2bca2d171a2d6104b9f1a19618798",
       "after": "$manifest"
     }
   },
-  "checksum": "20904726cd56a7faa383aef8d2d07cc5c39334cb91e6b99d1da9bda5e0e89920"
+  "checksum": "3eb2ea116febfe02421b54948f979ae8df3b7c2beb6b5ea0360f9ae437fbd308"
 }

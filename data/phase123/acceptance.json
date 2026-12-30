@@ -991,7 +991,17 @@
     },
     "WA03": {
       "criterion": "Keep Seattle 525 p259 (2026) separate from p251 (2023).",
-      "status": "OPEN"
+      "status": "OPEN",
+      "trafficPlans": {
+        "index": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/plan-sheet-library/work-zone-typical-traffic-control-plans-tcp",
+        "pairs": 78,
+        "conflicts": [
+          "TC232",
+          "TC910",
+          "TC950"
+        ],
+        "scope": "Typical plans only. Check individual title blocks, DGN compatibility and accepted project design."
+      }
     },
     "WA04": {
       "criterion": "Check a Washington sign variant against the federal face through native output.",
@@ -1107,7 +1117,13 @@
     },
     "WA07": {
       "criterion": "Prevent California taper results and verify locally supported methods.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "tc102": {
+        "source": "https://wsdot.wa.gov/publications/fulltext/Standards/psl/TC-100/102FwyRtShldr.pdf",
+        "plot": "2026-01-06",
+        "sheet": 1,
+        "scope": "Right shoulder only. 14 cells. No reduction of existing speed. Seven days maximum. A plot date does not determine adoption."
+      }
     },
     "WA08": {
       "criterion": "Compare Metro, Sound Transit and Pierce Transit guidance to dated stop data.",

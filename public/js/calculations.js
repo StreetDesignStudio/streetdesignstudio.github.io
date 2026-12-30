@@ -40,6 +40,14 @@
   function regionalTaper(area, issuer, date, method, inputs) {
     if (typeof date!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || new Date(date).toISOString().slice(0,10)!==date || !inputs.every(Number.isFinite)) return null;
     const [speed, width, days] = inputs;
+    if (area === 'WA' && issuer === 'WSDOT' && date >= '2026-01-06' && method === 'WSDOT TC102' &&
+        inputs.length === 3 && days>0 && days<=7 && [8,10].includes(width)) {
+      // Preliminary TC102, sheet 1, unchanged speed. Date screens out requests before the plot.
+      const row = [[45,120,160],[50,160,200],[55,160,200],[60,160,200],[65,200,240],[70,200,240],[75,200,280]]
+        .find(r=>r[0]===speed);
+      if (!row) return null;
+      return {taperFeet:row[width===8?1:2],scope:'TC102 · sheet 1 · dated January 6, 2026. Typical plan only. Confirm current adoption, bicycle access and agency acceptance.'};
+    }
     if (area === 'OR' && issuer === 'ODOT' && date >= '2026-01-01' && inputs.length === 3 &&
         ['Oregon merge', 'Oregon shift', 'Oregon shoulder'].includes(method)) {
       const row = orTable.find(r=>r[0]===speed);

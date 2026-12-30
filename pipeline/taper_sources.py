@@ -35,6 +35,17 @@ def verify_taper_pages():
                 words = [[round(w[0], 1), round(w[1], 1), w[4]] for w in doc[0].get_text('words')
                          if w[4].strip("'").isdigit()]
                 print('TAPER_FIELDS', tag, json.dumps(words))
+            if tag == 'WA':
+                assert 'TC102' in texts[0] and '7 DAYS OR LESS' in texts[0]
+                def column(x):
+                    return [int(w) for xpos, y, w in sorted(words, key=lambda r:r[1])
+                            if 860 < y < 990 and abs(xpos-x) < .4 and w.isdigit()]
+                assert column(692.6) == [45,50,55,60,65,70,75]
+                for x, label in [(681.1, "8'"), (669.6, "10'")]:
+                    assert any(w == label and abs(pos-x)<1 for pos, _, w in words)
+                rows = list(map(list, zip(column(692.6), column(681.1), column(669.6), strict=True)))
+                assert json.dumps(rows, separators=(',', ':')) in code
+                print('TC102_TAPER_TABLE', rows)
             if tag == 'FL':
                 assert '102 SERIES TABLES' in texts[0] and 'TABLE 2' in texts[0]
                 assert 'for merging tapers' in texts[0] and 'for shoulder tapers' in texts[0]
