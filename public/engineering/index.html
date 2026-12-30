@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=f11d851fa6ac"></script>
+<script src="/js/issuer-drawings.js?v=4af48706cdae"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -202,6 +202,16 @@ async function evaluateCriterion(id){
    const city=src.slice(0,3);ok(city.every((r,k)=>r[2].endsWith('#page='+(k+7))&&r[1].includes(['5A','5B','5C'][k]))&&src[3][2].includes('/2027/idx/522-002.pdf'),'Sheet assignment mismatch');
    accept('Three distinct Orlando PDF anchors and a separately indexed FDOT ramp sheet. FDOT FY 2026–27 register checked 29 Dec 2026.')
   }
+  if(s==='DC'){
+   const lookup=await window.SDSFindDetails(library,'DC','bus boarding island');
+   const island=lookup.hits[0]?.row,raised=lookup.hits.find(h=>h.row.r.figure===46)?.row;
+   const clear=lookup.hits.find(h=>h.row.r.page===68)?.row;
+   ok(island?.r.figure===45&&island.r.edition.endsWith('v2 · 2020')&&
+      island.source==='https://ddot.dc.gov/sites/default/files/dc/sites/ddot/DDOT%20Bicycle%20Facility%20Design%20Guide%20-%20Version%202%20%28Final%29.pdf#page=70'&&raised?.source===island.source&&
+      clear?.source.endsWith('#page=68')&&clear.r.detail.includes('8 ft × 5 ft'),'Check DDOT boarding conditions and printed pages');
+   note({guide:island.r.edition,layout:island.source,raised:raised.r.title,clear:clear.r.detail});
+   accept('DDOT Bicycle Facility Design Guide v2 (2020), printed 5-4. Figure 45 shows the island and 46 the raised protected lane. The accessible area on 5-2 is separate from through clearance. Verify the project curb condition.');
+  }
   if(s==='CO')for(const bid of ['2026-08-31','2026-09-01'])note({bid,rule:edition(s,'2026-01-18','CDOT',bid),boulder:src[0][2]});
   if(s==='CA'){const list=await westData();note({specialist:list.filter(x=>x.agency==='City of San Diego'&&/specialist/i.test(x.category)).length,stockton:list.filter(x=>x.agency==='Stockton').map(x=>x.code).slice(0,30)})}
  }
@@ -368,6 +378,14 @@ const westData=()=>west??=get('/js/west-index.json?v=e8da004743f6').catch(e=>{we
 function summary(r){return [r.agency,r.code,r.title,r.edition,r.category].filter(Boolean).join(' · ')}
 function drawings(){
  let data=unique([...recordsFor(current),...market[4],...allRefs(state)]).map(([agency,title,url,status])=>({agency,title,url,status}));
+ if(state==='DC'){
+  const guide='https://ddot.dc.gov/sites/default/files/dc/sites/ddot/DDOT%20Bicycle%20Facility%20Design%20Guide%20-%20Version%202%20%28Final%29.pdf';
+  data=[...[ [70,'Bus boarding island · Figures 45 and 46','5-4 · Compare the island with the raised protected lane.'],
+    [68,'Accessible boarding area','5-2 · 8 ft × 5 ft next to the stop flag. Check through clearance separately.'],
+    [69,'Crossing markings','5-3 · Pedestrian crossing at the bus stop island.'],
+    [74,'Shared boarding zone · Figure 48','5-8 · Check ramps on 5-5.'] ].map(([page,title,status])=>({
+      agency:'DDOT',title,edition:'Bicycle Facility Design Guide v2 · 2020 · PDF p. '+page,url:guide+'#page='+page,status})),...data];
+ }
  $('stage').innerHTML='<p>Compare two records without transferring a CAD file across editions. State and project references are listed together.</p>'+row(input('dq','Filter choices by code, issuer or page'),btn('loadWest','Include indexed drawings'))+
  '<div id="dcount" class="hint"></div><div class="grid">'+[0,1].map(i=>'<div>'+sel('pick'+i,'Record '+(i+1),[])+'<div id="sheet'+i+'"></div></div>').join('')+'</div>'+row(input('contractA','Issue required by contract'),btn('pair','Save comparison'));
  const show=i=>{

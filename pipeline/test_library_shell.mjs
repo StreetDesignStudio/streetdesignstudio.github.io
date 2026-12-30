@@ -32,7 +32,7 @@ try{
   await page.route('**/*',route=>{
     if(route.request().url()===dictionary)return ddot(route);
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -656,6 +656,35 @@ try{
       ['UT','bus stops',/BUS-01/],['DC','Washington, D.C. bus stop',/WMATA/]
     ]){
       await project.selectOption('#detail-area',area);
+      const suggestions=project.locator('#detail-search > .df-tools:first-child button');
+      assert.equal(await suggestions.count(),6);
+      if(area==='CA'){
+        await input.fill('R1-1');
+        await project.getByText(/No matching detail/).first().waitFor();
+        const federal=project.getByRole('button',{name:'Check federal signs',exact:true});
+        await federal.click();
+        await project.locator('#df-baseline a[href*="Release_3-"]').waitFor();
+        assert.equal(await top.count(),0);
+        assert.match(await project.innerText('#df-baseline'),/R1-1 · Stop/);
+        await input.fill('R1-5c');
+        await federal.click();
+        await project.locator('.df-federal').nth(1).waitFor();
+        assert.match(await project.innerText('#df-baseline'),/discontinued/i);
+        assert.equal(await project.locator('.df-federal a[href$=".pdf"]').count(),1);
+        await input.fill('R10-20aP');
+        await federal.click();
+        await project.locator('.df-federal').nth(1).waitFor();
+        assert.match(await project.innerText('#df-baseline'),/MON-FRI/);
+        assert.match(await project.innerText('#df-baseline'),/SUNDAY/);
+        await input.fill('R-11');
+        await project.locator('.df-main').first().waitFor();
+        assert.match(await top.innerText(),/Wheelchair Ramp/);
+      }
+      for(const chip of await suggestions.all()){
+        await chip.click();
+        await project.locator('.df-result[data-area='+area+'] .df-main[href]').first().waitFor({timeout:6000});
+        assert.equal(await project.locator('.df-result:not([data-area='+area+'])').count(),0);
+      }
       await input.fill(term);
       await top.waitFor();
       assert.match(await top.innerText(),expected);
@@ -787,6 +816,18 @@ try{
   assert.equal(await project.locator('#issuerMatches img').count(),0);
   assert.equal(await project.locator('#issuerMatches .item').count(),5);
   assert.equal(await project.locator('#found select').count(),0);
+  await project.goto('https://sds.test/engineering/?check=DC03');
+  await project.locator('#sheet0 a[href$="#page=70"]').waitFor();
+  await project.locator('#sheet1 a[href$="#page=68"]').waitFor();
+  assert.match(await project.innerText('#sheet0'),/2020/);
+  await project.fill('#detail-query','Figure 45');
+  await project.locator('.df-main[href$="#page=70"]').first().waitFor();
+  assert.equal(await project.locator('.df-main[href$="#page=45"]').count(),0);
+  await project.fill('#detail-query','R4-4 (mod)');
+  await project.locator('.df-main[href$="#page=76"]').first().waitFor();
+  assert.match(await project.locator('.df-result').first().innerText(),/yield to buses and bikes/i);
+  await project.fill('#detail-query','R4-4');
+  await project.locator('.df-main[href$="#page=76"]').first().waitFor({state:'detached'});
   await project.goto('https://sds.test/engineering/?check=DC04');
   await project.click('#resolveIssuer');
   const district=project.locator('#issuerMatches');

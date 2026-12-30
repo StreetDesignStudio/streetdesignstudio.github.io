@@ -1,58 +1,63 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "4c94f71149991792ee6ec002865f92bda768ca6b",
-  "purpose": "Compare Utah sign codes against manual sections and hold missing variants.",
+  "baseline_commit": "1d58fadb25024108c30f099aab3138d33fc2a860",
+  "purpose": "Open DDOT boarding layouts directly and distinguish modified traffic signs.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/issuer-drawings.js",
-        "public/js/library.js"
+        "public/js/library.js",
+        "public/js/fhwa-sign-releases.json"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/utah-manual-patches.json"
+      "source": "data/reference/district-bike-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "b9bba1eb42fa4347e80428bbdba90e36a9eaadddeab5a9f4fe9aabca7d41ef8b",
-      "after": "f11d851fa6acdb4bce3cb08afde5f1546ab96ca15fe578b8951c57f45b329248"
+      "before": "f11d851fa6acdb4bce3cb08afde5f1546ab96ca15fe578b8951c57f45b329248",
+      "after": "4af48706cdae9c87021391631252ea410884af6beea822f8098042a648f33bfd"
     },
     "public/js/library.js": {
-      "before": "cffd78c32dbe6301d09afb7de031fb715693e909ee116fa74e9578c0b3e48ab6",
-      "after": "bd55d033d2a4aa53460a23f847b9c31bb8734c884928a0f8a951dcaca30d8ace"
+      "before": "bd55d033d2a4aa53460a23f847b9c31bb8734c884928a0f8a951dcaca30d8ace",
+      "after": "62da0873cd4b215f0292b92b8c3d2756fedc1c45874df6bda6f19164cd8495fb"
     },
     "public/engineering/index.html": {
-      "before": "6675fbc85f605a881a2663b2b45112b8254cbe2be77745d0004189af380c4ed2",
-      "after": "52cfea557ce1b370da93018228e8a215b7f450a96e7285f614d5ab5085c0c431"
+      "before": "52cfea557ce1b370da93018228e8a215b7f450a96e7285f614d5ab5085c0c431",
+      "after": "ce0e5049c726948510d782eb19a4a8cce17e7999b0104bdbe5a8be9ec59de8b8"
     },
-    "data/reference/utah-manual-patches.json": {
+    "data/reference/district-bike-patches.json": {
       "before": null,
-      "after": "e5fa0a0637e3d90079590470ac9d5fe073b9e5e37a9101d3c7ef5d7d76a1acac"
+      "after": "750475417c1a25fe7a23e66e7ad7f855f988431cdc15cd14f54dd6d517ddbe16"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "4b3224137ead58432bfe2bcafdd8fb6cd07aa7c98febba814027bb3265b76174",
-      "after": "2c425fa0dff020fc1e02e31cbab484f6923c9bb73f345d512bd51cc07ff5e7d3"
+      "before": "2c425fa0dff020fc1e02e31cbab484f6923c9bb73f345d512bd51cc07ff5e7d3",
+      "after": "4ad8d891bdbc6f87f3a83edf7c516d4f7f595ffd84135f8d2025601a53b6576a"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "ce555e9f13c9b0f1074a0d31bafbe92cc58ab7a7ddc5e21ebd54bbea769557ce",
-      "after": "7cddfc7eb711142cb4c2d162697c03b4641e4f9a4affba8eaf447c4093d1248b"
+      "before": "7cddfc7eb711142cb4c2d162697c03b4641e4f9a4affba8eaf447c4093d1248b",
+      "after": "36d19443c3748096fb75e5ce00e7e1190e32ecf52bb8b766e736474d244d0c0a"
     },
-    "pipeline/utah_review.py": {
+    "pipeline/bicycle_review.py": {
       "before": null,
-      "after": "eb5cd9f6395b834731ac4fa412995a26b7bcdb982cb560af0353f972ca9fc614"
+      "after": "c574f64b162bc529cc16417a9446b0f5a539325100a3bf715f62521dd8a483a7"
+    },
+    "public/js/fhwa-sign-releases.json": {
+      "before": null,
+      "after": "66dde781bea4cdf7eacdc160e25fcb6a87e6bfedb91d4cfd5b95eedebf0cfa53"
     },
     "data/phase123/acceptance.json": {
-      "before": "e008bed12038a0578fbd481f775f62928f3dc5990c25e49962598b6a3154f81a",
-      "after": "84af2f24ee9222c9de5be829a142d0f84c5aa1a65819a6854ea8d4daf272df78"
+      "before": "84af2f24ee9222c9de5be829a142d0f84c5aa1a65819a6854ea8d4daf272df78",
+      "after": "46dfaee5ee4b9e21919a6493e2f978bf0f40e3e0aa991b1d396e20f9f930507e"
     },
     "data/reference/targeted-release.json": {
-      "before": "c10ff9f25b984a2f19fea93c8f64184ec54d3aa0f7f90dec65f486f171a17e19",
+      "before": "4aaf7da0640f0be535fef273737ea199d6c7ccdce68fccb2a4c517c4c7b1e56b",
       "after": "$manifest"
     }
   },
-  "checksum": "4db639f5b566be57353457bfe3560976269c3d971f66d8a15cbe357ddcc2b5fa"
+  "checksum": "2219a5070c9b68137d5f1d0859f9deae3d845a377af5d61750a7ab2e120783db"
 }
