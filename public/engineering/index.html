@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=e7eeb93544db"></script>
+<script src="/js/issuer-drawings.js?v=5635a5031d5f"></script>
 <script src="/js/calculations.js?v=9b073b9b9c79"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -621,7 +621,7 @@ function signs(){
   choices=[];$('plan').value='';$('found').replaceChildren();$('issuerMatches').replaceChildren();
   status.textContent='Reading text on this device…';
   try{
-   const parser=await import('/js/sign-import-parser.mjs?v=6956818c4472');
+   const parser=await import('/js/sign-import-parser.mjs?v=832c3c315f7d');
    const notes=await parser.readPlan(file,page===''?null:Number(page),()=>ep===version);
    if(ep!==version)return;
    $('plan').value=notes.join('\n');

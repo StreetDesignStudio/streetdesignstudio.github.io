@@ -802,6 +802,17 @@
           },
           "review": "Quarantined comparison sheets only. Each placement must match a single geometry after reversing translation. Verify original and second save in both decoders. No INSERTs or labels. Independent native plots, issuer checks and rights required."
         }
+      },
+      "planImport": {
+        "path": "/signs/?import=1",
+        "scope": "Ten issuer indexes. Check the original for exact code, size, variant and local adoption. Review quantities only. No CAD release.",
+        "fixtures": [
+          "R9-3(MOD)(2) holds without exact art",
+          "R2-1 25 MPH WA remains a speed exception",
+          "OM2-2a two orientations",
+          "OM3-a 24x96 exact AZ sheet",
+          "OM3 8x8 excluded"
+        ]
       }
     },
     "SITE13": {
@@ -1159,7 +1170,262 @@
         "records": 25,
         "layoutOnly": 9,
         "excludedFromQuantity": 9,
-        "review": "Check exact file, all definitions, model and paper, layers, fonts, units and base point. Pierce paper-only files need the signed sheet. No native CAD approval."
+        "review": "Check exact file, all definitions, model and paper, layers, fonts, units and base point. Pierce paper-only files need the signed sheet. No native CAD approval.",
+        "inspection": {
+          "job": 163443853879,
+          "access403": 22,
+          "files": [
+            {
+              "code": "DM.E2.2",
+              "definitions": 17,
+              "flags": {
+                "nonzero layer": 158,
+                "open contour": 81,
+                "open or nonpolyline hatch boundary": 2,
+                "type ARC": 137,
+                "type ATTDEF": 3,
+                "type ATTRIB": 3,
+                "type DIMENSION": 5,
+                "type INSERT": 8,
+                "type LINE": 634,
+                "type MULTILEADER": 1,
+                "type POINT": 15,
+                "type SOLID": 10,
+                "type TEXT": 37,
+                "type VIEWPORT": 2,
+                "unverified font": 15
+              },
+              "frozen": {},
+              "hidden": {
+                "HATCH": 1,
+                "LWPOLYLINE": 2
+              },
+              "inserts": {
+                "definition": 3,
+                "model": 5
+              },
+              "mtextStyles": {
+                "DIMNote12": 5,
+                "Note12": 1,
+                "SIMPLEX": 2,
+                "Standard": 5,
+                "Subtitle": 2
+              },
+              "nativeApproved": false,
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "pin": "6b88fcce076474c96de38d12e551f1f3ae44edc0f64e745daa8e66932190b0dc",
+              "reason": "diagnostic only",
+              "size": 699828,
+              "spaces": {
+                "definition": 884,
+                "model": 91,
+                "paper": 2
+              },
+              "status": "HOLD",
+              "textStyles": {
+                "DIMNote12": 5,
+                "Figsubtitle": 2,
+                "Note12": 11,
+                "PESTAMP": 6,
+                "ROMANT": 15,
+                "SIMPLEX": 5,
+                "Standard": 5,
+                "Subtitle": 7,
+                "Title": 2
+              },
+              "types": {
+                "ARC": 137,
+                "ATTDEF": 3,
+                "ATTRIB": 3,
+                "DIMENSION": 5,
+                "HATCH": 12,
+                "INSERT": 8,
+                "LINE": 634,
+                "LWPOLYLINE": 89,
+                "MTEXT": 15,
+                "MULTILEADER": 1,
+                "POINT": 15,
+                "POLYLINE": 6,
+                "SOLID": 10,
+                "TEXT": 37,
+                "VIEWPORT": 2
+              },
+              "units": 2,
+              "unresolved": {},
+              "version": "AC1032"
+            },
+            {
+              "code": "DM.E3.1",
+              "definitions": 21,
+              "flags": {
+                "nonzero layer": 377,
+                "open contour": 162,
+                "open or nonpolyline hatch boundary": 24,
+                "type ACAD_PROXY_ENTITY": 2,
+                "type ARC": 142,
+                "type ATTDEF": 12,
+                "type ATTRIB": 3,
+                "type CIRCLE": 1,
+                "type INSERT": 10,
+                "type LEADER": 9,
+                "type LINE": 533,
+                "type POINT": 13,
+                "type SOLID": 31,
+                "type TEXT": 33,
+                "type VIEWPORT": 2,
+                "unverified font": 32
+              },
+              "frozen": {
+                "MTEXT": 2,
+                "TEXT": 1
+              },
+              "hidden": {},
+              "inserts": {
+                "definition": 3,
+                "model": 7
+              },
+              "mtextStyles": {
+                "Note12": 27,
+                "ROMANS": 2,
+                "simplex": 2,
+                "subtitle": 1
+              },
+              "nativeApproved": false,
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "pin": "a35a70553ad10b0a992c2553a4de4df7a33b8eaacb04ea63d397c91054a76ad9",
+              "reason": "diagnostic only",
+              "size": 733676,
+              "spaces": {
+                "definition": 709,
+                "model": 318,
+                "paper": 2
+              },
+              "status": "HOLD",
+              "textStyles": {
+                "BOLD": 5,
+                "Figsubtitle": 2,
+                "KCLOGO1": 2,
+                "KCLOGO2": 2,
+                "KCLOGO3": 1,
+                "Note12": 28,
+                "PESTAMP": 6,
+                "ROMANS": 2,
+                "ROMANT": 15,
+                "TROMAN12": 1,
+                "Title": 2,
+                "simplex": 6,
+                "subtitle": 8
+              },
+              "types": {
+                "ACAD_PROXY_ENTITY": 2,
+                "ARC": 142,
+                "ATTDEF": 12,
+                "ATTRIB": 3,
+                "CIRCLE": 1,
+                "HATCH": 23,
+                "INSERT": 10,
+                "LEADER": 9,
+                "LINE": 533,
+                "LWPOLYLINE": 180,
+                "MTEXT": 32,
+                "POINT": 13,
+                "POLYLINE": 3,
+                "SOLID": 31,
+                "TEXT": 33,
+                "VIEWPORT": 2
+              },
+              "units": 0,
+              "unresolved": {},
+              "version": "AC1032"
+            },
+            {
+              "code": "DM.E3.2",
+              "definitions": 18,
+              "flags": {
+                "nonzero layer": 453,
+                "open contour": 165,
+                "open or nonpolyline hatch boundary": 8,
+                "type ARC": 137,
+                "type ATTDEF": 3,
+                "type ATTRIB": 3,
+                "type DIMENSION": 4,
+                "type INSERT": 16,
+                "type LINE": 621,
+                "type MULTILEADER": 8,
+                "type POINT": 12,
+                "type SOLID": 8,
+                "type SPLINE": 6,
+                "type TEXT": 48,
+                "type VIEWPORT": 4,
+                "unverified font": 8
+              },
+              "frozen": {},
+              "hidden": {},
+              "inserts": {
+                "definition": 4,
+                "model": 12
+              },
+              "mtextStyles": {
+                "DIMNote12": 4,
+                "Note12": 2,
+                "SIMPLEX": 2
+              },
+              "nativeApproved": false,
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "pin": "78c37d3add57c18e9a034109fa449426e6aa7852d371700f85410386bc5c7e1b",
+              "reason": "diagnostic only",
+              "size": 719519,
+              "spaces": {
+                "definition": 727,
+                "model": 350,
+                "paper": 4
+              },
+              "status": "HOLD",
+              "textStyles": {
+                "DIMNote12": 4,
+                "Figsubtitle": 2,
+                "Note12": 26,
+                "PESTAMP": 6,
+                "ROMANT": 15,
+                "SIMPLEX": 5,
+                "Subtitle": 2,
+                "Title": 2
+              },
+              "types": {
+                "ARC": 137,
+                "ATTDEF": 3,
+                "ATTRIB": 3,
+                "DIMENSION": 4,
+                "HATCH": 14,
+                "INSERT": 16,
+                "LINE": 621,
+                "LWPOLYLINE": 189,
+                "MTEXT": 8,
+                "MULTILEADER": 8,
+                "POINT": 12,
+                "SOLID": 8,
+                "SPLINE": 6,
+                "TEXT": 48,
+                "VIEWPORT": 4
+              },
+              "units": 2,
+              "unresolved": {},
+              "version": "AC1032"
+            }
+          ]
+        }
       }
     },
     "WA07": {

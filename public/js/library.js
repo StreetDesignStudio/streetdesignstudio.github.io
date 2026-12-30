@@ -5,6 +5,46 @@
   const $=s=>document.querySelector(s);
   const projectData=sourceRegister();
   let detailScript;
+  let schedule;
+  if(path.startsWith('/signs/'))window.SDSPlanReview={
+    names:{...projectData.names},
+    async lookup(area,lines){
+      await loadDetails();
+      const index=await window.SDSFindDetails(projectData,area,'',true);
+      if(index.missing.length)throw Error('Could not load '+area+' drawings. Try again.');
+      const results=await window.SDSIssuerLookup(area,lines,projectData,true,index.hits);
+      const identity=(r,url)=>JSON.stringify([r.agency,r.code,r.category,r.title,r.sheet||"",String(r.page||""),r.edition||"",url]);
+      const bySheet=new Map();
+      for(const {row} of index.hits){
+        const id=identity(row.r,row.r.url);
+        if(!bySheet.has(id))bySheet.set(id,[]);
+        bySheet.get(id).push(row);
+      }
+      function controls(holder,result,match){
+        if(!result.matches.includes(match))return;
+        const rows=bySheet.get(identity(match,match.source))||[];
+        const asset=rows.length===1&&rows[0].asset;
+        if(asset?.url?.startsWith('https://')){
+          const file=document.createElement('a');file.textContent='Issuer original · '+asset.format;
+          file.href=asset.url;file.target='_blank';file.rel='noopener noreferrer';
+          const caution=document.createElement('small');
+          caution.textContent=['Agency file. No SDS approval.',asset.units,...asset.warnings||[]].filter(Boolean).join(' · ');
+          holder.append(file,caution);
+        }
+        if(!schedule||result.disposition.startsWith('Hold')||
+            /conflict|units on|no exact/i.test(result.sizeReview))return;
+        const choices=rows.length===1&&window.SDSSignSchedule.options(rows[0]);
+        if(!choices)return;
+        const code=choices.codes.find(c=>c.toUpperCase()===result.input.toUpperCase());
+        if(!code)return;
+        const size=result.sizeReview.match(/^Plan ([\d.]+x[\d.]+) · listed size found/)?.[1];
+        if(size&&!choices.sizes.includes(size))return;
+        schedule.controls(holder,rows[0],size,code);
+      }
+      return {results,controls,notice:index.notice};
+    }
+  };
+
   const signBrowse=['/signs/','/signs/cad/'].includes(path)&&!['legend','editor','import','palette','cart'].some(key=>params.get(key)==='1');
   if (['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
     if(path==='/engineering/')window.SDSProjectSources=projectData;
@@ -464,7 +504,7 @@
       }catch(error){notice.textContent=error.message}
       finally{save.disabled=!entries.length}
     }
-    function controls(item,row,sizeFilter){
+    function controls(item,row,sizeFilter,printedCode){
       const api=window.SDSSignSchedule,choices=api?.options(row);
       if(!choices)return;
       const bar=node('div'),state=node('span');
@@ -479,7 +519,7 @@
         select.onchange=()=>{state.textContent=''};
         return select;
       }
-      const code=picker(choices.codes,'Code'),size=picker(choices.sizes,'Size',sizeFilter);
+      const code=picker(choices.codes,'Code',printedCode),size=picker(choices.sizes,'Size',sizeFilter);
       const add=button('Add to schedule',()=>{
         try{
           const line=api.line(row,code.value,size.value);
@@ -499,7 +539,6 @@
     addEventListener('pageshow',event=>{if(event.persisted)read()});
     return {controls,count:()=>entries.length};
   }
-  let schedule;
   function cartRail(){
     const button=$('.lib-cart'),label=button.querySelector('b');
     const signDialog=$('dialog[data-cart-dialog]');
@@ -2346,7 +2385,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=e7eeb93544db';
+      script.src='/js/issuer-drawings.js?v=5635a5031d5f';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);

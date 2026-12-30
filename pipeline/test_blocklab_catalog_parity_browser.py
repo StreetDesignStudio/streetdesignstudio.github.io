@@ -937,6 +937,46 @@ def engineering_review(browser, base, prefix=''):
         failed = [label for label in cases if 'Review required' in label]
         assert not failed, failed
         assert not errors, errors
+        if not prefix:
+            # Test the generated catalog and actual lazy importer, independently
+            # of the small records used by the responsive shell fixture.
+            result = tab.evaluate("""async () => {
+              const {makeCatalog,scanLines,planText}=await import('/js/sign-import-parser.mjs');
+              const options=await (await fetch('/data/sign-block-options.json')).json();
+              const catalog=makeCatalog(options);
+              let multiple=0, explicit=0;
+              for(const [code,group] of catalog.exact){
+                const hit=scanLines([code],catalog).find(r=>r.key===code);
+                if(!hit)continue;
+                if(group.size>1){
+                  multiple++;
+                  if(hit.selected||hit.status!=='ambiguous')throw Error('Ambiguous selection '+code);
+                }
+                if(hit.selected){
+                  if(hit.choices.length!==1||!group.has(hit.selected))throw Error('Wrong block '+code);
+                  explicit++;
+                }
+              }
+              const [mod]=scanLines(['R9-3(MOD)(2)'],catalog);
+              if(mod.choices.length||mod.selected||mod.status!=='unmatched')throw Error('Parent substitution');
+              const run=(str,y)=>({str,width:46,transform:[10,0,0,10,20,y]});
+              const paired=planText([run('R2-6qP_CO',30),run('24" x 36"',15),run('OM3-a',60)],1,true);
+              if(!paired.includes('R2-6qP_CO 24" x 36"')||!paired.includes('OM3-a'))throw Error('Lost printed size');
+              return [options.length,catalog.exact.size,multiple,explicit];
+            }""")
+            print('PLAN_CATALOG_REVIEW',result)
+            assert result[0]==2065 and result[2]>0 and result[3]>0
+            tab.goto(base + '/signs/?import=1&area=AZ', wait_until='domcontentloaded')
+            tab.locator('#si-area').wait_for(timeout=15000)
+            assert tab.locator('#si-area').input_value() == 'AZ'
+            tab.locator('#si-paste').fill('OM3-a 24x96\nR9-3(MOD)(2)')
+            tab.get_by_role('button',name='Check pasted codes',exact=True).click()
+            tab.locator('.si-local[data-code="OM3-a"] a').first.wait_for(timeout=15000)
+            assert '24x96 · listed size' in tab.locator('.si-local[data-code="OM3-a"]').inner_text()
+            assert tab.locator('.si-local[data-code="R9-3(MOD)(2)"]').count() == 1
+            assert not tab.locator('.si-local[data-code="R9-3(MOD)(2)"] a').count()
+            assert not tab.locator('#sign-import-root input[type=checkbox]').count()
+            print('PLAN_IMPORT_PAGE AZ marker and numbered hold PASS')
         print(prefix+'ENGINEERING_COMPONENTS 80/80 completed with the built catalog. No native clearance.')
     finally:
         tab.close()

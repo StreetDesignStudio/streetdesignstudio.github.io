@@ -650,6 +650,58 @@ try{
   assert(await drawer.isVisible(),'a click keeps the cart open');
   await page.keyboard.press('Escape');
   await drawer.waitFor({state:'hidden'});
+  // Same local plan importer as the Signs page. Include a synthetic ambiguous
+  // block catalog so the fixture cannot load an unreviewed production asset.
+  await page.route('**/js/sign-import*',route=>{
+    const path=new URL(route.request().url()).pathname;
+    assert(/^\/js\/sign-import(?:-parser)?\.(mjs|css)$/.test(path));
+    return route.fulfill({path:'public'+path,contentType:path.endsWith('.css')?'text/css':'text/javascript'});
+  });
+  await page.route('**/data/sign-block-options.json',route=>route.fulfill({json:[
+    {id:'base',code:'R9-3(MOD)'},{id:'one',code:'R1-1'},{id:'two',code:'R1-1'}
+  ]}));
+  await page.goto('https://sds.test/signs/?import=1&area=AZ');
+  await page.evaluate(async()=>{
+    const root=document.createElement('section');root.id='sign-import-root';
+    document.querySelector('main .sl-container').prepend(root);
+    const css=document.createElement('link');css.rel='stylesheet';css.href='/js/sign-import.css';document.head.append(css);
+    await import('/js/sign-import.mjs');
+  });
+  const importer=page.locator('#sign-import-root'),areaPick=importer.locator('#si-area');
+  assert.equal(await areaPick.inputValue(),'AZ');
+  assert.equal(await areaPick.locator('option').count(),11);
+  await importer.locator('textarea').fill('SHEET SS-1\nOM3-a 24"x96"\nOM2-2a 24x6\nOM3 8x8\nSHEET SS-2\nDM.E1.1 24x6\nR2-1 25 MPH\nR9-3(MOD)(2)\nR1-1');
+  await importer.getByText('Check pasted codes',{exact:true}).click();
+  const markerLine=importer.locator('[data-code="OM3-a"]');
+  await markerLine.locator('a').first().waitFor({timeout:12000});
+  assert.match(await markerLine.innerText(),/24x96 · listed size/);
+  assert.match(await markerLine.locator('a').first().getAttribute('href'),/om003a\.pdf$/);
+  assert.equal(await importer.locator('[data-code="OM3"] button').count(),0);
+  assert.equal(await importer.locator('[data-code="OM2-2a"] select').inputValue(),'24x6');
+  assert.equal(await importer.locator('input[type=checkbox]').count(),0);
+  for(const width of [360,1440]){
+    await page.setViewportSize({width,height:900});
+    assert(await importer.evaluate(n=>n.scrollWidth<=n.clientWidth+2),'import width '+width);
+  }
+  await markerLine.getByText('Add to schedule').click();
+  assert.match(await markerLine.innerText(),/added to cart/);
+  assert.match(await page.locator('#issuer-schedule').textContent(),/OM3-a/);
+  await areaPick.selectOption('WA');
+  await importer.locator('.si-sheet').last().evaluate(d=>d.open=true);
+  await importer.locator('[data-code="R2-1(25)"]').first().waitFor({timeout:12000});
+  assert.match(await importer.innerText(),/Hold · 25 mph/);
+  assert.match(await importer.locator('[data-code="DM.E1.1"]').innerText(),/Issuer original · DWG/);
+  assert.equal(await importer.locator('[data-code="R2-1(25)"] button').count(),0);
+  assert.equal(await importer.locator('[data-code="R9-3(MOD)(2)"] a').count(),0);
+  assert.equal(await importer.locator('a[href*="azdot.gov"]').count(),0);
+  await areaPick.selectOption('');
+  await importer.locator('[data-key="R9-3(MOD)(2)"]').waitFor({state:'attached'});
+  assert.equal(await importer.locator('[data-key="R9-3(MOD)(2)"] input').count(),0);
+  assert.equal(await importer.locator('input:checked').count(),0);
+  assert(await importer.locator('[data-key="R1-1"] input').isDisabled());
+  assert.equal(await importer.locator('.si-local').count(),0);
+  await page.evaluate(()=>localStorage.removeItem('sds-issuer-schedule-v1'));
+  console.log('PASS pasted plan sheets, exact issuer dimensions, quantity, multiple choices, speed and modification holds, context switch and mobile.');
   // Home: libraries, then states with equal cards, then the same tools as the menu.
   await page.goto('https://sds.test/');
   const home=page.locator('#library-home');
@@ -832,6 +884,7 @@ try{
     }
     const originals=(await lookup('WA','')).hits.map(h=>h.row).filter(r=>r.asset?.format==='DWG');
     if(originals.length!==25||originals.filter(r=>!schedule.options(r)).length!==9)throw Error('Washington supporting details');
+    if(originals.filter(r=>r.asset?.warnings.some(v=>v.includes('CAD hold ·'))).length!==3)throw Error('Missing WA definition audit');
     const paper=originals.filter(r=>r.r.code.startsWith('PC.G'));
     if(paper.length!==9||!paper.every(r=>r.r.detail.includes('Paper space only')&&r.asset.warnings.some(w=>w.includes('No drawing unit'))))
       throw Error('Pierce layout warning');
@@ -847,10 +900,23 @@ try{
     }
     const guard=(await lookup('WA','stop at scales')).hits[0].row;
     if(guard.r.code!=='R13-201'||schedule.options(guard).sizes[0]!=='Check drawing')throw Error('Ambiguous letter key');
-    const totals={areas:0,codes:0,collisions:0,sheets:0};
+    const totals={planLabels:0,areas:0,codes:0,collisions:0,sheets:0};
     for(const area of Object.keys(data.names)){
       const rows=await detailSet(area,data), groups=new Map();
       const signRows=(await lookup(area,'')).hits.map(hit=>hit.row);
+      const labels=[...new Set(signRows.flatMap(row=>schedule.options(row)?.codes||[]))];
+      const matches=await window.SDSIssuerLookup(area,labels,data,true,signRows.map(row=>({row})));
+      for(const [i,code] of labels.entries()){
+        if(matches[i]?.input!==code||!matches[i].matches.length||matches[i].exportApproved!==false)
+          throw Error(area+' missing plan label '+code);
+      }
+      for(const row of signRows){
+        if(row.r.category==='Sign specification'||row.r.title.includes('(reference only)')||
+          (row.r.agency==='City of Seattle'&&row.r.code==='601a')){
+          if(schedule.options(row))throw Error(area+' reference in quantities '+row.r.code);
+        }
+      }
+      totals.planLabels+=labels.length;
       for(const term of suggestions[area]||['Stop','Yield','Speed limit','Parking','School','Bicycle']){
         if(!detailMatches(signRows,term).length)throw Error(area+' empty sign suggestion '+term);
       }
