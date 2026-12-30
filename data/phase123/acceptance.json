@@ -31,7 +31,12 @@
     },
     "SITE08": {
       "criterion": "Integrate every issuer into the full-text, drawing, code and geographic indexes. Test local aliases, collisions, zero results and neighboring jurisdictions.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "detailFinder": {
+        "test": "pipeline/test_library_shell.mjs",
+        "scope": "Search indexed sheets, references and sign records by code, phrase and area. Test Portland, Seattle, Texas and Florida at two widths.",
+        "remaining": "Verify individual issuer coverage, missing sheets, full text, local applicability, source freshness and production links."
+      }
     },
     "SITE09": {
       "criterion": "Verify posted agency records, legal ownership, maintenance and operator boundaries separately.",

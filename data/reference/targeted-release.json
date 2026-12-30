@@ -1,58 +1,54 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "f86bb17bd245a0ba74dd72c4227fa7d93f239ee2",
-  "purpose": "Include exact issuer codes in filtered reports and compare catalog DWG hashes and ordered companion geometry independently.",
+  "baseline_commit": "0b5b8ffa2cd1edd8944c495659e299c63209aa96",
+  "purpose": "Search indexed drawings directly across ten areas and keep project review optional.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/issuer-drawings.js",
-        "public/js/library.js"
+        "public/js/library.js",
+        "public/js/issuer-drawings.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/issuer-review-patches.json"
+      "source": "data/reference/detail-finder-patches.json"
     }
   ],
   "changes": {
-    "public/js/issuer-drawings.js": {
-      "before": "a8d5f82a760347e95811c14e11bfb13070aa08b6e3f0799b84ab0aabb6a680c0",
-      "after": "e01b41b92e5177eba9511ef609abbbd7a47f672228ff57a789ace929d89a092d"
-    },
     "public/js/library.js": {
-      "before": "0b46530cf759eb6daf4e472a6f93fdcbb81fec4b2644f6f2a6604a29c74ba610",
-      "after": "c4f893873f9149141c40f94104729079e1a2dcf879445f7057a1b171711ad27f"
+      "before": "c4f893873f9149141c40f94104729079e1a2dcf879445f7057a1b171711ad27f",
+      "after": "2db00402e51ce356926ca87152072fde1f90075fa3f9c434c49cf008035697fa"
+    },
+    "public/js/issuer-drawings.js": {
+      "before": "e01b41b92e5177eba9511ef609abbbd7a47f672228ff57a789ace929d89a092d",
+      "after": "685a9b4f920146ed9b9bf80f8bb03a20df412aed20a434e0843567db8c3e0b3d"
     },
     "public/engineering/index.html": {
-      "before": "cac36eb6ae014b98262ae586c8606e2b90142e787e88bf08f0e2cc78fa569a0a",
-      "after": "b8f4664798c864c9aa70746d86e4ac235b2279e6106748eb819d37cf2b9ae5e4"
+      "before": "b8f4664798c864c9aa70746d86e4ac235b2279e6106748eb819d37cf2b9ae5e4",
+      "after": "c626d3022b524b071e856ede18d83457bff33632e0fea66ffcfe8c7663bfa677"
     },
-    "data/reference/issuer-review-patches.json": {
+    "public/agency/index.html": {
+      "before": "d7dcb7acf851af57f3aa112f9112eb4ec4cb3983dfd5568400f8fed832ae787b",
+      "after": "3e3285f7c987d5477abd0f27d8f306e74cf0ed818327b1f86bccadb82e088528"
+    },
+    "data/reference/detail-finder-patches.json": {
       "before": null,
-      "after": "3d7947714538c10de816f82293c839ab26053d79044d8098d0e6e2ea61a122a3"
+      "after": "a316c5f29302d9294807c5610224aef5ef2d5efc7d978a9cdd65369c1d673aca"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "063a94803c85deb9d22b5cdc932419a9f6db9167364900d4c123cc030d7cd598",
-      "after": "6f55a44eca26cc2f13c3820bfbd5662ac1ff95beba06ff39f0442a4fe2f0853e"
-    },
-    "pipeline/test_pr_checks.py": {
-      "before": "6ce29ef081ab9dc5a47f9b1ac0cf6008ab08185955a773792f2c85b635ef8644",
-      "after": "959f4edb0756c06f98020761927291cf5a1fb2cd3c06338f42d5e28930859753"
-    },
-    "pipeline/test_blocklab_catalog_parity.py": {
-      "before": "d0b3e67924514edb9206b8c8d798c3d659f100201b3673d50c060b011ac12502",
-      "after": "673c17119f82dd27c3bbe4feff2d66663dd4fb140d250b4378896d34304a306e"
+      "before": "6f55a44eca26cc2f13c3820bfbd5662ac1ff95beba06ff39f0442a4fe2f0853e",
+      "after": "b4dff7a6376d6239226c9fd4bb568d8b9c2d320b1ff5a5f44fdd75ae5f8b1a62"
     },
     "data/phase123/acceptance.json": {
-      "before": "b1d656f24324cae1a0eff360b6632ec4ab9e8010d15ea678ef3301472670bd7f",
-      "after": "845188d38b309d2ec7a6708ab85355942df0400288b817345e89bcee3cbe569c"
+      "before": "845188d38b309d2ec7a6708ab85355942df0400288b817345e89bcee3cbe569c",
+      "after": "046f723fd0ce5ab1ec6cfc447ce3d254571335ab46b0947e87850e07c68cb6d9"
     },
     "data/reference/targeted-release.json": {
-      "before": "14d44eb4ca1bd093d1327f59b622f4e80f701e535ed4859d7e6505ba77aae3d4",
+      "before": "423b6270dfeecfd4dbb71d71a74fe206e6b72c1f357a6b65e5a69c28c865c193",
       "after": "$manifest"
     }
   },
-  "checksum": "8ba00383fd3b467bbd27f309d64535de857bf607cb26ed934778f4ea9e8bae0f"
+  "checksum": "a9efb2fc7105d07834416a86e482f0b49c64120f7d27b716f833c708edc4723c"
 }

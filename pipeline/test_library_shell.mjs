@@ -500,6 +500,38 @@ try{
     await projectHeader('Tools');
   }
   console.log('PASS agency and engineering shared header, Tools, Cart and Portland handoff at 390 and 1440 px');
+  for(const width of [390,1440]){
+    await project.setViewportSize({width,height:900});
+    await project.goto('https://sds.test/engineering/');
+    assert.equal(await project.locator('#project-review').evaluate(el=>el.open),false);
+    const input=project.locator('#detail-query'),top=project.locator('.df-main').first();
+    await input.fill('Portland curb ramps');
+    await project.waitForSelector('.df-result[data-area=OR] .df-main');
+    assert.match(await top.innerText(),/P-548.*Corner Curb Ramp/);
+    assert.equal(await top.getAttribute('href'),'https://www.portland.gov/transportation/engineering/documents/p-548/download');
+    await input.press('Enter');
+    assert(await top.evaluate(el=>el===document.activeElement));
+    assert(await project.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await input.fill('P548');
+    await input.fill('Seattle RRFB');
+    await project.waitForSelector('.df-result[data-area=WA] .df-main');
+    assert.match(await top.innerText(),/525.*Rectangular Rapid Flashing Beacon/);
+    await project.selectOption('#detail-area','TX');
+    await input.fill('P-548');
+    await project.getByText(/No matching detail/).first().waitFor();
+    assert.equal(await top.count(),0);
+    await project.getByRole('button',{name:'Search all areas'}).click();
+    await top.waitFor();
+    assert.match(await top.innerText(),/P-548/);
+    await project.reload();
+    assert.equal(await input.inputValue(),'P-548');
+    await project.selectOption('#detail-area','FL');
+    await project.getByRole('button',{name:'Curb ramps',exact:true}).click();
+    await project.waitForSelector('.df-result[data-area=FL] a[href*="522-002"]');
+    await project.getByRole('button',{name:'Clear search',exact:true}).click();
+    assert.equal(await top.count(),0);
+  }
+  console.log('PASS detail finder, issuer links, keyboard, rapid input, area isolation, reset and reload at 390 and 1440 px');
   await project.goto('https://sds.test/engineering/?check=OR05&run=all');
   await project.waitForSelector('#export:visible');
   const batch=await project.locator('#cases summary').allTextContents();

@@ -1,0 +1,68 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=e01b41b92e51",
+    "after": "/js/issuer-drawings.js?v=685a9b4f9201",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "<h1>Project workbench</h1>\n<p>Choose the road authority, check a detail and keep the source with the output.</p>",
+    "after": "<h1>Find a detail</h1>\n<p>Search by drawing number, city or everyday terms. Open a title to see the original source.</p>\n<div id=\"detail-start\"><label>What are you looking for?<input type=\"search\" id=\"detail-query\" placeholder=\"Try Portland curb ramp or P-548\"></label>\n<label>State or district (optional)<select id=\"detail-area\"><option value=\"\">All areas</option></select></label></div>\n<details id=\"project-review\"><summary>Project checks and tools</summary>\n<p>Choose the project location separately to check road ownership, editions and local requirements.</p>",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "</main>",
+    "after": "</details>\n</main>",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": ":where(main) details,:where(main) form",
+    "after": ":where(main) details:not(#project-review),#project-review>summary,#detail-start,#detail-search,:where(main) form",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": ">Market<select",
+    "after": ">City<select",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": ">Review context<select",
+    "after": ">Agency (optional)<select",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "const tasks=['Road authority'",
+    "after": "const tasks=['Who manages this road?'",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "k=p.get('check')||'CA01',id=criteria.some(x=>x[0]===k)?k:'CA01'",
+    "after": "k=p.get('check')||p.get('area')+'03',id=criteria.some(x=>x[0]===k)?k:'CA03'",
+    "expectedCount": 1
+  },
+  {
+    "path": "agency/index.html",
+    "before": "<h1>Agency finder</h1><p>Find the drawing, manual or operator for a project. Confirm who controls the road and which edition applies.</p>",
+    "after": "<h1>Find a detail or agency</h1><p>Enter a drawing number, topic or city. Choose a location below for project-specific guidance.</p>",
+    "expectedCount": 1
+  },
+  {
+    "path": "agency/index.html",
+    "before": "Search 25 locations",
+    "after": "Search details and locations",
+    "expectedCount": 1
+  },
+  {
+    "path": "agency/index.html",
+    "before": "Try CR-9, Colfax, 525 or D3-1",
+    "after": "Try Portland curb ramp or P-548",
+    "expectedCount": 1
+  }
+]
