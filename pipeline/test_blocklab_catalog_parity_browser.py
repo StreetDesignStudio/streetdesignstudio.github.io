@@ -1021,6 +1021,8 @@ def run(base, chrome, check_every_geometry=False):
                         verify_washington()
                         from arizona_sign_review import verify_az
                         verify_az()
+                        from tempe_review import review_tempe
+                        review_tempe(page, decode_dwg, screen_entities)
                         from marker_color_review import compare
                         compare(page, decode_dwg, screen_entities)
                         from fhwa_sign_review import review_releases

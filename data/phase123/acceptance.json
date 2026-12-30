@@ -1285,7 +1285,24 @@
     },
     "AZ03": {
       "criterion": "Retrieve T-351 and MAG 220-1 Type A with separate revision fields.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "cityReview": {
+        "criteria": "https://www.tempe.gov/home/showpublisheddocument/108904/639197778602670000",
+        "edition": "July 2024",
+        "pages": [
+          36,
+          43,
+          44,
+          49,
+          50,
+          51,
+          53
+        ],
+        "records": 15,
+        "supplement": "https://www.tempe.gov/home/showpublisheddocument/30113/635554405840100000",
+        "regional": "https://azmag.gov/Programs/Public-Works/Specifications-and-Details/Historic-Specifications-and-Details-Publications",
+        "remaining": "Locate and measure original T-351 and MAG 220-1 sheets. Check separate revisions and adopted edition before project use."
+      }
     },
     "AZ04": {
       "criterion": "Compare an ADOT sign with its authorized local variant through legend and export.",
@@ -1306,6 +1323,12 @@
         "unpublishedLayouts": 105,
         "test": "pipeline/arizona_sign_review.py",
         "remaining": "Check original file availability, shared links, local variant approval and all native outputs."
+      },
+      "localSignReview": {
+        "source": "https://www.tempe.gov/home/showpublisheddocument/108904/639197778602670000#page=50",
+        "code": "T-655",
+        "scope": "Private streets in new subdivisions. Developer installs, neighborhood association maintains. Public street signs use separate procedures.",
+        "remaining": "Locate original drawing, lettering, variants, dates, rights and native output."
       }
     },
     "AZ05": {

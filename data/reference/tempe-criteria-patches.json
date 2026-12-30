@@ -1,0 +1,14 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=f5c572274bee",
+    "after": "/js/issuer-drawings.js?v=7b8b59d9061f",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "&&r.category!=='Index only')?href",
+    "after": "&&r.category!=='Index only'&&r.category!=='City criteria')?href",
+    "expectedCount": 1
+  }
+]
