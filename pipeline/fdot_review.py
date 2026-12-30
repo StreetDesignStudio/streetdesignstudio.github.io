@@ -74,17 +74,26 @@ def inspect_package(url):
     return [hashlib.sha256(data).hexdigest(), len(data), names, drawings, pages]
 
 
-def review_pdf_pages(records):
+def review_pdf_pages(records, manifest):
     # PyMuPDF must run on the main thread, after all parallel downloads.
     import pymupdf
     for package, files in enumerate(records):
+        expected = manifest[package][4]['pdfs']
+        if files:
+            assert len(files) == len(expected)
         for index, raw in enumerate(files):
+            ref = expected[index]
+            assert ref['path'] == [p for p in manifest[package][4]['members'] if p.lower().endswith('.pdf')][index]
             digest = hashlib.sha256(raw).hexdigest()
             with pymupdf.open(stream=raw, filetype='pdf') as pdf:
                 assert 0 < len(pdf) <= 50 and not pdf.needs_pass
+                assert len(pdf) == 1 and digest == ref['sha256']
                 for number, page in enumerate(pdf, 1):
                     words = ' '.join(page.get_text().split())
                     fonts = sorted(set(row[3] for row in page.get_fonts()))
+                    assert ref['page'] == number and ref['fonts'] == fonts and ref['hasText'] == bool(words)
+                    assert ref['symbol'] in words and ref['callout'] in words
+                    assert all('", '+series in words for series in ref['lettering'])
                     print('FDOT_PDF_PAGE', json.dumps([package,index,digest,number,
                           list(page.rect),fonts,words[:550]],ensure_ascii=True))
 
@@ -111,7 +120,7 @@ def audit(browser):
         for index, result in enumerate(workers.map(check, records)):
             sources.append(result.pop() if len(result) == 5 else [])
             print('FDOT_INSPECT', index, json.dumps(result, ensure_ascii=True))
-    review_pdf_pages(sources)
+    review_pdf_pages(sources, records)
     tab = browser.new_page()
     tab.set_default_timeout(12000)
     cards = {}

@@ -38,6 +38,18 @@
         "Limited Access Ramps (30&#x22;x30&#x22;)/5_bhp_prohibited-dxf.dxf",
         "Limited Access Ramps (30&#x22;x30&#x22;)/5_bhp_prohibited-pdf.pdf",
         "Limited Access Ramps (30&#x22;x30&#x22;)/5_bhp_prohibited-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access Ramps (30&#x22;x30&#x22;)/5_bhp_prohibited-pdf.pdf",
+          "sha256": "35f0a62925bd362273f941d73e55a0284238572b30903ef05484e819c6ec8d4e",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -77,6 +89,20 @@
         "Give Bicycle 3 Feet Clearance sign/give-bicycles-3-ft-dxf.dxf",
         "Give Bicycle 3 Feet Clearance sign/give-bicycles-3-ft-pdf.pdf",
         "Give Bicycle 3 Feet Clearance sign/give-bicycles-3-ft-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Give Bicycle 3 Feet Clearance sign/give-bicycles-3-ft-pdf.pdf",
+          "sha256": "389cc190aecafb4d555e984fd405fe6fb45944981a3bc2b25a6faf354a6e69e6",
+          "page": 1,
+          "fonts": [
+            "Times-Roman"
+          ],
+          "hasText": true,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -145,6 +171,34 @@
         "Non-limited Access (24&#x22;x30&#x22;)/Standard Safety Belt-FTP-005-25-dxf.dxf",
         "Non-limited Access (24&#x22;x30&#x22;)/Standard Safety Belt-FTP-005-25-pdf.pdf",
         "Non-limited Access (24&#x22;x30&#x22;)/Standard Safety Belt-FTP-005-25-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (36&#x22;x48&#x22;)/Standard Safety Belt - FTP-005A-25-pdf.pdf",
+          "sha256": "ebaf3aef1a58d6967358010826240f94a57ff5cb126be987cf4c586233749a0b",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (24&#x22;x30&#x22;)/Standard Safety Belt-FTP-005-25-pdf.pdf",
+          "sha256": "8c3faa9f220e4bcec9f497806f958fe073cc44cc49ffabf3d16d8b2e4d18ff94",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2",
+            "CIDFont+F3"
+          ],
+          "hasText": true,
+          "callout": "30.0 24.0 1.5\" Radius, 0.6\" Border, 0.3\" Indent, Black on White",
+          "symbol": "",
+          "lettering": [
+            "E"
+          ]
+        }
       ]
     }
   ],
@@ -212,6 +266,33 @@
         "Non-limited Access (48&#x22;x36&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-dxf.dxf",
         "Non-limited Access (48&#x22;x36&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-pdf.pdf",
         "Non-limited Access (48&#x22;x36&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (108&#x22;x72&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004A-25-pdf.pdf",
+          "sha256": "325104910e2dd42fa7a259ab315d7a0650a7e83fc797610f3a1cba84807dd888",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "72.0 108.0 9.0\" Radius, 0.8\" Border, 1.0\" Indent, Black on White",
+          "symbol": "",
+          "lettering": [
+            "D"
+          ]
+        },
+        {
+          "path": "Non-limited Access (48&#x22;x36&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-pdf.pdf",
+          "sha256": "b375a9ddf32a9910bba4f4396810b1bf7b3deecd1830b83066e78935ecfcc928",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -252,6 +333,18 @@
         "Small Version R1-6a sign (9&#x22;x27&#x22;)/small-in-street_ftp-86-21-dxf.dxf",
         "Small Version R1-6a sign (9&#x22;x27&#x22;)/small-in-street_ftp-86-21-pdf.pdf",
         "Small Version R1-6a sign (9&#x22;x27&#x22;)/small-in-street_ftp-86-21-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Small Version R1-6a sign (9&#x22;x27&#x22;)/small-in-street_ftp-86-21-pdf.pdf",
+          "sha256": "ca8241100af2d32e0fc22c4e6e060361496e627f9e6ef2440384a86bc93f5bfb",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -327,6 +420,28 @@
         "Less than 40 MPH/ftp-traffic-photo-enforced-min-dxf.dxf",
         "Less than 40 MPH/ftp-traffic-photo-enforced-min-pdf.pdf",
         "Less than 40 MPH/ftp-traffic-photo-enforced-min-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "40 MPH or greater/r10-18a-pdf.pdf",
+          "sha256": "2bd0b8d964558339642e60bf74a8f008128f2bbfccee72548d37e93c6a805fc4",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Less than 40 MPH/ftp-traffic-photo-enforced-min-pdf.pdf",
+          "sha256": "8689cc2a5f5147d2d6ab9de3f35aba2b904909d2d1527b5b4b92119f9780e346",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -385,6 +500,28 @@
         "Non-limited Access (30&#x22;x36&#x22;)/FTP-015A-25-dxf.dxf",
         "Non-limited Access (30&#x22;x36&#x22;)/FTP-015A-25-pdf.pdf",
         "Non-limited Access (30&#x22;x36&#x22;)/FTP-015A-25-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (42&#x22;x48&#x22;)/FTP-015-25-pdf.pdf",
+          "sha256": "3efb21dcb53ed832124807b6504cc49dbb409221b60a3bf0b58a3a28732f822a",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (30&#x22;x36&#x22;)/FTP-015A-25-pdf.pdf",
+          "sha256": "f7dbfdd1aefc94563b185f3518318573b505f28db5ab2af53b269daf912a030b",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -430,6 +567,24 @@
         "Florida Law Plaque (30&#x22;x12&#x22;)/Florida Law Plaque - FTP-037-25-dxf.dxf",
         "Florida Law Plaque (30&#x22;x12&#x22;)/Florida Law Plaque - FTP-037-25-pdf.pdf",
         "Florida Law Plaque (30&#x22;x12&#x22;)/Florida Law Plaque - FTP-037-25-sgn.sgn"
+      ],
+      "pdfWarning": "The 30x12 folder conflicts with PDF labels 12 and 36. Confirm both dimensions.",
+      "pdfs": [
+        {
+          "path": "Florida Law Plaque (30&#x22;x12&#x22;)/Florida Law Plaque - FTP-037-25-pdf.pdf",
+          "sha256": "a313914ebcfb2066eff1948684ee6dddc7bc37211c407a072a0d9a5f8be3ee96",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "12.0 36.0 1.5\" Radius, 0.4\" Border, Black on Yellow Green",
+          "symbol": "",
+          "lettering": [
+            "C 2K"
+          ]
+        }
       ]
     }
   ],
@@ -494,6 +649,28 @@
         "Limited Access (96&#x22;x84&#x22;)/r3-14a_2_diff_times-dxf.dxf",
         "Limited Access (96&#x22;x84&#x22;)/r3-14a_2_diff_times-pdf.pdf",
         "Limited Access (96&#x22;x84&#x22;)/r3-14a_2_diff_times-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (96&#x22;x72&#x22;)/r3-14a-pdf.pdf",
+          "sha256": "2e2550d67c68d7f5cde444ad31041423432d95d949c53bf369ffbde35e6c03e4",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Limited Access (96&#x22;x84&#x22;)/r3-14a_2_diff_times-pdf.pdf",
+          "sha256": "968d45540e437030732c6c702fa2506b5c0c22ac4b789ebfc014cea5ec6066c0",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -533,6 +710,18 @@
         "No Pedestrians or Bicycles Beyond Gate sign(36&#x22;x18&#x22;)/no-pedestrians-or-bicycles-beyond-gate_final-dxf.dxf",
         "No Pedestrians or Bicycles Beyond Gate sign(36&#x22;x18&#x22;)/no-pedestrians-or-bicycles-beyond-gate_final-pdf.pdf",
         "No Pedestrians or Bicycles Beyond Gate sign(36&#x22;x18&#x22;)/no-pedestrians-or-bicycles-beyond-gate_final-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "No Pedestrians or Bicycles Beyond Gate sign(36&#x22;x18&#x22;)/no-pedestrians-or-bicycles-beyond-gate_final-pdf.pdf",
+          "sha256": "bb301fe9a047033265cb280a86180ace054c552870e52ccaf93f7a56771dd789",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -573,6 +762,21 @@
         "Left Turning/R10-15l-dxf.dxf",
         "Left Turning/R10-15l-pdf.pdf",
         "Left Turning/r10-15r-sgn.sgn"
+      ],
+      "pdfWarning": "Left-turn listing and filename conflict with R10-15R_30x30 in the PDF text. Verify the actual arrow before use.",
+      "pdfs": [
+        {
+          "path": "Left Turning/R10-15l-pdf.pdf",
+          "sha256": "348e216bd4e139cf0867730cb20324d6d8ba8b4dd6506064c710487dd25a5915",
+          "page": 1,
+          "fonts": [
+            "Times-Roman"
+          ],
+          "hasText": true,
+          "callout": "",
+          "symbol": "R10-15R_30x30",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -613,6 +817,21 @@
         "Right Turning/r10-15r-dxf.dxf",
         "Right Turning/r10-15r-pdf.pdf",
         "Right Turning/r10-15r-sgn.sgn"
+      ],
+      "pdfWarning": "Both turn listings contain R10-15R_30x30 in PDF text. Keep the two hands separate.",
+      "pdfs": [
+        {
+          "path": "Right Turning/r10-15r-pdf.pdf",
+          "sha256": "0ac97711277b545fbab4e36b9f04a7192c1676375c225a1d5fe867d197d8269d",
+          "page": 1,
+          "fonts": [
+            "Times-Roman"
+          ],
+          "hasText": true,
+          "callout": "",
+          "symbol": "R10-15R_30x30",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -659,6 +878,18 @@
         "Move Vehicles From Travel Lane (120&#x22;x54&#x22;)/r16-04-move-vehicles-from-travel-lane-120x54-dxf.dxf",
         "Move Vehicles From Travel Lane (120&#x22;x54&#x22;)/r16-04-move-vehicles-from-travel-lane-120x54-pdf.pdf",
         "Move Vehicles From Travel Lane (120&#x22;x54&#x22;)/r16-04-move-vehicles-from-travel-lane-120x54-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Move Vehicles From Travel Lane (120&#x22;x54&#x22;)/r16-04-move-vehicles-from-travel-lane-120x54-pdf.pdf",
+          "sha256": "b1c9a0d573748eeb6a75e42d7a106e1deb15f2f0200077291483f127d9020ca2",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -706,6 +937,18 @@
         "Limited Access/restraint-law_06-dxf.dxf",
         "Limited Access/restraint-law_06-pdf.pdf",
         "Limited Access/restraint-law_06-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access/restraint-law_06-pdf.pdf",
+          "sha256": "baff1226e776599e596f0db9d8b94b99edcfb77cf70dab7beea66716c50d9b0d",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -751,6 +994,18 @@
         "Limited Access (156&#x22;x66&#x22;)/two-axle-vehicles-only-dxf.dxf",
         "Limited Access (156&#x22;x66&#x22;)/two-axle-vehicles-only-pdf.pdf",
         "Limited Access (156&#x22;x66&#x22;)/two-axle-vehicles-only-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (156&#x22;x66&#x22;)/two-axle-vehicles-only-pdf.pdf",
+          "sha256": "bfa4c04e7b3afe4e57d8080ed4061e6aafd573e1442d99af5d1dbbebac99cc1b",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -797,6 +1052,24 @@
         "Stop for Pedestrians in Crosswalks sign/Stop for Pedestrians in Crosswalks Sign - FTP-027-25, FTP-027A-25-dxf.dxf",
         "Stop for Pedestrians in Crosswalks sign/Stop for Pedestrians in Crosswalks Sign - FTP-027-25, FTP-027A-25-pdf.pdf",
         "Stop for Pedestrians in Crosswalks sign/Stop for Pedestrians in Crosswalks Sign - FTP-027-25, FTP-027A-25-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Stop for Pedestrians in Crosswalks sign/Stop for Pedestrians in Crosswalks Sign - FTP-027-25, FTP-027A-25-pdf.pdf",
+          "sha256": "ab03533652b69c39e327225b72ba90aa2b8ef233153885f09b616c5197270855",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2",
+            "CIDFont+F3"
+          ],
+          "hasText": true,
+          "callout": "12.0 48.0 3.0\" Radius, 0.8\" Border, 0.5\" Indent, Black on Bright Yellow Green",
+          "symbol": "",
+          "lettering": [
+            "D 2K"
+          ]
+        }
       ]
     }
   ],
@@ -871,6 +1144,28 @@
         "Stop This Roadway (36&#x22;x36&#x22;)/stop_this_roadway-dxf.dxf",
         "Stop This Roadway (36&#x22;x36&#x22;)/stop_this_roadway-pdf.pdf",
         "Stop This Roadway (36&#x22;x36&#x22;)/stop_this_roadway-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "All Traffic Both Directions (36&#x22;x36&#x22;)/all_traffic_both-pdf.pdf",
+          "sha256": "cb84e5b5100f993c45382870dcf5d3107333cee44c67dc24eb5657510bb229de",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Stop This Roadway (36&#x22;x36&#x22;)/stop_this_roadway-pdf.pdf",
+          "sha256": "c98ca5db3e0172a8e894b1d8296421f1b73f6764f8f92f02204c180035587807",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -943,6 +1238,33 @@
         "Non-Limited Access (36&#x22;x36&#x22;)/prescribed-burn_36-dxf.dxf",
         "Non-Limited Access (36&#x22;x36&#x22;)/prescribed-burn_36-pdf.pdf",
         "Non-Limited Access (36&#x22;x36&#x22;)/prescribed-burn_36-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (48&#x22;x48&#x22;)/prescribed-burn_48-pdf.pdf",
+          "sha256": "3e22876503072b81afa2654dad2a2bb21d1b3b4d9dddbbc35d6b705bae792c37",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-Limited Access (36&#x22;x36&#x22;)/prescribed-burn_36-pdf.pdf",
+          "sha256": "56cc3a154d7fb2ecb1dbda28b31c804559bbf385a8bf75498b2312c5690ae7ff",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "36.0\" across sides 1.5\" Radius, 0.8\" Border, 0.5\" Indent, Black on Yellow",
+          "symbol": "",
+          "lettering": [
+            "C 2K"
+          ]
+        }
       ]
     }
   ],
@@ -1061,6 +1383,53 @@
         "Limited Access (48&#x22;x48&#x22;)/w12-55 48x48-pdf.pdf",
         "Limited Access (48&#x22;x48&#x22;)/w12-55 48x48-sgn.sgn",
         "Limited Access (48&#x22;x48&#x22;)/w12-55-48x48-dgn.dgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (30&#x22;x30&#x22;)/w12-55 30X30-pdf.pdf",
+          "sha256": "ba170efa36ce99970caac008bc1e3811280f602c8bd25f02c050f68b0cc3f9c8",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "30.0\" across sides 1.5\" Radius, 0.8\" Border, 0.5\" Indent, Black on Yellow",
+          "symbol": "FTP-206-25",
+          "lettering": [
+            "B 2K"
+          ]
+        },
+        {
+          "path": "Limited Access (36&#x22;x36&#x22;)/w12-55 36x36-pdf.pdf",
+          "sha256": "20cc110f46f2e717c8d15557da4b8979893c4379d1697c4afa431a66dd6068a4",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "36.0\" across sides 1.5\" Radius, 0.8\" Border, 0.5\" Indent, Black on Yellow",
+          "symbol": "FTP-206A-25",
+          "lettering": [
+            "B 2K"
+          ]
+        },
+        {
+          "path": "Limited Access (48&#x22;x48&#x22;)/w12-55 48x48-pdf.pdf",
+          "sha256": "969c71c35db2a5533818d9f7eb952658ae1ca34ceda4cc2285197d138c8a134a",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "48.0\" across sides 3.0\" Radius, 0.8\" Border, 0.8\" Indent, Black on Yellow",
+          "symbol": "FTP-206B-25",
+          "lettering": [
+            "B 2K"
+          ]
+        }
       ]
     }
   ],
@@ -1131,6 +1500,32 @@
         "Non-limited Access (30&#x22;x24&#x22;)/Motorcycle Plaque NL- W8-15aP-dxf.dxf",
         "Non-limited Access (30&#x22;x24&#x22;)/Motorcycle Plaque NL- W8-15aP-pdf.pdf",
         "Non-limited Access (30&#x22;x24&#x22;)/Motorcycle Plaque NL- W8-15aP-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (36&#x22;x30&#x22;)/Motorcycle Plaque - W8-15aP-pdf.pdf",
+          "sha256": "ed80eb098945126b6ec7ca6782b959b7298687a3e5b48f000f54ae9a19274987",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1"
+          ],
+          "hasText": true,
+          "callout": "30.00 36.00 2.25\" Radius, 0.88\" Border, 0.63\" Indent, Black on Yellow",
+          "symbol": "Symbol RL150",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (30&#x22;x24&#x22;)/Motorcycle Plaque NL- W8-15aP-pdf.pdf",
+          "sha256": "944e1a6ae4081baa1a0e885e8340b3b3d86713d774fcfbaf0eb2f43a018e4781",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1"
+          ],
+          "hasText": true,
+          "callout": "24.00 30.00 1.88\" Radius, 0.75\" Border, 0.50\" Indent, Black on Yellow",
+          "symbol": "Symbol RL150",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -1176,6 +1571,23 @@
         "Limited Access (12&#x22;x42&#x22;)/Golf Cart On Sidewalk Plaque - FTP-205-25-dxf.dxf",
         "Limited Access (12&#x22;x42&#x22;)/Golf Cart On Sidewalk Plaque - FTP-205-25-pdf.pdf",
         "Limited Access (12&#x22;x42&#x22;)/Golf Cart On Sidewalk Plaque - FTP-205-25-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (12&#x22;x42&#x22;)/Golf Cart On Sidewalk Plaque - FTP-205-25-pdf.pdf",
+          "sha256": "4891b2cf5549486dfa352bda062f9e88b9a26025cfa6bf5197faf552fea0d1a8",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "12.0 42.0 FTP-205-25; 1.5\" Radius, 0.8\" Border, 0.5\" Indent, Black on Yellow",
+          "symbol": "FTP-205-25",
+          "lettering": [
+            "C 2K"
+          ]
+        }
       ]
     }
   ],
@@ -1248,6 +1660,28 @@
         "Non-Limited Access (36&#x22;x36&#x22;)/smoke-ahead_36-dxf.dxf",
         "Non-Limited Access (36&#x22;x36&#x22;)/smoke-ahead_36-pdf.pdf",
         "Non-Limited Access (36&#x22;x36&#x22;)/smoke-ahead_36-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (48&#x22;x48&#x22;)/smoke-ahead_48-pdf.pdf",
+          "sha256": "4bd90acbbc5f3c77915b9e6bfb22b7a7deeb1cafe84ace608513b0ca01c880ac",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-Limited Access (36&#x22;x36&#x22;)/smoke-ahead_36-pdf.pdf",
+          "sha256": "49070d4b33782ebd77e9dcb5e70fa9245ab858fc0da1f5e6f996bc304e04fc55",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -1312,6 +1746,28 @@
         "Non-limited Access (36&#x22;x36&#x22;)/w3-5-36-dxf.dxf",
         "Non-limited Access (36&#x22;x36&#x22;)/w3-5-36-pdf.pdf",
         "Non-limited Access (36&#x22;x36&#x22;)/w3-5-36-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (48&#x22;x48&#x22;)/w3-5-48-pdf.pdf",
+          "sha256": "bdb88a34e0f7f1e6d48ee05d84cc46fd3072553de848ecd0e11e3a97d3269e57",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (36&#x22;x36&#x22;)/w3-5-36-pdf.pdf",
+          "sha256": "127d3b46affb3778c34f303d2b6c3950102520d382540b7f65aef548ff166ca3",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -1357,6 +1813,23 @@
         "Non-Limited Access (36&#x22;x36&#x22;)/trucks-entering-highway-36-dxf.dxf",
         "Non-Limited Access (36&#x22;x36&#x22;)/trucks-entering-highway-36-pdf.pdf",
         "Non-Limited Access (36&#x22;x36&#x22;)/trucks-entering-highway-36-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Non-Limited Access (36&#x22;x36&#x22;)/trucks-entering-highway-36-pdf.pdf",
+          "sha256": "e172164cb3c1d8855a1b447c0a1ce40c6d49bfc095bbeed8e66b13a622c7b24e",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "36.0\" across sides 1.5\" Radius, 0.8\" Border, 0.5\" Indent, Black on RGB(244,144,29)",
+          "symbol": "",
+          "lettering": [
+            "C"
+          ]
+        }
       ]
     }
   ],
@@ -1402,6 +1875,23 @@
         "Limited Access (12&#x22;x24&#x22;)/Golf Cart Crossing Plaque - FTP-204-25-dxf.dxf",
         "Limited Access (12&#x22;x24&#x22;)/Golf Cart Crossing Plaque - FTP-204-25-pdf.pdf",
         "Limited Access (12&#x22;x24&#x22;)/Golf Cart Crossing Plaque - FTP-204-25-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (12&#x22;x24&#x22;)/Golf Cart Crossing Plaque - FTP-204-25-pdf.pdf",
+          "sha256": "b895442938b5f0472f0d1048d369336017e3525cbf6cd240277f1fcb34c82ea4",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "12.0 24.0 FTP-204-25; 1.5\" Radius, 0.8\" Border, 0.5\" Indent, Black on Yellow",
+          "symbol": "FTP-204-25",
+          "lettering": [
+            "C 2K"
+          ]
+        }
       ]
     }
   ],
@@ -1474,6 +1964,28 @@
         "Non-limited Access (36&#x22;x24&#x22;)/ftp-58-04-dxf.dxf",
         "Non-limited Access (36&#x22;x24&#x22;)/ftp-58-04-pdf.pdf",
         "Non-limited Access (36&#x22;x24&#x22;)/ftp-58-04-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (78&#x22;x48&#x22;)/ftp-57-04-pdf.pdf",
+          "sha256": "f7727eb8a3446a0b19842ec4c392b74be3e47ce3ec5391843f86fbc268cac64e",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (36&#x22;x24&#x22;)/ftp-58-04-pdf.pdf",
+          "sha256": "190b614d083b062e52de592a8154532df4c5b310818e0c58d507866742790282",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -1546,6 +2058,28 @@
         "Non-limited Access (36&#x22;x24&#x22;)/ftp-60-04-dxf.dxf",
         "Non-limited Access (36&#x22;x24&#x22;)/ftp-60-04-pdf.pdf",
         "Non-limited Access (36&#x22;x24&#x22;)/ftp-60-04-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (78&#x22;x48&#x22;)/ftp-59-04-pdf.pdf",
+          "sha256": "1099470fcc9b15660500b542cd49ccec480c0f73b39ac1f3279041b50bb85165",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (36&#x22;x24&#x22;)/ftp-60-04-pdf.pdf",
+          "sha256": "89eb473bec5af1f98ea46efb72c4c0768cfcb38f543f4e05b7d019c7571b9799",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -1618,6 +2152,28 @@
         "Non-limited Access (36&#x22;x24&#x22;)/try_carpooling_nlim-dxf.dxf",
         "Non-limited Access (36&#x22;x24&#x22;)/try_carpooling_nlim-pdf.pdf",
         "Non-limited Access (36&#x22;x24&#x22;)/try_carpooling_nlim-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (48&#x22;x48&#x22;)/ftp-56-04-pdf.pdf",
+          "sha256": "73848d9e1511c508c7d1dfd7174c2ce89b5e6ac452fe109ea4fc6100ae50e87b",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (36&#x22;x24&#x22;)/try_carpooling_nlim-pdf.pdf",
+          "sha256": "e6c8ce09bc06df4198595e19d481b36bd644b7e444d8509fc12aa948cdf303a4",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -1676,6 +2232,28 @@
         "Non-limited Access (66&#x22;x72&#x22;)/ftp-67-21_66x72-dxf.dxf",
         "Non-limited Access (66&#x22;x72&#x22;)/ftp-67-21_66x72-pdf.pdf",
         "Non-limited Access (66&#x22;x72&#x22;)/ftp-67-21_66x72-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (48&#x22;x60&#x22;)/ftp-66-21_48x60-pdf.pdf",
+          "sha256": "43df88b9f3a1ac2156208a97e04fb7977041fa5afdbbef50bc014787862f08a7",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (66&#x22;x72&#x22;)/ftp-67-21_66x72-pdf.pdf",
+          "sha256": "f658c882b968ff44cd3ea4dc21d7bdd81e7c92e53e07c75f2655283ea09894ad",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -1718,6 +2296,18 @@
         "Limited and Non-limited Access (48&#x22;x48&#x22;)/ftp-43-04-dxf.dxf",
         "Limited and Non-limited Access (48&#x22;x48&#x22;)/ftp-43-04-pdf.pdf",
         "Limited and Non-limited Access (48&#x22;x48&#x22;)/ftp-43-04-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited and Non-limited Access (48&#x22;x48&#x22;)/ftp-43-04-pdf.pdf",
+          "sha256": "f4fab6ccf90c21247be194a6b92c25333845191c40ff6433f3cb84d02a3b8fa4",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -1785,6 +2375,31 @@
         "Non-Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415-25-dxf.dxf",
         "Non-Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415-25-pdf.pdf",
         "Non-Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415-25-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415A-25-pdf.pdf",
+          "sha256": "a68840dc9cb8fa05a12f7d80651a88e443db6be5cbd3a76a4987858715019a54",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415-25-pdf.pdf",
+          "sha256": "0c5d4693c4a66baafe3589e617cee25674d589bcc58db6099dbb20476859bb76",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "24.00 24.00 1.50\" Radius, 0.75\" Border, Blue on White",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -1856,6 +2471,31 @@
         "NonLimited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415-25-dxf.dxf",
         "NonLimited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415-25-pdf.pdf",
         "NonLimited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415-25-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415A-25-pdf.pdf",
+          "sha256": "b0df725afc2a59f54da558e1c7c0c01dd40a32b5bd578eb07b49995593517b06",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "NonLimited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415-25-pdf.pdf",
+          "sha256": "01e53776157d45b3a1677ecfa93c6344182c85dbfeb4e9d0a1c4e9c260334bcd",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "24.00 24.00 1.50\" Radius, 0.75\" Border, Blue on White",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -1927,6 +2567,31 @@
         "Non Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415-25-dxf.dxf",
         "Non Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415-25-pdf.pdf",
         "Non Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415-25-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415A-25-pdf.pdf",
+          "sha256": "e0f55ba8e43ba1b5379e7ef7f5d367ae3e9393b3536611a11e22d6cf69422e90",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415-25-pdf.pdf",
+          "sha256": "bb708b8c980c39c0c31560cb17776d17dd888f45aaeb30a44bd30b24e9dae47b",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "24.00 24.00 1.50\" Radius, 0.75\" Border, Blue on White",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -2019,6 +2684,48 @@
         "Non-limited Access (24&#x22;x18&#x22;)/Radio Frequency Information Sign - FTP-422-25-dxf.dxf",
         "Non-limited Access (24&#x22;x18&#x22;)/Radio Frequency Information Sign - FTP-422-25-pdf.pdf",
         "Non-limited Access (24&#x22;x18&#x22;)/Radio Frequency Information Sign - FTP-422-25-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (36&#x22;x24&#x22;)/Radio Frequency Information Sign - FTP-422A-25-pdf.pdf",
+          "sha256": "67ca60369a0ee47f4211901a70bcf95b6871d66968681e4d2909cc062ae49b13",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Limited Access Large (42x30)/Radio Frequency Information Sign - FTP-422B-25-pdf.pdf",
+          "sha256": "b3bb7d2e96ece9ca104f618aadb1f40a3cd2f7e600fa6dafe13234f6fc5b7911",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "30.0 42.0 1.5\" Radius, 0.8\" Border, White on Blue",
+          "symbol": "",
+          "lettering": [
+            "C"
+          ]
+        },
+        {
+          "path": "Non-limited Access (24&#x22;x18&#x22;)/Radio Frequency Information Sign - FTP-422-25-pdf.pdf",
+          "sha256": "bc2e455d34b84a996c6f6a8a8097fd87ef4aaedfb1176d5ed0c28b0beaf9f889",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "18.0 24.0 1.5\" Radius, 0.8\" Border, White on Blue",
+          "symbol": "",
+          "lettering": [
+            "C"
+          ]
+        }
       ]
     }
   ],
@@ -2066,6 +2773,24 @@
         "Limited Access (66&#x22;x30&#x22;)/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-dxf.dxf",
         "Limited Access (66&#x22;x30&#x22;)/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-pdf.pdf",
         "Limited Access (66&#x22;x30&#x22;)/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-sgn.sgn"
+      ],
+      "pdfWarning": "Folder 66x30 and PDF labels 30 and 78 differ. Check each message separately.",
+      "pdfs": [
+        {
+          "path": "Limited Access (66&#x22;x30&#x22;)/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-pdf.pdf",
+          "sha256": "2ba8c4b63fcb78c47469ecacd69d6f89a59e69b98793f2ff6b04f926d74306ae",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "30.0 78.0 3.0\" Radius, 0.8\" Border, White on Blue",
+          "symbol": "",
+          "lettering": [
+            "D"
+          ]
+        }
       ]
     }
   ],
@@ -2136,6 +2861,30 @@
         "Non-Limited Access (30&#x22;x30&#x22;)/winery_sign_30x30-dxf.dxf",
         "Non-Limited Access (30&#x22;x30&#x22;)/winery_sign_30x30-pdf.pdf",
         "Non-Limited Access (30&#x22;x30&#x22;)/winery_sign_30x30-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/winery_sign_24x24-pdf.pdf",
+          "sha256": "fc765f4cc37f3196df3930b8eae52afa34a9a3ddcf0b20b136572a790e71f146",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1"
+          ],
+          "hasText": true,
+          "callout": "24.0 24.0 1.5\" Radius, 0.5\" Border, White on Green",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-Limited Access (30&#x22;x30&#x22;)/winery_sign_30x30-pdf.pdf",
+          "sha256": "5b8c54d2658a5ed496f7c4b1860a52933733d2b6baaa8feab2d478d5d890c832",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -2181,6 +2930,24 @@
         "Non-limited Access (42&#x22;x60&#x22;)/Recycling Collection Center Sign - FTP-607-25-dxf.dxf",
         "Non-limited Access (42&#x22;x60&#x22;)/Recycling Collection Center Sign - FTP-607-25-pdf.pdf",
         "Non-limited Access (42&#x22;x60&#x22;)/Recycling Collection Center Sign - FTP-607-25-sgn.sgn"
+      ],
+      "pdfWarning": "Folder 42x60 and PDF labels 62 and 44 differ. Check border and negative indent.",
+      "pdfs": [
+        {
+          "path": "Non-limited Access (42&#x22;x60&#x22;)/Recycling Collection Center Sign - FTP-607-25-pdf.pdf",
+          "sha256": "88bbfb022364eb0d80353a5bf73f6652bba1852a5e12d69036169a45f1a9b14c",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "62.00 44.00 1.50\" Radius, 2.00\" Border, -1.00\" Indent, White on RGB(0,110,81)",
+          "symbol": "",
+          "lettering": [
+            "C"
+          ]
+        }
       ]
     }
   ],
@@ -2226,6 +2993,24 @@
         "Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)/Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)-dxf.dxf",
         "Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)/Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)-pdf.pdf",
         "Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)/Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)-sgn.sgn"
+      ],
+      "pdfWarning": "PDF lists a negative indent. Check overall panel dimensions.",
+      "pdfs": [
+        {
+          "path": "Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)/Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)-pdf.pdf",
+          "sha256": "cca846f2bc6ec6504c55dc318d3adfa66683fc95b31db51e07e8b7211ee338b4",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "68.00 44.00 3.00\" Radius, 2.00\" Border, -1.00\" Indent, White on RGB(0,110,81)",
+          "symbol": "",
+          "lettering": [
+            "C"
+          ]
+        }
       ]
     }
   ],
@@ -2271,6 +3056,24 @@
         "Non-limited Access (36&#x22;x36&#x22;)/FTP-606-25-dxf.dxf",
         "Non-limited Access (36&#x22;x36&#x22;)/FTP-606-25-pdf.pdf",
         "Non-limited Access (36&#x22;x36&#x22;)/FTP-606-25-sgn.sgn"
+      ],
+      "pdfWarning": "Folder 36x36 and PDF labels 38 and 38 differ. Check border and negative indent.",
+      "pdfs": [
+        {
+          "path": "Non-limited Access (36&#x22;x36&#x22;)/FTP-606-25-pdf.pdf",
+          "sha256": "794a5f7c727f6872ca20c06312a3abac329d68ee08599205187e5c20558ae85c",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2"
+          ],
+          "hasText": true,
+          "callout": "38.0 38.0 1.5\" Radius, 2.0\" Border, -0.9\" Indent, White on RGB(0,110,81)",
+          "symbol": "",
+          "lettering": [
+            "D"
+          ]
+        }
       ]
     }
   ],
@@ -2339,6 +3142,32 @@
         "Non-limited Access (24&#x22;x24&#x22;)/passenger_ship_nlim-dxf.dxf",
         "Non-limited Access (24&#x22;x24&#x22;)/passenger_ship_nlim-pdf.pdf",
         "Non-limited Access (24&#x22;x24&#x22;)/passenger_ship_nlim-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (30&#x22;x30&#x22;)/passenger_ship_lim-pdf.pdf",
+          "sha256": "eff01029297f3b97b94450d50772ffff0af44942e1ad29c59d1dc95a7a6ca058",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1"
+          ],
+          "hasText": true,
+          "callout": "30.00 30.00 1.50\" Radius, 0.75\" Border, White on RGB(0,110,81)",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/passenger_ship_nlim-pdf.pdf",
+          "sha256": "bf7b4245ccf33e3cdbd11f2bc561c75ce4044e45dc4f7a6b80162e1ef8a86510",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1"
+          ],
+          "hasText": true,
+          "callout": "24.00 24.00 1.50\" Radius, 0.75\" Border, White on RGB(0,110,81)",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -2407,6 +3236,32 @@
         "Non-limited Access (24&#x22;x24&#x22;)/amtrak_nlim-dxf.dxf",
         "Non-limited Access (24&#x22;x24&#x22;)/amtrak_nlim-pdf.pdf",
         "Non-limited Access (24&#x22;x24&#x22;)/amtrak_nlim-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (30&#x22;x30&#x22;)/amtrak_lim-pdf.pdf",
+          "sha256": "cb316dffc81e28f53735e7b7b418216c01fe98483a8f8eb6b69cf73745883ad8",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1"
+          ],
+          "hasText": true,
+          "callout": "30.00 30.00 1.50\" Radius, 0.75\" Border, White on RGB(0,110,81)",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/amtrak_nlim-pdf.pdf",
+          "sha256": "466cbb26a2aed191a3ca08f012e8ace81c753f280a28173318c3c9b094987666",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1"
+          ],
+          "hasText": true,
+          "callout": "24.00 24.00 1.50\" Radius, 0.75\" Border, White on RGB(0,110,81)",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -2477,6 +3332,33 @@
         "Non-limited Access (24&#x22;x24&#x22;)/Greyhound - FTP-615A-25-dxf.dxf",
         "Non-limited Access (24&#x22;x24&#x22;)/Greyhound - FTP-615A-25-pdf.pdf",
         "Non-limited Access (24&#x22;x24&#x22;)/Greyhound - FTP-615A-25-sgn.sgn"
+      ],
+      "pdfWarning": "Both PDF names use FTP-615A-25. Check the two sizes separately.",
+      "pdfs": [
+        {
+          "path": "Limited Access (30&#x22;x30&#x22;)/Greyhound - FTP-615A-25-pdf.pdf",
+          "sha256": "9d7e930bc696bd53790f02684a7a640ffaafe537efa8e8ba13bd15cda268e7ed",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1"
+          ],
+          "hasText": true,
+          "callout": "30.00 30.00 1.50\" Radius, 0.75\" Border, White on RGB(0,110,81)",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/Greyhound - FTP-615A-25-pdf.pdf",
+          "sha256": "bd6d332670f3c232ba8bf7b37f2d9f6740c726669e23724589ab6cdd4e97f8cf",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1"
+          ],
+          "hasText": true,
+          "callout": "24.0 24.0 1.5\" Radius, 0.5\" Border, White on RGB(0,110,81)",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -2524,6 +3406,26 @@
         "Limited Access (18&#x22;x60&#x22;)/Location Reference Sign (D10-5, FTP-609-25)-dxf.dxf",
         "Limited Access (18&#x22;x60&#x22;)/Location Reference Sign (D10-5, FTP-609-25)-pdf.pdf",
         "Limited Access (18&#x22;x60&#x22;)/Location Reference Sign (D10-5, FTP-609-25)-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (18&#x22;x60&#x22;)/Location Reference Sign (D10-5, FTP-609-25)-pdf.pdf",
+          "sha256": "e43f11c57c8a443a0d7cd2aa7d57f7b22a20a4c821473a5291cfbf6931269179",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1",
+            "CIDFont+F2",
+            "CIDFont+F3",
+            "CIDFont+F4"
+          ],
+          "hasText": true,
+          "callout": "60.0 18.0 1.5\" Radius, 0.8\" Border, White on RGB(0,110,81)",
+          "symbol": "",
+          "lettering": [
+            "B 2K",
+            "C 2K"
+          ]
+        }
       ]
     }
   ],
@@ -2594,6 +3496,32 @@
         "Non-limited Access (24&#x22;x24&#x22;)/rs-076_24x24-dxf.dxf",
         "Non-limited Access (24&#x22;x24&#x22;)/rs-076_24x24-pdf.pdf",
         "Non-limited Access (24&#x22;x24&#x22;)/rs-076_24x24-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Limited Access (30&#x22;x30&#x22;)/rs-076_30x30-pdf.pdf",
+          "sha256": "41615283d8ab0c0006c9455382def386541a7afa3ea97c4e4d6fce500b77b5c8",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1"
+          ],
+          "hasText": true,
+          "callout": "30.0 30.0 1.5\" Radius, 0.5\" Border, White on Brown",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/rs-076_24x24-pdf.pdf",
+          "sha256": "325819597848ee618c4e6c039ed67488ebc740f177718744b07d3af3434629a2",
+          "page": 1,
+          "fonts": [
+            "CIDFont+F1"
+          ],
+          "hasText": true,
+          "callout": "24.0 24.0 1.5\" Radius, 0.5\" Border, White on Brown",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -2636,6 +3564,18 @@
         "Non-limited Access (24&#x22;x24&#x22;)/birding_trail-dxf.dxf",
         "Non-limited Access (24&#x22;x24&#x22;)/birding_trail-pdf.pdf",
         "Non-limited Access (24&#x22;x24&#x22;)/birding_trail-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/birding_trail-pdf.pdf",
+          "sha256": "57c371b6f2396d2df85107f30f0027606a43eedcac07abfe02388691678a2b7a",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -2700,6 +3640,28 @@
         "Non-limitedAccess36x30/share_a_ride_nlim-dxf.dxf",
         "Non-limitedAccess36x30/share_a_ride_nlim-pdf.pdf",
         "Non-limitedAccess36x30/share_a_ride_nlim-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "LimitedAccess72x42/share_a_ride_lim-pdf.pdf",
+          "sha256": "9fe3686fd341a11f561da3f26e249902d84eb6901868d29bee1eb086c6c73da7",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        },
+        {
+          "path": "Non-limitedAccess36x30/share_a_ride_nlim-pdf.pdf",
+          "sha256": "b7bbe6370de219139806a2988b2d17eb7242171584f960e38c8b93b062809c4e",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -2747,6 +3709,18 @@
         "LimitedandNon-limitedAccess54x24/memorial_rdwy_desig-dxf.dxf",
         "LimitedandNon-limitedAccess54x24/memorial_rdwy_desig-pdf.pdf",
         "LimitedandNon-limitedAccess54x24/memorial_rdwy_desig-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "LimitedandNon-limitedAccess54x24/memorial_rdwy_desig-pdf.pdf",
+          "sha256": "1c510af4e3338f578f89ca7d5974e0619086ffde7ae7f19fb4c7d67459300400",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -2798,6 +3772,18 @@
         "_LimitedandNon-limitedAccess48x30/ftp-42-04-dxf.dxf",
         "_LimitedandNon-limitedAccess48x30/ftp-42-04-pdf.pdf",
         "_LimitedandNon-limitedAccess48x30/ftp-42-04-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "_LimitedandNon-limitedAccess48x30/ftp-42-04-pdf.pdf",
+          "sha256": "e05debc31c3a33b40c3db4c2c9313cfd013684c9e0a2f5174ba3f467f4703e71",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -2839,6 +3825,20 @@
         "Non-limitedAccess38x26.75/scenic_highway-dxf.dxf",
         "Non-limitedAccess38x26.75/scenic_highway-pdf.pdf",
         "Non-limitedAccess38x26.75/scenic_highway-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "Non-limitedAccess38x26.75/scenic_highway-pdf.pdf",
+          "sha256": "03888a6731b39de470c758cf6a8d450f42e2f91241020b0a5e3a4dd06f98500e",
+          "page": 1,
+          "fonts": [
+            "ArialMT"
+          ],
+          "hasText": true,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ],
@@ -2885,6 +3885,18 @@
         "LimitedandNon-LimitedAccess18X24/fire-hydr-dxf.dxf",
         "LimitedandNon-LimitedAccess18X24/fire-hydr-pdf.pdf",
         "LimitedandNon-LimitedAccess18X24/fire-hydr-sgn.sgn"
+      ],
+      "pdfs": [
+        {
+          "path": "LimitedandNon-LimitedAccess18X24/fire-hydr-pdf.pdf",
+          "sha256": "7e2d7cd002194f5c5626dbafca7396fade1d470c0a601d133b94e2f381de1555",
+          "page": 1,
+          "fonts": [],
+          "hasText": false,
+          "callout": "",
+          "symbol": "",
+          "lettering": []
+        }
       ]
     }
   ]

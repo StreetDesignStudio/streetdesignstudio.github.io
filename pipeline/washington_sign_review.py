@@ -54,6 +54,15 @@ def collect_tables(pdf):
     """Collect complete geometric rows only. Unknown letters, notes or unit ambiguity go to review."""
     import statistics
     import json
+    from pathlib import Path
+    reader = Path('public/js/issuer-drawings.js').read_text(encoding='utf8')
+    expected = json.loads(reader.split('const waSheetRows=',1)[1].split(';\n',1)[0])
+    assert len(expected) == 39
+    assert sum(len(row[2]) for row in expected.values()) == 68
+    assert sum(len(row[1])*len(row[2]) for row in expected.values()) == 457
+    selected = {row[0]: code for code,row in expected.items()}
+    assert len(selected) == len(expected)
+    verified = set()
     n = 0
     for number, page in enumerate(pdf, 1):
         words = page.get_text('words')
@@ -94,7 +103,22 @@ def collect_tables(pdf):
                 # Keep source text with every candidate. Some pages share several
                 # legends or measurements, and some have secondary tables.
                 content = ' '.join(page.get_text().split())
+                if number in selected:
+                    code = selected[number]
+                    _, header, values, title, spacing, work_zone = expected[code]
+                    assert number not in verified and ' '+code+' ' in ' '+content+' ', code
+                    assert header == letters and rows == values, code
+                    assert 'DIMENSIONS (INCHES)' in content
+                    sequence = ' '.join(list(header)+[v for row in values for v in row])
+                    assert sequence in content, code
+                    assert ('LETTER SPACING' in content) == bool(spacing)
+                    if spacing:
+                        assert spacing+' LETTER SPACING' in content, code
+                    assert work_zone == ('PERMANENT: BACKGROUND - YELLOW (REFL) WORK ZONE: BACKGROUND - ORANGE (REFL)' in content)
+                    verified.add(number)
                 print('WA_TABLE_CONTEXT',json.dumps([number,content[:1100]], ensure_ascii=True))
                 print('WA_TABLE_SCAN',json.dumps([number,letters,rows],separators=(',',':')))
                 n+=1
+    assert verified == set(selected), set(selected)-verified
+    print('WA_DIMENSIONS_CHECKED', len(verified), 'pages, 68 rows, 457 cells')
     print('WA_TABLES_FOR_REVIEW', n)

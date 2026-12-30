@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "ba4ff4db3e9c075661ae081449e5c65a69c3a907",
-  "purpose": "Find Florida package drawings, Washington turn dimensions and Colorado plan lists by exact source.",
+  "baseline_commit": "7c3a66fd5fb20f5f0cc833741c602e8efffdce7a",
+  "purpose": "Locate WSDOT sign dimensions and check FDOT PDF lettering and folder conflicts.",
   "operations": [
     {
       "type": "copy_public",
@@ -14,50 +14,50 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/fl-files-patches.json"
+      "source": "data/reference/sheet-review-patches.json"
     }
   ],
   "changes": {
     "public/js/florida-sign-packages.json": {
-      "before": "542d40f75b59b5a6c74ab860884d18684ebe9822ada514b68f841d5880b51ed2",
-      "after": "a9d8d2257e65b261e8176ae5b2a7fb582f6a2f5339568200760777e6caeb5d7c"
-    },
-    "pipeline/fdot_review.py": {
-      "before": "42666ea83f086400ff554f92ee305763f7bd149f91693d0fc62b369d5cbbf380",
-      "after": "9ca46e30ba9dddbefdc35b00d930d7d25667667a1ed23331f00a275b14a20b07"
-    },
-    "public/js/issuer-drawings.js": {
-      "before": "ea6d393c618f42ee8cb0edb04da025c4af446b17b116cbee99de847e04592597",
-      "after": "37bae124adcecc8b2f6e34e9420bbc2ca01eafc431a73813a02318f5d4f9f796"
-    },
-    "data/phase123/acceptance.json": {
-      "before": "d1d42cc32a67c1f447c20d86ffb84d87ca9fbb5997072b626089ad0494661192",
-      "after": "500446ed568348926cfbb1447b3958e99609ff0880a594a630326be148961beb"
-    },
-    "public/js/library.js": {
-      "before": "4c0b4092ec815bb789dde295408a654ee846e67bbb2321725b4d416ad11e4ef4",
-      "after": "fc9c44797822481ac0451f47ce29000938bd38bb2e83b8b6f180255ab0c4ab1c"
-    },
-    "public/engineering/index.html": {
-      "before": "7f26fa297106fab729185779ea4ba640c4e90d766155bed8f350203986ee8ac7",
-      "after": "348072fc5dc0bf00a60a43ad314dfcf65c8e19e0eae6003379321357b9fc2686"
-    },
-    "data/reference/fl-files-patches.json": {
-      "before": null,
-      "after": "ac231a0db70710c228663852b0bf46c759e0c8df5cf6b11a58baae62ef7d98d6"
-    },
-    "pipeline/test_library_shell.mjs": {
-      "before": "19e59af06ed02acbde72131ffc99cd6404a96288f33a3fd8ade7ce58d242b768",
-      "after": "97ca9581aaed55187f573e170a1f1079edebbb2c2f3e45e2f45ade3d24970ce3"
+      "before": "a9d8d2257e65b261e8176ae5b2a7fb582f6a2f5339568200760777e6caeb5d7c",
+      "after": "a277eb0ca2d5a928e239a56c2bdaf6cab87b5f8e83f643ff116974ef944612c6"
     },
     "pipeline/washington_sign_review.py": {
-      "before": "916c63912c7556377c878bb8d6251c4a74cf2660f81dfe008b97f4566688af7e",
-      "after": "3c43e9a619678959f6eadae688d6ae48825bb030a86ff9227a279f1e65608a98"
+      "before": "3c43e9a619678959f6eadae688d6ae48825bb030a86ff9227a279f1e65608a98",
+      "after": "a122746fc811edbcb4ee409275914b5382d5264a054fa652e815bb9f9f0a7bf9"
+    },
+    "pipeline/fdot_review.py": {
+      "before": "9ca46e30ba9dddbefdc35b00d930d7d25667667a1ed23331f00a275b14a20b07",
+      "after": "20bff6dc6a6c5d838c0814e5a37f1da053727e297fc4b925cff23b471dd4fbbf"
+    },
+    "public/js/issuer-drawings.js": {
+      "before": "37bae124adcecc8b2f6e34e9420bbc2ca01eafc431a73813a02318f5d4f9f796",
+      "after": "4cfaea3c981a6b4af90610ceaf323c5ade373a5ddc6dcf20b1cbdc2848888194"
+    },
+    "data/phase123/acceptance.json": {
+      "before": "500446ed568348926cfbb1447b3958e99609ff0880a594a630326be148961beb",
+      "after": "4e9592006869fd061bd275559dc62ba5242462c66c9140d9b308dc84496d544b"
+    },
+    "public/js/library.js": {
+      "before": "fc9c44797822481ac0451f47ce29000938bd38bb2e83b8b6f180255ab0c4ab1c",
+      "after": "a7fa94c0aa0bb6fb1de733a5b868c91b15bd8716ff1dffceb76989dfd9296dfd"
+    },
+    "public/engineering/index.html": {
+      "before": "348072fc5dc0bf00a60a43ad314dfcf65c8e19e0eae6003379321357b9fc2686",
+      "after": "62c460045fe6405fd14ced4b8d60c0bc7d84582a0ca7b6068c36b2712b860e58"
+    },
+    "data/reference/sheet-review-patches.json": {
+      "before": null,
+      "after": "892588239278125c0779a44fd0d341307ba772e412191e38e609d3cdb7060492"
+    },
+    "pipeline/test_library_shell.mjs": {
+      "before": "97ca9581aaed55187f573e170a1f1079edebbb2c2f3e45e2f45ade3d24970ce3",
+      "after": "3f9a59b32a050a7a2700005f5af79b04c8764bfd8b05c0621d3f402c05a38bf1"
     },
     "data/reference/targeted-release.json": {
-      "before": "0e0036c265d4d9f8eab5c230094b4771f54c40bf994495db4addb5866230d5cc",
+      "before": "2289673014cc2a186932e7193ad7582f0459ce29b2d48449103c36a8d80a769e",
       "after": "$manifest"
     }
   },
-  "checksum": "570fd78751b56f0c56db7b8b91fd9f70bf3c07044f5c3104d2bfdf5711976a5f"
+  "checksum": "64a65f6cc0cd42cdc8e28dce53ab25a068024b6a7ab01451e1df15634850e09b"
 }
