@@ -198,21 +198,21 @@ def home_page(place):
         ('Work zones','temporary-traffic-control')])
     return f'''---
 title: Street Design Studio
-description: "West Coast transportation engineering workspace for California, Washington and Oregon: CA MUTCD, Caltrans, WSDOT, ODOT and city standard drawings, CAD blocks, and existing-conditions street geometry."
+description: "Find street design details, agency standards, sign drawings and CAD files across nine states and the District of Columbia. Check the issuer and edition for each project."
 template: splash
 ---
 
 <div class="studio-home home-columns sds-workbench-home">
   <div class="sds-hero">
     <div class="sds-hero-copy">
-      <p class="sds-eyebrow"><span class="sds-status-dot"></span>WEST COAST TRANSPORTATION ENGINEERING WORKSPACE · CA · WA · OR</p>
-      <p class="sds-hero-lede">Search governing standards, look up MUTCD signs and local details, extract verified street geometry &amp; lane controls from any map selection, or draft directly in CAD.</p>
+      <p class="sds-eyebrow"><span class="sds-status-dot"></span>STREET DESIGN LIBRARY · 9 STATES AND DC</p>
+      <p class="sds-hero-lede">Search for a detail or sign. Choose a jurisdiction to narrow the results and open the original drawing.</p>
       <div class="studio-search sds-search" aria-label="Search all standards">
-        <label class="studio-search-label" for="studio-search-query">Universal engineering search — code, drawing number, agency, or design question</label>
+        <label class="studio-search-label" for="studio-search-query">Find a detail by name, drawing number, sign code or agency</label>
         <div class="home-search-wrap">
           <div class="quick-lookup big" data-mode="unified">
             <form class="ql-box" action="{BASE}/search/" method="get" role="search">
-              {home_icon('search')}<input id="studio-search-query" name="q" type="search" placeholder="R2-1, bike lane width, WSDOT, Seattle, Pasadena, S-481.0..." autocomplete="off" aria-label="Search standards and drawing resources"/>
+              {home_icon('search')}<input id="studio-search-query" name="q" type="search" placeholder="Try curb ramp, R2-1 or bus stop" autocomplete="off" aria-label="Search standards and drawing resources"/>
               <button type="button" class="ql-clear" aria-label="Clear search" hidden>&times;</button>
               <button type="submit" class="ql-full" data-open-search>Search</button>
             </form><div class="ql-res" role="listbox" aria-label="Suggested results"></div>
@@ -224,12 +224,12 @@ template: splash
         <a class="sds-primary-action" href="{BASE}/blocklab/#workspace">Open CAD Workspace <span aria-hidden="true">↗</span></a>
         <a class="sds-secondary-action" href="{BASE}/map/">Open Street Map</a>
         <a class="sds-secondary-action" href="{BASE}/signs/">Sign Catalog</a>
-        <a class="sds-secondary-action" href="{BASE}/states/">West Coast states</a>
+        <a class="sds-secondary-action" href="{BASE}/states/">States and DC</a>
       </div>
-      <p class="sds-coverage-strip"><span>1,468 indexed signs</span> · <span>3 states · 7,498 agency standard records</span> · <span>43 published map layers</span> · <span>DWG / DXF / PDF exports</span></p>
+      <p class="sds-coverage-strip"><span>Issuer sign drawings</span> · <span>CA · WA · OR · CO · FL · AZ · ID · TX · UT · DC</span> · <span>43 published map layers</span> · <span>DWG / DXF / PDF exports</span></p>
     </div>
     <aside class="sds-desk-panel" aria-label="Interactive engineering workbench">
-      <div class="sds-desk-head"><span class="sds-desk-title">QUICK WORKBENCH</span><a class="sds-desk-mini-link" href="{BASE}/signs/">1,468 signs ↗</a></div>
+      <div class="sds-desk-head"><span class="sds-desk-title">QUICK WORKBENCH</span><a class="sds-desk-mini-link" href="{BASE}/signs/">Find a sign ↗</a></div>
       <div class="sds-desk-fallback">
         <p>Quick lookup for MUTCD signs, state manuals, street-map locations, and taper/daylighting checks.</p>
         <div class="sds-loc-chips"><a href="{BASE}/signs/r2-1/">R2-1 Speed Limit</a><a href="{BASE}/signs/r1-1/">R1-1 Stop</a><a href="{BASE}/signs/r3-17/">R3-17 Bike Lane</a><a href="{BASE}/ca-mutcd/">California MUTCD</a><a href="{BASE}/wa-mutcd/">Washington MUTCD</a><a href="{BASE}/or-mutcd/">Oregon MUTCD</a><a href="{BASE}/map/">Street Map</a><a href="{BASE}/tools/#calculators">Calculators</a></div>
@@ -254,9 +254,9 @@ template: splash
   </section>
 
   <section class="sds-reference-section" aria-labelledby="sds-reference-title">
-    <div class="sds-section-top"><div><span class="sds-index">03 / GOVERNING STANDARDS</span><h2 id="sds-reference-title">Browse by jurisdiction or street element</h2></div><p>Confirm the owning agency, applicable edition, and local supplement before issuing plans.</p></div>
+    <div class="sds-section-top"><div><span class="sds-index">03 / GOVERNING STANDARDS</span><h2 id="sds-reference-title">Browse by jurisdiction or street element</h2></div><p>Check the issuer, edition and local requirements before using a drawing.</p></div>
     <div class="sds-reference-grid">
-      <div class="sds-place-block"><h3>By state, municipality or county</h3><nav class="sds-loc-chips" aria-label="Standards by state"><a href="{BASE}/states/california/">California</a><a href="{BASE}/states/washington/">Washington</a><a href="{BASE}/states/oregon/">Oregon</a></nav><div class="studio-place-grid">{place}<details class="studio-agency-directory"><summary>Issuing agencies &amp; supplements</summary><!--home-agencies--></details></div><a class="sds-text-link" href="{BASE}/regions/">All agencies and municipalities ↗</a></div>
+      <div class="sds-place-block"><h3>By state, municipality or county</h3><nav class="sds-loc-chips" aria-label="Find a detail by jurisdiction"><a href="{BASE}/engineering/?area=AZ">Arizona</a><a href="{BASE}/engineering/?area=CA">California</a><a href="{BASE}/engineering/?area=CO">Colorado</a><a href="{BASE}/engineering/?area=DC">District of Columbia</a><a href="{BASE}/engineering/?area=FL">Florida</a><a href="{BASE}/engineering/?area=ID">Idaho</a><a href="{BASE}/engineering/?area=OR">Oregon</a><a href="{BASE}/engineering/?area=TX">Texas</a><a href="{BASE}/engineering/?area=UT">Utah</a><a href="{BASE}/engineering/?area=WA">Washington</a></nav><div class="studio-place-grid">{place}<details class="studio-agency-directory"><summary>Issuing agencies &amp; supplements</summary><!--home-agencies--></details></div><a class="sds-text-link" href="{BASE}/regions/">All agencies and municipalities ↗</a></div>
       <div class="sds-topic-block"><h3>By street element</h3><nav class="sds-topic-grid" aria-label="Design subjects">{topics}</nav><a class="sds-text-link" href="{BASE}/guides/">Browse design guides ↗</a> <a class="sds-text-link" href="{BASE}/bulletins/standards-status/">Which standard governs? ↗</a></div>
     </div>
   </section>

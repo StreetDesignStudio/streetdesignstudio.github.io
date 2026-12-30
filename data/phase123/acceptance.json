@@ -3,7 +3,13 @@
   "criteria": {
     "SITE01": {
       "criterion": "Home displays ten equal jurisdiction cards with eight working subject links per card. Retain the existing local shortcuts.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "homeReview": {
+        "areas": 10,
+        "subjects": 8,
+        "scope": "Test the initial page, main navigation, clear and reload, sign search and importer, keyboard focus and pointer hover. Keep fixed agency shortcuts separate.",
+        "test": "pipeline/test_library_shell.mjs"
+      }
     },
     "SITE02": {
       "criterion": "Replace shortcuts that silently select a state with a choice of jurisdiction.",

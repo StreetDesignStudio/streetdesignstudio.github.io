@@ -1,73 +1,50 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "80f08b847537a8a20bbc3bf83cc7f84aebf721d3",
-  "purpose": "Match sign callouts to the selected issuer, preserve modifications and require explicit review of ambiguous drawings.",
+  "baseline_commit": "c74bb548bc7cc1b510da11b8fb4ada560fd16bcb",
+  "purpose": "Keep home jurisdiction choices visible across sign import, drawing search and CAD. Align the initial page and interactive coverage.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/sign-import-parser.mjs",
-        "public/js/sign-import.mjs",
-        "public/js/sign-catalog.js",
-        "public/js/issuer-drawings.js",
+        "public/js/home-workbench.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/issuer-import-patches.json"
+      "source": "data/reference/home-ten-areas.json"
     }
   ],
   "changes": {
-    "public/js/sign-import-parser.mjs": {
-      "before": "6956818c44724c4c4fa115ffd4eb30f703ad2d9d3ae598724d8a9aa3c54d5186",
-      "after": "832c3c315f7d794032a35c75d5650d6fd82d50a54c238195167e2ead8c3c7e7e"
+    "data/reference/home-ten-areas.json": {
+      "before": null,
+      "after": "b0c7f2d34377f4d4c607d43f8c6df866a1b40442ccebd0bb7910c7052c5bf886"
     },
-    "public/js/sign-import.mjs": {
-      "before": "965054d2665b445d075fed60eacb1d9c23ba050ce90e3b150aa6554eff9a6028",
-      "after": "9e727eb01d7f589e807fba5e63ca9cef63d6ac0d27809b302e3b104687a01d1a"
+    "pipeline/workbench.py": {
+      "before": "075597ac15b8f1a961c124ccb9204eeea2e4c0ff9bec52d58f6e91dbea9b83c2",
+      "after": "df736d6e4f132a9a30625ff5bb12247d9a89df78ff2849688b3f8ae41f5ea6b8"
     },
-    "public/js/sign-catalog.js": {
-      "before": "f6a46ec2a1beda0248d805239b4463614fc0a0179bc0389248d59feb3e87e126",
-      "after": "b5a6320191a9ca5f0e189f864ae5d7d4e88ccd0344b2053bb8f41bda395cd0ae"
-    },
-    "public/js/issuer-drawings.js": {
-      "before": "e7eeb93544db2ca548daf5d6a15b59986b8a775312ef693a535e9a36bd8a382a",
-      "after": "5635a5031d5fec011eefd050c514e9e0d74a26c7f09eca1fed573f242ead89ad"
+    "public/js/home-workbench.js": {
+      "before": "b944d56f8941c83a53d8371bbf4047a999806b420bc770206a818dc2361b1529",
+      "after": "a05d4a1c68747a299b19cc29d49b5f93652c3235a43173791891c636394012cb"
     },
     "public/js/library.js": {
-      "before": "01d5efe8cb27a62e150036782147a63f96cde14fec9c91149f1bb697bc06eb73",
-      "after": "5df7d382988a8822f7884e77e9f97f5ea05b7bb936aa4e334531d9b0b4b15045"
-    },
-    "public/engineering/index.html": {
-      "before": "336315b6d4cc39226143c548e7d82862e94e56721a3ed2dbc43c107a18b54dc7",
-      "after": "66a0b1b53f06686bbbc3d78cb1bbc4b791a7997f871a1abad03d32b1ee746053"
-    },
-    "data/reference/issuer-import-patches.json": {
-      "before": null,
-      "after": "07fe9d557375191d75095c77939ccc4ed11bc0dff8e8f63f60bbad3c1762ed4e"
+      "before": "5df7d382988a8822f7884e77e9f97f5ea05b7bb936aa4e334531d9b0b4b15045",
+      "after": "4cb1e0c357a711abc311e1b35090f0af1877b0c2106a9a8da2f17d6c37bb3e94"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "d01256ab8356a6c731e4ae601acd1c52ecf0931190a0094fc8a029c3712d30a1",
-      "after": "d29589c081952f523080ccf6b52a3edd4612d79d43855971b66a5fd358780508"
-    },
-    "pipeline/test_sign_import.mjs": {
-      "before": "0c1201245dc5e38ce5e4e0ef725806a845b01543a52e5cf698d3821066590072",
-      "after": "387d915efc2763e022e667e05eb3de08bd95082cd03393ed94ee38cd81527fa3"
-    },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "4c7f6f323ee334818efa014028ea3fa19b6d84c58a74b8a21d139dd9c0b68b74",
-      "after": "b038b6c23c5d9e5bfd983e8fbd8ac82a6f11f9699d41d0289c7ffdb53da288c0"
+      "before": "d29589c081952f523080ccf6b52a3edd4612d79d43855971b66a5fd358780508",
+      "after": "4820fca5e66fe79c593f09a6bd8a127225e17d89bf1d358d70ecf9a52becd002"
     },
     "data/phase123/acceptance.json": {
-      "before": "f4f80d09bd8ece0f556cc03c17b738131f7b5cceb487bee867c56ce5f2377de3",
-      "after": "8d9eea9609f8fdaf1c59527fa0f392ea96fe103873dda6f997566879f0191f4e"
+      "before": "8d9eea9609f8fdaf1c59527fa0f392ea96fe103873dda6f997566879f0191f4e",
+      "after": "565ec304e350b3f878eb927da7617ab4ee78f6f8205a02e4a9889d1ec25289ae"
     },
     "data/reference/targeted-release.json": {
-      "before": "fa75248d39d1719627555c781a102171476cdcdc0eb27d555393ba5018c7cb14",
+      "before": "4105f30338999b9cf98b24c7236ff85caf09c17ec9b733c60852212eb38705bf",
       "after": "$manifest"
     }
   },
-  "checksum": "61d99c7504dc56e90c6c6401aff4b98d5f74dac7616b6f2cd7a56682c823b36c"
+  "checksum": "249f9490c58fc1180745b79ac3f61d1f72969fa45b3c7cd506d76e0a98d4f932"
 }

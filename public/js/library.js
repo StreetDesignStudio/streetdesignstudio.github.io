@@ -70,7 +70,7 @@
     ['AutoLISP','/cad/autolisp/','129 drafting commands for AutoCAD.','lisp'],
     ['Dynamic blocks','/cad/?dynamic=signs','Blocks that switch between variants.','dynamic'],
     ['Block editor','/blocklab/#catalog','Adjust a block, then download it.','workspace'],
-    ['Import a plan','/signs/?import=1','Read the signs on a PDF or screenshot.','import']];
+    ['Import a plan','/signs/?import=1','Check a PDF, screenshot or pasted codes against issuer drawings.','import']];
   const activeTool=path==='/signs/'&&on('legend')?'Legend creator':path==='/signs/'&&on('editor')?'Design a sign':
     path==='/signs/'&&on('import')?'Import a plan':palette||catalog&&on('palette')?'Tool Palettes':
     path.startsWith('/cad/autolisp/')?'AutoLISP':path==='/cad/'&&params.has('dynamic')?'Dynamic blocks':'';
@@ -153,9 +153,9 @@
   const libraries=[
     ['Standards','/guides/','Manuals, standard plans and details from state DOTs and cities.','book',
       [['By agency','/regions/'],['By topic','/topics/'],['Drawings and details','/details/'],['Pavement markings','/markings/']]],
-    ['Signs','/signs/','Every sign face with its sizes, layout and governing sections.','signs',
+    ['Signs','/signs/','Find issuer drawings, listed sizes and available sign files.','signs',
       [['Sign blocks','/signs/cad/'],['Legend creator','/signs/?legend=1'],['Design a sign','/signs/?editor=1'],['Agency signs','/guides/?subject=4']]],
-    ['CAD blocks','/cad/','DWG blocks for signs, markings and signals, one at a time or as a library.','blocks',
+    ['CAD blocks','/cad/','Check drawings and file availability for signs, markings and signals.','blocks',
       [['Sign blocks','/signs/cad/'],['Pavement markings','/markings/cad/'],['Signals and survey','/signals/cad/'],['Agency DWG files','/guides/?subject=6']]]];
   // Equal entry points for the three states; each lists four of its agencies.
   const states=[
@@ -261,7 +261,9 @@
       ${cad?'':`<section style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 18px;margin:12px 0 24px;border:1px solid #a6c9bb;background:#eef7f3;color:#073e37;border-radius:10px" aria-label="Project tools">
         <a style="font-size:18px;font-weight:750;color:#00594d;text-decoration:underline" href="/engineering/">Find a detail</a>
         <a style="color:#065a52" href="/agency/">Find an agency</a>
-        <a style="color:#065a52" href="/details/?subject=3">Compare drawings</a>
+        <a style="color:#065a52" href="/details/?subject=3">Browse drawings</a>
+        <a style="color:#065a52" href="/signs/">Find a sign</a>
+        <a style="color:#065a52" href="/signs/?import=1">Import a plan</a>
         <a style="color:#065a52" href="/markings/?subject=5">Draw striping</a>
         <a style="color:#065a52" href="/guides/?subject=7">Calculations</a>
         <a style="color:#065a52" href="/transit/?subject=8">Check a stop</a>
@@ -2803,17 +2805,40 @@
             card.classList.toggle('is-chosen',selected);
             if(selected)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');
           }
-          for(const a of band.querySelectorAll('a')){
+          // Apply the selection only to tools that can actually resolve an area.
+          // State cards and agency shortcuts always retain their explicit destinations.
+          const supported=new Set(['/engineering/','/agency/','/guides/','/topics/','/regions/','/details/',
+            '/signs/','/signs/cad/','/cad/','/markings/','/transit/','/search/']);
+          const links=document.querySelectorAll('#library-home [aria-label="Project tools"] a,#library-home .lib-main a,#library-home .lib-toolband a,#library-bar nav a,#library-bar .lib-menu a');
+          for(const a of links){
             const url=new URL(a.href);
+            if(url.origin!==location.origin||!supported.has(url.pathname)||
+              ['editor','legend','palette','cart','dynamic'].some(key=>url.searchParams.has(key)))continue;
             if(select.value)url.searchParams.set('area',select.value);else url.searchParams.delete('area');
-            a.href=url;
+            a.setAttribute('href',url.pathname+url.search+url.hash);
           }
+          const searchBar=$('#library-bar form.lib-find');
+          if(searchBar){
+            searchBar.querySelector('[name=area]')?.remove();
+            if(select.value){
+              const hidden=document.createElement('input');
+              hidden.type='hidden';hidden.name='area';hidden.value=select.value;searchBar.append(hidden);
+            }
+          }
+          select.classList.toggle('has-area',!!select.value);
         };
         if(Object.hasOwn(projectData.names,params.get('area')))select.value=params.get('area');
-        select.onchange=choose;choose();
+        select.onchange=()=>{
+          choose();
+          const next=new URL(location.href);
+          if(select.value)next.searchParams.set('area',select.value);else next.searchParams.delete('area');
+          history.replaceState(history.state,'',next);
+        };
+        choose();
         const css=document.createElement('style');
         css.textContent='#library-home form{display:flex;gap:8px;flex-wrap:wrap;height:auto}#library-home form input{min-width:0;flex:1 1 240px}#library-home form select{background:white;border:1px solid #789e97;color:#073e37;font:600 16px Arial,sans-serif;border-radius:8px;padding:0 10px;min-height:46px;max-width:100%}'+
           '#library-home :is(a,button,summary,select){cursor:pointer;border-radius:7px}#library-home [aria-label="Project tools"] a,#library-home .lib-state nav a{padding:7px 10px;min-height:36px;box-sizing:border-box}'+
+          '#library-home form select.has-area{background:#e5f6ef;border:2px solid #006a5f}#library-home .lib-state-name{padding:7px 10px;min-height:44px;box-sizing:border-box}#library-home .lib-state-name[aria-current=true]::after{content:"✓";font-weight:800}#library-home .lib-state-name[aria-current=true] svg:last-child{display:none}#library-home form button:is(:hover,:focus-visible){background:#003733!important;box-shadow:0 0 0 3px #40b7a2!important}'+
           '#library-home .lib-state:is(:hover,:focus-within){box-shadow:0 0 0 2px #238570}#library-home .lib-state.is-chosen{box-shadow:0 0 0 3px #006a5f;background:#e5f6ef}'+
           '#library-home :is(a,button,summary):is(:hover,:focus-visible,:active,[aria-current=true]),#library-home [aria-label="Project tools"] a:hover{background:#00584f!important;color:white!important;box-shadow:0 0 0 3px #00584f;text-decoration:underline!important}'+
           '#library-home :is(a,button,summary):is(:hover,:focus-visible,:active,[aria-current=true]) *{color:white!important}#library-home :is(select,input):hover{box-shadow:0 0 0 2px #007665}#library-home :focus-visible{outline:3px solid #cb5700!important;outline-offset:5px}'+
