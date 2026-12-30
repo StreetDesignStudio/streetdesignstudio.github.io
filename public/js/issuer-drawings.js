@@ -1615,6 +1615,99 @@
     return {stop:stop.REG_ID,intersection:corner.attributes.MAR_ID,street:stop.ROUTEID,signStreet:sign.ROUTEID,
       eastMetres:Math.round(east),northMetres:Math.round(north),serviceDate:'2025-06-29',crs:'EPSG:4326',exportApproved:false};
   };
+  function texasReferenceSheets(texas){
+    const markings=[
+      "Letters A–E",
+      "Letters F–K",
+      "Letters L–P",
+      "Letters Q–U",
+      "Letters V–Z",
+      "Numerals 1–5",
+      "Numerals 6–9 and 0",
+      "AHEAD and BUS · word marking",
+      "ENDS and EXIT · word marking",
+      "EXIT · oversized · word marking",
+      "EXPRESS and HOV · word marking",
+      "HWY and IH · word marking",
+      "LANE and LEFT · word marking",
+      "MERGE and MPH · word marking",
+      "NEXT and ONLY · word marking",
+      "PED and RIGHT · word marking",
+      "ROUTE and SCHOOL · word marking",
+      "SIGNAL and STATE · word marking",
+      "STOP · word marking",
+      "STOP · oversized · word marking",
+      "TEXAS and TOLL · word marking",
+      "TRUCKS and TURN · word marking",
+      "US and XING · word marking",
+      "YIELD and ZONE · word marking",
+      "NORTH and SOUTH · word marking",
+      "EAST and WEST · word marking",
+      "Bicycle lane words · ENDS, LANE, BIKE, HWY, XING and ONLY",
+      "Bicycle lane directions · NORTH, EAST, WEST and SOUTH",
+      "Bicycle route · U.S. and non-numbered",
+      "Pedestrian symbol at bicycle lane",
+      "Bicycle symbol and detector marking",
+      "Bicycle lane-use arrow and shared-lane marking",
+      "Accessible parking space · International Symbol of Accessibility",
+      "Bicycle lane railroad crossing symbol",
+      "Railroad crossing symbol",
+      "Highway-rail grade crossing · narrow alternative",
+      "Hurricane evacuation route symbol",
+      "Yield ahead triangles",
+      "Yield line layout",
+      "Speed hump markings",
+      "Left, through and right · wide · lane-use arrow",
+      "Left, through and right · narrow · lane-use arrow",
+      "U-turn · lane-use arrow",
+      "Turn · lane-use arrow",
+      "Turn and through · lane-use arrow",
+      "Through · lane-use arrow",
+      "Curved stem · lane-use arrow",
+      "Curved stem · turn and through · lane-use arrow",
+      "Curved stem · through and turn · lane-use arrow",
+      "Curved stem · turn · lane-use arrow",
+      "Curved stem · through · lane-use arrow",
+      "Lane drop arrow · right, mirror for left",
+      "Freeway, expressway and ramp arrow · preferential lane symbol",
+      "Wrong way arrow and 4-inch stripe arrow",
+      "Interstate and U.S. route shields",
+      "State route shields"
+    ];
+    const appendix=[
+      "Sign border specifications · radius and width",
+      "Square sign blanks",
+      "Horizontal rectangle sign blanks",
+      "Horizontal rectangle sign blanks · mounting hole patterns",
+      "Vertical rectangle sign blanks",
+      "Diamond sign blanks",
+      "Octagon sign blanks",
+      "Equilateral triangle sign blanks",
+      "Interstate and U.S. shield blanks",
+      "School pentagon and county shield blanks",
+      "Circle, national forest shield and isosceles triangle blanks",
+      "Folding sign hinge details",
+      "Fraction dimensions",
+      "Standard alphabet and numeral charts",
+      "Series B · letter and numeral widths and spacing",
+      "Series C · letter and numeral widths and spacing",
+      "Series D · letter and numeral widths and spacing",
+      "Series E · letter and numeral widths and spacing",
+      "Series E(M) · letter and numeral widths and spacing",
+      "Series F · letter and numeral widths and spacing",
+      "Lowercase alphabet spacing"
+    ];
+    return [markings,appendix].flatMap((titles,book)=>titles.map((title,i)=>{
+      const sheet=(book?'A-':'12-')+(i+1),page=i+3;
+      const speed=!book&&(i===37||i===38);
+      return {agency:'TxDOT',category:book?'Sign specification':'Pavement marking',title,
+        code:sheet,sheet,page,edition:'SHSD · September 2026',sourceUrl:texas.index,
+        url:texas.sections[book?'13':'12']+'#page='+page,
+        keywords:book?(i>=13?['font','lettering','alphabet','typeface']:['panel','fabrication']):['striping','road marking','pavement markings'],
+        detail:(book?'Sign design appendix':'Pavement markings')+' · Sheet '+sheet+
+          (speed?' · A for 45 mph or higher, B for 40 mph or lower':'')};
+    }));
+  }
   function districtSigns(local){
     const rows=local.map(r=>{
       if(r.title!=='Traffic Calming Application')return r;
@@ -2955,6 +3048,7 @@
   function detailSet(area,data){
     if(!detailSets.has(area))detailSets.set(area,(async()=>{
       const refs=references(area,data);
+      if(area==='TX')refs.push(...texasReferenceSheets((await read('issuer-sheets.json')).texas));
       if(area==='DC'){const i=refs.findIndex(r=>r.url===stopCase.url);if(i>=0)refs.splice(i,1);refs.unshift(stopCase)}
       const seen=new Set(refs.map(r=>r.url));
       for(const [agency,title,url,warning] of data.sources[area]){

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "6df2f553b72a8dfea58fd871da22704ee4104c6d",
-  "purpose": "Distinguish the historic C53 stop from the nearby sign on a different street.",
+  "baseline_commit": "8f788c96be0a331f77e1faec2478c961a98b8dc3",
+  "purpose": "Open the Texas pavement marking, sign specification and indexed drawing pages directly.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,38 +13,46 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/district-stop-patches.json"
+      "source": "data/reference/texas-page-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "7b8b59d9061f6b8cd6e041a9541ec43e2878abb9f328765bd50bc10d3e400819",
-      "after": "7f839bbea208c2395a086317a0dfbdbce1537f953d4eab583ddc281ba88db8f3"
+      "before": "7f839bbea208c2395a086317a0dfbdbce1537f953d4eab583ddc281ba88db8f3",
+      "after": "99c6d433104e9b07fa42808994db1ac7b8c221b4a97265997e5764175d4bc2ae"
     },
     "public/js/library.js": {
-      "before": "237ecb8451ece3e09f2f80c59da3b6f327a5b4f6a0c7f6481d9d82cf97ce8550",
-      "after": "2314e2634c7a0490d8ef4c84581db3f7cc0bce00a7c9617df4dc03bbb05f94cc"
+      "before": "2314e2634c7a0490d8ef4c84581db3f7cc0bce00a7c9617df4dc03bbb05f94cc",
+      "after": "3c186b3192632671965f01b0c2e4b29223e10c85a9da68d5dbd645a32e1772f5"
     },
     "public/engineering/index.html": {
-      "before": "51591c0ac06d26a57e103f1d82b9647a69acba32858c280b5eded7e449324541",
-      "after": "4f121c8b30f1a3b7acca4f7971f2fe0d274ecf185151ed40823000d8e0bb49b3"
+      "before": "4f121c8b30f1a3b7acca4f7971f2fe0d274ecf185151ed40823000d8e0bb49b3",
+      "after": "329b275c37535de9040799858b14ae4f79b95a73631634a9873c7f633d6d0985"
     },
-    "data/reference/district-stop-patches.json": {
+    "data/reference/texas-page-patches.json": {
       "before": null,
-      "after": "4587caae4384a63cc95cfece365756e47a6aa082dd8a82eb1c41be98b86fb4fc"
+      "after": "bca73be6778f55efbbd024fc36eed03f8fd56e44ae388de5a1f3d9ec4bafa489"
+    },
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "00c5136983851d05a8bcec32d38eb66803b68570549bd849d9b7ba94e83a71ac",
+      "after": "c7418dd4cfdde59785390993e761d261f6924d6810fa02d6ae416884ac1f7bc9"
+    },
+    "pipeline/texas_sheet_review.py": {
+      "before": null,
+      "after": "8b9ce516e49ba7c938cb68a8ea684ef7a1dbdc3a5be261599d492d2308329605"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "c6899590984783ac21f91c61a760001e66410a550565518500630564eb71c9fa",
-      "after": "eadb6eea48d73190ba34940892655f802af2587c125598d17dfe2885d0a62089"
+      "before": "eadb6eea48d73190ba34940892655f802af2587c125598d17dfe2885d0a62089",
+      "after": "89bf3675627cb5290e5d37e701ad06c9f1fcc153d62ad76941fb37effbf693a6"
     },
     "data/phase123/acceptance.json": {
-      "before": "4a511da98110229aea5c270a041f6fd2acb319a10bcfdc9eb18435ae2de8e04b",
-      "after": "8b7792c73e1b7ebdcc0ea7c16c29eefee85b045860f80321faa04d4b34aedfd7"
+      "before": "8b7792c73e1b7ebdcc0ea7c16c29eefee85b045860f80321faa04d4b34aedfd7",
+      "after": "ba7d5b3702df3225f1a8452d7c6ee681105d82f3689c44ed3183b1da9bc2c39f"
     },
     "data/reference/targeted-release.json": {
-      "before": "a88e5e0534721d5b53bce09568ae4d270e572cfc4acb132f22edc978ca5c7712",
+      "before": "5aaf004daa55a58f4b26d1521e3040ff9d48e312e501503a65f50d62df1e37e0",
       "after": "$manifest"
     }
   },
-  "checksum": "aa02f15695bc9986e792857ed171e3a5c046eae2bcdda208a9d5286850585f1e"
+  "checksum": "fcdfa83cb955a8d33c83133acf75c092d1a339465f010867cc589313cd9ca779"
 }

@@ -1492,6 +1492,12 @@
         "approvedAliases": 0,
         "trial": "pipeline/marker_color_review.py",
         "review": "Keep the two hands and orientations distinct. Duplicate geometry requires a measured comparison. Both decoders must inspect every saved version. Native and rights review pending."
+      },
+      "sheetReview": {
+        "issuer": "TxDOT SHSD September 2026",
+        "markings": 56,
+        "appendix": 21,
+        "remaining": "Verify individual artwork, dimensions, rights, fonts and CAD against issuer originals."
       }
     },
     "TX05": {

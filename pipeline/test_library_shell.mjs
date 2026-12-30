@@ -757,6 +757,18 @@ try{
     await project.locator('.df-result summary').first().click();
     assert.match(await project.locator('.df-result details').first().innerText(),/Standard Safety Belt - FTP-005A-25-pdf[.]pdf/);
     await project.selectOption('#detail-area','');
+    await project.selectOption('#detail-area','TX');
+    for(const [query,path,description] of [
+      ['12-52','section12.pdf#page=54','Lane drop arrow'],
+      ['A-15','section13.pdf#page=17','Series B'],
+      ['yield line layout','section12.pdf#page=41','Yield line layout']
+    ]){
+      await input.fill(query);
+      await project.waitForSelector('.df-result[data-area=TX] .df-main[href$="'+path+'"]');
+      assert.equal(await top.getAttribute('href'),'https://www.txdot.gov/content/dam/docs/division/trf/shsd/'+path);
+      assert((await top.innerText()).includes(description));
+    }
+    await project.selectOption('#detail-area','');
     await input.fill('Portland curb ramps');
     await project.waitForSelector('.df-result[data-area=OR] .df-main');
     assert.match(await top.innerText(),/P-548.*Corner Curb Ramp/);
