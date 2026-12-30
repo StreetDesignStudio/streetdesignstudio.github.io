@@ -1584,6 +1584,55 @@ try{
   assert.equal(await speedCases.nth(2).locator('a[href$="#page=352"]').count(),1);
   assert.equal(await speedCases.nth(2).locator('a[href$="#page=354"]').count(),0);
   assert.equal(await speedCases.nth(3).locator('a[href$="#page=354"]').count(),1);
+  for(const width of [390,1440]){
+    await project.setViewportSize({width,height:850});
+    await project.goto('https://sds.test/engineering/?check=UT02');
+    await project.selectOption('#issuer','UDOT');
+    await project.selectOption('#book','2026');
+    assert.equal(await project.isDisabled('#record'),true);
+    await project.fill('#override','2026 Standard Drawings Book_Official.pdf');
+    assert.equal(await project.isDisabled('#record'),false);
+    assert.match(await project.innerText('#manual'),/February 20, 2025/);
+    assert.equal(await project.locator('#books details a').count(),69);
+    await project.click('#record');
+    const [report]=await Promise.all([project.waitForEvent('download'),project.click('#save')]);
+    const selection=JSON.parse(readFileSync(await report.path(),'utf8')).history.at(-1).values;
+    assert.equal(selection.member,'2026 Standard Drawings Book_Official.pdf');
+    assert.deepEqual(selection.pivot.map(x=>[x.year,x.status]).sort(),[['2026','Updated'],['2027','Deleted']]);
+    await project.selectOption('#book','2027');
+    assert.equal(await project.isDisabled('#record'),true);
+    await project.fill('#override','2027 Standard Drawings_Official.pdf');
+    assert.match(await project.innerText('#manual'),/SN 12 was deleted April 16, 2026/);
+    assert.equal(await project.locator('#books details a').count(),71);
+    await project.locator('#books summary').click();
+    assert.equal(await project.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'Utah update list overflows at '+width);
+    await project.selectOption('#issuer','Salt Lake City');
+    assert.equal(await project.isDisabled('#record'),true);
+    assert.equal(await project.locator('#books details').count(),0);
+    await project.fill('#detail-query','SN-12');
+    await project.locator('.df-change[data-deleted]').first().waitFor();
+    const flags=(await project.locator('.df-change').allTextContents()).sort();
+    assert.deepEqual(flags,['2026 · Updated','2027 · Deleted']);
+    await project.fill('#detail-query','SN12A');
+    await project.locator('.df-change').filter({hasText:'2027 · New'}).first().waitFor();
+    assert.equal(await project.locator('.df-change').count(),1);
+    const sourceLink=project.locator('.df-result .df-main').first();
+    await sourceLink.hover();
+    assert.equal(await sourceLink.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 88, 79)');
+    await project.goto('https://sds.test/engineering/?check=UT03');
+    await project.fill('#dq','SN12');
+    assert.equal(await project.locator('#pick0 option').count(),2);
+    const choices=await project.locator('#sheet0,#sheet1').allTextContents();
+    assert.match(choices.join(' '),/2027 changes · deleted/);
+    assert.match(choices.join(' '),/2026 changes · updated/);
+    await project.goto('https://sds.test/engineering/?check=FL02');
+    await project.locator('#books a[href$="#page=69"]').waitFor();
+    for(const p of [2,69,122,123])assert.equal(await project.locator('#books a[href$="manual.pdf#page='+p+'"]').count(),1);
+    await project.fill('#detail-query','Orlando street name');
+    await project.locator('.df-result a[href$="manual.pdf#page=123"]').first().waitFor();
+    assert.match(await project.locator('.df-result').first().innerText(),/Lake Eola Fountain/);
+    assert.equal(await project.locator('.df-change').count(),0);
+  }
   await project.goto('https://sds.test/engineering/?check=ID02');
   await project.locator('#books a[href$="390341.pdf#page=3"]').waitFor();
   const books=await project.innerText('#books');
@@ -1607,6 +1656,7 @@ try{
   await project.locator('#issuerMatches a[href$="Sign_Supplement.pdf#page=33"]').waitFor();
   const notes=await project.innerText('#issuerMatches');
   assert.match(notes,/Plan 36x48 · temporary control rule p. 15 and drawing p. 10/);
+  assert.match(notes,/12 sq ft nominal rectangle · §1135.02.D.7/);
   assert.match(notes,/Plan 96x61 · no exact listed size/);
   assert.match(notes,/No conversion applied/);
   assert.match(notes,/D17-701-UNKNOWN · Unresolved/);
@@ -1682,6 +1732,23 @@ try{
   assert.match(florida,/Verify the actual arrow/);
   for(const s of ['Straight Arrow','Left Arrow','Right Arrow','Left Turn','Right Turn'])assert(florida.includes(s));
   await project.goto('https://sds.test/engineering/?check=UT04');
+  const utahCounts=await project.evaluate(async()=>{
+    const data=window.SDSProjectSources,api=window.SDSSignSchedule;
+    const rows=(await window.SDSFindDetails(data,'UT','',true)).hits.map(x=>x.row);
+    const panels=rows.filter(r=>r.r.callouts?.width);
+    const valid=panels.filter(r=>api.options(r));
+    const choices=valid.map(row=>{
+      const opts=api.options(row),size=row.r.callouts.width+'x'+row.r.callouts.height;
+      if(opts.sizes.join()!==size)throw Error('Panel mismatch '+row.r.page);
+      return {qty:1,line:api.line(row,opts.codes[0],size)};
+    });
+    await api.verify(data,choices);
+    const parsed=await window.SDSIssuerLookup('UT',['RS1-6b 12x36','RS1-6b 36x12','SS1-2 12x24'],data,true);
+    if(!parsed[0].sizeReview.includes('listed size found')||!parsed[1].sizeReview.includes('no exact listed size')||
+        !parsed[2].disposition.includes('lettering conflict')||parsed.some(r=>r.exportApproved))throw Error('Utah plan dimensions');
+    return [rows.length,panels.length,valid.length,panels.filter(r=>r.r.legendConflict).map(r=>r.r.page).sort()];
+  });
+  assert.deepEqual(utahCounts,[555,304,302,[526,527]]);
   await project.fill('#plan','RS1-6b, SS1-2, SS1-3');
   await project.click('#resolveIssuer');
   await project.locator('#issuerMatches a[href$="#page=444"]').first().waitFor();

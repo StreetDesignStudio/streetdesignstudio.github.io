@@ -1,8 +1,68 @@
 [
   {
     "path": "engineering/index.html",
+    "before": "function manuals(){",
+    "after": "function utahProject(issuer,book,clause){\n const source=library.sources.UT;\n const valid=issuer==='UDOT'&&['2026','2027'].includes(book);\n const selected=valid?source[book==='2026'?7:5]:null;\n const changes=valid?source[book==='2026'?8:6]:null;\n const logs=window.SDSUtahUpdates();\n const pivot=logs.filter(r=>r.code==='SN 12').map(r=>({year:r.bookYear,status:r.change,approved:r.changeDate,page:r.page,url:r.url}));\n const citation=clause.trim();\n const conflict=valid&&/\\b202[67]\\b/.test(citation)&&citation.match(/\\b202[67]\\b/g).some(year=>year!==book);\n const confirmed=valid&&!!citation&&!conflict;\n const message=!valid?'Choose UDOT and the year named in the contract.':conflict?'The cited year differs. Reconcile the documents before recording.':\n  (citation?'UDOT '+book+' · cited by project. ':'UDOT '+book+' · preview. Cite the contract to record this selection. ')+\n  (book==='2026'?'SN 12 pivot base was updated February 20, 2025.':'SN 12 was deleted April 16, 2026. Check SN 12A square tube or SN 12B round post against the design.')+\n  ' Approval dates do not set the contract year.';\n return {book:confirmed?book:null,clause:citation,message,selected,changes,pivot,\n   member:valid?book+' Standard Drawings'+(book==='2026'?' Book':'')+'_Official.pdf':null,\n   updates:valid?logs.filter(r=>r.bookYear===book).map(r=>[r.code,r.title,r.change,r.changeDate,r.page]):[]};\n}\nfunction utahBooks(item){\n const src=library.sources.UT;\n const links=item.selected?[item.selected,item.changes]:[src[7],src[8],src[5],src[6]];\n return cards([...links,src[1],src[2]])+(item.selected?\n  '<details><summary>'+item.updates.length+' drawing changes · '+esc(item.member)+'</summary>'+\n   item.updates.map(([code,title,status,approved,page])=>'<p>'+href(item.changes[2]+'#page='+page,code+' · '+title)+'<br>'+esc(status+' · approved '+approved+' · p. '+page)+'</p>').join('')+'</details>':'');\n}\nfunction floridaBooks(){\n const refs=library.sources.FL,manual=refs[0][2].split('#')[0];\n return [\n  refs[8],\n  ['Florida','Rule 14-15.010 · effective January 1, 2025','https://flrules.org/gateway/View_Notice.asp?id=29136877'],\n  ['Florida','Technical change · October 1, 2026','https://www.flrules.org/gateway/View_Notice.asp?id=31435971'],\n  ['FHWA','11th edition Revision 1 · December 2025 · effective March 5, 2026','https://mutcd.fhwa.dot.gov/'],\n  ['Orlando','Fifth edition adopted April 18, 2016 · p. 2',manual+'#page=2'],\n  ['Orlando','§6.12 · sidewalks, bike paths and curbs · p. 69',manual+'#page=69'],\n  ['Orlando','§8.15 · signs and barricades · p. 122',manual+'#page=122'],\n  ['Orlando','Sign faces, poles and street name lettering · p. 123',manual+'#page=123'],\n  refs[4],refs[6]\n ];\n}\nfunction manuals(){",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  $('books').innerHTML=state==='CO'?",
+    "after": "  if(state==='UT'){\n    const choice=utahProject(v('issuer'),v('book'),v('override'));\n    $('manual').textContent=choice.message;\n    $('books').innerHTML=utahBooks(choice);\n    $('record').disabled=!choice.book;\n    return;\n  }\n  if(state==='FL'){$('books').innerHTML=cards(floridaBooks());return}\n  $('books').innerHTML=state==='CO'?",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " action('record',()=>{log('Edition comparison',{text:$('manual').textContent,bid:v('bid'),book:v('book')});result('Edition comparison saved to project evidence.')})",
+    "after": " action('record',()=>{\n   const selected=state==='UT'?utahProject(v('issuer'),v('book'),v('override')):null;\n   if(selected)ok(selected.book,'Check the agency, contract year and clause.');\n   log('Edition comparison',selected||{text:$('manual').textContent,bid:v('bid'),book:v('book'),sources:state==='FL'?floridaBooks():undefined});\n   result('Edition comparison saved to project evidence.')\n })",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " if(s==='FL')rule='FDOT identifies the 11th edition Revision 1 and Rule 14-15.010. Check project adoption separately from the FY 2026–27 plan index. Orlando manual, printed p69, and the legacy 5A–5C details have separate revision histories.';",
+    "after": " if(s==='FL')rule='Florida Rule 14-15.010 took effect January 1, 2025. A technical change followed October 1, 2026. FDOT identifies Revision 1 as current. Its federal effective date is March 5, 2026. Confirm the contract edition separately. Orlando adopted its fifth edition April 18, 2016. Page 69 covers curbs and sidewalks. See pp. 122–123 for signs.';",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  if(s==='UT')for(const book of ['2026','2027'])note({book,selection:edition('UT','','UDOT','',book),links:src.filter(x=>x[1].includes(book))});",
+    "after": "  if(s==='UT'){\n   const history=window.SDSUtahUpdates();\n   ok(history.length===140&&new Set(history.map(r=>r.bookYear+':'+r.code)).size===140,'UDOT update list');\n   for(const [year,count,member,folder,update] of [\n     ['2026',69,'2026 Standard Drawings Book_Official.pdf','1N9yXr7OJmtYVG3nNtpxoo3vMEP6b0QXi','1DV0AiYBxJq07vJivEUW76-Ei0KI0m5Tl'],\n     ['2027',71,'2027 Standard Drawings_Official.pdf','1tqQ_X1DnD8WaIPiWJXKESWFtUKLfvXhE','1AQlYHxXZooTT6jzfuajp-gFcjL-MZIU-']\n   ]){\n     const choice=utahProject('UDOT',year,member);\n     ok(choice.book===year&&choice.member===member&&choice.updates.length===count&&\n        choice.selected[2].includes('/'+folder+'?')&&choice.changes[2].includes('/'+update+'/')&&\n        choice.pivot.some(r=>r.year==='2026'&&r.approved==='2025-02-20'&&r.page===3&&r.status==='Updated')&&\n        choice.pivot.some(r=>r.year==='2027'&&r.approved==='2026-04-16'&&r.page===1&&r.status==='Deleted'),'Verify UDOT contract selection');\n     note({year,member,index:choice.selected,log:choice.changes,count,pivot:choice.pivot});\n   }\n   ok(!utahProject('UDOT','2027','').book&&!utahProject('UDOT','2026','2027 drawings').book&&\n     !utahProject('Salt Lake City','2027','2027 drawings').book&&!utahProject('UDOT','','').selected&&\n     history.filter(r=>r.change==='New'&&/^SN 12[AB]$/.test(r.code)).length===2,'Check Utah exclusions');\n   accept('Compared the two UDOT book folders and both four-page change lists. The contract selects the book. Retained the SN 12 deletion and separate new details without choosing a replacement. Actual contract or archive member verification is separate.');\n  }\n  if(s==='FL'){\n   const refs=floridaBooks();\n   const city=await window.SDSFindDetails(library,'FL','Orlando street name',true);\n   const blade=city.hits.find(x=>x.row.r.title.includes('public and private streets'))?.row;\n   ok(refs[0][2].endsWith('/manual-on-uniform-traffic-control-devices')&&refs[1][2].endsWith('29136877')&&\n      refs[2][2].endsWith('31435971')&&refs[3][2]==='https://mutcd.fhwa.dot.gov/'&&\n      [2,69,122,123].every((p,k)=>refs[4+k][2].endsWith('/2026_engineeringstandardsmanual.pdf#page='+p))&&\n      refs[5][2]===src[1][2]&&blade?.source===refs[7][2]&&blade.r.detail.includes('Lake Eola Fountain')&&\n      !window.SDSSignSchedule.options(blade),'Check city adoption, curb and sign pages separately');\n   item.sources=refs;\n   note({stateEffective:'2025-01-01',technicalChange:'2026-10-01',federalRevision1:'2026-03-05',cityAdopted:'2016-04-18',cityPanel:blade.r.detail});\n   accept('Checked FDOT’s current edition statement, Florida notices 29136877 and 31435971 and FHWA’s federal date. Orlando’s fifth edition p. 2 gives the adoption date. Section 6.12 on p. 69 covers curb work. Check §8.15 on pp. 122–123 for signs. Confirm project amendments independently.');\n  }",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  const [issuer]=await window.SDSIssuerLookup(s,[issuerSamples[s]],library);note({issuer});",
+    "after": "  const [issuer]=await window.SDSIssuerLookup(s,[issuerSamples[s]],library);note({issuer});\n  if(s==='ID'){\n   const [road,work,oversize,unknown,allWay,currentPlaque]=await window.SDSIssuerLookup(s,\n      ['R12-501 60x42','R12-501 36x48','R12-501 48x60','R12-501 42x60','R1-4','R1-3P'],library,true);\n   const drawing=issuer.matches.find(r=>r.category==='Sign drawing');\n   const district=drawing?.sourceLinks?.find(r=>r.label.endsWith('final plans'));\n   ok(drawing?.source.endsWith('/Sign_Supplement.pdf#page=10')&&drawing.drawingDate==='2020-03'&&\n      drawing.sizes.join()==='36x48,48x60'&&issuer.adoption.effective==='2025-07-01'&&\n      issuer.matches.some(r=>r.source.endsWith('390341.pdf#page=4')&&r.sizes.join()==='60x42')&&\n      issuer.matches.some(r=>r.source.endsWith('390341.pdf#page=15')&&r.sizes.join()==='36x48')&&\n      road.sizeReview.includes('conventional road rule p. 4')&&!road.sizeReview.includes('drawing p.')&&\n      work.sizeReview.includes('temporary control rule p. 15 and drawing p. 10')&&\n      oversize.sizeReview.includes('drawing p. 10')&&!oversize.sizeReview.includes('rule p.')&&\n      unknown.sizeReview.includes('no exact listed size'),'Check R12-501 table roles and orientations');\n   ok(district?.url===idahoBooks()[4][2]&&drawing.sourceLinks.some(r=>r.url.endsWith('638245860502930000#page=6'))&&\n      [road,work,oversize].every((r,i)=>r.sizeReview.includes([17.5,12,20][i]+' sq ft nominal rectangle · §1135.02.D.7'))&&allWay.matches.some(r=>r.agency==='ACHD'&&r.source.endsWith('638245860502930000#page=4')&&r.detail.includes('R1-3P'))&&\n      !currentPlaque.matches.length&&window.SDSIssuerHold('ID','R12-501').includes('Size conflict')&&\n      [issuer,road,work,oversize,unknown,allWay,currentPlaque].every(r=>!r.exportApproved&&\n        r.matches.every(m=>!m.sdsFile&&!m.markerFile&&!m.original))&&issuer.matches.every(m=>m.agency!=='ACHD'),'District artwork incorrectly selected');\n   item.sources=[...issuer.matches.map(m=>[m.agency,m.detail,m.source]),idahoBooks()[4],['ACHD','§1135.02.D.6–7',idahoBooks()[4][2].replace('#page=2','#page=6')],['ACHD','Mounting exception',allWay.matches[0].source]];\n   note({plans:[road,work,oversize,unknown].map(r=>r.sizeReview),district:district.url,allWay:allWay.matches[0].detail});\n   accept('Compared ITD R12-501 with IDAPA §§004.06.j and 004.54. The three nominal rectangles exceed 9 sq ft. ACHD §1135.02.D.7 requires shop drawings for contractor-supplied nonstandard signs when the plan details are missing. No R12-501 authorization found in that district specification. The ACHD R1-4 exception remains separate from R1-3P. No substitute artwork assigned.');\n  }",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "      (r.comparison||[]).map(ref=>' '+href(ref.url,ref.label)).join('')+",
+    "after": "      (r.comparison||[]).map(ref=>' '+href(ref.url,ref.label)).join('')+\n      (r.code==='R12-501'&&r.agency==='ITD'?(r.sourceLinks||[]).map(ref=>' '+href(ref.url,ref.label)).join(''):'')+",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "rows.some(r=>r.sizeReview.includes('Hold for review'))",
+    "after": "rows.some(r=>/Hold for review|Size conflict/.test(r.sizeReview))",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " let data=unique([...recordsFor(current),...market[4],...allRefs(state)]).map(([agency,title,url,status])=>({agency,title,url,status}));",
+    "after": " let data=unique([...recordsFor(current),...market[4],...allRefs(state)]).map(([agency,title,url,status])=>({agency,title,url,status}));\n if(state==='UT')data.push(...window.SDSUtahUpdates().map(r=>({...r,status:r.detail+' '+r.warning})));",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "function filter(){const q=slug(v('dq')),m=data.map((r,i)=>[String(i),summary(r)]).filter(x=>slug(x[1]).includes(q));",
+    "after": "function filter(){const q=slug(v('dq')),m=data.map((r,i)=>[String(i),summary(r)]).filter(x=>{\n   const r=data[+x[0]];\n   if(r.category==='Drawing update'&&/^[a-z]{2}-?\\d+[a-z0-9]*$/.test(q))return slug(r.code).replaceAll('-','')===q.replaceAll('-','');\n   return slug(x[1]).includes(q);\n });",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
     "before": "<script src=\"/js/issuer-drawings.js?v=bca348e83d0f\"></script>",
-    "after": "<script src=\"/js/issuer-drawings.js?v=36e31b45d150\"></script>",
+    "after": "<script src=\"/js/issuer-drawings.js?v=001457d1d449\"></script>",
     "expectedCount": 1
   }
 ]

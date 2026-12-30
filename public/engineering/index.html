@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=36e31b45d150"></script>
+<script src="/js/issuer-drawings.js?v=001457d1d449"></script>
 <script src="/js/calculations.js?v=9b073b9b9c79"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -201,7 +201,38 @@ async function evaluateCriterion(id){
    ok(!coloradoEditions('2026-01-18','').book&&!edition('CO','2026-01-18','Denver DOTI','2026-09-01').includes('M book'),'No automatic CDOT book for a local project.');
    accept('Resolution 20251203 and the CDOT M standards index establish separate January 18 adoption and September 1 bid cutovers. Checked all four combinations. Confirm contract exceptions separately.');
   }
-  if(s==='UT')for(const book of ['2026','2027'])note({book,selection:edition('UT','','UDOT','',book),links:src.filter(x=>x[1].includes(book))});
+  if(s==='UT'){
+   const history=window.SDSUtahUpdates();
+   ok(history.length===140&&new Set(history.map(r=>r.bookYear+':'+r.code)).size===140,'UDOT update list');
+   for(const [year,count,member,folder,update] of [
+     ['2026',69,'2026 Standard Drawings Book_Official.pdf','1N9yXr7OJmtYVG3nNtpxoo3vMEP6b0QXi','1DV0AiYBxJq07vJivEUW76-Ei0KI0m5Tl'],
+     ['2027',71,'2027 Standard Drawings_Official.pdf','1tqQ_X1DnD8WaIPiWJXKESWFtUKLfvXhE','1AQlYHxXZooTT6jzfuajp-gFcjL-MZIU-']
+   ]){
+     const choice=utahProject('UDOT',year,member);
+     ok(choice.book===year&&choice.member===member&&choice.updates.length===count&&
+        choice.selected[2].includes('/'+folder+'?')&&choice.changes[2].includes('/'+update+'/')&&
+        choice.pivot.some(r=>r.year==='2026'&&r.approved==='2025-02-20'&&r.page===3&&r.status==='Updated')&&
+        choice.pivot.some(r=>r.year==='2027'&&r.approved==='2026-04-16'&&r.page===1&&r.status==='Deleted'),'Verify UDOT contract selection');
+     note({year,member,index:choice.selected,log:choice.changes,count,pivot:choice.pivot});
+   }
+   ok(!utahProject('UDOT','2027','').book&&!utahProject('UDOT','2026','2027 drawings').book&&
+     !utahProject('Salt Lake City','2027','2027 drawings').book&&!utahProject('UDOT','','').selected&&
+     history.filter(r=>r.change==='New'&&/^SN 12[AB]$/.test(r.code)).length===2,'Check Utah exclusions');
+   accept('Compared the two UDOT book folders and both four-page change lists. The contract selects the book. Retained the SN 12 deletion and separate new details without choosing a replacement. Actual contract or archive member verification is separate.');
+  }
+  if(s==='FL'){
+   const refs=floridaBooks();
+   const city=await window.SDSFindDetails(library,'FL','Orlando street name',true);
+   const blade=city.hits.find(x=>x.row.r.title.includes('public and private streets'))?.row;
+   ok(refs[0][2].endsWith('/manual-on-uniform-traffic-control-devices')&&refs[1][2].endsWith('29136877')&&
+      refs[2][2].endsWith('31435971')&&refs[3][2]==='https://mutcd.fhwa.dot.gov/'&&
+      [2,69,122,123].every((p,k)=>refs[4+k][2].endsWith('/2026_engineeringstandardsmanual.pdf#page='+p))&&
+      refs[5][2]===src[1][2]&&blade?.source===refs[7][2]&&blade.r.detail.includes('Lake Eola Fountain')&&
+      !window.SDSSignSchedule.options(blade),'Check city adoption, curb and sign pages separately');
+   item.sources=refs;
+   note({stateEffective:'2025-01-01',technicalChange:'2026-10-01',federalRevision1:'2026-03-05',cityAdopted:'2016-04-18',cityPanel:blade.r.detail});
+   accept('Checked FDOT’s current edition statement, Florida notices 29136877 and 31435971 and FHWA’s federal date. Orlando’s fifth edition p. 2 gives the adoption date. Section 6.12 on p. 69 covers curb work. Check §8.15 on pp. 122–123 for signs. Confirm project amendments independently.');
+  }
   if(s==='ID'){
    const books=idahoBooks();
    ok(books[0][2].endsWith('390341.pdf#page=3')&&books[1][0]==='State manual'&&
@@ -258,6 +289,28 @@ async function evaluateCriterion(id){
  }
  if(i===4){
   const [issuer]=await window.SDSIssuerLookup(s,[issuerSamples[s]],library);note({issuer});
+  if(s==='ID'){
+   const [road,work,oversize,unknown,allWay,currentPlaque]=await window.SDSIssuerLookup(s,
+      ['R12-501 60x42','R12-501 36x48','R12-501 48x60','R12-501 42x60','R1-4','R1-3P'],library,true);
+   const drawing=issuer.matches.find(r=>r.category==='Sign drawing');
+   const district=drawing?.sourceLinks?.find(r=>r.label.endsWith('final plans'));
+   ok(drawing?.source.endsWith('/Sign_Supplement.pdf#page=10')&&drawing.drawingDate==='2020-03'&&
+      drawing.sizes.join()==='36x48,48x60'&&issuer.adoption.effective==='2025-07-01'&&
+      issuer.matches.some(r=>r.source.endsWith('390341.pdf#page=4')&&r.sizes.join()==='60x42')&&
+      issuer.matches.some(r=>r.source.endsWith('390341.pdf#page=15')&&r.sizes.join()==='36x48')&&
+      road.sizeReview.includes('conventional road rule p. 4')&&!road.sizeReview.includes('drawing p.')&&
+      work.sizeReview.includes('temporary control rule p. 15 and drawing p. 10')&&
+      oversize.sizeReview.includes('drawing p. 10')&&!oversize.sizeReview.includes('rule p.')&&
+      unknown.sizeReview.includes('no exact listed size'),'Check R12-501 table roles and orientations');
+   ok(district?.url===idahoBooks()[4][2]&&drawing.sourceLinks.some(r=>r.url.endsWith('638245860502930000#page=6'))&&
+      [road,work,oversize].every((r,i)=>r.sizeReview.includes([17.5,12,20][i]+' sq ft nominal rectangle · §1135.02.D.7'))&&allWay.matches.some(r=>r.agency==='ACHD'&&r.source.endsWith('638245860502930000#page=4')&&r.detail.includes('R1-3P'))&&
+      !currentPlaque.matches.length&&window.SDSIssuerHold('ID','R12-501').includes('Size conflict')&&
+      [issuer,road,work,oversize,unknown,allWay,currentPlaque].every(r=>!r.exportApproved&&
+        r.matches.every(m=>!m.sdsFile&&!m.markerFile&&!m.original))&&issuer.matches.every(m=>m.agency!=='ACHD'),'District artwork incorrectly selected');
+   item.sources=[...issuer.matches.map(m=>[m.agency,m.detail,m.source]),idahoBooks()[4],['ACHD','§1135.02.D.6–7',idahoBooks()[4][2].replace('#page=2','#page=6')],['ACHD','Mounting exception',allWay.matches[0].source]];
+   note({plans:[road,work,oversize,unknown].map(r=>r.sizeReview),district:district.url,allWay:allWay.matches[0].detail});
+   accept('Compared ITD R12-501 with IDAPA §§004.06.j and 004.54. The three nominal rectangles exceed 9 sq ft. ACHD §1135.02.D.7 requires shop drawings for contractor-supplied nonstandard signs when the plan details are missing. No R12-501 authorization found in that district specification. The ACHD R1-4 exception remains separate from R1-3P. No substitute artwork assigned.');
+  }
   if(s==='UT'){
    const face=issuer.matches.find(r=>r.page===444);
    const [missing]=await window.SDSIssuerLookup(s,['DS6-7P'],library);
@@ -511,7 +564,7 @@ function edition(s,date,issuer,bid='',book='',overlay=false){
  if(s==='AZ')rule='ADOT 2026 supplement with national 11th edition. Verify local adoption. MAG 220-1 has a 2021 sheet year in the 2026 book. Phoenix’s March 2026 update cites 2023 specifications.'+(issuer==='Tempe'&&overlay?' Tempe item 35 · T-351 and MAG 220-1 Type A · 12 ft aligned joints.':'');
  if(s==='ID')rule='Adoption rule · IDAPA 39.03.41. Check Idaho MUTCD for modifications. The ITD Traffic Manual provides supporting guidance. PDF p. 15 opens printed p. 1.';
  if(s==='UT')rule=issuer==='UDOT'&&book?'UDOT '+book+' · contract selection. Check drawing updates and special provisions.':'Confirm the contract book. No automatic substitution of 2027 for 2026.';
- if(s==='FL')rule='FDOT identifies the 11th edition Revision 1 and Rule 14-15.010. Check project adoption separately from the FY 2026–27 plan index. Orlando manual, printed p69, and the legacy 5A–5C details have separate revision histories.';
+ if(s==='FL')rule='Florida Rule 14-15.010 took effect January 1, 2025. A technical change followed October 1, 2026. FDOT identifies Revision 1 as current. Its federal effective date is March 5, 2026. Confirm the contract edition separately. Orlando adopted its fifth edition April 18, 2016. Page 69 covers curbs and sidewalks. See pp. 122–123 for signs.';
  if(s==='DC')rule='DDOT controls street design. Check WMATA boarding guidance separately. The 2009 manual is historical.';
  return rule
 }
@@ -545,6 +598,45 @@ function idahoBooks(){
   ['District specification','ACHD §1135.01 · roadside signs','https://www.achdidaho.org/home/showpublisheddocument/794/638245860502930000#page=2','Revised July 17, 2018. Check district scope and final plans.']
  ];
 }
+function utahProject(issuer,book,clause){
+ const source=library.sources.UT;
+ const valid=issuer==='UDOT'&&['2026','2027'].includes(book);
+ const selected=valid?source[book==='2026'?7:5]:null;
+ const changes=valid?source[book==='2026'?8:6]:null;
+ const logs=window.SDSUtahUpdates();
+ const pivot=logs.filter(r=>r.code==='SN 12').map(r=>({year:r.bookYear,status:r.change,approved:r.changeDate,page:r.page,url:r.url}));
+ const citation=clause.trim();
+ const conflict=valid&&/\b202[67]\b/.test(citation)&&citation.match(/\b202[67]\b/g).some(year=>year!==book);
+ const confirmed=valid&&!!citation&&!conflict;
+ const message=!valid?'Choose UDOT and the year named in the contract.':conflict?'The cited year differs. Reconcile the documents before recording.':
+  (citation?'UDOT '+book+' · cited by project. ':'UDOT '+book+' · preview. Cite the contract to record this selection. ')+
+  (book==='2026'?'SN 12 pivot base was updated February 20, 2025.':'SN 12 was deleted April 16, 2026. Check SN 12A square tube or SN 12B round post against the design.')+
+  ' Approval dates do not set the contract year.';
+ return {book:confirmed?book:null,clause:citation,message,selected,changes,pivot,
+   member:valid?book+' Standard Drawings'+(book==='2026'?' Book':'')+'_Official.pdf':null,
+   updates:valid?logs.filter(r=>r.bookYear===book).map(r=>[r.code,r.title,r.change,r.changeDate,r.page]):[]};
+}
+function utahBooks(item){
+ const src=library.sources.UT;
+ const links=item.selected?[item.selected,item.changes]:[src[7],src[8],src[5],src[6]];
+ return cards([...links,src[1],src[2]])+(item.selected?
+  '<details><summary>'+item.updates.length+' drawing changes · '+esc(item.member)+'</summary>'+
+   item.updates.map(([code,title,status,approved,page])=>'<p>'+href(item.changes[2]+'#page='+page,code+' · '+title)+'<br>'+esc(status+' · approved '+approved+' · p. '+page)+'</p>').join('')+'</details>':'');
+}
+function floridaBooks(){
+ const refs=library.sources.FL,manual=refs[0][2].split('#')[0];
+ return [
+  refs[8],
+  ['Florida','Rule 14-15.010 · effective January 1, 2025','https://flrules.org/gateway/View_Notice.asp?id=29136877'],
+  ['Florida','Technical change · October 1, 2026','https://www.flrules.org/gateway/View_Notice.asp?id=31435971'],
+  ['FHWA','11th edition Revision 1 · December 2025 · effective March 5, 2026','https://mutcd.fhwa.dot.gov/'],
+  ['Orlando','Fifth edition adopted April 18, 2016 · p. 2',manual+'#page=2'],
+  ['Orlando','§6.12 · sidewalks, bike paths and curbs · p. 69',manual+'#page=69'],
+  ['Orlando','§8.15 · signs and barricades · p. 122',manual+'#page=122'],
+  ['Orlando','Sign faces, poles and street name lettering · p. 123',manual+'#page=123'],
+  refs[4],refs[6]
+ ];
+}
 function manuals(){
  $('stage').innerHTML='<p>Project date selects the reference where a cutover is documented. A bid date or contract book can control a different set of drawings.</p>'+
  row(state==='CO'?input('bid','CDOT bid date','','date'):'',state==='UT'?sel('book','UDOT contract book',['','2026','2027']):'',state==='AZ'?sel('overlay','Tempe overlay and joined curb',['Unconfirmed','Both confirmed','Outside or separate']):'',
@@ -552,10 +644,23 @@ function manuals(){
  function refresh(){
   const s=edition(state,v('date'),v('issuer'),v('bid'),v('book'),v('overlay')==='Both confirmed');
   $('manual').textContent=(v('override')?'Contract claim · '+v('override')+'\nReconcile with published criteria before use.\n':'')+s;
+  if(state==='UT'){
+    const choice=utahProject(v('issuer'),v('book'),v('override'));
+    $('manual').textContent=choice.message;
+    $('books').innerHTML=utahBooks(choice);
+    $('record').disabled=!choice.book;
+    return;
+  }
+  if(state==='FL'){$('books').innerHTML=cards(floridaBooks());return}
   $('books').innerHTML=state==='CO'?coloradoBooks(v('date'),v('bid'),v('issuer')):state==='ID'?cards(idahoBooks()):activeBook(state,v('date'))+cards(unique([...recordsFor(current),...allRefs(state)]).filter(r=>/MUTCD|supplement|adoption|manual|archive|amendment|Traffic Manual|UDOT|M Standards Book/i.test(r[1])||r[0]==='UDOT').filter(r=>!(state==='CO'&&v('bid')>='2026-09-01'&&/2019/.test(r[1]))&&!(state==='UT'&&v('book')&&/202[67]/.test(r[1])&&!r[1].includes(v('book')))))
  }
  for(const e of $('stage').querySelectorAll('input,select'))e.oninput=refresh;refresh();
- action('record',()=>{log('Edition comparison',{text:$('manual').textContent,bid:v('bid'),book:v('book')});result('Edition comparison saved to project evidence.')})
+ action('record',()=>{
+   const selected=state==='UT'?utahProject(v('issuer'),v('book'),v('override')):null;
+   if(selected)ok(selected.book,'Check the agency, contract year and clause.');
+   log('Edition comparison',selected||{text:$('manual').textContent,bid:v('bid'),book:v('book'),sources:state==='FL'?floridaBooks():undefined});
+   result('Edition comparison saved to project evidence.')
+ })
 }
 const westData=()=>west??=get('/js/west-index.json?v=e8da004743f6').catch(e=>{west=null;throw e});
 function summary(r){return [r.agency,r.code,r.title,r.edition,r.category].filter(Boolean).join(' · ')}
@@ -568,6 +673,7 @@ function coloradoDrawings(data,bid){
 }
 function drawings(){
  let data=unique([...recordsFor(current),...market[4],...allRefs(state)]).map(([agency,title,url,status])=>({agency,title,url,status}));
+ if(state==='UT')data.push(...window.SDSUtahUpdates().map(r=>({...r,status:r.detail+' '+r.warning})));
  if(state==='DC'){
   const guide='https://ddot.dc.gov/sites/default/files/dc/sites/ddot/DDOT%20Bicycle%20Facility%20Design%20Guide%20-%20Version%202%20%28Final%29.pdf';
   data=[...[ [70,'Bus boarding island · Figures 45 and 46','5-4 · Compare the island with the raised protected lane.'],
@@ -581,7 +687,11 @@ function drawings(){
  const show=i=>{
   let r=data[Number(v('pick'+i))];$('sheet'+i).innerHTML=v('pick'+i)===''||!r?'No selection':'<p>'+esc(summary(r))+'</p>'+href(r.url,'Open source')+'<p>'+esc(r.contextNote||r.status||'')+'</p>'+cards((r.sourceLinks||[]).map(x=>[r.agency,x.label,x.url]))+(r.cad?.url?href(r.cad.url,'Source associated with record · check holds'):'<small>No native match offered here</small>');
  };
- function filter(){const q=slug(v('dq')),m=data.map((r,i)=>[String(i),summary(r)]).filter(x=>slug(x[1]).includes(q));$('dcount').textContent=m.length+' source records. Keep specialist and historical records in their stated scope.';
+ function filter(){const q=slug(v('dq')),m=data.map((r,i)=>[String(i),summary(r)]).filter(x=>{
+   const r=data[+x[0]];
+   if(r.category==='Drawing update'&&/^[a-z]{2}-?\d+[a-z0-9]*$/.test(q))return slug(r.code).replaceAll('-','')===q.replaceAll('-','');
+   return slug(x[1]).includes(q);
+ });$('dcount').textContent=m.length+' source records. Keep specialist and historical records in their stated scope.';
  for(let i=0;i<2;i++){let e=$('pick'+i);e.innerHTML=ops(m);e.selectedIndex=m.length?Math.min(i,m.length-1):-1;e.onchange=()=>show(i);show(i)}}
  if(state==='CO'){
   const source=data;
@@ -646,6 +756,7 @@ function signs(){
       row.matches.map(r=>'<p>'+esc([r.agency,r.category,r.code,r.title,r.edition,r.page?'p. '+r.page:'',r.detail,r.sizes?.length?'Sizes · '+r.sizes.join(' / '):'',r.warning].filter(Boolean).join(' · '))+
       (r.source&&/^https:\/\/|^\/(?!\/)/.test(r.source)?' '+href(r.source,'Issuer source'):'')+
       (r.comparison||[]).map(ref=>' '+href(ref.url,ref.label)).join('')+
+      (r.code==='R12-501'&&r.agency==='ITD'?(r.sourceLinks||[]).map(ref=>' '+href(ref.url,ref.label)).join(''):'')+
       (r.schoolSection?' '+href(r.schoolSection,'School rule'):'')+
       (r.schoolFigure&&r.schoolFigure!==r.source?' '+href(r.schoolFigure,'School sign'):'')+
       (r.schoolIndex?' '+href(r.schoolIndex,'School zones · Rev. 2 index'):'')+
@@ -653,7 +764,7 @@ function signs(){
       (r.original&&/^https:\/\//.test(r.original)?' '+href(r.original,'Original CAD source'):'')+'</p>').join('')+
       (row.matches.some(r=>r.category!=='Operator guidance'&&r.category!=='Manual index'&&r.category!=='Index only'&&r.category!=='City criteria')?href('/signs/cad/?'+params+'#pj-drawings','Compare in sign CAD')+(row.matches.some(r=>/^Sign (drawing|specification|use|provision)$/.test(r.category))?' '+href('/signs/?'+new URLSearchParams({area:state,source:row.input})+'#project-library','Review for schedule'):''):'')+'</div>';
   }).join('')+heading;
-  result(rows.length?found+' of '+rows.length+' callouts have issuer records. Review all sizes and variants. No artwork selected.':'Enter at least one sign code.',!rows.length||found!==rows.length||rows.some(r=>r.sizeReview.includes('Hold for review')));
+  result(rows.length?found+' of '+rows.length+' callouts have issuer records. Review all sizes and variants. No artwork selected.':'Enter at least one sign code.',!rows.length||found!==rows.length||rows.some(r=>/Hold for review|Size conflict/.test(r.sizeReview)));
  });
  action('scan',async ep=>{
   const [parser,records]=await Promise.all([import('/js/sign-import-parser.mjs'),signData()]);if(ep!==version)return;

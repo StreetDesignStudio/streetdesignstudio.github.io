@@ -9,6 +9,7 @@ import pymupdf
 
 
 def verify_florida_special():
+    verify_orlando_edition()
     file = Path(__file__).resolve().parents[1] / 'public/js/florida-special-signs.json'
     book = json.loads(file.read_text())
     assert book['book'] == 'https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/700-102ee.pdf?sfvrsn=6c73990a_1&Status=Master'
@@ -45,3 +46,31 @@ def verify_florida_special():
         print('FDOT_DISCREPANCIES', json.dumps(errors))
         assert not errors, errors[:5]
         print('FDOT_BOOK_CHECK', len(book['sheets']), len(book['crosswalk']), len(book['sizes']))
+
+
+def verify_orlando_edition():
+    url = 'https://www.orlando.gov/files/sharedassets/public/v/3/documents/engineering/platting/2026_engineeringstandardsmanual.pdf'
+    try:
+        with urlopen(url, timeout=28) as response:
+            raw = response.read(80000001)
+    except OSError as e:
+        print('ORLANDO_MANUAL_OPEN', type(e).__name__)
+        return
+    if not raw.startswith(b'%PDF') or len(raw) > 80000000:
+        print('ORLANDO_MANUAL_OPEN', 'format')
+        return
+
+    def clean(text):
+        return re.sub('[^a-z0-9]', '', text.lower())
+    with pymupdf.open(stream=raw, filetype='pdf') as pdf:
+        for page, terms in {
+            2: ['2016', 'April 18', '5th Edition Adopted by City Council'],
+            69: ['6.12', 'Sidewalks/Bike Paths', 'Concrete Curb'],
+            122: ['Steel Plate Ahead', '14 days', '8.15', 'Qualified Products List'],
+            123: ['No traffic sign face shall have a decorative design', 'Lake Eola Fountain',
+                  'block number with arrow', 'Series 4000', 'installation date stickers'],
+        }.items():
+            text = clean(pdf[page-1].get_text())
+            for phrase in terms:
+                assert clean(phrase) in text, (page, phrase)
+        print('ORLANDO_MANUAL', len(pdf), hashlib.sha256(raw).hexdigest())
