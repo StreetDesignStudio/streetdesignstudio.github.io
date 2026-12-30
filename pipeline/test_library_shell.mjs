@@ -830,6 +830,21 @@ try{
       const row=(await lookup('WA',code)).hits[0].row;
       if(!row.source.endsWith('#page=665')||!schedule.options(row).codes.includes(code))throw Error(code);
     }
+    const originals=(await lookup('WA','')).hits.map(h=>h.row).filter(r=>r.asset?.format==='DWG');
+    if(originals.length!==25||originals.filter(r=>!schedule.options(r)).length!==9)throw Error('Washington supporting details');
+    const paper=originals.filter(r=>r.r.code.startsWith('PC.G'));
+    if(paper.length!==9||!paper.every(r=>r.r.detail.includes('Paper space only')&&r.asset.warnings.some(w=>w.includes('No drawing unit'))))
+      throw Error('Pierce layout warning');
+    const plan=await window.SDSIssuerLookup('WA',['DM.E2.1'],data,true);
+    if(!plan[0].disposition.includes('no sign quantity')||plan[0].exportApproved)throw Error('Installation details');
+    for(const [id,choices] of [['OM2-2a','24x6,6x24'],['OM3','12x36'],['OM3-a','24x96']]){
+      const marker=(await lookup('AZ',id)).hits[0].row;
+      if(schedule.options(marker).sizes.join()!==choices)throw Error('ADOT '+id);
+    }
+    for(const [sheet,page] of [['10-6',9],['10-7',10],['10-8',11]]){
+      const marker=(await lookup('TX',sheet)).hits[0].row;
+      if(!marker.source.endsWith('/section10.pdf#page='+page)||schedule.options(marker))throw Error('TxDOT '+sheet);
+    }
     const guard=(await lookup('WA','stop at scales')).hits[0].row;
     if(guard.r.code!=='R13-201'||schedule.options(guard).sizes[0]!=='Check drawing')throw Error('Ambiguous letter key');
     const totals={areas:0,codes:0,collisions:0,sheets:0};

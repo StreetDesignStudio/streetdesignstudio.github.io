@@ -9,7 +9,8 @@ decoders cannot approve a sign or establish redistribution rights.
    `python pipeline/marker_handoff.py --site-root public --quarantine ../private-marker-review`
    from the repository root with an unoccupied private destination. The site root
    must contain the BlockLab page and CAD codec. Expect HOLD.json and one
-   AC1018 file for each of 14 distinct geometry fingerprints. Stop if the
+   AC1018 file for each of 14 distinct geometry fingerprints, plus two
+   geometry-only comparison sheets. Stop if the
    register is missing or the checks disagree. Only the handoff contains
    issuer names, designations and sheet references. A quarter turn requires
    review against the second original before accepting an alias.
@@ -40,6 +41,23 @@ decoders cannot approve a sign or establish redistribution rights.
    `node pipeline/phase123.cjs` to check the actual acceptance register. An
    open result means more evidence is needed. Record findings per file,
    quarantine failures and repeat after any byte change.
+
+## Geometry-only comparison sheets
+
+Inspect both sheets separately from all 14 single drawings. The Texas sheet
+contains the two TxDOT trials. The federal sheet contains the twelve FHWA
+trials. This grouping tracks each trial source and confers no approval for
+another jurisdiction. No collection is complete. On the sheets every contour
+is present once per face, translated in inch units without INSERTs or text.
+HOLD.json records the placement center, first graphic (zero based), graphic
+count, geometry digest and the single-file hash. Keep this map outside the DWG.
+
+Confirm two structural spaces, no other definitions and an empty paper space.
+Expect 4 graphics on tx-markers and 174 on fhwa-markers. Check every panel
+against its individual plot after subtracting its listed placement. Inspect
+the full sheet for overlap, clipping, draw order, true colors, output scale
+and any extra content. Record native evidence for each sheet as a separate
+drawing. Both the handoff and the sheets remain quarantined.
 
 ## Inventory contract
 

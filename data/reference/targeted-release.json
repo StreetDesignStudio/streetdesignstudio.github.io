@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "dbb56f91eb0e1657bb1c77cbff625760e3d4713a",
-  "purpose": "Simplify sign search and file selection, check Washington dimension rows and isolate a Colorado size conflict.",
+  "baseline_commit": "ecf97de01f5834aa5be7080fec4f5406d92a2091",
+  "purpose": "Check geometry-only marker sheets, inspect Washington originals and resolve Arizona and Texas marker sizes.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,46 +13,66 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/issuer-layout-patches.json"
+      "source": "data/reference/marker-sheet-patches.json"
     }
   ],
   "changes": {
+    "pipeline/MarkerColor.cs": {
+      "before": "fb44b9849997422f69ed446d40701cadd8ab5c2e3a637da8d1674aa59965b984",
+      "after": "708025565fbbcc0e8c3a5ee7c8197d8f7654b787485cc3bd24e4c9eb5ad55577"
+    },
+    "pipeline/native_sign_review.md": {
+      "before": "a9a587e102d3b1d5d5fb9e1b2d905fa39aa1fa8cd222924e2f9ce404a26c9094",
+      "after": "b2c77fa77fb0dac1370e85f60b9aa7ebe3c89f9a69370c7351c6ae5e4c4321d3"
+    },
+    "pipeline/marker_handoff.py": {
+      "before": "fdc9dc05659e9963b6a70965eb1b28099ac67845639768bc03fea55accb4a2c8",
+      "after": "161dcad42fa594d2dd5f31df51115e5ef69da6ce254a74eca5536050f8444d92"
+    },
+    "pipeline/marker_color_review.py": {
+      "before": "83d9146b2c535899cdbd908a9607edc2f1df1bc5f415542b8d8d00f01f698b81",
+      "after": "1ed13f87d0a14b018af0eb4b9b3c8e4f333e71bf5510c4fb6ff9502519e870d4"
+    },
+    "pipeline/marker_sheets.py": {
+      "before": null,
+      "after": "0096a64731a15c90a4fee2da48eb157162b090c7f685c358f1abb37b23b3f85c"
+    },
+    "pipeline/wa_dwg_review.py": {
+      "before": null,
+      "after": "d78d19e82aeadeaf2f2c20fe78b4015e0641828bf297712a0ccf87bdde1e7195"
+    },
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "433853b48ec5ca02475ca54ed89ff0cc46b3dbbbece9965fdad454673276cbb6",
+      "after": "4c7f6f323ee334818efa014028ea3fa19b6d84c58a74b8a21d139dd9c0b68b74"
+    },
     "public/js/issuer-drawings.js": {
-      "before": "e22f4187e44c1f2b3db6eb5a283cb9b326840a37da75ad263326bfdefbf84f83",
-      "after": "f8ca9337cd098dc77c7678873ef182b02bd14a35ce94483e9f5dfd3a3615bb5a"
+      "before": "f8ca9337cd098dc77c7678873ef182b02bd14a35ce94483e9f5dfd3a3615bb5a",
+      "after": "e7eeb93544db2ca548daf5d6a15b59986b8a775312ef693a535e9a36bd8a382a"
     },
     "public/js/library.js": {
-      "before": "60156402306e0a283f82aded6fd5210a7f3f3daebb3d4b227a27d8a0f01c4f60",
-      "after": "39a5130322708f262fa97980da60d6ef5a0da996597e2a0aaf591ad54372a3ae"
+      "before": "39a5130322708f262fa97980da60d6ef5a0da996597e2a0aaf591ad54372a3ae",
+      "after": "01d5efe8cb27a62e150036782147a63f96cde14fec9c91149f1bb697bc06eb73"
     },
     "public/engineering/index.html": {
-      "before": "774b225a8edccd9c4e525f2a47a072bbe2f48dcf7d13e84ce096c854dd3f5076",
-      "after": "9de4089d76d5b105d7f01f168f1ce70faf4e52bff058d4a0ef141c226c6d8b4e"
+      "before": "9de4089d76d5b105d7f01f168f1ce70faf4e52bff058d4a0ef141c226c6d8b4e",
+      "after": "336315b6d4cc39226143c548e7d82862e94e56721a3ed2dbc43c107a18b54dc7"
     },
-    "data/reference/issuer-layout-patches.json": {
+    "data/reference/marker-sheet-patches.json": {
       "before": null,
-      "after": "98bd38d71b5c8207d43dee69d5c004e7feb6936c290b858cc7f8f7ef031cabf8"
+      "after": "8127ba65f05d45c722d91dfc9ab0a9b295463227c73e581750e3018d170c9ad5"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "087fa7d4833afc1bd96debe58dd33ad933368d861c448b7db70bca298c280496",
-      "after": "e7a24ef3d5122ffa22b4e645377d443287ac71b9740d8060e1078989b10eb212"
-    },
-    "pipeline/colorado_sign_review.py": {
-      "before": "475891207d782c5ffa980de6730ef974f699b7aa4b5336d8aaaa54cbf243c1c8",
-      "after": "89113c917b12eeb37a20244ffd80d3b125bdbab213d0cc6162dc016c93e21040"
-    },
-    "pipeline/washington_sign_review.py": {
-      "before": "a122746fc811edbcb4ee409275914b5382d5264a054fa652e815bb9f9f0a7bf9",
-      "after": "723526bc431c409ad0fe3f6f570b3cb1f556f665fff381fe0182819adef70783"
+      "before": "e7a24ef3d5122ffa22b4e645377d443287ac71b9740d8060e1078989b10eb212",
+      "after": "d01256ab8356a6c731e4ae601acd1c52ecf0931190a0094fc8a029c3712d30a1"
     },
     "data/phase123/acceptance.json": {
-      "before": "3bffa7999f32143271159cab7f262d8fa59a808ecdb7c22463c199cb6e8045ca",
-      "after": "f6bb564a2ac868365972cc731c4be433ee3739bebdfc58c4b3958b7fe7c24c8b"
+      "before": "f6bb564a2ac868365972cc731c4be433ee3739bebdfc58c4b3958b7fe7c24c8b",
+      "after": "f4f80d09bd8ece0f556cc03c17b738131f7b5cceb487bee867c56ce5f2377de3"
     },
     "data/reference/targeted-release.json": {
-      "before": "cc7c97fce82ff99b460d1807fabf18ea2bdc2cc6855b8ed007de4278cfc55f67",
+      "before": "e03eb69b2e6dcdecbb5bc3d60e87c488d50aa0435084a2c36c87ec1c9c05d8a7",
       "after": "$manifest"
     }
   },
-  "checksum": "b0845a55ec1e4b9ca952410da68d8e1313284a6b9421600890af14cfdfbd43e4"
+  "checksum": "528b8b237d3bc83d3e5aa5692630dc67767e52d65c23ccc2570d4555eaef5dee"
 }
