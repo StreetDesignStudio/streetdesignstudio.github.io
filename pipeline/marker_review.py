@@ -1,7 +1,7 @@
 """Private object marker drafts. TxDOT SHSD September 2026 and FHWA Release 3.
 
 Source https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf
-Solid panels and the FHWA Type 2 three-reflector marker. No lettering.
+Solid panels and FHWA Type 1, 2 and 4 reflector markers. No lettering.
 Color numbers represent color categories, not material specifications.
 No release path. A codec round trip cannot establish native acceptance.
 """
@@ -12,56 +12,71 @@ import json
 import math
 
 
-# Sheet, PDF page, code, side lengths in inches, corner radius, rotation, ACI.
+# Sheet, PDF page, code, side lengths in inches, corner radius, rotation, panel ACI, optional reflector ACI.
+# 7 is paired with explicit true black, never automatic foreground alone.
 PANELS = (
     ('10-1', 4, 'OM1-3', 18, 18, 1.5, 45, 2),
     ('10-5', 8, 'OM4-3', 18, 18, 1.5, 45, 1),
-    ('3-237', 400, 'OM2-1V', 6, 12, 1, 0, 255),
+    # FHWA Release 3 pp. 397–398 and 407–408. Appendix B3 pp. 166–167 and 176–177.
+    ('3-234', 397, 'OM1-1', 18, 18, 1.5, 45, 2, 2),
+    ('3-235', 398, 'OM1-2', 18, 18, 1.5, 45, 7, 2),
+    ('3-244', 407, 'OM4-1', 18, 18, 1.5, 45, 1, 1),
+    ('3-245', 408, 'OM4-2', 18, 18, 1.5, 45, 7, 1),
+    ('3-237', 400, 'OM2-1V', 6, 12, 1, 0, 255, 2),
     # FHWA only. Release 3 pp. 402-403, Appendix B3 pp. 171-172.
     ('3-239', 402, 'OM2-2V', 6, 12, 1, 0, 2),
 )
 
 
-def add_reflectors(space):
+def centers(width):
+    if width == 6:
+        return [(0, y) for y in (-3.75, 0., 3.75)]
+    # Face axes, inches. B + C = 3.8. Rows of 1, 2, 3, 2, 1.
+    assert width == 18
+    return [(3.8*x, 3.8*y) for y in range(-2, 3) for x in range(-2, 3)
+            if abs(x)+abs(y) in (0, 2)]
+
+
+def add_reflectors(space, width, color):
     # FHWA Release 3 pp. 400–401 and Appendix B3 pp. 169–170.
     # A/B 6 by 12, C .75, D 3, E 1.5, F 1. All values in inches.
-    for center in (-3.75, 0., 3.75):
-        points = [(x, y+center, math.tan(math.pi/8)) for x, y in (
+    for cx, cy in centers(width):
+        points = [(x+cx, y+cy, math.tan(math.pi/8)) for x, y in (
             (1.5, 0.), (0., 1.5), (-1.5, 0.), (0., -1.5))]
-        style = {'layer': '0', 'lineweight': 0, 'color': 2}
-        fill = space.add_hatch(color=2, dxfattribs=style.copy())
-        fill.set_solid_fill(color=2)
+        style = {'layer': '0', 'lineweight': 0, 'color': color}
+        fill = space.add_hatch(color=color, dxfattribs=style.copy())
+        fill.set_solid_fill(color=color)
         fill.paths.add_polyline_path(points, is_closed=True)
         space.add_lwpolyline(points, format='xyb', close=True, dxfattribs=style.copy())
 
 
-def check_reflectors(doc):
+def check_reflectors(doc, width, color):
     from ezdxf import bbox
     entities = list(doc.modelspace())
-    assert len(entities) == 8
-    for index, center in enumerate((-3.75, 0., 3.75), 1):
+    assert len(entities) == (8 if width == 6 else 20)
+    for index, (cx, cy) in enumerate(centers(width), 1):
         fill, edge = entities[2*index:2*index+2]
         assert fill.dxftype() == 'HATCH' and edge.dxftype() == 'LWPOLYLINE'
         assert fill.dxf.solid_fill and len(fill.paths) == 1
         assert not edge.dxf.get('const_width', 0)
         for item in (edge, fill):
-            assert item.dxf.color == 2 and not item.dxf.hasattr('true_color')
+            assert item.dxf.color == color and not item.dxf.hasattr('true_color')
             assert item.dxf.lineweight == 0 and not item.dxf.get('invisible', 0)
             box = bbox.extents([item])
             assert math.dist(box.size, (3, 3, 0)) < 1e-5
-            assert math.dist(box.center, (0, center, 0)) < 1e-5
+            assert math.dist(box.center, (cx, cy, 0)) < 1e-5
         assert len(edge) == 4
         for i, (point, vertex) in enumerate(zip(edge.get_points('xyseb'), fill.paths[0].vertices, strict=True)):
             x, y, start, end, bulge = point
-            expected = 1.5 * 1j**i + center*1j
+            expected = 1.5 * 1j**i + complex(cx, cy)
             assert abs(complex(x, y)-expected) < 1e-6
             assert math.dist((x, y, bulge), vertex) < 1e-6
             assert start == end == 0 and abs(4*math.atan(bulge)-math.pi/2) < 1e-6
 
 
-def drawing(width, height, radius, angle, color):
+def drawing(width, height, radius, angle, color, reflector=None):
     import ezdxf
-    doc = ezdxf.new('R2000')
+    doc = ezdxf.new('R2004' if color == 7 else 'R2000')
     doc.units = 1
     doc.header['$INSBASE'] = (0., 0., 0.)
     space = doc.modelspace()
@@ -76,27 +91,32 @@ def drawing(width, height, radius, angle, color):
     fill = space.add_hatch(color=color, dxfattribs=style.copy())
     fill.set_solid_fill(color=color)
     fill.paths.add_polyline_path(points, is_closed=True)
-    space.add_lwpolyline(points, format='xyb', close=True, dxfattribs=style.copy())
-    if color == 255:
-        add_reflectors(space)
+    edge = space.add_lwpolyline(points, format='xyb', close=True, dxfattribs=style.copy())
+    if color == 7:
+        fill.rgb = edge.rgb = (0, 0, 0)
+    if color == 7:
+        assert fill.dxf.true_color == edge.dxf.true_color == 0
+    if reflector:
+        add_reflectors(space, width, reflector)
     output = io.StringIO()
     doc.write(output)
     return output.getvalue().encode('ascii')
 
 
-def inspect(doc, report, width, height, radius, angle, color):
+def inspect(doc, report, width, height, radius, angle, color, reflector=None):
     from ezdxf import bbox
     _, _, count, units, origin, types, flags, styles = report
     assert count >= 2 and units == 1 and origin == [0, 0, 0]
-    pairs = 4 if color == 255 else 1
+    pairs = (4 if width == 6 else 10) if reflector else 1
     assert types == {'LWPOLYLINE': pairs, 'HATCH': pairs} and not flags and not styles
-    if pairs == 4:
-        check_reflectors(doc)
+    if reflector:
+        check_reflectors(doc, width, reflector)
     fill, edge = list(doc.modelspace())[:2]
     assert fill.dxftype() == 'HATCH' and fill.dxf.solid_fill and len(fill.paths) == 1
     assert edge.dxftype() == 'LWPOLYLINE' and not edge.dxf.get('const_width', 0)
     for entity in (edge, fill):
-        assert entity.dxf.color == color and not entity.dxf.hasattr('true_color')
+        if color != 7:
+            assert entity.dxf.color == color and not entity.dxf.hasattr('true_color')
         assert entity.dxf.lineweight == 0 and not entity.dxf.get('invisible', 0)
     layer = doc.layers.get('0')
     assert not layer.is_off() and not layer.is_frozen()
@@ -126,6 +146,9 @@ def inspect(doc, report, width, height, radius, angle, color):
 
 
 def review(page, decode, screen):
+    # AC1015 cannot store group 420 true color. Keep a negative test on
+    # BOTH affected drawings. Never treat ACI 7 as proof of a black fill.
+    quarantined = set()
     seen = set()
     for sheet, pdf_page, code, *design in PANELS:
         assert tuple(design) not in seen
@@ -143,10 +166,21 @@ def review(page, decode, screen):
         doc, _ = decode(page, payload)
         row = dict(id=code, sha256=hashlib.sha256(payload).hexdigest())
         report = screen(doc, row, compact=True)
-        federal = code.startswith('OM2-')
+        federal = sheet.startswith('3-')
         print('FHWA_DRAFT_HELD' if federal else 'TX_DRAFT_HELD', sheet, pdf_page, json.dumps(report))
         size = inspect(doc, report, *design)
+        if design[4] == 7:
+            assert payload[:6] == b'AC1015'
+            defects = [dict(handle=e.dxf.handle, kind=e.dxftype(), aci=e.dxf.color,
+                            required='RGB 0,0,0', actual=e.dxf.get('true_color', None))
+                       for e in list(doc.modelspace())[:2] if e.dxf.get('true_color', None) != 0]
+            print('QUARANTINE_BLACK', code, row['sha256'], json.dumps(defects))
+            assert {d['kind'] for d in defects} == {'LWPOLYLINE', 'HATCH'}, 'Recheck target version and colors'
+            quarantined.add(code)
+            continue
         print('FHWA_GEOMETRY' if federal else 'TX_GEOMETRY', code, design, size, 'nativeVerified=false rightsVerified=false')
+        if federal and design[0] == 18:
+            continue
         if federal:
             # H is the same blank rotated around the same origin, with explicit
             # oriented dimensions. Do not add an INSERT or encode a second DWG.
@@ -170,6 +204,9 @@ def review(page, decode, screen):
         else:
             print('SHARED_DESIGN_CANDIDATE', code, 'FHWA', 399 if code == 'OM1-3' else 409,
                   'TX', pdf_page, row['sha256'], 'nativeVerified=false')
+
+    assert quarantined == {'OM1-2', 'OM4-2'}
+
 
 def measure_source():
     """Report only issuer page geometry. Never copy the source into the site."""

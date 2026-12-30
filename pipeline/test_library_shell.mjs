@@ -762,6 +762,12 @@ try{
         await project.locator('.df-federal').filter({hasText:'MON-FRI'}).locator('a[href$="#page=192"]').waitFor();
         assert.match(await project.locator('.df-federal').filter({hasText:'MON-FRI'}).innerText(),/Hold · size conflict/);
         assert.doesNotMatch(await sunday.innerText(),/size conflict/);
+        const diamondNotes=await project.evaluate(async()=>Promise.all(['OM1-1','OM1-2','OM4-1','OM4-2'].map(async code=>{
+          const [r]=await window.SDSFederalSigns(code);
+          return [r.pages[0],r.callout.split('nine 3 in ')[1].split('.')[0],r.exportApproved];
+        })));
+        assert.deepEqual(diamondNotes,[[397,'yellow reflectors on yellow',false],[398,'yellow reflectors on black',false],
+          [407,'red reflectors on red',false],[408,'red reflectors on black',false]]);
         await input.fill('OM2-1V');
         await federal.click();
         await project.locator('.df-federal a[href$="#page=169"]').waitFor();

@@ -3,7 +3,7 @@
   const pins = {
  "fhwa-sizes.json":["2a4b7073d3397724df0bac0b7291c8d10484ee7beb9bf57f28e2f88d727b2265","","issuer"],
  "fhwa-letters.json":["7f9e5dc3cf941ef6a727018458ea3aa751f89e41bd66199693b8ebdb83b7c0c7","","issuer"],
- "fhwa-sign-releases.json": ["a973579379223ee349ec8b6d3c3a5f3720fbfafd8f1d77dfefaa0836cce49e89","","issuer"],
+ "fhwa-sign-releases.json": ["c0426f191b1b72ea1a24abaeb10bd41db97f1bad0402aa1aebc2474b2f6016c2","","issuer"],
  "florida-sign-packages.json": ["542d40f75b59b5a6c74ab860884d18684ebe9822ada514b68f841d5880b51ed2","","issuer"],
  "utah-sign-sheets.json": ["f435149fea7cc79863ba4ff0bb2ecaa1060499acd26dc389606f19111f7cfc6c","","issuer"],
  "sign-companion-holds.json": ["0265a1ea0125a2fb961839eae55c10281aa62382f610b58514d01981120c134d","","holds"],

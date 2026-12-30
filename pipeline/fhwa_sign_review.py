@@ -51,6 +51,30 @@ def review_releases():
                             continue
                         panels.append((list(map(lambda v: round(v, 2), rect)), list(map(lambda v: round(v, 2), fill))))
                     print('SHS_FILLS', number, panels[:15])
+                    if number in (397, 398, 407, 408, 400, 401):
+                        # Compare all reflector centers and diameters against the printed
+                        # proportions independently of the CAD writer. Table values control.
+                        from math import dist
+                        trio = number in (400, 401)
+                        if not trio:
+                            assert '18 3 0.800 1.5' in line and 'NO BORDER' in line
+                            assert ('YELLOW' if number < 400 else 'RED') in line
+                            assert ('BACKGROUND — BLACK' in line) == (number in (398, 408))
+                        spots = [(a+c, b+d, c-a, d-b) for (a, b, c, d), rgb in panels
+                                 if abs(c-a-(101 if trio else 48)) < 1]
+                        assert len(spots) == (3 if trio else 9)
+                        cx, cy = [sum(p[k] for p in spots)/len(spots) for k in (0, 1)]
+                        scale = sum(w+h for _, _, w, h in spots)/(6*len(spots))
+                        source = [((x-cx)/(2*scale), (y-cy)/(2*scale)) for x, y, _, _ in spots]
+                        expected = [(0, 0)]
+                        if trio:
+                            expected.extend([(0, -3.75), (0, 3.75)] if number == 400 else [(-3.75, 0), (3.75, 0)])
+                        else:
+                            for pitch in (-3.8, 3.8):
+                                expected.extend([(pitch, pitch), (-pitch, pitch), (0, 2*pitch), (2*pitch, 0)])
+                        delta = max(min(dist(p, q) for q in source) for p in expected)
+                        print('SHS_SPOT_OFFSETS', number, len(spots), round(delta, 4), 'illustration inches')
+                        assert delta < .06 and all(abs(w-h)/scale < .002 for _, _, w, h in spots)
                 if label == '3' and ('R10-20aP' in codes or 'OM1-3' in codes or 'OM4-3' in codes or number == 1):
                     if number in (191, 192):
                         assert ('SUNDAY' if number == 191 else 'MON-FRI') in text
