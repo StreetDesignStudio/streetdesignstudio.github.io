@@ -1,0 +1,133 @@
+"""Private TxDOT SHSD (September 2026) section 10 draft generation.
+
+Source https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf
+Only single-color panels with no letters, symbols, border or reflectors.
+Color numbers represent color categories, not material specifications.
+No release path. A codec round trip cannot establish native acceptance.
+"""
+import base64
+import hashlib
+import io
+import json
+import math
+
+
+# Sheet, PDF page, code, side lengths in inches, corner radius, rotation, ACI.
+PANELS = (
+    ('10-1', 4, 'OM1-3', 18, 18, 1.5, 45, 2),
+    ('10-5', 8, 'OM4-3', 18, 18, 1.5, 45, 1),
+)
+
+
+def drawing(width, height, radius, angle, color):
+    import ezdxf
+    doc = ezdxf.new('R2000')
+    doc.units = 1
+    doc.header['$INSBASE'] = (0., 0., 0.)
+    space = doc.modelspace()
+    x, y = width / 2, height / 2
+    assert 0 < radius < min(x, y)
+    b = math.tan(math.pi / 8)
+    c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    points = [(u*c-v*s, u*s+v*c, bulge) for u, v, bulge in (
+        (-x+radius, -y, 0), (x-radius, -y, b), (x, -y+radius, 0), (x, y-radius, b),
+        (x-radius, y, 0), (-x+radius, y, b), (-x, y-radius, 0), (-x, -y+radius, b))]
+    style = {'layer': '0', 'lineweight': 0, 'color': color}
+    fill = space.add_hatch(color=color, dxfattribs=style.copy())
+    fill.set_solid_fill(color=color)
+    fill.paths.add_polyline_path(points, is_closed=True)
+    space.add_lwpolyline(points, format='xyb', close=True, dxfattribs=style.copy())
+    output = io.StringIO()
+    doc.write(output)
+    return output.getvalue().encode('ascii')
+
+
+def inspect(doc, report, width, height, radius, angle, color):
+    from ezdxf import bbox
+    _, _, count, units, origin, types, flags, styles = report
+    assert count >= 2 and units == 1 and origin == [0, 0, 0]
+    assert types == {'LWPOLYLINE': 1, 'HATCH': 1} and not flags and not styles
+    fill, edge = doc.modelspace()
+    assert fill.dxftype() == 'HATCH' and fill.dxf.solid_fill and len(fill.paths) == 1
+    assert edge.dxftype() == 'LWPOLYLINE' and not edge.dxf.get('const_width', 0)
+    for entity in (edge, fill):
+        assert entity.dxf.color == color and not entity.dxf.hasattr('true_color')
+        assert entity.dxf.lineweight == 0 and not entity.dxf.get('invisible', 0)
+    layer = doc.layers.get('0')
+    assert not layer.is_off() and not layer.is_frozen()
+    pts = list(edge.get_points('xyseb'))
+    assert len(pts) == len(fill.paths[0].vertices) == 8
+    for (x, y, start, end, b), other in zip(pts, fill.paths[0].vertices):
+        assert start == end == 0 and math.dist((x, y, b), other) < 1e-6
+    # Measure straight lengths, arc radii, turn and tangency in panel coordinates.
+    rot = complex(math.cos(math.radians(angle)), -math.sin(math.radians(angle)))
+    local = [complex(x, y)*rot for x, y, *_ in pts]
+    for i, point in enumerate(local):
+        delta = local[(i+1) % 8] - point
+        direction = 1j ** (i//2)
+        normal = height if i//2 % 2 == 0 else width
+        length = width if i//2 % 2 == 0 else height
+        assert abs((point / direction).imag + normal/2) < 1e-6
+        if i % 2:
+            assert abs(4*math.atan(pts[i][-1]) - math.pi/2) < 1e-6
+            assert abs(delta / direction - radius*(1+1j)) < 1e-6
+        else:
+            assert pts[i][-1] == 0 and abs(delta / direction - (length-2*radius)) < 1e-6
+    bounds = bbox.extents([edge])
+    expected = (width+height-4*radius)/math.sqrt(2)+2*radius if angle == 45 else width
+    assert abs(bounds.size.x-expected) < 0.001
+    assert abs(bounds.size.y-(expected if angle == 45 else height)) < 0.001
+    return list(bounds.size)
+
+
+def review(page, decode, screen):
+    seen = set()
+    for sheet, pdf_page, code, *design in PANELS:
+        assert tuple(design) not in seen
+        seen.add(tuple(design))
+        dxf = drawing(*design)
+        raw = page.evaluate("""async b64 => {
+            const codec = await import('/cad-codec/engine.js');
+            const bytes = await codec.convertDrawing(Uint8Array.from(atob(b64), c => c.charCodeAt(0)), true);
+            let out = '';
+            for (const byte of bytes) out += String.fromCharCode(byte);
+            return btoa(out);
+        }""", base64.b64encode(dxf).decode())
+        payload = base64.b64decode(raw)
+        assert payload.startswith(b'AC10')
+        doc, _ = decode(page, payload)
+        row = dict(id=code, sha256=hashlib.sha256(payload).hexdigest())
+        report = screen(doc, row, compact=True)
+        print('TX_DRAFT_HELD', sheet, pdf_page, json.dumps(report))
+        size = inspect(doc, report, *design)
+        print('TX_GEOMETRY', code, design, size, 'nativeVerified=false rightsVerified=false')
+
+def measure_source():
+    """Report only issuer page geometry. Never copy the source into the site."""
+    import urllib.request
+    import pymupdf
+    url = 'https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf'
+    try:
+        with urllib.request.urlopen(url, timeout=15) as response:
+            data = response.read(8000001)
+        if len(data) > 8000000 or not data.startswith(b'%PDF'):
+            print('TX_SOURCE_HELD response not a supported PDF')
+            return
+        with pymupdf.open(stream=data, filetype='pdf') as pdf:
+            print('TX_SOURCE', hashlib.sha256(data).hexdigest(), len(pdf))
+            for i in range(3, min(len(pdf), 11)):
+                sheet = pdf[i]
+                labels = [w[4] for w in sheet.get_text('words') if w[4].startswith(('OM', '10-'))]
+                panels = []
+                for path in sheet.get_drawings():
+                    rect, fill = path['rect'], path.get('fill')
+                    if not fill or max(fill)-min(fill) < .3 or min(rect.width, rect.height) < 24:
+                        continue
+                    items = path['items']
+                    lengths = [round(abs(a[2]-a[1]), 3) for a in items if a[0] == 'l']
+                    curves = [round(abs(a[-1]-a[1]), 3) for a in items if a[0] == 'c']
+                    panels.append([list(map(round, rect)), [round(x, 3) for x in fill],
+                                   lengths[:8], curves[:8]])
+                print('TX_SOURCE_PAGE', i+1, labels[:12], panels[:8])
+    except (OSError, RuntimeError, ValueError) as exc:
+        print('TX_SOURCE_HELD', type(exc).__name__)

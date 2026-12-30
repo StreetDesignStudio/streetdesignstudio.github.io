@@ -1074,7 +1074,39 @@
         edition:'April 2020 · check subsequent revisions',detail:'Sign supplement · contents '+page,url:itd.url
       })));
       if(area!=='TX')return local;
-      return local.concat(texas.rows.map(([code,title,sheet])=>{
+      // TxDOT SHSD section 10. Sheet numbers and PDF pages differ by three.
+      const markers=texas.rows.filter(r=>r[2].startsWith('10-')).map(([code,title,sheet])=>{
+        const color=code.startsWith('OM4')?'red':'yellow';
+        const vertical=code.endsWith('V'),horizontal=code.endsWith('H');
+        const solid=code.endsWith('-3')||code.startsWith('OM2-2');
+        const panel=vertical?'vertical':horizontal?'horizontal':'diamond';
+        const background=panel!=='diamond'?'white':code.endsWith('-2')?'black':color;
+        return {code,title:title+' · '+panel,sheet,
+          detail:solid?'Solid '+color+' panel':color+' reflectors on '+background,
+          sizes:vertical?['6x12']:horizontal?['12x6']:['18x18']};
+      });
+      for(const off of [false,true]){
+        for(const center of [false,true]){
+          markers.push({code:center?'OM3-C':'OM3-R (L)',sheet:off?'10-4':'10-3',
+            variants:center?undefined:['OM3-R','OM3-L'],
+            title:'Type 3 Object Marker · '+(center?'center':'right or left')+(off?' · off-roadway':''),
+            detail:(off?'Not intended to be seen by motorists. ':'')+(off?'2':'4')+' in black stripes at 45° on yellow, with yellow corners',
+            sizes:[off?'6x18':'12x36']});
+        }
+      }
+      for(const [sheet,sizes,stripe] of [['10-6',['12x24','12x36'],4],['10-7',['8x24','18x24'],3],['10-8',['12x12','18x18'],3]]){
+        markers.push({category:'Standard plan',code:'Markers (R), (L)',title:'Striped markers · right or left',sheet,sizes,
+          detail:'No sign number printed. Black on yellow at 45°. Desirable stripe width '+stripe+' in'});
+      }
+      const panels=markers.map(r=>{
+        const page=3+Number(r.sheet.split('-')[1]);
+        const diamond=r.title.endsWith('diamond');
+        return {agency:'TxDOT',category:'Sign drawing',...r,page,edition:'SHSD · September 2026',
+          sourceUrl:texas.index,url:texas.sections['10']+'#page='+page,
+          keywords:r.variants||[],detail:'Printed sheet '+r.sheet+' · '+r.detail+' · '+r.sizes.join(' or ')+' in'+(diamond?' (side lengths)':''),
+          warning:'Drawings may not be to scale. Do not photocopy for manufacturing.'};
+      });
+      return local.concat(panels,texas.rows.filter(r=>!r[2].startsWith('10-')).map(([code,title,sheet])=>{
         const section=sheet.split('-')[0];
         const stop=code==='R1-1'&&sheet==='1-1';
         const schedule=texas.schedules[sheet];

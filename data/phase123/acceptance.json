@@ -157,12 +157,12 @@
             "externalReview": "ACHD document metadata returned. No extractable sheet text."
           },
           "TX": {
-            "rows": 1519,
-            "primaryUrls": 26,
+            "rows": 1526,
+            "primaryUrls": 33,
             "missing": 0,
-            "warnings": 1,
-            "plans": 14,
-            "signs": 1488,
+            "warnings": 18,
+            "plans": 17,
+            "signs": 1492,
             "query": "Dallas street name",
             "matches": 1,
             "first": {
@@ -171,7 +171,13 @@
               "title": "Dallas D3-1 examples, PDF page 5",
               "url": "https://www.dallascityhall.com/departments/transportation/Documents/TRAFFIC%20SIGNS%20STANDARDS%2012-4-2025%20%28part%201%29%20-%20signed.pdf#page=5"
             },
-            "externalReview": "December 2025 and street name provisions present. D3-1 visual label not confirmed."
+            "externalReview": "December 2025 and street name provisions present. D3-1 visual label not confirmed.",
+            "markerReview": {
+              "source": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf",
+              "sheets": "10-1 through 10-8",
+              "test": "pipeline/marker_review.py",
+              "status": "Held. Separate red and yellow diamond drafts. Rights, effective dates, native insertion, plot and overlay remain open."
+            }
           },
           "UT": {
             "rows": 42,

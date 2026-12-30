@@ -1,33 +1,58 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "f12b829b5299e57994eae01cbf59f780dce3e854",
-  "purpose": "Preserve explicit all-area searches independently of the open project and verify asynchronous palette rendering.",
+  "baseline_commit": "0df8e1403af6f0d2eec46273ed74da54293886d8",
+  "purpose": "Find Texas object markers by side and size and measure held drafts after encoding.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/marker-patches.json"
     }
   ],
   "changes": {
-    "public/js/library.js": {
-      "before": "87dd1a531186d2f6baae3d12771b59435aed155c501ad34290c339b91aa00e89",
-      "after": "3da8937e696d5704294bd309f454459bba94f0469ce1d965542da1343fc1c877"
+    "public/js/issuer-drawings.js": {
+      "before": "5c4e483a9b63014312d7072ec3c2ee704118ae0507d02eed1562b4cbc3ba1a74",
+      "after": "490123d79e4e4c8b10d338b441a647820987c5973fd09991f669fcc656b51ba8"
     },
-    "pipeline/test_mixed_palette.mjs": {
-      "before": "6bac933c2fac6fe4991033c9d854075aedb19eb3433d5197693b72086950b0cd",
-      "after": "c9167779fe6830b672f5215248d85843f496fbac963b908194fc1acd9e4a5917"
+    "public/engineering/index.html": {
+      "before": "dea741ccfa4477a8d27c7e8468fe8de98a9ded6dd2fdb2c0cc9468d3e00a633f",
+      "after": "e10c1aad965dc798387f6737fe801cb7e0d46ed50e8e2960a405151b7c5d91aa"
+    },
+    "public/js/library.js": {
+      "before": "3da8937e696d5704294bd309f454459bba94f0469ce1d965542da1343fc1c877",
+      "after": "65b6f5172b8b60852b6ac142f755a94a7207feae255c93fd743c2a746d82a0fe"
+    },
+    "data/reference/marker-patches.json": {
+      "before": null,
+      "after": "69535b3f52f62fc29a17c84b458bff60e5eb6d67a3937a139b3428baa8f17bb5"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "9df88a353a633ebc343e20f37f881dd80a513d97229114145cb2c19b07109f1d",
-      "after": "8cb9916baacb9874934a2e1909e9f2b8ef77236d62bd3e944be561b487492e03"
+      "before": "8cb9916baacb9874934a2e1909e9f2b8ef77236d62bd3e944be561b487492e03",
+      "after": "c35eb68947fca9d659a7644f4ab9398de7908ccbe27731aa1a29bc2921dee7eb"
+    },
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "1968e15dcd2ae440beb5ac217ff357b70b247de4041401885a978bf673b4a5b7",
+      "after": "dd8787ce5c138d47da2991dddffed565d6e30ea00736ccfcaf61d28703720d45"
+    },
+    "pipeline/marker_review.py": {
+      "before": null,
+      "after": "4d185ba8d41a9512881caeda20fa65cb730c87197780ae0eae082484997bfb6f"
+    },
+    "data/phase123/acceptance.json": {
+      "before": "6ad3f63ddecdfe5f9b025a78afc92398b7346cd7967556982e7511ef504c4d1a",
+      "after": "4b839581c0fdefe450e051f419ed82c997b2c92f87ddcbb0799c3a7312f44bd0"
     },
     "data/reference/targeted-release.json": {
-      "before": "7eee4261d63bcca9266e97bf0f7974e7510ebccb81df578deca1fc4ad3d638e5",
+      "before": "3c24e0bd72abfd6194b10b33421130f9dd440a735eca441f1a7936486cae353b",
       "after": "$manifest"
     }
   },
-  "checksum": "93356de20c41a25c974ea7f7a033a0c372079ba47c47a9ebb989834a696b35d7"
+  "checksum": "61eae182adebfbba4d509f7e2d879ffdd6399fae8b7829c4ec15fb2f7fc7fd92"
 }

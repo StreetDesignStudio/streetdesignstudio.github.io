@@ -304,6 +304,18 @@ try{
       assert.match(await mast.innerText(),/10\.67CV-3W/);
       assert.match(await mast.innerText(),/5 MIN/);
       assert.equal(await drawings.locator('[data-schedule="3-67"] table').count(),1);
+      for(const marker of ['OM3-L','OM3-R','OM3-C']){
+        await drawings.locator('[data-code]').fill(marker);
+        assert.match(await resultText(),/12x36 in/);
+        assert.match(await resultText(),/6x18 in/);
+        assert.match(await resultText(),/Not intended to be seen by motorists/);
+        for(const n of [6,7])assert(await drawings.locator('a[href$="section10.pdf#page='+n+'"]').count()>0);
+      }
+      await drawings.locator('[data-code]').fill('OM4-3');
+      assert.match(await resultText(),/Solid red panel/);
+      assert.doesNotMatch(await resultText(),/Solid yellow panel/);
+      await drawings.locator('[data-code]').fill('OM1-3');
+      assert.match(await resultText(),/Solid yellow panel/);
       const tx=JSON.parse(readFileSync('public/js/issuer-sheets.json','utf8')).texas;
       const tables=Object.values(tx.schedules).flatMap(row=>row.tables);
       assert.equal(Object.keys(tx.schedules).length,197);
