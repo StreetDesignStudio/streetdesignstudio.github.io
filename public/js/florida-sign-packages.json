@@ -29,14 +29,15 @@
           "flags": {
             "open": 380
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access Ramps (30&#x22;x30&#x22;)/5_bhp_prohibited-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access Ramps (30\"x30\")/5_bhp_prohibited-dgn.dgn",
-        "Limited Access Ramps (30\"x30\")/5_bhp_prohibited-dxf.dxf",
-        "Limited Access Ramps (30\"x30\")/5_bhp_prohibited-pdf.pdf",
-        "Limited Access Ramps (30\"x30\")/5_bhp_prohibited-sgn.sgn"
+        "Limited Access Ramps (30&#x22;x30&#x22;)/5_bhp_prohibited-dgn.dgn",
+        "Limited Access Ramps (30&#x22;x30&#x22;)/5_bhp_prohibited-dxf.dxf",
+        "Limited Access Ramps (30&#x22;x30&#x22;)/5_bhp_prohibited-pdf.pdf",
+        "Limited Access Ramps (30&#x22;x30&#x22;)/5_bhp_prohibited-sgn.sgn"
       ]
     }
   ],
@@ -67,7 +68,8 @@
           },
           "styles": {},
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Give Bicycle 3 Feet Clearance sign/give-bicycles-3-ft-dxf.dxf"
         }
       ],
       "members": [
@@ -108,7 +110,8 @@
           "flags": {
             "open": 1000
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (36&#x22;x48&#x22;)/Standard Safety Belt - FTP-005A-25-dxf.dxf"
         },
         {
           "name": "Non-limited Access (24\"x30\")/Standard Safety Belt-FTP-005-25-dxf.dxf",
@@ -129,18 +132,19 @@
             "Style-Highway Symbols": 2
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (24&#x22;x30&#x22;)/Standard Safety Belt-FTP-005-25-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (36\"x48\")/Standard Safety Belt - FTP-005A-25-dgn.dgn",
-        "Limited Access (36\"x48\")/Standard Safety Belt - FTP-005A-25-dxf.dxf",
-        "Limited Access (36\"x48\")/Standard Safety Belt - FTP-005A-25-pdf.pdf",
-        "Limited Access (36\"x48\")/Standard Safety Belt - FTP-005A-25-sgn.sgn",
-        "Non-limited Access (24\"x30\")/Standard Safety Belt-FTP-005-25-dgn.dgn",
-        "Non-limited Access (24\"x30\")/Standard Safety Belt-FTP-005-25-dxf.dxf",
-        "Non-limited Access (24\"x30\")/Standard Safety Belt-FTP-005-25-pdf.pdf",
-        "Non-limited Access (24\"x30\")/Standard Safety Belt-FTP-005-25-sgn.sgn"
+        "Limited Access (36&#x22;x48&#x22;)/Standard Safety Belt - FTP-005A-25-dgn.dgn",
+        "Limited Access (36&#x22;x48&#x22;)/Standard Safety Belt - FTP-005A-25-dxf.dxf",
+        "Limited Access (36&#x22;x48&#x22;)/Standard Safety Belt - FTP-005A-25-pdf.pdf",
+        "Limited Access (36&#x22;x48&#x22;)/Standard Safety Belt - FTP-005A-25-sgn.sgn",
+        "Non-limited Access (24&#x22;x30&#x22;)/Standard Safety Belt-FTP-005-25-dgn.dgn",
+        "Non-limited Access (24&#x22;x30&#x22;)/Standard Safety Belt-FTP-005-25-dxf.dxf",
+        "Non-limited Access (24&#x22;x30&#x22;)/Standard Safety Belt-FTP-005-25-pdf.pdf",
+        "Non-limited Access (24&#x22;x30&#x22;)/Standard Safety Belt-FTP-005-25-sgn.sgn"
       ]
     }
   ],
@@ -177,7 +181,8 @@
             "Style-Highway D Plus": 84
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (108&#x22;x72&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004A-25-dxf.dxf"
         },
         {
           "name": "Non-limited Access (48\"x36\")/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-dxf.dxf",
@@ -194,18 +199,19 @@
           "flags": {
             "open": 627
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (48&#x22;x36&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (108\"x72\")/Florida Seatbelt and Child Restraint Law Sign - FTP-004A-25-dgn.dgn",
-        "Limited Access (108\"x72\")/Florida Seatbelt and Child Restraint Law Sign - FTP-004A-25-dxf.dxf",
-        "Limited Access (108\"x72\")/Florida Seatbelt and Child Restraint Law Sign - FTP-004A-25-pdf.pdf",
-        "Limited Access (108\"x72\")/Florida Seatbelt and Child Restraint Law Sign -FTP-004A-25-sgn.sgn",
-        "Non-limited Access (48\"x36\")/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-dgn.dgn",
-        "Non-limited Access (48\"x36\")/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-dxf.dxf",
-        "Non-limited Access (48\"x36\")/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-pdf.pdf",
-        "Non-limited Access (48\"x36\")/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-sgn.sgn"
+        "Limited Access (108&#x22;x72&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004A-25-dgn.dgn",
+        "Limited Access (108&#x22;x72&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004A-25-dxf.dxf",
+        "Limited Access (108&#x22;x72&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004A-25-pdf.pdf",
+        "Limited Access (108&#x22;x72&#x22;)/Florida Seatbelt and Child Restraint Law Sign -FTP-004A-25-sgn.sgn",
+        "Non-limited Access (48&#x22;x36&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-dgn.dgn",
+        "Non-limited Access (48&#x22;x36&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-dxf.dxf",
+        "Non-limited Access (48&#x22;x36&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-pdf.pdf",
+        "Non-limited Access (48&#x22;x36&#x22;)/Florida Seatbelt and Child Restraint Law Sign - FTP-004-25-sgn.sgn"
       ]
     }
   ],
@@ -237,14 +243,15 @@
           },
           "styles": {},
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Small Version R1-6a sign (9&#x22;x27&#x22;)/small-in-street_ftp-86-21-dxf.dxf"
         }
       ],
       "members": [
-        "Small Version R1-6a sign (9\"x27\")/small-in-street_ftp-86-21-dgn.dgn",
-        "Small Version R1-6a sign (9\"x27\")/small-in-street_ftp-86-21-dxf.dxf",
-        "Small Version R1-6a sign (9\"x27\")/small-in-street_ftp-86-21-pdf.pdf",
-        "Small Version R1-6a sign (9\"x27\")/small-in-street_ftp-86-21-sgn.sgn"
+        "Small Version R1-6a sign (9&#x22;x27&#x22;)/small-in-street_ftp-86-21-dgn.dgn",
+        "Small Version R1-6a sign (9&#x22;x27&#x22;)/small-in-street_ftp-86-21-dxf.dxf",
+        "Small Version R1-6a sign (9&#x22;x27&#x22;)/small-in-street_ftp-86-21-pdf.pdf",
+        "Small Version R1-6a sign (9&#x22;x27&#x22;)/small-in-street_ftp-86-21-sgn.sgn"
       ]
     }
   ],
@@ -283,7 +290,8 @@
           "flags": {
             "open": 17
           },
-          "repeated": false
+          "repeated": false,
+          "path": "40 MPH or greater/r10-18a-dxf.dxf"
         },
         {
           "name": "Less than 40 MPH/ftp-traffic-photo-enforced-min-dxf.dxf",
@@ -306,7 +314,8 @@
           "flags": {
             "open": 17
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Less than 40 MPH/ftp-traffic-photo-enforced-min-dxf.dxf"
         }
       ],
       "members": [
@@ -348,7 +357,8 @@
           },
           "styles": {},
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (42&#x22;x48&#x22;)/FTP-015-25-dxf.dxf"
         },
         {
           "name": "Non-limited Access (30\"x36\")/FTP-015A-25-dxf.dxf",
@@ -362,18 +372,19 @@
           },
           "styles": {},
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (30&#x22;x36&#x22;)/FTP-015A-25-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (42\"x48\")/FTP-015-25-dgn.dgn",
-        "Limited Access (42\"x48\")/FTP-015-25-dxf.dxf",
-        "Limited Access (42\"x48\")/FTP-015-25-pdf.pdf",
-        "Limited Access (42\"x48\")/FTP-015-25-sgn.sgn",
-        "Non-limited Access (30\"x36\")/FTP-015A-25-dgn.dgn",
-        "Non-limited Access (30\"x36\")/FTP-015A-25-dxf.dxf",
-        "Non-limited Access (30\"x36\")/FTP-015A-25-pdf.pdf",
-        "Non-limited Access (30\"x36\")/FTP-015A-25-sgn.sgn"
+        "Limited Access (42&#x22;x48&#x22;)/FTP-015-25-dgn.dgn",
+        "Limited Access (42&#x22;x48&#x22;)/FTP-015-25-dxf.dxf",
+        "Limited Access (42&#x22;x48&#x22;)/FTP-015-25-pdf.pdf",
+        "Limited Access (42&#x22;x48&#x22;)/FTP-015-25-sgn.sgn",
+        "Non-limited Access (30&#x22;x36&#x22;)/FTP-015A-25-dgn.dgn",
+        "Non-limited Access (30&#x22;x36&#x22;)/FTP-015A-25-dxf.dxf",
+        "Non-limited Access (30&#x22;x36&#x22;)/FTP-015A-25-pdf.pdf",
+        "Non-limited Access (30&#x22;x36&#x22;)/FTP-015A-25-sgn.sgn"
       ]
     }
   ],
@@ -410,14 +421,15 @@
             "Style-Highway C 2K": 11
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Florida Law Plaque (30&#x22;x12&#x22;)/Florida Law Plaque - FTP-037-25-dxf.dxf"
         }
       ],
       "members": [
-        "Florida Law Plaque (30\"x12\")/Florida Law Plaque - FTP-037-25-dgn.dgn",
-        "Florida Law Plaque (30\"x12\")/Florida Law Plaque - FTP-037-25-dxf.dxf",
-        "Florida Law Plaque (30\"x12\")/Florida Law Plaque - FTP-037-25-pdf.pdf",
-        "Florida Law Plaque (30\"x12\")/Florida Law Plaque - FTP-037-25-sgn.sgn"
+        "Florida Law Plaque (30&#x22;x12&#x22;)/Florida Law Plaque - FTP-037-25-dgn.dgn",
+        "Florida Law Plaque (30&#x22;x12&#x22;)/Florida Law Plaque - FTP-037-25-dxf.dxf",
+        "Florida Law Plaque (30&#x22;x12&#x22;)/Florida Law Plaque - FTP-037-25-pdf.pdf",
+        "Florida Law Plaque (30&#x22;x12&#x22;)/Florida Law Plaque - FTP-037-25-sgn.sgn"
       ]
     }
   ],
@@ -451,7 +463,8 @@
           "flags": {
             "open": 604
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (96&#x22;x72&#x22;)/r3-14a-dxf.dxf"
         },
         {
           "name": "Limited Access (96\"x84\")/r3-14a_2_diff_times-dxf.dxf",
@@ -468,18 +481,19 @@
           "flags": {
             "open": 702
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (96&#x22;x84&#x22;)/r3-14a_2_diff_times-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (96\"x72\")/r3-14a-dgn.dgn",
-        "Limited Access (96\"x72\")/r3-14a-dxf.dxf",
-        "Limited Access (96\"x72\")/r3-14a-pdf.pdf",
-        "Limited Access (96\"x72\")/r3-14a-sgn.sgn",
-        "Limited Access (96\"x84\")/r3-14a_2_diff_times-dgn.dgn",
-        "Limited Access (96\"x84\")/r3-14a_2_diff_times-dxf.dxf",
-        "Limited Access (96\"x84\")/r3-14a_2_diff_times-pdf.pdf",
-        "Limited Access (96\"x84\")/r3-14a_2_diff_times-sgn.sgn"
+        "Limited Access (96&#x22;x72&#x22;)/r3-14a-dgn.dgn",
+        "Limited Access (96&#x22;x72&#x22;)/r3-14a-dxf.dxf",
+        "Limited Access (96&#x22;x72&#x22;)/r3-14a-pdf.pdf",
+        "Limited Access (96&#x22;x72&#x22;)/r3-14a-sgn.sgn",
+        "Limited Access (96&#x22;x84&#x22;)/r3-14a_2_diff_times-dgn.dgn",
+        "Limited Access (96&#x22;x84&#x22;)/r3-14a_2_diff_times-dxf.dxf",
+        "Limited Access (96&#x22;x84&#x22;)/r3-14a_2_diff_times-pdf.pdf",
+        "Limited Access (96&#x22;x84&#x22;)/r3-14a_2_diff_times-sgn.sgn"
       ]
     }
   ],
@@ -510,14 +524,15 @@
           },
           "styles": {},
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "No Pedestrians or Bicycles Beyond Gate sign(36&#x22;x18&#x22;)/no-pedestrians-or-bicycles-beyond-gate_final-dxf.dxf"
         }
       ],
       "members": [
-        "No Pedestrians or Bicycles Beyond Gate sign(36\"x18\")/no-pedestrians-or-bicycles-beyond-gate_final-dgn.dgn",
-        "No Pedestrians or Bicycles Beyond Gate sign(36\"x18\")/no-pedestrians-or-bicycles-beyond-gate_final-dxf.dxf",
-        "No Pedestrians or Bicycles Beyond Gate sign(36\"x18\")/no-pedestrians-or-bicycles-beyond-gate_final-pdf.pdf",
-        "No Pedestrians or Bicycles Beyond Gate sign(36\"x18\")/no-pedestrians-or-bicycles-beyond-gate_final-sgn.sgn"
+        "No Pedestrians or Bicycles Beyond Gate sign(36&#x22;x18&#x22;)/no-pedestrians-or-bicycles-beyond-gate_final-dgn.dgn",
+        "No Pedestrians or Bicycles Beyond Gate sign(36&#x22;x18&#x22;)/no-pedestrians-or-bicycles-beyond-gate_final-dxf.dxf",
+        "No Pedestrians or Bicycles Beyond Gate sign(36&#x22;x18&#x22;)/no-pedestrians-or-bicycles-beyond-gate_final-pdf.pdf",
+        "No Pedestrians or Bicycles Beyond Gate sign(36&#x22;x18&#x22;)/no-pedestrians-or-bicycles-beyond-gate_final-sgn.sgn"
       ]
     }
   ],
@@ -549,7 +564,8 @@
           },
           "styles": {},
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Left Turning/R10-15l-dxf.dxf"
         }
       ],
       "members": [
@@ -588,7 +604,8 @@
           },
           "styles": {},
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Right Turning/r10-15r-dxf.dxf"
         }
       ],
       "members": [
@@ -633,14 +650,15 @@
           "flags": {
             "open": 16
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Move Vehicles From Travel Lane (120&#x22;x54&#x22;)/r16-04-move-vehicles-from-travel-lane-120x54-dxf.dxf"
         }
       ],
       "members": [
-        "Move Vehicles From Travel Lane (120\"x54\")/r16-04-move-vehicles-from-travel-lane-120x54-dgn.dgn",
-        "Move Vehicles From Travel Lane (120\"x54\")/r16-04-move-vehicles-from-travel-lane-120x54-dxf.dxf",
-        "Move Vehicles From Travel Lane (120\"x54\")/r16-04-move-vehicles-from-travel-lane-120x54-pdf.pdf",
-        "Move Vehicles From Travel Lane (120\"x54\")/r16-04-move-vehicles-from-travel-lane-120x54-sgn.sgn"
+        "Move Vehicles From Travel Lane (120&#x22;x54&#x22;)/r16-04-move-vehicles-from-travel-lane-120x54-dgn.dgn",
+        "Move Vehicles From Travel Lane (120&#x22;x54&#x22;)/r16-04-move-vehicles-from-travel-lane-120x54-dxf.dxf",
+        "Move Vehicles From Travel Lane (120&#x22;x54&#x22;)/r16-04-move-vehicles-from-travel-lane-120x54-pdf.pdf",
+        "Move Vehicles From Travel Lane (120&#x22;x54&#x22;)/r16-04-move-vehicles-from-travel-lane-120x54-sgn.sgn"
       ]
     }
   ],
@@ -679,7 +697,8 @@
           "flags": {
             "open": 12
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access/restraint-law_06-dxf.dxf"
         }
       ],
       "members": [
@@ -723,14 +742,15 @@
             "Style-Highway E 2K": 34
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (156&#x22;x66&#x22;)/two-axle-vehicles-only-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (156\"x66\")/two-axle-vehicles-only-dgn.dgn",
-        "Limited Access (156\"x66\")/two-axle-vehicles-only-dxf.dxf",
-        "Limited Access (156\"x66\")/two-axle-vehicles-only-pdf.pdf",
-        "Limited Access (156\"x66\")/two-axle-vehicles-only-sgn.sgn"
+        "Limited Access (156&#x22;x66&#x22;)/two-axle-vehicles-only-dgn.dgn",
+        "Limited Access (156&#x22;x66&#x22;)/two-axle-vehicles-only-dxf.dxf",
+        "Limited Access (156&#x22;x66&#x22;)/two-axle-vehicles-only-pdf.pdf",
+        "Limited Access (156&#x22;x66&#x22;)/two-axle-vehicles-only-sgn.sgn"
       ]
     }
   ],
@@ -768,7 +788,8 @@
             "Style-Highway E Mod 2K": 8
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Stop for Pedestrians in Crosswalks sign/Stop for Pedestrians in Crosswalks Sign - FTP-027-25, FTP-027A-25-dxf.dxf"
         }
       ],
       "members": [
@@ -814,7 +835,8 @@
           "flags": {
             "open": 12
           },
-          "repeated": false
+          "repeated": false,
+          "path": "All Traffic Both Directions (36&#x22;x36&#x22;)/all_traffic_both-dxf.dxf"
         },
         {
           "name": "Stop This Roadway (36\"x36\")/stop_this_roadway-dxf.dxf",
@@ -836,18 +858,19 @@
           "flags": {
             "open": 12
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Stop This Roadway (36&#x22;x36&#x22;)/stop_this_roadway-dxf.dxf"
         }
       ],
       "members": [
-        "All Traffic Both Directions (36\"x36\")/all_traffic_both-dgn.dgn",
-        "All Traffic Both Directions (36\"x36\")/all_traffic_both-dxf.dxf",
-        "All Traffic Both Directions (36\"x36\")/all_traffic_both-pdf.pdf",
-        "All Traffic Both Directions (36\"x36\")/all_traffic_both-sgn.sgn",
-        "Stop This Roadway (36\"x36\")/stop_this_roadway-dgn.dgn",
-        "Stop This Roadway (36\"x36\")/stop_this_roadway-dxf.dxf",
-        "Stop This Roadway (36\"x36\")/stop_this_roadway-pdf.pdf",
-        "Stop This Roadway (36\"x36\")/stop_this_roadway-sgn.sgn"
+        "All Traffic Both Directions (36&#x22;x36&#x22;)/all_traffic_both-dgn.dgn",
+        "All Traffic Both Directions (36&#x22;x36&#x22;)/all_traffic_both-dxf.dxf",
+        "All Traffic Both Directions (36&#x22;x36&#x22;)/all_traffic_both-pdf.pdf",
+        "All Traffic Both Directions (36&#x22;x36&#x22;)/all_traffic_both-sgn.sgn",
+        "Stop This Roadway (36&#x22;x36&#x22;)/stop_this_roadway-dgn.dgn",
+        "Stop This Roadway (36&#x22;x36&#x22;)/stop_this_roadway-dxf.dxf",
+        "Stop This Roadway (36&#x22;x36&#x22;)/stop_this_roadway-pdf.pdf",
+        "Stop This Roadway (36&#x22;x36&#x22;)/stop_this_roadway-sgn.sgn"
       ]
     }
   ],
@@ -885,7 +908,8 @@
           "flags": {
             "open": 8
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (48&#x22;x48&#x22;)/prescribed-burn_48-dxf.dxf"
         },
         {
           "name": "Non-Limited Access (36\"x36\")/prescribed-burn_36-dxf.dxf",
@@ -906,18 +930,19 @@
           "flags": {
             "open": 8
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Non-Limited Access (36&#x22;x36&#x22;)/prescribed-burn_36-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (48\"x48\")/prescribed-burn_48-dgn.dgn",
-        "Limited Access (48\"x48\")/prescribed-burn_48-dxf.dxf",
-        "Limited Access (48\"x48\")/prescribed-burn_48-pdf.pdf",
-        "Limited Access (48\"x48\")/prescribed-burn_48-sgn.sgn",
-        "Non-Limited Access (36\"x36\")/prescribed-burn_36-dgn.dgn",
-        "Non-Limited Access (36\"x36\")/prescribed-burn_36-dxf.dxf",
-        "Non-Limited Access (36\"x36\")/prescribed-burn_36-pdf.pdf",
-        "Non-Limited Access (36\"x36\")/prescribed-burn_36-sgn.sgn"
+        "Limited Access (48&#x22;x48&#x22;)/prescribed-burn_48-dgn.dgn",
+        "Limited Access (48&#x22;x48&#x22;)/prescribed-burn_48-dxf.dxf",
+        "Limited Access (48&#x22;x48&#x22;)/prescribed-burn_48-pdf.pdf",
+        "Limited Access (48&#x22;x48&#x22;)/prescribed-burn_48-sgn.sgn",
+        "Non-Limited Access (36&#x22;x36&#x22;)/prescribed-burn_36-dgn.dgn",
+        "Non-Limited Access (36&#x22;x36&#x22;)/prescribed-burn_36-dxf.dxf",
+        "Non-Limited Access (36&#x22;x36&#x22;)/prescribed-burn_36-pdf.pdf",
+        "Non-Limited Access (36&#x22;x36&#x22;)/prescribed-burn_36-sgn.sgn"
       ]
     }
   ],
@@ -962,7 +987,8 @@
             "open": 34,
             "boundary": 14
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (30&#x22;x30&#x22;)/w12-55 30X30-dxf.dxf"
         },
         {
           "name": "Limited Access (36\"x36\")/w12-55 36x36-dxf.dxf",
@@ -990,7 +1016,8 @@
             "open": 34,
             "boundary": 14
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (36&#x22;x36&#x22;)/w12-55 36x36-dxf.dxf"
         },
         {
           "name": "Limited Access (48\"x48\")/w12-55 48x48-dxf.dxf",
@@ -1017,22 +1044,23 @@
             "open": 34,
             "boundary": 4
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (48&#x22;x48&#x22;)/w12-55 48x48-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (30\"x30\")/FTP-206-25-sgn.sgn",
-        "Limited Access (30\"x30\")/w12-55 30X30-dgn.dgn",
-        "Limited Access (30\"x30\")/w12-55 30X30-dxf.dxf",
-        "Limited Access (30\"x30\")/w12-55 30X30-pdf.pdf",
-        "Limited Access (36\"x36\")/w12-55 36x36-dgn.dgn",
-        "Limited Access (36\"x36\")/w12-55 36x36-dxf.dxf",
-        "Limited Access (36\"x36\")/w12-55 36x36-pdf.pdf",
-        "Limited Access (36\"x36\")/w12-55 36x36-sgn.sgn",
-        "Limited Access (48\"x48\")/w12-55 48x48-dxf.dxf",
-        "Limited Access (48\"x48\")/w12-55 48x48-pdf.pdf",
-        "Limited Access (48\"x48\")/w12-55 48x48-sgn.sgn",
-        "Limited Access (48\"x48\")/w12-55-48x48-dgn.dgn"
+        "Limited Access (30&#x22;x30&#x22;)/FTP-206-25-sgn.sgn",
+        "Limited Access (30&#x22;x30&#x22;)/w12-55 30X30-dgn.dgn",
+        "Limited Access (30&#x22;x30&#x22;)/w12-55 30X30-dxf.dxf",
+        "Limited Access (30&#x22;x30&#x22;)/w12-55 30X30-pdf.pdf",
+        "Limited Access (36&#x22;x36&#x22;)/w12-55 36x36-dgn.dgn",
+        "Limited Access (36&#x22;x36&#x22;)/w12-55 36x36-dxf.dxf",
+        "Limited Access (36&#x22;x36&#x22;)/w12-55 36x36-pdf.pdf",
+        "Limited Access (36&#x22;x36&#x22;)/w12-55 36x36-sgn.sgn",
+        "Limited Access (48&#x22;x48&#x22;)/w12-55 48x48-dxf.dxf",
+        "Limited Access (48&#x22;x48&#x22;)/w12-55 48x48-pdf.pdf",
+        "Limited Access (48&#x22;x48&#x22;)/w12-55 48x48-sgn.sgn",
+        "Limited Access (48&#x22;x48&#x22;)/w12-55-48x48-dgn.dgn"
       ]
     }
   ],
@@ -1069,7 +1097,8 @@
             "Style-Highway Symbols": 1
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (36&#x22;x30&#x22;)/Motorcycle Plaque - W8-15aP-dxf.dxf"
         },
         {
           "name": "Non-limited Access (30\"x24\")/Motorcycle Plaque NL- W8-15aP-dxf.dxf",
@@ -1089,18 +1118,19 @@
             "Style-Highway Symbols": 1
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (30&#x22;x24&#x22;)/Motorcycle Plaque NL- W8-15aP-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (36\"x30\")/Motorcycle Plaque - W8-15aP-dgn.dgn",
-        "Limited Access (36\"x30\")/Motorcycle Plaque - W8-15aP-dxf.dxf",
-        "Limited Access (36\"x30\")/Motorcycle Plaque - W8-15aP-pdf.pdf",
-        "Limited Access (36\"x30\")/Motorcycle Plaque - W8-15aP-sgn.sgn",
-        "Non-limited Access (30\"x24\")/Motorcycle Plaque NL- W8-15aP-dgn.dgn",
-        "Non-limited Access (30\"x24\")/Motorcycle Plaque NL- W8-15aP-dxf.dxf",
-        "Non-limited Access (30\"x24\")/Motorcycle Plaque NL- W8-15aP-pdf.pdf",
-        "Non-limited Access (30\"x24\")/Motorcycle Plaque NL- W8-15aP-sgn.sgn"
+        "Limited Access (36&#x22;x30&#x22;)/Motorcycle Plaque - W8-15aP-dgn.dgn",
+        "Limited Access (36&#x22;x30&#x22;)/Motorcycle Plaque - W8-15aP-dxf.dxf",
+        "Limited Access (36&#x22;x30&#x22;)/Motorcycle Plaque - W8-15aP-pdf.pdf",
+        "Limited Access (36&#x22;x30&#x22;)/Motorcycle Plaque - W8-15aP-sgn.sgn",
+        "Non-limited Access (30&#x22;x24&#x22;)/Motorcycle Plaque NL- W8-15aP-dgn.dgn",
+        "Non-limited Access (30&#x22;x24&#x22;)/Motorcycle Plaque NL- W8-15aP-dxf.dxf",
+        "Non-limited Access (30&#x22;x24&#x22;)/Motorcycle Plaque NL- W8-15aP-pdf.pdf",
+        "Non-limited Access (30&#x22;x24&#x22;)/Motorcycle Plaque NL- W8-15aP-sgn.sgn"
       ]
     }
   ],
@@ -1137,14 +1167,15 @@
             "Style-Highway C 2K": 10
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (12&#x22;x42&#x22;)/Golf Cart On Sidewalk Plaque - FTP-205-25-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (12\"x42\")/Golf Cart On Sidewalk Plaque - FTP-205-25-dgn.dgn",
-        "Limited Access (12\"x42\")/Golf Cart On Sidewalk Plaque - FTP-205-25-dxf.dxf",
-        "Limited Access (12\"x42\")/Golf Cart On Sidewalk Plaque - FTP-205-25-pdf.pdf",
-        "Limited Access (12\"x42\")/Golf Cart On Sidewalk Plaque - FTP-205-25-sgn.sgn"
+        "Limited Access (12&#x22;x42&#x22;)/Golf Cart On Sidewalk Plaque - FTP-205-25-dgn.dgn",
+        "Limited Access (12&#x22;x42&#x22;)/Golf Cart On Sidewalk Plaque - FTP-205-25-dxf.dxf",
+        "Limited Access (12&#x22;x42&#x22;)/Golf Cart On Sidewalk Plaque - FTP-205-25-pdf.pdf",
+        "Limited Access (12&#x22;x42&#x22;)/Golf Cart On Sidewalk Plaque - FTP-205-25-sgn.sgn"
       ]
     }
   ],
@@ -1182,7 +1213,8 @@
           "flags": {
             "open": 8
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (48&#x22;x48&#x22;)/smoke-ahead_48-dxf.dxf"
         },
         {
           "name": "Non-Limited Access (36\"x36\")/smoke-ahead_36-dxf.dxf",
@@ -1203,18 +1235,19 @@
           "flags": {
             "open": 8
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Non-Limited Access (36&#x22;x36&#x22;)/smoke-ahead_36-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (48\"x48\")/smoke-ahead_48-dgn.dgn",
-        "Limited Access (48\"x48\")/smoke-ahead_48-dxf.dxf",
-        "Limited Access (48\"x48\")/smoke-ahead_48-pdf.pdf",
-        "Limited Access (48\"x48\")/smoke-ahead_48-sgn.sgn",
-        "Non-Limited Access (36\"x36\")/smoke-ahead_36-dgn.dgn",
-        "Non-Limited Access (36\"x36\")/smoke-ahead_36-dxf.dxf",
-        "Non-Limited Access (36\"x36\")/smoke-ahead_36-pdf.pdf",
-        "Non-Limited Access (36\"x36\")/smoke-ahead_36-sgn.sgn"
+        "Limited Access (48&#x22;x48&#x22;)/smoke-ahead_48-dgn.dgn",
+        "Limited Access (48&#x22;x48&#x22;)/smoke-ahead_48-dxf.dxf",
+        "Limited Access (48&#x22;x48&#x22;)/smoke-ahead_48-pdf.pdf",
+        "Limited Access (48&#x22;x48&#x22;)/smoke-ahead_48-sgn.sgn",
+        "Non-Limited Access (36&#x22;x36&#x22;)/smoke-ahead_36-dgn.dgn",
+        "Non-Limited Access (36&#x22;x36&#x22;)/smoke-ahead_36-dxf.dxf",
+        "Non-Limited Access (36&#x22;x36&#x22;)/smoke-ahead_36-pdf.pdf",
+        "Non-Limited Access (36&#x22;x36&#x22;)/smoke-ahead_36-sgn.sgn"
       ]
     }
   ],
@@ -1248,7 +1281,8 @@
           "flags": {
             "open": 667
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (48&#x22;x48&#x22;)/w3-5-48-dxf.dxf"
         },
         {
           "name": "Non-limited Access (36\"x36\")/w3-5-36-dxf.dxf",
@@ -1265,18 +1299,19 @@
           "flags": {
             "open": 482
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (36&#x22;x36&#x22;)/w3-5-36-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (48\"x48\")/w3-5-48-dgn.dgn",
-        "Limited Access (48\"x48\")/w3-5-48-dxf.dxf",
-        "Limited Access (48\"x48\")/w3-5-48-pdf.pdf",
-        "Limited Access (48\"x48\")/w3-5-48-sgn.sgn",
-        "Non-limited Access (36\"x36\")/w3-5-36-dgn.dgn",
-        "Non-limited Access (36\"x36\")/w3-5-36-dxf.dxf",
-        "Non-limited Access (36\"x36\")/w3-5-36-pdf.pdf",
-        "Non-limited Access (36\"x36\")/w3-5-36-sgn.sgn"
+        "Limited Access (48&#x22;x48&#x22;)/w3-5-48-dgn.dgn",
+        "Limited Access (48&#x22;x48&#x22;)/w3-5-48-dxf.dxf",
+        "Limited Access (48&#x22;x48&#x22;)/w3-5-48-pdf.pdf",
+        "Limited Access (48&#x22;x48&#x22;)/w3-5-48-sgn.sgn",
+        "Non-limited Access (36&#x22;x36&#x22;)/w3-5-36-dgn.dgn",
+        "Non-limited Access (36&#x22;x36&#x22;)/w3-5-36-dxf.dxf",
+        "Non-limited Access (36&#x22;x36&#x22;)/w3-5-36-pdf.pdf",
+        "Non-limited Access (36&#x22;x36&#x22;)/w3-5-36-sgn.sgn"
       ]
     }
   ],
@@ -1313,14 +1348,15 @@
             "Style-Highway C Plus": 42
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-Limited Access (36&#x22;x36&#x22;)/trucks-entering-highway-36-dxf.dxf"
         }
       ],
       "members": [
-        "Non-Limited Access (36\"x36\")/trucks-entering-highway-36-dgn.dgn",
-        "Non-Limited Access (36\"x36\")/trucks-entering-highway-36-dxf.dxf",
-        "Non-Limited Access (36\"x36\")/trucks-entering-highway-36-pdf.pdf",
-        "Non-Limited Access (36\"x36\")/trucks-entering-highway-36-sgn.sgn"
+        "Non-Limited Access (36&#x22;x36&#x22;)/trucks-entering-highway-36-dgn.dgn",
+        "Non-Limited Access (36&#x22;x36&#x22;)/trucks-entering-highway-36-dxf.dxf",
+        "Non-Limited Access (36&#x22;x36&#x22;)/trucks-entering-highway-36-pdf.pdf",
+        "Non-Limited Access (36&#x22;x36&#x22;)/trucks-entering-highway-36-sgn.sgn"
       ]
     }
   ],
@@ -1357,14 +1393,15 @@
             "Style-Highway C 2K": 5
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (12&#x22;x24&#x22;)/Golf Cart Crossing Plaque - FTP-204-25-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (12\"x24\")/Golf Cart Crossing Plaque - FTP-204-25-dgn.dgn",
-        "Limited Access (12\"x24\")/Golf Cart Crossing Plaque - FTP-204-25-dxf.dxf",
-        "Limited Access (12\"x24\")/Golf Cart Crossing Plaque - FTP-204-25-pdf.pdf",
-        "Limited Access (12\"x24\")/Golf Cart Crossing Plaque - FTP-204-25-sgn.sgn"
+        "Limited Access (12&#x22;x24&#x22;)/Golf Cart Crossing Plaque - FTP-204-25-dgn.dgn",
+        "Limited Access (12&#x22;x24&#x22;)/Golf Cart Crossing Plaque - FTP-204-25-dxf.dxf",
+        "Limited Access (12&#x22;x24&#x22;)/Golf Cart Crossing Plaque - FTP-204-25-pdf.pdf",
+        "Limited Access (12&#x22;x24&#x22;)/Golf Cart Crossing Plaque - FTP-204-25-sgn.sgn"
       ]
     }
   ],
@@ -1402,7 +1439,8 @@
             "Style-Highway D Plus": 27
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (78&#x22;x48&#x22;)/ftp-57-04-dxf.dxf"
         },
         {
           "name": "Non-limited Access (36\"x24\")/ftp-58-04-dxf.dxf",
@@ -1423,18 +1461,19 @@
             "Style-Highway C Plus": 27
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (36&#x22;x24&#x22;)/ftp-58-04-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (78\"x48\")/ftp-57-04-dgn.dgn",
-        "Limited Access (78\"x48\")/ftp-57-04-dxf.dxf",
-        "Limited Access (78\"x48\")/ftp-57-04-pdf.pdf",
-        "Limited Access (78\"x48\")/ftp-57-04-sgn.sgn",
-        "Non-limited Access (36\"x24\")/ftp-58-04-dgn.dgn",
-        "Non-limited Access (36\"x24\")/ftp-58-04-dxf.dxf",
-        "Non-limited Access (36\"x24\")/ftp-58-04-pdf.pdf",
-        "Non-limited Access (36\"x24\")/ftp-58-04-sgn.sgn"
+        "Limited Access (78&#x22;x48&#x22;)/ftp-57-04-dgn.dgn",
+        "Limited Access (78&#x22;x48&#x22;)/ftp-57-04-dxf.dxf",
+        "Limited Access (78&#x22;x48&#x22;)/ftp-57-04-pdf.pdf",
+        "Limited Access (78&#x22;x48&#x22;)/ftp-57-04-sgn.sgn",
+        "Non-limited Access (36&#x22;x24&#x22;)/ftp-58-04-dgn.dgn",
+        "Non-limited Access (36&#x22;x24&#x22;)/ftp-58-04-dxf.dxf",
+        "Non-limited Access (36&#x22;x24&#x22;)/ftp-58-04-pdf.pdf",
+        "Non-limited Access (36&#x22;x24&#x22;)/ftp-58-04-sgn.sgn"
       ]
     }
   ],
@@ -1472,7 +1511,8 @@
             "Style-Highway D Plus": 27
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (78&#x22;x48&#x22;)/ftp-59-04-dxf.dxf"
         },
         {
           "name": "Non-limited Access (36\"x24\")/ftp-60-04-dxf.dxf",
@@ -1493,18 +1533,19 @@
             "Style-Highway C Plus": 24
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (36&#x22;x24&#x22;)/ftp-60-04-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (78\"x48\")/ftp-56-04-sgn.sgn",
-        "Limited Access (78\"x48\")/ftp-59-04-dgn.dgn",
-        "Limited Access (78\"x48\")/ftp-59-04-dxf.dxf",
-        "Limited Access (78\"x48\")/ftp-59-04-pdf.pdf",
-        "Non-limited Access (36\"x24\")/ftp-60-04-dgn.dgn",
-        "Non-limited Access (36\"x24\")/ftp-60-04-dxf.dxf",
-        "Non-limited Access (36\"x24\")/ftp-60-04-pdf.pdf",
-        "Non-limited Access (36\"x24\")/ftp-60-04-sgn.sgn"
+        "Limited Access (78&#x22;x48&#x22;)/ftp-56-04-sgn.sgn",
+        "Limited Access (78&#x22;x48&#x22;)/ftp-59-04-dgn.dgn",
+        "Limited Access (78&#x22;x48&#x22;)/ftp-59-04-dxf.dxf",
+        "Limited Access (78&#x22;x48&#x22;)/ftp-59-04-pdf.pdf",
+        "Non-limited Access (36&#x22;x24&#x22;)/ftp-60-04-dgn.dgn",
+        "Non-limited Access (36&#x22;x24&#x22;)/ftp-60-04-dxf.dxf",
+        "Non-limited Access (36&#x22;x24&#x22;)/ftp-60-04-pdf.pdf",
+        "Non-limited Access (36&#x22;x24&#x22;)/ftp-60-04-sgn.sgn"
       ]
     }
   ],
@@ -1542,7 +1583,8 @@
             "Style-Highway D Plus": 27
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (48&#x22;x48&#x22;)/ftp-56-04-dxf.dxf"
         },
         {
           "name": "Non-limited Access (36\"x24\")/try_carpooling_nlim-dxf.dxf",
@@ -1563,18 +1605,19 @@
             "Style-Highway C Plus": 27
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (36&#x22;x24&#x22;)/try_carpooling_nlim-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (48\"x48\")/ftp-56-04-dgn.dgn",
-        "Limited Access (48\"x48\")/ftp-56-04-dxf.dxf",
-        "Limited Access (48\"x48\")/ftp-56-04-pdf.pdf",
-        "Limited Access (48\"x48\")/ftp-56-04-sgn.sgn",
-        "Non-limited Access (36\"x24\")/try_carpooling_nlim-dgn.dgn",
-        "Non-limited Access (36\"x24\")/try_carpooling_nlim-dxf.dxf",
-        "Non-limited Access (36\"x24\")/try_carpooling_nlim-pdf.pdf",
-        "Non-limited Access (36\"x24\")/try_carpooling_nlim-sgn.sgn"
+        "Limited Access (48&#x22;x48&#x22;)/ftp-56-04-dgn.dgn",
+        "Limited Access (48&#x22;x48&#x22;)/ftp-56-04-dxf.dxf",
+        "Limited Access (48&#x22;x48&#x22;)/ftp-56-04-pdf.pdf",
+        "Limited Access (48&#x22;x48&#x22;)/ftp-56-04-sgn.sgn",
+        "Non-limited Access (36&#x22;x24&#x22;)/try_carpooling_nlim-dgn.dgn",
+        "Non-limited Access (36&#x22;x24&#x22;)/try_carpooling_nlim-dxf.dxf",
+        "Non-limited Access (36&#x22;x24&#x22;)/try_carpooling_nlim-pdf.pdf",
+        "Non-limited Access (36&#x22;x24&#x22;)/try_carpooling_nlim-sgn.sgn"
       ]
     }
   ],
@@ -1605,7 +1648,8 @@
           },
           "styles": {},
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (48&#x22;x60&#x22;)/ftp-66-21_48x60-dxf.dxf"
         },
         {
           "name": "Non-limited Access (66\"x72\")/ftp-67-21_66x72-dxf.dxf",
@@ -1619,18 +1663,19 @@
           },
           "styles": {},
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (66&#x22;x72&#x22;)/ftp-67-21_66x72-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (48\"x60\")/ftp-66-21_48x60-dgn.dgn",
-        "Limited Access (48\"x60\")/ftp-66-21_48x60-dxf.dxf",
-        "Limited Access (48\"x60\")/ftp-66-21_48x60-pdf.pdf",
-        "Limited Access (48\"x60\")/ftp-66-21_48x60-sgn.sgn",
-        "Non-limited Access (66\"x72\")/ftp-67-21_66x72-dgn.dgn",
-        "Non-limited Access (66\"x72\")/ftp-67-21_66x72-dxf.dxf",
-        "Non-limited Access (66\"x72\")/ftp-67-21_66x72-pdf.pdf",
-        "Non-limited Access (66\"x72\")/ftp-67-21_66x72-sgn.sgn"
+        "Limited Access (48&#x22;x60&#x22;)/ftp-66-21_48x60-dgn.dgn",
+        "Limited Access (48&#x22;x60&#x22;)/ftp-66-21_48x60-dxf.dxf",
+        "Limited Access (48&#x22;x60&#x22;)/ftp-66-21_48x60-pdf.pdf",
+        "Limited Access (48&#x22;x60&#x22;)/ftp-66-21_48x60-sgn.sgn",
+        "Non-limited Access (66&#x22;x72&#x22;)/ftp-67-21_66x72-dgn.dgn",
+        "Non-limited Access (66&#x22;x72&#x22;)/ftp-67-21_66x72-dxf.dxf",
+        "Non-limited Access (66&#x22;x72&#x22;)/ftp-67-21_66x72-pdf.pdf",
+        "Non-limited Access (66&#x22;x72&#x22;)/ftp-67-21_66x72-sgn.sgn"
       ]
     }
   ],
@@ -1664,14 +1709,15 @@
           "flags": {
             "open": 398
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited and Non-limited Access (48&#x22;x48&#x22;)/ftp-43-04-dxf.dxf"
         }
       ],
       "members": [
-        "Limited and Non-limited Access (48\"x48\")/ftp-43-04-dgn.dgn",
-        "Limited and Non-limited Access (48\"x48\")/ftp-43-04-dxf.dxf",
-        "Limited and Non-limited Access (48\"x48\")/ftp-43-04-pdf.pdf",
-        "Limited and Non-limited Access (48\"x48\")/ftp-43-04-sgn.sgn"
+        "Limited and Non-limited Access (48&#x22;x48&#x22;)/ftp-43-04-dgn.dgn",
+        "Limited and Non-limited Access (48&#x22;x48&#x22;)/ftp-43-04-dxf.dxf",
+        "Limited and Non-limited Access (48&#x22;x48&#x22;)/ftp-43-04-pdf.pdf",
+        "Limited and Non-limited Access (48&#x22;x48&#x22;)/ftp-43-04-sgn.sgn"
       ]
     }
   ],
@@ -1705,7 +1751,8 @@
           "flags": {
             "open": 175
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415A-25-dxf.dxf"
         },
         {
           "name": "Non-Limited Access (24\"x24\")/Evacuation Route Sign (Straight Arrow) - FTP-415-25-dxf.dxf",
@@ -1725,18 +1772,19 @@
             "Style-Highway C 2K": 15
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415-25-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Straight Arrow) - FTP-415A-25-dgn.dgn",
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Straight Arrow) - FTP-415A-25-dxf.dxf",
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Straight Arrow) - FTP-415A-25-pdf.pdf",
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Straight Arrow) - FTP-415A-25-sgn.sgn",
-        "Non-Limited Access (24\"x24\")/Evacuation Route Sign (Straight Arrow) - FTP-415-25-dgn.dgn",
-        "Non-Limited Access (24\"x24\")/Evacuation Route Sign (Straight Arrow) - FTP-415-25-dxf.dxf",
-        "Non-Limited Access (24\"x24\")/Evacuation Route Sign (Straight Arrow) - FTP-415-25-pdf.pdf",
-        "Non-Limited Access (24\"x24\")/Evacuation Route Sign (Straight Arrow) - FTP-415-25-sgn.sgn"
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415A-25-dgn.dgn",
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415A-25-dxf.dxf",
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415A-25-pdf.pdf",
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415A-25-sgn.sgn",
+        "Non-Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415-25-dgn.dgn",
+        "Non-Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415-25-dxf.dxf",
+        "Non-Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415-25-pdf.pdf",
+        "Non-Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Straight Arrow) - FTP-415-25-sgn.sgn"
       ]
     }
   ],
@@ -1774,7 +1822,8 @@
           "flags": {
             "open": 14
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415A-25-dxf.dxf"
         },
         {
           "name": "NonLimited Access (24\"x24\")/Evacuation Route Sign (Left Arrow) - FTP-415-25-dxf.dxf",
@@ -1794,18 +1843,19 @@
             "Style-Highway C 2K": 15
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "NonLimited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415-25-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Left Arrow) - FTP-415A-25-dgn.dgn",
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Left Arrow) - FTP-415A-25-dxf.dxf",
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Left Arrow) - FTP-415A-25-pdf.pdf",
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Left Arrow) - FTP-415A-25-sgn.sgn",
-        "NonLimited Access (24\"x24\")/Evacuation Route Sign (Left Arrow) - FTP-415-25-dgn.dgn",
-        "NonLimited Access (24\"x24\")/Evacuation Route Sign (Left Arrow) - FTP-415-25-dxf.dxf",
-        "NonLimited Access (24\"x24\")/Evacuation Route Sign (Left Arrow) - FTP-415-25-pdf.pdf",
-        "NonLimited Access (24\"x24\")/Evacuation Route Sign (Left Arrow) - FTP-415-25-sgn.sgn"
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415A-25-dgn.dgn",
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415A-25-dxf.dxf",
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415A-25-pdf.pdf",
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415A-25-sgn.sgn",
+        "NonLimited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415-25-dgn.dgn",
+        "NonLimited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415-25-dxf.dxf",
+        "NonLimited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415-25-pdf.pdf",
+        "NonLimited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Left Arrow) - FTP-415-25-sgn.sgn"
       ]
     }
   ],
@@ -1843,7 +1893,8 @@
           "flags": {
             "open": 14
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415A-25-dxf.dxf"
         },
         {
           "name": "Non Limited Access (24\"x24\")/Evacuation Route Sign (Right Arrow) - FTP-415-25-dxf.dxf",
@@ -1863,18 +1914,19 @@
             "Style-Highway C 2K": 15
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415-25-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Right Arrow) - FTP-415A-25-dgn.dgn",
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Right Arrow) - FTP-415A-25-dxf.dxf",
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Right Arrow) - FTP-415A-25-pdf.pdf",
-        "Limited Access (36\"x36\")/Evacuation Route Sign (Right Arrow) - FTP-415A-25-sgn.sgn",
-        "Non Limited Access (24\"x24\")/Evacuation Route Sign (Right Arrow) - FTP-415-25-dgn.dgn",
-        "Non Limited Access (24\"x24\")/Evacuation Route Sign (Right Arrow) - FTP-415-25-dxf.dxf",
-        "Non Limited Access (24\"x24\")/Evacuation Route Sign (Right Arrow) - FTP-415-25-pdf.pdf",
-        "Non Limited Access (24\"x24\")/Evacuation Route Sign (Right Arrow) - FTP-415-25-sgn.sgn"
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415A-25-dgn.dgn",
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415A-25-dxf.dxf",
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415A-25-pdf.pdf",
+        "Limited Access (36&#x22;x36&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415A-25-sgn.sgn",
+        "Non Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415-25-dgn.dgn",
+        "Non Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415-25-dxf.dxf",
+        "Non Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415-25-pdf.pdf",
+        "Non Limited Access (24&#x22;x24&#x22;)/Evacuation Route Sign (Right Arrow) - FTP-415-25-sgn.sgn"
       ]
     }
   ],
@@ -1908,7 +1960,8 @@
           "flags": {
             "open": 202
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (36&#x22;x24&#x22;)/Radio Frequency Information Sign - FTP-422A-25-dxf.dxf"
         },
         {
           "name": "Limited Access Large (42x30)/Radio Frequency Information Sign - FTP-422B-25-dxf.dxf",
@@ -1928,7 +1981,8 @@
             "Style-Highway C Plus": 20
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access Large (42x30)/Radio Frequency Information Sign - FTP-422B-25-dxf.dxf"
         },
         {
           "name": "Non-limited Access (24\"x18\")/Radio Frequency Information Sign - FTP-422-25-dxf.dxf",
@@ -1948,22 +2002,23 @@
             "Style-Highway C Plus": 20
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (24&#x22;x18&#x22;)/Radio Frequency Information Sign - FTP-422-25-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (36\"x24\")/Radio Frequency Information Sign - FTP-422A-25-dgn.dgn",
-        "Limited Access (36\"x24\")/Radio Frequency Information Sign - FTP-422A-25-dxf.dxf",
-        "Limited Access (36\"x24\")/Radio Frequency Information Sign - FTP-422A-25-pdf.pdf",
-        "Limited Access (36\"x24\")/Radio Frequency Information Sign - FTP-422A-25-sgn.sgn",
+        "Limited Access (36&#x22;x24&#x22;)/Radio Frequency Information Sign - FTP-422A-25-dgn.dgn",
+        "Limited Access (36&#x22;x24&#x22;)/Radio Frequency Information Sign - FTP-422A-25-dxf.dxf",
+        "Limited Access (36&#x22;x24&#x22;)/Radio Frequency Information Sign - FTP-422A-25-pdf.pdf",
+        "Limited Access (36&#x22;x24&#x22;)/Radio Frequency Information Sign - FTP-422A-25-sgn.sgn",
         "Limited Access Large (42x30)/Radio Frequency Information Sign - FTP-422B-25-dgn.dgn",
         "Limited Access Large (42x30)/Radio Frequency Information Sign - FTP-422B-25-dxf.dxf",
         "Limited Access Large (42x30)/Radio Frequency Information Sign - FTP-422B-25-pdf.pdf",
         "Limited Access Large (42x30)/Radio Frequency Information Sign - FTP-422B-25-sgn.sgn",
-        "Non-limited Access (24\"x18\")/Radio Frequency Information Sign - FTP-422-25-dgn.dgn",
-        "Non-limited Access (24\"x18\")/Radio Frequency Information Sign - FTP-422-25-dxf.dxf",
-        "Non-limited Access (24\"x18\")/Radio Frequency Information Sign - FTP-422-25-pdf.pdf",
-        "Non-limited Access (24\"x18\")/Radio Frequency Information Sign - FTP-422-25-sgn.sgn"
+        "Non-limited Access (24&#x22;x18&#x22;)/Radio Frequency Information Sign - FTP-422-25-dgn.dgn",
+        "Non-limited Access (24&#x22;x18&#x22;)/Radio Frequency Information Sign - FTP-422-25-dxf.dxf",
+        "Non-limited Access (24&#x22;x18&#x22;)/Radio Frequency Information Sign - FTP-422-25-pdf.pdf",
+        "Non-limited Access (24&#x22;x18&#x22;)/Radio Frequency Information Sign - FTP-422-25-sgn.sgn"
       ]
     }
   ],
@@ -2002,14 +2057,15 @@
           "flags": {
             "open": 2
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (66&#x22;x30&#x22;)/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (66\"x30\")/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-dgn.dgn",
-        "Limited Access (66\"x30\")/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-dxf.dxf",
-        "Limited Access (66\"x30\")/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-pdf.pdf",
-        "Limited Access (66\"x30\")/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-sgn.sgn"
+        "Limited Access (66&#x22;x30&#x22;)/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-dgn.dgn",
+        "Limited Access (66&#x22;x30&#x22;)/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-dxf.dxf",
+        "Limited Access (66&#x22;x30&#x22;)/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-pdf.pdf",
+        "Limited Access (66&#x22;x30&#x22;)/Vending Machines Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25)-sgn.sgn"
       ]
     }
   ],
@@ -2046,7 +2102,8 @@
           "flags": {
             "open": 35
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/winery_sign_24x24-dxf.dxf"
         },
         {
           "name": "Non-Limited Access (30\"x30\")/winery_sign_30x30-dxf.dxf",
@@ -2066,18 +2123,19 @@
           "flags": {
             "open": 35
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Non-Limited Access (30&#x22;x30&#x22;)/winery_sign_30x30-dxf.dxf"
         }
       ],
       "members": [
-        "Non-limited Access (24\"x24\")/winery_sign_24x24-dgn.dgn",
-        "Non-limited Access (24\"x24\")/winery_sign_24x24-dxf.dxf",
-        "Non-limited Access (24\"x24\")/winery_sign_24x24-pdf.pdf",
-        "Non-limited Access (24\"x24\")/winery_sign_24x24-sgn.sgn",
-        "Non-Limited Access (30\"x30\")/winery_sign_30x30-dgn.dgn",
-        "Non-Limited Access (30\"x30\")/winery_sign_30x30-dxf.dxf",
-        "Non-Limited Access (30\"x30\")/winery_sign_30x30-pdf.pdf",
-        "Non-Limited Access (30\"x30\")/winery_sign_30x30-sgn.sgn"
+        "Non-limited Access (24&#x22;x24&#x22;)/winery_sign_24x24-dgn.dgn",
+        "Non-limited Access (24&#x22;x24&#x22;)/winery_sign_24x24-dxf.dxf",
+        "Non-limited Access (24&#x22;x24&#x22;)/winery_sign_24x24-pdf.pdf",
+        "Non-limited Access (24&#x22;x24&#x22;)/winery_sign_24x24-sgn.sgn",
+        "Non-Limited Access (30&#x22;x30&#x22;)/winery_sign_30x30-dgn.dgn",
+        "Non-Limited Access (30&#x22;x30&#x22;)/winery_sign_30x30-dxf.dxf",
+        "Non-Limited Access (30&#x22;x30&#x22;)/winery_sign_30x30-pdf.pdf",
+        "Non-Limited Access (30&#x22;x30&#x22;)/winery_sign_30x30-sgn.sgn"
       ]
     }
   ],
@@ -2114,14 +2172,15 @@
             "Style-Highway C Plus": 25
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (42&#x22;x60&#x22;)/Recycling Collection Center Sign - FTP-607-25-dxf.dxf"
         }
       ],
       "members": [
-        "Non-limited Access (42\"x60\")/Recycling Collection Center Sign - FTP-607-25-dgn.dgn",
-        "Non-limited Access (42\"x60\")/Recycling Collection Center Sign - FTP-607-25-dxf.dxf",
-        "Non-limited Access (42\"x60\")/Recycling Collection Center Sign - FTP-607-25-pdf.pdf",
-        "Non-limited Access (42\"x60\")/Recycling Collection Center Sign - FTP-607-25-sgn.sgn"
+        "Non-limited Access (42&#x22;x60&#x22;)/Recycling Collection Center Sign - FTP-607-25-dgn.dgn",
+        "Non-limited Access (42&#x22;x60&#x22;)/Recycling Collection Center Sign - FTP-607-25-dxf.dxf",
+        "Non-limited Access (42&#x22;x60&#x22;)/Recycling Collection Center Sign - FTP-607-25-pdf.pdf",
+        "Non-limited Access (42&#x22;x60&#x22;)/Recycling Collection Center Sign - FTP-607-25-sgn.sgn"
       ]
     }
   ],
@@ -2158,7 +2217,8 @@
             "Style-Highway C Plus": 34
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)/Recycling Collection Center Sign (With Municipality Name) (FTP-608-25)-dxf.dxf"
         }
       ],
       "members": [
@@ -2202,14 +2262,15 @@
             "Style-Highway D Plus": 20
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (36&#x22;x36&#x22;)/FTP-606-25-dxf.dxf"
         }
       ],
       "members": [
-        "Non-limited Access (36\"x36\")/FTP-606-25-dgn.dgn",
-        "Non-limited Access (36\"x36\")/FTP-606-25-dxf.dxf",
-        "Non-limited Access (36\"x36\")/FTP-606-25-pdf.pdf",
-        "Non-limited Access (36\"x36\")/FTP-606-25-sgn.sgn"
+        "Non-limited Access (36&#x22;x36&#x22;)/FTP-606-25-dgn.dgn",
+        "Non-limited Access (36&#x22;x36&#x22;)/FTP-606-25-dxf.dxf",
+        "Non-limited Access (36&#x22;x36&#x22;)/FTP-606-25-pdf.pdf",
+        "Non-limited Access (36&#x22;x36&#x22;)/FTP-606-25-sgn.sgn"
       ]
     }
   ],
@@ -2245,7 +2306,8 @@
             "Style-Highway SignCAD Plus": 88
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (30&#x22;x30&#x22;)/passenger_ship_lim-dxf.dxf"
         },
         {
           "name": "Non-limited Access (24\"x24\")/passenger_ship_nlim-dxf.dxf",
@@ -2264,18 +2326,19 @@
             "Style-Highway SignCAD Plus": 88
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/passenger_ship_nlim-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (30\"x30\")/passenger_ship_lim-dgn.dgn",
-        "Limited Access (30\"x30\")/passenger_ship_lim-dxf.dxf",
-        "Limited Access (30\"x30\")/passenger_ship_lim-pdf.pdf",
-        "Limited Access (30\"x30\")/passenger_ship_lim-sgn.sgn",
-        "Non-limited Access (24\"x24\")/passenger_ship_nlim-dgn.dgn",
-        "Non-limited Access (24\"x24\")/passenger_ship_nlim-dxf.dxf",
-        "Non-limited Access (24\"x24\")/passenger_ship_nlim-pdf.pdf",
-        "Non-limited Access (24\"x24\")/passenger_ship_nlim-sgn.sgn"
+        "Limited Access (30&#x22;x30&#x22;)/passenger_ship_lim-dgn.dgn",
+        "Limited Access (30&#x22;x30&#x22;)/passenger_ship_lim-dxf.dxf",
+        "Limited Access (30&#x22;x30&#x22;)/passenger_ship_lim-pdf.pdf",
+        "Limited Access (30&#x22;x30&#x22;)/passenger_ship_lim-sgn.sgn",
+        "Non-limited Access (24&#x22;x24&#x22;)/passenger_ship_nlim-dgn.dgn",
+        "Non-limited Access (24&#x22;x24&#x22;)/passenger_ship_nlim-dxf.dxf",
+        "Non-limited Access (24&#x22;x24&#x22;)/passenger_ship_nlim-pdf.pdf",
+        "Non-limited Access (24&#x22;x24&#x22;)/passenger_ship_nlim-sgn.sgn"
       ]
     }
   ],
@@ -2311,7 +2374,8 @@
             "Style-Highway SignCAD Plus": 88
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (30&#x22;x30&#x22;)/amtrak_lim-dxf.dxf"
         },
         {
           "name": "Non-limited Access (24\"x24\")/amtrak_nlim-dxf.dxf",
@@ -2330,18 +2394,19 @@
             "Style-Highway SignCAD Plus": 87
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/amtrak_nlim-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (30\"x30\")/amtrak_lim-dgn.dgn",
-        "Limited Access (30\"x30\")/amtrak_lim-dxf.dxf",
-        "Limited Access (30\"x30\")/amtrak_lim-pdf.pdf",
-        "Limited Access (30\"x30\")/amtrak_lim-sgn.sgn",
-        "Non-limited Access (24\"x24\")/amtrak_nlim-dgn.dgn",
-        "Non-limited Access (24\"x24\")/amtrak_nlim-dxf.dxf",
-        "Non-limited Access (24\"x24\")/amtrak_nlim-pdf.pdf",
-        "Non-limited Access (24\"x24\")/amtrak_nlim-sgn.sgn"
+        "Limited Access (30&#x22;x30&#x22;)/amtrak_lim-dgn.dgn",
+        "Limited Access (30&#x22;x30&#x22;)/amtrak_lim-dxf.dxf",
+        "Limited Access (30&#x22;x30&#x22;)/amtrak_lim-pdf.pdf",
+        "Limited Access (30&#x22;x30&#x22;)/amtrak_lim-sgn.sgn",
+        "Non-limited Access (24&#x22;x24&#x22;)/amtrak_nlim-dgn.dgn",
+        "Non-limited Access (24&#x22;x24&#x22;)/amtrak_nlim-dxf.dxf",
+        "Non-limited Access (24&#x22;x24&#x22;)/amtrak_nlim-pdf.pdf",
+        "Non-limited Access (24&#x22;x24&#x22;)/amtrak_nlim-sgn.sgn"
       ]
     }
   ],
@@ -2378,7 +2443,8 @@
             "Style-Highway SignCAD Plus": 89
           },
           "flags": {},
-          "repeated": true
+          "repeated": true,
+          "path": "Limited Access (30&#x22;x30&#x22;)/Greyhound - FTP-615A-25-dxf.dxf"
         },
         {
           "name": "Non-limited Access (24\"x24\")/Greyhound - FTP-615A-25-dxf.dxf",
@@ -2398,18 +2464,19 @@
             "Style-Highway SignCAD Plus": 89
           },
           "flags": {},
-          "repeated": true
+          "repeated": true,
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/Greyhound - FTP-615A-25-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (30\"x30\")/Greyhound - FTP-615A-25-dgn.dgn",
-        "Limited Access (30\"x30\")/Greyhound - FTP-615A-25-dxf.dxf",
-        "Limited Access (30\"x30\")/Greyhound - FTP-615A-25-pdf.pdf",
-        "Limited Access (30\"x30\")/Greyhound - FTP-615A-25-sgn.sgn",
-        "Non-limited Access (24\"x24\")/Greyhound - FTP-615A-25-dgn.dgn",
-        "Non-limited Access (24\"x24\")/Greyhound - FTP-615A-25-dxf.dxf",
-        "Non-limited Access (24\"x24\")/Greyhound - FTP-615A-25-pdf.pdf",
-        "Non-limited Access (24\"x24\")/Greyhound - FTP-615A-25-sgn.sgn"
+        "Limited Access (30&#x22;x30&#x22;)/Greyhound - FTP-615A-25-dgn.dgn",
+        "Limited Access (30&#x22;x30&#x22;)/Greyhound - FTP-615A-25-dxf.dxf",
+        "Limited Access (30&#x22;x30&#x22;)/Greyhound - FTP-615A-25-pdf.pdf",
+        "Limited Access (30&#x22;x30&#x22;)/Greyhound - FTP-615A-25-sgn.sgn",
+        "Non-limited Access (24&#x22;x24&#x22;)/Greyhound - FTP-615A-25-dgn.dgn",
+        "Non-limited Access (24&#x22;x24&#x22;)/Greyhound - FTP-615A-25-dxf.dxf",
+        "Non-limited Access (24&#x22;x24&#x22;)/Greyhound - FTP-615A-25-pdf.pdf",
+        "Non-limited Access (24&#x22;x24&#x22;)/Greyhound - FTP-615A-25-sgn.sgn"
       ]
     }
   ],
@@ -2448,14 +2515,15 @@
             "Style-Highway D 2K": 2
           },
           "flags": {},
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (18&#x22;x60&#x22;)/Location Reference Sign (D10-5, FTP-609-25)-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (18\"x60\")/Location Reference Sign (D10-5, FTP-609-25)-dgn.dgn",
-        "Limited Access (18\"x60\")/Location Reference Sign (D10-5, FTP-609-25)-dxf.dxf",
-        "Limited Access (18\"x60\")/Location Reference Sign (D10-5, FTP-609-25)-pdf.pdf",
-        "Limited Access (18\"x60\")/Location Reference Sign (D10-5, FTP-609-25)-sgn.sgn"
+        "Limited Access (18&#x22;x60&#x22;)/Location Reference Sign (D10-5, FTP-609-25)-dgn.dgn",
+        "Limited Access (18&#x22;x60&#x22;)/Location Reference Sign (D10-5, FTP-609-25)-dxf.dxf",
+        "Limited Access (18&#x22;x60&#x22;)/Location Reference Sign (D10-5, FTP-609-25)-pdf.pdf",
+        "Limited Access (18&#x22;x60&#x22;)/Location Reference Sign (D10-5, FTP-609-25)-sgn.sgn"
       ]
     }
   ],
@@ -2492,7 +2560,8 @@
           "flags": {
             "open": 13
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Limited Access (30&#x22;x30&#x22;)/rs-076_30x30-dxf.dxf"
         },
         {
           "name": "Non-limited Access (24\"x24\")/rs-076_24x24-dxf.dxf",
@@ -2512,18 +2581,19 @@
           "flags": {
             "open": 13
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/rs-076_24x24-dxf.dxf"
         }
       ],
       "members": [
-        "Limited Access (30\"x30\")/rs-076_30x30-dgn.dgn",
-        "Limited Access (30\"x30\")/rs-076_30x30-dxf.dxf",
-        "Limited Access (30\"x30\")/rs-076_30x30-pdf.pdf",
-        "Limited Access (30\"x30\")/rs-076_30x30-sgn.sgn",
-        "Non-limited Access (24\"x24\")/rs-076_24x24-dgn.dgn",
-        "Non-limited Access (24\"x24\")/rs-076_24x24-dxf.dxf",
-        "Non-limited Access (24\"x24\")/rs-076_24x24-pdf.pdf",
-        "Non-limited Access (24\"x24\")/rs-076_24x24-sgn.sgn"
+        "Limited Access (30&#x22;x30&#x22;)/rs-076_30x30-dgn.dgn",
+        "Limited Access (30&#x22;x30&#x22;)/rs-076_30x30-dxf.dxf",
+        "Limited Access (30&#x22;x30&#x22;)/rs-076_30x30-pdf.pdf",
+        "Limited Access (30&#x22;x30&#x22;)/rs-076_30x30-sgn.sgn",
+        "Non-limited Access (24&#x22;x24&#x22;)/rs-076_24x24-dgn.dgn",
+        "Non-limited Access (24&#x22;x24&#x22;)/rs-076_24x24-dxf.dxf",
+        "Non-limited Access (24&#x22;x24&#x22;)/rs-076_24x24-pdf.pdf",
+        "Non-limited Access (24&#x22;x24&#x22;)/rs-076_24x24-sgn.sgn"
       ]
     }
   ],
@@ -2557,14 +2627,15 @@
           "flags": {
             "open": 263
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limited Access (24&#x22;x24&#x22;)/birding_trail-dxf.dxf"
         }
       ],
       "members": [
-        "Non-limited Access (24\"x24\")/birding_trail-dgn.dgn",
-        "Non-limited Access (24\"x24\")/birding_trail-dxf.dxf",
-        "Non-limited Access (24\"x24\")/birding_trail-pdf.pdf",
-        "Non-limited Access (24\"x24\")/birding_trail-sgn.sgn"
+        "Non-limited Access (24&#x22;x24&#x22;)/birding_trail-dgn.dgn",
+        "Non-limited Access (24&#x22;x24&#x22;)/birding_trail-dxf.dxf",
+        "Non-limited Access (24&#x22;x24&#x22;)/birding_trail-pdf.pdf",
+        "Non-limited Access (24&#x22;x24&#x22;)/birding_trail-sgn.sgn"
       ]
     }
   ],
@@ -2598,7 +2669,8 @@
           "flags": {
             "open": 454
           },
-          "repeated": true
+          "repeated": true,
+          "path": "LimitedAccess72x42/share_a_ride_lim-dxf.dxf"
         },
         {
           "name": "Non-limitedAccess36x30/share_a_ride_nlim-dxf.dxf",
@@ -2615,7 +2687,8 @@
           "flags": {
             "open": 454
           },
-          "repeated": true
+          "repeated": true,
+          "path": "Non-limitedAccess36x30/share_a_ride_nlim-dxf.dxf"
         }
       ],
       "members": [
@@ -2665,7 +2738,8 @@
           "flags": {
             "open": 12
           },
-          "repeated": false
+          "repeated": false,
+          "path": "LimitedandNon-limitedAccess54x24/memorial_rdwy_desig-dxf.dxf"
         }
       ],
       "members": [
@@ -2715,7 +2789,8 @@
             "open": 2,
             "boundary": 3
           },
-          "repeated": false
+          "repeated": false,
+          "path": "_LimitedandNon-limitedAccess48x30/ftp-42-04-dxf.dxf"
         }
       ],
       "members": [
@@ -2755,7 +2830,8 @@
           "flags": {
             "open": 598
           },
-          "repeated": false
+          "repeated": false,
+          "path": "Non-limitedAccess38x26.75/scenic_highway-dxf.dxf"
         }
       ],
       "members": [
@@ -2800,7 +2876,8 @@
           "flags": {
             "open": 25
           },
-          "repeated": false
+          "repeated": false,
+          "path": "LimitedandNon-LimitedAccess18X24/fire-hydr-dxf.dxf"
         }
       ],
       "members": [

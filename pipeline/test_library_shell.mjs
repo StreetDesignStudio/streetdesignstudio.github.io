@@ -318,8 +318,8 @@ try{
       assert.match(await resultText(),/36x48/);
       const paths=drawings.locator('[data-package-paths]');
       await paths.locator('summary').click();
-      assert.ok((await paths.innerText()).includes('Limited Access (36"x48")/Standard Safety Belt - FTP-005A-25-pdf.pdf'));
-      assert.ok((await paths.innerText()).includes('Non-limited Access (24"x30")/Standard Safety Belt-FTP-005-25-pdf.pdf'));
+      assert.ok((await paths.innerText()).includes('Limited Access (36&#x22;x48&#x22;)/Standard Safety Belt - FTP-005A-25-pdf.pdf'));
+      assert.ok((await paths.innerText()).includes('Non-limited Access (24&#x22;x30&#x22;)/Standard Safety Belt-FTP-005-25-pdf.pdf'));
       await drawings.locator('[data-code]').fill('FTP-615A-25');
       assert.match(await resultText(),/Identical DXF bytes/);
       await drawings.locator('[data-code]').fill('R10-15a');

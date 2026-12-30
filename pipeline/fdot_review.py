@@ -99,7 +99,8 @@ def audit(browser):
             result = inspect_package(url)
         except (OSError, ValueError, zipfile.BadZipFile) as exc:
             return ['HELD', type(exc).__name__]
-        assert result[2] == row[4]['members'], 'review changed package paths'
+        assert result[2] == row[4]['members'], ('review changed package paths', row[1], [a.encode().hex()[:240] for a,b in zip(result[2],row[4]['members']) if a!=b][:1])
+        assert [result[2][x[0]] for x in result[3]] == [x['path'] for x in row[4]['dxfs']]
         assert result[0] == row[4]['sha256'], 'review changed FDOT archive'
         assert [x[1] for x in result[3]] == [x['sha256'] for x in row[4]['dxfs']]
         for (_, _, screen), expected in zip(result[3], row[4]['dxfs']):
