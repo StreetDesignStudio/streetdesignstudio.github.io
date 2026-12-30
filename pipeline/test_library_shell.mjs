@@ -32,7 +32,7 @@ try{
   await page.route('**/*',route=>{
     if(route.request().url()===dictionary)return ddot(route);
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/fhwa-sizes.json'||url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/florida-special-signs.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/fhwa-sizes.json'||url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/wsdot-work-zones.json'||url.pathname==='/js/florida-special-signs.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -860,6 +860,17 @@ try{
       if(query==='G14(CA)'||query==='G1-4(CA)')assert.equal(await project.locator('.df-result').count(),1);
     }
     await project.selectOption('#detail-area','');
+    await project.selectOption('#detail-area','WA');
+    for(const [code,title,warning] of [['TC232','center lane closure','left lane closure at 60 mph'],
+       ['TC910','before closure point','after the closure'],['TC950','bicycle lane closure','sidewalk detour']]){
+      await input.fill(code);
+      await project.waitForFunction(title=>document.querySelector('.df-result .df-main')?.textContent.includes(title),title);
+      assert.match(await top.getAttribute('href'),/wsdot\.wa\.gov.*\.pdf$/);
+      const item=project.locator('.df-result').first();
+      assert((await item.innerText()).includes(warning));
+      assert.equal(await item.locator('a[href$=".zip"]').count(),1);
+    }
+    await project.selectOption('#detail-area','');
     await input.fill('Portland curb ramps');
     await project.waitForSelector('.df-result[data-area=OR] .df-main');
     assert.match(await top.innerText(),/P-548.*Corner Curb Ramp/);
@@ -1158,6 +1169,14 @@ try{
     await project.check('#applies');
     await project.click('#compute');
     assert.match(await project.innerText('#result'),/Withheld/);
+  }
+  await project.goto('https://sds.test/engineering/?check=WA07&city=seattle&issuer=WSDOT&date=2026-01-06');
+  await project.selectOption('#method','WSDOT TC102');
+  await project.check('#applies');
+  for(const [width,days,expected] of [[8,7,'160 ft'],[10,7,'200 ft'],[9,7,'Withheld'],[10,8,'Withheld']]){
+    await project.fill('#x1',String(width));await project.fill('#x2',String(days));
+    await project.click('#compute');
+    assert((await project.innerText('#result')).includes(expected));
   }
   // Rendered outputs must be scoped to the selected issuer, market and date.
   await project.goto('https://sds.test/engineering/?check=TX02');

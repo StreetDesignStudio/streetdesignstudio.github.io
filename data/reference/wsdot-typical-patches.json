@@ -1,0 +1,62 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=8070b87c147c",
+    "after": "/js/issuer-drawings.js?v=d2dc842b17ac",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "/js/calculations.js?v=e1daaa12e975",
+    "after": "/js/calculations.js?v=9b073b9b9c79",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " const or=state==='OR',fl=state==='FL';",
+    "after": " const or=state==='OR',fl=state==='FL',wa=state==='WA';\n if(state==='WA')config['WSDOT TC102']=[['Existing speed · mph',55],['Paved shoulder · ft',8],['Duration · days',1]];",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " const note=or?'OTTCH 2026 · Table 2-3. For uncomplicated Oregon public road work lasting up to three days. Select ODOT and a project date from January 1, 2026.':",
+    "after": " const note=wa?'WSDOT TC102 · select WSDOT and a date on or after the January 6, 2026 plot. Preliminary plan for a right shoulder closure on a freeway of at least two lanes.':or?'OTTCH 2026 · Table 2-3. For uncomplicated Oregon public road work lasting up to three days. Select ODOT and a project date from January 1, 2026.':",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " const guides=or?[['Taper lengths and cones · printed p. 15','https://oregon.gov/odot/Engineering/Docs_TrafficEng/OTTCH-2026.pdf#page=22'],['Handbook scope','https://oregon.gov/odot/engineering/pages/ottch.aspx']]:",
+    "after": " const guides=wa?[['Right shoulder · TC102 sheet 1','https://wsdot.wa.gov/publications/fulltext/Standards/psl/TC-100/102FwyRtShldr.pdf#page=1'],['WSDOT conditions','https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/plan-sheet-library/work-zone-typical-traffic-control-plans-tcp']]:or?[['Taper lengths and cones · printed p. 15','https://oregon.gov/odot/Engineering/Docs_TrafficEng/OTTCH-2026.pdf#page=22'],['Handbook scope','https://oregon.gov/odot/engineering/pages/ottch.aspx']]:",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  const method=v('method'),regional=(or||fl)&&method!=='Slope geometry';",
+    "after": "  const method=v('method'),regional=(or||fl||wa)&&method!=='Slope geometry';",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "   '<label><input type=\"checkbox\" id=\"applies\"> '+(or?'Uncomplicated public road work covered by this handbook.':'The project date is the letting date and the contract uses this table without an override.')+'</label>':'');",
+    "after": "   '<label><input type=\"checkbox\" id=\"applies\"> '+(wa?'Unchanged speed, paved shoulder at least 8 ft at the attenuator and work area, closure of seven days or less.':or?'Uncomplicated public road work covered by this handbook.':'The project date is the letting date and the contract uses this table without an override.')+'</label>':'');",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " action('compute',()=>{const method=v('method'),inputs=config[method].map((_,i)=>num('x'+i));ok(inputs.every(Number.isFinite),'Complete each input.');if($('applies'))ok($('applies').checked,'Confirm the scope of this table before calculating.');const answer=calc(state,method,inputs,v('date'),market[1],v('issuer'));ok(answer,or?'Withheld · select ODOT, dates from January 2026, up to three continuous days, speeds 20–70 by 5 mph, lanes 10–12 ft or 10 ft shoulder.':fl?'Withheld · confirm FDOT, July 2026 through June 2027 letting, 25–70 mph in 5 mph steps and an offset of 4, 5, 8, 10 or 12 ft.':'Withheld · verify issuer, date and method range. Speed must be a listed 5 mph value from 20 to 75.');log(method,{inputs,answer},version);result(Object.entries(answer).map(([k,n])=>(({minimumFeet:'Minimum',formulaFeet:'Formula',wholeFeetUp:'Whole feet up'})[k]||k)+' · '+(typeof n==='number'?fmt(n)+(k.endsWith('Feet')&&k!=='runFeet'?' ft':method==='Taper'?' ft':method==='Pedestrian timing'?' s':''):n)).join('\\n'))})",
+    "after": " action('compute',()=>{const method=v('method'),inputs=config[method].map((_,i)=>num('x'+i));ok(inputs.every(Number.isFinite),'Complete each input.');if($('applies'))ok($('applies').checked,'Confirm the scope of this table before calculating.');const answer=calc(state,method,inputs,v('date'),market[1],v('issuer'));ok(answer,wa?'Withheld · select WSDOT, a date from the plot onward, 45–75 mph by 5, an 8 or 10 ft shoulder and up to seven days.':or?'Withheld · select ODOT, dates from January 2026, up to three continuous days, speeds 20–70 by 5 mph, lanes 10–12 ft or 10 ft shoulder.':fl?'Withheld · confirm FDOT, July 2026 through June 2027 letting, 25–70 mph in 5 mph steps and an offset of 4, 5, 8, 10 or 12 ft.':'Withheld · verify issuer, date and method range. Speed must be a listed 5 mph value from 20 to 75.');log(method,{inputs,answer},version);result(Object.entries(answer).map(([k,n])=>(({taperFeet:'Shoulder taper',minimumFeet:'Minimum',formulaFeet:'Formula',wholeFeetUp:'Whole feet up'})[k]||k)+' · '+(typeof n==='number'?fmt(n)+(k.endsWith('Feet')&&k!=='runFeet'?' ft':method==='Taper'?' ft':method==='Pedestrian timing'?' s':''):n)).join('\\n'))})",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  if(s==='OR'||s==='FL'){",
+    "after": "  if(s==='WA'){\n   const read=(speed,width,days=7,issuer='WSDOT',date='2026-01-06')=>calc(s,'WSDOT TC102',[speed,width,days],date,'Seattle',issuer);\n   const rows=[45,50,55,60,65,70,75].map(speed=>[speed,read(speed,8)?.taperFeet,read(speed,10)?.taperFeet]);\n   ok(rows.map(x=>x[1]).join()==='120,160,160,160,200,200,200'&&rows.map(x=>x[2]).join()==='160,200,200,200,240,240,280','TC102 row mismatch');\n   ok(!read(40,10)&&!read(60,7)&&!read(60,9)&&!read(60,10,8)&&!read(60,10,7,'City')&&!read(60,8,1,'WSDOT','2026-01-05'),'TC102 scope');\n   note({plan:'TC102 · freeway right shoulder · unchanged speed',columns:['mph','8 ft shoulder','10 ft shoulder'],rows});\n   accept('The 14 WSDOT values match TC102 sheet 1. The tool withholds California methods and out-of-scope inputs. Typical plan only. Individual agency acceptance required.');\n  }\n  if(s==='OR'||s==='FL'){",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " if(s==='OR'||s==='FL')return c.regionalTaper(s,issuer,date,method,x);",
+    "after": " if(s==='WA'||s==='OR'||s==='FL')return c.regionalTaper(s,issuer,date,method,x);",
+    "expectedCount": 1
+  }
+]

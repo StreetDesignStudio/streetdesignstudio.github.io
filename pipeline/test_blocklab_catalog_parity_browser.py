@@ -1027,6 +1027,8 @@ def run(base, chrome, check_every_geometry=False):
                         verify_florida_special()
                         from taper_sources import verify_taper_pages
                         verify_taper_pages()
+                        from wsdot_plan_review import verify_wsdot_plans
+                        verify_wsdot_plans()
                         from marker_review import compare_stripes
                         compare_stripes()
                         from tempe_review import review_tempe
