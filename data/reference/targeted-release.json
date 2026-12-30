@@ -27,11 +27,11 @@
     },
     "pipeline/MarkerColor.cs": {
       "before": null,
-      "after": "523fb10fca4c042fb0a9b2f7552122533a6ab1dd4dac458907347a1d235cd7a6"
+      "after": "7fd45a9796122bf9ac1861b8ec07f734f710bab7368279648cc2cd105e887028"
     },
     "public/js/issuer-drawings.js": {
       "before": "4cfaea3c981a6b4af90610ceaf323c5ade373a5ddc6dcf20b1cbdc2848888194",
-      "after": "78db063a84a023e87ba686257fa9dc86d688382cafb1011a0b8f4b326116752d"
+      "after": "9515fd0999f557750927c7b78a332fa7346fd29df0e1845ebf6f0b5fa4f0822e"
     },
     "data/phase123/acceptance.json": {
       "before": "4e9592006869fd061bd275559dc62ba5242462c66c9140d9b308dc84496d544b",
@@ -39,24 +39,36 @@
     },
     "public/js/library.js": {
       "before": "a7fa94c0aa0bb6fb1de733a5b868c91b15bd8716ff1dffceb76989dfd9296dfd",
-      "after": "1912c6cd22718ca1ea01ffc7252d4b4452d1a1098b3591d53a2e91f544f55bc2"
+      "after": "567bafd54869706c2bc15c953266e00427f5a1659323735a1d4ac2497bdad483"
     },
     "public/engineering/index.html": {
       "before": "62c460045fe6405fd14ced4b8d60c0bc7d84582a0ca7b6068c36b2712b860e58",
-      "after": "ae3234c8e017b913b82d74f02a314639cdd06053daeac8e30850d6ed898a96f4"
+      "after": "df2eaca5bb87a855013db3f06ba922e8d615910da3f35e37840d3a42cf4c7a56"
     },
     "data/reference/marker-color-patches.json": {
       "before": null,
-      "after": "d54be4f28d588218ce44c145dca617db967f51380a41765ba791fb599842d6d3"
+      "after": "eaf144cb4e330bd1a1821f9523280b06b0e30a98e9c2b4bcb74b8c3872db2a94"
     },
     "pipeline/test_library_shell.mjs": {
       "before": "3f9a59b32a050a7a2700005f5af79b04c8764bfd8b05c0621d3f402c05a38bf1",
-      "after": "6a440aba99f4d7476b8065bce9abf0580f954c3cac130f9ffb00d63da04d218a"
+      "after": "ad00a98ea718aa56041939707c1c5446de4179b35ee49b8840841536be724bc6"
+    },
+    "pipeline/phase123.cjs": {
+      "before": "6930e20a4ab7469456d08c6a64b1af85c70355b4b8c38b4ccc0de0fc5af062a4",
+      "after": "19ee7fcbce00dbd154035b332670b5e721e43bfe994d2d054e1ef0e7a83d7dc3"
+    },
+    "pipeline/test_phase123.cjs": {
+      "before": "178f510e847eb732992a3396d7b2c62e33e126e2ce4d99da7dcac7e912389763",
+      "after": "68f231c8aba9038a39c710f31ae8feb391bdf80d81ea67248cdf22e63e36c598"
+    },
+    "data/phase123/drawing-review.md": {
+      "before": "4540e8c4187754d663ee8ebe3a273dcf669186fb088c0cd47b4924cfeaad2ada",
+      "after": "a6df16f027d068310d89375c92aac52ec2636e22980d1004bf5c9f2ccbb62824"
     },
     "data/reference/targeted-release.json": {
       "before": "c6c3da9f86f091b0569f307083ba8e4e4e5e50e20f133d20c60d0fb862b6b2bb",
       "after": "$manifest"
     }
   },
-  "checksum": "732528b034679791a9567f699c3affb8fb398575f4a740a46d89e7d7eaa91a05"
+  "checksum": "3eb9677e0461561f23b4536df2959050c8589ab014ef1ccd1e0d0441714f5350"
 }

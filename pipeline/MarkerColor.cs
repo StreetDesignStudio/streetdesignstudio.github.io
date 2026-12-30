@@ -16,6 +16,9 @@ foreach (string code in new[] { "OM1-2", "OM4-2" })
     // by RGB before writing, even if the DXF reader defaults to index 7.
     foreach (var item in face)
         item.Color = new Color(0, 0, 0);
+    // No DIMENSION entities are permitted here. Bind the structural header
+    // to an existing table entry instead of inheriting a dangling ISO-25.
+    source.Header.CurrentDimensionStyleName = source.DimensionStyles.First().Name;
     source.Header.Version = ACadVersion.AC1018;
     DwgWriter.Write(code + ".dwg", source);
     var reopened = DwgReader.Read(code + ".dwg");

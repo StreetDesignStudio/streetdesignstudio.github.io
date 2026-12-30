@@ -805,6 +805,8 @@ try{
         })));
         assert.deepEqual(diamondNotes,[[397,'yellow reflectors on yellow',false],[398,'yellow reflectors on black',false],
           [407,'red reflectors on red',false],[408,'red reflectors on black',false]]);
+        const panels=await project.evaluate(async()=>(await window.SDSFederalSigns('black yellow reflectors')).map(r=>r.code));
+        assert.deepEqual(panels,['OM1-2']);
         for(const code of ['OM1-2','OM4-2']){
           await input.fill(code);
           await federal.click();

@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {inspection,audit,reconcile,routeFiles}=require('./phase123.cjs');
+const {inspection,audit,reconcile,routeFiles,colors}=require('./phase123.cjs');
 const ledger=require('../data/phase123/acceptance.json');
 const changes=edit=>{
   const copy=structuredClone(ledger);
@@ -74,6 +74,34 @@ for(const edit of [
   const copy=structuredClone(route);
   edit(copy);
   assert.throws(()=>routeFiles(copy,bindings));
+}
+const palette=[['face',{colors:{panel:'#000000',legend:'#FFFF00'}}]];
+const colored=structuredClone(issued);
+colored.dwgVersion='AC1018';
+for(const space of colored.spaces)for(const e of space.graphics)Object.assign(e,{
+  colorRole:'panel', colorSource:'fixture', colorMode:'trueColor', trueColor:0,
+  resolvedRgb:'#000000', plottedColorVerified:true
+});
+const legend=colored.spaces[2].graphics[0];
+delete legend.trueColor;
+Object.assign(legend,{colorRole:'legend',colorMode:'indexed',aci:2,paletteVerified:true,resolvedRgb:'#FFFF00'});
+colors(colored,palette);
+for(const edit of [
+  (r,e)=>delete e.trueColor,
+  (r,e)=>e.trueColor=1,
+  (r,e)=>e.resolvedRgb='#FFFFFF',
+  (r,e)=>e.colorRole='other',
+  (r,e)=>e.plottedColorVerified=false,
+  r=>r.dwgVersion='AC1015',
+  r=>r.spaces[2].graphics[0].aci=7,
+  r=>r.spaces[2].graphics[0].aci=256,
+  r=>r.spaces[2].graphics[0].colorMode='byLayer',
+  r=>r.spaces[2].graphics[0].paletteVerified=false,
+  r=>r.spaces[2].graphics=[],
+]){
+  const copy=structuredClone(colored);
+  edit(copy,copy.spaces[0].graphics[0]);
+  assert.throws(()=>colors(copy,palette));
 }
 const duplicate=structuredClone(issued);
 duplicate.spaces.push({kind:'definition',name:'OTHER',graphicCount:1,
