@@ -2601,6 +2601,9 @@
     .replace(/[^a-z0-9]+/g,' ').trim();
   const compact=value=>fold(value).replaceAll(' ','');
   const expand=value=>value
+    .replace(/\b(?:wheelchair|wheel chair|handicap(?:ped)?) (?:curb cuts?|curb ramps?)\b/g,'curb ramp')
+    .replace(/\b(?:handicap(?:ped)?|wheelchair|wheel chair) ramps?\b/g,'curb ramp')
+    .replace(/\b(?:dropped curb|dropped kerb|curb cutouts?)\b/g,'curb ramp')
     .replace(/\b(?:truncated domes?|detectable warnings?|detectable warning surfaces?)\b/g,'detectable warning')
     .replace(/\b(?:stop bars?|stop lines?)\b/g,'stop line')
     .replace(/\bside walks?\b/g,'sidewalk')

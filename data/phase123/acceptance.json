@@ -256,6 +256,18 @@
           ],
           "open": 71,
           "authenticatedProduction": false
+        },
+        "inlineReview": {
+          "schedules": {
+            "WA": 107,
+            "OR": 68,
+            "TX": 214
+          },
+          "packages": {
+            "FL": 50
+          },
+          "checks": "Optional agency and type filters after broad queries. Preserve the engineering search link and clear filters after a new query or area. Keep original drawing links and warnings visible.",
+          "remaining": "Confirm interactive production results and complete issuer indexing."
         }
       },
       "shortcutReview": {
@@ -636,7 +648,9 @@
           "legacy": "AC1015 lost explicit black on HATCH 2F and LWPOLYLINE 30 in each draft.",
           "trial": "pipeline/marker_color_review.py",
           "writer": "ACadSharp 3.8.67 · AC1018",
-          "scope": "Temporary files only. Compare both readers and reject missing true color, open contours, substituted boundaries or altered geometry. Native proof still required."
+          "scope": "Temporary files only. Compare both readers and reject missing true color, open contours, substituted boundaries or altered geometry. Native proof still required.",
+          "run": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52735119719/job/163214153377",
+          "result": "Each AC1018 trial reopened with two definitions, ten LWPOLYLINE, ten HATCH, no text and explicit RGB zero on the panel fill and edge in both readers. Native and rights approval pending. Legacy AC1015 remains quarantined."
         }
       }
     },

@@ -2233,7 +2233,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=9515fd0999f5';
+      script.src='/js/issuer-drawings.js?v=256e30b73140';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2326,6 +2326,92 @@
       };
     }
     let epoch=0,timer,hits=[],shown=0;
+    const filters=node('div');filters.className='df-tools';filters.hidden=true;
+    const makeFilter=(label,key)=>{
+      const field=node('select');
+      field.setAttribute('aria-label',label);
+      field.dataset.filter=key;
+      field.style.cssText='max-width:100%;min-width:0;width:auto;flex:1 1 175px;color:#173837;background:#fff;border:1px solid #799f98;padding:8px;border-radius:6px;font:inherit;font-size:16px';
+      filters.append(field);
+      return field;
+    };
+    const agency=makeFilter('Filter results by agency','agency');
+    const kind=makeFilter('Filter results by type','type');
+    results.before(filters);
+    const persist=path==='/engineering/';
+    const start=persist?new URL(location.href).searchParams:null;
+    let requestedAgency=start?.get('detailAgency')||'',requestedKind=start?.get('detailType')||'';
+    function rememberFilters(){
+      if(!persist)return;
+      const url=new URL(location.href);
+      for(const [key,value] of [['detailAgency',agency.value],['detailType',kind.value]]){
+        if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
+      }
+      history.replaceState(history.state,'',url);
+    }
+    function options(field,rows,key,label,selected){
+      const counts=new Map();
+      for(const {row:{r}} of rows)if(r[key])counts.set(r[key],(counts.get(r[key])||0)+1);
+      field.replaceChildren(new Option(label+' ('+rows.length+')',''));
+      for(const [name,n] of [...counts].sort(([a],[b])=>a.localeCompare(b)))field.add(new Option(name+' ('+n+')',name));
+      field.value=counts.size>1&&counts.has(selected)?selected:'';
+      field.hidden=counts.size<=1;
+    }
+    function refine(reply){
+      const all=reply.hits;
+      const redraw=()=>{
+        const subset=all.filter(({row:{r}})=>!agency.value||r.agency===agency.value);
+        options(kind,subset,'category','All types',kind.value||requestedKind);
+        requestedKind='';
+        hits=subset.filter(({row:{r}})=>!kind.value||r.category===kind.value);
+        filters.hidden=all.length<=10||(kind.hidden&&agency.hidden);
+        results.replaceChildren();shown=0;
+        status.textContent=all.length?((agency.value||kind.value)?hits.length+' of '+all.length:all.length)+' matching '+(all.length===1?'record':'records')+' · Open a title to see the source.':
+          'No matching detail. Try a shorter phrase or the drawing number.';
+        if(reply.notice)status.textContent+=' '+reply.notice;
+        if(reply.missing.length)status.textContent+=' Index unavailable for '+reply.missing.join(', ')+'.';
+        rememberFilters();render();
+      };
+      options(agency,all,'agency','All agencies',all.length>10?requestedAgency:'');
+      requestedAgency='';
+      if(all.length<=10)requestedKind='';
+      agency.onchange=()=>{kind.value='';redraw()};
+      kind.onchange=redraw;
+      redraw();
+    }
+    function inspectResult(item,r){
+      if(!r.schedule&&!r.archive?.pdfs)return;
+      const panel=node('details');
+      panel.style.cssText='min-width:0;max-width:100%';
+      const summary=node('summary',r.schedule?'Show drawing dimensions':'Find the PDF in the ZIP');
+      summary.style.cssText='cursor:pointer;font-weight:650;color:#06584f';
+      panel.append(summary);
+      if(r.schedule){
+        for(const table of r.schedule.tables){
+          const frame=node('div');frame.tabIndex=0;frame.style.overflowX='auto';
+          const grid=node('table');
+          grid.setAttribute('aria-label',r.code+' drawing dimensions');
+          const header=grid.createTHead().insertRow();
+          for(const name of table.columns){const th=node('th',name);th.scope='col';header.append(th)}
+          const body=grid.createTBody();
+          for(const values of table.values){
+            const tr=body.insertRow();
+            for(const value of values){const cell=tr.insertCell();cell.textContent=value;cell.style.cssText='white-space:nowrap;padding:4px 8px;border-bottom:1px solid #bfd4ce'}
+          }
+          frame.append(grid);panel.append(frame);
+        }
+        for(const note of [...r.schedule.notes,...r.schedule.colors])if(note)panel.append(node('div',note));
+        panel.append(node('small','Compare lettered dimensions with the original before use.'));
+      }else{
+        for(const pdf of r.archive.pdfs){
+          panel.append(node('p',pdf.path));
+          if(pdf.callout)panel.append(node('div','PDF labels · '+pdf.callout));
+        }
+        panel.append(node('small','Folder names can differ from the drawing. Verify the original.'));
+      }
+      item.append(panel);
+    }
+
     function button(parent,label,fn){
       const b=node('button',label);b.type='button';b.onclick=fn;parent.append(b);return b;
     }
@@ -2351,13 +2437,14 @@
       const end=Math.min(shown+10,hits.length);
       for(;shown<end;shown++){
         const {r,area,warning,inactive,source,codes,codeKeys}=hits[shown].row;
-        const item=node('div');item.className='df-result';item.dataset.area=area;
+        const item=node('div');item.className='df-result';item.style.gridTemplateColumns='minmax(0,1fr)';item.dataset.area=area;
         const label=[r.code,r.title].filter(Boolean).join(' · ');
         const meta=node('div',[r.agency,projectData.names[area],r.category,r.edition,
           r.sheet,r.page?'PDF p. '+r.page:''].filter(Boolean).join(' · '));meta.className='df-meta';
         const primary=source?link(label,source):node('strong',label);primary.className='df-main';
         item.append(meta,primary);
         if(r.detail)item.append(node('div',r.detail));
+        inspectResult(item,r);
         if(warning||inactive){const alert=node('div',warning||'Historical record. Confirm the applicable revision.');alert.className='df-note';item.append(alert)}
         const links=node('div');links.className='df-tools';
         if(r.sourceUrl&&r.sourceUrl!==source&&/^https:\/\//.test(r.sourceUrl))links.append(link('Agency index',r.sourceUrl));
@@ -2377,7 +2464,8 @@
     function update(){
       const id=++epoch,term=q.value.trim(),area=state.value;
       baseline.replaceChildren();suggest(area);clearTimeout(timer);more.hidden=true;results.replaceChildren();actions.replaceChildren();status.textContent='';
-      hits=[];shown=0;
+      hits=[];shown=0;filters.hidden=true;agency.replaceChildren();kind.replaceChildren();
+      if(id>1||!term){requestedAgency=requestedKind='';rememberFilters()}
       if(!term)return;
       const compare=button(actions,'Check federal signs',async()=>{
         compare.disabled=true;
@@ -2431,15 +2519,8 @@
           if(id!==epoch)return;
           const reply=await window.SDSFindDetails(projectData,area,term);
           if(id!==epoch)return;
-          hits=reply.hits;
-          status.textContent=hits.length?hits.length+' matching '+(hits.length===1?'record':'records')+' · Open a title to see the source.':
-            'No matching detail. Try a shorter phrase or the drawing number.';
-          if(reply.notice)status.textContent+=' '+reply.notice;
-          if(reply.missing.length){
-            status.textContent+=' Index unavailable for '+reply.missing.join(', ')+'.';
-            button(actions,'Retry missing sources',update);
-          }
-          render();
+          if(reply.missing.length)button(actions,'Retry missing sources',update);
+          refine(reply);
         }catch{
           if(id!==epoch)return;
           status.textContent='Could not load the drawing index.';
