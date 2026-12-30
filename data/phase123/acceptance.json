@@ -184,10 +184,10 @@
             }
           },
           "UT": {
-            "rows": 597,
-            "primaryUrls": 568,
+            "rows": 601,
+            "primaryUrls": 570,
             "missing": 0,
-            "warnings": 555,
+            "warnings": 559,
             "plans": 0,
             "signs": 555,
             "query": "bus stops",
@@ -1121,6 +1121,110 @@
         "listingDateDifferences": 34,
         "nonSgnExtensions": 2,
         "remaining": "Verify applicability, current replacements, symbols, sizes, series and artwork on each sheet. No archive file or geometry match inferred."
+      },
+      "manualComparison": {
+        "source": "https://drive.google.com/file/d/1JyNnvMXo5LgvhvSltSOh5miCxD84PSdJ/view?usp=sharing",
+        "edition": "December 2011",
+        "rule": "https://adminrules.utah.gov/Rule/2122/51/2117/920-1",
+        "columns": [
+          "code",
+          "indexPage",
+          "section",
+          "printedPage",
+          "description",
+          "supplementPage"
+        ],
+        "rows": [
+          [
+            "WS16-1aP",
+            10,
+            "2C.60r",
+            133,
+            "Share the Road plaques. Compare the MOTORISTS GIVE 3 FT legend.",
+            566
+          ],
+          [
+            "DS6-5",
+            12,
+            "2D.55r",
+            179,
+            "Scenic byway.",
+            53
+          ],
+          [
+            "DS6-6",
+            12,
+            "2D.55r",
+            179,
+            "Scenic backway.",
+            56
+          ],
+          [
+            "DS6-7P",
+            12,
+            "2D.55r",
+            179,
+            "Scenic byways. Keep the P suffix. Do not select DS6-7.",
+            null
+          ],
+          [
+            "DS5-1a",
+            14,
+            "2I.04r",
+            306,
+            "Rest stop signing. No equivalence established with DS5-17, DS5-17a or DS5-18.",
+            null
+          ],
+          [
+            "DS5-1b",
+            14,
+            "2I.04r",
+            306,
+            "Rest stop signing. No equivalence established with DS5-17, DS5-17a or DS5-18.",
+            null
+          ],
+          [
+            "DS5-2a",
+            14,
+            "2I.04r",
+            306,
+            "Rest stop signing. No equivalence established with DS5-17, DS5-17a or DS5-18.",
+            null
+          ],
+          [
+            "SS5-1a",
+            24,
+            "7B.15r",
+            737,
+            "Overhead school speed limit assembly with beacons.",
+            530
+          ],
+          [
+            "SS1-2",
+            24,
+            "7B.23n",
+            742,
+            "School bus loading zone · symbol. Figure 7 D-2n indexed on PDF p. 38.",
+            526
+          ],
+          [
+            "SS1-3",
+            24,
+            "7B.23n",
+            742,
+            "School bus loading zone · words. Figure 7 D-2n indexed on PDF p. 38.",
+            527
+          ],
+          [
+            "RS1-6b",
+            24,
+            "7B.24n",
+            742,
+            "School crossing assembly · two signs back-to-back. Figure 7 D-1n indexed on PDF p. 38.",
+            444
+          ]
+        ],
+        "remaining": "Confirm revised section through June 2015 and any later amendments. Missing sheets remain unresolved."
       }
     },
     "UT05": {

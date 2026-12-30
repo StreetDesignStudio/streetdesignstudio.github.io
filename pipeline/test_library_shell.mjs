@@ -820,6 +820,18 @@ try{
   const florida=await project.innerText('#issuerMatches');
   for(const s of ['Straight Arrow','Left Arrow','Right Arrow','Left Turn','Right Turn'])assert(florida.includes(s));
   await project.goto('https://sds.test/engineering/?check=UT04');
+  await project.fill('#plan','RS1-6b, SS1-2, SS1-3');
+  await project.click('#resolveIssuer');
+  await project.locator('#issuerMatches a[href$="#page=444"]').first().waitFor();
+  assert.match(await project.innerText('#issuerMatches'),/two signs back-to-back/);
+  for(const p of [526,527])assert.equal(await project.locator('#issuerMatches a[href$="#page='+p+'"]').count(),1);
+  assert.equal(await project.locator('#issuerMatches a[href$="#page=24"]').count(),3);
+  await project.fill('#plan','DS6-7P, DS5-1a, DS5-1b, DS5-2a');
+  await project.click('#resolveIssuer');
+  await project.locator('#issuerMatches a[href$="#page=12"]').first().waitFor();
+  assert.equal(await project.locator('#issuerMatches a[href$="#page=14"]').count(),3);
+  assert.equal(await project.locator('#issuerMatches a[href*="/signs/cad/"]').count(),0);
+  assert.equal(await project.locator('#issuerMatches a[href$="#page=59"]').count(),0);
   await project.fill('#plan','2 EA MS1-5-12b | DS10-6');
   await project.click('#resolveIssuer');
   await project.locator('#issuerMatches a[href$="#page=322"]').first().waitFor();

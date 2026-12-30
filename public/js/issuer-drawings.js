@@ -1114,6 +1114,39 @@
   }
   // Page 2 explains Utah-specific replacements. This edition does not establish
   // the governing date for a project or permission to redistribute artwork.
+  // December 2011 Utah MUTCD contents. The 2015 revisions require separate review.
+  const utahSections=[["WS16-1aP",10,"2C.60r",133,"Share the Road plaques. Compare the MOTORISTS GIVE 3 FT legend.",566],
+    ["DS6-5",12,"2D.55r",179,"Scenic byway.",53],
+    ["DS6-6",12,"2D.55r",179,"Scenic backway.",56],
+    ["DS6-7P",12,"2D.55r",179,"Scenic byways. Keep the P suffix. Do not select DS6-7.",null],
+    ["DS5-1a",14,"2I.04r",306,"Rest stop signing. No equivalence established with DS5-17, DS5-17a or DS5-18.",null],
+    ["DS5-1b",14,"2I.04r",306,"Rest stop signing. No equivalence established with DS5-17, DS5-17a or DS5-18.",null],
+    ["DS5-2a",14,"2I.04r",306,"Rest stop signing. No equivalence established with DS5-17, DS5-17a or DS5-18.",null],
+    ["SS5-1a",24,"7B.15r",737,"Overhead school speed limit assembly with beacons.",530],
+    ["SS1-2",24,"7B.23n",742,"School bus loading zone · symbol. Figure 7 D-2n indexed on PDF p. 38.",526],
+    ["SS1-3",24,"7B.23n",742,"School bus loading zone · words. Figure 7 D-2n indexed on PDF p. 38.",527],
+    ["RS1-6b",24,"7B.24n",742,"School crossing assembly · two signs back-to-back. Figure 7 D-1n indexed on PDF p. 38.",444]];
+  function withUtahManual(drawings){
+    for(const [code,index,section,printed,description,target] of utahSections){
+      const manual='https://drive.google.com/file/d/1JyNnvMXo5LgvhvSltSOh5miCxD84PSdJ/view?usp=sharing#page='+index;
+      const citation='Utah MUTCD · December 2011 index p. '+index+' · §'+section+' · printed p. '+printed+'. '+description;
+      const matches=drawings.filter(r=>r.code===code);
+      if(target===null){
+        if(matches.length)throw Error('Review new Utah sheet '+code);
+        drawings.push({agency:'UDOT',category:'Manual index',title:description.split('.')[0],code,
+          page:index,edition:'December 2011',url:manual,detail:citation,
+          warning:'No exact drawing in the indexed supplement. Check the revised manual. No substitute.'});
+      }else{
+        const [drawing]=matches;
+        if(matches.length!==1||drawing.page!==target||!drawing.listing.codeInText)throw Error('Check Utah code '+code);
+        drawing.manual=manual;
+        drawing.sourceLinks=[{label:'Utah MUTCD index',url:manual}];
+        drawing.detail=citation+' '+drawing.detail;
+        drawing.warning='Check the 2015 revisions. '+drawing.warning;
+      }
+    }
+    return drawings;
+  }
   async function utahDrawings(){
     const book=await read('utah-sign-sheets.json');
     return book.rows.map(([code,title,index,page,pdfDate,listingPage,listed,ext,seen,
@@ -1196,7 +1229,7 @@
       const {sheets,texas,moas,itd}=await read('issuer-sheets.json');
       const local=sheets[area]||[];
       if(area==='FL')return local.concat(tampaCallouts(),await floridaSigns());
-      if(area==='UT')return local.concat(await utahDrawings());
+      if(area==='UT')return local.concat(withUtahManual(await utahDrawings()));
       if(area==='DC')return districtSigns(local).concat(await dcInventory());
       if(area==='AZ')return local.concat(moas.flatMap(group=>group.rows.map(([code,title,date,pdf,variants,cadSource])=>({
         agency:'ADOT',category:date?'Sign drawing':'Provision',code,title,variants,cadSource,
@@ -1892,9 +1925,10 @@
         card.append(audit);
       }
       if(r.packageUrl)card.append(' · ',link('FDOT package (ZIP)',r.packageUrl));
+      if(r.manual)card.append(' · ',link('Utah MUTCD index',r.manual));
       if(r.chapter)card.append(' · ',link(r.agency==='ODOT'?'Dimension table':'Fabrication chapter',r.chapter));
       if(r.sourceUrl&&r.sourceUrl!==r.url)card.append(' · ',link('Parent publication',r.sourceUrl));
-      if(r.code && r.category!=='Revision history' && r.category!=='Reference' && (sheetCodes(r).length===1 || sheetCodes(r).some(c=>norm(c)===norm(code.value)) || r.variants?.length)){
+      if(r.code && r.category!=='Manual index' && r.category!=='Revision history' && r.category!=='Reference' && (sheetCodes(r).length===1 || sheetCodes(r).some(c=>norm(c)===norm(code.value)) || r.variants?.length)){
         const current=location.pathname;
         for(const [path,label] of [['/search/','Search'],['/signs/','Signs'],['/signs/cad/','Sign CAD'],['/cad/tool-palettes/','Palettes']]){
         if(current===path)continue;
@@ -2069,7 +2103,7 @@
         if(!index.has(c))index.set(c,[]);
         index.get(c).push({agency:r.agency,code:r.code,title:r.title,category:r.category,
           drawingDate:r.drawingDate,panelScaleApprox:r.panelScaleApprox,changeDate:r.changeDate,previousCode:r.previousCode,superseded:r.superseded,sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,schedule:r.schedule,
-          archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
+          archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
       }
     }
     const offline=area==='DC'&&!records.some(r=>r.liveOnly);
@@ -2081,7 +2115,7 @@
         const matches=index.get(key(input))||[];
         const sizeReview=annotated?planSize(note,matches):'';
         return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
-          disposition:matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
+          disposition:matches.some(r=>r.category==='Manual index')?'Manual only · missing drawing':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
           exportApproved:false};
       });
     });

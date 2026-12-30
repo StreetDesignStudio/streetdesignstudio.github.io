@@ -1,0 +1,38 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=b9bba1eb42fa",
+    "after": "/js/issuer-drawings.js?v=0aac207b8eed",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "r.category!=='Operator guidance'",
+    "after": "r.category!=='Operator guidance'&&r.category!=='Manual index'",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "      (r.original&&/^https:",
+    "after": "      (r.manual?' '+href(r.manual,'Utah MUTCD index'):'')+\n      (r.original&&/^https:",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "UT:'DS10-6'",
+    "after": "UT:'RS1-6b'",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  if(s==='DC'){\n   const [stop]",
+    "after": "  if(s==='UT'){\n   const face=issuer.matches.find(r=>r.page===444);\n   const [missing]=await window.SDSIssuerLookup(s,['DS6-7P'],library);\n   ok(face?.code==='RS1-6b'&&face.listing.codeInText&&face.manual.endsWith('#page=24')&&\n      face.detail.includes('7B.24n')&&face.detail.includes('two signs back-to-back')&&\n      missing.matches.length===1&&missing.matches[0].category==='Manual index'&&!missing.exportApproved&&!issuer.exportApproved,\n      'Verify the school assembly and missing P suffix');\n   note({singleSign:face.source,assemblyIndex:face.manual,missing:missing.matches,remaining:'Read the revised section and check the applicable edition before selecting artwork.'});\n  }\n  if(s==='DC'){\n   const [stop]",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "const signNote={TX:",
+    "after": "const signNote={UT:'RS1-6b is a single school crossing sign. The 2011 manual index describes a pair. Verify the revised section and the installation before use.',TX:",
+    "expectedCount": 1
+  }
+]

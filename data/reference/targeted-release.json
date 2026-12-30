@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "03f7a3a88cadd437f1d147fbfaf67fb37906ef32",
-  "purpose": "Find Metrobus flags and DDOT regulatory signs by name and verify original pages independently.",
+  "baseline_commit": "4c94f71149991792ee6ec002865f92bda768ca6b",
+  "purpose": "Compare Utah sign codes against manual sections and hold missing variants.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,46 +13,46 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/district-sign-patches.json"
+      "source": "data/reference/utah-manual-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "2437f4958a3212447320951b4428d2f84a4c56991062e94b25650f8a59af6542",
-      "after": "b9bba1eb42fa4347e80428bbdba90e36a9eaadddeab5a9f4fe9aabca7d41ef8b"
+      "before": "b9bba1eb42fa4347e80428bbdba90e36a9eaadddeab5a9f4fe9aabca7d41ef8b",
+      "after": "0aac207b8eeda9c3f3cd300f31c178c52cf921855d4d11f7998f8e3d40bb92ea"
     },
     "public/js/library.js": {
-      "before": "3f205e9a0c2a1fde5fb60d4110f3f77637354230197dd309ca177b9719e7e0b2",
-      "after": "cffd78c32dbe6301d09afb7de031fb715693e909ee116fa74e9578c0b3e48ab6"
+      "before": "cffd78c32dbe6301d09afb7de031fb715693e909ee116fa74e9578c0b3e48ab6",
+      "after": "c39b0d02ccbe5406dc4d542aacb97aecbf8ea20029ca759167717e90bf4832cb"
     },
     "public/engineering/index.html": {
-      "before": "a24de3706a18072a79fabecd5af7dfc595223a62a13ef7e62b426733d4a77617",
-      "after": "6675fbc85f605a881a2663b2b45112b8254cbe2be77745d0004189af380c4ed2"
+      "before": "6675fbc85f605a881a2663b2b45112b8254cbe2be77745d0004189af380c4ed2",
+      "after": "3ff17d05556c5b0c445cfb8c010828b44ee4dd27baf5076bf3f0bd5b443a3616"
     },
-    "data/reference/district-sign-patches.json": {
+    "data/reference/utah-manual-patches.json": {
       "before": null,
-      "after": "cd9b649e158693a8731c46aa9e50ad76bc0058892b3c068e6f2bcc186dc949ff"
+      "after": "2d6dfa429f7eb5171aca64466024989c01e7793c119c0cc7e49cf0d86dfeba00"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "54fcce12f5c221eeaf8b1a428edc726df51406ac46b01e02f4dd906e1b99fb23",
-      "after": "4b3224137ead58432bfe2bcafdd8fb6cd07aa7c98febba814027bb3265b76174"
+      "before": "4b3224137ead58432bfe2bcafdd8fb6cd07aa7c98febba814027bb3265b76174",
+      "after": "1c981db5696710748b72ba21ba55c6307064e2cdef399954af2db5929b19e612"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "abaa5d5f92a9955a822571fd038993a0ce73fb0b6d3e220f9e4998e754040e42",
-      "after": "ce555e9f13c9b0f1074a0d31bafbe92cc58ab7a7ddc5e21ebd54bbea769557ce"
+      "before": "ce555e9f13c9b0f1074a0d31bafbe92cc58ab7a7ddc5e21ebd54bbea769557ce",
+      "after": "65caefecef11ff0d094a34e5407522e78572062f95385b6f038e32b5f6e87d40"
     },
-    "pipeline/district_review.py": {
+    "pipeline/utah_review.py": {
       "before": null,
-      "after": "1b33ede45f28521baa039bd1cfbed845b194b62278dc0dc4bff8c82b94e658f5"
+      "after": "ef6155c46a755ece1e388985d83ab01711900198c3ab8dd46e400e40c531f12a"
     },
     "data/phase123/acceptance.json": {
-      "before": "6302464547717628e18b62c4454c54f875b141e8fd05eec20e67b0eab4e8f27d",
-      "after": "e008bed12038a0578fbd481f775f62928f3dc5990c25e49962598b6a3154f81a"
+      "before": "e008bed12038a0578fbd481f775f62928f3dc5990c25e49962598b6a3154f81a",
+      "after": "bdcbabc715a9d04a4d66cf9d979104fef754fcbf5a287305ed3de0b61e6feee3"
     },
     "data/reference/targeted-release.json": {
-      "before": "d0d85d0a4d19730f2bb02619b7804681e3ae0e50730e06f1dd7b451d69ccffac",
+      "before": "c10ff9f25b984a2f19fea93c8f64184ec54d3aa0f7f90dec65f486f171a17e19",
       "after": "$manifest"
     }
   },
-  "checksum": "b16a5a383c997d224da3b839d15f49d60bd2c53e2bafbc3f4b3c9602fb7278a3"
+  "checksum": "01c017c523cdfd072d98e8e57316c1ed08fd480c71ae57f91a364c6fe83a2f40"
 }

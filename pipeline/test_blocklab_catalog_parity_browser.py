@@ -983,6 +983,8 @@ def run(base, chrome, check_every_geometry=False):
                     check_el_prado(browser, base)
                     from district_review import check_district
                     check_district(browser)
+                    from utah_review import check_utah_originals
+                    check_utah_originals(browser)
                     check_dc_dictionary(page)
                     review_itd()
                     measure_source()
