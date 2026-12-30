@@ -2867,14 +2867,15 @@
         const selected=variants.find(([name])=>name.toUpperCase()===exact);
         const same=!!selected||code.toUpperCase()===exact||(group===6&&code.replace(/ DISC$/,'').toUpperCase()===exact);
         if(designation&&!same)continue;
-        const terms=new Set(expand(fold([code,title,index.groups[group],'sign'].join(' '))).split(' '));
+        const terms=new Set(expand(fold([code,title,index.groups[group],'sign',group!==6&&code.startsWith('OM')?(index.callouts[code]||'').split(' CAD held.')[0]:''].join(' '))).split(' '));
         if(!same&&(!tokens.length||!tokens.every(t=>terms.has(t))))continue;
         const discontinued=group===6;
         const key=group===0&&release==='6.0'?'regulatory6':String(Number(release));
         const pdf=discontinued?null:index.releases[key];
         const pages=discontinued?[]:code==='R10-20aP'?index.byTitle[title]||[]:index.destinations[key]?.[code]||[];
         const callout=discontinued?'':code==='R10-20aP'&&title.startsWith('MON')?
-          'Hold · size conflict. SHS sheet 2-347-2 gives 24 × 18 in. MUTCD Table 2B-1 gives 24 × 24 in for three lines.':index.callouts[code]||'';
+          'Hold · size conflict. SHS sheet 2-347-2 gives 24 × 18 in. MUTCD Table 2B-1 gives 24 × 24 in for three lines.':(index.callouts[code]||'').replace(' CAD held. The DWG conversion loses explicit black.','')+
+          (['OM1-2','OM4-2'].includes(code)?' CAD hold · the AC1015 conversion loses explicit black on the panel fill and edge. Automatic foreground color can plot differently. Check both entities in the native host.':'');
         const description=index.markerNotes.pages[code];
         const dimensionGuide=description?index.markerNotes.url+'#page='+description:null;
         const layouts=selected?[selected]:variants.length?variants:[[code,null]];

@@ -98,12 +98,50 @@ function reconcile(report,designs){
   assert.equal(report.mtextCount,fonts,'MTEXT count');
   assert.equal(report.definitionCount,definitions.size,'definition count');
 }
+// Compare each graphic with its design role. ACI 7 without an explicit
+// override follows the display background and cannot certify black or white.
+function colors(report,designs){
+  assert(/^AC10\d{2}$/.test(report.dwgVersion),'missing drawing version');
+  const roles=new Map();
+  for(const [face,design] of designs){
+    const table=design.colors;
+    assert(table && typeof table==='object' && !Array.isArray(table),'color table');
+    const entries=Object.entries(table);
+    assert(entries.length,'missing colors');
+    for(const [name,rgb] of entries){
+      assert(name.trim()===name && name.length && typeof rgb==='string' && /^#[0-9A-F]{6}$/.test(rgb),'normalized color');
+      roles.set(JSON.stringify([face,name]),{rgb,used:false});
+    }
+  }
+  for(const s of report.spaces)for(const e of s.graphics){
+    words(e,'colorRole colorSource');
+    const role=roles.get(JSON.stringify([e.faceId,e.colorRole]));
+    assert(role,'unknown color role');
+    assert.equal(e.resolvedRgb,role.rgb,'wrong resolved color');
+    if(e.colorMode==='trueColor'){
+      assert(Number.isInteger(e.trueColor),'missing true color');
+      assert.equal(e.trueColor,parseInt(role.rgb.slice(1),16),'wrong true color');
+      assert(Number(report.dwgVersion.slice(2))>=1018,'unsupported true color');
+    }else{
+      assert.equal(e.colorMode,'indexed','unresolved color');
+      assert(Number.isInteger(e.aci)&&e.aci>=1&&e.aci<=255&&e.aci!==7,'automatic color');
+      assert.equal(e.trueColor,undefined,'indexed override');
+      passed(e,'paletteVerified');
+    }
+    passed(e,'plottedColorVerified');
+    role.used=true;
+  }
+  for(const r of roles.values())assert(r.used,'missing artwork color');
+}
 function drawing(d,faces,designs){
-  assert(d.path.endsWith('.dwg') && /^AC10\d\d/.test(file(d).toString('ascii',0,6)),d.path);
+  const version=file(d).toString('ascii',0,6);
+  assert(d.path.endsWith('.dwg') && /^AC10\d\d/.test(version),d.path);
   const report=JSON.parse(file(d.report));
   assert.equal(report.dwgSha256,d.sha256);
   exact(report.faceIds,faces);
+  assert.equal(report.dwgVersion,version);
   inspection(report);
+  colors(report,faces.map(id=>[id,designs.get(id)]));
   reconcile(report,faces.map(id=>[id,designs.get(id)]));
   file(report.nativeLog); file(report.plotOverlay);
 }
@@ -183,7 +221,7 @@ function audit(m){
   if(m.complete)assert.equal(gaps.length,0,'premature completion');
   return gaps;
 }
-module.exports={audit,inspection,reconcile,routeFiles};
+module.exports={audit,inspection,reconcile,routeFiles,colors};
 if(require.main===module){
   const gaps=audit(require('../data/phase123/acceptance.json'));
   const summary='SDS Phase 1–3 engineering acceptance '+(gaps.length?'OPEN — missing evidence for '+gaps.join(', '):'PASS');

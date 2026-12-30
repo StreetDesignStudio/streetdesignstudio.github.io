@@ -631,7 +631,13 @@
           177
         ],
         "test": "pipeline/marker_review.py",
-        "status": "Transient geometry checks. OM1-2 and OM4-2 quarantined for AC1015 loss of explicit black. Require a true-color-capable writer and an independent native overlay. No file cleared."
+        "status": "Transient geometry checks. OM1-2 and OM4-2 quarantined for AC1015 loss of explicit black. Require a true-color-capable writer and an independent native overlay. No file cleared.",
+        "colorReview": {
+          "legacy": "AC1015 lost explicit black on HATCH 2F and LWPOLYLINE 30 in each draft.",
+          "trial": "pipeline/marker_color_review.py",
+          "writer": "ACadSharp 3.8.67 · AC1018",
+          "scope": "Temporary files only. Compare both readers and reject missing true color, open contours, substituted boundaries or altered geometry. Native proof still required."
+        }
       }
     },
     "SITE13": {
