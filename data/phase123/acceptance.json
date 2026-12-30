@@ -346,6 +346,12 @@
         "test": "pipeline/test_library_shell.mjs",
         "gate": "pipeline/phase123.cjs",
         "remaining": "Compare actual resolved canonical files for each issuer, variant, size and alias across all nine routes. Plan text matches alone cannot clear CAD."
+      },
+      "geometryScreen": {
+        "source": "pipeline/sign_geometry_review.py",
+        "scope": "Group candidate outline and paint matches after one common translation and scale. Preserve orientation, dimensions, curves and draw order. No use of identifiers to decide shape equality.",
+        "remaining": "Inspect issuer artwork, symbols, legend metrics, design exceptions, dates, units, CAD and rights before sharing any block.",
+        "approvedAliases": 0
       }
     },
     "SITE12": {

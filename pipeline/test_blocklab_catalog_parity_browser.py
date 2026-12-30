@@ -788,6 +788,9 @@ def inspect_sign_packs(context, base, records, expected):
     with zipfile.ZipFile(correction) as package:
         overlay = {Path(name).stem: package.read(name) for name in spec['members']
                    if name.startswith('dwg/') and name.endswith('.dwg')}
+    from sign_geometry_review import candidate, regression, report
+    regression()
+    groups = []
     files, errors = {}, []
     with zipfile.ZipFile(root / 'sign-cells.zip') as cells, zipfile.ZipFile(io.BytesIO(data)) as extra:
         for name in cells.namelist():
@@ -816,6 +819,7 @@ def inspect_sign_packs(context, base, records, expected):
                     assert digest(raw) == row['sha256'], 'Stored digest differs from published sign'
                     doc, _ = decode_dwg(page, raw)
                     actual = screen_entities(doc, row, compact=True)
+                    groups.append((identity, candidate(doc, row)))
                     if actual != reports.get(identity):
                         print('SIGN_FILE', json.dumps(actual, separators=(',', ':'), sort_keys=True))
                         raise AssertionError('Decoded screen changed. Review before publication.')
@@ -824,6 +828,7 @@ def inspect_sign_packs(context, base, records, expected):
                     print('DECODE_FAILED', json.dumps([identity, row['sha256'], type(exc).__name__]))
         finally:
             page.close()
+    report(groups)
     print('TOTAL_DECODED', len(signs) - len(errors), 'OF', len(signs))
     assert not errors, errors[:10]
 

@@ -337,6 +337,7 @@
         add('p','Entities · '+list(types));
         add('p','Unverified text styles · '+list(fonts));
         add('p','Independent insertion, save, reopen and plot checks are outstanding.');
+        add('p',window.SDSReviewScope(key));
         add('small','SHA-256 · '+hash);
       }catch{
         if(request===sequence)status.textContent='Could not verify this exact file. Download stays on hold. Close and retry.';
@@ -2225,7 +2226,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=904a687f7cfc';
+      script.src='/js/issuer-drawings.js?v=a8e0f098fe6a';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);

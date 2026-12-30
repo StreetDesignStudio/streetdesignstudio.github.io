@@ -2231,6 +2231,7 @@
     box.ontoggle=()=>refresh(true);refresh(true);
     return refresh;
   }
+  window.SDSReviewScope=()=> 'The face comparison excludes the external legend caption. Matching outlines still require verification of text, colors, symbols, published sizes and local exceptions.';
   let inspections;
   window.SDSSignInspection=async(file,id)=>{
     if(!inspections)inspections=Promise.all([read('sign-companion-holds.json'),
