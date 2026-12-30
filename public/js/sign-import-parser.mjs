@@ -70,7 +70,7 @@ function resolve(raw,catalog) {
   let choices=[...(catalog.exact.get(key)?.values()||[])];
   const numberedMod=key.match(/^(.*\(MOD\))\((\d+)\)$/);
   const proxy=!choices.length && numberedMod && catalog.exact.has(numberedMod[1]);
-  if(proxy)choices=[...catalog.exact.get(numberedMod[1]).values()];
+  // A numbered modification has its own identity. Never attach the parent drawing.
   const base=baseCode(key), related=[...(catalog.families.get(base)?.values()||[])];
   const bare=base===key;
   // Unqualified speed and directional families cannot choose a sign legend from its code alone.
@@ -84,9 +84,8 @@ function resolve(raw,catalog) {
   const coded=Boolean(base)||/^41-\d{4}/.test(key);
   const rank=r=> (designation(r.code)===key?8:0)+(r.variant==='Issued layout'?4:0)+(r.sizeLabel&&r.sizeLabel!=='Size unknown'?2:0);
   choices.sort((a,b)=>rank(b)-rank(a)||a.id.localeCompare(b.id));
-  if(/^R2-1\(\d+\)$/.test(key)&&exact)choices=choices.slice(0,1);
-  const status=choices.length===1&&exact&&coded?'matched':choices.length?'ambiguous':'unmatched';
-  return {raw,key,status,count:1,choices,proxy:Boolean(proxy),selected:(exact||proxy)&&coded&&!(bare&&/^(?:R2-1|W13-1P?)$/.test(key))?choices[0].id:''};
+  const status=choices.length===1&&exact&&coded&&!(bare&&conditional)?'matched':choices.length?'ambiguous':'unmatched';
+  return {raw,key,status,count:1,choices,proxy:Boolean(proxy),selected:status==='matched'?choices[0].id:''};
 }
 export function scanLines(lines,catalog) {
   const rows=new Map();
@@ -102,10 +101,11 @@ export function scanLines(lines,catalog) {
       candidate.status='ambiguous';candidate.selected='';
     }
     const seen=rows.get(candidate.key);
-    if(seen)seen.count++;
+    if(seen){seen.count++;if(candidate.status!=='matched'){seen.selected='';seen.status=candidate.status;}}
     else rows.set(candidate.key,{...candidate,evidence:evidence.trim().slice(0,240)});
   }
   for(const original of lines) {
+    if(catalog.exact.has(designation(original))&&!/^[a-z]+$/i.test(original.trim())){add(original,original);continue;}
     const s=original.normalize('NFKC').replace(dash,'-').replace(/(?<![A-Z0-9])1-(\d+[A-Z]?(?:\([^)]{1,12}\))*)/gi,(raw,tail)=>catalog.exact.has(designation('I-'+tail))?'I-'+tail:raw)
       .replace(/\b([A-Z]{1,3}\d+)-([Il]{1,3})([a-z]?)\b/gi,(raw,head,n,suffix)=>{const guess=head+'-'+'1'.repeat(n.length)+suffix;return catalog.exact.has(designation(guess))?guess:raw;}).replace(/(?<=[A-Z])(?:[Il]{1,2})(?=-\d)/g,m=>'1'.repeat(m.length)).replace(/\b([A-Z]{1,2}\d+)-([Il])(?=\b|\()/g,'$1-1').replace(/\(M[O0]D\)/gi,'(MOD)').trim();
     if(!s)continue;
@@ -119,6 +119,10 @@ export function scanLines(lines,catalog) {
     for(const m of s.matchAll(codes)) {
       if(used.some(([a,b])=>m.index<b&&m.index+m[0].length>a))continue;
       let raw=m[0].trim();
+      if(/\(MOD(?:IFIED)?\)$/i.test(raw)){
+        const suffix=s.slice(m.index+m[0].length).match(/^\s*(?:#\s*|[- ]\s*)(\d{1,3})(?![\w.]|\s*(?:["″×]|x\s*\d|in\b))/i);
+        if(suffix)raw+='('+suffix[1]+')';
+      }
       // A CAD sign family without a dash is valid for California R26/SW24, for example.
       // A standalone sheet prefix/identifier such as S-2 is not a sign unless cataloged.
       if(/^[A-Z]+\s*-\s*\d+$/i.test(raw)&&!catalog.exact.has(designation(raw)))continue;
@@ -213,7 +217,7 @@ export function pdfLines(items,withGeometry=false) {
 
 // Return text with sheet provenance. A size must have a single neighboring
 // code and vice versa, in the same rotation and at a compatible text height.
-export function planText(items,page){
+export function planText(items,page,all=false){
   const rows=pdfLines(items,true);
   const isCode=/^(?:[A-Z]{1,5}\d*[A-Za-z]*-(?:[A-Z]+-)?\d+[A-Z]*(?:-\d+[A-Z]*)*(?:_[A-Z]{2})?|[A-Z]{1,4}\d+\(CA\))(?:\s*\([^()]+\))?$/i;
   const size=/^(\d+(?:\.\d+)?)\s*["″]\s*[x×]\s*(\d+(?:\.\d+)?)\s*["″]$/i;
@@ -227,12 +231,16 @@ export function planText(items,page){
   }
   // A stand-alone S-n on the matching sheet is commonly a page label.
   // Retain any dimensioned callout and school codes such as S1-1.
-  return signs.filter(s=>s.text!=='S-'+page||dimensions.some(d=>near(s,d))).map(sign=>{
+  const pairedLines=new Map(),consumed=new Set();
+  const codes=signs.filter(s=>s.text!=='S-'+page||dimensions.some(d=>near(s,d))).map(sign=>{
     const possible=dimensions.filter(d=>near(sign,d));
     const paired=possible.length===1&&signs.filter(s=>near(s,possible[0])).length===1;
     const label=paired?' '+possible[0].text:possible.length?' [check size]':'';
+    if(paired)consumed.add(possible[0]);
+    pairedLines.set(sign,sign.text+label);
     return 'PDF p. '+page+' · '+sign.text+label;
   });
+  return all?rows.filter(row=>!consumed.has(row)).map(row=>pairedLines.get(row)||row.text):codes;
 }
 
 export async function readPlan(file,requested,active){

@@ -2516,6 +2516,13 @@
         n>0&&!['HATCH','LWPOLYLINE','POLYLINE','MTEXT','VERTEX','SEQEND','BLOCK','ENDBLK'].includes(type));
       const warnings=[];
       if(r.state==='WA'&&file.format==='DWG'&&r.category==='Sign drawing'&&!file.sds){
+        // Full definition inventories in Actions 52802652566 / 163443853879.
+        const screened={"6b88fcce076474c96de38d12e551f1f3ae44edc0f64e745daa8e66932190b0dc":[634,137,8,37,15,81,0,0],"a35a70553ad10b0a992c2553a4de4df7a33b8eaacb04ea63d397c91054a76ad9":[533,142,10,33,32,162,0,2],"78c37d3add57c18e9a034109fa449426e6aa7852d371700f85410386bc5c7e1b":[621,137,16,48,8,165,6,0]};
+        const review=screened[file.sha256];
+        if(review){
+          const [line,arc,insert,text,fonts,open,spline,proxy]=review;
+          warnings.push('CAD hold · '+line+' LINE, '+arc+' ARC, '+insert+' INSERT, '+text+' TEXT, '+fonts+' unverified MTEXT, '+open+' open contours'+(spline?', '+spline+' SPLINE':'')+(proxy?', '+proxy+' proxy objects':'')+'. Model, layouts and definitions checked by software. Native review pending.');
+        }
         if(file.insunits===0)warnings.push('No drawing unit specified. Do not assume inches.');
         if(qa.modelRecords===0&&qa.paperRecords>0)warnings.push('Paper layout only. No model-space sign to insert.');
       }
@@ -2935,7 +2942,7 @@
   };
   // Never strip a variant to pick an available face. Keep the source line,
   // group context and all matching issuer rows for manual comparison.
-  const planCode=/[A-Z][A-Z0-9_]*(?:-[A-Z0-9_]+)*(?:\s*\([^()\r\n]{1,55}\))?(?:\/(?:LT|RT|L|R)\b)?(?:[ \t]+(?:MOD(?:IFIED)?|LEFT|RIGHT|LT|RT)\b)?/gi;
+  const planCode=/[A-Z][A-Z0-9_]*(?:[.-][A-Z0-9_]+)*(?:[ \t]*\([^()\r\n]{1,55}\)|\/(?:LT|RT|L|R)\b|[ \t]+(?:MOD(?:IFIED)?(?:[ -]+\d+)?|LEFT|RIGHT|LT|RT)\b)*/gi;
   function planParts(raw,index,key){
     if(index.has(key(raw)))return [{input:raw,note:''}];
     const parts=[];
@@ -2956,7 +2963,11 @@
       if(!found.length){parts.push({input:value,note:''});continue}
       for(const [i,item] of found.entries()){
         const note=text.slice(item.end,found[i+1]?.start).trim();
-        parts.push({input:item.code,note});
+        // Never treat a suffix or speed as ordinary prose after a base sign.
+        const mph=/^(R2-1|W13-1P?)$/i.test(item.code)&&note.match(/^(?:SPEED LIMIT\s+)?(\d{1,2})\s*M\.?P\.?H\b/i);
+        const suffix=/\(MOD(?:IFIED)?\)$/i.test(item.code)&&note.match(/^(?:[#-]\s*)?(\d{1,3})(?![\w.]|\s*(?:["″×]|x\s*\d|in\b))/i);
+        const input=suffix?item.code+'('+suffix[1]+')':mph?item.code+'('+mph[1]+')':item.code;
+        parts.push({input,note});
       }
     }
     return parts.length?parts:[{input:raw,note:''}];
@@ -2972,9 +2983,11 @@
     const count=known.filter(v=>v===printed).length;
     return 'Plan '+printed+' · '+(count?'listed size found. Verify units and variant.':'no exact listed size. Hold for review.');
   }
-  window.SDSIssuerLookup=async(area,lines,data,annotated=false)=>{
+  window.SDSIssuerLookup=async(area,lines,data,annotated=false,signHits=null)=>{
     if(!Object.hasOwn(data.names,area)||!Array.isArray(lines))throw Error('Choose a supported jurisdiction.');
-    const records=[...references(area,data),...await sheets(area)];
+    const base=[...references(area,data),...await sheets(area)];
+    // Use the actual Sign CAD sheets, including work zone uses and page anchors.
+    const records=signHits?[...base.filter(r=>!isSignRecord(r)),...signHits.map(hit=>hit.row.r)]:base;
     const index=new Map();
     const key=value=>String(value||'').trim().toUpperCase();
     for(const r of records){
@@ -2994,7 +3007,7 @@
       if(!original)return [];
       const fields=annotated?planParts(original,index,key):[{input:original,note:''}];
       return fields.map(({input,note})=>{
-        const speed=area==='WA'&&key(input).match(/^R2-1\s*\(([1-9]\d?)\)$/);
+        const speed=area==='WA'&&key(input).match(/^R2-1\s*\(([1-9]\d?)(?:\s*MPH)?\)$/);
         const matches=index.get(key(input))||[];
         const related=speed?(index.get('R2-1')||[]).filter(r=>r.page===340||r.source.endsWith('cite=468-95-045')):[];
         if(speed)return {line:i+1,area,input,original,matches:[],related,adoption:records[0],
@@ -3002,7 +3015,7 @@
           sizeReview:'No approved speed variant. '+(annotated?planSize(note,related):''),exportApproved:false};
         const sizeReview=annotated?planSize(note,matches):'';
         return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
-          disposition:matches.some(r=>r.noQuantity)?'Supporting drawing · no sign quantity':matches.some(r=>r.category==='City criteria')?'City requirements · confirm original drawing':matches.some(r=>r.category==='Index only')?'Index only · artwork held':matches.some(r=>r.sourceConflict)?'Hold · conflicting issuer links':matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
+          disposition:matches.some(r=>r.noQuantity)?'Supporting drawing · no sign quantity':matches.some(r=>r.category==='City criteria')?'City requirements · confirm original drawing':matches.some(r=>r.category==='Index only')?'Index only · artwork held':matches.some(r=>r.sourceConflict)?'Hold · conflicting issuer links':matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.every(r=>r.category==='Inventory code')&&matches.length?'Inventory label only · no sign drawing':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
           exportApproved:false};
       });
     });
@@ -3106,7 +3119,12 @@
   }
   window.SDSColoradoList=planList;
   const printedKey=v=>String(v).toLowerCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,'');
+  function isSignRecord(r){return /^Sign (drawing|specification|use|package|provision)$/.test(r.category)}
   function detailEntry(area,r,names){
+    if(r.category==='Sign specification'||/\(reference only\)/i.test(r.title)||
+       (area==='WA'&&r.agency==='City of Seattle'&&/^(601[abc]|610|61[56]|62[0-6]a?|621b|630)$/i.test(r.code))){
+      r={...r,noQuantity:true,warning:[r.warning,'Supporting or reference sheet. No separate sign quantity.'].filter(Boolean).join(' ')};
+    }
     if(area==='CO')r=planList(r);
     // Describe the exact indexed document. Do not transfer applicability to another edition.
     const review=detailNotes[r.pdf||r.url];
@@ -3313,7 +3331,7 @@
     for(const row of records){
       if(!Object.hasOwn(row,'asset'))row.asset=issuerAsset(row.r);
     }
-    const selected=signsOnly?records.filter(({r})=>/^Sign (drawing|specification|use|package|provision)$/.test(r.category)):records;
+    const selected=signsOnly?records.filter(({r})=>isSignRecord(r)):records;
     const hits=signsOnly&&!value.trim()?selected.map(row=>({row,score:0})):detailMatches(selected,value);
     return {hits,missing,total:selected.length,notice:dcOffline?dcUnavailable:''};
   };

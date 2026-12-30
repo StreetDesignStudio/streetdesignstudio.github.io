@@ -1,0 +1,14 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=e7eeb93544db",
+    "after": "/js/issuer-drawings.js?v=5635a5031d5f",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "/js/sign-import-parser.mjs?v=6956818c4472",
+    "after": "/js/sign-import-parser.mjs?v=832c3c315f7d",
+    "expectedCount": 1
+  }
+]
