@@ -1310,7 +1310,7 @@
    ],
    [
     "ITD",
-    "ITD Traffic Manual p15",
+    "ITD Traffic Manual · printed p. 1, PDF p. 15",
     "https://apps.itd.idaho.gov/apps/manuals/traffic_manual.pdf#page=15"
    ],
    [
@@ -1976,7 +1976,7 @@
    ]
   },
   "ID02": {
-   "note": "Separate IDAPA 39.03.41 adoption, Idaho MUTCD modifications and the supporting ITD Traffic Manual p15.",
+   "note": "Separate IDAPA 39.03.41 adoption, Idaho MUTCD modifications and the supporting ITD Traffic Manual · printed p. 1, PDF p. 15.",
    "refs": [
     3,
     4,
@@ -2233,7 +2233,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=0168be22351f';
+      script.src='/js/issuer-drawings.js?v=73c90204a665';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);

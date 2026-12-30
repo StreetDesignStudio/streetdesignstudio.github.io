@@ -1002,6 +1002,8 @@ def run(base, chrome, check_every_geometry=False):
                         verify_letters()
                         from fhwa_size_review import verify_sizes
                         verify_sizes()
+                        from ada_sign_review import verify_ada
+                        verify_ada()
                         from fhwa_sign_review import review_releases
                         review_releases()
                         from fdot_review import audit

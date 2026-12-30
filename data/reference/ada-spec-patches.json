@@ -1,0 +1,32 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=0168be22351f",
+    "after": "/js/issuer-drawings.js?v=73c90204a665",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "function manuals(){",
+    "after": "function idahoBooks(){\n const [, , ,manual,guide]=library.sources.ID;\n return [\n  ['Adoption rule','IDAPA 39.03.41 §004 · effective July 1, 2025','https://adminrules.idaho.gov/rules/current/39/390341.pdf#page=3','11th Edition effective federally January 18, 2024 with Idaho changes. Check the project date.'],\n  ['State manual','Idaho MUTCD · state exceptions',manual[2].split('#')[0],manual[3]],\n  ['Supporting guidance','ITD Traffic Manual · July 2026 · §1A.05',guide[2],'Printed p. 1 · PDF p. 15. ITD practices supplement the Idaho MUTCD.'],\n  ['ITD publisher index','State manuals and current resources',library.sources.ID[2][2]],\n  ['District specification','ACHD §1135.01 · roadside signs','https://www.achdidaho.org/home/showpublisheddocument/794/638245860502930000#page=2','Revised July 17, 2018. Check district scope and final plans.']\n ];\n}\nfunction manuals(){",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  if(!item.observations.length)note(edition(s,'',stateRoad[s]));",
+    "after": "  if(s==='ID'){\n   const books=idahoBooks();\n   ok(books[0][2].endsWith('390341.pdf#page=3')&&books[1][0]==='State manual'&&\n     books[1][2].endsWith('/Design/Idaho_MUTCD.pdf')&&books[2][0]==='Supporting guidance'&&\n     books[2][2].endsWith('/manuals/traffic_manual.pdf#page=15')&&\n     books[4][0]==='District specification'&&books[4][2].endsWith('638245860502930000#page=2'),'Idaho document roles');\n   item.sources=books;\n   accept('ITD identifies the Idaho MUTCD as the state adoption with exceptions. Section 1A.05 of the July 2026 Traffic Manual describes supplementary ITD practices. Adoption and district requirements have separate labels. Project applicability still needs review.')\n  }\n  if(!item.observations.length)note(edition(s,'',stateRoad[s]));",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  $('books').innerHTML=activeBook(state,v('date'))",
+    "after": "  $('books').innerHTML=state==='ID'?cards(idahoBooks()):activeBook(state,v('date'))",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "ITD Traffic Manual p15 is supporting guidance.",
+    "after": "The ITD Traffic Manual provides supporting guidance. PDF p. 15 opens printed p. 1.",
+    "expectedCount": 1
+  }
+]

@@ -1,63 +1,58 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "5d669bc73afbbf8bd0ec1ec98ecce76570bfca19",
-  "purpose": "Display federal sign size tables by use and road type with direct page links.",
+  "baseline_commit": "d61703e1162425a3a746cec4f1efc18ef2ba22aa",
+  "purpose": "Find Ada County sign requirements by plain language and separate Idaho manual roles.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/fhwa-sizes.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/sign-sizes-patches.json"
+      "source": "data/reference/ada-spec-patches.json"
     }
   ],
   "changes": {
-    "public/js/fhwa-sizes.json": {
-      "before": null,
-      "after": "2a4b7073d3397724df0bac0b7291c8d10484ee7beb9bf57f28e2f88d727b2265"
-    },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "2edfc87b84065461dc2ba5aaab9339d142e7fbc2f9533f0a6feb758e89b8646d",
-      "after": "f4629b1f9d18f671e984c2f5721f748f0d0a7c359b55522b949bc1a67f84bd7e"
+      "before": "f4629b1f9d18f671e984c2f5721f748f0d0a7c359b55522b949bc1a67f84bd7e",
+      "after": "b7aea77155ca55b88478d350d6846a324f3403dfa921af5e302214953ce32270"
     },
-    "pipeline/fhwa_size_review.py": {
+    "pipeline/ada_sign_review.py": {
       "before": null,
-      "after": "8159879fa4fa11a7596b9aab6bf410bac9fdff3325b5869abdae6abc43325cb2"
+      "after": "fd5b346463ecd5df85339032ae270a3dde4633a4067c36f9ac807f6e912e9e21"
     },
     "data/phase123/acceptance.json": {
-      "before": "9da7b67a728f06603404bb50d6ac07f46ec879c4721a5c9772d425620bdaf529",
-      "after": "61cc1b1cd1fd368df029accacc6c3a31de8ed25c8a6d4ff7711035311cd4e968"
+      "before": "61cc1b1cd1fd368df029accacc6c3a31de8ed25c8a6d4ff7711035311cd4e968",
+      "after": "4cc1f3b01503cdd713b6ebf126c53983329999c20427907c4edeb3a48851e67f"
     },
     "public/js/issuer-drawings.js": {
-      "before": "e981c17eb050d05f291b1eb0f2766aedc4a1ea56553f61cf4427370e6565f2aa",
-      "after": "0168be22351ffb2bdcebc994d551243084dc1851e6e3be20c2972dbfef1821e5"
+      "before": "0168be22351ffb2bdcebc994d551243084dc1851e6e3be20c2972dbfef1821e5",
+      "after": "73c90204a66591d01bb6ede72836e75a9c2a4b4db68521e0c2a206b4d85f09da"
     },
     "public/js/library.js": {
-      "before": "a70ad89b41861824b6a5277da6673313b1bdfeb38ca5e00ae0e048f4611f0d6f",
-      "after": "d5c16cb35b4a30bc808f0128578ba5e60e9936071cacdae792cb7105fbe9ef66"
+      "before": "d5c16cb35b4a30bc808f0128578ba5e60e9936071cacdae792cb7105fbe9ef66",
+      "after": "e2ef5d64b7218a7f13bba306904c37645c8900b2f3b48ba7d3685d65466f72bc"
     },
     "public/engineering/index.html": {
-      "before": "2915dbeb939f98a2d66f7fc5fc6dca4c952d6c0e9c440555bd28d9a8e06d9f90",
-      "after": "23728c11ac144b949bc9030826a060e462235c5896e3098befc3505b652e0cff"
+      "before": "23728c11ac144b949bc9030826a060e462235c5896e3098befc3505b652e0cff",
+      "after": "810dd97937ba785ef9aa554168f7488c4b0ab5fddf1c34837293ede6f3d231a0"
     },
-    "data/reference/sign-sizes-patches.json": {
+    "data/reference/ada-spec-patches.json": {
       "before": null,
-      "after": "3d82180da2fbceb4373f8977e3991a206b930227b9e534ef9dd8724e022c4c98"
+      "after": "02e448b72593676610c0f8e4ec22f5b57146f499ac084adc661ffeb5e9cb5903"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "c35de3b73cc8b74b769d16b0fa1c733945d72359592e0f862e5fc55dd2622f69",
-      "after": "c8fda8090938a1d68351c4706f790b753d0ba41c43f15a47ae94772c3499278b"
+      "before": "c8fda8090938a1d68351c4706f790b753d0ba41c43f15a47ae94772c3499278b",
+      "after": "ebff1550a2c801c2109d4f018e5063578a6eab82ec2aa39bf41906b0efe729e7"
     },
     "data/reference/targeted-release.json": {
-      "before": "20a79a6ceae542ed55670136e91ffd21af0a0b717bd179288f043da3cf9dc134",
+      "before": "5e1226d5b622d7d0c1495edadfaf03a27acac1d079af108a9fbdbbd98de4cae6",
       "after": "$manifest"
     }
   },
-  "checksum": "db86348765332c5db8799a8d76ebc4bd5b21d896b797ba34445166e4cbcb813a"
+  "checksum": "f15be07b6cfa152659b80ec089a9c3a738580b1c40899e6778c0fa66c6b88300"
 }

@@ -892,6 +892,18 @@ try{
   assert.match(await project.innerText('#issuerMatches'),/D1-1-UNKNOWN · Unresolved/);
   await project.fill('#plan','R1-1');
   assert.equal(await project.innerText('#issuerMatches'),'');
+  await project.goto('https://sds.test/engineering/?check=ID02');
+  await project.locator('#books a[href$="390341.pdf#page=3"]').waitFor();
+  const books=await project.innerText('#books');
+  for(const label of ['Adoption rule','State manual','Supporting guidance','District specification','Printed p. 1 · PDF p. 15'])
+    assert(books.includes(label),label);
+  assert.equal(await project.locator('#books a[href*="Idaho_MUTCD.pdf"]').count(),1);
+  assert.equal(await project.locator('#books a[href*="traffic_manual.pdf"]').count(),1);
+  const adaLookup=await project.evaluate(async()=>{
+    const rows=await window.SDSIssuerLookup('ID',['R1-1','R1-4','TS-1109','TS-1114','R2-1','R12-501'],window.SDSProjectSources);
+    return rows.map(row=>[row.exportApproved,row.matches.filter(m=>m.agency==='ACHD').map(m=>m.page).sort()]);
+  });
+  assert.deepEqual(adaLookup,[[false,[4]],[false,[4]],[false,[3,5]],[false,[3,5]],[false,[5]],[false,[]]]);
   await project.goto('https://sds.test/engineering/?check=ID04');
   await project.fill('#plan','R12-501\nR1-5b\nR13-1');
   await project.click('#resolveIssuer');
