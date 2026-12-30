@@ -1,0 +1,38 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=b9bba1eb42fa",
+    "after": "/js/issuer-drawings.js?v=f11d851fa6ac",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "r.category!=='Operator guidance'",
+    "after": "r.category!=='Operator guidance'&&r.category!=='Manual index'",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "      (r.original&&/^https:",
+    "after": "      (r.schoolSection?' '+href(r.schoolSection,'School rule'):'')+\n      (r.schoolFigure&&r.schoolFigure!==r.source?' '+href(r.schoolFigure,'School sign'):'')+\n      (r.schoolIndex?' '+href(r.schoolIndex,'School zones · Rev. 2 index'):'')+\n      (r.manual?' '+href(r.manual,'Utah MUTCD index'):'')+\n      (r.original&&/^https:",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "UT:'DS10-6'",
+    "after": "UT:'RS1-6b'",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  if(s==='DC'){\n   const [stop]",
+    "after": "  if(s==='UT'){\n   const face=issuer.matches.find(r=>r.page===444);\n   const [missing]=await window.SDSIssuerLookup(s,['DS6-7P'],library);\n   ok(face?.code==='RS1-6b'&&face.listing.codeInText&&face.manual.endsWith('#page=24')&&face.schoolIndex.endsWith('#page=3')&&face.schoolSection.endsWith('#page=32')&&face.schoolFigure.endsWith('#page=85')&&face.detail.includes('printed p. 743.')&&\n      face.detail.includes('7B.24n')&&face.detail.includes('two signs back-to-back')&&\n      missing.matches.length===1&&missing.matches[0].category==='Manual index'&&!missing.exportApproved&&!issuer.exportApproved,\n      'Verify the school assembly and missing P suffix');\n   const variants=await window.SDSIssuerLookup(s,['SS1-2','SS1-3'],library);\n   ok(variants.every((v,i)=>!v.exportApproved&&v.matches.length===1&&v.matches[0].page===526+i&&\n     v.matches[0].schoolFigure.endsWith('#page='+(86+i))&&v.matches[0].legendConflict?.supplement==='Black C'&&\n     v.matches[0].legendConflict.school==='Red C'&&v.disposition.includes('Hold')),'Resolve conflicting lettering');\n   note({variants,comparison:'https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52686589304/job/163053059970',singleSign:face.source,assemblyIndex:face.manual,schoolRevision:face.schoolIndex,missing:missing.matches,remaining:'Read the revised section and check the applicable edition before selecting artwork.'});\n   accept('Checked RS1-6b sheet 444 against Part 7 Rev. 2 pp. 32 and 85. The supplemental sheet describes one sign and the assembly uses two. Held SS1-2 and SS1-3 for conflicting lettering. Source comparison only. Adoption and native file approval are open.');\n  }\n  if(s==='DC'){\n   const [stop]",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "const signNote={TX:",
+    "after": "const signNote={UT:'RS1-6b is a single school crossing sign. Both indexes describe a pair. Verify adoption of the November 2015 revision.',TX:",
+    "expectedCount": 1
+  }
+]

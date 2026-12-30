@@ -184,10 +184,10 @@
             }
           },
           "UT": {
-            "rows": 597,
-            "primaryUrls": 568,
+            "rows": 603,
+            "primaryUrls": 572,
             "missing": 0,
-            "warnings": 555,
+            "warnings": 561,
             "plans": 0,
             "signs": 555,
             "query": "bus stops",
@@ -1121,6 +1121,180 @@
         "listingDateDifferences": 34,
         "nonSgnExtensions": 2,
         "remaining": "Verify applicability, current replacements, symbols, sizes, series and artwork on each sheet. No archive file or geometry match inferred."
+      },
+      "manualComparison": {
+        "letteringConflicts": [
+          "SS1-2",
+          "SS1-3"
+        ],
+        "sha256": {
+          "manual": "4ee7dfcfb42fec1df2963fcaa799900e0ad35d1b4b6c49193e0b0c1699909d33",
+          "school": "0210aaf9ea4e8ce3cc898c543a3bc506e6ddef33a9fb575101a5b063d28d003e",
+          "supplement": "8778415050ae90c6853c252b8a9803d1c4443806a4cdf98f5f5b5d70638e211b"
+        },
+        "originalReview": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52685523957/job/163049584633",
+        "source": "https://drive.google.com/file/d/1JyNnvMXo5LgvhvSltSOh5miCxD84PSdJ/view?usp=sharing",
+        "edition": "December 2011",
+        "rule": "https://adminrules.utah.gov/Rule/2122/51/2117/920-1",
+        "columns": [
+          "code",
+          "indexPage",
+          "section",
+          "printedPage",
+          "description",
+          "supplementPage"
+        ],
+        "rows": [
+          [
+            "WS16-1aP",
+            10,
+            "2C.60r",
+            133,
+            "Share the Road plaques. Compare the MOTORISTS GIVE 3 FT legend.",
+            566
+          ],
+          [
+            "DS6-5",
+            12,
+            "2D.55r",
+            179,
+            "Scenic byway.",
+            53
+          ],
+          [
+            "DS6-6",
+            12,
+            "2D.55r",
+            179,
+            "Scenic backway.",
+            56
+          ],
+          [
+            "DS6-7P",
+            12,
+            "2D.55r",
+            179,
+            "Scenic byways. Keep the P suffix. Do not select DS6-7.",
+            null
+          ],
+          [
+            "DS5-1a",
+            14,
+            "2I.04r",
+            306,
+            "Rest stop signing. No equivalence established with DS5-17, DS5-17a or DS5-18.",
+            null
+          ],
+          [
+            "DS5-1b",
+            14,
+            "2I.04r",
+            306,
+            "Rest stop signing. No equivalence established with DS5-17, DS5-17a or DS5-18.",
+            null
+          ],
+          [
+            "DS5-2a",
+            14,
+            "2I.04r",
+            306,
+            "Rest stop signing. No equivalence established with DS5-17, DS5-17a or DS5-18.",
+            null
+          ],
+          [
+            "SS5-1a",
+            24,
+            "7B.15r",
+            737,
+            "Overhead school speed limit assembly with beacons.",
+            530
+          ],
+          [
+            "SS1-2",
+            24,
+            "7B.23n",
+            742,
+            "School bus loading zone · symbol. Figure 7 D-2n indexed on PDF p. 38.",
+            526
+          ],
+          [
+            "SS1-3",
+            24,
+            "7B.23n",
+            742,
+            "School bus loading zone · words. Figure 7 D-2n indexed on PDF p. 38.",
+            527
+          ],
+          [
+            "RS1-6b",
+            24,
+            "7B.24n",
+            742,
+            "School crossing assembly · two signs back-to-back. Figure 7 D-1n indexed on PDF p. 38.",
+            444
+          ]
+        ],
+        "rev2": {
+          "url": "https://drive.google.com/file/d/1zGP376Yz1-55LFCy6tn_B4gy-YGCQZSX/view?usp=sharing#page=3",
+          "date": "2015-11-30",
+          "columns": [
+            "code",
+            "section",
+            "printedPage",
+            "supplementPage"
+          ],
+          "rows": [
+            [
+              "SS5-1a",
+              "7B.15",
+              "737",
+              530
+            ],
+            [
+              "SS1-2",
+              "7B.23r",
+              "742",
+              526
+            ],
+            [
+              "SS1-3",
+              "7B.23r",
+              "742",
+              527
+            ],
+            [
+              "SS1-4P",
+              "7B.23r",
+              "742",
+              528
+            ],
+            [
+              "SS1-5P",
+              "7B.23r",
+              "742",
+              529
+            ],
+            [
+              "RS1-6b",
+              "7B.24",
+              "743",
+              444
+            ],
+            [
+              "RS1-9b",
+              "7B.26n",
+              "743a",
+              null
+            ],
+            [
+              "RS10-25a",
+              "7B.26n",
+              "743a",
+              null
+            ]
+          ]
+        },
+        "remaining": "Confirm revised section through June 2015 and any later amendments. Missing sheets remain unresolved."
       }
     },
     "UT05": {

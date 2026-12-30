@@ -853,7 +853,7 @@ def all_geometry(page):
           const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
           const hex = Array.from(hash, v => v.toString(16).padStart(2, '0')).join('');
           if (hex !== row.geometrySha256 || !fflate.gunzipSync(new Uint8Array(bytes)).length)
-            throw Error(row.id + ' failed its original geometry checksum or decompression');
+            throw Error(row.id + ' failed its original geometry checksum or decompression. Expected ' + row.geometrySha256 + ' received ' + hex + ' bytes ' + bytes.byteLength);
           const shapes = await BlockLabCatalog.geometry(row);
           if (!shapes.length) throw Error(row.id + ' has no snap geometry');
           entities += shapes.length;
@@ -983,6 +983,8 @@ def run(base, chrome, check_every_geometry=False):
                     check_el_prado(browser, base)
                     from district_review import check_district
                     check_district(browser)
+                    from utah_review import check_utah_originals
+                    check_utah_originals(browser)
                     check_dc_dictionary(page)
                     review_itd()
                     measure_source()
