@@ -50,6 +50,7 @@ def check_public_markers(page, base, fetch, decode, screen):
                 if panels[key][0] == 6:
                     check_turned(doc)
             assert item['face'] == face_signature(doc)
+            print('SDS_CONTOURS', key, json.dumps(measured_contours(doc), separators=(',',':')))
             keys[item['face']] = key
             originals[key] = [dict(geometry=item['face'])]
         else:
@@ -74,3 +75,41 @@ def check_public_markers(page, base, fetch, decode, screen):
             assert sha256(bundle.read(item['file'])).hexdigest() == item['sha256']
     assert total == 450
     print('PUBLIC_MARKERS_VERIFIED', len(records), 'DWG files,', total, 'graphics, native approval pending')
+
+def measured_contours(doc):
+    """Only complete, checked modelspace loops from the downloaded SDS files."""
+    result = []
+    for poly in list(doc.modelspace())[1::2]:
+        assert poly.closed
+        paint = ('#%06x' % poly.dxf.true_color if poly.dxf.hasattr('true_color')
+                 else {1:'#ff0000',2:'#ffff00',255:'#ffffff'}[poly.dxf.color])
+        result.append([paint, [[round(float(v), 9) for v in p] for p in poly.get_points('xyb')]])
+    return result
+
+
+def check_deployed_markers(page, fetch):
+    """Read only the published public downloads. A network error is not a pass."""
+    from pathlib import Path
+    from zipfile import ZipFile
+    from io import BytesIO
+    root = 'https://streetdesignstudio.github.io/downloads/sign-markers/'
+    local = Path('public/downloads/sign-markers')
+    passed = []
+    for name in ['manifest.json', 'markers.zip', *sorted(f.name for f in local.glob('*.dwg'))]:
+        try:
+            response = fetch(page, root+name)
+        except Exception as error:
+            print('PRODUCTION_MARKER_OPEN', name, type(error).__name__)
+            continue
+        payload = response.body()
+        digest = sha256(payload).hexdigest()
+        assert digest == sha256((local/name).read_bytes()).hexdigest(), name
+        if name == 'markers.zip':
+            with ZipFile(BytesIO(payload)) as bundle:
+                assert len(set(bundle.namelist())) == len(bundle.namelist()) == 17
+                for member in bundle.namelist():
+                    assert '/' not in member and '\\' not in member
+                    assert bundle.read(member) == (local/member).read_bytes()
+        print('PRODUCTION_MARKER_HASH', name, digest, len(payload))
+        passed.append(name)
+    print('PRODUCTION_MARKER_FILES', len(passed), 'of 18', 'MATCH' if len(passed)==18 else 'INCOMPLETE')

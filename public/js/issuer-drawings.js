@@ -3332,7 +3332,7 @@
         }
         review.set(area,index);
       }
-      const used=new Set();
+      const verified=[],used=new Set();
       for(const {line,qty} of entries){
         const key=JSON.stringify(line);
         if(!Number.isInteger(qty)||qty<1||qty>9999||used.has(key))throw Error('Check quantities and duplicate entries.');
@@ -3343,7 +3343,9 @@
             JSON.stringify(scheduleLine(row,line.code,line.size))===key;
         });
         if(current.length!==1)throw Error('Review '+line.area+' '+line.code+'. Its source changed or is ambiguous. Remove and reselect it.');
+        verified.push(current[0]);
       }
+      return verified;
     }
   };
   window.SDSFindDetails=async(data,area,value,signsOnly=false)=>{

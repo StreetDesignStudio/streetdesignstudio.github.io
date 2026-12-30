@@ -24,6 +24,7 @@ def verify_washington():
             print('WA_SERIES', url, len(pdf), sha256(raw).hexdigest())
             if offset:
                 assert sha256(raw).hexdigest() == '8e1f74622ae3bdc86884861db60c30d932f5aafb0b3a6b07bed42f838426d205'
+                check_type_four(pdf[324])
                 collect_tables(pdf)
             for index, labels in [(12, ('R2-1',)), (24, ('R3-6L', 'R3-6R')), (26, ('R3-7L', 'R3-7R'))]:
                 page = pdf[offset+index-1]
@@ -181,3 +182,20 @@ def collect_tables(pdf):
     assert verified == set(selected), set(selected)-verified
     print('WA_DIMENSIONS_CHECKED', len(verified), 'pages, 68 rows, 457 cells')
     print('WA_TABLES_FOR_REVIEW', n)
+
+def check_type_four(page):
+    """Inspect the keyed sheet before resolving solid vs. reflector variants."""
+    text = ' '.join(page.get_text().split())
+    print('WA_OM_SHEET', text[:850])
+    seen = []
+    for path in page.get_drawings():
+        box = path['rect']
+        if box.width < 40 or box.height < 40:
+            continue
+        seen.append([list(map(lambda n: round(n, 3), box)),path['type'],path['fill'],
+                     path['color'], len(path['items']), ''.join(t[0] for t in path['items'])[:25]])
+        if path['fill'] is not None and len(path['items']) <= 12:
+            print('WA_OM_CONTOUR', round(box.x0,2), round(box.y0,2), str(path['items'])[:1250])
+    print('WA_OM_PROFILES', json.dumps(seen[:18]))
+    print('WA_OM_CAPTIONS', json.dumps([[round(x),round(y),word] for x,y,_,_,word,*_ in page.get_text('words')
+                                       if word.startswith('OM4-') or word in ('A','B','C','18','3','1/2')]))

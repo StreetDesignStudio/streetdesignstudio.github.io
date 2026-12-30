@@ -1020,6 +1020,8 @@ def run(base, chrome, check_every_geometry=False):
                     from marker_review import measure_source, review
                     from itd_review import review_itd
                     if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+                        from marker_public import check_deployed_markers
+                        check_deployed_markers(page, fetch)
                         review_public_base(browser)
                         from fhwa_letter_review import verify_letters
                         verify_letters()
