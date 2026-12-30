@@ -2137,7 +2137,7 @@
     'D17-701':'The 2025 rule lists 72x36 and 96x60 in. The drawing lists 72x42 and 96x54 in.'
   };
   function itdWarning(code){
-    return Object.hasOwn(itdConflict,code)?'Size conflict. '+itdConflict[code]+' Hold CAD until ITD confirms the layout.':'';
+    return Object.hasOwn(itdConflict,code)?'Size conflict. '+itdConflict[code]+' Confirm the layout with ITD before design use.':'';
   }
   function itdDetails(itd){
     const pages=new Map(Object.entries(itdPages).flatMap(([n,list])=>list.map(code=>[code,Number(n)])));
@@ -2162,6 +2162,14 @@
       drawingDate:r.page===42?'2012-06-01':revisions[r.page-1]||'2016-12',
       edition:'ITD April 2020 · '+(r.page===42?'issued 2012-06-01':'revised '+(revisions[r.page-1]||'2016-12')),
       detail:[extra,r.sizes?.length?'Drawing '+r.sizes.join(' or ')+' in':''].filter(Boolean).join(' · '),
+      ...(r.code==='R12-501'?{
+        sourceLinks:[
+          {label:'Conventional road · 60 × 42 in',url:'https://adminrules.idaho.gov/rules/current/39/390341.pdf#page=4'},
+          {label:'Temporary control · 36 × 48 in',url:'https://adminrules.idaho.gov/rules/current/39/390341.pdf#page=15'},
+          {label:'ITD Traffic Manual · §2B.64',url:'https://apps.itd.idaho.gov/apps/manuals/traffic_manual.pdf#page=30'},
+          {label:'ACHD · check final plans',url:'https://www.achdidaho.org/home/showpublisheddocument/794/638245860502930000#page=2'}
+        ]
+      }:{}),
       warning:itdWarning(r.code)||undefined
     }));
   }
@@ -2392,7 +2400,8 @@
     "code": "R12-501",
     "title": "Trailer Length Limit",
     "edition": "IDAPA 39.03.41 · July 1, 2025",
-    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf#page=4",
+    "page": 4,
     "detail": "§004.06.j · MUTCD p. 73 · 60x42 · conventional road · §2B.64",
     "sizes": [
       "60x42"
@@ -2404,7 +2413,8 @@
     "code": "R12-501",
     "title": "Trailer Length Limit · temporary traffic control",
     "edition": "IDAPA 39.03.41 · July 1, 2025",
-    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf#page=15",
+    "page": 15,
     "detail": "§004.54 · MUTCD p. 796 · 36x48 · conventional road · §6G.06",
     "sizes": [
       "36x48"
@@ -3003,6 +3013,11 @@
     if(!size)return '';
     if(/\b(?:mm|cm|met(?:er|re)s?|ft|feet)\b|['′]/i.test(note))return 'Check units on the plan. No conversion applied.';
     const printed=Number(size[1])+'x'+Number(size[2]);
+    if(matches.some(r=>r.agency==='ITD'&&itdWarning(r.code))){
+      const roles=matches.filter(r=>r.sizes?.includes(printed)).map(r=>r.category==='Sign drawing'?'drawing p. '+r.page:
+        r.code==='R12-501'?(r.page===15?'temporary control rule p. 15':'conventional road rule p. 4'):'rule');
+      return 'Plan '+printed+' · '+(roles.join(' and ')||'no exact listed size')+'. Size conflict. Check the application and final plans.';
+    }
     if(matches.some(r=>r.heldSizes?.includes(printed)))return 'Plan '+printed+' · conflicting issuer sizes. Hold for review.';
     const known=matches.flatMap(r=>r.sizes||[]).map(s=>String(s).replace(/\s/g,'').replace('×','x').toLowerCase());
     if(!known.length)return 'Plan '+printed+' · verify dimensions on the original.';
@@ -3041,7 +3056,7 @@
           sizeReview:'No approved speed variant. '+(annotated?planSize(note,related):''),exportApproved:false};
         const sizeReview=annotated?planSize(note,matches):'';
         return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
-          disposition:matches.some(r=>r.noQuantity)?'Supporting drawing · no sign quantity':matches.some(r=>r.category==='City criteria')?'City requirements · confirm original drawing':matches.some(r=>r.category==='Index only')?'Index only · artwork held':matches.some(r=>r.sourceConflict)?'Hold · conflicting issuer links':matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.every(r=>r.category==='Inventory code')&&matches.length?'Inventory label only · no sign drawing':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
+          disposition:area==='ID'&&itdWarning(key(input))?'Check ITD size conflict · district use unconfirmed':matches.some(r=>r.noQuantity)?'Supporting drawing · no sign quantity':matches.some(r=>r.category==='City criteria')?'City requirements · confirm original drawing':matches.some(r=>r.category==='Index only')?'Index only · artwork held':matches.some(r=>r.sourceConflict)?'Hold · conflicting issuer links':matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.every(r=>r.category==='Inventory code')&&matches.length?'Inventory label only · no sign drawing':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
           exportApproved:false};
       });
     });

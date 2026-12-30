@@ -1,5 +1,7 @@
 """Read Utah public originals in memory. Missing source bytes never clear an acceptance hold."""
 import hashlib
+import json
+import re
 from playwright.sync_api import Error
 
 
@@ -49,6 +51,7 @@ def check_utah_originals(browser):
                     print('UTAH_MATCH', code, section, figure, drawing[:250])
                 continue
             assert len(pdf) == 587
+            inspect_dimensions(pdf)
             for number, code in [(444, 'RS1-6b'), (526, 'SS1-2'), (527, 'SS1-3'),
                                  (528, 'SS1-4P'), (529, 'SS1-5P')]:
                 text = ' '.join(pdf[number-1].get_text().split())
@@ -58,3 +61,20 @@ def check_utah_originals(browser):
                 if code == 'RS1-6b':
                     assert '“SCHOOL” Black D' in text and '1.50" Radius' in text
                 print('UTAH_SHEET', number, code, text[:250])
+
+
+
+def inspect_dimensions(pdf):
+    """Read overall dimension labels and compare their positions with vector paths."""
+    for page_no in range(33, 588):
+        page = pdf[page_no - 1]
+        labels = []
+        for x, y, x2, y2, word, *_ in page.get_text('words'):
+            if re.fullmatch(r'\d{1,3}(?:\.\d+)?', word):
+                labels.append([word, round((x+x2)/2, 1), round((y+y2)/2, 1)])
+        outlines = []
+        for drawing in page.get_cdrawings():
+            x, y, x2, y2 = drawing['rect']
+            if min(x2-x, y2-y) > 25:
+                outlines.append([round(v, 1) for v in (x, y, x2, y2)])
+        print('UT_PANEL', page_no, json.dumps([labels, outlines[:10]], separators=(',', ':')))

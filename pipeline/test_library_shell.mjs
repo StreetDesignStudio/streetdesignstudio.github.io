@@ -1606,7 +1606,7 @@ try{
   await project.click('#resolveIssuer');
   await project.locator('#issuerMatches a[href$="Sign_Supplement.pdf#page=33"]').waitFor();
   const notes=await project.innerText('#issuerMatches');
-  assert.match(notes,/Plan 36x48 · listed size found/);
+  assert.match(notes,/Plan 36x48 · temporary control rule p. 15 and drawing p. 10/);
   assert.match(notes,/Plan 96x61 · no exact listed size/);
   assert.match(notes,/No conversion applied/);
   assert.match(notes,/D17-701-UNKNOWN · Unresolved/);
