@@ -1739,6 +1739,24 @@
         "effective": "2025-01-01",
         "url": "https://flrules.org/gateway/RuleNo.asp?ID=14-15.010&title=INCORPORATION%20BY%20REFERENCE",
         "note": "Technical change October 1, 2026 · notice 31435971. FDOT separately lists 11th Edition Revision 1. Verify edition applicability."
+      },
+      "editionReview": {
+        "city": "https://www.orlando.gov/files/sharedassets/public/v/3/documents/engineering/platting/2026_engineeringstandardsmanual.pdf",
+        "cityAdoption": "2016-04-18",
+        "adoptionPage": 2,
+        "curbPage": 69,
+        "signPages": [
+          122,
+          123
+        ],
+        "state": "https://fdot.gov/traffic/trafficservices/manual-on-uniform-traffic-control-devices",
+        "effective": "2025-01-01",
+        "adoptedNotice": "https://flrules.org/gateway/View_Notice.asp?id=29136877",
+        "technicalChange": "2026-10-01",
+        "correctionNotice": "https://www.flrules.org/gateway/View_Notice.asp?id=31435971",
+        "federalRevision1Effective": "2026-03-05",
+        "federal": "https://mutcd.fhwa.dot.gov/",
+        "remaining": "Verify local amendments and project applicability. The file name does not give the adoption date."
       }
     },
     "FL03": {
@@ -1828,6 +1846,15 @@
           "2027-06-30",
           "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/bulletin/rdb25-02.pdf?sfvrsn=e6eba9b5_1"
         ]
+      },
+      "orlandoReview": {
+        "records": 6,
+        "source": "https://www.orlando.gov/files/sharedassets/public/v/3/documents/engineering/platting/2026_engineeringstandardsmanual.pdf",
+        "pages": [
+          122,
+          123
+        ],
+        "remaining": "Obtain approved street name panel, logo, block number and location-specific arrow before creating artwork."
       }
     },
     "FL05": {
@@ -2053,11 +2080,27 @@
           2,
           3,
           4,
-          5
+          5,
+          6
         ],
         "test": "pipeline/ada_sign_review.py",
-        "districtRows": 9,
-        "remaining": "The district mounting exception calls the All Way plaque R1-4. Do not substitute federal R1-3P. No district approval for ITD R12-501 established."
+        "districtRows": 10,
+        "remaining": "Check project plans, §1135.02.D.7 shop drawings and district approval separately. No inferred alias from the R1-4 plaque to R1-3P.",
+        "match": {
+          "code": "R12-501",
+          "stateRulePages": [
+            4,
+            15
+          ],
+          "drawingPage": 10,
+          "districtPage": 6,
+          "areaSqFt": {
+            "60x42": 17.5,
+            "36x48": 12,
+            "48x60": 20
+          },
+          "districtApproval": false
+        }
       }
     },
     "ID05": {
@@ -2222,11 +2265,48 @@
         "effective": "2015-08-24",
         "url": "https://adminrules.utah.gov/Rule/2122/51/2117/920-1",
         "note": "The current rule identifies the Utah 2009 Edition revised through June 30, 2015. Confirm project requirements and subsequent directives before use."
+      },
+      "bookReview": {
+        "issuer": "https://connect.udot.utah.gov/business/standards/",
+        "sources": [
+          "https://drive.google.com/drive/folders/1N9yXr7OJmtYVG3nNtpxoo3vMEP6b0QXi?usp=drive_link",
+          "https://drive.google.com/file/d/1DV0AiYBxJq07vJivEUW76-Ei0KI0m5Tl/view?usp=drive_link",
+          "https://drive.google.com/drive/folders/1tqQ_X1DnD8WaIPiWJXKESWFtUKLfvXhE?usp=drive_link",
+          "https://drive.google.com/file/d/1AQlYHxXZooTT6jzfuajp-gFcjL-MZIU-/view?usp=drive_link"
+        ],
+        "members": [
+          "2026 Standard Drawings Book_Official.pdf",
+          "2027 Standard Drawings_Official.pdf"
+        ],
+        "changes": {
+          "2026": 69,
+          "2027": 71
+        },
+        "deleted": [
+          "AT 10B",
+          "AT 11A",
+          "AT 17",
+          "BA 1E",
+          "SN 12",
+          "TC 1",
+          "TC 4B1",
+          "TC 4B2",
+          "TC 4B3",
+          "TC 4B4",
+          "TC 4D3"
+        ],
+        "test": "pipeline/utah_review.py",
+        "remaining": "Confirm the actual contract, addenda, book pages and individual drawing as issued. An approval date does not establish a contract year."
       }
     },
     "UT03": {
       "criterion": "Match a book, individual revision and actual archive member.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "revisions": {
+        "index": "public/js/issuer-drawings.js",
+        "example": "SN 12 · 2026 update p. 3 and 2027 deletion p. 1. SN 12A and SN 12B are new.",
+        "remaining": "Compare the original archive member and native title block to the book."
+      }
     },
     "UT04": {
       "criterion": "Check a state sign against [Utah MUTCD] before enabling the face.",
@@ -2423,6 +2503,21 @@
           ]
         },
         "remaining": "Confirm revised section through June 2015 and any later amendments. Missing sheets remain unresolved."
+      },
+      "printedPanels": {
+        "source": "https://drive.google.com/file/d/1Ihdf08aQYNCpvmJ05hPJ1Rj-9wo5JHaQ/view?usp=sharing",
+        "digest": "8778415050ae90c6853c252b8a9803d1c4443806a4cdf98f5f5b5d70638e211b",
+        "sheets": 555,
+        "printedDimensions": 304,
+        "availableInSchedules": 302,
+        "manualLetteringConflicts": [
+          526,
+          527
+        ],
+        "pending": 251,
+        "test": "pipeline/utah_review.py",
+        "method": "Check the outer centered labels below and right of the first large vector outline. Require the code, axis alignment and a width to height ratio within 0.1%. Exclude across-side dimensions.",
+        "remaining": "Check ambiguous outlines and application dates. Printed sizes do not establish geometry, licensing, lettering approval or native file acceptance."
       }
     },
     "UT05": {

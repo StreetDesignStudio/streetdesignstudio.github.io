@@ -2429,7 +2429,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=bca348e83d0f';
+      script.src='/js/issuer-drawings.js?v=001457d1d449';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2449,7 +2449,11 @@
       '#detail-search .df-tools[hidden]{display:none!important}#detail-search button:is(:hover,:focus-visible){background:#d3efe6;border-color:#006457;color:#003f36}'+
       '#detail-search button[aria-pressed=true]{background:#00584f;color:white;border-color:#00584f}#detail-search button[aria-pressed=true]:before{content:"✓ ";}#detail-search button[aria-pressed=true]:hover{background:#003a34}'+
       '#detail-search select:hover{box-shadow:0 0 0 2px #007067}#detail-search a.df-original:hover{background:#00322e!important;box-shadow:0 0 0 2px #00322e}#detail-search :focus-visible{outline:3px solid #007067;outline-offset:2px}'+
-      '#detail-search .df-result{padding:15px 4px;display:grid;gap:5px;border-bottom:1px solid #bfd4ce}'+
+      '#detail-search .df-result{padding:16px 8px;display:grid;gap:7px;border-bottom:1px solid #bfd4ce;overflow-wrap:anywhere}'+
+      '#detail-search .df-result:focus-within{background:#f0f8f6}#detail-search .df-result .df-main{justify-self:start;padding:3px 6px;margin-left:-6px;border-radius:5px}'+
+      '#detail-search a.df-main:is(:hover,:focus-visible){color:#fff;background:#00584f;text-decoration:none}'+
+      '#detail-search .df-change{background:#deefe9;color:#00493e;border-radius:4px;padding:3px 7px;justify-self:start;font-weight:700;font-size:14px}'+
+      '#detail-search .df-change[data-deleted]{color:#75250b;background:#ffeadb}'+
       '#detail-search a{color:#005c51;text-decoration:underline;text-underline-offset:3px}#detail-search .df-main{font-size:18px;font-weight:750;line-height:1.28}'+
       '#detail-search .df-meta{font-size:13px;font-weight:650;color:#415f5b}#detail-search .df-note{color:#804112}'+
       '#detail-search .df-status{font-weight:650;margin:12px 0 4px}#detail-search [hidden]{display:none!important}'+
@@ -2754,13 +2758,13 @@
       "AZ":["Crosswalks","Bike lanes","Lane drop","Speed limit","No parking","Stop signs"],
       "ID":["Lane use","Truck definition","Lane control","Yield","R12-501","Authorized vehicles"],
       "TX":["Bike lanes","Dallas street name","OM3-L","Speed limit","No parking","Stop signs"],
-      "UT":["Bus stops","School buses","Street name","Speed limit","Scenic byway","Route shield"],
+      "UT":["SN 12","School buses","Street name","Speed limit","Scenic byway","Route shield"],
       "DC":["Bus boarding island","Metrobus flag","Bike lanes","Crosswalks","Loading zone","Stop signs"]};
     let displayedArea;
     function suggest(area){
       if(displayedArea===area)return;
       displayedArea=area;tools.replaceChildren();
-      const localSigns={"CO":["Fines double","Wildlife","Parking","Trucks","Down arrow","Sign borders"],"ID":["Truck definition","Yield","Weigh station","Chains required","Parking","Lane control"],"DC":["Two-stage","Stop","Bicycle lane","Pedestrian signal","Contraflow","Turn box"],"FL":["School","Parking","Crosswalk","Bicycle","Speed limit","Transit"]};
+      const localSigns={"CO":["Fines double","Wildlife","Parking","Trucks","Down arrow","Sign borders"],"ID":["Truck definition","Yield","Weigh station","Chains required","Parking","Lane control"],"DC":["Two-stage","Stop","Bicycle lane","Pedestrian signal","Contraflow","Turn box"],"FL":["Orlando street name","Parking","Crosswalk","Bicycle","Speed limit","Transit"]};
       const labels=signBrowse?(localSigns[area]||['Stop','Yield','Speed limit','Parking','School','Bicycle']):Object.hasOwn(examples,area)?examples[area]:['Curb ramps','Crosswalks','Bike lanes','Bus stops','Drainage','Stop signs'];
       for(const label of labels)button(tools,label,()=>search(label));
     }
@@ -2773,6 +2777,13 @@
         const meta=node('div',[r.agency,projectData.names[area],r.category,r.edition,
           r.sheet,r.page?'PDF p. '+r.page:''].filter(Boolean).join(' · '));meta.className='df-meta';
         const primary=source?link(label,source):node('strong',label);primary.className='df-main';
+        if(r.change&&r.bookYear){
+          const flag=node('span',r.bookYear+' · '+r.change);
+          flag.className='df-change';
+          if(r.change==='Deleted')flag.dataset.deleted='';
+          item.append(flag);
+          meta.textContent=[r.agency,'Change list','PDF p. '+r.page].join(' · ');
+        }
         item.append(meta,primary);
         if(asset){
           const file=link((asset.format==='SignCAD (SGN)'?'Try ADOT ':'Open original ')+asset.format,asset.url);

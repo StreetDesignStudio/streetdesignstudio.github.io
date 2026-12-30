@@ -1,71 +1,62 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "feeac5d3a0a5a395b0e8f8c7db1e988595fd3bc2",
-  "purpose": "Check released DWG bytes, preserve issuer selections and export original sign files with source and placement metadata.",
+  "baseline_commit": "69c3005641176f9414e29e757a5b6da968856fb9",
+  "purpose": "Separate issuer, application and edition when reading printed panel dimensions and project sign requirements.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/issuer-drawings.js",
-        "public/js/library.js",
-        "public/js/issuer-package.js"
+        "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/issuer-package-patches.json"
+      "source": "data/reference/issuer-dimensions-patches.json"
     }
   ],
   "changes": {
-    "pipeline/marker_public.py": {
-      "before": "876a154189504ab8b20aeffdd0c720937c782a0a9ba348215da66d743100fa8c",
-      "after": "e158ab5861f897299ab554961ccfef2f65c81d1fd793fb6b893d2dca04cb21cd"
-    },
-    "pipeline/washington_sign_review.py": {
-      "before": "77fde0c85fd0deaec5344570f05691a0bb4950836eaa64c64e8915b41cafe9c4",
-      "after": "a863e2c859e3910308af7e9633efd5f46e25decf306f698dae93f862b940f4e3"
-    },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "3e869d44d17321dd772f0583187d94aa83b36fffb5509bd98202a78e8d3c6cb5",
-      "after": "3e8fb89f7876e3393ced1d6e466bf329a385c16b8fde3ef0d9024f67886cf48c"
+    "pipeline/utah_review.py": {
+      "before": "eb5cd9f6395b834731ac4fa412995a26b7bcdb982cb560af0353f972ca9fc614",
+      "after": "26f630ef7ca4068e0b1ed96de9028eed98e4e07d3d5cadf015f8c3ae91be9f06"
     },
     "public/js/issuer-drawings.js": {
-      "before": "2a6f6617b620c6e2b1b2bbacf5faffd3baa50397fe98ba2061d954f57fe154e4",
-      "after": "bca348e83d0f0ca13c55003e4980719fd07dbc719e3e59b15753b2ac1fceaf92"
-    },
-    "public/js/library.js": {
-      "before": "a72a0c8373e22b326a97e33ec9bdd7cbe09a4067ddbf2fc0fa2e2082581fd67d",
-      "after": "7b83fd4938e7a200584402fc901eaf029e619390d9dec9fddf6fb8b9cdbf1fcb"
-    },
-    "public/engineering/index.html": {
-      "before": "f6273e0f60600aefcd24b3c6f556a9a582820f4862553a0621a12a7a70cc325f",
-      "after": "d1c1e580d164ca5a5d3da46d6faccc40f8bd3536812037911fb176eed403b646"
-    },
-    "public/js/issuer-package.js": {
-      "before": null,
-      "after": "10c3d12e21dd36335d6904aeb5269292fbdbb3e70cf6913141ff2b3a5644dc3a"
+      "before": "bca348e83d0f0ca13c55003e4980719fd07dbc719e3e59b15753b2ac1fceaf92",
+      "after": "001457d1d449c2ef2033a301278c7b1159ad30df82fd39f45f45b8c576b1e081"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "26a3ea4dcc4c9bc44260c7ecd7ce1faee7a09d13d9c48a27cec8a3de09f0ecda",
-      "after": "dcd602cccefcc285409cbe041c70645e88d49f5111eacf8625cdbf3ca885b3fd"
+      "before": "dcd602cccefcc285409cbe041c70645e88d49f5111eacf8625cdbf3ca885b3fd",
+      "after": "5bcc1daab45d3262a1dc29ba95c97a870f611a19282c6810a68991c8386e988a"
+    },
+    "public/js/library.js": {
+      "before": "7b83fd4938e7a200584402fc901eaf029e619390d9dec9fddf6fb8b9cdbf1fcb",
+      "after": "7f27f91909e98377637782920174b2b12f147c64d2b864c5d5d16fd17747a117"
+    },
+    "pipeline/ada_sign_review.py": {
+      "before": "fd5b346463ecd5df85339032ae270a3dde4633a4067c36f9ac807f6e912e9e21",
+      "after": "de6a38f49cd7951d3d7d53c240673cbcc07d015255bf1c6310514c75be237c56"
     },
     "data/phase123/acceptance.json": {
-      "before": "b787877729fa6f34c0bb84ccb65c547869e64df6553c22a0f5527bbe6a6e36cb",
-      "after": "868b3487aa105fb68ceb34c5b33cd2d31f666934b3fdc2f73cde548eaa796f40"
+      "before": "868b3487aa105fb68ceb34c5b33cd2d31f666934b3fdc2f73cde548eaa796f40",
+      "after": "83184c458c328487c81813074bcd672faba559b3aad0f0ee3150a37b4f2f3760"
     },
-    "pipeline/CAD-BLOCKS.md": {
-      "before": "82b25ce237b2611bb6b74242baa962c303fb9a1d7db409523aab206102ef1fa7",
-      "after": "0ee805e8e549ae29bcd6e4f563f4318ca1524bc4fdcc8ba2b7f0c4788d28f56e"
+    "pipeline/florida_special_review.py": {
+      "before": "f9959206eddb58709d9c912709fd9aecc8a186dd4990dda4f289c2cae85e0f08",
+      "after": "62d66bc7ec94ff6cbbc762d1867e23782c4b10e5f6c7b82c85474f501cbef1fe"
     },
-    "data/reference/issuer-package-patches.json": {
+    "data/reference/issuer-dimensions-patches.json": {
       "before": null,
-      "after": "ef650d2661db0f7aea5c2675312320ccaec41b036df2e053b079778e3c848a72"
+      "after": "77efc390fef361685307f6372dda299dc0bbabeb2cfef434b5c23af97034e23f"
+    },
+    "public/engineering/index.html": {
+      "before": "d1c1e580d164ca5a5d3da46d6faccc40f8bd3536812037911fb176eed403b646",
+      "after": "23429e65946c871608439cb184b1e821fa99058409ea4d4668641c8e8f95f167"
     },
     "data/reference/targeted-release.json": {
-      "before": "8215d6233e2d7e2046c7160e7bcb7ca6ec063bbb7560d78356b5c9111a32c970",
+      "before": "727fd1f9a6563e17b861dc43fec948bc18c159da3369ce848c1cc1474c4fc46a",
       "after": "$manifest"
     }
   },
-  "checksum": "7732dcc454c3fed67ada38a18d15f4a5edb4554672192713e1bce3736ab4c179"
+  "checksum": "851a784c87ccf64ce94fbc6685f88eacde6f7c47d423481085280e8cf644bb52"
 }

@@ -1290,23 +1290,517 @@
     }
     return drawings;
   }
+  const orlandoBook='https://www.orlando.gov/files/sharedassets/public/v/3/documents/engineering/platting/2026_engineeringstandardsmanual.pdf';
+  function orlandoCriteria(){
+    const items=[
+      [122,'Steel Plate Ahead · temporary signs',
+        'Post in advance and keep in place throughout the work. The city limits steel plates to 14 days. Provide 6 in reflective pavement tape around the plate for night visibility.','8.14'],
+      [122,'Work zone signs and barricades',
+        'Install before work, maintain during use and cover or remove when inapplicable. Check MUTCD, SHS, FDOT standards and the FDOT Qualified Products List.'],
+      [123,'Signs and poles by road class',
+        'FDOT standards are required on arterials, recommended on collectors and permitted on local collectors. The City Transportation Engineer may require them on either collector class.'],
+      [123,'Decorative poles and sign faces',
+        'No decorative sign face. Decorative poles require maintenance terms with the City Transportation Engineer. Check current SHS requirements.'],
+      [123,'Reflective sheeting and installation stickers',
+        'The fifth edition specifies 3M Diamond Grade DG³ Series 4000. Mark the back with the installation date and installer. For a double-faced street name sign, provide installation records to the Sign Shop instead.'],
+      [123,'Street name signs · public and private streets',
+        'Public streets require the Lake Eola Fountain logo. Both public and private street names require a block number and a location-specific arrow. Check the current MUTCD for panel and type sizes.']
+    ];
+    return items.map(([page,title,detail,section='8.15'])=>({
+      agency:'Orlando',category:'Sign specification',title,page,noQuantity:true,
+      edition:'Engineering Standards Manual · fifth edition · adopted April 18, 2016',
+      url:orlandoBook+'#page='+page,sourceLinks:[{label:'Adoption history',url:orlandoBook+'#page=2'}],
+      detail:'§'+section+' · '+detail,keywords:['city','Orlando','traffic control',section],
+      warning:'Check subsequent amendments and the approved plans. No sign code or artwork assigned.'
+    }));
+  }
+  // UDOT dates identify change approvals. They never select a project book.
+  const utahChanges=[
+    [2027,1,"AT 10A","AXIS CCTV Mounting Detail and Wiring Diagram","2025-09-11","Updated"],
+    [2027,1,"AT 10B","AXIS CCTV Lowering System Mounting Detail and Wiring Diagram","2025-09-11","Deleted"],
+    [2027,1,"AT 11A","CCTV Pole Mounting Details","2025-09-11","Deleted"],
+    [2027,1,"AT 15","RWIS Site and Concrete Service Pad Layout","2025-09-11","Updated"],
+    [2027,1,"AT 16","RWIS Tower Base and Foundation Details","2025-09-11","Updated"],
+    [2027,1,"AT 17","RWIS Ground Rod Installation and Tower Grounding","2025-09-11","Deleted"],
+    [2027,1,"BA 1A1","Concrete Barrier General Notes and Standard Details 1 of 2","2025-09-11","Updated"],
+    [2027,1,"BA 1A2","Concrete Barrier General Notes and Standard Details 2 of 2","2025-09-11","Updated"],
+    [2027,1,"BA 1C","Concrete Barrier Shoulder Installation","2025-09-11","Updated"],
+    [2027,1,"BA 1E","Concrete Barrier Column Protection","2025-09-11","Deleted"],
+    [2027,1,"BA 1F1","Concrete Barrier F-Shape Installation","2026-02-19","Updated"],
+    [2027,1,"BA 3E2","Cast-In-Place Concrete Constant Slope Barrier – 42 Inch, TL-5 2 of 7","2025-09-11","Updated"],
+    [2027,1,"BA 4G1","W-Beam Guardrail Curve Breakaway Details","2025-09-11","Updated"],
+    [2027,1,"BA 5A","MASH Cable Barrier Typical Hardware and Foundation Requirements","2025-09-11","Updated"],
+    [2027,1,"CC 2","Crash Cushion Drainage Details Guideline A","2026-02-19","Updated"],
+    [2027,1,"SN 12","Concrete Barrier Pivot Sign Base (BSD)","2026-04-16","Deleted"],
+    [2027,1,"SN 12A","Concrete Barrier Square Tube Sign Base (B5E)","2026-04-16","New"],
+    [2027,1,"SN 12B","Concrete Barrier Round Post Sign Base (B5F)","2026-04-16","New"],
+    [2027,2,"SW 1B","8’-0” Precast Concrete Cattle Guard End Unit","2026-02-19","Updated"],
+    [2027,2,"SW 1C","8’-0” Precast Concrete Cattle Guard Center Unit","2026-02-19","Updated"],
+    [2027,2,"SW 1D","6’-0” Precast Concrete Cattle Guard End Unit","2026-02-19","Updated"],
+    [2027,2,"SW 1E","6’-0” Precast Concrete Cattle Guard Center Unit","2026-02-19","Updated"],
+    [2027,2,"SW 1F","Welded End Guard Unit and Traffic Grill Unit","2026-02-19","Updated"],
+    [2027,2,"TC 1","Traffic Control Drawing Series General Notes","2026-04-16","Deleted"],
+    [2027,2,"TC 1A","Work Zone Channelization Devices","2026-04-16","Renumbered"],
+    [2027,2,"TC 1B","Work Zone Signing","2026-04-16","Renumbered"],
+    [2027,2,"TC 1C","Work Zone Advanced Warning Arrow Boards","2026-04-16","Renumbered"],
+    [2027,2,"TC 1D","Delineator Mounted Work Zone Sign Bracket","2026-04-16","Renumbered"],
+    [2027,2,"TC 1E","Ground Mounted Timber Sign Post","2026-04-16","Renumbered"],
+    [2027,2,"TC 1F","Skid-Mounted Dual Wood Post Temporary Sign Support System","2026-04-16","Renumbered"],
+    [2027,2,"TC 2A","Hazard Mitigation","2026-04-16","Renumbered"],
+    [2027,2,"TC 2B","Hazard Mitigation and Positive Protection Devices","2026-04-16","Renumbered"],
+    [2027,2,"TC 3A","Traffic Control Legend and Design Reference","2026-04-16","New"],
+    [2027,2,"TC 3B","Zipper Merge with Reduced Speed Work Zone Signing General","2026-04-16","Renumbered"],
+    [2027,2,"TC 4B1","Reduced Speed Work Zone Signing General","2026-04-16","Deleted"],
+    [2027,2,"TC 4B2","Temporary Portable Rumble Strips Freeway","2026-04-16","Deleted"],
+    [2027,2,"TC 4B3","Reduced Speed Shoulder Work Zone Signing General","2026-04-16","Deleted"],
+    [2027,2,"TC 4B4","Shoulder Work Zone Temporary Portable Rumble Strips Freeway/Divided Highway","2026-04-16","Deleted"],
+    [2027,3,"TC 3C","Reduced Speed Work Zone Signing General","2026-04-16","Renumbered"],
+    [2027,3,"TC 3D","Project Limit Signing","2026-04-16","Renumbered"],
+    [2027,3,"TC 3E1","Work Zone Specialty Signs","2026-04-16","Renumbered"],
+    [2027,3,"TC 3E2","Work Zone Specialty Signs","2026-04-16","Renumbered"],
+    [2027,3,"TC 4D3","Work Zone Specialty Signs","2026-04-16","Deleted"],
+    [2027,3,"TC 3E3","Work Zone Specialty Signs","2026-04-16","Renumbered"],
+    [2027,3,"TC 4","Traffic Control Urban Intersection with Roadways Under 50 MPH","2026-04-16","Renumbered"],
+    [2027,3,"TC 5A","Temporary Pedestrian Access Route (TPAR) – Ramp Details","2026-04-16","Renumbered"],
+    [2027,3,"TC 5B","Temporary Pedestrian Access Route (TPAR) – Walkway and Device Details","2026-04-16","Renumbered"],
+    [2027,3,"TC 5C","Temporary Pedestrian Access Route (TPAR) – Diversion","2026-04-16","Renumbered"],
+    [2027,3,"TC 5D","Temporary Pedestrian Access Route (TPAR) – Detour","2026-04-16","Renumbered"],
+    [2027,3,"TC 6","Median Crossover and 2-Lane, 2-Way Diversion","2026-04-16","Renumbered"],
+    [2027,3,"TC 7","Traffic Control Lane Closure","2026-04-16","Renumbered"],
+    [2027,3,"TC 8","Work Zone Business Access Signing","2026-04-16","Renumbered"],
+    [2027,3,"TC 9","Material Site Access and Median Crossing for Expressways and Freeways","2026-04-16","Renumbered"],
+    [2027,3,"TC 10","Traffic Control Exit Ramp GORE","2026-04-16","Renumbered"],
+    [2027,3,"TC 11","Traffic Control Entrance Ramp GORE","2026-04-16","Renumbered"],
+    [2027,3,"TC 12","Traffic Control Flagger Controlled Construction Vehicle Crossing - Haul Road","2026-04-16","Renumbered"],
+    [2027,3,"TC 13A","Traffic Control Flagging Operation","2026-04-16","Renumbered"],
+    [2027,3,"TC 13B","Reducing Speed Signing for Pilot Car Operation Two Lane Roads","2026-04-16","Renumbered"],
+    [2027,4,"TC 14","Traffic Control 2 Lane/2 Way Seal Coat with Cover Material","2026-04-16","Renumbered"],
+    [2027,4,"TC 15A","Traffic Control for Non-Durable Pavement Marking","2026-04-16","Renumbered"],
+    [2027,4,"TC 15B","Single Lane Moving Operation for 2 Lane 2 Way - Less than 10 Minutes","2026-04-16","Renumbered"],
+    [2027,4,"TC 15C","Single Lane Moving Operation for Multi-Lane (2 or More) - Less than 1 Hour","2026-04-16","Renumbered"],
+    [2027,4,"TC 15D","Two Lane Moving Operation for Multi-Lane (3 or More) - Less than 1 Hour","2026-04-16","Renumbered"],
+    [2027,4,"TC 16","Traffic Control Work Zone Guardrail Intermediate End Protection","2026-04-16","Renumbered"],
+    [2027,4,"TC 17","Construction Access Points for Speeds of 55 MPH and Greater","2026-04-16","Renumbered"],
+    [2027,4,"TC 18A","Temporary Bicyclist Accommodations - Flow Chart","2026-04-16","Renumbered"],
+    [2027,4,"TC 18B","Temporary Bicyclist Accommodations - Existing Facility Type","2026-04-16","Renumbered"],
+    [2027,4,"TC 18C","Temporary Bicyclist Accommodations - Diversion with Delineated Bikeway","2026-04-16","Renumbered"],
+    [2027,4,"TC 18D","Temporary Bicyclist Accommodations - Diversion with Shared Lane","2026-04-16","Renumbered"],
+    [2027,4,"TC 18E","Temporary Bicyclist Accommodations - Detour","2026-04-16","Renumbered"],
+    [2027,4,"TC 18F","Temporary Bicyclist Accommodations - Trail/Shared Use Path Closed","2026-04-16","Renumbered"],
+    [2026,1,"AT 6","Conduit Details","2025-02-20","Updated"],
+    [2026,1,"AT 7A","Underground Junction Box Details","2025-02-20","Updated"],
+    [2026,1,"AT 11B","Non-Intrusive Detector Mounting Details","2024-12-05","Updated"],
+    [2026,1,"AT 11C","Pole-Mounted Cabinet Details","2024-12-05","Updated"],
+    [2026,1,"AT 20","Electronic Toll Lanes Control Systems Cabinet Layout","2024-12-05","Updated"],
+    [2026,1,"BA 1C","Concrete Barrier Shoulder Installation","2024-09-12","Updated"],
+    [2026,1,"BA 1E","Concrete Barrier Column Protection","2024-09-12","Updated"],
+    [2026,1,"BA 4A","Midwest 31 Inch W-Beam Guardrail Hardware","2024-09-12","Updated"],
+    [2026,1,"BA 4D1","Midwest 31 Inch W-Beam Guardrail Installations","2024-09-12","Updated"],
+    [2026,1,"BA 4D2","Midwest 31 Inch W-Beam Guardrail Installations","2025-02-20","Updated"],
+    [2026,1,"BA 4E1","Midwest 31 Inch W-Beam Guardrail with Curb and Gutter","2025-02-20","Updated"],
+    [2026,1,"BA 4E2","Midwest 31 Inch W-Beam Guardrail with Curb and Gutter","2025-02-20","Updated"],
+    [2026,1,"BA 4F3","W-Beam Guardrail Buried In Backslope Terminal Anchor","2024-09-12","Updated"],
+    [2026,1,"BA 4H1","Midwest 31 Inch W-Beam Guardrail Long Span","2025-02-20","Updated"],
+    [2026,1,"BA 4H2","31 Inch W-Beam Guardrail with Precast Barrier for Span > 25 FT","2024-09-12","Updated"],
+    [2026,1,"BA 4H3","Midwest 31 Inch W-Beam Guardrail Reduced Deflection Criteria","2024-09-12","Updated"],
+    [2026,1,"BA 5A","MASH Cable Barrier Typical Hardware and Foundation Requirements","2024-09-12","Updated"],
+    [2026,1,"BA 5B1","Cable Barrier Placement","2024-09-12","Updated"],
+    [2026,2,"BA 5B2","Cable Barrier Placement","2024-09-12","Updated"],
+    [2026,2,"BA 5C1","Grading and Installation Details MASH Gating Terminal","2024-09-12","Updated"],
+    [2026,2,"BA 5C2","BRIFEN MASH Gating Terminal Cylindrical End Anchor Foundation Detail","2024-09-12","Updated"],
+    [2026,2,"BA 5C3","BRIFEN MASH Gating Terminal Block End Anchor Foundation Detail","2024-09-12","Updated"],
+    [2026,2,"BA 5D","Median Cable Barrier Freeway Crossover Anchor System (BRIEFEN MASH Gating Terminal)","2024-09-12","Updated"],
+    [2026,2,"BA 5E1","Median Cable Barrier with Concrete Barrier (BRIFEN MASH Gating Terminal Overlap) 1 of 3","2024-09-12","Updated"],
+    [2026,2,"BA 5E2","Median Cable Barrier with Concrete Barrier (BRIFEN MASH Gating Terminal Overlap) 2 of 3","2024-09-12","Updated"],
+    [2026,2,"BA 5E3","Median Cable Barrier with Concrete Barrier (BRIFEN MASH Gating Terminal Overlap) 3 of 3","2024-09-12","Updated"],
+    [2026,2,"BA 5F1","Cable Barrier/W-Beam Right Shoulder Approach (BRIFEN MASH Gating Terminal Overlap)","2024-09-12","Updated"],
+    [2026,2,"BA 5F2","Cable Barrier/ W-Beam Right Shoulder Trailing Anchor System (BRIFEN MASH Gating Terminal Overlap)","2024-09-12","Updated"],
+    [2026,2,"BA 5F3","Cable Barrier With W-Beam End Treatment Barrier Gap (BRIFEN MASH Gating Terminal)","2024-09-12","Updated"],
+    [2026,2,"BA 5G","Cable Barrier Hazard Protection","2024-09-12","Updated"],
+    [2026,2,"CC 5","Grading and Placement Details Crash Cushion Type C MATT","2025-02-20","Updated"],
+    [2026,2,"GW 1A","Raised Island","2025-02-20","Updated"],
+    [2026,2,"GW 1C","Raised Island Details","2024-09-12","Updated"],
+    [2026,2,"GW 6A","Delineation Hardware","2025-02-20","Updated"],
+    [2026,2,"GW 6B","Barrier and Flexible Delineation Hardware","2025-02-20","Updated"],
+    [2026,2,"GW 7A","Delineation Application","2024-06-13","Updated"],
+    [2026,2,"GW 7B","Linear Delineation Panel and Installation Details","2025-02-20","Updated"],
+    [2026,2,"PV 6A","Rumble Strips Location Details","2024-12-05","Updated"],
+    [2026,3,"PV 6B","Rumble Strips Depth and Location Details","2024-12-05","Updated"],
+    [2026,3,"PV 7A","Typical Rumble Strip Shoulder Sequencing and Applications","2024-12-05","Updated"],
+    [2026,3,"PV 7B","Typical Rumble Strip Center Line Sequencing and Application","2024-12-05","Updated"],
+    [2026,3,"PV 8A","Typical Rumble Strip Centerline Application Sprayed on Markings","2024-12-05","Updated"],
+    [2026,3,"PV 8B","Typical Rumble Strip Centerline Application Tape Markings","2024-12-05","Updated"],
+    [2026,3,"SN 2A","Placement of Ground Mount Signs","2024-12-05","Updated"],
+    [2026,3,"SN 2C","Wrong Way Signing, Delineation, and Markings for Freeway Off-Ramps","2024-09-12","Updated"],
+    [2026,3,"SN 2D","Wrong Way Driver Advanced System, Delineation, and Markings for Freeway Off-Ramps","2024-09-12","Updated"],
+    [2026,3,"SN 4","Freeway Crossover Signing","2025-02-20","Updated"],
+    [2026,3,"SN 7A","Tubular Steel Sign Mounting Requirements","2025-02-20","Updated"],
+    [2026,3,"SN 7B","Tubular Steel Sign Mounting Hardware","2025-02-20","Updated"],
+    [2026,3,"SN 9","Small Sign Tubular Steel Post Base with Concrete (B1) (Socket System)","2025-02-20","Updated"],
+    [2026,3,"SN 10A","Slipbase Sign Base (B3) Installation","2024-06-13","Updated"],
+    [2026,3,"SN 10B","Round Post Slipbase Sign Base (B3) Hardware","2025-02-20","Updated"],
+    [2026,3,"SN 10C","Surface Mounted Tubular Steel Sign Base (B4A)","2025-02-20","Updated"],
+    [2026,3,"SN 11","Side Mounted Tubular Steel Sign Base (B4B)","2025-02-20","Updated"],
+    [2026,3,"SN 12","Concrete Barrier Pivot Sign Base (BSD)","2025-02-20","Updated"],
+    [2026,3,"SN 13A","Ground Mount Sign Frame Fabrication Details","2025-02-20","Updated"],
+    [2026,3,"SN 13B1","Freeway Sign General Requirements","2025-02-20","Updated"],
+    [2026,3,"SN 13F","Freeway Sign Foundation Requirements","2025-02-20","Updated"],
+    [2026,4,"SN 14A","Multi-Directional Breakaway Base for Steel I-Beam Supports, General Requirements","2025-02-20","Updated"],
+    [2026,4,"SN 14D","Multi-Directional Breakaway Base for Steel I-Beam Sign Supports, Foundation Details","2025-02-20","Updated"],
+    [2026,4,"SN 14E","Multi-Directional Breakaway Base for Sign Posts, (B7A)","2025-02-20","Updated"],
+    [2026,4,"SN 14F","Multi-Directional Breakaway Base for Sign Posts, (B7B)","2025-02-20","Updated"],
+    [2026,4,"SN 14G","Multi-Directional Breakaway Base for Sign Posts, (B7C)","2025-02-20","Updated"],
+    [2026,4,"SN 15A","Multi-Directional Breakaway Base for Round and Square Post, (B7D)","2025-02-20","Updated"],
+    [2026,4,"SN 15B","Multi-Directional Breakaway Base for Round Pipe Double Post (B7D)","2025-02-20","Updated"],
+    [2026,4,"SN 15C","Multi-Directional Breakaway Coupling System for Square Tube Sign Supports Single Post","2025-02-20","Updated"],
+    [2026,4,"SN 15D","Multi-Directional Breakaway Coupling System for Square Tube Sign Supports Double Post","2025-02-20","Updated"],
+    [2026,4,"ST 1","Typical Pavement Markings","2025-02-20","Updated"],
+    [2026,4,"ST 2","School Crossing and School Message","2025-02-20","Updated"]
+  ];
+  const utahUpdateIndex={2026:'https://drive.google.com/file/d/1DV0AiYBxJq07vJivEUW76-Ei0KI0m5Tl/view?usp=drive_link',2027:'https://drive.google.com/file/d/1AQlYHxXZooTT6jzfuajp-gFcjL-MZIU-/view?usp=drive_link'};
+  function utahRevisions(){
+    return utahChanges.map(([year,page,code,title,date,change])=>({
+      agency:'UDOT',category:'Drawing update',code,title,page,noQuantity:true,
+      edition:year+' changes · '+change.toLowerCase(),bookYear:String(year),change,changeDate:date,
+      url:utahUpdateIndex[year]+'#page='+page,
+      sourceLinks:[{label:'Check '+year+' book',url:year===2026?'https://drive.google.com/drive/folders/1N9yXr7OJmtYVG3nNtpxoo3vMEP6b0QXi?usp=drive_link':'https://drive.google.com/drive/folders/1tqQ_X1DnD8WaIPiWJXKESWFtUKLfvXhE?usp=drive_link'}],
+      detail:change+' · change approved '+date+'. '+(code==='SN 12'?
+        'The 2026 list includes the pivot base. The 2027 list deletes it and adds SN 12A (square tube) and SN 12B (round post). Check the post type.':'Check the original sheet and special provisions.'),
+      warning:change==='Deleted'?'Deleted in this book. Do not carry this sheet into a new design.':'Change list only. The project contract determines the book.',
+      keywords:['drawing updates','revision',code.replace(' ','-'),change]
+    }));
+  }
+  window.SDSUtahUpdates=utahRevisions;
+  // Width then height in inches. The outer callouts must agree with the outline.
+  // Pages missing either callout, the printed ID or an unambiguous axis stay unsized.
+  const utahPanelTable={
+    "33":["DS2-3a",138,60],
+    "34":["DS2-3a1",108,48],
+    "35":["DS2-3b",108,48],
+    "36":["DS2-3b1",84,36],
+    "37":["DS3-3",96,18],
+    "38":["DS3-3a",72,24],
+    "39":["DS3-3b",36,24],
+    "40":["DS3-3c",72,24],
+    "41":["DS3-3d",72,24],
+    "42":["DS3-4",120,24],
+    "43":["DS3-4a",96,30],
+    "44":["DS3-4b",48,24],
+    "45":["DS3-4c",96,24],
+    "46":["DS3-4d",120,24],
+    "47":["DS3-4e",90,30],
+    "49":["DS5-17a",132,126],
+    "50":["DS5-18",96,48],
+    "53":["DS6-5",24,24],
+    "54":["DS6-5aP",24,12],
+    "56":["DS6-6",24,24],
+    "57":["DS6-6aP",24,12],
+    "59":["DS6-7",84,48],
+    "60":["DS6-7a",84,48],
+    "61":["DS6-8",84,48],
+    "62":["DS6-8a",84,48],
+    "66":["DS9-18d",102,54],
+    "67":["DS9-18e",120,54],
+    "68":["DS9-18f",120,72],
+    "69":["DS9-23a",48,60],
+    "70":["DS9-23a1",30,42],
+    "79":["DS10-6",12,36],
+    "81":["DS14-1",24,30],
+    "82":["DS14-1aP",24,12],
+    "83":["DS14-1bP",24,12],
+    "84":["DS14-1cP",24,12],
+    "85":["DS14-2",60,42],
+    "90":["DS14-4cP",48,30],
+    "91":["DS14-4c1P",30,18],
+    "94":["DS14-5",24,36],
+    "95":["DS14-5a",24,36],
+    "96":["DS14-5b",24,36],
+    "97":["DS14-5c",24,36],
+    "98":["DS14-5d",24,36],
+    "99":["DS14-5e",24,36],
+    "100":["DS14-5fP",24,24],
+    "101":["DS14-5gP",24,24],
+    "102":["DS14-5hP",24,18],
+    "103":["DS14-5jP",24,24],
+    "104":["DS14-5kP",24,24],
+    "105":["DS14-5mP",24,30],
+    "107":["DS17-1a",42,54],
+    "108":["DS17-2a",42,42],
+    "109":["DS17-2b",42,42],
+    "110":["DS17-3",60,54],
+    "111":["DS17-3a",60,54],
+    "112":["DS17-3b",48,42],
+    "113":["DS17-3c",48,42],
+    "119":["DS18-2a2",48,36],
+    "120":["DS19-1",180,120],
+    "121":["DS19-1a",132,162],
+    "122":["DS19-2",180,144],
+    "123":["DS19-2a",180,144],
+    "124":["DS19-2b",132,192],
+    "125":["DS19-3",180,72],
+    "126":["DS19-3a",84,180],
+    "127":["DS19-4",180,144],
+    "130":["DS20-1b",48,78],
+    "131":["DS20-1c",48,60],
+    "132":["ES5-1a01",78,60],
+    "133":["ES5-1a02",78,60],
+    "134":["ES5-1a03",96,60],
+    "135":["ES5-1a11",90,60],
+    "136":["ES5-1a12",108,60],
+    "137":["ES5-1a13",126,60],
+    "138":["ES5-1a21",120,60],
+    "139":["ES5-1a22",138,60],
+    "140":["ES5-1a23",156,60],
+    "141":["ES5-1aL01",78,60],
+    "142":["ES5-1aL02",78,60],
+    "143":["ES5-1aL03",96,60],
+    "144":["ES5-1aL11",90,60],
+    "145":["ES5-1aL12",108,60],
+    "146":["ES5-1aL13",126,60],
+    "147":["ES5-1aL21",120,60],
+    "148":["ES5-1aL22",138,60],
+    "149":["ES5-1aL23",156,60],
+    "150":["ES5-1aW1",78,60],
+    "151":["ES5-1aW2",78,60],
+    "152":["ES5-1aW3",96,60],
+    "153":["ES5-1c01",60,90],
+    "154":["ES5-1c02",60,90],
+    "155":["ES5-1c03",66,90],
+    "156":["ES5-1c11",60,90],
+    "157":["ES5-1c12",60,120],
+    "158":["ES5-1c13",72,120],
+    "159":["ES5-1c21",66,120],
+    "160":["ES5-1c22",66,120],
+    "161":["ES5-1c23",72,120],
+    "162":["ES5-1cL01",60,90],
+    "163":["ES5-1cL02",60,90],
+    "164":["ES5-1cL03",72,90],
+    "165":["ES5-1cL11",60,90],
+    "166":["ES5-1cL12",60,120],
+    "167":["ES5-1cL13",72,120],
+    "168":["ES5-1cL21",66,120],
+    "169":["ES5-1cL22",66,120],
+    "170":["ES5-1cL23",66,120],
+    "171":["ES5-1cW1",60,90],
+    "172":["ES5-1cW2",60,90],
+    "173":["ES5-1cW3",72,90],
+    "174":["ES5-1dW1",72,72],
+    "175":["ES5-1dW2",72,72],
+    "176":["ES5-1dW3",72,72],
+    "177":["ES6-1",30,18],
+    "254":["GS13-1",210,120],
+    "256":["GS13-3",168,78],
+    "257":["GS15-1",228,114],
+    "258":["GS15-1a",300,102],
+    "259":["GS16-1",114,66],
+    "260":["GS16-1a",138,90],
+    "261":["GS17-1",132,60],
+    "262":["GS20-2a",60,48],
+    "263":["GS20-2a1",42,36],
+    "264":["GS20-2a2",84,60],
+    "265":["GS20-5L",24,24],
+    "266":["GS20-5R",24,24],
+    "267":["IS3-3a",48,30],
+    "268":["IS3-3a1",36,24],
+    "269":["IS3-3b",42,24],
+    "270":["IS3-4a",48,30],
+    "271":["IS3-4a1",36,24],
+    "272":["IS3-4b",42,24],
+    "273":["IS5-5",36,60],
+    "274":["IS5-5a",36,66],
+    "275":["IS5-6",36,66],
+    "276":["IS5-6a",36,72],
+    "277":["IS13-1",168,48],
+    "278":["IS13-1a",48,48],
+    "279":["IS13-1b",48,30],
+    "280":["IS13-2",138,72],
+    "281":["IS13-2a",138,72],
+    "282":["IS13-3",36,54],
+    "283":["IS13-4",36,54],
+    "284":["IS13-4a",36,54],
+    "285":["IS13-5",36,54],
+    "286":["IS13-5a",36,54],
+    "287":["IS13-6",36,54],
+    "288":["IS13-6a",36,54],
+    "289":["IS13-7",36,54],
+    "290":["IS13-7a",36,54],
+    "291":["IS13-8",36,54],
+    "292":["IS13-8a",36,54],
+    "312":["MS1-4-24a",24,24],
+    "313":["MS1-4-24b",24,24],
+    "314":["MS1-4-24c",30,24],
+    "315":["MS1-4-36a",36,36],
+    "316":["MS1-4-36b",36,36],
+    "317":["MS1-4-36c",45,36],
+    "336":["MS1-5-24d",24,24],
+    "337":["MS1-5-24e",24,24],
+    "338":["MS1-5-24f",30,24],
+    "345":["MS1-5-36d",36,36],
+    "346":["MS1-5-36e",36,36],
+    "347":["MS1-5-36f",45,36],
+    "351":["MS1-5-48d",48,48],
+    "352":["MS1-5-48e",48,48],
+    "353":["MS1-5-48f",60,48],
+    "380":["MS1-10a",108,72],
+    "381":["MS1-10b",216,72],
+    "382":["MS1-10c",60,108],
+    "383":["MS1-10d",90,66],
+    "384":["MS1-10e",78,96],
+    "385":["MS1-10f",78,96],
+    "386":["MS1-10g",78,96],
+    "391":["MS1-12aPA",36,18],
+    "392":["MS1-12a1PA",48,24],
+    "393":["MS1-12a2PA",60,30],
+    "394":["MS1-12a3PA",72,36],
+    "395":["MS2-1a",24,15],
+    "396":["MS2-1b",30,15],
+    "397":["MS2-1c",36,21],
+    "398":["MS2-1d",48,21],
+    "399":["MS3-1a",24,12],
+    "400":["MS3-1b",30,12],
+    "401":["MS3-1c",36,18],
+    "402":["MS3-1d",48,18],
+    "403":["MS3-2a",24,12],
+    "404":["MS3-2b",30,12],
+    "405":["MS3-2c",36,18],
+    "406":["MS3-2d",48,18],
+    "407":["MS3-3a",24,12],
+    "408":["MS3-3b",30,12],
+    "409":["MS3-3c",36,18],
+    "410":["MS3-3d",48,18],
+    "411":["MS3-4a",24,12],
+    "412":["MS3-4b",30,12],
+    "413":["MS3-4c",36,18],
+    "414":["MS3-4d",48,18],
+    "415":["MS4-5a",24,12],
+    "416":["MS4-5b",30,12],
+    "417":["MS4-5c",36,18],
+    "418":["MS4-5d",48,18],
+    "419":["MS5-1aL",24,15],
+    "420":["MS5-1aR",24,15],
+    "421":["MS5-1bL",30,15],
+    "422":["MS5-1bR",30,15],
+    "423":["MS5-1cL",36,21],
+    "424":["MS5-1cR",36,21],
+    "425":["MS5-1dL",48,21],
+    "426":["MS5-1dR",48,21],
+    "427":["MS6-1aL",24,15],
+    "428":["MS6-1aR",24,15],
+    "429":["MS6-1bL",30,15],
+    "430":["MS6-1bR",30,15],
+    "431":["MS6-1cL",36,21],
+    "432":["MS6-1cR",36,21],
+    "433":["MS6-1dL",48,21],
+    "434":["MS6-1dR",48,21],
+    "435":["MS6-3a",24,15],
+    "436":["MS6-3b",30,15],
+    "437":["MS6-3c",36,21],
+    "438":["MS6-3d",48,21],
+    "439":["MS6-4a",24,15],
+    "440":["MS6-4b",30,15],
+    "441":["MS6-4c",36,21],
+    "442":["MS6-4d",48,21],
+    "443":["MS7-1",30,18],
+    "444":["RS1-6b",12,36],
+    "445":["RS1-6bPA",10,24],
+    "446":["RS1-11a",90,36],
+    "447":["RS1-11a1",120,48],
+    "459":["RS2-12",48,120],
+    "460":["RS2-13",48,60],
+    "461":["RS2-14",60,60],
+    "462":["RS3-40",48,78],
+    "466":["RS3-40d",48,72],
+    "467":["RS3-44b",162,150],
+    "470":["RS4-3b",60,66],
+    "472":["RS4-16b",96,42],
+    "480":["RS5-15a",108,48],
+    "481":["RS5-15a1",84,36],
+    "482":["RS7-201aP",18,9],
+    "493":["RS8-11",18,24],
+    "494":["RS9-4b",60,48],
+    "495":["RS10-17aL",30,30],
+    "496":["RS10-21ex",30,42],
+    "497":["RS10-21a",30,42],
+    "498":["RS10-23a",54,30],
+    "499":["RS10-29a",48,36],
+    "500":["RS10-29b",48,36],
+    "501":["RS10-30aL",36,48],
+    "502":["RS12-6",72,48],
+    "503":["RS12-6a",72,48],
+    "504":["RS12-7",72,48],
+    "505":["RS12-7a",72,48],
+    "506":["RS12-8",72,48],
+    "507":["RS12-8a",72,48],
+    "508":["RS12-9",48,78],
+    "509":["RS12-9a",48,78],
+    "510":["RS12-10",48,72],
+    "511":["RS12-10a",48,72],
+    "512":["RS14-6a",108,48],
+    "513":["RS14-6a1",66,30],
+    "514":["RS14-7a",114,60],
+    "515":["RS14-7a1",72,36],
+    "518":["RS17-1a",42,54],
+    "519":["RS17-1a1",60,72],
+    "520":["RS17-2a",48,60],
+    "521":["RS17-2a1",72,84],
+    "526":["SS1-2",12,24],
+    "527":["SS1-3",12,18],
+    "528":["SS1-4P",12,6],
+    "529":["SS1-5P",12,12],
+    "531":["WS3-4a",114,60],
+    "532":["WS3-4a1",72,48],
+    "533":["WS3-4a2",54,36],
+    "534":["WS3-4b",114,60],
+    "535":["WS3-4b1",72,48],
+    "536":["WS3-4b2",54,36],
+    "537":["WS3-5aP",36,24],
+    "538":["WS3-5a1P",48,36],
+    "539":["WS3-5a2P",30,18],
+    "540":["WS3-5b",60,60],
+    "541":["WS3-5c",72,96],
+    "546":["WS4-4c",150,60],
+    "547":["WS4-4dP",48,18],
+    "548":["WS4-4d1P",66,24],
+    "561":["WS11-23a",102,48],
+    "562":["WS11-23a1",78,36],
+    "563":["WS11-23b",102,48],
+    "564":["WS11-23b1",78,36],
+    "566":["WS16-1aP",30,24],
+    "567":["WS16-1a1P",48,30],
+    "571":["WS16-4aP",42,30],
+    "572":["WS16-4a1P",36,24],
+    "573":["WS16-4bP",36,30],
+    "574":["WS16-4b1P",30,24],
+    "575":["WS16-4cP",36,30],
+    "576":["WS16-4c1P",30,24],
+    "577":["WS16-19P",30,24],
+    "578":["WS16-19aP",30,42],
+    "579":["WS16-20aP",60,24],
+    "580":["WS16-20a1P",36,18],
+    "581":["WS20-8a",24,24]
+  };
   async function utahDrawings(){
     const book=await read('utah-sign-sheets.json');
     return book.rows.map(([code,title,index,page,pdfDate,listingPage,listed,ext,seen,
         radii,borders,indents,sides,colors,series])=>{
+      const panel=utahPanelTable[page];
+      if(panel&&(!seen||panel[0]!==code||sides.length))throw Error('Recheck UDOT panel '+page);
+      const sizes=panel?[panel[1]+'x'+panel[2]]:[];
       const dimensions=[['radius',radii],['border',borders],['indent',indents],['across sides',sides]]
         .filter(([,values])=>values.length).map(([key,values])=>key+' '+values.join(' / ')+' in');
       const notes=['Open PDF page '+page+' of 587 (sheet '+(page-32)+' of 555)',
         'PDF index p. '+index+' · '+pdfDate,'Companion index p. '+listingPage+' · .'+ext+' · '+listed,
+        panel?'Printed width × height '+panel[1]+' × '+panel[2]+' in':'',
         ...dimensions,...colors,series.length?'Series labels '+series.join(', '):''];
       const warning=[!seen?'Index and sheet sequence only. Verify the code visually.':'',
         ext==='pdf'?'Listed as PDF in the SGN index. No SGN assumed.':'',
         pdfDate!==listed?'Index dates differ.':'',
         'Check current UDOT applicability. Verify callouts on the selected panel before use.'].filter(Boolean).join(' ');
-      return {agency:'UDOT',category:'Sign drawing',code,title,page,drawingDate:pdfDate,
+      return {agency:'UDOT',category:'Sign drawing',code,title,page,sizes,drawingDate:pdfDate,
         edition:'Utah SHS supplement · '+book.edition,sourceUrl:book.issuer,url:book.document+'#page='+page,
         detail:notes.filter(Boolean).join(' · '),warning,
-        callouts:{unit:'in',radii,borders,indents,acrossSides:sides,colors,series},
+        callouts:{unit:'in',radii,borders,indents,acrossSides:sides,colors,series,
+          ...(panel?{width:panel[1],height:panel[2],basis:'Overall dimensions on the 2013 supplement sheet'}:{})},
         listing:{index,page:listingPage,date:listed,extension:ext,codeInText:seen}};
     });
   }
@@ -1750,6 +2244,8 @@
         'FHWA B, 100% spacing. Initial and lowercase heights 6 and 4.5 in with 3 in affixes for public streets below 45 mph, any two-lane road or private street. Public multilane roads at 45 mph or above use 8 and 6 in with 5 in affixes. See short-name exception. '+street,['font','series B']),
       add('TS-1109','Mast arm lettering · street names',3,'C.4',
         'FHWA C, 100% spacing. Initial and lowercase heights 12 and 9 in. Prefix, suffix and block numbers 6 in. '+street,['font','series C']),
+      add('1135.02.D','Other signs · standard size and shop drawings',6,'D.6–7',
+        'For signs up to 9 sq ft, check conventional road size. For larger signs, check the current MUTCD standard size. Plans and Traffic Engineer directions can modify these requirements. For nonstandard signs over 9 sq ft furnished by the contractor, missing plan details require shop drawings showing material, thickness, text size and layout. Allow ten business days for ACHD review and obtain approval before installation.', ['shop drawings','nonstandard','regulatory','guide','warning']),
       add('1135.02','Blank thickness and street name colors',2,'A–B',
         'Flat signs up to 9 square feet use 0.080 in tempered aluminum alloy. Check public green and private blue street-name backgrounds and Type III or IV sheeting.',['sign blank','aluminum'])
     ];
@@ -1897,8 +2393,8 @@
       const {sheets,texas,moas,itd}=await read('issuer-sheets.json');
       const local=sheets[area]||[];
       if(area==='CO')return coloradoSheets(local);
-      if(area==='FL')return local.concat(tampaCallouts(),await floridaSigns(),await floridaSpecial());
-      if(area==='UT')return local.concat(withUtahManual(await utahDrawings()));
+      if(area==='FL')return local.concat(orlandoCriteria(),tampaCallouts(),await floridaSigns(),await floridaSpecial());
+      if(area==='UT')return local.concat(withUtahManual(await utahDrawings()),includePlans?utahRevisions():[]);
       if(area==='DC')return districtSigns(local).concat(districtBicycle(includePlans),await dcInventory());
       if(area==='AZ')return local.concat(tempeCriteria(),moas.flatMap(group=>group.rows.map(([code,title,date,pdf,variants,cadSource])=>{
         const missing=group.category==='Recreational and Cultural Interest Signs';
@@ -2137,7 +2633,12 @@
     'D17-701':'The 2025 rule lists 72x36 and 96x60 in. The drawing lists 72x42 and 96x54 in.'
   };
   function itdWarning(code){
-    return Object.hasOwn(itdConflict,code)?'Size conflict. '+itdConflict[code]+' Hold CAD until ITD confirms the layout.':'';
+    return Object.hasOwn(itdConflict,code)?'Size conflict. '+itdConflict[code]+' Confirm the layout with ITD before design use.':'';
+  }
+  function trailerReview(size){
+    const [width,height]=size.split('x').map(Number);
+    const area=width*height/144;
+    return size+' in · '+area+' sq ft nominal rectangle · '+(area>9?'§1135.02.D.7':'§1135.02.D.6');
   }
   function itdDetails(itd){
     const pages=new Map(Object.entries(itdPages).flatMap(([n,list])=>list.map(code=>[code,Number(n)])));
@@ -2148,7 +2649,7 @@
       const sizes=itdSizes[code]||[];
       const extra=code==='R8 Series'?'Chain-up area, snow plow turnaround and runaway vehicles':
         code==='W16-901P'?'Black legend and border on reflective yellow':
-        code==='R12-501'?'Check the marked 70% spacing reduction':
+        code==='R12-501'?'Check the marked 70% spacing reduction. If ACHD applies, compare '+['36x48','48x60','60x42'].map(trailerReview).join(' / ')+'. For contractor-furnished nonstandard signs over 9 sq ft, missing plan details require shop drawings and ACHD approval before installation.':
         code==='M1-9'?'Alternate · IA-15-1 · optically space numerals':'';
       return {code,title,page,sizes,extra,category:code.startsWith('A-')?'Standard plan':'Sign drawing'};
     });
@@ -2162,6 +2663,15 @@
       drawingDate:r.page===42?'2012-06-01':revisions[r.page-1]||'2016-12',
       edition:'ITD April 2020 · '+(r.page===42?'issued 2012-06-01':'revised '+(revisions[r.page-1]||'2016-12')),
       detail:[extra,r.sizes?.length?'Drawing '+r.sizes.join(' or ')+' in':''].filter(Boolean).join(' · '),
+      ...(r.code==='R12-501'?{
+        sourceLinks:[
+          {label:'Conventional road · 60 × 42 in',url:'https://adminrules.idaho.gov/rules/current/39/390341.pdf#page=4'},
+          {label:'Temporary control · 36 × 48 in',url:'https://adminrules.idaho.gov/rules/current/39/390341.pdf#page=15'},
+          {label:'ITD Traffic Manual · §2B.64',url:'https://apps.itd.idaho.gov/apps/manuals/traffic_manual.pdf#page=30'},
+          {label:'ACHD · size and shop drawing rules',url:'https://www.achdidaho.org/home/showpublisheddocument/794/638245860502930000#page=6'},
+          {label:'ACHD · check final plans',url:'https://www.achdidaho.org/home/showpublisheddocument/794/638245860502930000#page=2'}
+        ]
+      }:{}),
       warning:itdWarning(r.code)||undefined
     }));
   }
@@ -2392,7 +2902,8 @@
     "code": "R12-501",
     "title": "Trailer Length Limit",
     "edition": "IDAPA 39.03.41 · July 1, 2025",
-    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf#page=4",
+    "page": 4,
     "detail": "§004.06.j · MUTCD p. 73 · 60x42 · conventional road · §2B.64",
     "sizes": [
       "60x42"
@@ -2404,7 +2915,8 @@
     "code": "R12-501",
     "title": "Trailer Length Limit · temporary traffic control",
     "edition": "IDAPA 39.03.41 · July 1, 2025",
-    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+    "url": "https://adminrules.idaho.gov/rules/current/39/390341.pdf#page=15",
+    "page": 15,
     "detail": "§004.54 · MUTCD p. 796 · 36x48 · conventional road · §6G.06",
     "sizes": [
       "36x48"
@@ -2790,10 +3302,10 @@
       if(r.schoolIndex)card.append(' · ',link('School zones · Rev. 2 index',r.schoolIndex));
       if(r.manual)card.append(' · ',link('Utah MUTCD index',r.manual));
       if(r.chapter)card.append(' · ',link(r.agency==='ODOT'?'Dimension table':'Fabrication chapter',r.chapter));
-      if(r.category==='City criteria')for(const ref of r.sourceLinks)card.append(' · ',link(ref.label,ref.url));
+      if(r.category==='City criteria'||r.agency==='Orlando'&&r.sourceLinks||r.agency==='ITD'&&r.sourceLinks)for(const ref of r.sourceLinks)card.append(' · ',link(ref.label,ref.url));
       for(const ref of r.comparison||[])card.append(' · ',link(ref.label,ref.url));
       if(r.sourceUrl&&r.sourceUrl!==r.url)card.append(' · ',link('Parent publication',r.sourceUrl));
-      if(r.code && r.category!=='City criteria' && r.category!=='Index only' && r.category!=='Manual index' && r.category!=='Revision history' && r.category!=='Reference' && (sheetCodes(r).length===1 || sheetCodes(r).some(c=>norm(c)===norm(code.value)) || r.variants?.length)){
+      if(r.code && r.category!=='Drawing update' && r.category!=='City criteria' && r.category!=='Index only' && r.category!=='Manual index' && r.category!=='Revision history' && r.category!=='Reference' && (sheetCodes(r).length===1 || sheetCodes(r).some(c=>norm(c)===norm(code.value)) || r.variants?.length)){
         const current=location.pathname;
         for(const [path,label] of [['/search/','Search'],['/signs/','Signs'],['/signs/cad/','Sign CAD'],['/cad/tool-palettes/','Palettes']]){
         if(current===path)continue;
@@ -2964,6 +3476,7 @@
     }
     if(area!=='ID')return '';
     const key=String(code||'').toUpperCase().split('(')[0].trim();
+    if(key==='R1-4')return 'ACHD §1135.02.D.1 lists R1-4 for the All Way plaque. Do not map it to R1-3P without a district drawing.';
     return (itdWarning(key)?itdWarning(key)+' ':'')+idahoChanges.filter(r=>r.code.toUpperCase()===key).map(r=>r.title+' · '+r.detail).join(' / ');
   };
   // Never strip a variant to pick an available face. Keep the source line,
@@ -3003,6 +3516,12 @@
     if(!size)return '';
     if(/\b(?:mm|cm|met(?:er|re)s?|ft|feet)\b|['′]/i.test(note))return 'Check units on the plan. No conversion applied.';
     const printed=Number(size[1])+'x'+Number(size[2]);
+    if(matches.some(r=>r.agency==='ITD'&&itdWarning(r.code))){
+      const roles=matches.filter(r=>r.sizes?.includes(printed)).map(r=>r.category==='Sign drawing'?'drawing p. '+r.page:
+        r.code==='R12-501'?(r.page===15?'temporary control rule p. 15':'conventional road rule p. 4'):'rule');
+      const district=roles.length&&matches.some(r=>r.code==='R12-501')?' If ACHD applies, check '+trailerReview(printed)+' on p. 6.':'';
+      return 'Plan '+printed+' · '+(roles.join(' and ')||'no exact listed size')+'. Size conflict. Check the application and final plans.'+district;
+    }
     if(matches.some(r=>r.heldSizes?.includes(printed)))return 'Plan '+printed+' · conflicting issuer sizes. Hold for review.';
     const known=matches.flatMap(r=>r.sizes||[]).map(s=>String(s).replace(/\s/g,'').replace('×','x').toLowerCase());
     if(!known.length)return 'Plan '+printed+' · verify dimensions on the original.';
@@ -3041,7 +3560,7 @@
           sizeReview:'No approved speed variant. '+(annotated?planSize(note,related):''),exportApproved:false};
         const sizeReview=annotated?planSize(note,matches):'';
         return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
-          disposition:matches.some(r=>r.noQuantity)?'Supporting drawing · no sign quantity':matches.some(r=>r.category==='City criteria')?'City requirements · confirm original drawing':matches.some(r=>r.category==='Index only')?'Index only · artwork held':matches.some(r=>r.sourceConflict)?'Hold · conflicting issuer links':matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.every(r=>r.category==='Inventory code')&&matches.length?'Inventory label only · no sign drawing':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
+          disposition:area==='ID'&&itdWarning(key(input))?'Check ITD size conflict · district use unconfirmed':matches.some(r=>r.noQuantity)?'Supporting drawing · no sign quantity':matches.some(r=>r.category==='City criteria')?'City requirements · confirm original drawing':matches.some(r=>r.category==='Index only')?'Index only · artwork held':matches.some(r=>r.sourceConflict)?'Hold · conflicting issuer links':matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.every(r=>r.category==='Inventory code')&&matches.length?'Inventory label only · no sign drawing':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
           exportApproved:false};
       });
     });
@@ -3177,7 +3696,7 @@
     const issuerDgn=area==='CO'&&r.agency==='CDOT'&&/^https:\/\/www\.codot\.gov\/business\/designsupport\/mstandards\/assets\/[^?#]+\.dgn$/i.test(url);
     const source=issuerDgn?url:/\.(?:dwg|dgn|sgn|dxf|zip)(?:[?#]|$)/i.test(url)?r.sourceUrl:url;
     const direct=source&&/^(?:https:\/\/|\/(?!\/))/i.test(source)?source:null;
-    const inactive=!!r.superseded||r.category==='Revision history'||/historical|superseded|expired|discontinued/i.test([r.edition,caution,r.detail].join(' '));
+    const inactive=r.change==='Deleted'||!!r.superseded||r.category==='Revision history'||/historical|superseded|expired|discontinued/i.test([r.edition,caution,r.detail].join(' '));
     const sheetKeys=[r.sheet,r.continuationSheet,area==='OR'&&r.sheet?.split(' · ')[0]].filter(Boolean).map(printedKey);
     return {r,area,title,agency,codes,codeKeys,sheetKeys,terms,raw,source:direct,warning:caution,inactive};
   }
@@ -3205,6 +3724,9 @@
       const sheetQuery=sheetAreas.has(area);
       const continued=sheetQuery&&r.continuationSheet===printed;
       const bySheet=sheetQuery&&row.sheetKeys.includes(printed);
+      if(r.category==='Drawing update'&&/^[a-z]{2}[- ]?\d+[a-z0-9]*$/i.test(String(value).trim())){
+        if(!row.codeKeys.includes(key))continue;
+      }
       if(sheetQuery&&!bySheet&&!row.codes.some(c=>printedKey(c)===printed))continue;
       const exact=bySheet||codeKeys.includes(key);
       const literal=exact&&row.codes.some(c=>printedKey(c)===printed);
@@ -3213,7 +3735,7 @@
       const same=requested&&row.codes.some(c=>printedKey(c)===printedKey(number[1]));
       const regulatory=stopSign&&row.codes.some(c=>printedKey(c)==='r1-1')&&/^(?:regulatory )?stop(?:$| traffic)|stop and yield signs/.test(title);
       if(stopSign&&!regulatory&&!/^stop sign (installation|location|stop bar)/.test(title))continue;
-      if(requested&&!bySheet&&!same&&!literal&&codeKeys.length)continue;
+      if(requested&&!bySheet&&!same&&!literal&&codeKeys.length&&!(r.category==='Drawing update'&&exact))continue;
       let score=exact?1000:same?400:0;
       if(area==='DC'&&r.category==='Operator guidance'&&raw.endsWith('bus stop'))score+=100;
       if(r.figure===45&&raw.includes('boarding island'))score+=85;
