@@ -2173,7 +2173,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=f9ba11d0ca11';
+      script.src='/js/issuer-drawings.js?v=78b7d5966788';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2258,6 +2258,7 @@
           hits=reply.hits;
           status.textContent=hits.length?hits.length+' matching '+(hits.length===1?'record':'records')+' · Open a title to see the source.':
             'No matching detail. Try a shorter phrase or the drawing number.';
+          if(reply.notice)status.textContent+=' '+reply.notice;
           if(reply.missing.length){
             status.textContent+=' Index unavailable for '+reply.missing.join(', ')+'.';
             button(actions,'Retry missing sources',update);

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "76293e5ef4e224e4a7d248b34023eacfe69d46c2",
-  "purpose": "Open ITD drawings at the right page and flag conflicts with IDAPA dimensions.",
+  "baseline_commit": "fd5bcb0c3e1ce28687ee960092673706efba6674",
+  "purpose": "Look up live DDOT Signworks values without redistributing the dictionary.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,46 +13,42 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/idaho-sheet-patches.json"
+      "source": "data/reference/district-directory-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "03cab32ac2ed94f5c37a9b54c0f27733ac469a22fb0a8520ee4376cc849ba5fe",
-      "after": "f9ba11d0ca117f98cf9ca24869ab179ab3aa03e42be1ba82f5b9608166857023"
+      "before": "f9ba11d0ca117f98cf9ca24869ab179ab3aa03e42be1ba82f5b9608166857023",
+      "after": "78b7d596678839113717d9595bb4f171d01c4e3bdecb6139fa0063d45942eec7"
     },
     "public/engineering/index.html": {
-      "before": "d5b8c66b6d4cb0b54c69ecb2179c35ad45e9053ebd386d166f0dae70f8685e48",
-      "after": "8fc9c284ce02a9dbd557441e5353dccb0b616b08fe474f44f277a1432b6af624"
+      "before": "8fc9c284ce02a9dbd557441e5353dccb0b616b08fe474f44f277a1432b6af624",
+      "after": "cb6f2f41b78512dcb044972b118543fedc7871850ccb7d8f2c8967619dfbfea1"
     },
     "public/js/library.js": {
-      "before": "e5b54e59e24f5adceeb5e844283ac54efb97147999b5fd47c2ce9abd89689be1",
-      "after": "58555bd33ef72f50e8fced3adf4c71f3002aec613340122435461fb1a88cd434"
+      "before": "58555bd33ef72f50e8fced3adf4c71f3002aec613340122435461fb1a88cd434",
+      "after": "c3b6abcce65a3455670d354e0fad52b52b55d959421923b7351b9f8aa3fe67e3"
     },
-    "data/reference/idaho-sheet-patches.json": {
+    "data/reference/district-directory-patches.json": {
       "before": null,
-      "after": "91f671e96e8ba72b092f701b569d17aa6535e4a4c43d78ad19ddcc06063a90b7"
+      "after": "77aff4a72994d29928063c52024532c6bb76df06980d166e408a21edc1980694"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "dfa9a850b9ff7380a7a17f19e7848f1009fc74ad31dbffddde3f4b27c259a46a",
-      "after": "d1d6a4666a59b638cce4558d123faab0bd87229fb20b0231a229377614be2453"
+      "before": "d1d6a4666a59b638cce4558d123faab0bd87229fb20b0231a229377614be2453",
+      "after": "a4e1f2502daa114c307187f2b9fa01da37f11fef9cd0e5ea002572575bd6b028"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "dd8787ce5c138d47da2991dddffed565d6e30ea00736ccfcaf61d28703720d45",
-      "after": "d266a5ffcc99a39257f92b5e5e7efd7df40d82cca624c72cc75f0528f23ea135"
-    },
-    "pipeline/itd_review.py": {
-      "before": null,
-      "after": "d1a3dc16615abed06599d58738bd0d9ea83f88d42b84908cbe1a47f6d2a1622d"
+      "before": "d266a5ffcc99a39257f92b5e5e7efd7df40d82cca624c72cc75f0528f23ea135",
+      "after": "794d09e248cf8df3bedbfaea1bdf92228648bece07dcd1dfdea277f71c39abd0"
     },
     "data/phase123/acceptance.json": {
-      "before": "ab0e1f7f6c3b1098f703b0af54df25af3997067ad95a8bc34cb87909c7106a2c",
-      "after": "01b483d99c34fc43a84c97085340d6ef4d8bae20f5e3b1a94ea9aaac0e2f331f"
+      "before": "01b483d99c34fc43a84c97085340d6ef4d8bae20f5e3b1a94ea9aaac0e2f331f",
+      "after": "ab9dd4a6ecf2203f39cebe566692e371ba9b256773f95ddcd2a94e0adb78f6e5"
     },
     "data/reference/targeted-release.json": {
-      "before": "d53df0990a0df8c231de6904042baf3dcdeb9bedd1782534e0bd62ba341f1f0a",
+      "before": "725950c22bf9d5473b75ff9a79c789c0e4a26cbbbb73738cec0b89432e123341",
       "after": "$manifest"
     }
   },
-  "checksum": "68240057305c67eb9c44d785e661b018ea15894514edc552bf9faa5bfaf8fe51"
+  "checksum": "3921e8a242ec66e2aad51e520a2a00b62668672818311948b8299ee0dd030846"
 }

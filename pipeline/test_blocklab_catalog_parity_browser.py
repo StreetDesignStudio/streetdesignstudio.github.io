@@ -398,6 +398,25 @@ def family_check(page, base, records, held):
     return len(family)
 
 
+def check_dc_dictionary(page):
+    """Fetch public table metadata only. Local rules stay available offline."""
+    result = page.evaluate("""async () => {
+        const url = 'https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/6?f=pjson';
+        try {
+            const r = await fetch(url, {credentials:'omit',referrerPolicy:'no-referrer',
+                redirect:'error',signal:AbortSignal.timeout(4500)});
+            if(!r.ok)return {unavailable:r.status};
+            const info=await r.json();
+            const codes=info.fields.find(f=>f.name==='MUTCD').domain.codedValues;
+            return {rows:codes.length,distinct:new Set(codes.map(r=>r.code)).size,
+                folded:new Set(codes.map(r=>r.code.toUpperCase())).size};
+        } catch (e) {return {unavailable:e.name}}
+    }""")
+    print('DDOT_FIELD_COUNTS', result)
+    if 'unavailable' not in result:
+        assert result['rows'] == result['distinct'] and result['rows'] > 0
+
+
 def decode_dwg(page, payload):
     import ezdxf
     dxf = page.evaluate("""async b64 => {
@@ -886,6 +905,7 @@ def run(base, chrome, check_every_geometry=False):
                 if urlsplit(base).hostname in {'localhost', '127.0.0.1', '::1'}:
                     from marker_review import measure_source, review
                     from itd_review import review_itd
+                    check_dc_dictionary(page)
                     review_itd()
                     measure_source()
                     review(page, decode_dwg, screen_entities)

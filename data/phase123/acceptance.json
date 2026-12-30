@@ -1116,6 +1116,13 @@
         "sample": "WMATA stop flag",
         "url": "https://streetdesignstudio.github.io/engineering/?check=DC04",
         "state": "Pending original and native verification"
+      },
+      "signworks": {
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/6?f=pjson",
+        "field": "MUTCD",
+        "observed": 1837,
+        "caseFolded": 1836,
+        "scope": "Live field dictionary only. Separate R3-5L entries, preserve stored values and display codes. No geometry alias, local applicability, reuse or CAD approval."
       }
     },
     "DC05": {

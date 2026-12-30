@@ -16,7 +16,21 @@ try{
   await context.addInitScript(([key,value])=>{try{sessionStorage.setItem(key,value)}catch{}},[session,digest]);
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const dictionary='https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/6?f=pjson';
+  const ddot=route=>{
+    assert.equal(route.request().method(),'GET');
+    assert.equal(route.request().headers().referer,undefined);
+    assert.equal(route.request().headers().cookie,undefined);
+    return route.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'application/json',
+      json:{id:6,name:'Signs',fields:[{name:'MUTCD',domain:{name:'SignWorks_MUTCD',codedValues:[
+        {code:'fixture-a',name:'FIXTURE-A: Sample left'},
+        {code:'FIXTURE-A',name:'FIXTURE-A: Second left'},
+        {code:'stored-id',name:'LABEL-ID: Local sample'},
+        {code:'older-id',name:'OLDER-ID: Sample (Old Versions)'}
+      ]}}]}});
+  };
   await page.route('**/*',route=>{
+    if(route.request().url()===dictionary)return ddot(route);
     const url=new URL(route.request().url());
     if(url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
@@ -259,6 +273,19 @@ try{
       await drawings.locator('[data-code]').fill('');
     }
     if(area==='DC'){
+      await drawings.locator('[data-kind]').selectOption('Inventory code');
+      await drawings.locator('[data-code]').fill('FIXTURE-A');
+      assert.match(await resultText(),/Sample left/);
+      assert.match(await resultText(),/Second left/);
+      assert(await drawings.locator('[data-save]').isDisabled());
+      for(const key of ['stored-id','LABEL-ID']){
+        await drawings.locator('[data-code]').fill(key);
+        assert.match(await resultText(),/Local sample/);
+      }
+      await drawings.locator('[data-code]').fill('older-id');
+      assert.match(await resultText(),/Older version/);
+      await drawings.locator('[data-kind]').selectOption('');
+
       await drawings.locator('[data-code]').fill('18-2100');
       assert.match(await resultText(),/18 DCMR §2100/);
       assert.equal(await drawings.locator('[data-list] a[href*="SectionNumber=18-2100"]').count(),1);
@@ -597,6 +624,7 @@ try{
     await project.waitForSelector('.df-result[data-area=DC] .df-main');
     assert.match(await top.innerText(),/WMATA/);
     assert.equal(await project.locator('.df-result:not([data-area=DC])').count(),0);
+    assert.match(await project.locator('.df-status').innerText(),/Signworks is unavailable/);
     await input.fill('Dallas street name');
     await project.waitForSelector('.df-result[data-area=TX] .df-main');
     assert.match(await top.innerText(),/D3-1/);
