@@ -2062,6 +2062,116 @@
   }
   // Each posted designation points back to an inventory record. Grouped codes
   // and repeated file hashes are evidence for review, never geometry approvals.
+  const rightsSources={
+    "FHWA": [
+      [
+        "MUTCD §1D.06 · device designs",
+        "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part1r1.pdf#page=33",
+        "Public-domain design and application rule with exceptions for the Interstate Shield, 511 pictograph, National Scenic Byway graphic and FHWA-owned or stewarded items."
+      ],
+      [
+        "Components, pictographs and logos",
+        "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part1r1.pdf#page=34",
+        "Check separate rights for components and embedded artwork. Verify font licenses and CAD file provenance independently."
+      ]
+    ],
+    "CA": [
+      [
+        "Caltrans 2014 sign charts",
+        "https://dot.ca.gov/programs/safety-programs/sign-charts",
+        "The chart page permits free reprinting. The charts are incomplete and predate CA MUTCD 2026."
+      ],
+      [
+        "Caltrans site terms",
+        "https://dot.ca.gov/conditions-of-use",
+        "Check original authorship and any contrary notice. Third-party work requires permission from its owner."
+      ]
+    ],
+    "WA": [
+      [
+        "WSDOT open data policy",
+        "https://wsdot.wa.gov/about/policies/open-data-policy",
+        "The policy describes public access. Check the terms of each drawing, data set and font before distributing."
+      ]
+    ],
+    "OR": [
+      [
+        "Oregon.gov site terms",
+        "https://oregon.gov/pages/terms-and-conditions.aspx",
+        "Check the owning agency and specific file terms. State site terms cannot clear a city drawing."
+      ],
+      [
+        "Oregon City site license",
+        "https://orcity.org/1450/Website-Disclaimer-PDF",
+        "Except for fair use or public domain materials, obtain all necessary permissions including City permission before reposting. Check OC521 separately."
+      ]
+    ],
+    "CO": [
+      [
+        "CDOT signing and markings",
+        "https://codot.gov/safety/traffic-safety/design/signing-and-markings",
+        "CDOT requires acceptance of the disclaimer before using posted CADD files. No acceptance recorded. Contract obligations remain."
+      ],
+      [
+        "CDOT S standards",
+        "https://codot.gov/safety/traffic-safety/design/s-standards",
+        "Review the disclaimer before file use. No right to repackage established."
+      ]
+    ],
+    "FL": [
+      [
+        "FDOT FY 2026–27 standard plans",
+        "https://fdot.gov/design/standardplans/2027/Standard-Plans-FY2026-27CADD(DGN-CEL)",
+        "Outside-border content is internal only. Modifications require direct supervision by a professional engineer who takes responsibility for changes. Check traffic sign packages separately."
+      ]
+    ],
+    "AZ": [
+      [
+        "ADOT site disclaimer",
+        "https://azdot.gov/disclaimer",
+        "ADOT warns that documents may be protected and reproduction may require permission."
+      ],
+      [
+        "ADOT traffic CADD",
+        "https://azdot.gov/business/engineering-and-construction/traffic/cadd-standards-traffic-engineering",
+        "Check the separate disclaimer for cells before use."
+      ]
+    ],
+    "ID": [
+      [
+        "ITD standard drawings",
+        "https://apps.itd.idaho.gov/apps/standarddrawings/standarddrawings.htm",
+        "ITD identifies ITD and federal-aid project use. Check permission for independent distribution and district materials separately."
+      ]
+    ],
+    "TX": [
+      [
+        "TxDOT CAD disclaimer §8",
+        "https://txdot.gov/business/resources/standard-plan-sheets-cad/cad-disclaimer.html",
+        "TxDOT states that standard design files are copyrighted and may not be resold. Confirm SHSD file terms separately."
+      ]
+    ],
+    "UT": [
+      [
+        "Utah copyright limitations §5",
+        "https://www.utah.gov/support/disclaimer.html",
+        "Limited personal or informational use of unmodified information, subject to individual restrictions. Verify adaptation and distribution separately."
+      ]
+    ],
+    "DC": [
+      [
+        "District website copyright",
+        "https://dc.gov/page/terms-and-conditions-use",
+        "CC BY 3.0 applies to covered DC.gov content with exceptions for protected third-party content and material marked otherwise. Check attribution and modifications."
+      ],
+      [
+        "District Data Catalog",
+        "https://dc.gov/page/terms-and-conditions-use-district-data",
+        "CC0 default only for qualifying catalog data unless otherwise noted. Verify the actual data entry. WMATA and separate artwork require their own review."
+      ]
+    ]
+  };
+  const rightsFor=area=>[...rightsSources[area],...rightsSources.FHWA];
   function inventoryReview(records,area){
     const sources=new Set(),byDrawing=new Map(),crosswalk=[];
     let signSheets=0;
@@ -2098,7 +2208,7 @@
       const a=node('a',label);a.href=path;a.target='_blank';a.rel='noopener noreferrer';return a;
     };
     box.innerHTML='<summary style="cursor:pointer;font-weight:700">Issuer drawings and CAD files</summary>'+
-      '<p data-caption></p><p>Partial index. Check the edition and issuing authority before use. A drawing may cover installation or support. CAD summaries can flag conflicts. Every file remains on hold for sign use until native inspection and rights review.</p>'+
+      '<p data-caption></p><details data-terms hidden></details><p>Partial index. Check the edition and issuing authority before use. A drawing may cover installation or support. CAD summaries can flag conflicts. Every file remains on hold for sign use until native inspection and rights review.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px">'+
       '<label>Drawing issuer<select data-agency></select></label>'+
       '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Inventory code</option><option>Project callout</option><option>Sign package</option><option>Revision history</option><option>Reference</option></select></label>'+
@@ -2236,6 +2346,15 @@
       code.value=title.value=agency.value=kind.value='';
       const params=new URLSearchParams(location.search);
       if(area&&params.get('area')===area&&params.get('drawingArea')===area)code.value=params.get('drawingCode')||'';
+      const terms=$('[data-terms]');
+      terms.replaceChildren();terms.open=false;terms.hidden=!area;
+      if(area){
+        terms.append(node('summary','Use and redistribution · '+data.names[area]));
+        terms.append(node('p','Check the exact source file, third-party artwork and font. No download has been cleared by these notices.'));
+        for(const [label,url,scope] of rightsFor(area)){
+          const line=node('p');line.append(link(label,url),' · '+scope);terms.append(line);
+        }
+      }
       rows=area?references(area,data):[];
       $('[data-caption]').textContent=area?data.names[area]+' · Filter this index separately from the reference list.':'';
       setRows();
@@ -2255,6 +2374,7 @@
       if(save.disabled||area!==getArea())return;
       const content={area,scope:'Issuer inventory · partial coverage',nativeAcceptance:'NOT RUN',redistribution:'NOT CLEARED',
         records:shown.filter(r=>!r.liveOnly).map(({cad,...r})=>({...r,inspection:inspection({...r,cad}),cad:cad?.sds?{sds:true,format:cad.format,sha256:cad.sha256,bytes:cad.bytes,note:cad.note}:cad}))};
+      content.rightsSources=rightsFor(area).map(([label,url,scope])=>({label,url,scope}));
       content.review=inventoryReview(content.records,area);
       const url=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));
       const a=node('a');a.href=url;a.download='SDS-'+area+'-issuer-inventory.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

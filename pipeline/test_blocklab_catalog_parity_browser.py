@@ -453,14 +453,25 @@ def review_public_base(browser):
         visit('/cad/')
         print('PUBLIC_CAD', tab.title())
     except PermissionError:
-        return
+        # A gate on the register does not tell us the state of other public URLs.
+        # Only observe access status. Never dismiss, alter or bypass the gate.
+        for path in ('/engineering/?check=OR03&run=evidence', '/search/', '/signs/',
+                     '/signs/cad/', '/cad/', '/cad/tool-palettes/', '/signs/?editor=1',
+                     '/signs/?legend=1', '/markings/cad/?cart=1', '/agency/', '/transit/', '/states/'):
+            try:
+                visit(path)
+                print('PUBLIC_ROUTE_LOADED', path, 'interactive review pending')
+            except PermissionError:
+                continue
+            except Exception as exc:
+                print('PUBLIC_ROUTE_OPEN', path, type(exc).__name__)
     except Exception as exc:
         print('PUBLIC_CHECK_OPEN', type(exc).__name__, str(exc).splitlines()[0][:120])
     finally:
         tab.close()
     try:
         print('PUBLIC_EVIDENCE_BEGIN')
-        engineering_review(browser, base)
+        engineering_review(browser, base, prefix='PUBLIC_')
         print('PUBLIC_EVIDENCE_END')
     except Exception as exc:
         print('PUBLIC_EVIDENCE_OPEN', type(exc).__name__, str(exc).splitlines()[0][:120])
@@ -882,7 +893,7 @@ def all_geometry(page):
           f'{result[0]:,} catalog blocks, including {result[3]:,} DWG-verified design plots.')
 
 
-def engineering_review(browser, base):
+def engineering_review(browser, base, prefix=''):
     """Run the complete component and evidence pages on the assembled local release."""
     tab = browser.new_page()
     try:
@@ -910,10 +921,10 @@ def engineering_review(browser, base):
           if (wrong) throw Error('Wrong sign identity resolved');
           return [rows.length, ids.size];
         }""")
-        print('SIGN_FILE_REPORTS', inspected)
+        print(prefix+'SIGN_FILE_REPORTS', inspected)
         assert inspected == [2065, 2065]
-        print('ENGINEERING_REVIEW', json.dumps(rows, separators=(',', ':')))
-        print('ENGINEERING_TOTALS', tab.locator('#decisionCount').inner_text())
+        print('PUBLIC_CASES' if prefix else 'ENGINEERING_REVIEW', json.dumps(rows, separators=(',', ':')))
+        print(prefix+'ENGINEERING_TOTALS', tab.locator('#decisionCount').inner_text())
         investigation = [key for key, status in rows if status not in {'Open', 'Criterion met'}]
         if investigation:
             for key in investigation:
@@ -926,7 +937,7 @@ def engineering_review(browser, base):
         failed = [label for label in cases if 'Review required' in label]
         assert not failed, failed
         assert not errors, errors
-        print('ENGINEERING_COMPONENTS 80/80 completed with the built catalog. No native clearance.')
+        print(prefix+'ENGINEERING_COMPONENTS 80/80 completed with the built catalog. No native clearance.')
     finally:
         tab.close()
 
