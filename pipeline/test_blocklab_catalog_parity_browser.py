@@ -891,6 +891,22 @@ def engineering_review(browser, base):
         rows = tab.locator('#decisions details').evaluate_all(
             "rows=>rows.map(r=>[r.dataset.case,r.querySelector('summary').textContent.split(' · ')[1]])")
         assert len(rows) == len(dict(rows)) == 80
+        inspected = tab.evaluate("""async () => {
+          const response = await fetch('/data/sign-block-options.json');
+          if (!response.ok) throw Error('Sign catalog not served');
+          const rows = await response.json(), ids = new Set();
+          for (const {id, file, sha256} of rows) {
+            const report = await window.SDSSignInspection(encodeURI(file), id);
+            if (report[0] !== id || report[1] !== sha256 || !Object.keys(report[6]).length)
+              throw Error('Missing or unrelated report for '+id);
+            ids.add(id);
+          }
+          const wrong = await window.SDSSignInspection(encodeURI(rows[0].file), rows[1].id).catch(()=>null);
+          if (wrong) throw Error('Wrong sign identity resolved');
+          return [rows.length, ids.size];
+        }""")
+        print('SIGN_FILE_REPORTS', inspected)
+        assert inspected == [2065, 2065]
         print('ENGINEERING_REVIEW', json.dumps(rows, separators=(',', ':')))
         print('ENGINEERING_TOTALS', tab.locator('#decisionCount').inner_text())
         investigation = [key for key, status in rows if status not in {'Open', 'Criterion met'}]

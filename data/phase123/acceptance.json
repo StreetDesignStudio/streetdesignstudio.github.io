@@ -421,7 +421,12 @@
         "perFile": "public/js/sign-companion-holds.json#decoded",
         "nativeChecks": 0,
         "verifiedFonts": 0,
-        "scope": "Checksums matched archived sign DWGs. Decoded geometry supports rejection only. No issuer approval, native proof or redistribution authorization."
+        "scope": "Checksums matched archived sign DWGs. Decoded geometry supports rejection only. No issuer approval, native proof or redistribution authorization.",
+        "reader": {
+          "test": "pipeline/test_blocklab_catalog_parity_browser.py",
+          "detail": "Match the decoded report to the individual path, catalog ID and file SHA-256. Verify no download on failed review and keep bundles on hold.",
+          "scope": "Diagnostic only. Static legacy media still requires replacement and independent native approval."
+        }
       },
       "reuseReview": {
         "scope": "Issuer-level review. No per-file grant, native acceptance or sign font license inferred.",

@@ -1,67 +1,54 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "837033ccfc357b53071f0e24d0fc790b350d6713",
-  "purpose": "Open verified FHWA sign release pages from the separate federal search.",
+  "baseline_commit": "39904c75758ad92ce48cf6dcafccfb223d088a1e",
+  "purpose": "Show exact per-file findings on held sign CAD controls.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/fhwa-sign-releases.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/federal-page-patches.json"
+      "source": "data/reference/sign-file-review-patches.json"
     }
   ],
   "changes": {
-    "public/js/fhwa-sign-releases.json": {
-      "before": "66dde781bea4cdf7eacdc160e25fcb6a87e6bfedb91d4cfd5b95eedebf0cfa53",
-      "after": "7b0886db3a6bc3e79dfb7fe5ee8ccb614006b95d0be6596e56f5b88a11ebeb19"
-    },
     "public/js/issuer-drawings.js": {
-      "before": "521fa8e7b274414e0e15c480ce562a93281cc9c8e0ff033cdbc406eecf464969",
-      "after": "4107f31cc52cdf0e80e5235c4494cac1566126c1bd7b15b288de51e95e1b4514"
+      "before": "4107f31cc52cdf0e80e5235c4494cac1566126c1bd7b15b288de51e95e1b4514",
+      "after": "904a687f7cfc564cc1441237a64e5149d8c8733f095d3a583e06e389773db464"
     },
     "public/js/library.js": {
-      "before": "b11928d457bbeff64f7ed493aaa1c2ae7e31b542bf3cee6537e9fba363d6428e",
-      "after": "83382eb642dbb93b501858b118d83d9e000460ab7999002aab5287939ccccfd0"
+      "before": "83382eb642dbb93b501858b118d83d9e000460ab7999002aab5287939ccccfd0",
+      "after": "107e8c3ab07cbddac1a6ebfad4700451d918f4e4e58aeb1da1288c2f79e878f1"
     },
     "public/engineering/index.html": {
-      "before": "af411d15194a6582a6c93124abad01471a156397ee9e4cf122d1805bc07663ed",
-      "after": "81fc88c6a873ba5d9c9eb0c0a5a415809a927ac5a0ceae49103c947573808968"
+      "before": "81fc88c6a873ba5d9c9eb0c0a5a415809a927ac5a0ceae49103c947573808968",
+      "after": "19978a69d690a43a2f0bf7a5fc082b05a6c911c674be63cb9351090a64418e4b"
     },
-    "data/reference/federal-page-patches.json": {
+    "data/reference/sign-file-review-patches.json": {
       "before": null,
-      "after": "338468f39e2cc70ec238ef81862b534e71e20826c4f7d0b3121c6230ffe47778"
+      "after": "045d7f172c016e075b31d4d9afb774fe6e226519bb89caa87273dbdec2c4900e"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "fe674cdf0c41b3f0868dd0cece16e51609f98bfd6f09b141d318e6c1a55c1866",
-      "after": "6cddb0c9c4458b6e52f494d496ba12b961b3e14603f2015894f21841928ff90e"
+      "before": "6cddb0c9c4458b6e52f494d496ba12b961b3e14603f2015894f21841928ff90e",
+      "after": "987a8640a2cb67db8f40c74a279e799584f28a97bc865f5163219f344cb011e2"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "36d19443c3748096fb75e5ce00e7e1190e32ecf52bb8b766e736474d244d0c0a",
-      "after": "be85c87187d4a77652432fd45ac1ff3996b06678c05e5d6dde8422b8519f9ca4"
-    },
-    "pipeline/fhwa_sign_review.py": {
-      "before": null,
-      "after": "1ec4318728c480a61a76e4e5e57406fc18b3da06444987d11699365200881f4a"
+      "before": "be85c87187d4a77652432fd45ac1ff3996b06678c05e5d6dde8422b8519f9ca4",
+      "after": "5b3d4156e4d1a032791a3524e6c7ad95ba54f2dc99b4d25c678bb5ecc4ced78c"
     },
     "data/phase123/acceptance.json": {
-      "before": "29742da9adf5bbf0e60d158886f0bacd8cba7a13cdb71561bd1898c2cdfd916c",
-      "after": "5e185342dfee24f6854d810fbb851e53e1fff9b7e687f979b8f8874a0d259a98"
-    },
-    "pipeline/marker_review.py": {
-      "before": "64d7ad9adca3c2a6129a47265033efa699025802d4c4ef33c9150a313f171d6c",
-      "after": "d076a1a4ea8b5451613f3510117ffe68fd07b310cd419aaccfbb385c54ab93b8"
+      "before": "5e185342dfee24f6854d810fbb851e53e1fff9b7e687f979b8f8874a0d259a98",
+      "after": "efdb4546f7bf8d671afd2554df746f62005a5d215673880d9e2511f212364c7d"
     },
     "data/reference/targeted-release.json": {
-      "before": "9c12000a14ef23f57b21b0c0becc6aaeaee6b293eca6431e3cb8520453292af9",
+      "before": "b7d546249990de31850a60b5ce9f13f7e7df82244547477df1d1a502d37e7df2",
       "after": "$manifest"
     }
   },
-  "checksum": "9eda848c88610250854de44ac97f993b0e01e38430d9a084a503d4924a9fa561"
+  "checksum": "8f4888a91b28ab04b979e5949909e6323b8bf36311b6684dd158e270ad3323b2"
 }
