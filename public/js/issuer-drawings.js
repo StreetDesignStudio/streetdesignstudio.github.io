@@ -1790,20 +1790,81 @@
     .replace(/\b(?:bus stops?|transit stops?)\b/g,'bus stop')
     .replace(/\b(?:striping|pavement markings?|road markings?)\b/g,'striping')
     .replace(/\b(ramp|signal|lane|stop|beacon|sign|driveway|sidewalk|bollard|inlet|island|barrier|marking)s\b/g,'$1');
+  // Link each note to an exact issuer target, including the PDF fragment.
+  const detailNotes={
+  "https://www.cityofsantamaria.org/home/showpublisheddocument/6237/635530343369370000": [
+    "CA",
+    "",
+    "Detectable warning layout at a curb ramp.",
+    ""
+  ],
+  "https://www.seattle.gov/documents/Departments/SPU/Construction-Resources/standards-guidelines/specifications-plans/2026-Standard-Plans.pdf#page=259": [
+    "WA",
+    "2026",
+    "Rectangular rapid flashing beacon (RRFB) at a pedestrian crossing.",
+    "The city PDF timed out during review. Try the agency index below."
+  ],
+  "https://www.portland.gov/transportation/engineering/documents/p-548/download": [
+    "OR",
+    "2023-06-29",
+    "Corner curb ramp layout for Portland. The separate report explains the design context.",
+    ""
+  ],
+  "https://denvergov.org/files/assets/public/v/1/doti/documents/permits/row/dpw-transportation-standards-details-may-2026.pdf#page=5": [
+    "CO",
+    "May 2026",
+    "Denver transportation detail from the city collection.",
+    "The city PDF timed out during review."
+  ],
+  "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/522-002.pdf?sfvrsn=d89fa765_1": [
+    "FL",
+    "FY 2026–27",
+    "Detectable warnings and sidewalk curb ramps. See 522-001 for sidewalks.",
+    ""
+  ],
+  "https://apps.azdot.gov/files/Traffic/SigningMarking/current/m-17.pdf": [
+    "AZ",
+    "August 2020",
+    "Freeway striping where a travel lane ends.",
+    "The ADOT file returned HTTP 403 during review."
+  ],
+  "https://www.achdidaho.org/home/showpublisheddocument/2465/639161682989770000": [
+    "ID",
+    "",
+    "Pavement markings that show permitted lane movements.",
+    ""
+  ],
+  "https://www.dallascityhall.com/departments/transportation/Documents/TRAFFIC%20SIGNS%20STANDARDS%2012-4-2025%20%28part%201%29%20-%20signed.pdf#page=5": [
+    "TX",
+    "December 2025",
+    "Street name sign examples from the Dallas traffic sign standards.",
+    ""
+  ],
+  "https://www.rideuta.com/-/media/Files/Doing-Business/Design-Info/UTA_Standard_Drawings_Priority_2026.pdf#page=7": [
+    "UT",
+    "October 2026",
+    "Bus stop layout for off-street stations or turnouts.",
+    ""
+  ],
+  "https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=34": [
+    "DC",
+    "December 2009",
+    "WMATA guidelines for the design and placement of transit stops.",
+    "Check for newer operator requirements before using this guide."
+  ]
+};
   function detailEntry(area,r,names){
     // Describe the exact indexed document. Do not transfer applicability to another edition.
-    const description=area==='TX'&&r.agency==='Dallas'&&r.title.includes('D3-1')?'Street name sign examples from Dallas traffic sign standards.':
-      area==='DC'&&r.title==='WMATA stop guidelines'?'Bus stop design guidance for the Washington transit system.':
-      area==='FL'&&/522-002\.pdf/i.test(r.url)?'Curb ramps and detectable warnings. See 522-001 for sidewalks.':
-      area==='FL'&&/522-001\.pdf/i.test(r.url)?'Sidewalk construction. See 522-002 for curb ramps and detectable warnings.':
-      area==='FL'&&/700-010\.pdf/i.test(r.url)?'Single-column sign supports. For sign face dimensions, check the applicable sign drawing.':
-      area==='UT'&&r.title.includes('UTA BUS-01')?'Bus stop detail for off-street stations or turnouts.':
-      area==='WA'&&r.agency==='City of Seattle'&&r.code==='525'?'RRFB assembly for a pedestrian crossing. Opens the standard plan on PDF page 259.':
-      area==='OR'&&r.agency==='PBOT'&&r.code==='P-548'?'Portland corner curb ramp layout. See the separate drawing report for design context.':'';
-    if(description)r={...r,detail:[description,r.detail].filter(Boolean).join(' ')};
+    const review=detailNotes[r.pdf||r.url];
+    const [,edition,description,access]=review?.[0]===area?review:[];
+    const subject=description||(/522-001\.pdf/i.test(r.url)&&area==='FL'?'Sidewalk construction. See 522-002 for ramps and detectable warnings.':
+      /700-010\.pdf/i.test(r.url)&&area==='FL'?'Single-column sign supports. Check the separate drawing for sign face dimensions.':'');
+    const printedPage=String(r.pdf||r.url).match(/#page=(\d+)$/)?.[1];
+    r={...r,edition:r.edition||edition,page:r.page||printedPage,
+      detail:[subject,r.detail].filter(Boolean).join(' ')};
     const title=fold(r.title),agency=fold(r.agency),codes=[...sheetCodes(r),r.commodity,r.previousCode].filter(Boolean);
     const codeKeys=codes.map(compact);
-    const context=[area,names[area],r.category,r.edition,r.sheet,description?description.split(".")[0]:r.detail,r.format,r.page,
+    const context=[area,names[area],r.category,r.edition,r.sheet,subject?subject.split(".")[0]:r.detail,r.format,r.page,
       ...r.keywords||[],...r.sizes||[],...r.members?.map(m=>m.code)||[]].filter(Boolean);
     const raw=fold([r.title,r.agency,...codes,...context].join(' '));
     const terms=new Set((raw+' '+expand(raw)+' '+codeKeys.join(' ')).split(' '));
@@ -1812,7 +1873,7 @@
     if(terms.has('rrfb'))for(const term of ['rectangular','rapid','flashing','beacon'])terms.add(term);
     if(terms.has('bike')&&terms.has('rack'))terms.add('parking');
     if(terms.has('stop')&&terms.has('line'))terms.add('bar');
-    const caution=r.warning||r.referenceHold||r.contextNote||r.status||
+    const caution=[access,r.warning||r.referenceHold||r.contextNote||r.status].filter(Boolean).join(' ')||
       (r.category==='Revision history'?'Historical record. Check the current drawing.':'');
     const url=r.pdf||r.url;
     const issuerDgn=area==='CO'&&r.agency==='CDOT'&&/^https:\/\/www\.codot\.gov\/business\/designsupport\/mstandards\/assets\/[^?#]+\.dgn$/i.test(url);
@@ -1861,7 +1922,11 @@
       unique.add(id);
       hits.push({row,score});
     }
-    return hits.sort((a,b)=>b.score-a.score||a.row.title.localeCompare(b.row.title)||a.row.area.localeCompare(b.row.area));
+    // Hide a repeated directory pointer only when the exact drawing target is already in these results.
+    // The reference register retains all entries, including any repeated page.
+    const plans=new Set(hits.filter(h=>h.row.r.category==='Standard plan'&&h.row.source).map(h=>h.row.area+'|'+h.row.source));
+    return hits.filter(({row})=>row.r.category!=='Reference'||row.r.warning||row.r.contextNote||
+      !plans.has(row.area+'|'+row.source)).sort((a,b)=>b.score-a.score||a.row.title.localeCompare(b.row.title)||a.row.area.localeCompare(b.row.area));
   }
   function detailSet(area,data){
     if(!detailSets.has(area))detailSets.set(area,(async()=>{
