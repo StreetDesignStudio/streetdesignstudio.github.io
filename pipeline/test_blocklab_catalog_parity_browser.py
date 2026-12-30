@@ -907,7 +907,10 @@ def verify_issuer_cart(browser, local):
         tab.locator('#access button').click()
         tab.locator('#access').wait_for(state='detached')
         exercise_originals(tab,origin)
-        tab.wait_for_load_state('networkidle', timeout=60000)
+        # The catalog has ongoing preview traffic. Unload the document once
+        # the ZIP checks and the final error message are complete.
+        tab.goto('about:blank', wait_until='load')
+        assert tab.url == 'about:blank'
         assert not errors, errors
     finally:
         if errors:
