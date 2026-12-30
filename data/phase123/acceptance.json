@@ -1358,6 +1358,24 @@
         "support": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/700-010.pdf?sfvrsn=f2bf6d_2",
         "check": "pipeline/el_prado_review.py",
         "scope": "Project sign only. No support-to-face linkage or DWG acceptance."
+      },
+      "specialReview": {
+        "source": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/700-102ee.pdf?sfvrsn=6c73990a_1&Status=Master",
+        "edition": "FY 2026–27",
+        "index": "700-102",
+        "codes": 163,
+        "widthHeight": 102,
+        "crosswalk": 157,
+        "correction": "2026-08-20",
+        "corrected": [
+          "FTP-409-25",
+          "FTP-410-25",
+          "FTP-411-25",
+          "FTP-412-25",
+          "FTP-415-25",
+          "FTP-415A-25"
+        ],
+        "open": "Compare prior numbering, notes and current handed labels independently. Never merge a DXF or SGN package by designation alone. Check every dimension, artwork, exception, effective date, license and native file."
       }
     },
     "FL05": {
