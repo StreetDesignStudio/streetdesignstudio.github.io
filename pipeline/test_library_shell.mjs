@@ -483,6 +483,12 @@ try{
       assert.doesNotMatch(await resultText(),/Solid yellow panel/);
       await drawings.locator('[data-code]').fill('OM1-3');
       assert.match(await resultText(),/Solid yellow panel/);
+      assert.match(await resultText(),/1[.]5 in corner radius/);
+      assert.equal(await drawings.locator('[data-list] a[href$="#page=399"]').count(),1);
+      await drawings.locator('[data-code]').fill('OM2-1H');
+      assert.match(await resultText(),/Three 3 in reflectors/);
+      assert.equal(await drawings.locator('[data-list] a[href$="#page=401"]').count(),1);
+      assert.equal(await drawings.locator('[data-list] a[href$="#page=400"]').count(),0);
       const tx=JSON.parse(readFileSync('public/js/issuer-sheets.json','utf8')).texas;
       const tables=Object.values(tx.schedules).flatMap(row=>row.tables);
       assert.equal(Object.keys(tx.schedules).length,197);

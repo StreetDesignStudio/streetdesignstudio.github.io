@@ -1459,9 +1459,16 @@
         "context": "Printed 3-67 ground and 3-68 overhead retain separate variable widths. 3-69 is off-roadway. Dallas 9 in blank and 9.30 in bleed remain local. Verify the selected variant, current edition, all notes and native dimensions independently."
       },
       "markerComparison": {
-        "source": "https://www.txdot.gov/content/dam/docs/division/trf/tmutcd/part-2c.pdf#page=64",
-        "locator": "Texas MUTCD 2025 §2C.70 ¶02, printed p. 227",
-        "scope": "OM1-3 and OM4-3 use borderless diamonds at least 18 inches on each side. OM2-2V and OM2-2H require at least 6 by 12 inches. Resolve radius leaders and material before native tests."
+        "book": "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf",
+        "pages": [
+          4,
+          5,
+          8
+        ],
+        "federalSheets": 10,
+        "approvedAliases": 0,
+        "trial": "pipeline/marker_color_review.py",
+        "review": "Keep the two hands and orientations distinct. Duplicate geometry requires a measured comparison. Both decoders must inspect every saved version. Native and rights review pending."
       }
     },
     "TX05": {

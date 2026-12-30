@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=256e30b73140"></script>
+<script src="/js/issuer-drawings.js?v=f5c572274bee"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -529,6 +529,7 @@ function signs(){
       (row.related?.length?'<p>Related sources only · '+row.related.map(r=>href(r.source,r.page===340?'R2-1 panel · p. 340':'Washington speed rule')).join(' · ')+'</p>':'')+
       row.matches.map(r=>'<p>'+esc([r.agency,r.category,r.code,r.title,r.edition,r.page?'p. '+r.page:'',r.detail,r.sizes?.length?'Sizes · '+r.sizes.join(' / '):'',r.warning].filter(Boolean).join(' · '))+
       (r.source&&/^https:\/\/|^\/(?!\/)/.test(r.source)?' '+href(r.source,'Issuer source'):'')+
+      (r.comparison||[]).map(ref=>' '+href(ref.url,ref.label)).join('')+
       (r.schoolSection?' '+href(r.schoolSection,'School rule'):'')+
       (r.schoolFigure&&r.schoolFigure!==r.source?' '+href(r.schoolFigure,'School sign'):'')+
       (r.schoolIndex?' '+href(r.schoolIndex,'School zones · Rev. 2 index'):'')+

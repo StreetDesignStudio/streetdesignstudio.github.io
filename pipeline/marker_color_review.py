@@ -1,4 +1,4 @@
-"""Compare two temporary AC1018 marker files in separate decoders.
+"""Compare temporary AC1018 marker files in separate decoders.
 
 No output leaves the temporary directory. This does not provide native CAD proof.
 """
@@ -49,7 +49,7 @@ def make_files(root, designs):
     for args in [['build', '--nologo', '-v:q'], [f'bin/Debug/net{major}.0/Probe.dll']]:
         result = subprocess.run(['dotnet', *args], cwd=root, env=environment, timeout=75,
                                 capture_output=True, text=True)
-        print('MARKER_WRITER', result.returncode, result.stdout[:1300], result.stderr[:600])
+        print('MARKER_WRITER', result.returncode, result.stdout[:6400], result.stderr[:600])
         if result.returncode:
             return False
     return True
@@ -57,36 +57,41 @@ def make_files(root, designs):
 
 def compare(page, decode, screen):
     import ezdxf
+    import traceback
     from marker_review import PANELS, inspect
-    designs = {code: design for _, _, code, *design in PANELS if design[4] == 7}
-    assert set(designs) == {'OM1-2', 'OM4-2'}
+    designs = {code: design for _, _, code, *design in PANELS}
+    assert len(designs) == len(PANELS) == 8
+    assert len(set(map(tuple, designs.values()))) == 8
+    failures = []
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         try:
-            if not make_files(root, designs):
-                print('AC1018_HELD writer failed. Neither candidate may be used.')
-                return
-        except (URLError, OSError, subprocess.TimeoutExpired) as error:
-            print('AC1018_HELD writer unavailable', type(error).__name__)
+            assert make_files(root, designs), 'AC1018 writer failed'
+        except URLError as error:
+            print('AC1018_HELD writer package unavailable', type(error).__name__)
             return
         for code, design in designs.items():
-            raw = (root/(code+'.dwg')).read_bytes()
-            assert raw.startswith(b'AC1018')
-            row = dict(id=code, sha256=hashlib.sha256(raw).hexdigest())
-            for engine in ['ACadSharp', 'SDS']:
-                try:
-                    if engine == 'ACadSharp':
-                        doc = ezdxf.readfile(root/(code+'-reopen.dxf'))
-                    else:
-                        doc, _ = decode(page, raw)
-                    report = screen(doc, row, compact=True)
-                    face = list(doc.modelspace())[:2]
-                    colors = [[e.dxftype(), e.dxf.handle, e.dxf.color, e.dxf.get('true_color', None)] for e in face]
-                    print('AC1018_SCREEN', engine, json.dumps(report), json.dumps(colors))
-                    size = inspect(doc, report, *design)
-                    assert len(colors) == 2 and all(r[-1] == 0 for r in colors), 'explicit black lost'
-                    print('AC1018_GEOMETRY_HELD', code, engine, size, 'nativeVerified=false')
-                except Exception as error:
-                    import traceback
-                    print('AC1018_QUARANTINE', code, row['sha256'], engine, type(error).__name__,
-                          str(error)[:140], traceback.extract_tb(error.__traceback__)[-1].lineno)
+            for stage in [code, code+'-saved']:
+                raw = (root/(stage+'.dwg')).read_bytes()
+                assert raw.startswith(b'AC1018')
+                row = dict(id=stage, sha256=hashlib.sha256(raw).hexdigest())
+                for engine in ['ACadSharp', 'SDS']:
+                    try:
+                        if engine == 'ACadSharp':
+                            doc = ezdxf.readfile(root/(stage+'-reopen.dxf'))
+                        else:
+                            doc, _ = decode(page, raw)
+                        report = screen(doc, row, compact=True)
+                        face = list(doc.modelspace())[:2]
+                        colors = [[e.dxftype(), e.dxf.handle, e.dxf.color, e.dxf.get('true_color', None)] for e in face]
+                        print('AC1018_SCREEN', engine, json.dumps(report), json.dumps(colors))
+                        size = inspect(doc, report, *design)
+                        assert report[2] == 2 and not list(doc.paperspace())
+                        if design[4] == 7:
+                            assert len(colors) == 2 and all(r[-1] == 0 for r in colors), 'explicit black lost'
+                        print('AC1018_GEOMETRY_HELD', stage, engine, size, 'nativeVerified=false')
+                    except Exception as error:
+                        failures.append((stage, engine))
+                        print('AC1018_QUARANTINE', stage, row['sha256'], engine, type(error).__name__,
+                              str(error)[:140], traceback.extract_tb(error.__traceback__)[-1].lineno)
+    assert not failures, failures
