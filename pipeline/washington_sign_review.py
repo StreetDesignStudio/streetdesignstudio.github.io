@@ -57,6 +57,16 @@ def collect_tables(pdf):
     from pathlib import Path
     reader = Path('public/js/issuer-drawings.js').read_text(encoding='utf8')
     expected = json.loads(reader.split('const waSheetRows=',1)[1].split(';\n',1)[0])
+    layouts = json.loads(reader.split('const waLayoutNotes=', 1)[1].split(';\n', 1)[0])
+    assert len(layouts) == 27
+    assert sum(len(row[2]) for row in layouts.values()) == 31
+    assert sum(len(row[1])*len(row[2]) for row in layouts.values()) == 298
+    by_page = {row[0]: code for code, row in layouts.items()}
+    assert len(by_page) == len(layouts)
+    # Compare the primary grid by position. Six continuations follow a second
+    # header and are transcribed from the same page, separately from the grid.
+    splits = {363: 8, 502: 11, 503: 9, 504: 8, 540: 7, 584: 8}
+    matched = set()
     assert len(expected) == 39
     assert sum(len(row[2]) for row in expected.values()) == 68
     assert sum(len(row[1])*len(row[2]) for row in expected.values()) == 457
@@ -103,6 +113,19 @@ def collect_tables(pdf):
                 # Keep source text with every candidate. Some pages share several
                 # legends or measurements, and some have secondary tables.
                 content = ' '.join(page.get_text().split())
+                if number in by_page:
+                    code = by_page[number]
+                    _, key, cells, *_ = layouts[code]
+                    ncols = splits.get(number, len(key))
+                    if letters == key[:ncols] and rows == [r[:ncols] for r in cells]:
+                        assert code in content and 'DIMENSIONS (INCHES)' in content, code
+                        assert ' '.join(list(letters)+[v for r in rows for v in r]) in content, code
+                        if number in splits:
+                            assert len(cells) == 1
+                            assert ' '.join(list(key[ncols:])+cells[0][ncols:]) in content, code
+                        if number == 665:
+                            assert all(label in content for label in ('W7-4DP', 'W7-4EP', 'W7-4FP'))
+                        matched.add(number)
                 if number in selected:
                     code = selected[number]
                     _, header, values, title, spacing, work_zone = expected[code]
@@ -119,6 +142,8 @@ def collect_tables(pdf):
                 print('WA_TABLE_CONTEXT',json.dumps([number,content[:1100]], ensure_ascii=True))
                 print('WA_TABLE_SCAN',json.dumps([number,letters,rows],separators=(',',':')))
                 n+=1
+    assert matched == set(by_page), set(by_page)-matched
+    print('WA_EXTRA_LAYOUTS', len(matched), 'pages, 31 rows, 298 cells including continuations')
     assert verified == set(selected), set(selected)-verified
     print('WA_DIMENSIONS_CHECKED', len(verified), 'pages, 68 rows, 457 cells')
     print('WA_TABLES_FOR_REVIEW', n)

@@ -18,9 +18,19 @@ def verify_colorado():
     prefix = 'https://www.codot.gov/safety/traffic-safety/assets/documents/'
     book = prefix+'mutcd/colorado-standard-highway-signs'
     assert all(r['url'] == book+'#page='+str(r['page']) for r in signs)
+    plaque = next(r for r in signs if r['code'] == 'R2-6qP_CO')
+    assert plaque['page'] == 7 and plaque['sizes'] == ['24x36', '24x86', '36x48', '48x60']
     evidence = {
         book: {1: ['January 18, 2026'], 7: ['24x86']},
-        prefix+'sign-design-manual': {6: ['Highway Plus', 'US 2009', 'kerning'], 7: ['1977', '2000 Series', 'Colorado Modified']},
+        prefix+'sign-design-manual': {
+            5: ['Table 2', 'Indent', 'Corner', 'Radius', '2.5 inch borders'],
+            6: ['Highway Plus', 'US 2009', 'kerning'],
+            7: ['1977', '2000 Series', 'Colorado Modified'],
+            8: ['Diagram 2', '3.063', '7.625'],
+            9: ['Diagram 3', '4.3125', '6.1875'],
+            10: ['Diagram 4', '16.50', '22.00'],
+            11: ['Diagram 5', '11.125', '1.015'],
+        },
         'https://bouldercolorado.gov/media/13467/download?inline=': {1: ['LANDSCAPED EXTENSION AREA', 'WALKABLE EXTENSION AREA', '0.5-1.0%', '2% MAX']},
         'https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf': {1: ['TC-2044', '20251203', 'January 18, 2026']},
     }

@@ -395,6 +395,14 @@
           1440
         ],
         "case": "R1-1 and R-11 require distinct matches"
+      },
+      "signSearch": {
+        "routes": [
+          "/cad/",
+          "/signs/",
+          "/signs/cad/"
+        ],
+        "review": "Keep agency originals visible and separate from catalog downloads. Confirm authenticated production selection and export per issuer."
       }
     },
     "SITE09": {
@@ -1114,6 +1122,20 @@
           "source": "https://www.wsdot.wa.gov/publications/manuals/fulltext/M55-05/Signfab.pdf",
           "hash": "8e1f74622ae3bdc86884861db60c30d932f5aafb0b3a6b07bed42f838426d205",
           "review": "Coordinates, printed order, heading, units, code and page match. Check unresolved dimensions, symbols and actual font metrics on the drawing."
+        },
+        "extraLayouts": {
+          "pages": 27,
+          "rows": 31,
+          "cells": 298,
+          "shared": "M 55-05 PDF p. 665 groups W7-4DP, W7-4EP, W7-4FP. Verify each legend separately.",
+          "sizeHolds": [
+            440,
+            555,
+            558,
+            559,
+            570
+          ],
+          "review": "Compare primary rows to PDF text and coordinates, continued columns to text. Confirm visible keys, colors and signs independently."
         }
       }
     },
@@ -1284,7 +1306,33 @@
           "D7-51L_CO",
           "D7-51R_CO"
         ],
-        "remaining": "Resolve 24x86 on R2-6qP_CO, missing sizes, supplement, S drawings and Denver examples."
+        "remaining": "Resolve 24x86 on R2-6qP_CO, missing sizes, supplement, S drawings and Denver examples.",
+        "plaque": {
+          "code": "R2-6qP_CO",
+          "source": "https://codot.gov/safety/traffic-safety/assets/documents/mutcd/colorado-supplement-mutcd_final-12302025.pdf",
+          "section": "2B.25",
+          "table": "2B-1",
+          "inches": {
+            "conventional": "24x36",
+            "expressway": "36x48",
+            "freeway": "48x60"
+          },
+          "held": "24x86 in SHS p. 7 conflicts with the supplement. No corrected size inferred."
+        }
+      },
+      "designManual": {
+        "source": "https://codot.gov/safety/traffic-safety/assets/documents/sign-design-manual",
+        "publication": "2026-02-06",
+        "borderColumns": 12,
+        "arrowRows": 13,
+        "pages": [
+          5,
+          8,
+          9,
+          10,
+          11
+        ],
+        "review": "Diagram and dimension lookups only. Keep the two 48 inch columns distinct. Verify the applicable drawing, artwork and font before use."
       }
     },
     "CO05": {
