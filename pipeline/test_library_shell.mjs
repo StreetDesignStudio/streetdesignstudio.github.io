@@ -676,6 +676,10 @@ try{
         await project.locator('.df-federal').nth(1).waitFor();
         assert.match(await project.innerText('#df-baseline'),/MON-FRI/);
         assert.match(await project.innerText('#df-baseline'),/SUNDAY/);
+        await input.fill('D9-18');
+        await federal.click();
+        await project.locator('.df-federal').nth(1).waitFor();
+        assert.match(await project.innerText('#df-baseline'),/D9-18 DISC/);
         await input.fill('R-11');
         await project.locator('.df-main').first().waitFor();
         assert.match(await top.innerText(),/Wheelchair Ramp/);
@@ -823,6 +827,8 @@ try{
   await project.fill('#detail-query','Figure 45');
   await project.locator('.df-main[href$="#page=70"]').first().waitFor();
   assert.equal(await project.locator('.df-main[href$="#page=45"]').count(),0);
+  await project.fill('#detail-query','R10-10b');
+  await project.locator('.df-result').filter({hasText:'Bicycle Signal'}).filter({hasText:'Lane Signal'}).first().waitFor();
   await project.fill('#detail-query','R4-4 (mod)');
   await project.locator('.df-main[href$="#page=76"]').first().waitFor();
   assert.match(await project.locator('.df-result').first().innerText(),/yield to buses and bikes/i);

@@ -1381,7 +1381,50 @@
       warning:'Transit service information only. Verify the current operator standard.'
     });
   }
+  // Retain warnings when the full release table is offline. Names describe the federal design only.
+  const fhwaHistory={"R1-5A":["R1-5a","Yield Here to Pedestrians","Yield Here to School Crossing"],
+    "R1-5C":["R1-5c","Stop Here for Pedestrians","Stop Here for School Crossing"],
+    "R5-2A":["R5-2a","No Trucks",""],
+    "R6-4":["R6-4","Roundabout Directional (2 chevrons)",""],
+    "R6-4A":["R6-4a","Roundabout Directional (3 chevrons)",""],
+    "R6-4B":["R6-4b","Roundabout Directional (4 chevrons)",""],
+    "R7-7":["R7-7","No Parking Bus Stop",""],
+    "R7-21A":["R7-21a","Parking Allowed - Metered (Time Limit)",""],
+    "R7-23":["R7-23","Parking Allowed (Part-Time)",""],
+    "R7-23A":["R7-23a","Parking Allowed (Time Limit, Part-Time)",""],
+    "R8-3BP":["R8-3bP","Except Sunday and Holidays (plaque)",""],
+    "R8-3GP":["R8-3gP","Loading Zone (plaque)",""],
+    "R8-3HP":["R8-3hP","Times of Day (plaque)",""],
+    "R10-10B":["R10-10b","Bicycle Signal","Left (Right) Lane Signal"],
+    "R12-3":["R12-3","Weight Limit",""],
+    "W1-1A":["W1-1a","Combination Horizontal Alignment/Advisory Speed",""],
+    "W1-2A":["W1-2a","Combination Horizontal Alignment/Advisory Speed",""],
+    "W9-2":["W9-2","Lane Ends Merge Left (Right)",""],
+    "W11-5A":["W11-5a","Farm Vehicle",""],
+    "W16-1P":["W16-1P","Share The Road (plaque)","In Road (plaque)"],
+    "W22-2":["W22-2","Turn Off 2-Way Radio and Cell Phone",""],
+    "D9-3A":["D9-3a","Trailer Camping",""],
+    "D9-15":["D9-15","Propane Gas",""],
+    "D9-18":["D9-18","General Services (up to 6 symbols)","General Services (up to 6 symbols) with Exit Number"],
+    "D9-18A":["D9-18a","General Services","General Services with Exit Number"],
+    "E13-1P":["E13-1P","Exit Gore Advisory Speed (plaque)",""],
+    "M1-9":["M1-9","U.S. Bicycle Route","U.S. Bicycle Route"]};
+  function markHistory(rows){
+    return rows.map(r=>{
+      const matches=[...new Set(sheetCodes(r).map(c=>c.toUpperCase()).filter(c=>Object.hasOwn(fhwaHistory,c)))];
+      if(!matches.length)return r;
+      const changes=matches.map(key=>{
+        const [code,old,now]=fhwaHistory[key];
+        return 'FHWA retired '+code+' for “'+old+'”.'+(now?' The release table lists “'+now+'” under this code.':'');
+      });
+      const warning=changes.join(' ')+' Verify the local edition before use. '+(r.warning||r.referenceHold||r.contextNote||'');
+      return {...r,warning:warning.trim(),sourceLinks:[...r.sourceLinks||[],{label:'FHWA designation history',url:'https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/index.htm#dis'}]};
+    });
+  }
   async function sheets(area,includePlans=false){
+    return markHistory(await issuerSheets(area,includePlans));
+  }
+  async function issuerSheets(area,includePlans=false){
     const files=Object.keys(pins).filter(n=>pins[n][1].includes(area));
     if(!files.length){
       const {sheets,texas,moas,itd}=await read('issuer-sheets.json');
@@ -1954,11 +1997,11 @@
     const [title,effective,url,detail]=adoption[area];
     const rule={category:'Adoption',agency:data.names[area],title,url,detail,effective,
       edition:effective?'Effective '+effective:'Effective date unresolved'};
-    return [rule,...(area==='CA'?[...historyRows(),...priorRows()]:[]),...(area==='ID'?idahoChanges.map(r=>({...r,warning:itdWarning(r.code)||r.warning})):[]),...ids.map(i=>{
+    return markHistory([rule,...(area==='CA'?[...historyRows(),...priorRows()]:[]),...(area==='ID'?idahoChanges.map(r=>({...r,warning:itdWarning(r.code)||r.warning})):[]),...ids.map(i=>{
       const [agency,title,url,warning]=data.sources[area][i];
       const [code,detail]=examples[area]?.[i]||[];
       return {agency,title,url,warning,code,detail,category:'Reference'};
-    }).concat(provisions[area]||[])];
+    }).concat(provisions[area]||[])]);
   }
   // Negative evidence only. A summary never proves recursive entity or font compliance.
   function inspection(r){
@@ -2486,7 +2529,7 @@
     for(const [group,entries] of index.tables.entries()){
       if(group===5)continue;
       for(const [code,title,notes,date,release] of entries){
-        const same=code.toUpperCase()===exact;
+        const same=code.toUpperCase()===exact||(group===6&&code.replace(/ DISC$/,'').toUpperCase()===exact);
         if(designation&&!same)continue;
         const terms=new Set(expand(fold([code,title,index.groups[group],'sign'].join(' '))).split(' '));
         if(!same&&(!tokens.length||!tokens.every(t=>terms.has(t))))continue;

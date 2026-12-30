@@ -27,6 +27,7 @@ def check_bicycle_guide(browser):
         print('BICYCLE_PAGES', [(i, text[:50]) for i, text in enumerate(pages, 1)
                                  if 'Bus Boarding Island' in text or 'R4-4' in text])
         expected = [10,11,12,13,14,15,16,17,18,19,25,26,27,27,29,30,30,31,32,33,34,35,36,38,39,40,41,42,44,45,46,47,48,48,55,56,57,58,63,64,65,66,67,69,70,70,73,74,75,76,76]
+        assert hashlib.sha256(raw).hexdigest() == 'af9c99f8afbaaeee249fb867d8a1cb64dc0721c73e5b5e4cac574b89558bef6d'
         assert sorted(captions) == list(enumerate(expected, 1))
         assert 'Version 2' in pages[69] and '2020' in pages[69]
         assert '8’ by 5’' in pages[67] and 'Raised Protected Bicycle Lane' in pages[69]
