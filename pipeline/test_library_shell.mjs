@@ -38,12 +38,12 @@ try{
   }
   await page.goto('https://sds.test/signs/cad/');
   await page.evaluate(()=>{
-    for(const path of ['/downloads/sign-blocks/individual/a.dwg','/streetdesign-media-2/downloads/sign-blocks/master.dwg','/downloads/sign-blocks/catalog.zip','/downloads/markings/a.dwg']){
+    for(const path of ['/downloads/sign-blocks/individual/a.dwg','/streetdesign-media-2/downloads/sign-blocks/master.dwg','/downloads/sign-blocks/catalog.zip','/streetdesign-media-2/downloads/cad-tools/CAD-TOOL-PALETTES.zip','/downloads/sign-legend-examples/demo.zip','/downloads/markings/a.dwg']){
       const a=document.createElement('a');a.href=path;a.download='';a.className='guard-test';document.body.append(a);
     }
   });
-  await page.waitForFunction(()=>document.querySelectorAll('.guard-test[data-held-drawing]').length===3);
-  assert.equal(await page.locator('.guard-test[aria-disabled=true]:not([href]):not([download])').count(),3);
+  await page.waitForFunction(()=>document.querySelectorAll('.guard-test[data-held-drawing]').length===5);
+  assert.equal(await page.locator('.guard-test[aria-disabled=true]:not([href]):not([download])').count(),5);
   assert.equal(await page.locator('.guard-test[href][download]').count(),1);
   // Exercise references where people already look for them, including mobile search.
   for(const route of ['guides','states','regions','topics','details','markings','transit','signs','cad','search']){

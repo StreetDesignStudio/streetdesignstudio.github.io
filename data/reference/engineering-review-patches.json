@@ -1,0 +1,14 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "<title>Project workbench | Street Design Studio</title>",
+    "after": "<title>Find a detail and check a project | Street Design Studio</title>",
+    "expectedCount": 1
+  },
+  {
+    "path": "agency/index.html",
+    "before": "<title>Agency finder · Street Design Studio</title>",
+    "after": "<title>Find a detail or agency | Street Design Studio</title>",
+    "expectedCount": 1
+  }
+]

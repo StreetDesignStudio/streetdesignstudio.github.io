@@ -1,11 +1,17 @@
 // Presentation shell. Keep the full development UI on local builds.
 (() => {
-  if (['localhost','127.0.0.1','[::1]'].includes(location.hostname)) return;
   const root=document.documentElement, path=location.pathname.replace(/index\.html$/, '');
   const params=new URLSearchParams(location.search);
+  const $=s=>document.querySelector(s);
+  const projectData=sourceRegister();
+  let detailScript;
+  if (['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
+    if(path==='/engineering/')window.SDSProjectSources=projectData;
+    if(path==='/engineering/'||path==='/agency/')document.addEventListener('DOMContentLoaded',standaloneDetails);
+    return;
+  }
   const session='sds-library-1';
   const digest='f5e981d0bf248caf5a352f9eb318fa34b02ddb5d8f73eb32861f8e99a4c0eb48';
-  const $=s=>document.querySelector(s);
   const locked=()=>{try{return sessionStorage.getItem(session)!==digest}catch{return true}};
   root.classList.add('library');
   root.classList.toggle('locked',locked());
@@ -297,7 +303,7 @@
   function clean(a){
     if(a.origin!==location.origin)return;
     // Every currently published sign cell has a decoded INSERT. Keep originals available for inspection only.
-    if(/^\/(?:streetdesign-media-\d+\/)?downloads\/sign-blocks\/.*\.(dwg|zip)$/i.test(a.pathname)){
+    if(/^\/(?:streetdesign-media-\d+\/)?downloads\/(?:sign-blocks\/.*\.(?:dwg|zip)|sign-legend-examples\/.*\.(?:dwg|zip)|cad-tools\/CAD-TOOL-PALETTES\.zip)$/i.test(a.pathname)){
       a.dataset.heldDrawing=a.getAttribute('href');
       a.removeAttribute('href');a.removeAttribute('download');a.setAttribute('aria-disabled','true');
       a.textContent='CAD hold';
@@ -417,6 +423,7 @@
   }
 
 // Jurisdiction-specific records shared by the library, search and project workbench.
+  function sourceRegister(){
   const projectData = {
  "names": {
   "CA": "California",
@@ -2159,8 +2166,9 @@
   }
  }
 };
+    return projectData;
+  }
   if(path==='/engineering/')window.SDSProjectSources=projectData;
-  let detailScript;
   function loadDetails(){
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
