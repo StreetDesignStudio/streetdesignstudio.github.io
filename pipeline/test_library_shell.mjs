@@ -59,6 +59,29 @@ try{
   await page.waitForFunction(()=>document.querySelectorAll('.guard-test[data-held-drawing]').length===5);
   assert.equal(await page.locator('.guard-test[aria-disabled=true]:not([href]):not([download])').count(),5);
   assert.equal(await page.locator('.guard-test[href][download]').count(),1);
+  const audited=JSON.parse(readFileSync('public/js/sign-companion-holds.json')).decoded[0];
+  await page.route('**/data/sign-block-options.json',route=>route.fulfill({json:[{id:audited[0],sha256:audited[1],file:'individual/a.dwg'}]}));
+  const report=page.locator('#sign-inspection');
+  const action=page.locator('[data-review-sign="individual/a.dwg"]');
+  await action.focus();await page.keyboard.press('Enter');
+  await report.getByText(/type INSERT/).waitFor();
+  assert((await report.innerText()).includes(audited[1]));
+  assert.match(await report.innerText(),/ROMANS/);
+  assert.equal(await report.locator('[download],a[href]').count(),0);
+  await page.keyboard.press('Escape');
+  await page.locator('[data-review-sign="master.dwg"]').click();
+  assert.match(await report.innerText(),/no independent native approval/);
+  assert(!(await report.innerText()).includes(audited[1]));
+  await report.getByText('Close').click();
+  await page.evaluate(()=>{
+    const a=document.createElement('a');a.href='/downloads/sign-blocks/individual/unverified.dwg';
+    a.download='';a.className='extra-hold-test';document.body.append(a);
+  });
+  await page.locator('[data-review-sign="individual/unverified.dwg"]').click();
+  await report.getByText(/Could not verify this exact file/).waitFor();
+  assert.equal(await page.locator('.extra-hold-test[href],.extra-hold-test[download]').count(),0);
+  await page.keyboard.press('Escape');
+  await page.unroute('**/data/sign-block-options.json');
   // Exercise references where people already look for them, including mobile search.
   for(const route of ['guides','states','regions','topics','details','markings','transit','signs','cad','search']){
     await page.goto('https://sds.test/'+route+'/');

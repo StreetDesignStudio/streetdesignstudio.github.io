@@ -300,6 +300,48 @@
   }
   const excluded=/^\/(map|tools|poc|guide|cad\/(base-map|linelab|ctb|burbank)|markings\/line-types)(\/|$)/i;
   window.sdsLibraryExcludes=url=>excluded.test(new URL(url,location.href).pathname);
+  let dialog,body,sequence=0;
+  async function explainSignHold(file,trigger){
+      const request=++sequence;
+      if(!dialog){
+        dialog=document.createElement('dialog');dialog.id='sign-inspection';
+        dialog.style.cssText='width:min(92vw,34rem);max-height:84vh;padding:20px;border:1px solid #799f98;border-radius:12px;background:#fff;color:#173837;overflow-wrap:anywhere;font:16px/1.5 Arial,sans-serif';
+        dialog.setAttribute('aria-label','Sign CAD inspection');
+        body=document.createElement('div');body.setAttribute('aria-live','polite');
+        const close=document.createElement('button');close.type='button';close.textContent='Close';
+        close.onclick=()=>dialog.close();
+        dialog.append(close,body);document.body.append(dialog);
+      }
+      body.replaceChildren();
+      const add=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;body.append(el)};
+      add('h2','Sign CAD held');
+      add('p',file.split('/').pop());
+      if(!dialog.open)dialog.showModal();
+      if(!file.startsWith('individual/')){
+        add('p','This collection includes sign drawings with unsupported entities and unverified lettering. Open an individual sign to review its findings.');
+        add('p','The master has no independent native approval.');
+        return;
+      }
+      const box=trigger.closest('.sign-choice,.cad-file-action,.cad-local-row,[data-code]');
+      const id=box?.querySelector('[data-cart-select]')?.dataset.cartSelect;
+      const status=document.createElement('p');status.textContent='Checking drawing identity…';body.append(status);
+      try{
+        await loadDetails();
+        const record=await window.SDSSignInspection(file,id);
+        if(request!==sequence)return;
+        const [key,hash,definitions,units,origin,types,flags,fonts]=record;
+        const list=data=>Object.entries(data).map(([name,count])=>name+' × '+count).join(', ')||'None recorded';
+        status.textContent='Decoded DWG · '+key;
+        add('strong','Findings');add('p',list(flags));
+        add('p',definitions+' definitions · '+(units===1?'inches':'unit code '+units)+' · origin '+origin.join(', '));
+        add('p','Entities · '+list(types));
+        add('p','Unverified text styles · '+list(fonts));
+        add('p','Independent insertion, save, reopen and plot checks are outstanding.');
+        add('small','SHA-256 · '+hash);
+      }catch{
+        if(request===sequence)status.textContent='Could not verify this exact file. Download stays on hold. Close and retry.';
+      }
+    }
   function clean(a){
     if(a.origin!==location.origin)return;
     // Every currently published sign cell has a decoded INSERT. Keep originals available for inspection only.
@@ -308,7 +350,17 @@
       a.removeAttribute('href');a.removeAttribute('download');a.setAttribute('aria-disabled','true');
       a.textContent='CAD hold';
       a.title='This legacy sign library uses block references. Native sign drawing verification is outstanding.';
-      a.setAttribute('aria-label',a.title);return;
+      a.setAttribute('aria-label',a.title);
+      const match=/\/downloads\/sign-blocks\/(individual\/.+\.dwg|master\.dwg|(?:CA-)?MUTCD-SIGN-CATALOG\.dwg|blocks\.zip)$/i.exec(new URL(a.dataset.heldDrawing,location.href).pathname);
+      if(match){
+        const button=document.createElement('button');button.type='button';
+        button.textContent='View report';button.dataset.reviewSign=match[1];
+        button.style.cssText='display:inline-block;color:#00574a;background:white;border:1px solid #799f98;border-radius:6px;font-size:14px;padding:6px;max-width:100%;min-height:38px;white-space:normal;cursor:pointer';
+        button.setAttribute('aria-label','View CAD inspection for '+match[1].split('/').pop());
+        button.addEventListener('click',event=>{event.stopPropagation();explainSignHold(button.dataset.reviewSign,button)});
+        a.after(button);
+      }
+      return;
     }
     if(a.closest('.collections-nav')&&path===a.pathname)a.setAttribute('aria-current','page');
     if(excluded.test(a.pathname)||a.pathname==='/cad/'&&['#setup','#make'].includes(a.hash)){
@@ -2173,7 +2225,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=4107f31cc52c';
+      script.src='/js/issuer-drawings.js?v=904a687f7cfc';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);

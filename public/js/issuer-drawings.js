@@ -2231,6 +2231,28 @@
     box.ontoggle=()=>refresh(true);refresh(true);
     return refresh;
   }
+  let inspections;
+  window.SDSSignInspection=async(file,id)=>{
+    if(!inspections)inspections=Promise.all([read('sign-companion-holds.json'),
+      fetch('/data/sign-block-options.json',{cache:'no-cache'}).then(res=>{
+        if(!res.ok)throw Error('Missing sign catalog');
+        return res.json();
+      })]).then(([register,rows])=>{
+        const decoded=new Map(register.decoded.map(row=>[row[0],row]));
+        const entries=new Map();
+        for(const row of rows){
+          const entry=decoded.get(row.id);
+          if(!entry||entry[1]!==row.sha256||!Object.keys(entry[6]).length)continue;
+          const name=row.file.normalize('NFC');
+          if(entries.has(name))throw Error('Duplicate sign path');
+          entries.set(name,entry);
+        }
+        return entries;
+      }).catch(error=>{inspections=null;throw error});
+    const item=(await inspections).get(decodeURIComponent(file).normalize('NFC'));
+    if(!item||(id&&id!==item[0]))throw Error('No matching inspection');
+    return item;
+  };
   window.SDSSignHolds=async()=>{
     const {holds,decoded}=await read('sign-companion-holds.json');
     const flags=new Map(holds.map(([id,hash,reasons])=>[hash,reasons]));
