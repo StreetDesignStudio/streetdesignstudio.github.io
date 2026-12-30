@@ -153,10 +153,9 @@ def screen_entities(doc, row, compact=False):
             elif not entity.is_closed:
                 flags['open contour'] += 1
     if compact:
-        print('SIGN_FILE', json.dumps([row['id'],row['sha256'],len(blocks),
+        return [row['id'],row['sha256'],len(blocks),
               doc.header.get('$INSUNITS'),list(doc.header.get('$INSBASE', ())),
-              types,flags,fonts], separators=(',', ':'), sort_keys=True))
-        return
+              dict(types),dict(flags),dict(fonts)]
     print('DECODED_SCREEN ' + json.dumps(dict(id=row['id'], sha256=row['sha256'],
           definitions=len(blocks), units=doc.header.get('$INSUNITS'),
           origin=list(doc.header.get('$INSBASE', ())), types=types, flags=flags,
@@ -690,7 +689,7 @@ def failure_check(context, base, row, design, signal):
         work.close()
 
 
-def inspect_sign_packs(context, base, records):
+def inspect_sign_packs(context, base, records, expected):
     """Decode each exact shipping payload once. No network fallback or native approval."""
     from weight_sign_faces import records as corrections, payload
     root = Path(__file__).resolve().parents[1] / 'data/reference'
@@ -710,6 +709,8 @@ def inspect_sign_packs(context, base, records):
         for row in json.loads(extra.read('options.json')):
             files[row['id']] = (extra, row['file'])
         signs = [row for row in records if row['kind'] == 'sign']
+        reports = {item[0]:item for item in expected}
+        assert len(expected) == len(reports) == len(signs)
         page = context.new_page()
         try:
             for i, row in enumerate(signs):
@@ -727,7 +728,10 @@ def inspect_sign_packs(context, base, records):
                         raw = archive.read(path)
                     assert digest(raw) == row['sha256'], 'Stored digest differs from published sign'
                     doc, _ = decode_dwg(page, raw)
-                    screen_entities(doc, row, compact=True)
+                    actual = screen_entities(doc, row, compact=True)
+                    if actual != reports.get(identity):
+                        print('SIGN_FILE', json.dumps(actual, separators=(',', ':'), sort_keys=True))
+                        raise AssertionError('Decoded screen changed. Review before publication.')
                 except Exception as exc:
                     errors.append((identity, str(exc)[:160]))
                     print('DECODE_FAILED', json.dumps([identity, row['sha256'], type(exc).__name__]))
@@ -803,8 +807,8 @@ def run(base, chrome, check_every_geometry=False):
             context.route(lambda url: urlsplit(url).path in previews, abort_image)
             page.goto(base + '/blocklab/', wait_until='domcontentloaded')
             samples = sample_records(records)
-            flags = fetch(page, base + '/js/sign-companion-holds.json').json()['holds']
-            flags.append(['mutcd-sheet-r3-6l-10593', '5d781ea1f8fe415c42a35cbc8d94a5f6a75340181fbe81912a8a46f46d84334f'])
+            register = fetch(page, base + '/js/sign-companion-holds.json').json()
+            flags = register['holds'] + [row for row in register['decoded'] if row[6]]
             ids = {item[0] for item in flags}
             hashes = {item[1] for item in flags}
 
@@ -849,7 +853,7 @@ def run(base, chrome, check_every_geometry=False):
                   f'{block_name} original sources and placement, vector PDFs, high zoom, project guards, failed fetch/hash and retry.')
             if check_every_geometry:
                 all_geometry(page)
-                inspect_sign_packs(context, base, records)
+                inspect_sign_packs(context, base, records, register['decoded'])
         finally:
             browser.close()
 

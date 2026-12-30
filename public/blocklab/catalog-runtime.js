@@ -89,10 +89,9 @@
   let restrictions;
   async function screen(rows) {
     if (!restrictions) {
-      restrictions = verified('/js/sign-companion-holds.json', 'e523a8253e3407bdd608f5d40d432885517349ae744a47ecf172b7fe20f7dd7d').then(bytes => {
-        const {holds} = JSON.parse(new TextDecoder().decode(bytes));
-        // Additional decoded DWG violation, job 162910287955. The companion alone did not catch INSERT.
-        holds.push(['mutcd-sheet-r3-6l-10593', '5d781ea1f8fe415c42a35cbc8d94a5f6a75340181fbe81912a8a46f46d84334f']);
+      restrictions = verified('/js/sign-companion-holds.json', '0265a1ea0125a2fb961839eae55c10281aa62382f610b58514d01981120c134d').then(bytes => {
+        const {holds, decoded} = JSON.parse(new TextDecoder().decode(bytes));
+        for (const row of decoded) if (Object.keys(row[6]).length) holds.push(row);
         return {ids: new Set(holds.map(h => h[0])), hashes: new Set(holds.map(h => h[1]))};
       }).catch(error => { restrictions = undefined; throw error; });
     }

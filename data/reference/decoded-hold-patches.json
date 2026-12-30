@@ -1,0 +1,20 @@
+[
+  {
+    "path": "blocklab/index.html",
+    "before": "/blocklab/catalog-runtime.js?v=388d94693902",
+    "after": "/blocklab/catalog-runtime.js?v=2f61220aaff8",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=bed736a1cd34",
+    "after": "/js/issuer-drawings.js?v=03f37e93f82e",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "/js/sign-cart-zip.js?v=77687d5de7ca",
+    "after": "/js/sign-cart-zip.js?v=13304e6d869c",
+    "expectedCount": 1
+  }
+]
