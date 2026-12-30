@@ -1,0 +1,62 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=ea72d5c9ba22",
+    "after": "/js/issuer-drawings.js?v=ce8745005585",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "Plan callouts · one per line",
+    "after": "Paste sign codes or plan notes. Separate callouts with commas, semicolons or new lines.",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "Check exact issuer codes",
+    "after": "Find issuer drawings",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "Read shared catalog callouts",
+    "after": "Check shared CAD catalog",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "Shared SDS sign catalog. These are reference exports. No local approval or modified artwork is inferred. A WMATA flag has no generic replacement.",
+    "after": "Start with the issuer drawing. Check size, direction and edition before selecting a sign. CAD files remain on hold until the artwork, rights and native drawing pass review.",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "request.split(/\\r?\\n/),library);",
+    "after": "request.split(/\\r?\\n/),library,true);",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  $('issuerMatches').innerHTML=heading+rows.map(row=>{",
+    "after": "  $('issuerMatches').innerHTML=rows.map(row=>{",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "    return '<div class=\"item\"><strong>'+esc(row.line+' · '+row.input+' · '+row.disposition)+'</strong>'+",
+    "after": "    return '<div class=\"item\" style=\"overflow-wrap:anywhere\"><strong>'+esc(row.line+' · '+row.input+' · '+row.disposition)+'</strong>'+\n      (row.original!==row.input?'<p>'+esc(row.original)+'</p>':'')+\n      (row.sizeReview?'<p class=\"warn\">'+esc(row.sizeReview)+'</p>':'')+",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "r.page?'p. '+r.page:'',r.detail,r.warning",
+    "after": "r.page?'p. '+r.page:'',r.detail,r.sizes?.length?'Sizes · '+r.sizes.join(' / '):'',r.warning",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  }).join('');\n  result(found+' of '+rows.length+' lines have issuer records. Check every edition, size and variant. No artwork selected.',found!==rows.length);",
+    "after": "  }).join('')+heading;\n  result(rows.length?found+' of '+rows.length+' callouts have issuer records. Review all sizes and variants. No artwork selected.':'Enter at least one sign code.',!rows.length||found!==rows.length||rows.some(r=>r.sizeReview.includes('Hold for review')));",
+    "expectedCount": 1
+  }
+]

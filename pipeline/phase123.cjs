@@ -60,7 +60,7 @@ function reconcile(report,designs){
     });
     inventory.set(face,{required,actual:[],contours:0});
   }
-  const handles=new Set(),definitions=new Set();
+  const handles=new Set(),definitions=new Set(),owners=new Map();
   let fonts=0;
   for(const space of report.spaces){
     if(space.kind==='definition'){
@@ -76,6 +76,11 @@ function reconcile(report,designs){
       handles.add(handle);
       const entry=inventory.get(entity.faceId);
       assert(entry,'unmapped graphic');
+      if(space.kind==='definition'){
+        const owner=owners.get(entity.faceId);
+        assert(!owner||owner===space.name,'duplicate face definition');
+        owners.set(entity.faceId,space.name);
+      }
       if(entity.type==='MTEXT'){
         words(entity,'literal issuerSeries fontSha256');
         assert.equal(entity.series,entity.issuerSeries,'wrong series');
@@ -102,6 +107,18 @@ function drawing(d,faces,designs){
   reconcile(report,faces.map(id=>[id,designs.get(id)]));
   file(report.nativeLog); file(report.plotOverlay);
 }
+// Each route must resolve every issuer key to the same reviewed face and
+// exact drawing bytes. A list of searched keys alone does not test aliases.
+function routeFiles(test,bindings){
+  exact(test.signKeys,[...bindings.keys()]);
+  exact(test.results.map(r=>r.signKey),[...bindings.keys()]);
+  for(const result of test.results){
+    const expected=bindings.get(result.signKey);
+    assert.equal(result.faceId,expected.faceId,'wrong canonical face');
+    assert.equal(result.dwgSha256,expected.dwgSha256,'different drawing bytes');
+    assert.equal(result.file,expected.file,'different canonical file');
+  }
+}
 function audit(m){
   exact(Object.keys(m.criteria),ids);
   exact(Object.keys(m.jurisdictions),areas);
@@ -127,7 +144,7 @@ function audit(m){
     assert.equal(j.status,'PASS');
     passed(j,'adoption supplements exceptions dates inventoryComplete rightsCleared peerReviewed');
     file(j.issuerReview);
-    const keys=new Set(),faces=new Set();
+    const keys=new Set(),faces=new Set(),bindings=new Map();
     assert(j.signs.length>0,a);
     for(const s of j.signs){
       words(s,'issuer code size variant citation page effective supersession source rights');
@@ -135,12 +152,14 @@ function audit(m){
       const key=JSON.stringify([s.issuer,s.code,s.size,s.variant,s.effective]);
       assert(!keys.has(key) && Object.hasOwn(m.faces,s.face),key);
       keys.add(key);faces.add(s.face);used.add(s.face);
+      const drawingFile=m.faces[s.face];
+      bindings.set(key,{faceId:s.face,dwgSha256:drawingFile.sha256,file:drawingFile.path});
     }
     drawing(j.master,[...faces],designs);
     for(const route of 'cad signsCad palettes editor recognition planImport legend cart search'.split(' ')){
       const test=JSON.parse(file(j.routes[route]));
       assert.equal(test.area,a); assert.equal(test.route,route);
-      exact(test.signKeys,[...keys]); passed(test,'desktop mobile live isolated');
+      routeFiles(test,bindings); passed(test,'desktop mobile live isolated');
     }
   }
   exact(used,Object.keys(m.faces));
@@ -164,7 +183,7 @@ function audit(m){
   if(m.complete)assert.equal(gaps.length,0,'premature completion');
   return gaps;
 }
-module.exports={audit,inspection,reconcile};
+module.exports={audit,inspection,reconcile,routeFiles};
 if(require.main===module){
   const gaps=audit(require('../data/phase123/acceptance.json'));
   const summary='SDS Phase 1–3 engineering acceptance '+(gaps.length?'OPEN — missing evidence for '+gaps.join(', '):'PASS');
