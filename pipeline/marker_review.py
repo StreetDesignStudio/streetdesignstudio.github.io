@@ -216,10 +216,15 @@ def compare_stripes():
     """Read FHWA dimensions in memory. No artwork flows to an export."""
     import urllib.request
     import pymupdf
+    from pathlib import Path
+    index = json.loads((Path(__file__).resolve().parents[1] / 'public/js/fhwa-sign-releases.json').read_text())
+    guide = index['markerNotes']
+    assert len(guide['stripes']) == 3
     for book, url in enumerate(["https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf","https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf"]):
         with urllib.request.urlopen(url, timeout=45) as response:
             data = response.read(100_000_001)
         assert data.startswith(b'%PDF') and len(data) <= 100_000_000
+        assert hashlib.sha256(data).hexdigest() == (guide['sha'] if book else index['books']['3']['sha'])
         print('OM3_SOURCE', book, len(data), hashlib.sha256(data).hexdigest())
         with pymupdf.open(stream=data, filetype='pdf') as pdf:
             for delta, hand in enumerate('RCL'):
@@ -230,12 +235,39 @@ def compare_stripes():
                 print('OM3_LABELS', number, terms[:960])
                 assert code in terms
                 if book:
+                    assert guide['pages'][code] == number
                     assert 'K is the corner radius' in terms
                     assert ('chevron' if hand == 'C' else 'black stripe') in terms
                 else:
                     digits = [(w[4], round(w[0], 1), round(w[1], 1)) for w in page.get_text('words')
                               if w[4].replace('.', '').isdigit()]
                     print('OM3_TABLE', number, json.dumps(digits))
+                    rows = guide['stripes'][code]
+                    assert index['destinations']['3'][code] == [number]
+                    assert len(rows) == 2
+                    assert [w[0] for w in digits if w[2] > 650] == rows[0] + rows[1]
+                    for i, values in enumerate(rows):
+                        assert len(values) == 10
+                        width, height, c, d, e, f, g, h, gap, radius = map(float, values)
+                        assert width == (6, 12)[i] and height == 3*width
+                        assert radius == (1, 1.5)[i] and h == (1.601, 3.202)[i]
+                        assert gap == (1.5, 3)[i] and h != (2, 4)[i]
+                        # Projected pitch at 45 degrees. Keep listed rounding.
+                        pitch = (h+gap)*math.sqrt(2)
+                        assert max(abs(pitch-d), abs(pitch-e)) < .002
+                        if hand == 'C':
+                            assert abs(c+d+2*e+f+g-height) < .003
+                        else:
+                            assert abs(c+d+2*e+f-height) < .003
+                        print('OM3_PITCH', code, width, height, round(pitch, 6), 'CAD held')
+                    for path in page.get_drawings():
+                        rect, fill = path['rect'], path.get('fill')
+                        if not fill or min(rect.width, rect.height) < 10 or rect.y1 > 650:
+                            continue
+                        coords = [[entry[0], *[round(float(v), 3) for point in entry[1:] if hasattr(point, 'x')
+                                               for v in (point.x, point.y)]] for entry in path['items']]
+                        print('OM3_PATH', number, json.dumps([list(rect), list(fill), coords[:90]]))
+
 
 
 def stripe_corners(sheet, number):

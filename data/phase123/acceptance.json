@@ -1638,7 +1638,20 @@
           174,
           175
         ],
-        "hold": "10-4 nominal corner 1.5 inches versus about 0.75 illustrated. FHWA specifies 1 inch for 6 by 18. No alias or tracing."
+        "hold": "10-4 nominal corner 1.5 inches versus about 0.75 illustrated. FHWA specifies 1 inch for 6 by 18. No alias or tracing.",
+        "federalCells": 60,
+        "blackStripeIn": {
+          "federal": [
+            1.601,
+            3.202
+          ],
+          "texas": [
+            2,
+            4
+          ]
+        },
+        "alias": false,
+        "reason": "Both nominal sizes differ in stripe width. Retain independent hand, centerline and corner profiles."
       }
     },
     "TX05": {

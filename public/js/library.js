@@ -2233,7 +2233,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=f60d75b22f5e';
+      script.src='/js/issuer-drawings.js?v=299f57fd726a';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2489,6 +2489,7 @@
               if(r.code==='R1-1'&&!r.discontinued)letteringCheck(item);
               if(r.dimensionGuide)item.append(link('Dimension definitions',r.dimensionGuide));
               if(r.callout)item.append(node('div',r.callout));
+              if(r.schedule)inspectResult(item,r);
               if(r.pdf){
                 if(r.pages.length){
                   const pages=node('div');pages.className='df-tools';

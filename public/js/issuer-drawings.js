@@ -3,7 +3,7 @@
   const pins = {
  "fhwa-sizes.json":["2a4b7073d3397724df0bac0b7291c8d10484ee7beb9bf57f28e2f88d727b2265","","issuer"],
  "fhwa-letters.json":["7f9e5dc3cf941ef6a727018458ea3aa751f89e41bd66199693b8ebdb83b7c0c7","","issuer"],
- "fhwa-sign-releases.json": ["c0426f191b1b72ea1a24abaeb10bd41db97f1bad0402aa1aebc2474b2f6016c2","","issuer"],
+ "fhwa-sign-releases.json": ["770aed288fe47d80b6909bcb5b6e7b7c48845c6b2be6ce5ce1cf6740fc32bb48","","issuer"],
  "florida-sign-packages.json": ["a277eb0ca2d5a928e239a56c2bdaf6cab87b5f8e83f643ff116974ef944612c6","","issuer"],
  "utah-sign-sheets.json": ["f435149fea7cc79863ba4ff0bb2ecaa1060499acd26dc389606f19111f7cfc6c","","issuer"],
  "sign-companion-holds.json": ["0265a1ea0125a2fb961839eae55c10281aa62382f610b58514d01981120c134d","","holds"],
@@ -1781,7 +1781,7 @@
           (diamond?' · §2C.70 minimum 18 in per side. No border.':r.code.startsWith('OM2-')?' · §2C.70 minimum 6 × 12 in. No border.':''),
           markerDimensions:pair?(diamond?'1.5 in corner radius.'+(r.code.endsWith('-3')?'':' Nine 3 in reflectors with 0.8 in clear spacing.'):
             '1 in corner radius.'+(r.code.startsWith('OM2-1')?' Three 3 in reflectors with 0.75 in clear spacing.':'')):'',
-          warning:stripe?(r.sheet==='10-4'?
+          warning:stripe?(r.sheet==='10-4'?'Texas stripes are 2 in wide. FHWA specifies 1.601 in. ':'Texas stripes are 4 in wide. FHWA specifies 3.202 in. ')+(r.sheet==='10-4'?
             'Texas prints 1.5 in. The illustrated corner scales to about 0.75 in and FHWA lists 1 in. Hold for issuer confirmation.':
             'Texas and FHWA list 1.5 in corners. Verify stripe positions and hand separately.')+' No approved CAD alias.':
           'Drawings may not be to scale. Do not photocopy for manufacturing.'+(pair?' Compare the federal drawing separately. No approved CAD alias.':'')};
@@ -3124,9 +3124,17 @@
           (['OM1-2','OM4-2'].includes(code)?' CAD hold · the AC1015 conversion loses explicit black on the panel fill and edge. Automatic foreground color can plot differently. Check both entities in the native host.':'');
         const description=index.markerNotes.pages[code];
         const dimensionGuide=description?index.markerNotes.url+'#page='+description:null;
+        const stripeData=discontinued?null:index.markerNotes.stripes[code];
+        const schedule=stripeData?{
+          tables:[{columns:['A · width','B · height','C','D','E','F','G','H · black','J · gap','K · radius'],values:stripeData}],
+          notes:['All dimensions in inches. '+(code==='OM3-C'?'C starts at the right end of the first chevron. Measure J perpendicular to the edge.':
+            'C starts at the '+(code==='OM3-R'?'right':'left')+' end of the third stripe. Measure from the top of the panel.'),
+            'Federal drawing only. Texas uses different stripe widths.'],
+          colors:['Black on retroreflective yellow.']
+        }:undefined;
         const layouts=selected?[selected]:variants.length?variants:[[code,null]];
         for(const [label,p] of layouts)out.push({code:label,title:label==='D11-20aR'?'Bicycle right turn box · oblique arrow':title,
-          notes,date,release,discontinued,pdf,pages:p?[p]:pages,callout,dimensionGuide,group:index.groups[group],
+          notes,date,release,discontinued,pdf,pages:p?[p]:pages,callout,dimensionGuide,schedule,group:index.groups[group],
           register:index.issuer+'#'+index.anchors[group],exact:same,exportApproved:false});
       }
     }
