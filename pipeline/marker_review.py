@@ -145,6 +145,27 @@ def inspect(doc, report, width, height, radius, angle, color, reflector=None):
     return list(bounds.size)
 
 
+def check_turned(doc):
+    # H is the same blank rotated around the same origin, with explicit
+    # oriented dimensions. Do not add an INSERT or encode a second DWG.
+    from ezdxf import bbox
+    from ezdxf.math import Matrix44
+    placement = Matrix44.z_rotate(math.pi / 2)
+    turned = [item.copy().transform(placement) for item in doc.modelspace()]
+    fill, edge = turned[:2]
+    for index, item in enumerate(turned[2:]):
+        box = bbox.extents([item])
+        assert math.dist(box.center, (3.75*(1-index//2), 0, 0)) < 0.001
+        assert math.dist(box.size, (3, 3, 0)) < 0.001
+    for entity in (fill, edge):
+        box = bbox.extents([entity])
+        assert math.dist(tuple(box.size), (12, 6, 0)) < 0.001
+        assert math.dist(tuple(box.center), (0, 0, 0)) < 0.001
+    assert edge.closed and fill.paths[0].is_closed
+    for point, boundary in zip(edge.get_points('xyb'), fill.paths[0].vertices, strict=True):
+        assert math.dist(point, boundary) < 0.000001
+
+
 def review(page, decode, screen):
     # AC1015 cannot store group 420 true color. Keep a negative test on
     # BOTH affected drawings. Never treat ACI 7 as proof of a black fill.
@@ -182,30 +203,64 @@ def review(page, decode, screen):
         if federal and design[0] == 18:
             continue
         if federal:
-            # H is the same blank rotated around the same origin, with explicit
-            # oriented dimensions. Do not add an INSERT or encode a second DWG.
-            from ezdxf import bbox
-            from ezdxf.math import Matrix44
-            placement = Matrix44.z_rotate(math.pi / 2)
-            turned = [item.copy().transform(placement) for item in doc.modelspace()]
-            fill, edge = turned[:2]
-            for index, item in enumerate(turned[2:]):
-                box = bbox.extents([item])
-                assert math.dist(box.center, (3.75*(1-index//2), 0, 0)) < 0.001
-                assert math.dist(box.size, (3, 3, 0)) < 0.001
-            for entity in (fill, edge):
-                box = bbox.extents([entity])
-                assert math.dist(tuple(box.size), (12, 6, 0)) < 0.001
-                assert math.dist(tuple(box.center), (0, 0, 0)) < 0.001
-            assert edge.closed and fill.paths[0].is_closed
-            for point, boundary in zip(edge.get_points('xyb'), fill.paths[0].vertices, strict=True):
-                assert math.dist(point, boundary) < 0.000001
+            check_turned(doc)
             print('FHWA_ROTATED_HELD', code[:-1]+'H', pdf_page+1, 'rotation=90', '12x6', row['sha256'])
         else:
             print('SHARED_DESIGN_CANDIDATE', code, 'FHWA', 399 if code == 'OM1-3' else 409,
                   'TX', pdf_page, row['sha256'], 'nativeVerified=false')
 
     assert quarantined == {'OM1-2', 'OM4-2'}
+
+
+def compare_stripes():
+    """Read FHWA dimensions in memory. No artwork flows to an export."""
+    import urllib.request
+    import pymupdf
+    for book, url in enumerate(["https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf","https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf"]):
+        with urllib.request.urlopen(url, timeout=45) as response:
+            data = response.read(100_000_001)
+        assert data.startswith(b'%PDF') and len(data) <= 100_000_000
+        print('OM3_SOURCE', book, len(data), hashlib.sha256(data).hexdigest())
+        with pymupdf.open(stream=data, filetype='pdf') as pdf:
+            for delta, hand in enumerate('RCL'):
+                number = (173 if book else 404) + delta
+                page = pdf[number-1]
+                code = 'OM3-'+hand
+                terms = ' '.join(page.get_text().split())
+                print('OM3_LABELS', number, terms[:960])
+                assert code in terms
+                if book:
+                    assert 'K is the corner radius' in terms
+                    assert ('chevron' if hand == 'C' else 'black stripe') in terms
+                else:
+                    digits = [(w[4], round(w[0], 1), round(w[1], 1)) for w in page.get_text('words')
+                              if w[4].replace('.', '').isdigit()]
+                    print('OM3_TABLE', number, json.dumps(digits))
+
+
+def stripe_corners(sheet, number):
+    # Quantify the discrepancy. The printed dimension governs, never trace the illustration.
+    terms = ' '.join(sheet.get_text().split())
+    small = number == 7
+    width, height, stripe = (6, 18, 2) if small else (12, 36, 4)
+    assert terms.count('1.5') == 2 and f'Stripe width - {stripe} inch' in terms
+    assert 'corners yellow' in terms and '45°' in terms
+    assert ('Not intended to be seen by motorists' in terms) == small
+    dims = [(w[4], round(w[0], 1), round(w[1], 1)) for w in sheet.get_text('words')
+            if w[4] in (str(width), str(height), '1.5')]
+    print('OM3_DIMENSIONS', number, dims)
+    for side in (False, True):
+        pieces = [d for d in sheet.get_drawings() if d['fill'] and d['fill'][0] > .95
+                  and d['fill'][2] < .35 and d['rect'].width > 20
+                  and (d['rect'].x0 > 300) == side]
+        left = min(d['rect'].x0 for d in pieces)
+        span = max(d['rect'].x1 for d in pieces) - left
+        chords = [abs(a[-1]-a[1]) for d in pieces for a in d['items'] if a[0] == 'c']
+        assert len(chords) == 4
+        radii = [round(width*c/math.sqrt(2)/span, 3) for c in chords]
+        print('OM3_CORNER_HOLD', number, 'center' if side else 'side', width, height,
+              'illustrated', radii, 'label', 1.5, 'federal', 1 if small else 1.5)
+        assert all(abs(r-(.75 if small else 1.5)) < .01 for r in radii)
 
 
 def measure_source():
@@ -245,6 +300,8 @@ def measure_source():
                         assert 'REFLECTORS - '+hue+' BACKGROUND - BLACK' in legend
                         assert 'SIGN PANEL - '+hue in legend
                     print('TX_MARKER_LABELS', i+1, legend[:510])
+                if i in (5, 6):
+                    stripe_corners(sheet, i+1)
                 panels = []
                 for path in sheet.get_drawings():
                     rect, fill = path['rect'], path.get('fill')

@@ -58,7 +58,7 @@ def make_files(root, designs):
 def compare(page, decode, screen):
     import ezdxf
     import traceback
-    from marker_review import PANELS, inspect
+    from marker_review import PANELS, inspect, check_turned
     designs = {code: design for _, _, code, *design in PANELS}
     assert len(designs) == len(PANELS) == 8
     assert len(set(map(tuple, designs.values()))) == 8
@@ -87,6 +87,9 @@ def compare(page, decode, screen):
                         print('AC1018_SCREEN', engine, json.dumps(report), json.dumps(colors))
                         size = inspect(doc, report, *design)
                         assert report[2] == 2 and not list(doc.paperspace())
+                        if design[0] == 6:
+                            check_turned(doc)
+                            print('AC1018_ROTATED_HELD', stage, engine, code[:-1]+'H', row['sha256'], '12x6', '90deg')
                         if design[4] == 7:
                             assert len(colors) == 2 and all(r[-1] == 0 for r in colors), 'explicit black lost'
                         print('AC1018_GEOMETRY_HELD', stage, engine, size, 'nativeVerified=false')

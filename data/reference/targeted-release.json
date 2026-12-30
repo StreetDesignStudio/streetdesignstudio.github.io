@@ -1,63 +1,71 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "8f788c96be0a331f77e1faec2478c961a98b8dc3",
-  "purpose": "Open the Texas pavement marking, sign specification and indexed drawing pages directly.",
+  "baseline_commit": "36057b5bb0852622592f57900c56309ec0685ad9",
+  "purpose": "Connect Texas multi-sheet drawings and compare marker orientations and corner discrepancies.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/issuer-drawings.js",
         "public/js/issuer-sheets.json",
+        "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/texas-page-patches.json"
+      "source": "data/reference/texas-continuation-patches.json"
     }
   ],
   "changes": {
-    "public/js/issuer-drawings.js": {
-      "before": "7f839bbea208c2395a086317a0dfbdbce1537f953d4eab583ddc281ba88db8f3",
-      "after": "573d4062dcf32766fe86ca84752235e26e5dee8f26d9b79283607cb9dbae0c6e"
-    },
     "public/js/issuer-sheets.json": {
-      "before": "24831cefad1dd9d03d682706c141af3255adebf553cb800087da240eb795adc6",
-      "after": "1326d4b5893242e2bd282d0549fef03b6ed6fa8b94509ed1e0717116d8468fab"
+      "before": "1326d4b5893242e2bd282d0549fef03b6ed6fa8b94509ed1e0717116d8468fab",
+      "after": "87146a237973b213cb7d86435758f9a20237c390d994c6c4f81ed3f7450f9dcf"
+    },
+    "public/js/issuer-drawings.js": {
+      "before": "573d4062dcf32766fe86ca84752235e26e5dee8f26d9b79283607cb9dbae0c6e",
+      "after": "e0565f11995b09dae2c7a2e585f0b0a57d479b037815e067667275935a4ff98b"
     },
     "public/js/library.js": {
-      "before": "2314e2634c7a0490d8ef4c84581db3f7cc0bce00a7c9617df4dc03bbb05f94cc",
-      "after": "e24ee35164f750fb2fc8651c7a4fd1411e23a3ba8b206129d525995b439129ab"
+      "before": "e24ee35164f750fb2fc8651c7a4fd1411e23a3ba8b206129d525995b439129ab",
+      "after": "f43c2f67056fcd4b44fcb6b2c75df057874ea4b59ef02877b3bf000741fe3412"
     },
     "public/engineering/index.html": {
-      "before": "4f121c8b30f1a3b7acca4f7971f2fe0d274ecf185151ed40823000d8e0bb49b3",
-      "after": "9338801f586a48b865fc8111e673ba49c4e0df08ab7e6d5e22015c4a74fde857"
+      "before": "9338801f586a48b865fc8111e673ba49c4e0df08ab7e6d5e22015c4a74fde857",
+      "after": "3756d97e1515ec45f9d637a61ea01d4e1074872050a3d6e66fda9d838697dd59"
     },
-    "data/reference/texas-page-patches.json": {
+    "data/reference/texas-continuation-patches.json": {
       "before": null,
-      "after": "8033b0c0ccc6a3abf751f95a12f5fe9bb9197ca250b4ae3e0b062bc3533ad12e"
+      "after": "bb89288b52e376436ec4a3d66aab279acac647bd44798dc37ace8d61598e2160"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "00c5136983851d05a8bcec32d38eb66803b68570549bd849d9b7ba94e83a71ac",
-      "after": "c7418dd4cfdde59785390993e761d261f6924d6810fa02d6ae416884ac1f7bc9"
+      "before": "c7418dd4cfdde59785390993e761d261f6924d6810fa02d6ae416884ac1f7bc9",
+      "after": "bb6aa366b0822d2f60bb0b28bb841ac78bde1a1fc284d707d040703c14a0d3dc"
     },
     "pipeline/texas_sheet_review.py": {
-      "before": null,
-      "after": "86c90ee633f1698244fdaf5b802f3d1fbab14ce5c4596b4b7d8a0eb2c915850e"
+      "before": "86c90ee633f1698244fdaf5b802f3d1fbab14ce5c4596b4b7d8a0eb2c915850e",
+      "after": "c00045c7fff6eb71d06594b1f7bf243a82e0da4e3dbc5253924bea5a1028fcff"
+    },
+    "pipeline/marker_review.py": {
+      "before": "93a817e3fa7dbd0d42df4849238ee5f97b87f2d2de404021acdfc4d3108e4306",
+      "after": "508ccdab56599ad481a88cd50d3976e8cf7b942f5ac4c967c8d452c4d79bbb0b"
+    },
+    "pipeline/marker_color_review.py": {
+      "before": "dddadffbea1db5b3119b44491154018ee78a382738a21aa88c2faed0800ea8c9",
+      "after": "f712bca6e5d7a75b2a2b5e6009c576e3ee8761b027fa46e4bd37ed497203774f"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "eadb6eea48d73190ba34940892655f802af2587c125598d17dfe2885d0a62089",
-      "after": "5a1b8fb8a1974c6c4cbb99257dffc14b2988d89a8ca1be23d913ab7b5efbb3a3"
+      "before": "5a1b8fb8a1974c6c4cbb99257dffc14b2988d89a8ca1be23d913ab7b5efbb3a3",
+      "after": "b457772afbcd3fed4764999610fd1cc62de8b7b486f8a78a0218d3429d81ba97"
     },
     "data/phase123/acceptance.json": {
-      "before": "8b7792c73e1b7ebdcc0ea7c16c29eefee85b045860f80321faa04d4b34aedfd7",
-      "after": "b86cc5eed69502eef8e08bf55971b70054184be78302dbac40f2ea9f999afd39"
+      "before": "b86cc5eed69502eef8e08bf55971b70054184be78302dbac40f2ea9f999afd39",
+      "after": "8648405a820d6eebb757a5db48938e3f6bb1dd569ae3befc7a1fbec8cfbc94f7"
     },
     "data/reference/targeted-release.json": {
-      "before": "5aaf004daa55a58f4b26d1521e3040ff9d48e312e501503a65f50d62df1e37e0",
+      "before": "667a8c2e63bd810b70ed5273969160ba344cee4e51eae4f57e54d4270edfd8b6",
       "after": "$manifest"
     }
   },
-  "checksum": "b404ee87c0b99d346e2bed3907aa2a79edab9f31c61fb79850529561b5948553"
+  "checksum": "0d8624fbbc2aaf5e730b93e4a12e42fe4aec85b22d53c938cf7adbd25fb70acc"
 }

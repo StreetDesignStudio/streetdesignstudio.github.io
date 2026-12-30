@@ -7,7 +7,7 @@
  "florida-sign-packages.json": ["a277eb0ca2d5a928e239a56c2bdaf6cab87b5f8e83f643ff116974ef944612c6","","issuer"],
  "utah-sign-sheets.json": ["f435149fea7cc79863ba4ff0bb2ecaa1060499acd26dc389606f19111f7cfc6c","","issuer"],
  "sign-companion-holds.json": ["0265a1ea0125a2fb961839eae55c10281aa62382f610b58514d01981120c134d","","holds"],
- "issuer-sheets.json": ["1326d4b5893242e2bd282d0549fef03b6ed6fa8b94509ed1e0717116d8468fab","","issuer"],
+ "issuer-sheets.json": ["87146a237973b213cb7d86435758f9a20237c390d994c6c4f81ed3f7450f9dcf","","issuer"],
  "west-index.json": [
   "e8da004743f69e7768baea4f96ead06ad66dad5c9b96e1938a18153e7c2f19fc",
   "CAWAOR",
@@ -1638,6 +1638,12 @@
           (+sheet.slice(2)>=14?['font','lettering','alphabet','typeface']:['panel','fabrication']),
         detail:category+' · Sheet '+sheet+(note?' · '+note:'')};
     }));
+    for(const [sheet,title] of texas.guideNotes){
+      const page=texas.pageBySheet[sheet];
+      rows.push({agency:'TxDOT',category:'Sign specification',code:sheet,sheet,page,title,
+        edition:'SHSD · September 2026',sourceUrl:texas.index,url:texas.sections['4']+'#page='+page,
+        detail:'Large guide signs · Sheet '+sheet});
+    }
     rows.push({agency:'TxDOT',category:'Symbol and arrow',code:'D9-11b',page:110,
       title:'Electric vehicle charging symbol',keywords:['EV charger'],
       edition:'SHSD · September 2026',sourceUrl:texas.index,
@@ -1754,10 +1760,18 @@
       const comparisons={"OM1-1":[397,166],"OM1-2":[398,167],"OM1-3":[399,168],"OM2-1V":[400,169],"OM2-1H":[401,170],"OM2-2V":[402,171],"OM2-2H":[403,172],"OM4-1":[407,176],"OM4-2":[408,177],"OM4-3":[409,178]};
       const panels=markers.map(r=>{
         const pair=comparisons[r.code];
+        const stripe=r.code.startsWith('OM3-');
+        const stripeCodes=stripe?(r.variants||[r.code]):[];
         const comparison=pair?[
           {label:'Compare FHWA p. '+pair[0],url:'https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page='+pair[0]},
           {label:'FHWA dimensions p. '+pair[1],url:'https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page='+pair[1]}
         ]:[];
+        for(const code of stripeCodes){
+          const delta=['OM3-R','OM3-C','OM3-L'].indexOf(code);
+          comparison.push(
+            {label:code+' · FHWA p. '+(404+delta),url:'https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page='+(404+delta)},
+            {label:code+' · dimensions p. '+(173+delta),url:'https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page='+(173+delta)});
+        }
         const page=3+Number(r.sheet.split('-')[1]);
         const diamond=r.title.endsWith('diamond');
         return {agency:'TxDOT',category:'Sign drawing',...r,page,comparison,edition:'SHSD · September 2026',
@@ -1767,7 +1781,10 @@
           (diamond?' · §2C.70 minimum 18 in per side. No border.':r.code.startsWith('OM2-')?' · §2C.70 minimum 6 × 12 in. No border.':''),
           markerDimensions:pair?(diamond?'1.5 in corner radius.'+(r.code.endsWith('-3')?'':' Nine 3 in reflectors with 0.8 in clear spacing.'):
             '1 in corner radius.'+(r.code.startsWith('OM2-1')?' Three 3 in reflectors with 0.75 in clear spacing.':'')):'',
-          warning:'Drawings may not be to scale. Do not photocopy for manufacturing.'+(pair?' Compare the federal drawing separately. No approved CAD alias.':'')};
+          warning:stripe?(r.sheet==='10-4'?
+            'Texas prints 1.5 in. The illustrated corner scales to about 0.75 in and FHWA lists 1 in. Hold for issuer confirmation.':
+            'Texas and FHWA list 1.5 in corners. Verify stripe positions and hand separately.')+' No approved CAD alias.':
+          'Drawings may not be to scale. Do not photocopy for manufacturing.'+(pair?' Compare the federal drawing separately. No approved CAD alias.':'')};
       });
       for(const r of panels)if(r.markerDimensions)r.detail+=' '+r.markerDimensions;
       return local.concat(panels,texas.rows.filter(r=>!r[2].startsWith('10-')).map(([code,title,sheet])=>{
@@ -1778,12 +1795,14 @@
         const mount=street?(sheet==='3-67'?'Ground mount':'Overhead mount'):'';
         const details=street?' · '+mount+' · D3-1G printed on drawing · variable width':sheet==='3-69'?' · Ground mount · off roadway, outside motorist view':'';
         const dimensions=street?schedule.tables.flatMap(t=>t.values.map(row=>'VARx'+row[1])):[];
+        const next=texas.continuations[sheet];
+        const links=next?[{label:'Sheet 2 of 2 · '+next,url:texas.sections[section]+'#page='+texas.pageBySheet[next]}]:[];
         return {agency:'TxDOT',category:'Sign drawing',code,title,sheet,schedule,
+          comparison:links,sourceLinks:links,
           variants:street?['D3-1G']:undefined,
-          warning:code==='R10-20bPT [A]'?'Index entry. Verify the two-line identifier on the drawing.':undefined,
-          keywords:schedule?[...schedule.notes,...schedule.colors,...schedule.tables.flatMap(t=>t.values.flat())]:[],
+          keywords:[...(next?[next]:[]),...(schedule?[...schedule.notes,...schedule.colors,...schedule.tables.flatMap(t=>t.values.flat())]:[])],
           edition:'SHSD · September 2026',sourceUrl:texas.index,page:texas.pageBySheet[sheet],url:texas.sections[section]+'#page='+texas.pageBySheet[sheet],
-          detail:'Printed sheet '+sheet+details+(stop?' · 18, 30, 36, 48 in · Series C · reduce spacing 40%':''),
+          detail:'Printed sheet '+sheet+(next?' · Continues on '+next:'')+details+(stop?' · 18, 30, 36, 48 in · Series C · reduce spacing 40%':''),
           sizes:stop?['18x18','30x30','36x36','48x48']:[...new Set(dimensions)]};
       }));
     }
@@ -2932,7 +2951,7 @@
     const stopSign=expand(raw)==='stop sign';
     const designation=v=>String(v).toLowerCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,'');
     const figureQuery=raw.match(/^(?:ddot )?fig(?:ure)? (\d+)$/);
-    const number=String(value).toLowerCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s+\(mod\)/g,'(mod)').match(/(?:^|\s)([a-z]{1,5}\d{0,3}(?:[-–]\d+[a-z0-9]*)+(?:\([a-z0-9]+\))?)(?=\s|$)/i);
+    const number=String(value).toLowerCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s+\(mod\)/g,'(mod)').match(/(?:^|\s)([a-z]{1,5}\d{0,3}(?:[-–]\d+[a-z0-9]*)+(?:\([a-z0-9]+\)|\s*\[\s*[a-z0-9]+\s*\][a-z]*)?)(?=\s|$)/i);
     const requested=number?compact(number[1]):'';
     const unique=new Set(),hits=[];
     for(const row of records){
