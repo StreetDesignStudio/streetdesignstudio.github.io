@@ -1,0 +1,20 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=f11d851fa6ac",
+    "after": "/js/issuer-drawings.js?v=521fa8e7b274",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  if(s==='CO')for(const bid of ['2026-08-31','2026-09-01'])note({bid,rule:edition",
+    "after": "  if(s==='DC'){\n   const lookup=await window.SDSFindDetails(library,'DC','bus boarding island');\n   const island=lookup.hits[0]?.row,raised=lookup.hits.find(h=>h.row.r.figure===46)?.row;\n   const clear=lookup.hits.find(h=>h.row.r.page===68)?.row;\n   ok(island?.r.figure===45&&island.r.edition.endsWith('v2 · 2020')&&\n      island.source==='https://ddot.dc.gov/sites/default/files/dc/sites/ddot/DDOT%20Bicycle%20Facility%20Design%20Guide%20-%20Version%202%20%28Final%29.pdf#page=70'&&raised?.source===island.source&&\n      clear?.source.endsWith('#page=68')&&clear.r.detail.includes('8 ft × 5 ft'),'Check DDOT boarding conditions and printed pages');\n   note({guide:island.r.edition,layout:island.source,raised:raised.r.title,clear:clear.r.detail});\n   accept('DDOT Bicycle Facility Design Guide v2 (2020), printed 5-4. Figure 45 shows the island and 46 the raised protected lane. The accessible area on 5-2 is separate from through clearance. Verify the project curb condition.');\n  }\n  if(s==='CO')for(const bid of ['2026-08-31','2026-09-01'])note({bid,rule:edition",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " $('stage').innerHTML='<p>Compare two records",
+    "after": " if(state==='DC'){\n  const guide='https://ddot.dc.gov/sites/default/files/dc/sites/ddot/DDOT%20Bicycle%20Facility%20Design%20Guide%20-%20Version%202%20%28Final%29.pdf';\n  data=[...[ [70,'Bus boarding island · Figures 45 and 46','5-4 · Compare the island with the raised protected lane.'],\n    [68,'Accessible boarding area','5-2 · 8 ft × 5 ft next to the stop flag. Check through clearance separately.'],\n    [69,'Crossing markings','5-3 · Pedestrian crossing at the bus stop island.'],\n    [74,'Shared boarding zone · Figure 48','5-8 · Check ramps on 5-5.'] ].map(([page,title,status])=>({\n      agency:'DDOT',title,edition:'Bicycle Facility Design Guide v2 · 2020 · PDF p. '+page,url:guide+'#page='+page,status})),...data];\n }\n $('stage').innerHTML='<p>Compare two records",
+    "expectedCount": 1
+  }
+]

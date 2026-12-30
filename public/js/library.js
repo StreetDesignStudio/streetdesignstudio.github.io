@@ -2173,7 +2173,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=f11d851fa6ac';
+      script.src='/js/issuer-drawings.js?v=521fa8e7b274';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2205,14 +2205,29 @@
     const actions=node('div');actions.className='df-tools';
     const results=node('div'),more=node('button','Show more details');
     more.type='button';more.hidden=true;
-    box.append(tools,status,actions,results,more);host.after(box);
+    const baseline=node('div');baseline.id='df-baseline';baseline.setAttribute('aria-live','polite');
+    box.append(tools,status,actions,baseline,results,more);host.after(box);
     let epoch=0,timer,hits=[],shown=0;
     function button(parent,label,fn){
       const b=node('button',label);b.type='button';b.onclick=fn;parent.append(b);return b;
     }
     function search(value){q.value=value;q.dispatchEvent(new Event('input',{bubbles:true}));q.focus()}
-    for(const label of ['Curb ramps','Crosswalks','Bike lanes','Bus stops','Drainage','Stop signs']){
-      button(tools,label,()=>search(label));
+    const examples={"CA":["Curb ramps","Crosswalks","Bike lanes","Bus stops","Drainage","Stop sign location"],
+      "WA":["Curb ramps","Crosswalks","Bike lanes","Bus stops","Drainage","Stop signs"],
+      "OR":["Curb ramps","Crosswalks","Bike lanes","Bus stops","Drainage","Stop signs"],
+      "CO":["Speed limit","Wildlife","Denver","Boulder","Fines double","Trucks"],
+      "FL":["Curb ramps","Crosswalks","El Prado","Sign supports","School bus","Stop signs"],
+      "AZ":["Crosswalks","Bike lanes","Lane drop","Speed limit","No parking","Stop signs"],
+      "ID":["Lane use","Truck definition","Lane control","Yield","R12-501","Authorized vehicles"],
+      "TX":["Bike lanes","Dallas street name","OM3-L","Speed limit","No parking","Stop signs"],
+      "UT":["Bus stops","School buses","Street name","Speed limit","Scenic byway","Route shield"],
+      "DC":["Bus boarding island","Metrobus flag","Bike lanes","Crosswalks","Loading zone","Stop signs"]};
+    let displayedArea;
+    function suggest(area){
+      if(displayedArea===area)return;
+      displayedArea=area;tools.replaceChildren();
+      const labels=Object.hasOwn(examples,area)?examples[area]:['Curb ramps','Crosswalks','Bike lanes','Bus stops','Drainage','Stop signs'];
+      for(const label of labels)button(tools,label,()=>search(label));
     }
     const render=()=>{
       const end=Math.min(shown+10,hits.length);
@@ -2243,9 +2258,40 @@
     more.onclick=()=>{const first=shown;render();results.children[first]?.querySelector('a')?.focus()};
     function update(){
       const id=++epoch,term=q.value.trim(),area=state.value;
-      clearTimeout(timer);more.hidden=true;results.replaceChildren();actions.replaceChildren();status.textContent='';
+      baseline.replaceChildren();suggest(area);clearTimeout(timer);more.hidden=true;results.replaceChildren();actions.replaceChildren();status.textContent='';
       hits=[];shown=0;
       if(!term)return;
+      const compare=button(actions,'Check federal signs',async()=>{
+        compare.disabled=true;
+        baseline.textContent='Checking FHWA releases…';
+        try{
+          await loadDetails();
+          const rows=await window.SDSFederalSigns(term);
+          if(id!==epoch)return;
+          baseline.replaceChildren(node('strong','Federal signs · separate from local results'));
+          baseline.append(node('div',rows.length?rows.length+' FHWA release entries. Check local exceptions and effective dates.':'No match in these release tables. Check the earlier editions, supplements and local exceptions.'));
+          baseline.append(link('FHWA edition guide','https://mutcd.fhwa.dot.gov/kno-shs_2024.htm'));
+          let count=0;
+          const next=node('button','More federal signs');next.type='button';
+          const draw=()=>{
+            const end=Math.min(count+10,rows.length);next.remove();
+            for(;count<end;count++){
+              const r=rows[count],item=node('div');item.className='df-federal';item.style.padding='10px 0';
+              item.append(node('strong',r.code+' · '+r.title));
+              item.append(node('div',[r.group,r.notes,r.date?'Issued '+r.date:''].filter(Boolean).join(' · ')));
+              if(r.pdf)item.append(link('FHWA release '+r.release+' · PDF',r.pdf));
+              item.append(link('Check designation history',r.register));
+              baseline.append(item);
+            }
+            if(count<rows.length)baseline.append(next);else next.remove();
+          };
+          next.onclick=draw;draw();
+        }catch{
+          if(id!==epoch)return;
+          baseline.textContent='Federal index unavailable. Retry the federal check.';
+          compare.disabled=false;
+        }
+      });
       button(actions,'Clear search',()=>search(''));
       if(area)button(actions,'Search all areas',()=>{state.value='';state.dispatchEvent(new Event('change',{bubbles:true}))});
       status.textContent='Finding details…';

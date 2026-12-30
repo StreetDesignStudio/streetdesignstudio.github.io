@@ -985,6 +985,8 @@ def run(base, chrome, check_every_geometry=False):
                     check_district(browser)
                     from utah_review import check_utah_originals
                     check_utah_originals(browser)
+                    from bicycle_review import check_bicycle_guide
+                    check_bicycle_guide(browser)
                     check_dc_dictionary(page)
                     review_itd()
                     measure_source()

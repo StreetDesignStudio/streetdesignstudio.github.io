@@ -58,7 +58,7 @@
             "rows": 3240,
             "primaryUrls": 3233,
             "missing": 0,
-            "warnings": 25,
+            "warnings": 27,
             "plans": 1533,
             "signs": 1025,
             "query": "Seattle RRFB",
@@ -79,7 +79,7 @@
             "rows": 1506,
             "primaryUrls": 1475,
             "missing": 0,
-            "warnings": 61,
+            "warnings": 63,
             "plans": 1189,
             "signs": 207,
             "query": "Portland curb ramps",
@@ -130,7 +130,7 @@
             "rows": 1313,
             "primaryUrls": 1174,
             "missing": 0,
-            "warnings": 4,
+            "warnings": 30,
             "plans": 122,
             "signs": 1173,
             "query": "lane drop",
@@ -147,7 +147,7 @@
             "rows": 110,
             "primaryUrls": 66,
             "missing": 0,
-            "warnings": 17,
+            "warnings": 19,
             "plans": 16,
             "signs": 48,
             "query": "lane use",
@@ -164,7 +164,7 @@
             "rows": 1526,
             "primaryUrls": 33,
             "missing": 0,
-            "warnings": 18,
+            "warnings": 20,
             "plans": 17,
             "signs": 1492,
             "query": "Dallas street name",
@@ -201,10 +201,10 @@
             "externalReview": "October 2026 UTA index contains BUS-01 and bus turnouts."
           },
           "DC": {
-            "rows": 42,
-            "primaryUrls": 25,
+            "rows": 112,
+            "primaryUrls": 73,
             "missing": 0,
-            "warnings": 30,
+            "warnings": 100,
             "plans": 1,
             "signs": 0,
             "query": "WMATA stop flag",
@@ -257,6 +257,15 @@
           "open": 71,
           "authenticatedProduction": false
         }
+      },
+      "shortcutReview": {
+        "areas": 10,
+        "queries": 60,
+        "widths": [
+          390,
+          1440
+        ],
+        "case": "R1-1 and R-11 require distinct matches"
       }
     },
     "SITE09": {
@@ -265,7 +274,14 @@
     },
     "SITE10": {
       "criterion": "Reconcile current federal adoption, supplements, exceptions, local drawings and sign-size tables. Retain prior editions by project date.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "sharedBaseline": {
+        "source": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/index.htm",
+        "rows": 1060,
+        "codes": 1059,
+        "discontinued": 27,
+        "scope": "FHWA phased release status register. Never assign to a local sign. Reconcile earlier SHS editions, pages, active variants, drawings and rights separately."
+      }
     },
     "SITE11": {
       "criterion": "Reconcile every sign code, size and variant. Use one canonical face for identical geometry, lettering, colors and dimensions. Preserve aliases throughout search, recognition, cart, legend, editor and palettes.",
@@ -1339,7 +1355,21 @@
     },
     "DC03": {
       "criterion": "Open the applicable District boarding detail with correct page and revision.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "bicycleGuide": {
+        "sha256": "af9c99f8afbaaeee249fb867d8a1cb64dc0721c73e5b5e4cac574b89558bef6d",
+        "proof": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52689180173/job/163061555638",
+        "url": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/DDOT%20Bicycle%20Facility%20Design%20Guide%20-%20Version%202%20%28Final%29.pdf",
+        "version": "2, 2020",
+        "figures": 51,
+        "clearAreaPage": 68,
+        "layoutPage": 70,
+        "layoutFigures": [
+          45,
+          46
+        ],
+        "scope": "Protected lane at a boarding island. Verify site conditions and through clearance separately."
+      }
     },
     "DC04": {
       "criterion": "Distinguish a WMATA stop flag from a DDOT regulatory sign.",
@@ -1360,6 +1390,16 @@
         "operator": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=28",
         "regulatory": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/Traffic%20Calming%20Petition_New%20Version%20.pdf#page=8",
         "scope": "Historical identification only. Verify current operator design, DDOT specifications, rights and native files."
+      },
+      "bicycleGuide": {
+        "url": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/DDOT%20Bicycle%20Facility%20Design%20Guide%20-%20Version%202%20%28Final%29.pdf",
+        "provisions": 16,
+        "conflicts": [
+          "Figure 39 versus contents 40 and designation R10-15 or R10-15R",
+          "Figure 42 versus contents 43",
+          "Figure 51 versus contents 52"
+        ],
+        "remaining": "No modified sign may inherit federal art."
       }
     },
     "DC05": {
