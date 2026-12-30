@@ -1153,7 +1153,14 @@
     },
     "OR03": {
       "criterion": "Preserve 243 PBOT originals and associate 28 reports. Inspect P-548.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "ottch": {
+        "source": "https://oregon.gov/odot/Engineering/Docs_TrafficEng/OTTCH-2026.pdf",
+        "drawings": 53,
+        "signCodes": 67,
+        "mentionsByPage": 113,
+        "scope": "January 2026 handbook, three days or less. Sign use and guidance only. Fabrication drawings and native checks remain separate."
+      }
     },
     "OR04": {
       "criterion": "Confirm Oregon variant and authority in every output path.",

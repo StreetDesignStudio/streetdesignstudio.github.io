@@ -1,72 +1,68 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "4eb926be03818e312a7a8888e575cfa5f4102d35",
-  "purpose": "Index WSDOT typical traffic control drawings and check TC102 shoulder lengths.",
+  "baseline_commit": "4728fb65a5c92d3047ef32fa051a9fa8c2083ae1",
+  "purpose": "Open ODOT work zone diagrams and their setup notes from the detail finder.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/wsdot-work-zones.json",
-        "public/js/calculations.js",
+        "public/js/oregon-work-zones.json",
         "public/js/issuer-drawings.js",
+        "public/js/wsdot-work-zones.json",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/wsdot-typical-patches.json"
+      "source": "data/reference/oregon-work-zone-patches.json"
     }
   ],
   "changes": {
-    "public/js/wsdot-work-zones.json": {
+    "public/js/oregon-work-zones.json": {
       "before": null,
-      "after": "244bc346da9e6637115f3694cb7c50f174c75697060c902f9f0133500bd613e3"
-    },
-    "public/js/calculations.js": {
-      "before": "e1daaa12e9755bf3850803cb40651044c04bca663f0573e6e4d63d1160e4934e",
-      "after": "9b073b9b9c798370829f4b3c7bd387a34952541b5f692847fed3fc9ab0bdb5af"
+      "after": "28500187299bc6b4b4bb4d3b878a98c49ac049e7e7ad56d117726312f4e813fb"
     },
     "public/js/issuer-drawings.js": {
-      "before": "8070b87c147cfc563a2a281749b8010bda658e3a5c594eacaced7f9432158e69",
-      "after": "d2dc842b17ac26c9a4fe1186d8be8ce3220d5356d9c0a837d632fcbe7e443d4b"
+      "before": "d2dc842b17ac26c9a4fe1186d8be8ce3220d5356d9c0a837d632fcbe7e443d4b",
+      "after": "7e18943986cd4602f903bdf5831fa2c2cbd1660677c4cbb1c43f4e0be6d28270"
+    },
+    "public/js/wsdot-work-zones.json": {
+      "before": "244bc346da9e6637115f3694cb7c50f174c75697060c902f9f0133500bd613e3",
+      "after": "8b8e249b38c238f430f4b8cc783b5df56c3ba463b57978c4648348eaefb27d46"
     },
     "public/js/library.js": {
-      "before": "da8aa0a8f3a329abce1827067e91439d3958c5290ac19e6ba646928c283eacd8",
-      "after": "97bd16a5722f33365ea4be08cf7b4034d068c5fa59352b6567c083cb8dd0e319"
+      "before": "97bd16a5722f33365ea4be08cf7b4034d068c5fa59352b6567c083cb8dd0e319",
+      "after": "8bb37aecb5354bdb1521bd136a05e82c422ce22e8bd95d003b845d44a388f415"
     },
     "public/engineering/index.html": {
-      "before": "964373d0a14ab9e3e86b644da7b94375c213e1820be8a1d742359f62d5478c27",
-      "after": "fced7d443c85039eb981507f0d019ff9ada4970e8d85805a17e5a4f46300094e"
+      "before": "fced7d443c85039eb981507f0d019ff9ada4970e8d85805a17e5a4f46300094e",
+      "after": "613d2b8b7c901df0a11c3b41dcfa033cded63b50715b0c09ab32d13d3f23dca3"
     },
-    "data/reference/wsdot-typical-patches.json": {
+    "data/reference/oregon-work-zone-patches.json": {
       "before": null,
-      "after": "3aa63f26ba9ab2dd92b71cbfa5dc8789f3e38aeee439c532143a46fdf8642215"
-    },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "1cd9aa2a95b1cc8673e55c76039b47a5220704b95db2ba71823a113867a3ebed",
-      "after": "433853b48ec5ca02475ca54ed89ff0cc46b3dbbbece9965fdad454673276cbb6"
+      "after": "0c69283d9e885b1a606f8476d09a0fb789307e42ccdafee5b8a1ddd4a575f218"
     },
     "pipeline/taper_sources.py": {
-      "before": "c04015ed61ef6638617aa9adcb8f8ad1ef40b8229c2dec83d3bb289836bd915b",
-      "after": "8970e3136137685f0431832ea9639e219943ed5e4efd2c706c83aabcb9776054"
+      "before": "8970e3136137685f0431832ea9639e219943ed5e4efd2c706c83aabcb9776054",
+      "after": "89f08fe2057d19b2afaba06baf4dc0953d2740d0ff17498f9820fe85099d5ae9"
     },
     "pipeline/wsdot_plan_review.py": {
-      "before": null,
-      "after": "94feab381085c7084432c5464381895eee277f7d40664286deab768cdf3aa5e7"
+      "before": "94feab381085c7084432c5464381895eee277f7d40664286deab768cdf3aa5e7",
+      "after": "ebce0f511d3a76367e2ff65702d7d4ccdfda43b1783821720b261992a031d8a2"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "4e594ba5dca7482b95e2a254fe2807eb8b9cef8a73258ec7427e7f36fa14a3b3",
-      "after": "9eabf0fe85d1e48cbccbb20e6bd678c0095fdafef2f850d1cfdc3d13cc3f753e"
+      "before": "9eabf0fe85d1e48cbccbb20e6bd678c0095fdafef2f850d1cfdc3d13cc3f753e",
+      "after": "e22b3d77f8f3f5739f2fd4068d7432d5c11b7819e1edf0665b628662f511c94b"
     },
     "data/phase123/acceptance.json": {
-      "before": "676751c9b7d3dc4b8ef1e73409078826ad5c58487b6daf10a8bb08d220bf4562",
-      "after": "a0ddb7eafd584827438ccc2aa6fa92f2b5f282617b2a3f4fa4f2d0d6fa102632"
+      "before": "a0ddb7eafd584827438ccc2aa6fa92f2b5f282617b2a3f4fa4f2d0d6fa102632",
+      "after": "4c089c0dd8f6675a250e146112cdbef83ea5c4088fe165e4753cf10f9d75b7e7"
     },
     "data/reference/targeted-release.json": {
-      "before": "475b0a45cad233c024be6590ae26b1026ac2bca2d171a2d6104b9f1a19618798",
+      "before": "5e05fc2487adea5701b1d00ecbd78100563621d64969bf15a455e4c77aa9f4ce",
       "after": "$manifest"
     }
   },
-  "checksum": "3eb2ea116febfe02421b54948f979ae8df3b7c2beb6b5ea0360f9ae437fbd308"
+  "checksum": "a069719e8b6ae52f81704531d7f14c78858e51e42644a4553eba28aa8a2f1511"
 }

@@ -122,10 +122,10 @@
     ['Washington','/states/washington/',[['WSDOT','/states/washington/wsdot/'],['Seattle','/states/washington/city-of-seattle/'],['Bellevue','/states/washington/city-of-bellevue/'],['King County','/states/washington/king-county/']]],
     ['Oregon','/states/oregon/',[['ODOT','/states/oregon/odot/'],['Washington County','/states/oregon/washington-county/'],['Portland','/states/oregon/pbot/'],['Eugene','/states/oregon/city-of-eugene/'],['Bend','/states/oregon/city-of-bend/']]]];
   const stateBand=()=>{
-    const urls=['/regions/','/guides/','/details/','/signs/','/markings/','/cad/','/guides/','/transit/'];
+    const urls=['/states/','/guides/','/details/','/signs/','/markings/','/cad/','/guides/','/transit/'];
     return '<section class="lib-states" aria-labelledby="lib-states-title"><h2 id="lib-states-title">States and district</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px">'+
     Object.entries(projectData.names).sort((a,b)=>a[1].localeCompare(b[1])).map(([code,name])=>{
-      return '<div class="lib-state" style="min-width:0;width:auto"><a class="lib-state-name" href="/guides/?area='+code+'&amp;subject=0">'+icon('agency')+'<strong>'+name+'</strong>'+icon('next')+'</a><nav aria-label="'+name+' subjects">'+projectData.topics.map((label,i)=>'<a href="'+urls[i]+'?area='+code+'&amp;subject='+(i+1)+'">'+label+'</a>').join('')+'</nav></div>';
+      return '<div class="lib-state" style="min-width:0;width:auto"><a class="lib-state-name" href="/engineering/?area='+code+'">'+icon('agency')+'<strong>'+name+'</strong>'+icon('next')+'</a><nav aria-label="'+name+' subjects">'+projectData.topics.map((label,i)=>'<a href="'+urls[i]+'?area='+code+'&amp;subject='+(i+1)+'">'+(i===0?'Agencies':label)+'</a>').join('')+'</nav></div>';
     }).join('')+'</div><details style="margin-top:12px"><summary style="cursor:pointer">West Coast agency shortcuts</summary>'+states.map(([name,url,agencies])=>'<p><a href="'+url+'">'+name+'</a> · '+agencies.map(([a,u])=>'<a href="'+u+'">'+a+'</a>').join(' · ')+'</p>').join('')+'</details></section>';
   };
   const libraryBand=()=>`<div class="lib-main">${libraries.map(([name,url,desc,kind,next])=>
@@ -2233,13 +2233,14 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=d2dc842b17ac';
+      script.src='/js/issuer-drawings.js?v=7e18943986cd';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
     });
     return detailScript;
   }
+  const signBrowse=['/signs/','/signs/cad/'].includes(path)&&!['legend','editor','import','palette','cart'].some(on);
   function installFinder(host,q,state){
     const node=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el};
     const link=(label,href)=>{
@@ -2368,6 +2369,7 @@
         results.replaceChildren();shown=0;
         status.textContent=all.length?((agency.value||kind.value)?hits.length+' of '+all.length:all.length)+' matching '+(all.length===1?'record':'records')+' · Open a title to see the source.':
           'No matching detail. Try a shorter phrase or the drawing number.';
+        if(signBrowse&&!reply.missing.length&&!all.length)status.textContent='No indexed sign for this search. Try a code or choose another jurisdiction.';
         if(reply.notice)status.textContent+=' '+reply.notice;
         if(reply.missing.length)status.textContent+=' Index unavailable for '+reply.missing.join(', ')+'.';
         rememberFilters();render();
@@ -2430,7 +2432,7 @@
     function suggest(area){
       if(displayedArea===area)return;
       displayedArea=area;tools.replaceChildren();
-      const labels=Object.hasOwn(examples,area)?examples[area]:['Curb ramps','Crosswalks','Bike lanes','Bus stops','Drainage','Stop signs'];
+      const labels=signBrowse?['Stop','Yield','Speed limit','Parking','School','Bicycle']:Object.hasOwn(examples,area)?examples[area]:['Curb ramps','Crosswalks','Bike lanes','Bus stops','Drainage','Stop signs'];
       for(const label of labels)button(tools,label,()=>search(label));
     }
     const render=()=>{
@@ -2466,7 +2468,7 @@
       baseline.replaceChildren();suggest(area);clearTimeout(timer);more.hidden=true;results.replaceChildren();actions.replaceChildren();status.textContent='';
       hits=[];shown=0;filters.hidden=true;agency.replaceChildren();kind.replaceChildren();
       if(id>1||!term){requestedAgency=requestedKind='';rememberFilters()}
-      if(!term)return;
+      if(!term&&!(signBrowse&&area))return;
       const compare=button(actions,'Check federal signs',async()=>{
         compare.disabled=true;
         baseline.textContent='Checking FHWA releases…';
@@ -2520,14 +2522,15 @@
           compare.disabled=false;
         }
       });
-      button(actions,'Clear search',()=>search(''));
+      if(!term)compare.remove();
+      if(term)button(actions,'Clear search',()=>search(''));
       if(area)button(actions,'Search all areas',()=>{state.value='';state.dispatchEvent(new Event('change',{bubbles:true}))});
       status.textContent='Finding details…';
       timer=setTimeout(async()=>{
         try{
           await loadDetails();
           if(id!==epoch)return;
-          const reply=await window.SDSFindDetails(projectData,area,term);
+          const reply=await window.SDSFindDetails(projectData,area,term,signBrowse);
           if(id!==epoch)return;
           if(reply.missing.length)button(actions,'Retry missing sources',update);
           refine(reply);
@@ -2578,7 +2581,42 @@
     const topic=({'/guides/':2,'/states/':2,'/regions/':1,'/details/':3,'/topics/':3,'/markings/':5,'/signs/':4,'/cad/':6,'/transit/':8,'/search/':0,'/markings/cad/':5,'/signs/cad/':4,'/cad/tool-palettes/':4,'/mutcd/':2,'/ca-mutcd/':2,'/wa-mutcd/':2,'/or-mutcd/':2,'/states/california/':2,'/states/washington/':2,'/states/oregon/':2})[path];
     if(home){
       const band=$('#library-home [aria-label="Project tools"]');
-      if(band){const all=document.createElement('a');all.href='/guides/';all.textContent='Standards by jurisdiction';all.style.color='#00574a';band.prepend(all);const areas=document.createElement('div');areas.style.cssText='display:flex;flex-wrap:wrap;gap:8px 16px;width:100%;padding-top:9px;border-top:1px solid #c5ded5';for(const [code,label] of Object.entries(projectData.names)){const a=document.createElement('a');a.href='/guides/?area='+code+'&subject=0';a.textContent=label;a.style.cssText='font:600 14px Albert Sans,Arial,sans-serif;color:#00574a';areas.append(a)}band.append(areas)}
+      if(band){
+        const form=$('#library-home form');
+        form.action='/engineering/';
+        const field=form.querySelector('input[type=search]');
+        field.name='detail';field.placeholder='Try curb ramp, bus stop or R1-1';
+        field.setAttribute('aria-label','Find a drawing or sign');
+        const select=document.createElement('select');
+        select.name='area';select.setAttribute('aria-label','Search jurisdiction');
+        select.add(new Option('All jurisdictions',''));
+        const cards=[...document.querySelectorAll('#library-home .lib-state')];
+        for(const [code,label] of Object.entries(projectData.names).sort((a,b)=>a[1].localeCompare(b[1])))select.add(new Option(label,code));
+        form.prepend(select);
+        const choose=()=>{
+          for(const card of cards){
+            const link=card.querySelector('.lib-state-name');
+            const selected=new URL(link.href).searchParams.get('area')===select.value;
+            card.classList.toggle('is-chosen',selected);
+            if(selected)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');
+          }
+          for(const a of band.querySelectorAll('a')){
+            const url=new URL(a.href);
+            if(select.value)url.searchParams.set('area',select.value);else url.searchParams.delete('area');
+            a.href=url;
+          }
+        };
+        if(Object.hasOwn(projectData.names,params.get('area')))select.value=params.get('area');
+        select.onchange=choose;choose();
+        const css=document.createElement('style');
+        css.textContent='#library-home form{display:flex;gap:8px;flex-wrap:wrap;height:auto}#library-home form input{min-width:0;flex:1 1 240px}#library-home form select{background:white;border:1px solid #789e97;color:#073e37;font:600 16px Arial,sans-serif;border-radius:8px;padding:0 10px;min-height:46px;max-width:100%}'+
+          '#library-home :is(a,button,summary,select){cursor:pointer;border-radius:7px}#library-home [aria-label="Project tools"] a,#library-home .lib-state nav a{padding:7px 10px;min-height:36px;box-sizing:border-box}'+
+          '#library-home .lib-state:is(:hover,:focus-within){box-shadow:0 0 0 2px #238570}#library-home .lib-state.is-chosen{box-shadow:0 0 0 3px #006a5f;background:#e5f6ef}'+
+          '#library-home :is(a,button,summary):is(:hover,:focus-visible,:active,[aria-current=true]),#library-home [aria-label="Project tools"] a:hover{background:#00584f!important;color:white!important;box-shadow:0 0 0 3px #00584f;text-decoration:underline!important}'+
+          '#library-home :is(a,button,summary):is(:hover,:focus-visible,:active,[aria-current=true]) *{color:white!important}#library-home :is(select,input):hover{box-shadow:0 0 0 2px #007665}#library-home :focus-visible{outline:3px solid #cb5700!important;outline-offset:5px}'+
+          '@media(max-width:620px){#library-home form>*{width:100%!important;flex:1 0 100%!important;position:static!important;min-height:46px;box-sizing:border-box}}';
+        document.head.append(css);
+      }
       return;
     }
     if(topic===undefined||path==='/cad/'&&params.has('dynamic')||document.getElementById('project-library'))return;
@@ -2613,6 +2651,17 @@
     
     const filters=find('.pj-filter');
     filters.prepend(q.closest('label'));
+    if(signBrowse){
+      find('.pj-title').textContent='Find a sign by jurisdiction';
+      task.closest('label').hidden=true;task.closest('label').style.display='none';
+      task.value='4';
+      q.closest('label').firstChild.textContent='Sign code or description';
+      q.placeholder='Try R1-1, school or parking';
+      if(!q.value)q.value=params.get('q')||'';
+      const style=document.createElement('style');
+      style.textContent='#project-library #pj-areas{gap:6px!important}#project-library #pj-areas a{display:inline-flex;align-items:center;min-height:40px;border-radius:8px;background:#fff;border:1px solid #91b6ae;padding:6px 11px;font-weight:650;color:#004b42;text-decoration:none}#project-library #pj-areas a:is(:hover,:focus-visible,[aria-current=true]){background:#00584f;color:white}#project-library #pj-areas a:focus-visible{outline:3px solid #cb5700;outline-offset:2px}#project-library #pj-areas a[aria-current=true]:before{content:"✓ ";margin-right:5px}@media(min-width:701px){#project-library .pj-filter{grid-template-columns:minmax(0,2fr) minmax(180px,1fr)}}';
+      document.head.append(style);
+    }
     const refreshDetails=installFinder(filters,q,state);
     // URL associations from public/agency/places.json, checked by test_library_shell.
     const locationRefs={"CA":{"Los Angeles":[0,1,2,3],"Long Beach":[4,5,6,2,3],"Irvine":[7,8,9,3],"Riverside":[10,11,3],"San Diego":[12,13,14,15,3],"Oakland":[16,17,3,18,19],"San Francisco":[20,21,3],"San José":[22,23,3,24,25],"Walnut Creek":[26,3,27],"Petaluma":[28,29,3,30],"Roseville":[31,3],"Sacramento":[32,33,34,3],"Stockton":[35,3]},"WA":{"Seattle":[0,1,2,3,4,5,6,7],"Tacoma":[8,9,10,3,6]},"OR":{"Portland":[0,1,2,3,4,5,6]},"CO":{"Denver":[0,1,2,3,4,5,6],"Boulder":[7,8,9,10,1,2,3,4,6,11]},"FL":{"Orlando":[0,1,2,3,4,5,6,7,8,9,10],"Tampa":[11,12,13,6,14,8,9,15]},"AZ":{"Tempe":[0,1,2,3,4,5,6,7]},"ID":{"Boise":[0,1,2,3,4,5,6]},"TX":{"Dallas":[0,1,2,3,4,5,6]},"UT":{"Salt Lake City":[0,1,2,3,4]},"DC":{"Washington":[0,1,2,3,4,5,6]}};
@@ -2627,6 +2676,23 @@
     const summary=document.createElement('summary');groups.append(summary,result,more);
     section.append(chooser,jump,directory,groups);
     directory.innerHTML='<summary></summary><label style="display:block;padding:6px 0">Location references <select id="pj-location" style="max-width:100%"></select></label><label style="display:block;padding:6px 0">Source group <select id="pj-issuer" style="max-width:100%"></select></label><div id="pj-docs" style="max-height:24rem;overflow:auto"></div>';
+    if(signBrowse){
+      filters.before(chooser);
+      chooser.onclick=e=>{
+        const a=e.target.closest('a');
+        if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+        e.preventDefault();
+        const area=new URL(a.href).searchParams.get('area');
+        if(!codes.includes(area))return;
+        state.value=area;
+        state.dispatchEvent(new Event('change',{bubbles:true}));
+        chooser.querySelector('[aria-current=true]')?.focus({preventScroll:true});
+      };
+      const note=document.createElement('p');
+      note.style.cssText='font-size:14px;margin-top:6px';
+      note.textContent='Choose a jurisdiction to browse its indexed signs. Open a drawing to check sizes. Federal and California catalog tools remain available below.';
+      chooser.before(note);
+    }
     const placeFilter=find('#pj-location'),issuer=find('#pj-issuer'),docs=find('#pj-docs');
     const scope=document.createElement('p');scope.style.cssText='font-size:13px;color:#415956;margin:8px 0';section.append(scope);
     // Load issuer records only on request. Never use a code match as a CAD substitution.
@@ -2654,7 +2720,7 @@
     function remember(){const url=new URL(self(state.value,task.value),location.href);if(placeFilter.value)url.searchParams.set('sourcePlace',placeFilter.value);if(issuer.value)url.searchParams.set('issuerGroup',issuer.value);history.replaceState(history.state,'',url)}
     function decorate(selected,words,reset){
       const s=state.value,i=task.value;
-      chooser.style.display=words.length?'none':'flex';
+      chooser.style.display=!signBrowse&&words.length?'none':'flex';
       find('.pj-count').hidden=!!words.length;
       chooser.innerHTML=alphabetical.map(k=>'<a href="'+html(self(k,i))+'"'+(k===s?' aria-current="true" style="text-decoration:underline;font-weight:800"':'')+'>'+html(names[k])+'</a>').join('');
       jump.innerHTML=s?topics.map((label,j)=>'<a href="'+navLink(routes[j],s,j+1)+'">'+label+'</a>').join('')+'<a href="/search/?area='+s+'">Search '+s+'</a>':'';
@@ -2679,7 +2745,7 @@
       docs.scrollTop=0;
       if(placeFilter.value||issuer.value||path==='/regions/'||words.length)directory.open=true;
       summary.textContent='Subject notes and tools ('+selected.length+')';
-      if(reset)groups.open=!words.length&&(!!s||wide);
+      if(reset)groups.open=!signBrowse&&!words.length&&(!!s||wide);
       scope.textContent=(s?names[s]+' · ':'')+'Topic, location and source group narrow references only. Check local adoption before use. '+(path==='/signs/'||path==='/cad/tool-palettes/'?'Sign and palette availability depends on the exact code, size and variant. ':'')+(path==='/cad/'||path.includes('/cad/')?'The standalone DWG catalog has separate coverage. A source link does not guarantee a block.':path==='/transit/'?'The original operator guides below cover Southern California.':path==='/markings/'?'The marking catalog below uses Caltrans details.':path==='/details/'||search?'The full-text index below has separate filters.':path==='/regions/'||path==='/states/'?'The indexed collections below cover California, Oregon and Washington.':'');
       for(const anchor of document.querySelectorAll('#library-bar nav a,.lib-find-link')){const u=new URL(anchor.href);if(!['/guides/','/cad/','/signs/','/search/'].includes(u.pathname)||u.origin!==location.origin)continue;if(s)u.searchParams.set('area',s);else u.searchParams.delete('area');anchor.setAttribute('href',u.pathname+u.search+u.hash)}
       const form=document.querySelector('#library-bar form.lib-find');if(form){form.querySelector('[name=area]')?.remove();if(s){const field=document.createElement('input');field.type='hidden';field.name='area';field.value=s;form.append(field)}}
@@ -2719,6 +2785,7 @@
     const heading=$('main .section-heading'),homePane=$('#library-home');
     if(west&&homePane){const wrap=document.createElement('details');wrap.style.cssText='clear:both;margin:12px 0';wrap.innerHTML='<summary style="cursor:pointer;font-weight:700;color:#00574a">Compare references across 10 jurisdictions</summary>';wrap.append(section);homePane.insertBefore(wrap,$('#west-sources'))}
     else if(path==='/cad/'&&homePane)homePane.querySelector('form').after(section);
+    else if(signBrowse&&$('main .sl-container'))$('main .sl-container').prepend(section);
     else if(heading)heading.after(section);
     else $('main')?.append(section);
     if(path==='/states/'&&heading){heading.querySelector('h1').textContent='State and district standards';const p=heading.querySelector('p');if(p)p.textContent='Browse issuing agencies and published documents. The full West Coast collections follow below.';document.title='State and district standards | Street Design Studio'}

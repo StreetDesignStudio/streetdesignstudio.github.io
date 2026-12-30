@@ -32,7 +32,7 @@ try{
   await page.route('**/*',route=>{
     if(route.request().url()===dictionary)return ddot(route);
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/fhwa-sizes.json'||url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/wsdot-work-zones.json'||url.pathname==='/js/florida-special-signs.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/fhwa-sizes.json'||url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/oregon-work-zones.json'||url.pathname==='/js/wsdot-work-zones.json'||url.pathname==='/js/florida-special-signs.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -543,6 +543,14 @@ try{
   await page.goto('https://sds.test/signs/');
   assert.deepEqual(await bar.locator('nav > a').evaluateAll(n=>n.map(a=>[a.textContent.trim(),a.getAttribute('href')])),
     [['Standards','/guides/'],['Signs','/signs/'],['CAD blocks','/cad/']]);
+  for(const code of ['WA','OR','TX','UT','CO','FL','CA','ID','DC','AZ']){
+    await page.locator('#pj-areas a[href*="area='+code+'"]').first().click();
+    await page.waitForFunction(code=>document.querySelector('#detail-search .df-result')?.dataset.area===code,code);
+    assert.equal(await page.locator('#pj-state').inputValue(),code);
+    assert.equal(await page.locator('#pj-areas [aria-current=true]').count(),1);
+    assert.equal(await page.locator('#detail-search .df-result:not([data-area='+code+'])').count(),0);
+  }
+  await page.goto('https://sds.test/signs/');
   const menu=bar.locator('.lib-menu');
   const tools=await menu.locator('a strong').allTextContents();
   assert.deepEqual(tools,['Legend creator','Design a sign','Tool Palettes','AutoLISP','Dynamic blocks','Block editor','Import a plan']);
@@ -576,6 +584,18 @@ try{
   assert.deepEqual(await home.locator('.lib-lead-link strong').evaluateAll(n=>n.map(e=>e.textContent.trim())),['Standards','Signs','CAD blocks']);
   assert.deepEqual(await home.locator('.lib-state-name strong').allTextContents(),["Arizona","California","Colorado","District of Columbia","Florida","Idaho","Oregon","Texas","Utah","Washington"]);
   assert.deepEqual(await home.locator('.lib-state nav').evaluateAll(n=>n.map(e=>e.children.length)),Array(10).fill(8));
+  const pick=home.locator('form select[name=area]');
+  await pick.selectOption('WA');
+  assert.equal(await home.locator('.is-chosen strong').first().innerText().then(x=>x.toLowerCase()),'washington');
+  const linkWA=home.locator('.lib-state-name[href$="area=WA"]');
+  assert.equal(await linkWA.getAttribute('aria-current'),'true');
+  await pick.selectOption('');
+  const bg=()=>linkWA.evaluate(e=>getComputedStyle(e).backgroundColor);
+  await page.mouse.move(0,0);
+  const original=await bg();
+  await linkWA.hover();
+  await page.waitForFunction(c=>getComputedStyle(document.querySelector('.lib-state-name[href$="area=WA"]')).backgroundColor!==c,original);
+  assert.equal(await home.locator('form').getAttribute('action'),'/engineering/');
   const shortcuts=home.locator('.lib-states details > summary');
   assert.equal(await shortcuts.innerText(),'West Coast agency shortcuts');
   await shortcuts.press('Enter');
@@ -869,6 +889,14 @@ try{
       const item=project.locator('.df-result').first();
       assert((await item.innerText()).includes(warning));
       assert.equal(await item.locator('a[href$=".zip"]').count(),1);
+    }
+    await project.selectOption('#detail-area','');
+    await project.selectOption('#detail-area','OR');
+    for(const [query,page] of [['roundabout detour',137],['CW23-13R',250],['Diagram 610',128],
+      ['OBW1-5',67],['diamond warning signs',43]]){
+      await input.fill(query);
+      await project.waitForFunction(page=>document.querySelector('.df-result .df-main')?.href?.endsWith((page===250?'Sign-Policy-2026':'OTTCH-2026')+'.pdf#page='+page),page);
+      if(page===128||page===250)assert.equal(await project.locator('.df-result').first().locator('a[href$="#page=127"]').count(),1);
     }
     await project.selectOption('#detail-area','');
     await input.fill('Portland curb ramps');

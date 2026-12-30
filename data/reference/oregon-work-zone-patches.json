@@ -1,0 +1,8 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=d2dc842b17ac",
+    "after": "/js/issuer-drawings.js?v=7e18943986cd",
+    "expectedCount": 1
+  }
+]
