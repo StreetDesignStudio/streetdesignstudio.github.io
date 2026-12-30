@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "5d12ad70e1c112d26d92ab20d9030022352bb65c",
-  "purpose": "Keep project selection explicit, improve plain-language drawing search, and extend sign evidence to exact archived files.",
+  "purpose": "Keep project selection explicit, rank detail synonyms, and inspect checksum-matched sign archives.",
   "operations": [
     {
       "type": "copy_public",
@@ -81,12 +81,12 @@
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
       "before": "4cde1bb704999dd31cc875d7423688716d50bd9d63fa0e6a62d011420f05ab7e",
-      "after": "6dc3e76a2b69719dbcdbc400399cea728547160526a914ec524260019f248094"
+      "after": "0ef5df5f06df7390a198fc83e56695ebea8767cd406fef929933623e101df4cb"
     },
     "data/reference/targeted-release.json": {
       "before": "a20fae5f5ca4f2dee3494bdcb7eac585e013e42f16cdf921bdd1aefcaa37b683",
       "after": "$manifest"
     }
   },
-  "checksum": "393c40059bc7f9097b436cb9e7cf33e983c887ef778403c7198732a54b1f3d53"
+  "checksum": "d8d03675ba7d245df48cf613fe6f2a10453d4e3fae34597142c3d3589e639e49"
 }

@@ -696,6 +696,12 @@ def inspect_sign_packs(context, base, records):
     root = Path(__file__).resolve().parents[1] / 'data/reference'
     data = b''.join((root / f'sign-supplement.zip.{i:03}').read_bytes() for i in range(1, 12))
     assert digest(data) == 'f21e8da31518527ed74b1492ed80536396beb39c2a716371e2c31377a3f39179'
+    spec = json.loads((root / 'native-sign-identity-corrections.json').read_text())
+    correction = root / 'native-sign-identity-corrections.zip'
+    assert digest(correction.read_bytes()) == spec['archive']['sha256']
+    with zipfile.ZipFile(correction) as package:
+        overlay = {Path(name).stem: package.read(name) for name in spec['members']
+                   if name.startswith('dwg/') and name.endswith('.dwg')}
     files, errors = {}, []
     with zipfile.ZipFile(root / 'sign-cells.zip') as cells, zipfile.ZipFile(io.BytesIO(data)) as extra:
         for name in cells.namelist():
@@ -712,7 +718,9 @@ def inspect_sign_packs(context, base, records):
                     # Bound the decoder's WebAssembly heap between batches.
                     page.goto(base + '/blocklab/?audit='+str(i), wait_until='domcontentloaded')
                 try:
-                    if identity in corrections():
+                    if identity in overlay:
+                        raw = overlay[identity]
+                    elif identity in corrections():
                         raw = payload(corrections()[identity], 'cell')
                     else:
                         archive, path = files[identity]
