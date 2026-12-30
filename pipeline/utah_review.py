@@ -1,6 +1,5 @@
 """Read Utah public originals in memory. Missing source bytes never clear an acceptance hold."""
 import hashlib
-import re
 from playwright.sync_api import Error
 
 
@@ -26,15 +25,30 @@ def check_utah_originals(browser):
             context.close()
         with pymupdf.open(stream=raw, filetype='pdf') as pdf:
             print('UTAH_PDF', label, len(pdf), hashlib.sha256(raw).hexdigest())
-            if label in ('manual', 'school'):
-                assert len(pdf) == (986 if label == 'manual' else 114)
-                for i, page in enumerate(pdf, 1):
-                    text = ' '.join(page.get_text().split())
-                    for match in re.finditer(r'\b(?:RS1-6b|SS1-[2345]P?|RS1-9b|RS10-25a|DS6-7P|DS5-1[ab]|DS5-2a)\b', text, re.I):
-                        print('UTAH_SECTION', i, match.group(), 'pair' if 'back-to-back' in text else '')
-            else:
-                assert len(pdf) == 587
-                for number, code in [(444, 'RS1-6b'), (526, 'SS1-2'), (527, 'SS1-3')]:
-                    text = ''.join(pdf[number-1].get_text().split())
-                    assert code.upper() in text.upper(), number
-                    print('UTAH_SHEET', number, code)
+            expected = {"manual":"4ee7dfcfb42fec1df2963fcaa799900e0ad35d1b4b6c49193e0b0c1699909d33","school":"0210aaf9ea4e8ce3cc898c543a3bc506e6ddef33a9fb575101a5b063d28d003e","supplement":"8778415050ae90c6853c252b8a9803d1c4443806a4cdf98f5f5b5d70638e211b"}
+            assert hashlib.sha256(raw).hexdigest() == expected[label]
+            if label == 'manual':
+                assert len(pdf) == 986
+                for number, code in [(247, 'DS6-7P'), (386, 'DS5-1a'), (845, 'RS1-6b')]:
+                    assert code in pdf[number-1].get_text()
+                continue
+            if label == 'school':
+                assert len(pdf) == 114
+                for code, section, figure in [
+                    ('RS1-6b', 32, 85), ('SS1-2', 31, 86), ('SS1-3', 31, 87),
+                    ('SS1-4P', 31, 88), ('SS1-5P', 31, 89),
+                    ('RS1-9b', 33, 95), ('RS10-25a', 33, 96)
+                ]:
+                    rule = ' '.join(pdf[section-1].get_text().split())
+                    drawing = ' '.join(pdf[figure-1].get_text().split())
+                    assert code in rule and code in drawing
+                    if code == 'RS1-6b':
+                        assert 'back-to-back' in rule
+                    print('UTAH_MATCH', code, section, figure, drawing[:250])
+                continue
+            assert len(pdf) == 587
+            for number, code in [(444, 'RS1-6b'), (526, 'SS1-2'), (527, 'SS1-3'),
+                                 (528, 'SS1-4P'), (529, 'SS1-5P')]:
+                text = ' '.join(pdf[number-1].get_text().split())
+                assert code.upper() in text.replace(' ', '').upper(), number
+                print('UTAH_SHEET', number, code, text[:250])

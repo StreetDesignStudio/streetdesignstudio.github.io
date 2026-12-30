@@ -185,7 +185,7 @@
           },
           "UT": {
             "rows": 603,
-            "primaryUrls": 571,
+            "primaryUrls": 572,
             "missing": 0,
             "warnings": 561,
             "plans": 0,
@@ -1123,6 +1123,12 @@
         "remaining": "Verify applicability, current replacements, symbols, sizes, series and artwork on each sheet. No archive file or geometry match inferred."
       },
       "manualComparison": {
+        "sha256": {
+          "manual": "4ee7dfcfb42fec1df2963fcaa799900e0ad35d1b4b6c49193e0b0c1699909d33",
+          "school": "0210aaf9ea4e8ce3cc898c543a3bc506e6ddef33a9fb575101a5b063d28d003e",
+          "supplement": "8778415050ae90c6853c252b8a9803d1c4443806a4cdf98f5f5b5d70638e211b"
+        },
+        "originalReview": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52685523957/job/163049584633",
         "source": "https://drive.google.com/file/d/1JyNnvMXo5LgvhvSltSOh5miCxD84PSdJ/view?usp=sharing",
         "edition": "December 2011",
         "rule": "https://adminrules.utah.gov/Rule/2122/51/2117/920-1",

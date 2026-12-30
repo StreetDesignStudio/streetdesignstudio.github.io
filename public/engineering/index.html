@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=e771ef14cf84"></script>
+<script src="/js/issuer-drawings.js?v=b222ff944a7b"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -210,7 +210,7 @@ async function evaluateCriterion(id){
   if(s==='UT'){
    const face=issuer.matches.find(r=>r.page===444);
    const [missing]=await window.SDSIssuerLookup(s,['DS6-7P'],library);
-   ok(face?.code==='RS1-6b'&&face.listing.codeInText&&face.manual.endsWith('#page=24')&&face.schoolIndex.endsWith('#page=3')&&face.detail.includes('printed p. 743.')&&
+   ok(face?.code==='RS1-6b'&&face.listing.codeInText&&face.manual.endsWith('#page=24')&&face.schoolIndex.endsWith('#page=3')&&face.schoolSection.endsWith('#page=32')&&face.schoolFigure.endsWith('#page=85')&&face.detail.includes('printed p. 743.')&&
       face.detail.includes('7B.24n')&&face.detail.includes('two signs back-to-back')&&
       missing.matches.length===1&&missing.matches[0].category==='Manual index'&&!missing.exportApproved&&!issuer.exportApproved,
       'Verify the school assembly and missing P suffix');
@@ -419,6 +419,8 @@ function signs(){
       (row.sizeReview?'<p class="warn">'+esc(row.sizeReview)+'</p>':'')+
       row.matches.map(r=>'<p>'+esc([r.agency,r.category,r.code,r.title,r.edition,r.page?'p. '+r.page:'',r.detail,r.sizes?.length?'Sizes · '+r.sizes.join(' / '):'',r.warning].filter(Boolean).join(' · '))+
       (r.source&&/^https:\/\/|^\/(?!\/)/.test(r.source)?' '+href(r.source,'Issuer source'):'')+
+      (r.schoolSection?' '+href(r.schoolSection,'School rule'):'')+
+      (r.schoolFigure&&r.schoolFigure!==r.source?' '+href(r.schoolFigure,'School sign'):'')+
       (r.schoolIndex?' '+href(r.schoolIndex,'School zones · Rev. 2 index'):'')+
       (r.manual?' '+href(r.manual,'Utah MUTCD index'):'')+
       (r.original&&/^https:\/\//.test(r.original)?' '+href(r.original,'Original CAD source'):'')+'</p>').join('')+

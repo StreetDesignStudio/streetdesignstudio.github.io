@@ -2,7 +2,7 @@
   {
     "path": "engineering/index.html",
     "before": "/js/issuer-drawings.js?v=b9bba1eb42fa",
-    "after": "/js/issuer-drawings.js?v=e771ef14cf84",
+    "after": "/js/issuer-drawings.js?v=b222ff944a7b",
     "expectedCount": 1
   },
   {
@@ -14,7 +14,7 @@
   {
     "path": "engineering/index.html",
     "before": "      (r.original&&/^https:",
-    "after": "      (r.schoolIndex?' '+href(r.schoolIndex,'School zones · Rev. 2 index'):'')+\n      (r.manual?' '+href(r.manual,'Utah MUTCD index'):'')+\n      (r.original&&/^https:",
+    "after": "      (r.schoolSection?' '+href(r.schoolSection,'School rule'):'')+\n      (r.schoolFigure&&r.schoolFigure!==r.source?' '+href(r.schoolFigure,'School sign'):'')+\n      (r.schoolIndex?' '+href(r.schoolIndex,'School zones · Rev. 2 index'):'')+\n      (r.manual?' '+href(r.manual,'Utah MUTCD index'):'')+\n      (r.original&&/^https:",
     "expectedCount": 1
   },
   {
@@ -26,7 +26,7 @@
   {
     "path": "engineering/index.html",
     "before": "  if(s==='DC'){\n   const [stop]",
-    "after": "  if(s==='UT'){\n   const face=issuer.matches.find(r=>r.page===444);\n   const [missing]=await window.SDSIssuerLookup(s,['DS6-7P'],library);\n   ok(face?.code==='RS1-6b'&&face.listing.codeInText&&face.manual.endsWith('#page=24')&&face.schoolIndex.endsWith('#page=3')&&face.detail.includes('printed p. 743.')&&\n      face.detail.includes('7B.24n')&&face.detail.includes('two signs back-to-back')&&\n      missing.matches.length===1&&missing.matches[0].category==='Manual index'&&!missing.exportApproved&&!issuer.exportApproved,\n      'Verify the school assembly and missing P suffix');\n   note({singleSign:face.source,assemblyIndex:face.manual,schoolRevision:face.schoolIndex,missing:missing.matches,remaining:'Read the revised section and check the applicable edition before selecting artwork.'});\n  }\n  if(s==='DC'){\n   const [stop]",
+    "after": "  if(s==='UT'){\n   const face=issuer.matches.find(r=>r.page===444);\n   const [missing]=await window.SDSIssuerLookup(s,['DS6-7P'],library);\n   ok(face?.code==='RS1-6b'&&face.listing.codeInText&&face.manual.endsWith('#page=24')&&face.schoolIndex.endsWith('#page=3')&&face.schoolSection.endsWith('#page=32')&&face.schoolFigure.endsWith('#page=85')&&face.detail.includes('printed p. 743.')&&\n      face.detail.includes('7B.24n')&&face.detail.includes('two signs back-to-back')&&\n      missing.matches.length===1&&missing.matches[0].category==='Manual index'&&!missing.exportApproved&&!issuer.exportApproved,\n      'Verify the school assembly and missing P suffix');\n   note({singleSign:face.source,assemblyIndex:face.manual,schoolRevision:face.schoolIndex,missing:missing.matches,remaining:'Read the revised section and check the applicable edition before selecting artwork.'});\n  }\n  if(s==='DC'){\n   const [stop]",
     "expectedCount": 1
   },
   {

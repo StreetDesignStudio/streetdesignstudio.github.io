@@ -1171,6 +1171,23 @@
         r.warning='School revision postdates the June 2015 incorporation cutoff. Verify adoption. '+r.warning.replace('Check the 2015 revisions. ','');
       }
     }
+    const pages={'RS1-6b':[32,85],'SS1-2':[31,86],'SS1-3':[31,87],'SS1-4P':[31,88],'SS1-5P':[31,89],'RS1-9b':[33,95],'RS10-25a':[33,96]};
+    for(const r of drawings){
+      if(!Object.hasOwn(pages,r.code))continue;
+      const [page,figure]=pages[r.code];
+      const sectionUrl=schoolIndex.replace('#page=3','#page='+page);
+      const figureUrl=schoolIndex.replace('#page=3','#page='+figure);
+      r.schoolSection=sectionUrl;
+      r.schoolFigure=figureUrl;
+      r.detail='Rev. 2 text p. '+page+' · sign p. '+figure+'. '+r.detail;
+      r.sourceLinks=[{label:'School rule p. '+page,url:sectionUrl},{label:'Sign p. '+figure,url:figureUrl},...r.sourceLinks||[]];
+      if(r.category==='Manual index'){
+        r.url=figureUrl;r.page=figure;
+        r.schoolIndex=schoolIndex;
+        r.sourceLinks=[r.sourceLinks[0],{label:'School index p. 3',url:schoolIndex}];
+        r.warning='Rev. 2 includes this sign. No exact sheet in the 2013 supplement. Confirm adoption and both components.';
+      }
+    }
     return drawings;
   }
   async function utahDrawings(){
@@ -1951,6 +1968,8 @@
         card.append(audit);
       }
       if(r.packageUrl)card.append(' · ',link('FDOT package (ZIP)',r.packageUrl));
+      if(r.schoolSection)card.append(' · ',link('School rule',r.schoolSection));
+      if(r.schoolFigure&&r.schoolFigure!==r.url)card.append(' · ',link('School sign',r.schoolFigure));
       if(r.schoolIndex)card.append(' · ',link('School zones · Rev. 2 index',r.schoolIndex));
       if(r.manual)card.append(' · ',link('Utah MUTCD index',r.manual));
       if(r.chapter)card.append(' · ',link(r.agency==='ODOT'?'Dimension table':'Fabrication chapter',r.chapter));
@@ -2130,7 +2149,7 @@
         if(!index.has(c))index.set(c,[]);
         index.get(c).push({agency:r.agency,code:r.code,title:r.title,category:r.category,
           drawingDate:r.drawingDate,panelScaleApprox:r.panelScaleApprox,changeDate:r.changeDate,previousCode:r.previousCode,superseded:r.superseded,sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,schedule:r.schedule,
-          archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,schoolIndex:r.schoolIndex,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
+          archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,schoolIndex:r.schoolIndex,schoolSection:r.schoolSection,schoolFigure:r.schoolFigure,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
       }
     }
     const offline=area==='DC'&&!records.some(r=>r.liveOnly);
@@ -2142,7 +2161,7 @@
         const matches=index.get(key(input))||[];
         const sizeReview=annotated?planSize(note,matches):'';
         return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
-          disposition:matches.some(r=>r.category==='Manual index')?'Manual only · missing drawing':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
+          disposition:matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
           exportApproved:false};
       });
     });
