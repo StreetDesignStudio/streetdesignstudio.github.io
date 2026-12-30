@@ -884,6 +884,9 @@ def run(base, chrome, check_every_geometry=False):
                   f'{block_name} original sources and placement, vector PDFs, high zoom, project guards, failed fetch/hash and retry.')
             if check_every_geometry:
                 if urlsplit(base).hostname in {'localhost', '127.0.0.1', '::1'}:
+                    from marker_review import measure_source, review
+                    measure_source()
+                    review(page, decode_dwg, screen_entities)
                     engineering_review(browser, base)
                 all_geometry(page)
                 inspect_sign_packs(context, base, records, register['decoded'])

@@ -144,6 +144,12 @@ try{
   await drawings.locator('[data-code]').fill('EM1-2A');
   assert.match(await resultText(),/30x24/);
   assert.equal(await drawings.locator('[data-list] a[href$="SeriesEM.pdf"]').count(),1);
+  for(const code of ['OM4-1','OM4-2','OM4-3']){
+    await drawings.locator('[data-code]').fill(code);
+    assert.match(await resultText(),code==='OM4-3'?/Reflective red panel/:/Nine red reflectors/);
+    assert.equal(await drawings.locator('[data-list] a[href$="SeriesOM.pdf#page=5"]').count(),1);
+    assert.equal(await drawings.locator('[data-schedule] tr').count(),2);
+  }
   await drawings.locator('[data-code]').fill('S4-102P');
   const school=drawings.locator('[data-schedule]');
   await school.locator('summary').click();
@@ -155,7 +161,7 @@ try{
   await drawings.locator('[data-code]').fill('R1-1-UNKNOWN');
   assert.equal(await resultText(),'');
   assert(await drawings.locator('[data-save]').isDisabled());
-  for(const [area,count] of [['CA',519],['OR',207],['WA',1023]]){
+  for(const [area,count] of [['CA',519],['OR',207],['WA',1025]]){
     await page.selectOption('#pj-state',area);
     await issuerReady();
     assert.equal(await drawings.locator('[data-agency]').inputValue(),'');
@@ -304,6 +310,18 @@ try{
       assert.match(await mast.innerText(),/10\.67CV-3W/);
       assert.match(await mast.innerText(),/5 MIN/);
       assert.equal(await drawings.locator('[data-schedule="3-67"] table').count(),1);
+      for(const marker of ['OM3-L','OM3-R','OM3-C']){
+        await drawings.locator('[data-code]').fill(marker);
+        assert.match(await resultText(),/12x36 in/);
+        assert.match(await resultText(),/6x18 in/);
+        assert.match(await resultText(),/Not intended to be seen by motorists/);
+        for(const n of [6,7])assert(await drawings.locator('a[href$="section10.pdf#page='+n+'"]').count()>0);
+      }
+      await drawings.locator('[data-code]').fill('OM4-3');
+      assert.match(await resultText(),/Solid red panel/);
+      assert.doesNotMatch(await resultText(),/Solid yellow panel/);
+      await drawings.locator('[data-code]').fill('OM1-3');
+      assert.match(await resultText(),/Solid yellow panel/);
       const tx=JSON.parse(readFileSync('public/js/issuer-sheets.json','utf8')).texas;
       const tables=Object.values(tx.schedules).flatMap(row=>row.tables);
       assert.equal(Object.keys(tx.schedules).length,197);
