@@ -1913,7 +1913,7 @@
     if(!zipLibrary)zipLibrary=new Promise((resolve,reject)=>{
       const s=document.createElement('script');
       s.src='/vendor/atlas/fflate.js';
-      const fail=()=>{zipLibrary=null;s.remove();reject(Error('ZIP reader unavailable. Open the FDOT ZIP directly.'))};
+      const fail=()=>{zipLibrary=null;s.remove();reject(Error('ZIP reader unavailable. Open the original ZIP directly.'))};
       s.onerror=fail;s.onload=()=>window.fflate?.unzipSync?resolve(window.fflate):fail();
       document.head.append(s);
     });
@@ -1927,29 +1927,29 @@
     if(!url.startsWith(fdotRoot)||matches.length!==1)throw Error('Select one indexed FDOT package.');
     return matches[0][4];
   }
-  async function getFdotZip(url,size){
+  async function getIssuerZip(url,size){
     let response;
     try{response=await fetch(url,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)})}
-    catch{throw Error('The browser could not read the FDOT server.')}
-    if(!response.ok||!response.body)throw Error('FDOT did not return a ZIP.');
+    catch{throw Error('The browser could not read the agency server.')}
+    if(!response.ok||!response.body)throw Error('The agency did not return a ZIP.');
     const reader=response.body.getReader(),bytes=new Uint8Array(size);
     let offset=0;
     try{
       while(true){
         const {done,value}=await reader.read();
         if(done)break;
-        if(offset+value.length>size)throw Error('The FDOT file size changed.');
+        if(offset+value.length>size)throw Error('The agency file size changed.');
         bytes.set(value,offset);offset+=value.length;
       }
     }finally{await reader.cancel().catch(()=>{})}
-    if(offset!==size)throw Error('The FDOT download was incomplete or changed.');
+    if(offset!==size)throw Error('The agency download was incomplete or changed.');
     return bytes;
   }
   async function unpackFdot(url,local){
     const archive=await fdotArchive(url);
     if(!Number.isSafeInteger(archive.bytes)||archive.bytes<1||archive.bytes>16000000||
         (local&&local.size!==archive.bytes))throw Error('File size differs from the reviewed FDOT ZIP.');
-    const bytes=local?new Uint8Array(await local.arrayBuffer()):await getFdotZip(url,archive.bytes);
+    const bytes=local?new Uint8Array(await local.arrayBuffer()):await getIssuerZip(url,archive.bytes);
     if(bytes.length!==archive.bytes||await fileHash(bytes)!==archive.sha256)
       throw Error('This ZIP differs from the reviewed FDOT package.');
     const wanted=new Set(archive.members),seen=new Set();
@@ -2049,7 +2049,105 @@
     panel.ontoggle=()=>{if(!panel.open){files=null;selected=null;status.textContent=''}};
     parent.append(panel);
   }
-  window.SDSIssuerFiles={mount:mountFdotFiles,unpack:unpackFdot,folders:fdotFolders};
+  // Only read exact members of the indexed issuer archive. Keep the original
+  // filename, target edition and file bytes, including paper layouts and units.
+  const archiveIndex=new Map();
+  async function selectedOriginal(area,url,memberHash,local){
+    if(!['CA','WA','OR'].includes(area))throw Error('Select a listed agency ZIP.');
+    if(!archiveIndex.has(area))archiveIndex.set(area,issuerSheets(area,true).catch(e=>{archiveIndex.delete(area);throw e}));
+    const records=await archiveIndex.get(area);
+    const matches=records.filter(r=>r.cad?.format==='ZIP'&&r.cad.url===url&&r.members?.length);
+    if(matches.length!==1||!url.startsWith('https://'))throw Error('Select one listed agency ZIP.');
+    const {cad,members}=matches[0],targets=members.filter(m=>m.sha256===memberHash);
+    if(targets.length!==1||!/^[a-f0-9]{64}$/.test(memberHash))throw Error('Select one listed drawing.');
+    const file=targets[0],paths=file.member;
+    if(!Array.isArray(paths)||paths.length<1||paths.length>2||
+      paths.some((p,i)=>p.split('/').some(k=>!k||k==='..'||k==='.')||/[\\:\x00-\x1f]/.test(p)||
+        !(i===paths.length-1?/\.dwg$/i:/\.zip$/i).test(p)))throw Error('Unrecognized drawing path.');
+    if(!Number.isSafeInteger(cad.bytes)||cad.bytes<1||cad.bytes>80000000||
+        (local&&local.size!==cad.bytes))throw Error('File size differs from the indexed agency ZIP.');
+    let bytes=local?new Uint8Array(await local.arrayBuffer()):await getIssuerZip(url,cad.bytes);
+    if(bytes.length!==cad.bytes||await fileHash(bytes)!==cad.sha256)throw Error('The agency ZIP has changed.');
+    const zip=await localZip();
+    for(const path of paths){
+      const last=path===paths.at(-1);
+      let found=false;
+      const parts=zip.unzipSync(bytes,{filter:entry=>{
+        if(entry.name!==path)return false;
+        if(found||!Number.isSafeInteger(entry.originalSize)||entry.originalSize<=0||
+          entry.originalSize>(last?4000000:32000000)||(last&&entry.originalSize!==file.bytes))
+          throw Error('The drawing entry differs from the index.');
+        found=true;return true;
+      }});
+      if(!found||!Object.hasOwn(parts,path))throw Error('The selected file is missing.');
+      bytes=parts[path];
+    }
+    if(bytes.length!==file.bytes||String.fromCharCode(...bytes.subarray(0,6))!==file.version||
+       await fileHash(bytes)!==file.sha256)throw Error('The selected drawing differs from its recorded version.');
+    return {name:paths.at(-1).split('/').pop(),bytes};
+  }
+  function mountOriginal(parent,r){
+    const src=r.originalArchive||r;
+    if(!src.members?.length||src.cad?.format!=='ZIP'||!['CA','WA','OR'].includes(r.state))return;
+    const label=(tag,value)=>{const node=document.createElement(tag);node.textContent=value||'';return node};
+    const fields=label('div'),list=label('select'),save=label('button'),note=label('small');
+    const local=label('input'),status=label('div'),picker=label('details');
+    fields.className='issuer-originals';
+    fields.style.cssText='display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;max-width:100%;overflow-wrap:anywhere';
+    picker.append(label('summary','Use a downloaded ZIP'));
+    picker.firstChild.style.cursor='pointer';
+    const caption=label('label','Select the original '+r.agency+' ZIP on this device. Nothing is uploaded.');
+    local.type='file';local.accept='.zip,application/zip';local.style.cssText='display:block;max-width:100%';
+    caption.append(local);picker.append(caption);
+    const sheets=src.members;
+    list.setAttribute('aria-label','Drawing in '+r.agency+' '+src.code);
+    list.style.cssText='font:inherit;max-width:100%;min-height:42px';
+    for(const f of sheets){
+      const opt=label('option',f.code+' · '+f.title);
+      opt.value=f.sha256;list.append(opt);
+    }
+    if(sheets.length>1)fields.append(list);
+    save.type='button';
+    save.style.cssText='justify-self:start;cursor:pointer;min-height:42px;padding:8px 14px;font:inherit;font-weight:700';
+    const selected=()=>sheets[list.selectedIndex];
+    let busy=false;
+    const review=label('small');
+    review.style.color='#853b09';
+    function refresh(){
+      const f=selected(),units=({1:'inches',2:'feet',4:'mm',6:'meters'})[f.insunits]||'units unspecified';
+      save.textContent='Download '+f.code+' DWG';
+      note.textContent=[src.agency==='City of Seattle'?'2023 archive':'',f.date,f.spec,units,
+        f.member.at(-1).split('/').pop(),'Original drawing. Check scale, layers and lettering before use.'].filter(Boolean).join(' · ');
+      const issues=inspection({...src,members:[f]}).flatMap(x=>x.warnings);
+      review.textContent=issues.join(' · ');review.hidden=!issues.length;
+      status.textContent='';local.value='';
+    }
+    list.onchange=refresh;refresh();
+    async function get(localFile){
+      if(busy)return;
+      busy=true;list.disabled=save.disabled=local.disabled=true;
+      status.textContent=localFile?'Checking the selected ZIP…':'Reading the agency ZIP…';
+      const f=selected();
+      try{
+        const {name,bytes}=await selectedOriginal(r.state,src.cad.url,f.sha256,localFile);
+        if(!fields.isConnected||selected()!==f)return;
+        const a=label('a'),url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+        a.download=name;a.href=url;fields.append(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+        status.textContent='Matched original · '+name;
+      }catch(error){
+        status.textContent=error.message+' Open the agency ZIP and select that download below.';
+        picker.open=true;
+      }finally{
+        local.value='';busy=false;list.disabled=save.disabled=local.disabled=false;
+      }
+    }
+    save.onclick=()=>get(null);
+    local.onchange=()=>{if(local.files[0])get(local.files[0])};
+    status.setAttribute('role','status');fields.append(save,note,review,status,picker);
+    parent.append(fields);
+  }
+  window.SDSIssuerFiles={mount:mountFdotFiles,unpack:unpackFdot,folders:fdotFolders,original:mountOriginal,readDWG:selectedOriginal};
   async function floridaSigns(){
     const records=await read('florida-sign-packages.json');
     return records.map(([group,label,packageUrl,page,archive])=>{
@@ -2662,6 +2760,15 @@
         }
       }
     }
+    if(area==='OR'){
+      const archive=rows.find(r=>r.agency==='Oregon City'&&r.code==='OC500');
+      for(const r of rows){
+        if(r.agency!=='Oregon City'||r.cad||!archive?.members)continue;
+        const member=archive.members.find(m=>m.code===r.code&&m.title===r.title&&r.edition?.includes(m.date)&&
+          r.contextNote?.includes('OC500 page '+m.page));
+        if(member)r.originalArchive={agency:archive.agency,code:archive.code,cad:archive.cad,members:[member]};
+      }
+    }
     const flag=area==='CA'?await window.SDSSignHolds():null;
     return rows.map(r=>flag&&r.cad?.sds?{...r,sdsFile:r.cad.url.startsWith('/downloads/sign-blocks/')?'/streetdesign-media-2'+r.cad.url:r.cad.url,companionFlags:flag(r.cad)||null}:r).filter(r=>includePlans||r.cad||['Sign drawing','CAD template','CAD archive'].includes(r.category)).map(signDetail);
   }
@@ -3172,6 +3279,14 @@
   }
   // Negative evidence only. A summary never proves recursive entity or font compliance.
   function issuerAsset(r){
+    const src=r.originalArchive||r;
+    if(src.cad?.format==='ZIP'&&src.cad.url?.startsWith('https://')&&src.members?.length&&['OR','WA','CA'].includes(r.state)){
+      return {format:'DWG in ZIP',url:src.cad.url,warnings:src.agency==='City of Seattle'?['Archived 2023 edition. Check the current published sheet.']:[]};
+    }
+    if(r.agency==='WSDOT'&&r.cad?.format==='ZIP'&&r.cad.url.startsWith('https://')&&/ZIP includes (?:the )?DWG and DGN[.]/.test(r.cad.note))
+      return {format:'DWG and DGN archive',url:r.cad.url,warnings:['Check application and revision in the plan sheet library.']};
+    if(r.agency==='WSDOT'&&r.cad?.version==='DGN V8'&&r.cad.format==='ZIP'&&r.cad.url.startsWith('https://'))
+      return {format:'DGN in ZIP',url:r.cad.url,warnings:['DGN only. No DWG in this archive.']};
     if(r.category==='Sign package'&&r.packageUrl&&r.agency==='FDOT')
       return {format:'FDOT package (ZIP)',url:r.packageUrl};
     if(r.category!=='Sign drawing')return null;
@@ -3412,6 +3527,8 @@
         card.append(view);
       }
       card.append(link('Open source',r.url));
+      if(r.originalArchive)card.append(' · ',link('Original agency ZIP',r.originalArchive.cad.url));
+      mountOriginal(card,r);
       if(r.archive){
         mountFdotFiles(card,r);
         const files=node('details');
@@ -3690,7 +3807,7 @@
         if(!index.has(c))index.set(c,[]);
         index.get(c).push({agency:r.agency,code:r.code,title:r.title,category:r.category,
           drawingDate:r.drawingDate,panelScaleApprox:r.panelScaleApprox,changeDate:r.changeDate,previousCode:r.previousCode,superseded:r.superseded,sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,heldSizes:r.heldSizes,schedule:r.schedule,
-          sdsFile:r.sdsFile,markerFile:r.markerFile,markerTurn:r.markerTurn,noQuantity:r.noQuantity,comparison:r.comparison,sourceLinks:r.sourceLinks,archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,sourceConflict:r.sourceConflict,legendConflict:r.legendConflict,schoolIndex:r.schoolIndex,schoolSection:r.schoolSection,schoolFigure:r.schoolFigure,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
+          sdsFile:r.sdsFile,markerFile:r.markerFile,markerTurn:r.markerTurn,noQuantity:r.noQuantity,comparison:r.comparison,sourceLinks:r.sourceLinks,archive:r.archive,state:r.state,originalArchive:r.originalArchive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,sourceConflict:r.sourceConflict,legendConflict:r.legendConflict,schoolIndex:r.schoolIndex,schoolSection:r.schoolSection,schoolFigure:r.schoolFigure,chapter:r.chapter,original:r.cadSource||r.packageUrl||r.originalArchive?.cad.url,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
       }
     }
     const offline=area==='DC'&&!records.some(r=>r.liveOnly);

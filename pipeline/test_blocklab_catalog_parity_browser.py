@@ -76,7 +76,13 @@ def serve_site(directory, shard_origin):
             self.end_headers()
             return response
 
-    with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server:
+    class CatalogServer(ThreadingHTTPServer):
+        # The intercepted Chrome sign grid can request a burst of SVGs over
+        # independent loopback connections. Queue them without changing the
+        # response bytes, the route timeout or the browser assertions.
+        request_queue_size = 256
+
+    with CatalogServer(('127.0.0.1', 0), Handler) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
@@ -1214,6 +1220,8 @@ def run(base, chrome, check_every_geometry=False):
                         review_releases()
                         from fdot_review import audit
                         audit(browser, base)
+                        from agency_original_review import verify_original_drawings
+                        verify_original_drawings(browser, base, decode_dwg, screen_entities)
                     from el_prado_review import check_el_prado
                     check_el_prado(browser, base)
                     from district_review import check_district

@@ -409,6 +409,18 @@
           "/signs/cad/"
         ],
         "review": "Keep agency originals visible and separate from catalog downloads. Confirm authenticated production selection and export per issuer."
+      },
+      "archiveDownloads": {
+        "status": "OPEN",
+        "source": "Pinned agency files and original ZIP paths",
+        "test": "pipeline/test_library_shell.mjs",
+        "drawings": {
+          "CA": 145,
+          "WA": 329,
+          "OR": 8
+        },
+        "packages": 258,
+        "review": "Keep the agency ZIP. Verify the archive and selected member by SHA-256. Link the six Oregon City PDF sheets to their documented matching revision only. Keep Seattle 2023 separate from 2026. Check unit, scale, layout, font and entity findings before use. Original files do not establish SDS sign coverage."
       }
     },
     "SITE09": {
