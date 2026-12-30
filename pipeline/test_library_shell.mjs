@@ -326,6 +326,11 @@ try{
       await drawings.locator('[data-code]').fill('FTP-005A-25');
       assert.match(await resultText(),/Standard Safety Belt/);
       assert.match(await resultText(),/36x48/);
+      const originals=drawings.locator('.fdot-files');
+      assert.equal(await originals.count(),1);
+      await originals.locator('summary').click();
+      for(const key of ['DGN','DXF','PDF','SGN'])assert.equal(await originals.locator('button[data-file-type="'+key+'"]').count(),2);
+      assert.match(await originals.innerText(),/Limited Access \(36″x48″\)/);
       const paths=drawings.locator('[data-package-paths]');
       await paths.locator('summary').click();
       assert.ok((await paths.innerText()).includes('Limited Access (36&#x22;x48&#x22;)/Standard Safety Belt - FTP-005A-25-pdf.pdf'));
@@ -1132,8 +1137,13 @@ try{
     await input.fill('FTP-005A-25');
     await project.locator('.df-result summary').first().click();
     assert.match(await project.locator('.df-result details').first().innerText(),/Standard Safety Belt - FTP-005A-25-pdf[.]pdf/);
+    const extracts=project.locator('.df-result .fdot-files').first();
+    assert.equal(await extracts.locator('button').count(),8);
+    await extracts.locator('input').setInputFiles({name:'wrong.zip',mimeType:'application/zip',buffer:Buffer.from('wrong archive')});
+    await extracts.getByText(/File size differs/).waitFor();
     await project.selectOption('#detail-area','');
     await project.selectOption('#detail-area','TX');
+    assert.equal(await project.locator('.df-result .fdot-files').count(),0);
     for(const [query,path,description] of [
       ['W10-2R','section2.pdf#page=130','Crossroad with grade crossing'],
       ['RS-031','section11.pdf#page=128','Bus Stop'],
@@ -1728,6 +1738,12 @@ try{
   await project.click('#resolveIssuer');
   await project.locator('#issuerMatches a[href*=".zip?"]').first().waitFor();
   assert.equal(await project.locator('#issuerMatches a[href*=".zip?"]').count(),5);
+  const packs=project.locator('#issuerMatches .fdot-files');
+  assert.equal(await packs.count(),5);
+  await packs.first().locator('summary').click();
+  const btn=packs.first().locator('button[data-file-type=DXF]').first();
+  await btn.hover();
+  assert.equal(await btn.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(0, 88, 79)');
   const florida=await project.innerText('#issuerMatches');
   assert.match(florida,/Verify the actual arrow/);
   for(const s of ['Straight Arrow','Left Arrow','Right Arrow','Left Turn','Right Turn'])assert(florida.includes(s));

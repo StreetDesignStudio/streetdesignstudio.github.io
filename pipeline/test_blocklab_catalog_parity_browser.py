@@ -1213,7 +1213,7 @@ def run(base, chrome, check_every_geometry=False):
                         from fhwa_sign_review import review_releases
                         review_releases()
                         from fdot_review import audit
-                        audit(browser)
+                        audit(browser, base)
                     from el_prado_review import check_el_prado
                     check_el_prado(browser, base)
                     from district_review import check_district
