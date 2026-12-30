@@ -1,5 +1,6 @@
 """Read the City of Tampa's original in memory through the built plan importer."""
 import hashlib
+import json
 from playwright.sync_api import Error
 
 
@@ -64,5 +65,16 @@ def read_sheet(browser, base, raw, origin):
         assert '30x30' in sign.inner_text() and '700-010.zip' not in sign.inner_html()
         assert not tab.locator('#found select').count() and not errors
         print('EL_PRADO_MATCH', origin, 'p9 R1-1 30x30 support separate')
+        if origin == 'CITY':
+            tab.fill('#planPage','')
+            tab.click('#readPlan')
+            tab.wait_for_function("!document.querySelector('#readPlan').disabled", timeout=60000)
+            for n in range(5, 13):
+                prefix = 'PDF p. '+str(n)+' · '
+                notes = [line[len(prefix):] for line in tab.input_value('#plan').splitlines()
+                         if line.startswith(prefix)]
+                print('EL_PRADO_ROWS', n, json.dumps(notes))
+            assert 'PDF p. 9 · R1-1' in tab.input_value('#plan')
+            assert not errors, errors
     finally:
         tab.close()
