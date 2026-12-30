@@ -3351,8 +3351,8 @@
             return result;
           }
           result.sourceFile={url:r.sdsFile,sha256:sha,bytes:file.bytes,version:file.version,
-            catalogId:record[0],entities:record[5],findings:record[6],styles:record[7],
-            note:'Original California catalog file. Size unverified. Check dimensions, entity findings and sign lettering.'};
+            purpose:'Legend cell',catalogId:record[0],entities:record[5],findings:record[6],styles:record[7],
+            note:'Original legend cell in plotted inches. Do not use the cell as a physical sign face. Check dimensions, entity findings and lettering.'};
         }else if(r.markerFile&&r.code===line.code){
           const meta=markerIndex[r.markerFile],turn=r.markerTurn||0;
           const match=meta?.bindings.find(x=>x.area===area&&x.issuer===line.issuer&&x.code===line.code&&
@@ -3360,7 +3360,7 @@
           if(!match)throw Error('No exact marker binding for '+area+' '+line.code+' '+line.size+'.');
           result.rotation=turn;result.matchedSize=true;
           result.sourceFile={url:r.markerFile,sha256:meta.sha256,face:meta.face,bytes:meta.bytes,
-            version:'AC1018',entities:meta.entities,findings:{},styles:{},
+            purpose:'Full-size marker',version:'AC1018',entities:meta.entities,findings:{},styles:{},
             note:'SDS marker in inches. Check native insertion, plot and issuer applicability.'};
         }
         return result;

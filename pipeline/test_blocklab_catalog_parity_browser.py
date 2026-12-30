@@ -895,6 +895,11 @@ def exercise_originals(tab, base):
 
     tab.goto(base+'/signs/cad/#object-markers', wait_until='domcontentloaded')
     chooser = tab.locator('#object-markers')
+    print('ISSUER_PAGE', tab.url, tab.title(), tab.locator('#project-library').count(), tab.locator('dialog[data-cart-dialog]').count(), tab.locator('#object-markers').count())
+    chooser.wait_for(state='attached', timeout=15000)
+    assert chooser.evaluate('el=>el.open'), tab.url
+    tab.wait_for_function("document.querySelector('#object-markers .sds-marker-choice button, #object-markers [data-marker-error]')!==null",timeout=15000)
+    assert not chooser.locator('[data-marker-error]').count(), chooser.locator('[data-marker-error]').text_content()
     chooser.locator('.sds-marker-choice button').first.wait_for(timeout=15000)
     assert chooser.locator('.sds-marker-choice button').count() == 16
     for width in (390,1440):
@@ -941,6 +946,8 @@ def exercise_originals(tab, base):
         assert rows[1]['path'] == rows[2]['path'] == 'individual/OM2-1V.dwg'
         assert rows[3]['path'] == 'individual/OM4-3.dwg'
         assert rows[0]['path'] == 'individual/G1-4(CA).dwg'
+        assert rows[0]['sourceFile']['purpose']=='Legend cell' and not rows[0]['matchedSize']
+        assert rows[2]['sourceFile']['purpose']=='Full-size marker' and rows[2]['matchedSize']
         assert rows[0]['sourceFile']['findings']['type INSERT'] > 0
         assert rows[4]['line']['area']=='WA' and rows[4]['path'] == None
         assert rows[5]['path'] is None

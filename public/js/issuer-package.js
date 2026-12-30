@@ -111,10 +111,11 @@ async function build(rows,csv,folder){
     const tools=unique.map(r=>{
       const base=r.path.slice('individual/'.length),name=base.slice(0,-4);
       const labels=rows.filter(x=>x.path===r.path).map(x=>x.line.area+' '+x.line.code+' · '+x.line.size+(x.rotation?' · turn '+x.rotation+'°':''));
-      return {name,label:name,description:labels.join(' / '),group:'Signs',layer:'P-SIGN',scale:1,original:true,file:base};
+      return {name,label:name,description:r.sourceFile.purpose+' · '+labels.join(' / '),group:r.sourceFile.purpose,layer:'P-SIGN',scale:1,original:true,file:base};
     });
+    tools.sort((a,b)=>a.group.localeCompare(b.group)||a.name.localeCompare(b.name));
     const pack=await SSSPalettePack.add(files,tools,{stem:'SDS-SIGNS',folder,title:'Issuer signs'});
-    files['TOOL-PALETTES/README.txt']=encode('Drawing units are inches. Insert at full size. Apply rotations from the legend after insertion. Each tool uses one source DWG. Native verification pending.\r\n'+
+    files['TOOL-PALETTES/README.txt']=encode('Use file scale in an inch drawing. Markers use physical inches. Catalog legend cells use plotted inches and cannot set construction dimensions. Apply rotations from the legend after insertion. Each tool uses one source DWG. Native verification pending.\r\n'+
       pack.text.split('\r\n').filter(s=>/^(?:[1-3]\.|Tool palette:)/.test(s)).join('\r\n'));
   }
   return {bytes:fflate.zipSync(files,{level:3,mtime:new Date(1980,0,1)}),count:unique.length,

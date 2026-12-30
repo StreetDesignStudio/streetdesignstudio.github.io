@@ -28,40 +28,44 @@
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
       "before": "3e869d44d17321dd772f0583187d94aa83b36fffb5509bd98202a78e8d3c6cb5",
-      "after": "9019ccc9976ed362486764c8a199c30ec9b1b6db5f1fcc56bf21364f5afb1d3f"
+      "after": "af08f67b05cc2b6acd0bbdcd5d5cb896b4e70f5e75705dd5df88498a04b0abd5"
     },
     "public/js/issuer-drawings.js": {
       "before": "2a6f6617b620c6e2b1b2bbacf5faffd3baa50397fe98ba2061d954f57fe154e4",
-      "after": "77df85735b72ad3a27eca3365b5475f5e51e4ba1a70da4e09d928dc426007bf0"
+      "after": "bca348e83d0f0ca13c55003e4980719fd07dbc719e3e59b15753b2ac1fceaf92"
     },
     "public/js/library.js": {
       "before": "a72a0c8373e22b326a97e33ec9bdd7cbe09a4067ddbf2fc0fa2e2082581fd67d",
-      "after": "93dac41df8be1b89ddd802b3c101cf0b51eef73890011a98bf37e18735fbc5a9"
+      "after": "7b83fd4938e7a200584402fc901eaf029e619390d9dec9fddf6fb8b9cdbf1fcb"
     },
     "public/engineering/index.html": {
       "before": "f6273e0f60600aefcd24b3c6f556a9a582820f4862553a0621a12a7a70cc325f",
-      "after": "ee6178a849787c168c9bd8bace23c5d8ecd03dddde71dc35cd7cde88ea1465c0"
+      "after": "d1c1e580d164ca5a5d3da46d6faccc40f8bd3536812037911fb176eed403b646"
     },
     "public/js/issuer-package.js": {
       "before": null,
-      "after": "4ce7d5302886f175ff222e66cfd2bcbe1f539f23c89e55ed26dd47a1efdb5cba"
+      "after": "10c3d12e21dd36335d6904aeb5269292fbdbb3e70cf6913141ff2b3a5644dc3a"
     },
     "pipeline/test_library_shell.mjs": {
       "before": "26a3ea4dcc4c9bc44260c7ecd7ce1faee7a09d13d9c48a27cec8a3de09f0ecda",
-      "after": "5dfa1f3c9bdc6f949ba7aecf16bf5e3c5546b9caa272ec30ee0a07e302795fd7"
+      "after": "dcd602cccefcc285409cbe041c70645e88d49f5111eacf8625cdbf3ca885b3fd"
     },
     "data/phase123/acceptance.json": {
       "before": "b787877729fa6f34c0bb84ccb65c547869e64df6553c22a0f5527bbe6a6e36cb",
-      "after": "fa9333b13c84db1295766f200cecc23f0315a782ba60d10992234482f74d5a2e"
+      "after": "868b3487aa105fb68ceb34c5b33cd2d31f666934b3fdc2f73cde548eaa796f40"
+    },
+    "pipeline/CAD-BLOCKS.md": {
+      "before": "82b25ce237b2611bb6b74242baa962c303fb9a1d7db409523aab206102ef1fa7",
+      "after": "0ee805e8e549ae29bcd6e4f563f4318ca1524bc4fdcc8ba2b7f0c4788d28f56e"
     },
     "data/reference/issuer-package-patches.json": {
       "before": null,
-      "after": "642641e285a1853b69c2378fa17865c4a4dba9cd3f5531cf7243cdaf73c0fd4e"
+      "after": "ef650d2661db0f7aea5c2675312320ccaec41b036df2e053b079778e3c848a72"
     },
     "data/reference/targeted-release.json": {
       "before": "8215d6233e2d7e2046c7160e7bcb7ca6ec063bbb7560d78356b5c9111a32c970",
       "after": "$manifest"
     }
   },
-  "checksum": "9c28f8d85f001a660538744c7d480efb9af8f41779b250bfb0fae39493b07e9a"
+  "checksum": "74ca2476fc7d43eab81f64e0d63b0df0e1d682473177aab3bf701c86ad96e376"
 }

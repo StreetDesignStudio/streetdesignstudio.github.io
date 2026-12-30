@@ -445,7 +445,7 @@
     folder.type='text';folder.autocomplete='off';folder.placeholder='C:\\CAD\\Issuer signs';
     folder.setAttribute('aria-label','Palette folder');
     palette.append(node('summary','Include a tool palette'),paletteLabel,
-      node('small','Enter the full folder to include a palette. Units are inches. Apply any rotation shown in the legend.'));
+      node('small','Enter the full folder to include a palette. Markers use actual inches. Legend cells use plotted inches. Apply the rotation in the legend.'));
     paletteLabel.append(folder);
     pack.id='issuer-schedule';notice.setAttribute('role','status');
     pack.append(summary,node('p',message),list,save,bundle,palette,notice);
@@ -467,7 +467,7 @@
         const rows=await window.SDSSignSchedule.packageRows(projectData,request);
         const csv=window.SDSSignSchedule.csv(request);
         fresh();
-        worker=new Worker('/js/issuer-package.js?v=4ce7d5302886');
+        worker=new Worker('/js/issuer-package.js?v=10c3d12e21dd');
         const output=await new Promise((resolve,reject)=>{
           worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data);
           worker.onerror=()=>reject(Error('Could not open the drawing package. Try again.'));
@@ -2429,7 +2429,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=77df85735b72';
+      script.src='/js/issuer-drawings.js?v=bca348e83d0f';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2510,29 +2510,50 @@
       panel.append(grid);
       panel.open=location.hash==='#object-markers';
       box.before(panel);
-      // Keep the secondary quantity controls inside the existing marker drawer.
-      if(signBrowse&&schedule){
+      if(signBrowse){
+        // Build the row in the card that owns the file. Hash navigation may
+        // happen before the reader finishes loading or after a history change.
+        const showMarkerList=()=>{
+          if(location.hash==='#object-markers'){
+            panel.open=true;
+            requestAnimationFrame(()=>panel.scrollIntoView({block:'start'}));
+          }
+        };
+        showMarkerList();
+        addEventListener('hashchange',showMarkerList);
+        let attaching=false;
         const attach=async()=>{
-          if(!panel.open||grid.querySelector('.df-line'))return;
+          if(attaching||grid.querySelector('.sds-marker-choice'))return;
+          attaching=true;
           try{
             await loadDetails();
-            if(!panel.isConnected||grid.querySelector('.df-line'))return;
+            if(!schedule)throw Error('Sign cart unavailable.');
+            const additions=[];
+            const cards=new Map(Array.from(grid.querySelectorAll('a[download]'),a=>[a.download,a.parentElement]));
             for(const row of window.SDSSignSchedule.sharedMarkers()){
-              const item=Array.from(grid.querySelectorAll('a[download]')).find(a=>a.pathname===row.r.markerFile)?.parentElement;
+              const item=cards.get(row.r.markerFile.split('/').pop());
               if(!item)throw Error('Check the marker download list.');
               const part=node('div');part.className='sds-marker-choice';
               const size=row.r.sizes[0].replace('x',' × ');
               const label=row.r.code+' · '+size+' in'+(row.r.markerTurn?' · turn 90°':'');
               part.append(link('FHWA · '+label,row.source));
               schedule.controls(part,row);
-              part.querySelector('button').textContent='+ Add';
-              part.querySelector('button').setAttribute('aria-label','Add FHWA '+label+' to schedule');
-              item.append(part);
+              const button=part.querySelector('button');
+              button.textContent='+ Add';
+              button.setAttribute('aria-label','Add FHWA '+label+' to schedule');
+              additions.push([item,part]);
             }
-          }catch{panel.append(node('small','Reopen the marker list to retry the federal schedule controls.'))}
+            for(const [item,part] of additions)item.append(part);
+            panel.querySelector('[data-marker-error]')?.remove();
+          }catch(error){
+            if(!panel.querySelector('[data-marker-error]')){
+              const notice=node('small',error.message+' Reopen the list to retry.');
+              notice.dataset.markerError='';panel.append(notice);
+            }
+          }finally{attaching=false}
         };
-        panel.addEventListener('toggle',attach);
-        if(panel.open)attach();
+        panel.addEventListener('toggle',()=>{if(panel.open)attach()});
+        if(panel.open)queueMicrotask(attach);
       }
 
     }

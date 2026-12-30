@@ -843,7 +843,7 @@
       "scheduleExport": {
         "source": "public/js/issuer-package.js",
         "test": "pipeline/test_blocklab_catalog_parity_browser.py",
-        "scope": "Full-size inch originals only. Legend and per-row placement details stay outside DWG model space. No host INSERT or resized artwork.",
+        "scope": "Preserve full-size markers and plotted legend cells separately. Legend and per-row placement details stay outside DWG model space. No host INSERT or resized artwork.",
         "federal": {
           "callouts": 16,
           "files": 14

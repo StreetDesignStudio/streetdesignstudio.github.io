@@ -599,6 +599,16 @@ try{
   assert(!csv.includes('R1-5bL","Check drawing'));
   for(let i=0;i<2;i++)await orderPanel.locator('li button').first().click();
   assert(await orderPanel.isHidden());
+  await page.goto('https://sds.test/signs/cad/#object-markers');
+  const markerDrawer=page.locator('#object-markers');
+  assert(await markerDrawer.evaluate(el=>el.open));
+  await page.waitForSelector('#object-markers .sds-marker-choice button,#object-markers [data-marker-error]',{timeout:9000});
+  assert.equal(await markerDrawer.locator('.sds-marker-choice button').count(),16,(await markerDrawer.innerText()).slice(-168));
+  await markerDrawer.getByRole('button',{name:'Add FHWA OM4-3 · 18 × 18 in to schedule',exact:true}).click();
+  assert.match(await orderPanel.textContent(),/FHWA.*OM4-3/);
+  if(!await orderPanel.isVisible())await bar.locator('.lib-cart').dispatchEvent('click');
+  await orderPanel.locator('li button').first().click();
+  assert(await orderPanel.isHidden());
   // Header: three libraries, then tools, then search and the cart.
   await page.goto('https://sds.test/signs/');
   assert.deepEqual(await bar.locator('nav > a').evaluateAll(n=>n.map(a=>[a.textContent.trim(),a.getAttribute('href')])),
