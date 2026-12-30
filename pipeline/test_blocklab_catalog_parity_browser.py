@@ -981,6 +981,8 @@ def run(base, chrome, check_every_geometry=False):
                         audit(browser)
                     from el_prado_review import check_el_prado
                     check_el_prado(browser, base)
+                    from district_review import check_district
+                    check_district(browser)
                     check_dc_dictionary(page)
                     review_itd()
                     measure_source()
