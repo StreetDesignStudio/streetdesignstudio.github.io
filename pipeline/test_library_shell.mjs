@@ -592,6 +592,16 @@ try{
     await project.waitForSelector('.df-result[data-area=FL] a[href*="522-002"]');
     await project.getByRole('button',{name:'Clear search',exact:true}).click();
     assert.equal(await top.count(),0);
+    await project.goto('https://sds.test/engineering/?check=OR03&detail=Seattle%20RRFB');
+    await project.getByText(/No matching detail/).first().waitFor();
+    await project.getByRole('button',{name:'Search all areas'}).click();
+    await project.waitForSelector('.df-result[data-area=WA] .df-main');
+    await project.reload();
+    await project.waitForSelector('.df-result[data-area=WA] .df-main');
+    assert.equal(await project.inputValue('#detail-area'),'');
+    await project.waitForSelector('#caseid');
+    assert.equal(await project.inputValue('#state'),'OR');
+    assert.match(await project.innerText('#caseid'),/OR03/);
   }
   console.log('PASS detail finder, issuer links, keyboard, rapid input, area isolation, reset and reload at 390 and 1440 px');
   await project.goto('https://sds.test/engineering/?check=OR05&run=all');

@@ -2296,7 +2296,7 @@
     panel.open=params.has('check')||params.has('run');
     function remember(){
       const url=new URL(location.href);
-      for(const [key,value] of [['detail',q.value.trim()],['area',state.value]]){
+      for(const [key,value] of [['detail',q.value.trim()],['area',state.value||(url.searchParams.has('check')?'all':'')]]){
         if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
       }
       history.replaceState(history.state,'',url);

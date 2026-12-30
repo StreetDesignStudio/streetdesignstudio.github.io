@@ -220,6 +220,8 @@ try {
   await go('markings');
   assert.match(await builder.innerText(), /\(3\)/);
   await builder.click();
+  // The launcher count updates before the asynchronous catalog render completes.
+  await drawer.locator('.bc-items > li').nth(2).waitFor({state:'attached'});
   assert.equal(await drawer.locator('.bc-items > li').count(),3);
   const build = async folder => {
     await drawer.locator('[name=folder]').fill(folder);
