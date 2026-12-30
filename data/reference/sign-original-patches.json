@@ -2,7 +2,13 @@
   {
     "path": "engineering/index.html",
     "before": "/js/issuer-drawings.js?v=7e18943986cd",
-    "after": "/js/issuer-drawings.js?v=7535da553ff3",
+    "after": "/js/issuer-drawings.js?v=2b4043fadc93",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "href('/signs/cad/?'+params+'#pj-drawings','Compare in sign CAD')",
+    "after": "href('/signs/cad/?'+params+'#pj-drawings','Compare in sign CAD')+(row.matches.some(r=>/^Sign (drawing|specification|use|provision)$/.test(r.category))?' '+href('/signs/?'+new URLSearchParams({area:state,source:row.input})+'#project-library','Review for schedule'):'')",
     "expectedCount": 1
   }
 ]

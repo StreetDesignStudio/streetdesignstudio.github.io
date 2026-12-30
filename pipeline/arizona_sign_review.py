@@ -107,6 +107,7 @@ def probe_signcad(row):
                 info.update(sha256=sha256(raw).hexdigest(), size=len(raw), prefix=raw[:8].hex())
     except (OSError, URLError) as ex:
         info['hold'] = type(ex).__name__
+        info['status'] = getattr(ex, 'code', None)
     return info
 
 

@@ -557,6 +557,11 @@
         "scope": "Group candidate outline and paint matches after one common translation and scale. Preserve orientation, dimensions, curves and draw order. No use of identifiers to decide shape equality.",
         "remaining": "Inspect issuer artwork, symbols, legend metrics, design exceptions, dates, units, CAD and rights before sharing any block.",
         "approvedAliases": 0
+      },
+      "schedule": {
+        "source": "public/js/issuer-drawings.js",
+        "test": "pipeline/test_library_shell.mjs",
+        "review": "Exact issuer, designation, sheet, revision, size and source. Recheck before CSV. Draft requests are ineligible for geometry or DWG export."
       }
     },
     "SITE12": {

@@ -389,9 +389,121 @@
   }
   // One cart for the page: a sidebar that opens when the pointer reaches the
   // cart button or the tab on the right edge, and stays open after a click.
+  // Keep unresolved sign requests out of native legend selection and file export.
+  function issuerSchedule(dialog){
+    const key='sds-issuer-schedule-v1';
+    let entries=[],readable=true,stored='',version=0;
+    const node=(tag,label)=>{const el=document.createElement(tag);if(label)el.textContent=label;return el};
+    const button=(text,fn)=>{const b=node('button',text);b.type='button';b.onclick=fn;return b};
+    const pack=node('details'),summary=node('summary'),list=node('ol'),notice=node('div');
+    const message='Quantity schedule for review. No sign artwork or DWGs are included.';
+    const save=button('Save schedule CSV',exportRows);
+    pack.id='issuer-schedule';notice.setAttribute('role','status');
+    pack.append(summary,node('p',message),list,save,notice);
+    const body=dialog.querySelector('.cart-body');
+    if(body)body.before(pack);else dialog.append(pack);
+    const css=node('style');
+    css.textContent='#issuer-schedule{flex:none;max-height:45vh;padding:10px 15px;overflow:auto;border-bottom:1px solid #abc4bf;background:#edf7f4;color:#123937;overflow-wrap:anywhere;font:14px/1.45 Arial,sans-serif}#issuer-schedule[hidden]{display:none!important}#issuer-schedule summary{font-weight:700;cursor:pointer}#issuer-schedule :is(ol,p){margin:7px 0;padding:0}#issuer-schedule li{display:grid;gap:3px;padding:9px 0;border-top:1px solid #b5cdc6}#issuer-schedule button,#issuer-schedule input{padding:6px;border-radius:6px;background:white;color:#104943;border:1px solid #62928b;min-height:36px;font:inherit}#issuer-schedule button{cursor:pointer}#issuer-schedule button:hover{background:#00584f;color:white}#issuer-schedule input{width:78px;margin:0 8px}#issuer-schedule :focus-visible{outline:3px solid #007067;outline-offset:2px}#detail-search .df-line select{max-width:100%;min-width:0;height:37px;border-radius:6px;padding:0 5px;background:white;color:#173837;border:1px solid #799f98;font:inherit}';
+    document.head.append(css);
+    function read(){
+      try{
+        stored=localStorage.getItem(key)||'[]';
+        const rows=JSON.parse(stored);
+        if(!Array.isArray(rows)||!rows.every(x=>x?.line&&typeof x.line.code==='string'&&
+          Object.hasOwn(projectData.names,x.line.area)&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=9999))
+          throw Error('invalid stored rows');
+        entries=rows;readable=true;
+      }catch{entries=[];readable=false}
+      version++;render();
+    }
+    function update(next){
+      if(!readable)throw Error('Schedule storage unavailable. Existing data has been preserved.');
+      if((localStorage.getItem(key)||'[]')!==stored){read();throw Error('The schedule changed in another tab. Check it and retry.')}
+      const value=JSON.stringify(next);
+      localStorage.setItem(key,value);
+      entries=next;stored=value;version++;render();
+    }
+    function render(){
+      save.disabled=!entries.length;
+      pack.hidden=!entries.length&&readable;
+      summary.textContent=readable?'Issuer schedule · '+entries.length:'Schedule unavailable';
+      notice.textContent=readable?'':'Could not read your saved schedule. No changes were made.';
+      list.replaceChildren();
+      entries.forEach(({line:r,qty},i)=>{
+        const li=node('li'),controls=node('div'),field=node('input'),label=node('label','Qty ');
+        field.type='number';field.min='1';field.max='9999';field.step='1';field.value=qty;
+        field.setAttribute('aria-label','Quantity for '+r.area+' '+r.code+' '+r.size);
+        field.onchange=()=>{
+          if(!field.value||!field.checkValidity()){field.value=qty;notice.textContent='Use a whole quantity from 1 to 9999.';return}
+          try{update(entries.map((x,j)=>i===j?{line:x.line,qty:Number(field.value)}:x))}
+          catch(error){field.value=qty;notice.textContent=error.message}
+        };
+        label.append(field);
+        const remove=button('Remove',()=>{
+          try{update(entries.filter((_,j)=>i!==j))}catch(error){notice.textContent=error.message}
+        });
+        remove.setAttribute('aria-label','Remove '+r.area+' '+r.code+' '+r.size);
+        controls.append(label,remove);
+        li.append(node('strong',[r.area,r.issuer,r.code,r.size==='Check drawing'||r.size.startsWith('Row ')?r.size:r.size+' in'].join(' · ')),
+          node('span',[r.title,r.sheet,r.edition,r.page?'p. '+r.page:''].filter(Boolean).join(' · ')));
+        if(r.warning)li.append(node('small',r.warning));
+        li.append(controls);list.append(li);
+      });
+    }
+    async function exportRows(){
+      const before=version;
+      save.disabled=true;
+      try{
+        await loadDetails();
+        await window.SDSSignSchedule.verify(projectData,entries);
+        if(before!==version||(localStorage.getItem(key)||'[]')!==stored)throw Error('Schedule changed. Review it before saving.');
+        const url=URL.createObjectURL(new Blob(['\ufeff',window.SDSSignSchedule.csv(entries)],{type:'text/csv;charset=utf-8'}));
+        const a=node('a');a.href=url;a.download='SDS-issuer-schedule.csv';a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+        notice.textContent='Saved '+entries.length+' review rows. Confirm the current edition and dimensions.';
+      }catch(error){notice.textContent=error.message}
+      finally{save.disabled=!entries.length}
+    }
+    function controls(item,row,sizeFilter){
+      const api=window.SDSSignSchedule,choices=api?.options(row);
+      if(!choices)return;
+      const bar=node('div'),state=node('span');
+      bar.className='df-tools df-line';state.setAttribute('role','status');
+      function picker(values,label,preferred){
+        const select=node('select');
+        select.setAttribute('aria-label',label+' for '+row.r.code);
+        if(values.length>1)select.add(new Option('Choose '+label.toLowerCase(),''));
+        for(const v of values)select.add(new Option(v,v));
+        if(values.includes(preferred))select.value=preferred;
+        if(values.length>1)bar.append(select);
+        select.onchange=()=>{state.textContent=''};
+        return select;
+      }
+      const code=picker(choices.codes,'Code'),size=picker(choices.sizes,'Size',sizeFilter);
+      const add=button('Add to schedule',()=>{
+        try{
+          const line=api.line(row,code.value,size.value);
+          const i=entries.findIndex(entry=>JSON.stringify(entry.line)===JSON.stringify(line));
+          if(i!==-1){state.textContent='Already in cart. Change quantity there.';return}
+          update([...entries,{line,qty:1}]);pack.open=true;
+          state.textContent=line.area+' '+line.code+' added to cart.';
+        }catch(error){state.textContent=error.message}
+      });
+      if(choices.sizes.length===1&&size.value==='Check drawing')bar.append(node('small','Confirm size from drawing'));
+      if(size.value.startsWith('Row ')&&choices.sizes.length===1)bar.append(node('small',size.value));
+      bar.append(add,state);item.append(bar);
+    }
+    read();
+    if(entries.length)pack.open=true;
+    addEventListener('storage',event=>{if(!event.key||event.key===key)read()});
+    addEventListener('pageshow',event=>{if(event.persisted)read()});
+    return {controls,count:()=>entries.length};
+  }
+  let schedule;
   function cartRail(){
     const button=$('.lib-cart'),label=button.querySelector('b');
     const signDialog=$('dialog[data-cart-dialog]');
+    if(signDialog)schedule=issuerSchedule(signDialog);
     const blocks=()=>$('#block-cart'),launcher=()=>$('.bc-launch');
     const useSigns=()=>signDialog&&(path.startsWith('/signs/')||!blocks());
     const panel=()=>useSigns()?signDialog:blocks();
@@ -412,7 +524,7 @@
       let signs=0,items=0;
       try{signs=new Set(JSON.parse(localStorage.getItem('sss-sign-legends-v2')||'[]').flatMap(g=>g.records.map(r=>typeof r==='string'?r:r.id))).size;}catch{}
       try{items=(JSON.parse(localStorage.getItem('sss-block-cart-v1')||'{}').items||[]).length;}catch{}
-      const total=signs+items;
+      const total=signs+items+(schedule?.count()||0);
       for(const node of [label,tab.querySelector('b')])node.textContent=total;
       button.toggleAttribute('data-empty',!total);tab.toggleAttribute('data-empty',!total);
       const float=launcher();
@@ -2234,7 +2346,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=7535da553ff3';
+      script.src='/js/issuer-drawings.js?v=2b4043fadc93';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2462,7 +2574,7 @@
         const primary=source?link(label,source):node('strong',label);primary.className='df-main';
         item.append(meta,primary);
         if(asset){
-          const file=link('Open original '+asset.format,asset.url);
+          const file=link((asset.format==='SignCAD (SGN)'?'Try ADOT ':'Open original ')+asset.format,asset.url);
           file.className='df-original';
           file.style.cssText='justify-self:start;display:inline-block;padding:8px 12px;border-radius:7px;color:white;background:#00584f;font-weight:700';
           item.append(file);
@@ -2484,6 +2596,7 @@
           links.append(link('View sizes and revisions','/signs/cad/?'+query+'#pj-drawings'));
         }
         if(links.childElementCount)item.append(links);
+        if(signBrowse&&schedule)schedule.controls(item,hits[shown].row,sizeFilter.value);
         results.append(item);
       }
       more.hidden=shown===hits.length;

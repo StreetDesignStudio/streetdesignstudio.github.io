@@ -539,6 +539,34 @@ try{
   assert.equal(await page.locator('.pj-card').count(),10);
   await page.goto('https://sds.test/search/');
   assert.deepEqual(await bar.locator('[aria-current=page]').evaluateAll(n=>n.map(a=>a.getAttribute('aria-label'))),['Search']);
+  // A size-specific schedule stays independent of released native legend records.
+  await page.goto('https://sds.test/signs/?area=WA&source=R2-1');
+  const speedRow=page.locator('#detail-search .df-result').filter({hasText:'Speed limit sign · panel and lettering'}).first();
+  await speedRow.locator('.df-line button').click();
+  assert.match(await speedRow.innerText(),/Choose a listed code and size/);
+  await speedRow.locator('.df-line select').selectOption('36x48');
+  await speedRow.locator('.df-line button').click();
+  await speedRow.locator('.df-line button').click();
+  assert.match(await speedRow.innerText(),/Already in cart/);
+  await page.goto('https://sds.test/signs/?area=AZ&source=R1-5bR');
+  const turn=page.locator('.df-result').filter({hasText:'Stop Here For Peds'}).first();
+  await turn.locator('.df-line select').selectOption('R1-5bR');
+  await turn.locator('.df-line button').click();
+  await page.goto('https://sds.test/signs/?legend=1');
+  const orderPanel=page.locator('#issuer-schedule');
+  if(!await orderPanel.isVisible())await bar.locator('.lib-cart').dispatchEvent('click');
+  await orderPanel.waitFor();
+  assert.equal(await orderPanel.locator('li').count(),2);
+  assert.match(await orderPanel.innerText(),/36x48/);
+  assert.match(await orderPanel.innerText(),/R1-5bR/);
+  const qty=orderPanel.locator('input').first();
+  await qty.fill('3');await qty.press('Tab');
+  const [exported]=await Promise.all([page.waitForEvent('download'),orderPanel.getByText('Save schedule CSV').click()]);
+  const csv=readFileSync(await exported.path(),'utf8');
+  assert(csv.includes('"36x48","3"')&&csv.includes('"R1-5bR","Check drawing"')&&csv.includes('Signfab.pdf#page=340'));
+  assert(!csv.includes('R1-5bL","Check drawing'));
+  for(let i=0;i<2;i++)await orderPanel.locator('li button').first().click();
+  assert(await orderPanel.isHidden());
   // Header: three libraries, then tools, then search and the cart.
   await page.goto('https://sds.test/signs/');
   assert.deepEqual(await bar.locator('nav > a').evaluateAll(n=>n.map(a=>[a.textContent.trim(),a.getAttribute('href')])),
