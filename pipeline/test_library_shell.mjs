@@ -32,7 +32,7 @@ try{
   await page.route('**/*',route=>{
     if(route.request().url()===dictionary)return ddot(route);
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/fhwa-sizes.json'||url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -692,6 +692,23 @@ try{
         await project.locator('#df-baseline a[href*="Release_3-"]').waitFor();
         assert.equal(await top.count(),0);
         assert.match(await project.innerText('#df-baseline'),/R1-1 · Stop/);
+        await project.locator('.df-sizes summary').click();
+        const tables=project.locator('.df-sizes');
+        assert.match(await tables.innerText(),/5 table rows/);
+        assert.match(await tables.innerText(),/Multi-lane · 36 × 36/);
+        assert.match(await tables.innerText(),/Off roadway · 18 × 18/);
+        assert.match(await tables.innerText(),/Stop \(on Stop\/Slow Paddle\)/);
+        assert(await project.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        assert.deepEqual(await project.evaluate(async()=>{
+          const read=window.SDSFederalSizes;
+          const out=[];
+          for(const q of ['R7-21aP','W4-7','W5-2a','W5-3a'])
+            out.push((await read(q)).find(x=>x.table.startsWith('2')).values.length);
+          out.push((await read('R10-20aP')).map(x=>x.values[0][1]));
+          out.push((await read('M4-14P')).map(x=>x.page),(await read('M2-14P')).length);
+          out.push((await read('OM3-C'))[0].issued,(await read('S1-1'))[0].page);
+          return out;
+        }),[0,0,0,0,['24 x 24','24 x 18'],[5,5],0,'OM3-L,C,R',3]);
         await project.locator('.df-letters summary').click();
         const sizes=project.getByRole('combobox',{name:'Federal STOP size'});
         await sizes.waitFor();

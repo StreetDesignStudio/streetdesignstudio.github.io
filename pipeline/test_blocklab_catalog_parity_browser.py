@@ -1000,6 +1000,8 @@ def run(base, chrome, check_every_geometry=False):
                         review_public_base(browser)
                         from fhwa_letter_review import verify_letters
                         verify_letters()
+                        from fhwa_size_review import verify_sizes
+                        verify_sizes()
                         from fhwa_sign_review import review_releases
                         review_releases()
                         from fdot_review import audit
