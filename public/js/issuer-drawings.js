@@ -1145,6 +1145,32 @@
         drawing.warning='Check the 2015 revisions. '+drawing.warning;
       }
     }
+    const schoolIndex='https://drive.google.com/file/d/1zGP376Yz1-55LFCy6tn_B4gy-YGCQZSX/view?usp=sharing#page=3';
+    const revisions=[["SS5-1a","7B.15","737",530],
+      ["SS1-2","7B.23r","742",526],
+      ["SS1-3","7B.23r","742",527],
+      ["SS1-4P","7B.23r","742",528],
+      ["SS1-5P","7B.23r","742",529],
+      ["RS1-6b","7B.24","743",444],
+      ["RS1-9b","7B.26n","743a",null],
+      ["RS10-25a","7B.26n","743a",null]];
+    for(const [code,section,printed,target] of revisions){
+      const citation='Part 7 Rev. 2 · 30 Nov 2015 · contents 731b · §'+section+' · printed p. '+printed+'. ';
+      const hits=drawings.filter(r=>r.code===code);
+      if(target===null){
+        if(hits.length)throw Error('Review Utah overhead assembly '+code);
+        drawings.push({agency:'UDOT',category:'Manual index',title:'Overhead school-pedestrian assembly',code,
+          page:3,edition:'30 Nov 2015',url:schoolIndex,detail:citation+'Check both RS1-9b and RS10-25a.',
+          warning:'No exact indexed sheet. Confirm adoption and both components.'});
+      }else{
+        const [r]=hits;
+        if(hits.length!==1||r.page!==target||!r.listing.codeInText)throw Error('Check UDOT school sheet '+code);
+        r.detail=citation+(code==='RS1-6b'?'Two signs back-to-back. ':'')+r.detail;
+        r.schoolIndex=schoolIndex;
+        r.sourceLinks=[{label:'School zones · Rev. 2 index',url:schoolIndex},...r.sourceLinks||[]];
+        r.warning='School revision postdates the June 2015 incorporation cutoff. Verify adoption. '+r.warning.replace('Check the 2015 revisions. ','');
+      }
+    }
     return drawings;
   }
   async function utahDrawings(){
@@ -1925,6 +1951,7 @@
         card.append(audit);
       }
       if(r.packageUrl)card.append(' · ',link('FDOT package (ZIP)',r.packageUrl));
+      if(r.schoolIndex)card.append(' · ',link('School zones · Rev. 2 index',r.schoolIndex));
       if(r.manual)card.append(' · ',link('Utah MUTCD index',r.manual));
       if(r.chapter)card.append(' · ',link(r.agency==='ODOT'?'Dimension table':'Fabrication chapter',r.chapter));
       if(r.sourceUrl&&r.sourceUrl!==r.url)card.append(' · ',link('Parent publication',r.sourceUrl));
@@ -2103,7 +2130,7 @@
         if(!index.has(c))index.set(c,[]);
         index.get(c).push({agency:r.agency,code:r.code,title:r.title,category:r.category,
           drawingDate:r.drawingDate,panelScaleApprox:r.panelScaleApprox,changeDate:r.changeDate,previousCode:r.previousCode,superseded:r.superseded,sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,schedule:r.schedule,
-          archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
+          archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,schoolIndex:r.schoolIndex,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
       }
     }
     const offline=area==='DC'&&!records.some(r=>r.liveOnly);

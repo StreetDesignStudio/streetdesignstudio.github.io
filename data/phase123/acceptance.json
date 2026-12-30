@@ -184,10 +184,10 @@
             }
           },
           "UT": {
-            "rows": 601,
-            "primaryUrls": 570,
+            "rows": 603,
+            "primaryUrls": 571,
             "missing": 0,
-            "warnings": 559,
+            "warnings": 561,
             "plans": 0,
             "signs": 555,
             "query": "bus stops",
@@ -1224,6 +1224,66 @@
             444
           ]
         ],
+        "rev2": {
+          "url": "https://drive.google.com/file/d/1zGP376Yz1-55LFCy6tn_B4gy-YGCQZSX/view?usp=sharing#page=3",
+          "date": "2015-11-30",
+          "columns": [
+            "code",
+            "section",
+            "printedPage",
+            "supplementPage"
+          ],
+          "rows": [
+            [
+              "SS5-1a",
+              "7B.15",
+              "737",
+              530
+            ],
+            [
+              "SS1-2",
+              "7B.23r",
+              "742",
+              526
+            ],
+            [
+              "SS1-3",
+              "7B.23r",
+              "742",
+              527
+            ],
+            [
+              "SS1-4P",
+              "7B.23r",
+              "742",
+              528
+            ],
+            [
+              "SS1-5P",
+              "7B.23r",
+              "742",
+              529
+            ],
+            [
+              "RS1-6b",
+              "7B.24",
+              "743",
+              444
+            ],
+            [
+              "RS1-9b",
+              "7B.26n",
+              "743a",
+              null
+            ],
+            [
+              "RS10-25a",
+              "7B.26n",
+              "743a",
+              null
+            ]
+          ]
+        },
         "remaining": "Confirm revised section through June 2015 and any later amendments. Missing sheets remain unresolved."
       }
     },

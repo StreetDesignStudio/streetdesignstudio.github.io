@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=0aac207b8eed"></script>
+<script src="/js/issuer-drawings.js?v=e771ef14cf84"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -210,11 +210,11 @@ async function evaluateCriterion(id){
   if(s==='UT'){
    const face=issuer.matches.find(r=>r.page===444);
    const [missing]=await window.SDSIssuerLookup(s,['DS6-7P'],library);
-   ok(face?.code==='RS1-6b'&&face.listing.codeInText&&face.manual.endsWith('#page=24')&&
+   ok(face?.code==='RS1-6b'&&face.listing.codeInText&&face.manual.endsWith('#page=24')&&face.schoolIndex.endsWith('#page=3')&&face.detail.includes('printed p. 743.')&&
       face.detail.includes('7B.24n')&&face.detail.includes('two signs back-to-back')&&
       missing.matches.length===1&&missing.matches[0].category==='Manual index'&&!missing.exportApproved&&!issuer.exportApproved,
       'Verify the school assembly and missing P suffix');
-   note({singleSign:face.source,assemblyIndex:face.manual,missing:missing.matches,remaining:'Read the revised section and check the applicable edition before selecting artwork.'});
+   note({singleSign:face.source,assemblyIndex:face.manual,schoolRevision:face.schoolIndex,missing:missing.matches,remaining:'Read the revised section and check the applicable edition before selecting artwork.'});
   }
   if(s==='DC'){
    const [stop]=await window.SDSIssuerLookup(s,['R1-1'],library);
@@ -376,7 +376,7 @@ function drawings(){
 }
 
 const signData=()=>catalog??=get('/data/sign-block-options.json').catch(e=>{catalog=null;throw e});
-const signNote={UT:'RS1-6b is a single school crossing sign. The 2011 manual index describes a pair. Verify the revised section and the installation before use.',TX:'Dallas D3-1 · Dec 2025 example · 9 in blank, 9.30 in bleed. Never use bleed as fabrication height.',FL:'Tampa El Prado · stations 522+40 to 528+00 · R1-1 30 × 30 in. FDOT 700-010 is a support, not a panel specification.',DC:'Look for a route or operator on the Metrobus flag. DDOT R1-1 tells drivers to stop. Compare the two sources below.',WA:'Compare WSDOT and federal faces before use.',OR:'Verify ODOT supplement and code suffix. Retain unsupported variants as unresolved.'};
+const signNote={UT:'RS1-6b is a single school crossing sign. Both indexes describe a pair. Verify adoption of the November 2015 revision.',TX:'Dallas D3-1 · Dec 2025 example · 9 in blank, 9.30 in bleed. Never use bleed as fabrication height.',FL:'Tampa El Prado · stations 522+40 to 528+00 · R1-1 30 × 30 in. FDOT 700-010 is a support, not a panel specification.',DC:'Look for a route or operator on the Metrobus flag. DDOT R1-1 tells drivers to stop. Compare the two sources below.',WA:'Compare WSDOT and federal faces before use.',OR:'Verify ODOT supplement and code suffix. Retain unsupported variants as unresolved.'};
 function signs(){
  $('stage').innerHTML='<p>'+esc(signNote[state]||'Use the original catalog drawing for each exact code, size and hand.')+'</p><p class="warn">Start with the issuer drawing. Check size, direction and edition before selecting a sign. CAD files remain on hold until the artwork, rights and native drawing pass review.</p>'+
  '<div class="row"><label>Plan PDF · read on this device<input type="file" id="planFile" accept=".pdf,application/pdf"></label>'+field('planPage','Page · blank for all')+btn('readPlan','Read PDF callouts')+'</div><p id="planStatus" role="status">Reading a PDF replaces the text below. Check symbols, sizes and scanned sheets visually.</p><label>Paste sign codes or plan notes. Separate callouts with commas, semicolons or new lines.<textarea id="plan" rows="4" spellcheck="false">'+esc(state==='DC'?'WMATA stop flag, R1-1':issuerSamples[state])+'</textarea></label>'+
@@ -419,6 +419,7 @@ function signs(){
       (row.sizeReview?'<p class="warn">'+esc(row.sizeReview)+'</p>':'')+
       row.matches.map(r=>'<p>'+esc([r.agency,r.category,r.code,r.title,r.edition,r.page?'p. '+r.page:'',r.detail,r.sizes?.length?'Sizes · '+r.sizes.join(' / '):'',r.warning].filter(Boolean).join(' · '))+
       (r.source&&/^https:\/\/|^\/(?!\/)/.test(r.source)?' '+href(r.source,'Issuer source'):'')+
+      (r.schoolIndex?' '+href(r.schoolIndex,'School zones · Rev. 2 index'):'')+
       (r.manual?' '+href(r.manual,'Utah MUTCD index'):'')+
       (r.original&&/^https:\/\//.test(r.original)?' '+href(r.original,'Original CAD source'):'')+'</p>').join('')+
       (row.matches.some(r=>r.category!=='Operator guidance'&&r.category!=='Manual index')?href('/signs/cad/?'+params+'#pj-drawings','Compare in sign CAD'):'')+'</div>';

@@ -832,6 +832,12 @@ try{
   assert.equal(await project.locator('#issuerMatches a[href$="#page=14"]').count(),3);
   assert.equal(await project.locator('#issuerMatches a[href*="/signs/cad/"]').count(),0);
   assert.equal(await project.locator('#issuerMatches a[href$="#page=59"]').count(),0);
+  await project.fill('#plan','SS1-4P, SS1-5P, RS1-9b, RS10-25a');
+  await project.click('#resolveIssuer');
+  await project.locator('#issuerMatches a[href$="#page=529"]').first().waitFor();
+  assert.equal(await project.locator('#issuerMatches a[href$="#page=3"]').count(),4);
+  assert.equal(await project.locator('#issuerMatches a[href*="/signs/cad/"]').count(),2);
+  assert.match(await project.innerText('#issuerMatches'),/743a/);
   await project.fill('#plan','2 EA MS1-5-12b | DS10-6');
   await project.click('#resolveIssuer');
   await project.locator('#issuerMatches a[href$="#page=322"]').first().waitFor();

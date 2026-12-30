@@ -8,6 +8,7 @@ def check_utah_originals(browser):
     import pymupdf
     for label, document in [
         ('manual', '1JyNnvMXo5LgvhvSltSOh5miCxD84PSdJ'),
+        ('school', '1zGP376Yz1-55LFCy6tn_B4gy-YGCQZSX'),
         ('supplement', '1Ihdf08aQYNCpvmJ05hPJ1Rj-9wo5JHaQ'),
     ]:
         context = browser.new_context(accept_downloads=False)
@@ -25,11 +26,11 @@ def check_utah_originals(browser):
             context.close()
         with pymupdf.open(stream=raw, filetype='pdf') as pdf:
             print('UTAH_PDF', label, len(pdf), hashlib.sha256(raw).hexdigest())
-            if label == 'manual':
-                assert len(pdf) == 986
+            if label in ('manual', 'school'):
+                assert len(pdf) == (986 if label == 'manual' else 114)
                 for i, page in enumerate(pdf, 1):
                     text = ' '.join(page.get_text().split())
-                    for match in re.finditer(r'\b(?:RS1-6b|SS1-[23]|DS6-7P|DS5-1[ab]|DS5-2a)\b', text, re.I):
+                    for match in re.finditer(r'\b(?:RS1-6b|SS1-[2345]P?|RS1-9b|RS10-25a|DS6-7P|DS5-1[ab]|DS5-2a)\b', text, re.I):
                         print('UTAH_SECTION', i, match.group(), 'pair' if 'back-to-back' in text else '')
             else:
                 assert len(pdf) == 587
