@@ -330,6 +330,30 @@
           "nativeApprovals": 0,
           "approvedAliases": 0
         }
+      },
+      "minimumSizes": {
+        "source": "public/js/fhwa-sizes.json",
+        "test": "pipeline/fhwa_size_review.py",
+        "edition": "MUTCD 11th Edition with Revision 1, December 2025",
+        "rows": 788,
+        "tables": [
+          "2B-1 · Regulatory",
+          "2C-1 · Warning",
+          "2D-1 · Conventional road guide",
+          "6G-1 · Temporary traffic control · regulatory",
+          "6H-1 · Temporary traffic control · warning",
+          "6I-1 · Temporary traffic control · guide",
+          "7B-1 · School area",
+          "8B-1 · Grade crossing minimum",
+          "9A-1 · Bicycle facility minimum"
+        ],
+        "incomplete": [
+          "R7-21aP",
+          "W4-7",
+          "W5-2a",
+          "W5-3a"
+        ],
+        "remaining": "Check ambiguous column positions on the original pages. Reconcile additional tables, local exceptions, adoption dates, historical sheets and production files."
       }
     },
     "SITE11": {

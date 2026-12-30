@@ -2233,7 +2233,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=e981c17eb050';
+      script.src='/js/issuer-drawings.js?v=0168be22351f';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2267,6 +2267,24 @@
     more.type='button';more.hidden=true;
     const baseline=node('div');baseline.id='df-baseline';baseline.setAttribute('aria-live','polite');
     box.append(tools,status,actions,baseline,results,more);host.after(box);
+    function showSizes(rows){
+      if(!rows.length)return;
+      const group=node('details');group.className='df-sizes';
+      group.append(node('summary','Federal sizes in inches · '+rows.length+' table '+(rows.length===1?'row':'rows')));
+      group.append(node('p','MUTCD 11th Edition, Revision 1 · December 2025. Check the application and notes. A dash means no size listed in that cell.'));
+      for(const r of rows){
+        const entry=node('div');entry.style.padding='8px 0';
+        entry.append(node('strong',r.issued+' · '+r.title),node('div',r.table+' · § '+r.section));
+        for(const [column,cell] of r.values)
+          entry.append(node('div',column+' · '+cell.replaceAll(' x ',' × ')));
+        if(r.note)entry.append(node('div',r.note));
+        const links=node('div');links.className='df-tools';
+        links.append(link('Table p. '+r.number,r.source));
+        if(r.notesPage!==r.source)links.append(link('Table notes',r.notesPage));
+        entry.append(links);group.append(entry);
+      }
+      baseline.append(group);
+    }
     function letteringCheck(item){
       const panel=node('details');
       panel.className='df-letters';panel.append(node('summary','Check STOP sizes and lettering'));
@@ -2366,11 +2384,12 @@
         baseline.textContent='Checking FHWA releases…';
         try{
           await loadDetails();
-          const rows=await window.SDSFederalSigns(term);
+          const [rows,tableRows]=await Promise.all([window.SDSFederalSigns(term),window.SDSFederalSizes(term).catch(()=>null)]);
           if(id!==epoch)return;
           baseline.replaceChildren(node('strong','Federal signs · separate from local results'));
           baseline.append(node('div',rows.length?rows.length+' FHWA release entries. Check local exceptions and effective dates.':'No match in these release tables. Check the earlier editions, supplements and local exceptions.'));
           baseline.append(link('FHWA edition guide','https://mutcd.fhwa.dot.gov/kno-shs_2024.htm'));
+          if(tableRows)showSizes(tableRows);else baseline.append(node('div','Size tables unavailable. Check the MUTCD original.'));
           let count=0;
           const next=node('button','More federal signs');next.type='button';
           const draw=()=>{
