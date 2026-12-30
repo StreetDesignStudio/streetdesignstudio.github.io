@@ -48,7 +48,11 @@ const $=id=>document.getElementById(id),v=id=>$(id)?.value.trim()||'',num=id=>v(
 const ops=a=>a.map(x=>{let [key,t]=Array.isArray(x)?x:[x,x];return '<option value="'+esc(key)+'">'+esc(t)+'</option>'}).join('');
 const sel=(id,label,a)=>'<label>'+label+'<select id="'+id+'">'+ops(a)+'</select></label>';
 const input=(id,label,value='',type='text')=>'<label>'+label+'<input type="'+type+'" id="'+id+'" step="any" value="'+esc(value)+'"></label>';
-const field=(id,label,n='')=>input(id,label,n,'number'),btn=(id,t)=>'<button id="'+id+'">'+t+'</button>',row=(...a)=>'<div class="row">'+a.join('')+'</div>',href=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>';
+const field=(id,label,n='')=>input(id,label,n,'number'),btn=(id,t)=>'<button id="'+id+'">'+t+'</button>',row=(...a)=>'<div class="row">'+a.join('')+'</div>',href=(u,t,newTab=true)=>{
+ const anchor=document.createElement('a');anchor.href=u;anchor.textContent=t;
+ if(newTab){anchor.target='_blank';anchor.rel='noopener noreferrer'}
+ return anchor.outerHTML
+};
 const ok=(cond,msg)=>{if(!cond)throw Error(msg)},fmt=n=>Math.round(n*10000)/10000;
 const hash=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
 const get=async url=>{let r=await fetch(url);ok(r.ok,'Could not retrieve '+url);return r.json()};
@@ -245,7 +249,7 @@ async function reviewAll(){
 
 function init(){
  $('state').innerHTML=ops(Object.entries(names));$('filter').oninput=directory;
- $('matrix').innerHTML='<table><thead><tr><th>Area</th>'+tasks.map((t,i)=>'<th>'+(i+1)+' · '+t+'</th>').join('')+'</tr></thead><tbody>'+Object.keys(names).map(s=>'<tr><th>'+s+'</th>'+tasks.map((t,i)=>{let id=s+'0'+(i+1);return '<td><a href="'+urlFor(id)+'">'+id+'</a></td>'}).join('')+'</tr>').join('')+'</tbody></table>';
+ $('matrix').innerHTML='<table><thead><tr><th>Area</th>'+tasks.map((t,i)=>'<th>'+(i+1)+' · '+t+'</th>').join('')+'</tr></thead><tbody>'+Object.keys(names).map(s=>'<tr><th>'+s+'</th>'+tasks.map((t,i)=>{let id=s+'0'+(i+1);return '<td>'+href(urlFor(id),id,false)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';
  $('all').onclick=()=>{$('matrix').hidden=!$('matrix').hidden};
  $('state').onchange=()=>choose(v('state'),task);$('city').onchange=()=>choose(state,task,v('city'));
  $('issuer').onchange=()=>render();$('date').onchange=()=>render();$('date').oninput=()=>{invalidate();$('manual')?.replaceChildren();$('books')?.replaceChildren()};

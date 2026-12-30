@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "ec8d0419f1f2f07a81c5b21501bf37e2f59df3c9",
-  "purpose": "Block sign exports with companion or decoded file violations and verify rejection of mixed packages.",
+  "purpose": "Block sign exports with identified drawing violations and verify all generated project links.",
   "operations": [
     {
       "type": "copy_public",
@@ -30,16 +30,24 @@
     },
     "data/reference/blocklab-hold-patches.json": {
       "before": null,
-      "after": "b7a2a79bd69de053b3a377ac8a77d360c895eb126ea177133138fbba59df23ff"
+      "after": "6fb0751bb864278c6c71b608eac0771e6df018a57c86b86e8ad96eb7d7eeef00"
     },
     "data/phase123/acceptance.json": {
       "before": "046f723fd0ce5ab1ec6cfc447ce3d254571335ab46b0947e87850e07c68cb6d9",
       "after": "a7dfc85ef30ad4647c85147a2343d8f61ba19a70336afc5a9c177f47bfdd4dab"
+    },
+    "public/engineering/index.html": {
+      "before": "c626d3022b524b071e856ede18d83457bff33632e0fea66ffcfe8c7663bfa677",
+      "after": "af0bdcfe6a5c41c981ef51261e9a7bc4eb439f172e9a7171971f064b820da0ed"
+    },
+    "pipeline/test_library_shell.mjs": {
+      "before": "b4dff7a6376d6239226c9fd4bb568d8b9c2d320b1ff5a5f44fdd75ae5f8b1a62",
+      "after": "9aa8d1236dd54c04371aa5b423b89996edacf8ccb48fb4c36e3ee2be6b0ff72e"
     },
     "data/reference/targeted-release.json": {
       "before": "77354e5a2410fd0c545867419a5102d86bfc8f2d78d0770a9fd2ef03d64fa27b",
       "after": "$manifest"
     }
   },
-  "checksum": "94bbf1844cab28532dc84b0b273962c11b77db29027d22236ce64a7a2efcb9b9"
+  "checksum": "f842862639f64f2f088b2be2028518db911324c11eb635758b632b5b31f97b3e"
 }
