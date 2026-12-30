@@ -260,6 +260,9 @@ def compare_stripes():
                         else:
                             assert abs(c+d+2*e+f-height) < .003
                         print('OM3_PITCH', code, width, height, round(pitch, 6), 'CAD held')
+                    from stripe_review import source_screen
+                    for row in rows:
+                        source_screen(page, code, tuple(map(float, row)))
                     for path in page.get_drawings():
                         rect, fill = path['rect'], path.get('fill')
                         if not fill or min(rect.width, rect.height) < 10 or rect.y1 > 650:

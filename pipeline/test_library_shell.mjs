@@ -942,6 +942,8 @@ try{
           const result=project.locator('.df-federal').filter({hasText:'OM3-'+hand});
           await result.locator('a[href$="#page='+pdf+'"]').waitFor();
           assert.equal(await result.locator('a[href$="#page='+guide+'"]').count(),1);
+          assert.match(await result.innerText(),/6 × 18 in · 1\.601 in black stripe · 1\.5 in gap · 1 in corner radius/);
+          assert.match(await result.innerText(),/12 × 36 in · 3\.202 in black stripe · 3 in gap · 1\.5 in corner radius/);
           await result.locator('summary').click();
           const lines=result.locator('tbody tr');
           assert.equal(await lines.count(),2);
