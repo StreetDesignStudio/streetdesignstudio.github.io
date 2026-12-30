@@ -569,6 +569,23 @@
         "source": "data/phase123/drawing-review.md",
         "test": "pipeline/test_phase123.cjs",
         "scope": "Per-face text, series, resolved font digest, entity handles and definition count. No native evidence accepted."
+      },
+      "letterReview": {
+        "source": "https://mutcd.fhwa.dot.gov/shse/alphabets.pdf",
+        "spacingPages": [
+          6,
+          12,
+          19,
+          27,
+          35,
+          44
+        ],
+        "characters": 372,
+        "baseInches": 4,
+        "layout": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=1",
+        "dimensionDefinitions": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B2-Regulatory_Signs_Dimension_Descriptions.pdf#page=2",
+        "case": "R1-1, Series C, 40 percent spacing reduction. Compare measured word width with twice dimension F.",
+        "remaining": "Validate licensed font bytes and native MTEXT metrics, placement and plots for each actual drawing."
       }
     },
     "SITE14": {

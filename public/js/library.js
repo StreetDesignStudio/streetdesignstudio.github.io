@@ -2233,7 +2233,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=43fd15a852b7';
+      script.src='/js/issuer-drawings.js?v=e981c17eb050';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2267,6 +2267,46 @@
     more.type='button';more.hidden=true;
     const baseline=node('div');baseline.id='df-baseline';baseline.setAttribute('aria-live','polite');
     box.append(tools,status,actions,baseline,results,more);host.after(box);
+    function letteringCheck(item){
+      const panel=node('details');
+      panel.className='df-letters';panel.append(node('summary','Check STOP sizes and lettering'));
+      const area=node('div');area.setAttribute('aria-live','polite');
+      panel.append(area);item.append(panel);
+      panel.ontoggle=async()=>{
+        if(!panel.open||area.childElementCount)return;
+        area.textContent='Checking FHWA dimensions…';
+        try{
+          const rows=await window.SDSStopDimensions();
+          const picker=node('select');picker.setAttribute('aria-label','Federal STOP size');
+          for(const row of rows)picker.add(new Option(row.side+' × '+row.side+' in',String(row.side)));
+          picker.value='30';
+          const output=node('div');
+          const describe=()=>{
+            const {border,margin,cap,offset,half,edge,measures,dimensions}=rows[picker.selectedIndex];
+            const inches=x=>Number(x.toFixed(4))+' in';
+            output.replaceChildren(
+              node('p','Border '+inches(border)+' · edge '+inches(edge)+' · top and bottom clearance '+inches(margin)+'.'),
+              node('p','Series C · cap height '+inches(cap)+' · top of word '+inches(offset)+' above center. Reduce spacing by 40%.'),
+              node('strong','Word width '+inches(measures.width)+' · '+inches(half)+' each side of center')
+            );
+            const table=node('table');table.style.cssText='width:100%;font-size:14px;text-align:left';
+            const header=table.createTHead().insertRow();
+            for(const label of ['Letter','Left edge','Width','Gap before'])header.append(node('th',label));
+            const body=table.createTBody();
+            for(const letter of measures.glyphs){
+              const row=body.insertRow();
+              for(const value of [letter.character,...[letter.x,letter.width,letter.gap].map(x=>String(+x.toFixed(4)))])
+                row.insertCell().textContent=value;
+            }
+            const sources=node('div');sources.className='df-tools';
+            sources.append(link('Series C spacing table',measures.source),link('A–G definitions',dimensions));
+            output.append(node('div','Inches from the start of the word'),table,sources,
+              node('p','These are federal dimensions. Confirm the local size, sign font and plotted output separately.'));
+          };
+          picker.onchange=describe;area.replaceChildren(picker,output);describe();
+        }catch{area.textContent='Lettering data unavailable. Close and reopen to retry.'}
+      };
+    }
     let epoch=0,timer,hits=[],shown=0;
     function button(parent,label,fn){
       const b=node('button',label);b.type='button';b.onclick=fn;parent.append(b);return b;
@@ -2339,6 +2379,7 @@
               const r=rows[count],item=node('div');item.className='df-federal';item.style.padding='10px 0';
               item.append(node('strong',r.code+' · '+r.title));
               item.append(node('div',[r.group,r.notes,r.date?'Issued '+r.date:''].filter(Boolean).join(' · ')));
+              if(r.code==='R1-1'&&!r.discontinued)letteringCheck(item);
               if(r.dimensionGuide)item.append(link('Dimension definitions',r.dimensionGuide));
               if(r.callout)item.append(node('div',r.callout));
               if(r.pdf){
