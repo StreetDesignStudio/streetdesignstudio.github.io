@@ -538,6 +538,16 @@ try{
     assert.equal(new URL(page.url()).searchParams.has('drawingCode'),false);
     assert.doesNotMatch(await resultText(),/Issuer SignCAD/);
   }
+  await page.goto('https://sds.test/cad/?area=CO');
+  await page.locator('#pj-find').fill('R2-6qP_CO');
+  await page.locator('#issuer-signs').click();
+  await page.waitForSelector('#detail-search .df-result[data-area=CO]');
+  assert.equal(await page.inputValue('#pj-state'),'CO');
+  assert.equal(await page.inputValue('#pj-find'),'R2-6qP_CO');
+  const plaque=page.locator('#detail-search .df-result').first();
+  assert.match(await plaque.innerText(),/Hold 24x86/);
+  assert.equal(await plaque.locator('a[href*="colorado-supplement-mutcd_final"]').count(),1);
+  assert.equal(await plaque.locator('option[value="24x86"]').count(),0);
   await page.goto('https://sds.test/cad/?area=CA');
   await page.route('**/js/west-index.json*',route=>route.fulfill({body:'[]',contentType:'application/json'}));
   await drawings.locator('summary').first().click();
@@ -588,10 +598,15 @@ try{
     assert.equal(await page.locator('#pj-state').inputValue(),code);
     assert.equal(await page.locator('#pj-areas [aria-current=true]').count(),1);
     assert.equal(await page.locator('#detail-search .df-result:not([data-area='+code+'])').count(),0);
+    assert.equal(await page.locator('#pj-jump').getByText(/ownership/i).count(),0);
+    assert.equal(await page.locator('#detail-search [data-format][aria-pressed=true]:not([data-format=""])').count(),0);
     const format=page.locator('#detail-search [data-filter=file]');
     const label=({AZ:'SignCAD (SGN)',WA:'DWG',FL:'FDOT package (ZIP)'})[code];
     if(label){
-      await format.selectOption(label);
+      const quick=page.locator('#detail-search button[data-format="'+label+'"]');
+      await quick.click();
+      assert.equal(await quick.getAttribute('aria-pressed'),'true');
+      assert.equal(await format.inputValue(),label);
       const direct=page.locator('#detail-search .df-result .df-original');
       assert.equal(await direct.count(),10);
       assert((await direct.first().innerText()).includes(label));
@@ -798,11 +813,32 @@ try{
   await project.goto('https://sds.test/engineering/');
   await project.addScriptTag({content:readFileSync('public/js/issuer-drawings.js','utf8')
     .replace('  window.SDSFindDetails=', '  window.auditFinder={detailSet,detailMatches,printedKey};window.SDSFindDetails=')});
-  const counts=await project.evaluate(async data=>{
+  const suggestions=JSON.parse(source.split('const localSigns=')[1].split(';')[0]);
+  const counts=await project.evaluate(async ({data,suggestions})=>{
     const {detailSet,detailMatches,printedKey}=window.auditFinder;
+    const lookup=(area,query)=>window.SDSFindDetails(data,area,query,true);
+    const schedule=window.SDSSignSchedule;
+    const panel=(await lookup('CO','R2-6qP_CO')).hits[0].row;
+    if(schedule.options(panel).sizes.join()!=='24x36,36x48,48x60')throw Error('Colorado size hold');
+    const plans=await window.SDSIssuerLookup('CO',['R2-6qP_CO 24×86','R2-6qP_CO 24x36'],data,true);
+    if(!plans[0].sizeReview.includes('conflicting issuer sizes')||!plans[1].sizeReview.includes('listed size found'))throw Error('Colorado plan sizes');
+    for(const [key,page,n] of [['Table 2',5,12],['Diagram 2',8,4],['Diagram 3',9,3],['Diagram 4',10,2],['Diagram 5',11,4]]){
+      const row=(await lookup('CO',key)).hits[0].row;
+      if(row.r.page!==page||row.r.schedule.tables[0].values.length!==n||schedule.options(row))throw Error('Colorado '+key);
+    }
+    for(const code of ['W7-4DP','W7-4EP','W7-4FP']){
+      const row=(await lookup('WA',code)).hits[0].row;
+      if(!row.source.endsWith('#page=665')||!schedule.options(row).codes.includes(code))throw Error(code);
+    }
+    const guard=(await lookup('WA','stop at scales')).hits[0].row;
+    if(guard.r.code!=='R13-201'||schedule.options(guard).sizes[0]!=='Check drawing')throw Error('Ambiguous letter key');
     const totals={areas:0,codes:0,collisions:0,sheets:0};
     for(const area of Object.keys(data.names)){
       const rows=await detailSet(area,data), groups=new Map();
+      const signRows=(await lookup(area,'')).hits.map(hit=>hit.row);
+      for(const term of suggestions[area]||['Stop','Yield','Speed limit','Parking','School','Bicycle']){
+        if(!detailMatches(signRows,term).length)throw Error(area+' empty sign suggestion '+term);
+      }
       totals.areas++;
       for(const row of rows){
         for(const [i,code] of row.codes.entries()){
@@ -830,7 +866,7 @@ try{
       }
     }
     return totals;
-  },register);
+  },{data:register,suggestions});
   assert.equal(counts.areas,10);
   assert(counts.codes>12000&&counts.sheets>=2100&&counts.collisions>=80);
   console.log('DETAIL_MATCH_AUDIT',counts);

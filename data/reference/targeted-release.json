@@ -1,59 +1,58 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "a1809f6d5fcdaf84ee8cfc819b6f18f6d8f7ae0d",
-  "purpose": "Restore ADOT guide files, marker drawings and shared designations from the eight original tables.",
+  "baseline_commit": "dbb56f91eb0e1657bb1c77cbff625760e3d4713a",
+  "purpose": "Simplify sign search and file selection, check Washington dimension rows and isolate a Colorado size conflict.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/issuer-sheets.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/arizona-shared-patches.json"
+      "source": "data/reference/issuer-layout-patches.json"
     }
   ],
   "changes": {
-    "public/js/issuer-sheets.json": {
-      "before": "87146a237973b213cb7d86435758f9a20237c390d994c6c4f81ed3f7450f9dcf",
-      "after": "3228b5b120a19d650ce702e14d5982b8c9e552be72fb47a1174ceb18af1c8f45"
-    },
     "public/js/issuer-drawings.js": {
-      "before": "2b4043fadc93800f92bde70f1bbc8e09ef4407a81eb552199c8dee9d66b31bc6",
-      "after": "e22f4187e44c1f2b3db6eb5a283cb9b326840a37da75ad263326bfdefbf84f83"
+      "before": "e22f4187e44c1f2b3db6eb5a283cb9b326840a37da75ad263326bfdefbf84f83",
+      "after": "f8ca9337cd098dc77c7678873ef182b02bd14a35ce94483e9f5dfd3a3615bb5a"
     },
     "public/js/library.js": {
-      "before": "5b8b6fb81cb7795a2d66af12dbcb765f2e7d148aede83347fe08e3f935e1dab6",
-      "after": "60156402306e0a283f82aded6fd5210a7f3f3daebb3d4b227a27d8a0f01c4f60"
+      "before": "60156402306e0a283f82aded6fd5210a7f3f3daebb3d4b227a27d8a0f01c4f60",
+      "after": "39a5130322708f262fa97980da60d6ef5a0da996597e2a0aaf591ad54372a3ae"
     },
     "public/engineering/index.html": {
-      "before": "9c06b2903215d13032f053ec865815303265d6aa4a01fac7d264855e15c695de",
-      "after": "774b225a8edccd9c4e525f2a47a072bbe2f48dcf7d13e84ce096c854dd3f5076"
+      "before": "774b225a8edccd9c4e525f2a47a072bbe2f48dcf7d13e84ce096c854dd3f5076",
+      "after": "9de4089d76d5b105d7f01f168f1ce70faf4e52bff058d4a0ef141c226c6d8b4e"
     },
-    "data/reference/arizona-shared-patches.json": {
+    "data/reference/issuer-layout-patches.json": {
       "before": null,
-      "after": "9ce18b4b6f91a0e93917cb22f6a03bc0dc98d0a243d709ef0ba4e52aea6dc7f1"
+      "after": "98bd38d71b5c8207d43dee69d5c004e7feb6936c290b858cc7f8f7ef031cabf8"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "dba82689640d5fb3eea584bec0fa643afef54ac4109421e324c1c66bdef316c5",
-      "after": "087fa7d4833afc1bd96debe58dd33ad933368d861c448b7db70bca298c280496"
+      "before": "087fa7d4833afc1bd96debe58dd33ad933368d861c448b7db70bca298c280496",
+      "after": "e7a24ef3d5122ffa22b4e645377d443287ac71b9740d8060e1078989b10eb212"
     },
-    "pipeline/arizona_sign_review.py": {
-      "before": "147b3933fe55102111e5f4a0c1c17925cf35f89ae9c9c6f03929ce2b5269e6fc",
-      "after": "faa2ee74dec10079e35d84c167b318249d8ed4aa48de619c97e0279659fb5a4c"
+    "pipeline/colorado_sign_review.py": {
+      "before": "475891207d782c5ffa980de6730ef974f699b7aa4b5336d8aaaa54cbf243c1c8",
+      "after": "89113c917b12eeb37a20244ffd80d3b125bdbab213d0cc6162dc016c93e21040"
+    },
+    "pipeline/washington_sign_review.py": {
+      "before": "a122746fc811edbcb4ee409275914b5382d5264a054fa652e815bb9f9f0a7bf9",
+      "after": "723526bc431c409ad0fe3f6f570b3cb1f556f665fff381fe0182819adef70783"
     },
     "data/phase123/acceptance.json": {
-      "before": "23122de0fe6cd07ea98a28013ffdd9e935ea65089c98c86a34a8639702f7f8a0",
-      "after": "3bffa7999f32143271159cab7f262d8fa59a808ecdb7c22463c199cb6e8045ca"
+      "before": "3bffa7999f32143271159cab7f262d8fa59a808ecdb7c22463c199cb6e8045ca",
+      "after": "f6bb564a2ac868365972cc731c4be433ee3739bebdfc58c4b3958b7fe7c24c8b"
     },
     "data/reference/targeted-release.json": {
-      "before": "74692d71ed0474c73f50d591b16ee046778c26476f364af08a55a49ce843d5db",
+      "before": "cc7c97fce82ff99b460d1807fabf18ea2bdc2cc6855b8ed007de4278cfc55f67",
       "after": "$manifest"
     }
   },
-  "checksum": "b90ad4782adf1416543349f15f6b4337f241a9b113f763534edac733b4ba4c30"
+  "checksum": "b0845a55ec1e4b9ca952410da68d8e1313284a6b9421600890af14cfdfbd43e4"
 }
