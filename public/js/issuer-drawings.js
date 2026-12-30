@@ -1087,10 +1087,7 @@
         edition:date?'Posted '+date:'Redirect · check issuer instructions',
         detail:'MOAS · '+group.category,sourceUrl:group.sourceUrl,url:pdf||group.sourceUrl
       }))));
-      if(area==='ID')return local.concat(itd.rows.map(([code,title,page])=>({
-        agency:'ITD',category:code.startsWith('A-')?'Standard plan':'Sign drawing',code,title,
-        edition:'April 2020 · check subsequent revisions',detail:'Sign supplement · contents '+page,url:itd.url
-      })));
+      if(area==='ID')return local.concat(itdDetails(itd));
       if(area!=='TX')return local;
       // TxDOT SHSD section 10. Sheet numbers and PDF pages differ by three.
       const markers=texas.rows.filter(r=>r[2].startsWith('10-')).map(([code,title,sheet])=>{
@@ -1229,11 +1226,91 @@
     "DDOT cites 18 DCMR §2100. The standards index lists 2023. Confirm the controlling edition, amendments and effective date. Keep operator signs separate."
   ]
 };
+  // ITD April 2020 SHSM supplement. Keep examples distinct from standard signs.
+  // Contents order excluding the blank verso. PDF pages include that leaf.
+  const itdPages={
+    4:["R2-201P","R2-501P"],
+    5:["R3-6 (Mod.)","R4-101"],
+    6:["R5-11"],
+    7:["R8 Series"],
+    9:["R12-501"],
+    10:["R13-101"],
+    11:["R16-201"],
+    12:["W8-701","W8-702"],
+    13:["W8-703"],
+    14:["W8-801","W8-1301"],
+    15:["W8-1401","W8-1402"],
+    16:["W8-1403","W8-1404"],
+    17:["W8-2101","W8-2201"],
+    18:["W13-100"],
+    19:["W16-8P"],
+    20:["W16-8aP"],
+    21:["W16-901P"],
+    22:["G20-401"],
+    23:["M1-5"],
+    24:["D1-101"],
+    25:["D5-2001","D5-2101"],
+    26:["D5-2201","D5-2301","D5-2401","D5-2501"],
+    27:["D6-401"],
+    28:["D8-101"],
+    29:["D12-401"],
+    30:["D12-402"],
+    31:["D14-101"],
+    32:["D17-701"],
+    33:["D20-1","D20-2","D20-3"],
+    34:["E1-5P"],
+    35:["E1-5bP"],
+    36:["I-2"],
+    37:["I-201"],
+    41:["M1-9"],
+    43:["A-1"],
+    44:["A-2"],
+    45:["A-3"]
+  };
+  const itdSizes={
+    'R12-501':['36x48','48x60'],'R13-101':['108x60','216x120'],'R16-201':['72x36','96x48'],
+    'W16-901P':['30x24'],'D17-701':['72x42','96x54'],'M1-9':['12x18','18x24']
+  };
+  const itdConflict={
+    'R12-501':'The 36x48 in drawing matches the temporary traffic control size. The 60x42 in conventional-road rule differs from both drawing sizes. Do not rotate or resize the layout.',
+    'R13-101':'The 2025 rule changes the weigh station sizes. Do not substitute R13-1.',
+    'R16-201':'The 2025 rule lists 132x72 in for conventional roads and freeways.',
+    'D17-701':'The 2025 rule lists 72x36 and 96x60 in. The drawing lists 72x42 and 96x54 in.'
+  };
+  function itdWarning(code){
+    return Object.hasOwn(itdConflict,code)?'Size conflict. '+itdConflict[code]+' Hold CAD until ITD confirms the layout.':'';
+  }
+  function itdDetails(itd){
+    const pages=new Map(Object.entries(itdPages).flatMap(([n,list])=>list.map(code=>[code,Number(n)])));
+    const revisions={"6":"2018-12","9":"2020-03","18":"2018-05","19":"2018-12","20":"2018-12","25":"2018-12","26":"2018-12","28":"2019-06"};
+    const rows=itd.rows.map(([code,title])=>{
+      const page=pages.has(code)?pages.get(code)+1:null;
+      if(!page)throw Error('Missing ITD drawing page '+code);
+      const sizes=itdSizes[code]||[];
+      const extra=code==='R8 Series'?'Chain-up area, snow plow turnaround and runaway vehicles':
+        code==='W16-901P'?'Black legend and border on reflective yellow':
+        code==='R12-501'?'Check the marked 70% spacing reduction':
+        code==='M1-9'?'Alternate · IA-15-1 · optically space numerals':'';
+      return {code,title,page,sizes,extra,category:code.startsWith('A-')?'Standard plan':'Sign drawing'};
+    });
+    for(const [code,title,page] of [['R8 Series','No fishing or loitering on bridge',8],
+        ['I-2','Jurisdictional boundary examples',38],['I-3','Geographical feature and miscellaneous information examples',39],
+        ['I-3','Miscellaneous information examples',40],['Auto Tour Plaque','Auto tour plaque example',42]]){
+      rows.push({code,title,page:page+1,category:page===8?'Sign drawing':'Standard plan',extra:page===8?'Bridge restrictions':'Example only'});
+    }
+    return rows.map(({extra,...r})=>({
+      ...r,agency:'ITD',sourceUrl:itd.url,url:itd.url+'#page='+r.page,
+      drawingDate:r.page===42?'2012-06-01':revisions[r.page-1]||'2016-12',
+      edition:'ITD April 2020 · '+(r.page===42?'issued 2012-06-01':'revised '+(revisions[r.page-1]||'2016-12')),
+      detail:[extra,r.sizes?.length?'Drawing '+r.sizes.join(' or ')+' in':''].filter(Boolean).join(' · '),
+      warning:itdWarning(r.code)||undefined
+    }));
+  }
   const idahoChanges=[
   ...['OM5','R5-201','R5-201a','R16-101','OM6'].map(code=>{
     const date=code==='OM5'?'2019-04':'2020-04';
     return {agency:'ITD',code,category:'Revision history',title:'Deleted from Idaho supplement',superseded:date,
-      edition:'SHSM supplement revision summary',url:'https://apps.itd.idaho.gov/apps/manuals/Sign_Supplement.pdf',
+      edition:'SHSM supplement revision summary',page:47,url:'https://apps.itd.idaho.gov/apps/manuals/Sign_Supplement.pdf#page=47',
       detail:'Deleted '+date+' · check subsequent rules and revisions before use.'};
   }),
   {
@@ -1570,7 +1647,7 @@
     const [title,effective,url,detail]=adoption[area];
     const rule={category:'Adoption',agency:data.names[area],title,url,detail,effective,
       edition:effective?'Effective '+effective:'Effective date unresolved'};
-    return [rule,...(area==='CA'?[...historyRows(),...priorRows()]:[]),...(area==='ID'?idahoChanges:[]),...ids.map(i=>{
+    return [rule,...(area==='CA'?[...historyRows(),...priorRows()]:[]),...(area==='ID'?idahoChanges.map(r=>({...r,warning:itdWarning(r.code)||r.warning})):[]),...ids.map(i=>{
       const [agency,title,url,warning]=data.sources[area][i];
       const [code,detail]=examples[area]?.[i]||[];
       return {agency,title,url,warning,code,detail,category:'Reference'};
@@ -1804,7 +1881,7 @@
     }
     if(area!=='ID')return '';
     const key=String(code||'').toUpperCase().split('(')[0].trim();
-    return idahoChanges.filter(r=>r.code.toUpperCase()===key).map(r=>r.title+' · '+r.detail).join(' / ');
+    return (itdWarning(key)?itdWarning(key)+' ':'')+idahoChanges.filter(r=>r.code.toUpperCase()===key).map(r=>r.title+' · '+r.detail).join(' / ');
   };
   window.SDSIssuerLookup=async(area,lines,data)=>{
     if(!Object.hasOwn(data.names,area)||!Array.isArray(lines))throw Error('Choose a supported jurisdiction.');

@@ -291,6 +291,17 @@ try{
       assert.match(await resultText(),/Deleted 2020-04/);
       await drawings.locator('[data-code]').fill('R12-501');
       assert.match(await resultText(),/Trailer Length Limit/);
+      for(const [code,number] of [['R12-501',10],['R13-101',11],['R16-201',12],['D17-701',33]]){
+        await drawings.locator('[data-code]').fill(code);
+        assert.match(await resultText(),/Size conflict/);
+        if(code==='R12-501')assert.match(await resultText(),/Drawing 36x48 or 48x60 in/);
+        assert.equal(await drawings.locator('[data-list] a[href$="Sign_Supplement.pdf#page='+number+'"]').count(),1);
+      }
+      assert.match(await resultText(),/72x42/);
+      assert.match(await resultText(),/96x60/);
+      await drawings.locator('[data-code]').fill('W16-901P');
+      assert.match(await resultText(),/30x24/);
+      assert.doesNotMatch(await resultText(),/Size conflict/);
     }
     if(area==='TX'){
       const stop=drawings.locator('[data-schedule="1-1"]');

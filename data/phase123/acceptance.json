@@ -144,12 +144,12 @@
             "externalReview": "ADOT original responded HTTP 403 to external review."
           },
           "ID": {
-            "rows": 105,
-            "primaryUrls": 24,
+            "rows": 110,
+            "primaryUrls": 66,
             "missing": 0,
-            "warnings": 8,
-            "plans": 12,
-            "signs": 47,
+            "warnings": 17,
+            "plans": 16,
+            "signs": 48,
             "query": "lane use",
             "matches": 2,
             "first": {
@@ -940,6 +940,19 @@
           "R16-101",
           "OM6"
         ]
+      },
+      "sheetReview": {
+        "index": "public/js/issuer-drawings.js",
+        "test": "pipeline/itd_review.py",
+        "source": "https://apps.itd.idaho.gov/apps/manuals/Sign_Supplement.pdf",
+        "rule": "https://adminrules.idaho.gov/rules/current/39/390341.pdf",
+        "held": [
+          "R12-501",
+          "R13-101",
+          "R16-201",
+          "D17-701"
+        ],
+        "reason": "Resolve differing drawing and rule dimensions, district applicability and later revisions before CAD use."
       }
     },
     "ID05": {

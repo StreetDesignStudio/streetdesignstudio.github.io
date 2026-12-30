@@ -885,6 +885,8 @@ def run(base, chrome, check_every_geometry=False):
             if check_every_geometry:
                 if urlsplit(base).hostname in {'localhost', '127.0.0.1', '::1'}:
                     from marker_review import measure_source, review
+                    from itd_review import review_itd
+                    review_itd()
                     measure_source()
                     review(page, decode_dwg, screen_entities)
                     engineering_review(browser, base)
