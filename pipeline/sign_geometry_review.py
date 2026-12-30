@@ -95,10 +95,13 @@ def report(results):
     print('FACE_SCREEN', json.dumps(dict(total=len(results), fingerprints=len(buckets),
           groups=len(groups), members=sum(map(len, groups.values())),
           unresolved={key: len(v) for key, v in unresolved.items()}, approvedAliases=0)))
+    expected = {"6c8b4147f936253965622f84234b3765511d639c22fff71d4df1922245f9431d":["fp-signs-145b2","fp-signs-block-14594"],"7e80e1395495d66748f76dd1f34d839a5e2ceb600397bf02c166d7f1f4c9e0dc":["official-om1-3","official-om4-3"]}
+    observed = {key: sorted(member for member, _ in values) for key, values in groups.items()}
     for key, values in sorted(groups.items()):
         print('FACE_GROUP', key, json.dumps(values, separators=(',', ':')))
     for reason, identities in unresolved.items():
         print('FACE_UNRESOLVED', reason, identities[:5])
+    assert not unresolved and observed == expected, 'Review changed geometry groups and issuer exceptions'
 
 
 def regression():

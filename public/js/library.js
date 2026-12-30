@@ -338,6 +338,13 @@
         add('p','Unverified text styles · '+list(fonts));
         add('p','Independent insertion, save, reopen and plot checks are outstanding.');
         add('p',window.SDSReviewScope(key));
+        const review=document.createElement('a');
+        review.href=['official-om1-3','official-om4-3'].includes(key)?
+          'https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page='+(key==='official-om1-3'?399:409):
+          'https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52698098880/job/163090641748';
+        review.target='_blank';review.rel='noopener noreferrer';
+        review.textContent=review.href.includes('fhwa.dot.gov')?'Check federal colors':'View geometry check';
+        body.append(review,document.createElement('br'));
         add('small','SHA-256 · '+hash);
       }catch{
         if(request===sequence)status.textContent='Could not verify this exact file. Download stays on hold. Close and retry.';
@@ -2226,7 +2233,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=a8e0f098fe6a';
+      script.src='/js/issuer-drawings.js?v=43fd15a852b7';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);

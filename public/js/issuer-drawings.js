@@ -2231,7 +2231,13 @@
     box.ontoggle=()=>refresh(true);refresh(true);
     return refresh;
   }
-  window.SDSReviewScope=()=> 'The face comparison excludes the external legend caption. Matching outlines still require verification of text, colors, symbols, published sizes and local exceptions.';
+  window.SDSReviewScope=id=>{
+    if(['official-om1-3','official-om4-3'].includes(id))
+      return 'Keep separate. Both legacy faces have matching decoded graphics, but FHWA release 3, pages 399 and 409, requires yellow for OM1-3 and red for OM4-3.';
+    if(['fp-signs-145b2','fp-signs-block-14594'].includes(id))
+      return 'Possible duplicate. R61 (SPECIAL) and R61-MOD3 / R3-8(LRR) have matching normalized paths. Both lack verified reference sizes. Confirm arrows, dimensions and local applicability before reuse.';
+    return 'The geometry check excludes the external legend label. No approved design alias. Verify the original face, sizes and lettering separately.';
+  };
   let inspections;
   window.SDSSignInspection=async(file,id)=>{
     if(!inspections)inspections=Promise.all([read('sign-companion-holds.json'),

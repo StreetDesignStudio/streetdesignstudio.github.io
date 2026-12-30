@@ -67,7 +67,10 @@ try{
   await report.getByText(/type INSERT/).waitFor();
   assert((await report.innerText()).includes(audited[1]));
   assert.match(await report.innerText(),/ROMANS/);
-  assert.equal(await report.locator('[download],a[href]').count(),0);
+  assert.equal(await report.locator('[download],a[href*=".dwg"],a[href*=".zip"]').count(),0);
+  assert.equal(await report.locator('a[href*="52698098880"]').count(),1);
+  assert.match(await page.evaluate(()=>window.SDSReviewScope('official-om1-3')),/yellow.*red/);
+  assert.match(await page.evaluate(()=>window.SDSReviewScope('fp-signs-block-14594')),/lack verified reference sizes/);
   await page.keyboard.press('Escape');
   await page.locator('[data-review-sign="master.dwg"]').click();
   assert.match(await report.innerText(),/no independent native approval/);

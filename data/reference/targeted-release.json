@@ -23,32 +23,36 @@
     },
     "pipeline/sign_geometry_review.py": {
       "before": null,
-      "after": "32f6833b1f1d17f26a413541c40fb6e8f42f0005e8d980e03dad8ae2e541e1c4"
+      "after": "75fd089252eaf32cad1811ee1c6dc38a8047760255fb36001c8cab540309b000"
     },
     "data/phase123/acceptance.json": {
       "before": "efdb4546f7bf8d671afd2554df746f62005a5d215673880d9e2511f212364c7d",
-      "after": "18422006ddd75c6edfaaa2d96a244a346e043ff078992dde50aacfe96ecf170b"
+      "after": "a2c96e7167f4abeafec1540caac32e7efa86872d37ce14298fbebbebbe2334d4"
     },
     "public/js/issuer-drawings.js": {
       "before": "904a687f7cfc564cc1441237a64e5149d8c8733f095d3a583e06e389773db464",
-      "after": "a8e0f098fe6af055487160ca36a0ef7ada9359f680968029055354445419ae42"
+      "after": "43fd15a852b78c7fd3d5c4f6282d4ee28c702774d6f49f8edceb4ff01dc6ef39"
     },
     "public/js/library.js": {
       "before": "107e8c3ab07cbddac1a6ebfad4700451d918f4e4e58aeb1da1288c2f79e878f1",
-      "after": "5baa01574156197ce4fdc19f2d487c91c5ff7e2cf6c012ab6fead8fff22b935d"
+      "after": "073c8429d01cf542da5f02c5b824643a606b6306714f88dea0cf40f6629e2a14"
     },
     "public/engineering/index.html": {
       "before": "19978a69d690a43a2f0bf7a5fc082b05a6c911c674be63cb9351090a64418e4b",
-      "after": "b2be8d7bac17cc3cc7089455160532936f988682f1c5568fc7d10106b1ebe59c"
+      "after": "82004d73cc4d1e4b9259bfaa311447450d58b2e2f5efe339221e5b4289c3e3a2"
     },
     "data/reference/sign-geometry-patches.json": {
       "before": null,
-      "after": "05201f3e15e04a77fff1b0b7b6ba455ce70e20a3c78960696192dc2bab6461e4"
+      "after": "e749cbb24fce5031265b45d2ba79703f9bc8f121acc0eb81a03f578a2dfb1444"
+    },
+    "pipeline/test_library_shell.mjs": {
+      "before": "987a8640a2cb67db8f40c74a279e799584f28a97bc865f5163219f344cb011e2",
+      "after": "6039b539a2cb7a026dacb379760dec449d21efb0eaf266e927dfdd8bc5a53eed"
     },
     "data/reference/targeted-release.json": {
       "before": "f5042c229cac39eaf4b206c2a882aa7fe8a73d987d0d0353405d29e66b13290e",
       "after": "$manifest"
     }
   },
-  "checksum": "825240a46daf2ef77f87867d219d98a55fce91c7e44b2bec855dd11b8d16baa4"
+  "checksum": "862df39c681d8796296b518c4dd2f22bbca0d46af073cfaa8502c2b98ee9aa8c"
 }

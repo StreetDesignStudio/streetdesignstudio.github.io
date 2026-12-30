@@ -348,6 +348,57 @@
         "remaining": "Compare actual resolved canonical files for each issuer, variant, size and alias across all nine routes. Plan text matches alone cannot clear CAD."
       },
       "geometryScreen": {
+        "matchedGroups": [
+          [
+            "6c8b4147f936253965622f84234b3765511d639c22fff71d4df1922245f9431d",
+            [
+              [
+                "fp-signs-145b2",
+                [
+                  "in",
+                  1.00000023,
+                  0.56030257
+                ]
+              ],
+              [
+                "fp-signs-block-14594",
+                [
+                  "in",
+                  1.00001258,
+                  0.5603095
+                ]
+              ]
+            ]
+          ],
+          [
+            "7e80e1395495d66748f76dd1f34d839a5e2ceb600397bf02c166d7f1f4c9e0dc",
+            [
+              [
+                "official-om1-3",
+                [
+                  "in",
+                  24.19802019,
+                  24.2030818
+                ]
+              ],
+              [
+                "official-om4-3",
+                [
+                  "in",
+                  24.19802019,
+                  24.2030818
+                ]
+              ]
+            ]
+          ]
+        ],
+        "files": 2065,
+        "normalizedKeys": 2063,
+        "review": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52698098880/job/163090641748",
+        "decisions": [
+          "R61 (SPECIAL) and R61-MOD3 size unknown. Hold.",
+          "OM1-3 yellow and OM4-3 red must stay separate."
+        ],
         "source": "pipeline/sign_geometry_review.py",
         "scope": "Group candidate outline and paint matches after one common translation and scale. Preserve orientation, dimensions, curves and draw order. No use of identifiers to decide shape equality.",
         "remaining": "Inspect issuer artwork, symbols, legend metrics, design exceptions, dates, units, CAD and rights before sharing any block.",
