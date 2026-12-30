@@ -690,6 +690,14 @@ try{
         await federal.click();
         await project.locator('.df-federal a[href$="#page=409"]').waitFor();
         assert.match(await project.innerText('#df-baseline'),/retroreflective red/);
+        await input.fill('D11-20aR');
+        await federal.click();
+        await project.locator('.df-federal a[href$="#page=162"]').waitFor();
+        assert.equal(await project.locator('.df-federal a[href$="#page=161"]').count(),0);
+        await input.fill('R3-8x');
+        await federal.click();
+        await project.locator('.df-federal a[href$="#page=31"]').waitFor();
+        assert.equal(await project.locator('.df-federal').count(),3);
         await input.fill('R10-20aP');
         await federal.click();
         await project.locator('.df-federal').nth(1).waitFor();

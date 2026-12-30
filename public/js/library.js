@@ -2173,7 +2173,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=de2064a07799';
+      script.src='/js/issuer-drawings.js?v=4107f31cc52c';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2279,6 +2279,7 @@
               const r=rows[count],item=node('div');item.className='df-federal';item.style.padding='10px 0';
               item.append(node('strong',r.code+' · '+r.title));
               item.append(node('div',[r.group,r.notes,r.date?'Issued '+r.date:''].filter(Boolean).join(' · ')));
+              if(r.dimensionGuide)item.append(link('Dimension definitions',r.dimensionGuide));
               if(r.callout)item.append(node('div',r.callout));
               if(r.pdf){
                 if(r.pages.length){

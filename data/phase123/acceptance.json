@@ -289,24 +289,24 @@
               "pageLinks": 44
             },
             "2": {
-              "entries": 135,
-              "pageLinks": 141
+              "entries": 138,
+              "pageLinks": 144
             },
             "3": {
-              "entries": 451,
-              "pageLinks": 461
+              "entries": 456,
+              "pageLinks": 466
             },
             "4": {
-              "entries": 97,
-              "pageLinks": 100
+              "entries": 98,
+              "pageLinks": 101
             },
             "5": {
               "entries": 96,
               "pageLinks": 139
             },
             "6": {
-              "entries": 206,
-              "pageLinks": 272
+              "entries": 214,
+              "pageLinks": 280
             },
             "regulatory6": {
               "entries": 8,
@@ -314,6 +314,21 @@
             }
           },
           "remaining": "Check each dimension table, multiple layout designations, publication conflicts and matching effective editions. Never substitute a federal design for a local exception."
+        },
+        "markerReview": {
+          "source": {
+            "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf",
+            "pages": {
+              "OM1-3": 168,
+              "OM2-2V": 171,
+              "OM2-2H": 172,
+              "OM4-3": 178
+            }
+          },
+          "application": "Only federal OM2-2H uses the 90 degree rotation of the OM2-2V draft. Texas type 2 corners remain unresolved. Federal and Texas type 1 and 4 solid panels are comparison candidates.",
+          "drafts": 3,
+          "nativeApprovals": 0,
+          "approvedAliases": 0
         }
       }
     },
