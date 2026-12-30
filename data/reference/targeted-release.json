@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "d90880d783c175836c2e0afbe98e8ad8b2ed6312",
-  "purpose": "Hold black object markers in federal results and test a second color-capable DWG writer.",
+  "baseline_commit": "fef25583f558d80384260cc8fcf66a241fe4e014",
+  "purpose": "Show drawing dimensions and package paths in search and filter long results by agency and type.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,62 +13,38 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/marker-color-patches.json"
+      "source": "data/reference/inline-details-patches.json"
     }
   ],
   "changes": {
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "172f6066077c7b7d86cca5754024f439cdf08c44937d09d92e75eac4bf6e52ea",
-      "after": "ba7a8e69dd0da08e34cfb89b8b09b038bec8f682cc2c1184ff743c33525abb4c"
-    },
-    "pipeline/marker_color_review.py": {
-      "before": null,
-      "after": "cb867324747036ab2ea1be0b896c16214285937545bf01f80e393bce52c24c61"
-    },
-    "pipeline/MarkerColor.cs": {
-      "before": null,
-      "after": "7fd45a9796122bf9ac1861b8ec07f734f710bab7368279648cc2cd105e887028"
-    },
     "public/js/issuer-drawings.js": {
-      "before": "4cfaea3c981a6b4af90610ceaf323c5ade373a5ddc6dcf20b1cbdc2848888194",
-      "after": "9515fd0999f557750927c7b78a332fa7346fd29df0e1845ebf6f0b5fa4f0822e"
-    },
-    "data/phase123/acceptance.json": {
-      "before": "4e9592006869fd061bd275559dc62ba5242462c66c9140d9b308dc84496d544b",
-      "after": "c721c1bd1f08d37f52d1ba4e89f487ae992e8f3aeae2d98c8142336e23610922"
+      "before": "9515fd0999f557750927c7b78a332fa7346fd29df0e1845ebf6f0b5fa4f0822e",
+      "after": "256e30b73140e58be9ec59648197fc92ed7c5ea387b7ba9b973ac5d5ed3e4517"
     },
     "public/js/library.js": {
-      "before": "a7fa94c0aa0bb6fb1de733a5b868c91b15bd8716ff1dffceb76989dfd9296dfd",
-      "after": "567bafd54869706c2bc15c953266e00427f5a1659323735a1d4ac2497bdad483"
+      "before": "567bafd54869706c2bc15c953266e00427f5a1659323735a1d4ac2497bdad483",
+      "after": "aa398c1ef925e93450908842bc93bb36d2f1ec4aafcc65002c150342e7f11268"
     },
     "public/engineering/index.html": {
-      "before": "62c460045fe6405fd14ced4b8d60c0bc7d84582a0ca7b6068c36b2712b860e58",
-      "after": "df2eaca5bb87a855013db3f06ba922e8d615910da3f35e37840d3a42cf4c7a56"
+      "before": "df2eaca5bb87a855013db3f06ba922e8d615910da3f35e37840d3a42cf4c7a56",
+      "after": "2b4119b36d8cd206ecf6eebbd227ec215df6797060d6a094c29980f65f539a13"
     },
-    "data/reference/marker-color-patches.json": {
+    "data/reference/inline-details-patches.json": {
       "before": null,
-      "after": "eaf144cb4e330bd1a1821f9523280b06b0e30a98e9c2b4bcb74b8c3872db2a94"
+      "after": "6b327a3388b5af0b16e0a43a0b0f2fbb6b5edf5d643b4f2b783f0fce5b131968"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "3f9a59b32a050a7a2700005f5af79b04c8764bfd8b05c0621d3f402c05a38bf1",
-      "after": "ad00a98ea718aa56041939707c1c5446de4179b35ee49b8840841536be724bc6"
+      "before": "ad00a98ea718aa56041939707c1c5446de4179b35ee49b8840841536be724bc6",
+      "after": "2f97edca08ffdbfc75afc9d735ca7151fd575ccf7296fc3c773cbaf80af4306b"
     },
-    "pipeline/phase123.cjs": {
-      "before": "6930e20a4ab7469456d08c6a64b1af85c70355b4b8c38b4ccc0de0fc5af062a4",
-      "after": "19ee7fcbce00dbd154035b332670b5e721e43bfe994d2d054e1ef0e7a83d7dc3"
-    },
-    "pipeline/test_phase123.cjs": {
-      "before": "178f510e847eb732992a3396d7b2c62e33e126e2ce4d99da7dcac7e912389763",
-      "after": "68f231c8aba9038a39c710f31ae8feb391bdf80d81ea67248cdf22e63e36c598"
-    },
-    "data/phase123/drawing-review.md": {
-      "before": "4540e8c4187754d663ee8ebe3a273dcf669186fb088c0cd47b4924cfeaad2ada",
-      "after": "a6df16f027d068310d89375c92aac52ec2636e22980d1004bf5c9f2ccbb62824"
+    "data/phase123/acceptance.json": {
+      "before": "c721c1bd1f08d37f52d1ba4e89f487ae992e8f3aeae2d98c8142336e23610922",
+      "after": "1e6306eec8adbc08b7ebfc8cbf47fd496a94064e35bbc1a4cc9795696fa70277"
     },
     "data/reference/targeted-release.json": {
-      "before": "c6c3da9f86f091b0569f307083ba8e4e4e5e50e20f133d20c60d0fb862b6b2bb",
+      "before": "82556952f7fe18c219b579b04e9ac3f652ac472fcc9e8a1b7483120538ba4bc0",
       "after": "$manifest"
     }
   },
-  "checksum": "3eb9677e0461561f23b4536df2959050c8589ab014ef1ccd1e0d0441714f5350"
+  "checksum": "7012894df5ccb39ec33953224041de6ab0376d1e4dd5dab42bf6b26f14962dc6"
 }
