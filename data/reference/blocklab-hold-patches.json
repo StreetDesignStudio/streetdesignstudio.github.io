@@ -1,0 +1,20 @@
+[
+  {
+    "path": "blocklab/index.html",
+    "before": "/blocklab/catalog-runtime.js?v=native-vectors-2",
+    "after": "/blocklab/catalog-runtime.js?v=388d94693902",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "href=(u,t)=>'<a href=\"'+esc(u)+'\" target=\"_blank\" rel=\"noopener noreferrer\">'+esc(t)+'</a>'",
+    "after": "href=(u,t,newTab=true)=>{\n const anchor=document.createElement('a');anchor.href=u;anchor.textContent=t;\n if(newTab){anchor.target='_blank';anchor.rel='noopener noreferrer'}\n return anchor.outerHTML\n}",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "return '<td><a href=\"'+urlFor(id)+'\">'+id+'</a></td>'",
+    "after": "return '<td>'+href(urlFor(id),id,false)+'</td>'",
+    "expectedCount": 1
+  }
+]

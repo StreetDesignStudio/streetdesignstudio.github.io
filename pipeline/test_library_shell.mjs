@@ -505,6 +505,13 @@ try{
     await project.goto('https://sds.test/engineering/');
     assert.equal(await project.locator('#project-review').evaluate(el=>el.open),false);
     const input=project.locator('#detail-query'),top=project.locator('.df-main').first();
+    await project.waitForFunction(()=>document.querySelectorAll('#matrix a').length===80);
+    const targets=await project.locator('#matrix a').evaluateAll(links=>links.map(a=>[a.textContent,a.getAttribute('href')]));
+    assert.equal(new Set(targets.map(([id])=>id)).size,80);
+    for(const [id,target] of targets){
+      assert.match(id,/^(CA|WA|OR|CO|FL|AZ|ID|TX|UT|DC)0[1-8]$/);
+      assert.equal(target,'/engineering/?check='+id);
+    }
     await input.fill('Portland curb ramps');
     await project.waitForSelector('.df-result[data-area=OR] .df-main');
     assert.match(await top.innerText(),/P-548.*Corner Curb Ramp/);

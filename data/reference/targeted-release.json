@@ -1,54 +1,53 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "0b5b8ffa2cd1edd8944c495659e299c63209aa96",
-  "purpose": "Search indexed drawings directly across ten areas and keep project review optional.",
+  "baseline_commit": "ec8d0419f1f2f07a81c5b21501bf37e2f59df3c9",
+  "purpose": "Block sign exports with identified drawing violations and verify all generated project links.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/library.js",
-        "public/js/issuer-drawings.js"
+        "public/blocklab/catalog-runtime.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/detail-finder-patches.json"
+      "source": "data/reference/blocklab-hold-patches.json"
     }
   ],
   "changes": {
-    "public/js/library.js": {
-      "before": "c4f893873f9149141c40f94104729079e1a2dcf879445f7057a1b171711ad27f",
-      "after": "2db00402e51ce356926ca87152072fde1f90075fa3f9c434c49cf008035697fa"
+    "public/blocklab/catalog-runtime.js": {
+      "before": "25ae47c780103d9d9fbbfd782e03c35a018c67122e5cb5e7a5636a45b800d407",
+      "after": "388d94693902c425cd0b7cef9238efdac2217be4c0044de6890990dc19447122"
     },
-    "public/js/issuer-drawings.js": {
-      "before": "e01b41b92e5177eba9511ef609abbbd7a47f672228ff57a789ace929d89a092d",
-      "after": "685a9b4f920146ed9b9bf80f8bb03a20df412aed20a434e0843567db8c3e0b3d"
+    "public/blocklab/index.html": {
+      "before": "5162a43c5b46d4819cb734fc0eefcef724ccc685363590d6aac8174ba4f039e7",
+      "after": "a1a9a0f2920c6e5c8d808ac58c70631bc3b6966e88bb3815ebbb602f000b200c"
     },
-    "public/engineering/index.html": {
-      "before": "b8f4664798c864c9aa70746d86e4ac235b2279e6106748eb819d37cf2b9ae5e4",
-      "after": "c626d3022b524b071e856ede18d83457bff33632e0fea66ffcfe8c7663bfa677"
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "542b279199ecad90f717997459f71e80b2a8f1031a58ec7a4fe322b6b8bad2d8",
+      "after": "4cde1bb704999dd31cc875d7423688716d50bd9d63fa0e6a62d011420f05ab7e"
     },
-    "public/agency/index.html": {
-      "before": "d7dcb7acf851af57f3aa112f9112eb4ec4cb3983dfd5568400f8fed832ae787b",
-      "after": "3e3285f7c987d5477abd0f27d8f306e74cf0ed818327b1f86bccadb82e088528"
-    },
-    "data/reference/detail-finder-patches.json": {
+    "data/reference/blocklab-hold-patches.json": {
       "before": null,
-      "after": "a316c5f29302d9294807c5610224aef5ef2d5efc7d978a9cdd65369c1d673aca"
-    },
-    "pipeline/test_library_shell.mjs": {
-      "before": "6f55a44eca26cc2f13c3820bfbd5662ac1ff95beba06ff39f0442a4fe2f0853e",
-      "after": "b4dff7a6376d6239226c9fd4bb568d8b9c2d320b1ff5a5f44fdd75ae5f8b1a62"
+      "after": "6fb0751bb864278c6c71b608eac0771e6df018a57c86b86e8ad96eb7d7eeef00"
     },
     "data/phase123/acceptance.json": {
-      "before": "845188d38b309d2ec7a6708ab85355942df0400288b817345e89bcee3cbe569c",
-      "after": "046f723fd0ce5ab1ec6cfc447ce3d254571335ab46b0947e87850e07c68cb6d9"
+      "before": "046f723fd0ce5ab1ec6cfc447ce3d254571335ab46b0947e87850e07c68cb6d9",
+      "after": "a7dfc85ef30ad4647c85147a2343d8f61ba19a70336afc5a9c177f47bfdd4dab"
+    },
+    "public/engineering/index.html": {
+      "before": "c626d3022b524b071e856ede18d83457bff33632e0fea66ffcfe8c7663bfa677",
+      "after": "af0bdcfe6a5c41c981ef51261e9a7bc4eb439f172e9a7171971f064b820da0ed"
+    },
+    "pipeline/test_library_shell.mjs": {
+      "before": "b4dff7a6376d6239226c9fd4bb568d8b9c2d320b1ff5a5f44fdd75ae5f8b1a62",
+      "after": "9aa8d1236dd54c04371aa5b423b89996edacf8ccb48fb4c36e3ee2be6b0ff72e"
     },
     "data/reference/targeted-release.json": {
-      "before": "423b6270dfeecfd4dbb71d71a74fe206e6b72c1f357a6b65e5a69c28c865c193",
+      "before": "77354e5a2410fd0c545867419a5102d86bfc8f2d78d0770a9fd2ef03d64fa27b",
       "after": "$manifest"
     }
   },
-  "checksum": "a9efb2fc7105d07834416a86e482f0b49c64120f7d27b716f833c708edc4723c"
+  "checksum": "f842862639f64f2f088b2be2028518db911324c11eb635758b632b5b31f97b3e"
 }

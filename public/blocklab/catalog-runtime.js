@@ -85,8 +85,28 @@
     return map.get(key);
   }
 
+  // A flagged companion disqualifies the whole selection. A missing flag grants no approval.
+  let restrictions;
+  async function screen(rows) {
+    if (!restrictions) {
+      restrictions = verified('/js/sign-companion-holds.json', 'e523a8253e3407bdd608f5d40d432885517349ae744a47ecf172b7fe20f7dd7d').then(bytes => {
+        const {holds} = JSON.parse(new TextDecoder().decode(bytes));
+        // Additional decoded DWG violation, job 162910287955. The companion alone did not catch INSERT.
+        holds.push(['mutcd-sheet-r3-6l-10593', '5d781ea1f8fe415c42a35cbc8d94a5f6a75340181fbe81912a8a46f46d84334f']);
+        return {ids: new Set(holds.map(h => h[0])), hashes: new Set(holds.map(h => h[1]))};
+      }).catch(error => { restrictions = undefined; throw error; });
+    }
+    const {ids, hashes} = await restrictions;
+    for (const row of rows) {
+      if (ids.has(row.id) || hashes.has(row.sha256)) {
+        throw Error('CAD hold for ' + row.code + ' (' + row.id + '). Drawing or companion failed inspection. Remove this item to export.');
+      }
+    }
+  }
+
   async function download(input) {
     const row = await record(input);
+    await screen([row]);
     const bytes = await verified(row.dwg, row.sha256);
     if (!/^AC10\d\d$/.test(String.fromCharCode(...bytes.subarray(0, 6)))) {
       throw Error('The catalog file for ' + row.code + ' is not a native DWG.');
@@ -99,6 +119,7 @@
     const entries = Object.create(null);
     const names = new Map();
     const records = [...new Set(await Promise.all(inputs.map(record)))];
+    await screen(records);
     let next = 0;
     async function worker() {
       while (next < records.length) {
@@ -187,8 +208,8 @@
   async function workspaceDrawing(baseDwg, placements, filename = 'WORKSPACE.dwg') {
     if (!placements.length) throw Error('Select a catalog block for the workspace package.');
     if (!/^[^<>:"/\\|?*\x00-\x1f]+\.dwg$/i.test(filename)) throw Error('Invalid workspace DWG filename.');
-    const {composeWorkspace} = await import('./catalog-workspace.js');
     const prepared = await Promise.all(placements.map(async p => ({...p, row: await record(p.row)})));
+    await screen(prepared.map(p => p.row));
     const files = Object.create(null);
     const sources = new Map(prepared.map(({row}) => [row.sha256, row]));
     const pending = [...sources.values()];
@@ -200,6 +221,7 @@
       }
     }
     await Promise.all(Array.from({length: Math.min(4, pending.length)}, worker));
+    const {composeWorkspace} = await import('./catalog-workspace.js');
     files[filename] = await composeWorkspace(baseDwg, prepared);
     const readme = ['Extract the entire ZIP, then open ' + filename + '. Keep the sources folder beside the workspace DWG.',
       'Each external reference points to the original SDS catalog drawing. Open its source DWG to access its native blocks and dynamic grips.',
