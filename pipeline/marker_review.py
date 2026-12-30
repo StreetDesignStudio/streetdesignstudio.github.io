@@ -230,6 +230,21 @@ def measure_source():
                 if i in [3, 4, 7, 9]:
                     print('TX_LABELS', i+1, [(word[4], round(word[0]), round(word[1]))
                           for word in sheet.get_text('words') if word[4].replace('.', '').isdigit()][:30])
+                if i in (3, 4, 7):
+                    words = sheet.get_text('words')
+                    values = [w[4] for w in words]
+                    legend = ' '.join(sheet.get_text().split())
+                    if i == 4:
+                        assert values.count('.75') == 4 and '6' in values and '12' in values
+                        assert 'REFLECTORS - YELLOW BACKGROUND - WHITE' in legend
+                        assert 'SIGN PANEL - YELLOW' in legend
+                    else:
+                        assert values.count('.800') == 8 and values.count('3') >= 7
+                        hue = 'YELLOW' if i == 3 else 'RED'
+                        assert 'REFLECTORS - '+hue+' BACKGROUND - '+hue in legend
+                        assert 'REFLECTORS - '+hue+' BACKGROUND - BLACK' in legend
+                        assert 'SIGN PANEL - '+hue in legend
+                    print('TX_MARKER_LABELS', i+1, legend[:510])
                 panels = []
                 for path in sheet.get_drawings():
                     rect, fill = path['rect'], path.get('fill')

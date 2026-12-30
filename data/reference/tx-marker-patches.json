@@ -1,0 +1,14 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=256e30b73140",
+    "after": "/js/issuer-drawings.js?v=f5c572274bee",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "      (r.schoolSection?' '+href(r.schoolSection,'School rule'):'')+",
+    "after": "      (r.comparison||[]).map(ref=>' '+href(ref.url,ref.label)).join('')+\n      (r.schoolSection?' '+href(r.schoolSection,'School rule'):'')+",
+    "expectedCount": 1
+  }
+]

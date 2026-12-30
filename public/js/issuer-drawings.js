@@ -1562,16 +1562,25 @@
         markers.push({category:'Standard plan',code:'Markers (R), (L)',title:'Striped markers · right or left',sheet,sizes,
           detail:'No sign number printed. Black on yellow at 45°. Desirable stripe width '+stripe+' in'});
       }
+      const comparisons={"OM1-1":[397,166],"OM1-2":[398,167],"OM1-3":[399,168],"OM2-1V":[400,169],"OM2-1H":[401,170],"OM2-2V":[402,171],"OM2-2H":[403,172],"OM4-1":[407,176],"OM4-2":[408,177],"OM4-3":[409,178]};
       const panels=markers.map(r=>{
+        const pair=comparisons[r.code];
+        const comparison=pair?[
+          {label:'Compare FHWA p. '+pair[0],url:'https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page='+pair[0]},
+          {label:'FHWA dimensions p. '+pair[1],url:'https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page='+pair[1]}
+        ]:[];
         const page=3+Number(r.sheet.split('-')[1]);
         const diamond=r.title.endsWith('diamond');
-        return {agency:'TxDOT',category:'Sign drawing',...r,page,edition:'SHSD · September 2026',
+        return {agency:'TxDOT',category:'Sign drawing',...r,page,comparison,edition:'SHSD · September 2026',
           sourceUrl:texas.index,url:texas.sections['10']+'#page='+page,
-          sourceLinks:r.code.startsWith('OM')?[{label:'Texas MUTCD §2C.70',url:'https://www.txdot.gov/content/dam/docs/division/trf/tmutcd/part-2c.pdf#page=64'}]:[],
-          keywords:r.variants||[],detail:'Printed sheet '+r.sheet+' · '+r.detail+' · '+r.sizes.join(' or ')+' in'+(diamond?' (side lengths)':'')+
+          sourceLinks:r.code.startsWith('OM')?[{label:'Texas MUTCD §2C.70',url:'https://www.txdot.gov/content/dam/docs/division/trf/tmutcd/part-2c.pdf#page=64'},...comparison]:[],
+          keywords:[...r.variants||[],...(pair?[diamond?'diamond':'rectangle',r.code.endsWith('-3')||r.code.startsWith('OM2-2')?'solid':diamond?'nine reflectors':'three reflectors']:[])],detail:'Printed sheet '+r.sheet+' · '+r.detail+' · '+r.sizes.join(' or ')+' in'+(diamond?' (side lengths)':'')+
           (diamond?' · §2C.70 minimum 18 in per side. No border.':r.code.startsWith('OM2-')?' · §2C.70 minimum 6 × 12 in. No border.':''),
-          warning:'Drawings may not be to scale. Do not photocopy for manufacturing.'};
+          markerDimensions:pair?(diamond?'1.5 in corner radius.'+(r.code.endsWith('-3')?'':' Nine 3 in reflectors with 0.8 in clear spacing.'):
+            '1 in corner radius.'+(r.code.startsWith('OM2-1')?' Three 3 in reflectors with 0.75 in clear spacing.':'')):'',
+          warning:'Drawings may not be to scale. Do not photocopy for manufacturing.'+(pair?' Compare the federal drawing separately. No approved CAD alias.':'')};
       });
+      for(const r of panels)if(r.markerDimensions)r.detail+=' '+r.markerDimensions;
       return local.concat(panels,texas.rows.filter(r=>!r[2].startsWith('10-')).map(([code,title,sheet])=>{
         const section=sheet.split('-')[0];
         const stop=code==='R1-1'&&sheet==='1-1';
@@ -2358,6 +2367,7 @@
       if(r.schoolIndex)card.append(' · ',link('School zones · Rev. 2 index',r.schoolIndex));
       if(r.manual)card.append(' · ',link('Utah MUTCD index',r.manual));
       if(r.chapter)card.append(' · ',link(r.agency==='ODOT'?'Dimension table':'Fabrication chapter',r.chapter));
+      for(const ref of r.comparison||[])card.append(' · ',link(ref.label,ref.url));
       if(r.sourceUrl&&r.sourceUrl!==r.url)card.append(' · ',link('Parent publication',r.sourceUrl));
       if(r.code && r.category!=='Index only' && r.category!=='Manual index' && r.category!=='Revision history' && r.category!=='Reference' && (sheetCodes(r).length===1 || sheetCodes(r).some(c=>norm(c)===norm(code.value)) || r.variants?.length)){
         const current=location.pathname;
@@ -2573,7 +2583,7 @@
         if(!index.has(c))index.set(c,[]);
         index.get(c).push({agency:r.agency,code:r.code,title:r.title,category:r.category,
           drawingDate:r.drawingDate,panelScaleApprox:r.panelScaleApprox,changeDate:r.changeDate,previousCode:r.previousCode,superseded:r.superseded,sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,schedule:r.schedule,
-          archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,legendConflict:r.legendConflict,schoolIndex:r.schoolIndex,schoolSection:r.schoolSection,schoolFigure:r.schoolFigure,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
+          comparison:r.comparison,archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,legendConflict:r.legendConflict,schoolIndex:r.schoolIndex,schoolSection:r.schoolSection,schoolFigure:r.schoolFigure,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
       }
     }
     const offline=area==='DC'&&!records.some(r=>r.liveOnly);
