@@ -1123,6 +1123,10 @@
         "remaining": "Verify applicability, current replacements, symbols, sizes, series and artwork on each sheet. No archive file or geometry match inferred."
       },
       "manualComparison": {
+        "letteringConflicts": [
+          "SS1-2",
+          "SS1-3"
+        ],
         "sha256": {
           "manual": "4ee7dfcfb42fec1df2963fcaa799900e0ad35d1b4b6c49193e0b0c1699909d33",
           "school": "0210aaf9ea4e8ce3cc898c543a3bc506e6ddef33a9fb575101a5b063d28d003e",

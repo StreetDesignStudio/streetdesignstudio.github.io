@@ -824,6 +824,7 @@ try{
   await project.click('#resolveIssuer');
   await project.locator('#issuerMatches a[href$="#page=444"]').first().waitFor();
   assert.match(await project.innerText('#issuerMatches'),/two signs back-to-back/);
+  assert.equal(await project.locator('#issuerMatches strong').filter({hasText:'Hold · lettering conflict'}).count(),2);
   for(const p of [526,527])assert.equal(await project.locator('#issuerMatches a[href$="#page='+p+'"]').count(),1);
   assert.equal(await project.locator('#issuerMatches a[href$="#page=24"]').count(),3);
   await project.fill('#plan','DS6-7P, DS5-1a, DS5-1b, DS5-2a');

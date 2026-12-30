@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=b222ff944a7b"></script>
+<script src="/js/issuer-drawings.js?v=f11d851fa6ac"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -214,7 +214,12 @@ async function evaluateCriterion(id){
       face.detail.includes('7B.24n')&&face.detail.includes('two signs back-to-back')&&
       missing.matches.length===1&&missing.matches[0].category==='Manual index'&&!missing.exportApproved&&!issuer.exportApproved,
       'Verify the school assembly and missing P suffix');
-   note({singleSign:face.source,assemblyIndex:face.manual,schoolRevision:face.schoolIndex,missing:missing.matches,remaining:'Read the revised section and check the applicable edition before selecting artwork.'});
+   const variants=await window.SDSIssuerLookup(s,['SS1-2','SS1-3'],library);
+   ok(variants.every((v,i)=>!v.exportApproved&&v.matches.length===1&&v.matches[0].page===526+i&&
+     v.matches[0].schoolFigure.endsWith('#page='+(86+i))&&v.matches[0].legendConflict?.supplement==='Black C'&&
+     v.matches[0].legendConflict.school==='Red C'&&v.disposition.includes('Hold')),'Resolve conflicting lettering');
+   note({variants,comparison:'https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52686589304/job/163053059970',singleSign:face.source,assemblyIndex:face.manual,schoolRevision:face.schoolIndex,missing:missing.matches,remaining:'Read the revised section and check the applicable edition before selecting artwork.'});
+   accept('Checked RS1-6b sheet 444 against Part 7 Rev. 2 pp. 32 and 85. The supplemental sheet describes one sign and the assembly uses two. Held SS1-2 and SS1-3 for conflicting lettering. Source comparison only. Adoption and native file approval are open.');
   }
   if(s==='DC'){
    const [stop]=await window.SDSIssuerLookup(s,['R1-1'],library);

@@ -1177,6 +1177,22 @@
       const [page,figure]=pages[r.code];
       const sectionUrl=schoolIndex.replace('#page=3','#page='+page);
       const figureUrl=schoolIndex.replace('#page=3','#page='+figure);
+      const notes={
+        'RS1-6b':'D-1r · 1.50 in radius, no border. SCHOOL uses black Series D. WITHIN CROSSWALK uses black Series C.',
+        'SS1-2':'D-2r · RA020 black symbol. Custom arrow 7.75 × 2 in.',
+        'SS1-3':'D-3a · word legend. Custom arrow 7.75 × 2 in.',
+        'SS1-4P':'D-4a · time legend uses Series D. Check the posted hours.',
+        'SS1-5P':'D-5a · SCHOOL DAYS uses Series C and times use Series D.',
+        'RS1-9b':'D-11a · YIELD TO PEDESTRIANS uses white Series C.',
+        'RS10-25a':'D-12a · double sided. 1.5 in radius, 0.4 in border and indent. Check C 2K lettering.'
+      };
+      if(r.code==='RS1-9b')r.title='Yield to pedestrians · blank-out sign';
+      if(r.code==='RS10-25a')r.title='Push button to turn on sign · double sided';
+      if(['SS1-2','SS1-3'].includes(r.code)){
+        r.legendConflict={supplement:'Black C',school:'Red C'};
+        r.warning='Lettering conflict. SCHOOL BUSES ONLY is black Series C in the 2013 sheet and red Series C in the 2015 school manual. Hold both. '+r.warning;
+      }
+      r.detail=notes[r.code]+' '+r.detail;
       r.schoolSection=sectionUrl;
       r.schoolFigure=figureUrl;
       r.detail='Rev. 2 text p. '+page+' · sign p. '+figure+'. '+r.detail;
@@ -2149,7 +2165,7 @@
         if(!index.has(c))index.set(c,[]);
         index.get(c).push({agency:r.agency,code:r.code,title:r.title,category:r.category,
           drawingDate:r.drawingDate,panelScaleApprox:r.panelScaleApprox,changeDate:r.changeDate,previousCode:r.previousCode,superseded:r.superseded,sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,schedule:r.schedule,
-          archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,schoolIndex:r.schoolIndex,schoolSection:r.schoolSection,schoolFigure:r.schoolFigure,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
+          archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,legendConflict:r.legendConflict,schoolIndex:r.schoolIndex,schoolSection:r.schoolSection,schoolFigure:r.schoolFigure,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
       }
     }
     const offline=area==='DC'&&!records.some(r=>r.liveOnly);
@@ -2161,7 +2177,7 @@
         const matches=index.get(key(input))||[];
         const sizeReview=annotated?planSize(note,matches):'';
         return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
-          disposition:matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
+          disposition:matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
           exportApproved:false};
       });
     });

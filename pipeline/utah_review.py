@@ -44,6 +44,8 @@ def check_utah_originals(browser):
                     assert code in rule and code in drawing
                     if code == 'RS1-6b':
                         assert 'back-to-back' in rule
+                    if code in ('SS1-2', 'SS1-3'):
+                        assert all('“'+word+'” Red C' in drawing for word in ['SCHOOL', 'BUSES', 'ONLY'])
                     print('UTAH_MATCH', code, section, figure, drawing[:250])
                 continue
             assert len(pdf) == 587
@@ -51,4 +53,8 @@ def check_utah_originals(browser):
                                  (528, 'SS1-4P'), (529, 'SS1-5P')]:
                 text = ' '.join(pdf[number-1].get_text().split())
                 assert code.upper() in text.replace(' ', '').upper(), number
+                if code in ('SS1-2', 'SS1-3'):
+                    assert all('“'+word+'” Black C' in text for word in ['SCHOOL', 'BUSES', 'ONLY'])
+                if code == 'RS1-6b':
+                    assert '“SCHOOL” Black D' in text and '1.50" Radius' in text
                 print('UTAH_SHEET', number, code, text[:250])
