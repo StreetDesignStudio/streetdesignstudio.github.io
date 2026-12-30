@@ -1035,6 +1035,24 @@
         schedule:{tables:[{columns:letters.split(''),values}],notes:['Verify the dimension letters on the original figure.'],colors}};
     }
     if(row.agency==='WSDOT'&&row.category==='Sign drawing'){
+      if(row.code.startsWith('OM')){
+        const page=Number(row.url.split('#page=')[1]);
+        const sheet='M 55-05 · p. '+page;
+        const chapter='https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesOM.pdf#page='+(page-320);
+        if(/^OM4-[123]$/.test(row.code)){
+          const solid=row.code==='OM4-3';
+          const color=solid?'Reflective red panel':'Nine red reflectors · compare the background color notes on the original';
+          return {...row,sheet,chapter,title:'Type 4 end-of-road marker · '+(solid?'solid red':'nine red reflectors'),
+            detail:color+' · 18 in sides',sizes:['18x18'],
+            warning:solid?undefined:'Two color notes appear on this sheet. Confirm which applies before fabrication.',
+            schedule:{tables:[{columns:['A','B','C'],values:[['18','3','1 1/2']]}],
+              notes:['Shared dimension key in inches. Use only the letters called out on the selected design.'],colors:[color]}};
+        }
+        if(page>=321&&page<=324)return {...row,sheet,chapter,
+          title:'Striped object marker · '+(row.code.includes(',')?'left and right':row.code),
+          detail:'Nonreflective black and reflective yellow stripes'+(page===321?' · 12x36 in':''),
+          sizes:page===321?['12x36']:undefined};
+      }
       if(row.code==='R2-1'||row.code==='R2-1, R3-6L, R3-6R')return {...row,
         warning:'Compare the speed-limit drawing on PDF page 340 with the grouped entry on page 352. The extracted table does not establish a speed variant. Do not borrow dimensions from the adjacent drawing.'};
       if(!Object.hasOwn(waDimensions,row.code))return row;
@@ -1134,6 +1152,15 @@
         }else{
           if(matches.length)throw Error(files[i+1]);
           rows.push(row);
+        }
+      }
+    }
+    if(area==='WA'){
+      const end=rows.find(r=>r.agency==='WSDOT'&&r.code==='OM4-3');
+      if(!end||!end.url.endsWith('#page=325'))throw Error('Review WSDOT OM series page mapping');
+      for(const code of ['OM4-1','OM4-2']){
+        if(!rows.some(r=>r.agency==='WSDOT'&&r.code===code)){
+          rows.push({...end,code,keywords:end.keywords.map(k=>k===end.code?code:k)});
         }
       }
     }

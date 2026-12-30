@@ -2,7 +2,7 @@
   {
     "path": "engineering/index.html",
     "before": "/js/issuer-drawings.js?v=5c4e483a9b63",
-    "after": "/js/issuer-drawings.js?v=490123d79e4e",
+    "after": "/js/issuer-drawings.js?v=03cab32ac2ed",
     "expectedCount": 1
   }
 ]

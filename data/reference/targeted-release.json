@@ -19,23 +19,23 @@
   "changes": {
     "public/js/issuer-drawings.js": {
       "before": "5c4e483a9b63014312d7072ec3c2ee704118ae0507d02eed1562b4cbc3ba1a74",
-      "after": "490123d79e4e4c8b10d338b441a647820987c5973fd09991f669fcc656b51ba8"
+      "after": "03cab32ac2ed94f5c37a9b54c0f27733ac469a22fb0a8520ee4376cc849ba5fe"
     },
     "public/engineering/index.html": {
       "before": "dea741ccfa4477a8d27c7e8468fe8de98a9ded6dd2fdb2c0cc9468d3e00a633f",
-      "after": "e10c1aad965dc798387f6737fe801cb7e0d46ed50e8e2960a405151b7c5d91aa"
+      "after": "d5b8c66b6d4cb0b54c69ecb2179c35ad45e9053ebd386d166f0dae70f8685e48"
     },
     "public/js/library.js": {
       "before": "3da8937e696d5704294bd309f454459bba94f0469ce1d965542da1343fc1c877",
-      "after": "65b6f5172b8b60852b6ac142f755a94a7207feae255c93fd743c2a746d82a0fe"
+      "after": "e5b54e59e24f5adceeb5e844283ac54efb97147999b5fd47c2ce9abd89689be1"
     },
     "data/reference/marker-patches.json": {
       "before": null,
-      "after": "69535b3f52f62fc29a17c84b458bff60e5eb6d67a3937a139b3428baa8f17bb5"
+      "after": "4e19867c509e7729902eecc22d870b5ac33f3050d93e49f126f83e0e20ddba11"
     },
     "pipeline/test_library_shell.mjs": {
       "before": "8cb9916baacb9874934a2e1909e9f2b8ef77236d62bd3e944be561b487492e03",
-      "after": "c35eb68947fca9d659a7644f4ab9398de7908ccbe27731aa1a29bc2921dee7eb"
+      "after": "dfa9a850b9ff7380a7a17f19e7848f1009fc74ad31dbffddde3f4b27c259a46a"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
       "before": "1968e15dcd2ae440beb5ac217ff357b70b247de4041401885a978bf673b4a5b7",
@@ -43,16 +43,16 @@
     },
     "pipeline/marker_review.py": {
       "before": null,
-      "after": "4d185ba8d41a9512881caeda20fa65cb730c87197780ae0eae082484997bfb6f"
+      "after": "64d7ad9adca3c2a6129a47265033efa699025802d4c4ef33c9150a313f171d6c"
     },
     "data/phase123/acceptance.json": {
       "before": "6ad3f63ddecdfe5f9b025a78afc92398b7346cd7967556982e7511ef504c4d1a",
-      "after": "4b839581c0fdefe450e051f419ed82c997b2c92f87ddcbb0799c3a7312f44bd0"
+      "after": "ab0e1f7f6c3b1098f703b0af54df25af3997067ad95a8bc34cb87909c7106a2c"
     },
     "data/reference/targeted-release.json": {
       "before": "3c24e0bd72abfd6194b10b33421130f9dd440a735eca441f1a7936486cae353b",
       "after": "$manifest"
     }
   },
-  "checksum": "61eae182adebfbba4d509f7e2d879ffdd6399fae8b7829c4ec15fb2f7fc7fd92"
+  "checksum": "df35e35519249381e8ba88dffa855779f04d8fc697cbedbc2edf93de3ab32f71"
 }

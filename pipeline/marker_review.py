@@ -114,10 +114,16 @@ def measure_source():
             print('TX_SOURCE_HELD response not a supported PDF')
             return
         with pymupdf.open(stream=data, filetype='pdf') as pdf:
-            print('TX_SOURCE', hashlib.sha256(data).hexdigest(), len(pdf))
+            source_hash = hashlib.sha256(data).hexdigest()
+            print('TX_SOURCE', source_hash, len(pdf))
+            assert source_hash == '5b97a3c1f6ec56a8661955422c9fa9d35376bc7b17f3208961b8180621e200bb', 'recheck TxDOT dimensions'
             for i in range(3, min(len(pdf), 11)):
                 sheet = pdf[i]
                 labels = [w[4] for w in sheet.get_text('words') if w[4].startswith(('OM', '10-'))]
+                assert '10-'+str(i-2) in labels, 'review TxDOT page map'
+                if i in [3, 4, 7, 9]:
+                    print('TX_LABELS', i+1, [(word[4], round(word[0]), round(word[1]))
+                          for word in sheet.get_text('words') if word[4].replace('.', '').isdigit()][:30])
                 panels = []
                 for path in sheet.get_drawings():
                     rect, fill = path['rect'], path.get('fill')
@@ -128,6 +134,16 @@ def measure_source():
                     curves = [round(abs(a[-1]-a[1]), 3) for a in items if a[0] == 'c']
                     panels.append([list(map(round, rect)), [round(x, 3) for x in fill],
                                    lengths[:8], curves[:8]])
-                print('TX_SOURCE_PAGE', i+1, labels[:12], panels[:8])
+                if i in [3, 7]:
+                    # Dimensions control. Compare printed proportions only as diagnostics.
+                    assert '18' in sheet.get_text().split() and '1.5' in sheet.get_text().split()
+                    assert ('OM1-3' if i == 3 else 'OM4-3') in labels
+                    _, color, segments, corners = next(p for p in panels if p[0][0] > 380 and len(p[3]) == 4)
+                    assert color[0] > color[1] > color[2] and (color[1] > .6) == (i == 3)
+                    chord = sum(corners)/4
+                    r = chord/math.sqrt(2)
+                    print('TX_NON_SCALE', i+1, 'illustrated radius/side', r/(sum(segments)/4+2*r),
+                          'dimensioned radius/side', 1.5/18, 'hold for native overlay')
+                print('TX_SOURCE_PAGE', i+1, labels[:12], panels[:12])
     except (OSError, RuntimeError, ValueError) as exc:
         print('TX_SOURCE_HELD', type(exc).__name__)
