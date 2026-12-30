@@ -1,6 +1,37 @@
 # CAD blocks: how they are built
 
-Signs, pavement markings and signals. Every published static DWG is AutoCAD 2000 (AC1015), opens
+## Phase 1–3 issuer schedules and object markers
+
+For the current sign release, follow [AGENTS.md](../AGENTS.md) and the
+[native drawing review](native_sign_review.md). The historical static format
+below describes the original legend catalog. New SDS sign geometry has separate
+requirements.
+
+- The 2,065 AC1015 catalog originals are sign legend cells. Never treat cell
+  bounds, insertion scale or printed legend height as physical face dimensions.
+  Keep existing downloads available with their individual findings.
+- The AC1018 object markers are full-size in inches, centered at the origin.
+  The model consists of closed LWPOLYLINE contours and solid HATCH entities.
+  The 14 designs have no lettering. The two comparison sheets use geometry
+  only. Do not add INSERTs, codes or metadata inside the art.
+- On the sign page add an exact issuer row or a shared federal marker to the
+  schedule. Save the legend and DWGs from the cart. The optional palette
+  expects the full extraction folder and uses one tool per original. Insert
+  at file scale in an inch drawing. Use the placement record to rotate
+  horizontal type 2 callouts by 90 degrees. Do not stretch one panel to
+  stand in for another size.
+- The manifest, issuer reader and package worker bind each file to a SHA-256
+  digest. Review the geometry from the actual reopened file when updating
+  the preview contours. Metadata and aliases belong in the schedule,
+  printable legend and placements.json. A digest proves byte identity only.
+- Run the repository checks and the assembled BlockLab browser test to verify
+  the package, source paths, case-sensitive identities, measured contours and
+  rejected corrupt bytes. Verify palette insertion, saving, reopening, plotting
+  and measured overlays separately in the native host.
+
+## Historical CAD workflows
+
+The legacy static library uses AutoCAD 2000 (AC1015), opens
 as block references (never loose geometry), and is read back by LibreDWG and LibreCAD libdxfrw
 before it is published. Dynamic blocks are AutoCAD 2018 (AC1032), written by ODA File Converter.
 

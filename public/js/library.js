@@ -438,21 +438,62 @@
     const node=(tag,label)=>{const el=document.createElement(tag);if(label)el.textContent=label;return el};
     const button=(text,fn)=>{const b=node('button',text);b.type='button';b.onclick=fn;return b};
     const pack=node('details'),summary=node('summary'),list=node('ol'),notice=node('div');
-    const message='Quantity schedule for review. No sign artwork or DWGs are included.';
+    const message='Save the quantities, or get a printable legend with matched original DWGs. Rows without a drawing stay in the legend.';
     const save=button('Save schedule CSV',exportRows);
+    const bundle=button('Save legend + DWGs',exportBundle),palette=node('details'),folder=node('input');
+    const paletteLabel=node('label','Unzip to this folder on your PC ');
+    folder.type='text';folder.autocomplete='off';folder.placeholder='C:\\CAD\\Issuer signs';
+    folder.setAttribute('aria-label','Palette folder');
+    palette.append(node('summary','Include a tool palette'),paletteLabel,
+      node('small','Enter the full folder to include a palette. Markers use actual inches. Legend cells use plotted inches. Apply the rotation in the legend.'));
+    paletteLabel.append(folder);
     pack.id='issuer-schedule';notice.setAttribute('role','status');
-    pack.append(summary,node('p',message),list,save,notice);
+    pack.append(summary,node('p',message),list,save,bundle,palette,notice);
+    let pending=false;
+    async function exportBundle(){
+      if(pending)return;
+      const before=version,request=entries,location=folder.value.trim(),include=palette.open;
+      if(include&&!location){notice.textContent='Enter the extraction folder, or close the palette option.';folder.focus();return}
+      let worker;
+      pending=true;bundle.disabled=true;
+      notice.textContent='Checking issuer selections and drawing files…';
+      const fresh=()=>{
+        if(before!==version||location!==folder.value.trim()||include!==palette.open||
+            (localStorage.getItem(key)||'[]')!==stored)
+          throw Error('Schedule or palette changed. Check the entries and try again.');
+      };
+      try{
+        await loadDetails();
+        const rows=await window.SDSSignSchedule.packageRows(projectData,request);
+        const csv=window.SDSSignSchedule.csv(request);
+        fresh();
+        worker=new Worker('/js/issuer-package.js?v=10c3d12e21dd');
+        const output=await new Promise((resolve,reject)=>{
+          worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data);
+          worker.onerror=()=>reject(Error('Could not open the drawing package. Try again.'));
+          worker.postMessage({rows,csv,folder:include?location:''});
+        });
+        fresh();
+        const url=URL.createObjectURL(new Blob([output.bytes],{type:'application/zip'}));
+        const a=node('a');a.href=url;a.download='SDS-issuer-signs.zip';a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+        notice.textContent='Saved legend and '+output.count+' distinct DWG'+(output.count===1?'':'s')+'. '+
+          (output.unmatched?output.unmatched+' rows have no matched drawing. ':'')+'Check rotations and sizes before insertion.';
+      }catch(error){notice.textContent=error.message}
+      finally{worker?.terminate();pending=false;bundle.disabled=!entries.length||!readable}
+    }
     const body=dialog.querySelector('.cart-body');
     if(body)body.before(pack);else dialog.append(pack);
     const css=node('style');
     css.textContent='#issuer-schedule{flex:none;max-height:45vh;padding:10px 15px;overflow:auto;border-bottom:1px solid #abc4bf;background:#edf7f4;color:#123937;overflow-wrap:anywhere;font:14px/1.45 Arial,sans-serif}#issuer-schedule[hidden]{display:none!important}#issuer-schedule summary{font-weight:700;cursor:pointer}#issuer-schedule :is(ol,p){margin:7px 0;padding:0}#issuer-schedule li{display:grid;gap:3px;padding:9px 0;border-top:1px solid #b5cdc6}#issuer-schedule button,#issuer-schedule input{padding:6px;border-radius:6px;background:white;color:#104943;border:1px solid #62928b;min-height:36px;font:inherit}#issuer-schedule button{cursor:pointer}#issuer-schedule button:hover{background:#00584f;color:white}#issuer-schedule input{width:78px;margin:0 8px}#issuer-schedule :focus-visible{outline:3px solid #007067;outline-offset:2px}#detail-search .df-line select{max-width:100%;min-width:0;height:37px;border-radius:6px;padding:0 5px;background:white;color:#173837;border:1px solid #799f98;font:inherit}';
+    css.textContent+='#issuer-schedule details{margin:10px 0;padding:8px;background:#fff;border-radius:6px}#issuer-schedule details input{display:block;margin:6px 0;box-sizing:border-box;width:100%;max-width:100%}#issuer-schedule>button{margin:4px 5px 3px 0}#issuer-schedule>button+button{background:#00584f;color:white}#issuer-schedule>button+button:is(:hover,:focus-visible){background:#002e2b}#issuer-schedule>button:disabled{opacity:.65;cursor:wait}#issuer-schedule summary:hover{color:#00352f;text-decoration:underline}';
     document.head.append(css);
     function read(){
       try{
         stored=localStorage.getItem(key)||'[]';
         const rows=JSON.parse(stored);
         if(!Array.isArray(rows)||!rows.every(x=>x?.line&&typeof x.line.code==='string'&&
-          Object.hasOwn(projectData.names,x.line.area)&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=9999))
+          (x.line.area==='FHWA'||Object.hasOwn(projectData.names,x.line.area))&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=9999))
           throw Error('invalid stored rows');
         entries=rows;readable=true;
       }catch{entries=[];readable=false}
@@ -466,6 +507,7 @@
       entries=next;stored=value;version++;render();
     }
     function render(){
+      bundle.disabled=pending||!entries.length;
       save.disabled=!entries.length;
       pack.hidden=!entries.length&&readable;
       summary.textContent=readable?'Issuer schedule · '+entries.length:'Schedule unavailable';
@@ -2387,7 +2429,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=2a6f6617b620';
+      script.src='/js/issuer-drawings.js?v=bca348e83d0f';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2468,8 +2510,55 @@
       panel.append(grid);
       panel.open=location.hash==='#object-markers';
       box.before(panel);
+      if(signBrowse){
+        // Build the row in the card that owns the file. Hash navigation may
+        // happen before the reader finishes loading or after a history change.
+        const showMarkerList=()=>{
+          if(location.hash==='#object-markers'){
+            panel.open=true;
+            requestAnimationFrame(()=>panel.scrollIntoView({block:'start'}));
+          }
+        };
+        showMarkerList();
+        addEventListener('hashchange',showMarkerList);
+        let attaching=false;
+        const attach=async()=>{
+          if(attaching||grid.querySelector('.sds-marker-choice'))return;
+          attaching=true;
+          try{
+            await loadDetails();
+            if(!schedule)throw Error('Sign cart unavailable.');
+            const additions=[];
+            const cards=new Map(Array.from(grid.querySelectorAll('a[download]'),a=>[a.download,a.parentElement]));
+            for(const row of window.SDSSignSchedule.sharedMarkers()){
+              const item=cards.get(row.r.markerFile.split('/').pop());
+              if(!item)throw Error('Check the marker download list.');
+              const part=node('div');part.className='sds-marker-choice';
+              const size=row.r.sizes[0].replace('x',' × ');
+              const label=row.r.code+' · '+size+' in'+(row.r.markerTurn?' · turn 90°':'');
+              part.append(link('FHWA · '+label,row.source));
+              schedule.controls(part,row);
+              const button=part.querySelector('button');
+              button.textContent='+ Add';
+              button.setAttribute('aria-label','Add FHWA '+label+' to schedule');
+              additions.push([item,part]);
+            }
+            for(const [item,part] of additions)item.append(part);
+            panel.querySelector('[data-marker-error]')?.remove();
+          }catch(error){
+            if(!panel.querySelector('[data-marker-error]')){
+              const notice=node('small',error.message+' Reopen the list to retry.');
+              notice.dataset.markerError='';panel.append(notice);
+            }
+          }finally{attaching=false}
+        };
+        panel.addEventListener('toggle',()=>{if(panel.open)attach()});
+        if(panel.open)queueMicrotask(attach);
+      }
+
     }
     css.textContent+='#object-markers{margin:12px 0;padding:0 15px;background:#f3f8f7;color:#143d38;border:1px solid #accbc2;border-radius:10px;min-width:0}#object-markers summary{font-size:15px;line-height:1.45;font-weight:700;cursor:pointer;padding:14px 0;color:#00564d}#object-markers summary:is(:hover,:focus-visible){text-decoration:underline;color:#03352f}.sds-dwg-links,.sds-dwg-grid{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.sds-dwg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(208px,100%),1fr));align-items:start}.sds-dwg-grid>div{border-top:1px solid #c0d6d0;padding:10px 0;font-size:14px}body a.sds-dwg-file{display:inline-flex;align-items:center;justify-content:center;background:#006056!important;color:white!important;min-height:40px;max-width:100%;padding:8px 12px;border-radius:7px;margin:4px 4px 4px 0;font-size:14px;font-weight:700;text-decoration:none!important}body a.sds-dwg-file:is(:hover,:focus-visible){background:#003831!important;color:white!important;box-shadow:0 0 0 2px #003831;text-decoration:underline!important}body a.sds-dwg-file:focus-visible{outline:3px solid #c77700;outline-offset:3px}';
+    css.textContent+='#object-markers .sds-marker-choice{margin-top:8px;font-size:13px}#object-markers .df-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px}#object-markers .sds-marker-choice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}#object-markers .df-line button{min-height:36px;border:1px solid #006056;border-radius:7px;padding:6px 10px;background:white;color:#00584f;cursor:pointer}#object-markers .df-line button:is(:hover,:focus-visible){background:#00584f;color:white}';
     function showSizes(rows){
       if(!rows.length)return;
       const group=node('details');group.className='df-sizes';
@@ -2708,7 +2797,7 @@
           links.append(link('View sizes and revisions','/signs/cad/?'+query+'#pj-drawings'));
         }
         if(r.sdsFile){const dwg=link('Original SDS DWG',r.sdsFile);dwg.download='';links.append(dwg)}
-        if(r.agency==='TxDOT'&&r.category==='Sign drawing')markerFiles(item,r.code,true);
+        if(r.markerFile){const a=link(r.markerTurn?'Vertical DWG · turn 90°':'SDS marker DWG',r.markerFile);a.className='sds-dwg-file';a.download='';links.append(a)}
         if(links.childElementCount)item.append(links);
         if(signBrowse&&schedule)schedule.controls(item,hits[shown].row,sizeFilter.value);
         results.append(item);

@@ -24,6 +24,7 @@ def verify_washington():
             print('WA_SERIES', url, len(pdf), sha256(raw).hexdigest())
             if offset:
                 assert sha256(raw).hexdigest() == '8e1f74622ae3bdc86884861db60c30d932f5aafb0b3a6b07bed42f838426d205'
+                check_type_four(pdf[324])
                 collect_tables(pdf)
             for index, labels in [(12, ('R2-1',)), (24, ('R3-6L', 'R3-6R')), (26, ('R3-7L', 'R3-7R'))]:
                 page = pdf[offset+index-1]
@@ -181,3 +182,36 @@ def collect_tables(pdf):
     assert verified == set(selected), set(selected)-verified
     print('WA_DIMENSIONS_CHECKED', len(verified), 'pages, 68 rows, 457 cells')
     print('WA_TABLES_FOR_REVIEW', n)
+
+def check_type_four(page):
+    """Keep the dimension key and the measured drawing ratios separate."""
+    import math
+    import json
+    text = ' '.join(page.get_text().split())
+    assert 'A B C 18 3 1 1/2 DIMENSIONS (INCHES)' in text
+    assert 'OM4-1 & OM4-3 - RED (REFL)' in text and 'OM4-3 - RED (REFL)' in text
+    assert 'OM4-2 - RED OR BLACK (NON-REFL)' in text
+    assert 'OM4-1 & OM4-2 - RED (REFL) OR BLACK (NON-REFL)' in text
+    # The two lower profiles each contain four tangent quarter circles.
+    # The chord of a 90 degree arc is radius * sqrt(2). Normalize using
+    # the individual straight side plus its two tangent setbacks.
+    measured = []
+    for path in page.get_drawings():
+        rect = path['rect']
+        if path['fill'] is None or rect.y0 < 340 or rect.width < 150:
+            continue
+        items = path['items']
+        if ''.join(s[0] for s in items) != 'clclclcl':
+            continue
+        radii = [math.dist(s[1],s[-1])/math.sqrt(2) for s in items[::2]]
+        sides = [math.dist(s[1],s[-1]) for s in items[1::2]]
+        assert max(radii)-min(radii)<.01 and max(sides)-min(sides)<.03
+        for s in items[1::2]:
+            assert abs(abs(s[1].x-s[2].x)-abs(s[1].y-s[2].y)) < .03
+        sketch = 18*sum(radii)/(sum(sides)+2*sum(radii))
+        assert 1.15 < sketch < 1.18 and abs(sketch-1.5) > .3
+        measured.append([round(rect.x0,2), round(rect.y0,2), round(sketch,4), path['fill']])
+    assert len(measured) == 2
+    print('WA_OM_PROFILES', json.dumps(measured), 'review original leaders before reuse')
+    print('WA_OM_CAPTIONS', json.dumps([[round(x),round(y),word] for x,y,_,_,word,*_ in page.get_text('words')
+                                       if word.startswith('OM4-') or word in ('A','B','C','18','3','1/2')]))

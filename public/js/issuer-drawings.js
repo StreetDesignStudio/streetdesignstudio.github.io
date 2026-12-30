@@ -1066,7 +1066,7 @@
             detail:color+' · 18 in sides',sizes:['18x18'],
             warning:solid?undefined:'Two color notes appear on this sheet. Confirm which applies before fabrication.',
             schedule:{tables:[{columns:['A','B','C'],values:[['18','3','1 1/2']]}],
-              notes:['Shared dimension key in inches. Use only the letters called out on the selected design.'],colors:[color]}};
+              notes:['Shared dimension key in inches. Use only the letters called out on the selected design.',"The two lower profiles on p. 325 have a different corner ratio from the federal drawing. Use the printed dimensions and verify the applicable corner with WSDOT. Do not scale the sketch."],colors:[color]}};
         }
         if(page>=321&&page<=324)return {...row,sheet,chapter,
           title:'Striped object marker · '+(row.code.includes(',')?'left and right':row.code),
@@ -3306,7 +3306,67 @@
       source:row.source,detail:r.detail||'',warning:[row.warning,...row.asset?.warnings||[]].filter(Boolean).join(' · '),file:row.asset?.url||'',
       fileType:row.asset?.format||'',status:codesNotice(selection,size)};
   }
+  const markerIndex={"/downloads/sign-markers/OM1-3.dwg":{"sha256":"2a7b24b2b7f149592c6532f6bb3af0171b00b58545958924f83262593fe8e90a","face":"d2b82b20e3e1a70106b3bd894b720c986fb11ba19f379b8bb4560da157d94ff7","bytes":8017,"entities":{"HATCH":1,"LWPOLYLINE":1},"bindings":[{"area":"TX","issuer":"TxDOT","code":"OM1-3","size":"18x18","source":"https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=4","rotation":0},{"area":"FHWA","issuer":"FHWA","code":"OM1-3","size":"18x18","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=399","rotation":0,"page":399,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=168","title":"Solid yellow diamond"}]},"/downloads/sign-markers/OM4-3.dwg":{"sha256":"224e4de836667480294401d64099a50e9457c74bc933c53e86d1dbd38a6fc30b","face":"00f7139a0f21bed7d64825872922b965b21d5565e7d7e1003e89c93e1fb628e2","bytes":8017,"entities":{"HATCH":1,"LWPOLYLINE":1},"bindings":[{"area":"TX","issuer":"TxDOT","code":"OM4-3","size":"18x18","source":"https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=8","rotation":0},{"area":"FHWA","issuer":"FHWA","code":"OM4-3","size":"18x18","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=409","rotation":0,"page":409,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=178","title":"Solid red diamond"}]},"/downloads/sign-markers/OM1-1.dwg":{"sha256":"3094fc3991bc0f646082eb1a6f9870f5231030a55bde106ac74ae058a3d3ebe5","face":"bfeed4d2b7ac0f1e9516d3e48f570ebe1c0d171dfb3d556f05a3fd602476dedc","bytes":8753,"entities":{"HATCH":10,"LWPOLYLINE":10},"bindings":[{"area":"TX","issuer":"TxDOT","code":"OM1-1","size":"18x18","source":"https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=4","rotation":0},{"area":"FHWA","issuer":"FHWA","code":"OM1-1","size":"18x18","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=397","rotation":0,"page":397,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=166","title":"Yellow reflectors on yellow"}]},"/downloads/sign-markers/OM1-2.dwg":{"sha256":"a8a6ed1834987f48254b55a8327bbe7f7b2d1f18f714ff6ac19f935538ea6ef4","face":"23dcc98a937a6c39139db2488f20d055b11bd4c68f12934b8ec51850c175e414","bytes":8785,"entities":{"HATCH":10,"LWPOLYLINE":10},"bindings":[{"area":"TX","issuer":"TxDOT","code":"OM1-2","size":"18x18","source":"https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=4","rotation":0},{"area":"FHWA","issuer":"FHWA","code":"OM1-2","size":"18x18","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=398","rotation":0,"page":398,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=167","title":"Yellow reflectors on black"}]},"/downloads/sign-markers/OM4-1.dwg":{"sha256":"e8b638f0d68001e1c3e7e2f2bcda83dd1f8a23e2155a41e3f6fd12764926d0bd","face":"667a3a26399041919a0cfa849c050bfc819fb3e9c769de13cab9fdbd61b98bce","bytes":8753,"entities":{"HATCH":10,"LWPOLYLINE":10},"bindings":[{"area":"TX","issuer":"TxDOT","code":"OM4-1","size":"18x18","source":"https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=8","rotation":0},{"area":"FHWA","issuer":"FHWA","code":"OM4-1","size":"18x18","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=407","rotation":0,"page":407,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=176","title":"Red reflectors on red"}]},"/downloads/sign-markers/OM4-2.dwg":{"sha256":"a81f168a3fa28bd2420be7a7e3c5cb2d006b3af860035c705443fbd14de24ff8","face":"47ad00fe0d6d92eab82757eaf4642eb4b17030a0a62099d2cc7e3f5764427ddc","bytes":8785,"entities":{"HATCH":10,"LWPOLYLINE":10},"bindings":[{"area":"TX","issuer":"TxDOT","code":"OM4-2","size":"18x18","source":"https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=8","rotation":0},{"area":"FHWA","issuer":"FHWA","code":"OM4-2","size":"18x18","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=408","rotation":0,"page":408,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=177","title":"Red reflectors on black"}]},"/downloads/sign-markers/OM2-1V.dwg":{"sha256":"bcb5603312c5d494154ce22f0e917398dd0ec3e1e1e1b5a8ea5305f6c8aed612","face":"faed76a9d3687ec11453c2b0f45c02f08e51b86f62c2aaf30c026f2cd1f78f6e","bytes":8241,"entities":{"HATCH":4,"LWPOLYLINE":4},"bindings":[{"area":"TX","issuer":"TxDOT","code":"OM2-1V","size":"6x12","source":"https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=5","rotation":0},{"area":"TX","issuer":"TxDOT","code":"OM2-1H","size":"12x6","source":"https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=5","rotation":90},{"area":"FHWA","issuer":"FHWA","code":"OM2-1V","size":"6x12","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=400","rotation":0,"page":400,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=169","title":"Yellow reflectors on white"},{"area":"FHWA","issuer":"FHWA","code":"OM2-1H","size":"12x6","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=401","rotation":90,"page":401,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=170","title":"Yellow reflectors on white"}]},"/downloads/sign-markers/OM2-2V.dwg":{"sha256":"a57408430ff4bc06af209abbf5c2ec100ee3bed9e43e2516b0b61928c6978590","face":"0d14672437879e4b2ae6cfb0a9ac499bcbda1977395373053f6070d30959cb04","bytes":7985,"entities":{"HATCH":1,"LWPOLYLINE":1},"bindings":[{"area":"TX","issuer":"TxDOT","code":"OM2-2V","size":"6x12","source":"https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=5","rotation":0},{"area":"TX","issuer":"TxDOT","code":"OM2-2H","size":"12x6","source":"https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf#page=5","rotation":90},{"area":"FHWA","issuer":"FHWA","code":"OM2-2V","size":"6x12","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=402","rotation":0,"page":402,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=171","title":"Solid yellow panel"},{"area":"FHWA","issuer":"FHWA","code":"OM2-2H","size":"12x6","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=403","rotation":90,"page":403,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=172","title":"Solid yellow panel"}]},"/downloads/sign-markers/OM3-R-6.dwg":{"sha256":"6b9104a11efa2601d1926552ef0aa01aa4494336f3f895a6532cc7b2b23cba9a","face":"16f635c9b179ec5c5330d61f5c27d8201e3c7d227224de2fa5664e572b535cbb","bytes":8817,"entities":{"HATCH":7,"LWPOLYLINE":7},"bindings":[{"area":"FHWA","issuer":"FHWA","code":"OM3-R","size":"6x18","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=404","rotation":0,"page":404,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=173","title":"Right striped marker"}]},"/downloads/sign-markers/OM3-R-12.dwg":{"sha256":"5975b228df5de311412749cec7f2817169d99e4a0bfd0d38da99b3d7e432b2dd","face":"a7b1531b9044d3e756e27b7a555addca6cd5bea8df4fd3a35d465ee64838447b","bytes":8817,"entities":{"HATCH":7,"LWPOLYLINE":7},"bindings":[{"area":"FHWA","issuer":"FHWA","code":"OM3-R","size":"12x36","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=404","rotation":0,"page":404,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=173","title":"Right striped marker"}]},"/downloads/sign-markers/OM3-C-6.dwg":{"sha256":"ec218dc8231a192e3a6db85847b1e76e2df4d621f391e4c632bcb3aded0fdfd2","face":"2f37fe02f536ddbd8cf572f648ba0a55b0c04104a0b3edcf99c52e2c27798889","bytes":8882,"entities":{"HATCH":7,"LWPOLYLINE":7},"bindings":[{"area":"FHWA","issuer":"FHWA","code":"OM3-C","size":"6x18","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=405","rotation":0,"page":405,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=174","title":"Center striped marker"}]},"/downloads/sign-markers/OM3-C-12.dwg":{"sha256":"8dd9135ad5c9e7fadbee05758d37ce326fc7047b7c9477154e0ae722c458ac90","face":"5c0950ecce1c3d8602aa9753e87f1202425513771112fcba813a1ca8167b53c7","bytes":8911,"entities":{"HATCH":7,"LWPOLYLINE":7},"bindings":[{"area":"FHWA","issuer":"FHWA","code":"OM3-C","size":"12x36","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=405","rotation":0,"page":405,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=174","title":"Center striped marker"}]},"/downloads/sign-markers/OM3-L-6.dwg":{"sha256":"e91bf1fa80a70ac1ff5bedc24e37e829b43712afee93ac308e4f605a290e41e1","face":"cb4e89cc5901e329ca645c6485041200cdbb28f4c8f996f0728c43916fb32196","bytes":8817,"entities":{"HATCH":7,"LWPOLYLINE":7},"bindings":[{"area":"FHWA","issuer":"FHWA","code":"OM3-L","size":"6x18","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=406","rotation":0,"page":406,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=175","title":"Left striped marker"}]},"/downloads/sign-markers/OM3-L-12.dwg":{"sha256":"46d07d104347cc1260823b00db73737eae13e0f1cad4c9f11bacce797c8d6df9","face":"d392bb6dcf078f8e882c741c97252972feee5dea458f1c76f774726d587af23c","bytes":8849,"entities":{"HATCH":7,"LWPOLYLINE":7},"bindings":[{"area":"FHWA","issuer":"FHWA","code":"OM3-L","size":"12x36","source":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf#page=406","rotation":0,"page":406,"dimensions":"https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Appendix_B3-Warning_Signs_and_Object_Marker_Dimension_Descriptions.pdf#page=175","title":"Left striped marker"}]}};
+  // Federal baseline remains independent of every jurisdiction filter.
+  // A horizontal OM2 is an explicit placement of the vertical drawing.
+  function sharedMarkers(){
+    const result=[];
+    for(const [markerFile,meta] of Object.entries(markerIndex)){
+      for(const b of meta.bindings.filter(b=>b.area==='FHWA')){
+        const r={agency:b.issuer,code:b.code,sizes:[b.size],title:b.title,category:'Sign drawing',
+          edition:'2024 SHS · Release 3',sheet:'Object markers',page:b.page,
+          detail:'Federal drawing only. Check state and local exceptions.',
+          markerFile,markerTurn:b.rotation,sourceLinks:[{label:'Dimension key',url:b.dimensions}]};
+        result.push({area:b.area,r,source:b.source,codes:[b.code]});
+      }
+    }
+    return result;
+  }
   window.SDSSignSchedule={
+    sharedMarkers,
+    async packageRows(data,entries){
+      // Resolve again from the current issuer index. Never trust a stored file,
+      // a search hit from another state, or even a matching printed code.
+      const rows=await this.verify(data,entries);
+      const originals=rows.some(x=>x.r.sdsFile)?(await read('sign-companion-holds.json')).decoded:[];
+      const records=new Map(originals.map(record=>[record[1],record]));
+      return rows.map(({r,area},i)=>{
+        const {line,qty}=entries[i];
+        const [manual,date,url,scope]=area==='FHWA'?['Federal SHS 2024 · Release 3','','https://mutcd.fhwa.dot.gov/kno-shs_2024.htm','Check the dated MUTCD and jurisdictional exceptions.']:adoption[area];
+        const result={line,qty,rotation:0,sourceFile:null,matchedSize:false,
+          manual:{name:manual,date:date||null,url,scope},drawingDate:r.drawingDate||null,
+          effective:r.effective||null,superseded:r.superseded||null,variant:r.variants||[],
+          sourceLinks:r.sourceLinks||[],originalFormat:line.fileType||null};
+        if(r.sdsFile&&area==='CA'&&r.cad?.sds&&r.code===line.code){
+          const file=r.cad,sha=file.sha256,record=records.get(sha);
+          if(!record||!r.sdsFile.endsWith('/'+line.code+'.dwg')||file.insunits!==1||
+              file.insbase?.join()!=='0,0,0'||record[3]!==1||record[4].join()!=='0,0,0')
+            throw Error('Review catalog identity and units for '+line.code+'.');
+          if(r.panelScaleApprox){
+            // The three printed sizes have different horizontal and vertical
+            // factors. Retain direct original access, never label a common
+            // file as a measured size or copy external logos into an archive.
+            result.catalogOriginal=r.sdsFile;
+            result.comparison='Multiple panel sizes. Use the source specification and check lettering and logo rights. No rescaling applied.';
+            return result;
+          }
+          result.sourceFile={url:r.sdsFile,sha256:sha,bytes:file.bytes,version:file.version,
+            purpose:'Legend cell',catalogId:record[0],entities:record[5],findings:record[6],styles:record[7],
+            note:'Original legend cell in plotted inches. Do not use the cell as a physical sign face. Check dimensions, entity findings and lettering.'};
+        }else if(r.markerFile&&r.code===line.code){
+          const meta=markerIndex[r.markerFile],turn=r.markerTurn||0;
+          const match=meta?.bindings.find(x=>x.area===area&&x.issuer===line.issuer&&x.code===line.code&&
+            x.size===line.size&&x.source===line.source&&x.rotation===turn);
+          if(!match)throw Error('No exact marker binding for '+area+' '+line.code+' '+line.size+'.');
+          result.rotation=turn;result.matchedSize=true;
+          result.sourceFile={url:r.markerFile,sha256:meta.sha256,face:meta.face,bytes:meta.bytes,
+            purpose:'Full-size marker',version:'AC1018',entities:meta.entities,findings:{},styles:{},
+            note:'SDS marker in inches. Check native insertion, plot and issuer applicability.'};
+        }
+        return result;
+      });
+    },
+
     options:scheduleOptions,line:scheduleLine,
     csv(entries){
       const field=value=>{
@@ -3322,6 +3382,14 @@
       const areas=[...new Set(entries.map(e=>e.line.area))];
       const review=new Map();
       for(const area of areas){
+        if(area==='FHWA'){
+          const byPage=new Map();
+          for(const row of sharedMarkers()){
+            if(!byPage.has(row.source))byPage.set(row.source,[]);
+            byPage.get(row.source).push(row);
+          }
+          review.set(area,byPage);continue;
+        }
         if(!Object.hasOwn(data.names,area))throw Error('Invalid area.');
         const reply=await window.SDSFindDetails(data,area,'',true);
         if(reply.missing.length)throw Error('Could not verify '+area+'. Retry before export.');
@@ -3332,7 +3400,7 @@
         }
         review.set(area,index);
       }
-      const used=new Set();
+      const verified=[],used=new Set();
       for(const {line,qty} of entries){
         const key=JSON.stringify(line);
         if(!Number.isInteger(qty)||qty<1||qty>9999||used.has(key))throw Error('Check quantities and duplicate entries.');
@@ -3343,7 +3411,9 @@
             JSON.stringify(scheduleLine(row,line.code,line.size))===key;
         });
         if(current.length!==1)throw Error('Review '+line.area+' '+line.code+'. Its source changed or is ambiguous. Remove and reselect it.');
+        verified.push(current[0]);
       }
+      return verified;
     }
   };
   window.SDSFindDetails=async(data,area,value,signsOnly=false)=>{

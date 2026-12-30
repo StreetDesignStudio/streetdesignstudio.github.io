@@ -575,7 +575,7 @@
       "schedule": {
         "source": "public/js/issuer-drawings.js",
         "test": "pipeline/test_library_shell.mjs",
-        "review": "Exact issuer, designation, sheet, revision, size and source. Recheck before CSV. Draft requests are ineligible for geometry or DWG export."
+        "review": "Validate issuer, designation, sheet, revision, size and source again for CSV and legend downloads. Package known originals once with explicit placement rotations. Leave unmatched selections in the legend."
       }
     },
     "SITE12": {
@@ -818,7 +818,7 @@
       },
       "planImport": {
         "path": "/signs/?import=1",
-        "scope": "Ten issuer indexes. Check the original for exact code, size, variant and local adoption. Review quantities only. No CAD release.",
+        "scope": "Ten issuer indexes and separate shared federal marker selections. Review the matched file, units, variant and local adoption before insertion. Never infer issuer CAD from a plan label.",
         "fixtures": [
           "R9-3(MOD)(2) holds without exact art",
           "R2-1 25 MPH WA remains a speed exception",
@@ -839,6 +839,28 @@
         "verifiedFonts": 0,
         "lettered": 0,
         "clearance": "Project owner authorized full release. This set contains original SDS unlettered geometry only. MUTCD §1D.06. Do not substitute state exceptions."
+      },
+      "scheduleExport": {
+        "source": "public/js/issuer-package.js",
+        "test": "pipeline/test_blocklab_catalog_parity_browser.py",
+        "scope": "Preserve full-size markers and plotted legend cells separately. Legend and per-row placement details stay outside DWG model space. No host INSERT or resized artwork.",
+        "federal": {
+          "callouts": 16,
+          "files": 14
+        },
+        "texas": {
+          "callouts": 10,
+          "files": 8,
+          "quarterTurns": 2
+        },
+        "california": {
+          "originals": 408,
+          "singleSourcePackages": 404,
+          "linkedMultiSizeOriginals": 4,
+          "unverifiedSizes": 12
+        },
+        "palette": "One tool for each distinct original file. Rotation is explicit in the legend. Native tool insertion is pending.",
+        "nativeApprovals": 0
       }
     },
     "SITE13": {
@@ -1010,7 +1032,8 @@
         ],
         "priorUpdates": 89,
         "note": "Caltrans index lists 50 revised. The five-page consolidated PDF has 53 revised rows, including repeat revisions. Review each date. Confirm W20-8, R70A/B and the four funding panels in native CAD."
-      }
+      },
+      "packageReview": "The four funding panel specifications use three printed sizes and unequal scale factors. Keep direct links to the original files and review logos. Do not scale one file to imply all variants."
     },
     "CA05": {
       "criterion": "Measure LB street patterns and verify parking-lot exclusion.",
@@ -1203,6 +1226,12 @@
           "test": "pipeline/washington_sign_review.py",
           "review": "Compare two readings of the primary grid against the pinned publication. Use the figure to resolve additional keys, color and actual size."
         }
+      },
+      "markerComparison": {
+        "source": "https://www.wsdot.wa.gov/publications/manuals/fulltext/M55-05/Signfab.pdf#page=325",
+        "measurement": "The two lower profiles on p. 325 have a different corner ratio from the federal drawing. Use the printed dimensions and verify the applicable corner with WSDOT. Do not scale the sketch.",
+        "reuse": "Unresolved. Solid red color alone does not prove federal geometry.",
+        "test": "pipeline/washington_sign_review.py"
       }
     },
     "WA05": {
@@ -2149,7 +2178,8 @@
         },
         "alias": false,
         "reason": "Both nominal sizes differ in stripe width. Retain independent hand, centerline and corner profiles."
-      }
+      },
+      "scheduleReview": "Two horizontal OM2 callouts share the vertical drawing at a 90 degree turn. Keep OM3 stripe widths separate. Unresolved D3-1 blanks and bleed remain open."
     },
     "TX05": {
       "criterion": "Check one district pavement pattern and compare issue dates with the city version.",
