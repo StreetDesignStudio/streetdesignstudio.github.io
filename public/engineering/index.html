@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=2ccfcba1054f"></script>
+<script src="/js/issuer-drawings.js?v=ce8a45376255"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -185,7 +185,18 @@ async function evaluateCriterion(id){
    ok(item.observations.every((o,k)=>o.document.endsWith(expected[k])&&o.rule===['TMUTCD 2011 Revision 2','TMUTCD 2025 original','TMUTCD 2025 original','TMUTCD 2025 Revision 1'][k]),'Archive mismatch');
    accept('TxDOT current and previous editions checked 29 Dec 2026. Each boundary resolves to its own publisher PDF.')
   }
-  if(s==='CO')for(const bid of ['2026-08-31','2026-09-01'])for(const date of tests2.CO)note({bid,date,selection:edition(s,date,'CDOT',bid)});
+  if(s==='CO'){
+   for(const bid of ['2026-08-31','2026-09-01'])for(const date of tests2.CO){
+    const selection=coloradoEditions(date,bid);
+    ok(selection.traffic.startsWith(date==='2026-01-17'?'2009 MUTCD':'11th edition')&&
+      selection.plans.startsWith(bid==='2026-08-31'?'2019 M':'2026 M')&&
+      selection.book.endsWith(bid==='2026-08-31'?'web-2019-m-standards-originals-ada-7-7-2026.pdf':'docid=65112550')&&
+      selection.resolution.includes('tc_res_20251203')&&selection.index.endsWith('m-standards-plans-and-details'),'Check both Colorado cutovers.');
+    note({date,bid,selection});
+   }
+   ok(!coloradoEditions('2026-01-18','').book&&!edition('CO','2026-01-18','Denver DOTI','2026-09-01').includes('M book'),'No automatic CDOT book for a local project.');
+   accept('Resolution 20251203 and the CDOT M standards index establish separate January 18 adoption and September 1 bid cutovers. Checked all four combinations. Confirm contract exceptions separately.');
+  }
   if(s==='UT')for(const book of ['2026','2027'])note({book,selection:edition('UT','','UDOT','',book),links:src.filter(x=>x[1].includes(book))});
   if(s==='ID'){
    const books=idahoBooks();
@@ -361,8 +372,8 @@ function edition(s,date,issuer,bid='',book='',overlay=false){
  if(s==='WA'&&date>='2025-10-27')rule='11th edition · Washington revisions effective 27 Oct 2025. Confirm applicable state amendments.';
  if(s==='OR'&&date>='2026-06-01')rule='11th edition Revision 1 · June 2026 Oregon supplement · January 2026 temporary traffic control handbook.';
  if(s==='CO'){
-   if(date>='2026-01-18')rule='11th edition and Colorado supplement';
-   if(issuer==='CDOT')rule+=' · '+(!bid?'Enter bid date.':bid<'2026-09-01'?'2019 M book eligible subject to contract':'2026 M book required on new bids');
+   const info=coloradoEditions(date,bid);
+   rule=info.traffic+(issuer==='CDOT'?' · '+info.plans:'');
  }
  if(s==='AZ')rule='ADOT 2026 supplement with national 11th edition. Verify local adoption. MAG 220-1 has a 2021 sheet year in the 2026 book. Phoenix’s March 2026 update cites 2023 specifications.'+(issuer==='Tempe'&&overlay?' Tempe item 35 · T-351 and MAG 220-1 Type A · 12 ft aligned joints.':'');
  if(s==='ID')rule='Adoption rule · IDAPA 39.03.41. Check Idaho MUTCD for modifications. The ITD Traffic Manual provides supporting guidance. PDF p. 15 opens printed p. 1.';
@@ -370,6 +381,26 @@ function edition(s,date,issuer,bid='',book='',overlay=false){
  if(s==='FL')rule='FDOT identifies the 11th edition Revision 1 and Rule 14-15.010. Check project adoption separately from the FY 2026–27 plan index. Orlando manual, printed p69, and the legacy 5A–5C details have separate revision histories.';
  if(s==='DC')rule='DDOT controls street design. Check WMATA boarding guidance separately. The 2009 manual is historical.';
  return rule
+}
+function coloradoEditions(date,bid){
+ const source=library.sources.CO;
+ const prior=date&&date<'2026-01-18',early=bid&&bid<'2026-09-01';
+ return {
+  traffic:!date?'Confirm project date.':prior?(date<'2011-12-15'?'Check the historical adoption.':'2009 MUTCD and Colorado supplement · TC-2044. Confirm intervening amendments.'):'11th edition and Colorado supplement · effective January 18, 2026',
+  plans:!bid?'Enter bid date.':early?(bid<'2019-01-01'?'Confirm the historical M book.':'2019 M book eligible subject to contract'):'2026 M book required on new bids',
+  resolution:source[4][2],index:source[2][2],book:!bid||bid<'2019-01-01'?null:source[early?13:12][2],
+  supplement:'https://oitco.hylandcloud.com/CDOTRMPop/docpop/docpop.aspx?clienttype=html&docid=69075724'
+ };
+}
+function coloradoBooks(date,bid,issuer){
+ const info=coloradoEditions(date,bid),rows=[library.sources.CO[4]];
+ if(date>='2026-01-18')rows.push(['CDOT','Colorado supplement · 11th edition',info.supplement,'Open the issuer viewer and confirm the document title and date.']);
+ if(issuer==='CDOT'){
+  rows.push(library.sources.CO[2]);
+  if(info.book)rows.push(library.sources.CO.find(r=>r[2]===info.book));
+  if(info.book&&bid<'2026-09-01')rows.push(library.sources.CO[15]);
+ }
+ return cards(rows);
 }
 function idahoBooks(){
  const [, , ,manual,guide]=library.sources.ID;
@@ -388,7 +419,7 @@ function manuals(){
  function refresh(){
   const s=edition(state,v('date'),v('issuer'),v('bid'),v('book'),v('overlay')==='Both confirmed');
   $('manual').textContent=(v('override')?'Contract claim · '+v('override')+'\nReconcile with published criteria before use.\n':'')+s;
-  $('books').innerHTML=state==='ID'?cards(idahoBooks()):activeBook(state,v('date'))+cards(unique([...recordsFor(current),...allRefs(state)]).filter(r=>/MUTCD|supplement|adoption|manual|archive|amendment|Traffic Manual|UDOT|M Standards Book/i.test(r[1])||r[0]==='UDOT').filter(r=>!(state==='CO'&&v('bid')>='2026-09-01'&&/2019/.test(r[1]))&&!(state==='UT'&&v('book')&&/202[67]/.test(r[1])&&!r[1].includes(v('book')))))
+  $('books').innerHTML=state==='CO'?coloradoBooks(v('date'),v('bid'),v('issuer')):state==='ID'?cards(idahoBooks()):activeBook(state,v('date'))+cards(unique([...recordsFor(current),...allRefs(state)]).filter(r=>/MUTCD|supplement|adoption|manual|archive|amendment|Traffic Manual|UDOT|M Standards Book/i.test(r[1])||r[0]==='UDOT').filter(r=>!(state==='CO'&&v('bid')>='2026-09-01'&&/2019/.test(r[1]))&&!(state==='UT'&&v('book')&&/202[67]/.test(r[1])&&!r[1].includes(v('book')))))
  }
  for(const e of $('stage').querySelectorAll('input,select'))e.oninput=refresh;refresh();
  action('record',()=>{log('Edition comparison',{text:$('manual').textContent,bid:v('bid'),book:v('book')});result('Edition comparison saved to project evidence.')})

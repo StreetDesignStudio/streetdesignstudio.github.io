@@ -1,0 +1,32 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=2ccfcba1054f",
+    "after": "/js/issuer-drawings.js?v=ce8a45376255",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "function idahoBooks(){",
+    "after": "function coloradoEditions(date,bid){\n const source=library.sources.CO;\n const prior=date&&date<'2026-01-18',early=bid&&bid<'2026-09-01';\n return {\n  traffic:!date?'Confirm project date.':prior?(date<'2011-12-15'?'Check the historical adoption.':'2009 MUTCD and Colorado supplement · TC-2044. Confirm intervening amendments.'):'11th edition and Colorado supplement · effective January 18, 2026',\n  plans:!bid?'Enter bid date.':early?(bid<'2019-01-01'?'Confirm the historical M book.':'2019 M book eligible subject to contract'):'2026 M book required on new bids',\n  resolution:source[4][2],index:source[2][2],book:!bid||bid<'2019-01-01'?null:source[early?13:12][2],\n  supplement:'https://oitco.hylandcloud.com/CDOTRMPop/docpop/docpop.aspx?clienttype=html&docid=69075724'\n };\n}\nfunction coloradoBooks(date,bid,issuer){\n const info=coloradoEditions(date,bid),rows=[library.sources.CO[4]];\n if(date>='2026-01-18')rows.push(['CDOT','Colorado supplement · 11th edition',info.supplement,'Open the issuer viewer and confirm the document title and date.']);\n if(issuer==='CDOT'){\n  rows.push(library.sources.CO[2]);\n  if(info.book)rows.push(library.sources.CO.find(r=>r[2]===info.book));\n  if(info.book&&bid<'2026-09-01')rows.push(library.sources.CO[15]);\n }\n return cards(rows);\n}\nfunction idahoBooks(){",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": " if(s==='CO'){\n   if(date>='2026-01-18')rule='11th edition and Colorado supplement';\n   if(issuer==='CDOT')rule+=' · '+(!bid?'Enter bid date.':bid<'2026-09-01'?'2019 M book eligible subject to contract':'2026 M book required on new bids');\n }\n",
+    "after": " if(s==='CO'){\n   const info=coloradoEditions(date,bid);\n   rule=info.traffic+(issuer==='CDOT'?' · '+info.plans:'');\n }\n",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  if(s==='CO')for(const bid of ['2026-08-31','2026-09-01'])for(const date of tests2.CO)note({bid,date,selection:edition(s,date,'CDOT',bid)});",
+    "after": "  if(s==='CO'){\n   for(const bid of ['2026-08-31','2026-09-01'])for(const date of tests2.CO){\n    const selection=coloradoEditions(date,bid);\n    ok(selection.traffic.startsWith(date==='2026-01-17'?'2009 MUTCD':'11th edition')&&\n      selection.plans.startsWith(bid==='2026-08-31'?'2019 M':'2026 M')&&\n      selection.book.endsWith(bid==='2026-08-31'?'web-2019-m-standards-originals-ada-7-7-2026.pdf':'docid=65112550')&&\n      selection.resolution.includes('tc_res_20251203')&&selection.index.endsWith('m-standards-plans-and-details'),'Check both Colorado cutovers.');\n    note({date,bid,selection});\n   }\n   ok(!coloradoEditions('2026-01-18','').book&&!edition('CO','2026-01-18','Denver DOTI','2026-09-01').includes('M book'),'No automatic CDOT book for a local project.');\n   accept('Resolution 20251203 and the CDOT M standards index establish separate January 18 adoption and September 1 bid cutovers. Checked all four combinations. Confirm contract exceptions separately.');\n  }",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  $('books').innerHTML=state==='ID'?",
+    "after": "  $('books').innerHTML=state==='CO'?coloradoBooks(v('date'),v('bid'),v('issuer')):state==='ID'?",
+    "expectedCount": 1
+  }
+]

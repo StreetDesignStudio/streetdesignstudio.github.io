@@ -1364,6 +1364,27 @@
     ])rows.push(entry(page,'Design guidance',title,'Printed p. 5-'+(page-66)+' · '+description));
     return rows;
   }
+  function coloradoSheets(local){
+    const guide='https://www.codot.gov/safety/traffic-safety/assets/documents/sign-design-manual';
+    const chapter=(page,title,detail,keywords)=>({
+      agency:'CDOT',category:'Design guidance',title,page,detail,keywords,
+      url:guide+'#page='+page,edition:'Sign Design Manual · February 6, 2026'
+    });
+    return local.map(r=>{
+      if(r.category!=='Sign drawing'||r.agency!=='CDOT')return r;
+      const warning=r.code==='R2-6qP_CO'?'The original size list prints 24x86. Check the dimensioned layout with CDOT before use. Never infer a corrected size.':
+        !r.sizes?.length?'No size list in the sheet text. Verify the layout dimensions on the original.':r.warning;
+      return {...r,warning,sourceLinks:[{label:'Letter spacing · printed p. 3',url:guide+'#page=6'},
+        {label:'Font standards · printed p. 4',url:guide+'#page=7'}]};
+    }).concat([
+      chapter(6,'Sign lettering and spacing · SignCAD','Printed p. 3. Check the file standard before importing. The US 2009 file type supports 2000 series letters. CDOT files use Highway Plus. Document kerning as a variance.',['font','text formatting','kerning','SignCAD']),
+      chapter(7,'Colorado sign fonts and symbols','Printed p. 4. CDOT identifies Federal 1977 and 2000 series. Check obsolete Colorado Modified references before using an older design. Verify the exact font file separately.',['font','alphabet','typeface','symbol']),
+      {agency:'Boulder',category:'City detail',code:'2.04b',title:'Curb extension cross sections · walkable and landscaped areas',
+       detail:'Steep and shallow road cross slopes, pedestrian access route, curb return and drainage. CXS label 0.5–1.0% with 2% maximum. Check site grading separately.',
+       url:'https://bouldercolorado.gov/media/13467/download?inline=#page=1',page:1,
+       keywords:['bulb out','curb extensions','cross slope','curb bulb','sidewalk'],sourceLinks:[{label:'Boulder Chapter 11',url:'https://bouldercolorado.gov/chapter-11-technical-drawings'}]}
+    ]);
+  }
   function adaSigns(){
     const spec='https://www.achdidaho.org/home/showpublisheddocument/794/638245860502930000';
     const edition='ACHD §1135.02 · revised 2016-01-29';
@@ -1462,6 +1483,7 @@
     if(!files.length){
       const {sheets,texas,moas,itd}=await read('issuer-sheets.json');
       const local=sheets[area]||[];
+      if(area==='CO')return coloradoSheets(local);
       if(area==='FL')return local.concat(tampaCallouts(),await floridaSigns());
       if(area==='UT')return local.concat(withUtahManual(await utahDrawings()));
       if(area==='DC')return districtSigns(local).concat(districtBicycle(includePlans),await dcInventory());

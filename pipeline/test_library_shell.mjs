@@ -916,6 +916,21 @@ try{
   assert.match(await project.innerText('#issuerMatches'),/D1-1-UNKNOWN · Unresolved/);
   await project.fill('#plan','R1-1');
   assert.equal(await project.innerText('#issuerMatches'),'');
+  for(const date of ['2026-01-17','2026-01-18']){
+    await project.goto('https://sds.test/engineering/?check=CO02&issuer=CDOT&date='+date);
+    await project.locator('#bid').waitFor();
+    for(const bid of ['2026-08-31','2026-09-01']){
+      await project.fill('#bid',bid);
+      const active=await project.innerText('#manual');
+      assert(active.includes(date.endsWith('17')?'2009 MUTCD':'11th edition'),active);
+      assert(active.includes(bid.endsWith('31')?'2019 M':'2026 M'),active);
+      assert.equal(await project.locator('#books a[href*="2019-m-standards-originals"]').count(),bid.endsWith('31')?1:0);
+    }
+  }
+  await project.goto('https://sds.test/engineering/?check=CO02&issuer=Denver%20DOTI&date=2026-01-18');
+  await project.fill('#bid','2026-09-01');
+  assert.doesNotMatch(await project.innerText('#manual'),/M book/);
+  assert.equal(await project.locator('#books a[href*="65112550"]').count(),0);
   await project.goto('https://sds.test/engineering/?check=ID02');
   await project.locator('#books a[href$="390341.pdf#page=3"]').waitFor();
   const books=await project.innerText('#books');
