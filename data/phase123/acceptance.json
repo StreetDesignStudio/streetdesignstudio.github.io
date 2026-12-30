@@ -1181,6 +1181,18 @@
         "sample": "R1-5bR",
         "url": "https://streetdesignstudio.github.io/engineering/?check=AZ04",
         "state": "Pending original and native verification"
+      },
+      "registerReview": {
+        "source": "public/js/issuer-sheets.json",
+        "groups": 8,
+        "rows": 1176,
+        "listedPDF": 1034,
+        "listedSignCAD": 251,
+        "directions": 6,
+        "indexOnly": 136,
+        "unpublishedLayouts": 105,
+        "test": "pipeline/arizona_sign_review.py",
+        "remaining": "Check original file availability, shared links, local variant approval and all native outputs."
       }
     },
     "AZ05": {

@@ -1505,11 +1505,16 @@
       if(area==='FL')return local.concat(tampaCallouts(),await floridaSigns());
       if(area==='UT')return local.concat(withUtahManual(await utahDrawings()));
       if(area==='DC')return districtSigns(local).concat(districtBicycle(includePlans),await dcInventory());
-      if(area==='AZ')return local.concat(moas.flatMap(group=>group.rows.map(([code,title,date,pdf,variants,cadSource])=>({
-        agency:'ADOT',category:date?'Sign drawing':'Provision',code,title,variants,cadSource,
-        edition:date?'Posted '+date:'Redirect · check issuer instructions',
-        detail:'MOAS · '+group.category,sourceUrl:group.sourceUrl,url:pdf||group.sourceUrl
-      }))));
+      if(area==='AZ')return local.concat(moas.flatMap(group=>group.rows.map(([code,title,date,pdf,variants,cadSource])=>{
+        const missing=group.category==='Recreational and Cultural Interest Signs';
+        const direction=!date||/ - (Use |see signs)/i.test(title);
+        const warning=pdf?'':direction?'Follow the issuer direction. No separate drawing selected.':
+          missing?'ADOT says new layouts are unavailable. Do not substitute federal artwork.':
+          'No verified individual PDF in this index. Check the ADOT listing.';
+        return {agency:'ADOT',category:pdf?'Sign drawing':direction?'Provision':'Index only',code,title,variants,cadSource,
+          edition:date?'Posted '+date:'Redirect · check issuer instructions',
+          detail:'MOAS · '+group.category,sourceUrl:group.sourceUrl,url:pdf||group.sourceUrl,warning};
+      })));
       if(area==='ID')return local.concat(itdDetails(itd),adaSigns());
       if(area!=='TX')return local;
       // TxDOT SHSD section 10. Sheet numbers and PDF pages differ by three.
@@ -2251,7 +2256,7 @@
       '<p data-caption></p><details data-terms hidden></details><p>Partial index. Check the edition and issuing authority before use. A drawing may cover installation or support. CAD summaries can flag conflicts. Every file remains on hold for sign use until native inspection and rights review.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px">'+
       '<label>Drawing issuer<select data-agency></select></label>'+
-      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Inventory code</option><option>Project callout</option><option>Sign package</option><option>Revision history</option><option>Reference</option></select></label>'+
+      '<label>Record type<select data-kind><option value="">All records</option><option>Sign drawing</option><option>Index only</option><option>Standard plan</option><option>Commodity</option><option>Archive member</option><option>Issuer CAD link</option><option>CAD file</option><option>Entity conflicts</option><option>Lettering review</option><option>Adoption</option><option>Provision</option><option>Inventory code</option><option>Project callout</option><option>Sign package</option><option>Revision history</option><option>Reference</option></select></label>'+
       '<label>Exact code<input data-code type="text" placeholder="Include suffixes"></label>'+
       '<label>Title or keyword<input data-title type="search"></label></div>'+
       '<p role="status"></p><button type="button" data-retry hidden>Retry issuer files</button> '+
@@ -2317,7 +2322,7 @@
       if(r.manual)card.append(' · ',link('Utah MUTCD index',r.manual));
       if(r.chapter)card.append(' · ',link(r.agency==='ODOT'?'Dimension table':'Fabrication chapter',r.chapter));
       if(r.sourceUrl&&r.sourceUrl!==r.url)card.append(' · ',link('Parent publication',r.sourceUrl));
-      if(r.code && r.category!=='Manual index' && r.category!=='Revision history' && r.category!=='Reference' && (sheetCodes(r).length===1 || sheetCodes(r).some(c=>norm(c)===norm(code.value)) || r.variants?.length)){
+      if(r.code && r.category!=='Index only' && r.category!=='Manual index' && r.category!=='Revision history' && r.category!=='Reference' && (sheetCodes(r).length===1 || sheetCodes(r).some(c=>norm(c)===norm(code.value)) || r.variants?.length)){
         const current=location.pathname;
         for(const [path,label] of [['/search/','Search'],['/signs/','Signs'],['/signs/cad/','Sign CAD'],['/cad/tool-palettes/','Palettes']]){
         if(current===path)continue;
@@ -2548,7 +2553,7 @@
           sizeReview:'No approved speed variant. '+(annotated?planSize(note,related):''),exportApproved:false};
         const sizeReview=annotated?planSize(note,matches):'';
         return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
-          disposition:matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
+          disposition:matches.some(r=>r.category==='Index only')?'Index only · artwork held':matches.some(r=>r.legendConflict)?'Hold · lettering conflict':matches.some(r=>r.category==='Manual index')?'Manual only · no supplement sheet':matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
           exportApproved:false};
       });
     });
