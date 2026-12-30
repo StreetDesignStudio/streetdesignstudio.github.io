@@ -662,6 +662,7 @@ try{
       const card=project.locator('.df-result').first();
       const publication={TX:'December 2025',UT:'October 2026',DC:'December 2009',WA:'PDF p. 259',CO:'PDF p. 5'};
       if(publication[area])assert((await card.innerText()).includes(publication[area]),area);
+      if(area==='DC')assert.equal(await card.locator('.df-main[href$="#page=28"]').count(),1);
       if(area==='AZ')assert.match(await card.innerText(),/HTTP 403/);
       if(area==='WA')assert.equal(await project.locator('.df-main[href$="#page=259"]').count(),1);
       assert.equal(await project.locator('.df-result:not([data-area='+area+'])').count(),0);
@@ -786,6 +787,17 @@ try{
   assert.equal(await project.locator('#issuerMatches img').count(),0);
   assert.equal(await project.locator('#issuerMatches .item').count(),5);
   assert.equal(await project.locator('#found select').count(),0);
+  await project.goto('https://sds.test/engineering/?check=DC04');
+  await project.click('#resolveIssuer');
+  const district=project.locator('#issuerMatches');
+  await district.locator('a[href$="#page=28"]').first().waitFor();
+  assert.match(await district.innerText(),/Regulatory STOP/);
+  assert.match(await district.innerText(),/Figure 3-1/);
+  await project.fill('#plan','Metrobus flag');
+  await project.click('#resolveIssuer');
+  await district.getByText(/1 · Metrobus flag/).waitFor();
+  assert.equal(await district.locator('a[href*="/signs/cad/"]').count(),0);
+  assert.doesNotMatch(await district.innerText(),/Regulatory STOP/);
   await project.goto('https://sds.test/engineering/?check=FL04');
   const paired=await project.evaluate(async()=>{
     const {planText}=await import('/js/sign-import-parser.mjs');

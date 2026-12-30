@@ -1,63 +1,58 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "f634a51b4ed46324002b113573c3eef5c1e172e0",
-  "purpose": "Read plan PDFs locally and distinguish Tampa sign callouts and pavement markings from support drawings.",
+  "baseline_commit": "03f7a3a88cadd437f1d147fbfaf67fb37906ef32",
+  "purpose": "Find Metrobus flags and DDOT regulatory signs by name and verify original pages independently.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/issuer-drawings.js",
-        "public/js/sign-import-parser.mjs",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/project-plan-patches.json"
+      "source": "data/reference/district-sign-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "ce87450055853d091aaf438ecc1ec786ff3bfc7a192c22cd52fe7b7e02c71f21",
-      "after": "2437f4958a3212447320951b4428d2f84a4c56991062e94b25650f8a59af6542"
-    },
-    "public/js/sign-import-parser.mjs": {
-      "before": "f6a829f53fc38ce0d1efebad292bf5bd6ef081c690741a311cc02f357ce8fb49",
-      "after": "6956818c44724c4c4fa115ffd4eb30f703ad2d9d3ae598724d8a9aa3c54d5186"
+      "before": "2437f4958a3212447320951b4428d2f84a4c56991062e94b25650f8a59af6542",
+      "after": "4a3ed0dd618deeaeb6bbde107fedfcd665ed60868a18935c1963a09838c3d385"
     },
     "public/js/library.js": {
-      "before": "e657860e096f954459b1e3c69732cbcc6def83051877a9b45243fdeef5ccd341",
-      "after": "3f205e9a0c2a1fde5fb60d4110f3f77637354230197dd309ca177b9719e7e0b2"
+      "before": "3f205e9a0c2a1fde5fb60d4110f3f77637354230197dd309ca177b9719e7e0b2",
+      "after": "d6d279e2a766ca6735bd80567473b55bf6e0ce8701c54b6e4acc6a278e9810df"
     },
     "public/engineering/index.html": {
-      "before": "7918abea39545b52c6a8ff2439519433bb0873944e65575f2b80aa7491368b47",
-      "after": "a24de3706a18072a79fabecd5af7dfc595223a62a13ef7e62b426733d4a77617"
+      "before": "a24de3706a18072a79fabecd5af7dfc595223a62a13ef7e62b426733d4a77617",
+      "after": "3c219f5c7410c2eb25e618e296f0f8a4bdba7fed118a612a72af34f15468808b"
     },
-    "data/reference/project-plan-patches.json": {
+    "data/reference/district-sign-patches.json": {
       "before": null,
-      "after": "d50532701160e47cf56c6cbdd64ac5c8dd175410333260ceaa7792fd3c9a59b4"
+      "after": "af18c00fae767d44ebdbbea5133285bf6a08fe031ee89becf895979001c504d6"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "7020f12b9739d2611551e2ba5def75107c05819f881dce291779abb5db64d9b3",
-      "after": "54fcce12f5c221eeaf8b1a428edc726df51406ac46b01e02f4dd906e1b99fb23"
+      "before": "54fcce12f5c221eeaf8b1a428edc726df51406ac46b01e02f4dd906e1b99fb23",
+      "after": "1a03fe53cbc63b1d5e945133f462725a1208bd835fce70eb663c6371ab36b674"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "1299490dd678f72e6aa658421e6c75b456c85570afa5d54ce3034c5dc2332cfc",
-      "after": "abaa5d5f92a9955a822571fd038993a0ce73fb0b6d3e220f9e4998e754040e42"
+      "before": "abaa5d5f92a9955a822571fd038993a0ce73fb0b6d3e220f9e4998e754040e42",
+      "after": "ce555e9f13c9b0f1074a0d31bafbe92cc58ab7a7ddc5e21ebd54bbea769557ce"
     },
-    "pipeline/el_prado_review.py": {
+    "pipeline/district_review.py": {
       "before": null,
-      "after": "e806597362b1adb4994529b8df25c4057a8e08a12554cbdcd33dca0697249014"
+      "after": "410d0f7c518363de02311d7eca16675c9358cd436b4f5077576d2957017f6af7"
     },
     "data/phase123/acceptance.json": {
-      "before": "041186ea6c9504eddfa9d3a132a5f173d8cbb21dcc4a39c9278e99757f272457",
-      "after": "6302464547717628e18b62c4454c54f875b141e8fd05eec20e67b0eab4e8f27d"
+      "before": "6302464547717628e18b62c4454c54f875b141e8fd05eec20e67b0eab4e8f27d",
+      "after": "b270db861c5c9d56c887bfaeaaad68b486af3918d554af3401687c5af7a1433b"
     },
     "data/reference/targeted-release.json": {
-      "before": "fbf7eab49326636e85b33cbb316a1923d91fe0a724dada494feb88652ddb09d1",
+      "before": "d0d85d0a4d19730f2bb02619b7804681e3ae0e50730e06f1dd7b451d69ccffac",
       "after": "$manifest"
     }
   },
-  "checksum": "0187f4ad3ee7bad138d6b0551a5689bfdaf140c01888d630a5741632dcf8eb7c"
+  "checksum": "9492ec716ea0b70a82cc359c5298ad0a3e733a24419c9d0a4329db52d20bf8fa"
 }

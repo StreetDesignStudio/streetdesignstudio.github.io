@@ -201,21 +201,21 @@
             "externalReview": "October 2026 UTA index contains BUS-01 and bus turnouts."
           },
           "DC": {
-            "rows": 41,
-            "primaryUrls": 14,
+            "rows": 42,
+            "primaryUrls": 15,
             "missing": 0,
-            "warnings": 0,
+            "warnings": 30,
             "plans": 1,
             "signs": 0,
-            "query": "Washington, D.C. bus stop",
+            "query": "WMATA stop flag",
             "matches": 1,
             "first": {
               "agency": "WMATA",
               "code": null,
-              "title": "WMATA stop guidelines",
-              "url": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=34"
+              "title": "WMATA bus stop flag · Metrobus at shared stops",
+              "url": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=28"
             },
-            "externalReview": "December 2009 final report. Confirm current WMATA requirements."
+            "externalReview": "Figure 3-1 on printed 3-4. PDF p. 34 covers landing pads."
           }
         },
         "method": "Count metadata rows and distinct primary targets across 31 verified index assets. Search examples check first-ranked results. Counts include historical material, shared documents and non-sign entries. Availability and approval are independent.",
@@ -1181,6 +1181,11 @@
         "observed": 1837,
         "caseFolded": 1836,
         "scope": "Live field dictionary only. Separate R3-5L entries, preserve stored values and display codes. No geometry alias, local applicability, reuse or CAD approval."
+      },
+      "sourceReview": {
+        "operator": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=28",
+        "regulatory": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/Traffic%20Calming%20Petition_New%20Version%20.pdf",
+        "scope": "Historical identification only. Verify current operator design, DDOT specifications, rights and native files."
       }
     },
     "DC05": {

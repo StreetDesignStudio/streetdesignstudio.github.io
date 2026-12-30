@@ -1161,6 +1161,33 @@
       warning:'Project dimensions only. Check the original placement and variant. Text counts are not quantities.'
     }));
   }
+  const dcNames={
+    'W8-1':'Speed hump warning','W17-1':'Speed hump warning','W13-1':'Advisory speed plaque',
+    'W11-2':'Pedestrian crossing warning','W11A-2':'Pedestrian crossing warning',
+    'R1-1':'Regulatory STOP','R4-7':'Keep Right','W1-5':'Winding Road',
+    'W16-7P':'Pedestrian crossing location plaque','W2-6':'Circular intersection','R1-2':'Yield',
+    'R5-1':'Do Not Enter','R3-5R':'Right Turn Only','W16-7':'Downward diagonal arrow plaque',
+    'W16-9':'AHEAD plaque','R1-6a(1)':'Side-of-street pedestrian crossing',
+    'W16-7p':'Downward pointing arrow plaque','R1-6a':'In-street pedestrian pylon',
+    'R1-5c':'Stop Here for Pedestrians'
+  };
+  function districtSigns(local){
+    const rows=local.map(r=>{
+      if(r.title!=='Traffic Calming Application')return r;
+      const ambiguous=r.code==='R1-6';
+      const name=ambiguous?'Pedestrian crossing · conflicting notation':dcNames[r.code];
+      if(!name)return r;
+      return {...r,code:ambiguous?'R1-6(a)1':r.code,title:name+' · '+r.title,
+        warning:ambiguous?'Also printed R1-6a(1). Confirm the intended variant.':'Historical example. Check current DDOT requirements.'};
+    });
+    return rows.concat({
+      agency:'WMATA',category:'Operator guidance',title:'WMATA bus stop flag · Metrobus at shared stops',
+      terms:['WMATA stop flag','Metrobus flag','Metrobus stop flag','WMATA bus stop flag'],
+      edition:'December 2009',page:28,url:'https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=28',
+      detail:'Printed p. 3-4 · Figure 3-1. At shared stops the Metrobus flag goes above other operator flags. Look for operator, phone and routes.',
+      warning:'Transit service information only. Verify the current operator standard.'
+    });
+  }
   async function sheets(area,includePlans=false){
     const files=Object.keys(pins).filter(n=>pins[n][1].includes(area));
     if(!files.length){
@@ -1168,7 +1195,7 @@
       const local=sheets[area]||[];
       if(area==='FL')return local.concat(tampaCallouts(),await floridaSigns());
       if(area==='UT')return local.concat(await utahDrawings());
-      if(area==='DC')return local.concat(await dcInventory());
+      if(area==='DC')return districtSigns(local).concat(await dcInventory());
       if(area==='AZ')return local.concat(moas.flatMap(group=>group.rows.map(([code,title,date,pdf,variants,cadSource])=>({
         agency:'ADOT',category:date?'Sign drawing':'Provision',code,title,variants,cadSource,
         edition:date?'Posted '+date:'Redirect · check issuer instructions',
@@ -2033,7 +2060,7 @@
     const index=new Map();
     const key=value=>String(value||'').trim().toUpperCase();
     for(const r of records){
-      const codes=sheetCodes(r);
+      const codes=sheetCodes(r).concat(r.terms||[]);
       if(r.commodity)codes.push(r.commodity);
       if(r.previousCode)codes.push(r.previousCode);
       for(const c of new Set(codes.map(key).filter(Boolean))){
@@ -2052,7 +2079,7 @@
         const matches=index.get(key(input))||[];
         const sizeReview=annotated?planSize(note,matches):'';
         return {line:i+1,area,input,original,matches,sizeReview,adoption:records[0],
-          disposition:matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
+          disposition:matches.some(r=>r.category==='Operator guidance')?'Transit guidance only':matches.length?'Check issuer drawing and variant':offline?dcUnavailable:'Unresolved',
           exportApproved:false};
       });
     });
@@ -2137,7 +2164,7 @@
   "https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=34": [
     "DC",
     "December 2009",
-    "WMATA guidelines for the design and placement of transit stops.",
+    "Bus stop landing pads and passenger waiting areas.",
     "Check for newer operator requirements before using this guide."
   ]
 };
