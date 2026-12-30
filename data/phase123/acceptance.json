@@ -1519,14 +1519,19 @@
       "registerReview": {
         "source": "public/js/issuer-sheets.json",
         "groups": 8,
-        "rows": 1176,
-        "listedPDF": 1034,
-        "listedSignCAD": 251,
+        "rows": 1199,
+        "listedPDF": 1088,
+        "listedSignCAD": 307,
         "directions": 6,
-        "indexOnly": 136,
+        "indexOnly": 105,
         "unpublishedLayouts": 105,
         "test": "pipeline/arizona_sign_review.py",
-        "remaining": "Check original file availability, shared links, local variant approval and all native outputs."
+        "remaining": "Check original drawings, layout, code, authority, dates and native output. Shared files do not establish shared geometry.",
+        "designations": 1198,
+        "uniquePDF": 1078,
+        "uniqueSignCAD": 264,
+        "sharedSignCAD": 16,
+        "linksConflict": "R3-8LRR and R3-8LKR links in one row. Verify the original before choosing a panel."
       },
       "localSignReview": {
         "source": "https://www.tempe.gov/home/showpublisheddocument/108904/639197778602670000#page=50",
@@ -1535,9 +1540,10 @@
         "remaining": "Locate original drawing, lettering, variants, dates, rights and native output."
       },
       "signCadProbe": {
-        "rows": 251,
+        "rows": 307,
         "review": "pipeline/arizona_sign_review.py",
-        "scope": "Issuer originals only. Check SGN format, lettering, dimensions and redistribution separately."
+        "scope": "Issuer originals only. Check SGN format, lettering, dimensions and redistribution separately.",
+        "distinctTargets": 264
       }
     },
     "AZ05": {
@@ -2164,10 +2170,12 @@
         "source": "public/js/issuer-sheets.json",
         "nativeFilesAccepted": 0,
         "moas": {
-          "rows": 1176,
-          "linkedPdf": 1034,
-          "linkedSignCAD": 251,
-          "redirects": 3
+          "rows": 1199,
+          "linkedPdf": 1088,
+          "linkedSignCAD": 307,
+          "uniqueSignCAD": 264,
+          "redirects": 6,
+          "indexOnly": 105
         }
       }
     },

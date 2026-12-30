@@ -430,6 +430,17 @@ try{
       await drawings.locator('[data-code]').fill('D1-1');
       assert.match(await resultText(),/Issuer SignCAD/);
       assert.equal(await drawings.locator('[data-list] a[href$="d01-001.sgn"]').count(),1);
+      await drawings.locator('[data-code]').fill('R3-8LRR');
+      assert.match(await resultText(),/Confirm lane arrows/);
+      assert.equal(await drawings.locator('[data-list] a[href$="r03-008lkr.pdf"]').count(),1);
+      await drawings.locator('[data-code]').fill('M1-4');
+      assert.equal(await drawings.locator('[data-list] a[href$="m01-004_For-Independent-Use.pdf"]').count(),1);
+      assert.equal(await drawings.locator('[data-list] a[href$="m01-004_For-Guide-Sign-Use.pdf"]').count(),1);
+      await drawings.locator('[data-code]').fill('D1-102bP');
+      assert.match(await resultText(),/same SignCAD file/);
+      assert.equal(await drawings.locator('[data-list] a[href$="d01-102p.sgn"]').count(),1);
+      await drawings.locator('[data-code]').fill('OM2-2a');
+      assert.equal(await drawings.locator('[data-list] a[href$="om002-2a.pdf"]').count(),1);
       await drawings.locator('[data-code]').fill('RS-002');
       assert.match(await resultText(),/ADOT says new layouts are unavailable/);
       assert.equal(await drawings.locator('[data-list] a[href*="drawingCode=RS-002"]').count(),0);

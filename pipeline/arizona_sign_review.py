@@ -43,7 +43,7 @@ class Rows(HTMLParser):
 def verify_az():
     root = Path(__file__).resolve().parents[1]
     groups = json.loads((root/'public/js/issuer-sheets.json').read_text())['moas']
-    assert len(groups) == 8 and sum(len(g['rows']) for g in groups) == 1176
+    assert len(groups) == 8 and sum(len(g['rows']) for g in groups) == 1199
     for i, group in enumerate(groups):
         url = group['sourceUrl']
         assert url.startswith('https://azdot.gov/business/engineering-and-construction/traffic/manual-approved-signs/')
@@ -68,11 +68,19 @@ def verify_az():
             if name != code:
                 print('AZ_REVIEW_CODE', i, n)
                 continue
-            if set(files) != {f for f in (pdf, cad) if f}:
+            if set(files) != {f for f in (pdf, cad, group.get('conflicts',{}).get(code)) if f}:
                 print('AZ_REVIEW_LINK', i, n, json.dumps(files))
 
     release = json.loads((root/'data/reference/targeted-release.json').read_text())
     if 'pipeline/arizona_sign_review.py' in release['changes']:
+        all_rows = [row for group in groups for row in group['rows']]
+        pdfs = [row[3] for row in all_rows if row[3]]
+        assert len(pdfs) == 1088 and len(set(pdfs)) == 1078
+        assert len(set(row[0] for row in all_rows)) == 1198
+        assert [row[3].split('/')[-1] for row in all_rows if row[0]=='M1-4'] == [
+            'm01-004_For-Independent-Use.pdf','m01-004_For-Guide-Sign-Use.pdf']
+        assert groups[0]['conflicts']['R3-8LRR'].endswith('r03-008lkr.pdf')
+        assert next(row[3] for row in all_rows if row[0]=='R3-8LRR').endswith('r03-008lrr.pdf')
         verify_signcad(groups)
     import pymupdf
     for code, _, _, url, _, _ in groups[0]['rows'][:18]:
@@ -115,7 +123,10 @@ def verify_signcad(groups):
     from concurrent.futures import ThreadPoolExecutor
     from collections import Counter
     rows = [row for g in groups for row in g['rows'] if row[5]]
-    assert len(rows) == len(set(row[5] for row in rows)) == 251
+    assert len(rows) == 307
+    counts = Counter(row[5] for row in rows)
+    assert len(counts) == 264 and sum(v>1 for v in counts.values()) == 16
+    rows = list({row[5]: row for row in rows}.values())
     with ThreadPoolExecutor(max_workers=3) as pool:
         results = list(pool.map(probe_signcad, rows))
     hashes = Counter(r['sha256'] for r in results if 'sha256' in r)
