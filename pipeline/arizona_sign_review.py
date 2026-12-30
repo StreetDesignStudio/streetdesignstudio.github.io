@@ -71,6 +71,9 @@ def verify_az():
             if set(files) != {f for f in (pdf, cad) if f}:
                 print('AZ_REVIEW_LINK', i, n, json.dumps(files))
 
+    release = json.loads((root/'data/reference/targeted-release.json').read_text())
+    if 'pipeline/arizona_sign_review.py' in release['changes']:
+        verify_signcad(groups)
     import pymupdf
     for code, _, _, url, _, _ in groups[0]['rows'][:18]:
         assert url.startswith('https://apps.azdot.gov/files/traffic/moas/pdf/r/')
@@ -85,3 +88,38 @@ def verify_az():
             break
         with pymupdf.open(stream=content, filetype='pdf') as pdf:
             print('AZ_PANEL_REVIEW', code, len(pdf), ' '.join(pdf[0].get_text().split())[:580])
+
+
+def probe_signcad(row):
+    from hashlib import sha256
+    code, title, date, pdf, variants, url = row
+    assert re.fullmatch(r'https://apps\.azdot\.gov/files/traffic/moas/sgn/[-a-zA-Z0-9./_()]+\.sgn',url)
+    assert '..' not in url
+    info = dict(code=code, url=url)
+    try:
+        with urlopen(url, timeout=15) as response:
+            raw = response.read(8_000_001)
+            info['type'] = response.headers.get_content_type()
+            if (response.geturl() != url or not 64 <= len(raw) <= 8_000_000
+                    or 'html' in info['type'] or raw.lstrip().startswith((b'<', b'%PDF'))):
+                info['hold'] = 'check response'
+            else:
+                info.update(sha256=sha256(raw).hexdigest(), size=len(raw), prefix=raw[:8].hex())
+    except (OSError, URLError) as ex:
+        info['hold'] = type(ex).__name__
+    return info
+
+
+def verify_signcad(groups):
+    from concurrent.futures import ThreadPoolExecutor
+    from collections import Counter
+    rows = [row for g in groups for row in g['rows'] if row[5]]
+    assert len(rows) == len(set(row[5] for row in rows)) == 251
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(probe_signcad, rows))
+    hashes = Counter(r['sha256'] for r in results if 'sha256' in r)
+    for item in results:
+        if item.get('sha256') and hashes[item['sha256']] > 1:
+            item['review'] = 'Repeated bytes. Compare all design attributes before aliasing.'
+        print('AZ_SGN_SOURCE', json.dumps(item))
+    print('AZ_SGN_TOTALS', len(results), sum(hashes.values()), len(hashes), 'native approvals 0')

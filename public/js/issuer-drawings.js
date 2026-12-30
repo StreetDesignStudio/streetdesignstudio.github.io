@@ -2426,6 +2426,19 @@
     }).concat(provisions[area]||[])]);
   }
   // Negative evidence only. A summary never proves recursive entity or font compliance.
+  function issuerAsset(r){
+    if(r.category==='Sign package'&&r.packageUrl&&r.agency==='FDOT')
+      return {format:'FDOT package (ZIP)',url:r.packageUrl};
+    if(r.category!=='Sign drawing')return null;
+    if(r.agency==='ADOT'&&r.cadSource?.startsWith('https://apps.azdot.gov/files/traffic/moas/sgn/')&&r.cadSource.endsWith('.sgn'))
+      return {format:'SignCAD (SGN)',url:r.cadSource};
+    const c=r.cad;
+    if(c&&!c.sds&&c.format==='DWG'&&c.url?.startsWith('https://')){
+      const units=({1:'inches',2:'feet',4:'millimeters',6:'meters'})[c.insunits]||'unspecified units';
+      return {format:'DWG',url:c.url,units,version:c.version,warnings:inspection(r).flatMap(f=>f.warnings)};
+    }
+    return null;
+  }
   function inspection(r){
     const reports=[];
     for(const file of [r.cad,...r.members||[]]){
@@ -3150,6 +3163,9 @@
     const records=parts.flatMap(part=>part.value||[]);
     const dcOffline=states.includes('DC')&&!records.some(row=>row.r.liveOnly);
     if(dcOffline)detailSets.delete('DC');
+    for(const row of records){
+      if(!Object.hasOwn(row,'asset'))row.asset=issuerAsset(row.r);
+    }
     const selected=signsOnly?records.filter(({r})=>/^Sign (drawing|specification|use|package|provision)$/.test(r.category)):records;
     const hits=signsOnly&&!value.trim()?selected.map(row=>({row,score:0})):detailMatches(selected,value);
     return {hits,missing,total:selected.length,notice:dcOffline?dcUnavailable:''};

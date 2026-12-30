@@ -1,0 +1,118 @@
+"""Private object marker handoff. No rights grant and no publication path."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import shutil
+
+SOURCE = 'https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs.pdf'
+TX = 'https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf'
+
+
+def face_signature(doc):
+    """Independent of handles, issuer, filenames, dates and codes. Lettering is prohibited here."""
+    import math
+
+    def loop(points):
+        pts = [(round(float(x), 6) or 0, round(float(y), 6) or 0, round(float(b), 7) or 0)
+               for x, y, b in points]
+        assert len(pts) >= 3 and all(math.isfinite(n) for p in pts for n in p)
+        return min(pts[i:]+pts[:i] for i in range(len(pts)))
+
+    items = list(doc.modelspace())
+    shapes = []
+    for hatch, poly in zip(items[::2], items[1::2], strict=True):
+        assert poly.dxftype() == 'LWPOLYLINE' and hatch.dxftype() == 'HATCH'
+        assert hatch.dxf.solid_fill and len(hatch.paths) == 1 and poly.closed
+        assert hatch.paths[0].is_closed
+        ring = loop(poly.get_points('xyb'))
+        assert ring == loop(hatch.paths[0].vertices)
+        colors = []
+        for entity in (hatch, poly):
+            assert entity.dxf.layer == '0' and entity.dxf.lineweight == 0
+            assert not entity.dxf.get('invisible', 0)
+            assert math.dist(entity.dxf.extrusion, (0, 0, 1)) < 1e-9
+            colors.append(('rgb', entity.dxf.true_color) if entity.dxf.hasattr('true_color')
+                          else ('aci', entity.dxf.color))
+        assert colors[0] == colors[1]
+        assert not poly.dxf.get('const_width', 0) and not any(a or b for a, b in poly.get_points('se'))
+        assert abs(poly.dxf.elevation) < 1e-9 and math.dist(hatch.dxf.elevation, (0, 0, 0)) < 1e-9
+        shapes.append([colors[0], ring])
+    assert shapes
+    return sha256(json.dumps(['in', shapes], allow_nan=False).encode()).hexdigest()
+
+
+def prepare(root, designs, evidence, destination):
+    """Exercise the same handoff in CI, but keep the CI copy temporary."""
+    from marker_review import PANELS
+    source = Path(__file__).resolve().parents[1]
+    catalog = json.loads((source/'public/js/fhwa-sign-releases.json').read_text())
+    tx = {code: page for sheet, page, code, *_ in PANELS if sheet.startswith('10-')}
+    manifest = {'status':'QUARANTINE', 'nativeVerified':False, 'redistribution':False,
+                'units':'in', 'base':[0, 0, 0], 'faces':{}}
+    out = Path(destination)
+    out.mkdir(mode=0o700)
+    seen = set()
+    for key, spec in designs.items():
+        rows = evidence[key]
+        assert len(rows) == 4
+        assert {(r['stage'], r['engine']) for r in rows} == {
+            (stage, engine) for stage in (key, key+'-saved') for engine in ('ACadSharp','SDS')}
+        hashes = {r['geometry'] for r in rows}
+        assert len(hashes) == 1, (key, 'reader or save discrepancy')
+        identity = hashes.pop()
+        assert identity not in manifest['faces'], 'repeated geometry needs alias review'
+        raw = (root/(key+'.dwg')).read_bytes()
+        digest = sha256(raw).hexdigest()
+        assert digest not in seen and raw.startswith(b'AC1018')
+        assert all(r['screen'][1] == digest for r in rows if r['stage'] == key)
+        seen.add(digest)
+        striped = key.startswith('OM3-')
+        code = key.rsplit('-', 1)[0] if striped else key
+        width, height = spec[1][:2] if striped else spec[:2]
+        name = identity+'.dwg'
+        (out/name).write_bytes(raw)
+        assert sha256((out/name).read_bytes()).hexdigest() == digest
+        pages = catalog['destinations']['3'][code]
+        assert len(pages) == 1
+        appendix = catalog['markerNotes']
+        citations = {'federal': SOURCE+'#page='+str(pages[0]),
+                     'dimensions': appendix['url']+'#page='+str(appendix['pages'][code])}
+        if code in tx:
+            citations['txdot'] = TX+'#page='+str(tx[code])
+        manifest['faces'][identity] = dict(file=name, sha256=digest, code=code, panel=[width,height],
+            source='TxDOT' if code in tx else 'FHWA', citations=citations, checks=rows,
+            quarterTurnReview=(code[:-1]+'H' if code in ('OM2-1V','OM2-2V') else None))
+    assert len(seen) == len(manifest['faces']) == len(list(out.glob('*.dwg'))) == 14
+    shutil.copyfile(Path(__file__).with_name('SDSFACEAUDIT.lsp'), out/'SDSFACEAUDIT.lsp')
+    (out/'HOLD.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    print('PRIVATE_DWG_CHECK', len(seen), sum(map(len,evidence.values())), 'QUARANTINE')
+
+
+def main():
+    import argparse
+    import os
+    from marker_color_review import compare
+    from test_blocklab_catalog_parity_browser import serve_site, decode_dwg, screen_entities, sync_playwright
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--site-root', required=True, type=Path)
+    parser.add_argument('--quarantine', required=True, type=Path)
+    args = parser.parse_args()
+    dest = args.quarantine.resolve()
+    repo = Path(__file__).resolve().parents[1]
+    if (not __debug__ or os.getenv('CI') or dest.exists() or dest.is_relative_to(repo)
+            or dest.is_relative_to(args.site_root.resolve()) or not dest.parent.is_dir()):
+        parser.error('Use normal Python outside CI with a new private directory outside the repository and site')
+    with serve_site(args.site_root, None) as base, sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        try:
+            page = browser.new_page()
+            page.goto(base+'/blocklab/', wait_until='domcontentloaded')
+            compare(page, decode_dwg, screen_entities, dest)
+        finally:
+            browser.close()
+    if not (dest/'HOLD.json').exists():
+        raise RuntimeError('No complete review package')
+
+
+if __name__ == '__main__':
+    main()

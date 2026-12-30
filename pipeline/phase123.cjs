@@ -143,7 +143,7 @@ function drawing(d,faces,designs){
   inspection(report);
   colors(report,faces.map(id=>[id,designs.get(id)]));
   reconcile(report,faces.map(id=>[id,designs.get(id)]));
-  file(report.nativeLog); file(report.plotOverlay);
+  require('./native_sign.cjs').verifyNative(d,report,file);
 }
 // Each route must resolve every issuer key to the same reviewed face and
 // exact drawing bytes. A list of searched keys alone does not test aliases.

@@ -549,6 +549,24 @@ try{
     assert.equal(await page.locator('#pj-state').inputValue(),code);
     assert.equal(await page.locator('#pj-areas [aria-current=true]').count(),1);
     assert.equal(await page.locator('#detail-search .df-result:not([data-area='+code+'])').count(),0);
+    const format=page.locator('#detail-search [data-filter=file]');
+    const label=({AZ:'SignCAD (SGN)',WA:'DWG',FL:'FDOT package (ZIP)'})[code];
+    if(label){
+      await format.selectOption(label);
+      const direct=page.locator('#detail-search .df-result .df-original');
+      assert.equal(await direct.count(),10);
+      assert((await direct.first().innerText()).includes(label));
+      assert.match(await direct.first().getAttribute('href'),/^https:\/\//);
+      if(code==='WA')assert.match(await page.locator('#detail-search .df-result').first().innerText(),/feet/);
+    }else{
+      assert.equal(await page.locator('#detail-search .df-original').count(),0);
+    }
+    if(code==='TX'){
+      await page.locator('#detail-search [data-filter=size]').selectOption('18x18');
+      const panels=await page.locator('#detail-search .df-result').allTextContents();
+      assert(panels.length>0&&panels.every(x=>x.includes('18 × 18 in')));
+    }
+
   }
   await page.goto('https://sds.test/signs/');
   const menu=bar.locator('.lib-menu');

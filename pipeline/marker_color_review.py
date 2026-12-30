@@ -1,6 +1,6 @@
 """Compare temporary AC1018 marker files in separate decoders.
 
-No output leaves the temporary directory. This does not provide native CAD proof.
+CI keeps all output temporary. A private desktop handoff requires an explicit location. This does not provide native CAD proof.
 """
 import base64
 import hashlib
@@ -57,7 +57,8 @@ def make_files(root, designs):
     return True
 
 
-def compare(page, decode, screen):
+def compare(page, decode, screen, destination=None):
+    from marker_handoff import face_signature, prepare
     import ezdxf
     import traceback
     from marker_review import PANELS, inspect, check_turned
@@ -69,6 +70,7 @@ def compare(page, decode, screen):
     assert len(stripes) == len(set(stripes.values())) == 6
     designs.update(stripes)
     failures = []
+    evidence = {code: [] for code in designs}
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         try:
@@ -88,6 +90,8 @@ def compare(page, decode, screen):
                         else:
                             doc, _ = decode(page, raw)
                         report = screen(doc, row, compact=True)
+                        evidence[code].append(dict(stage=stage, engine=engine, screen=report,
+                                                   geometry=face_signature(doc)))
                         face = list(doc.modelspace())[:2]
                         colors = [[e.dxftype(), e.dxf.handle, e.dxf.color, e.dxf.get('true_color', None)] for e in face]
                         print('AC1018_SCREEN', engine, json.dumps(report), json.dumps(colors))
@@ -107,4 +111,5 @@ def compare(page, decode, screen):
                         failures.append((stage, engine))
                         print('AC1018_QUARANTINE', stage, row['sha256'], engine, type(error).__name__,
                               str(error)[:140], traceback.extract_tb(error.__traceback__)[-1].lineno)
-    assert not failures, failures
+        assert not failures, failures
+        prepare(root, designs, evidence, destination or root/'private')

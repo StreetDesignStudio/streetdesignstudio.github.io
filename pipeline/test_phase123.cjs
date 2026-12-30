@@ -108,4 +108,57 @@ duplicate.spaces.push({kind:'definition',name:'OTHER',graphicCount:1,
   graphics:[{...duplicate.spaces[0].graphics[0],handle:'4'}]});
 duplicate.definitionCount++;
 assert.throws(()=>reconcile(duplicate,designs),/duplicate face definition/);
+
+// Native open and save-as inventories must match the actual reviewed records.
+// Fixtures exercise the parser only. They do not populate acceptance.json.
+{
+  const {capture,verifyNative}=require('./native_sign.cjs');
+  const hash=b=>require('node:crypto').createHash('sha256').update(b).digest('hex');
+  const sheet=structuredClone(colored);
+  sheet.insunits=1;
+  for(const space of sheet.spaces)for(const e of space.graphics)e.lineweight=0;
+  sheet.spaces[2].graphics[0].styleFontFile='test.ttf';
+  const raw=[
+    'SDS1\tface.dwg\t25.1\t1\t1\t3',
+    'S\tmodel\tmodel\t1\t0',
+    'G\t1\tLWPOLYLINE\t0\t1\t1\t0\t7\t0\t-\t-',
+    'S\tpaper\tsheet\t1\t0',
+    'G\t2\tHATCH\t0\t1\t1\t0\t7\t0\t-\t-',
+    'S\tdefinition\tunused\t1\t0',
+    'G\t3\tMTEXT\t0\t1\t1\t0\t2\t-\ttest.ttf\tSTOP',
+    'END\t3'
+  ].join('\r\n')+'\r\n';
+  const read=x=>capture(Buffer.from(x),'face.dwg',sheet);
+  assert.equal(read(raw),'25.1');
+  for(const [find,replace] of [
+    ['face.dwg','other.dwg'],['25.1\t1','25.1\t0'],['1\t1\t3','1\t0\t3'],
+    ['LWPOLYLINE','INSERT'],['0\t1\t1\t0','0\t1\t0\t0'],['HATCH\t0\t1','HATCH\t0\t-1'],
+    ['unused\t1\t0','unused\t1\t1'],['MTEXT','TEXT'],['STOP','HOLD'],['test.ttf','other.shx'],
+    ['G\t3','G\t2'],['END\t3','END\t2'],['END\t3','ERROR\tbad\nEND\t3']
+  ]){
+    assert.notEqual(raw.replace(find,replace),raw);
+    assert.throws(()=>read(raw.replace(find,replace)));
+  }
+  const ref=(path,value)=>({path,value});
+  const saved=Buffer.from('AC1018-fixture'),plot=Buffer.from('%PDF-fixture'),overlay=Buffer.from('overlay fixture');
+  const log={host:'B',version:'25.1',dwgSha256:'original',insertedDrawingSha256:'original',
+    savedSha256:hash(saved),plotSha256:hash(plot),overlaySha256:hash(overlay),missingFonts:[],
+    insertionPoint:[0,0,0],insertionScale:[1,1,1],insertionRotation:0,
+    measurements:['width','height','overlay'].map((feature,i)=>({feature,units:'in',expected:2-i,
+      observed:2-i,tolerance:0,basis:'test',face:'face'}))};
+  const d={path:'face.dwg',sha256:'original'};
+  Object.assign(sheet,{faceIds:['face'],nativeVersion:'25.1',originalCapture:{dwgSha256:'original',value:raw},
+    reopenedCapture:{dwgSha256:hash(saved),value:raw.replace('face.dwg','saved.dwg')},
+    savedDrawing:ref('saved.dwg',saved),nativePlot:ref('plot',plot),plotOverlay:ref('overlay',overlay)});
+  function trial(change){
+    const record=structuredClone(log);
+    change(record);
+    verifyNative(d,{...sheet,nativeLog:{value:JSON.stringify(record)}},r=>Buffer.from(r.value));
+  }
+  trial(()=>{});
+  for(const edit of [l=>l.insertionScale[0]=25.4,l=>l.missingFonts.push('B'),l=>l.measurements.pop(),
+      l=>l.measurements[2].observed=1,l=>l.savedSha256='other',l=>l.insertedDrawingSha256='other']){
+    assert.throws(()=>trial(edit));
+  }
+}
 console.log('Phase acceptance negative controls passed');
