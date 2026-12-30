@@ -858,10 +858,10 @@
         "state": "Pending original and native verification"
       },
       "dimensionReview": {
-        "sheets": 63,
-        "rows": 89,
+        "sheets": 65,
+        "rows": 93,
         "source": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/sign-fabrication-manual",
-        "hold": "R2-1 requires independent review of full manual pp. 340 and 352.",
+        "hold": "R2-1 speed variants require independent native lettering and panel review.",
         "speedCheck": {
           "chapter": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesR.pdf",
           "rule": "https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-045",
@@ -876,8 +876,44 @@
             354
           ],
           "test": "pipeline/washington_sign_review.py",
-          "remaining": "Check actual posted value, complete dimensions and native numerals independently. Keep R2-1 off the arrow sheet and preserve the two R3 hands."
-        }
+          "remaining": "Check actual posted value, complete dimensions and native numerals independently. Keep R2-1 off the arrow sheet and preserve the two R3 hands.",
+          "dimensions": [
+            [
+              "30",
+              "36",
+              "1/2",
+              "3/4",
+              "4",
+              "5E",
+              "3",
+              "12E",
+              "1 7/8"
+            ],
+            [
+              "36",
+              "48",
+              "5/8",
+              "7/8",
+              "6",
+              "6E",
+              "5",
+              "14E",
+              "2 1/4"
+            ],
+            [
+              "48",
+              "60",
+              "3/4",
+              "1 1/4",
+              "8",
+              "8E",
+              "6",
+              "16E",
+              "3"
+            ]
+          ]
+        },
+        "scope": "65 source pages with 93 rows, counted once per page. OM4 shares one page among three entries."
       }
     },
     "WA05": {

@@ -22,11 +22,70 @@ def verify_washington():
             continue
         with pymupdf.open(stream=raw, filetype='pdf') as pdf:
             print('WA_SERIES', url, len(pdf), sha256(raw).hexdigest())
+            if offset:
+                collect_tables(pdf)
             for index, labels in [(12, ('R2-1',)), (24, ('R3-6L', 'R3-6R')), (26, ('R3-7L', 'R3-7R'))]:
                 page = pdf[offset+index-1]
                 text = page.get_text()
                 print('WA_SHEET', offset+index, ' '.join(text.split())[:430])
                 if index == 12:
+                    # The 30 × 36 row is stored in reverse order in both PDFs.
+                    # Reconstruct by column position, allowing for stacked fractions.
+                    from bisect import bisect_right
+                    rows = []
+                    for y in [598, 616, 634]:
+                        cells = [[] for _ in range(9)]
+                        for x, top, _, _, token, *_ in sorted(page.get_text('words')):
+                            if abs(top-y) < 3:
+                                cells[bisect_right([180, 216, 250, 290, 325, 362, 397, 432], x)].append(token)
+                        rows.append([' '.join(cell) for cell in cells])
+                    print('WA_R2_DIMENSIONS', offset+index, rows)
+                    assert rows == [["30","36","1/2","3/4","4","5E","3","12E","1 7/8"],["36","48","5/8","7/8","6","6E","5","14E","2 1/4"],["48","60","3/4","1 1/4","8","8E","6","16E","3"]], rows
                     print('WA_SPEED_POSITIONS', [(round(x),round(y),word[:36]) for x,y,_,_,word,*_ in page.get_text('words')][:80])
                 assert all(code in re.sub(r'\s+', '', text) for code in labels), (offset+index, labels)
                 assert '12/25' in text
+
+def collect_tables(pdf):
+    """Collect complete geometric rows only. Unknown letters, notes or unit ambiguity go to review."""
+    import statistics
+    import json
+    n = 0
+    for number, page in enumerate(pdf, 1):
+        words = page.get_text('words')
+        centers = [(0.5*(x+x2), 0.5*(y+y2), word) for x,y,x2,y2,word,*_ in words]
+        for x, y, token in centers:
+            if token != 'A' or y < 350:
+                continue
+            header = sorted((cx, text) for cx,cy,text in centers if abs(cy-y) < 2.2)
+            letters = ''.join(t for _,t in header)
+            if len(header) < 5 or not 'ABCDEFGHJKLMNPRSTUVWXYZ'.startswith(letters) or len(header) != len(letters):
+                continue
+            pitch = statistics.median(r[0]-l[0] for l,r in zip(header,header[1:]))
+            if not 12 < pitch < 90 or any(abs((r[0]-l[0])/pitch-1) > .15 for l,r in zip(header,header[1:])):
+                continue
+            if not any(t.startswith('DIMENSIONS') and 0 < y-cy < 55 for _,cy,t in centers):
+                continue
+            rows = []
+            for cx,cy,word in sorted(centers,key=lambda t:t[1]):
+                if abs(cx-x) > pitch*.34 or not 7 < cy-y < 155 or not re.fullmatch(r'\d{1,3}',word):
+                    continue
+                if not 6 <= int(word) <= 300:
+                    continue
+                cells = [[] for _ in header]
+                for u,v,t in sorted(centers):
+                    if abs(v-cy)>2.1:
+                        continue
+                    delta=(u-x)/pitch
+                    col=round(delta)
+                    if not 0<=col<len(header) or abs(delta-col)>.44:
+                        cells=[]
+                        break
+                    cells[col].append(t)
+                values=[' '.join(c) for c in cells]
+                if not values or any(not re.fullmatch(r'(?:\d+ )?\d+(?:/\d+|\.\d+)?[BCDEF]?',v) for v in values):
+                    continue
+                rows.append(values)
+            if rows:
+                print('WA_TABLE_SCAN',json.dumps([number,letters,rows],separators=(',',':')))
+                n+=1
+    print('WA_TABLES_FOR_REVIEW', n)

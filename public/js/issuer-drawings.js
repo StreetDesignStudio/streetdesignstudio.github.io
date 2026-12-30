@@ -1062,7 +1062,10 @@
         return {...row,title:'Speed limit sign · panel and lettering',page:340,
           chapter:'https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesR.pdf#page=12',
           sheet:'M 55-05 · R2-1',sizes:['30x36','36x48','48x60'],
-          detail:'Black nonreflective legend and border on reflective white. The two larger rows specify 6E with 14E, and 8E with 16E. Check the 30 × 36 in row on the original.',
+          detail:'Black nonreflective legend and border on reflective white. F and H by panel size · 30 × 36 in uses 5E and 12E, 36 × 48 in uses 6E and 14E, 48 × 60 in uses 8E and 16E.',
+          schedule:{tables:[{columns:'ABCDEFGHJ'.split(''),values:[["30","36","1/2","3/4","4","5E","3","12E","1 7/8"],["36","48","5/8","7/8","6","6E","5","14E","2 1/4"],["48","60","3/4","1 1/4","8","8E","6","16E","3"]]}],
+            notes:['Inches · use the original drawing for the A through J callouts. No posted speed inferred.'],
+            colors:['Black nonreflective legend and border','White reflective background']},
           keywords:[...row.keywords,'speed limit','speed signs','mph','series E'],
           sourceLinks:[{label:'Washington speed rule',url:'https://apps.leg.wa.gov/WAC/default.aspx?cite=468-95-045'}],
           warning:'This table does not establish a speed variant. Confirm the legally established speed, panel and numeral layout. Page 352 covers turn arrows.'};
