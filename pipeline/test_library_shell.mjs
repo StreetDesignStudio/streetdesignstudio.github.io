@@ -210,6 +210,7 @@ try{
   assert.deepEqual(await speedTable.locator('td').allTextContents(),["30","36","1/2","3/4","4","5E","3","12E","1 7/8","36","48","5/8","7/8","6","6E","5","14E","2 1/4","48","60","3/4","1 1/4","8","8E","6","16E","3"]);
   await drawings.locator('[data-code]').fill('R3-6L');
   assert.match(await resultText(),/turn arrows/);
+  assert.match(await drawings.locator('[data-schedule] summary').innerText(),/M 55-05 · p[.] 352/);
   await drawings.locator('[data-schedule] summary').click();
   assert.deepEqual(await drawings.locator('[data-schedule] td').allTextContents(),["30","36","1/2","3/4","3 7/8","3 1/2","14 1/4","16 3/8","8 7/8","11 1/4","1 7/8","5 5/8","14 1/2"]);
   await drawings.locator('[data-code]').fill('R1-1-UNKNOWN');

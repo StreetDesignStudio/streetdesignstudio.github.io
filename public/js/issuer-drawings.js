@@ -1073,7 +1073,7 @@
       if(row.code==='R2-1, R3-6L, R3-6R'&&row.url.endsWith('#page=352'))
         return {...row,code:'R3-6L, R3-6R',title:'Optional movement lane control · straight or turn arrows',
           page:352,chapter:'https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesR.pdf#page=24',
-          schedule:{tables:[{columns:'ABCDEFGHJKLMN'.split(''),values:[["30","36","1/2","3/4","3 7/8","3 1/2","14 1/4","16 3/8","8 7/8","11 1/4","1 7/8","5 5/8","14 1/2"]]}],
+          sheet:'M 55-05 · p. 352',schedule:{tables:[{columns:'ABCDEFGHJKLMN'.split(''),values:[["30","36","1/2","3/4","3 7/8","3 1/2","14 1/4","16 3/8","8 7/8","11 1/4","1 7/8","5 5/8","14 1/2"]]}],
             notes:['Inches · A through N. See the Standard Highway Sign Manual for arrow details. Confirm the direction on the drawing.'],
             colors:['Black nonreflective arrow and border','White reflective background']},
           sizes:['30x36'],keywords:['straight','turn','arrows','lane control','R3-6L','R3-6R'],
