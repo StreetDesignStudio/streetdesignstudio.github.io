@@ -1,0 +1,14 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=09d73781e7a9",
+    "after": "/js/issuer-drawings.js?v=023cf4f8ca5f",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "row.matches.some(r=>r.category!=='Operator guidance'&&r.category!=='Manual index')",
+    "after": "row.matches.some(r=>r.category!=='Operator guidance'&&r.category!=='Manual index'&&r.category!=='Index only')",
+    "expectedCount": 1
+  }
+]

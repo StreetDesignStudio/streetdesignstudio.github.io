@@ -395,6 +395,14 @@ try{
       await drawings.locator('[data-code]').fill('D1-1');
       assert.match(await resultText(),/Issuer SignCAD/);
       assert.equal(await drawings.locator('[data-list] a[href$="d01-001.sgn"]').count(),1);
+      await drawings.locator('[data-code]').fill('RS-002');
+      assert.match(await resultText(),/ADOT says new layouts are unavailable/);
+      assert.equal(await drawings.locator('[data-list] a[href*="drawingCode=RS-002"]').count(),0);
+      await drawings.locator('[data-kind]').selectOption('Sign drawing');
+      assert.equal(await resultText(),'');
+      await drawings.locator('[data-kind]').selectOption('Index only');
+      assert.match(await resultText(),/Smoking/);
+      await drawings.locator('[data-kind]').selectOption('');
       await drawings.locator('[data-code]').fill('R1-5bR');
       assert.match(await resultText(),/Stop Here For Peds/);
       assert.ok(await drawings.locator('[data-list] a[href*="drawingCode=R1-5bR"]').count());

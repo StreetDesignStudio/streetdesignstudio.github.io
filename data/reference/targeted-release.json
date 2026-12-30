@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "fd4ea82e474534611512d6c01f7e1f6ea7518fcc",
-  "purpose": "Separate Washington speed panel and turn layouts and preserve posted speed callouts.",
+  "baseline_commit": "87a960524cc3f005e02b205e464b763119fe9a66",
+  "purpose": "Reconcile Arizona signs with issuer listings and isolate unavailable designs.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,46 +13,46 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/wa-regulatory-patches.json"
+      "source": "data/reference/az-issuer-patches.json"
     }
   ],
   "changes": {
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "165addb39dd14137700931bb2d56f1588b03dd9527e21f59ab3dbc019716e758",
-      "after": "450ad7d624f533e553b1c8e43ede565840207ccc8cd7b99630683ddec4c3902d"
+      "before": "450ad7d624f533e553b1c8e43ede565840207ccc8cd7b99630683ddec4c3902d",
+      "after": "172f6066077c7b7d86cca5754024f439cdf08c44937d09d92e75eac4bf6e52ea"
     },
-    "pipeline/washington_sign_review.py": {
+    "pipeline/arizona_sign_review.py": {
       "before": null,
-      "after": "71393c6e4f31840d6bdf22e29c11c55d9cb05691ddd8d612602d3b279aae3055"
+      "after": "67b631aba8c9220dc2beedd408aa2ef525c80a294cee1c5ed5985d0c4726d539"
     },
     "data/phase123/acceptance.json": {
-      "before": "8b520b17f20edffd6b92b00bb8c10096df89d6b511c34d121bc5e5484c5fc151",
-      "after": "be9be0b1a5675c71580848c04e73303cbd5a749c357d4d2d2e165c12940d11ed"
+      "before": "be9be0b1a5675c71580848c04e73303cbd5a749c357d4d2d2e165c12940d11ed",
+      "after": "cedcc53574a598e7ba906c750b44991d363cbd0783b56fe9966e95f2d483045e"
     },
     "public/js/issuer-drawings.js": {
-      "before": "ce8a4537625530039f9e45514bbff5cce473d115053ab9b3a3b7363244ecabb8",
-      "after": "09d73781e7a95c5a895271dc00021b7ced472f79e706822d12d2ea5c156d6ce2"
+      "before": "09d73781e7a95c5a895271dc00021b7ced472f79e706822d12d2ea5c156d6ce2",
+      "after": "023cf4f8ca5f59b90b6b2053d5deafab7dfd234a0a8cbf7577a0820413ca0a90"
     },
     "public/js/library.js": {
-      "before": "2b6d94aff491993b06cc8cf132e8cabc332eeed77735f2d52c35d56f837671a5",
-      "after": "f27c81fd99e334b6dda5d2739837aff239bac78a0afa5cb3cfb2aa72e5a80df0"
+      "before": "f27c81fd99e334b6dda5d2739837aff239bac78a0afa5cb3cfb2aa72e5a80df0",
+      "after": "885c874334adea75ce7d4cd562a5ba0c3da876ee7586ae7286e434edf76faa88"
     },
     "public/engineering/index.html": {
-      "before": "84f79e6f56e08fd5e539d06c5896972b41af135b71b1ad02552750c12f83aa41",
-      "after": "b80de9211561bc75846dfa369403b41f3512f047d4da25e3b3bf2c03dbb1f65e"
+      "before": "b80de9211561bc75846dfa369403b41f3512f047d4da25e3b3bf2c03dbb1f65e",
+      "after": "906430ea9d071262a2f144c2e6d64a3778851b1ef742a8a03fc5bf408c28f0da"
     },
-    "data/reference/wa-regulatory-patches.json": {
+    "data/reference/az-issuer-patches.json": {
       "before": null,
-      "after": "c6c22a41f363f1dd901494b6695c1907deef7350be92960cae26c9b45431cea3"
+      "after": "60d890b17a41c95aec6944f4576fcb5d4c6c034cf1f81eec7b393ab517e10ee2"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "890a265966023e2a97f1c621de7e8a62e0b12cac84ba6a4eea179c5a81e8be14",
-      "after": "e52fdd176fcd3183eccb68a98418b45f6d4f1b2881f3543dd1215c13d681f56b"
+      "before": "e52fdd176fcd3183eccb68a98418b45f6d4f1b2881f3543dd1215c13d681f56b",
+      "after": "e22d3ab72f228f57dd10baa89ac68a0c631c49edb9e99936fa8789721a465021"
     },
     "data/reference/targeted-release.json": {
-      "before": "6108fd03ed110cb0c8f61c84392b13f8d1bbc230b9cfdddc253658a880858c06",
+      "before": "1b584a9e21f676c5d9de723b1c5068f1419bf654bf538f3d2fbb1d1dfe064fa7",
       "after": "$manifest"
     }
   },
-  "checksum": "b8cfccaf866edd6af1766223236a096ecc94657bc0c013915e20a83055083609"
+  "checksum": "3a26476880e45efde3249b28be439df8f4f28c692ea48c94337c43ca45642995"
 }
