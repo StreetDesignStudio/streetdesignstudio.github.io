@@ -280,7 +280,33 @@
         "rows": 1060,
         "codes": 1059,
         "discontinued": 27,
-        "scope": "FHWA phased release status register. Never assign to a local sign. Reconcile earlier SHS editions, pages, active variants, drawings and rights separately."
+        "scope": "FHWA phased release status register. Never assign to a local sign. Reconcile earlier SHS editions, pages, active variants, drawings and rights separately.",
+        "pageReview": {
+          "test": "pipeline/fhwa_sign_review.py",
+          "byBook": {
+            "1": {
+              "entries": 44,
+              "pageLinks": 44
+            },
+            "2": {
+              "entries": 135,
+              "pageLinks": 141
+            },
+            "4": {
+              "entries": 97,
+              "pageLinks": 100
+            },
+            "5": {
+              "entries": 96,
+              "pageLinks": 139
+            },
+            "regulatory6": {
+              "entries": 8,
+              "pageLinks": 16
+            }
+          },
+          "remaining": "Check each dimension table, multiple layout designations, publication conflicts and matching effective editions. Never substitute a federal design for a local exception."
+        }
       }
     },
     "SITE11": {

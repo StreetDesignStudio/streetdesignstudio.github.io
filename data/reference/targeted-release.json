@@ -1,63 +1,63 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "1d58fadb25024108c30f099aab3138d33fc2a860",
-  "purpose": "Open DDOT boarding layouts directly and distinguish modified traffic signs.",
+  "baseline_commit": "837033ccfc357b53071f0e24d0fc790b350d6713",
+  "purpose": "Open verified FHWA sign release pages from the separate federal search.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/fhwa-sign-releases.json",
         "public/js/issuer-drawings.js",
-        "public/js/library.js",
-        "public/js/fhwa-sign-releases.json"
+        "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/district-bike-patches.json"
+      "source": "data/reference/federal-page-patches.json"
     }
   ],
   "changes": {
+    "public/js/fhwa-sign-releases.json": {
+      "before": "66dde781bea4cdf7eacdc160e25fcb6a87e6bfedb91d4cfd5b95eedebf0cfa53",
+      "after": "78e4da221aefa511c0171bb8d4316c55d763ae1a7a69f18014d3a1c8df6442d8"
+    },
     "public/js/issuer-drawings.js": {
-      "before": "f11d851fa6acdb4bce3cb08afde5f1546ab96ca15fe578b8951c57f45b329248",
-      "after": "521fa8e7b274414e0e15c480ce562a93281cc9c8e0ff033cdbc406eecf464969"
+      "before": "521fa8e7b274414e0e15c480ce562a93281cc9c8e0ff033cdbc406eecf464969",
+      "after": "4a7fd67647b8c0dccaeeb46679adbc43d50d3fa948ecf9653de07ecdce58cb4d"
     },
     "public/js/library.js": {
-      "before": "bd55d033d2a4aa53460a23f847b9c31bb8734c884928a0f8a951dcaca30d8ace",
-      "after": "b11928d457bbeff64f7ed493aaa1c2ae7e31b542bf3cee6537e9fba363d6428e"
+      "before": "b11928d457bbeff64f7ed493aaa1c2ae7e31b542bf3cee6537e9fba363d6428e",
+      "after": "bec2e3bbffd0ca5d2522741f3537faf5fb26f16607a1fa46c0da3326c886fcb7"
     },
     "public/engineering/index.html": {
-      "before": "52cfea557ce1b370da93018228e8a215b7f450a96e7285f614d5ab5085c0c431",
-      "after": "af411d15194a6582a6c93124abad01471a156397ee9e4cf122d1805bc07663ed"
+      "before": "af411d15194a6582a6c93124abad01471a156397ee9e4cf122d1805bc07663ed",
+      "after": "8ec665461c4cb1667dc1a7d953bb9616a5ee607e47590636ba489ce95edb779a"
     },
-    "data/reference/district-bike-patches.json": {
+    "data/reference/federal-page-patches.json": {
       "before": null,
-      "after": "b3e3892320a622d616361be9ef7ac9ccc363b064aabb470580be51ba8eec073b"
+      "after": "6a658846e0c4a3d02a190b8944b8bc73f82d751c1cac0f26abecf15f89d3f29b"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "2c425fa0dff020fc1e02e31cbab484f6923c9bb73f345d512bd51cc07ff5e7d3",
-      "after": "fe674cdf0c41b3f0868dd0cece16e51609f98bfd6f09b141d318e6c1a55c1866"
+      "before": "fe674cdf0c41b3f0868dd0cece16e51609f98bfd6f09b141d318e6c1a55c1866",
+      "after": "0300c303212e68d5a7e3b32107ef76eb62ae96ae64046f16b9e8dd42bc38f3ea"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "7cddfc7eb711142cb4c2d162697c03b4641e4f9a4affba8eaf447c4093d1248b",
-      "after": "36d19443c3748096fb75e5ce00e7e1190e32ecf52bb8b766e736474d244d0c0a"
+      "before": "36d19443c3748096fb75e5ce00e7e1190e32ecf52bb8b766e736474d244d0c0a",
+      "after": "be85c87187d4a77652432fd45ac1ff3996b06678c05e5d6dde8422b8519f9ca4"
     },
-    "pipeline/bicycle_review.py": {
+    "pipeline/fhwa_sign_review.py": {
       "before": null,
-      "after": "6de462197c55d2e3cb1e6494641d43258cad938a5f30734eb2eb5d94dabadf98"
-    },
-    "public/js/fhwa-sign-releases.json": {
-      "before": null,
-      "after": "66dde781bea4cdf7eacdc160e25fcb6a87e6bfedb91d4cfd5b95eedebf0cfa53"
+      "after": "90823aac10288d43d59155c3a7b9fddeb4f3b7047fbafc7c1523b036d3fc3774"
     },
     "data/phase123/acceptance.json": {
-      "before": "84af2f24ee9222c9de5be829a142d0f84c5aa1a65819a6854ea8d4daf272df78",
-      "after": "29742da9adf5bbf0e60d158886f0bacd8cba7a13cdb71561bd1898c2cdfd916c"
+      "before": "29742da9adf5bbf0e60d158886f0bacd8cba7a13cdb71561bd1898c2cdfd916c",
+      "after": "471dc7e4e8987140c49713df95d24cc190f27f10108a274593f51be3f9401b7f"
     },
     "data/reference/targeted-release.json": {
-      "before": "4aaf7da0640f0be535fef273737ea199d6c7ccdce68fccb2a4c517c4c7b1e56b",
+      "before": "9c12000a14ef23f57b21b0c0becc6aaeaee6b293eca6431e3cb8520453292af9",
       "after": "$manifest"
     }
   },
-  "checksum": "eebdcc0551e4d1ee40b14637beb0a86245daf5044c9fe7ec179dedd274f9ccbf"
+  "checksum": "297139006816218d71640ac6b30dd8072dce58c5e709ea5c94106a83fcd1e9e9"
 }

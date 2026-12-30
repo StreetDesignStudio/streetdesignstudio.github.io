@@ -670,7 +670,16 @@ try{
         await federal.click();
         await project.locator('.df-federal').nth(1).waitFor();
         assert.match(await project.innerText('#df-baseline'),/discontinued/i);
-        assert.equal(await project.locator('.df-federal a[href$=".pdf"]').count(),1);
+        assert.equal(await project.locator('.df-federal a[href*=".pdf"]').count(),1);
+        await project.locator('.df-federal a[href$="#page=142"]').waitFor();
+        await input.fill('R10-3b');
+        await federal.click();
+        await project.locator('.df-federal a[href$="#page=2"]').waitFor();
+        assert.equal(await project.locator('.df-federal a[href*="Release_6-Regulatory"]').count(),2);
+        await input.fill('R4-4 (mod)');
+        await federal.click();
+        await project.getByText(/No match in these release tables/).first().waitFor();
+        assert.equal(await project.locator('.df-federal').count(),0);
         await input.fill('R10-20aP');
         await federal.click();
         await project.locator('.df-federal').nth(1).waitFor();
