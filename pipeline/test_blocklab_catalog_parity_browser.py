@@ -870,6 +870,50 @@ def all_geometry(page):
 
 
 
+
+def verify_issuer_cart(browser, local):
+    """The loopback view omits the library UI. Use the same reserved test
+    domain and throwaway sign-in as test_sign_navigation_browser.py. Serve
+    only the assembled, local files to this fresh browser context."""
+    import secrets
+    assert urlsplit(local).hostname in ('localhost', '127.0.0.1', '::1')
+    origin = 'https://sds.test'
+    sample = secrets.token_hex(12)
+    errors = []
+    def serve(route):
+        request = urlsplit(route.request.url)
+        if request.hostname != 'sds.test' or route.request.method != 'GET':
+            return route.abort()
+        path = request.path
+        target = local+path+('?'+request.query if request.query else '')
+        response = route.fetch(url=target, max_redirects=0, timeout=60000)
+        try:
+            if path == '/js/library.js':
+                js, count = re.subn("const digest='[0-9a-f]{64}'",
+                    "const digest='"+hashlib.sha256(sample.encode()).hexdigest()+"'", response.text())
+                assert count == 1
+                return route.fulfill(body=js, content_type='application/javascript')
+            return route.fulfill(response=response)
+        finally:
+            response.dispose()
+    context = browser.new_context(accept_downloads=True,viewport={'width':1440,'height':900})
+    try:
+        context.route('**/*',serve)
+        tab = context.new_page()
+        tab.on('pageerror',lambda e:errors.append((e.name, e.message[:120])))
+        tab.set_default_timeout(20000)
+        tab.goto(origin+'/signs/cad/#object-markers',wait_until='domcontentloaded')
+        tab.locator('#access-code').fill(sample)
+        tab.locator('#access button').click()
+        tab.locator('#access').wait_for(state='detached')
+        exercise_originals(tab,origin)
+        assert not errors, errors
+    finally:
+        if errors:
+            print('ISSUER_PAGE_ERRORS',errors[:4])
+        context.close()
+
+
 def exercise_originals(tab, base):
     """Positive download and negative identity tests against assembled site bytes."""
     from io import BytesIO
@@ -893,7 +937,7 @@ def exercise_originals(tab, base):
         control.click()
         assert 'added to cart' in item.inner_text(), code
 
-    tab.goto(base+'/signs/cad/#object-markers', wait_until='domcontentloaded')
+    assert tab.url.startswith(base+'/signs/cad/')
     chooser = tab.locator('#object-markers')
     print('ISSUER_PAGE', tab.url, tab.title(), tab.locator('#project-library').count(), tab.locator('dialog[data-cart-dialog]').count(), tab.locator('#object-markers').count())
     chooser.wait_for(state='attached', timeout=15000)
@@ -1061,7 +1105,6 @@ def engineering_review(browser, base, prefix=''):
             assert not tab.locator('.si-local[data-code="R9-3(MOD)(2)"] a').count()
             assert not tab.locator('#sign-import-root input[type=checkbox]').count()
             print('PLAN_IMPORT_PAGE AZ marker and numbered hold PASS')
-            exercise_originals(tab, base)
         print(prefix+'ENGINEERING_COMPONENTS 80/80 completed with the built catalog. No native clearance.')
     finally:
         tab.close()
@@ -1124,6 +1167,7 @@ def run(base, chrome, check_every_geometry=False):
                   f'{block_name} original sources and placement, vector PDFs, high zoom, project guards, failed fetch/hash and retry.')
             if check_every_geometry:
                 if urlsplit(base).hostname in {'localhost', '127.0.0.1', '::1'}:
+                    verify_issuer_cart(browser, base)
                     from marker_public import check_public_markers
                     check_public_markers(page, base, fetch, decode_dwg, screen_entities)
                     from marker_review import measure_source, review

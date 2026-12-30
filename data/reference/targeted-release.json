@@ -28,7 +28,7 @@
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
       "before": "3e869d44d17321dd772f0583187d94aa83b36fffb5509bd98202a78e8d3c6cb5",
-      "after": "af08f67b05cc2b6acd0bbdcd5d5cb896b4e70f5e75705dd5df88498a04b0abd5"
+      "after": "c1f0f449fa096e52fb8d67c93143658835f769fff7dda666ac38ef5baa23e800"
     },
     "public/js/issuer-drawings.js": {
       "before": "2a6f6617b620c6e2b1b2bbacf5faffd3baa50397fe98ba2061d954f57fe154e4",
@@ -67,5 +67,5 @@
       "after": "$manifest"
     }
   },
-  "checksum": "74ca2476fc7d43eab81f64e0d63b0df0e1d682473177aab3bf701c86ad96e376"
+  "checksum": "b8c4523abe8b753c5adcbc8530c37c52b68a51325b76e3d5c3251169f8a0d425"
 }
