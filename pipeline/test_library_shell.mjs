@@ -718,7 +718,7 @@ try{
   const chosenLinks=async()=>primaryLinks.evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
   assert.deepEqual(await chosenLinks(),['/guides/?area=WA','/signs/?area=WA','/cad/?area=WA']);
   assert.equal(await importTool.getAttribute('href'),'/signs/?import=1&area=WA');
-  assert.equal(await bar.locator('form.lib-find input[name=area]').inputValue(),'WA');
+  assert.equal(await bar.locator('.lib-find-link').getAttribute('href'),'/search/?area=WA');
   assert.equal(new URL(page.url()).searchParams.get('area'),'WA');
   await page.reload();
   assert.equal(await pick.inputValue(),'WA');
@@ -732,7 +732,7 @@ try{
   await pick.selectOption('');
   assert.deepEqual(await chosenLinks(),['/guides/','/signs/','/cad/']);
   assert.equal(await importTool.getAttribute('href'),'/signs/?import=1');
-  assert.equal(await bar.locator('input[name=area]').count(),0);
+  assert.equal(await bar.locator('.lib-find-link').getAttribute('href'),'/search/');
   assert.equal(new URL(page.url()).searchParams.has('area'),false);
   const bg=()=>linkWA.evaluate(e=>getComputedStyle(e).backgroundColor);
   await page.mouse.move(0,0);

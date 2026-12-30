@@ -67,8 +67,8 @@
   },
   {
     "path": "index.html",
-    "before": "/states/\">West Coast states</a>",
-    "after": "/states/\">States and DC</a>",
+    "before": "class=\"sds-secondary-action\" href=\"/states/\">West Coast states</a>",
+    "after": "class=\"sds-secondary-action\" href=\"/states/\">States and DC</a>",
     "expectedCount": 1
   }
 ]

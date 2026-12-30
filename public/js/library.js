@@ -2809,21 +2809,13 @@
           // State cards and agency shortcuts always retain their explicit destinations.
           const supported=new Set(['/engineering/','/agency/','/guides/','/topics/','/regions/','/details/',
             '/signs/','/signs/cad/','/cad/','/markings/','/transit/','/search/']);
-          const links=document.querySelectorAll('#library-home [aria-label="Project tools"] a,#library-home .lib-main a,#library-home .lib-toolband a,#library-bar nav a,#library-bar .lib-menu a');
+          const links=document.querySelectorAll('#library-home [aria-label="Project tools"] a,#library-home .lib-main a,#library-home .lib-toolband a,#library-bar nav a,#library-bar .lib-menu a,#library-bar .lib-find-link');
           for(const a of links){
             const url=new URL(a.href);
             if(url.origin!==location.origin||!supported.has(url.pathname)||
               ['editor','legend','palette','cart','dynamic'].some(key=>url.searchParams.has(key)))continue;
             if(select.value)url.searchParams.set('area',select.value);else url.searchParams.delete('area');
             a.setAttribute('href',url.pathname+url.search+url.hash);
-          }
-          const searchBar=$('#library-bar form.lib-find');
-          if(searchBar){
-            searchBar.querySelector('[name=area]')?.remove();
-            if(select.value){
-              const hidden=document.createElement('input');
-              hidden.type='hidden';hidden.name='area';hidden.value=select.value;searchBar.append(hidden);
-            }
           }
           select.classList.toggle('has-area',!!select.value);
         };

@@ -19,7 +19,7 @@
   "changes": {
     "data/reference/home-ten-areas.json": {
       "before": null,
-      "after": "b0c7f2d34377f4d4c607d43f8c6df866a1b40442ccebd0bb7910c7052c5bf886"
+      "after": "0d4e6e2a5b14b7b03611aacea903295da7808198d5bdda27b91acfcc41f89a38"
     },
     "pipeline/workbench.py": {
       "before": "075597ac15b8f1a961c124ccb9204eeea2e4c0ff9bec52d58f6e91dbea9b83c2",
@@ -31,11 +31,11 @@
     },
     "public/js/library.js": {
       "before": "5df7d382988a8822f7884e77e9f97f5ea05b7bb936aa4e334531d9b0b4b15045",
-      "after": "4cb1e0c357a711abc311e1b35090f0af1877b0c2106a9a8da2f17d6c37bb3e94"
+      "after": "c35f2b113d0d5c93088305a461e23978c41a2ac1c3ef53e8ab14df3c5e909c44"
     },
     "pipeline/test_library_shell.mjs": {
       "before": "d29589c081952f523080ccf6b52a3edd4612d79d43855971b66a5fd358780508",
-      "after": "4820fca5e66fe79c593f09a6bd8a127225e17d89bf1d358d70ecf9a52becd002"
+      "after": "49e5d26d7f129f7fd50faaad31351bff587a6cb5cb0c962f4d5fa33f708fb8dd"
     },
     "data/phase123/acceptance.json": {
       "before": "8d9eea9609f8fdaf1c59527fa0f392ea96fe103873dda6f997566879f0191f4e",
@@ -46,5 +46,5 @@
       "after": "$manifest"
     }
   },
-  "checksum": "249f9490c58fc1180745b79ac3f61d1f72969fa45b3c7cd506d76e0a98d4f932"
+  "checksum": "d8d4c4652e2e3456b1cad25e945c87b6709d5cdf250ecd00ac11959149921257"
 }
