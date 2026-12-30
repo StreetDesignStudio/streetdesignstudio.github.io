@@ -110,10 +110,10 @@
             "externalReview": "Denver PDF timed out twice."
           },
           "FL": {
-            "rows": 100,
+            "rows": 142,
             "primaryUrls": 35,
             "missing": 0,
-            "warnings": 9,
+            "warnings": 51,
             "plans": 21,
             "signs": 0,
             "query": "curb ramps",
@@ -826,7 +826,7 @@
       },
       "packageReview": {
         "source": "https://fdot.gov/traffic/trafficservices/sign_library/highway-sign-library",
-        "records": 8,
+        "records": 50,
         "index": "public/js/florida-sign-packages.json",
         "review": "Distinguish FDOT regulatory ZIP files from sign shop commodities. FTP-037-25 is listed in two packages. No equivalence, release or rights approval."
       }

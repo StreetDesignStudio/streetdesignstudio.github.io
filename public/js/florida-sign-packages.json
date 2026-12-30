@@ -46,5 +46,257 @@
     "Florida Law Plaque (FTP-037-25) TEM 2.11",
     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/florida-law-plaque-(ftp-037-25).zip?sfvrsn=6851f03c_1&Status=Master",
     1
+  ],
+  [
+    "Regulatory",
+    "High-Occupancy Vehicles Lane (R3-14a)",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/hov-lane-operation-sign-(r3-14a).zip?sfvrsn=8e6d4844_1&Status=Master",
+    2
+  ],
+  [
+    "Regulatory",
+    "Swing-Style Pedestrian Gate on Moveable Bridges (FTP-036-25) TEM 2.6",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/swing-style-pedestrian-gate-signs-on-movable-bridges-(ftp-036-25).zip?sfvrsn=3d476ffd_1&Status=Master",
+    2
+  ],
+  [
+    "Regulatory",
+    "Turning Vehicles Stop for Pedestrians - Left Turn (R10-15a) TEM 2.44",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/turning-vehicles-stop-for-pedestrians-(r10-15a)-(left).zip?sfvrsn=8a258121_1&Status=Master",
+    2
+  ],
+  [
+    "Regulatory",
+    "Turning Vehicles Stop for Pedestrians - Right Turn (R10-15a) TEM 2.44",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/turning-vehicles-stop-for-pedestrians-(r10-15a)-(right).zip?sfvrsn=a84e4003_1&Status=Master",
+    2
+  ],
+  [
+    "Regulatory",
+    "Fender Bender (FTP-007-25, FTP-007A-25, FTP-007B-25) TEM 2.8",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/fender-bender-sign-(ftp-007-25-ftp-007a-25-ftp-007b-25).zip?sfvrsn=2c6af05c_1&Status=Master",
+    2
+  ],
+  [
+    "Regulatory",
+    "Florida Seatbelt Law - Rest Area (FTP-006-25) TEM 2.13",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/florida-seatbelt-law---rest-area-sign-(ftp-006-25).zip?sfvrsn=45a49ab2_1&Status=Master",
+    2
+  ],
+  [
+    "Regulatory",
+    "Two-Axle Vehicles Only (FTP-009-25)",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/two-axle-vehicles-only-(ftp-009-25).zip?sfvrsn=5af39048_1&Status=Master",
+    2
+  ],
+  [
+    "Regulatory",
+    "Stop for Pedestrians in Crosswalks (FTP-027-25, FTP-027A-25) TEM 5.2",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/stop-for-pedestrians-in-crosswalks-sign-(ftp-027-25-ftp-027a-25).zip?sfvrsn=3dc84eb3_1&Status=Master",
+    2
+  ],
+  [
+    "Regulatory",
+    "School Bus Regulation (FTP-026-25)",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/regulatory/school-bus-regulation-sign-(ftp-026-25).zip?sfvrsn=ef811990_1&Status=Master",
+    3
+  ],
+  [
+    "Warning",
+    "Prescribed Burn (FTP-207-25, FTP-207A-25) TEM 2.15",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/prescribed-burn-ahead-sign-(ftp-207-25-ftp-207a-25).zip?sfvrsn=8718e5fa_1&Status=Master",
+    1
+  ],
+  [
+    "Warning",
+    "Motorcycle Use Caution (FTP-206-25, FTP-206A-25, FTP-206B-25) TEM 2.19",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/motorcycles-use-caution-sign-(ftp-206-25-ftp-206a-25-ftp-206b.zip?sfvrsn=16ac83f0_1&Status=Master",
+    1
+  ],
+  [
+    "Warning",
+    "Motorcycle Plaque (W8-15aP) TEM 2.1",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/motorcycle-plaque-(w8-15ap).zip?sfvrsn=e0f33cf3_1&Status=Master",
+    1
+  ],
+  [
+    "Warning",
+    "Golf Cart On Sidewalk Plaque (FTP-205-25) TEM 5.1.6",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/golf-cart-on-sidewalk-plaque-(ftp-102-25).zip?sfvrsn=6f6be739_1&Status=Master",
+    1
+  ],
+  [
+    "Warning",
+    "Temporary Smoke on Highway (TTC-019-25, TTC-019A-25) TEM 2.15",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/temporary-smoke-on-highway-sign-(ttc-019-25-ttc-019a-25).zip?sfvrsn=1b21a2d4_1&Status=Master",
+    1
+  ],
+  [
+    "Warning",
+    "Reduced Speed Limit Ahead (W3-5) TEM 2.39",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/reduced-speed-limit-ahead-sign-(w3-5).zip?sfvrsn=dbaa7cac_1&Status=Master",
+    1
+  ],
+  [
+    "Warning",
+    "Truck Entering Highway (TTC-003-25, TTC-003A-25)",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/trucks-entering-highway-sign-(ttc-003-25-ttc-003a-25).zip?sfvrsn=5d093657_1&Status=Master",
+    1
+  ],
+  [
+    "Warning",
+    "Golf Cart Crossing Plaque (FTP-204-25) TEM 5.1.5",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/warning/golf-cart-crossing-plaque-(ftp-204-25).zip?sfvrsn=8d47b876_1&Status=Master",
+    1
+  ],
+  [
+    "Motorist Service",
+    "Try Vanpooling (FTP-419-25, FTP-419A-25) TEM 2.27",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/try-vanpooling-sign-(ftp-419-25-ftp-419a-25).zip?sfvrsn=381a2ae3_1&Status=Master",
+    1
+  ],
+  [
+    "Motorist Service",
+    "Try Transit (FTP-420-25, FTP-420A-25) TEM 2.27",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/try-transit-sign-(ftp-420-25-ftp-420a-25).zip?sfvrsn=d04cb311_1&Status=Master",
+    1
+  ],
+  [
+    "Motorist Service",
+    "Try Carpooling (FTP-418-25, FTP-418A-25) TEM 2.27",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/try-carpooling-sign-(ftp-418-25-ftp-418a-25).zip?sfvrsn=d7603f5_1&Status=Master",
+    1
+  ],
+  [
+    "Motorist Service",
+    "Florida Travel Info Call 511 (FTP-414-25, FTP-414A-25) TEM 2.32",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/florida-travel-info-call-511-sign-(ftp-414-25-ftp-414a-25).zip?sfvrsn=3ac94fe2_1&Status=Master",
+    1
+  ],
+  [
+    "Motorist Service",
+    "Florida Highway Patrol (FTP-413-25) TEM 2.18.1",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/florida-highway-patrol-sign-(ftp-413-25).zip?sfvrsn=bf9900ed_1&Status=Master",
+    1
+  ],
+  [
+    "Motorist Service",
+    "Evacuation Route (Straight Arrow) (FTP-415-25, FTP-415A-25) TEM 2.14.4",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/evacuation-route-sign-(straight-arrow)-(ftp-415-25-ftp-415a-25).zip?sfvrsn=384df9b7_1&Status=Master",
+    1
+  ],
+  [
+    "Motorist Service",
+    "Evacuation Route (Left Arrow) (FTP-415-25, FTP-415A-25) TEM 2.14.4",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/evacuation-route-markers-(left-arrow)-(em-1)-(ftp-415-25).zip?sfvrsn=bd5bddcd_1&Status=Master",
+    1
+  ],
+  [
+    "Motorist Service",
+    "Evacuation Route (Right Arrow) (FTP-415-25, FTP-415A-25) TEM 2.14.4",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/evacuation-route-markers-(right-arrow)-(em-1)-(ftp-415-25).zip?sfvrsn=baaeeeea_1&Status=Master",
+    1
+  ],
+  [
+    "Motorist Service",
+    "Radio Frequency Information (FTP-422-25, FTP-422A-25, FTP-422B-25) TEM 2.14",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/radio-frequency-information-sign-(ftp-422-25-ftp-422a-25-and-ftp-422b-25).zip?sfvrsn=44233474_1&Status=Master",
+    2
+  ],
+  [
+    "Motorist Service",
+    "Vending Machine Plaques (FTP-409-25, FTP-412-25, FTP-411-25, FTP-410-25) TEM 2.10",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/vending-machines-plaques-(ftp-409-25-ftp-412-25-ftp-411-25-ftp-410-25).zip?sfvrsn=9db5477b_1&Status=Master",
+    2
+  ],
+  [
+    "Guide",
+    "Winery Symbol",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/winery-symbol-sign.zip?sfvrsn=d318087b_1&Status=Master",
+    1
+  ],
+  [
+    "Guide",
+    "Recycling Collection Center (FTP-607-25) TEM 2.12",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/recycling-collection-center-sign-(ftp-607-25).zip?sfvrsn=126a52d3_1&Status=Master",
+    1
+  ],
+  [
+    "Guide",
+    "Recycling Collection Center (With Municipality Name) (FTP-608-25) TEM 2.12",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/recycling-collection-center-sign-(with-municipality-name)-(ftp-608-25).zip?sfvrsn=2e875804_1&Status=Master",
+    1
+  ],
+  [
+    "Guide",
+    "One-Stop Career Center (FTP-606-25) TEM 2.30",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/one-stop-career-center-sign-(ftp-606-25).zip?sfvrsn=4484fbe9_1&Status=Master",
+    1
+  ],
+  [
+    "Guide",
+    "Passenger Ship (FTP-616-25, FTP-616A-25) TEM 2.31.5",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/passenger-ship-sign-(ftp-616-25-ftp-616a-25).zip?sfvrsn=d4f84610_1&Status=Master",
+    1
+  ],
+  [
+    "Guide",
+    "Amtrak (FTP-614-25, FTP-614A-25) TEM 2.31.6",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/amtrak-sign-(ftp-614-25-ftp-614a-25).zip?sfvrsn=324d1c36_1&Status=Master",
+    1
+  ],
+  [
+    "Guide",
+    "Greyhound (FTP-615-25, FTP-615A-25) TEM 2.31",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/guide/greyhound-(ftp-615-25-ftp-615a-25).zip?sfvrsn=7ae8832f_1&Status=Master",
+    1
+  ],
+  [
+    "Guide",
+    "Location Reference (D10-5, FTP-609-25) TEM 2.28",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/motorist/location-reference-sign-(d10-5-ftp-609-25).zip?sfvrsn=4df4371_1&Status=Master",
+    1
+  ],
+  [
+    "Recreational and Cultural",
+    "Wildlife Viewing (RS-076)",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/recreational-and-cultural/wildlife-viewing-sign-(rs-076).zip?sfvrsn=17230c33_1&Status=Master",
+    1
+  ],
+  [
+    "Recreational and Cultural",
+    "Birding Trail TEM 2.33",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/recreational-and-cultural/birding-trail-sign.zip?sfvrsn=cc2d47fa_1&Status=Master",
+    1
+  ],
+  [
+    "Miscellaneous",
+    "Share-A-Ride (FTP-421-25, FTP-421A-25, FTP-421B-25)",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/misc/share-a-ride-sign-(ftp-421-25-ftp-421a-25-ftp-421b-25).zip?sfvrsn=ba9bf6c7_1&Status=Master",
+    1
+  ],
+  [
+    "Miscellaneous",
+    "Memorial Roadway Designation (FTP-800-25, FTP-800A-25) TEM 2.35",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/misc/memorial-roadway-designation-sign-(ftp-800-25-ftp-800a-25).zip?sfvrsn=d111e92_1&Status=Master",
+    1
+  ],
+  [
+    "Miscellaneous",
+    "Adopt-A-Highway (FTP-801-25)",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/misc/adopt-a-highway-sign-(ftp-801-25).zip?sfvrsn=37db147b_1&Status=Master",
+    1
+  ],
+  [
+    "Miscellaneous",
+    "Scenic Highway (FTP-802-25, FTP-802A-25) TEM 2.34",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/misc/scenic-highway-sign-(ftp-802-25-ftp-802a-25).zip?sfvrsn=4a9cb16f_1&Status=Master",
+    1
+  ],
+  [
+    "Miscellaneous",
+    "Noise Barrier Fire-Access Opening-Fire Hydrant TEM 4.3.4",
+    "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/misc/noise-barrier-fire-access-opening---fire-hydrant-sign.zip?sfvrsn=ebed973c_1&Status=Master",
+    1
   ]
 ]

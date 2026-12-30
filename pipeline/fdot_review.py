@@ -11,6 +11,34 @@ LIBRARY = 'https://fdot.gov/traffic/trafficservices/sign_library/highway-sign-li
 ROOT = 'https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic-service/'
 
 
+def screen_dxf(raw):
+    """Count source entities without inserting, converting or editing issuer art."""
+    import ezdxf
+    from collections import Counter
+    from ezdxf.entities.boundary_paths import PolylinePath
+    if raw.startswith(b'AutoCAD Binary DXF'):
+        return ['HELD', 'binary']
+    doc = ezdxf.read(io.StringIO(raw.decode('cp1252', errors='replace'), newline=None))
+    types, styles, flags = Counter(), Counter(), Counter()
+    for block in doc.blocks:
+        for e in block:
+            kind = e.dxftype()
+            types[kind] += 1
+            if e.dxf.get('layer', '0') != '0':
+                flags['layer'] += 1
+            if kind == 'INSERT':
+                for attr in e.attribs:
+                    types[attr.dxftype()] += 1
+            if kind in {'TEXT', 'MTEXT', 'ATTRIB', 'ATTDEF'}:
+                styles[e.dxf.get('style', 'Standard')] += 1
+            if kind in {'POLYLINE','LWPOLYLINE'} and not e.is_closed:
+                flags['open'] += 1
+            if kind == 'HATCH' and (not len(e.paths) or any(
+                    not isinstance(p, PolylinePath) or not p.is_closed for p in e.paths)):
+                flags['boundary'] += 1
+    return [len(doc.blocks), doc.header.get('$INSUNITS'), types, styles, flags]
+
+
 def inspect_package(url):
     if not url.startswith(ROOT) or not urlsplit(url).path.lower().endswith('.zip'):
         raise ValueError('Unexpected source')
@@ -20,12 +48,25 @@ def inspect_package(url):
         data = response.read(16000001)
     if len(data) > 16000000:
         raise ValueError('Review large package separately')
-    # Read the archive directory only. Never extract, run or redistribute members.
+    # Never write archive members to disk. Bound each in-memory source inspection.
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         names = [z.filename for z in archive.infolist() if not z.is_dir()]
         assert names and len(names) <= 500
         assert all(not name.startswith('/') and '..' not in name.split('/') for name in names)
-    return [hashlib.sha256(data).hexdigest(), len(data), names]
+        drawings = []
+        for idx, item in enumerate(z for z in archive.infolist() if not z.is_dir()):
+            if not item.filename.lower().endswith('.dxf'):
+                continue
+            if item.file_size > 8000000 or len(drawings) >= 25:
+                drawings.append([idx, None, ['HELD', 'size or count']])
+                break
+            raw = archive.read(item)
+            try:
+                screen = screen_dxf(raw)
+            except Exception as exc:
+                screen = ['HELD', type(exc).__name__]
+            drawings.append([idx, hashlib.sha256(raw).hexdigest(), screen])
+    return [hashlib.sha256(data).hexdigest(), len(data), names, drawings]
 
 
 def audit(browser):
