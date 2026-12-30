@@ -7,12 +7,14 @@ using ACadSharp;
 using ACadSharp.IO;
 
 Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-foreach (string code in new[] { "OM1-1", "OM1-2", "OM1-3", "OM4-1", "OM4-2", "OM4-3", "OM2-1V", "OM2-2V" })
+foreach (string code in new[] { "OM1-1", "OM1-2", "OM1-3", "OM4-1", "OM4-2", "OM4-3", "OM2-1V", "OM2-2V",
+    "OM3-R-6", "OM3-L-6", "OM3-C-6", "OM3-R-12", "OM3-L-12", "OM3-C-12" })
 {
     var source = DxfReader.Read(code + ".dxf");
     int count = code switch {
         "OM1-3" or "OM4-3" or "OM2-2V" => 2,
         "OM2-1V" => 8,
+        _ when code.StartsWith("OM3-", StringComparison.Ordinal) => 14,
         _ => 20
     };
     if (source.Entities.Count() != count)
@@ -20,6 +22,11 @@ foreach (string code in new[] { "OM1-1", "OM1-2", "OM1-3", "OM4-1", "OM4-2", "OM
     if (code is "OM1-2" or "OM4-2")
     {
         foreach (var item in source.Entities.Take(2))
+            item.Color = new Color(0, 0, 0);
+    }
+    if (code.StartsWith("OM3-", StringComparison.Ordinal))
+    {
+        foreach (var item in source.Entities.Skip(2))
             item.Color = new Color(0, 0, 0);
     }
     // This header variable must name a dimension style in the table.

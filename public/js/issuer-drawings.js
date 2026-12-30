@@ -3106,6 +3106,7 @@
     const designation=/^[A-Z]+[0-9]*-\d+[A-Z0-9-]*$/.test(exact);
     const tokens=expand(fold(value)).split(' ').filter(Boolean);
     const out=[];
+    const hands={'OM3-R':'Right · diagonal stripes','OM3-C':'Center · chevrons','OM3-L':'Left · diagonal stripes'};
     for(const [group,entries] of index.tables.entries()){
       if(group===5)continue;
       for(const [code,title,notes,date,release] of entries){
@@ -3113,13 +3114,13 @@
         const selected=variants.find(([name])=>name.toUpperCase()===exact);
         const same=!!selected||code.toUpperCase()===exact||(group===6&&code.replace(/ DISC$/,'').toUpperCase()===exact);
         if(designation&&!same)continue;
-        const terms=new Set(expand(fold([code,title,index.groups[group],'sign',group!==6&&code.startsWith('OM')?(index.callouts[code]||'').split(' CAD held.')[0]:''].join(' '))).split(' '));
+        const terms=new Set(expand(fold([code,title,hands[code]||'',index.groups[group],'sign',group!==6&&code.startsWith('OM')?(index.callouts[code]||'').split(' CAD held.')[0]:''].join(' '))).split(' '));
         if(!same&&(!tokens.length||!tokens.every(t=>terms.has(t))))continue;
         const discontinued=group===6;
         const key=group===0&&release==='6.0'?'regulatory6':String(Number(release));
         const pdf=discontinued?null:index.releases[key];
         const pages=discontinued?[]:code==='R10-20aP'?index.byTitle[title]||[]:index.destinations[key]?.[code]||[];
-        const callout=discontinued?'':code==='R10-20aP'&&title.startsWith('MON')?
+        const callout=discontinued?'':hands[code]?hands[code]+' · Black on retroreflective yellow. Check Table 9A-1 for bicycle facilities. CAD held for verification.':code==='R10-20aP'&&title.startsWith('MON')?
           'Hold · size conflict. SHS sheet 2-347-2 gives 24 × 18 in. MUTCD Table 2B-1 gives 24 × 24 in for three lines.':(index.callouts[code]||'').replace(' CAD held. The DWG conversion loses explicit black.','')+
           (['OM1-2','OM4-2'].includes(code)?' CAD hold · the AC1015 conversion loses explicit black on the panel fill and edge. Automatic foreground color can plot differently. Check both entities in the native host.':'');
         const description=index.markerNotes.pages[code];

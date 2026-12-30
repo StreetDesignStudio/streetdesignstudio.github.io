@@ -769,6 +769,13 @@
           "run": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52735119719/job/163214153377",
           "result": "Each AC1018 trial reopened with two definitions, ten LWPOLYLINE, ten HATCH, no text and explicit RGB zero on the panel fill and edge in both readers. Native and rights approval pending. Legacy AC1015 remains quarantined."
         }
+      },
+      "stripeTrials": {
+        "source": "FHWA SHS Release 3 pp. 404–406. Appendix B3 pp. 173–175.",
+        "test": "pipeline/stripe_review.py",
+        "scope": "OM3-R, OM3-C and OM3-L. 6 × 18 and 12 × 36 in. Closed contours, explicit black and yellow color category. No Texas substitution.",
+        "nativeChecks": 0,
+        "hold": "Endpoint measurements are diagnostic. Independent insertion, save, reopening, plot, measured overlay, color and rights review required."
       }
     },
     "SITE13": {

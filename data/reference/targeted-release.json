@@ -1,59 +1,66 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "240816e0b6ecc88b22fdbb95d7717b4acef95189",
-  "purpose": "Separate Texas stripes from the six federal object marker layouts and show width, clearance and radius.",
+  "baseline_commit": "ef86896a80c7a25239c713e5c796ce9fa2ebc11d",
+  "purpose": "Show hand-specific stripe sizes and check private Type 3 DWGs against dimensioned contours.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/fhwa-sign-releases.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/stripe-dimension-patches.json"
+      "source": "data/reference/stripe-profile-patches.json"
     }
   ],
   "changes": {
-    "public/js/fhwa-sign-releases.json": {
-      "before": "c0426f191b1b72ea1a24abaeb10bd41db97f1bad0402aa1aebc2474b2f6016c2",
-      "after": "770aed288fe47d80b6909bcb5b6e7b7c48845c6b2be6ce5ce1cf6740fc32bb48"
-    },
     "public/js/issuer-drawings.js": {
-      "before": "f60d75b22f5ef373bd17711dd53ed326fce02cca1156844ecc907624b4fa30f1",
-      "after": "299f57fd726a4f199d10bedd6185eea88dba1fb237301bda1b0e4376357aeb3b"
+      "before": "299f57fd726a4f199d10bedd6185eea88dba1fb237301bda1b0e4376357aeb3b",
+      "after": "369deea3ebc61123be577871017c449666f3d44eec11f9fe2f3f43d50ed5b44e"
     },
     "public/js/library.js": {
-      "before": "565b2b852399ceaf43a237f24b827a14bee2f0320f5ad9eafe25a0596e3cf4d0",
-      "after": "c27f75a3b4da0a774a3f7344bf8e411eb2cf785d369f8274425827c14067c7f5"
+      "before": "c27f75a3b4da0a774a3f7344bf8e411eb2cf785d369f8274425827c14067c7f5",
+      "after": "070b192b35891d4091b6bbd08cb289ba01af0e903f0d383a850e10deb7f8d6ef"
     },
     "public/engineering/index.html": {
-      "before": "03c7095bca0a3f807bd93d6b34cf47f2c59096ca1ebfc2e06c53553660302671",
-      "after": "ab68fc3062b8a7f42fa95d0fa65e1442fafa38c129294b9e8e9e6cbfee271fe8"
+      "before": "ab68fc3062b8a7f42fa95d0fa65e1442fafa38c129294b9e8e9e6cbfee271fe8",
+      "after": "e8cc3345d00d94c9c8c625543f904d5a6cd8f99281ed09eb24ba7446e59d81de"
     },
-    "data/reference/stripe-dimension-patches.json": {
+    "data/reference/stripe-profile-patches.json": {
       "before": null,
-      "after": "ec1d12179ed86643bdc998e7e3f9085a34a9fb931d34d552060b61c6f1f30010"
+      "after": "9a084d2d47e8ffc96ff0deb69ba428882660d2dadb8a4323a7d414e36450115c"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "50f06efd60afa5e13669c8247a286ec994c3e02be0272490c56576d435482df5",
-      "after": "8768ab2cb9caf088e3c9a77e7b1bcc9a7ecba2e2d334ef7270cb023ed094b42a"
+      "before": "8768ab2cb9caf088e3c9a77e7b1bcc9a7ecba2e2d334ef7270cb023ed094b42a",
+      "after": "b25b714740cb299603b52d5c93e4c18ae03fc688743deb30c09c11d3e6821cb6"
+    },
+    "pipeline/stripe_review.py": {
+      "before": null,
+      "after": "17a97d1956697a53cc41d3d7b5fce0c990338878c1dfeabb456ac4993d96ebb7"
     },
     "pipeline/marker_review.py": {
-      "before": "508ccdab56599ad481a88cd50d3976e8cf7b942f5ac4c967c8d452c4d79bbb0b",
-      "after": "27490ae76158d16ebae216fd07b7dce231e39e0ff0c5b1298f275d0553135f54"
+      "before": "27490ae76158d16ebae216fd07b7dce231e39e0ff0c5b1298f275d0553135f54",
+      "after": "4b7b4582aa5086db807b56f1270b5ea97d52b3169c711d3ac341f9b2bbf9dca7"
+    },
+    "pipeline/marker_color_review.py": {
+      "before": "f712bca6e5d7a75b2a2b5e6009c576e3ee8761b027fa46e4bd37ed497203774f",
+      "after": "3cba6ba342e234869672cb6c85d41b1e821d09e126efc3e8752449de5c2fc550"
+    },
+    "pipeline/MarkerColor.cs": {
+      "before": "19721056c0ecbad7560a0143b97464864c6b71e03d94ca3d9f908ed870dfe2f0",
+      "after": "fb44b9849997422f69ed446d40701cadd8ab5c2e3a637da8d1674aa59965b984"
     },
     "data/phase123/acceptance.json": {
-      "before": "178b6e84769a19c98e89ff52a94faf30c6d024ec3fcce933bdc4d7870c0ee5fc",
-      "after": "c88894e5a6a43ab1b7181b771af4a83b2fb1b703b6a4d48ee27f4c2aea924d0f"
+      "before": "c88894e5a6a43ab1b7181b771af4a83b2fb1b703b6a4d48ee27f4c2aea924d0f",
+      "after": "78e53ba5e7d71d68e20bbce410ecf497f894edf1aaded896fd0f676f4746b5b9"
     },
     "data/reference/targeted-release.json": {
-      "before": "c8482ea5cba8be49eeba98f7dddea01f95c567d81528560278d698b49cb17b1a",
+      "before": "c1f5502ef3fb089463d013a15b1c0a71adf6993d51417a9d28fec148a6026e9a",
       "after": "$manifest"
     }
   },
-  "checksum": "491ecb792b334928834c91abf4831569d3b9ae31deb0acd97c72dfdfad56235d"
+  "checksum": "1e7989fe3cd65ee58f3a58308d2fc67ef64a08a5fb11eb4280d5695ef651c5e7"
 }

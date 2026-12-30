@@ -43,8 +43,10 @@ def make_files(root, designs):
       <ItemGroup><Reference Include="ACadSharp"><HintPath>ACadSharp.dll</HintPath></Reference></ItemGroup>
     </Project>""")
     (root/'NuGet.Config').write_text('<configuration><packageSources><clear /></packageSources></configuration>')
+    from stripe_review import draft
     for code, design in designs.items():
-        (root/(code+'.dxf')).write_bytes(drawing(*design))
+        create = draft if code.startswith('OM3-') else drawing
+        (root/(code+'.dxf')).write_bytes(create(*design))
     # Compile from a local pinned assembly only. No package hooks or online feeds.
     for args in [['build', '--nologo', '-v:q'], [f'bin/Debug/net{major}.0/Probe.dll']]:
         result = subprocess.run(['dotnet', *args], cwd=root, env=environment, timeout=75,
@@ -62,6 +64,10 @@ def compare(page, decode, screen):
     designs = {code: design for _, _, code, *design in PANELS}
     assert len(designs) == len(PANELS) == 8
     assert len(set(map(tuple, designs.values()))) == 8
+    from stripe_review import cases, check_stripes
+    stripes = dict(cases())
+    assert len(stripes) == len(set(stripes.values())) == 6
+    designs.update(stripes)
     failures = []
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
@@ -85,6 +91,10 @@ def compare(page, decode, screen):
                         face = list(doc.modelspace())[:2]
                         colors = [[e.dxftype(), e.dxf.handle, e.dxf.color, e.dxf.get('true_color', None)] for e in face]
                         print('AC1018_SCREEN', engine, json.dumps(report), json.dumps(colors))
+                        if code in stripes:
+                            size = check_stripes(doc, report, *design)
+                            print('AC1018_STRIPE_HELD', stage, engine, size, 'nativeVerified=false')
+                            continue
                         size = inspect(doc, report, *design)
                         assert report[2] == 2 and not list(doc.paperspace())
                         if design[0] == 6:
