@@ -640,11 +640,44 @@
     more.disabled = false; more.hidden = !ready.length && index >= pages.length;
     renderStatus();
   }
+  function returnKey(){
+    return JSON.stringify([input.value.trim(),source.value,issuer.value,matching.value,
+      new URLSearchParams(location.search).get('area')||'']);
+  }
+  function rememberResult(event){
+    const link=event.target.closest('a');
+    if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const order=[...results.querySelectorAll('li a')].map(a=>a.href);
+    if(!order.includes(link.href))return;
+    // Only store order, never markup. Rebuild links under the current access and issuer rules.
+    const searchReturn={key:returnKey(),count:order.length,href:link.href,order};
+    history.replaceState({...history.state,searchReturn},'');
+  }
   async function run(restore = null) {
     const id = ++generation, q = input.value.trim(), scope = source.value;
     const dest=new URL(location.href);
     for(const [key,value] of Object.entries({q,source:scope,issuer:issuer.disabled?'':issuer.value,match:matching.value==='all'?'':matching.value}))value?dest.searchParams.set(key,value):dest.searchParams.delete(key);
-    history.replaceState({...history.state, searchReturn:null},'',dest);
+    if(restore?.key!==returnKey()||!Array.isArray(restore.order)||restore.count!==restore.order.length||
+       !restore.order.includes(restore.href))restore=null;
+    // Chromium may dispatch popstate after the initial script on history traversal.
+    // Preserve this entry through both passes, clearing it on edits or a new submission.
+    history.replaceState({...history.state,searchReturn:restore},'',dest);
+    const resume=async()=>{
+      if(!restore||id!==generation)return;
+      while(id===generation&&(ready.length||index<pages.length)&&
+        (seen.size<restore.count||(!seen.has(restore.href)&&seen.size<restore.count+BLEND_WINDOW)))await append(id);
+      if(id!==generation)return;
+      const rows=new Map([...results.querySelectorAll('li a')].map(a=>[a.href,a]));
+      let next=results.firstElementChild;
+      for(const href of restore.order){
+        const row=rows.get(href)?.closest('li');
+        if(!row)continue;
+        if(row!==next)results.insertBefore(row,next);
+        next=row.nextElementSibling;
+      }
+      const link=rows.get(restore.href);
+      if(link){link.focus({preventScroll:true});link.scrollIntoView({block:'nearest',behavior:'instant'})}
+    };
     results.replaceChildren(); more.hidden=true; seen=new Set(); index=0; ready=[]; pages=[]; semanticMode='';
     if(clear)clear.disabled=!(q||scope||(!issuer.disabled&&issuer.value)||matching.value!=='all');
     if (!q) { status.textContent='Enter a drawing number, section, or design question.'; return; }
@@ -677,6 +710,8 @@
     if (ready.length) {
       more.disabled=false; more.hidden=false; renderStatus();
     } else await append(id);
+    if(restore)await resume();
+    if(id!==generation)return;
     if (shouldSemantic && directHits[0]?.tag !== 'Retired') {
       const semData = await semPromise;
       if (id !== generation) return;
@@ -701,15 +736,7 @@
         renderStatus();
       }
     }
-    if (restore?.q === q && restore.scope === scope && id === generation) {
-      while (seen.size < restore.count && !more.hidden && id === generation) await append(id);
-      if (id !== generation) return;
-      const link = [...results.querySelectorAll('a')].find(a => a.href === restore.href);
-      if (link) {
-        link.focus({preventScroll:true});
-        link.scrollIntoView({block:'nearest',behavior:'instant'});
-      }
-    }
+    if(restore)await resume();
   }
   input.addEventListener('input', () => { generation++; clearTimeout(timer); more.hidden=true; timer=setTimeout(run,160); });
   source.addEventListener('change', () => {clearTimeout(timer); run();});
@@ -718,18 +745,12 @@
     clearTimeout(timer);input.value='';source.value='';issuer.value=window.SSSAgency?.active||'';matching.value='all';suggestions.replaceChildren();run();input.focus();
   });
   input.addEventListener('search',()=>{clearTimeout(timer);run();});
-  window.addEventListener('popstate',()=>{
+  window.addEventListener('popstate',event=>{
     const values=new URLSearchParams(location.search);input.value=values.get('q')||'';source.value=values.get('source')||'';
-    issuer.value=window.SSSAgency?.active||values.get('issuer')||'';matching.value=values.get('match')||'all';clearTimeout(timer);complete();run();
+    issuer.value=window.SSSAgency?.active||values.get('issuer')||'';matching.value=values.get('match')||'all';clearTimeout(timer);complete();run(event.state?.searchReturn||history.state?.searchReturn);
   });
   more.addEventListener('click', () => append(generation));
-  results.addEventListener('click', event => {
-    const link = event.target.closest('a');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    history.replaceState({...history.state, searchReturn:{q:input.value.trim(), scope:source.value,
-      count:seen.size, href:link.href}},'');
-  });
+  results.addEventListener('click',rememberResult,true);
   if (!input.value) input.focus({preventScroll:true});
-  const restore = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? history.state?.searchReturn : null;
-  run(restore);
+  run(history.state?.searchReturn);
 })();

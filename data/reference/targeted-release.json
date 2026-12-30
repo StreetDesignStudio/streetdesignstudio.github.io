@@ -2,13 +2,14 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "c74bb548bc7cc1b510da11b8fb4ada560fd16bcb",
-  "purpose": "Keep home jurisdiction choices visible across sign import, drawing search and CAD. Align the initial page and interactive coverage.",
+  "purpose": "Keep home jurisdiction choices visible across sign import, drawing search and CAD. Align initial coverage and restore the selected search result when navigating back.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/home-workbench.js",
-        "public/js/library.js"
+        "public/js/library.js",
+        "public/js/search.js"
       ]
     },
     {
@@ -37,14 +38,18 @@
       "before": "d29589c081952f523080ccf6b52a3edd4612d79d43855971b66a5fd358780508",
       "after": "49e5d26d7f129f7fd50faaad31351bff587a6cb5cb0c962f4d5fa33f708fb8dd"
     },
+    "public/js/search.js": {
+      "before": "600e66878030df0e653b0f9117ad9e875e9be86e4fb6362b443dd0cf30264f35",
+      "after": "091bd90805a76e8391002c324bbdf1e30049d0e863e881665b3153a896461aef"
+    },
     "data/phase123/acceptance.json": {
       "before": "8d9eea9609f8fdaf1c59527fa0f392ea96fe103873dda6f997566879f0191f4e",
-      "after": "565ec304e350b3f878eb927da7617ab4ee78f6f8205a02e4a9889d1ec25289ae"
+      "after": "5f9bdfe2cea30a11d0cb3502dbc144bfab67eee2a2bdfbccfa7bd5e13cd2034f"
     },
     "data/reference/targeted-release.json": {
       "before": "4105f30338999b9cf98b24c7236ff85caf09c17ec9b733c60852212eb38705bf",
       "after": "$manifest"
     }
   },
-  "checksum": "d8d4c4652e2e3456b1cad25e945c87b6709d5cdf250ecd00ac11959149921257"
+  "checksum": "df37e51db4fbe327059694d7c0c1c0bc422ac284954ca891e999d185ddf3ddee"
 }
