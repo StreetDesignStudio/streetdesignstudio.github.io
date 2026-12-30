@@ -110,10 +110,10 @@
             "externalReview": "Denver PDF timed out twice."
           },
           "FL": {
-            "rows": 162,
+            "rows": 171,
             "primaryUrls": 40,
             "missing": 0,
-            "warnings": 71,
+            "warnings": 80,
             "plans": 21,
             "signs": 0,
             "query": "curb ramps",
@@ -843,6 +843,10 @@
         "review": "Distinguish FDOT regulatory ZIP files from sign shop commodities. FTP-037-25 is listed in two packages. No equivalence, release or rights approval."
       },
       "projectReview": {
+        "proof": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52679368512/job/163029470109",
+        "sha256": "946588ba25ead9c822e6e0e9364f0061ec75d2655cc614e382573521517333da",
+        "pageCodeSizes": 29,
+        "pairedOccurrences": 45,
         "source": "https://www.tampa.gov/sites/default/files/bid/docs/24-c-00015-segment-1-plan-2.pdf#page=9",
         "sheet": "S-9",
         "panel": "R1-1 30x30 in",

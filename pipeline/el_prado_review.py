@@ -1,6 +1,8 @@
 """Read the City of Tampa's original in memory through the built plan importer."""
 import hashlib
 import json
+from collections import Counter
+from pathlib import Path
 from playwright.sync_api import Error
 
 
@@ -35,6 +37,7 @@ def check_el_prado(browser, base):
         print('EL_PRADO_OPEN unexpected response')
         return
     print('EL_PRADO_PDF', len(raw), hashlib.sha256(raw).hexdigest())
+    assert hashlib.sha256(raw).hexdigest() == '946588ba25ead9c822e6e0e9364f0061ec75d2655cc614e382573521517333da', 'review revised Tampa plan'
     with pymupdf.open(stream=raw, filetype='pdf') as doc:
         assert len(doc) == 14
         panel = doc[8].get_text()
@@ -69,11 +72,21 @@ def read_sheet(browser, base, raw, origin):
             tab.fill('#planPage','')
             tab.click('#readPlan')
             tab.wait_for_function("!document.querySelector('#readPlan').disabled", timeout=60000)
+            script = Path('public/js/issuer-drawings.js').read_text(encoding='utf8')
+            block = script.split('function tampaCallouts(){', 1)[1]
+            facts = json.loads(block.split('const facts=', 1)[1].split(';', 1)[0])
+            assert len(facts) == 29 and sum(x[3] for x in facts) == 45
             for n in range(5, 13):
                 prefix = 'PDF p. '+str(n)+' · '
                 notes = [line[len(prefix):] for line in tab.input_value('#plan').splitlines()
                          if line.startswith(prefix)]
-                print('EL_PRADO_ROWS', n, json.dumps(notes))
+                expected = Counter()
+                for page, code, size, count, stations in facts:
+                    if page == n:
+                        width, height = size.split('x')
+                        expected[f'{code} {width}" X {height}"'] += count
+                assert Counter(notes) == expected, (n, notes, expected)
+                print('EL_PRADO_ROWS', n, len(notes))
             assert 'PDF p. 9 · R1-1' in tab.input_value('#plan')
             assert not errors, errors
     finally:

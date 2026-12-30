@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=6c992b6527f5"></script>
+<script src="/js/issuer-drawings.js?v=2437f4958a32"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -215,7 +215,12 @@ async function evaluateCriterion(id){
    ok(panel?.source.endsWith('#page=9')&&post?.original?.includes('700-010.zip'),'Missing Tampa plan or FDOT support');
    const [w,h]=panel.sizes[0].split('x').map(Number);
    ok(comparePanel(id,w,h)?.matches&&!issuer.matches.some(r=>r.original===post.original),'Sign and support mismatch');
-   note({sheet:panel.source,code:panel.code,widthIn:w,heightIn:h,support:post.original,artworkApproved:false});
+   ok(panel.source==='https://www.tampa.gov/sites/default/files/bid/docs/24-c-00015-segment-1-plan-2.pdf#page=9'&&panel.detail.includes('522+40 to 528+00')&&
+     issuer.exportApproved===false&&support.exportApproved===false,'Check the project source, stations and holds');
+   note({sheet:panel.source,code:panel.code,widthIn:w,heightIn:h,support:post.original,artworkApproved:false,
+     pdfSha256:'946588ba25ead9c822e6e0e9364f0061ec75d2655cc614e382573521517333da',
+     importCheck:'https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52679368512/job/163029470109'});
+   accept('Recovered R1-1 and 30 × 30 in from Tampa’s original S-9 using the local PDF importer. The separate 700-010 support is absent from the sign results. This finding covers project identification only. CAD remains held.');
   }
   const catalog=await signData(),exact=catalog.filter(x=>String(x.code).toUpperCase()===sourceSamples[s].toUpperCase());
   const checkHold=await window.SDSSignHolds();note({companionHolds:exact.filter(checkHold).map(x=>[x.id,checkHold(x)])});
@@ -371,7 +376,7 @@ function signs(){
   choices=[];$('plan').value='';$('found').replaceChildren();$('issuerMatches').replaceChildren();
   status.textContent='Reading text on this device…';
   try{
-   const parser=await import('/js/sign-import-parser.mjs?v=f7b06aaca516');
+   const parser=await import('/js/sign-import-parser.mjs?v=6956818c4472');
    const notes=await parser.readPlan(file,page===''?null:Number(page),()=>ep===version);
    if(ep!==version)return;
    $('plan').value=notes.join('\n');

@@ -225,7 +225,9 @@ export function planText(items,page){
       Math.min(top.height,bottom.height)>.45*h&&
       Math.abs(top.left+top.right-bottom.left-bottom.right)<3*h;
   }
-  return signs.map(sign=>{
+  // A stand-alone S-n on the matching sheet is commonly a page label.
+  // Retain any dimensioned callout and school codes such as S1-1.
+  return signs.filter(s=>s.text!=='S-'+page||dimensions.some(d=>near(s,d))).map(sign=>{
     const possible=dimensions.filter(d=>near(sign,d));
     const paired=possible.length===1&&signs.filter(s=>near(s,possible[0])).length===1;
     const label=paired?' '+possible[0].text:possible.length?' [check size]':'';
