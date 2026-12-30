@@ -127,13 +127,13 @@ def wait_for_plot(page, row):
     assert not page.evaluate('window.stockRasterCalls'), f'{row["id"]}: stock drawing used a raster canvas operation'
 
 
-def screen_entities(doc, row):
+def screen_entities(doc, row, compact=False):
     """Inspect every decoded definition once, including layouts and unreferenced blocks."""
     from ezdxf.entities.boundary_paths import PolylinePath
     types, flags, fonts = Counter(), Counter(), Counter()
     blocks = list(doc.blocks)
     for block in blocks:
-        for entity in block:
+        for entity in (item for e in block for item in ((e, *e.attribs) if e.dxftype() == 'INSERT' else (e,))):
             kind = entity.dxftype()
             types[kind] += 1
             if entity.dxf.get('layer', '0') != '0':
@@ -152,6 +152,11 @@ def screen_entities(doc, row):
                 flags['unverified font'] += 1
             elif not entity.is_closed:
                 flags['open contour'] += 1
+    if compact:
+        print('SIGN_FILE', json.dumps([row['id'],row['sha256'],len(blocks),
+              doc.header.get('$INSUNITS'),list(doc.header.get('$INSBASE', ())),
+              types,flags,fonts], separators=(',', ':'), sort_keys=True))
+        return
     print('DECODED_SCREEN ' + json.dumps(dict(id=row['id'], sha256=row['sha256'],
           definitions=len(blocks), units=doc.header.get('$INSUNITS'),
           origin=list(doc.header.get('$INSBASE', ())), types=types, flags=flags,
@@ -685,6 +690,53 @@ def failure_check(context, base, row, design, signal):
         work.close()
 
 
+def inspect_sign_packs(context, base, records):
+    """Decode each exact shipping payload once. No network fallback or native approval."""
+    from weight_sign_faces import records as corrections, payload
+    root = Path(__file__).resolve().parents[1] / 'data/reference'
+    data = b''.join((root / f'sign-supplement.zip.{i:03}').read_bytes() for i in range(1, 12))
+    assert digest(data) == 'f21e8da31518527ed74b1492ed80536396beb39c2a716371e2c31377a3f39179'
+    spec = json.loads((root / 'native-sign-identity-corrections.json').read_text())
+    correction = root / 'native-sign-identity-corrections.zip'
+    assert digest(correction.read_bytes()) == spec['archive']['sha256']
+    with zipfile.ZipFile(correction) as package:
+        overlay = {Path(name).stem: package.read(name) for name in spec['members']
+                   if name.startswith('dwg/') and name.endswith('.dwg')}
+    files, errors = {}, []
+    with zipfile.ZipFile(root / 'sign-cells.zip') as cells, zipfile.ZipFile(io.BytesIO(data)) as extra:
+        for name in cells.namelist():
+            if name.lower().endswith('.dwg'):
+                files[Path(name).stem] = (cells, name)
+        for row in json.loads(extra.read('options.json')):
+            files[row['id']] = (extra, row['file'])
+        signs = [row for row in records if row['kind'] == 'sign']
+        page = context.new_page()
+        try:
+            for i, row in enumerate(signs):
+                identity = row['id']
+                if i % 75 == 0:
+                    # Bound the decoder's WebAssembly heap between batches.
+                    page.goto(base + '/blocklab/?audit='+str(i), wait_until='domcontentloaded')
+                try:
+                    if identity in overlay:
+                        raw = overlay[identity]
+                    elif identity in corrections():
+                        raw = payload(corrections()[identity], 'cell')
+                    else:
+                        archive, path = files[identity]
+                        raw = archive.read(path)
+                    assert digest(raw) == row['sha256'], 'Stored digest differs from published sign'
+                    doc, _ = decode_dwg(page, raw)
+                    screen_entities(doc, row, compact=True)
+                except Exception as exc:
+                    errors.append((identity, str(exc)[:160]))
+                    print('DECODE_FAILED', json.dumps([identity, row['sha256'], type(exc).__name__]))
+        finally:
+            page.close()
+    print('TOTAL_DECODED', len(signs) - len(errors), 'OF', len(signs))
+    assert not errors, errors[:10]
+
+
 def all_geometry(page):
     result = page.evaluate("""async () => {
       const {blocks} = await BlockLabCatalog.load();
@@ -797,6 +849,7 @@ def run(base, chrome, check_every_geometry=False):
                   f'{block_name} original sources and placement, vector PDFs, high zoom, project guards, failed fetch/hash and retry.')
             if check_every_geometry:
                 all_geometry(page)
+                inspect_sign_packs(context, base, records)
         finally:
             browser.close()
 

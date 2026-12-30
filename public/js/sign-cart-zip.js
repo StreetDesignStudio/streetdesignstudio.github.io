@@ -1,7 +1,7 @@
 // The chart and sign pages only load the ZIP library after a download request.
 (() => {
   const workerURL = new URL('sign-cart-worker.js', document.currentScript.src);
-  workerURL.searchParams.set('v', '0f3414ee1190');
+  workerURL.searchParams.set('v', '5162e164ee27');
   // Legacy 'dwg' still means ZIP for cached callers. 'native-dwg' is the drawing itself.
   window.SSSBuildSignZip = (records, onProgress, groups, layout = {}, kind = 'zip') => new Promise((resolve, reject) => {
     if (!Array.isArray(records) || !records.length) {

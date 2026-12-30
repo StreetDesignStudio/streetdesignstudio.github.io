@@ -489,6 +489,21 @@ try{
   }
   for(const width of [390,1440]){
     await project.setViewportSize({width,height:900});
+    await project.goto('https://sds.test/agency/');
+    await project.waitForSelector('#list button');
+    assert.equal(await project.locator('#list .active').count(),0);
+    assert(await project.locator('article').isHidden());
+    await project.fill('#q','P548');
+    await project.waitForSelector('.df-result[data-area=OR] .df-main');
+    assert.equal(await project.locator('#list .active').count(),0);
+    await project.fill('#q','Portland');
+    await project.locator('#list button[data-city="Portland"]').click();
+    assert(await project.locator('article').isVisible());
+    await project.selectOption('#state','TX');
+    assert(await project.locator('article').isHidden());
+    await project.fill('#q','Dallas');
+    assert.equal(await project.locator('#list .active').count(),0);
+    assert(await project.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await project.goto('https://sds.test/agency/?city=portland&agency=PBOT&date=2026-07-01');
     await project.waitForSelector('#list .active',{timeout:5000});
     await projectHeader('Standards');
@@ -496,6 +511,7 @@ try{
     await project.waitForSelector('#caseid',{timeout:5000});
     assert.equal(await project.inputValue('#state'),'OR');
     assert.equal(await project.inputValue('#issuer'),'PBOT');
+    assert.match(await project.innerText('#caseid'),/OR03/);
     assert.equal(await project.inputValue('#date'),'2026-07-01');
     await projectHeader('Tools');
   }
@@ -519,6 +535,31 @@ try{
     await input.press('Enter');
     assert(await top.evaluate(el=>el===document.activeElement));
     assert(await project.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    for(const [area,term,expected] of [
+      ['CA','truncated domes',/detectable warning/i],['WA','Seattle RRFB',/525/],
+      ['OR','P548',/Corner Curb Ramp/],['CO','Denver',/Transportation details/],
+      ['FL','curb ramps',/522-002/],['AZ','lane drop',/M-17/],
+      ['ID','lane use',/Lane Use/i],['TX','Dallas street name',/D3-1/],
+      ['UT','bus stops',/BUS-01/],['DC','Washington, D.C. bus stop',/WMATA/]
+    ]){
+      await project.selectOption('#detail-area',area);
+      await input.fill(term);
+      await top.waitFor();
+      assert.match(await top.innerText(),expected);
+      assert.equal(await project.locator('.df-result:not([data-area='+area+'])').count(),0);
+      assert(await project.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    await project.selectOption('#detail-area','');
+    await input.fill('Washington, D.C. bus stop');
+    await project.waitForSelector('.df-result[data-area=DC] .df-main');
+    assert.match(await top.innerText(),/WMATA/);
+    assert.equal(await project.locator('.df-result:not([data-area=DC])').count(),0);
+    await input.fill('Dallas street name');
+    await project.waitForSelector('.df-result[data-area=TX] .df-main');
+    assert.match(await top.innerText(),/D3-1/);
+    await input.fill('truncated domes');
+    await project.waitForSelector('.df-result[data-area=CA] .df-main');
+    assert.match(await top.innerText(),/detectable warning/i);
     await input.fill('P548');
     await input.fill('Seattle RRFB');
     await project.waitForSelector('.df-result[data-area=WA] .df-main');

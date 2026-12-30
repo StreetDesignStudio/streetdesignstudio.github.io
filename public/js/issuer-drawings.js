@@ -1723,7 +1723,10 @@
   window.SDSSignHolds=async()=>{
     const {holds}=await read('sign-companion-holds.json');
     const flags=new Map(holds.map(([id,hash,reasons])=>[hash,reasons]));
-    return row=>flags.get(String(row.sha256).toLowerCase());
+    // Additional decoded violation from job 162910287955.
+    const decoded={'type INSERT':1,'nonzero layer':2,'unverified font':1};
+    flags.set('5d781ea1f8fe415c42a35cbc8d94a5f6a75340181fbe81912a8a46f46d84334f',decoded);
+    return row=>row.id==='mutcd-sheet-r3-6l-10593'?decoded:flags.get(String(row.sha256).toLowerCase());
   };
   // Preserve exact suffixes. A lookup can identify a source, never authorize artwork.
   window.SDSIssuerHold=(area,code)=>{
@@ -1768,7 +1771,15 @@
   const fold=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
     .replace(/[^a-z0-9]+/g,' ').trim();
   const compact=value=>fold(value).replaceAll(' ','');
-  const expand=value=>value.replace(/\b(?:kerb|curbs)\b/g,'curb')
+  const expand=value=>value
+    .replace(/\b(?:truncated domes?|detectable warnings?|detectable warning surfaces?)\b/g,'detectable warning')
+    .replace(/\b(?:stop bars?|stop lines?)\b/g,'stop line')
+    .replace(/\bside walks?\b/g,'sidewalk')
+    .replace(/\bped crossing(?:s)?\b/g,'pedestrian crossing')
+    .replace(/\b(?:stormwater|storm water)\b/g,'storm water')
+    .replace(/\b(?:accessible pedestrian signals?|aps)\b/g,'aps')
+    .replace(/\b(?:bicycle parking|bike parking)\b/g,'bike parking')
+    .replace(/\b(?:kerb|curbs)\b/g,'curb')
     .replace(/\bcurb cuts?\b/g,'curb ramp').replace(/\b(?:bikes?|bicycles?)\b/g,'bike')
     .replace(/\b(?:rain gardens?|bioretention|bioswales?)\b/g,'bioretention')
     .replace(/\b(?:rrfb|rectangular rapid flash(?:ing)? beacons?)\b/g,'rrfb')
@@ -1778,7 +1789,9 @@
     .replace(/\b(ramp|signal|lane|stop|beacon|sign|driveway|sidewalk|bollard|inlet|island|barrier|marking)s\b/g,'$1');
   function detailEntry(area,r,names){
     // Describe the exact indexed document. Do not transfer applicability to another edition.
-    const description=area==='FL'&&/522-002\.pdf/i.test(r.url)?'Curb ramps and detectable warnings. See 522-001 for sidewalks.':
+    const description=area==='TX'&&r.agency==='Dallas'&&r.title.includes('D3-1')?'Street name sign examples from Dallas traffic sign standards.':
+      area==='DC'&&r.title==='WMATA stop guidelines'?'Bus stop design guidance for the Washington transit system.':
+      area==='FL'&&/522-002\.pdf/i.test(r.url)?'Curb ramps and detectable warnings. See 522-001 for sidewalks.':
       area==='FL'&&/522-001\.pdf/i.test(r.url)?'Sidewalk construction. See 522-002 for curb ramps and detectable warnings.':
       area==='FL'&&/700-010\.pdf/i.test(r.url)?'Single-column sign supports. For sign face dimensions, check the applicable sign drawing.':
       area==='UT'&&r.title.includes('UTA BUS-01')?'Bus stop detail for off-street stations or turnouts.':
@@ -1791,16 +1804,22 @@
       ...r.keywords||[],...r.sizes||[],...r.members?.map(m=>m.code)||[]].filter(Boolean);
     const raw=fold([r.title,r.agency,...codes,...context].join(' '));
     const terms=new Set((raw+' '+expand(raw)+' '+codeKeys.join(' ')).split(' '));
+    // Add related words without changing the published title or the scope of the sheet.
+    if(terms.has('aps'))for(const term of ['accessible','pedestrian','signal'])terms.add(term);
+    if(terms.has('rrfb'))for(const term of ['rectangular','rapid','flashing','beacon'])terms.add(term);
+    if(terms.has('bike')&&terms.has('rack'))terms.add('parking');
+    if(terms.has('stop')&&terms.has('line'))terms.add('bar');
     const caution=r.warning||r.referenceHold||r.contextNote||r.status||
       (r.category==='Revision history'?'Historical record. Check the current drawing.':'');
     const url=r.pdf||r.url;
-    const source=/\.(?:dwg|dgn|sgn|dxf|zip)(?:[?#]|$)/i.test(url)?r.sourceUrl:url;
+    const issuerDgn=area==='CO'&&r.agency==='CDOT'&&/^https:\/\/www\.codot\.gov\/business\/designsupport\/mstandards\/assets\/[^?#]+\.dgn$/i.test(url);
+    const source=issuerDgn?url:/\.(?:dwg|dgn|sgn|dxf|zip)(?:[?#]|$)/i.test(url)?r.sourceUrl:url;
     const direct=source&&/^(?:https:\/\/|\/(?!\/))/i.test(source)?source:null;
     const inactive=!!r.superseded||r.category==='Revision history'||/historical|superseded|expired|discontinued/i.test([r.edition,caution,r.detail].join(' '));
     return {r,area,title,agency,codes,codeKeys,terms,raw,source:direct,warning:caution,inactive};
   }
   function detailMatches(records,value){
-    const raw=fold(value),key=compact(value);
+    const raw=fold(value).replace(/\b(?:washington d ?c|district of columbia)\b/g,'dc'),key=compact(value);
     if(!key)return [];
     const words=expand(raw).split(' ').filter(w=>!['the','a','for','of','in','and','detail','details','drawing','drawings','sheet','standard','plan'].includes(w));
     const query=words.length?words:raw.split(' ');
@@ -1810,6 +1829,7 @@
     for(const row of records){
       const {r,area,terms,agency,title,codeKeys}=row;
       const exact=codeKeys.includes(key);
+      if(query.includes('dc')&&area!=='DC'&&!exact&&!(raw.includes('dc power')&&fold(value)===raw))continue;
       const same=requested&&codeKeys.includes(requested);
       if(requested&&!same&&codeKeys.length)continue;
       let score=exact?1000:same?400:0;
@@ -1818,14 +1838,15 @@
         let match=true;
         for(const word of query){
           if(terms.has(word))score+=10;
-          else if(word.length>=3&&!/\d/.test(word)&&row.raw.includes(word))score+=1;
+          else if(word.length>=4&&!/\d/.test(word)&&row.raw.split(' ').some(t=>t.startsWith(word)))score+=1;
           else{match=false;break}
-          if(title.includes(word))score+=8;
+          if(title.split(' ').includes(word))score+=12;
+          else if(title.includes(word))score+=5;
           if(agency.includes(word))score+=5;
         }
         if(!match)continue;
       }
-      if(title===raw)score+=260;
+      if(title===raw||expand(title)===query.join(' '))score+=260;
       if(title.includes(raw)||expand(title).includes(query.join(' ')))score+=40;
       if(title.includes('curb ramp')&&query.includes('ramp')&&title.length<32)score+=8;
       if(r.category==='Standard plan'||r.category==='Sign drawing')score+=12;

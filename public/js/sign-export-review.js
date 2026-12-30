@@ -18,6 +18,11 @@
       hashes.set(digest, flags);
     }
     if (ids.size !== summary.flagged || !ids.size) throw Error('Incomplete hold register');
+    // Decoded DWG evidence is independent of the DXF companion screen (job 162910287955).
+    const digest='5d781ea1f8fe415c42a35cbc8d94a5f6a75340181fbe81912a8a46f46d84334f';
+    const flags={'type INSERT':1,'nonzero layer':2,'unverified font':1};
+    ids.set('mutcd-sheet-r3-6l-10593', {digest,flags});
+    hashes.set(digest, flags);
     return {ids, hashes, source};
   }
 
@@ -39,7 +44,7 @@
       const reasons = [];
       if (!r.id || !key(r.blockName) || !/^[a-f0-9]{64}$/.test(hash)) reasons.push('Incomplete catalog identity');
       if (prior && prior.digest !== hash) reasons.push('Catalog hash changed since inspection');
-      if (flags) reasons.push('Companion conflict');
+      if (flags) reasons.push(flags['type INSERT']?'Decoded drawing conflict':'Companion conflict');
       const name = key(r.legendName || r.blockName);
       const path = key(r.legendName ? 'individual/'+r.legendName+'.dwg' : r.file);
       const row = {id:r.id, code:r.code, blockName:r.blockName, file:r.file, sha256:hash,

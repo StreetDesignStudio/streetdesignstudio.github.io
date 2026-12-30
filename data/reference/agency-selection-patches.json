@@ -1,0 +1,38 @@
+[
+  {
+    "path": "agency/index.html",
+    "before": "<script src=\"finder.js\"></script>",
+    "after": "<script src=\"finder.js?v=9eb016c3f63b\"></script>",
+    "expectedCount": 1
+  },
+  {
+    "path": "agency/index.html",
+    "before": " if(!button)return;",
+    "after": " if(!button){jump.href='/engineering/';return;}",
+    "expectedCount": 1
+  },
+  {
+    "path": "agency/index.html",
+    "before": "check:st+'01'",
+    "after": "check:st+'03'",
+    "expectedCount": 1
+  },
+  {
+    "path": "agency/index.html",
+    "before": "</style><script src=\"/js/library.js",
+    "after": ".grid:has(article[hidden]){grid-template-columns:minmax(0,1fr)}\n.grid:has(article[hidden]) #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:6px;max-height:none}\n.grid:has(article[hidden]) #list button{height:auto;margin:0}\n#list button:focus-visible{outline:3px solid #005e55;outline-offset:-3px}\n</style><script src=\"/js/library.js",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "/js/issuer-drawings.js?v=685a9b4f9201",
+    "after": "/js/issuer-drawings.js?v=bed736a1cd34",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "/js/sign-cart-zip.js?v=e3e7e3b43275",
+    "after": "/js/sign-cart-zip.js?v=77687d5de7ca",
+    "expectedCount": 1
+  }
+]

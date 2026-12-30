@@ -212,7 +212,7 @@
         <input type="search" name="q" required aria-label="${cad?'Find a CAD block':'Search library'}" placeholder="${cad?'Find a sign, marking or signal block':'Search a sign code, drawing number or topic'}">
         <button>${icon('search')}Search</button></form>
       ${cad?'':`<section style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 18px;margin:12px 0 24px;border:1px solid #a6c9bb;background:#eef7f3;color:#073e37;border-radius:10px" aria-label="Project tools">
-        <a style="font-size:18px;font-weight:750;color:#00594d;text-decoration:underline" href="/engineering/">Project workbench</a>
+        <a style="font-size:18px;font-weight:750;color:#00594d;text-decoration:underline" href="/engineering/">Find a detail</a>
         <a style="color:#065a52" href="/agency/">Find an agency</a>
         <a style="color:#065a52" href="/details/?subject=3">Compare drawings</a>
         <a style="color:#065a52" href="/markings/?subject=5">Draw striping</a>
@@ -2157,7 +2157,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=685a9b4f9201';
+      script.src='/js/issuer-drawings.js?v=bed736a1cd34';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2417,7 +2417,7 @@
       find('.pj-count').textContent=selected.length?selected.length+' matching subjects · '+new Set(selected.map(x=>x.s)).size+' jurisdictions':'No matching references. Clear a filter or try another sheet number.';
       result.innerHTML=selected.slice(0,limit).map(({s,i,r,note,id})=>{
         const ranked=[...r].sort((a,b)=>words.filter(w=>cleanText(b[1]).includes(w)).length-words.filter(w=>cleanText(a[1]).includes(w)).length);
-        return '<div class="pj-card" data-case="'+id+'"><strong>'+html(names[s])+' · '+html(topics[i-1])+'</strong><p>'+html(note)+'</p><div>'+ranked.slice(0,2).map(drawLink).join('')+'</div>'+(r.length>2?'<details><summary>'+ (r.length-2)+' more sources</summary>'+ranked.slice(2).map(drawLink).join('')+'</details>':'')+'<div class="pj-action"><a href="/engineering/?check='+id+'">'+['Check authority','Compare editions','Compare drawings','Check a sign','Measure striping','Inspect a file','Check a calculation','Check a stop'][i-1]+'</a><a href="/guides/?area='+s+'&amp;subject=0">All '+s+' subjects</a></div></div>';
+        return '<div class="pj-card" data-case="'+id+'"><strong>'+html(names[s])+' · '+html(topics[i-1])+'</strong><p>'+html(note)+'</p><div>'+ranked.slice(0,2).map(drawLink).join('')+'</div>'+(r.length>2?'<details><summary>'+ (r.length-2)+' more sources</summary>'+ranked.slice(2).map(drawLink).join('')+'</details>':'')+'<div class="pj-action"><a href="/engineering/?check='+id+'">'+['Check road ownership','Compare editions','Compare drawings','Check a sign','Measure striping','Inspect a file','Check a calculation','Check a stop'][i-1]+'</a><a href="/guides/?area='+s+'&amp;subject=0">All '+s+' subjects</a></div></div>';
       }).join('');
       more.hidden=limit>=selected.length;more.textContent='Show '+Math.min(10,Math.max(0,selected.length-limit))+' more';
     }

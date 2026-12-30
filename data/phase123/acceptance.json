@@ -34,8 +34,171 @@
       "status": "OPEN",
       "detailFinder": {
         "test": "pipeline/test_library_shell.mjs",
-        "scope": "Search indexed sheets, references and sign records by code, phrase and area. Test Portland, Seattle, Texas and Florida at two widths.",
-        "remaining": "Verify individual issuer coverage, missing sheets, full text, local applicability, source freshness and production links."
+        "scope": "Test all ten areas at 390 and 1440 px with scoped sheet links, issuer descriptions, explicit city selection and cross-area isolation.",
+        "remaining": "Verify individual issuer coverage, missing sheets, full text, local applicability, source freshness and production links.",
+        "indexReview": {
+          "CA": {
+            "rows": 3273,
+            "primaryUrls": 2871,
+            "missing": 0,
+            "warnings": 590,
+            "plans": 1728,
+            "signs": 519,
+            "query": "truncated domes",
+            "matches": 5,
+            "first": {
+              "agency": "Santa Maria",
+              "code": "RD-10D",
+              "title": "Curb Ramp Detectable Warning Surface Detail",
+              "url": "https://www.cityofsantamaria.org/home/showpublisheddocument/6237/635530343369370000"
+            }
+          },
+          "WA": {
+            "rows": 3238,
+            "primaryUrls": 3233,
+            "missing": 0,
+            "warnings": 21,
+            "plans": 1533,
+            "signs": 1023,
+            "query": "Seattle RRFB",
+            "matches": 4,
+            "first": {
+              "agency": "City of Seattle",
+              "code": "525",
+              "title": "Rectangular Rapid Flashing Beacon",
+              "url": "https://www.seattle.gov/documents/Departments/SPU/Construction-Resources/standards-guidelines/specifications-plans/2026-Standard-Plans.pdf#page=259"
+            }
+          },
+          "OR": {
+            "rows": 1506,
+            "primaryUrls": 1475,
+            "missing": 0,
+            "warnings": 61,
+            "plans": 1189,
+            "signs": 207,
+            "query": "Portland curb ramps",
+            "matches": 4,
+            "first": {
+              "agency": "PBOT",
+              "code": "P-548",
+              "title": "Corner Curb Ramp",
+              "url": "https://www.portland.gov/transportation/engineering/documents/p-548/download"
+            }
+          },
+          "CO": {
+            "rows": 154,
+            "primaryUrls": 114,
+            "missing": 0,
+            "warnings": 4,
+            "plans": 40,
+            "signs": 88,
+            "query": "Denver",
+            "matches": 1,
+            "first": {
+              "agency": "Denver DOTI",
+              "code": null,
+              "title": "Transportation details · May 2026 · p5",
+              "url": "https://denvergov.org/files/assets/public/v/1/doti/documents/permits/row/dpw-transportation-standards-details-may-2026.pdf#page=5"
+            }
+          },
+          "FL": {
+            "rows": 92,
+            "primaryUrls": 34,
+            "missing": 0,
+            "warnings": 1,
+            "plans": 21,
+            "signs": 0,
+            "query": "curb ramps",
+            "matches": 1,
+            "first": {
+              "agency": "FDOT",
+              "code": null,
+              "title": "FY 2026–27 · 522-002",
+              "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/design/standardplans/2027/idx/522-002.pdf?sfvrsn=d89fa765_1"
+            }
+          },
+          "AZ": {
+            "rows": 1313,
+            "primaryUrls": 1174,
+            "missing": 0,
+            "warnings": 4,
+            "plans": 122,
+            "signs": 1173,
+            "query": "lane drop",
+            "matches": 3,
+            "first": {
+              "agency": "ADOT",
+              "code": "M-17",
+              "title": "Freeway Lane Drop Pavement Markings",
+              "url": "https://apps.azdot.gov/files/Traffic/SigningMarking/current/m-17.pdf"
+            }
+          },
+          "ID": {
+            "rows": 105,
+            "primaryUrls": 24,
+            "missing": 0,
+            "warnings": 8,
+            "plans": 12,
+            "signs": 47,
+            "query": "lane use",
+            "matches": 2,
+            "first": {
+              "agency": "ACHD",
+              "code": null,
+              "title": "Lane Use Pavement Marking Details",
+              "url": "https://www.achdidaho.org/home/showpublisheddocument/2465/639161682989770000"
+            }
+          },
+          "TX": {
+            "rows": 1519,
+            "primaryUrls": 26,
+            "missing": 0,
+            "warnings": 1,
+            "plans": 14,
+            "signs": 1488,
+            "query": "Dallas street name",
+            "matches": 1,
+            "first": {
+              "agency": "Dallas",
+              "code": "D3-1",
+              "title": "Dallas D3-1 examples, PDF page 5",
+              "url": "https://www.dallascityhall.com/departments/transportation/Documents/TRAFFIC%20SIGNS%20STANDARDS%2012-4-2025%20%28part%201%29%20-%20signed.pdf#page=5"
+            }
+          },
+          "UT": {
+            "rows": 42,
+            "primaryUrls": 13,
+            "missing": 0,
+            "warnings": 0,
+            "plans": 0,
+            "signs": 0,
+            "query": "bus stops",
+            "matches": 1,
+            "first": {
+              "agency": "UTA",
+              "code": null,
+              "title": "UTA BUS-01, PDF page 7",
+              "url": "https://www.rideuta.com/-/media/Files/Doing-Business/Design-Info/UTA_Standard_Drawings_Priority_2026.pdf#page=7"
+            }
+          },
+          "DC": {
+            "rows": 41,
+            "primaryUrls": 14,
+            "missing": 0,
+            "warnings": 0,
+            "plans": 1,
+            "signs": 0,
+            "query": "Washington, D.C. bus stop",
+            "matches": 1,
+            "first": {
+              "agency": "WMATA",
+              "code": null,
+              "title": "WMATA stop guidelines",
+              "url": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=34"
+            }
+          }
+        },
+        "method": "Count metadata rows and distinct primary targets across 31 verified index assets. Search examples check first-ranked results. Counts include historical material, shared documents and non-sign entries. Availability and approval are independent."
       }
     },
     "SITE09": {
