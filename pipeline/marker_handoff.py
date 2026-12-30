@@ -1,4 +1,4 @@
-"""Private object marker handoff. No rights grant and no publication path."""
+"""SDS marker release and separate native review records."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -50,7 +50,7 @@ def prepare(root, designs, evidence, destination, masters):
     if dest.exists() or dest.is_symlink():
         raise FileExistsError(dest)
     with TemporaryDirectory(dir=dest.parent) as tmp:
-        out = Path(tmp)/'private'
+        out = Path(tmp)/'review'
         write_package(root, designs, evidence, out, masters)
         if dest.exists() or dest.is_symlink():
             raise FileExistsError(dest)
@@ -59,11 +59,11 @@ def prepare(root, designs, evidence, destination, masters):
 
 def write_package(root, designs, evidence, destination, masters):
     """Exercise the same handoff in CI, but keep the CI copy temporary."""
-    from marker_review import PANELS
+    from marker_crosswalk import compare
     source = Path(__file__).resolve().parents[1]
     catalog = json.loads((source/'public/js/fhwa-sign-releases.json').read_text())
-    tx = {code: page for sheet, page, code, *_ in PANELS if sheet.startswith('10-')}
-    manifest = {'status':'QUARANTINE', 'nativeVerified':False, 'redistribution':False,
+    tx = compare(designs)
+    manifest = {'status':'CAD release · native checks pending', 'nativeVerified':False, 'redistribution':True,
                 'units':'in', 'base':[0, 0, 0], 'faces':{}}
     out = Path(destination)
     out.mkdir(mode=0o700)
@@ -94,17 +94,24 @@ def write_package(root, designs, evidence, destination, masters):
         citations = {'federal': SOURCE+'#page='+str(pages[0]),
                      'dimensions': appendix['url']+'#page='+str(appendix['pages'][code])}
         if code in tx:
-            citations['txdot'] = TX+'#page='+str(tx[code])
+            row = tx[code]
+            assert pages == [row['shs']] and appendix['pages'][code] == row['appendix']
+            assert row['nominal']['inches'] == [width,height]
+            citations['txdot'] = TX+'#page='+str(row['page'])
+            if 'rotationReview' in row:
+                other = row['rotationReview']
+                assert catalog['destinations']['3'][other['code']] == [other['shs']]
+                assert appendix['pages'][other['code']] == other['appendix']
         manifest['faces'][identity] = dict(file=name, sha256=digest, code=code, panel=[width,height],
-            source='TxDOT' if code in tx else 'FHWA', citations=citations, checks=rows,
+            comparison=tx.get(code), citations=citations, checks=rows,
             quarterTurnReview=(code[:-1]+'H' if code in ('OM2-1V','OM2-2V') else None))
     assert len(seen) == len(manifest['faces']) == len(list(out.glob('*.dwg'))) == 14
     from marker_sheets import attach
     attach(root, out, manifest, masters)
     assert len(list(out.glob('*.dwg'))) == 16
     shutil.copyfile(Path(__file__).with_name('SDSFACEAUDIT.lsp'), out/'SDSFACEAUDIT.lsp')
-    (out/'HOLD.json').write_text(json.dumps(manifest, indent=2)+'\n')
-    print('PRIVATE_DWG_CHECK', len(seen), sum(map(len,evidence.values())), 'QUARANTINE')
+    (out/'inspection.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    print('SDS_DWG_CHECK', len(seen), sum(map(len,evidence.values())), 'NATIVE REVIEW PENDING')
 
 
 def main():
@@ -114,13 +121,13 @@ def main():
     from test_blocklab_catalog_parity_browser import serve_site, decode_dwg, screen_entities, sync_playwright
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--site-root', required=True, type=Path)
-    parser.add_argument('--quarantine', required=True, type=Path)
+    parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
-    dest = args.quarantine.resolve()
+    dest = args.output.resolve()
     repo = Path(__file__).resolve().parents[1]
     if (not __debug__ or os.getenv('CI') or dest.exists() or dest.is_relative_to(repo)
             or dest.is_relative_to(args.site_root.resolve()) or not dest.parent.is_dir()):
-        parser.error('Use normal Python outside CI with a new private directory outside the repository and site')
+        parser.error('Use normal Python outside CI with a new directory outside the repository and site')
     with serve_site(args.site_root, None) as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         try:
@@ -129,7 +136,7 @@ def main():
             compare(page, decode_dwg, screen_entities, dest)
         finally:
             browser.close()
-    if not (dest/'HOLD.json').exists():
+    if not (dest/'inspection.json').exists():
         raise RuntimeError('No complete review package')
 
 

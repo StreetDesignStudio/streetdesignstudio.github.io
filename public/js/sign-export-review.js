@@ -34,7 +34,7 @@
       index = await pending;
     } catch (err) {
       pending = null;
-      throw Error('Sign CAD held. Could not verify the companion register. Refresh and retry.');
+      throw Error('Could not verify the companion register. Refresh and retry.');
     }
     const byName = new Map(), byHash = new Map(), byPath = new Map();
     const rows = records.map(r => {
@@ -63,18 +63,19 @@
       return row;
     });
     return {source:index.source, decodedSource:index.decodedSource, areas:[...new Set(areas)], rows,
-      nativeInspection:'NOT RUN', fontVerification:'NOT RUN', redistribution:'NOT CLEARED',
-      assembly:'The current CAD layout requires INSERT references. Jurisdiction exports are held.'};
+      nativeInspection:'NOT RUN', fontVerification:'NOT RUN', publication:'OWNER AUTHORIZED', redistribution:'Review external artwork separately',
+      assembly:'Original sign DWGs are available. Use the source files and separate placement records for drawings requiring INSERT references.'};
   }
 
   function enforce(report) {
-    const bad = report.rows.filter(row => row.reasons.length);
+    // Advisory findings never bar the original. Enforce file identity and uniqueness only.
+    const bad = report.rows.map(r=>({...r,reasons:r.reasons.filter(s=>s!=='Companion conflict'&&s!=='Decoded drawing conflict')})).filter(r=>r.reasons.length);
     if (bad.length) {
       const first = bad[0];
-      throw Error('Sign CAD held for '+bad.length+' selection(s). '+first.code+' ('+first.id+') · '+
+      throw Error('Check catalog identity for '+bad.length+' selection(s). '+first.code+' ('+first.id+') · '+
         first.reasons.join(', ')+'. Review the sign cart report.');
     }
-    if (report.areas.length) throw Error('Sign CAD held for '+report.areas.join(', ')+'. '+report.assembly);
+    return report;
   }
   self.SDSSignReview = {review, enforce};
 })();

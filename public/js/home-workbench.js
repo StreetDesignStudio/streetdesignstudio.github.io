@@ -166,11 +166,11 @@
   function workbenchMarkup() {
     return `
       <div class="sds-desk-head">
-        <span class="sds-desk-title">QUICK WORKBENCH</span>
+        <span class="sds-desk-title">QUICK LOOKUP</span>
         <div class="sds-desk-tabs" role="tablist" aria-label="Homepage workbench tools">
           <button type="button" role="tab" class="sds-desk-tab active" data-desk-tab="signs" aria-selected="true" aria-controls="sds-pane-signs" id="sds-tab-signs">Sign &amp; CAD</button>
-          <button type="button" role="tab" class="sds-desk-tab" data-desk-tab="location" aria-selected="false" aria-controls="sds-pane-location" id="sds-tab-location">Location → Map</button>
-          <button type="button" role="tab" class="sds-desk-tab" data-desk-tab="checks" aria-selected="false" aria-controls="sds-pane-checks" id="sds-tab-checks">Quick Checks</button>
+          <button type="button" role="tab" class="sds-desk-tab" data-desk-tab="location" aria-selected="false" aria-controls="sds-pane-location" id="sds-tab-location">Map</button>
+          <button type="button" role="tab" class="sds-desk-tab" data-desk-tab="checks" aria-selected="false" aria-controls="sds-pane-checks" id="sds-tab-checks">Calculators</button>
         </div>
       </div>
 
@@ -183,7 +183,7 @@
         <div class="sds-sign-results" id="sds-sign-results" aria-live="polite"></div>
         <div class="sds-desk-foot">
           <span>Source: federal and California MUTCD sign index · <a href="/wa-mutcd/">Washington</a> · <a href="/or-mutcd/">Oregon</a></span>
-          <a href="/signs/cad/">Sign CAD Store ↗</a>
+          <a href="/signs/cad/">Sign DWGs ↗</a>
         </div>
       </div>
 
@@ -402,23 +402,6 @@
     updateTaper();
   }
 
-  function mountHeroCorridorStrip() {
-    const actions = document.querySelector('.sds-workbench-home .sds-hero .sds-hero-actions, .sds-workbench-home .sds-hero .sds-actions');
-    if (!actions || document.getElementById('sds-hero-corridors')) return;
-    const strip = document.createElement('div');
-    strip.id = 'sds-hero-corridors';
-    strip.className = 'sds-hero-corridors';
-    strip.setAttribute('aria-label', 'Existing street extraction and LA CAD corridors');
-    strip.innerHTML = `
-      <span class="sds-hero-corridors-label">Map &amp; LA CAD</span>
-      <a href="/map/?flow=export">Extract any map area → CAD</a>
-      <a href="/poc/?corridor=sunset-blvd">Sunset Blvd</a>
-      <a href="/poc/?corridor=westwood-blvd">Westwood Blvd</a>
-      <a href="/poc/?corridor=cesar-chavez-ave">Cesar Chavez</a>
-      <a class="sds-hc-all" href="/poc/">373 verified intersections ↗</a>
-    `;
-    actions.after(strip);
-  }
 
   function scrubLegacyTagline() {
     if (/less\s+hunting/i.test(document.title || '')) {
@@ -435,7 +418,7 @@
     scrubLegacyTagline();
     const panel = document.querySelector('.sds-desk-panel, .sds-graphic');
     if (panel) mountDesk(panel);
-    mountHeroCorridorStrip();
+
     renderFavorites();
     window.addEventListener('sds:favorites-changed', renderFavorites);
   }

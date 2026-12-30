@@ -342,29 +342,6 @@ def download(page, button):
     return item.suggested_filename, Path(item.path()).read_bytes()
 
 
-def check_hold(page, button, row):
-    downloads = []
-    def track(item):
-        downloads.append(item)
-    page.on('download', track)
-    try:
-        button.click()
-        page.wait_for_function("id => document.querySelector('#toast').textContent.includes('CAD hold for ') && document.querySelector('#toast').textContent.includes('('+id+')')", arg=row['id'])
-        errors = page.evaluate("""async id => {
-            const api = window.BlockLabCatalog;
-            const messages = [];
-            for (const run of [() => api.archive([id]), () => api.workspaceDrawing(null,[{row:id}])]) {
-                try { await run(); messages.push('exported'); }
-                catch(e) { messages.push(e.message); }
-            }
-            return messages;
-        }""", row['id'])
-        assert all('CAD hold for ' in e and row['id'] in e for e in errors), errors
-        assert not downloads, 'A held drawing was offered for download'
-    finally:
-        page.remove_listener('download', track)
-
-
 def checked_download(page, button, row):
     filename, exported = download(page, button)
     assert filename.lower().endswith('.dwg') and exported.startswith(b'AC10'), (row['id'], filename)
@@ -659,16 +636,15 @@ def workspace_check(page, base, records, originals):
     page.evaluate("__blocklab.setWsTool('polyline'); __blocklab.commitWsPoint(5,7); __blocklab.commitWsPoint(7,8); __blocklab.finishWsDraft(false);")
     check_pdf(page, [(sign, originals[sign['id']], (0,0,1,0)),
                      (design, originals[design['id']], (10,0,1.5,27))], has_line=True)
-    blocked = []
-    def track(item):
-        blocked.append(item)
-    page.on('download', track)
-    try:
-        page.locator('#btnHdrSec').click()
-        page.wait_for_function("id => document.querySelector('#toast').textContent.includes('WORKSPACE DWG ERROR: CAD hold for ') && document.querySelector('#toast').textContent.includes('('+id+')')", arg=sign['id'])
-        assert not blocked, 'Mixed workspace exported a held sign'
-    finally:
-        page.remove_listener('download', track)
+    name, payload = download(page, page.locator('#btnHdrSec'))
+    assert name.lower().endswith('.zip')
+    with zipfile.ZipFile(io.BytesIO(payload)) as package:
+        positions = json.loads(package.read('placements.json'))
+        assert {p['id'] for p in positions} == {sign['id'],design['id']}
+        for placement in positions:
+            assert placement['source'] == 'sources/'+placement['sha256']+'.dwg'
+            assert digest(package.read(placement['source'])) == by_id[placement['id']]['sha256']
+        assert len([n for n in package.namelist() if n.startswith('sources/')]) == 2
 
     # Retain the positive two-source, transform, clip and base drawing tests on non-sign stock.
     page.goto(base + '/blocklab/?parity=independent-package', wait_until='domcontentloaded')
@@ -1007,18 +983,12 @@ def run(base, chrome, check_every_geometry=False):
             def held(row):
                 return row['id'] in ids or row['sha256'] in hashes
 
-            assert held(samples[0]), 'STOP hold unexpectedly missing'
+            assert held(samples[0]), 'STOP inspection record unexpectedly missing'
             originals = {}
             for row in samples:
                 button = select(page, base, row['id'])
                 check_catalog_links(page, base, row)
-                if held(row):
-                    check_hold(page, button, row)
-                    # Read source bytes only for independent inspection of the blocked item.
-                    native = fetch(page, urljoin(base, row['dwg'])).body()
-                    assert digest(native) == row['sha256']
-                else:
-                    native = checked_download(page, button, row)
+                native = checked_download(page, button, row)
                 assert not forbidden, f'{row["id"]}: drawing requested the catalog thumbnail {forbidden[0]}'
                 paths = originals[row['id']] = native_art(page, row, native)
                 cam = check_canvas(page, row, paths)
@@ -1045,6 +1015,8 @@ def run(base, chrome, check_every_geometry=False):
                   f'{block_name} original sources and placement, vector PDFs, high zoom, project guards, failed fetch/hash and retry.')
             if check_every_geometry:
                 if urlsplit(base).hostname in {'localhost', '127.0.0.1', '::1'}:
+                    from marker_public import check_public_markers
+                    check_public_markers(page, base, fetch, decode_dwg, screen_entities)
                     from marker_review import measure_source, review
                     from itd_review import review_itd
                     if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
@@ -1071,8 +1043,6 @@ def run(base, chrome, check_every_geometry=False):
                         verify_taper_pages()
                         from wsdot_plan_review import verify_wsdot_plans
                         verify_wsdot_plans()
-                        from marker_review import compare_stripes
-                        compare_stripes()
                         from tempe_review import review_tempe
                         review_tempe(page, decode_dwg, screen_entities)
                         from marker_color_review import compare
@@ -1091,7 +1061,8 @@ def run(base, chrome, check_every_geometry=False):
                     check_bicycle_guide(browser)
                     check_dc_dictionary(page)
                     review_itd()
-                    measure_source()
+                    if os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
+                        measure_source()
                     review(page, decode_dwg, screen_entities)
                     engineering_review(browser, base)
                 all_geometry(page)

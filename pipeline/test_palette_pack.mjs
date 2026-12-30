@@ -108,7 +108,12 @@ const scope = {
 };
 vm.runInNewContext(worker, scope);
 const blocks = await scope.blocks(variants.map(({id}) => ({kind: 'sign', id})), {});
-assert.deepEqual(Array.from(blocks, b => b.name), ['SN-R3-12', 'SN-R3-12-HIST-FP']);
+// The palette inserts each original DWG by its catalog name. A synthetic SN-
+// prefix would identify a definition that does not exist in those files.
+assert.deepEqual(Array.from(blocks, b => b.name), ['R3-12', 'R3-12-HIST-FP']);
+assert.deepEqual(Array.from(blocks, b => [b.label, b.file, b.original, b.originalSha]),
+  variants.map(r => [r.blockName, 'sign-blocks/' + r.file, true, r.sha256]));
+assert.equal(new Set(Array.from(blocks, b => b.file)).size, 2);
 for (const block of blocks) await scope.originalDrawing(block);
 assert.deepEqual(calls.slice(-2), variants.map(r => r.downloadUrl));
 await assert.rejects(scope.originalDrawing({...blocks[0], originalSha: '0'.repeat(64)}), /drawing changed/);

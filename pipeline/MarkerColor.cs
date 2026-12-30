@@ -14,8 +14,8 @@ foreach (string code in new[] { "OM1-1", "OM1-2", "OM1-3", "OM4-1", "OM4-2", "OM
     int count = code switch {
         "OM1-3" or "OM4-3" or "OM2-2V" => 2,
         "OM2-1V" => 8,
-        "tx-markers" => 4,
-        "fhwa-markers" => 174,
+        "tx-markers" => 94,
+        "fhwa-markers" => 178,
         _ when code.StartsWith("OM3-", StringComparison.Ordinal) => 14,
         _ => 20
     };

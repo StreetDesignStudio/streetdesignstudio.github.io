@@ -4,7 +4,7 @@
 // title strip; encoded to DWG in the browser (LibreDWG). The ZIP also holds the original DWG of every
 // block (dynamic grips intact) and ASSEMBLE.scr, which inserts those originals in AutoCAD at the
 // same positions.
-importScripts('sign-export-review.js?v=6912cd54fe9f', '../vendor/atlas/fflate.js', 'pavement-alphabet.js', 'block-generators.js', 'palette-pack.js?v=e1cee63cc17c');
+importScripts('sign-export-review.js?v=318b05e6f1b2', '../vendor/atlas/fflate.js', 'pavement-alphabet.js', 'block-generators.js', 'palette-pack.js?v=93c5bbcfec04');
 
 const root = new URL('../', self.location.href);
 const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
@@ -38,16 +38,13 @@ async function get(url, sha) {
 async function blocks(items, options) {
   const index = JSON.parse(new TextDecoder().decode(await get(new URL('data/cad-block-entities/index.json', root))));
   const out = [];
-  let signIndex, signOptions;
+  let signOptions;
   for (const item of items) {
     if (item.kind === 'sign') {        // a sign face at true size (drawn in inches, placed in a feet drawing)
-      signIndex ??= JSON.parse(new TextDecoder().decode(await get(new URL('data/cad-sign-entities/index.json', root))));
       signOptions ??= new Map(JSON.parse(new TextDecoder().decode(await get(new URL('data/sign-block-options.json', root)))).map(r => [r.id, r]));
-      const meta = signIndex.records?.[item.id] || signIndex[item.id], rec = signOptions.get(item.id);
-      if (!meta || !rec?.blockName || !rec.file || !rec.sha256) throw Error('A selected sign is no longer published. Remove it and try again.');
-      const raw = await get(new URL('data/cad-sign-entities/' + encodeURIComponent(item.id) + '.dxf.gz', root), meta.sha256);
-      const text = new TextDecoder('windows-1252').decode(fflate.gunzipSync(raw)).replace(/\n62\n7\n/g, '\n');
-      out.push({name: 'SN-' + rec.blockName, text, bounds: meta.bounds,
+      const rec=signOptions.get(item.id);
+      if (!rec?.blockName || !rec.file || !rec.sha256) throw Error('A selected sign is no longer published. Remove it and try again.');
+      out.push({name:rec.blockName,original:true,
         layer: 'P-SIGN', group: 'Signs', label: rec.blockName, scale: 1 / 12, file: 'sign-blocks/' + rec.file,
         downloadUrl: rec.downloadUrl, originalSha: rec.sha256,
         description: rec.name && rec.name !== rec.code ? rec.name : ''});
@@ -173,10 +170,12 @@ async function reviewSigns(items, options) {
   if (records.some(r=>!r)) throw Error('Missing sign identity. Review the selected variants.');
   const report = await self.SDSSignReview.review(records, [], options.issuerAreas);
   self.SDSSignReview.enforce(report);
+  return report;
 }
 
 async function single(item, options) {
   await reviewSigns([item], options);
+  if(item.kind==='sign')return originalDrawing((await blocks([item], options))[0]);
   const list = await blocks([item], options);
   const template = new TextDecoder().decode(await get(new URL('cad-library/template.dxf.in', root)));
   const {dxf} = compose(template, list, {...options, origin: true});
@@ -210,17 +209,26 @@ async function originalDrawing(b) {
 }
 
 async function build({items, options}) {
-  await reviewSigns(items, options);
+  const report=await reviewSigns(items, options);
   const list = await blocks(items, options);
   if (!list.length) throw Error('The cart is empty.');
   for (const b of list) if (b.file && !/^[0-9a-f]{64}$/i.test(b.originalSha || ''))
     throw Error('Missing or invalid original drawing checksum for ' + b.label + '. Refresh the page and try again.');
-  const template = new TextDecoder().decode(await get(new URL('cad-library/template.dxf.in', root)));
-  const {dxf, placed} = compose(template, list, options);
-  const {encodeDwg} = await import('../cad-codec/codec.js');
-  const dwg = await encodeDwg(dxf);
   const stem = ((options.title || 'BLOCK-LIBRARY').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '')) || 'BLOCK-LIBRARY';
-  const files = {[stem + '.dwg']: dwg, [stem + '.dxf']: new TextEncoder().encode(dxf), 'ASSEMBLE.scr': new TextEncoder().encode(script(placed, options))};
+  const files=Object.create(null);
+  let placed=[];
+  // Combine only non-sign tools. Include every selected original in the palette.
+  const group=report?list.filter(b=>b.layer!=='P-SIGN'):list;
+  if(group.length){
+    const template=new TextDecoder().decode(await get(new URL('cad-library/template.dxf.in',root)));
+    const composed=compose(template,group,options);
+    placed=composed.placed;
+    const {encodeDwg}=await import('../cad-codec/codec.js');
+    files[stem+'.dwg']=await encodeDwg(composed.dxf);
+    files[stem+'.dxf']=new TextEncoder().encode(composed.dxf);
+    files['ASSEMBLE.scr']=new TextEncoder().encode(script(placed,options));
+  }
+  if(report)files['CAD-report.json']=new TextEncoder().encode(JSON.stringify(report,null,2));
   let done = 0;
   const originals = list.filter(b => b.file);
   for (const b of originals) {
@@ -229,14 +237,15 @@ async function build({items, options}) {
   }
   let palette = '';
   if (options.palette) {
+    if(new Set(list.map(b=>b.name.toUpperCase())).size!==list.length)throw Error('Duplicate palette block name. Resolve the selected variants.');
     const order = new Map(placed.map((p, i) => [p.b, i]));
     const tools = [...new Map(list.map(b => [b.name, b])).values()].sort((a, b) => (order.get(a) ?? 1e9) - (order.get(b) ?? 1e9));
     palette = (await self.SSSPalettePack.add(files, tools, {stem, folder: options.folder, title: options.title, images: options.images || {}})).text;
   }
-  files['README.txt'] = new TextEncoder().encode(palette +
-    stem + '.dwg: every selected block in one drawing, one 24 x 36 sheet frame per group at 1" = ' + options.scale + "'.\r\n" +
+  files['README.txt'] = new TextEncoder().encode(palette + (report?'Sign DWGs are supplied as originals in individual/sign-blocks. See CAD-report.json. Only non-sign tools are combined. ':'') + (!group.length?'':
+    stem + '.dwg: combined tools in one drawing, one 24 x 36 sheet frame per group at 1" = ' + options.scale + "'.\r\n" +
     'Blocks combined here are static (AutoCAD 2000). For dynamic grips, start a drawing in this folder and run SCRIPT ASSEMBLE.scr:\r\n' +
-    'it inserts the original drawings from individual\\ at the same positions.\r\n');
+    'it inserts the original drawings from individual\\ at the same positions.\r\n'));
   return fflate.zipSync(files, {level: 4, mtime: new Date(1980, 0, 1)});
 }
 

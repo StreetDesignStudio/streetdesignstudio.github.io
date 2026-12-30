@@ -8,7 +8,7 @@
     chart.before(host);
     const css=document.createElement('link');css.rel='stylesheet';
     css.href=new URL('sign-import.css',scriptURL);document.head.append(css);
-    importer=import(new URL('sign-import.mjs?v=9e727eb01d7f',scriptURL).href).then(()=>{
+    importer=import(new URL('sign-import.mjs?v=31890f704fbb',scriptURL).href).then(()=>{
       const close=button('close-import','Close import');
       close.onclick=()=>{
         host.hidden=true;

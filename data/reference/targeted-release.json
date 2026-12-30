@@ -1,55 +1,241 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "c74bb548bc7cc1b510da11b8fb4ada560fd16bcb",
-  "purpose": "Keep home jurisdiction choices visible across sign import, drawing search and CAD. Align initial coverage and restore the selected search result when navigating back.",
+  "baseline_commit": "db5f8a4e4d531146f4701311f813de205df528cc",
+  "purpose": "Release inspected SDS marker DWGs and existing originals, simplify home and expose Washington fabrication dimensions.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/home-workbench.js",
+        "public/js/issuer-drawings.js",
         "public/js/library.js",
-        "public/js/search.js"
+        "public/js/sign-import.mjs",
+        "public/js/sign-catalog.js",
+        "public/js/sign-export-review.js",
+        "public/js/sign-cart-worker.js",
+        "public/js/block-library-worker.js",
+        "public/js/sign-cart.js",
+        "public/blocklab/catalog-runtime.js",
+        "public/js/palette-pack.js",
+        "public/js/home-workbench.js",
+        "public/downloads/sign-markers/manifest.json",
+        "public/downloads/sign-markers/OM1-3.dwg",
+        "public/downloads/sign-markers/OM4-3.dwg",
+        "public/downloads/sign-markers/OM1-1.dwg",
+        "public/downloads/sign-markers/OM1-2.dwg",
+        "public/downloads/sign-markers/OM4-1.dwg",
+        "public/downloads/sign-markers/OM4-2.dwg",
+        "public/downloads/sign-markers/OM2-1V.dwg",
+        "public/downloads/sign-markers/OM2-2V.dwg",
+        "public/downloads/sign-markers/OM3-R-6.dwg",
+        "public/downloads/sign-markers/OM3-R-12.dwg",
+        "public/downloads/sign-markers/OM3-C-6.dwg",
+        "public/downloads/sign-markers/OM3-C-12.dwg",
+        "public/downloads/sign-markers/OM3-L-6.dwg",
+        "public/downloads/sign-markers/OM3-L-12.dwg",
+        "public/downloads/sign-markers/tx-markers.dwg",
+        "public/downloads/sign-markers/fhwa-markers.dwg",
+        "public/downloads/sign-markers/markers.zip"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/home-ten-areas.json"
+      "source": "data/reference/marker-crosswalk-patches.json"
     }
   ],
   "changes": {
-    "data/reference/home-ten-areas.json": {
+    "pipeline/marker_review.py": {
+      "before": "4b7b4582aa5086db807b56f1270b5ea97d52b3169c711d3ac341f9b2bbf9dca7",
+      "after": "90f8338b0a32d98baf9b53b232f8567e7fbfe749b6716e2fc4a86c45ff20a8a2"
+    },
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "b038b6c23c5d9e5bfd983e8fbd8ac82a6f11f9699d41d0289c7ffdb53da288c0",
+      "after": "3e869d44d17321dd772f0583187d94aa83b36fffb5509bd98202a78e8d3c6cb5"
+    },
+    "pipeline/MarkerColor.cs": {
+      "before": "708025565fbbcc0e8c3a5ee7c8197d8f7654b787485cc3bd24e4c9eb5ad55577",
+      "after": "e4964433214817e02e6f157be6b42042615cef06a4230291bfd1b4c96fc248df"
+    },
+    "pipeline/marker_color_review.py": {
+      "before": "1ed13f87d0a14b018af0eb4b9b3c8e4f333e71bf5510c4fb6ff9502519e870d4",
+      "after": "0416199721d7ab8e5fa934ed672afb2b5a1b03933fca06a5aa7c3f86218c8412"
+    },
+    "pipeline/marker_handoff.py": {
+      "before": "161dcad42fa594d2dd5f31df51115e5ef69da6ce254a74eca5536050f8444d92",
+      "after": "b68d03a2bae1718b3ae06ee2a0f9658d537b089c1ebfac6acbb55f10ad51165f"
+    },
+    "pipeline/marker_sheets.py": {
+      "before": "0096a64731a15c90a4fee2da48eb157162b090c7f685c358f1abb37b23b3f85c",
+      "after": "f824774c74a33eaf45f0c2fd7ec8d645b1bd7d29b8ccda5446c5c2a5d44b655f"
+    },
+    "pipeline/native_sign_review.md": {
+      "before": "b2c77fa77fb0dac1370e85f60b9aa7ebe3c89f9a69370c7351c6ae5e4c4321d3",
+      "after": "d920b793c60e15ec127588c2991147f4fd33d232b500b889b0e76cf6912cc23c"
+    },
+    "pipeline/marker_crosswalk.py": {
       "before": null,
-      "after": "0d4e6e2a5b14b7b03611aacea903295da7808198d5bdda27b91acfcc41f89a38"
+      "after": "581572a991c3da75bc987acc1b16b9b5ed99b434c3a870262cfb2327dfb5aa2c"
     },
-    "pipeline/workbench.py": {
-      "before": "075597ac15b8f1a961c124ccb9204eeea2e4c0ff9bec52d58f6e91dbea9b83c2",
-      "after": "df736d6e4f132a9a30625ff5bb12247d9a89df78ff2849688b3f8ae41f5ea6b8"
-    },
-    "public/js/home-workbench.js": {
-      "before": "b944d56f8941c83a53d8371bbf4047a999806b420bc770206a818dc2361b1529",
-      "after": "a05d4a1c68747a299b19cc29d49b5f93652c3235a43173791891c636394012cb"
+    "public/js/issuer-drawings.js": {
+      "before": "5635a5031d5fec011eefd050c514e9e0d74a26c7f09eca1fed573f242ead89ad",
+      "after": "2a6f6617b620c6e2b1b2bbacf5faffd3baa50397fe98ba2061d954f57fe154e4"
     },
     "public/js/library.js": {
-      "before": "5df7d382988a8822f7884e77e9f97f5ea05b7bb936aa4e334531d9b0b4b15045",
-      "after": "c35f2b113d0d5c93088305a461e23978c41a2ac1c3ef53e8ab14df3c5e909c44"
+      "before": "c35f2b113d0d5c93088305a461e23978c41a2ac1c3ef53e8ab14df3c5e909c44",
+      "after": "a72a0c8373e22b326a97e33ec9bdd7cbe09a4067ddbf2fc0fa2e2082581fd67d"
+    },
+    "public/engineering/index.html": {
+      "before": "66a0b1b53f06686bbbc3d78cb1bbc4b791a7997f871a1abad03d32b1ee746053",
+      "after": "f6273e0f60600aefcd24b3c6f556a9a582820f4862553a0621a12a7a70cc325f"
+    },
+    "data/reference/marker-crosswalk-patches.json": {
+      "before": null,
+      "after": "20eaa6bc16e52fea74758468b51bab0beac9e2e018679676e72a20eeae85fed9"
+    },
+    "public/js/sign-import.mjs": {
+      "before": "9e727eb01d7f589e807fba5e63ca9cef63d6ac0d27809b302e3b104687a01d1a",
+      "after": "31890f704fbb0090d98935a790464823a839f7629e0fa90e410a4aaebc093516"
+    },
+    "public/js/sign-catalog.js": {
+      "before": "b5a6320191a9ca5f0e189f864ae5d7d4e88ccd0344b2053bb8f41bda395cd0ae",
+      "after": "6a0bbb3cb60bac94eab301aa6ab4e6178297665505b7cabbf8531c8aede5355a"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "d29589c081952f523080ccf6b52a3edd4612d79d43855971b66a5fd358780508",
-      "after": "49e5d26d7f129f7fd50faaad31351bff587a6cb5cb0c962f4d5fa33f708fb8dd"
-    },
-    "public/js/search.js": {
-      "before": "600e66878030df0e653b0f9117ad9e875e9be86e4fb6362b443dd0cf30264f35",
-      "after": "091bd90805a76e8391002c324bbdf1e30049d0e863e881665b3153a896461aef"
+      "before": "49e5d26d7f129f7fd50faaad31351bff587a6cb5cb0c962f4d5fa33f708fb8dd",
+      "after": "26a3ea4dcc4c9bc44260c7ecd7ce1faee7a09d13d9c48a27cec8a3de09f0ecda"
     },
     "data/phase123/acceptance.json": {
-      "before": "8d9eea9609f8fdaf1c59527fa0f392ea96fe103873dda6f997566879f0191f4e",
-      "after": "5f9bdfe2cea30a11d0cb3502dbc144bfab67eee2a2bdfbccfa7bd5e13cd2034f"
+      "before": "5f9bdfe2cea30a11d0cb3502dbc144bfab67eee2a2bdfbccfa7bd5e13cd2034f",
+      "after": "b787877729fa6f34c0bb84ccb65c547869e64df6553c22a0f5527bbe6a6e36cb"
+    },
+    "AGENTS.md": {
+      "before": "9001041d27ed0b7093a9295a19f667664ecb9d96236dcdef8a909c8875ba0cd0",
+      "after": "355d76b636b68fed463f1cc1a18d0a606d3304c1ce018557a8f5e27878770ba7"
+    },
+    "pipeline/washington_sign_review.py": {
+      "before": "723526bc431c409ad0fe3f6f570b3cb1f556f665fff381fe0182819adef70783",
+      "after": "77fde0c85fd0deaec5344570f05691a0bb4950836eaa64c64e8915b41cafe9c4"
+    },
+    "public/js/sign-export-review.js": {
+      "before": "6912cd54fe9ff2b531f495a949152f1c4d77b2ff41bb483d6c1e0abf2500b8cd",
+      "after": "318b05e6f1b245e1592c44f1dd3f74024465ef51eea4c342b4117e0e78c9f7d7"
+    },
+    "public/js/sign-cart-worker.js": {
+      "before": "332cdac7f47a54b80a819e7fb4e49379663aace05289e91d4cef85acc27287d6",
+      "after": "27f570d0cf43d1ee1f34521621eda0707bff8bbe3ab20ca869ed59bdd2e2c6f1"
+    },
+    "public/js/block-library-worker.js": {
+      "before": "00f2665e240e338eded5f0d2489802b5286fa9140af18a431f2ae07851aff3c1",
+      "after": "ab6acf07b07c408f7bfe47c9c6875664f855d2e45355908d2f897c55e1639c3f"
+    },
+    "public/js/sign-cart.js": {
+      "before": "16e532494ed2b93138b196992e69962805998e991e7563fa91bf325ebb21d6c5",
+      "after": "65dfc5f1df68bdce12d7a4e973834a3e856c6dda86c9e6a84da6932adb25cdce"
+    },
+    "public/blocklab/catalog-runtime.js": {
+      "before": "2f61220aaff8d1d4528b407d58dde4946d03d98d6dee35f29a8bef02f689eab8",
+      "after": "4b35efef529ad5c0d0827a49b72a481c3535ec22c8eac7736f9d7bec04216394"
+    },
+    "pipeline/test_sign_export_review.mjs": {
+      "before": "8c8280f1fa126ddd9c881aef6e1adaf13e344ff5f980a01d7ccf31df6d694c75",
+      "after": "65a36a1d30b63e9a6abc49f10b4228217cc60fe918759e7ccd9601d70c52d8f0"
+    },
+    "pipeline/test_mixed_palette.mjs": {
+      "before": "c9167779fe6830b672f5215248d85843f496fbac963b908194fc1acd9e4a5917",
+      "after": "c72e82d348b8d69ec0734131cdd827469c1f27d1c67b33468ce616daec047663"
+    },
+    "public/js/palette-pack.js": {
+      "before": "e1cee63cc17c3269e89242287ea31bc0b2b21051be80b83b46b30ed597e51431",
+      "after": "93c5bbcfec04cb771c6e2cf9c10c7705530830479cbf7996b734bab07cc0c3e6"
+    },
+    "pipeline/marker_public.py": {
+      "before": null,
+      "after": "876a154189504ab8b20aeffdd0c720937c782a0a9ba348215da66d743100fa8c"
+    },
+    "public/js/home-workbench.js": {
+      "before": "a05d4a1c68747a299b19cc29d49b5f93652c3235a43173791891c636394012cb",
+      "after": "fa2c20c2c0eafc281d314a24fd46b11c4b5f6538dcbf29e89bcdcef71ae87212"
+    },
+    "pipeline/test_palette_pack.mjs": {
+      "before": "02b530c94e22e4f5a64ecfc7918234cb2ba2af966e472946bca2817dd5540de8",
+      "after": "4d38367c6c3ab1d5ec27714ac193cd077b068ac83b8583d778f70dbf1c9ef679"
+    },
+    "public/downloads/sign-markers/manifest.json": {
+      "before": null,
+      "after": "af3301e30110f4182faa829e1411a0defc73b01f0aee0a112cf69f25a135ad32"
     },
     "data/reference/targeted-release.json": {
-      "before": "4105f30338999b9cf98b24c7236ff85caf09c17ec9b733c60852212eb38705bf",
+      "before": "ff1049640e893d63d7adcffe7d123223cb80eafbb7ebf3fc3fef5f8ddfc211cc",
       "after": "$manifest"
+    },
+    "public/downloads/sign-markers/OM1-3.dwg": {
+      "before": null,
+      "after": "2a7b24b2b7f149592c6532f6bb3af0171b00b58545958924f83262593fe8e90a"
+    },
+    "public/downloads/sign-markers/OM4-3.dwg": {
+      "before": null,
+      "after": "224e4de836667480294401d64099a50e9457c74bc933c53e86d1dbd38a6fc30b"
+    },
+    "public/downloads/sign-markers/OM1-1.dwg": {
+      "before": null,
+      "after": "3094fc3991bc0f646082eb1a6f9870f5231030a55bde106ac74ae058a3d3ebe5"
+    },
+    "public/downloads/sign-markers/OM1-2.dwg": {
+      "before": null,
+      "after": "a8a6ed1834987f48254b55a8327bbe7f7b2d1f18f714ff6ac19f935538ea6ef4"
+    },
+    "public/downloads/sign-markers/OM4-1.dwg": {
+      "before": null,
+      "after": "e8b638f0d68001e1c3e7e2f2bcda83dd1f8a23e2155a41e3f6fd12764926d0bd"
+    },
+    "public/downloads/sign-markers/OM4-2.dwg": {
+      "before": null,
+      "after": "a81f168a3fa28bd2420be7a7e3c5cb2d006b3af860035c705443fbd14de24ff8"
+    },
+    "public/downloads/sign-markers/OM2-1V.dwg": {
+      "before": null,
+      "after": "bcb5603312c5d494154ce22f0e917398dd0ec3e1e1e1b5a8ea5305f6c8aed612"
+    },
+    "public/downloads/sign-markers/OM2-2V.dwg": {
+      "before": null,
+      "after": "a57408430ff4bc06af209abbf5c2ec100ee3bed9e43e2516b0b61928c6978590"
+    },
+    "public/downloads/sign-markers/OM3-R-6.dwg": {
+      "before": null,
+      "after": "6b9104a11efa2601d1926552ef0aa01aa4494336f3f895a6532cc7b2b23cba9a"
+    },
+    "public/downloads/sign-markers/OM3-R-12.dwg": {
+      "before": null,
+      "after": "5975b228df5de311412749cec7f2817169d99e4a0bfd0d38da99b3d7e432b2dd"
+    },
+    "public/downloads/sign-markers/OM3-C-6.dwg": {
+      "before": null,
+      "after": "ec218dc8231a192e3a6db85847b1e76e2df4d621f391e4c632bcb3aded0fdfd2"
+    },
+    "public/downloads/sign-markers/OM3-C-12.dwg": {
+      "before": null,
+      "after": "8dd9135ad5c9e7fadbee05758d37ce326fc7047b7c9477154e0ae722c458ac90"
+    },
+    "public/downloads/sign-markers/OM3-L-6.dwg": {
+      "before": null,
+      "after": "e91bf1fa80a70ac1ff5bedc24e37e829b43712afee93ac308e4f605a290e41e1"
+    },
+    "public/downloads/sign-markers/OM3-L-12.dwg": {
+      "before": null,
+      "after": "46d07d104347cc1260823b00db73737eae13e0f1cad4c9f11bacce797c8d6df9"
+    },
+    "public/downloads/sign-markers/tx-markers.dwg": {
+      "before": null,
+      "after": "47e30dd8dfccfb04a89325da6cdf75a09defd172a39477de2adf7954ddef64fb"
+    },
+    "public/downloads/sign-markers/fhwa-markers.dwg": {
+      "before": null,
+      "after": "6975560c9a678426beebf545f2c2f7a36b155331c5846aaced6d1ce01f532fe1"
+    },
+    "public/downloads/sign-markers/markers.zip": {
+      "before": null,
+      "after": "810ced62fff848376bd1963bbc834695ce5645fd58d28ec97d1efdd1683a6153"
     }
   },
-  "checksum": "df37e51db4fbe327059694d7c0c1c0bc422ac284954ca891e999d185ddf3ddee"
+  "checksum": "48a3dcd20cd3b5aa0da6678549c0b3dcd53c26d8469624f988062b7de6b69d06"
 }
