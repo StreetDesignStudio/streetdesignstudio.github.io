@@ -1,0 +1,74 @@
+[
+  {
+    "path": "index.html",
+    "before": "West Coast transportation engineering workspace for California, Washington and Oregon: CA MUTCD, Caltrans, WSDOT, ODOT and city standard drawings, CAD blocks, and existing-conditions street geometry.",
+    "after": "Find street design details, agency standards, sign drawings and CAD files across nine states and the District of Columbia. Check the issuer and edition for each project.",
+    "expectedCount": 2
+  },
+  {
+    "path": "index.html",
+    "before": "WEST COAST TRANSPORTATION ENGINEERING WORKSPACE · CA · WA · OR",
+    "after": "STREET DESIGN LIBRARY · 9 STATES AND DC",
+    "expectedCount": 1
+  },
+  {
+    "path": "index.html",
+    "before": "Universal engineering search — code, drawing number, agency, or design question",
+    "after": "Find a detail by name, drawing number, sign code or agency",
+    "expectedCount": 1
+  },
+  {
+    "path": "index.html",
+    "before": "R2-1, bike lane width, WSDOT, Seattle, Pasadena, S-481.0...",
+    "after": "Try curb ramp, R2-1 or bus stop",
+    "expectedCount": 1
+  },
+  {
+    "path": "index.html",
+    "before": "Search governing standards, look up MUTCD signs and local details, extract verified street geometry &amp; lane controls from any map selection, or draft directly in CAD.",
+    "after": "Search for a detail or sign. Choose a jurisdiction to narrow the results and open the original drawing.",
+    "expectedCount": 1
+  },
+  {
+    "path": "index.html",
+    "before": "1,468 indexed signs",
+    "after": "Issuer sign drawings",
+    "expectedCount": 1
+  },
+  {
+    "path": "index.html",
+    "before": "3 states · 7,498 agency standard records",
+    "after": "CA · WA · OR · CO · FL · AZ · ID · TX · UT · DC",
+    "expectedCount": 1
+  },
+  {
+    "path": "index.html",
+    "before": "1,468 signs ↗",
+    "after": "Find a sign ↗",
+    "expectedCount": 1
+  },
+  {
+    "path": "index.html",
+    "before": "Confirm the owning agency, applicable edition, and local supplement before issuing plans.",
+    "after": "Check the issuer, edition and local requirements before using a drawing.",
+    "expectedCount": 1
+  },
+  {
+    "path": "index.html",
+    "before": "Standards by state",
+    "after": "Find a detail by jurisdiction",
+    "expectedCount": 1
+  },
+  {
+    "path": "index.html",
+    "before": "<a href=\"/states/california/\">California</a><a href=\"/states/washington/\">Washington</a><a href=\"/states/oregon/\">Oregon</a>",
+    "after": "<a href=\"/engineering/?area=AZ\">Arizona</a><a href=\"/engineering/?area=CA\">California</a><a href=\"/engineering/?area=CO\">Colorado</a><a href=\"/engineering/?area=DC\">District of Columbia</a><a href=\"/engineering/?area=FL\">Florida</a><a href=\"/engineering/?area=ID\">Idaho</a><a href=\"/engineering/?area=OR\">Oregon</a><a href=\"/engineering/?area=TX\">Texas</a><a href=\"/engineering/?area=UT\">Utah</a><a href=\"/engineering/?area=WA\">Washington</a>",
+    "expectedCount": 1
+  },
+  {
+    "path": "index.html",
+    "before": "class=\"sds-secondary-action\" href=\"/states/\">West Coast states</a>",
+    "after": "class=\"sds-secondary-action\" href=\"/states/\">States and DC</a>",
+    "expectedCount": 1
+  }
+]

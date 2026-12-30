@@ -38,7 +38,7 @@
 .sds-loc-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.77rem}
 .sds-loc-chips span{color:var(--studio-muted,#50636a);font-weight:600}
 .sds-loc-chips a{padding:.22rem .5rem;border:1px solid var(--sds-line,#c6d5d0);border-radius:.25rem;text-decoration:none;font-weight:650;color:var(--sl-color-text,#00242e);background:var(--sds-paper,#f5f4ef)}
-.sds-loc-chips a:hover{border-color:var(--sds-green,#00574a);color:var(--sds-green,#00574a)}
+.sds-workbench-home :is(.sds-loc-chips a,.sds-hero-actions a,.ql-samples button,.ql-full):is(:hover,:focus-visible){background:#00584f!important;color:white!important;border-color:#00584f;box-shadow:0 0 0 2px #00584f;text-decoration:underline}.sds-workbench-home :is(button,a):focus-visible{outline:3px solid #cb5700;outline-offset:4px}
 .sds-calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .sds-calc-grid label{display:grid;gap:.2rem;font-size:.74rem;font-weight:700;color:var(--studio-muted,#4c6066)}
 .sds-calc-grid input{border:1px solid #9eb5ae;border-radius:.28rem;padding:.3rem .45rem;font:600 .86rem ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--sl-color-bg,#fff);color:var(--sl-color-text,#00242e)}
@@ -178,7 +178,7 @@
         <div class="sds-desk-input-row">
           <label class="sds-sr" for="sds-sign-lookup">Filter signs by code or legend</label>
           <input id="sds-sign-lookup" type="search" placeholder="Sign code or legend (R2-1, R3-17, W11-2, Bike…)" autocomplete="off" />
-          <a class="sds-desk-mini-link" href="/signs/">All 1,468 ↗</a>
+          <a class="sds-desk-mini-link" href="/signs/">Find issuer drawings ↗</a>
         </div>
         <div class="sds-sign-results" id="sds-sign-results" aria-live="polite"></div>
         <div class="sds-desk-foot">
@@ -422,7 +422,7 @@
 
   function scrubLegacyTagline() {
     if (/less\s+hunting/i.test(document.title || '')) {
-      document.title = 'Street Design Studio | West Coast Transportation Engineering';
+      document.title = 'Street Design Studio | Street design library';
     }
     const h1 = document.querySelector('main h1');
     if (h1 && /less\s+hunting/i.test(h1.textContent || '')) {

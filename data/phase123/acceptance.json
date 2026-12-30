@@ -3,7 +3,13 @@
   "criteria": {
     "SITE01": {
       "criterion": "Home displays ten equal jurisdiction cards with eight working subject links per card. Retain the existing local shortcuts.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "homeReview": {
+        "areas": 10,
+        "subjects": 8,
+        "scope": "Test the initial page, main navigation, clear and reload, sign search and importer, keyboard focus and pointer hover. Keep fixed agency shortcuts separate.",
+        "test": "pipeline/test_library_shell.mjs"
+      }
     },
     "SITE02": {
       "criterion": "Replace shortcuts that silently select a state with a choice of jurisdiction.",
@@ -855,7 +861,11 @@
     },
     "SITE17": {
       "criterion": "Verify keyboard access, mobile layout, contrast, stale caches, direct links, back navigation, downloads and empty results on each production route.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "searchReturn": {
+        "test": "pipeline/test_sheet_viewer.py",
+        "case": "Return to the 19th pedestrian result for Federal MUTCD. Restore only matching search, source, issuer, area and match mode. Rebuild links from the current index."
+      }
     },
     "SITE18": {
       "criterion": "Compare the release with issuer registers. Report available, missing, restricted, duplicate and verified counts per jurisdiction and content type.",
