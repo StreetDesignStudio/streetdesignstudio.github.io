@@ -208,6 +208,11 @@ try{
   const speedTable=drawings.locator('[data-schedule]');
   await speedTable.locator('summary').click();
   assert.deepEqual(await speedTable.locator('td').allTextContents(),["30","36","1/2","3/4","4","5E","3","12E","1 7/8","36","48","5/8","7/8","6","6E","5","14E","2 1/4","48","60","3/4","1 1/4","8","8E","6","16E","3"]);
+  await drawings.locator('[data-code]').fill('R3-6L');
+  assert.match(await resultText(),/turn arrows/);
+  assert.match(await drawings.locator('[data-schedule] summary').innerText(),/M 55-05 · p[.] 352/);
+  await drawings.locator('[data-schedule] summary').click();
+  assert.deepEqual(await drawings.locator('[data-schedule] td').allTextContents(),["30","36","1/2","3/4","3 7/8","3 1/2","14 1/4","16 3/8","8 7/8","11 1/4","1 7/8","5 5/8","14 1/2"]);
   await drawings.locator('[data-code]').fill('R1-1-UNKNOWN');
   assert.equal(await resultText(),'');
   assert(await drawings.locator('[data-save]').isDisabled());
@@ -311,6 +316,10 @@ try{
       await drawings.locator('[data-code]').fill('FTP-005A-25');
       assert.match(await resultText(),/Standard Safety Belt/);
       assert.match(await resultText(),/36x48/);
+      const paths=drawings.locator('[data-package-paths]');
+      await paths.locator('summary').click();
+      assert.ok((await paths.innerText()).includes('Limited Access (36&#x22;x48&#x22;)/Standard Safety Belt - FTP-005A-25-pdf.pdf'));
+      assert.ok((await paths.innerText()).includes('Non-limited Access (24&#x22;x30&#x22;)/Standard Safety Belt-FTP-005-25-pdf.pdf'));
       await drawings.locator('[data-code]').fill('FTP-615A-25');
       assert.match(await resultText(),/Identical DXF bytes/);
       await drawings.locator('[data-code]').fill('R10-15a');
@@ -319,6 +328,10 @@ try{
       const packages=JSON.parse(readFileSync('public/js/florida-sign-packages.json','utf8'));
       const files=packages.flatMap(row=>row[4].dxfs);
       assert.equal(packages.length,50);
+      const members=packages.flatMap(row=>row[4].members);
+      assert.equal(members.length,308);
+      assert.equal(members.filter(p=>/\.pdf$/i.test(p)).length,77);
+      for(const row of packages)assert.ok(row[4].members.some(p=>/\.pdf$/i.test(p)));
       assert.equal(files.length,77);
       assert.equal(new Set(files.map(x=>x.sha256)).size,75);
       for(const file of files){
@@ -937,6 +950,21 @@ try{
       assert.equal(await project.locator('#books a[href*="2019-m-standards-originals"]').count(),bid.endsWith('31')?1:0);
     }
   }
+  await project.goto('https://sds.test/engineering/?check=CO03');
+  await project.locator('#listBid').waitFor();
+  await project.fill('#dq','M standard plans list');
+  assert.equal(await project.locator('#pick0 option').count(),8);
+  for(const [day,year] of [['2026-08-31','2019'],['2026-09-01','2026']]){
+    await project.fill('#listBid',day);
+    const choices=await project.locator('#pick0 option').allTextContents();
+    assert.equal(choices.length,4);
+    assert.ok(choices.every(s=>s.includes(year+' M standard plans list')));
+    await project.fill('#dq','2.04b');
+    assert.equal(await project.locator('#sheet0 a[href*="/media/13467/"]').count(),1);
+    await project.fill('#dq','M standard plans list');
+  }
+  await project.fill('#listBid','');
+  assert.equal(await project.locator('#pick0 option').count(),8);
   await project.goto('https://sds.test/engineering/?check=CO02&issuer=Denver%20DOTI&date=2026-01-18');
   await project.fill('#bid','2026-09-01');
   assert.doesNotMatch(await project.innerText('#manual'),/M book/);

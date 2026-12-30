@@ -858,8 +858,8 @@
         "state": "Pending original and native verification"
       },
       "dimensionReview": {
-        "sheets": 65,
-        "rows": 93,
+        "sheets": 66,
+        "rows": 94,
         "source": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/sign-fabrication-manual",
         "hold": "R2-1 speed variants require independent native lettering and panel review.",
         "speedCheck": {
@@ -913,7 +913,36 @@
             ]
           ]
         },
-        "scope": "65 source pages with 93 rows, counted once per page. OM4 shares one page among three entries."
+        "scope": "66 source pages with 94 rows, counted once per page. OM4 shares one page among three entries.",
+        "turnArrows": {
+          "codes": [
+            "R3-6L",
+            "R3-6R"
+          ],
+          "manual": 352,
+          "chapter": 24,
+          "units": "inches",
+          "sharedTable": [
+            "ABCDEFGHJKLMN",
+            [
+              [
+                "30",
+                "36",
+                "1/2",
+                "3/4",
+                "3 7/8",
+                "3 1/2",
+                "14 1/4",
+                "16 3/8",
+                "8 7/8",
+                "11 1/4",
+                "1 7/8",
+                "5 5/8",
+                "14 1/2"
+              ]
+            ]
+          ]
+        }
       }
     },
     "WA05": {
@@ -1031,7 +1060,13 @@
     },
     "CO03": {
       "criterion": "Test both bid dates and Boulder 2.04b.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "sheetReview": {
+        "city": "https://bouldercolorado.gov/media/13467/download?inline=#page=1",
+        "index": "https://bouldercolorado.gov/chapter-11-technical-drawings",
+        "state": "https://www.codot.gov/business/designsupport/mstandards/m-standards-plans-and-details",
+        "review": "Compared Chapter 11, the original cross sections and eight plan-list links. August 31 and September 1, 2026 tested independently. Native file measurement remains separate under CO06."
+      }
     },
     "CO04": {
       "criterion": "Trace one S drawing to the state supplement and a DOTI example. Hold missing variants.",
@@ -1135,7 +1170,11 @@
         "graphics": 90423,
         "held": 77,
         "index": "public/js/florida-sign-packages.json",
-        "review": "Distinguish FDOT regulatory ZIP files from sign shop commodities. FTP-037-25 is listed in two packages. No equivalence, release or rights approval."
+        "review": "Distinguish FDOT regulatory ZIP files from sign shop commodities. FTP-037-25 is listed in two packages. No equivalence, release or rights approval.",
+        "members": 308,
+        "pdfMembers": 77,
+        "memberCheck": "pipeline/fdot_review.py",
+        "remaining": "Review each PDF against the current listing and resolve code and folder conflicts before assigning sizes or use."
       },
       "projectReview": {
         "proof": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/52679368512/job/163029470109",

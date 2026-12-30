@@ -28,6 +28,11 @@ def verify_washington():
                 page = pdf[offset+index-1]
                 text = page.get_text()
                 print('WA_SHEET', offset+index, ' '.join(text.split())[:430])
+                if index == 24:
+                    flat = ' '.join(text.split())
+                    assert 'A B C D E 30 36 1/2 3/4 3 7/8 DIMENSIONS (INCHES)' in flat
+                    assert 'F G H J K L M N 3 1/2 14 1/4 16 3/8 8 7/8 11 1/4 1 7/8 5 5/8 14 1/2' in flat
+                    assert 'SEE STANDARD HIGHWAY SIGN MANUAL FOR ARROW DETAILS' in flat
                 if index == 12:
                     # The 30 × 36 row is stored in reverse order in both PDFs.
                     # Reconstruct by column position, allowing for stacked fractions.
@@ -86,6 +91,10 @@ def collect_tables(pdf):
                     continue
                 rows.append(values)
             if rows:
+                # Keep source text with every candidate. Some pages share several
+                # legends or measurements, and some have secondary tables.
+                content = ' '.join(page.get_text().split())
+                print('WA_TABLE_CONTEXT',json.dumps([number,content[:1100]], ensure_ascii=True))
                 print('WA_TABLE_SCAN',json.dumps([number,letters,rows],separators=(',',':')))
                 n+=1
     print('WA_TABLES_FOR_REVIEW', n)
