@@ -32,7 +32,7 @@ try{
   await page.route('**/*',route=>{
     if(route.request().url()===dictionary)return ddot(route);
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -289,6 +289,32 @@ try{
       await drawings.locator('[data-code]').fill('18-2100');
       assert.match(await resultText(),/18 DCMR §2100/);
       assert.equal(await drawings.locator('[data-list] a[href*="SectionNumber=18-2100"]').count(),1);
+      await drawings.locator('[data-code]').fill('');
+    }
+    if(area==='UT'){
+      const utah=JSON.parse(readFileSync('public/js/utah-sign-sheets.json','utf8'));
+      assert.equal(utah.rows.length,555);
+      assert.equal(new Set(utah.rows.map(r=>r[0])).size,552);
+      assert.equal(utah.rows.filter(r=>r[4]!==r[6]).length,34);
+      assert.equal(utah.rows.filter(r=>r[7]==='pdf').length,2);
+      assert.equal(utah.rows.filter(r=>!r[8]).length,41);
+      for(const [i,r] of utah.rows.entries()){
+        assert.equal(r[3],i+33);
+        assert(r[2]>=5&&r[2]<=18&&r[5]>=19&&r[5]<=32);
+        for(const a of r.slice(9,13))assert(a.every(n=>Number.isFinite(n)&&n>=0));
+      }
+      await drawings.locator('[data-code]').fill('DS2-3a');
+      assert.match(await resultText(),/radius 6 in/);
+      assert.match(await resultText(),/Index dates differ/);
+      assert.match(await resultText(),/Series labels E Mod/);
+      await drawings.locator('[data-code]').fill('MS1-5-12b');
+      assert.match(await resultText(),/Verify the code visually/);
+      assert.equal(await drawings.locator('[data-list] a[href$="#page=322"]').count(),1);
+      await drawings.locator('[data-code]').fill('WS27-1a1');
+      assert.match(await resultText(),/No SGN assumed/);
+      await drawings.locator('[data-code]').fill('WS29-1');
+      assert.match(await resultText(),/across sides 48 in/);
+      assert.match(await resultText(),/587 of 587/);
       await drawings.locator('[data-code]').fill('');
     }
     if(area==='UT'||area==='FL'){

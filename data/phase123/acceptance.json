@@ -184,12 +184,12 @@
             }
           },
           "UT": {
-            "rows": 42,
-            "primaryUrls": 13,
+            "rows": 597,
+            "primaryUrls": 568,
             "missing": 0,
-            "warnings": 0,
+            "warnings": 555,
             "plans": 0,
-            "signs": 0,
+            "signs": 555,
             "query": "bus stops",
             "matches": 1,
             "first": {
@@ -1063,6 +1063,20 @@
         "sample": "DS10-6",
         "url": "https://streetdesignstudio.github.io/engineering/?check=UT04",
         "state": "Pending original and native verification"
+      },
+      "supplement": {
+        "source": "https://connect.udot.utah.gov/docs/utah-standard-highway-signs-supplement/",
+        "document": "https://drive.google.com/file/d/1Ihdf08aQYNCpvmJ05hPJ1Rj-9wo5JHaQ/view?usp=sharing",
+        "edition": "2013-11-19",
+        "index": "public/js/utah-sign-sheets.json",
+        "pages": 587,
+        "drawingPages": 555,
+        "distinctListedCodes": 552,
+        "codeTextMatches": 514,
+        "sequenceOnly": 41,
+        "listingDateDifferences": 34,
+        "nonSgnExtensions": 2,
+        "remaining": "Verify applicability, current replacements, symbols, sizes, series and artwork on each sheet. No archive file or geometry match inferred."
       }
     },
     "UT05": {
