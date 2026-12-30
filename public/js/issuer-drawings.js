@@ -1177,7 +1177,9 @@
       const ambiguous=r.code==='R1-6';
       const name=ambiguous?'Pedestrian crossing · conflicting notation':dcNames[r.code];
       if(!name)return r;
-      return {...r,code:ambiguous?'R1-6(a)1':r.code,title:name+' · '+r.title,
+      const page=Number(r.detail.match(/^Printed p\. (\d+) /)?.[1]);
+      if(!page||r.url!=='https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/Traffic%20Calming%20Petition_New%20Version%20.pdf')throw Error('Check DDOT historical citation');
+      return {...r,page,url:r.url+'#page='+page,code:ambiguous?'R1-6(a)1':r.code,title:name+' · '+r.title,
         warning:ambiguous?'Also printed R1-6a(1). Confirm the intended variant.':'Historical example. Check current DDOT requirements.'};
     });
     return rows.concat({

@@ -202,7 +202,7 @@
           },
           "DC": {
             "rows": 42,
-            "primaryUrls": 15,
+            "primaryUrls": 25,
             "missing": 0,
             "warnings": 30,
             "plans": 1,
@@ -1184,7 +1184,7 @@
       },
       "sourceReview": {
         "operator": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=28",
-        "regulatory": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/Traffic%20Calming%20Petition_New%20Version%20.pdf",
+        "regulatory": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/Traffic%20Calming%20Petition_New%20Version%20.pdf#page=8",
         "scope": "Historical identification only. Verify current operator design, DDOT specifications, rights and native files."
       }
     },

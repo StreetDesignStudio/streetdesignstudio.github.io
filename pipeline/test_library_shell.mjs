@@ -791,6 +791,7 @@ try{
   await project.click('#resolveIssuer');
   const district=project.locator('#issuerMatches');
   await district.locator('a[href$="#page=28"]').first().waitFor();
+  for(const p of [8,14])assert.equal(await district.locator('a[href$="#page='+p+'"]').count(),1);
   assert.match(await district.innerText(),/Regulatory STOP/);
   assert.match(await district.innerText(),/Figure 3-1/);
   await project.fill('#plan','Metrobus flag');

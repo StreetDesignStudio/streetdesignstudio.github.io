@@ -2,13 +2,13 @@
   {
     "path": "engineering/index.html",
     "before": "/js/issuer-drawings.js?v=2437f4958a32",
-    "after": "/js/issuer-drawings.js?v=4a3ed0dd618d",
+    "after": "/js/issuer-drawings.js?v=b9bba1eb42fa",
     "expectedCount": 1
   },
   {
     "path": "engineering/index.html",
     "before": "  if(s==='TX')note({heightIn",
-    "after": "  if(s==='DC'){\n   const [stop]=await window.SDSIssuerLookup(s,['R1-1'],library);\n   const flag=issuer.matches[0],reg=stop.matches.find(r=>r.detail?.startsWith('Printed p. 8'));\n   ok(issuer.matches.length===1&&flag.agency==='WMATA'&&flag.category==='Operator guidance'&&\n      flag.source==='https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=28'&&flag.detail.includes('Figure 3-1')&&!flag.code,'Check the operator flag');\n   ok(reg?.agency==='DDOT'&&reg.code==='R1-1'&&reg.title.startsWith('Regulatory STOP')&&\n      reg.source.split('#')[0]==='https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/Traffic%20Calming%20Petition_New%20Version%20.pdf'&&reg.edition.includes('2012')&&\n      stop.matches.every(r=>r.agency==='DDOT')&&!issuer.exportApproved&&!stop.exportApproved,'Check District STOP and holds');\n   note({operator:flag,regulatory:reg,artworkApproved:false});\n   accept('WMATA Figure 3-1 identifies transit service at shared stops. DDOT printed p. 8 identifies R1-1 as regulatory STOP for traffic. Historical identification only. Current designs and CAD remain held.');\n  }\n  if(s==='TX')note({heightIn",
+    "after": "  if(s==='DC'){\n   const [stop]=await window.SDSIssuerLookup(s,['R1-1'],library);\n   const flag=issuer.matches[0],reg=stop.matches.find(r=>r.detail?.startsWith('Printed p. 8'));\n   ok(issuer.matches.length===1&&flag.agency==='WMATA'&&flag.category==='Operator guidance'&&\n      flag.source==='https://www.wmata.com/content/dam/wmata-com/migrated-assets/initiatives/plans/upload/wmata-guidelines-design-and-placement-of-transit-stops.pdf#page=28'&&flag.detail.includes('Figure 3-1')&&!flag.code,'Check the operator flag');\n   ok(reg?.agency==='DDOT'&&reg.code==='R1-1'&&reg.title.startsWith('Regulatory STOP')&&\n      reg.page===8&&reg.source==='https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/Traffic%20Calming%20Petition_New%20Version%20.pdf#page=8'&&reg.edition.includes('2012')&&\n      stop.matches.every(r=>r.agency==='DDOT')&&!issuer.exportApproved&&!stop.exportApproved,'Check District STOP and holds');\n   note({operator:flag,regulatory:reg,artworkApproved:false});\n   accept('WMATA Figure 3-1 identifies transit service at shared stops. DDOT printed p. 8 identifies R1-1 as regulatory STOP for traffic. Historical identification only. Current designs and CAD remain held.');\n  }\n  if(s==='TX')note({heightIn",
     "expectedCount": 1
   },
   {
