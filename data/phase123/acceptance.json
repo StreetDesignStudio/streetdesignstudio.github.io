@@ -803,10 +803,16 @@
         "sheets": {
           "source": "pipeline/marker_sheets.py",
           "trial": {
-            "txdot": 2,
-            "fhwa": 12
+            "txdot": 8,
+            "fhwa": 14
           },
-          "review": "Quarantined comparison sheets only. Each placement must match a single geometry after reversing translation. Verify original and second save in both decoders. No INSERTs or labels. Independent native plots, issuer checks and rights required."
+          "review": "Quarantined comparison sheets only. Each placement must match a single geometry after reversing translation. Verify original and second save in both decoders. No INSERTs or labels. Independent native plots, issuer checks and rights required.",
+          "distinctTrials": 14,
+          "graphics": {
+            "txdot": 94,
+            "fhwa": 178
+          },
+          "sharedCandidates": 8
         }
       },
       "planImport": {
@@ -2062,12 +2068,13 @@
         "federalSheets": 10,
         "approvedAliases": 0,
         "trial": "pipeline/marker_color_review.py",
-        "review": "Keep the two hands and orientations distinct. Duplicate geometry requires a measured comparison. Both decoders must inspect every saved version. Native and rights review pending.",
+        "review": "Compare eight nominal panels against independent schedules. Inspect two rotations separately. Keep stripe widths and hand distinct. Original and second save in both decoders. Native plots, issuer confirmation and rights pending.",
         "additionalSheets": [
           "10-6",
           "10-7",
           "10-8"
-        ]
+        ],
+        "crosswalk": "pipeline/marker_crosswalk.py"
       },
       "sheetReview": {
         "issuer": "TxDOT SHSD September 2026",

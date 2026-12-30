@@ -227,6 +227,8 @@ def compare_stripes():
         assert hashlib.sha256(data).hexdigest() == (guide['sha'] if book else index['books']['3']['sha'])
         print('OM3_SOURCE', book, len(data), hashlib.sha256(data).hexdigest())
         with pymupdf.open(stream=data, filetype='pdf') as pdf:
+            from marker_crosswalk import federal_source
+            federal_source(pdf, book)
             for delta, hand in enumerate('RCL'):
                 number = (173 if book else 404) + delta
                 page = pdf[number-1]
@@ -334,6 +336,8 @@ def measure_source():
                         assert 'REFLECTORS - '+hue+' BACKGROUND - '+hue in legend
                         assert 'REFLECTORS - '+hue+' BACKGROUND - BLACK' in legend
                         assert 'SIGN PANEL - '+hue in legend
+                    from marker_crosswalk import texas_source
+                    texas_source(sheet, i+1)
                     print('TX_MARKER_LABELS', i+1, legend[:510])
                 if i in (5, 6):
                     stripe_corners(sheet, i+1)
@@ -365,5 +369,6 @@ def measure_source():
                     print('TX_NON_SCALE', i+1, 'illustrated radius/side', r/(sum(segments)/4+2*r),
                           'dimensioned radius/side', 1.5/18, 'hold for native overlay')
                 print('TX_SOURCE_PAGE', i+1, labels[:12], panels[:12])
+        return source_hash
     except (OSError, RuntimeError, ValueError) as exc:
         print('TX_SOURCE_HELD', type(exc).__name__)

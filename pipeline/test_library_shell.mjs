@@ -700,6 +700,29 @@ try{
   assert.equal(await importer.locator('input:checked').count(),0);
   assert(await importer.locator('[data-key="R1-1"] input').isDisabled());
   assert.equal(await importer.locator('.si-local').count(),0);
+  await areaPick.selectOption('TX');
+  await importer.locator('textarea').fill('OM2-1H 12x6\nOM3-C 6x18\nOM1-1 18x18');
+  await importer.getByText('Check pasted codes',{exact:true}).click();
+  const horizontal=importer.locator('[data-code="OM2-1H"]');
+  await horizontal.locator('summary').filter({hasText:'Compare source pages'}).click({timeout:12000});
+  assert.match(await horizontal.innerText(),/0.75 in clear spacing/);
+  assert.equal(await horizontal.locator('a[href$="section10.pdf#page=5"]').count(),1);
+  assert.equal(await horizontal.locator('a[href$="#page=401"]').count(),1);
+  assert.equal(await horizontal.locator('a[href$="#page=400"]').count(),0);
+  assert.equal(await horizontal.locator('a[href$="#page=170"]').count(),1);
+  assert.match(await importer.locator('[data-code="OM1-1"]').innerText(),/Nine 3 in reflectors/);
+  const striped=importer.locator('[data-code="OM3-C"]');
+  assert.match(await striped.innerText(),/Texas stripes are 2 in wide/);
+  assert.match(await striped.innerText(),/Texas stripes are 4 in wide/);
+  assert.equal(await striped.locator('input:checked').count(),0);
+  for(const width of [360,1440]){
+    await page.setViewportSize({width,height:900});
+    assert(await importer.evaluate(n=>n.scrollWidth<=n.clientWidth+2),'compare width '+width);
+  }
+  await areaPick.selectOption('AZ');
+  await importer.locator('[data-code="OM2-1H"]').waitFor({state:'attached'});
+  assert.equal(await importer.locator('a[href*="txdot.gov"]').count(),0);
+  console.log('PLAN_MARKER_COMPARE', 'horizontal, size conflict and area reset');
   await page.evaluate(()=>localStorage.removeItem('sds-issuer-schedule-v1'));
   console.log('PASS pasted plan sheets, exact issuer dimensions, quantity, multiple choices, speed and modification holds, context switch and mobile.');
   // Home: libraries, then states with equal cards, then the same tools as the menu.

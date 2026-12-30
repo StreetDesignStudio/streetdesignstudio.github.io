@@ -8,11 +8,10 @@ PITCH = (32, 44)
 
 
 def groups(designs):
-    from marker_review import PANELS
-    tx = [code for sheet, _, code, *_ in PANELS if sheet.startswith('10-')]
-    federal = [code for code in designs if code not in tx]
-    assert set(tx) == {'OM1-3', 'OM4-3'} and len(federal) == 12
-    return {'tx-markers': tx, 'fhwa-markers': federal}
+    from marker_crosswalk import compare
+    tx = list(compare(designs))
+    assert len(tx) == 8 and len(designs) == 14
+    return {'tx-markers': tx, 'fhwa-markers': list(designs)}
 
 
 def assemble(root, designs):
@@ -51,7 +50,7 @@ def assemble(root, designs):
                     black.append('1')
                 else:
                     black.append('0')
-        assert len(black) == (4 if name == 'tx-markers' else 174)
+        assert len(black) == (94 if name == 'tx-markers' else 178)
         sheet.saveas(root/(name+'.dxf'))
         (root/(name+'.colors')).write_text(''.join(black), encoding='ascii')
         result[name] = placements
@@ -142,20 +141,22 @@ def verify(root, layouts, evidence, page, decode, screen):
 def attach(root, out, manifest, masters):
     """Bind sheet positions to the decoded face and single-file digest, outside the artwork."""
     assert set(masters) == {'tx-markers', 'fhwa-markers'}
-    assigned = set()
+    assigned = {}
     manifest['reviewSheets'] = {}
     for name, rows in masters.items():
         assert len(rows) == 4
         assert {(r['stage'],r['engine']) for r in rows} == {
             (s,e) for s in (name,name+'-saved') for e in ('ACadSharp','SDS')}
         assert all(r['placements'] == rows[0]['placements'] for r in rows)
+        assigned[name] = set()
         parts = []
         for p in rows[0]['placements']:
-            assert p['face'] not in assigned
-            assigned.add(p['face'])
+            assert p['face'] not in assigned[name]
+            assigned[name].add(p['face'])
             face = manifest['faces'][p['face']]
-            assert face['source'] == ('TxDOT' if name == 'tx-markers' else 'FHWA')
-            parts.append(dict(**p, singleSha256=face['sha256']))
+            issuer = 'txdot' if name == 'tx-markers' else 'federal'
+            assert issuer in face['citations']
+            parts.append(dict(**p, singleSha256=face['sha256'], citation=face['citations'][issuer]))
         raw = (root/(name+'.dwg')).read_bytes()
         digest = sha256(raw).hexdigest()
         assert all(r['screen'][1] == digest for r in rows if r['stage'] == name)
@@ -164,5 +165,8 @@ def attach(root, out, manifest, masters):
         assert sha256(path.read_bytes()).hexdigest() == digest
         manifest['reviewSheets'][name] = dict(file=path.name, sha256=digest, placements=parts,
             checks=rows, units='in', base=[0,0,0], nativeVerified=False, redistribution=False)
-    assert assigned == set(manifest['faces'])
-    print('MARKER_SHEETS', len(masters), len(assigned), '8 inspections, QUARANTINE')
+    assert assigned['fhwa-markers'] == set(manifest['faces'])
+    assert assigned['tx-markers'] == {k for k,v in manifest['faces'].items() if v.get('comparison')}
+    assert len(assigned['tx-markers']) == 8
+    print('MARKER_SHEETS', len(masters), len(manifest['faces']), '8 inspections, QUARANTINE')
+    print('MARKER_REUSE', 22, 'placements', 14, 'files', 8, 'shared candidates', 0, 'approved')

@@ -1955,7 +1955,7 @@
           warning:stripe?(r.sheet==='10-4'?'Texas stripes are 2 in wide. FHWA specifies 1.601 in. ':'Texas stripes are 4 in wide. FHWA specifies 3.202 in. ')+(r.sheet==='10-4'?
             'Texas prints 1.5 in. The illustrated corner scales to about 0.75 in and FHWA lists 1 in. Hold for issuer confirmation.':
             'Texas and FHWA list 1.5 in corners. Verify stripe positions and hand separately.')+' No approved CAD alias.':
-          'Drawings may not be to scale. Do not photocopy for manufacturing.'+(pair?' Compare the federal drawing separately. No approved CAD alias.':'')};
+          'Drawings may not be to scale. Do not photocopy for manufacturing.'+(pair?' Nominal dimensions under review. No approved CAD alias.':'')};
       });
       for(const r of panels)if(r.markerDimensions)r.detail+=' '+r.markerDimensions;
       return local.concat(panels,texas.rows.filter(r=>!r[2].startsWith('10-')).map(([code,title,sheet])=>{
@@ -2998,7 +2998,7 @@
         if(!index.has(c))index.set(c,[]);
         index.get(c).push({agency:r.agency,code:r.code,title:r.title,category:r.category,
           drawingDate:r.drawingDate,panelScaleApprox:r.panelScaleApprox,changeDate:r.changeDate,previousCode:r.previousCode,superseded:r.superseded,sheet:r.sheet,commodity:r.commodity,page:r.page,edition:r.edition,detail:r.detail,sizes:r.sizes,heldSizes:r.heldSizes,schedule:r.schedule,
-          noQuantity:r.noQuantity,comparison:r.comparison,archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,sourceConflict:r.sourceConflict,legendConflict:r.legendConflict,schoolIndex:r.schoolIndex,schoolSection:r.schoolSection,schoolFigure:r.schoolFigure,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
+          noQuantity:r.noQuantity,comparison:r.comparison,sourceLinks:r.sourceLinks,archive:r.archive,callouts:r.callouts,listing:r.listing,source:r.url,manual:r.manual,sourceConflict:r.sourceConflict,legendConflict:r.legendConflict,schoolIndex:r.schoolIndex,schoolSection:r.schoolSection,schoolFigure:r.schoolFigure,chapter:r.chapter,original:r.cadSource||r.packageUrl,warning:r.warning||r.referenceHold||r.contextNote||window.SDSIssuerHold(area,c)});
       }
     }
     const offline=area==='DC'&&!records.some(r=>r.liveOnly);

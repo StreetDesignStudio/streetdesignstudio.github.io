@@ -1071,8 +1071,6 @@ def run(base, chrome, check_every_geometry=False):
                         verify_taper_pages()
                         from wsdot_plan_review import verify_wsdot_plans
                         verify_wsdot_plans()
-                        from marker_review import compare_stripes
-                        compare_stripes()
                         from tempe_review import review_tempe
                         review_tempe(page, decode_dwg, screen_entities)
                         from marker_color_review import compare
@@ -1091,7 +1089,8 @@ def run(base, chrome, check_every_geometry=False):
                     check_bicycle_guide(browser)
                     check_dc_dictionary(page)
                     review_itd()
-                    measure_source()
+                    if os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
+                        measure_source()
                     review(page, decode_dwg, screen_entities)
                     engineering_review(browser, base)
                 all_geometry(page)

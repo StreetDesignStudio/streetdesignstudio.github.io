@@ -63,7 +63,9 @@ def compare(page, decode, screen, destination=None):
     from marker_handoff import face_signature, prepare
     import ezdxf
     import traceback
-    from marker_review import PANELS, inspect, check_turned
+    from marker_review import PANELS, inspect, check_turned, compare_stripes, measure_source
+    compare_stripes()
+    assert measure_source(), "TxDOT publication required before comparison"
     designs = {code: design for _, _, code, *design in PANELS}
     assert len(designs) == len(PANELS) == 8
     assert len(set(map(tuple, designs.values()))) == 8
@@ -79,8 +81,7 @@ def compare(page, decode, screen, destination=None):
             layouts = make_files(root, designs)
             assert layouts, 'AC1018 writer failed'
         except URLError as error:
-            print('AC1018_HELD writer package unavailable', type(error).__name__)
-            return
+            raise RuntimeError('AC1018 writer package unavailable') from error
         for code, design in designs.items():
             for stage in [code, code+'-saved']:
                 raw = (root/(stage+'.dwg')).read_bytes()

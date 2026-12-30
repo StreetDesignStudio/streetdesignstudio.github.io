@@ -118,6 +118,18 @@ function init(root) {
               if(source.tagName==='A'){source.href=match.source;source.target='_blank';source.rel='noopener noreferrer'}
               card.append(source);
               if(match.sizes?.length)card.append(make('small','Listed sizes in inches · '+match.sizes.join(', ')));
+              if(match.detail)card.append(make('small',match.detail));
+              const links=(match.sourceLinks||match.comparison||[]).filter(l=>/^https:\/\//.test(l.url)&&l.url!==match.source);
+              if(links.length){
+                const panel=make('details');
+                panel.append(make('summary','Compare source pages'));
+                for(const ref of links){
+                  const a=make('a',ref.label);
+                  a.href=ref.url;a.target='_blank';a.rel='noopener noreferrer';
+                  const line=make('div');line.append(a);panel.append(line);
+                }
+                card.append(panel);
+              }
               if(match.warning)card.append(make('small',match.warning));
               controls(card,r,match);item.append(card);
             }

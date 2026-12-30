@@ -45,15 +45,22 @@ decoders cannot approve a sign or establish redistribution rights.
 ## Geometry-only comparison sheets
 
 Inspect both sheets separately from all 14 single drawings. The Texas sheet
-contains the two TxDOT trials. The federal sheet contains the twelve FHWA
-trials. This grouping tracks each trial source and confers no approval for
-another jurisdiction. No collection is complete. On the sheets every contour
+contains eight designs from SHSD 10-1, 10-2 and 10-5. Compare the six
+diamonds and two vertical panels with the same eight single-file hashes
+on the federal sheet. Check the horizontal 12 × 6 alternatives separately
+using the recorded quarter turns. The federal sheet also contains six
+striped designs. Never use those for Texas. Both Texas stripe widths
+differ and the off-roadway corner requires issuer clarification.
+
+The comparison records describe nominal dimensions and color categories.
+Verify reflector size, layout, clearances, corner geometry, material and
+visibility against each original. Reject a shared design on any difference. No collection is complete. On the sheets every contour
 is present once per face, translated in inch units without INSERTs or text.
 HOLD.json records the placement center, first graphic (zero based), graphic
 count, geometry digest and the single-file hash. Keep this map outside the DWG.
 
 Confirm two structural spaces, no other definitions and an empty paper space.
-Expect 4 graphics on tx-markers and 174 on fhwa-markers. Check every panel
+Expect 94 graphics on tx-markers and 178 on fhwa-markers. Check every panel
 against its individual plot after subtracting its listed placement. Inspect
 the full sheet for overlap, clipping, draw order, true colors, output scale
 and any extra content. Record native evidence for each sheet as a separate
