@@ -1059,7 +1059,7 @@
       detail:'Two separate 72x30 in panels · R70A(CA) TRUCKS and R70B(CA) OK · 12 in series D · black nonreflective legend on retroreflective white.'};
     return row;
   }
-  async function sheets(area){
+  async function sheets(area,includePlans=false){
     const files=Object.keys(pins).filter(n=>pins[n][1].includes(area));
     if(!files.length){
       const {sheets,texas,moas,itd}=await read('issuer-sheets.json');
@@ -1106,7 +1106,7 @@
       }
     }
     const flag=area==='CA'?await window.SDSSignHolds():null;
-    return rows.map(r=>flag&&r.cad?.sds?{...r,companionFlags:flag(r.cad)||null}:r).filter(r=>r.cad||['Sign drawing','CAD template','CAD archive'].includes(r.category)).map(signDetail);
+    return rows.map(r=>flag&&r.cad?.sds?{...r,companionFlags:flag(r.cad)||null}:r).filter(r=>includePlans||r.cad||['Sign drawing','CAD template','CAD archive'].includes(r.category)).map(signDetail);
   }
   const adoption={
   "CA": [
@@ -1762,6 +1762,102 @@
       return {line:i+1,area,input,matches,adoption:records[0],disposition:matches.length?'Check issuer drawing and variant':'Unresolved',
         exportApproved:false};
     }).filter(r=>r.input);
+  };
+  // Index publication rows, including sheets without a CAD companion.
+  const detailSets=new Map();
+  const fold=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/[^a-z0-9]+/g,' ').trim();
+  const compact=value=>fold(value).replaceAll(' ','');
+  const expand=value=>value.replace(/\b(?:kerb|curbs)\b/g,'curb')
+    .replace(/\bcurb cuts?\b/g,'curb ramp').replace(/\b(?:bikes?|bicycles?)\b/g,'bike')
+    .replace(/\b(?:rain gardens?|bioretention|bioswales?)\b/g,'bioretention')
+    .replace(/\b(?:rrfb|rectangular rapid flash(?:ing)? beacons?)\b/g,'rrfb')
+    .replace(/\b(?:pedestrian crossings?|cross walks?|crosswalks?)\b/g,'crosswalk')
+    .replace(/\b(?:bus stops?|transit stops?)\b/g,'bus stop')
+    .replace(/\b(?:striping|pavement markings?|road markings?)\b/g,'striping')
+    .replace(/\b(ramp|signal|lane|stop|beacon|sign|driveway|sidewalk|bollard|inlet|island|barrier|marking)s\b/g,'$1');
+  function detailEntry(area,r,names){
+    // Describe the exact indexed document. Do not transfer applicability to another edition.
+    const description=area==='FL'&&/522-002\.pdf/i.test(r.url)?'Curb ramps and detectable warnings. See 522-001 for sidewalks.':
+      area==='FL'&&/522-001\.pdf/i.test(r.url)?'Sidewalk construction. See 522-002 for curb ramps and detectable warnings.':
+      area==='FL'&&/700-010\.pdf/i.test(r.url)?'Single-column sign supports. For sign face dimensions, check the applicable sign drawing.':
+      area==='UT'&&r.title.includes('UTA BUS-01')?'Bus stop detail for off-street stations or turnouts.':
+      area==='WA'&&r.agency==='City of Seattle'&&r.code==='525'?'RRFB assembly for a pedestrian crossing. Opens the standard plan on PDF page 259.':
+      area==='OR'&&r.agency==='PBOT'&&r.code==='P-548'?'Portland corner curb ramp layout. See the separate drawing report for design context.':'';
+    if(description)r={...r,detail:[description,r.detail].filter(Boolean).join(' ')};
+    const title=fold(r.title),agency=fold(r.agency),codes=[...sheetCodes(r),r.commodity,r.previousCode].filter(Boolean);
+    const codeKeys=codes.map(compact);
+    const context=[area,names[area],r.category,r.edition,r.sheet,description?description.split(".")[0]:r.detail,r.format,r.page,
+      ...r.keywords||[],...r.sizes||[],...r.members?.map(m=>m.code)||[]].filter(Boolean);
+    const raw=fold([r.title,r.agency,...codes,...context].join(' '));
+    const terms=new Set((raw+' '+expand(raw)+' '+codeKeys.join(' ')).split(' '));
+    const caution=r.warning||r.referenceHold||r.contextNote||r.status||
+      (r.category==='Revision history'?'Historical record. Check the current drawing.':'');
+    const url=r.pdf||r.url;
+    const source=/\.(?:dwg|dgn|sgn|dxf|zip)(?:[?#]|$)/i.test(url)?r.sourceUrl:url;
+    const direct=source&&/^(?:https:\/\/|\/(?!\/))/i.test(source)?source:null;
+    const inactive=!!r.superseded||r.category==='Revision history'||/historical|superseded|expired|discontinued/i.test([r.edition,caution,r.detail].join(' '));
+    return {r,area,title,agency,codes,codeKeys,terms,raw,source:direct,warning:caution,inactive};
+  }
+  function detailMatches(records,value){
+    const raw=fold(value),key=compact(value);
+    if(!key)return [];
+    const words=expand(raw).split(' ').filter(w=>!['the','a','for','of','in','and','detail','details','drawing','drawings','sheet','standard','plan'].includes(w));
+    const query=words.length?words:raw.split(' ');
+    const number=String(value).toLowerCase().match(/(?:^|\s)([a-z]{1,5}\d{0,3}[-–]\d+[a-z0-9]*(?:\([a-z0-9]+\))?)(?=\s|$)/i);
+    const requested=number?compact(number[1]):'';
+    const unique=new Set(),hits=[];
+    for(const row of records){
+      const {r,area,terms,agency,title,codeKeys}=row;
+      const exact=codeKeys.includes(key);
+      const same=requested&&codeKeys.includes(requested);
+      if(requested&&!same&&codeKeys.length)continue;
+      let score=exact?1000:same?400:0;
+      if((same||exact)&&codeKeys.length===1)score+=80;
+      if(!exact){
+        let match=true;
+        for(const word of query){
+          if(terms.has(word))score+=10;
+          else if(word.length>=3&&!/\d/.test(word)&&row.raw.includes(word))score+=1;
+          else{match=false;break}
+          if(title.includes(word))score+=8;
+          if(agency.includes(word))score+=5;
+        }
+        if(!match)continue;
+      }
+      if(title===raw)score+=260;
+      if(title.includes(raw)||expand(title).includes(query.join(' ')))score+=40;
+      if(title.includes('curb ramp')&&query.includes('ramp')&&title.length<32)score+=8;
+      if(r.category==='Standard plan'||r.category==='Sign drawing')score+=12;
+      if(row.inactive)score-=100;
+      if(r.category==='Reference'||r.category==='Provision')score-=25;
+      if(!row.source)score-=15;
+      const id=[area,r.agency,r.code,r.title,r.edition,row.source,r.sheet,r.commodity].join('|');
+      if(unique.has(id))continue;
+      unique.add(id);
+      hits.push({row,score});
+    }
+    return hits.sort((a,b)=>b.score-a.score||a.row.title.localeCompare(b.row.title)||a.row.area.localeCompare(b.row.area));
+  }
+  function detailSet(area,data){
+    if(!detailSets.has(area))detailSets.set(area,(async()=>{
+      const refs=references(area,data);
+      const seen=new Set(refs.map(r=>r.url));
+      for(const [agency,title,url,warning] of data.sources[area]){
+        if(!seen.has(url)){refs.push({agency,title,url,warning,category:'Reference'});seen.add(url)}
+      }
+      const drawings=await sheets(area,true);
+      return [...drawings,...refs].map(r=>detailEntry(area,r,data.names));
+    })().catch(e=>{detailSets.delete(area);throw e}));
+    return detailSets.get(area);
+  }
+  window.SDSFindDetails=async(data,area,value)=>{
+    const states=Object.keys(data.names).filter(s=>!area||area===s);
+    if(!states.length)throw Error('Unsupported area');
+    const parts=await Promise.allSettled(states.map(s=>detailSet(s,data)));
+    const missing=states.filter((s,i)=>parts[i].status==='rejected');
+    const records=parts.flatMap(part=>part.value||[]);
+    return {hits:detailMatches(records,value),missing,total:records.length};
   };
   window.SDSIssuerDrawings=mount;
 })();
