@@ -790,6 +790,37 @@ def all_geometry(page):
           f'{result[0]:,} catalog blocks, including {result[3]:,} DWG-verified design plots.')
 
 
+def engineering_review(browser, base):
+    """Run the complete component and evidence pages on the assembled local release."""
+    tab = browser.new_page()
+    try:
+        errors = []
+        tab.on('pageerror', lambda error: errors.append(str(error)))
+        route = base + '/engineering/?check=OR03&run='
+        tab.goto(route + 'evidence', wait_until='domcontentloaded')
+        tab.locator('#evidenceSave').wait_for(state='visible', timeout=90000)
+        rows = tab.locator('#decisions details').evaluate_all(
+            "rows=>rows.map(r=>[r.dataset.case,r.querySelector('summary').textContent.split(' · ')[1]])")
+        assert len(rows) == len(dict(rows)) == 80
+        print('ENGINEERING_REVIEW', json.dumps(rows, separators=(',', ':')))
+        print('ENGINEERING_TOTALS', tab.locator('#decisionCount').inner_text())
+        investigation = [key for key, status in rows if status not in {'Open', 'Criterion met'}]
+        if investigation:
+            for key in investigation:
+                print(key, tab.locator('#decisions details[data-case="' + key + '"] .warn').text_content()[:200])
+        assert not investigation, investigation
+        tab.goto(route + 'all', wait_until='domcontentloaded')
+        tab.locator('#export').wait_for(state='visible', timeout=90000)
+        cases = tab.locator('#cases summary').all_text_contents()
+        assert len(cases) == 80
+        failed = [label for label in cases if 'Review required' in label]
+        assert not failed, failed
+        assert not errors, errors
+        print('ENGINEERING_COMPONENTS 80/80 completed with the built catalog. No native clearance.')
+    finally:
+        tab.close()
+
+
 def run(base, chrome, check_every_geometry=False):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=chrome or None, args=['--no-sandbox', '--disable-dev-shm-usage'])
@@ -852,6 +883,8 @@ def run(base, chrome, check_every_geometry=False):
             print(f'{len(samples)} canvas plots match decoded original DWGs. Verified {family_size} archive members, '
                   f'{block_name} original sources and placement, vector PDFs, high zoom, project guards, failed fetch/hash and retry.')
             if check_every_geometry:
+                if urlsplit(base).hostname in {'localhost', '127.0.0.1', '::1'}:
+                    engineering_review(browser, base)
                 all_geometry(page)
                 inspect_sign_packs(context, base, records, register['decoded'])
         finally:

@@ -198,7 +198,28 @@
             }
           }
         },
-        "method": "Count metadata rows and distinct primary targets across 31 verified index assets. Search examples check first-ranked results. Counts include historical material, shared documents and non-sign entries. Availability and approval are independent."
+        "method": "Count metadata rows and distinct primary targets across 31 verified index assets. Search examples check first-ranked results. Counts include historical material, shared documents and non-sign entries. Availability and approval are independent.",
+        "publicCheck": {
+          "revision": "a2ee4f6",
+          "method": "Public page text and link extraction. No signed-in interaction.",
+          "routes": [
+            "/engineering/?detail=Portland%20curb%20ramps",
+            "/engineering/?check=OR03&run=evidence",
+            "/agency/",
+            "/details/",
+            "/cad/",
+            "/signs/cad/",
+            "/signs/",
+            "/cad/tool-palettes/",
+            "/markings/cad/",
+            "/states/",
+            "/regions/",
+            "/transit/",
+            "/search/",
+            "/guides/"
+          ],
+          "observed": "Detail search headings on engineering and agency. 2,065 individual drawing targets, three existing masters. Seven Southern California transit guides. Legacy index scope remains incomplete."
+        }
       }
     },
     "SITE09": {
@@ -292,6 +313,77 @@
         "nativeChecks": 0,
         "verifiedFonts": 0,
         "scope": "Checksums matched archived sign DWGs. Decoded geometry supports rejection only. No issuer approval, native proof or redistribution authorization."
+      },
+      "reuseReview": {
+        "scope": "Issuer-level review. No per-file grant, native acceptance or sign font license inferred.",
+        "issuers": {
+          "Federal": {
+            "url": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part1r1.pdf",
+            "locator": "MUTCD 11th Edition, Revision 1, §1D.06 ¶¶01–04, printed pp. 32–33",
+            "evidence": "The public-domain rule for traffic control designs has exceptions, including the Interstate Shield, 511, National Scenic Byway and FHWA-owned or stewarded items. Components require separate review.",
+            "remaining": "Match the exact design to the current rule and check artwork, software font license and third-party components."
+          },
+          "CA": {
+            "url": "https://dot.ca.gov/conditions-of-use",
+            "locator": "Caltrans Conditions of Use",
+            "evidence": "Caltrans generally treats its information as public domain unless otherwise indicated. Copyrighted or outside material can require separate permission.",
+            "remaining": "Verify the owner and notes on each sign chart and drawing."
+          },
+          "WA": {
+            "url": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/standard-plans",
+            "locator": "WSDOT M 21-01 Standard Plans",
+            "evidence": "The manual provides engineering drawings. The landing page did not establish permission to redistribute a CAD library.",
+            "remaining": "Check the exact WSDOT or city sheet and component licenses."
+          },
+          "OR": {
+            "url": "https://www.oregon.gov/odot/engineering/pages/signing.aspx",
+            "locator": "ODOT Signing, Sign Design Standards",
+            "evidence": "The portal lists manuals and related guidance. No general CAD redistribution terms were identified on this page.",
+            "remaining": "Check ODOT and each local owner separately, including Portland."
+          },
+          "CO": {
+            "url": "https://www.codot.gov/business/designsupport/mstandards",
+            "locator": "CDOT M Standard Plans and Other Resources",
+            "evidence": "The 2026 M Standards are mandatory from September 1, 2026. The project bid date determines the previous edition boundary.",
+            "remaining": "Review S Standards separately for sign use. This M-plan date does not establish sign rights."
+          },
+          "FL": {
+            "url": "https://fdot.gov/design/standardplans/2027/Standard-Plans-FY2026-27CADD(DGN-CEL)",
+            "locator": "FDOT FY 2026–27 CADD, Terms of Use",
+            "evidence": "DGN modification is project specific, under direct professional engineer supervision. Material outside the printed border is for internal use.",
+            "remaining": "Do not treat project modification conditions as permission for a redistributed block set."
+          },
+          "AZ": {
+            "url": "https://azdot.gov/business/standards-and-guidelines/standards",
+            "locator": "ADOT Standards",
+            "evidence": "The index connects ADOT projects to standards including CADD. It supplies no specific grant found here for repackaging sign artwork.",
+            "remaining": "Check each MOAS, MAG and municipal drawing owner."
+          },
+          "ID": {
+            "url": "https://apps.itd.idaho.gov/apps/standarddrawings/standarddrawings.htm",
+            "locator": "ITD Standard Drawings",
+            "evidence": "ITD identifies ITD and Federal-Aid projects as the intended use and disclaims responsibility for other use.",
+            "remaining": "Verify each ITD or local original and derivative distribution basis."
+          },
+          "TX": {
+            "url": "https://www.txdot.gov/business/resources/standard-plan-sheets-cad.html",
+            "locator": "TxDOT CAD standard plan sheets, Modifying standard files",
+            "evidence": "Record changes and dates, append (MOD) to the plan name, and obtain a licensed engineer signature and seal for modified standard files.",
+            "remaining": "Check title-block authority, file disclaimer and any separate SHSD rights."
+          },
+          "UT": {
+            "url": "https://udot.utah.gov/connect/business/standards",
+            "locator": "UDOT Standard Specifications and Standard Drawings",
+            "evidence": "The portal describes standard drawing creation and modification. No general third-party CAD library license was established.",
+            "remaining": "Inspect the exact archive, member, edition and owner."
+          },
+          "DC": {
+            "url": "https://dc.gov/page/terms-and-conditions-use",
+            "locator": "DC.gov Terms and Conditions of Use, Copyright",
+            "evidence": "DC.gov content generally uses CC BY 3.0, with third-party and separately noted exclusions.",
+            "remaining": "Check item ownership and applicable terms, supply attribution and identify changes. Check WMATA assets separately."
+          }
+        }
       }
     },
     "SITE13": {

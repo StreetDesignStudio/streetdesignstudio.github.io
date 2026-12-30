@@ -1,101 +1,53 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "a2ee4f614f690f138877a0ab96f3efa549e9348e",
-  "purpose": "Quarantine exact sign files with decoded violations in BlockLab, sign and mixed carts, and library links. Recheck the full register on each release.",
+  "baseline_commit": "6e11a62e8a8b80c628d9699f5821ef6da8a61edf",
+  "purpose": "Verify all project cases with the assembled sign catalog, clarify detail page titles and hold legacy sign packages.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/sign-companion-holds.json",
-        "public/blocklab/catalog-runtime.js",
-        "public/js/issuer-drawings.js",
-        "public/js/sign-export-review.js",
-        "public/js/sign-cart-worker.js",
-        "public/js/sign-cart-zip.js",
-        "public/js/block-library-worker.js",
-        "public/js/block-cart.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/decoded-hold-patches.json"
+      "source": "data/reference/engineering-review-patches.json"
     }
   ],
   "changes": {
-    "public/js/sign-companion-holds.json": {
-      "before": "e523a8253e3407bdd608f5d40d432885517349ae744a47ecf172b7fe20f7dd7d",
-      "after": "0265a1ea0125a2fb961839eae55c10281aa62382f610b58514d01981120c134d"
-    },
-    "public/blocklab/catalog-runtime.js": {
-      "before": "388d94693902c425cd0b7cef9238efdac2217be4c0044de6890990dc19447122",
-      "after": "2f61220aaff8d1d4528b407d58dde4946d03d98d6dee35f29a8bef02f689eab8"
-    },
-    "public/js/issuer-drawings.js": {
-      "before": "bed736a1cd34622e6cae03c275f763e79e747f5bfd3c5359b4757ef81092352e",
-      "after": "03f37e93f82ed51ab8b289e8d854202c031fbf515694a40bb761ceaba994916c"
-    },
-    "public/js/sign-export-review.js": {
-      "before": "cad23561973eab55844d721a9c1cfeb1b0e553f15669e6ea9bd954039ac9e5a9",
-      "after": "6912cd54fe9ff2b531f495a949152f1c4d77b2ff41bb483d6c1e0abf2500b8cd"
-    },
-    "public/js/sign-cart-worker.js": {
-      "before": "5162e164ee279f36154d6a873aa4888fe70f422b572688dc2a4be4120770f9de",
-      "after": "332cdac7f47a54b80a819e7fb4e49379663aace05289e91d4cef85acc27287d6"
-    },
-    "public/js/sign-cart-zip.js": {
-      "before": "77687d5de7caadaf46d66c3ccaed49a0b03bd8834f0e5268e973ce835d407ce6",
-      "after": "13304e6d869c436945a8898be5eb0544a6d960a7aa883934139a2994ac856019"
-    },
-    "public/js/block-library-worker.js": {
-      "before": "07148eccc51800633f9dad391822f84ffc7fbd75882ab07719c3232ee7ebc72c",
-      "after": "00f2665e240e338eded5f0d2489802b5286fa9140af18a431f2ae07851aff3c1"
-    },
-    "public/js/block-cart.js": {
-      "before": "3822fb0e325ce718f8cafa6d815ba1302a8751ca9a03cd29bc1c456d2632ff1b",
-      "after": "ca8beeee48799c1105fd94cb004c4694019bccdbd5e1905887729b96f329499a"
-    },
     "public/js/library.js": {
-      "before": "e75e6a70de610e4deafd44af834587b33516a713d5f6cce2e56cceae555e0e05",
-      "after": "65b2439e03acd656696c1c7ee673c4b5150265ba7fc5854dfe8ce82060fc16cd"
-    },
-    "public/blocklab/index.html": {
-      "before": "a1a9a0f2920c6e5c8d808ac58c70631bc3b6966e88bb3815ebbb602f000b200c",
-      "after": "a6d0ab2b27a14365c5e229b8a0bc029610f2a6e5458c81082f447a6fda144c74"
-    },
-    "public/engineering/index.html": {
-      "before": "1600ed960fe804c78ab0236222b4257fdce797eb75e8342ab7a1edb735b58417",
-      "after": "93089ffce06aaf1a5f78355c7b92d4e50f8d2a6b35cfb42766b36d8b36e8d2b9"
-    },
-    "data/reference/decoded-hold-patches.json": {
-      "before": null,
-      "after": "a2de6c2d6ac835ea7187aeaa029f3f94f1263c98f04d948bf352e8bcd299dada"
-    },
-    "pipeline/test_mixed_palette.mjs": {
-      "before": "120a1184cf78c15c6a9b12b1479b0ba4f9147e8ab979ac08d089458c327eacee",
-      "after": "6bac933c2fac6fe4991033c9d854075aedb19eb3433d5197693b72086950b0cd"
+      "before": "65b2439e03acd656696c1c7ee673c4b5150265ba7fc5854dfe8ce82060fc16cd",
+      "after": "f32184c0aa46e813a4ddb9c6275cd4b775583fe0508963ee56ec11b0c0664d32"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "0ef5df5f06df7390a198fc83e56695ebea8767cd406fef929933623e101df4cb",
-      "after": "313f8942065a006aaf6f42f10b7b8e3593de6dd6a43b71a9e04fb092f3112863"
+      "before": "313f8942065a006aaf6f42f10b7b8e3593de6dd6a43b71a9e04fb092f3112863",
+      "after": "1968e15dcd2ae440beb5ac217ff357b70b247de4041401885a978bf673b4a5b7"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "5f42aea02d1c2925935e7c53a9f64c7cef287bc2adb0b931596300463a31d8c8",
-      "after": "6678a83d9f5c3e904e3e9ca0c737ffbb9cf5fbb347d5d521b0f62ebe372be670"
-    },
-    "pipeline/test_sign_export_review.mjs": {
-      "before": "cb7a6cca84b23a50a90591ec2a00069b22da6f2cd00aaf6431f0c1a5b071c15b",
-      "after": "8c8280f1fa126ddd9c881aef6e1adaf13e344ff5f980a01d7ccf31df6d694c75"
+      "before": "6678a83d9f5c3e904e3e9ca0c737ffbb9cf5fbb347d5d521b0f62ebe372be670",
+      "after": "86ea84cb5bd44efd006531078871ab8a42193f8c93ca21ab18d30e423ac9bfe5"
     },
     "data/phase123/acceptance.json": {
-      "before": "5990c887e12145942f0b37df62844ed011061d6929f8d8387cf3e85f61dc34c1",
-      "after": "62e3c341b6d2456c2ed5e4ab8645241640399004debb1f33b96fb5393b1cfad8"
+      "before": "62e3c341b6d2456c2ed5e4ab8645241640399004debb1f33b96fb5393b1cfad8",
+      "after": "c53094dc24ede22da34e09edf5cef0c80693e1cbafe87b83126ba13e7fe13392"
+    },
+    "public/engineering/index.html": {
+      "before": "93089ffce06aaf1a5f78355c7b92d4e50f8d2a6b35cfb42766b36d8b36e8d2b9",
+      "after": "e640f2ebaf0c766434262fe0ace47f590918b6f6782a40f8a2ad651332830e02"
+    },
+    "public/agency/index.html": {
+      "before": "486269eb4d4fad980db624e668ff2656f6ebd2c122ddc7cf9f6b6cab57e73ceb",
+      "after": "6502914efb545bace7470b5403a9c9863c35c913cc1297f7d987281373925206"
+    },
+    "data/reference/engineering-review-patches.json": {
+      "before": null,
+      "after": "ac10e4165e3af0fc5f180732b073f2f7f312de2c71774586ade9f9f38676ee60"
     },
     "data/reference/targeted-release.json": {
-      "before": "432c6e27bdc281c10684197e70d49c3855833727510250ffd2bd6433391a4321",
+      "before": "53bfad21ba4bbf1a3baeeeadf4a0e3bb46e6bb6b372f249a16962365f9d38fe2",
       "after": "$manifest"
     }
   },
-  "checksum": "559f6acaea465974905b6d1dad8d1528b0665a986d2af5f55b43067515d6cc81"
+  "checksum": "f2d82c146b59ebe2bddcd58057f28386a65daa32eb8ee5bcb890ef3ac0fdd4c0"
 }
