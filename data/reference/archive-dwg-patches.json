@@ -1,0 +1,26 @@
+[
+  {
+    "path": "engineering/index.html",
+    "before": "      (r.original&&/^https:\\/\\//.test(r.original)?' '+href(r.original,'Original CAD source'):'')+'</p>'+\n      (r.archive&&r.original?'<div data-fdot=\"'+(archives.push(r)-1)+'\"></div>':'')).join('')+",
+    "after": "      (r.original&&/^https:\\/\\//.test(r.original)?' '+href(r.original,'Original CAD source'):'')+'</p>'+\n      ((r.archive||r.originalArchive)&&r.original?'<div data-issuer-files=\"'+(archives.push(r)-1)+'\"></div>':'')).join('')+",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "  }).join('')+heading;\n  for(const holder of $('issuerMatches').querySelectorAll('[data-fdot]')){\n   const match=archives[Number(holder.dataset.fdot)];\n   window.SDSIssuerFiles.mount(holder,{...match,packageUrl:match.original});\n  }",
+    "after": "  }).join('')+heading;\n  for(const holder of $('issuerMatches').querySelectorAll('[data-issuer-files]')){\n   const match=archives[Number(holder.dataset.issuerFiles)];\n   if(match.originalArchive)window.SDSIssuerFiles.original(holder,match);\n   else window.SDSIssuerFiles.mount(holder,{...match,packageUrl:match.original});\n  }",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "header.header{position:sticky;top:0;z-index:100;background:white}\n.fdot-files button:is(:hover,:focus-visible){background:#00584f;color:white;border-color:#00584f}\n.fdot-files button:focus-visible{outline:3px solid #bb5000;outline-offset:3px}",
+    "after": "header.header{position:sticky;top:0;z-index:100;background:white}\n:is(.fdot-files,.issuer-originals) button:is(:hover,:focus-visible){background:#00584f;color:white;border-color:#00584f}\n:is(.fdot-files,.issuer-originals) button:focus-visible{outline:3px solid #bb5000;outline-offset:3px}",
+    "expectedCount": 1
+  },
+  {
+    "path": "engineering/index.html",
+    "before": "<script src=\"/js/issuer-drawings.js?v=1041e09a3b2a\"></script>",
+    "after": "<script src=\"/js/issuer-drawings.js?v=e7c1bb2ff78e\"></script>",
+    "expectedCount": 1
+  }
+]

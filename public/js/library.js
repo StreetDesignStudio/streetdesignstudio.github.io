@@ -31,6 +31,7 @@
           caution.textContent=['Agency file. No SDS approval.',asset.units,...asset.warnings||[]].filter(Boolean).join(' · ');
           holder.append(file,caution);
           if(rows[0].r.archive)window.SDSIssuerFiles.mount(holder,rows[0].r);
+          if(rows[0].r.originalArchive)window.SDSIssuerFiles.original(holder,rows[0].r);
         }
         if(!schedule||result.disposition.startsWith('Hold')||
             /conflict|units on|no exact/i.test(result.sizeReview))return;
@@ -2430,7 +2431,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=1041e09a3b2a';
+      script.src='/js/issuer-drawings.js?v=e7c1bb2ff78e';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2451,7 +2452,7 @@
       '#detail-search button[aria-pressed=true]{background:#00584f;color:white;border-color:#00584f}#detail-search button[aria-pressed=true]:before{content:"✓ ";}#detail-search button[aria-pressed=true]:hover{background:#003a34}'+
       '#detail-search select:hover{box-shadow:0 0 0 2px #007067}#detail-search a.df-original:hover{background:#00322e!important;box-shadow:0 0 0 2px #00322e}#detail-search :focus-visible{outline:3px solid #007067;outline-offset:2px}'+
       '#detail-search .df-result{padding:16px 8px;display:grid;gap:7px;border-bottom:1px solid #bfd4ce;overflow-wrap:anywhere}'+
-      '.fdot-files button{border:1px solid #90afa8;border-radius:8px;background:white;color:#00584f}.fdot-files button:is(:hover,:focus-visible){background:#00584f;color:#fff;border-color:#00584f}.fdot-files button:focus-visible{outline:3px solid #bb5000;outline-offset:3px}'+
+      ':is(.fdot-files,.issuer-originals) button{border:1px solid #90afa8;border-radius:8px;background:white;color:#00584f}:is(.fdot-files,.issuer-originals) button:is(:hover,:focus-visible){background:#00584f;color:#fff;border-color:#00584f}:is(.fdot-files,.issuer-originals) button:focus-visible{outline:3px solid #bb5000;outline-offset:3px}'+
       '#detail-search .df-result:focus-within{background:#f0f8f6}#detail-search .df-result .df-main{justify-self:start;padding:3px 6px;margin-left:-6px;border-radius:5px}'+
       '#detail-search a.df-main:is(:hover,:focus-visible){color:#fff;background:#00584f;text-decoration:none}'+
       '#detail-search .df-change{background:#deefe9;color:#00493e;border-radius:4px;padding:3px 7px;justify-self:start;font-weight:700;font-size:14px}'+
@@ -2716,6 +2717,7 @@
       redraw();
     }
     function inspectResult(item,r){
+      window.SDSIssuerFiles.original(item,r);
       if(r.archive){window.SDSIssuerFiles.mount(item,r);return}
       if(!r.schedule)return;
       const panel=node('details');

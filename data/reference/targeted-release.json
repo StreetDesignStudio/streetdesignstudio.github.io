@@ -1,8 +1,8 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "39bbe755edbe681406a9bddb07bb0e34598f3743",
-  "purpose": "Select and download the original drawing format and named folder directly from reviewed FDOT ZIPs without storing or republishing artwork.",
+  "baseline_commit": "0457e6dad0359b8ad125939bcd5896bf6a872cb8",
+  "purpose": "Find and save original agency DWGs from matching indexed ZIPs in CA, WA and OR. Keep separate revision, unit and file warnings.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,46 +13,46 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/issuer-file-patches.json"
+      "source": "data/reference/archive-dwg-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "001457d1d449c2ef2033a301278c7b1159ad30df82fd39f45f45b8c576b1e081",
-      "after": "1041e09a3b2ae873f94a0993a452fde0304f49c06d6bae2e8bbaf942a277f313"
+      "before": "1041e09a3b2ae873f94a0993a452fde0304f49c06d6bae2e8bbaf942a277f313",
+      "after": "e7c1bb2ff78ea9a8d6ffd9db732b0b6b752dcce7dd06b5170371e6da5bb9f4bc"
     },
     "public/js/library.js": {
-      "before": "7f27f91909e98377637782920174b2b12f147c64d2b864c5d5d16fd17747a117",
-      "after": "0990f4312f8001b0c59bd5e13e06a73c91133dd57e9c838f4bdd11694a129d7b"
-    },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "3e8fb89f7876e3393ced1d6e466bf329a385c16b8fde3ef0d9024f67886cf48c",
-      "after": "2d863a972def575259ae401c54423064418d758db1f7f130308f311ec6d57b0f"
+      "before": "0990f4312f8001b0c59bd5e13e06a73c91133dd57e9c838f4bdd11694a129d7b",
+      "after": "c08ea50eed3f8c1dc8f1a38ad87ac17499a89753e4810260ec5e494d7b0e8c09"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "5bcc1daab45d3262a1dc29ba95c97a870f611a19282c6810a68991c8386e988a",
-      "after": "29f466d5e4fa37fca55d1cb8e753f19992d96c0e5dd27a78cfa38a0646592076"
-    },
-    "pipeline/fdot_review.py": {
-      "before": "20bff6dc6a6c5d838c0814e5a37f1da053727e297fc4b925cff23b471dd4fbbf",
-      "after": "5c84656eab3aebefbba5934a1302bb7586bd5e7c3b3bc38e2df26379ab7eb06e"
+      "before": "29f466d5e4fa37fca55d1cb8e753f19992d96c0e5dd27a78cfa38a0646592076",
+      "after": "4194f4cf3dc56f3af7920580f7d6772738aa6942badb8e001b6b9a5c96cafd89"
     },
     "data/phase123/acceptance.json": {
-      "before": "83184c458c328487c81813074bcd672faba559b3aad0f0ee3150a37b4f2f3760",
-      "after": "669bd00f899a565031651db0716fd94b011d9b3d534fe42eadf8a17c4cfd8d98"
+      "before": "669bd00f899a565031651db0716fd94b011d9b3d534fe42eadf8a17c4cfd8d98",
+      "after": "26e90a058d31b985f4e28599b92a6ee8d479850a0b1d72b14d1878d6897f963c"
     },
-    "data/reference/issuer-file-patches.json": {
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "2d863a972def575259ae401c54423064418d758db1f7f130308f311ec6d57b0f",
+      "after": "14e3825c165e025ab9a7bf92e9e1b8735a25214d778c9b8c3fbbb19afed3d864"
+    },
+    "pipeline/agency_original_review.py": {
       "before": null,
-      "after": "472c6845c0521858c15847789bdd9afd623b5e60f35dac505c2053080620bdaf"
+      "after": "77c723ad5783f1489b661d4837a129a49ac05dc06fd403e1333755757d970414"
+    },
+    "data/reference/archive-dwg-patches.json": {
+      "before": null,
+      "after": "b355df2cfd775667834623257525dce4611f19c79648bd8b56991231ceacbc7b"
     },
     "public/engineering/index.html": {
-      "before": "23429e65946c871608439cb184b1e821fa99058409ea4d4668641c8e8f95f167",
-      "after": "66b23beb59dfd6a41671bbb8051b1c661b790d58b380e272d67e3bbbe0fe5732"
+      "before": "66b23beb59dfd6a41671bbb8051b1c661b790d58b380e272d67e3bbbe0fe5732",
+      "after": "03dfd95144896baba705f61ee4d2479e692bc09701634c2584cd00a3139931c3"
     },
     "data/reference/targeted-release.json": {
-      "before": "a9d73e88ea787a79e0bbea5b45010967f2e3107c211bc9d016aade69d4589da1",
+      "before": "84f996e02d5bf8d85221cd5dc1e30372f205f4357c94bd8e2244f8a5fdabf14f",
       "after": "$manifest"
     }
   },
-  "checksum": "3c4e39cbb2245ede48d0aa56ad908d097e03134cadeee316a5f47923f5e3d24a"
+  "checksum": "d7036f0deb6b9a5db8804b4b9c003a9749204b6d2a72a1cae73903e53ae0b910"
 }
