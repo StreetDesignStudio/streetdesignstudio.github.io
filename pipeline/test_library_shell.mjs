@@ -174,7 +174,15 @@ try{
   await page.goto('https://sds.test/signs/cad/?area=WA');
   const drawings=page.locator('#pj-drawings');
   await drawings.locator('summary').first().click();
-  const issuerReady=()=>drawings.locator('[data-save]:enabled').waitFor({timeout:15000});
+  const issuerReady=async()=>{
+    await drawings.locator('[data-save]:enabled').waitFor({timeout:15000});
+    const area=await page.locator('#pj-state').inputValue();
+    const terms=drawings.locator('[data-terms]');
+    const links=await terms.locator('a').evaluateAll(els=>els.map(a=>a.href));
+    assert.equal(links.length,['CA','OR','CO','AZ','DC'].includes(area)?4:3);
+    assert.equal(links.filter(url=>url.includes('part1r1.pdf')).length,2);
+    assert.equal(links.some(url=>url.includes('orcity.org')),area==='OR');
+  };
   const resultText=()=>drawings.locator('[data-list]').innerText();
   await issuerReady();
   await drawings.locator('[data-agency]').selectOption('WSDOT');
@@ -282,6 +290,10 @@ try{
       assert.equal(member.state,'EXCLUDED');
       assert.equal(member.lettering.productionPreset,'WITHHELD');
       assert.equal(report.nativeAcceptance,'NOT RUN');
+      assert.equal(report.redistribution,'NOT CLEARED');
+      assert.equal(report.rightsSources.length,4);
+      assert(report.rightsSources.some(x=>x.url.includes('orcity.org')&&x.scope.includes('OC521')));
+      assert(report.rightsSources.every(x=>x.url.startsWith('https://')));
     }
   }
   for(const area of ['CO','FL','AZ','ID','TX','UT','DC']){

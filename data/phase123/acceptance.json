@@ -603,6 +603,13 @@
         ],
         "test": "pipeline/marker_review.py",
         "status": "Transient only. Verify material, rights and native overlay before use."
+      },
+      "rightsReview": {
+        "source": "public/js/issuer-drawings.js",
+        "test": "pipeline/test_library_shell.mjs",
+        "entries": 17,
+        "approvedFiles": 0,
+        "scope": "Jurisdiction and federal source terms included in the inventory. Require per-file evidence for artwork, embedded items, fonts, native output and redistribution."
       }
     },
     "SITE13": {
