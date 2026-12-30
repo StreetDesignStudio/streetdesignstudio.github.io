@@ -14,6 +14,9 @@ def verify_texas_sheets():
     expected = {}
     for code, _, sheet in tx['rows']:
         expected.setdefault(sheet, []).append(code)
+    continued = {target: source for source, target in tx['continuations'].items()}
+    guides = {sheet for sheet, _ in tx['guideNotes']}
+    assert len(continued) == 8 and len(guides) == 4
     conflicts = []
     assert len(tx['markings']) == 56 and len(tx['appendix']) == 21
     assert set(k for k, _ in tx['symbols']) == {k for k in tx['pageBySheet'] if k.startswith('11-')}
@@ -48,10 +51,19 @@ def verify_texas_sheets():
                 codes = expected.get(sheet, [])
                 absent = [c for c in codes if not re.search(
                     r'(?<![A-Z0-9])' + re.escape(c.upper()) + r'(?![A-Z0-9])', text.upper())]
-                if n in (1, 3) and (not codes or absent):
-                    print('TX_LOOK', json.dumps([sheet, text[-340:]]))
+                if sheet in continued:
+                    parent = expected[continued[sheet]]
+                    assert len(parent) == 1 and parent[0].endswith('R')
+                    assert parent[0][:-1]+' | Sheet 2 of 2' in text
+                elif n <= 9 and not codes and sheet not in guides:
+                    assert sheet == '4-94' and 'left intentionally blank' in text
+                if sheet == '1-290':
+                    assert 'R10-20bPT[ A] TIMES (and MON-FRI) (2 Lines)' in text
+                    absent.remove('R10-20bPT [A]')
+                if sheet in ('3-67', '3-68'):
+                    assert 'D3-1G' in text
                 if n <= 9:
-                    exceptions = {'1-290': ['R10-20bPT [A]'], '3-67': ['D3-1'], '3-68': ['D3-1']}
+                    exceptions = {'3-67': ['D3-1'], '3-68': ['D3-1']}
                     if absent != exceptions.get(sheet, []):
                         print('TX_CONFLICT', sheet, absent)
                         conflicts.append(sheet)

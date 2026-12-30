@@ -773,6 +773,20 @@ try{
       assert((await top.innerText()).includes(description));
     }
     await project.selectOption('#detail-area','');
+    await project.selectOption('#detail-area','TX');
+    for(const code of ['R10-20bPT [A]','R10-20bPT[ A]']){
+      await input.fill(code);
+      await project.waitForSelector('.df-result[data-area=TX] a[href$="section1.pdf#page=317"]');
+      assert.match(await top.innerText(),/2 Lines/);
+      assert.doesNotMatch(await project.locator('.df-result').allTextContents().then(a=>a.join(' ')),/1 Line\)/);
+    }
+    await input.fill('R10-3eR');
+    await project.waitForSelector('.df-result[data-area=TX] a[href$="section1.pdf#page=281"]',{state:'attached'});
+    assert((await top.getAttribute('href')).endsWith('section1.pdf#page=280'));
+    await input.fill('OM3-C');
+    await project.waitForSelector('.df-result[data-area=TX] a[href$="Signs.pdf#page=405"]',{state:'attached'});
+    assert.match(await project.locator('.df-result').allTextContents().then(a=>a.join(' ')),/0\.75 in and FHWA lists 1 in/);
+    await project.selectOption('#detail-area','');
     await input.fill('Portland curb ramps');
     await project.waitForSelector('.df-result[data-area=OR] .df-main');
     assert.match(await top.innerText(),/P-548.*Corner Curb Ramp/);

@@ -1497,12 +1497,31 @@
         "issuer": "TxDOT SHSD September 2026",
         "markings": 56,
         "appendix": 21,
-        "references": 1561,
+        "references": 1610,
         "physicalPageLabels": 1471,
         "books": 13,
         "symbolPages": 153,
-        "open": "Section 11 PDF page 110 has a D9-11b title without a readable sheet number. Review 1-290, 3-67 and 3-68 index differences. Six appendix metric cells flagged.",
-        "remaining": "Verify individual artwork, dimensions, rights, fonts and CAD against issuer originals."
+        "open": "Section 11 page 110 lacks a readable sheet label. Printed D3-1G versus indexed D3-1 retained. Six appendix table positions flagged. The sole unused label in sections 1–9 is blank 4-94. Verify each variant individually.",
+        "remaining": "Verify individual artwork, dimensions, rights, fonts and CAD against issuer originals.",
+        "continued": 8,
+        "largeGuideNotes": 4
+      },
+      "stripeReview": {
+        "sheets": [
+          "10-3",
+          "10-4"
+        ],
+        "federal": [
+          404,
+          405,
+          406
+        ],
+        "definitions": [
+          173,
+          174,
+          175
+        ],
+        "hold": "10-4 nominal corner 1.5 inches versus about 0.75 illustrated. FHWA specifies 1 inch for 6 by 18. No alias or tracing."
       }
     },
     "TX05": {

@@ -1023,6 +1023,8 @@ def run(base, chrome, check_every_geometry=False):
                         verify_az()
                         from texas_sheet_review import verify_texas_sheets
                         verify_texas_sheets()
+                        from marker_review import compare_stripes
+                        compare_stripes()
                         from tempe_review import review_tempe
                         review_tempe(page, decode_dwg, screen_entities)
                         from marker_color_review import compare
