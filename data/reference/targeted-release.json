@@ -1,54 +1,59 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "fd5bcb0c3e1ce28687ee960092673706efba6674",
-  "purpose": "Look up live DDOT Signworks values without redistributing the dictionary.",
+  "baseline_commit": "d23ecde9b97725938d06104f2dcfccfed2a34f7f",
+  "purpose": "Index the 555 Utah supplement drawings, distinguish listing dates and keep current applicability open.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/utah-sign-sheets.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/district-directory-patches.json"
+      "source": "data/reference/utah-sheet-patches.json"
     }
   ],
   "changes": {
+    "public/js/utah-sign-sheets.json": {
+      "before": null,
+      "after": "f435149fea7cc79863ba4ff0bb2ecaa1060499acd26dc389606f19111f7cfc6c"
+    },
     "public/js/issuer-drawings.js": {
-      "before": "f9ba11d0ca117f98cf9ca24869ab179ab3aa03e42be1ba82f5b9608166857023",
-      "after": "c36e21c72ebefa62f273b7162a7d331422d159b419b0ebdeabf4e5eae6c93123"
+      "before": "c36e21c72ebefa62f273b7162a7d331422d159b419b0ebdeabf4e5eae6c93123",
+      "after": "c390fb1ce80cc1b34d941d5b3afc3975afb97be9e72777f12d9b4ab206c079a2"
     },
     "public/engineering/index.html": {
-      "before": "8fc9c284ce02a9dbd557441e5353dccb0b616b08fe474f44f277a1432b6af624",
-      "after": "0ff62ee6105f838231a97711c93a9e76b11be10f47eb0c32dd169d7d3576ec01"
+      "before": "0ff62ee6105f838231a97711c93a9e76b11be10f47eb0c32dd169d7d3576ec01",
+      "after": "248331295d458e115f163834fa9f0dd5eb824a9d907395aaea933798789c4747"
     },
     "public/js/library.js": {
-      "before": "58555bd33ef72f50e8fced3adf4c71f3002aec613340122435461fb1a88cd434",
-      "after": "7f9217f9e2609cc250a00809724f5e534c6294680a1cf4aa265ed503d09d3dc6"
+      "before": "7f9217f9e2609cc250a00809724f5e534c6294680a1cf4aa265ed503d09d3dc6",
+      "after": "fc55722fb4743eff2feba6c7240987bf274491c8c3837d2f841e26ae0a3a8ac9"
     },
-    "data/reference/district-directory-patches.json": {
+    "data/reference/utah-sheet-patches.json": {
       "before": null,
-      "after": "00a0cdc0526ce515e0dc71459b8d8db96d57e3d5e9d3f8b476e0c48acf816811"
+      "after": "30af9ac4d419cf557533f1de56f303b18e38afefc49414df857049e79c8b33f8"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "d1d6a4666a59b638cce4558d123faab0bd87229fb20b0231a229377614be2453",
-      "after": "15c986ec7d4f1018c3c03426f95a7d2cdae83270ff4843ca79bb006d2253fa50"
+      "before": "15c986ec7d4f1018c3c03426f95a7d2cdae83270ff4843ca79bb006d2253fa50",
+      "after": "ef8af390f65e1b7fc1ec43ea6f9b95e19c8af4b6b4f8d8ab24b81ef9d65df787"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "d266a5ffcc99a39257f92b5e5e7efd7df40d82cca624c72cc75f0528f23ea135",
-      "after": "e3273f32876aff5505d171af4dc51c6c9dead85630dba7249c178680eac4433c"
+      "before": "e3273f32876aff5505d171af4dc51c6c9dead85630dba7249c178680eac4433c",
+      "after": "c793ec7b684d8a2f75e73d5fe8e1643ce8870e7504d679ddb42ff4d8747af00f"
     },
     "data/phase123/acceptance.json": {
-      "before": "01b483d99c34fc43a84c97085340d6ef4d8bae20f5e3b1a94ea9aaac0e2f331f",
-      "after": "0e1d09e8a096130be89bd2364410581759929b68c2357d4711476eb3f3ce9504"
+      "before": "0e1d09e8a096130be89bd2364410581759929b68c2357d4711476eb3f3ce9504",
+      "after": "66b538e348e27be569db6cdece9dfaecf9ae4e29c64c7106e5f34b1b8267f4f6"
     },
     "data/reference/targeted-release.json": {
-      "before": "725950c22bf9d5473b75ff9a79c789c0e4a26cbbbb73738cec0b89432e123341",
+      "before": "54621f4916a4a039225b72c1a74e29856af8e4554388b9579ccac71531656fd9",
       "after": "$manifest"
     }
   },
-  "checksum": "6de2589299b8a4549879803de861928170808d48928be3be76c3313798021825"
+  "checksum": "9b554ebfb6112f55a919148adb66551328fd0498879afefa102b0c00123d6053"
 }

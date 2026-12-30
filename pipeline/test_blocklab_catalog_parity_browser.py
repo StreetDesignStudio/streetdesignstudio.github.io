@@ -406,6 +406,9 @@ def review_public_base(browser):
     def visit(route):
         response = tab.goto(base+route, wait_until='domcontentloaded', timeout=30000)
         assert response and response.ok and tab.url.startswith(base+route), route
+        if tab.locator('#access[open]').count():
+            print('PUBLIC_ACCESS_REQUIRED', route)
+            raise PermissionError('Internal library sign-in required')
     try:
         source = Path('public/js/library.js').read_text(encoding='utf8')
         data = json.loads(source.split('const projectData = ')[1].split(';\n')[0])
@@ -449,6 +452,8 @@ def review_public_base(browser):
             print('PUBLIC_HANDOFF', route, area, code, 'PASS')
         visit('/cad/')
         print('PUBLIC_CAD', tab.title())
+    except PermissionError:
+        return
     except Exception as exc:
         print('PUBLIC_CHECK_OPEN', type(exc).__name__, str(exc).splitlines()[0][:120])
     finally:
@@ -880,6 +885,8 @@ def engineering_review(browser, base):
         tab.on('pageerror', lambda error: errors.append(str(error)))
         route = base + '/engineering/?check=OR03&run='
         tab.goto(route + 'evidence', wait_until='domcontentloaded')
+        if tab.locator('#access[open]').count():
+            raise PermissionError('Internal library sign-in required')
         tab.locator('#evidenceSave').wait_for(state='visible', timeout=90000)
         rows = tab.locator('#decisions details').evaluate_all(
             "rows=>rows.map(r=>[r.dataset.case,r.querySelector('summary').textContent.split(' · ')[1]])")
