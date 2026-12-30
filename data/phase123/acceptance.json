@@ -353,7 +353,8 @@
           "W5-2a",
           "W5-3a"
         ],
-        "remaining": "Check ambiguous column positions on the original pages. Reconcile additional tables, local exceptions, adoption dates, historical sheets and production files."
+        "remaining": "Check ambiguous column positions on the original pages. Reconcile additional tables, local exceptions, adoption dates, historical sheets and production files.",
+        "columnReview": "PDF positions confirm the first two cells of R7-21aP and first five of W4-7, W5-2a and W5-3a. Trailing blanks unassigned. Three-line R10-20aP conflicts with SHS Release 3 p. 192. Hold pending resolution."
       }
     },
     "SITE11": {
@@ -584,6 +585,24 @@
             "remaining": "Check item ownership and applicable terms, supply attribution and identify changes. Check WMATA assets separately."
           }
         }
+      },
+      "reflectorReview": {
+        "code": "OM2-1V",
+        "rotated": "OM2-1H",
+        "sizes": [
+          "6x12",
+          "12x6"
+        ],
+        "pages": [
+          400,
+          401
+        ],
+        "definitions": [
+          169,
+          170
+        ],
+        "test": "pipeline/marker_review.py",
+        "status": "Transient only. Verify material, rights and native overlay before use."
       }
     },
     "SITE13": {

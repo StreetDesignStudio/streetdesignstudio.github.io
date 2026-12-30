@@ -1,58 +1,67 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "d61703e1162425a3a746cec4f1efc18ef2ba22aa",
-  "purpose": "Find Ada County sign requirements by plain language and separate Idaho manual roles.",
+  "baseline_commit": "66f7f49acbe71a438f1ef73c62e2aae1d545a557",
+  "purpose": "Check reflector panel geometry, printed size columns and a three-line plaque conflict.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/fhwa-sign-releases.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/ada-spec-patches.json"
+      "source": "data/reference/reflector-patches.json"
     }
   ],
   "changes": {
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "f4629b1f9d18f671e984c2f5721f748f0d0a7c359b55522b949bc1a67f84bd7e",
-      "after": "b7aea77155ca55b88478d350d6846a324f3403dfa921af5e302214953ce32270"
+    "public/js/fhwa-sign-releases.json": {
+      "before": "7b0886db3a6bc3e79dfb7fe5ee8ccb614006b95d0be6596e56f5b88a11ebeb19",
+      "after": "a973579379223ee349ec8b6d3c3a5f3720fbfafd8f1d77dfefaa0836cce49e89"
     },
-    "pipeline/ada_sign_review.py": {
-      "before": null,
-      "after": "fd5b346463ecd5df85339032ae270a3dde4633a4067c36f9ac807f6e912e9e21"
+    "pipeline/fhwa_sign_review.py": {
+      "before": "1ec4318728c480a61a76e4e5e57406fc18b3da06444987d11699365200881f4a",
+      "after": "95e3de46228439dafbfe1b2f0aa926a41b9e562a00f3307dbdb21b64edecc9f3"
+    },
+    "pipeline/marker_review.py": {
+      "before": "d076a1a4ea8b5451613f3510117ffe68fd07b310cd419aaccfbb385c54ab93b8",
+      "after": "c70e0e15b0deab70eba39cdd13c261abe698b01d6622b331ce83025cba558a4e"
+    },
+    "pipeline/fhwa_size_review.py": {
+      "before": "8159879fa4fa11a7596b9aab6bf410bac9fdff3325b5869abdae6abc43325cb2",
+      "after": "aa7c467dd47eee91ccd72a8c4ecf05aa6ca9e6d1ab55196bc9e3696699b0a9b6"
     },
     "data/phase123/acceptance.json": {
-      "before": "61cc1b1cd1fd368df029accacc6c3a31de8ed25c8a6d4ff7711035311cd4e968",
-      "after": "4cc1f3b01503cdd713b6ebf126c53983329999c20427907c4edeb3a48851e67f"
+      "before": "4cc1f3b01503cdd713b6ebf126c53983329999c20427907c4edeb3a48851e67f",
+      "after": "fafbc0e0df78fae0f8655a9b3dd3699c307ce5e3122ebf67991e3d3e6e0e78ca"
     },
     "public/js/issuer-drawings.js": {
-      "before": "0168be22351ffb2bdcebc994d551243084dc1851e6e3be20c2972dbfef1821e5",
-      "after": "73c90204a66591d01bb6ede72836e75a9c2a4b4db68521e0c2a206b4d85f09da"
+      "before": "73c90204a66591d01bb6ede72836e75a9c2a4b4db68521e0c2a206b4d85f09da",
+      "after": "7e71e493eed9e6e0bd7be35e4aa501594674247e9887c414d27f12062f741325"
     },
     "public/js/library.js": {
-      "before": "d5c16cb35b4a30bc808f0128578ba5e60e9936071cacdae792cb7105fbe9ef66",
-      "after": "e2ef5d64b7218a7f13bba306904c37645c8900b2f3b48ba7d3685d65466f72bc"
+      "before": "e2ef5d64b7218a7f13bba306904c37645c8900b2f3b48ba7d3685d65466f72bc",
+      "after": "f8309c991191ebd0477facc9690a288bc1edcd0b3e27348d62694228635f8cb9"
     },
     "public/engineering/index.html": {
-      "before": "23728c11ac144b949bc9030826a060e462235c5896e3098befc3505b652e0cff",
-      "after": "810dd97937ba785ef9aa554168f7488c4b0ab5fddf1c34837293ede6f3d231a0"
+      "before": "810dd97937ba785ef9aa554168f7488c4b0ab5fddf1c34837293ede6f3d231a0",
+      "after": "fe8e721e3fed24c66387adc0ea98c15da2e2368b5b676738bd4ccf4df8740afa"
     },
-    "data/reference/ada-spec-patches.json": {
+    "data/reference/reflector-patches.json": {
       "before": null,
-      "after": "02e448b72593676610c0f8e4ec22f5b57146f499ac084adc661ffeb5e9cb5903"
+      "after": "d8df04bfaf73bf21c261d13b9eb12f500a6b302d8c2c7bfae6d678aae148fa8e"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "c8fda8090938a1d68351c4706f790b753d0ba41c43f15a47ae94772c3499278b",
-      "after": "ebff1550a2c801c2109d4f018e5063578a6eab82ec2aa39bf41906b0efe729e7"
+      "before": "ebff1550a2c801c2109d4f018e5063578a6eab82ec2aa39bf41906b0efe729e7",
+      "after": "3559ad86cf13a7ee4ea2f1c3d3eabf4809076fb2e8d57ab582829a3ecc85c20f"
     },
     "data/reference/targeted-release.json": {
-      "before": "5e1226d5b622d7d0c1495edadfaf03a27acac1d079af108a9fbdbbd98de4cae6",
+      "before": "e93f894336f6ab56782e19c7b993035c960e39c2df05a21136dec88603273c89",
       "after": "$manifest"
     }
   },
-  "checksum": "f15be07b6cfa152659b80ec089a9c3a738580b1c40899e6778c0fa66c6b88300"
+  "checksum": "ff8e86f29eb545b0f9620e0f2830c741e973e9f6916e978cb1afa532ddc03b78"
 }

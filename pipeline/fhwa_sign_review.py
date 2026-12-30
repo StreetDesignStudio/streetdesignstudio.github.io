@@ -35,6 +35,22 @@ def review_releases():
                 text = page.get_text()
                 codes = list(dict.fromkeys(re.findall(r'\b[A-Z]{1,4}\d+-[a-zA-Z0-9]+\b', text)))
                 observed.append(codes)
+                if label == '3' and number in (191, 192, 400, 401, 397, 398, 407, 408):
+                    line = ' '.join(text.split())
+                    if number in (191, 192):
+                        assert '24 18 0.375 0.625' in line
+                    if number in (400, 401):
+                        assert ('6 12 0.75 3 1.5 1' if number == 400 else '12 6 0.75 3 1.5 1') in line
+                        assert 'YELLOW (RETROREFLECTIVE)' in line and 'WHITE (RETROREFLECTIVE)' in line
+                        assert 'NO BORDER' in line
+                    print('SHS_PANEL', number, line[:350])
+                    panels = []
+                    for path in page.get_drawings():
+                        rect, fill = path['rect'], path.get('fill')
+                        if not fill or min(rect.width, rect.height) < 10 or max(fill)-min(fill) < .15:
+                            continue
+                        panels.append((list(map(lambda v: round(v, 2), rect)), list(map(lambda v: round(v, 2), fill))))
+                    print('SHS_FILLS', number, panels[:15])
                 if label == '3' and ('R10-20aP' in codes or 'OM1-3' in codes or 'OM4-3' in codes or number == 1):
                     if number in (191, 192):
                         assert ('SUNDAY' if number == 191 else 'MON-FRI') in text

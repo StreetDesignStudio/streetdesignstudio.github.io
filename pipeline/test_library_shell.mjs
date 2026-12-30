@@ -708,7 +708,7 @@ try{
           out.push((await read('M4-14P')).map(x=>x.page),(await read('M2-14P')).length);
           out.push((await read('OM3-C'))[0].issued,(await read('S1-1'))[0].page);
           return out;
-        }),[0,0,0,0,['24 x 24','24 x 18'],[5,5],0,'OM3-L,C,R',3]);
+        }),[2,5,5,5,['24 x 24','24 x 18'],[5,5],0,'OM3-L,C,R',3]);
         await project.locator('.df-letters summary').click();
         const sizes=project.getByRole('combobox',{name:'Federal STOP size'});
         await sizes.waitFor();
@@ -748,6 +748,12 @@ try{
         await sunday.locator('a[href$="#page=191"]').waitFor();
         assert.equal(await sunday.locator('a[href$="#page=192"]').count(),0);
         await project.locator('.df-federal').filter({hasText:'MON-FRI'}).locator('a[href$="#page=192"]').waitFor();
+        assert.match(await project.locator('.df-federal').filter({hasText:'MON-FRI'}).innerText(),/Hold · size conflict/);
+        assert.doesNotMatch(await sunday.innerText(),/size conflict/);
+        await input.fill('OM2-1V');
+        await federal.click();
+        await project.locator('.df-federal a[href$="#page=169"]').waitFor();
+        assert.match(await project.innerText('.df-federal'),/three 3 in yellow reflectors/);
         await input.fill('OM4-3');
         await federal.click();
         await project.locator('.df-federal a[href$="#page=409"]').waitFor();
