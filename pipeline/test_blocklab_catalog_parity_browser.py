@@ -1017,6 +1017,8 @@ def run(base, chrome, check_every_geometry=False):
                         verify_ada()
                         from colorado_sign_review import verify_colorado
                         verify_colorado()
+                        from washington_sign_review import verify_washington
+                        verify_washington()
                         from fhwa_sign_review import review_releases
                         review_releases()
                         from fdot_review import audit

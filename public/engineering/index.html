@@ -18,7 +18,7 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 
 </style>
 <script src="/js/library.js?v=2d9b53c91555"></script>
-<script src="/js/issuer-drawings.js?v=ce8a45376255"></script>
+<script src="/js/issuer-drawings.js?v=09d73781e7a9"></script>
 <script src="/js/calculations.js"></script>
 <script src="/vendor/atlas/fflate.js"></script><script src="/js/palette-pack.js"></script><script src="/js/sign-cart-zip.js?v=13304e6d869c"></script>
 </head>
@@ -490,6 +490,7 @@ function signs(){
     return '<div class="item" style="overflow-wrap:anywhere"><strong>'+esc(row.line+' · '+row.input+' · '+row.disposition)+'</strong>'+
       (row.original!==row.input?'<p>'+esc(row.original)+'</p>':'')+
       (row.sizeReview?'<p class="warn">'+esc(row.sizeReview)+'</p>':'')+
+      (row.related?.length?'<p>Related sources only · '+row.related.map(r=>href(r.source,r.page===340?'R2-1 panel · p. 340':'Washington speed rule')).join(' · ')+'</p>':'')+
       row.matches.map(r=>'<p>'+esc([r.agency,r.category,r.code,r.title,r.edition,r.page?'p. '+r.page:'',r.detail,r.sizes?.length?'Sizes · '+r.sizes.join(' / '):'',r.warning].filter(Boolean).join(' · '))+
       (r.source&&/^https:\/\/|^\/(?!\/)/.test(r.source)?' '+href(r.source,'Issuer source'):'')+
       (r.schoolSection?' '+href(r.schoolSection,'School rule'):'')+
