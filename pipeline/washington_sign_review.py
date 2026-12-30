@@ -130,43 +130,7 @@ def collect_tables(pdf):
                     if 'INCREASE LETTER SPACING' in content:
                         flags.append('increase')
                     assert spacing == '+'.join(flags), code
-                    odd = any(re.search(r'(?:^| )(?:1/12|3/2|6/2)
-                    code = by_page[number]
-                    _, key, cells, *_ = layouts[code]
-                    ncols = splits.get(number, len(key))
-                    if letters == key[:ncols] and rows == [r[:ncols] for r in cells]:
-                        assert code in content and 'DIMENSIONS (INCHES)' in content, code
-                        assert ' '.join(list(letters)+[v for r in rows for v in r]) in content, code
-                        if number in splits:
-                            assert len(cells) == 1
-                            assert ' '.join(list(key[ncols:])+cells[0][ncols:]) in content, code
-                        if number == 665:
-                            assert all(label in content for label in ('W7-4DP', 'W7-4EP', 'W7-4FP'))
-                        matched.add(number)
-                if number in selected:
-                    code = selected[number]
-                    _, header, values, title, spacing, work_zone = expected[code]
-                    assert number not in verified and ' '+code+' ' in ' '+content+' ', code
-                    assert header == letters and rows == values, code
-                    assert 'DIMENSIONS (INCHES)' in content
-                    sequence = ' '.join(list(header)+[v for row in values for v in row])
-                    assert sequence in content, code
-                    assert ('LETTER SPACING' in content) == bool(spacing)
-                    if spacing:
-                        assert spacing+' LETTER SPACING' in content, code
-                    assert work_zone == ('PERMANENT: BACKGROUND - YELLOW (REFL) WORK ZONE: BACKGROUND - ORANGE (REFL)' in content)
-                    verified.add(number)
-                print('WA_TABLE_CONTEXT',json.dumps([number,content[:1100]], ensure_ascii=True))
-                print('WA_TABLE_SCAN',json.dumps([number,letters,rows],separators=(',',':')))
-                n+=1
-    assert checked == set(map(int,measured)), set(map(int,measured))-checked
-    print('WA_COORDINATES', len(checked), 'sheets, 294 rows, 2486 cells, 28 size warnings')
-    assert matched == set(by_page), set(by_page)-matched
-    print('WA_EXTRA_LAYOUTS', len(matched), 'pages, 31 rows, 298 cells including continuations')
-    assert verified == set(selected), set(selected)-verified
-    print('WA_DIMENSIONS_CHECKED', len(verified), 'pages, 68 rows, 457 cells')
-    print('WA_TABLES_FOR_REVIEW', n)
-,v) for r in values for v in r)
+                    odd = any(re.search(r'(?:^| )(?:1/12|3/2|6/2)$',v) for r in values for v in r)
                     following = 'ABCDEFGHJKLMNPRSTUVWXYZ'[len(key)]
                     assert hold == ('fraction' if odd else 'key' if following in content.split() else ''), code
                     if code.startswith('LG-'):
@@ -210,6 +174,8 @@ def collect_tables(pdf):
                 print('WA_TABLE_CONTEXT',json.dumps([number,content[:1100]], ensure_ascii=True))
                 print('WA_TABLE_SCAN',json.dumps([number,letters,rows],separators=(',',':')))
                 n+=1
+    assert checked == set(map(int,measured)), set(map(int,measured))-checked
+    print('WA_COORDINATES', len(checked), 'sheets, 294 rows, 2486 cells, 28 size warnings')
     assert matched == set(by_page), set(by_page)-matched
     print('WA_EXTRA_LAYOUTS', len(matched), 'pages, 31 rows, 298 cells including continuations')
     assert verified == set(selected), set(selected)-verified

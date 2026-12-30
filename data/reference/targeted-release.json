@@ -114,7 +114,7 @@
     },
     "pipeline/washington_sign_review.py": {
       "before": "723526bc431c409ad0fe3f6f570b3cb1f556f665fff381fe0182819adef70783",
-      "after": "2bb47247b26792eff832ec0bffd2ca70d3d0724e41b1af32d7bb63d11c2d7e3e"
+      "after": "77fde0c85fd0deaec5344570f05691a0bb4950836eaa64c64e8915b41cafe9c4"
     },
     "public/js/sign-export-review.js": {
       "before": "6912cd54fe9ff2b531f495a949152f1c4d77b2ff41bb483d6c1e0abf2500b8cd",
@@ -155,6 +155,10 @@
     "public/js/home-workbench.js": {
       "before": "a05d4a1c68747a299b19cc29d49b5f93652c3235a43173791891c636394012cb",
       "after": "fa2c20c2c0eafc281d314a24fd46b11c4b5f6538dcbf29e89bcdcef71ae87212"
+    },
+    "pipeline/test_palette_pack.mjs": {
+      "before": "02b530c94e22e4f5a64ecfc7918234cb2ba2af966e472946bca2817dd5540de8",
+      "after": "4d38367c6c3ab1d5ec27714ac193cd077b068ac83b8583d778f70dbf1c9ef679"
     },
     "public/downloads/sign-markers/manifest.json": {
       "before": null,
@@ -233,5 +237,5 @@
       "after": "810ced62fff848376bd1963bbc834695ce5645fd58d28ec97d1efdd1683a6153"
     }
   },
-  "checksum": "23a41fe07edb35cfb79cc259c2d59fff43a640690b6483c17d4b7df325ae527b"
+  "checksum": "48a3dcd20cd3b5aa0da6678549c0b3dcd53c26d8469624f988062b7de6b69d06"
 }
