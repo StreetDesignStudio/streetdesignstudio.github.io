@@ -1,54 +1,63 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "758d3503823b71fbc52d387d3e18b842227f56dd",
-  "purpose": "Show source-specific use and distribution notices in the existing issuer inventory.",
+  "baseline_commit": "a9e9e4a74e00d1d4b2ad5c7443eb93802d9ef3a5",
+  "purpose": "Check nine-reflector diamond layouts independently against four federal sheets.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/fhwa-sign-releases.json",
         "public/js/issuer-drawings.js",
         "public/js/library.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/rights-patches.json"
+      "source": "data/reference/nine-reflector-patches.json"
     }
   ],
   "changes": {
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "b7aea77155ca55b88478d350d6846a324f3403dfa921af5e302214953ce32270",
-      "after": "4ce9d61e2fdc1c18da5bfc5cbf9872684db20c368bb3fd30cdfac0b586138407"
+    "public/js/fhwa-sign-releases.json": {
+      "before": "a973579379223ee349ec8b6d3c3a5f3720fbfafd8f1d77dfefaa0836cce49e89",
+      "after": "d07ec950580f6bc893fc011a6bb7bd845dc6223c719eb4c4017114a13dd241ed"
+    },
+    "pipeline/fhwa_sign_review.py": {
+      "before": "95e3de46228439dafbfe1b2f0aa926a41b9e562a00f3307dbdb21b64edecc9f3",
+      "after": "94b42322cf15dc51ad8b54301d96d9f79910120ba4d35d0787a6137f50c414ff"
+    },
+    "pipeline/marker_review.py": {
+      "before": "c70e0e15b0deab70eba39cdd13c261abe698b01d6622b331ce83025cba558a4e",
+      "after": "b687c3dcb38a2ad50d00a7d4f8dcbe8fa718dbb575ae52d56715e3483d870afb"
     },
     "data/phase123/acceptance.json": {
-      "before": "fafbc0e0df78fae0f8655a9b3dd3699c307ce5e3122ebf67991e3d3e6e0e78ca",
-      "after": "048d530095eb7b95b5e30731be106deba7c1fc42810de484177bb33c80afe67e"
+      "before": "048d530095eb7b95b5e30731be106deba7c1fc42810de484177bb33c80afe67e",
+      "after": "f628c614c9c575470781eb24fcd403b7497da2c2de3f8f4c9c5fa3a926a629e2"
     },
     "public/js/issuer-drawings.js": {
-      "before": "7e71e493eed9e6e0bd7be35e4aa501594674247e9887c414d27f12062f741325",
-      "after": "f01df568c322cb3d18c0365d9206d66ad0c910402f38e7bf879b3dd357206bb6"
+      "before": "f01df568c322cb3d18c0365d9206d66ad0c910402f38e7bf879b3dd357206bb6",
+      "after": "6a2dd31c8279b13f3a30f720030627815830100f185efa4d8569fc8316862ec7"
     },
     "public/js/library.js": {
-      "before": "f8309c991191ebd0477facc9690a288bc1edcd0b3e27348d62694228635f8cb9",
-      "after": "12febebb1abb327d868edf7dbc7421a3f389c9d5944651b4068fd57399a1b10e"
+      "before": "12febebb1abb327d868edf7dbc7421a3f389c9d5944651b4068fd57399a1b10e",
+      "after": "581ffc4d044560d4b6cb79c226c5711a72878a68b133c44af0b65c9ccf635fa5"
     },
     "public/engineering/index.html": {
-      "before": "fe8e721e3fed24c66387adc0ea98c15da2e2368b5b676738bd4ccf4df8740afa",
-      "after": "8fbf33d8fbc865df740d729fae2582014c2c608007d0be0b75b2c735462a61be"
+      "before": "8fbf33d8fbc865df740d729fae2582014c2c608007d0be0b75b2c735462a61be",
+      "after": "6870ddc777a9ff608345ed896d4cf6fa44d8f02d1d597daf9ff4783135eaed76"
     },
-    "data/reference/rights-patches.json": {
+    "data/reference/nine-reflector-patches.json": {
       "before": null,
-      "after": "52655417daf8b9d0b5a9fc9ba0f88b2671a367674e5f2b2e259fdf201c367139"
+      "after": "a23cce755ae40b4c712a1202fa69afe49dd1d75aacfa52293bfe279738e2a080"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "3559ad86cf13a7ee4ea2f1c3d3eabf4809076fb2e8d57ab582829a3ecc85c20f",
-      "after": "fa11abeb57416b872c16e01f7a054ff5e81ca24733d575ebee866a8acef34a73"
+      "before": "fa11abeb57416b872c16e01f7a054ff5e81ca24733d575ebee866a8acef34a73",
+      "after": "8379dfa03abcbbfe77792bd8fb81fd67546f8416657a7fb50fcd34a6852102a1"
     },
     "data/reference/targeted-release.json": {
-      "before": "a2bca871603e203834f89c5d5b039fa953a580e934ca4c0ed77e942d28141461",
+      "before": "71dc8f1c57bfcbea6346ebf26893e3a2fc688664154ea3c444ecc4b2233e0b54",
       "after": "$manifest"
     }
   },
-  "checksum": "5209d9077a26fee0c896019f8e5433997a22b97a5e3673db7fc80a10a826831e"
+  "checksum": "18f39c1f3bbb45f3113ad23c17bd8b04682e43d5b55b28d0ec7631d4792c70b6"
 }

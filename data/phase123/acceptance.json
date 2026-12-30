@@ -610,6 +610,28 @@
         "entries": 17,
         "approvedFiles": 0,
         "scope": "Jurisdiction and federal source terms included in the inventory. Require per-file evidence for artwork, embedded items, fonts, native output and redistribution."
+      },
+      "diamondReflectors": {
+        "codes": [
+          "OM1-1",
+          "OM1-2",
+          "OM4-1",
+          "OM4-2"
+        ],
+        "pages": [
+          397,
+          398,
+          407,
+          408
+        ],
+        "definitions": [
+          166,
+          167,
+          176,
+          177
+        ],
+        "test": "pipeline/marker_review.py",
+        "status": "Transient geometry checks. Verify black panel color retention, reflector materials and native plot overlays independently. No file cleared."
       }
     },
     "SITE13": {
