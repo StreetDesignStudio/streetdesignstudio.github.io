@@ -195,7 +195,7 @@
     },
     "pipeline/test_sign_editor.mjs": {
       "before": "b8b41161366924d1e6d7c51f7f76e67ba69a3efe8545bc30086d4ba6f9e8f72a",
-      "after": "09ce10e0a1edcb4b8a3d46773aaa7e212be41d759253e139d3e188b04333c14b"
+      "after": "4754f99bfd784d1ab5a8970e8baa863c2948b6e7f73535b2c457ca1250ea5232"
     },
     "pipeline/editor_fonts.py": {
       "before": null,
@@ -254,5 +254,5 @@
       "after": "201a432c75864fe9922a7eb128ae4341deaa674c6bd83634f23eab0658701397"
     }
   },
-  "checksum": "0043e902ebcd68c19b1961e18488c9c6ddbe4cf570faed3e357ccd07152b0003"
+  "checksum": "71402111ab1ffdeac1464287f33d66df4bab21d0e1bad8a0fc2269f6efb3c115"
 }

@@ -60,17 +60,20 @@ try{
   const legends=()=>d.locator('.se-stage svg g[data-slot]').evaluateAll(gs=>gs.map(g=>g.getAttribute('aria-label')));
   const box=id=>d.locator('.se-stage svg g[data-slot="'+id+'"]').evaluate(g=>{const b=g.getBBox(),m=g.getCTM(),s=g.ownerSVGElement.getCTM().inverse().multiply(m);
     const p=[new DOMPoint(b.x,b.y),new DOMPoint(b.x+b.width,b.y+b.height)].map(q=>q.matrixTransform(s));return [p[0].x,p[0].y,p[1].x,p[1].y];});
-  // Chromium can discard the eleventh rapid download from one document
-  // even when the response succeeded. Keep every export and byte comparison.
-  const downloadTimes=[];
+  // Count completed browser downloads, including project saves, CSV and
+  // batch exports. Chromium can silently discard bursts from a document.
+  // Pace the test client only. Keep every click, event and byte comparison.
+  let nextDownload=0;
+  const requestDownload=async(tab,button,timeout=15000)=>{
+    const wait=nextDownload-performance.now();
+    if(wait>0)await new Promise(resolve=>setTimeout(resolve,wait));
+    const [file]=await Promise.all([tab.waitForEvent('download',{timeout}),button.click()]);
+    nextDownload=performance.now()+220;
+    return file;
+  };
   const download=async(format,timeout=15000)=>{
-    if(downloadTimes.length>=8){
-      const remaining=1100-(Date.now()-downloadTimes.shift());
-      if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));
-    }
-    downloadTimes.push(Date.now());
     const button=d.locator('[data-export='+format+']');
-    const [file]=await Promise.all([page.waitForEvent('download',{timeout}),button.click()]);
+    const file=await requestDownload(page,button,timeout);
     // The download event can reach Playwright before the editor's finally block
     // clears its busy flag. Do not let a following project save race that state.
     await page.waitForFunction(kind=>!document.querySelector('#se-dialog [data-export="'+kind+'"]').disabled,format,{timeout});
@@ -355,7 +358,7 @@ try{
   await d.locator('input[data-slot=line1]').fill('Union Station Gateway');
   // Projects: save, reset and reopen restores the official legend and arrow.
   const input=d.locator('input[type=file]');
-  const [saved]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  const saved=await requestDownload(page,field('save'));
   const project=readFileSync(await saved.path());
   assert.equal(JSON.parse(project).panels[0].type,'D1-1');
   await field('reset').click();
@@ -378,13 +381,13 @@ try{
   await field('duplicate').click();
   await field('type').selectOption('R26K(CA)');
   await field('quantity').fill('1');
-  const [csvFile]=await Promise.all([page.waitForEvent('download'),field('csv').click()]);
+  const csvFile=await requestDownload(page,field('csv'));
   const csv=readFileSync(await csvFile.path(),'utf8');
   assert(csv.includes('"\'=Gateway","D1-1 Destination (1 line)","Union Station Gateway"'));
   assert(csv.includes('"FHWA B 2 in"')&&csv.includes('"FHWA 2024 SHS layout"'));
   assert(csv.includes('"R26K(CA) Tow-Away No Parking"')&&csv.includes('"Caltrans face","Caltrans fixed legend"'));
   assert(csv.includes('"Caltrans sign specification, R26K(CA), 2012-01-13","Caltrans sign specification"'));
-  const [set]=await Promise.all([page.waitForEvent('download'),d.locator('[data-set=dxf]').click()]);
+  const set=await requestDownload(page,d.locator('[data-set=dxf]'));
   const setDxf=readFileSync(await set.path()).toString();
   assert(!/SHS D1-1|SHS R7-2|CA R26K/.test(setDxf));
   const labels=cadRuns(setDxf).map(run=>run.value);
@@ -403,13 +406,13 @@ try{
   assert.equal(await field('totals').textContent(),'4 signs · 42.75 ft²');
   assert((await field('picker').locator('option').allTextContents()).includes('3. LONG · 2 × 117 × 18 in'));
   const checkMeasuredCsv=async()=>{
-    const [file]=await Promise.all([page.waitForEvent('download'),field('csv').click()]);
+    const file=await requestDownload(page,field('csv'));
     const csv=readFileSync(await file.path(),'utf8');
     assert(csv.includes('"LONG","D1-1 Destination (1 line)","Union Station Gateway",117,18,2,14.625,29.25,'));
     assert(csv.includes('"Project total","","","","",4,"",42.75,'));
   };
   await checkMeasuredCsv();
-  const [batchDxf]=await Promise.all([page.waitForEvent('download'),d.locator('[data-set=dxf]').click()]);
+  const batchDxf=await requestDownload(page,d.locator('[data-set=dxf]'));
   const batchDrawing=readFileSync(await batchDxf.path(),'utf8');
   assert(!batchDrawing.includes('QTY'));
   assert(cadRuns(batchDrawing).some(r=>r.value==='Union Station Gateway'));
@@ -420,7 +423,7 @@ try{
   assert.equal(await field('picker').locator('option').count(),3,'an invalid later row rejects the whole paste');
   assert.equal(await field('picker').inputValue(),'1');
   assert.deepEqual(await legends(),['Union'],'the selected preview survives failed staging');
-  const [savedBatch]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  const savedBatch=await requestDownload(page,field('save'));
   const stale=JSON.parse(readFileSync(await savedBatch.path(),'utf8'));
   stale.panels[2].settings.width='54';
   await input.setInputFiles({name:'old-schedule.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(stale))});
@@ -494,7 +497,7 @@ try{
   const stockSvg=(await download('svg')).toString();
   assert.match(stockSvg,/width="42in" height="10in"/);
   assert.match(stockSvg,/Custom panel · Not an SHS layout/);
-  const [stockSave]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  const stockSave=await requestDownload(page,field('save'));
   const stockProject=readFileSync(await stockSave.path());
   const refSettings=JSON.parse(stockProject).panels[0].settings;
   assert.deepEqual([refSettings.ref,refSettings.width,refSettings.height],['BEAVERTON-2304-42','42','10']);
@@ -596,7 +599,7 @@ try{
   await stockSchedule.dialog.getByText('Several signs',{exact:true}).click();
   for(const [panel,source] of [['SF1','SFMTA SF1'],['BEAVERTON-2304-42','Beaverton 2304 · Jan 2025, page 1']]){
     await stockSchedule.get('panel').selectOption(panel);
-    const [schedule]=await Promise.all([stockSchedule.p.waitForEvent('download'),stockSchedule.get('csv').click()]);
+    const schedule=await requestDownload(stockSchedule.p,stockSchedule.get('csv'));
     const csv=readFileSync(await schedule.path(),'utf8');
     assert(csv.includes(',"'+source+'","Custom panel, not an SHS layout"'));
     assert(!csv.includes('SFMTA BEAVERTON'));
@@ -643,7 +646,7 @@ try{
   closeTo(ink[0].baseline,ink[1].baseline);
   closeTo(ink[1].left-ink[0].right,1.125);
   const mixedDownload=async(control,timeout=15000)=>{
-    const [file]=await Promise.all([mixed.p.waitForEvent('download',{timeout}),control.click()]);
+    const file=await requestDownload(mixed.p,control,timeout);
     await mixed.p.waitForFunction(()=>!document.querySelector('#se-dialog [data-export="dxf"]').disabled);
     return readFileSync(await file.path());
   };
@@ -735,7 +738,7 @@ try{
   await fraction.get('height').fill('8');
   await secondFraction.fill('7/3');
   const downloadFraction=async name=>{
-    const [file]=await Promise.all([fraction.p.waitForEvent('download'),fraction.get(name).click()]);
+    const file=await requestDownload(fraction.p,fraction.get(name));
     await fraction.p.waitForFunction(()=>!document.querySelector('#se-dialog [data-export="dxf"]').disabled);
     return readFileSync(await file.path());
   };
