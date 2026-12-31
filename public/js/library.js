@@ -3,6 +3,59 @@
   const root=document.documentElement, path=location.pathname.replace(/index\.html$/, '');
   const params=new URLSearchParams(location.search);
   const $=s=>document.querySelector(s);
+  // PDF navigation also applies to the development pages and links added after load.
+  function pdfTarget(a){
+    const u=new URL(a.href,location.href);
+    if(!/^https?:$/.test(u.protocol)&&!(u.protocol==='blob:'&&u.origin===location.origin))return false;
+    let path=u.pathname;
+    try{path=decodeURIComponent(path)}catch{}
+    if(/\.(?:zip|dwg|dxf|dgn|sgn|png|jpg|webp|svg|csv|xlsx|docx)\/?$/i.test(path))return false;
+    if(a.type==='application/pdf'||a.hasAttribute('data-pdf-preview')||/\.pdf$/i.test(a.download)||
+       /\.pdf(?:\/|$)/i.test(path)||/\b(?:format|type|ext)=pdf(?:&|$)/i.test(u.search)||
+       [...u.searchParams].some(([key,v])=>/^(?:file|filename|document|path|url)$/i.test(key)&&/\.pdf(?:[?#]|$)/i.test(v)))return true;
+    if(u.origin===location.origin)return false;
+    const text=(a.textContent+' '+(a.getAttribute('aria-label')||'')).trim();
+    if(/\b(?:DWG|DGN|DXF|SGN|ZIP|AutoCAD|SignCAD)\b/i.test(text)&&!/\bPDF\b/i.test(text))return false;
+    return /(?:^|[&#])page=\d+/i.test(u.hash)||/\bPDF\b/i.test(text)&&!/^https?:\/\//i.test(text)||
+      /\/documentcenter\/(?:home\/)?(?:view|download)\/\d+/i.test(path)||
+      /\/download\/?$/i.test(path)&&u.searchParams.has('inline');
+  }
+  let activePreview=0;
+  window.SDSPreviewPDF=async function(input,name,trigger=document.activeElement){
+    const request=++activePreview;
+    try{
+      const viewer=await import('/js/document-preview.mjs?v=a595e98e5232');
+      if(request===activePreview)viewer.openPDF(input,name,trigger);
+    }catch{
+      if(request!==activePreview)return;
+      const notice=document.createElement('dialog'),close=document.createElement('button'),download=document.createElement('a');
+      const blob=input instanceof Blob,src=blob?URL.createObjectURL(input):input;
+      close.textContent='Close';close.onclick=()=>notice.close();
+      download.href=src;download.download=name||'document.pdf';notice.dataset.sdsReader='';download.target='_blank';download.rel='noopener noreferrer';
+      download.textContent='Download PDF';
+      notice.append('The PDF viewer could not load. ',download,' ',close);
+      notice.onclose=()=>{notice.remove();if(blob)URL.revokeObjectURL(src)};
+      document.body.append(notice);notice.showModal();
+    }
+  };
+  function previewLink(event){
+    if(event.defaultPrevented||event.button>1)return;
+    const a=event.composedPath().find(el=>el instanceof HTMLAnchorElement&&el.hasAttribute('href'));
+    if(!a||a.closest('[data-sds-reader]'))return;
+    try{if(!pdfTarget(a))return}catch{return}
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.SDSPreviewPDF(a.href,a.download||'',a);
+  }
+  window.addEventListener('click',previewLink,true);
+  window.addEventListener('auxclick',previewLink,true);
+  document.addEventListener('DOMContentLoaded',()=>{
+    for(const a of document.querySelectorAll('a[download][href]')){
+      if(!/\.pdf(?:[?#]|$)/i.test(a.href))continue;
+      a.removeAttribute('download');
+      if(a.textContent.trim()==='Download original manual PDF')a.textContent='View original manual PDF';
+    }
+  });
   const projectData=sourceRegister();
   // The development and published detail finders both use the active area.
   const areaOrder=Object.keys(projectData.names).sort((a,b)=>projectData.names[a].localeCompare(projectData.names[b]));
@@ -2676,7 +2729,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=9bc9d5779dc0';
+      script.src='/js/issuer-drawings.js?v=66055ad11e4b';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2728,13 +2781,26 @@
         const a=node('a',text);a.href=root+file;a.download=file;return a;
       }
       const pack=download('Download set', 'sign-faces.zip');
-      header.append(label,links);rack.append(header,tabs,caption,grid,next);
+      const kit=node('details'),kitLinks=node('div');
+      kit.className='sf-kit';kitLinks.className='sf-links';
+      kit.append(node('summary','Offline kit, palettes and coverage'),kitLinks);
+      kitLinks.append(
+        link('Complete offline kit · 84 MB','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-SIGNS-609--sha256-5d1655a3d4b63c1108ad407b5cf357e96f4f799a08e963318d847db24f3ac509.zip'),
+        link('AutoCAD palettes · 22 MB','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-signs-palette-609--sha256-09823422e5ad5ee13530a7d2e83e206a37aa8d03089b087f7407c63615aa8fd2.zip'),
+        link('Jurisdiction report · PDF','/downloads/sign-kit/SDS-jurisdiction-review-620.pdf'),
+        link('Coverage tables · 6 MB','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-coverage-audit-620--sha256-dcc9a9d4a77928caa7f357fb6bd647a83b5ec93f55f4bee75e087760957bbe50.zip'),
+        link('Native plots · 29 MB','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-sign-plots-620--sha256-f916b406eb71203c41901d003e6860f1e7788eed058b4cb58082d4a181c6951b.zip'),
+        link('Font comparisons · 20 MB','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-ODA-plots--sha256-07e9b1f0305dd6ff83a662a462ae3ddcbfdb75e6b6e6567d84b963fb249d5ac5.zip'),
+        link('SHA-256 checks','/downloads/sign-kit/manifest.json'));
+      kit.append(node('p','The offline kit includes 609 individual DWGs, 11 partial sheets, palettes and a searchable legend. Check issuer exceptions and plotted lettering before use.'));
+      header.append(label,links);rack.append(header,kit,tabs,caption,grid,next);
       links.append(pack,link('File checks',root+'manifest.json'));
       next.type='button';next.hidden=true;
       box.before(rack);
       css.textContent+=
         '#sign-faces{scroll-margin-top:100px;margin:14px 0;padding:16px;background:#f2f7f6;border:1px solid #bbd3cd;border-radius:12px;color:#143e3a;font:400 15px/1.45 "Albert Sans",Arial,sans-serif}'+
         '#sign-faces :is(.sf-head,.sf-tabs,.sf-links,.sf-actions,.df-line){display:flex;align-items:center;gap:7px;flex-wrap:wrap}#sign-faces .sf-head{justify-content:space-between;font-size:18px}'+
+        '#sign-faces .sf-kit{border:0;padding:0;margin:8px 0;background:transparent}#sign-faces .sf-kit>summary{width:fit-content;cursor:pointer;color:#005b4d;font-size:15px;font-weight:700;padding:7px 0}#sign-faces .sf-kit>summary:hover,#sign-faces .sf-kit>summary:focus-visible{text-decoration:underline}'+
         '#sign-faces .sf-tabs{margin-top:12px}#sign-faces p{color:#3e5752;margin:9px 0;font:inherit;font-size:14px}'+
         '#sign-faces .sf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}'+
         '#sign-faces article{min-width:0;border-radius:9px;border:1px solid #bcd1cb;background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px}'+
@@ -3183,6 +3249,7 @@
         const meta=node('div',[r.agency,projectData.names[area],r.category,r.edition,
           r.sheet,r.page?'PDF p. '+r.page:''].filter(Boolean).join(' · '));meta.className='df-meta';
         const primary=source?link(label,source):node('strong',label);primary.className='df-main';
+        if(source&&r.pdf===source)primary.dataset.pdfPreview='';
         if(r.change&&r.bookYear){
           const flag=node('span',r.bookYear+' · '+r.change);
           flag.className='df-change';

@@ -275,100 +275,128 @@ def compare_stripes():
 
 
 
-def stripe_corners(sheet, number):
-    # Quantify the discrepancy. The printed dimension governs, never trace the illustration.
-    terms = ' '.join(sheet.get_text().split())
-    small = number == 7
-    width, height, stripe = (6, 18, 2) if small else (12, 36, 4)
-    assert terms.count('1.5') == 2 and f'Stripe width - {stripe} inch' in terms
-    assert 'corners yellow' in terms and '45°' in terms
-    assert ('Not intended to be seen by motorists' in terms) == small
-    dims = [(w[4], round(w[0], 1), round(w[1], 1)) for w in sheet.get_text('words')
-            if w[4] in (str(width), str(height), '1.5')]
-    print('OM3_DIMENSIONS', number, dims)
-    for side in (False, True):
-        pieces = [d for d in sheet.get_drawings() if d['fill'] and d['fill'][0] > .95
-                  and d['fill'][2] < .35 and d['rect'].width > 20
-                  and (d['rect'].x0 > 300) == side]
-        left = min(d['rect'].x0 for d in pieces)
-        span = max(d['rect'].x1 for d in pieces) - left
-        chords = [abs(a[-1]-a[1]) for d in pieces for a in d['items'] if a[0] == 'c']
-        assert len(chords) == 4
-        radii = [round(width*c/math.sqrt(2)/span, 3) for c in chords]
-        print('OM3_CORNER_HOLD', number, 'center' if side else 'side', width, height,
-              'illustrated', radii, 'label', 1.5, 'federal', 1 if small else 1.5)
-        assert all(abs(r-(.75 if small else 1.5)) < .01 for r in radii)
+TX_HASH = '5b97a3c1f6ec56a8661955422c9fa9d35376bc7b17f3208961b8180621e200bb'
+MEASUREMENTS_HASH = '00b1a4564ee5fe8de47faca8e7bbad764b021ef468e36bb67dc22d59b9f1a4f9'
+
+
+def marker_observations(data):
+    """Measure the printed section without storing artwork or a copy of the PDF."""
+    import pymupdf
+    assert len(data) <= 8000000 and data.startswith(b'%PDF')
+    assert hashlib.sha256(data).hexdigest() == TX_HASH, 'recheck TxDOT dimensions'
+    records = []
+    with pymupdf.open(stream=data, filetype='pdf') as pdf:
+        assert len(pdf) == 12
+        for i in range(3, 11):
+            sheet = pdf[i]
+            words = sheet.get_text('words')
+            labels = [w[4] for w in words if w[4].startswith(('OM', '10-'))]
+            values = [w[4] for w in words if w[4].replace('.', '').isdigit()]
+            terms = ' '.join(sheet.get_text().split())
+            # Only dimensions, marker IDs, colors and the cited stripe conditions.
+            if i in (3, 4, 7):
+                terms = terms.split(' Type ')[0] + ' ' + ' '.join(labels)
+            elif i in (5, 6):
+                terms = ' '.join(t for t in terms.split() if t in ('1.5', '45°')) + ' ' + ' '.join(
+                    s for s in ['Stripe width - 4 inch', 'Stripe width - 2 inch', 'corners yellow',
+                                'Not intended to be seen by motorists'] if s in terms)
+            else:
+                terms = ''
+            drawings = sheet.get_drawings()
+            panels = []
+            for path in drawings:
+                rect, fill = path['rect'], path.get('fill')
+                if not fill or max(fill)-min(fill) < .3 or min(rect.width, rect.height) < 24:
+                    continue
+                items = path['items']
+                lengths = [round(abs(a[2]-a[1]), 3) for a in items if a[0] == 'l']
+                curves = [round(abs(a[-1]-a[1]), 3) for a in items if a[0] == 'c']
+                panels.append([list(map(round, rect)), [round(x, 3) for x in fill], lengths[:8], curves[:8]])
+            stripes = []
+            if i in (5, 6):
+                for side in (False, True):
+                    pieces = [d for d in drawings if d['fill'] and d['fill'][0] > .95
+                              and d['fill'][2] < .35 and d['rect'].width > 20 and (d['rect'].x0 > 300) == side]
+                    span = max(d['rect'].x1 for d in pieces) - min(d['rect'].x0 for d in pieces)
+                    chords = [abs(a[-1]-a[1]) for d in pieces for a in d['items'] if a[0] == 'c']
+                    stripes.append([span, chords])
+            if i == 4:
+                print('TX_MARKER_DIMENSIONS', [(round(x), round(y), word) for x, y, _, _, word, *_ in words
+                                               if word.replace('.', '').isdigit() or word.startswith('OM2-')])
+                for shape in drawings:
+                    rect = shape['rect']
+                    if rect.y0 > 510 and rect.y1 < 680 and len(shape['items']) <= 3:
+                        print('TX_MARKER_LEADER', list(map(round, rect)))
+            records.append(dict(page=i+1, labels=labels, values=values, terms=terms, panels=panels, stripes=stripes))
+    return dict(pdfSHA256=TX_HASH, records=records)
+
+
+def check_observations(observations):
+    if __package__:
+        from .marker_crosswalk import texas_terms
+    else:
+        from marker_crosswalk import texas_terms
+    assert observations['pdfSHA256'] == TX_HASH
+    assert [r['page'] for r in observations['records']] == list(range(4, 12))
+    for record in observations['records']:
+        number = record['page']
+        labels, values, terms = record['labels'], record['values'], record['terms']
+        assert '10-'+str(number-3) in labels, 'review TxDOT page map'
+        panels = record['panels']
+        if number in (4, 5, 8):
+            if number == 5:
+                assert values.count('.75') == 4 and '6' in values and '12' in values
+                assert 'REFLECTORS - YELLOW BACKGROUND - WHITE' in terms
+                assert 'SIGN PANEL - YELLOW' in terms
+            else:
+                assert values.count('.800') == 8 and values.count('3') >= 7
+                hue = 'YELLOW' if number == 4 else 'RED'
+                assert 'REFLECTORS - '+hue+' BACKGROUND - '+hue in terms
+                assert 'REFLECTORS - '+hue+' BACKGROUND - BLACK' in terms
+                assert 'SIGN PANEL - '+hue in terms
+            texas_terms(terms, number)
+            print('TX_MARKER_LABELS', number, terms)
+        if number in (6, 7):
+            small = number == 7
+            width, height, stripe = (6, 18, 2) if small else (12, 36, 4)
+            assert terms.count('1.5') == 2 and f'Stripe width - {stripe} inch' in terms
+            assert 'corners yellow' in terms and '45°' in terms
+            assert ('Not intended to be seen by motorists' in terms) == small
+            assert len(record['stripes']) == 2
+            for side, (span, chords) in enumerate(record['stripes']):
+                assert len(chords) == 4
+                radii = [round(width*c/math.sqrt(2)/span, 3) for c in chords]
+                print('OM3_CORNER_HOLD', number, 'center' if side else 'side', width, height,
+                      'illustrated', radii, 'label', 1.5, 'federal', 1 if small else 1.5)
+                assert all(abs(r-(.75 if small else 1.5)) < .01 for r in radii)
+        if number in (4, 8):
+            assert '18' in terms.split() and '1.5' in terms.split()
+            assert ('OM1-3' if number == 4 else 'OM4-3') in labels
+            _, color, segments, corners = next(p for p in panels if p[0][0] > 380 and len(p[3]) == 4)
+            assert color[0] > color[1] > color[2] and (color[1] > .6) == (number == 4)
+            radius = sum(corners)/4/math.sqrt(2)
+            print('TX_NON_SCALE', number, 'illustrated radius/side', radius/(sum(segments)/4+2*radius),
+                  'dimensioned radius/side', 1.5/18, 'hold for native overlay')
+        print('TX_SOURCE_PAGE', number, labels[:12], panels[:12])
+    return observations['pdfSHA256']
 
 
 def measure_source():
-    """Report only issuer page geometry. Never copy the source into the site."""
-    import urllib.request
-    import pymupdf
+    """Use identical measurement checks on live and pinned inputs. Label blocked access."""
+    from pathlib import Path
+    from urllib.error import HTTPError
+    from urllib.request import urlopen
     url = 'https://www.txdot.gov/content/dam/docs/division/trf/shsd/section10.pdf'
     try:
-        with urllib.request.urlopen(url, timeout=15) as response:
+        with urlopen(url, timeout=15) as response:
             data = response.read(8000001)
-        if len(data) > 8000000 or not data.startswith(b'%PDF'):
-            print('TX_SOURCE_HELD response not a supported PDF')
-            return
-        with pymupdf.open(stream=data, filetype='pdf') as pdf:
-            source_hash = hashlib.sha256(data).hexdigest()
-            print('TX_SOURCE', source_hash, len(pdf))
-            assert source_hash == '5b97a3c1f6ec56a8661955422c9fa9d35376bc7b17f3208961b8180621e200bb', 'recheck TxDOT dimensions'
-            for i in range(3, min(len(pdf), 11)):
-                sheet = pdf[i]
-                labels = [w[4] for w in sheet.get_text('words') if w[4].startswith(('OM', '10-'))]
-                assert '10-'+str(i-2) in labels, 'review TxDOT page map'
-                if i in [3, 4, 7, 9]:
-                    print('TX_LABELS', i+1, [(word[4], round(word[0]), round(word[1]))
-                          for word in sheet.get_text('words') if word[4].replace('.', '').isdigit()][:30])
-                if i in (3, 4, 7):
-                    words = sheet.get_text('words')
-                    values = [w[4] for w in words]
-                    legend = ' '.join(sheet.get_text().split())
-                    if i == 4:
-                        assert values.count('.75') == 4 and '6' in values and '12' in values
-                        assert 'REFLECTORS - YELLOW BACKGROUND - WHITE' in legend
-                        assert 'SIGN PANEL - YELLOW' in legend
-                    else:
-                        assert values.count('.800') == 8 and values.count('3') >= 7
-                        hue = 'YELLOW' if i == 3 else 'RED'
-                        assert 'REFLECTORS - '+hue+' BACKGROUND - '+hue in legend
-                        assert 'REFLECTORS - '+hue+' BACKGROUND - BLACK' in legend
-                        assert 'SIGN PANEL - '+hue in legend
-                    from marker_crosswalk import texas_source
-                    texas_source(sheet, i+1)
-                    print('TX_MARKER_LABELS', i+1, legend[:510])
-                if i in (5, 6):
-                    stripe_corners(sheet, i+1)
-                panels = []
-                for path in sheet.get_drawings():
-                    rect, fill = path['rect'], path.get('fill')
-                    if not fill or max(fill)-min(fill) < .3 or min(rect.width, rect.height) < 24:
-                        continue
-                    items = path['items']
-                    lengths = [round(abs(a[2]-a[1]), 3) for a in items if a[0] == 'l']
-                    curves = [round(abs(a[-1]-a[1]), 3) for a in items if a[0] == 'c']
-                    panels.append([list(map(round, rect)), [round(x, 3) for x in fill],
-                                   lengths[:8], curves[:8]])
-                if i == 4:
-                    print('TX_MARKER_DIMENSIONS', [(round(x), round(y), word) for x, y, _, _, word, *_ in sheet.get_text('words')
-                                                   if word.replace('.', '').isdigit() or word.startswith('OM2-')])
-                    for shape in sheet.get_drawings():
-                        rect = shape['rect']
-                        if rect.y0 > 510 and rect.y1 < 680 and len(shape['items']) <= 3:
-                            print('TX_MARKER_LEADER', list(map(round, rect)))
-                if i in [3, 7]:
-                    # Dimensions control. Compare printed proportions only as diagnostics.
-                    assert '18' in sheet.get_text().split() and '1.5' in sheet.get_text().split()
-                    assert ('OM1-3' if i == 3 else 'OM4-3') in labels
-                    _, color, segments, corners = next(p for p in panels if p[0][0] > 380 and len(p[3]) == 4)
-                    assert color[0] > color[1] > color[2] and (color[1] > .6) == (i == 3)
-                    chord = sum(corners)/4
-                    r = chord/math.sqrt(2)
-                    print('TX_NON_SCALE', i+1, 'illustrated radius/side', r/(sum(segments)/4+2*r),
-                          'dimensioned radius/side', 1.5/18, 'hold for native overlay')
-                print('TX_SOURCE_PAGE', i+1, labels[:12], panels[:12])
-        return source_hash
-    except (OSError, RuntimeError, ValueError) as exc:
-        print('TX_SOURCE_HELD', type(exc).__name__)
+    except HTTPError as exc:
+        if exc.code != 403:
+            raise
+        source = Path(__file__).resolve().parents[1] / 'data/phase123/tx-marker-measurements.json'
+        raw = source.read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == MEASUREMENTS_HASH
+        print('::warning::TxDOT section 10 live access BLOCKED (403). Reviewing recorded measurements.', TX_HASH)
+        return check_observations(json.loads(raw))
+    print('TX_SOURCE', hashlib.sha256(data).hexdigest())
+    return check_observations(marker_observations(data))

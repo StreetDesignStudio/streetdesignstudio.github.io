@@ -113,7 +113,11 @@
     };
     return b;
   }
-  function save(bytes,name,type){const a=create('a'),url=URL.createObjectURL(new Blob([bytes],{type}));a.href=url;a.download=safe(name)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+  function save(bytes,name,type){
+    const pdf=new Blob([bytes],{type}),file=safe(name)+'.pdf';
+    if(window.SDSPreviewPDF)return window.SDSPreviewPDF(pdf,file);
+    return import('/js/document-preview.mjs?v=a595e98e5232').then(viewer=>viewer.openPDF(pdf,file));
+  }
   const library=()=>import(base+'/vendor/pdf-lib.esm.min.js');
   async function picture(src){
     const im=new Image();im.src=src;await im.decode();
@@ -495,7 +499,10 @@
     }
     for(const empty of article.querySelectorAll('details.action-menu:not(:has(.reference-actions > *))'))empty.remove();
   }
-  document.addEventListener('click',e=>{for(const m of document.querySelectorAll('details.action-menu[open]'))if(!m.contains(e.target))m.open=false;});
+  document.addEventListener('click',e=>{
+    if(e.target.closest('[data-sds-reader]'))return;
+    for(const m of document.querySelectorAll('details.action-menu[open]'))if(!m.contains(e.target))m.open=false;
+  });
   menus();
   if(location.hash.startsWith('#ref-figure-'))document.getElementById(location.hash.slice(1))?.scrollIntoView();
   if(book && !publication && new URL(location.href).searchParams.get('read')==='1')continuous().then(()=>{article.prepend(top);menus();});

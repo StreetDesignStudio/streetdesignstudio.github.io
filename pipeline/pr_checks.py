@@ -29,7 +29,7 @@ SAFEGUARDS = [
     [PY, '-m', 'unittest', *(f'pipeline/test_{name}.py' for name in (
         'targeted_publish', 'pages_snapshot', 'mutcd_arrows', 'illustration_layout', 'lane_placement_qa',
         'search_embeddings', 'tool_palettes', 'block_catalog', 'pr_checks', 'drawing_fingerprints',
-        'state_mutcd', 'state_parity', 'state_pages'))],
+        'state_mutcd', 'state_parity', 'state_pages', 'texas_sheet_review'))],
     [PY, '-m', 'unittest', 'pipeline.test_blocklab_legacy_assets'],
     [PY, 'pipeline/test_cmdecho_hardening.py'],
     [PY, 'pipeline/test_blkmrg_hardening.py'],
@@ -56,7 +56,7 @@ STATIC = [
         'crop_oregon_mutcd_figures', 'test_state_mutcd', 'state_parity'))],
 ]
 # One at a time: these drive Chrome and have page timeouts.
-BROWSER = [['node', f'pipeline/test_{name}.mjs'] for name in ('lisp_kits', 'sign_editor', 'sign_project', 'west', 'library_shell', 'state_mutcd_browser')]
+BROWSER = [['node', f'pipeline/test_{name}.mjs'] for name in ('lisp_kits', 'sign_editor', 'sign_project', 'west', 'library_shell', 'pdf_preview', 'state_mutcd_browser')]
 
 
 def run(command):

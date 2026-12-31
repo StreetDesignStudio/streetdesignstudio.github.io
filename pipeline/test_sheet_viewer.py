@@ -130,11 +130,15 @@ with TemporaryDirectory() as temp:
         assert 'Planted PDF request failure' in sheet_pdf.get_attribute('title')
         assert menu.get_dom_attribute('open') is not None and sheet_pdf.is_enabled()
         assert browser.execute_script('return window.sheetDownloads')==[]
-        # One deliberate retry must generate exactly one PDF, with completion feedback.
+        # Retry opens a preview. Only the next explicit download may save a file.
         sheet_pdf.click()
-        downloads=wait.until(lambda d:d.execute_script('return window.sheetDownloads'))
-        assert len(downloads)==1 and downloads[0].endswith('_MPP_531_S_481_0_SHEET_1.pdf'),downloads
         wait.until(lambda d:sheet_pdf.text=='PDF ready')
+        wait.until(lambda d:d.find_elements(By.CSS_SELECTOR,'dialog[data-sds-reader] canvas'))
+        assert browser.execute_script('return window.sheetDownloads')==[]
+        browser.execute_script("document.querySelector('dialog[data-sds-reader] .pv-save').click()")
+        downloads=wait.until(lambda d:d.execute_script('return window.sheetDownloads'))
+        browser.find_element(By.CSS_SELECTOR,'dialog[data-sds-reader] button[autofocus]').click()
+        assert len(downloads)==1 and downloads[0].endswith('_MPP_531_S_481_0_SHEET_1.pdf'),downloads
         assert menu.get_dom_attribute('open') is not None
         assert 'Sheet PDF: PDF ready' in browser.execute_script(
             "return [...document.querySelectorAll('[role=status]')].map(e=>e.textContent).join(' ')")
@@ -285,7 +289,9 @@ with TemporaryDirectory() as temp:
         wait.until(lambda d:'/search/' not in d.current_url)
         browser.back()
         wait.until(lambda d:len(d.find_elements(By.CSS_SELECTOR,'#standards-results li a'))>18)
-        assert browser.find_elements(By.CSS_SELECTOR,'#standards-results li a')[18].get_attribute('href')==target
+        # The asynchronous result list can replace the node between lookup and
+        # attribute access. Keep checking the exact same result and URL on return.
+        steady.until(lambda d:(lambda a:a and a.get_attribute('href')==target)(nineteenth(d)))
         browser.get(base+'details/?agency=LADOT')
         assert wait.until(lambda d:Select(d.find_element(By.ID,'dx-sg')).first_selected_option.text=='LADOT')
         # one landing per agency: the folder address opens the agency profile

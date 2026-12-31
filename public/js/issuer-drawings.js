@@ -2009,9 +2009,16 @@
     function save(path){
       if(!files?.has(path)||!panel.isConnected)return;
       const name=path.split('/').pop();
+      if(/\.pdf$/i.test(name)){
+        const pdf=new Blob([files.get(path)],{type:'application/pdf'});
+        if(window.SDSPreviewPDF)window.SDSPreviewPDF(pdf,name);
+        else import('/js/document-preview.mjs?v=a595e98e5232').then(viewer=>viewer.openPDF(pdf,name)).catch(()=>{status.textContent='PDF preview unavailable. Retry after reloading.'});
+        status.textContent='Matched FDOT ZIP · '+name;
+        return;
+      }
       const link=el('a');
       link.download=name;
-      const url=URL.createObjectURL(new Blob([files.get(path)],{type:/\.pdf$/i.test(name)?'application/pdf':'application/octet-stream'}));
+      const url=URL.createObjectURL(new Blob([files.get(path)],{type:'application/octet-stream'}));
       link.href=url;
       panel.append(link);link.click();link.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
