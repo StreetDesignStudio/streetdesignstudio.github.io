@@ -975,7 +975,7 @@ try{
   let regressionCases=false;
   await project.route('**/*',route=>{
     const u=new URL(route.request().url());
-    if(u.origin!=='https://sds.test')return route.abort();
+    if(!['https://sds.test','http://127.0.0.1'].includes(u.origin))return route.abort();
     const file=['/agency/','/engineering/'].includes(u.pathname)?u.pathname+'index.html':u.pathname;
     if(!/^\/(engineering|agency|vendor|js|cad-codec|cad-legend|brand|blocklab\/fonts)\//.test(file))return route.fulfill({status:404,body:''});
     try{
@@ -984,6 +984,13 @@ try{
       return route.fulfill({body,contentType});
     }catch{return route.fulfill({status:404,body:''})}
   });
+  // The built plan-import check runs the original fixture on loopback, where
+  // the development branch returns before initializing the public shell.
+  regressionCases=true;
+  await project.goto('http://127.0.0.1/engineering/?check=FL04');
+  await project.locator('#detail-search').waitFor({state:'attached'});
+  assert.deepEqual(faults,[],'loopback plan importer startup');
+  regressionCases=false;
   // Exercise the actual public pages. The empty shell fixture cannot detect a missing mount.
   async function projectHeader(tab) {
     const bar=project.locator('header.header #library-bar');
@@ -1225,6 +1232,7 @@ try{
         const volume=entry.locator('a[href*="rstandardplansfy2026-27.pdf"]');
         assert((await volume.getAttribute('href')).endsWith('#page='+(681+page)));
         assert.match(await volume.innerText(),/see correction/);
+        assert((await entry.locator('a[href*="700-102erl.pdf"]').getAttribute('href')).endsWith('#page='+(page-8)));
       }
       assert.match(await entry.innerText(),page===22?/Deleted by the crosswalk/:/Dimensions corrected August 20, 2026/);
     }

@@ -1890,7 +1890,13 @@
         url:'https://www.fdot.gov/docs/default-source/design/standardplans/2027/rstandardplansfy2026-27.pdf?sfvrsn=268a1700_1#page='+(681+page)
       });
       if(ref)sourceLinks.unshift({label:'Crosswalk · p. '+ref,url:pageLink(ref)});
-      if(corrected)sourceLinks.unshift({label:'August 20 correction',url:book.errata});
+      if(corrected){
+        sourceLinks.unshift({label:'August 20 correction',url:book.errata});
+        if(page===9||page===10)sourceLinks.unshift({
+          label:'Corrected sheet '+page+' · August 20, 2026',
+          url:'https://www.fdot.gov/docs/default-source/design/standardplans/2027/errata/700-102erl.pdf?sfvrsn=8a9a17bf_1&Status=Master#page='+(page-8)
+        });
+      }
       return {...base,code,title,previousCode,page,sheet:'700-102 · '+page,url:pageLink(page),
         category:'Sign drawing',sourceLinks,comparison:sourceLinks,
         sizes:dims?[dims.join('x')]:[],keywords:[desc||'','special sign details','700-102'],

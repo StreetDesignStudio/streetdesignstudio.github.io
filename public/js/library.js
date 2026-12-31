@@ -4,6 +4,10 @@
   const params=new URLSearchParams(location.search);
   const $=s=>document.querySelector(s);
   const projectData=sourceRegister();
+  // The development and published detail finders both use the active area.
+  const areaOrder=Object.keys(projectData.names).sort((a,b)=>projectData.names[a].localeCompare(projectData.names[b]));
+  const areaPath=a=>'/states/'+projectData.names[a].toLowerCase().replaceAll(' ','-')+'/';
+  const areaPage=areaOrder.find(a=>path===areaPath(a));
   let detailScript;
   let schedule;
   if(path.startsWith('/signs/'))window.SDSPlanReview={
@@ -182,9 +186,6 @@
       [['Sign blocks','/signs/cad/'],['Pavement markings','/markings/cad/'],['Signals and survey','/signals/cad/'],['Agency DWG files','/guides/?subject=6']]]];
   // Use the same jurisdiction, designation and size bindings as the sign catalog.
   // A shared SHS placement never establishes a local exception.
-  const areaOrder=Object.keys(projectData.names).sort((a,b)=>projectData.names[a].localeCompare(projectData.names[b]));
-  const areaPath=a=>'/states/'+projectData.names[a].toLowerCase().replaceAll(' ','-')+'/';
-  const areaPage=areaOrder.find(a=>path===areaPath(a));
   const editions={
     CA:["California MUTCD 2026", "2026-01-18", "Check California sign specifications and amendments. LA28 supplemental provisions effective 2026-07-15 have a separate scope.", "https://dot.ca.gov/programs/safety-programs/camutcd", 6, 292],
     WA:["Washington 11th edition adoption", "2025-10-27", "Apply chapter 468-95 WAC. Compare each WSDOT Series W revision with the January 2026 M 55-05.03 compilation.", "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/manual-uniform-traffic-control-devices-mutcd", 36, 20],
@@ -2574,7 +2575,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=9be843d722e0';
+      script.src='/js/issuer-drawings.js?v=30af5bba66d1';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
