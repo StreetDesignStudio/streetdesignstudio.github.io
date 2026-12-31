@@ -655,6 +655,8 @@ try{
   }
   assert.equal(await rack.locator('a[download="CO-sheet.dwg"]').count(),1);
   assert.equal(await rack.getByText('16-file sheet',{exact:true}).count(),1);
+  assert.equal(await rack.locator('a[href="/downloads/sign-fonts/SDS-ODA-fonts.zip"]').count(),1);
+  assert.equal(await rack.getByText('Sheet fonts ↓',{exact:true}).getAttribute('download'),'SDS-Issuer-fonts.zip');
   await page.goto('https://sds.test/signs/cad/?area=DC&source=R1-1');
   await rack.locator('article').first().waitFor();
   assert.match(await rack.innerText(),/DDOT manual/);

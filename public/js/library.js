@@ -2851,7 +2851,12 @@
             }
             if(sheet!=='FHWA')links.append(link('Previous sheet','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/e04aabeb17c91d3c20ff72a662c8f04a038db871/public/downloads/sign-faces/'+sheet+'-sheet.dwg'));
           }
-          if(rows.some(r=>r.area===sheet&&r.r.fullFace.legends?.length))links.append(download('Sheet fonts ↓','SDS-Issuer-fonts.zip'));
+          if(rows.some(r=>r.area===sheet&&r.r.fullFace.legends?.length)){
+            links.append(download('Sheet fonts ↓','SDS-Issuer-fonts.zip'));
+            const profile=link('ODA font supplement ↓','/downloads/sign-fonts/SDS-ODA-fonts.zip');
+            profile.title='Optional for ODA 27.12. Use with the standard fonts in a separate profile. See README for remaining differences.';
+            links.append(profile);
+          }
           if(rows.some(r=>r.area===sheet&&r.r.fullFace.cap))links.append(download('Sheet font ↓','SDS-SHS-C60-STOP.ttf'));
           const scope=active==='fed'?'Federal baseline only. Check jurisdiction exceptions. ':
             (area==='DC'?'Shared SHS drawings. ':'Issuer drawings and shared standards. ');
