@@ -6,7 +6,7 @@ importScripts('../vendor/atlas/fflate.js','palette-pack.js?v=93c5bbcfec04');
 const encode=text=>new TextEncoder().encode(text);
 const esc=value=>String(value??'').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
 const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
-const validPath=/^\/(?:downloads\/sign-markers\/|streetdesign-media-2\/downloads\/sign-blocks\/individual\/[a-zA-Z0-9_()-]+\/)[A-Za-z0-9_().-]+\.dwg$/;
+const validPath=/^\/(?:downloads\/sign-(?:markers|faces)\/|streetdesign-media-2\/downloads\/sign-blocks\/individual\/[a-zA-Z0-9_()-]+\/)[A-Za-z0-9_().-]+\.dwg$/;
 async function fetchOriginal(record){
   const src=record.url;
   if(!validPath.test(src)||src.includes('..')||!/^[a-f0-9]{64}$/.test(record.sha256))throw Error('Invalid original file identity.');
@@ -45,6 +45,10 @@ function pathFor(points){
 function symbolFor(row){
   const file=row.sourceFile;
   if(!file?.face)return '';
+  if(file.purpose==='Full-size sign'){
+    if(!/^[A-Za-z0-9+/]+=*$/.test(file.preview)||![0,90].includes(row.rotation))throw Error('Invalid preview.');
+    return '<img width="72" height="72" alt="'+esc(row.line.code)+'" style="object-fit:contain;transform:rotate('+row.rotation+'deg)" src="data:image/png;base64,'+file.preview+'">';
+  }
   const original=contours[file.sha256];
   if(!original)throw Error('Drawing preview changed. Review '+row.line.code+'.');
   const markup=original.loops.map(([fill,loop])=>'<path fill="'+fill+'" d="'+pathFor(loop)+'"/>').join('');
@@ -105,6 +109,16 @@ async function build(rows,csv,folder){
   await Promise.all(Array.from({length:Math.min(unique.length,4)},take));
   files['schedule.csv']=encode('\ufeff'+csv);
   files['legend.html']=encode(legend(rows));
+  const fonts=unique.map(r=>r.sourceFile.font).filter(Boolean);
+  if(fonts.length){
+    const f=fonts[0];
+    if(f.file!=='SDS-SHS-C60-STOP.ttf'||fonts.some(x=>x.sha256!==f.sha256))throw Error('Check sign font.');
+    const response=await fetch('/downloads/sign-faces/'+f.file,{redirect:'error',signal:AbortSignal.timeout(30000)});
+    const data=new Uint8Array(await response.arrayBuffer());
+    if(!response.ok||data.length!==f.bytes||await hash(data)!==f.sha256)throw Error('Check STOP font download.');
+    files[f.file]=data;
+    files['INSTALL-FONT.txt']=encode(f.scope+'\r\n'+f.source);
+  }
   files['placements.json']=encode(JSON.stringify({units:'inches',origin:[0,0,0],nativeVerified:false,
     uniqueDWGs:unique.length,rows},null,2));
   if(folder){

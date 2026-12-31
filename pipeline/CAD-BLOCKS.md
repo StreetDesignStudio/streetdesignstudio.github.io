@@ -29,6 +29,59 @@ requirements.
   rejected corrupt bytes. Verify palette insertion, saving, reopening, plotting
   and measured overlays separately in the native host.
 
+## Full-size panels and symbols
+
+Download the [drawing set](https://streetdesignstudio.github.io/downloads/sign-faces/sign-faces.zip)
+or use the size selector on the sign and CAD pages. The files are in inches
+with center insertion. Each size retains its issued layout. The separate
+placement list identifies the cells on each geometry-only sheet. Install
+the included SDS SHS C60 STOP font before opening a STOP drawing or a
+sheet containing it. This subset supports only STOP. The legend is one
+editable MTEXT with centered attachment. Never substitute a system font.
+
+The published manifest gives the federal archive member and SHA-256,
+drawing sheet, printed size, producer, effective scope of each crosswalk,
+entity counts and comparison results. Dates in the bindings are drawing
+dates. Check legal effective dates independently in the adoption register.
+A hand suffix identifies the actual orientation. Only the 24 by 6 ADOT
+OM2-2aH binding reuses a rotated vertical file. No local alias is implied
+by a federal search result. User release authorization leaves engineering
+acceptance open.
+
+For an isolated rebuild, put the seven FHWA SHS ZIPs from ARCHIVES in
+WORK/federal and the ACadSharp 3.8.67 NuGet package from marker_color_review.py
+in WORK/acadsharp.zip. Fetch the six ADOT PDFs listed under source in
+the manifest as WORK/az-OM101-1.pdf, az-OM101-2.pdf, az-OM3-a.pdf,
+az-OM2-2a.pdf, az-OM1-2.pdf and az-OM4-2.pdf. Use the .NET 8 SDK, Node
+and the Python packages listed in sign_faces.py. Run these in order.
+
+    python3 pipeline/sign_faces.py WORK
+    python3 pipeline/sign_face_check.py WORK
+    python3 pipeline/adot_sign_faces.py WORK
+    python3 pipeline/sign_face_release.py WORK
+    python3 pipeline/test_sign_face_release.py
+
+Rebind the catalog digest and script versions after rebuilding. Review
+geometry changes independently before developing further crosswalks. A
+fresh writer run may change timestamps and DWG hashes. HATCH order and
+the adjacent closed contour for every exterior and hole are checked after
+independent decoding. All spaces and block definitions are inspected.
+SHS curves are flattened with a 0.001 inch control-point deviation bound.
+The 10 pixel/inch screen comparison uses original SHS colors and the STOP
+font at the measured cap height. It cannot measure physical retroreflectivity,
+host font substitution, plot style, insertion or printed legibility.
+
+The Texas W2-4 18 inch stem differs from the full-size plate. Washington
+W2-5 has different dimension rounding. Neither is bound to those issuers.
+The S1-1 page margin, W6-5 30 inch page padding and asymmetric W24-1L
+36 inch media box remain documented separately from the artwork extents.
+See MUTCD 1D.06, 17 USC 105, and FHWA's
+[letterform statement, footnote 24](https://mutcd.fhwa.dot.gov/resources/interim_approval/ia5rptcongress/ch5.htm#fn24).
+The STOP subset is constructed from published letterforms. ADOT panels
+are independent constructions of the printed numeric design dimensions.
+Do not include any agency software, page artwork, logos or state source
+files in the release.
+
 ## Historical CAD workflows
 
 The legacy static library uses AutoCAD 2000 (AC1015), opens

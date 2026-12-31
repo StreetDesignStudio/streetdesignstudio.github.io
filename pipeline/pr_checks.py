@@ -38,6 +38,7 @@ SAFEGUARDS = [
     [PY, 'pipeline/test_sds_autolisp_runtime.py'],
     [PY, 'pipeline/test_lisp_library.py'],
     [PY, 'pipeline/dwg_paths.py', 'check'],
+    [PY, 'pipeline/test_sign_face_release.py'],
 ]
 STATIC = [
     *(['node', '--check', path] for pattern in ('public/js/*.js', 'public/js/atlas/*.js', 'public/js/map/*.js')

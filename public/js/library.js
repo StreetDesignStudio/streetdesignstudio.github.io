@@ -146,7 +146,7 @@
       }catch{error.textContent='Allow session storage and use HTTPS to open the library.'}
     };
   }
-  const signBlocks=['Sign blocks','/signs/cad/','A DWG for every sign, by code, name or size.','blocks'];
+  const signBlocks=['Sign blocks','/signs/cad/','Find full-size sign DWGs and plotted legend blocks by code or description.','blocks'];
   const palettes=tools[2], lisp=tools[3], dynamic=tools[4];
   const categories=[signBlocks,
     ['Pavement markings','/markings/cad/','Arrows, legends, bike symbols and crosswalks.','markings'],
@@ -155,9 +155,9 @@
   const libraries=[
     ['Standards','/guides/','Manuals, standard plans and details from state DOTs and cities.','book',
       [['By agency','/regions/'],['By topic','/topics/'],['Drawings and details','/details/'],['Pavement markings','/markings/']]],
-    ['Signs','/signs/','Find issuer drawings, listed sizes and available sign files.','signs',
-      [['Sign blocks','/signs/cad/'],['Legend creator','/signs/?legend=1'],['Design a sign','/signs/?editor=1'],['Agency signs','/guides/?subject=4']]],
-    ['CAD blocks','/cad/','Check drawings and file availability for signs, markings and signals.','blocks',
+    ['Signs','/signs/','Look up a code, choose a size or add a drawing to your legend.','signs',
+      [['Full-size DWGs','/signs/cad/#sign-faces'],['Legend creator','/signs/?legend=1'],['Design a sign','/signs/?editor=1'],['Agency signs','/guides/?subject=4']]],
+    ['CAD blocks','/cad/','Download full-size signs, pavement markings and signal blocks.','blocks',
       [['Sign blocks','/signs/cad/'],['Pavement markings','/markings/cad/'],['Signals and survey','/signals/cad/'],['Agency DWG files','/guides/?subject=6']]]];
   // Equal entry points for the three states; each lists four of its agencies.
   const states=[
@@ -469,7 +469,7 @@
         const rows=await window.SDSSignSchedule.packageRows(projectData,request);
         const csv=window.SDSSignSchedule.csv(request);
         fresh();
-        worker=new Worker('/js/issuer-package.js?v=10c3d12e21dd');
+        worker=new Worker('/js/issuer-package.js?v=86fa8d43cbc2');
         const output=await new Promise((resolve,reject)=>{
           worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data);
           worker.onerror=()=>reject(Error('Could not open the drawing package. Try again.'));
@@ -696,7 +696,7 @@
   "DC": "District of Columbia"
  },
  "topics": [
-  "Road ownership",
+  "Agencies",
   "Manuals",
   "Drawings",
   "Signs",
@@ -2431,7 +2431,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=e7c1bb2ff78e';
+      script.src='/js/issuer-drawings.js?v=abc147cd3890';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2472,6 +2472,123 @@
     more.type='button';more.hidden=true;
     const baseline=node('div');baseline.id='df-baseline';baseline.setAttribute('aria-live','polite');
     box.append(tools,status,actions,baseline,results,more);host.after(box);
+    // One query and area selector for issued sheets and full-size files.
+    let showFaces=()=>{};
+    if(signBrowse||['/cad/','/search/','/details/','/engineering/'].includes(path)){
+      const rack=node('section');rack.id='sign-faces';rack.setAttribute('aria-label','Full-size sign drawings');
+      const header=node('div'),label=node('strong','Full-size sign DWGs'),links=node('div');
+      const caption=node('p'),tabs=node('div'),grid=node('div'),next=node('button','More designs');
+      header.className='sf-head';links.className='sf-links';grid.className='sf-grid';tabs.className='sf-tabs';
+      const root='/downloads/sign-faces/';
+      function download(text,file){
+        const a=node('a',text);a.href=root+file;a.download=file;return a;
+      }
+      const pack=download('Download set', 'sign-faces.zip');
+      header.append(label,links);rack.append(header,tabs,caption,grid,next);
+      links.append(pack,link('File checks',root+'manifest.json'));
+      next.type='button';next.hidden=true;
+      box.before(rack);
+      css.textContent+=
+        '#sign-faces{scroll-margin-top:100px;margin:14px 0;padding:16px;background:#f2f7f6;border:1px solid #bbd3cd;border-radius:12px;color:#143e3a;font:400 15px/1.45 "Albert Sans",Arial,sans-serif}'+
+        '#sign-faces :is(.sf-head,.sf-tabs,.sf-links,.sf-actions,.df-line){display:flex;align-items:center;gap:7px;flex-wrap:wrap}#sign-faces .sf-head{justify-content:space-between;font-size:18px}'+
+        '#sign-faces .sf-tabs{margin-top:12px}#sign-faces p{color:#3e5752;margin:9px 0;font:inherit;font-size:14px}'+
+        '#sign-faces .sf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}'+
+        '#sign-faces article{min-width:0;border-radius:9px;border:1px solid #bcd1cb;background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px}'+
+        '#sign-faces article:focus-within,#sign-faces article:hover{border-color:#007060;box-shadow:0 2px 7px #004b4222}'+
+        '#sign-faces .sf-name{display:flex;gap:12px;align-items:center;flex:1}#sign-faces img{width:64px!important;height:64px!important;object-fit:contain;flex:none}'+
+        '#sign-faces .sf-name strong{display:block;color:#003c35}#sign-faces .sf-name span{overflow-wrap:anywhere;font-size:14px}'+
+        '#sign-faces :is(a,button,select){cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border-radius:6px;background:#fff;border:1px solid #91b4aa;color:#004d42;min-height:38px;width:auto;max-width:100%;line-height:1.3;font-family:inherit;font-size:14px;font-weight:650;text-decoration:none}'+
+        '#sign-faces :is([aria-pressed=true],.sf-primary){background:#00584f;border-color:#00584f;color:#fff}'+
+        '#sign-faces :is(a,button,select):is(:hover,:focus-visible){background:#003b35;color:#fff;border-color:#003b35;box-shadow:0 0 0 2px #99d5bd}'+
+        '#sign-faces :is(a,button,select):focus-visible{outline:3px solid #bf5100;outline-offset:3px}'+
+        '#sign-faces [hidden]{display:none!important}#sign-faces>button{margin-top:10px}#sign-faces .sf-actions a{flex:1}#sign-faces .df-line span:empty{display:none}'+
+        '@media(max-width:520px){#sign-faces{padding:10px}#sign-faces :is(a,button,select){min-height:44px}}';
+      let mode='',lastArea=null,load;
+      const norm=t=>t.toLowerCase().replace(/[^a-z0-9.]/g,'');
+      function card(rows){
+        const article=node('article'),name=node('div'),text=node('span'),art=node('img');
+        const actions=node('div'),size=node('select'),source=node('div'),cart=node('div');
+        name.className='sf-name';actions.className='sf-actions';source.className='sf-links';
+        const first=rows[0].r;
+        size.setAttribute('aria-label','Drawing size for '+first.code+' in inches');
+        rows.sort((a,b)=>parseFloat(a.r.sizes[0])-parseFloat(b.r.sizes[0]));
+        rows.forEach(({r},i)=>size.add(new Option(r.sizes[0].replace('x',' × ')+' in',i)));
+        text.append(node('strong',first.code+' · '+first.agency),document.createTextNode(first.title));
+        art.alt='';name.append(art,text);article.append(name,actions,source,cart);
+        function select(){
+          const row=rows[Number(size.value)],r=row.r,m=r.fullFace;
+          art.src='data:image/png;base64,'+m.preview;art.style.transform='rotate('+r.rotation+'deg)';
+          const a=download('DWG ↓',m.file);a.className='sf-primary';
+          a.setAttribute('aria-label','Download '+r.code+' '+r.sizes[0]+' DWG');
+          if(!size.parentNode)actions.append(size);
+          actions.querySelector('a')?.remove();actions.append(a);
+          source.replaceChildren(link('Sheet '+r.page,row.source));
+          if(m.cap)source.append(download('STOP font ↓','SDS-SHS-C60-STOP.ttf'));
+          if(r.rotation)source.append(node('small','Rotate 90° on insertion'));
+          cart.replaceChildren();
+          if(signBrowse&&schedule)schedule.controls(cart,row);
+          else{
+            const url='/signs/cad/?'+new URLSearchParams({area:row.area==='FHWA'?'':row.area,source:r.code})+'#sign-faces';
+            const open=node('a','Cart & palette');open.href=url;source.append(open);
+          }
+        }
+        size.onchange=select;select();return article;
+      }
+      showFaces=async(term,area,id)=>{
+        rack.hidden=!(signBrowse||path==='/cad/'||location.hash==='#sign-faces'||/\b(?:signs?|[rdws]\d|om\d|stop|chevron|pedestrian|crossroad)/i.test(term));
+        if(rack.hidden)return;
+        if(area!==lastArea){
+          mode='';lastArea=area;grid.replaceChildren();tabs.replaceChildren();next.hidden=true;
+          links.replaceChildren(pack,link('File checks',root+'manifest.json'));
+        }
+        try{
+          if(!load)load=loadDetails().then(()=>window.SDSSignSchedule.faces());
+          const rows=await load;
+          if(id!==epoch)return;
+          const words=term.toLowerCase().split(/\s+/).map(norm).filter(x=>x&&!['dwg','sign','signs','cad'].includes(x));
+          const groups=new Map();
+          for(const row of rows){
+            if(area&&row.area!==area&&row.area!=='FHWA')continue;
+            const r=row.r,key=row.area+' '+r.code+' '+r.title;
+            const hay=norm(key+' '+r.agency+' '+r.sizes[0]+' '+(projectData.names[row.area]||'federal'));
+            if(!words.every(w=>hay.includes(w)))continue;
+            if(!groups.has(key))groups.set(key,[]);
+            groups.get(key).push(row);
+          }
+          const list=[...groups.values()].sort((a,b)=>Number(norm(b[0].r.code)===norm(term))-Number(norm(a[0].r.code)===norm(term))||
+            a[0].r.code.localeCompare(b[0].r.code,'en',{numeric:true}));
+          const local=list.filter(rows=>rows[0].area!=='FHWA'),fed=list.filter(rows=>rows[0].area==='FHWA');
+          const active=(mode==='fed'&&fed.length||mode==='local'&&local.length)?mode:(local.length?'local':'fed'),visible=active==='local'?local:fed;
+          tabs.replaceChildren();grid.replaceChildren();next.hidden=true;
+          for(const [value,name,items] of [['local',projectData.names[area]||'Jurisdiction designs',local],['fed','Federal SHS',fed]]){
+            if(!items.length&&active!==value)continue;
+            const b=node('button',name+' · '+items.length);b.type='button';b.setAttribute('aria-pressed',String(value===active));
+            b.onclick=async()=>{mode=value;await showFaces(q.value.trim(),state.value,epoch);tabs.querySelector('[aria-pressed=true]')?.focus()};
+            tabs.append(b);
+          }
+          links.replaceChildren(pack,link('File checks',root+'manifest.json'));
+          const sheet=active==='fed'?'FHWA':area;
+          if(sheet&&rows.some(r=>r.area===sheet))links.prepend(download(sheet+' sheet ↓',sheet+'-sheet.dwg'));
+          const scope=active==='fed'?'Federal baseline only. Check jurisdiction exceptions. ':'Selected issuer drawings only. ';
+          caption.textContent=(visible.length?scope:'No matching full-size DWG here. Check the issuer results below. ')+
+            'Inches · center origin · native plot review pending.'+(visible.some(group=>group[0].r.fullFace.cap)?' Install the supplied font before opening STOP files.':'');
+          let i=0;
+          function append(){
+            const end=Math.min(i+6,visible.length);
+            while(i<end)grid.append(card(visible[i++]));
+            next.hidden=i===visible.length;
+          }
+          next.onclick=()=>{const first=i;append();grid.children[first]?.querySelector('select')?.focus()};
+          append();
+          if(id===1&&location.hash==='#sign-faces')requestAnimationFrame(()=>rack.scrollIntoView());
+        }catch(error){
+          if(id!==epoch)return;
+          load=null;grid.replaceChildren();tabs.replaceChildren();next.hidden=true;
+          caption.textContent='Individual drawings could not load. Download the set or retry.';
+          const retry=node('button','Retry');retry.type='button';retry.onclick=()=>showFaces(q.value.trim(),state.value,epoch);tabs.append(retry);
+        }
+      };
+    }
     const markerRoot='/downloads/sign-markers/';
     function markerLink(code,size,label){
       const name=code+(code.startsWith('OM3-')?'-'+size:'');
@@ -2817,6 +2934,7 @@
     more.onclick=()=>{const first=shown;render();results.children[first]?.querySelector('a')?.focus()};
     function update(){
       const id=++epoch,term=q.value.trim(),area=state.value;
+      showFaces(term,area,id);
       baseline.replaceChildren();suggest(area);clearTimeout(timer);more.hidden=true;results.replaceChildren();actions.replaceChildren();status.textContent='';
       fileButtons.replaceChildren();fileButtons.hidden=true;
       hits=[];shown=0;filters.hidden=true;agency.replaceChildren();kind.replaceChildren();fileFilter.replaceChildren();sizeFilter.replaceChildren();
@@ -2947,6 +3065,12 @@
         const cards=[...document.querySelectorAll('#library-home .lib-state')];
         for(const [code,label] of Object.entries(projectData.names).sort((a,b)=>a[1].localeCompare(b[1])))select.add(new Option(label,code));
         form.prepend(select);
+        // A sign code goes straight to the same size-aware finder as the Signs page.
+        form.addEventListener('submit',()=>{
+          const sign=/^(?:(?:r|w|s|d|om)\d+\s*-\s*\d|(?:stop sign|traffic sign|sign dwg|chevron)\b)/i.test(field.value.trim());
+          form.action=sign?'/signs/cad/':'/engineering/';
+          field.name=sign?'source':'detail';
+        });
         const choose=()=>{
           for(const card of cards){
             const link=card.querySelector('.lib-state-name');
@@ -2987,6 +3111,10 @@
           '#library-home .lib-state:is(:hover,:focus-within){box-shadow:0 0 0 2px #238570}#library-home .lib-state.is-chosen{box-shadow:0 0 0 3px #006a5f;background:#e5f6ef}'+
           '#library-home :is(a,button,summary):is(:hover,:focus-visible,:active,[aria-current=true]),#library-home [aria-label="Project tools"] a:hover{background:#00584f!important;color:white!important;box-shadow:0 0 0 3px #00584f;text-decoration:underline!important}'+
           '#library-home :is(a,button,summary):is(:hover,:focus-visible,:active,[aria-current=true]) *{color:white!important}#library-home :is(select,input):hover{box-shadow:0 0 0 2px #007665}#library-home :focus-visible{outline:3px solid #cb5700!important;outline-offset:5px}'+
+          '#library-home .lib-state nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#library-home .lib-state nav a{display:flex;align-items:center;border-radius:6px;justify-content:flex-start;font-size:14px;padding:7px 9px}'+
+          '#library-home .lib-state.is-chosen{border-color:#006050;background:#eaf7f2;box-shadow:0 0 0 2px #006050}#library-home .lib-state-name[aria-current=true]{background:#00584f!important;color:white!important}'+
+          '#library-home .lib-state-name[aria-current=true]:is(:hover,:focus-visible),#library-home .sds-start a:active{background:#002f2b!important}#library-home .lib-state-name strong{font-size:19px}'+
+          '@media(min-width:760px){#library-home .lib-state-name{min-height:64px}}@media(prefers-reduced-motion:no-preference){#library-home :is(a,button,summary){transition:box-shadow .12s ease}}'+
           '@media(max-width:620px){#library-home form>*{width:100%!important;flex:1 0 100%!important;position:static!important;min-height:46px;box-sizing:border-box}}';
         document.head.append(css);
       }
@@ -3079,7 +3207,7 @@
       };
       const note=document.createElement('p');
       note.style.cssText='font-size:14px;margin-top:6px';
-      note.textContent='Choose a location or search across all ten. Open the original drawing, check dimensions or add a sign to your schedule.';
+      note.textContent='Search by name or code. Select a jurisdiction to narrow the list.';
       chooser.before(note);
     }
     const placeFilter=find('#pj-location'),issuer=find('#pj-issuer'),docs=find('#pj-docs');

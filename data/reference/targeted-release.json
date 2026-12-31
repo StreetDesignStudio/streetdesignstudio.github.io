@@ -1,58 +1,2881 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "0457e6dad0359b8ad125939bcd5896bf6a872cb8",
-  "purpose": "Find and save original agency DWGs from matching indexed ZIPs in CA, WA and OR. Keep separate revision, unit and file warnings.",
+  "baseline_commit": "8b21b40ae6e313aaba0fd9834ffcd6394fe13ce0",
+  "purpose": "Publish full-size sign drawings, size selection, scoped issuer crosswalks, editable STOP, sheets and cart downloads.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/issuer-drawings.js",
-        "public/js/library.js"
+        "public/js/issuer-package.js",
+        "public/js/library.js",
+        "public/js/sign-faces.json",
+        "public/downloads/sign-faces/AZ-OM1-2-18x18.dwg",
+        "public/downloads/sign-faces/AZ-OM101-1L-12x18.dwg",
+        "public/downloads/sign-faces/AZ-OM101-1L-13.5x27.5.dwg",
+        "public/downloads/sign-faces/AZ-OM101-1L-16x16.dwg",
+        "public/downloads/sign-faces/AZ-OM101-1L-17.5x17.5.dwg",
+        "public/downloads/sign-faces/AZ-OM101-1L-5.5x20.dwg",
+        "public/downloads/sign-faces/AZ-OM101-1R-12x18.dwg",
+        "public/downloads/sign-faces/AZ-OM101-1R-13.5x27.5.dwg",
+        "public/downloads/sign-faces/AZ-OM101-1R-16x16.dwg",
+        "public/downloads/sign-faces/AZ-OM101-1R-17.5x17.5.dwg",
+        "public/downloads/sign-faces/AZ-OM101-1R-5.5x20.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2C-10x24.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2C-20.5x20.25.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2C-36x24.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2C-48x24.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2L-10x24.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2L-20.5x20.25.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2L-36x24.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2L-48x24.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2R-10x24.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2R-20.5x20.25.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2R-36x24.dwg",
+        "public/downloads/sign-faces/AZ-OM101-2R-48x24.dwg",
+        "public/downloads/sign-faces/AZ-OM2-2aV-6x24.dwg",
+        "public/downloads/sign-faces/AZ-OM3-aC-24x96.dwg",
+        "public/downloads/sign-faces/AZ-OM3-aL-24x96.dwg",
+        "public/downloads/sign-faces/AZ-OM3-aR-24x96.dwg",
+        "public/downloads/sign-faces/AZ-OM4-2-18x18.dwg",
+        "public/downloads/sign-faces/AZ-sheet.dwg",
+        "public/downloads/sign-faces/D11-12-18x18.dwg",
+        "public/downloads/sign-faces/D11-13-18x18.dwg",
+        "public/downloads/sign-faces/D11-14-18x18.dwg",
+        "public/downloads/sign-faces/D9-1-24x24.dwg",
+        "public/downloads/sign-faces/D9-1-30x30.dwg",
+        "public/downloads/sign-faces/D9-12-24x24.dwg",
+        "public/downloads/sign-faces/D9-12-30x30.dwg",
+        "public/downloads/sign-faces/D9-21-24x24.dwg",
+        "public/downloads/sign-faces/D9-21-30x30.dwg",
+        "public/downloads/sign-faces/D9-22-24x24.dwg",
+        "public/downloads/sign-faces/D9-22-30x30.dwg",
+        "public/downloads/sign-faces/D9-3-24x24.dwg",
+        "public/downloads/sign-faces/D9-3-30x30.dwg",
+        "public/downloads/sign-faces/D9-4-24x30.dwg",
+        "public/downloads/sign-faces/D9-4-36x48.dwg",
+        "public/downloads/sign-faces/D9-7-24x24.dwg",
+        "public/downloads/sign-faces/D9-7-30x30.dwg",
+        "public/downloads/sign-faces/D9-8-24x24.dwg",
+        "public/downloads/sign-faces/D9-8-30x30.dwg",
+        "public/downloads/sign-faces/D9-9-24x24.dwg",
+        "public/downloads/sign-faces/D9-9-30x30.dwg",
+        "public/downloads/sign-faces/FHWA-sheet.dwg",
+        "public/downloads/sign-faces/R1-1-18x18.dwg",
+        "public/downloads/sign-faces/R1-1-30x30.dwg",
+        "public/downloads/sign-faces/R1-1-36x36.dwg",
+        "public/downloads/sign-faces/R1-1-48x48.dwg",
+        "public/downloads/sign-faces/R10-19P-24x12.dwg",
+        "public/downloads/sign-faces/R10-19P-36x18.dwg",
+        "public/downloads/sign-faces/R10-19P-48x24.dwg",
+        "public/downloads/sign-faces/R14-4-30x30.dwg",
+        "public/downloads/sign-faces/R14-4-36x36.dwg",
+        "public/downloads/sign-faces/R14-4-42x42.dwg",
+        "public/downloads/sign-faces/R14-5-30x30.dwg",
+        "public/downloads/sign-faces/R14-5-36x36.dwg",
+        "public/downloads/sign-faces/R14-5-42x42.dwg",
+        "public/downloads/sign-faces/R15-6-24x24.dwg",
+        "public/downloads/sign-faces/R3-1-24x24.dwg",
+        "public/downloads/sign-faces/R3-1-36x36.dwg",
+        "public/downloads/sign-faces/R3-1-48x48.dwg",
+        "public/downloads/sign-faces/R3-18-24x24.dwg",
+        "public/downloads/sign-faces/R3-18-36x36.dwg",
+        "public/downloads/sign-faces/R3-18-48x48.dwg",
+        "public/downloads/sign-faces/R3-2-24x24.dwg",
+        "public/downloads/sign-faces/R3-2-36x36.dwg",
+        "public/downloads/sign-faces/R3-2-48x48.dwg",
+        "public/downloads/sign-faces/R3-27-24x24.dwg",
+        "public/downloads/sign-faces/R3-27-36x36.dwg",
+        "public/downloads/sign-faces/R3-27-48x48.dwg",
+        "public/downloads/sign-faces/R3-4-24x24.dwg",
+        "public/downloads/sign-faces/R3-4-36x36.dwg",
+        "public/downloads/sign-faces/R3-4-48x48.dwg",
+        "public/downloads/sign-faces/R3-6L-30x36.dwg",
+        "public/downloads/sign-faces/R3-6R-30x36.dwg",
+        "public/downloads/sign-faces/R3-6a-30x36.dwg",
+        "public/downloads/sign-faces/R3-6bL-30x36.dwg",
+        "public/downloads/sign-faces/R3-6bR-30x36.dwg",
+        "public/downloads/sign-faces/R4-7-12x18.dwg",
+        "public/downloads/sign-faces/R4-7-18x24.dwg",
+        "public/downloads/sign-faces/R4-7-24x30.dwg",
+        "public/downloads/sign-faces/R4-7-36x48.dwg",
+        "public/downloads/sign-faces/R4-7-48x60.dwg",
+        "public/downloads/sign-faces/R4-7c-18x30.dwg",
+        "public/downloads/sign-faces/R4-8-18x24.dwg",
+        "public/downloads/sign-faces/R4-8-24x30.dwg",
+        "public/downloads/sign-faces/R4-8-36x48.dwg",
+        "public/downloads/sign-faces/R4-8-48x60.dwg",
+        "public/downloads/sign-faces/R4-8c-18x30.dwg",
+        "public/downloads/sign-faces/R5-2-24x24.dwg",
+        "public/downloads/sign-faces/R5-2-30x30.dwg",
+        "public/downloads/sign-faces/R5-2-36x36.dwg",
+        "public/downloads/sign-faces/R5-6-18x18.dwg",
+        "public/downloads/sign-faces/R5-6-24x24.dwg",
+        "public/downloads/sign-faces/R5-6-30x30.dwg",
+        "public/downloads/sign-faces/R5-6-36x36.dwg",
+        "public/downloads/sign-faces/R5-6-48x48.dwg",
+        "public/downloads/sign-faces/R6-5P-30x30.dwg",
+        "public/downloads/sign-faces/R7-201P-12x6.dwg",
+        "public/downloads/sign-faces/R9-13-18x18.dwg",
+        "public/downloads/sign-faces/R9-13-24x24.dwg",
+        "public/downloads/sign-faces/R9-13-30x30.dwg",
+        "public/downloads/sign-faces/R9-14-18x18.dwg",
+        "public/downloads/sign-faces/R9-14-24x24.dwg",
+        "public/downloads/sign-faces/R9-14-30x30.dwg",
+        "public/downloads/sign-faces/R9-3-18x18.dwg",
+        "public/downloads/sign-faces/R9-3-24x24.dwg",
+        "public/downloads/sign-faces/R9-3-30x30.dwg",
+        "public/downloads/sign-faces/R9-4-18x18.dwg",
+        "public/downloads/sign-faces/R9-4-24x24.dwg",
+        "public/downloads/sign-faces/S1-1-30x30.dwg",
+        "public/downloads/sign-faces/S1-1-36x36.dwg",
+        "public/downloads/sign-faces/S1-1-48x48.dwg",
+        "public/downloads/sign-faces/S3-1-30x30.dwg",
+        "public/downloads/sign-faces/S3-1-36x36.dwg",
+        "public/downloads/sign-faces/S3-1-48x48.dwg",
+        "public/downloads/sign-faces/SDS-SHS-C60-STOP.ttf",
+        "public/downloads/sign-faces/TX-sheet.dwg",
+        "public/downloads/sign-faces/W1-10L-36x36.dwg",
+        "public/downloads/sign-faces/W1-10L-48x48.dwg",
+        "public/downloads/sign-faces/W1-10R-36x36.dwg",
+        "public/downloads/sign-faces/W1-10R-48x48.dwg",
+        "public/downloads/sign-faces/W1-10aL-36x36.dwg",
+        "public/downloads/sign-faces/W1-10aL-48x48.dwg",
+        "public/downloads/sign-faces/W1-10aR-36x36.dwg",
+        "public/downloads/sign-faces/W1-10aR-48x48.dwg",
+        "public/downloads/sign-faces/W1-10bL-36x36.dwg",
+        "public/downloads/sign-faces/W1-10bL-48x48.dwg",
+        "public/downloads/sign-faces/W1-10bR-36x36.dwg",
+        "public/downloads/sign-faces/W1-10bR-48x48.dwg",
+        "public/downloads/sign-faces/W1-10cL-36x36.dwg",
+        "public/downloads/sign-faces/W1-10cL-48x48.dwg",
+        "public/downloads/sign-faces/W1-10cR-36x36.dwg",
+        "public/downloads/sign-faces/W1-10cR-48x48.dwg",
+        "public/downloads/sign-faces/W1-10dL-36x36.dwg",
+        "public/downloads/sign-faces/W1-10dL-48x48.dwg",
+        "public/downloads/sign-faces/W1-10dR-36x36.dwg",
+        "public/downloads/sign-faces/W1-10dR-48x48.dwg",
+        "public/downloads/sign-faces/W1-10eL-36x36.dwg",
+        "public/downloads/sign-faces/W1-10eL-48x48.dwg",
+        "public/downloads/sign-faces/W1-10eR-36x36.dwg",
+        "public/downloads/sign-faces/W1-10eR-48x48.dwg",
+        "public/downloads/sign-faces/W1-11L-30x30.dwg",
+        "public/downloads/sign-faces/W1-11L-36x36.dwg",
+        "public/downloads/sign-faces/W1-11L-48x48.dwg",
+        "public/downloads/sign-faces/W1-11R-30x30.dwg",
+        "public/downloads/sign-faces/W1-11R-36x36.dwg",
+        "public/downloads/sign-faces/W1-11R-48x48.dwg",
+        "public/downloads/sign-faces/W1-13L-36x36.dwg",
+        "public/downloads/sign-faces/W1-13L-48x48.dwg",
+        "public/downloads/sign-faces/W1-13R-36x36.dwg",
+        "public/downloads/sign-faces/W1-13R-48x48.dwg",
+        "public/downloads/sign-faces/W1-15L-30x30.dwg",
+        "public/downloads/sign-faces/W1-15L-36x36.dwg",
+        "public/downloads/sign-faces/W1-15L-48x48.dwg",
+        "public/downloads/sign-faces/W1-15R-30x30.dwg",
+        "public/downloads/sign-faces/W1-15R-36x36.dwg",
+        "public/downloads/sign-faces/W1-15R-48x48.dwg",
+        "public/downloads/sign-faces/W1-1L-18x18.dwg",
+        "public/downloads/sign-faces/W1-1L-30x30.dwg",
+        "public/downloads/sign-faces/W1-1L-36x36.dwg",
+        "public/downloads/sign-faces/W1-1L-48x48.dwg",
+        "public/downloads/sign-faces/W1-1R-18x18.dwg",
+        "public/downloads/sign-faces/W1-1R-30x30.dwg",
+        "public/downloads/sign-faces/W1-1R-36x36.dwg",
+        "public/downloads/sign-faces/W1-1R-48x48.dwg",
+        "public/downloads/sign-faces/W1-2L-18x18.dwg",
+        "public/downloads/sign-faces/W1-2L-30x30.dwg",
+        "public/downloads/sign-faces/W1-2L-36x36.dwg",
+        "public/downloads/sign-faces/W1-2L-48x48.dwg",
+        "public/downloads/sign-faces/W1-2R-18x18.dwg",
+        "public/downloads/sign-faces/W1-2R-30x30.dwg",
+        "public/downloads/sign-faces/W1-2R-36x36.dwg",
+        "public/downloads/sign-faces/W1-2R-48x48.dwg",
+        "public/downloads/sign-faces/W1-3L-18x18.dwg",
+        "public/downloads/sign-faces/W1-3L-30x30.dwg",
+        "public/downloads/sign-faces/W1-3L-36x36.dwg",
+        "public/downloads/sign-faces/W1-3L-48x48.dwg",
+        "public/downloads/sign-faces/W1-3R-18x18.dwg",
+        "public/downloads/sign-faces/W1-3R-30x30.dwg",
+        "public/downloads/sign-faces/W1-3R-36x36.dwg",
+        "public/downloads/sign-faces/W1-3R-48x48.dwg",
+        "public/downloads/sign-faces/W1-4L-18x18.dwg",
+        "public/downloads/sign-faces/W1-4L-30x30.dwg",
+        "public/downloads/sign-faces/W1-4L-36x36.dwg",
+        "public/downloads/sign-faces/W1-4L-48x48.dwg",
+        "public/downloads/sign-faces/W1-4R-18x18.dwg",
+        "public/downloads/sign-faces/W1-4R-30x30.dwg",
+        "public/downloads/sign-faces/W1-4R-36x36.dwg",
+        "public/downloads/sign-faces/W1-4R-48x48.dwg",
+        "public/downloads/sign-faces/W1-4bL-30x30.dwg",
+        "public/downloads/sign-faces/W1-4bL-36x36.dwg",
+        "public/downloads/sign-faces/W1-4bL-48x48.dwg",
+        "public/downloads/sign-faces/W1-4bR-30x30.dwg",
+        "public/downloads/sign-faces/W1-4bR-36x36.dwg",
+        "public/downloads/sign-faces/W1-4bR-48x48.dwg",
+        "public/downloads/sign-faces/W1-4cL-30x30.dwg",
+        "public/downloads/sign-faces/W1-4cL-36x36.dwg",
+        "public/downloads/sign-faces/W1-4cL-48x48.dwg",
+        "public/downloads/sign-faces/W1-4cR-30x30.dwg",
+        "public/downloads/sign-faces/W1-4cR-36x36.dwg",
+        "public/downloads/sign-faces/W1-4cR-48x48.dwg",
+        "public/downloads/sign-faces/W1-5L-18x18.dwg",
+        "public/downloads/sign-faces/W1-5L-30x30.dwg",
+        "public/downloads/sign-faces/W1-5L-36x36.dwg",
+        "public/downloads/sign-faces/W1-5L-48x48.dwg",
+        "public/downloads/sign-faces/W1-5R-18x18.dwg",
+        "public/downloads/sign-faces/W1-5R-30x30.dwg",
+        "public/downloads/sign-faces/W1-5R-36x36.dwg",
+        "public/downloads/sign-faces/W1-5R-48x48.dwg",
+        "public/downloads/sign-faces/W1-6L-24x12.dwg",
+        "public/downloads/sign-faces/W1-6L-36x18.dwg",
+        "public/downloads/sign-faces/W1-6L-48x24.dwg",
+        "public/downloads/sign-faces/W1-6L-60x30.dwg",
+        "public/downloads/sign-faces/W1-6R-24x12.dwg",
+        "public/downloads/sign-faces/W1-6R-36x18.dwg",
+        "public/downloads/sign-faces/W1-6R-48x24.dwg",
+        "public/downloads/sign-faces/W1-6R-60x30.dwg",
+        "public/downloads/sign-faces/W1-7-24x12.dwg",
+        "public/downloads/sign-faces/W1-7-36x18.dwg",
+        "public/downloads/sign-faces/W1-7-48x24.dwg",
+        "public/downloads/sign-faces/W1-7-60x30.dwg",
+        "public/downloads/sign-faces/W1-8L-12x18.dwg",
+        "public/downloads/sign-faces/W1-8L-18x24.dwg",
+        "public/downloads/sign-faces/W1-8L-24x30.dwg",
+        "public/downloads/sign-faces/W1-8L-30x36.dwg",
+        "public/downloads/sign-faces/W1-8L-36x48.dwg",
+        "public/downloads/sign-faces/W1-8R-12x18.dwg",
+        "public/downloads/sign-faces/W1-8R-18x24.dwg",
+        "public/downloads/sign-faces/W1-8R-24x30.dwg",
+        "public/downloads/sign-faces/W1-8R-30x36.dwg",
+        "public/downloads/sign-faces/W1-8R-36x48.dwg",
+        "public/downloads/sign-faces/W10-11-30x30.dwg",
+        "public/downloads/sign-faces/W10-11-36x36.dwg",
+        "public/downloads/sign-faces/W10-11-48x48.dwg",
+        "public/downloads/sign-faces/W10-12L-18x18.dwg",
+        "public/downloads/sign-faces/W10-12L-30x30.dwg",
+        "public/downloads/sign-faces/W10-12L-36x36.dwg",
+        "public/downloads/sign-faces/W10-12L-48x48.dwg",
+        "public/downloads/sign-faces/W10-12R-18x18.dwg",
+        "public/downloads/sign-faces/W10-12R-30x30.dwg",
+        "public/downloads/sign-faces/W10-12R-36x36.dwg",
+        "public/downloads/sign-faces/W10-12R-48x48.dwg",
+        "public/downloads/sign-faces/W10-2L-30x30.dwg",
+        "public/downloads/sign-faces/W10-2L-36x36.dwg",
+        "public/downloads/sign-faces/W10-2L-48x48.dwg",
+        "public/downloads/sign-faces/W10-2R-30x30.dwg",
+        "public/downloads/sign-faces/W10-2R-36x36.dwg",
+        "public/downloads/sign-faces/W10-2R-48x48.dwg",
+        "public/downloads/sign-faces/W10-3L-30x30.dwg",
+        "public/downloads/sign-faces/W10-3L-36x36.dwg",
+        "public/downloads/sign-faces/W10-3L-48x48.dwg",
+        "public/downloads/sign-faces/W10-3R-30x30.dwg",
+        "public/downloads/sign-faces/W10-3R-36x36.dwg",
+        "public/downloads/sign-faces/W10-3R-48x48.dwg",
+        "public/downloads/sign-faces/W10-4L-30x30.dwg",
+        "public/downloads/sign-faces/W10-4L-36x36.dwg",
+        "public/downloads/sign-faces/W10-4L-48x48.dwg",
+        "public/downloads/sign-faces/W10-4R-30x30.dwg",
+        "public/downloads/sign-faces/W10-4R-36x36.dwg",
+        "public/downloads/sign-faces/W10-4R-48x48.dwg",
+        "public/downloads/sign-faces/W10-5-36x36.dwg",
+        "public/downloads/sign-faces/W10-5-48x48.dwg",
+        "public/downloads/sign-faces/W10-7-24x24.dwg",
+        "public/downloads/sign-faces/W11-1-18x18.dwg",
+        "public/downloads/sign-faces/W11-1-30x30.dwg",
+        "public/downloads/sign-faces/W11-1-36x36.dwg",
+        "public/downloads/sign-faces/W11-1-48x48.dwg",
+        "public/downloads/sign-faces/W11-10-24x24.dwg",
+        "public/downloads/sign-faces/W11-10-30x30.dwg",
+        "public/downloads/sign-faces/W11-10-36x36.dwg",
+        "public/downloads/sign-faces/W11-10-48x48.dwg",
+        "public/downloads/sign-faces/W11-11-24x24.dwg",
+        "public/downloads/sign-faces/W11-11-30x30.dwg",
+        "public/downloads/sign-faces/W11-11-36x36.dwg",
+        "public/downloads/sign-faces/W11-11-48x48.dwg",
+        "public/downloads/sign-faces/W11-14-24x24.dwg",
+        "public/downloads/sign-faces/W11-14-30x30.dwg",
+        "public/downloads/sign-faces/W11-14-36x36.dwg",
+        "public/downloads/sign-faces/W11-14-48x48.dwg",
+        "public/downloads/sign-faces/W11-15-18x18.dwg",
+        "public/downloads/sign-faces/W11-15-24x24.dwg",
+        "public/downloads/sign-faces/W11-15-30x30.dwg",
+        "public/downloads/sign-faces/W11-15-36x36.dwg",
+        "public/downloads/sign-faces/W11-15-48x48.dwg",
+        "public/downloads/sign-faces/W11-16-24x24.dwg",
+        "public/downloads/sign-faces/W11-16-30x30.dwg",
+        "public/downloads/sign-faces/W11-16-36x36.dwg",
+        "public/downloads/sign-faces/W11-16-48x48.dwg",
+        "public/downloads/sign-faces/W11-17-24x24.dwg",
+        "public/downloads/sign-faces/W11-17-30x30.dwg",
+        "public/downloads/sign-faces/W11-17-36x36.dwg",
+        "public/downloads/sign-faces/W11-17-48x48.dwg",
+        "public/downloads/sign-faces/W11-18-24x24.dwg",
+        "public/downloads/sign-faces/W11-18-30x30.dwg",
+        "public/downloads/sign-faces/W11-18-36x36.dwg",
+        "public/downloads/sign-faces/W11-18-48x48.dwg",
+        "public/downloads/sign-faces/W11-19-24x24.dwg",
+        "public/downloads/sign-faces/W11-19-30x30.dwg",
+        "public/downloads/sign-faces/W11-19-36x36.dwg",
+        "public/downloads/sign-faces/W11-19-48x48.dwg",
+        "public/downloads/sign-faces/W11-2-18x18.dwg",
+        "public/downloads/sign-faces/W11-2-30x30.dwg",
+        "public/downloads/sign-faces/W11-2-36x36.dwg",
+        "public/downloads/sign-faces/W11-2-48x48.dwg",
+        "public/downloads/sign-faces/W11-20-24x24.dwg",
+        "public/downloads/sign-faces/W11-20-30x30.dwg",
+        "public/downloads/sign-faces/W11-20-36x36.dwg",
+        "public/downloads/sign-faces/W11-20-48x48.dwg",
+        "public/downloads/sign-faces/W11-21-24x24.dwg",
+        "public/downloads/sign-faces/W11-21-30x30.dwg",
+        "public/downloads/sign-faces/W11-21-36x36.dwg",
+        "public/downloads/sign-faces/W11-21-48x48.dwg",
+        "public/downloads/sign-faces/W11-22-24x24.dwg",
+        "public/downloads/sign-faces/W11-22-30x30.dwg",
+        "public/downloads/sign-faces/W11-22-36x36.dwg",
+        "public/downloads/sign-faces/W11-22-48x48.dwg",
+        "public/downloads/sign-faces/W11-3-24x24.dwg",
+        "public/downloads/sign-faces/W11-3-30x30.dwg",
+        "public/downloads/sign-faces/W11-3-36x36.dwg",
+        "public/downloads/sign-faces/W11-3-48x48.dwg",
+        "public/downloads/sign-faces/W11-4-24x24.dwg",
+        "public/downloads/sign-faces/W11-4-30x30.dwg",
+        "public/downloads/sign-faces/W11-4-36x36.dwg",
+        "public/downloads/sign-faces/W11-4-48x48.dwg",
+        "public/downloads/sign-faces/W11-5-24x24.dwg",
+        "public/downloads/sign-faces/W11-5-30x30.dwg",
+        "public/downloads/sign-faces/W11-5-36x36.dwg",
+        "public/downloads/sign-faces/W11-5-48x48.dwg",
+        "public/downloads/sign-faces/W11-6-24x24.dwg",
+        "public/downloads/sign-faces/W11-6-30x30.dwg",
+        "public/downloads/sign-faces/W11-6-36x36.dwg",
+        "public/downloads/sign-faces/W11-6-48x48.dwg",
+        "public/downloads/sign-faces/W11-7-24x24.dwg",
+        "public/downloads/sign-faces/W11-7-30x30.dwg",
+        "public/downloads/sign-faces/W11-7-36x36.dwg",
+        "public/downloads/sign-faces/W11-7-48x48.dwg",
+        "public/downloads/sign-faces/W11-8-24x24.dwg",
+        "public/downloads/sign-faces/W11-8-30x30.dwg",
+        "public/downloads/sign-faces/W11-8-36x36.dwg",
+        "public/downloads/sign-faces/W11-8-48x48.dwg",
+        "public/downloads/sign-faces/W12-1-24x24.dwg",
+        "public/downloads/sign-faces/W12-1-30x30.dwg",
+        "public/downloads/sign-faces/W15-1-18x18.dwg",
+        "public/downloads/sign-faces/W15-1-24x24.dwg",
+        "public/downloads/sign-faces/W15-1-30x30.dwg",
+        "public/downloads/sign-faces/W15-1-36x36.dwg",
+        "public/downloads/sign-faces/W15-1-48x48.dwg",
+        "public/downloads/sign-faces/W16-10P-24x12.dwg",
+        "public/downloads/sign-faces/W16-10P-36x18.dwg",
+        "public/downloads/sign-faces/W16-10P-48x24.dwg",
+        "public/downloads/sign-faces/W16-5PL-12x9.dwg",
+        "public/downloads/sign-faces/W16-5PL-21x15.dwg",
+        "public/downloads/sign-faces/W16-5PL-30x21.dwg",
+        "public/downloads/sign-faces/W16-5PR-12x9.dwg",
+        "public/downloads/sign-faces/W16-5PR-21x15.dwg",
+        "public/downloads/sign-faces/W16-5PR-30x21.dwg",
+        "public/downloads/sign-faces/W16-6PL-12x9.dwg",
+        "public/downloads/sign-faces/W16-6PL-21x15.dwg",
+        "public/downloads/sign-faces/W16-6PL-30x21.dwg",
+        "public/downloads/sign-faces/W16-6PR-12x9.dwg",
+        "public/downloads/sign-faces/W16-6PR-21x15.dwg",
+        "public/downloads/sign-faces/W16-6PR-30x21.dwg",
+        "public/downloads/sign-faces/W16-7PL-12x6.dwg",
+        "public/downloads/sign-faces/W16-7PL-12x9.dwg",
+        "public/downloads/sign-faces/W16-7PL-21x15.dwg",
+        "public/downloads/sign-faces/W16-7PL-30x21.dwg",
+        "public/downloads/sign-faces/W16-7PR-12x6.dwg",
+        "public/downloads/sign-faces/W16-7PR-12x9.dwg",
+        "public/downloads/sign-faces/W16-7PR-21x15.dwg",
+        "public/downloads/sign-faces/W16-7PR-30x21.dwg",
+        "public/downloads/sign-faces/W16-7aP-12x9.dwg",
+        "public/downloads/sign-faces/W16-7aP-21x15.dwg",
+        "public/downloads/sign-faces/W16-7aP-30x21.dwg",
+        "public/downloads/sign-faces/W2-1-18x18.dwg",
+        "public/downloads/sign-faces/W2-1-24x24.dwg",
+        "public/downloads/sign-faces/W2-1-30x30.dwg",
+        "public/downloads/sign-faces/W2-1-36x36.dwg",
+        "public/downloads/sign-faces/W2-1-48x48.dwg",
+        "public/downloads/sign-faces/W2-2L-18x18.dwg",
+        "public/downloads/sign-faces/W2-2L-24x24.dwg",
+        "public/downloads/sign-faces/W2-2L-30x30.dwg",
+        "public/downloads/sign-faces/W2-2L-36x36.dwg",
+        "public/downloads/sign-faces/W2-2L-48x48.dwg",
+        "public/downloads/sign-faces/W2-2R-18x18.dwg",
+        "public/downloads/sign-faces/W2-2R-24x24.dwg",
+        "public/downloads/sign-faces/W2-2R-30x30.dwg",
+        "public/downloads/sign-faces/W2-2R-36x36.dwg",
+        "public/downloads/sign-faces/W2-2R-48x48.dwg",
+        "public/downloads/sign-faces/W2-3L-18x18.dwg",
+        "public/downloads/sign-faces/W2-3L-24x24.dwg",
+        "public/downloads/sign-faces/W2-3L-30x30.dwg",
+        "public/downloads/sign-faces/W2-3L-36x36.dwg",
+        "public/downloads/sign-faces/W2-3L-48x48.dwg",
+        "public/downloads/sign-faces/W2-3R-18x18.dwg",
+        "public/downloads/sign-faces/W2-3R-24x24.dwg",
+        "public/downloads/sign-faces/W2-3R-30x30.dwg",
+        "public/downloads/sign-faces/W2-3R-36x36.dwg",
+        "public/downloads/sign-faces/W2-3R-48x48.dwg",
+        "public/downloads/sign-faces/W2-3aL-18x18.dwg",
+        "public/downloads/sign-faces/W2-3aL-24x24.dwg",
+        "public/downloads/sign-faces/W2-3aL-30x30.dwg",
+        "public/downloads/sign-faces/W2-3aL-36x36.dwg",
+        "public/downloads/sign-faces/W2-3aL-48x48.dwg",
+        "public/downloads/sign-faces/W2-3aR-18x18.dwg",
+        "public/downloads/sign-faces/W2-3aR-24x24.dwg",
+        "public/downloads/sign-faces/W2-3aR-30x30.dwg",
+        "public/downloads/sign-faces/W2-3aR-36x36.dwg",
+        "public/downloads/sign-faces/W2-3aR-48x48.dwg",
+        "public/downloads/sign-faces/W2-4-18x18.dwg",
+        "public/downloads/sign-faces/W2-4-24x24.dwg",
+        "public/downloads/sign-faces/W2-4-30x30.dwg",
+        "public/downloads/sign-faces/W2-4-36x36.dwg",
+        "public/downloads/sign-faces/W2-4-48x48.dwg",
+        "public/downloads/sign-faces/W2-5-18x18.dwg",
+        "public/downloads/sign-faces/W2-5-24x24.dwg",
+        "public/downloads/sign-faces/W2-5-30x30.dwg",
+        "public/downloads/sign-faces/W2-5-36x36.dwg",
+        "public/downloads/sign-faces/W2-5-48x48.dwg",
+        "public/downloads/sign-faces/W2-6-24x24.dwg",
+        "public/downloads/sign-faces/W2-6-30x30.dwg",
+        "public/downloads/sign-faces/W2-6-36x36.dwg",
+        "public/downloads/sign-faces/W2-6-48x48.dwg",
+        "public/downloads/sign-faces/W2-7L-24x24.dwg",
+        "public/downloads/sign-faces/W2-7L-30x30.dwg",
+        "public/downloads/sign-faces/W2-7L-36x36.dwg",
+        "public/downloads/sign-faces/W2-7L-48x48.dwg",
+        "public/downloads/sign-faces/W2-7R-24x24.dwg",
+        "public/downloads/sign-faces/W2-7R-30x30.dwg",
+        "public/downloads/sign-faces/W2-7R-36x36.dwg",
+        "public/downloads/sign-faces/W2-7R-48x48.dwg",
+        "public/downloads/sign-faces/W2-8L-24x24.dwg",
+        "public/downloads/sign-faces/W2-8L-30x30.dwg",
+        "public/downloads/sign-faces/W2-8L-36x36.dwg",
+        "public/downloads/sign-faces/W2-8L-48x48.dwg",
+        "public/downloads/sign-faces/W2-8R-24x24.dwg",
+        "public/downloads/sign-faces/W2-8R-30x30.dwg",
+        "public/downloads/sign-faces/W2-8R-36x36.dwg",
+        "public/downloads/sign-faces/W2-8R-48x48.dwg",
+        "public/downloads/sign-faces/W20-7-30x30.dwg",
+        "public/downloads/sign-faces/W20-7-36x36.dwg",
+        "public/downloads/sign-faces/W20-7-48x48.dwg",
+        "public/downloads/sign-faces/W21-1-30x30.dwg",
+        "public/downloads/sign-faces/W21-1-36x36.dwg",
+        "public/downloads/sign-faces/W21-1-48x48.dwg",
+        "public/downloads/sign-faces/W24-1L-30x30.dwg",
+        "public/downloads/sign-faces/W24-1L-36x36.dwg",
+        "public/downloads/sign-faces/W24-1L-48x48.dwg",
+        "public/downloads/sign-faces/W24-1R-30x30.dwg",
+        "public/downloads/sign-faces/W24-1R-36x36.dwg",
+        "public/downloads/sign-faces/W24-1R-48x48.dwg",
+        "public/downloads/sign-faces/W24-1aL-30x30.dwg",
+        "public/downloads/sign-faces/W24-1aL-36x36.dwg",
+        "public/downloads/sign-faces/W24-1aL-48x48.dwg",
+        "public/downloads/sign-faces/W24-1aR-30x30.dwg",
+        "public/downloads/sign-faces/W24-1aR-36x36.dwg",
+        "public/downloads/sign-faces/W24-1aR-48x48.dwg",
+        "public/downloads/sign-faces/W24-1bL-30x30.dwg",
+        "public/downloads/sign-faces/W24-1bL-36x36.dwg",
+        "public/downloads/sign-faces/W24-1bL-48x48.dwg",
+        "public/downloads/sign-faces/W24-1bR-30x30.dwg",
+        "public/downloads/sign-faces/W24-1bR-36x36.dwg",
+        "public/downloads/sign-faces/W24-1bR-48x48.dwg",
+        "public/downloads/sign-faces/W3-1-18x18.dwg",
+        "public/downloads/sign-faces/W3-1-30x30.dwg",
+        "public/downloads/sign-faces/W3-1-36x36.dwg",
+        "public/downloads/sign-faces/W3-1-48x48.dwg",
+        "public/downloads/sign-faces/W3-2-18x18.dwg",
+        "public/downloads/sign-faces/W3-2-30x30.dwg",
+        "public/downloads/sign-faces/W3-2-36x36.dwg",
+        "public/downloads/sign-faces/W3-2-48x48.dwg",
+        "public/downloads/sign-faces/W3-3-18x18.dwg",
+        "public/downloads/sign-faces/W3-3-30x30.dwg",
+        "public/downloads/sign-faces/W3-3-36x36.dwg",
+        "public/downloads/sign-faces/W3-3-48x48.dwg",
+        "public/downloads/sign-faces/W4-1L-30x30.dwg",
+        "public/downloads/sign-faces/W4-1L-36x36.dwg",
+        "public/downloads/sign-faces/W4-1L-48x48.dwg",
+        "public/downloads/sign-faces/W4-1R-30x30.dwg",
+        "public/downloads/sign-faces/W4-1R-36x36.dwg",
+        "public/downloads/sign-faces/W4-1R-48x48.dwg",
+        "public/downloads/sign-faces/W4-2L-30x30.dwg",
+        "public/downloads/sign-faces/W4-2L-36x36.dwg",
+        "public/downloads/sign-faces/W4-2L-48x48.dwg",
+        "public/downloads/sign-faces/W4-2R-30x30.dwg",
+        "public/downloads/sign-faces/W4-2R-36x36.dwg",
+        "public/downloads/sign-faces/W4-2R-48x48.dwg",
+        "public/downloads/sign-faces/W4-3L-30x30.dwg",
+        "public/downloads/sign-faces/W4-3L-36x36.dwg",
+        "public/downloads/sign-faces/W4-3L-48x48.dwg",
+        "public/downloads/sign-faces/W4-3R-30x30.dwg",
+        "public/downloads/sign-faces/W4-3R-36x36.dwg",
+        "public/downloads/sign-faces/W4-3R-48x48.dwg",
+        "public/downloads/sign-faces/W4-5L-36x36.dwg",
+        "public/downloads/sign-faces/W4-5L-48x48.dwg",
+        "public/downloads/sign-faces/W4-5R-36x36.dwg",
+        "public/downloads/sign-faces/W4-5R-48x48.dwg",
+        "public/downloads/sign-faces/W4-6L-30x30.dwg",
+        "public/downloads/sign-faces/W4-6L-36x36.dwg",
+        "public/downloads/sign-faces/W4-6L-48x48.dwg",
+        "public/downloads/sign-faces/W4-6R-30x30.dwg",
+        "public/downloads/sign-faces/W4-6R-36x36.dwg",
+        "public/downloads/sign-faces/W4-6R-48x48.dwg",
+        "public/downloads/sign-faces/W4-8-36x36.dwg",
+        "public/downloads/sign-faces/W4-8-48x48.dwg",
+        "public/downloads/sign-faces/W6-1-30x30.dwg",
+        "public/downloads/sign-faces/W6-1-36x36.dwg",
+        "public/downloads/sign-faces/W6-1-48x48.dwg",
+        "public/downloads/sign-faces/W6-2-30x30.dwg",
+        "public/downloads/sign-faces/W6-2-36x36.dwg",
+        "public/downloads/sign-faces/W6-2-48x48.dwg",
+        "public/downloads/sign-faces/W6-3-30x30.dwg",
+        "public/downloads/sign-faces/W6-3-36x36.dwg",
+        "public/downloads/sign-faces/W6-3-48x48.dwg",
+        "public/downloads/sign-faces/W6-4-12x18.dwg",
+        "public/downloads/sign-faces/W6-5-30x30.dwg",
+        "public/downloads/sign-faces/W6-5-36x36.dwg",
+        "public/downloads/sign-faces/W6-5-48x48.dwg",
+        "public/downloads/sign-faces/W6-5a-30x30.dwg",
+        "public/downloads/sign-faces/W6-5a-36x36.dwg",
+        "public/downloads/sign-faces/W6-5a-48x48.dwg",
+        "public/downloads/sign-faces/W7-1-24x24.dwg",
+        "public/downloads/sign-faces/W7-1-30x30.dwg",
+        "public/downloads/sign-faces/W7-1-36x36.dwg",
+        "public/downloads/sign-faces/W7-1-48x48.dwg",
+        "public/downloads/sign-faces/W7-5-18x18.dwg",
+        "public/downloads/sign-faces/W7-5-30x30.dwg",
+        "public/downloads/sign-faces/W8-10-18x18.dwg",
+        "public/downloads/sign-faces/W8-10-30x30.dwg",
+        "public/downloads/sign-faces/W8-15aP-24x18.dwg",
+        "public/downloads/sign-faces/W8-15aP-30x24.dwg",
+        "public/downloads/sign-faces/W8-15aP-36x30.dwg",
+        "public/downloads/sign-faces/W8-17L-24x24.dwg",
+        "public/downloads/sign-faces/W8-17L-30x30.dwg",
+        "public/downloads/sign-faces/W8-17L-36x36.dwg",
+        "public/downloads/sign-faces/W8-17L-48x48.dwg",
+        "public/downloads/sign-faces/W8-17R-24x24.dwg",
+        "public/downloads/sign-faces/W8-17R-30x30.dwg",
+        "public/downloads/sign-faces/W8-17R-36x36.dwg",
+        "public/downloads/sign-faces/W8-17R-48x48.dwg",
+        "public/downloads/sign-faces/W8-5-24x24.dwg",
+        "public/downloads/sign-faces/W8-5-30x30.dwg",
+        "public/downloads/sign-faces/W8-5-36x36.dwg",
+        "public/downloads/sign-faces/W8-5-48x48.dwg",
+        "public/downloads/sign-faces/W9-3-30x30.dwg",
+        "public/downloads/sign-faces/W9-3-36x36.dwg",
+        "public/downloads/sign-faces/W9-3-48x48.dwg",
+        "public/downloads/sign-faces/WA-sheet.dwg",
+        "public/downloads/sign-faces/manifest.json",
+        "public/downloads/sign-faces/sign-faces.zip"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/archive-dwg-patches.json"
+      "source": "data/reference/sign-face-patches.json"
     }
   ],
   "changes": {
     "public/js/issuer-drawings.js": {
-      "before": "1041e09a3b2ae873f94a0993a452fde0304f49c06d6bae2e8bbaf942a277f313",
-      "after": "e7c1bb2ff78ea9a8d6ffd9db732b0b6b752dcce7dd06b5170371e6da5bb9f4bc"
+      "before": "e7c1bb2ff78ea9a8d6ffd9db732b0b6b752dcce7dd06b5170371e6da5bb9f4bc",
+      "after": "abc147cd389079eb2a2204220588b68d87d0533e009426278f5f050dfff81b32"
+    },
+    "public/js/issuer-package.js": {
+      "before": "10c3d12e21dd36335d6904aeb5269292fbdbb3e70cf6913141ff2b3a5644dc3a",
+      "after": "86fa8d43cbc227fe1249ab3e340945a13c33afd885680c205baf60ee91464d6f"
     },
     "public/js/library.js": {
-      "before": "0990f4312f8001b0c59bd5e13e06a73c91133dd57e9c838f4bdd11694a129d7b",
-      "after": "c08ea50eed3f8c1dc8f1a38ad87ac17499a89753e4810260ec5e494d7b0e8c09"
+      "before": "c08ea50eed3f8c1dc8f1a38ad87ac17499a89753e4810260ec5e494d7b0e8c09",
+      "after": "7dcf632db58ae9ecb5f2c2f69538183d7a49a29b2799df166b379a38645e7fac"
     },
-    "pipeline/test_library_shell.mjs": {
-      "before": "29f466d5e4fa37fca55d1cb8e753f19992d96c0e5dd27a78cfa38a0646592076",
-      "after": "4194f4cf3dc56f3af7920580f7d6772738aa6942badb8e001b6b9a5c96cafd89"
-    },
-    "data/phase123/acceptance.json": {
-      "before": "669bd00f899a565031651db0716fd94b011d9b3d534fe42eadf8a17c4cfd8d98",
-      "after": "26e90a058d31b985f4e28599b92a6ee8d479850a0b1d72b14d1878d6897f963c"
-    },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "2d863a972def575259ae401c54423064418d758db1f7f130308f311ec6d57b0f",
-      "after": "1286ecece3c2d09a09196115759679d855f7f9a7578536d79dd8a180c40c833a"
-    },
-    "pipeline/agency_original_review.py": {
+    "public/js/sign-faces.json": {
       "before": null,
-      "after": "77c723ad5783f1489b661d4837a129a49ac05dc06fd403e1333755757d970414"
+      "after": "3217bd0d59a48096125b32655702209ea4d57576869351af17d7254c253c0248"
     },
-    "data/reference/archive-dwg-patches.json": {
+    "public/downloads/sign-faces/AZ-OM1-2-18x18.dwg": {
       "before": null,
-      "after": "b355df2cfd775667834623257525dce4611f19c79648bd8b56991231ceacbc7b"
+      "after": "eb11fa7b5adf847e293c8d06eae4280a2c5275c6228119048e45a9b0f0236835"
     },
-    "public/engineering/index.html": {
-      "before": "66b23beb59dfd6a41671bbb8051b1c661b790d58b380e272d67e3bbbe0fe5732",
-      "after": "03dfd95144896baba705f61ee4d2479e692bc09701634c2584cd00a3139931c3"
+    "public/downloads/sign-faces/AZ-OM101-1L-12x18.dwg": {
+      "before": null,
+      "after": "99e5e2cc8fcda164d5de6f38b97b4bb5323489940cd9d72178203ad0c01d583c"
+    },
+    "public/downloads/sign-faces/AZ-OM101-1L-13.5x27.5.dwg": {
+      "before": null,
+      "after": "ba1436c89df87322bbb4d53a01210ab29ec76fba444c99f7987d772e8d6ceddc"
+    },
+    "public/downloads/sign-faces/AZ-OM101-1L-16x16.dwg": {
+      "before": null,
+      "after": "aeacabc00265acd96c9fd4f39f45cb27dd78f52f63ab69f945652a7e7604e358"
+    },
+    "public/downloads/sign-faces/AZ-OM101-1L-17.5x17.5.dwg": {
+      "before": null,
+      "after": "71ccb7ab8c6f82f08f711ded11c1ea43d593f1f41f7efa2c7c090296dd229111"
+    },
+    "public/downloads/sign-faces/AZ-OM101-1L-5.5x20.dwg": {
+      "before": null,
+      "after": "79dc5ed0e1d7eb8d199fcc70dd00fbbb58a77f2adc8a43644ece73be5eca380e"
+    },
+    "public/downloads/sign-faces/AZ-OM101-1R-12x18.dwg": {
+      "before": null,
+      "after": "9184edeb03cd0849fa5f617a5f09ac6c35894cccc647119416b5f9fa4da9206a"
+    },
+    "public/downloads/sign-faces/AZ-OM101-1R-13.5x27.5.dwg": {
+      "before": null,
+      "after": "525611fa596d7319924908fd9a02f63670ba4bbd7d03b51da02d4c4c28ee2bd7"
+    },
+    "public/downloads/sign-faces/AZ-OM101-1R-16x16.dwg": {
+      "before": null,
+      "after": "259b88582b7bc1cbf5c0ea860f6ace6ea2c941e6cf47cf9d2faf1b67c31701f3"
+    },
+    "public/downloads/sign-faces/AZ-OM101-1R-17.5x17.5.dwg": {
+      "before": null,
+      "after": "006a414271f1714210ea94337b96bad7056c9e7265b331cea5cd6499a63a2086"
+    },
+    "public/downloads/sign-faces/AZ-OM101-1R-5.5x20.dwg": {
+      "before": null,
+      "after": "95e85741a35e399552b81933c6295336e4d08451a1320994e0c10d6615241c60"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2C-10x24.dwg": {
+      "before": null,
+      "after": "76fd93d90d809deae229c098d9fd1aacb8fa36717c56776cd26871ddef9dfe81"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2C-20.5x20.25.dwg": {
+      "before": null,
+      "after": "a379f9d4e22c222a8fc53e699c734fc89dd2b7192b5048247ecb5896f8ae9569"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2C-36x24.dwg": {
+      "before": null,
+      "after": "c2877260eeee8f13167a092bc37f43e94bd7d15c7a04d4bb9d8d5e918395cf9c"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2C-48x24.dwg": {
+      "before": null,
+      "after": "3b59ea987f859fa5db8e90b89da77cb9046726cb04740414aa9b485af1b3b60f"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2L-10x24.dwg": {
+      "before": null,
+      "after": "643b8df0ff0f47e3a9a103637fc01c59d344ca38952b69dc562b0d9d9e4f8c2c"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2L-20.5x20.25.dwg": {
+      "before": null,
+      "after": "4e0bc2b126b67d9469b592681cc989bc69c5e8c51dc330c4aa37d8122763b70a"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2L-36x24.dwg": {
+      "before": null,
+      "after": "ad9c301431538c81bda3aca9491164947f6100c8a950608c1e848cc6d361b071"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2L-48x24.dwg": {
+      "before": null,
+      "after": "752aecef29b81562a7209a6e8e8ade5ded631af35d04a191c3b980f84ebfbb31"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2R-10x24.dwg": {
+      "before": null,
+      "after": "40de0e589601741abbe371debc614d949f8a37425110b5b9c6b67128505adbfa"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2R-20.5x20.25.dwg": {
+      "before": null,
+      "after": "e05efb409cc0bb1dc42fcca924739298b3acb20d4c64513a27c728d19a9e5e1e"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2R-36x24.dwg": {
+      "before": null,
+      "after": "26588e8388d7c86bdae38a03d387e1296f9869293066fb0f897384af8c3b5f2d"
+    },
+    "public/downloads/sign-faces/AZ-OM101-2R-48x24.dwg": {
+      "before": null,
+      "after": "0726f36ff4af48cba8abefcc1e16204732022eb053b96f6d986a62e3af8bf826"
+    },
+    "public/downloads/sign-faces/AZ-OM2-2aV-6x24.dwg": {
+      "before": null,
+      "after": "858583df4c17f2e44ccd605d38dc6cc10160d03c59f4ef4756b789b14fd09bc9"
+    },
+    "public/downloads/sign-faces/AZ-OM3-aC-24x96.dwg": {
+      "before": null,
+      "after": "95195a1f39fdb691d8073f4810565df80ad2ae428aca47c87596ca0f1e45680d"
+    },
+    "public/downloads/sign-faces/AZ-OM3-aL-24x96.dwg": {
+      "before": null,
+      "after": "d9d518572c40ab040a36c6f4f2763b3a269a4219d4d1e167cfad04d9a19d27df"
+    },
+    "public/downloads/sign-faces/AZ-OM3-aR-24x96.dwg": {
+      "before": null,
+      "after": "3c9690fb7abd579405256a985930252daa6ef39f00d7de4e50a7a776a1dbd5e7"
+    },
+    "public/downloads/sign-faces/AZ-OM4-2-18x18.dwg": {
+      "before": null,
+      "after": "c4529da877f439d74b21cd8a9f65e59047e6de87bcf93992b9a0e807c61c277e"
+    },
+    "public/downloads/sign-faces/AZ-sheet.dwg": {
+      "before": null,
+      "after": "591ac4809a4524270e423f2753eca8883cf0a11becd8a9a14f30ff7d1d92618c"
+    },
+    "public/downloads/sign-faces/D11-12-18x18.dwg": {
+      "before": null,
+      "after": "5ce187ca2ba622618dd7b09a2abc290eda5212c5ce87c3cb171708b5e80cc7d1"
+    },
+    "public/downloads/sign-faces/D11-13-18x18.dwg": {
+      "before": null,
+      "after": "4beb9ef09f51e3ab56630d7b9c10ed82d36d6daab4e951353b885d9b672f06f1"
+    },
+    "public/downloads/sign-faces/D11-14-18x18.dwg": {
+      "before": null,
+      "after": "df2d5509cfa7a36bc9f6c6bd051c3e5d10ff0d31fd4d0fe1ae2ce7a41ded5c09"
+    },
+    "public/downloads/sign-faces/D9-1-24x24.dwg": {
+      "before": null,
+      "after": "072acd0e6bb0271cf9332ba25fecc0b3a5ba331a358de649fb2127502c8f4c4d"
+    },
+    "public/downloads/sign-faces/D9-1-30x30.dwg": {
+      "before": null,
+      "after": "4ab8571ea2bc6e6b21773e02cfe7d4ce1a9f5a9ca02a54f1756b23e35244e57d"
+    },
+    "public/downloads/sign-faces/D9-12-24x24.dwg": {
+      "before": null,
+      "after": "5894dac765ab66298b2b7c3ce62b1bed66ada01c0e35c2db9114abd3c5b7fbfd"
+    },
+    "public/downloads/sign-faces/D9-12-30x30.dwg": {
+      "before": null,
+      "after": "55a7246226f711f26361c74a310b750106e70149b712244492019bc574c868a5"
+    },
+    "public/downloads/sign-faces/D9-21-24x24.dwg": {
+      "before": null,
+      "after": "d724f104d409adacf7f342037abcb4d2ef937272ea15972ba85d99e2f2214b51"
+    },
+    "public/downloads/sign-faces/D9-21-30x30.dwg": {
+      "before": null,
+      "after": "bacb2fd756b6864a64d6ebc1c340c84b75ba30be6add06dff99c94367d4d5a90"
+    },
+    "public/downloads/sign-faces/D9-22-24x24.dwg": {
+      "before": null,
+      "after": "8347fafefbdc887f43d0c12c05d559ee633c88ab4db461fc6a6df9ab721f531d"
+    },
+    "public/downloads/sign-faces/D9-22-30x30.dwg": {
+      "before": null,
+      "after": "d95437bf9d489bc7746e1a27d26f8e45b2db61cc5f5cb0638714a7a42f9be7b5"
+    },
+    "public/downloads/sign-faces/D9-3-24x24.dwg": {
+      "before": null,
+      "after": "ef92d2548f11a89a18dd82081387de1e3e44999c88cd73e3702f6572086c04fd"
+    },
+    "public/downloads/sign-faces/D9-3-30x30.dwg": {
+      "before": null,
+      "after": "3303e2134feb6cde858afb556114f29f88c081aed12376d080e92192e16dc7cf"
+    },
+    "public/downloads/sign-faces/D9-4-24x30.dwg": {
+      "before": null,
+      "after": "418b672291bd6cc3ebfd3cdc9880575c60399aa080228cfeb1420509047684c0"
+    },
+    "public/downloads/sign-faces/D9-4-36x48.dwg": {
+      "before": null,
+      "after": "65acac4905c2904636a55655a3d857d03b473fe9ec1c9713059c6aa01e23c605"
+    },
+    "public/downloads/sign-faces/D9-7-24x24.dwg": {
+      "before": null,
+      "after": "a1097b7f6f1e932d1ac59f1ea85a86d0bbe9beda91c57fa70d5406fd2c81e28f"
+    },
+    "public/downloads/sign-faces/D9-7-30x30.dwg": {
+      "before": null,
+      "after": "526acd1d1c68b633dd36724c58048ec51a9c50435faefa0cb2b22f3a409f0c54"
+    },
+    "public/downloads/sign-faces/D9-8-24x24.dwg": {
+      "before": null,
+      "after": "ffa8a0743859cb69b22ad6a1eceb499da05a50a7a99e68a45d7e75231f009a4c"
+    },
+    "public/downloads/sign-faces/D9-8-30x30.dwg": {
+      "before": null,
+      "after": "c69f73a569ae250b9dd441cb0bbf9f92c389b4cdc287431cdcb9f22f25c771a6"
+    },
+    "public/downloads/sign-faces/D9-9-24x24.dwg": {
+      "before": null,
+      "after": "6afa8bcdfaac75438aa1c8293e2e8d08adb5aa5d56817ca9320c343d81f9dcf9"
+    },
+    "public/downloads/sign-faces/D9-9-30x30.dwg": {
+      "before": null,
+      "after": "447394357c02f4a2c3794b7af7026d88c03422d6beb921102a9b18188414fce9"
+    },
+    "public/downloads/sign-faces/FHWA-sheet.dwg": {
+      "before": null,
+      "after": "f4db18f214d656cdbf034184f322a20cf9bd86b1d933054e919d81c3502abc41"
+    },
+    "public/downloads/sign-faces/R1-1-18x18.dwg": {
+      "before": null,
+      "after": "6f41f915deb6c321df5e08119e081ce7a668d58581411acf8637aad535c9559a"
+    },
+    "public/downloads/sign-faces/R1-1-30x30.dwg": {
+      "before": null,
+      "after": "b377cdafabf3181592494b7dd77bcba028e623a12f1ec4c8bcdd95d773729d92"
+    },
+    "public/downloads/sign-faces/R1-1-36x36.dwg": {
+      "before": null,
+      "after": "4f8a6c3551cac7036737bbd204461d0961713c465b47feb3cb7d840c22a42292"
+    },
+    "public/downloads/sign-faces/R1-1-48x48.dwg": {
+      "before": null,
+      "after": "0f55937b4098ffae68ab7fff544b2aa58c0b10b0885e2265024097b1a8af262b"
+    },
+    "public/downloads/sign-faces/R10-19P-24x12.dwg": {
+      "before": null,
+      "after": "90b43744eb654d1b0703e119a193551c52014427cdaee4763cfd9ab05e6fc80c"
+    },
+    "public/downloads/sign-faces/R10-19P-36x18.dwg": {
+      "before": null,
+      "after": "c75dfba316cc03afb44558bb4373b6b30e6465058ce1b087ffb052f55603e8b7"
+    },
+    "public/downloads/sign-faces/R10-19P-48x24.dwg": {
+      "before": null,
+      "after": "367075e29d5a2ccc37c44f0ca0f06464d6b0f8921014d64df5a4cf560bf80118"
+    },
+    "public/downloads/sign-faces/R14-4-30x30.dwg": {
+      "before": null,
+      "after": "e0ec4da20babec5ead8147bc1364235bbf0a28cb5dee6c92842f74a4ad3096d1"
+    },
+    "public/downloads/sign-faces/R14-4-36x36.dwg": {
+      "before": null,
+      "after": "e72dbede6523633ffb20fff31ae736504fd3f0e22a4b994550766ebcb931cbef"
+    },
+    "public/downloads/sign-faces/R14-4-42x42.dwg": {
+      "before": null,
+      "after": "fefef586e249398150a15ae51fe1659610e83b92bdd2f0c69b1ceb7f09765641"
+    },
+    "public/downloads/sign-faces/R14-5-30x30.dwg": {
+      "before": null,
+      "after": "e5f4f9faea218d640aa12e456abf7096ce7efc9de284263a63e4bd142108bc00"
+    },
+    "public/downloads/sign-faces/R14-5-36x36.dwg": {
+      "before": null,
+      "after": "b0e24861c4a7d1812fd9993b4ddcc3fa467a78de0660320182dc7263ad7f0e5b"
+    },
+    "public/downloads/sign-faces/R14-5-42x42.dwg": {
+      "before": null,
+      "after": "0cf6445313072afa8cd56d976dbc592c0c9561520a9fdc4ba63ed420e19ed2fd"
+    },
+    "public/downloads/sign-faces/R15-6-24x24.dwg": {
+      "before": null,
+      "after": "31de3dbbffaeae501ca0f6dc9339815b5d6321fb61c702bc4ba2d17fae9f1697"
+    },
+    "public/downloads/sign-faces/R3-1-24x24.dwg": {
+      "before": null,
+      "after": "0917ff66fa8b5d773e7f89bedfbca6a0c5ebcc3aac27c610110bf83edc3013db"
+    },
+    "public/downloads/sign-faces/R3-1-36x36.dwg": {
+      "before": null,
+      "after": "359c127c99971b4dd07640e4a50a993f720f987672a9c017ce1d7ea03f412e49"
+    },
+    "public/downloads/sign-faces/R3-1-48x48.dwg": {
+      "before": null,
+      "after": "20706fd50b00ee4252b13b718da65d5f867f8b1fdb910a6daf15efce875be3de"
+    },
+    "public/downloads/sign-faces/R3-18-24x24.dwg": {
+      "before": null,
+      "after": "9339032d11ae8afee71de9a6ca063e3b1379298730471c0180912c89de06531e"
+    },
+    "public/downloads/sign-faces/R3-18-36x36.dwg": {
+      "before": null,
+      "after": "9429dca21b4ca5effc71196069d901f640c0770367fdbffa7043ce00efba30d2"
+    },
+    "public/downloads/sign-faces/R3-18-48x48.dwg": {
+      "before": null,
+      "after": "d179d611424c8204ddec1c58eb778cbbcdbf2c12693ae4311c7f65ee292b23da"
+    },
+    "public/downloads/sign-faces/R3-2-24x24.dwg": {
+      "before": null,
+      "after": "e3bf475eb7321e46986a0f1cff6eedfdfbf89247fc3ab15e57c067239d527971"
+    },
+    "public/downloads/sign-faces/R3-2-36x36.dwg": {
+      "before": null,
+      "after": "531cb6f71474dfe09645103e62c786d720b56581c2ee04bb359588ea28d495b2"
+    },
+    "public/downloads/sign-faces/R3-2-48x48.dwg": {
+      "before": null,
+      "after": "a81b6e07542a589bb049c69c38fab80433c9909e9bb3aa9ca0d8bbe043aaae9f"
+    },
+    "public/downloads/sign-faces/R3-27-24x24.dwg": {
+      "before": null,
+      "after": "05a3878f99d96a75263bef1575b58324683e856e507ef440d8ec275b71093537"
+    },
+    "public/downloads/sign-faces/R3-27-36x36.dwg": {
+      "before": null,
+      "after": "b81579c72b124de1a2ddb8779d0b68e563d1ef7f1250cc490f6349b964247f21"
+    },
+    "public/downloads/sign-faces/R3-27-48x48.dwg": {
+      "before": null,
+      "after": "16ac65bb7e79fd6dfcd7ed4df608012752ce0978802544fe22f12e52ff9534e4"
+    },
+    "public/downloads/sign-faces/R3-4-24x24.dwg": {
+      "before": null,
+      "after": "37c5e031cd575ba0063b1e76b2a435c4365b70c0af6527bdc6849670d438d0e8"
+    },
+    "public/downloads/sign-faces/R3-4-36x36.dwg": {
+      "before": null,
+      "after": "7e2341f01a309ea46fb31897162d92a09080ba51a7d9acff6efd75ec418d461d"
+    },
+    "public/downloads/sign-faces/R3-4-48x48.dwg": {
+      "before": null,
+      "after": "cc5ba21e799ebccd2d76ab53587fe9b7adcd18ab7f680539918c3b54835f8645"
+    },
+    "public/downloads/sign-faces/R3-6L-30x36.dwg": {
+      "before": null,
+      "after": "5caf57c734cb5b7553005af84552244f179f33cf882af2954f6ee409c281e99a"
+    },
+    "public/downloads/sign-faces/R3-6R-30x36.dwg": {
+      "before": null,
+      "after": "20454c3e29dd278129b2c955d9be7b7326376ac578287a913231ad430930266d"
+    },
+    "public/downloads/sign-faces/R3-6a-30x36.dwg": {
+      "before": null,
+      "after": "6aebc88389ca13246888a27f945057e4114965db2f5f28e8fa853d401e47501b"
+    },
+    "public/downloads/sign-faces/R3-6bL-30x36.dwg": {
+      "before": null,
+      "after": "27c9a5eaa244e6ac633e618eb2c41d16e866602eb0e51fd3ca0c4f34400f4af8"
+    },
+    "public/downloads/sign-faces/R3-6bR-30x36.dwg": {
+      "before": null,
+      "after": "61ad64452eb48379b961a762e5221e9bf0d224ff21e30c72fbf1d5715466193f"
+    },
+    "public/downloads/sign-faces/R4-7-12x18.dwg": {
+      "before": null,
+      "after": "3d203458bb80174527e9d84b4185ab3ddb9a9a541f3cd89e44e0aa892402ccd7"
+    },
+    "public/downloads/sign-faces/R4-7-18x24.dwg": {
+      "before": null,
+      "after": "cf722863b4c90e69702cc55d4fa7cc01a261eb68e5d66af5308f1aa15589d1e0"
+    },
+    "public/downloads/sign-faces/R4-7-24x30.dwg": {
+      "before": null,
+      "after": "e7dbc73e5a85e9382cfba67ce6d1d8c8d739d9c9cf0607933e45f6b3217beabb"
+    },
+    "public/downloads/sign-faces/R4-7-36x48.dwg": {
+      "before": null,
+      "after": "983eed590f922abe16daf99aaf7110772d46fcc171318b0723fd68444fa672ab"
+    },
+    "public/downloads/sign-faces/R4-7-48x60.dwg": {
+      "before": null,
+      "after": "e5f252f76414c69d1f3c663e076f5c1893945e545e5af0bed4eb7f7e0c9ba1c7"
+    },
+    "public/downloads/sign-faces/R4-7c-18x30.dwg": {
+      "before": null,
+      "after": "1a69f5b87c749574224c36298ca3f17fd9f5291ba42543bdfec503cb6e932413"
+    },
+    "public/downloads/sign-faces/R4-8-18x24.dwg": {
+      "before": null,
+      "after": "b50770971fb6c53918dde5e1437ba578326ecb0555e80295967625d9f93ade5e"
+    },
+    "public/downloads/sign-faces/R4-8-24x30.dwg": {
+      "before": null,
+      "after": "4952865cad0a3d22801dc78bf22afa5fa1f4e3f63a8fbd05be66cfed7e8d2fe1"
+    },
+    "public/downloads/sign-faces/R4-8-36x48.dwg": {
+      "before": null,
+      "after": "a6265734e461d8042b280b0fda7c0d4fbe10ac7eafc2a541f79c87a25f86890b"
+    },
+    "public/downloads/sign-faces/R4-8-48x60.dwg": {
+      "before": null,
+      "after": "8eeba0319cd8a88ae7733d0ed8074405fb1523408c304f151f219ee85006af05"
+    },
+    "public/downloads/sign-faces/R4-8c-18x30.dwg": {
+      "before": null,
+      "after": "c3a1fab99e40ef1dd3bcacba645cbe8b0b3a77cd4c6317481c1662cabf3db867"
+    },
+    "public/downloads/sign-faces/R5-2-24x24.dwg": {
+      "before": null,
+      "after": "73fdf4bf427b246b46336d1af5fd691e204c923fbe0ef9f05eb59d945441e8b8"
+    },
+    "public/downloads/sign-faces/R5-2-30x30.dwg": {
+      "before": null,
+      "after": "0ce6bdf5c5ce1280e688fc88379b1f72d35e038f4385d01a2e058427540637c8"
+    },
+    "public/downloads/sign-faces/R5-2-36x36.dwg": {
+      "before": null,
+      "after": "1208cbf236ddd41e5c141bbeda24b201518ae8d75d956d0c4ab2adfdaabfdef9"
+    },
+    "public/downloads/sign-faces/R5-6-18x18.dwg": {
+      "before": null,
+      "after": "b8847507b7a256af3624a5828f71e9e630fa64f98bc0fe037222e1b8d0b6d757"
+    },
+    "public/downloads/sign-faces/R5-6-24x24.dwg": {
+      "before": null,
+      "after": "6fb4ace5ab29339dcd36e834d635785b644e59621787d4d33122d795f5234b78"
+    },
+    "public/downloads/sign-faces/R5-6-30x30.dwg": {
+      "before": null,
+      "after": "2af06f895c1e1c6be2c8f6908f0b7fc9f65d8cbdd9128fdd45169e2e009da79b"
+    },
+    "public/downloads/sign-faces/R5-6-36x36.dwg": {
+      "before": null,
+      "after": "9df3035922f74173cc5ec683925a8072905690eb653b7a71927ff0ee70253dee"
+    },
+    "public/downloads/sign-faces/R5-6-48x48.dwg": {
+      "before": null,
+      "after": "23e5203a6c19cdb442b5eba9ce869e055e95a2ee9c68ba2135d76b5b69ed140e"
+    },
+    "public/downloads/sign-faces/R6-5P-30x30.dwg": {
+      "before": null,
+      "after": "ecfe121f03415ee17ecbe5117aaa041a938ecfb8e175532e28745c0efa748c76"
+    },
+    "public/downloads/sign-faces/R7-201P-12x6.dwg": {
+      "before": null,
+      "after": "53aa6b9ccfa1271eba2444d723a8b43d74e40b987c651fea553b012e5586536e"
+    },
+    "public/downloads/sign-faces/R9-13-18x18.dwg": {
+      "before": null,
+      "after": "6c9e8a0fffe2f7a9b0448b6debc50fdd925ee897a6af7ca663252b4115773c25"
+    },
+    "public/downloads/sign-faces/R9-13-24x24.dwg": {
+      "before": null,
+      "after": "5bdc54e644f9086685a9cef9a9e7d013cfe3c10fd1f2fde4e1a3d49b584c0258"
+    },
+    "public/downloads/sign-faces/R9-13-30x30.dwg": {
+      "before": null,
+      "after": "fa6b9bd957715bc4c55afff7f1a01e6eab0057191d4ff8f218016567b577132e"
+    },
+    "public/downloads/sign-faces/R9-14-18x18.dwg": {
+      "before": null,
+      "after": "6bfb9861c3558b8ad5ae4df5f920ccbc5dec32173c3018558c9925126e29d2c1"
+    },
+    "public/downloads/sign-faces/R9-14-24x24.dwg": {
+      "before": null,
+      "after": "a09799b9f4aa95dc6e4d26214f9c4634c402fea6fcfe09b3b594dd7870673aff"
+    },
+    "public/downloads/sign-faces/R9-14-30x30.dwg": {
+      "before": null,
+      "after": "dc5fef95d42f4a3be05e54e76d897b680f29217822c4341cc1d78ba6de830d65"
+    },
+    "public/downloads/sign-faces/R9-3-18x18.dwg": {
+      "before": null,
+      "after": "8b4e15088ae0a7eb6ee08a1eb9eec215b63b6df1f52d6ca1a27aa2af288eee3c"
+    },
+    "public/downloads/sign-faces/R9-3-24x24.dwg": {
+      "before": null,
+      "after": "5d9616094dceb0a62c40482eca6ec9d29d888bb35a192b74ea96e630bc9716a5"
+    },
+    "public/downloads/sign-faces/R9-3-30x30.dwg": {
+      "before": null,
+      "after": "fd9b23d5a049660ff2a47a05af1d53eafcf757c99570228884289a3c62e02ce7"
+    },
+    "public/downloads/sign-faces/R9-4-18x18.dwg": {
+      "before": null,
+      "after": "475add395e03197a3f04ceba3677ea7583d063bb9f48ba98fb5021c85e4b17b8"
+    },
+    "public/downloads/sign-faces/R9-4-24x24.dwg": {
+      "before": null,
+      "after": "1e25d084007c2f4fff59c2e61f3c0ddb53c6a399cfabb72b0d227760b44e7406"
+    },
+    "public/downloads/sign-faces/S1-1-30x30.dwg": {
+      "before": null,
+      "after": "15ef5a82dcc99c34aca0b91d3e37c286bab78e611057c3af7032da6c15f1413c"
+    },
+    "public/downloads/sign-faces/S1-1-36x36.dwg": {
+      "before": null,
+      "after": "7ae7ad4bf99afd97d3ea4ce15bcdce9ad80f8015bba24571b002e869650b5bc8"
+    },
+    "public/downloads/sign-faces/S1-1-48x48.dwg": {
+      "before": null,
+      "after": "7a56b3a5f569f32f6cd82f4c61e54a383ef79fdbcc96c8c1777026c13b0ad9fc"
+    },
+    "public/downloads/sign-faces/S3-1-30x30.dwg": {
+      "before": null,
+      "after": "335f7f7ad9f522abcbb8895417937b4d44038e9e324cc6ae43eb5b69d816e57e"
+    },
+    "public/downloads/sign-faces/S3-1-36x36.dwg": {
+      "before": null,
+      "after": "dacdc397c21a1e56768b428d3d85a5a36b8090b9252adcfe2bd7cd669e64333e"
+    },
+    "public/downloads/sign-faces/S3-1-48x48.dwg": {
+      "before": null,
+      "after": "2e68556c659061186e2f06bfb779923b16bd70401b77ace8351da90e17977044"
+    },
+    "public/downloads/sign-faces/SDS-SHS-C60-STOP.ttf": {
+      "before": null,
+      "after": "76a25c86d600b36a4ac231d51d616b21c287c51766f2be3971635b2db053b555"
+    },
+    "public/downloads/sign-faces/TX-sheet.dwg": {
+      "before": null,
+      "after": "d4d0bf01a18f878f3b4d46c3bf0451201a3ef785b20b1f03dc2375438e853716"
+    },
+    "public/downloads/sign-faces/W1-10L-36x36.dwg": {
+      "before": null,
+      "after": "93e63af8b56ece86db11987e0099936dbb694488fb442539c9354b7d13059cc8"
+    },
+    "public/downloads/sign-faces/W1-10L-48x48.dwg": {
+      "before": null,
+      "after": "8faef9591928200ee0982303cab909fc3a94d4a2e91614a955567c1a2143a0d1"
+    },
+    "public/downloads/sign-faces/W1-10R-36x36.dwg": {
+      "before": null,
+      "after": "d4a2c37b5154b3d66e1a07cf1bb2630b43cb78685257b14fd2063fac8b948772"
+    },
+    "public/downloads/sign-faces/W1-10R-48x48.dwg": {
+      "before": null,
+      "after": "c1953d7a50d3da11db2eb3f281d36d5f5e6a826a7299eb79bd619fcc38923e98"
+    },
+    "public/downloads/sign-faces/W1-10aL-36x36.dwg": {
+      "before": null,
+      "after": "eb22d2d26725b08370853607ce62f0762d382d877aaf911a167949ba27c7f8d4"
+    },
+    "public/downloads/sign-faces/W1-10aL-48x48.dwg": {
+      "before": null,
+      "after": "429e39d521cf03b1d4178c6641fa15efedc40aa658eef9fedcea57372b0cfa32"
+    },
+    "public/downloads/sign-faces/W1-10aR-36x36.dwg": {
+      "before": null,
+      "after": "7c9bde4c1637cf91c65db2b9f40cee53770bfdb9773bf6fe7b5699b01ec3af41"
+    },
+    "public/downloads/sign-faces/W1-10aR-48x48.dwg": {
+      "before": null,
+      "after": "a04578a350fdfc5dd514cdd9c43448e8a5de761e9659509169a58bf6f2fff0b9"
+    },
+    "public/downloads/sign-faces/W1-10bL-36x36.dwg": {
+      "before": null,
+      "after": "72619774d245374c7843ea8e65a6a779b9e12ba90072902293b0855d61b1ecbb"
+    },
+    "public/downloads/sign-faces/W1-10bL-48x48.dwg": {
+      "before": null,
+      "after": "2a71ed2d728b730d5ef2acb7f54695b14a780748305a4755e6acaaf142328552"
+    },
+    "public/downloads/sign-faces/W1-10bR-36x36.dwg": {
+      "before": null,
+      "after": "8008be7a30d8317668e7e7e67237f890ce177ca87a32034116eff7d95a5f50a2"
+    },
+    "public/downloads/sign-faces/W1-10bR-48x48.dwg": {
+      "before": null,
+      "after": "4099061fe8a55cd537148427c2d5c3aeaede6903422921cf5e5f31984bec2b0b"
+    },
+    "public/downloads/sign-faces/W1-10cL-36x36.dwg": {
+      "before": null,
+      "after": "088c21c6f9c365a1c41c6931f2a1adb13e6a944011af3c725d48ecfeadac2032"
+    },
+    "public/downloads/sign-faces/W1-10cL-48x48.dwg": {
+      "before": null,
+      "after": "b25611a2bd25d0f775495f8e4a73e147818326d9e7150e24bca4cac0ba7283c3"
+    },
+    "public/downloads/sign-faces/W1-10cR-36x36.dwg": {
+      "before": null,
+      "after": "41682a8477a23cd87a91faeb50b3652aecc9f5de14f880d05a8e18d47e57fb63"
+    },
+    "public/downloads/sign-faces/W1-10cR-48x48.dwg": {
+      "before": null,
+      "after": "8ce6a89371a2790b1a91d361be425a1aff7a854bd847fbfcd8ad7eda30a37faf"
+    },
+    "public/downloads/sign-faces/W1-10dL-36x36.dwg": {
+      "before": null,
+      "after": "eb7b06eb0a6676b47ce0adfdabef7dcc35a5a28b7fef2b5c96de8f556348baa7"
+    },
+    "public/downloads/sign-faces/W1-10dL-48x48.dwg": {
+      "before": null,
+      "after": "2fe90ca9cf709c053c14e83975b9bd2181c085a1c77564681a67c0c74aa97f31"
+    },
+    "public/downloads/sign-faces/W1-10dR-36x36.dwg": {
+      "before": null,
+      "after": "55c09b2075c5ed03a928caa2ce3017fdb33856d1181584179b5981e6f7af3969"
+    },
+    "public/downloads/sign-faces/W1-10dR-48x48.dwg": {
+      "before": null,
+      "after": "b1f84b34487522706cd5d41c698354d07fa5d15b3f9d145aa020cbfaaaf14a42"
+    },
+    "public/downloads/sign-faces/W1-10eL-36x36.dwg": {
+      "before": null,
+      "after": "b7ea82053fa736e80cb85a7ef280db27d5f154a04db55a01461865d0a3562a39"
+    },
+    "public/downloads/sign-faces/W1-10eL-48x48.dwg": {
+      "before": null,
+      "after": "5e9db6b456122879311d8079ba114bd73e9b7c98fa28d7910cd070f8524294c9"
+    },
+    "public/downloads/sign-faces/W1-10eR-36x36.dwg": {
+      "before": null,
+      "after": "988711dd07df70e20d196dcf0142f8d69fc5298f12bb39964e89969047b28e6b"
+    },
+    "public/downloads/sign-faces/W1-10eR-48x48.dwg": {
+      "before": null,
+      "after": "2d28bc7173b7f2f6f8cf23d860da2673814cafa318a5669ba08fd5cade13cadc"
+    },
+    "public/downloads/sign-faces/W1-11L-30x30.dwg": {
+      "before": null,
+      "after": "763880f3d0e482a71f6e109d8228fe2efd43c3d335f072521e1407e0576dc9e3"
+    },
+    "public/downloads/sign-faces/W1-11L-36x36.dwg": {
+      "before": null,
+      "after": "0e3a5cf0bd60a44cb06371e99054607ff93e2bc73f1bf3c58935452f08847c2f"
+    },
+    "public/downloads/sign-faces/W1-11L-48x48.dwg": {
+      "before": null,
+      "after": "f92f48d54e77a6c5765fbb75ce78df879dad35deee6cf5c9c76352ec679c544d"
+    },
+    "public/downloads/sign-faces/W1-11R-30x30.dwg": {
+      "before": null,
+      "after": "8c04d6042642c2ea2ba0cc3bf6b26984a08f7b004c33fc7e0f6714b96df11b3b"
+    },
+    "public/downloads/sign-faces/W1-11R-36x36.dwg": {
+      "before": null,
+      "after": "492f89b68f9256ba13751bc3d86209a89f6fb88323350feaad8a051cb2f934eb"
+    },
+    "public/downloads/sign-faces/W1-11R-48x48.dwg": {
+      "before": null,
+      "after": "2f819399728350a25f89e633d99bc7bf49550dc390f402e7a6346e950843e7ce"
+    },
+    "public/downloads/sign-faces/W1-13L-36x36.dwg": {
+      "before": null,
+      "after": "3bc82c806e784c20a8b2f39fe736f5cfd4e98f291be10058116db8d7026f51b3"
+    },
+    "public/downloads/sign-faces/W1-13L-48x48.dwg": {
+      "before": null,
+      "after": "9b2f519ca1a5da65291137b15591c5759e2b4ddcb29688ae79eb8d19a90037d6"
+    },
+    "public/downloads/sign-faces/W1-13R-36x36.dwg": {
+      "before": null,
+      "after": "6a7c3b9ea6351f8c9f75cd812d423ddae32e8cf440d0aee5b2e6ee662e25526e"
+    },
+    "public/downloads/sign-faces/W1-13R-48x48.dwg": {
+      "before": null,
+      "after": "f17c1407ff15ccd3800d286d41275df55bb36b0ba1a77b7273f21b987db93a30"
+    },
+    "public/downloads/sign-faces/W1-15L-30x30.dwg": {
+      "before": null,
+      "after": "1c211a54f306397b8cf992df4eac4dab919e1b2c4696e101992195b77e67341d"
+    },
+    "public/downloads/sign-faces/W1-15L-36x36.dwg": {
+      "before": null,
+      "after": "032baaf260afade41ebbb7f50ad560c08dfce4c238dee9a0244e1524704fd37f"
+    },
+    "public/downloads/sign-faces/W1-15L-48x48.dwg": {
+      "before": null,
+      "after": "fe42c09bf9cd88514b37efc88e3d6f77311667e76cbd31c603e750f9097e8c64"
+    },
+    "public/downloads/sign-faces/W1-15R-30x30.dwg": {
+      "before": null,
+      "after": "15c332deaf7d1fd0fff1a4d73918cdde9bfd43901c89631af40017065bdc3b3f"
+    },
+    "public/downloads/sign-faces/W1-15R-36x36.dwg": {
+      "before": null,
+      "after": "94663d91e4189eeaeb716ceada429e5d1cef85e7cbc83f54788f13e93a339a85"
+    },
+    "public/downloads/sign-faces/W1-15R-48x48.dwg": {
+      "before": null,
+      "after": "56f4cfacff1e1a6efadc4d06d8dc2e7a4867b110f8d26aa7795ea3bf700e50dc"
+    },
+    "public/downloads/sign-faces/W1-1L-18x18.dwg": {
+      "before": null,
+      "after": "cbeebfdab5aa1aa429aa2864343741a4029315272d1551cc93f240ff20825b1e"
+    },
+    "public/downloads/sign-faces/W1-1L-30x30.dwg": {
+      "before": null,
+      "after": "f95973203a403ab0680c3aad4e2f328e36d72fc62306e6aef1298d319bc86e1d"
+    },
+    "public/downloads/sign-faces/W1-1L-36x36.dwg": {
+      "before": null,
+      "after": "c393fd5de486582cf2eeb75ab0c1d916aab51cc9f6168c4e786258e892cbcc06"
+    },
+    "public/downloads/sign-faces/W1-1L-48x48.dwg": {
+      "before": null,
+      "after": "62ffc30404f4bef191291908231f9ecfdbd5c4cbff27f0e4d8fee8e24b3e7399"
+    },
+    "public/downloads/sign-faces/W1-1R-18x18.dwg": {
+      "before": null,
+      "after": "40a65c0c5f6ff1d2875fba4c493f3f98a03e929e145c4ef7153cd71bd1a841f0"
+    },
+    "public/downloads/sign-faces/W1-1R-30x30.dwg": {
+      "before": null,
+      "after": "828b4a9804142685f731c833c8b36baa12426413aed4be71715009c96635da48"
+    },
+    "public/downloads/sign-faces/W1-1R-36x36.dwg": {
+      "before": null,
+      "after": "6d103e93b16c163d5c97511ad20558ef6088840a021546bf0227b79b9213ba42"
+    },
+    "public/downloads/sign-faces/W1-1R-48x48.dwg": {
+      "before": null,
+      "after": "95b0545a3d06b6a06698455710ef23398b5e239f2852dc627472feb016d02e39"
+    },
+    "public/downloads/sign-faces/W1-2L-18x18.dwg": {
+      "before": null,
+      "after": "8b5b24cdf27b8f7a2f1374d96cb7616d06e408b5429af94f028d29a5bbdb7954"
+    },
+    "public/downloads/sign-faces/W1-2L-30x30.dwg": {
+      "before": null,
+      "after": "97108c01763ca4da197b7c5ef76c16f6bc3e39e5d507d452440679c32c634de8"
+    },
+    "public/downloads/sign-faces/W1-2L-36x36.dwg": {
+      "before": null,
+      "after": "dbcacdc8bb49dfcfddbf8f2970800ae62d9c76c0b5f362836e06648985de1eda"
+    },
+    "public/downloads/sign-faces/W1-2L-48x48.dwg": {
+      "before": null,
+      "after": "0b27fb55f9f3432e40abf60712400587ad8553d30cd1bc9e8ee7188a88cefe2f"
+    },
+    "public/downloads/sign-faces/W1-2R-18x18.dwg": {
+      "before": null,
+      "after": "b18de8d07177e6521484200d5d363e3470036b54968732e840b610965417402f"
+    },
+    "public/downloads/sign-faces/W1-2R-30x30.dwg": {
+      "before": null,
+      "after": "bcf6df8514b52105af1a663a4ef0bf4315666788a2e7e152da3bd971fe765d85"
+    },
+    "public/downloads/sign-faces/W1-2R-36x36.dwg": {
+      "before": null,
+      "after": "76bcdc894780d9d4ad6facfd443ada855dd705e79bf198ab16be7102ee233560"
+    },
+    "public/downloads/sign-faces/W1-2R-48x48.dwg": {
+      "before": null,
+      "after": "22143e0f8f2a88898915652c088a0043f37ba8c8d06978afd78ffdaafbf01acc"
+    },
+    "public/downloads/sign-faces/W1-3L-18x18.dwg": {
+      "before": null,
+      "after": "5c5bce44bb35032c7a605748555a2ec68ab27ff915245edc5e0258d632f57d70"
+    },
+    "public/downloads/sign-faces/W1-3L-30x30.dwg": {
+      "before": null,
+      "after": "70a71631c91e78e278994c384bc7cf8868634f9717000af2637d9ae2897193f5"
+    },
+    "public/downloads/sign-faces/W1-3L-36x36.dwg": {
+      "before": null,
+      "after": "614be7936fd4205753deb4205ed6e877b1a93f94982b8305f3f272bb9fb1cb5c"
+    },
+    "public/downloads/sign-faces/W1-3L-48x48.dwg": {
+      "before": null,
+      "after": "3cf7aa37e63811792c5434f3438015b7487aaf1dba227719ae4fc324a4829486"
+    },
+    "public/downloads/sign-faces/W1-3R-18x18.dwg": {
+      "before": null,
+      "after": "9f8c3d278b3a2303f0af9e1bf7106ebf9ae21bbcd28af7f514bbce26ca5ae69d"
+    },
+    "public/downloads/sign-faces/W1-3R-30x30.dwg": {
+      "before": null,
+      "after": "ad90decb65476fbf83550c35e41fb3ed2f92a13a517bb555e00156212f1a28af"
+    },
+    "public/downloads/sign-faces/W1-3R-36x36.dwg": {
+      "before": null,
+      "after": "4ccdb1269bf38563c78263150097435be4b424c020e7d0b072d7c8a07ac97122"
+    },
+    "public/downloads/sign-faces/W1-3R-48x48.dwg": {
+      "before": null,
+      "after": "52f9a3a58b46557460cffb28d6e3b362ebbd1e867b951056d22a919cd88dad59"
+    },
+    "public/downloads/sign-faces/W1-4L-18x18.dwg": {
+      "before": null,
+      "after": "2fbee34eeac8074571b39b4cf47324e83b16b2763ea9c581f5356cc830473479"
+    },
+    "public/downloads/sign-faces/W1-4L-30x30.dwg": {
+      "before": null,
+      "after": "3e7b98ab079770a869e8f9699c1f9d467968c06802388620e5d439e4f327043a"
+    },
+    "public/downloads/sign-faces/W1-4L-36x36.dwg": {
+      "before": null,
+      "after": "91b7b61aa92df7847b04613c695cdf4b808bd7a18cbc6db6aed382ec6b0b1039"
+    },
+    "public/downloads/sign-faces/W1-4L-48x48.dwg": {
+      "before": null,
+      "after": "a0dcd7b77cb560c73d00a1b6ed1291bb80e86372412d6c767ec620262cb6f8ee"
+    },
+    "public/downloads/sign-faces/W1-4R-18x18.dwg": {
+      "before": null,
+      "after": "73287565bd3cc0714756097bd93593db988eb9baefe6d7a8f04cf1f28a4aaba6"
+    },
+    "public/downloads/sign-faces/W1-4R-30x30.dwg": {
+      "before": null,
+      "after": "203123b306664b010bc627cb86b0fb27825b7ae0eae689101c2b755a3957322c"
+    },
+    "public/downloads/sign-faces/W1-4R-36x36.dwg": {
+      "before": null,
+      "after": "047f450b133313dad994e9de7968ab0026a5a753e6ed86f7d63581b4b8b23047"
+    },
+    "public/downloads/sign-faces/W1-4R-48x48.dwg": {
+      "before": null,
+      "after": "99fd2bb5f6302fed92ad929be146e928af8fa6e8ff91b3dbcd3355c35cf635a8"
+    },
+    "public/downloads/sign-faces/W1-4bL-30x30.dwg": {
+      "before": null,
+      "after": "59f73834e8582b865fd8f816bd1d3c6e9125394550a4e71a35986a6f8560f44e"
+    },
+    "public/downloads/sign-faces/W1-4bL-36x36.dwg": {
+      "before": null,
+      "after": "06f19d6a16fa9116daa35457ae7d9c77633b7a1e1385a4edd675e7ee91c143b1"
+    },
+    "public/downloads/sign-faces/W1-4bL-48x48.dwg": {
+      "before": null,
+      "after": "89a8fdb9f9422a8c0e34a66eb9c485b4f58eba779157732f5f56e83637c667d0"
+    },
+    "public/downloads/sign-faces/W1-4bR-30x30.dwg": {
+      "before": null,
+      "after": "74f3f47b1713bb9813b55a251c0ed6f4f9e9f13284cd1650a269828886b67219"
+    },
+    "public/downloads/sign-faces/W1-4bR-36x36.dwg": {
+      "before": null,
+      "after": "d9e48260f3297e479418358308eb4f759248b4ba265619198ec6adbaeb727991"
+    },
+    "public/downloads/sign-faces/W1-4bR-48x48.dwg": {
+      "before": null,
+      "after": "88e90bc235486bbbfa91dfbefbfe94801cb6f6242c81fd005f0fc154ab144fa2"
+    },
+    "public/downloads/sign-faces/W1-4cL-30x30.dwg": {
+      "before": null,
+      "after": "59a733056766ec979eae79ce2fb730c86a98f35e9413c17292a0cd2654f38839"
+    },
+    "public/downloads/sign-faces/W1-4cL-36x36.dwg": {
+      "before": null,
+      "after": "e5c60b20202d78475baa17ab4b0f391842519de86a78a2f72a25c5593f2ec941"
+    },
+    "public/downloads/sign-faces/W1-4cL-48x48.dwg": {
+      "before": null,
+      "after": "2cc770379a94f64f945fc37e193199d753de2c53b4aa422f8ee602822821525a"
+    },
+    "public/downloads/sign-faces/W1-4cR-30x30.dwg": {
+      "before": null,
+      "after": "729e38a406278fb680e9e4441a5326eb85bc241adf34c69fc05328f442c97f0a"
+    },
+    "public/downloads/sign-faces/W1-4cR-36x36.dwg": {
+      "before": null,
+      "after": "0ba519ea3f0fa7b8f4f4e3e3b073dedf87ed9500514d1d179cd0e1da04b428e4"
+    },
+    "public/downloads/sign-faces/W1-4cR-48x48.dwg": {
+      "before": null,
+      "after": "34b6530b60124c4fe2a45b9b3e5f9797af6e4279aa40c0ea1333bcc0e70ac6e6"
+    },
+    "public/downloads/sign-faces/W1-5L-18x18.dwg": {
+      "before": null,
+      "after": "089e003ced903a83021428561a9669ebdc25f94e7c4541856d49f0402ad33422"
+    },
+    "public/downloads/sign-faces/W1-5L-30x30.dwg": {
+      "before": null,
+      "after": "43a526925b13adde4bbd98e0e2f0efe7a381e42ac9363dc73af8d284779702ec"
+    },
+    "public/downloads/sign-faces/W1-5L-36x36.dwg": {
+      "before": null,
+      "after": "936b9dcecd65decb1af46efd1d7f55e6bbb5d559b46d639fddc7e8aa3501b6d8"
+    },
+    "public/downloads/sign-faces/W1-5L-48x48.dwg": {
+      "before": null,
+      "after": "4e47c0dc818fb4390c522837aa65c105e4f55a1a3ed4364b42a1d663f7158a99"
+    },
+    "public/downloads/sign-faces/W1-5R-18x18.dwg": {
+      "before": null,
+      "after": "959376cd0ec03bed4778a7247f306dc1ebc2b6908db46348e06ce4180e1ea47e"
+    },
+    "public/downloads/sign-faces/W1-5R-30x30.dwg": {
+      "before": null,
+      "after": "f80ee8dff9eb1771d98c91ac8968b461a4604394890ca7090bdf1015da6dab84"
+    },
+    "public/downloads/sign-faces/W1-5R-36x36.dwg": {
+      "before": null,
+      "after": "6070270dff3c4b8e8cdf9b223aab84bb0483cd26924033c5dac2eb1bc6a10f60"
+    },
+    "public/downloads/sign-faces/W1-5R-48x48.dwg": {
+      "before": null,
+      "after": "33a2f8273c9cc793ee6f3bd7e789094ceacb13b3df01ae1b4c427cddc872dbed"
+    },
+    "public/downloads/sign-faces/W1-6L-24x12.dwg": {
+      "before": null,
+      "after": "eed35da98bdced3fad5862b7c1775112548f4b9dc316219473c905e589a072ff"
+    },
+    "public/downloads/sign-faces/W1-6L-36x18.dwg": {
+      "before": null,
+      "after": "4ef3f8e0293503711fd8c877987992532288bb8c668c2d6e5ea1516d4aa37c5a"
+    },
+    "public/downloads/sign-faces/W1-6L-48x24.dwg": {
+      "before": null,
+      "after": "4e3989412e0fe1ee35aec35739829484a07f08f31d576ee81a109d50191290f7"
+    },
+    "public/downloads/sign-faces/W1-6L-60x30.dwg": {
+      "before": null,
+      "after": "587a188936cd5cc0733cbd46c01ec48c8f80180a40d1dc14795943ddae1db78b"
+    },
+    "public/downloads/sign-faces/W1-6R-24x12.dwg": {
+      "before": null,
+      "after": "e0588c37f77c2be6f46ab056a06fd04faa01eb82066a6d855e0bd421b73c9fff"
+    },
+    "public/downloads/sign-faces/W1-6R-36x18.dwg": {
+      "before": null,
+      "after": "feff2970d73254a7352d1f06a237ef750e3317014bb370583df5c33951a49d96"
+    },
+    "public/downloads/sign-faces/W1-6R-48x24.dwg": {
+      "before": null,
+      "after": "9813bebb1eefa6cc3a06db434ec205af72988dbe44c4c6f20432c749fa9a708c"
+    },
+    "public/downloads/sign-faces/W1-6R-60x30.dwg": {
+      "before": null,
+      "after": "fb0c66383d15f9bb8b5a89197854bc37eb506c8c27e0570fe0b03e177127499e"
+    },
+    "public/downloads/sign-faces/W1-7-24x12.dwg": {
+      "before": null,
+      "after": "748470213a9d3de3b04e14e3c30fc0822dbab749b28bef60eb05486f79e77609"
+    },
+    "public/downloads/sign-faces/W1-7-36x18.dwg": {
+      "before": null,
+      "after": "5ec0cea8a883a6270497ee2f59bf5906f0fec6d2a38226408dc83c6f6e9d81e7"
+    },
+    "public/downloads/sign-faces/W1-7-48x24.dwg": {
+      "before": null,
+      "after": "2b3eb4dc78b6cc45745cb0a6ac31e8b7d78b79d4f6c527f9fbcdcbdcd7f986a8"
+    },
+    "public/downloads/sign-faces/W1-7-60x30.dwg": {
+      "before": null,
+      "after": "e46cccbc154d9f2aa7088e6d2e38ad14501b9f44a3385f7c27ce1d5fe4b50bb2"
+    },
+    "public/downloads/sign-faces/W1-8L-12x18.dwg": {
+      "before": null,
+      "after": "e77a7903e8cb680608ed5d57b8406d183ad92a7e856bf2db30cbf5b0c3444591"
+    },
+    "public/downloads/sign-faces/W1-8L-18x24.dwg": {
+      "before": null,
+      "after": "89fc94ef3226a3c273bed014cb57517af8c34383e3942ec763c2c4247d128150"
+    },
+    "public/downloads/sign-faces/W1-8L-24x30.dwg": {
+      "before": null,
+      "after": "95da9f8a573641a15e7adb664e62598422d44b4bf8a5802f6d7988f749acdcfa"
+    },
+    "public/downloads/sign-faces/W1-8L-30x36.dwg": {
+      "before": null,
+      "after": "c19ed7dddcea53184340fc6cb6adb8629141652d3058539ea9ccc2637beec8a0"
+    },
+    "public/downloads/sign-faces/W1-8L-36x48.dwg": {
+      "before": null,
+      "after": "f4b86a3a799c0cfb73498e804555f5790dbde69d93c96e95028c4ef17901a355"
+    },
+    "public/downloads/sign-faces/W1-8R-12x18.dwg": {
+      "before": null,
+      "after": "8147cb6137fe834960481b35382be6b1bae8842e071b3a5ed4b78296c8825305"
+    },
+    "public/downloads/sign-faces/W1-8R-18x24.dwg": {
+      "before": null,
+      "after": "0daea0da774658943ab9776554c90b1f074a5674c14b1e05c52bedb22b2e0255"
+    },
+    "public/downloads/sign-faces/W1-8R-24x30.dwg": {
+      "before": null,
+      "after": "ad04ddfcb0bf66600b5aae994421696ec5fde45e62fe0819cbf553fcf5a80be0"
+    },
+    "public/downloads/sign-faces/W1-8R-30x36.dwg": {
+      "before": null,
+      "after": "312d231e55d26501f366db90a417711b7d8715a7e050775e690874fb362b1730"
+    },
+    "public/downloads/sign-faces/W1-8R-36x48.dwg": {
+      "before": null,
+      "after": "113850eca2c53047eae553f1b9c6fa8f3267f08e2e8f282b3dc8bc63ee2e9ce7"
+    },
+    "public/downloads/sign-faces/W10-11-30x30.dwg": {
+      "before": null,
+      "after": "8665508c9200173e505e230d8d1713f632cdad761b840f928025217b1c046b0b"
+    },
+    "public/downloads/sign-faces/W10-11-36x36.dwg": {
+      "before": null,
+      "after": "ede29838b590f9e7050183f46b480c5f5d8e187dd5ba42d89f812a57a2be336f"
+    },
+    "public/downloads/sign-faces/W10-11-48x48.dwg": {
+      "before": null,
+      "after": "d04d66a4506e41acf1c21ca6439161afb4626595d61e4758305a904dda36f676"
+    },
+    "public/downloads/sign-faces/W10-12L-18x18.dwg": {
+      "before": null,
+      "after": "7003b03cfce032cb604ba54569114b1d0fb1247f45db46235ecf5c26e585684e"
+    },
+    "public/downloads/sign-faces/W10-12L-30x30.dwg": {
+      "before": null,
+      "after": "f1e76ccdd107ca099cd5718371974fe5fc9a9f215fee120c40e3ebe665a76839"
+    },
+    "public/downloads/sign-faces/W10-12L-36x36.dwg": {
+      "before": null,
+      "after": "56e300eb4acf11e41168fd3874a1222365c7159ea104612dc3636d42302a47a3"
+    },
+    "public/downloads/sign-faces/W10-12L-48x48.dwg": {
+      "before": null,
+      "after": "345cb81946c1033397192a6959ad2237019243546d1fb9066ce4dce66458a6b9"
+    },
+    "public/downloads/sign-faces/W10-12R-18x18.dwg": {
+      "before": null,
+      "after": "c51be465160814441c50aa5768535085731b0c24f065616a5a6ca2dcfb6b8fcd"
+    },
+    "public/downloads/sign-faces/W10-12R-30x30.dwg": {
+      "before": null,
+      "after": "7b7f058c7225fb81e5a1f511ab795b1d79a488dc2c6564e10d9c50346403c18d"
+    },
+    "public/downloads/sign-faces/W10-12R-36x36.dwg": {
+      "before": null,
+      "after": "0d5ccdd3f1db329d1ea554dd12d14802f43f0f955287a11ef5122f204674e360"
+    },
+    "public/downloads/sign-faces/W10-12R-48x48.dwg": {
+      "before": null,
+      "after": "4c625be52cfae22d0c05d4945335d02f13ac94a3a1c450e1ef3a62cd543170d0"
+    },
+    "public/downloads/sign-faces/W10-2L-30x30.dwg": {
+      "before": null,
+      "after": "404cfa5c32dd0987b012e482762288b9c3e470fc871b4465bdfc19cc7278290e"
+    },
+    "public/downloads/sign-faces/W10-2L-36x36.dwg": {
+      "before": null,
+      "after": "d8bf064d9fc9bbab8bf03330966e8b1d72c76d5a74db04577bece9fdecc80387"
+    },
+    "public/downloads/sign-faces/W10-2L-48x48.dwg": {
+      "before": null,
+      "after": "66e7e29779b9c28f25709f259b04733f719f0ab93bda465ada0c29ffe3833120"
+    },
+    "public/downloads/sign-faces/W10-2R-30x30.dwg": {
+      "before": null,
+      "after": "ab15edc6d0cd99c17acc8c79da2e991c40a5d0ca7743b831bad98a84b580985f"
+    },
+    "public/downloads/sign-faces/W10-2R-36x36.dwg": {
+      "before": null,
+      "after": "a805ca30358204f64aa9e1bbb5f13c96f33262cdba0e93ae92c9c8459897a58f"
+    },
+    "public/downloads/sign-faces/W10-2R-48x48.dwg": {
+      "before": null,
+      "after": "542e770ec897a005a33c452178f69e0bfa838aae1f1035539977673a94f51ad8"
+    },
+    "public/downloads/sign-faces/W10-3L-30x30.dwg": {
+      "before": null,
+      "after": "923d416fae131e7761706bf6c650d40773553c91122e1b8decde75dd90a8ca21"
+    },
+    "public/downloads/sign-faces/W10-3L-36x36.dwg": {
+      "before": null,
+      "after": "7603ccd30315b97f9e32649cd11232240f908bfa0f9988ddef11054b8b8ae61f"
+    },
+    "public/downloads/sign-faces/W10-3L-48x48.dwg": {
+      "before": null,
+      "after": "955050305c4b5fead058c4cb21e778e5b95017cb7f5e62325347eec5cab95ba3"
+    },
+    "public/downloads/sign-faces/W10-3R-30x30.dwg": {
+      "before": null,
+      "after": "b6e7bd6eb74f78976b6ead2d1167e4cc91b93676e4995fef29347222084ed6a1"
+    },
+    "public/downloads/sign-faces/W10-3R-36x36.dwg": {
+      "before": null,
+      "after": "d56294bf1a24e89d6e410f9e094deeae13502ff827ebad10cece979700bee014"
+    },
+    "public/downloads/sign-faces/W10-3R-48x48.dwg": {
+      "before": null,
+      "after": "67e87e9d65c37632c370b3bbb5764c6186c7cbf115afeb595da66fd54510cd53"
+    },
+    "public/downloads/sign-faces/W10-4L-30x30.dwg": {
+      "before": null,
+      "after": "3849c8f50afac3d62a3c1a501bdbc94f4d6291763d0702d0eb2b29b9a63a71c6"
+    },
+    "public/downloads/sign-faces/W10-4L-36x36.dwg": {
+      "before": null,
+      "after": "409d11a6f9578f64e22d88e24dffd6a94865f6b625eb4cbc1c9a455c15e2172a"
+    },
+    "public/downloads/sign-faces/W10-4L-48x48.dwg": {
+      "before": null,
+      "after": "110d7160e2e3873e2a99a7cf21c2c61b6348948a4964786cbc7d317a90831358"
+    },
+    "public/downloads/sign-faces/W10-4R-30x30.dwg": {
+      "before": null,
+      "after": "1116e8161de65840081b83770b8d5625ebbe45fbc5a6d9173ca256d569b97913"
+    },
+    "public/downloads/sign-faces/W10-4R-36x36.dwg": {
+      "before": null,
+      "after": "19f88613355127b938977013ef5a16069e7afe1291c5146dc1f97666b46ed99e"
+    },
+    "public/downloads/sign-faces/W10-4R-48x48.dwg": {
+      "before": null,
+      "after": "bcc348f0bbf41157e5b361a4469f6475019e019b0dc0f40f649e4cbb03542be1"
+    },
+    "public/downloads/sign-faces/W10-5-36x36.dwg": {
+      "before": null,
+      "after": "26cd446b6a267112eb6ff903ff94ac66bd5e2e027bce7dba7ef3179e18d5b28d"
+    },
+    "public/downloads/sign-faces/W10-5-48x48.dwg": {
+      "before": null,
+      "after": "b9731d7757a9d7a62edb978011d742493af06e172cf601f69d41eecd2762be18"
+    },
+    "public/downloads/sign-faces/W10-7-24x24.dwg": {
+      "before": null,
+      "after": "e04770f2f0b6792c4e66eb87903f086ad361762342f246da3dc306aee08e254d"
+    },
+    "public/downloads/sign-faces/W11-1-18x18.dwg": {
+      "before": null,
+      "after": "ec4340fbd61727b66c85cc9ae92610893153eeb2f31d83232d14ab03784af25f"
+    },
+    "public/downloads/sign-faces/W11-1-30x30.dwg": {
+      "before": null,
+      "after": "960f9ed357a17affed999ae4d2e4f179966d9deec976db3a0dc20a7458017214"
+    },
+    "public/downloads/sign-faces/W11-1-36x36.dwg": {
+      "before": null,
+      "after": "a95c06f6f1bb0625a6462d3df766073c04c2d5ba32f32ff1ae7d6f7ee23febf7"
+    },
+    "public/downloads/sign-faces/W11-1-48x48.dwg": {
+      "before": null,
+      "after": "eaa888c45a7c0b672a8f0f0982c4650f5f7267d8ddb131c0de38fab57c6d211e"
+    },
+    "public/downloads/sign-faces/W11-10-24x24.dwg": {
+      "before": null,
+      "after": "b81839584464d67e21fd42ed4113585f2fa1dcf04c5ac71d82f39521ccc15e1c"
+    },
+    "public/downloads/sign-faces/W11-10-30x30.dwg": {
+      "before": null,
+      "after": "155d26e7da04aa5ee635817ffe16bef84688247c0d7343f13b991abb41483520"
+    },
+    "public/downloads/sign-faces/W11-10-36x36.dwg": {
+      "before": null,
+      "after": "da47ad278c9de496c7ed5b7c2ef5c73aa72e99a32e21d9601b722c11357a0d92"
+    },
+    "public/downloads/sign-faces/W11-10-48x48.dwg": {
+      "before": null,
+      "after": "65b8cefdbd10553f133a0b0bd337c1997f5856905ea89914a80ae259171d13fb"
+    },
+    "public/downloads/sign-faces/W11-11-24x24.dwg": {
+      "before": null,
+      "after": "0f203f5ee178f391deebfe0b93c89521a8a166dd61b5c2005b3469d51167209f"
+    },
+    "public/downloads/sign-faces/W11-11-30x30.dwg": {
+      "before": null,
+      "after": "b07818e6bb651b41ae0823daacbbc0e6ba1df26e44e48679c47e1b1a4f10df89"
+    },
+    "public/downloads/sign-faces/W11-11-36x36.dwg": {
+      "before": null,
+      "after": "ffa8ef61d336f9c831ca142131fa81dfb0ec7faa0ba3a96f272c8550c479a8b0"
+    },
+    "public/downloads/sign-faces/W11-11-48x48.dwg": {
+      "before": null,
+      "after": "7700b05f1a1430c1bce42a49351a4d0690d82b55c990b539c95192fb3b8ac1c0"
+    },
+    "public/downloads/sign-faces/W11-14-24x24.dwg": {
+      "before": null,
+      "after": "c293425998280dcd3f468d708dbae66e2aff1b9207ffecc212676f21288a15a2"
+    },
+    "public/downloads/sign-faces/W11-14-30x30.dwg": {
+      "before": null,
+      "after": "26a6fbe785847f68d03d1b268abc8d5b3f5e9b0d32940f9e22581a72aa23f76c"
+    },
+    "public/downloads/sign-faces/W11-14-36x36.dwg": {
+      "before": null,
+      "after": "0dfea2738be623277380882adc61b254a22d88e2b677bd80278e08508d911e9a"
+    },
+    "public/downloads/sign-faces/W11-14-48x48.dwg": {
+      "before": null,
+      "after": "49f736b5e7de513076fa047e3192e3c5b7f10e77e25eb01d226cdbf92c85e456"
+    },
+    "public/downloads/sign-faces/W11-15-18x18.dwg": {
+      "before": null,
+      "after": "17427789541ecfbe6bd1d2c0364c431071ce50a413fa9c2130b2acea9c4db8cf"
+    },
+    "public/downloads/sign-faces/W11-15-24x24.dwg": {
+      "before": null,
+      "after": "182b282bd8b594d096a13f86723f58dabb04c2a81b087833699f8fa359ad1d3d"
+    },
+    "public/downloads/sign-faces/W11-15-30x30.dwg": {
+      "before": null,
+      "after": "edf842e2bbd40691dbb9cf725f91804926f93a12b458b38e0417872cb004ee68"
+    },
+    "public/downloads/sign-faces/W11-15-36x36.dwg": {
+      "before": null,
+      "after": "17e3f63888e93159bed4caf7ef4c1d0539c77363a2f62e603b3b9aca5d236d93"
+    },
+    "public/downloads/sign-faces/W11-15-48x48.dwg": {
+      "before": null,
+      "after": "bf34559ac9b6e061723bf527dce2e5fabebd68fa586f15cf8b0e2f9e8be05c0c"
+    },
+    "public/downloads/sign-faces/W11-16-24x24.dwg": {
+      "before": null,
+      "after": "43f1a3d80e185540d8b3995ba0f56bb5aefae6f6029c256f6937042d6b4a9951"
+    },
+    "public/downloads/sign-faces/W11-16-30x30.dwg": {
+      "before": null,
+      "after": "74601fe7cfa4c43d3c6406dbf167f23f031f2d72fc1dd6dd916def5005381a8d"
+    },
+    "public/downloads/sign-faces/W11-16-36x36.dwg": {
+      "before": null,
+      "after": "e1b910e510b782aae4bae1146db23d35462dd799368e34c9715afa5c06890ffa"
+    },
+    "public/downloads/sign-faces/W11-16-48x48.dwg": {
+      "before": null,
+      "after": "e8cfe47cbe276214ead27499f0455222e5aee1232d4382190a36a3a3fd983032"
+    },
+    "public/downloads/sign-faces/W11-17-24x24.dwg": {
+      "before": null,
+      "after": "1b154cda6b61bb00c944d5e2b9e3aaa1c731052aa789e95176784deb55ca2833"
+    },
+    "public/downloads/sign-faces/W11-17-30x30.dwg": {
+      "before": null,
+      "after": "0cf6e36885f490e184c9b4c8ef5e1a76207c624534f64703afcdf49b128b0d6d"
+    },
+    "public/downloads/sign-faces/W11-17-36x36.dwg": {
+      "before": null,
+      "after": "b2d027f7fe370c3df79b0698430676272851845fded99d41fd116a0524909aef"
+    },
+    "public/downloads/sign-faces/W11-17-48x48.dwg": {
+      "before": null,
+      "after": "565fc6ee3cc07ed9283d0b2c6dd4c98a24a9d5bd88313e4d9114228b92285335"
+    },
+    "public/downloads/sign-faces/W11-18-24x24.dwg": {
+      "before": null,
+      "after": "431af1bbc24ec59687c0809842c8a68ebd2e50b3a24b0f09364d762777922fb5"
+    },
+    "public/downloads/sign-faces/W11-18-30x30.dwg": {
+      "before": null,
+      "after": "f7a58126d5960b0f08aba34725c70d26818ada471ff197431924da09602414ba"
+    },
+    "public/downloads/sign-faces/W11-18-36x36.dwg": {
+      "before": null,
+      "after": "7c336ec778c098d6a7fa28fe2e5cc4dd2dacc06121af2761b8e5d7bfe0407972"
+    },
+    "public/downloads/sign-faces/W11-18-48x48.dwg": {
+      "before": null,
+      "after": "88c4a60e58773915a58c70ae6f15a5e83dfb0fa755d2559d373a3a8f83e9af70"
+    },
+    "public/downloads/sign-faces/W11-19-24x24.dwg": {
+      "before": null,
+      "after": "bd546fdd3c87bd03b4f83fa8c910d106f519a6d8c56aab6e42d7dbc5949cd3d6"
+    },
+    "public/downloads/sign-faces/W11-19-30x30.dwg": {
+      "before": null,
+      "after": "cb2ac58969351a5734911d9917552aecbab20478caa67d3598a0058ca52beed4"
+    },
+    "public/downloads/sign-faces/W11-19-36x36.dwg": {
+      "before": null,
+      "after": "de1963b82e85658facdd238ab299731258a5858373731fbfd02bf7a36d5c25d9"
+    },
+    "public/downloads/sign-faces/W11-19-48x48.dwg": {
+      "before": null,
+      "after": "9e033e771bf166fb359dba63a4b51d2733a4a4d128111b7f8a6f4f174f36ab1e"
+    },
+    "public/downloads/sign-faces/W11-2-18x18.dwg": {
+      "before": null,
+      "after": "8bc0000c44bc7ee096d78a9dcda25a0287072c2b14db9572d203d630abf496f1"
+    },
+    "public/downloads/sign-faces/W11-2-30x30.dwg": {
+      "before": null,
+      "after": "82e402e46317380d91ea2a893a514ce21155390d92e7deb98e658515b30f0881"
+    },
+    "public/downloads/sign-faces/W11-2-36x36.dwg": {
+      "before": null,
+      "after": "385b7da5dc4ca2bfc7ebb8efd7d887d860aaacd349938d455c775619aed4533f"
+    },
+    "public/downloads/sign-faces/W11-2-48x48.dwg": {
+      "before": null,
+      "after": "134b7bda35458758a76675c36f6d9a72329eff620919bc232e69fa60ec6218b9"
+    },
+    "public/downloads/sign-faces/W11-20-24x24.dwg": {
+      "before": null,
+      "after": "d4dc98a68f885ba0f23f0bf3769373d32230818499b570b79443b4a466f3af44"
+    },
+    "public/downloads/sign-faces/W11-20-30x30.dwg": {
+      "before": null,
+      "after": "65f44ff53fe0445640e229519ceb85204a0c6cce19f9e33910d45a4b790dac1c"
+    },
+    "public/downloads/sign-faces/W11-20-36x36.dwg": {
+      "before": null,
+      "after": "fd312ae875194975ee61b77acd57879e2705c0377166b49df705ce67d8cbf174"
+    },
+    "public/downloads/sign-faces/W11-20-48x48.dwg": {
+      "before": null,
+      "after": "3829320d825f440f9ba69a6724116f8bdf6d5f509e499683f8b92db7e6ed0e2c"
+    },
+    "public/downloads/sign-faces/W11-21-24x24.dwg": {
+      "before": null,
+      "after": "070ff1e6a350d3227615434e00f448ee59f576113cde5c8f38ebf2813cfcb991"
+    },
+    "public/downloads/sign-faces/W11-21-30x30.dwg": {
+      "before": null,
+      "after": "7bfc1f16779f6d47f5452f2d91830f3009a28259485b6eca5e259aa57d6bbd38"
+    },
+    "public/downloads/sign-faces/W11-21-36x36.dwg": {
+      "before": null,
+      "after": "e97da82dac24c93990875f8c0791167632f7200f6af270b80c107bc103c2fe0a"
+    },
+    "public/downloads/sign-faces/W11-21-48x48.dwg": {
+      "before": null,
+      "after": "d716a1e9410c3a69295e6dd3f4aab5a5b5f5042860423bea2dfd342ca104ea91"
+    },
+    "public/downloads/sign-faces/W11-22-24x24.dwg": {
+      "before": null,
+      "after": "9f340ea9a1f3a39226878f38e21c7c7f6b98b7ab2c89c88b914c1a8bdc2f4af3"
+    },
+    "public/downloads/sign-faces/W11-22-30x30.dwg": {
+      "before": null,
+      "after": "b20cbc04fb5607ad1157c8db1d5aa25511509c59130c3081e1b4b137e6171c7f"
+    },
+    "public/downloads/sign-faces/W11-22-36x36.dwg": {
+      "before": null,
+      "after": "9ddfa1115c127fc310684ae7e17ec17a20c8c6b0fa573add34c3848e7601dbe5"
+    },
+    "public/downloads/sign-faces/W11-22-48x48.dwg": {
+      "before": null,
+      "after": "7f893e1485184d25f26eb4036bec22590deb1f7d02fafc5e186e295d63bb9d2c"
+    },
+    "public/downloads/sign-faces/W11-3-24x24.dwg": {
+      "before": null,
+      "after": "ee3558193f65c674fc5be4ec0ec5f26d5ba11b107d64bae1a430d6002e4e1400"
+    },
+    "public/downloads/sign-faces/W11-3-30x30.dwg": {
+      "before": null,
+      "after": "c516e1fc64e1d1ac71fb5ab8209065d108c9b60ede6cc490e3218f5e770becd3"
+    },
+    "public/downloads/sign-faces/W11-3-36x36.dwg": {
+      "before": null,
+      "after": "a76b59c3569cd2823f061b6757f013e27a12ba646ded1c8735415ddea3685534"
+    },
+    "public/downloads/sign-faces/W11-3-48x48.dwg": {
+      "before": null,
+      "after": "bcaac947237fb5a1fbe7b7390b7b871bd32fdf99e534439aee7612c2988253e4"
+    },
+    "public/downloads/sign-faces/W11-4-24x24.dwg": {
+      "before": null,
+      "after": "b254574b71942ece78da12894362a49ab29e98b3b6d02a8cb4fadfc1b39acc3e"
+    },
+    "public/downloads/sign-faces/W11-4-30x30.dwg": {
+      "before": null,
+      "after": "5f2dcff3e27fb253bdaf1cf92ca4e3d3ca6e7aa383d8a402f9e3c16ff64c34ef"
+    },
+    "public/downloads/sign-faces/W11-4-36x36.dwg": {
+      "before": null,
+      "after": "9d21e68417c2c80e17c8fd269b3aa77ceb36f75a6bac2d11467264bb7357a577"
+    },
+    "public/downloads/sign-faces/W11-4-48x48.dwg": {
+      "before": null,
+      "after": "bed247f6bc38f6d26afc10ba6588be0f99c9825e0428ab1cb8d305d090a7f888"
+    },
+    "public/downloads/sign-faces/W11-5-24x24.dwg": {
+      "before": null,
+      "after": "294a5667ed0dce4dbc11ec4e61923625f69c52abedee74a3a02150501689858a"
+    },
+    "public/downloads/sign-faces/W11-5-30x30.dwg": {
+      "before": null,
+      "after": "f3f5b44e0d8e55a93b9ce4a534fa04ce00284b04a3f071fe3328ab98e67b0043"
+    },
+    "public/downloads/sign-faces/W11-5-36x36.dwg": {
+      "before": null,
+      "after": "e9947320863217d1f6ca43659f8d0cf6af53e7ef7144a7404295aee4769ffb4c"
+    },
+    "public/downloads/sign-faces/W11-5-48x48.dwg": {
+      "before": null,
+      "after": "084f8c3f35d4265f42b13cc3991e3fb25b04aeebdfabeff544d7647400b6889a"
+    },
+    "public/downloads/sign-faces/W11-6-24x24.dwg": {
+      "before": null,
+      "after": "89418712985210e0d746dadf0f18ab1ba65ff91f628f36f22558519307e17fd1"
+    },
+    "public/downloads/sign-faces/W11-6-30x30.dwg": {
+      "before": null,
+      "after": "57bc6e3e483f2ba98b41bb3fe75a8a1a82594b3b139ff3747f4ab680e577ffa5"
+    },
+    "public/downloads/sign-faces/W11-6-36x36.dwg": {
+      "before": null,
+      "after": "895eea0d8459073f252c0ca39f5fda99810573157211b048fcebf18350881a76"
+    },
+    "public/downloads/sign-faces/W11-6-48x48.dwg": {
+      "before": null,
+      "after": "40b878ebdc75ffc4fd3c99fbbea53b358556cd00b8af38134b765e3d353c1fdf"
+    },
+    "public/downloads/sign-faces/W11-7-24x24.dwg": {
+      "before": null,
+      "after": "06bb6b10b7daec046fe2a29183bb5b8510d2e3619a2133fcbbeb631ff2876418"
+    },
+    "public/downloads/sign-faces/W11-7-30x30.dwg": {
+      "before": null,
+      "after": "a9695ce5b6e768cc7ded2ebbe6afddbe9921e6bbd114a1bc0bacc4e5bc600d5d"
+    },
+    "public/downloads/sign-faces/W11-7-36x36.dwg": {
+      "before": null,
+      "after": "96fc6bd0662d0a5f4e5371e8a62395dad14d3a3495d119b645c0af1460cc4f9f"
+    },
+    "public/downloads/sign-faces/W11-7-48x48.dwg": {
+      "before": null,
+      "after": "722191f6706f23f4b73d47d57fdd45c21026e2c9d034950df7084ba372781dba"
+    },
+    "public/downloads/sign-faces/W11-8-24x24.dwg": {
+      "before": null,
+      "after": "fbb31d15fb0d5ed1b792230b5ebaaff9a0d9ca48e503eebafc30dbe96529bd6e"
+    },
+    "public/downloads/sign-faces/W11-8-30x30.dwg": {
+      "before": null,
+      "after": "6d21711df335f91c8866e1ff4f4f4e50aa47213b6a70ae53c00645216a710a80"
+    },
+    "public/downloads/sign-faces/W11-8-36x36.dwg": {
+      "before": null,
+      "after": "5c724ab07da6e378b1a43d222f199bea1c1522efbf85c961e4a8609d0ef418d8"
+    },
+    "public/downloads/sign-faces/W11-8-48x48.dwg": {
+      "before": null,
+      "after": "f42de76e5afbe8773f55a2015e4a6a574c568eb8c7c3132a638fa4c3636f2bda"
+    },
+    "public/downloads/sign-faces/W12-1-24x24.dwg": {
+      "before": null,
+      "after": "13a8689b2d8f7439980a8568ffea945a1b5dcc819ce9396b4047596a50150933"
+    },
+    "public/downloads/sign-faces/W12-1-30x30.dwg": {
+      "before": null,
+      "after": "81dc93b83058cb5d75beaac0b42d6680c2cda9cdcc52989f9a91ca975c0a5506"
+    },
+    "public/downloads/sign-faces/W15-1-18x18.dwg": {
+      "before": null,
+      "after": "9f0cae7d56d31e440cea2f9f9dbd7458891e249d55cd4b5c2a36c33470b80976"
+    },
+    "public/downloads/sign-faces/W15-1-24x24.dwg": {
+      "before": null,
+      "after": "daeed2ce765a3701f2428eb302971df3072dd51a081e7e23d609fb3063a358fe"
+    },
+    "public/downloads/sign-faces/W15-1-30x30.dwg": {
+      "before": null,
+      "after": "207af094edd389fe24980a1bf3d6a3a0a620533350efe845d232c51210c6d70e"
+    },
+    "public/downloads/sign-faces/W15-1-36x36.dwg": {
+      "before": null,
+      "after": "89327adf6f5c118ea57b1eb88e0ac2d816cd9594438d2db1d85262591642d6b0"
+    },
+    "public/downloads/sign-faces/W15-1-48x48.dwg": {
+      "before": null,
+      "after": "bd8287801b5bab7ba6fe17a52702b366d8684531aaaa75adce7c20986092be84"
+    },
+    "public/downloads/sign-faces/W16-10P-24x12.dwg": {
+      "before": null,
+      "after": "b61d4a4e07d2287b7caa838f290bde0e2f6d4ad0bc2885ccb45d7c9a66d9c0b5"
+    },
+    "public/downloads/sign-faces/W16-10P-36x18.dwg": {
+      "before": null,
+      "after": "cacfd5d025c0a82ee69731b885071dff3026a84d36491662cedff54597b92020"
+    },
+    "public/downloads/sign-faces/W16-10P-48x24.dwg": {
+      "before": null,
+      "after": "ee6b982c5ff1ca7df5c15c8e7300a7bc1dc9d48ac6f4fe241eba48c7c9baac7c"
+    },
+    "public/downloads/sign-faces/W16-5PL-12x9.dwg": {
+      "before": null,
+      "after": "b926a6c17c57ba095dc2e9afac38f73837d8caeca453d03aedc4572c4d51f232"
+    },
+    "public/downloads/sign-faces/W16-5PL-21x15.dwg": {
+      "before": null,
+      "after": "178a50ed6aa53969af913c8126b3c37848e0c976756e434451458c59a4949fc9"
+    },
+    "public/downloads/sign-faces/W16-5PL-30x21.dwg": {
+      "before": null,
+      "after": "605e39f80c224ce660b99c412f8c5f8b5b91c66e85cccf036a2772565a73978a"
+    },
+    "public/downloads/sign-faces/W16-5PR-12x9.dwg": {
+      "before": null,
+      "after": "3a7a4d3a67379a8f996ce346000dfe92c80c5455aed794c11272000ad7ddc7be"
+    },
+    "public/downloads/sign-faces/W16-5PR-21x15.dwg": {
+      "before": null,
+      "after": "5eb95b1076248a07786918c4fd93e33b3bd16bbfb50c4c0e8dff2268d78d3c0f"
+    },
+    "public/downloads/sign-faces/W16-5PR-30x21.dwg": {
+      "before": null,
+      "after": "4bc215e67fe7d1470b91d5e09c29a64bcba088b917590047d166a7381b47f228"
+    },
+    "public/downloads/sign-faces/W16-6PL-12x9.dwg": {
+      "before": null,
+      "after": "1ef7f5f3ee49f75f0ece92a5b817c5788e7dc258928b560e7d79d89edd0b2c88"
+    },
+    "public/downloads/sign-faces/W16-6PL-21x15.dwg": {
+      "before": null,
+      "after": "94c281cc2834c23352751862550aac80c1b3ff9b2604688fa239551c9bb1f9e1"
+    },
+    "public/downloads/sign-faces/W16-6PL-30x21.dwg": {
+      "before": null,
+      "after": "4cf1a714eb467ef321f465cc8bd4faccbb0af956f8d605d2cd9a8ef05c0b0d1e"
+    },
+    "public/downloads/sign-faces/W16-6PR-12x9.dwg": {
+      "before": null,
+      "after": "2e8ac10fe02fa8cc3ac15630773482f9c71f47efc5ab04391ee5131f45d4f198"
+    },
+    "public/downloads/sign-faces/W16-6PR-21x15.dwg": {
+      "before": null,
+      "after": "314378d73b0a2ef238d23b4eafc172c19388af2d8dd99383a77d792c2db4177d"
+    },
+    "public/downloads/sign-faces/W16-6PR-30x21.dwg": {
+      "before": null,
+      "after": "c80290e69ba722c69cffa4e153c909ddb4fed2007bf73f6a7049b392f276dbe5"
+    },
+    "public/downloads/sign-faces/W16-7PL-12x6.dwg": {
+      "before": null,
+      "after": "1a210d7efee9502522648350f8e5a61b328f64c4a7abb6a8d2d0eaa2c44fc323"
+    },
+    "public/downloads/sign-faces/W16-7PL-12x9.dwg": {
+      "before": null,
+      "after": "7957520578f906aa350b198eb4d85ed00235f85f44c8bc37938e333896343ef1"
+    },
+    "public/downloads/sign-faces/W16-7PL-21x15.dwg": {
+      "before": null,
+      "after": "820f7075e931a7e370fcdba1f3dcc4f558d7b86fc68df95d02dbfd48007626ef"
+    },
+    "public/downloads/sign-faces/W16-7PL-30x21.dwg": {
+      "before": null,
+      "after": "88f66105ba311561a778ffcbd5af0a4cfbfbfafe4c36fb0ec5ff6d88a9a6d3c6"
+    },
+    "public/downloads/sign-faces/W16-7PR-12x6.dwg": {
+      "before": null,
+      "after": "38f1ff7af0c59d07bef6f8ac321082e6a9e016138e533ffeb93c45fab6ba0f5b"
+    },
+    "public/downloads/sign-faces/W16-7PR-12x9.dwg": {
+      "before": null,
+      "after": "8171b309772fb35721b379b55f23d41d03fae5d8bd4676734585d74e967d703f"
+    },
+    "public/downloads/sign-faces/W16-7PR-21x15.dwg": {
+      "before": null,
+      "after": "4987f1af1d6e9640fe34836e6251a9f923b0196d6113d304c5a8ca03bfb695a2"
+    },
+    "public/downloads/sign-faces/W16-7PR-30x21.dwg": {
+      "before": null,
+      "after": "7d63245877bd779b3242c3acd21df065060dfc1e37c6dfafa8de8db01f743905"
+    },
+    "public/downloads/sign-faces/W16-7aP-12x9.dwg": {
+      "before": null,
+      "after": "4c4bb6088948af71c61b0feecdf974fc137d408e97161e27c114ccde25f27b72"
+    },
+    "public/downloads/sign-faces/W16-7aP-21x15.dwg": {
+      "before": null,
+      "after": "07660fd2cb781926202bc1e80f7779f2ef9b8c12b45ab3b6cc89753f281caf8f"
+    },
+    "public/downloads/sign-faces/W16-7aP-30x21.dwg": {
+      "before": null,
+      "after": "ed5bc17fe25b99d5e5fbe9c29708bccb1521cd971289f16b3473ff2ae36f89ff"
+    },
+    "public/downloads/sign-faces/W2-1-18x18.dwg": {
+      "before": null,
+      "after": "1d01f1e16e426b8d37fcd1824855636b783a40fc4e4b0947f4dd655f0f1a552f"
+    },
+    "public/downloads/sign-faces/W2-1-24x24.dwg": {
+      "before": null,
+      "after": "d03e0ce428a212c9626104e57aaac4802a6fe6a636238e190a0f1d9a4310b0c9"
+    },
+    "public/downloads/sign-faces/W2-1-30x30.dwg": {
+      "before": null,
+      "after": "ab0df17d47f7102d4b67c6b3310968f7a38b9d6ae9c896bc053698c7834ac86c"
+    },
+    "public/downloads/sign-faces/W2-1-36x36.dwg": {
+      "before": null,
+      "after": "409a96f26a609a72669e2ba4796b62ec4148992b01b1481c1aa781ae0cc9d67c"
+    },
+    "public/downloads/sign-faces/W2-1-48x48.dwg": {
+      "before": null,
+      "after": "73e11a6863f2c7680ab8ff14bd6fa0b70affe2d59bc7650e6759316269bf3d15"
+    },
+    "public/downloads/sign-faces/W2-2L-18x18.dwg": {
+      "before": null,
+      "after": "1fea5b6e24404bfa3c5d9247f0cf41e0d608720ec85ae01073b1aa07609360a4"
+    },
+    "public/downloads/sign-faces/W2-2L-24x24.dwg": {
+      "before": null,
+      "after": "9bb2625876ee7b57dbd5f4cc6501be9276063398e9d5a78078c78cc4db3d90c0"
+    },
+    "public/downloads/sign-faces/W2-2L-30x30.dwg": {
+      "before": null,
+      "after": "2ac25c9b512fad43ba084b8f132561c8565200dba4522cfda0cc980fdbedeaab"
+    },
+    "public/downloads/sign-faces/W2-2L-36x36.dwg": {
+      "before": null,
+      "after": "0a8e5e4efaaaa3372fe1db40f7fa7f3c6319919e5e68a61041b1e24724213276"
+    },
+    "public/downloads/sign-faces/W2-2L-48x48.dwg": {
+      "before": null,
+      "after": "31353ca326b5b691a57aa5dba8483ae68f3c8a0a1075cb186be81fefb07315a3"
+    },
+    "public/downloads/sign-faces/W2-2R-18x18.dwg": {
+      "before": null,
+      "after": "6b76e62fd3ff09132673583cfca9483048ef88729557686d60765338e5f4d82a"
+    },
+    "public/downloads/sign-faces/W2-2R-24x24.dwg": {
+      "before": null,
+      "after": "c92d8be5b6bbd0934986fdebd54f47533c4501425e08cf2efc886cf6185c8d1b"
+    },
+    "public/downloads/sign-faces/W2-2R-30x30.dwg": {
+      "before": null,
+      "after": "fa2f5f94d7ffd250e8acaf2b3b2dd81a84ac3756fdd0ebc7dd90d2c1b43a7080"
+    },
+    "public/downloads/sign-faces/W2-2R-36x36.dwg": {
+      "before": null,
+      "after": "e98174d65a2152ae2e20917a8639fa40a7745f9572eb29727080e0865685bab9"
+    },
+    "public/downloads/sign-faces/W2-2R-48x48.dwg": {
+      "before": null,
+      "after": "0367218883e03d8e59029bff091751d5e13443f94d1cdad36370cd97b1cfc98b"
+    },
+    "public/downloads/sign-faces/W2-3L-18x18.dwg": {
+      "before": null,
+      "after": "39201371e32a18ea3882fa60450f2906802263fb1d693ce41de8de75392fa3f0"
+    },
+    "public/downloads/sign-faces/W2-3L-24x24.dwg": {
+      "before": null,
+      "after": "7a99538c0dba11e18840f0ce59f91d00965b2553e3e38c1963eaa73969c3ac93"
+    },
+    "public/downloads/sign-faces/W2-3L-30x30.dwg": {
+      "before": null,
+      "after": "4c9887247cd43beeb89e1484c8c4a83a2083e1c3b96f513b43c03928791def59"
+    },
+    "public/downloads/sign-faces/W2-3L-36x36.dwg": {
+      "before": null,
+      "after": "cdcdde1508bccded77adcfea548fab0bd22fd399b331a976890e8f097b8b15a0"
+    },
+    "public/downloads/sign-faces/W2-3L-48x48.dwg": {
+      "before": null,
+      "after": "ad0efac071c15207719dbd24df3c77d709c7646729767139632632f5cbf473ce"
+    },
+    "public/downloads/sign-faces/W2-3R-18x18.dwg": {
+      "before": null,
+      "after": "2c9e6a5a17a786bdbc97b37a72880c06481f98fbd2cffe74185fd61850258335"
+    },
+    "public/downloads/sign-faces/W2-3R-24x24.dwg": {
+      "before": null,
+      "after": "8faef0f23821fe21250e60765d3d9a6749c2343bd06ec8050c8ffc9084e99f1b"
+    },
+    "public/downloads/sign-faces/W2-3R-30x30.dwg": {
+      "before": null,
+      "after": "1bcce4052d0a9615a33b8fee9ba26b16a73a3045f3227958e55cbe1e85119c45"
+    },
+    "public/downloads/sign-faces/W2-3R-36x36.dwg": {
+      "before": null,
+      "after": "135cb6f68c0a4066f696c2a609a129f1c91fed55063d7b49c4784b8038149a09"
+    },
+    "public/downloads/sign-faces/W2-3R-48x48.dwg": {
+      "before": null,
+      "after": "c7d84f8f398437c80dc504c95adf9f5988768e206febcc6965ba0bf243edd73a"
+    },
+    "public/downloads/sign-faces/W2-3aL-18x18.dwg": {
+      "before": null,
+      "after": "cf5cbad84535868b36671bca5ed68f28c6c8633115c41024629388a57b5cd20c"
+    },
+    "public/downloads/sign-faces/W2-3aL-24x24.dwg": {
+      "before": null,
+      "after": "bb28a2ac3e7b62940ee03ca7aef0a4f2060af05895eebf5786837b1220ebf615"
+    },
+    "public/downloads/sign-faces/W2-3aL-30x30.dwg": {
+      "before": null,
+      "after": "7bf37f9eac1b29d1a0af7f3dc33a75ea0e47b3739960c5c6db3de9fd1cd8bda7"
+    },
+    "public/downloads/sign-faces/W2-3aL-36x36.dwg": {
+      "before": null,
+      "after": "6fdac20cfd6f385bbef0fad68b73c08f8ce8961073661de4842452ded8a9089e"
+    },
+    "public/downloads/sign-faces/W2-3aL-48x48.dwg": {
+      "before": null,
+      "after": "f8f68d5fade47ceb71f88bee4d476726c9a2fe0db97368fcfd602d275ec7aca7"
+    },
+    "public/downloads/sign-faces/W2-3aR-18x18.dwg": {
+      "before": null,
+      "after": "678e4d319d4721b5f44fc8e9f34348b0c3d63d1877993ac00ae22be17a267d4e"
+    },
+    "public/downloads/sign-faces/W2-3aR-24x24.dwg": {
+      "before": null,
+      "after": "4edcc52bcfcf4f307a310750931edc771f95ec0d964c52b7098a7f268b728825"
+    },
+    "public/downloads/sign-faces/W2-3aR-30x30.dwg": {
+      "before": null,
+      "after": "e8faca83e34cb4cea27c9da27ef262d04c42c50e29fde2debaf211247348172b"
+    },
+    "public/downloads/sign-faces/W2-3aR-36x36.dwg": {
+      "before": null,
+      "after": "bc987b1f622122ec5773268f8991d2a129484252083808d67451753f3d410287"
+    },
+    "public/downloads/sign-faces/W2-3aR-48x48.dwg": {
+      "before": null,
+      "after": "043b0a9a586e48966914e1beee7d4a108fb3142ba9de51b5f719983ad70021e5"
+    },
+    "public/downloads/sign-faces/W2-4-18x18.dwg": {
+      "before": null,
+      "after": "9ac57c9ad8111bb5f9def2b719b3c1cc0abe83afe0a4e2dd0322d9642718c8ae"
+    },
+    "public/downloads/sign-faces/W2-4-24x24.dwg": {
+      "before": null,
+      "after": "256f83c3f6737cda9d79130c64534b0c1b85c1595dc31c62663eac8bf5e86f09"
+    },
+    "public/downloads/sign-faces/W2-4-30x30.dwg": {
+      "before": null,
+      "after": "67738f44638c234bafbbbbf8cbfea1514e820afd5ebc8eb9ce1dfdeb8829147c"
+    },
+    "public/downloads/sign-faces/W2-4-36x36.dwg": {
+      "before": null,
+      "after": "409836f1719f711f5ed1f5840527dbf3e36b54fb976808bfd2a251f212075843"
+    },
+    "public/downloads/sign-faces/W2-4-48x48.dwg": {
+      "before": null,
+      "after": "758de3a42ee8c964eee6275ccbad0aa3e73025796ce9c4862706f16ad5de781d"
+    },
+    "public/downloads/sign-faces/W2-5-18x18.dwg": {
+      "before": null,
+      "after": "3d3748e5c3f218a74d197a08ddde6c104d00702d8e70f453bd09555285ed4c39"
+    },
+    "public/downloads/sign-faces/W2-5-24x24.dwg": {
+      "before": null,
+      "after": "ec1b32493228f1dee97455c93f725d4a1aa67f6b329345993033f8b21f0de67d"
+    },
+    "public/downloads/sign-faces/W2-5-30x30.dwg": {
+      "before": null,
+      "after": "1382bfca4b7c4e94eeef993f6d0a39777067292e6afe3cfe888f0c0d0d436078"
+    },
+    "public/downloads/sign-faces/W2-5-36x36.dwg": {
+      "before": null,
+      "after": "2403f76128ad08cc1ca83a44f3a96aba40a9bba35edbd076213044bad54a6a44"
+    },
+    "public/downloads/sign-faces/W2-5-48x48.dwg": {
+      "before": null,
+      "after": "3aa748a86855dee17f5cfd8640b3046900da69dcad1e23aeba81c3e844bfea98"
+    },
+    "public/downloads/sign-faces/W2-6-24x24.dwg": {
+      "before": null,
+      "after": "d7ce50949bf1acbb7e0642940411c0b431ccdb2ceeed922056ca82ee2ecd382d"
+    },
+    "public/downloads/sign-faces/W2-6-30x30.dwg": {
+      "before": null,
+      "after": "27fc54d5c94500b43183e96d18837bf9816562f26146cd92df120399af34d2c5"
+    },
+    "public/downloads/sign-faces/W2-6-36x36.dwg": {
+      "before": null,
+      "after": "781d2a3f7bd0c8c4a41403207a1808a1ca5e96bb2c495356e7ab67ffb02c32fc"
+    },
+    "public/downloads/sign-faces/W2-6-48x48.dwg": {
+      "before": null,
+      "after": "aec5e7053ddf824198b59689562dcbe749fb6b7f1aee3da764568234677b8aa0"
+    },
+    "public/downloads/sign-faces/W2-7L-24x24.dwg": {
+      "before": null,
+      "after": "25acb9b24cb320344f143b67e6d6d0c3163e2457ca8fbbfcb86af6de63d927aa"
+    },
+    "public/downloads/sign-faces/W2-7L-30x30.dwg": {
+      "before": null,
+      "after": "40f9a920fe8a211599e2e295769fb262fbbe92df1e10a84d3c24faf2242ba3d1"
+    },
+    "public/downloads/sign-faces/W2-7L-36x36.dwg": {
+      "before": null,
+      "after": "acd1072f4c5e323f2e5b8072c6fd2cf4662e9bf5efd552075e53d9f753656a49"
+    },
+    "public/downloads/sign-faces/W2-7L-48x48.dwg": {
+      "before": null,
+      "after": "ce8d37cfecf2679e3a329d1097738d4dbde0c3a150f1f4d64cd4e3b9d02274ce"
+    },
+    "public/downloads/sign-faces/W2-7R-24x24.dwg": {
+      "before": null,
+      "after": "80d89b0567c8291774c6e67a79ec5e4ca4572a73aa23cd0458bfada6d204523d"
+    },
+    "public/downloads/sign-faces/W2-7R-30x30.dwg": {
+      "before": null,
+      "after": "69775a07d4c7cd2044a752f2563a80c8d96eb7a70719907f22a8e334d798a821"
+    },
+    "public/downloads/sign-faces/W2-7R-36x36.dwg": {
+      "before": null,
+      "after": "40b076ad89751c6501f8074c809abeaa76465248f73ce3cb47c6a41c50060629"
+    },
+    "public/downloads/sign-faces/W2-7R-48x48.dwg": {
+      "before": null,
+      "after": "0df37c665802adcc732131078877f131b38725b1dc480bfd8f18c1d139019281"
+    },
+    "public/downloads/sign-faces/W2-8L-24x24.dwg": {
+      "before": null,
+      "after": "17f1970443e874c72b6ebfc62ef9adee5aaea4a028ca64e06359c45b9ce1c9f6"
+    },
+    "public/downloads/sign-faces/W2-8L-30x30.dwg": {
+      "before": null,
+      "after": "5cc7880b7ab45a341d7efc1cce68345681350389e6c786d19f1ad09742690aee"
+    },
+    "public/downloads/sign-faces/W2-8L-36x36.dwg": {
+      "before": null,
+      "after": "f487cffcb5bdcb96fd70e01ac505a728fbd7994fc66c73ab86c1af206de4bbf6"
+    },
+    "public/downloads/sign-faces/W2-8L-48x48.dwg": {
+      "before": null,
+      "after": "bd0ae85d4067b7416e6505bf92506b0ab7a7593ebc0214703136f3dc16e5fc27"
+    },
+    "public/downloads/sign-faces/W2-8R-24x24.dwg": {
+      "before": null,
+      "after": "4d23a39a6f2ce11317b1f4ce538a6562ecc9f4e24a278b247640d89bb5148f5f"
+    },
+    "public/downloads/sign-faces/W2-8R-30x30.dwg": {
+      "before": null,
+      "after": "b3b2ba310c1cb027da5ee6f607a4059d5c724ed8896cbe13b5d6ad803d758686"
+    },
+    "public/downloads/sign-faces/W2-8R-36x36.dwg": {
+      "before": null,
+      "after": "23c4243cb721f9ae43979579e10d5a235993689cf9c066324118119aeef3a722"
+    },
+    "public/downloads/sign-faces/W2-8R-48x48.dwg": {
+      "before": null,
+      "after": "d9d59d3d746cb5ffd26930e9f37a4b34315a6b710bb68b790c48e67505b73a0d"
+    },
+    "public/downloads/sign-faces/W20-7-30x30.dwg": {
+      "before": null,
+      "after": "563d3487ff2c7a8255fd5d204a2d36a67a2185256d891dca1a5aa62c99d87022"
+    },
+    "public/downloads/sign-faces/W20-7-36x36.dwg": {
+      "before": null,
+      "after": "7d2d32bad3354035fbb3ccb260bd6d481e947fd98e4a8646ba898b44670ff403"
+    },
+    "public/downloads/sign-faces/W20-7-48x48.dwg": {
+      "before": null,
+      "after": "99abde065b22bbe7a3890b7b20dd3c4b4865a60464994f0abb3bdbc5303e6441"
+    },
+    "public/downloads/sign-faces/W21-1-30x30.dwg": {
+      "before": null,
+      "after": "ec428a35cce5ddba578c32d9d2d86adc4959aa137a71d7ef186e507b048e3f7d"
+    },
+    "public/downloads/sign-faces/W21-1-36x36.dwg": {
+      "before": null,
+      "after": "9c18d547de2764443deb981cd8551ef8b76410290cb4f7d6906a8179624654b2"
+    },
+    "public/downloads/sign-faces/W21-1-48x48.dwg": {
+      "before": null,
+      "after": "e64663fbe9b26b569ac23be559e4dcd295749b5b6cca8748d4ba5e4cb73a5604"
+    },
+    "public/downloads/sign-faces/W24-1L-30x30.dwg": {
+      "before": null,
+      "after": "4b1890bb2bdac22b93a162e12884c3148ba17218176ca61874f4f2c56418eeeb"
+    },
+    "public/downloads/sign-faces/W24-1L-36x36.dwg": {
+      "before": null,
+      "after": "b679657e5438ccc7ce2ce7e20a7b5d7a5c4ccd43fb2bac8a5c3d449650fb14a5"
+    },
+    "public/downloads/sign-faces/W24-1L-48x48.dwg": {
+      "before": null,
+      "after": "4f9e24755c8a7167faf99437e7f8ddf6e57f21a47c7ed167e2ea01851b229817"
+    },
+    "public/downloads/sign-faces/W24-1R-30x30.dwg": {
+      "before": null,
+      "after": "9436142dc4e7cc2894b9bc94deed115ea74e9926f6c7a8ff36058cb90cc1ab08"
+    },
+    "public/downloads/sign-faces/W24-1R-36x36.dwg": {
+      "before": null,
+      "after": "7634bd7a54e079b99dc79721125e39cb92f97f6c2b32b9f9a9a183f6a3de8486"
+    },
+    "public/downloads/sign-faces/W24-1R-48x48.dwg": {
+      "before": null,
+      "after": "f2b9bf0f60e7b0c1da113a9477c2d866a2ea0688a97e36214e8f8d791f9153e6"
+    },
+    "public/downloads/sign-faces/W24-1aL-30x30.dwg": {
+      "before": null,
+      "after": "b3d85c3a2137d9d63b4804868e282bb0cabaaea7c929cebb10451200852aae88"
+    },
+    "public/downloads/sign-faces/W24-1aL-36x36.dwg": {
+      "before": null,
+      "after": "565e331e94285a74bb0f53d6c54e5437d81e1aaaeafc2b05f2f423e723e7de72"
+    },
+    "public/downloads/sign-faces/W24-1aL-48x48.dwg": {
+      "before": null,
+      "after": "7494bcc62f93d3c4108379f8df9223cb4da2f4053c6a7a52fb6df4b1f052e490"
+    },
+    "public/downloads/sign-faces/W24-1aR-30x30.dwg": {
+      "before": null,
+      "after": "781d718db69a6b1387f97503b5f1f2b45d3cd82b5ac03faa4da7af0bfc4ef990"
+    },
+    "public/downloads/sign-faces/W24-1aR-36x36.dwg": {
+      "before": null,
+      "after": "746cebc0ee96c4a857785a83e4455da92d295a02edbf4dc60b624856427a298e"
+    },
+    "public/downloads/sign-faces/W24-1aR-48x48.dwg": {
+      "before": null,
+      "after": "232a24648a01aa6bf94d88cc19b9c9cdfb9b0739a91c1eaba8709f25ee15cf3c"
+    },
+    "public/downloads/sign-faces/W24-1bL-30x30.dwg": {
+      "before": null,
+      "after": "d2891a326adb5e7e1d4ab564c63bad7c256774a9c1151c3cd3287176cd1e7a6a"
+    },
+    "public/downloads/sign-faces/W24-1bL-36x36.dwg": {
+      "before": null,
+      "after": "e38960c3673d59023e8ccc2210066a94c0fa6972d159ea1a8e1b8052164fb4e6"
+    },
+    "public/downloads/sign-faces/W24-1bL-48x48.dwg": {
+      "before": null,
+      "after": "4c06ed510a4e6bc6026d2b22fdbec82592484e70c724e3f85448ee570108f035"
+    },
+    "public/downloads/sign-faces/W24-1bR-30x30.dwg": {
+      "before": null,
+      "after": "c9e200bfb8f92a74e9dcc841ec490a198c54ca36c41773a5d610b37df2298cda"
+    },
+    "public/downloads/sign-faces/W24-1bR-36x36.dwg": {
+      "before": null,
+      "after": "48a90f322648268ee49dd64fc4eea8629127814f789ef41818f3b7f18d61eda9"
+    },
+    "public/downloads/sign-faces/W24-1bR-48x48.dwg": {
+      "before": null,
+      "after": "21f850b027f278c9792dff5267132dfc22ef67cff8689abd6623f2f0c4932df3"
+    },
+    "public/downloads/sign-faces/W3-1-18x18.dwg": {
+      "before": null,
+      "after": "c4a66dbd0c1911020d088e56ed11b96a39f744e082bafaebf4367ca286b41375"
+    },
+    "public/downloads/sign-faces/W3-1-30x30.dwg": {
+      "before": null,
+      "after": "de06a607cd9b916ed100b69d46b798cae47b9261b798e1053def0c5603deb8ef"
+    },
+    "public/downloads/sign-faces/W3-1-36x36.dwg": {
+      "before": null,
+      "after": "a73316800b55986c645df901db978c686a8624885edcbc6e859b9c5c2cbca5e8"
+    },
+    "public/downloads/sign-faces/W3-1-48x48.dwg": {
+      "before": null,
+      "after": "18e373735c2ae2a5af619e9da91d27f282fcab0c87c1f6bbe2d2f1ba3da4c7eb"
+    },
+    "public/downloads/sign-faces/W3-2-18x18.dwg": {
+      "before": null,
+      "after": "be8b67a506d655b5a56c590ea8f5a063b495129534f3d8f09b5063bfb4ccf281"
+    },
+    "public/downloads/sign-faces/W3-2-30x30.dwg": {
+      "before": null,
+      "after": "df0bc2d91189c48e7cb03c6b2606d1c1dbb24216d4079f8eb86651d5e9436f0e"
+    },
+    "public/downloads/sign-faces/W3-2-36x36.dwg": {
+      "before": null,
+      "after": "947010f4c1e0baf14571584c1adaff5fe5ab090dbee44843854484c58b3cf08c"
+    },
+    "public/downloads/sign-faces/W3-2-48x48.dwg": {
+      "before": null,
+      "after": "97bd390b38b38f10a0bd11a4ea704432b5b204f1c0b6db5a8fe0598a5e279f2a"
+    },
+    "public/downloads/sign-faces/W3-3-18x18.dwg": {
+      "before": null,
+      "after": "eac988738fd7dab0841d9b50b64d9027a1b07d69c66d469fff526d576aa141cf"
+    },
+    "public/downloads/sign-faces/W3-3-30x30.dwg": {
+      "before": null,
+      "after": "8c2b521a5978ed2c496d76967dcd2c10e2f71aae77c5981b72e57a23bcba6096"
+    },
+    "public/downloads/sign-faces/W3-3-36x36.dwg": {
+      "before": null,
+      "after": "2e954a87eaf52cb0ad10ea6549f378df2e1ead4252bab8e57c22d971f4f8d530"
+    },
+    "public/downloads/sign-faces/W3-3-48x48.dwg": {
+      "before": null,
+      "after": "545d0a97e3d54bc6c536d7ceae3a360b46d775de590407a4602467d0494f3e80"
+    },
+    "public/downloads/sign-faces/W4-1L-30x30.dwg": {
+      "before": null,
+      "after": "4de299fbf97b3c1e6d1d85b159608a747943a0a5e190c49ba53ece45a09e429e"
+    },
+    "public/downloads/sign-faces/W4-1L-36x36.dwg": {
+      "before": null,
+      "after": "9ddaf2ac368cafa05617fbb3f9e71fe9f1a9f3094ec9c4147568917b1008494e"
+    },
+    "public/downloads/sign-faces/W4-1L-48x48.dwg": {
+      "before": null,
+      "after": "3343d2e6a968d4469ca9907963536c52d3f796ce14613e0ac392a6b9824492dc"
+    },
+    "public/downloads/sign-faces/W4-1R-30x30.dwg": {
+      "before": null,
+      "after": "a200fe409f6a1e50ba073c888626f5d015b65e1e4090e1cdfe34382e279f74f5"
+    },
+    "public/downloads/sign-faces/W4-1R-36x36.dwg": {
+      "before": null,
+      "after": "337031007116f01dda4907ceecd766d25530d700432c0191aa8ee901721e2956"
+    },
+    "public/downloads/sign-faces/W4-1R-48x48.dwg": {
+      "before": null,
+      "after": "41d68465cb2e3baa5b2fb49578ef65848ce593c7892954ee801619e87ac91fdf"
+    },
+    "public/downloads/sign-faces/W4-2L-30x30.dwg": {
+      "before": null,
+      "after": "2dac5d5c44cd60c3046693daa0759b09d5c48a7d60e0ed1bb7bab8a4a89f3a22"
+    },
+    "public/downloads/sign-faces/W4-2L-36x36.dwg": {
+      "before": null,
+      "after": "7ddaf62a35d31ec425aa5ca4b30a502d96f01fcd1e262254b66120f49729b944"
+    },
+    "public/downloads/sign-faces/W4-2L-48x48.dwg": {
+      "before": null,
+      "after": "42c87670c6fcd3388d2804b36f696d2493f80dfef5c9e008c83a4fc1b3a1ba7f"
+    },
+    "public/downloads/sign-faces/W4-2R-30x30.dwg": {
+      "before": null,
+      "after": "5b0a6ccd9ab0c221345d549eed6f19e22c3e2a54922b988a78c79de70203a7ef"
+    },
+    "public/downloads/sign-faces/W4-2R-36x36.dwg": {
+      "before": null,
+      "after": "0869db87535fb1a3fc4f0ed47ff4dfb04d3bb07c95d5c3d7e71320b0e0321b7d"
+    },
+    "public/downloads/sign-faces/W4-2R-48x48.dwg": {
+      "before": null,
+      "after": "31c725f3642f86d55933df7aee5827ea78b6dd32c512dc0794da9879909b1426"
+    },
+    "public/downloads/sign-faces/W4-3L-30x30.dwg": {
+      "before": null,
+      "after": "40b15db430b9eb798873eeaf1c691e4808fab43771e4b3c4d86697c30a2835e2"
+    },
+    "public/downloads/sign-faces/W4-3L-36x36.dwg": {
+      "before": null,
+      "after": "dc5ee887f197ff5c008c19cbcccc03c5c80174ece04642be6e9c9d4e0df419b7"
+    },
+    "public/downloads/sign-faces/W4-3L-48x48.dwg": {
+      "before": null,
+      "after": "43779c56403d26af0823cdbbbae837874dca0fc85cdf1dcb59081ee92a021c1d"
+    },
+    "public/downloads/sign-faces/W4-3R-30x30.dwg": {
+      "before": null,
+      "after": "671ebad8119e0c80bc453d79d871ebe5949739f0ab0d392b414f07c752c56540"
+    },
+    "public/downloads/sign-faces/W4-3R-36x36.dwg": {
+      "before": null,
+      "after": "3085028126a46cbccb058e1855d065670f8248da3c6ad6c5f1a7ba5edf62ca3d"
+    },
+    "public/downloads/sign-faces/W4-3R-48x48.dwg": {
+      "before": null,
+      "after": "242a4679e76739f2a05e4eb7b4b6e9ab01a0f40ff604a58c7df9d4ee2839bef4"
+    },
+    "public/downloads/sign-faces/W4-5L-36x36.dwg": {
+      "before": null,
+      "after": "ae3c0eb4a462094f8c9a951bf71357bdaaec67aef3815ecb01f15ef3a9a6dda7"
+    },
+    "public/downloads/sign-faces/W4-5L-48x48.dwg": {
+      "before": null,
+      "after": "2ba906336140a3a4d93554334954e61e663110c93530823ff79f934af5878803"
+    },
+    "public/downloads/sign-faces/W4-5R-36x36.dwg": {
+      "before": null,
+      "after": "b2f14272c29505f34fd77019d8d844f7b406ca1d6486c520497010d5e3514a38"
+    },
+    "public/downloads/sign-faces/W4-5R-48x48.dwg": {
+      "before": null,
+      "after": "0f5e1edc6026f56b1d15f11b39d60b9f72dd599a39409573acb93f374d0ba743"
+    },
+    "public/downloads/sign-faces/W4-6L-30x30.dwg": {
+      "before": null,
+      "after": "68365bfff4c67605052d41d248e7e3bb27cd341e6985991d5107ce679107262c"
+    },
+    "public/downloads/sign-faces/W4-6L-36x36.dwg": {
+      "before": null,
+      "after": "2b62d78cf9d3a88a1a29d368406a551569b5591f87302390af4070ce8492a095"
+    },
+    "public/downloads/sign-faces/W4-6L-48x48.dwg": {
+      "before": null,
+      "after": "5555b0401b440751297df653c7f2146bc88c5763660fd026e2522e5ae3957e1d"
+    },
+    "public/downloads/sign-faces/W4-6R-30x30.dwg": {
+      "before": null,
+      "after": "48f11dd6d057031f21a167a362dd4ae01b9fe3c7ed46f56f18bc736d64b4cb5a"
+    },
+    "public/downloads/sign-faces/W4-6R-36x36.dwg": {
+      "before": null,
+      "after": "f1eabc6a578e80ed33f5930b39a689cfec4c793a995f9f55565416be4001a95e"
+    },
+    "public/downloads/sign-faces/W4-6R-48x48.dwg": {
+      "before": null,
+      "after": "50fc915a28fb8ee67f518c25470e3e3aa27840cf64fb6d0413bc6b83c3edb14c"
+    },
+    "public/downloads/sign-faces/W4-8-36x36.dwg": {
+      "before": null,
+      "after": "c66ffb248cb63076b4579f99980fb0089e07b00916a5363d1ea51abadd490546"
+    },
+    "public/downloads/sign-faces/W4-8-48x48.dwg": {
+      "before": null,
+      "after": "8905c44e4494ba888fdaf7ce6ca2aea3b36e2c4f6df0515edb48e174292ac1ec"
+    },
+    "public/downloads/sign-faces/W6-1-30x30.dwg": {
+      "before": null,
+      "after": "9c5f6a3d5f5818973e29bfcfee314eb1c452b8fb016325441e1da11104993b05"
+    },
+    "public/downloads/sign-faces/W6-1-36x36.dwg": {
+      "before": null,
+      "after": "d328ac57bda259bed578c80db337229bb2131aeb81bba288ed754d1d725a7841"
+    },
+    "public/downloads/sign-faces/W6-1-48x48.dwg": {
+      "before": null,
+      "after": "b13e04ee230fc9ee242e00afc5f48586f998f5e7e42b2bdb6ab1cfcf34eaacc0"
+    },
+    "public/downloads/sign-faces/W6-2-30x30.dwg": {
+      "before": null,
+      "after": "77b60adc5c94a7df14469ba3a4ed681ff213f83646a230a2bb07a2912b886bf3"
+    },
+    "public/downloads/sign-faces/W6-2-36x36.dwg": {
+      "before": null,
+      "after": "9d42193474c271708a4817d2b99f7d34b427932c9d94dc0e6146a1bef88f6add"
+    },
+    "public/downloads/sign-faces/W6-2-48x48.dwg": {
+      "before": null,
+      "after": "10793d21b2bd7a02399f676c26b40b75c7cc7e3208767f51b91d88905295cb8f"
+    },
+    "public/downloads/sign-faces/W6-3-30x30.dwg": {
+      "before": null,
+      "after": "3b1286bfa9a63466716d15ffb24a310f986fa40b2102d7eec79cd57c1bb5d6c6"
+    },
+    "public/downloads/sign-faces/W6-3-36x36.dwg": {
+      "before": null,
+      "after": "67a0af575626252184bf10e469991a310f940c703b0116a30f2373b9a5ce2723"
+    },
+    "public/downloads/sign-faces/W6-3-48x48.dwg": {
+      "before": null,
+      "after": "cc085d05f546d545347c7cce35171f471ccf9d788f82c46bc5a3911620306454"
+    },
+    "public/downloads/sign-faces/W6-4-12x18.dwg": {
+      "before": null,
+      "after": "ab4a81f7d88533d29183cbb1430878cc63db8c5cd4fb1dcb6dec295fd17e7b7a"
+    },
+    "public/downloads/sign-faces/W6-5-30x30.dwg": {
+      "before": null,
+      "after": "5c88527b1a4086826300e48d63e48c93ad8855961541017f5cc6387ae2ce11e5"
+    },
+    "public/downloads/sign-faces/W6-5-36x36.dwg": {
+      "before": null,
+      "after": "ff850bd10b677946aed351d8f870689e5c4e336f70333f9d2d03a79bea998444"
+    },
+    "public/downloads/sign-faces/W6-5-48x48.dwg": {
+      "before": null,
+      "after": "39c553daa21d157202a3e87a8f491a3467f8159e6fe17c82ce2742ce54aded0b"
+    },
+    "public/downloads/sign-faces/W6-5a-30x30.dwg": {
+      "before": null,
+      "after": "9431d731c3a62380b30636cfc4d93e5652fb020f06502c72d99555c049c061c8"
+    },
+    "public/downloads/sign-faces/W6-5a-36x36.dwg": {
+      "before": null,
+      "after": "2f05080de87c8dc6e40bc194dc831bdcc2e2bd53f716e4600549859001a47a2e"
+    },
+    "public/downloads/sign-faces/W6-5a-48x48.dwg": {
+      "before": null,
+      "after": "201930e87378764b4ae289cb9dad2d1b1fd657308978d826ac4519b961f091ce"
+    },
+    "public/downloads/sign-faces/W7-1-24x24.dwg": {
+      "before": null,
+      "after": "bd4ec42a5d4a894b97ec9c809d6d198f316d4382222ef40a1ed11a2ee8349357"
+    },
+    "public/downloads/sign-faces/W7-1-30x30.dwg": {
+      "before": null,
+      "after": "e31defb2ccd6e7ebc024f0fc1d4bfdf68b26f4649721132678c7dca8303718ac"
+    },
+    "public/downloads/sign-faces/W7-1-36x36.dwg": {
+      "before": null,
+      "after": "c7de887047d05f3333e55beaa42f9529672ee19ea2aeff254ef9b2e10bcb088f"
+    },
+    "public/downloads/sign-faces/W7-1-48x48.dwg": {
+      "before": null,
+      "after": "c5dca11fb1ba27f74133dcf8661a7f901ca5db9a888f63fb400d5824a634f72b"
+    },
+    "public/downloads/sign-faces/W7-5-18x18.dwg": {
+      "before": null,
+      "after": "ebe875857081a42cca74f55343ef7cbb2549d04a1e893c14e015588e7aa5ec27"
+    },
+    "public/downloads/sign-faces/W7-5-30x30.dwg": {
+      "before": null,
+      "after": "59650eb23de858948a881ab5d3e808860015b2a8f5cd8b5a5c90295fb0eea862"
+    },
+    "public/downloads/sign-faces/W8-10-18x18.dwg": {
+      "before": null,
+      "after": "65e8a0472843449b12a2d2ff92384e43306c7d5e2a0a5f8ec5e6931523d5982a"
+    },
+    "public/downloads/sign-faces/W8-10-30x30.dwg": {
+      "before": null,
+      "after": "80f15a96b154eef140a38953d397bf1b17e3be6c54538acfcfddcc6fc879dc0d"
+    },
+    "public/downloads/sign-faces/W8-15aP-24x18.dwg": {
+      "before": null,
+      "after": "d7450257f860f9bb3610715a38a87cc066c2e860f14485ce1bea55cc21830fce"
+    },
+    "public/downloads/sign-faces/W8-15aP-30x24.dwg": {
+      "before": null,
+      "after": "c646f2691c8e568b7eceac87a4474c3ba66897aa8aaeab845a2282d902918b59"
+    },
+    "public/downloads/sign-faces/W8-15aP-36x30.dwg": {
+      "before": null,
+      "after": "66dd765a890cce2bec6e7ed433682696b37c98034feefa31ee6d0ff087424646"
+    },
+    "public/downloads/sign-faces/W8-17L-24x24.dwg": {
+      "before": null,
+      "after": "4f1e0613af3f5181742d1710282a5c85b49541945f7121116a5d880e1674b174"
+    },
+    "public/downloads/sign-faces/W8-17L-30x30.dwg": {
+      "before": null,
+      "after": "8c64ec838a389bb8a7f9649fa1df58c2411afbf43d68dfd369caea0d1fce92f3"
+    },
+    "public/downloads/sign-faces/W8-17L-36x36.dwg": {
+      "before": null,
+      "after": "8c9e62195b4cd176c042b096b40c1b47f3dcb9c06022515597de2efdf85c35a5"
+    },
+    "public/downloads/sign-faces/W8-17L-48x48.dwg": {
+      "before": null,
+      "after": "3ad87d9cd9468009f29eaaa1c6cdd5d93a329d884d6e8cb865149d41b81df418"
+    },
+    "public/downloads/sign-faces/W8-17R-24x24.dwg": {
+      "before": null,
+      "after": "53f2923da34398cf2ccf27655822040194207e91f4561245f0a5851b8d6470c5"
+    },
+    "public/downloads/sign-faces/W8-17R-30x30.dwg": {
+      "before": null,
+      "after": "53fcad74925cd6484de210a2468c5ce8a704b9c68abab51892246f8af28d1d0b"
+    },
+    "public/downloads/sign-faces/W8-17R-36x36.dwg": {
+      "before": null,
+      "after": "5a9b14d04712bda43fb963d3d4d46b510aa954fb8964573f26d69efbfe0b1d89"
+    },
+    "public/downloads/sign-faces/W8-17R-48x48.dwg": {
+      "before": null,
+      "after": "e06f4a73b56622a8e8f5b9ac2bf3db84496ee936142f62df4ad6bc5b66c25ccc"
+    },
+    "public/downloads/sign-faces/W8-5-24x24.dwg": {
+      "before": null,
+      "after": "941111e6006a6ba31736b3cae75d42357bc297ef9eb4f6b029f996c88408198a"
+    },
+    "public/downloads/sign-faces/W8-5-30x30.dwg": {
+      "before": null,
+      "after": "0dd5cef966fe604a9cb3de7e9d56c8b0ae76fb149a52442ca8c762d79c58d83f"
+    },
+    "public/downloads/sign-faces/W8-5-36x36.dwg": {
+      "before": null,
+      "after": "9217c559bd8c5d09faf7b1b163a26ed6c4d11d5a50be584c6fec62adfc69faee"
+    },
+    "public/downloads/sign-faces/W8-5-48x48.dwg": {
+      "before": null,
+      "after": "ba73be0fdc01b6e9082c159d1d5f0ad1c8af14d7956c30b31193fff6919eba0c"
+    },
+    "public/downloads/sign-faces/W9-3-30x30.dwg": {
+      "before": null,
+      "after": "bfaa051c3eb661116f775d8a5618be225d7371dd350b43e99494aec21b1eb428"
+    },
+    "public/downloads/sign-faces/W9-3-36x36.dwg": {
+      "before": null,
+      "after": "f3a84bedff412dfe5299f547373ef5f2e097ecc84716d0adb17b3c313616aa4f"
+    },
+    "public/downloads/sign-faces/W9-3-48x48.dwg": {
+      "before": null,
+      "after": "164b738eaccbdb7e732a02ebc4236ecea99f5e093381fa7bb07702225187a944"
+    },
+    "public/downloads/sign-faces/WA-sheet.dwg": {
+      "before": null,
+      "after": "575ce0f9a900e06ba1979e7f44d8a7d88ed5b80e9e0e4d5106fa5f9c7b7e5aea"
+    },
+    "public/downloads/sign-faces/manifest.json": {
+      "before": null,
+      "after": "6a1054cbce6fb2eacdb71068357b655b425a54b4b42df4dacbddf3c6b1577b1c"
+    },
+    "public/downloads/sign-faces/sign-faces.zip": {
+      "before": null,
+      "after": "3605764fabf73d368fbe7e459f9e4a311f606c5cc7aae9c8999b6a59dbd2316f"
     },
     "data/reference/targeted-release.json": {
-      "before": "84f996e02d5bf8d85221cd5dc1e30372f205f4357c94bd8e2244f8a5fdabf14f",
+      "before": "baf5edf33a514346a3ddee5b824b396c4bf8d43fd4c15e7c2afdc20766a59922",
       "after": "$manifest"
+    },
+    "data/reference/sign-face-patches.json": {
+      "before": null,
+      "after": "26306feda6d3b1fb6e744965c307e5b52ebd7747f538b93c41a489c74306e3f2"
+    },
+    "data/phase123/acceptance.json": {
+      "before": "26e90a058d31b985f4e28599b92a6ee8d479850a0b1d72b14d1878d6897f963c",
+      "after": "4b9892f6fa5ae0eae933a9ac99a7b72f8c2702ee6556c72b27172803b30103c3"
+    },
+    "public/engineering/index.html": {
+      "before": "03dfd95144896baba705f61ee4d2479e692bc09701634c2584cd00a3139931c3",
+      "after": "7d240b2437477716fac1d9438288eab928d9912a6c7d664b22a3d4efc7710ce8"
+    },
+    "pipeline/CAD-BLOCKS.md": {
+      "before": "0ee805e8e549ae29bcd6e4f563f4318ca1524bc4fdcc8ba2b7f0c4788d28f56e",
+      "after": "f4ef64fcf1df8a6a0c90e5035921e7d4b680cf4dac11ba0e6341573d6ce6fe10"
+    },
+    "pipeline/SignFaces.cs": {
+      "before": null,
+      "after": "2ed6b957dd4057ea416a263dac35a0978dd70d5eb08c5fb9d95a06097e4ade3b"
+    },
+    "pipeline/sign_faces.py": {
+      "before": null,
+      "after": "e37330c9381241660b9fb11b4de61183323c423227b764196659765c34de88dd"
+    },
+    "pipeline/sign_face_release.py": {
+      "before": null,
+      "after": "456458a6cf56c374feccc7a902df3dad84e50ffdf895423a0acd23100961f0de"
+    },
+    "pipeline/adot_sign_faces.py": {
+      "before": null,
+      "after": "f30cc02d909f52fe53e73bd4d904dc0f746b63a808ea7635ae77bfed6059f96b"
+    },
+    "pipeline/sign_face_check.py": {
+      "before": null,
+      "after": "47040526bef0634bebbed144d2f2e955873805479a7a3d7aba050d3bb0235b61"
+    },
+    "pipeline/face_decode.mjs": {
+      "before": null,
+      "after": "fde00406fb0b287fadc19b439e232d0b78c46f950d1f5363042a9a6acfbc5196"
+    },
+    "pipeline/test_sign_face_release.py": {
+      "before": null,
+      "after": "d2a7eae523b4da3adbfec2d404595d96cc364e67874dc6a0e321df0aa6a3c543"
+    },
+    "pipeline/pr_checks.py": {
+      "before": "f30351e187ae544ba10a16f4430364f30be0571990e1d75e632942a435278435",
+      "after": "dae913d407bb708458717fcace43a4d68ee7d1f099aa7f1fcf32ce9b5ba04134"
+    },
+    "pipeline/test_library_shell.mjs": {
+      "before": "4194f4cf3dc56f3af7920580f7d6772738aa6942badb8e001b6b9a5c96cafd89",
+      "after": "9cef0b8388b459b34aca8e7fcb1b41b0d78e131e3472de93649245b987b7c841"
     }
   },
-  "checksum": "d81b9c1ff53410e994cf49ad6db7ad3493d91034cf555bfce03552f038a26698"
+  "checksum": "be4a44b38861b1f5dae84a8616117276df65564db71ebc694b22acf6b7e86e92"
 }

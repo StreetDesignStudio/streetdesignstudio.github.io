@@ -32,7 +32,7 @@ try{
   await page.route('**/*',route=>{
     if(route.request().url()===dictionary)return ddot(route);
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/fhwa-sizes.json'||url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/oregon-work-zones.json'||url.pathname==='/js/wsdot-work-zones.json'||url.pathname==='/js/florida-special-signs.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/sign-faces.json'||url.pathname==='/js/fhwa-sizes.json'||url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/oregon-work-zones.json'||url.pathname==='/js/wsdot-work-zones.json'||url.pathname==='/js/florida-special-signs.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -604,6 +604,28 @@ try{
   assert(!csv.includes('R1-5bL","Check drawing'));
   for(let i=0;i<2;i++)await orderPanel.locator('li button').first().click();
   assert(await orderPanel.isHidden());
+  // The same size and geometry may be referenced by more than one issuer.
+  await page.goto('https://sds.test/signs/cad/?area=TX&source=R1-1');
+  const rack=page.locator('#sign-faces');
+  await rack.locator('article').first().waitFor();
+  assert.match(await rack.innerText(),/TxDOT/);
+  await rack.locator('select').first().selectOption('1');
+  assert.equal(await rack.locator('.sf-primary').first().getAttribute('download'),'R1-1-30x30.dwg');
+  const resolved=await page.evaluate(async()=>{
+    const api=window.SDSSignSchedule;
+    const rows=(await api.faces()).filter(x=>x.r.fullFace.file==='R1-1-30x30.dwg'||x.r.code==='OM2-2aH');
+    const entries=rows.map(r=>({line:api.line(r,r.r.code,r.r.sizes[0]),qty:1}));
+    const pack=await api.packageRows({},entries);
+    const urls=new Set(pack.map(e=>e.sourceFile.url));
+    entries[0].line.source='https://example.org/';
+    let rejected=false;
+    try{await api.packageRows({},entries)}catch{rejected=true}
+    return [pack.length,urls.size,pack.find(e=>e.line.code==='OM2-2aH').rotation,rejected];
+  });
+  assert.deepEqual(resolved,[3,2,90,true]);
+  await page.locator('#pj-state').selectOption('OR');
+  await rack.getByText('Federal SHS · 1',{exact:true}).waitFor();
+  assert(!(await rack.innerText()).includes('TxDOT'));
   await page.goto('https://sds.test/signs/cad/#object-markers');
   const markerDrawer=page.locator('#object-markers');
   assert(await markerDrawer.evaluate(el=>el.open));
