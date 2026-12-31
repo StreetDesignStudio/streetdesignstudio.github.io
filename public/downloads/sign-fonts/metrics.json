@@ -181,7 +181,7 @@
     "plate": "R7-4a",
     "letters": "NO",
     "kerningIn": 0.0,
-    "sha256": "f471545e13afe83287eabd93c1db25fac49a10608e8bfe8586b01dc1f220e6b0"
+    "sha256": "d2c6c917e37eeb926e5737068d778fc606ccfdd7c5075ffacd90714f92aa7dc2"
   },
   "X13EFF58A7B": {
     "file": "SDS-SHS-X13EFF58A7B.ttf",
@@ -189,7 +189,7 @@
     "plate": "R7-4a",
     "letters": "ANY",
     "kerningIn": 0.0,
-    "sha256": "d1d75dd81195dda693fff457fb5781395a45f840f0ba2abb2ada9a3e10b7f13d"
+    "sha256": "ffff943af16e85d47b09d956feea39d3ac35f6b2ac221babac2e7aa5f90d67aa"
   },
   "XFC02F707F6": {
     "file": "SDS-SHS-XFC02F707F6.ttf",
@@ -197,7 +197,7 @@
     "plate": "R7-4a",
     "letters": "TIME",
     "kerningIn": 0.0,
-    "sha256": "a9a1dbdcee2a114d37d48667ec50d0d833f8d7cb3ae79bb612f762747ff7f1c9"
+    "sha256": "83c4df9394d60f8f261cee6522130c7c7d1097f8424a7f74247da84875378bf6"
   },
   "X9905F67BDD": {
     "file": "SDS-SHS-X9905F67BDD.ttf",
@@ -205,7 +205,7 @@
     "plate": "R7-4a",
     "letters": "STOPPING",
     "kerningIn": 0.0015,
-    "sha256": "9eed1a523433f37ebd2625c68ee2632a1ebe1cdcfe3971669c7aaafba8e639a0"
+    "sha256": "0612fea312f40be5bb6c37e3c1e2a9fbf0385ff9860ececd40e365097854fb05"
   },
   "X5C07F6EB3E": {
     "file": "SDS-SHS-X5C07F6EB3E.ttf",
@@ -213,7 +213,7 @@
     "plate": "R7-1",
     "letters": "NO",
     "kerningIn": 0.0,
-    "sha256": "ef7d4701bdeeb13083e7fc6442a7a05a6d52a7ee37bd16cfc894ce2898d6fb48"
+    "sha256": "7dd6a2ed24d7e1515c7daa5b507480e07f6b3e5a246d9dd4e167fe662ae09d28"
   },
   "XA44A4C0461": {
     "file": "SDS-SHS-XA44A4C0461.ttf",
@@ -221,7 +221,7 @@
     "plate": "R7-1",
     "letters": "PARKING",
     "kerningIn": 0.000375,
-    "sha256": "c2c698b59bdbfaf7d42b57a909a46dd856f1ae910963d6685c5bc18ba017eb77"
+    "sha256": "6d71018ddb85aee1a7939ec43ba7afe60d345ea0a8960f8c64f36f48e9d2c295"
   },
   "XBDA70F627A": {
     "file": "SDS-SHS-XBDA70F627A.ttf",
@@ -229,7 +229,7 @@
     "plate": "R7-1",
     "letters": "ANY",
     "kerningIn": 0.00025,
-    "sha256": "d2c76e697d9c8ac706b09be563563f3c069fdd371ef9285afefdb9d2e3cec6a4"
+    "sha256": "8b7e22069cc309bb3ad9d6e5b2a0ed8461f1526c81ccd04c5880f5aab18c6420"
   },
   "X13BC023032": {
     "file": "SDS-SHS-X13BC023032.ttf",
@@ -237,7 +237,7 @@
     "plate": "R7-2",
     "letters": "P",
     "kerningIn": 0.0,
-    "sha256": "b99d0e2c82777dfc662c7e719bab5a161f0511049517c948f48a620d74fb69d9"
+    "sha256": "32858f285eb2b0f01341a5acdd791657dcc603b700731fe5188f075356786e29"
   },
   "XE8D01A2451": {
     "file": "SDS-SHS-XE8D01A2451.ttf",
@@ -245,7 +245,7 @@
     "plate": "R7-4",
     "letters": "STANDING",
     "kerningIn": 0.028,
-    "sha256": "5da46ecd4780d7ef99406ceb0205e6b87bc76d4533fa62a43f42b6acc61a5f1e"
+    "sha256": "39bde40296f237b210108f584ac42f3e624464c3e2bce601a97d9769c86391c0"
   },
   "X453CD3A757": {
     "file": "SDS-SHS-X453CD3A757.ttf",
@@ -253,7 +253,7 @@
     "plate": "R7-6",
     "letters": "LOADING",
     "kerningIn": 0.00025,
-    "sha256": "60a6a3afae4378f607a32102e659977e8f73409cd0d72440cbdd6c94c13ab7cb"
+    "sha256": "3f888deac10c685559dc9bc2e741c006f57a19d9fe63e5453ce5a0f78d9a3ec1"
   },
   "XFC2647119E": {
     "file": "SDS-SHS-XFC2647119E.ttf",
@@ -261,7 +261,7 @@
     "plate": "R7-6",
     "letters": "ZONE",
     "kerningIn": 0.00025,
-    "sha256": "f6c6c9ea7519c051f849bb0cfd9193c331a90e65b22f529d672816a774d94df7"
+    "sha256": "c2bd7911a835294f8bbc0e6a34364de7038b444246e6a2aba44f3af83f513756"
   },
   "XECAC219540": {
     "file": "SDS-SHS-XECAC219540.ttf",
@@ -269,7 +269,7 @@
     "plate": "R7-3",
     "letters": "EXCEPT",
     "kerningIn": 0.0805,
-    "sha256": "68df9a69307c00ad8c3c62dee06196251b8933ca55613440c332265b5351f2a6"
+    "sha256": "c5435d3f94f010374c4a9ec1feeb8ef737f715656223b21cd9f7cd4d4460232b"
   },
   "X0A8AA3346A": {
     "file": "SDS-SHS-X0A8AA3346A.ttf",
@@ -277,7 +277,7 @@
     "plate": "R7-3",
     "letters": "SUNDAYS",
     "kerningIn": 0.000125,
-    "sha256": "bca88f3c9d12c637617eb5cd70a62924df999c771b26555bc3cb4133b85afebf"
+    "sha256": "cb339781d231e1524b67d22e5ea417a551512932586dca6d03af8fc6ead4affa"
   },
   "XD54BB853A7": {
     "file": "SDS-SHS-XD54BB853A7.ttf",
@@ -285,7 +285,7 @@
     "plate": "R7-3",
     "letters": "AND",
     "kerningIn": 0.000125,
-    "sha256": "a80d21511fe37eb0d41a430c5e8c3fe62aa3ee5c83d509864b09743907797f46"
+    "sha256": "aff17ff6c51fd45206e0d59e2eb6e5dadb255e5f8275d7096990cf33c9e29f61"
   },
   "XEE9B50293F": {
     "file": "SDS-SHS-XEE9B50293F.ttf",
@@ -293,7 +293,7 @@
     "plate": "R7-3",
     "letters": "HOLIDAYS",
     "kerningIn": 0.000125,
-    "sha256": "e7bb1c0ac97dc29159c0514f80a60474d22a2cdc27c47986c4a4bd1637553f33"
+    "sha256": "636bb247eda5ae331a69b9883869ec43428fc2e688c3d8af44c05031828e7afd"
   },
   "XBE824D2DA8": {
     "file": "SDS-SHS-XBE824D2DA8.ttf",
@@ -301,7 +301,7 @@
     "plate": "R7-107",
     "letters": "PARKING",
     "kerningIn": 0.00025,
-    "sha256": "2d8b9b11fa6ab4113715b751d160a870a178af7a98044f8efb2f0370b140ce20"
+    "sha256": "63515d1bde0b888ff7730da3cf0541971ee62f3c58a842bcb3d9abba94adbaa4"
   },
   "XF06C44733B": {
     "file": "SDS-SHS-XF06C44733B.ttf",
@@ -309,7 +309,7 @@
     "plate": "R7-107",
     "letters": "BUS",
     "kerningIn": 0.000375,
-    "sha256": "158616a0db33d524c18e42765d8447667743c1b528792a1f0ec3d07811414af5"
+    "sha256": "8951acff8e1a7cc719df4523f8b7941eb315ce1b36bdbb02428e672723a84853"
   },
   "X545B5EFCE9": {
     "file": "SDS-SHS-X545B5EFCE9.ttf",
@@ -317,7 +317,7 @@
     "plate": "R7-107",
     "letters": "STOP",
     "kerningIn": 0.000375,
-    "sha256": "31523085f7735b59055e717408e16385821685885a08351fc239216fbd6cadad"
+    "sha256": "bcae5fd3aa21d0011e3844acfb3d943dededfc889ff7d70dcace76bbf4fc7d1d"
   },
   "X0C39E956CA": {
     "file": "SDS-SHS-X0C39E956CA.ttf",
@@ -325,7 +325,7 @@
     "plate": "R7-107",
     "letters": "NO",
     "kerningIn": 0.0,
-    "sha256": "a3eeec34f715626eef802cc4e8b6b5126232176c069805161d39a73a28568270"
+    "sha256": "49279c7956c2563a5c8253756e375f78bcceda67eb672ba853d84a1795ff9fb6"
   },
   "X883D88E187": {
     "file": "SDS-SHS-X883D88E187.ttf",
@@ -333,7 +333,7 @@
     "plate": "R7-9",
     "letters": "BIKE",
     "kerningIn": 0.0,
-    "sha256": "3557d5014d908fb6ddb4be7f2029a8b309f58cf9674459dc7c335743a3d175a6"
+    "sha256": "edc9fa3b934d5a63b774fc0e96b6d6b7b39b33d0e1995a371fb6ba22a834af4a"
   },
   "XF968AC5959": {
     "file": "SDS-SHS-XF968AC5959.ttf",
@@ -341,7 +341,7 @@
     "plate": "R7-9",
     "letters": "LANE",
     "kerningIn": 0.000375,
-    "sha256": "0e7435d1a92b6d7522585ffdbc39e6c754c8725389b8c216dda61c723f06d870"
+    "sha256": "de991937883a716a7a59c34ae221d8d8b80d0eae03110ff24035e08a6e86a19b"
   },
   "X17F7740E91": {
     "file": "SDS-SHS-X17F7740E91.ttf",
@@ -349,7 +349,7 @@
     "plate": "R7-9",
     "letters": "PARKING",
     "kerningIn": 0.00025,
-    "sha256": "13a06b4aef49a4883e905b428a0d546aad3afda5f5da5c47890334f528eaf1cb"
+    "sha256": "43c769b67a8fbcd8996061870609db8ea9d9d4f62897eb7f9f7caacea06d3bf6"
   },
   "XFC10B8AFB4": {
     "file": "SDS-SHS-XFC10B8AFB4.ttf",
@@ -357,7 +357,7 @@
     "plate": "R7-9",
     "letters": "NO",
     "kerningIn": 0.0,
-    "sha256": "80ad9eb95fea1920b4ce5e381bde83a76b05b236445d525141da35948bc8f07d"
+    "sha256": "c85e55bfe1f72388cd2186ff3c31d8bef1e9a95adbf916673e29c1a803d10139"
   },
   "XE34771F726": {
     "file": "SDS-SHS-XE34771F726.ttf",
@@ -365,7 +365,7 @@
     "plate": "R7-9a",
     "letters": "P",
     "kerningIn": 0.0,
-    "sha256": "13e4bb9a72b6bc67520bf0ab85d6a5abb4f2dedd54f4f51dccdba58e66ca62ab"
+    "sha256": "6944712565763ce104563f1229121c589b6d796f4d89d996960c4036f4be76a3"
   },
   "X48F59A1B18": {
     "file": "SDS-SHS-X48F59A1B18.ttf",
@@ -373,7 +373,7 @@
     "plate": "R7-9a",
     "letters": "BIKE",
     "kerningIn": 0.0,
-    "sha256": "196d7264d3335eecf5a4cdabda23b4a82da2030ad8e4477fe9fddbb3b3908091"
+    "sha256": "aab69a0ac3c0bb084a1680a11e21811511bf936cbd7ba97e10e8d9604edaac6c"
   },
   "XC4C9ACE9EC": {
     "file": "SDS-SHS-XC4C9ACE9EC.ttf",
@@ -381,7 +381,7 @@
     "plate": "R7-9a",
     "letters": "LANE",
     "kerningIn": 0.000313,
-    "sha256": "11b7d1f753b31f1ff6e8d88142c35913abf688dc1ac1eec07b24c78f679bbaf4"
+    "sha256": "711e0c702c4464f6bce96e27dba2beed4a9e431251f8ffa0eb3daaa2df189488"
   },
   "X9B083D6807": {
     "file": "SDS-SHS-X9B083D6807.ttf",
@@ -389,7 +389,7 @@
     "plate": "R8-3",
     "letters": "P",
     "kerningIn": 0.0,
-    "sha256": "d5f07e5d2885d77e257c0276bb859edd753397012900160a71b7638d46c65fd5"
+    "sha256": "c4ce261dcb4b5234fffaef8012280eb3092a95ca3653b47bc17a610c0f6d00e5"
   },
   "XDC53594A2D": {
     "file": "SDS-SHS-XDC53594A2D.ttf",
@@ -397,7 +397,7 @@
     "plate": "R7-201aP",
     "letters": "TOW-AWAY",
     "kerningIn": 0.0125,
-    "sha256": "c2c8077cae982645e1474df9bd4fdfae0403190b771567e1d3f49a3ccdf0c462"
+    "sha256": "302e37e2569f490bc6cee87bb2475128bd76e976ee6974fc4ef98a600771bc99"
   },
   "X0D8E267FD7": {
     "file": "SDS-SHS-X0D8E267FD7.ttf",
@@ -405,7 +405,7 @@
     "plate": "R7-201aP",
     "letters": "ZONE",
     "kerningIn": 0.0,
-    "sha256": "616fb8befd7362be23d1d3b628032502f73db639ac7ddf85972ac5a86a6fb931"
+    "sha256": "c4dd9581d4d6d35635aa13002c1a8477109cc3a50b70961bd68612ceb011fa5c"
   },
   "X9B26320DA0": {
     "file": "SDS-SHS-X9B26320DA0.ttf",
@@ -413,7 +413,7 @@
     "plate": "R7-202P",
     "letters": "THIS",
     "kerningIn": 0.0,
-    "sha256": "3a76bb638905dac0b950a31dfb8929206f1cc8d321cf5512a6f69292c2f6e5d9"
+    "sha256": "5126aa9f80eb5e4b5b4ed1ca8213c3c8c67d34ed92c4f4f948193c7cdb7de1c5"
   },
   "X789C4673BD": {
     "file": "SDS-SHS-X789C4673BD.ttf",
@@ -421,7 +421,7 @@
     "plate": "R7-202P",
     "letters": "SIDE",
     "kerningIn": 0.0,
-    "sha256": "2f8bd12a6f7f6c4ef9b0f55a3a348b73bd68cc45cc0c76c5c77edc6510b8b99f"
+    "sha256": "ce4230e64630af08d7706166a7cbf2ff63d4986725c0a2cddc283b6992708565"
   },
   "XC598F252AA": {
     "file": "SDS-SHS-XC598F252AA.ttf",
@@ -429,7 +429,7 @@
     "plate": "R7-202P",
     "letters": "OF",
     "kerningIn": 0.0,
-    "sha256": "4cf8f7d315a2846493a46baeabb0c095ac558e1ae574260daedfc8177ebf28dd"
+    "sha256": "493932ae4599707d2e68c001f4173359cdf8d5c34aa594a407bd77f9bcc5cede"
   },
   "XC47342501C": {
     "file": "SDS-SHS-XC47342501C.ttf",
@@ -437,7 +437,7 @@
     "plate": "R7-202P",
     "letters": "SIGN",
     "kerningIn": 0.0,
-    "sha256": "e58d9b3a4d5d4bbe332228fc38bd8a1715b15b4467b0e5413d5a129b7b5af729"
+    "sha256": "aa494ae4ba0f7116d844629222138bf55a0924d1d8b7c87830016e8b73566eaa"
   },
   "XB377EC6854": {
     "file": "SDS-SHS-XB377EC6854.ttf",
@@ -445,7 +445,7 @@
     "plate": "R7-108",
     "letters": "HR",
     "kerningIn": 0.0,
-    "sha256": "840aeffc7486d847c66ca5c9872715caf6fadd267aa695d478eb95bb76669d07"
+    "sha256": "ffe6df95a867bc19a9b6b9e1e266d6062692dcc5ba67b1f6b42f24412e32d521"
   },
   "X44E5221C6A": {
     "file": "SDS-SHS-X44E5221C6A.ttf",
@@ -453,7 +453,7 @@
     "plate": "R7-108",
     "letters": "PARKING",
     "kerningIn": 0.00025,
-    "sha256": "a6b080a14e9ce639c61bfb77e1d40df5a0c751fa836de8514601fb9cb9fa25bf"
+    "sha256": "ae7925f98646f484dc4aab355262a770326559898771bbd10e329e9cb773037d"
   },
   "XDC19C75B39": {
     "file": "SDS-SHS-XDC19C75B39.ttf",
@@ -461,7 +461,7 @@
     "plate": "R7-5",
     "letters": "PARKING",
     "kerningIn": 0.00025,
-    "sha256": "86da80f5e0adef535c6d70ae5f30ac067d2a1451a0e818cd215a5e7ce4127438"
+    "sha256": "737cc49cb6f7c7cc54fed8c019b094dbe16923288c57886720c35d923e17bd16"
   },
   "X7703EFF89A": {
     "file": "SDS-SHS-X7703EFF89A.ttf",
@@ -469,7 +469,7 @@
     "plate": "R7-8",
     "letters": "RESERVED",
     "kerningIn": 0.140219,
-    "sha256": "096136ffd84427aa91151797b41b6e79d4f38e3e1f3770c511d7f37960823fbd"
+    "sha256": "d49699badfcecf19e12f250a4eb48c026701be03474677e130d7f38b3d2f0bac"
   },
   "X48341B9E68": {
     "file": "SDS-SHS-X48341B9E68.ttf",
@@ -477,7 +477,7 @@
     "plate": "R7-8",
     "letters": "PARKING",
     "kerningIn": 0.000219,
-    "sha256": "b726d50e262a884dd97341d32963a5fb9e2c271bd70a9f3cea0ccbf1fa02309a"
+    "sha256": "5dd00fbcf44230127c8e0a209e1578a694248f54f01c1d1d4c2fa29093c7eccb"
   },
   "X13BC15B316": {
     "file": "SDS-SHS-X13BC15B316.ttf",
@@ -485,7 +485,7 @@
     "plate": "R26K(CA)",
     "letters": "P",
     "kerningIn": 0.0,
-    "sha256": "8b6ac1f36b76ac6bc9a9a691a78ca13cb08eca6c719bdc3a123070d2cfe7cc90"
+    "sha256": "44e5af275b32b64c4bf945baae45c71b42b7bf723f3413b126467a999de2cb3f"
   },
   "X877942D710": {
     "file": "SDS-SHS-X877942D710.ttf",
@@ -493,7 +493,7 @@
     "plate": "R26L(CA)",
     "letters": "NO",
     "kerningIn": 0.0,
-    "sha256": "36a831bdbe4acfafebd3058d5d1f9de411526e02550bf2aafdb0ddcfecf0ac5f"
+    "sha256": "9cc033b3f358c3ca3fcd48946c08e5c2560a8fac46c0d91f116b38e6bde3dee6"
   },
   "X5352B53A4A": {
     "file": "SDS-SHS-X5352B53A4A.ttf",
@@ -501,7 +501,7 @@
     "plate": "R26L(CA)",
     "letters": "STOPPING",
     "kerningIn": 0.000312,
-    "sha256": "27a7678126b1e1617dc882c91c03193655e63f5d3387c71227a14fd9e0a4137b"
+    "sha256": "8e37745849bfc8a7c14628318a6588971d27f38127189802e0df283a62affd80"
   },
   "X4DAB374B62": {
     "file": "SDS-SHS-X4DAB374B62.ttf",
@@ -509,7 +509,7 @@
     "plate": "R26L(CA)",
     "letters": "ANY",
     "kerningIn": 0.0,
-    "sha256": "a817e1266ad00746418f9660b4c254e91370f94860ea9eb16f01c35d50fdd52c"
+    "sha256": "12478926ee5cb26e03a4a716a8e12a7494a79216eaceefa24951c22163edbb80"
   },
   "X8F9076E152": {
     "file": "SDS-SHS-X8F9076E152.ttf",
@@ -517,7 +517,7 @@
     "plate": "R26L(CA)",
     "letters": "TIME",
     "kerningIn": 0.0,
-    "sha256": "4d4d41ac6358acca18c659280604caaaf51db9f755edd048d4f9c33cc452bce3"
+    "sha256": "683b4aab65816b2439506f42cc527c808ceac51e6a231af8718913ccc68a95cd"
   },
   "X502C50662E": {
     "file": "SDS-SHS-X502C50662E.ttf",
@@ -525,7 +525,7 @@
     "plate": "R30C(CA)",
     "letters": "P",
     "kerningIn": 0.0,
-    "sha256": "11886da98a09ac268b1b097b4fa8925f19761709b45b8e0603909a64c8a8ad22"
+    "sha256": "5d72645ab1c60d0bbd894c1bfbcc847873e7b946edceaf6fd692aa698ca61a75"
   },
   "XAD823439BA": {
     "file": "SDS-SHS-XAD823439BA.ttf",
@@ -533,7 +533,7 @@
     "plate": "R30C(CA)",
     "letters": "2",
     "kerningIn": 0.0,
-    "sha256": "9e948f239adac62bea653010c71c689636f3ee9b3ff2d4fa2b72688f207ad514"
+    "sha256": "6de610a6956286e4e9f267a6be1c54934652b68e6fa44dfbfb2190ca6257a9af"
   },
   "X199290E7AC": {
     "file": "SDS-SHS-X199290E7AC.ttf",
@@ -541,7 +541,7 @@
     "plate": "R30C(CA)",
     "letters": "AM",
     "kerningIn": 0.0,
-    "sha256": "157f7571c91c7a1e14ed7664268dcc1d6fb62a5fbe75cb2989c86e8cc9373b19"
+    "sha256": "041227d92843a947be7b24e68aac0ce3b16c681bfa32e8b653ff0b9c3a656764"
   },
   "X7622AA2F5E": {
     "file": "SDS-SHS-X7622AA2F5E.ttf",
@@ -549,7 +549,7 @@
     "plate": "R30C(CA)",
     "letters": "TO",
     "kerningIn": 0.0,
-    "sha256": "c373e7aee0e7f084a33355ef4c57d6667bafa65b322992005876f8455e4e07df"
+    "sha256": "b8b7c0176d60a8b7c400355afaa403e69ecbb4c98a3fc62e09e1292fc7fbb355"
   },
   "X6ADA1115D5": {
     "file": "SDS-SHS-X6ADA1115D5.ttf",
@@ -557,7 +557,7 @@
     "plate": "R30C(CA)",
     "letters": "6",
     "kerningIn": 0.0,
-    "sha256": "bc9a02fa410a026bfd8b8ea7f2e12de51f9d2c2fa3ffca92e121968751f23ce6"
+    "sha256": "c70157e7b1fa096fb9465cc2d0f8648e1c05615019be8d0204f2158a2717c5fd"
   },
   "XF116ABB42C": {
     "file": "SDS-SHS-XF116ABB42C.ttf",
@@ -565,7 +565,7 @@
     "plate": "R30C(CA)",
     "letters": "AM",
     "kerningIn": 0.0,
-    "sha256": "ffa5eda8ed868be3b1a7153f1a76b2bb62e997e94583a5a771ac631d4e3b1e7f"
+    "sha256": "7f500a2cde68ee6a3745cf9b50795bd9526520afd0b545fd6713c30fa028d9cd"
   },
   "X43E49232CE": {
     "file": "SDS-SHS-X43E49232CE.ttf",
@@ -573,7 +573,7 @@
     "plate": "R30C(CA)",
     "letters": "EXCEPT",
     "kerningIn": 0.081969,
-    "sha256": "a56b0a4c4dd1988f84a8eca20110c78d9353e4db911bd074864789046e486a04"
+    "sha256": "8756b7d83556cfa26074aea7053ff2da2da9efd1e321d8fb7f4d8156fa59a1d3"
   },
   "X583E88CE62": {
     "file": "SDS-SHS-X583E88CE62.ttf",
@@ -581,7 +581,7 @@
     "plate": "R30C(CA)",
     "letters": "BY",
     "kerningIn": 0.0,
-    "sha256": "ad8572e0dd8b1a83a5259a7032fef0942ce992e6ae0b635a8fc3a92b1e86da56"
+    "sha256": "e2956733b078e88ceda1e96d9dba8d07da976a32f240bef9abb780b97e2464c6"
   },
   "X7E68F39A9A": {
     "file": "SDS-SHS-X7E68F39A9A.ttf",
@@ -589,7 +589,7 @@
     "plate": "R30C(CA)",
     "letters": "PERMIT",
     "kerningIn": 0.0,
-    "sha256": "4e6c338741a5fc4b39cd7ea0af9371e8e6326294dc29c354bce26a14eacaf077"
+    "sha256": "4641582cbca719ac6899b8142349f9244b68af2d006fb5665d3664d413543efd"
   },
   "XC562784135": {
     "file": "SDS-SHS-XC562784135.ttf",
@@ -597,7 +597,7 @@
     "plate": "R30D(CA)",
     "letters": "P",
     "kerningIn": 0.0,
-    "sha256": "59df0681feae35b1cbaf7f8f19a38e236e9da41076bb61968dd2d0fcac653de2"
+    "sha256": "f326e880efa7a98b0eb2f15f922b4b6e94248ae3d8bfbd51ecb169ceaba8fbbf"
   },
   "X5C1251A88F": {
     "file": "SDS-SHS-X5C1251A88F.ttf",
@@ -605,7 +605,7 @@
     "plate": "R30D(CA)",
     "letters": "6",
     "kerningIn": 0.0,
-    "sha256": "503f6dd32aed898df824c1776c3e5eb5e80a45b30a32ac98cea203b161d5a367"
+    "sha256": "f26f558c50ece1ea70a6ea0dffdbefe1803aa1e34b779cab2d2251350d6c0200"
   },
   "XB21B2F9F4D": {
     "file": "SDS-SHS-XB21B2F9F4D.ttf",
@@ -613,7 +613,7 @@
     "plate": "R30D(CA)",
     "letters": "2",
     "kerningIn": 0.0,
-    "sha256": "9fb26c035b8a87103d169f6e5e33f096d99a046e6dc65e2c494c366396a7260d"
+    "sha256": "ad5c64f25e1a4c704423d0564df39297c26174dd4456ba0186ee84ff4a994f2b"
   },
   "XE1165F8CE3": {
     "file": "SDS-SHS-XE1165F8CE3.ttf",
@@ -621,7 +621,7 @@
     "plate": "R30D(CA)",
     "letters": "AM",
     "kerningIn": 0.0,
-    "sha256": "5a0f4e4dc8173648438e3d7bac42ba160d24968f0e9c9950c44da535266471e0"
+    "sha256": "c67320c8d437a121b21e43a0f45ab30d04df08cc872aad05b3a44e91aab685c7"
   },
   "X07EA404DA1": {
     "file": "SDS-SHS-X07EA404DA1.ttf",
@@ -629,7 +629,7 @@
     "plate": "R30D(CA)",
     "letters": "TO",
     "kerningIn": 0.0,
-    "sha256": "8714ef9acb476bea1c67d53db5b153e3642d141512fea4f1f472de8f48f6a9fd"
+    "sha256": "b159ee634b38c0ae9a5cbfcdc6a9360a8f42783fa4e7021c15adaf01b7cc32d0"
   },
   "X3FE5ADFFC4": {
     "file": "SDS-SHS-X3FE5ADFFC4.ttf",
@@ -637,7 +637,7 @@
     "plate": "R30D(CA)",
     "letters": "AM",
     "kerningIn": 0.0,
-    "sha256": "f27bd031ae464ac040fc418b61895e35f7d4cf65b42c9a1503f1ba50d4f27fb9"
+    "sha256": "7adda20dd1bc5901a843c6bdc95ff2a9c15791d5086195d52fd9d1ed0ad8fe6e"
   },
   "XC065A4D5CB": {
     "file": "SDS-SHS-XC065A4D5CB.ttf",
@@ -645,7 +645,7 @@
     "plate": "R30D(CA)",
     "letters": "EXCEPT",
     "kerningIn": 0.158392,
-    "sha256": "55332097d04da200362056ab23270b18db37bd6eac89962540c1f79b7b0d35e6"
+    "sha256": "44072799a2ae7fa6e59c00e2b7ef3003c0583eaef954dc6c174fa5c35dc6582b"
   },
   "X5B8D8DE874": {
     "file": "SDS-SHS-X5B8D8DE874.ttf",
@@ -653,7 +653,7 @@
     "plate": "R30D(CA)",
     "letters": "BY",
     "kerningIn": 0.0,
-    "sha256": "51e2e6df5afee42d1239518486c410dbc4ada67af5548971fa45b236d93930f0"
+    "sha256": "14fe5fb05cfa5d11af8f9fa2cc5502100bcaaa5c1e6fbe5817bfc0bdf6c7c7d3"
   },
   "X9921EB0A25": {
     "file": "SDS-SHS-X9921EB0A25.ttf",
@@ -661,7 +661,7 @@
     "plate": "R30D(CA)",
     "letters": "PERMIT",
     "kerningIn": 0.000248,
-    "sha256": "344700abb364e6720188388f0836a36db2089ef2a657b9db589906c13a5761f3"
+    "sha256": "a5062e6a8e5770a682f3f237faadf4aafb258ddceb9d842b0208268483c8bdee"
   },
   "XEBCFBCAF57": {
     "file": "SDS-SHS-XEBCFBCAF57.ttf",
@@ -669,7 +669,7 @@
     "plate": "R30D(CA)",
     "letters": "CITYWIDE",
     "kerningIn": 0.32926,
-    "sha256": "768fdc4807ca049134d2090b85b5f8e24f41cad8d46c6d0780c2f2baf42381da"
+    "sha256": "c930c14b57863dbd862a75ed3e8483c63672d46a58838e15f863c57018fed6cc"
   },
   "XFF50C0E0DE": {
     "file": "SDS-SHS-XFF50C0E0DE.ttf",
@@ -677,7 +677,7 @@
     "plate": "R30E(CA)",
     "letters": "P",
     "kerningIn": 0.0,
-    "sha256": "8a0c20754f59cf084db1d8f21413ba898bf96a0064037a45d0f41be728a8000f"
+    "sha256": "ac0303de788d82f9b7d466e0ec3e299b3f1636372582367cfc177093c1dea07d"
   },
   "X78715767ED": {
     "file": "SDS-SHS-X78715767ED.ttf",
@@ -685,7 +685,7 @@
     "plate": "R30F(CA)",
     "letters": "NO",
     "kerningIn": 0.0,
-    "sha256": "c2880762e7631a9b84e03fcaaa90d02c62fe3560652feb0a96d11f7948e42964"
+    "sha256": "61ba6a661ee2fda0310bd05602d28c603b0bb0a5ef61fd727fcf9f225b693be7"
   },
   "X7698F93BB3": {
     "file": "SDS-SHS-X7698F93BB3.ttf",
@@ -693,7 +693,7 @@
     "plate": "R30F(CA)",
     "letters": "STOPPING",
     "kerningIn": 0.001251,
-    "sha256": "02e32261e3b07543ef9c75f125bdba0ab170e73f273de1915d10f8cef0cdd90c"
+    "sha256": "ce85a8c5f666d485521747fa96d9ac026df24443885fcaed6e44b3d721794774"
   },
   "XBB929E7519": {
     "file": "SDS-SHS-XBB929E7519.ttf",
@@ -701,7 +701,7 @@
     "plate": "R30F(CA)",
     "letters": "PM",
     "kerningIn": 0.0,
-    "sha256": "b25db6ee7f0953796beec014c7b4c81401449d0c5d8d0cbf8c562497c196ac4c"
+    "sha256": "a5acedf57b080a24f9ce7be97ce70574af2c0355b504fbd6d7284a92a0212794"
   },
   "X31DD0E797D": {
     "file": "SDS-SHS-X31DD0E797D.ttf",
@@ -709,7 +709,7 @@
     "plate": "R30F(CA)",
     "letters": "2",
     "kerningIn": 0.0,
-    "sha256": "f55da8d31a889a8b2929c186c7039813d56c8f264795a00c69d7dfea0320b26d"
+    "sha256": "952d33f664881b32d2fc81f58fca50c801b5e127f53cdc12d03055631c355964"
   },
   "X25EA3D91E8": {
     "file": "SDS-SHS-X25EA3D91E8.ttf",
@@ -717,7 +717,7 @@
     "plate": "R30F(CA)",
     "letters": "TO",
     "kerningIn": 0.0,
-    "sha256": "280d98065487843c7b3b34e6b829980581704b4bf97d9b7cb4e6fd1ffa9a999b"
+    "sha256": "31f18d2a961203ca885f6441e7bc2c93f4eac788e5c3dbad8d55a72d2e5e7050"
   },
   "X657689C08B": {
     "file": "SDS-SHS-X657689C08B.ttf",
@@ -725,7 +725,7 @@
     "plate": "R30F(CA)",
     "letters": "3",
     "kerningIn": 0.0,
-    "sha256": "de3bdc3ed1940d96bbe5e3b532fe47c75f9fb0504bcc68b32db04522499c4f5a"
+    "sha256": "df22a0994f0fbf41a85dc507d18ea11e01e9877c03476458d9b7fe97b58563e4"
   },
   "X4EC2498F11": {
     "file": "SDS-SHS-X4EC2498F11.ttf",
@@ -733,7 +733,7 @@
     "plate": "R30F(CA)",
     "letters": "AM",
     "kerningIn": 0.0,
-    "sha256": "5007e144bf22844f8788e27d14cd8b8afd31d46fb43ea195457146967f6a0473"
+    "sha256": "7a8a93e91e442b29c75cb96c310953eb579476077ceb58c3446384b2fca90f1a"
   },
   "X0634DF53AC": {
     "file": "SDS-SHS-X0634DF53AC.ttf",
@@ -741,7 +741,7 @@
     "plate": "R30F(CA)",
     "letters": "7",
     "kerningIn": 0.0,
-    "sha256": "4d9af4d5ada490ba0c535f9be18560862372d387d148c50d42e1b19dd87da3da"
+    "sha256": "a73aa06ed33c712fe12e24798a751e1145da48c1721dfcd6afcfc98ae747d0b9"
   },
   "XC0E116A29B": {
     "file": "SDS-SHS-XC0E116A29B.ttf",
@@ -749,7 +749,7 @@
     "plate": "R30F(CA)",
     "letters": "TO",
     "kerningIn": 0.0,
-    "sha256": "93c29c3aac183fc17f2ccaa2e881f9c7bc726ff666467224f0688395685c3817"
+    "sha256": "e20b4a5444ed143294100f1ce0884d087ddcd2fbfff6dfcfa5befe230acc4a73"
   },
   "X6963365964": {
     "file": "SDS-SHS-X6963365964.ttf",
@@ -757,7 +757,7 @@
     "plate": "R30F(CA)",
     "letters": "8",
     "kerningIn": 0.0,
-    "sha256": "5ffd8fa5732fee7025690dc8b8882420215e6320a2d561337cd68b1bc310874e"
+    "sha256": "7dc3581bd1cfe357eaa1e65a8cb39da2e1896394465108989ec2996d5bb514e2"
   },
   "X9E8ED6EC26": {
     "file": "SDS-SHS-X9E8ED6EC26.ttf",
@@ -765,7 +765,7 @@
     "plate": "R30F(CA)",
     "letters": "SCHOOL",
     "kerningIn": 0.001315,
-    "sha256": "a607fc730893a25a727c1551909e847159a9c80bf22b32ef453585320d5224cf"
+    "sha256": "9baf5765af9c87f2a878a3160c45c22501a22c5276becbae9e9f0ae1a57ffceb"
   },
   "X3CA114C1F7": {
     "file": "SDS-SHS-X3CA114C1F7.ttf",
@@ -773,7 +773,7 @@
     "plate": "R30F(CA)",
     "letters": "DAYS",
     "kerningIn": 0.0,
-    "sha256": "df63636807f6a0556fed03d0dab939ce40ee1118bae91a78337a77629f444e45"
+    "sha256": "c1356caefa72c4cde5b355437b0848482b9b217bf139a41b9ad1fc540829f8ce"
   },
   "X363897200F": {
     "file": "SDS-SHS-X363897200F.ttf",
@@ -781,7 +781,7 @@
     "plate": "R2-1",
     "letters": "SPEED",
     "kerningIn": 0.000625,
-    "sha256": "80f3406a380fb0b319060bb79cb6583fdfc69cf0edcb377273afc7b3299cf30e"
+    "sha256": "f62ccd2c7c35de9c94d6838281dbd6ad99bbcba909e6a37d07b38ca45e79b6d1"
   },
   "X7FDCCC2C70": {
     "file": "SDS-SHS-X7FDCCC2C70.ttf",
@@ -789,6 +789,6 @@
     "plate": "R2-1",
     "letters": "LIMIT",
     "kerningIn": 0.45125,
-    "sha256": "32497673f418c4fee6e811afae3971ccee54b35a0fd7649c9daf28c19484be3a"
+    "sha256": "f57aa766500c6be5b0de954f5d622eecc5373b78e98f48d78d39f03ab5a12ec7"
   }
 }

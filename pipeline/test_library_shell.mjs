@@ -622,7 +622,7 @@ try{
     try{await api.packageRows({},entries)}catch{rejected=true}
     return [pack.length,urls.size,pack.find(e=>e.line.code==='OM2-2aH').rotation,rejected];
   });
-  assert.deepEqual(resolved,[4,2,90,true]);
+  assert.deepEqual(resolved,[7,2,90,true]);
   await page.goto('https://sds.test/signs/cad/?area=DC&source=R1-1');
   await rack.locator('article').first().waitFor();
   assert.match(await rack.innerText(),/DDOT manual/);

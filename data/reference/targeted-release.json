@@ -1,258 +1,206 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "28d8e2bc07ccb26a4feac295b857667f1f4201b4",
-  "purpose": "Remove the public project and ownership workflows. Publish 14 additional state panels and 7 sheets, editor MTEXT and measured sign fonts.",
+  "baseline_commit": "e04aabeb17c91d3c20ff72a662c8f04a038db871",
+  "purpose": "Add ten full-size issuer panels and publish measured or adopted size records with all ten jurisdiction masters. Keep previous sheets and native findings available.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/sign-editor.js",
-        "public/js/library.js",
-        "public/js/issuer-drawings.js",
-        "public/js/issuer-package.js",
-        "public/js/sign-faces.json",
-        "public/downloads/sign-fonts/SDS-SHS-fonts.zip",
-        "public/downloads/sign-fonts/metrics.json",
-        "public/downloads/sign-faces/manifest.json",
-        "public/downloads/sign-faces/sign-faces.zip",
-        "public/downloads/sign-faces/SDS-Issuer-fonts.zip",
-        "public/downloads/sign-faces/DC-sheet.dwg",
-        "public/downloads/sign-faces/CO-sheet.dwg",
-        "public/downloads/sign-faces/OR-OR3-5TD-30x36.dwg",
-        "public/downloads/sign-faces/OR-OR3-5TT-30x36.dwg",
-        "public/downloads/sign-faces/ID-W16-901P-30x24.dwg",
-        "public/downloads/sign-faces/UT-IS13-1a-48x48.dwg",
-        "public/downloads/sign-faces/UT-IS13-1b-48x30.dwg",
-        "public/downloads/sign-faces/CA-R26K-12x18.dwg",
-        "public/downloads/sign-faces/CA-R26L-12x18.dwg",
-        "public/downloads/sign-faces/CA-R30C-12x18.dwg",
-        "public/downloads/sign-faces/CA-R30D-18x30.dwg",
-        "public/downloads/sign-faces/CA-R30E-12x18.dwg",
-        "public/downloads/sign-faces/CA-R30F-12x18.dwg",
-        "public/downloads/sign-faces/FL-FTP-037-25-36x12.dwg",
-        "public/downloads/sign-faces/FL-FTP-205-25-42x12.dwg",
-        "public/downloads/sign-faces/FL-FTP-204-25-24x12.dwg",
+        "public/agency/index.html",
+        "public/downloads/sign-faces/AZ-W2-4-18x18.dwg",
+        "public/downloads/sign-faces/AZ-sheet.dwg",
         "public/downloads/sign-faces/CA-sheet.dwg",
+        "public/downloads/sign-faces/CO-sheet.dwg",
+        "public/downloads/sign-faces/DC-sheet.dwg",
         "public/downloads/sign-faces/FL-sheet.dwg",
+        "public/downloads/sign-faces/ID-W8-701-30x30.dwg",
+        "public/downloads/sign-faces/ID-W8-701-36x36.dwg",
+        "public/downloads/sign-faces/ID-W8-701-48x48.dwg",
+        "public/downloads/sign-faces/ID-W8-702-30x30.dwg",
+        "public/downloads/sign-faces/ID-W8-702-36x36.dwg",
+        "public/downloads/sign-faces/ID-W8-702-48x48.dwg",
         "public/downloads/sign-faces/ID-sheet.dwg",
         "public/downloads/sign-faces/OR-sheet.dwg",
+        "public/downloads/sign-faces/SDS-Issuer-fonts.zip",
+        "public/downloads/sign-faces/TX-W2-4-18x18.dwg",
+        "public/downloads/sign-faces/TX-sheet.dwg",
         "public/downloads/sign-faces/UT-sheet.dwg",
-        "public/agency/finder.js",
-        "public/agency/index.html",
-        "public/engineering/index.html"
+        "public/downloads/sign-faces/WA-W2-601-36x36.dwg",
+        "public/downloads/sign-faces/WA-W2-601-48x48.dwg",
+        "public/downloads/sign-faces/WA-sheet.dwg",
+        "public/downloads/sign-faces/manifest.json",
+        "public/downloads/sign-faces/sign-faces.zip",
+        "public/downloads/sign-fonts/SDS-SHS-fonts.zip",
+        "public/downloads/sign-fonts/metrics.json",
+        "public/engineering/index.html",
+        "public/js/issuer-drawings.js",
+        "public/js/library.js",
+        "public/js/sign-faces.json"
       ]
     }
   ],
   "changes": {
-    "public/js/sign-editor.js": {
-      "before": "35e6925353800d406671eb31c36fb349f3bdce162b449172020935df39c4d3f0",
-      "after": "24306c091d5f14ce7505a706094ecb8587a1bc464ae1f10a090cbd89f43dc777"
+    "data/phase123/acceptance.json": {
+      "before": "9648a634c9628467b8871ea4093ad9d854cbb322d99a9ff08b2e1c918f0ec3fb",
+      "after": "cc6c5700b5dfc4fcd07fd8132ee7abc32ce3f61fa007c6c3c736efdfb11daa51"
     },
-    "public/js/library.js": {
-      "before": "7dcf632db58ae9ecb5f2c2f69538183d7a49a29b2799df166b379a38645e7fac",
-      "after": "bd88a1f4a3ac3475719a79ffa4cc77bb834a9bd0a038dffaf9845e6e1f0222f9"
-    },
-    "public/js/issuer-drawings.js": {
-      "before": "abc147cd389079eb2a2204220588b68d87d0533e009426278f5f050dfff81b32",
-      "after": "7f7f723c46158110af922d7697a6eae32471c629de8b57b6add8f1ec6cc9070e"
-    },
-    "public/js/issuer-package.js": {
-      "before": "86fa8d43cbc227fe1249ab3e340945a13c33afd885680c205baf60ee91464d6f",
-      "after": "b465d8cc573737cb7ab9a87b404b193602ebfd4258d8ce8e3644397e1f694a2d"
-    },
-    "public/js/sign-faces.json": {
-      "before": "3217bd0d59a48096125b32655702209ea4d57576869351af17d7254c253c0248",
-      "after": "0cfa756ffe7c0f15bba1b43d8cfd4ee008d60ef570e47a074ec12b85f60318b8"
-    },
-    "public/downloads/sign-fonts/SDS-SHS-fonts.zip": {
+    "data/phase123/oda-reopen.json": {
       "before": null,
-      "after": "2bf0683c8ee3edf7eb89d7c6574f71c4a345be79017beca835b43168de822e8b"
-    },
-    "public/downloads/sign-fonts/metrics.json": {
-      "before": null,
-      "after": "5fb22906a0e343f3f77333b0851139afbcc6aa09c9e795773ba49f99a7778b8c"
-    },
-    "public/downloads/sign-faces/manifest.json": {
-      "before": "6a1054cbce6fb2eacdb71068357b655b425a54b4b42df4dacbddf3c6b1577b1c",
-      "after": "abd94bd8da911cd844e3fed7b96a5002e5a6724a8debfc30d329cd571bb74875"
-    },
-    "public/downloads/sign-faces/sign-faces.zip": {
-      "before": "3605764fabf73d368fbe7e459f9e4a311f606c5cc7aae9c8999b6a59dbd2316f",
-      "after": "187efc3e27f60517d93165aeeebc6113eb9ee15941df3437518d3e8ac3d3426f"
-    },
-    "public/downloads/sign-faces/SDS-Issuer-fonts.zip": {
-      "before": null,
-      "after": "0d6c408d60cc7a20f921ba898cb9ea01603341d1ea7ff74e3ce0a2b07aa52d3d"
-    },
-    "public/downloads/sign-faces/DC-sheet.dwg": {
-      "before": null,
-      "after": "28cad8dbc156dbc98029acdfb5f9d03225dacc9182b8e08bce99ff920953a551"
-    },
-    "public/downloads/sign-faces/CO-sheet.dwg": {
-      "before": null,
-      "after": "b207172c7d18b0f54300a9d3c97dbfd41a7a48a2bf6a264e1821e13116ff64ab"
-    },
-    "public/downloads/sign-faces/OR-OR3-5TD-30x36.dwg": {
-      "before": null,
-      "after": "4f170f79f61cef3a5a52a92ecd1d81f65e908bd17878ab49b8ef56e154fd391f"
-    },
-    "public/downloads/sign-faces/OR-OR3-5TT-30x36.dwg": {
-      "before": null,
-      "after": "a7c19fd3650d5fcb308c5a386d37eaf4d100d90d278f08f105412dd2a047d6f6"
-    },
-    "public/downloads/sign-faces/ID-W16-901P-30x24.dwg": {
-      "before": null,
-      "after": "ff6dc6a867ab6de4e41ef7af49d1da9edf6a5cc78c3f93624f7214d601061474"
-    },
-    "public/downloads/sign-faces/UT-IS13-1a-48x48.dwg": {
-      "before": null,
-      "after": "76de3b3bc82f48fdb6a6ffecdb501ac6f5cecf839d6e0528274d871eb69cc5f9"
-    },
-    "public/downloads/sign-faces/UT-IS13-1b-48x30.dwg": {
-      "before": null,
-      "after": "d7f8226a9c22c369a71bd22fc9df4058dd29170f610eee1934cad23bb00c07b5"
-    },
-    "public/downloads/sign-faces/CA-R26K-12x18.dwg": {
-      "before": null,
-      "after": "378c506dbc20ccc40161da9e547183c0a25c73524416edc89da761ebfca089e6"
-    },
-    "public/downloads/sign-faces/CA-R26L-12x18.dwg": {
-      "before": null,
-      "after": "8cb5f79590b673540b346d24d25bacdde424dcbd2a739911f5f84f11c4f9f4ce"
-    },
-    "public/downloads/sign-faces/CA-R30C-12x18.dwg": {
-      "before": null,
-      "after": "e7823f7500715b2e2b269d9391c2eaae0d79b7638cd5f88cd38a4ac36b08c642"
-    },
-    "public/downloads/sign-faces/CA-R30D-18x30.dwg": {
-      "before": null,
-      "after": "d3bf71c0df8c1bc585565110a29f8f759d4ae16297fed9acd7c689cc9db22125"
-    },
-    "public/downloads/sign-faces/CA-R30E-12x18.dwg": {
-      "before": null,
-      "after": "bd871351f898489e6efe80db6fe1b284ce2e4b5f754ddd66c58da42224bc6f05"
-    },
-    "public/downloads/sign-faces/CA-R30F-12x18.dwg": {
-      "before": null,
-      "after": "dab306e2b2ae36a57abdab5a15f3bb5d1a0f7232e47b2cbd20a04771c811d1cf"
-    },
-    "public/downloads/sign-faces/FL-FTP-037-25-36x12.dwg": {
-      "before": null,
-      "after": "c0777cdf75c53903afb9cde219fd1ab3a4e9757e52351447339caa5ffcf8d83f"
-    },
-    "public/downloads/sign-faces/FL-FTP-205-25-42x12.dwg": {
-      "before": null,
-      "after": "b0d6e3905ac68a55b6873510cac5389811c2adeffaf3ae7254122f399bbc5cbc"
-    },
-    "public/downloads/sign-faces/FL-FTP-204-25-24x12.dwg": {
-      "before": null,
-      "after": "dc90cf0101514a8f217da0d431360f77bd5da2b2f0d12f4bc99d8eb5fc679c10"
-    },
-    "public/downloads/sign-faces/CA-sheet.dwg": {
-      "before": null,
-      "after": "5ca5c8f591d7d93126c3071691f022a0903f5b6939421eb13380738c54ef0a80"
-    },
-    "public/downloads/sign-faces/FL-sheet.dwg": {
-      "before": null,
-      "after": "34c44d6744956f545d9e8628aa2b9972561fbcd8311b85196c41f9073cddfecb"
-    },
-    "public/downloads/sign-faces/ID-sheet.dwg": {
-      "before": null,
-      "after": "898d1afe6e0ab0f76ed4f2100d316f85bb04bcb87679dfc0f6a0b60281d8644c"
-    },
-    "public/downloads/sign-faces/OR-sheet.dwg": {
-      "before": null,
-      "after": "394fd957cac444580a8a2d9eb464bbe666ca2c8d5a22fdc4d9bd9ca7de4d667a"
-    },
-    "public/downloads/sign-faces/UT-sheet.dwg": {
-      "before": null,
-      "after": "c2108d5fa1d589fda42161e3770556cd45b4070ef70a0b6f0a4c6d49cd454d31"
-    },
-    "public/agency/finder.js": {
-      "before": "9eb016c3f63ba917eca2db2df6eb6035290028b97ef0825ff16ff072cf137813",
-      "after": "371a36f59d0ddb062b91b7ccc5ce99aed6551f895da54a70d48191c9b7170db0"
-    },
-    "public/agency/index.html": {
-      "before": "6502914efb545bace7470b5403a9c9863c35c913cc1297f7d987281373925206",
-      "after": "123179f9c8b3054523ce661e727e45c1a40a0d07f53c59cfb5bcb0647789ff0b"
-    },
-    "public/engineering/index.html": {
-      "before": "7d240b2437477716fac1d9438288eab928d9912a6c7d664b22a3d4efc7710ce8",
-      "after": "432caa0c98b77def248d7ac229d0021fc9439a7b49a780df5e929860b43f702e"
+      "after": "d9426a08c622b7c8b41ef7eac55cae1e832af7e88486e809500623ed9da3742b"
     },
     "data/reference/targeted-release.json": {
-      "before": "685789a2a032e6852edc9e17a3a62d24e6f1f3f973cb569104f2c2c38f8d2b00",
+      "before": "22127bf4a0b047678dd834ccb73a05c20174e704df20863331fecd15375098c5",
       "after": "$manifest"
     },
-    "data/phase123/acceptance.json": {
-      "before": "4b9892f6fa5ae0eae933a9ac99a7b72f8c2702ee6556c72b27172803b30103c3",
-      "after": "9648a634c9628467b8871ea4093ad9d854cbb322d99a9ff08b2e1c918f0ec3fb"
-    },
-    "pipeline/test_ladot_type_b.mjs": {
-      "before": "25bfbb0cde45d005444c9c7075e544fd6c8fc39d8357958850c5be4519c8c3f2",
-      "after": "3be7515c0ae278a93408f1adbd2049ccfe7b5f767b270966849e2aecb16a06cb"
-    },
-    "pipeline/test_sign_editor.mjs": {
-      "before": "b8b41161366924d1e6d7c51f7f76e67ba69a3efe8545bc30086d4ba6f9e8f72a",
-      "after": "4754f99bfd784d1ab5a8970e8baa863c2948b6e7f73535b2c457ca1250ea5232"
-    },
-    "pipeline/editor_fonts.py": {
-      "before": null,
-      "after": "a33e8baa2977404211f9ea9d9ac816c8314e24b8599af434499f5901fe4cdb31"
+    "pipeline/CAD-BLOCKS.md": {
+      "before": "8a59c70ccb3434d711875154163214150fc8dccf3acc02cdb0771a8eca491f28",
+      "after": "57dbd7b348efb482e8c56f8519839a200f0e437210731eb980cff62a6cbb345a"
     },
     "pipeline/issued_words.py": {
+      "before": "60d8a2c3069bc0950d01d1161756f721e6017c4718e6fc604443a2104ce7b974",
+      "after": "8e265465023a9f2bf092bd5dbedbdc6a5f807aa55a902433cba24a65cd2cb7f1"
+    },
+    "pipeline/issuer_masters.py": {
       "before": null,
-      "after": "60d8a2c3069bc0950d01d1161756f721e6017c4718e6fc604443a2104ce7b974"
+      "after": "d7c376a4df3bec2516747f836ec99228f9239de265ea991dd9685adee3cbcccc"
     },
-    "pipeline/CAD-BLOCKS.md": {
-      "before": "f4ef64fcf1df8a6a0c90e5035921e7d4b680cf4dac11ba0e6341573d6ce6fe10",
-      "after": "8a59c70ccb3434d711875154163214150fc8dccf3acc02cdb0771a8eca491f28"
-    },
-    "pipeline/pr_checks.py": {
-      "before": "dae913d407bb708458717fcace43a4d68ee7d1f099aa7f1fcf32ce9b5ba04134",
-      "after": "d6160e06607e745ab9afc2ee4737e3ebaf8482f9d6788e73cb62cf04da87327d"
-    },
-    "pipeline/test_sign_fonts.py": {
+    "pipeline/issuer_panels.py": {
       "before": null,
-      "after": "ea0a6ff6e7cb016d20d44ae701fcaf6fbaa05fc75ece91ad9afc74f31136208b"
-    },
-    "pipeline/test_sign_project.mjs": {
-      "before": "8bfe45b6a1a318093bf52f07a56e892e91637e67f43b0d883cb96624439ef656",
-      "after": "a805173465242bfc512be52d45b82d46cf85d9403524415c7030afe6ed0e256e"
+      "after": "24a2e009e262022f52e65cc7e625b0a6585856e338e4a45ccd4381087f2dab24"
     },
     "pipeline/test_library_shell.mjs": {
-      "before": "9cef0b8388b459b34aca8e7fcb1b41b0d78e131e3472de93649245b987b7c841",
-      "after": "bc49c5303e6c3291305052235fb73b8bd9df28fca427da4a0a9c8bd53f742058"
-    },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "1286ecece3c2d09a09196115759679d855f7f9a7578536d79dd8a180c40c833a",
-      "after": "283b5bd46da546c3f1224b5f80898f6eaf9b24c81a34be525b5e0acb5415f694"
+      "before": "bc49c5303e6c3291305052235fb73b8bd9df28fca427da4a0a9c8bd53f742058",
+      "after": "5f2108016748357281e15a26e8ff5db1b5a0f58cd51e1da0c3a7a83b78d28184"
     },
     "pipeline/test_sign_face_release.py": {
-      "before": "d2a7eae523b4da3adbfec2d404595d96cc364e67874dc6a0e321df0aa6a3c543",
-      "after": "54181e2a230323fab86e2987b4a38a4664f9944764b3e65aa6264f96df43788d"
+      "before": "54181e2a230323fab86e2987b4a38a4664f9944764b3e65aa6264f96df43788d",
+      "after": "b99f3128c978702df185716a963f36fd3e9ed725f0ec0c2cf56b864c6a91ff77"
     },
-    "pipeline/fixtures/engineering-review.html": {
+    "pipeline/test_sign_fonts.py": {
+      "before": "ea0a6ff6e7cb016d20d44ae701fcaf6fbaa05fc75ece91ad9afc74f31136208b",
+      "after": "3c94d135ad2fd395f3f85b92c1b459d0f5a19795949a25b3a69321f4cd7c2aa3"
+    },
+    "public/agency/index.html": {
+      "before": "123179f9c8b3054523ce661e727e45c1a40a0d07f53c59cfb5bcb0647789ff0b",
+      "after": "e1c6216fced1e6ac04adf0dd4bc851cc3f09e04316ebe70967b0df7cc54d5ef2"
+    },
+    "public/downloads/sign-faces/AZ-W2-4-18x18.dwg": {
       "before": null,
-      "after": "d1a5b96cc5cd0c3c1c5bac98e278b5612e2451f67f205a8a9e8c018b5605d96d"
+      "after": "71233598faae1cb8ba104f52d4b99d7ebb2ebbf6bd5229d68c1e102cdbd76db2"
     },
-    "pipeline/sign_issued.py": {
+    "public/downloads/sign-faces/AZ-sheet.dwg": {
+      "before": "591ac4809a4524270e423f2753eca8883cf0a11becd8a9a14f30ff7d1d92618c",
+      "after": "8c93289c5d8972564f0098fe9d60e12aa3fda61356a57891ef53afe3e248c183"
+    },
+    "public/downloads/sign-faces/CA-sheet.dwg": {
+      "before": "5ca5c8f591d7d93126c3071691f022a0903f5b6939421eb13380738c54ef0a80",
+      "after": "2ab5a0e319cae15d884c3942b13595adbfa7560a8bf6dffcc32d3a08bdb13aa5"
+    },
+    "public/downloads/sign-faces/CO-sheet.dwg": {
+      "before": "b207172c7d18b0f54300a9d3c97dbfd41a7a48a2bf6a264e1821e13116ff64ab",
+      "after": "183cf2d25c55efe8b3c1c0f317c4c5f53dd10318dd6511a552dabf4c324a1bac"
+    },
+    "public/downloads/sign-faces/DC-sheet.dwg": {
+      "before": "28cad8dbc156dbc98029acdfb5f9d03225dacc9182b8e08bce99ff920953a551",
+      "after": "d46f76704d511934d3a86b547feba80af01f45306038709c6a3cc3a37b6e76ef"
+    },
+    "public/downloads/sign-faces/FL-sheet.dwg": {
+      "before": "34c44d6744956f545d9e8628aa2b9972561fbcd8311b85196c41f9073cddfecb",
+      "after": "2ffe992905e4a45f7000178c1bc7eff5b13e3e86631eb66afe5e0500d37bfb40"
+    },
+    "public/downloads/sign-faces/ID-W8-701-30x30.dwg": {
       "before": null,
-      "after": "004bf658ea17253fe224b749ac6d259034c2c4532b82ca9bc58b8f09a58e2315"
+      "after": "8e9e217522a4eeb44838d7777d6a0477743181c9492750514217bd9b8b1be724"
     },
-    "pipeline/shared_sign_sheets.py": {
+    "public/downloads/sign-faces/ID-W8-701-36x36.dwg": {
       "before": null,
-      "after": "439131668212df63d6e8b99dd455dfcd2b33d3c8310f9cede06de9e2437509c5"
+      "after": "bed9b8b36cbe303c57096de20385cc9d90e8f6962bf0e3c46525e0e4394e15a2"
     },
-    "pipeline/el_prado_review.py": {
-      "before": "e806597362b1adb4994529b8df25c4057a8e08a12554cbdcd33dca0697249014",
-      "after": "d86f598dca674f721d83127c6aadf1beb314b629e556b0118e35218c58034a62"
+    "public/downloads/sign-faces/ID-W8-701-48x48.dwg": {
+      "before": null,
+      "after": "158dc51610e07644f7d50e3ca26e43d98330458693722d83b2de27dbb411b9ad"
     },
-    "pipeline/fdot_review.py": {
-      "before": "5c84656eab3aebefbba5934a1302bb7586bd5e7c3b3bc38e2df26379ab7eb06e",
-      "after": "201a432c75864fe9922a7eb128ae4341deaa674c6bd83634f23eab0658701397"
+    "public/downloads/sign-faces/ID-W8-702-30x30.dwg": {
+      "before": null,
+      "after": "1ae0c95fceadeffd52791759a4b45e056425df5d1afbcc3c404c2a4e326db1a2"
+    },
+    "public/downloads/sign-faces/ID-W8-702-36x36.dwg": {
+      "before": null,
+      "after": "65407af01f9cfe4bae8b239f7050893d0d442d6cd7673130d1c019632a5514e4"
+    },
+    "public/downloads/sign-faces/ID-W8-702-48x48.dwg": {
+      "before": null,
+      "after": "015aae9f3158c866c6b0de0d134dfd774598f631988acef13e18d403f6c643bb"
+    },
+    "public/downloads/sign-faces/ID-sheet.dwg": {
+      "before": "898d1afe6e0ab0f76ed4f2100d316f85bb04bcb87679dfc0f6a0b60281d8644c",
+      "after": "4167632a58dde0ebaa59f6a44aab6c2f1c1927b1d332297b20e8f5c136963c44"
+    },
+    "public/downloads/sign-faces/OR-sheet.dwg": {
+      "before": "394fd957cac444580a8a2d9eb464bbe666ca2c8d5a22fdc4d9bd9ca7de4d667a",
+      "after": "00a980dd923271c283cb90a642afc1feefd43bdbc2e148223dd2c7458df08cc8"
+    },
+    "public/downloads/sign-faces/SDS-Issuer-fonts.zip": {
+      "before": "0d6c408d60cc7a20f921ba898cb9ea01603341d1ea7ff74e3ce0a2b07aa52d3d",
+      "after": "879bc11b5c8073b0ecd414c6889b55a0d8060c24c44a481d9bf5188e7c222ae1"
+    },
+    "public/downloads/sign-faces/TX-W2-4-18x18.dwg": {
+      "before": null,
+      "after": "3a170e6c00491fcf6322281a3a8fa1ed71a8d33ec8612c5e48ca9de0d8b8f89d"
+    },
+    "public/downloads/sign-faces/TX-sheet.dwg": {
+      "before": "d4d0bf01a18f878f3b4d46c3bf0451201a3ef785b20b1f03dc2375438e853716",
+      "after": "c0522497a282e15aba58f1d4c98bbd6e40da52811c495712fa516508cb11762d"
+    },
+    "public/downloads/sign-faces/UT-sheet.dwg": {
+      "before": "c2108d5fa1d589fda42161e3770556cd45b4070ef70a0b6f0a4c6d49cd454d31",
+      "after": "1180ace917e36ddf0c9cf59ebdfa3914d1ea94fbef29392e94eadec5040b7adc"
+    },
+    "public/downloads/sign-faces/WA-W2-601-36x36.dwg": {
+      "before": null,
+      "after": "b708d6f9e7a02087d8705fd67e27a9cc6be2218881dbae757b8e8193f339357f"
+    },
+    "public/downloads/sign-faces/WA-W2-601-48x48.dwg": {
+      "before": null,
+      "after": "3bb05121c90325df4190a01c9d2d5f7230f968899858e4ba44190bd36e9b2aa6"
+    },
+    "public/downloads/sign-faces/WA-sheet.dwg": {
+      "before": "575ce0f9a900e06ba1979e7f44d8a7d88ed5b80e9e0e4d5106fa5f9c7b7e5aea",
+      "after": "8c4d50d2587de16fea4f1a387f0ed2a66f8fd2144be00add88b8b835da812df0"
+    },
+    "public/downloads/sign-faces/manifest.json": {
+      "before": "abd94bd8da911cd844e3fed7b96a5002e5a6724a8debfc30d329cd571bb74875",
+      "after": "7127839843cac4b4caa8517683ad77df72c24e1ead6cb4451b46ab47ac5c5dca"
+    },
+    "public/downloads/sign-faces/sign-faces.zip": {
+      "before": "187efc3e27f60517d93165aeeebc6113eb9ee15941df3437518d3e8ac3d3426f",
+      "after": "671f28e2a51468b17a2b23cb4a7aaaa236fbae1c34a0adcf677995453d31269c"
+    },
+    "public/downloads/sign-fonts/SDS-SHS-fonts.zip": {
+      "before": "2bf0683c8ee3edf7eb89d7c6574f71c4a345be79017beca835b43168de822e8b",
+      "after": "4d16e0fbcb8abd5c71c9dee224acc6c3d9cd28ce6ecd40c1eab22cbf6eba9b1f"
+    },
+    "public/downloads/sign-fonts/metrics.json": {
+      "before": "5fb22906a0e343f3f77333b0851139afbcc6aa09c9e795773ba49f99a7778b8c",
+      "after": "16fb514626b6f48d2ae26b95c007cf1c6e4ad2e398ad77c3db95c72573979ead"
+    },
+    "public/engineering/index.html": {
+      "before": "432caa0c98b77def248d7ac229d0021fc9439a7b49a780df5e929860b43f702e",
+      "after": "5c55b3b86f5e43fcc5509e11d88352b6db3a7e2d73e27d58562378387835c2fe"
+    },
+    "public/js/issuer-drawings.js": {
+      "before": "7f7f723c46158110af922d7697a6eae32471c629de8b57b6add8f1ec6cc9070e",
+      "after": "fa9b86565073212080ddb4d73480f7388f766d574349f0545353fc378c1c9b1e"
+    },
+    "public/js/library.js": {
+      "before": "bd88a1f4a3ac3475719a79ffa4cc77bb834a9bd0a038dffaf9845e6e1f0222f9",
+      "after": "1a6d42f4d4ed9b5fa236f6fe2cd3865954533022b0c395ec0a34ac2cfaa8970d"
+    },
+    "public/js/sign-faces.json": {
+      "before": "0cfa756ffe7c0f15bba1b43d8cfd4ee008d60ef570e47a074ec12b85f60318b8",
+      "after": "21a59560ce1085d988d1c8f7e60c7e951360599ed79a6a3486b932d888174adb"
     }
   },
-  "checksum": "71402111ab1ffdeac1464287f33d66df4bab21d0e1bad8a0fc2269f6efb3c115"
+  "checksum": "d38d91419dd60a7923247b9cf112c47d74aff1867a844a1f0cf2ee2f969223dd"
 }

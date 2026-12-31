@@ -876,22 +876,59 @@
       },
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
-        "individual": 564,
+        "individual": 574,
         "sheets": 11,
         "nativeVerified": false,
-        "scope": "522 federal SHS files. 42 additional drawings across AZ, OR, CA, ID, FL and UT. TX, WA, DC, CO and one rotated AZ binding use shared files. Colorado is limited to linked SHS warnings. No state exception is inferred. Native insert, save, reopen, overlay, catalog and adoption reconciliation remain open.",
+        "scope": "522 FHWA drawings and 52 additional issuer panels. Jurisdiction sheets include shared SHS designs. The register does not certify full state coverage, sign placement or native acceptance.",
         "readers": [
           "ACadSharp 3.8.67",
           "LibreDWG to DXF with ezdxf"
         ],
         "entities": {
-          "HATCH": 8048,
-          "LWPOLYLINE": 10785,
-          "MTEXT": 115
+          "HATCH": 17050,
+          "LWPOLYLINE": 22676,
+          "MTEXT": 172
         },
         "test": "pipeline/test_sign_face_release.py",
-        "bindings": 615,
-        "aliases": 51
+        "bindings": 1993,
+        "aliases": 1419,
+        "placements": {
+          "AZ": 48,
+          "TX": 140,
+          "WA": 22,
+          "FHWA": 522,
+          "CA": 298,
+          "FL": 298,
+          "ID": 273,
+          "OR": 227,
+          "UT": 18,
+          "CO": 16,
+          "DC": 130
+        },
+        "remaining": "Reconcile all issuer exceptions, adoptions, supersessions, size tables and artwork. Native insertion, font resolution, plots and measured overlays remain open.",
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "host": "ODA Drawings Explorer 27.12.0.0",
+          "files": 585,
+          "saved": 585,
+          "reopened": 585,
+          "unchangedOrderedGraphics": 585,
+          "fontFiles": 75,
+          "insertAccepted": 0,
+          "plottedOverlayAccepted": 0,
+          "issues": "Insertion terminated the host on test files. The test printer returned empty PDF pages. Retain all downloads and retry with a working native plot and insertion host.",
+          "fontRecheck": "20 individual drawings and five sheets reopened after correcting fixed-word cap metrics. CAD host selection, plot dimensions and full font review remain open."
+        },
+        "inspection": {
+          "placementsCompared": 1992,
+          "pointsCompared": 5052792,
+          "maxDeltaIn": 1.137e-13,
+          "cartRecords": 1993,
+          "uniquePaletteTools": 574,
+          "unmatchedPackageFiles": 0,
+          "catalogRowsScreened": 5481,
+          "manualReview": "Open. Text-layer indexing and source alignment do not establish completeness."
+        }
       },
       "editorLettering": {
         "files": "/downloads/sign-fonts/SDS-SHS-fonts.zip",
