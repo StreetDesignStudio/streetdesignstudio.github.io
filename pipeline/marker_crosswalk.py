@@ -50,7 +50,10 @@ def federal_source(pdf, appendix):
 
 
 def texas_source(sheet, page):
-    words = ' '.join(sheet.get_text().split())
+    texas_terms(' '.join(sheet.get_text().split()), page)
+
+
+def texas_terms(words, page):
     for code, (number, pdf, w, h, radius, angle, color, spots, diameter, gap) in TEXAS.items():
         if pdf != page:
             continue

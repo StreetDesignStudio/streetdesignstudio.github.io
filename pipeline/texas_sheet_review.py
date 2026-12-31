@@ -6,7 +6,6 @@ import re
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-import pymupdf
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +43,7 @@ def observe(tx, n, raw):
     for parent in tx['continuations']:
         notes.append(expected[parent][0][:-1] + ' | Sheet 2 of 2')
     rows = []
+    import pymupdf
     with pymupdf.open(stream=raw, filetype='pdf') as doc:
         for i, page in enumerate(doc, 1):
             text = ' '.join(page.get_text().split())

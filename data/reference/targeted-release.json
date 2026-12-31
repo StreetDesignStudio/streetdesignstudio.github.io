@@ -50,6 +50,10 @@
       "before": null,
       "after": "09823422e5ad5ee13530a7d2e83e206a37aa8d03089b087f7407c63615aa8fd2"
     },
+    "data/phase123/tx-marker-measurements.json": {
+      "before": null,
+      "after": "00b1a4564ee5fe8de47faca8e7bbad764b021ef468e36bb67dc22d59b9f1a4f9"
+    },
     "data/phase123/tx-page-observations.json": {
       "before": null,
       "after": "ed72248599c74bb21fa112981c8d9f2e06feefb3a0689790f83a38ab8cb952fd"
@@ -65,6 +69,14 @@
     "pipeline/ladot_drawings.py": {
       "before": "6f3eb1d2558f1e6d60722a548ad98ec47e2ef0ae6490998806f8397cb6463baa",
       "after": "1c7e26dc7686b0c4d316f31788c4c20258cd27f32fe89f6e21cfc134bc6f4b43"
+    },
+    "pipeline/marker_crosswalk.py": {
+      "before": "581572a991c3da75bc987acc1b16b9b5ed99b434c3a870262cfb2327dfb5aa2c",
+      "after": "f7459ab42fe8213b3807eddc78f651772f5344866ed41e3790c0ca0194dfafbd"
+    },
+    "pipeline/marker_review.py": {
+      "before": "90f8338b0a32d98baf9b53b232f8567e7fbfe749b6716e2fc4a86c45ff20a8a2",
+      "after": "9444dd303414cd0fcb6f1bc6a8d3e69719f3109215a0f1cf1bf0df2570272f86"
     },
     "pipeline/pr_checks.py": {
       "before": "d6160e06607e745ab9afc2ee4737e3ebaf8482f9d6788e73cb62cf04da87327d",
@@ -88,11 +100,11 @@
     },
     "pipeline/test_texas_sheet_review.py": {
       "before": null,
-      "after": "b120946da1f0f715ea91a3fa08cba7ecbe42f1d458409e817fc9ef811e6922ef"
+      "after": "b607d2f274963f8c1c94bffd51724ed9267099ad64aeb33d7a7234e12ba264ba"
     },
     "pipeline/texas_sheet_review.py": {
       "before": "c00045c7fff6eb71d06594b1f7bf243a82e0da4e3dbc5253924bea5a1028fcff",
-      "after": "6bc6b99e5cf8ce53452d85313410f43358b7adf77efc94ca8e7309fec2b79fe2"
+      "after": "a6d12e11c952fa77b2f364d22b5dda810685a90fe55ef8c30e3fdf42561208f3"
     },
     "public/agency/index.html": {
       "before": "d3a003e47458473c5ebd6733f4621ff1414195be7a39654d6489246863f0bf34",
@@ -155,5 +167,5 @@
       "after": "0b6d521bbab4f29a56e26cbd9b95f16517d0458b33e00c23dea5c08f67b896f8"
     }
   },
-  "checksum": "a43107b3a6eff9f71cc45e04f3768c9a5c604667cd78f5d60145fa583dd2d516"
+  "checksum": "8047d3974890d595a336c20ff6a76a13c643c6f65b0d0d1eb3d09e46a0d97dec"
 }
