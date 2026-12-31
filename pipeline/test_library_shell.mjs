@@ -655,6 +655,16 @@ try{
   }
   assert.equal(await rack.locator('a[download="CO-sheet.dwg"]').count(),1);
   assert.equal(await rack.getByText('16-file sheet',{exact:true}).count(),1);
+  const kit=rack.locator('.sf-kit');
+  await kit.locator('summary').click();
+  const assets=JSON.parse(readFileSync('public/downloads/sign-kit/manifest.json','utf8'));
+  assert.equal(assets.length,5);
+  for(const asset of assets){
+    assert.ok(asset.url.includes('--sha256-'+asset.sha256));
+    assert.equal(await kit.locator('a[href="'+asset.url+'"]').count(),1);
+  }
+  assert.equal(await kit.locator('a[href$=".pdf"]').count(),1);
+  await kit.locator('summary').click();
   assert.equal(await rack.locator('a[href="/downloads/sign-fonts/SDS-ODA-fonts.zip"]').count(),1);
   assert.equal(await rack.getByText('Sheet fonts ↓',{exact:true}).getAttribute('download'),'SDS-Issuer-fonts.zip');
   await page.goto('https://sds.test/signs/cad/?area=DC&source=R1-1');

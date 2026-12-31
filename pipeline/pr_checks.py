@@ -56,7 +56,7 @@ STATIC = [
         'crop_oregon_mutcd_figures', 'test_state_mutcd', 'state_parity'))],
 ]
 # One at a time: these drive Chrome and have page timeouts.
-BROWSER = [['node', f'pipeline/test_{name}.mjs'] for name in ('lisp_kits', 'sign_editor', 'sign_project', 'west', 'library_shell', 'state_mutcd_browser')]
+BROWSER = [['node', f'pipeline/test_{name}.mjs'] for name in ('lisp_kits', 'sign_editor', 'sign_project', 'west', 'library_shell', 'pdf_preview', 'state_mutcd_browser')]
 
 
 def run(command):

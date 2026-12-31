@@ -130,9 +130,13 @@ with TemporaryDirectory() as temp:
         assert 'Planted PDF request failure' in sheet_pdf.get_attribute('title')
         assert menu.get_dom_attribute('open') is not None and sheet_pdf.is_enabled()
         assert browser.execute_script('return window.sheetDownloads')==[]
-        # One deliberate retry must generate exactly one PDF, with completion feedback.
+        # Retry opens a preview. Only the next explicit download may save a file.
         sheet_pdf.click()
+        wait.until(lambda d:d.find_elements(By.CSS_SELECTOR,'dialog[data-sds-reader] canvas'))
+        assert browser.execute_script('return window.sheetDownloads')==[]
+        browser.execute_script("document.querySelector('dialog[data-sds-reader] .pv-save').click()")
         downloads=wait.until(lambda d:d.execute_script('return window.sheetDownloads'))
+        browser.find_element(By.CSS_SELECTOR,'dialog[data-sds-reader] button[autofocus]').click()
         assert len(downloads)==1 and downloads[0].endswith('_MPP_531_S_481_0_SHEET_1.pdf'),downloads
         wait.until(lambda d:sheet_pdf.text=='PDF ready')
         assert menu.get_dom_attribute('open') is not None

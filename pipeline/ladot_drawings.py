@@ -274,7 +274,7 @@ def manual_index(key,doc,groups,edition,reader):
             f'<input type="search" aria-label="Filter drawings" placeholder="Drawing number or title" hidden>'
             f'<p class="drawing-count" role="status">{len(groups)} drawings</p><ul>{rows}</ul><button type="button" data-expand-drawings hidden>Show all {len(groups)} drawings</button></section>'
             f'<div class="ladot-page-targets" data-pagefind-ignore>{fallback}</div><details class="ladot-manual-pages"><summary>Read {escape(doc["short"])} by page</summary>{reader}</details>'
-            f'<div class="ladot-source-links">{tables}<a href="{pdf}" download="LADOT_{key.upper()}.pdf">Download original manual PDF</a>'
+            f'<div class="ladot-source-links">{tables}<a href="{pdf}" data-pdf-preview>View original manual PDF</a>'
             f'<a href="{edition["url"]}">LADOT publisher copy</a></div>')
 
 

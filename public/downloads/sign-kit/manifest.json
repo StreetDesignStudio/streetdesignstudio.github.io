@@ -1,0 +1,32 @@
+[
+  {
+    "file": "SDS-ODA-plots.zip",
+    "sha256": "07e9b1f0305dd6ff83a662a462ae3ddcbfdb75e6b6e6567d84b963fb249d5ac5",
+    "url": "https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-ODA-plots--sha256-07e9b1f0305dd6ff83a662a462ae3ddcbfdb75e6b6e6567d84b963fb249d5ac5.zip",
+    "bytes": 19993736
+  },
+  {
+    "file": "SDS-SIGNS-609.zip",
+    "sha256": "5d1655a3d4b63c1108ad407b5cf357e96f4f799a08e963318d847db24f3ac509",
+    "url": "https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-SIGNS-609--sha256-5d1655a3d4b63c1108ad407b5cf357e96f4f799a08e963318d847db24f3ac509.zip",
+    "bytes": 84219450
+  },
+  {
+    "file": "SDS-coverage-audit-620.zip",
+    "sha256": "dcc9a9d4a77928caa7f357fb6bd647a83b5ec93f55f4bee75e087760957bbe50",
+    "url": "https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-coverage-audit-620--sha256-dcc9a9d4a77928caa7f357fb6bd647a83b5ec93f55f4bee75e087760957bbe50.zip",
+    "bytes": 6466923
+  },
+  {
+    "file": "SDS-sign-plots-620.zip",
+    "sha256": "f916b406eb71203c41901d003e6860f1e7788eed058b4cb58082d4a181c6951b",
+    "url": "https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-sign-plots-620--sha256-f916b406eb71203c41901d003e6860f1e7788eed058b4cb58082d4a181c6951b.zip",
+    "bytes": 28618679
+  },
+  {
+    "file": "SDS-signs-palette-609.zip",
+    "sha256": "09823422e5ad5ee13530a7d2e83e206a37aa8d03089b087f7407c63615aa8fd2",
+    "url": "https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-signs-palette-609--sha256-09823422e5ad5ee13530a7d2e83e206a37aa8d03089b087f7407c63615aa8fd2.zip",
+    "bytes": 21667215
+  }
+]

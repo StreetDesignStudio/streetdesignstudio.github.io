@@ -113,7 +113,11 @@
     };
     return b;
   }
-  function save(bytes,name,type){const a=create('a'),url=URL.createObjectURL(new Blob([bytes],{type}));a.href=url;a.download=safe(name)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+  function save(bytes,name,type){
+    const pdf=new Blob([bytes],{type}),file=safe(name)+'.pdf';
+    if(window.SDSPreviewPDF)return window.SDSPreviewPDF(pdf,file);
+    return import('/js/document-preview.mjs?v=a595e98e5232').then(viewer=>viewer.openPDF(pdf,file));
+  }
   const library=()=>import(base+'/vendor/pdf-lib.esm.min.js');
   async function picture(src){
     const im=new Image();im.src=src;await im.decode();
