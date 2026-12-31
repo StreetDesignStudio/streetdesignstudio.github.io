@@ -166,7 +166,11 @@ try{
   assert.equal(await page.locator('[data-case=CA05]').count(),0);
   await page.goto('https://sds.test/guides/?west=1&state=OR&agency=ODOT');
   const compare=page.getByText('Compare references across 10 jurisdictions',{exact:true});
-  if(await compare.count())await compare.click();
+  assert(await compare.isVisible());
+  assert(await page.locator('#pj-state').isVisible(),'all ten choices appear before expanding a legacy panel');
+  await compare.click();
+  assert(!await page.locator('#pj-state').isVisible());
+  await compare.click();
   assert.equal(await page.inputValue('#pj-state'),'OR');
   await page.selectOption('#pj-state','TX');
   await page.waitForURL(url=>url.searchParams.get('area')==='TX'&&!['agency','west','state'].some(k=>url.searchParams.has(k)));
@@ -623,6 +627,15 @@ try{
     return [pack.length,urls.size,pack.find(e=>e.line.code==='OM2-2aH').rotation,rejected];
   });
   assert.deepEqual(resolved,[7,2,90,true]);
+  await page.goto('https://sds.test/signs/cad/?area=WA&source=W3-401');
+  await rack.locator('article').first().waitFor();
+  assert.match(await rack.locator('article .sf-links').innerText(),/letter touching the border/);
+  assert.equal(await rack.locator('.sf-primary').getAttribute('download'),'WA-W3-401-36x36.dwg');
+  await rack.locator('article select').selectOption('1');
+  assert.doesNotMatch(await rack.locator('article .sf-links').innerText(),/letter touching the border/);
+  assert.equal(await rack.locator('.sf-primary').getAttribute('download'),'WA-W3-401-48x48.dwg');
+  assert.equal(await rack.locator('a[download="WA-sheet.dwg"]').count(),1);
+  assert.equal(await rack.getByText('22-file sheet',{exact:true}).count(),1);
   await page.goto('https://sds.test/signs/cad/?area=DC&source=R1-1');
   await rack.locator('article').first().waitFor();
   assert.match(await rack.innerText(),/DDOT manual/);
@@ -848,7 +861,9 @@ try{
   await searchButton.hover();
   await page.waitForFunction(color=>getComputedStyle(document.querySelector('#library-home form button')).backgroundColor!==color,buttonColor);
   const shortcuts=home.locator('.lib-states details > summary');
-  assert.equal(await shortcuts.innerText(),'West Coast agency shortcuts');
+  assert.equal(await shortcuts.innerText(),'Agency shortcuts');
+  assert.equal(await home.locator('.lib-states details p').count(),10);
+  assert.equal(await home.locator('.lib-refs a[href^="/states/"]').count(),10);
   await shortcuts.press('Enter');
   assert(await home.getByRole('link',{name:'Washington County',exact:true}).isVisible());
   assert.equal(await home.getByRole('link',{name:'Washington County',exact:true}).getAttribute('href'),'/states/oregon/washington-county/');
@@ -866,6 +881,34 @@ try{
   assert(!/BlockLab|verif|native|pipeline|archive|provenance|QA\b/i.test(text),text.match(/BlockLab|verif|native|pipeline|archive|provenance|QA\b/i)?.[0]);
   await page.goto('https://sds.test/signs/r1-1/');
   assert.equal(await page.getByText('Size unverified').count(),0);
+  assert.equal(await page.locator('.sds-areas a').count(),10);
+  const areas=['AZ','CA','CO','DC','FL','ID','OR','TX','UT','WA'];
+  for(const route of ['states','transit','regions','guides','cad','details','topics','markings','search']){
+    await page.goto('https://sds.test/'+route+'/');
+    assert.deepEqual(await page.locator('.area-index [data-jurisdiction]').evaluateAll(el=>el.map(n=>n.dataset.jurisdiction)),areas,route);
+  }
+  const landings=await page.locator('.area-title').evaluateAll(nodes=>nodes.map(a=>a.pathname));
+  for(const [index,route] of landings.entries()){
+    const code=areas[index];
+    if(!['CA','WA','OR'].includes(code))assert(readFileSync('public'+route+'index.html','utf8').includes('/js/library.js?v='));
+    await page.goto('https://sds.test'+route);
+    assert.equal(await page.locator('#pj-state').inputValue(),code,route);
+    const row=page.locator('.area-index section');
+    assert.equal(await row.count(),1);
+    assert.equal(await row.getAttribute('data-jurisdiction'),code);
+    assert.equal(await row.locator('a[download]').getAttribute('href'),'/downloads/sign-faces/'+code+'-sheet.dwg');
+    assert.equal(await row.locator('details').count(),9);
+    assert.equal(await page.locator('#pj-areas a').count(),10);
+    assert((await page.locator('#pj-areas a').first().getAttribute('href')).startsWith('/states/arizona/'));
+  }
+  await page.fill('#pj-find','W3-401');
+  await page.locator('#sign-faces article').first().waitFor();
+  assert.equal(await page.locator('#sign-faces .sf-primary').first().getAttribute('download'),'WA-W3-401-36x36.dwg');
+  await page.fill('#pj-find','chapter 468-95');
+  assert.match(await page.locator('.area-index').innerText(),/chapter 468-95/);
+  await page.locator('#pj-areas a').first().click();
+  await page.waitForURL('**/states/arizona/**');
+  assert.equal(await page.inputValue('#pj-state'),'AZ');
   // Layout holds from a phone to a 32 inch monitor.
   for(const [width,height] of [[320,568],[390,844],[768,900],[1024,768],[1440,900],[1920,1080],[2560,1440],[3840,2160]]){
     await page.setViewportSize({width,height});
@@ -932,7 +975,7 @@ try{
   let regressionCases=false;
   await project.route('**/*',route=>{
     const u=new URL(route.request().url());
-    if(u.origin!=='https://sds.test')return route.abort();
+    if(!['https://sds.test','http://127.0.0.1'].includes(u.origin))return route.abort();
     const file=['/agency/','/engineering/'].includes(u.pathname)?u.pathname+'index.html':u.pathname;
     if(!/^\/(engineering|agency|vendor|js|cad-codec|cad-legend|brand|blocklab\/fonts)\//.test(file))return route.fulfill({status:404,body:''});
     try{
@@ -941,6 +984,13 @@ try{
       return route.fulfill({body,contentType});
     }catch{return route.fulfill({status:404,body:''})}
   });
+  // The built plan-import check runs the original fixture on loopback, where
+  // the development branch returns before initializing the public shell.
+  regressionCases=true;
+  await project.goto('http://127.0.0.1/engineering/?check=FL04');
+  await project.locator('#detail-search').waitFor({state:'attached'});
+  assert.deepEqual(faults,[],'loopback plan importer startup');
+  regressionCases=false;
   // Exercise the actual public pages. The empty shell fixture cannot detect a missing mount.
   async function projectHeader(tab) {
     const bar=project.locator('header.header #library-bar');
@@ -1178,6 +1228,12 @@ try{
       const entry=project.locator('.df-result[data-area=FL]').filter({has:project.locator('.df-main[href*="700-102ee.pdf"][href$="#page='+page+'"]')}).first();
       await entry.waitFor();
       assert((await entry.innerText()).includes(title));
+      if(page<=21){
+        const volume=entry.locator('a[href*="rstandardplansfy2026-27.pdf"]');
+        assert((await volume.getAttribute('href')).endsWith('#page='+(681+page)));
+        assert.match(await volume.innerText(),/see correction/);
+        assert((await entry.locator('a[href*="700-102erl.pdf"]').getAttribute('href')).endsWith('#page='+(page-8)));
+      }
       assert.match(await entry.innerText(),page===22?/Deleted by the crosswalk/:/Dimensions corrected August 20, 2026/);
     }
     await input.fill('FTP-005A-25');

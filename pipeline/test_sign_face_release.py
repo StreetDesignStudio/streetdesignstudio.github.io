@@ -39,8 +39,18 @@ with zipfile.ZipFile(bundle) as z:
         y_max=struct.unpack_from('>h',tables[b'head'],42)[0]
         ascent,descent=struct.unpack_from('>HH',tables[b'OS/2'],74)
         assert ascent>=y_max and descent>=-y_min
-assert len(fonts)==74
+assert len(fonts)==154
 assert set(fonts)=={run['file'] for m in release['faces'] for run in m.get('legends',[])}
+wa=[m for m in release['faces'] if m.get('lineGapIn') and m['bindings'][0][0]=='WA']
+assert len(wa)==34 and len({m['code'] for m in wa})==17
+for m in wa:
+    assert m['size'] in {'36x36','48x48'} and m['drawingDate']=='2025-11'
+    assert m['lineGapIn']>0 and m['source'].endswith('/M55-05/SeriesW.pdf')
+    assert all(run['series'] in ('C','D') for run in m['legends'])
+    assert bool(m.get('note'))==(m['borderClearanceIn']<=0)
+assert [m['file'] for m in wa if m.get('note')]==['WA-W3-401-36x36.dwg']
+wa_sheet=next(s for s in release['sheets'] if s['area']=='WA')
+assert len(wa_sheet['placements'])==56 and 'W3-401' in wa_sheet['notice']
 identities=set()
 keys=set()
 by_name={r['file']:r for r in release['faces']}

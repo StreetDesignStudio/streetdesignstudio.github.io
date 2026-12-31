@@ -40719,6 +40719,2975 @@
         32.69848480983499
       ],
       "face": "ab143c0a5e0d99d1f7a8b9072cd72fcc1c02cb96dcc16017da9a01ff49137a5b"
+    },
+    {
+      "code": "W3-401",
+      "title": "Emergency signal ahead · Check 36-inch border",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 32,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W3-401-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W3-401",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          32,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "EMERGENCY",
+          "style": "X269B287A9E",
+          "x": 8.233017910046865,
+          "y": 21.90549770737624,
+          "height": 5.0,
+          "first": 0,
+          "kerningIn": 0.059375,
+          "file": "SDS-SHS-X269B287A9E.ttf",
+          "sha256": "c1379c9fea0c8b9039a6322def9799bc755e510ae7e13797259d5ec88f8b380c",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 32.581691394658755,
+          "measuredCapPdfPoints": 28.083333333333332
+        },
+        {
+          "value": "SIGNAL",
+          "style": "XA1585A71F4",
+          "x": 14.957595061382174,
+          "y": 29.90549770737624,
+          "height": 5.0,
+          "first": 0,
+          "kerningIn": 0.000625,
+          "file": "SDS-SHS-XA1585A71F4.ttf",
+          "sha256": "b0e0de3c23e0dc9e85ddb7b2ca23a4dc3277a34541769ee6b3a60615a2643b16",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 19.132537091988134,
+          "measuredCapPdfPoints": 28.083333333333332
+        },
+        {
+          "value": "AHEAD",
+          "style": "XC7B016B057",
+          "x": 15.784568355150721,
+          "y": 37.90549770737624,
+          "height": 5.0,
+          "first": 0,
+          "kerningIn": 0.000625,
+          "file": "SDS-SHS-XC7B016B057.ttf",
+          "sha256": "c79450ad84a581f4b6cae14e60cc45ca09ec3f2edafef190c958cee7341912ff",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 17.47859050445104,
+          "measuredCapPdfPoints": 28.083333333333332
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "36-inch W3-401 has a letter touching the border. Confirm the layout with WSDOT before use. WSDOT M 55-05 Series W, page 32. Permanent yellow. Series C, 5 in capitals. 3 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 3,
+      "measuredLayoutShiftIn": 2.8816341000000003,
+      "note": "36-inch W3-401 has a letter touching the border. Confirm the layout with WSDOT before use.",
+      "sha256": "3e3306f6c1bf669ac96e2fbc8e2eb0dfb75704d90ddd5ddea99c4c482a25ee7f",
+      "bytes": 13937,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "ac4cbc745f80c766e0aa610c021e6a8741ac50baabba93fd2aa8f79d445903cc",
+      "borderClearanceIn": -0.406
+    },
+    {
+      "code": "W3-401",
+      "title": "Emergency signal ahead · Check 36-inch border",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 32,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W3-401-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W3-401",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          32,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "EMERGENCY",
+          "style": "X15CF5ABCAC",
+          "x": 13.14946997303974,
+          "y": 28.656445729834996,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.07125,
+          "file": "SDS-SHS-X15CF5ABCAC.ttf",
+          "sha256": "c9bde041e14f618819314ca22239e1b425a6ec244b68c9634455aa35d37bc070",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 39.09802967359051,
+          "measuredCapPdfPoints": 28.083333333333332
+        },
+        {
+          "value": "SIGNAL",
+          "style": "X00E56D49FF",
+          "x": 21.21896255464212,
+          "y": 39.15644572983499,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.00075,
+          "file": "SDS-SHS-X00E56D49FF.ttf",
+          "sha256": "22f33fcb2a7257455344870c39ce78436f78f31d9e8830dc791fa60f6bfa98f7",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 22.959044510385755,
+          "measuredCapPdfPoints": 28.083333333333332
+        },
+        {
+          "value": "AHEAD",
+          "style": "X2B84483CC8",
+          "x": 22.21133050716437,
+          "y": 49.65644572983499,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.00075,
+          "file": "SDS-SHS-X2B84483CC8.ttf",
+          "sha256": "fd465dd8fda68b273bf3e88a2ae800cac36c60f31ca9168968d766ec36568ddd",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 20.974308605341246,
+          "measuredCapPdfPoints": 28.083333333333332
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 32. Permanent yellow. Series C, 6 in capitals. 4.5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 4.5,
+      "measuredLayoutShiftIn": 3.45796092,
+      "sha256": "2f42db9514962772aaeed4a039af99daca925b5aafa0dec349f2c91f384157c5",
+      "bytes": 14002,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "e14a6e4f605c1ca9e988efb2b77f57adf0660481968950c4b63972adc1142845",
+      "borderClearanceIn": 1.076
+    },
+    {
+      "code": "W3-601",
+      "title": "Draw Bridge Ahead",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 35,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W3-601-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W3-601",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          35,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "DRAW",
+          "style": "X532C3CCECD",
+          "x": 15.890304365670081,
+          "y": 18.370792067376243,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X532C3CCECD.ttf",
+          "sha256": "d346535f4f38b86351ecbf04c604cf3ebab2c6d64c086520caa2b98a183ce343",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 17.267118483412325,
+          "measuredCapPdfPoints": 35.166666666666664
+        },
+        {
+          "value": "BRIDGE",
+          "style": "X99784B9352",
+          "x": 13.00871194860847,
+          "y": 27.120792067376243,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.00075,
+          "file": "SDS-SHS-X99784B9352.ttf",
+          "sha256": "cfeeb35fccc7694b6584b7ce91a44ab14f41258717287ca5b83d20e904aac9bd",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 23.030303317535544,
+          "measuredCapPdfPoints": 35.166666666666664
+        },
+        {
+          "value": "AHEAD",
+          "style": "XB2BB609CBF",
+          "x": 14.02569773059899,
+          "y": 35.87079206737624,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.01425,
+          "file": "SDS-SHS-XB2BB609CBF.ttf",
+          "sha256": "16b49b12debbbc1dca544472bbfa3b59427f362116a669b83687a79269ac2865",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 20.996331753554504,
+          "measuredCapPdfPoints": 35.166666666666664
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 35. Permanent yellow. Series C, 6 in capitals. 2.75 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 2.75,
+      "measuredLayoutShiftIn": -0.40307154,
+      "sha256": "5fd36c4d61e14bd0c1f45f4678e67cae752e92223fed48a64d672ea340ac3ae4",
+      "bytes": 13937,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "d96d854e0efb4191b3303519f89c6ae324e8c910e4a4826166da2fb95b292764",
+      "borderClearanceIn": 1.053
+    },
+    {
+      "code": "W3-601",
+      "title": "Draw Bridge Ahead",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 35,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W3-601-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W3-601",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          35,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "DRAW",
+          "style": "XAEF889E1A7",
+          "x": 21.187072487560112,
+          "y": 24.661056089834993,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XAEF889E1A7.ttf",
+          "sha256": "00eb37e04512b3b507fbdd53787fa96b42763cacabc7d18982c138771810166a",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 23.022824644549765,
+          "measuredCapPdfPoints": 35.166666666666664
+        },
+        {
+          "value": "BRIDGE",
+          "style": "X7523BA93C5",
+          "x": 17.344949264811298,
+          "y": 36.16105608983499,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.001,
+          "file": "SDS-SHS-X7523BA93C5.ttf",
+          "sha256": "64016e8670320dcb2927ef19025346a9d15f89d991ac98401cc8ffcc3844b031",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 30.707071090047393,
+          "measuredCapPdfPoints": 35.166666666666664
+        },
+        {
+          "value": "AHEAD",
+          "style": "X8F62662AC8",
+          "x": 18.700930307465327,
+          "y": 47.66105608983499,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.019,
+          "file": "SDS-SHS-X8F62662AC8.ttf",
+          "sha256": "a00cdd3be30a34cb011df89c1e41c7e1449a7318b4b8241ff6b61832de1e40bd",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 27.995109004739337,
+          "measuredCapPdfPoints": 35.166666666666664
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 35. Permanent yellow. Series C, 8 in capitals. 3.5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 3.5,
+      "measuredLayoutShiftIn": -0.53742872,
+      "sha256": "135246f2a35d4c36ab7f75237b7617c75281258132928863f83cb3b98a276739",
+      "bytes": 13969,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "c079138a1e8725b5bcde10ffde85408b823f3416e4bafcb33eb12a99bf4d0a0e",
+      "borderClearanceIn": 1.522
+    },
+    {
+      "code": "W5-1",
+      "title": "Road Narrows",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 46,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W5-1-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W5-1",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          46,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "ROAD",
+          "style": "X32EDD7DA7F",
+          "x": 14.749218037755988,
+          "y": 19.786485387376242,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.00075,
+          "file": "SDS-SHS-X32EDD7DA7F.ttf",
+          "sha256": "7dc97e85c14e2a7cd6dbc018d830d657bea5362fd9698cc04ba3bd3cf393cdd6",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 19.54929113924051,
+          "measuredCapPdfPoints": 32.916666666666664
+        },
+        {
+          "value": "NARROWS",
+          "style": "XC77F193D8E",
+          "x": 7.0403572782623165,
+          "y": 29.286485387376242,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0915,
+          "file": "SDS-SHS-XC77F193D8E.ttf",
+          "sha256": "bb075261f6c4d11dee03865c34d57fdb86ec48ff4dde245b629d5d5562da3eb4",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 34.96701265822785,
+          "measuredCapPdfPoints": 32.916666666666664
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 46. Permanent yellow. Series D, 6 in capitals. 3.5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 3.5,
+      "measuredLayoutShiftIn": -2.98737822,
+      "sha256": "00b95e338ad8e05f6b203820844422761f7b908aa97cdb897cbf4087f161fb26",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "c229c9cb0721e5fd5c5032b155214f35b2fc89fb3d87068ada7b82d174e4ab40",
+      "borderClearanceIn": 0.77
+    },
+    {
+      "code": "W5-1",
+      "title": "Road Narrows",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 46,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W5-1-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W5-1",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          46,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "ROAD",
+          "style": "X6C9D7E04C2",
+          "x": 19.66562405034132,
+          "y": 26.715313849834995,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.001,
+          "file": "SDS-SHS-X6C9D7E04C2.ttf",
+          "sha256": "5d6e881a41bb81adfea9073c965d91663f1a877f62c7ede8b7ad4ca015fc32f3",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 26.065721518987342,
+          "measuredCapPdfPoints": 32.916666666666664
+        },
+        {
+          "value": "NARROWS",
+          "style": "XF322185046",
+          "x": 9.387143037683096,
+          "y": 38.71531384983499,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.122,
+          "file": "SDS-SHS-XF322185046.ttf",
+          "sha256": "1ef06fab41ae5febaf353338f119863b665173532b8178cff5e4250a4a56d5c0",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 46.6226835443038,
+          "measuredCapPdfPoints": 32.916666666666664
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 46. Permanent yellow. Series D, 8 in capitals. 4 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 4,
+      "measuredLayoutShiftIn": -3.98317096,
+      "sha256": "9be1671e900f5aa5e7eeb3a8f2691a70cffe75641585efa868f1a3c910f3132f",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "1023f408ca2f2eebe3157ea85fdda473900c0154af9be533ad5c0e4e151eb8f9",
+      "borderClearanceIn": 1.262
+    },
+    {
+      "code": "W5-2",
+      "title": "Narrow Bridge",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 47,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W5-2-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W5-2",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          47,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "NARROW",
+          "style": "X9F024FCD25",
+          "x": 9.233280800802284,
+          "y": 24.169095487376243,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.07575,
+          "file": "SDS-SHS-X9F024FCD25.ttf",
+          "sha256": "ff23d8a5a1e27543dfeb8879511729f9b4bd7aebb074d388feeed875380b0f88",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 30.581165613147917,
+          "measuredCapPdfPoints": 32.95833333333333
+        },
+        {
+          "value": "BRIDGE",
+          "style": "X6F6A7BE060",
+          "x": 11.616615819765622,
+          "y": 33.16909548737624,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X6F6A7BE060.ttf",
+          "sha256": "785713cb44b6371788fe2d2d0de36d285e8518b487e28813527cff8275c07894",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 25.81449557522124,
+          "measuredCapPdfPoints": 32.95833333333333
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 47. Permanent yellow. Series D, 6 in capitals. 3 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 3,
+      "measuredLayoutShiftIn": 1.1452318799999999,
+      "sha256": "05c2429d21611365fed15ba3dab3ef44947890ffe40336d18a9eac1b75d4f646",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "3e6bc807203959d247aa17f21b802bd68dcf0740ad9a8c152eef95c8202a7a6b",
+      "borderClearanceIn": 1.194
+    },
+    {
+      "code": "W5-2",
+      "title": "Narrow Bridge",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 47,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W5-2-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W5-2",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          47,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "NARROW",
+          "style": "X45764E43E7",
+          "x": 12.311041067736383,
+          "y": 32.22546064983499,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.101,
+          "file": "SDS-SHS-X45764E43E7.ttf",
+          "sha256": "1a6b3d4b82ad47169761c3ae385bc3597d34d6f2c97703d050288484b7650c62",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 40.77488748419722,
+          "measuredCapPdfPoints": 32.95833333333333
+        },
+        {
+          "value": "BRIDGE",
+          "style": "X7A0255A969",
+          "x": 15.48882109302083,
+          "y": 44.22546064983499,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X7A0255A969.ttf",
+          "sha256": "95d61578eaa064eb05d758e6bf4f840513c2b3ddf36a9666716fd90cc7375801",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 34.419327433628325,
+          "measuredCapPdfPoints": 32.95833333333333
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 47. Permanent yellow. Series D, 8 in capitals. 4 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 4,
+      "measuredLayoutShiftIn": 1.52697584,
+      "sha256": "217a9c7e45c6821e1b27251e6427ae9c307e5c8999483e6910b12c6a124e9688",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "90e4e976e9eefb62b880e09365ec3b3ce5329de27e963633daf951b637d3f4fd",
+      "borderClearanceIn": 1.592
+    },
+    {
+      "code": "W5-4",
+      "title": "Ramp Narrows",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 49,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W5-4-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W5-4",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          49,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "RAMP",
+          "style": "X9932E2B913",
+          "x": 14.354716818385416,
+          "y": 19.445445767376242,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X9932E2B913.ttf",
+          "sha256": "542db3bad7cd3cbe138b7f794f6dfb196d9d087bc8ef36736cb49f10e836d2d9",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 20.338293577981652,
+          "measuredCapPdfPoints": 36.333333333333336
+        },
+        {
+          "value": "NARROWS",
+          "style": "XF31D0D8221",
+          "x": 6.985450763339546,
+          "y": 28.69544576737624,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.165,
+          "file": "SDS-SHS-XF31D0D8221.ttf",
+          "sha256": "0dfac3690d372d2cd070cf39691b107c63f0b06a5d0631cac86e6306fb7377d8",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 35.07682568807339,
+          "measuredCapPdfPoints": 36.333333333333336
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 49. Permanent yellow. Series D, 6 in capitals. 3.25 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 3.25,
+      "measuredLayoutShiftIn": -3.45341784,
+      "sha256": "ae23c309c88895ecb95e535135d2eec71b834fb4299d47b2d7617f7ea1e0a724",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "ad452323ac77aaadf2ca1ba6be6ca5ff18ec1f8a1055aefaa822c5372075b508",
+      "borderClearanceIn": 1.149
+    },
+    {
+      "code": "W5-4",
+      "title": "Ramp Narrows",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 49,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W5-4-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W5-4",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          49,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "RAMP",
+          "style": "XBB51A789B4",
+          "x": 19.139622424513895,
+          "y": 25.968927689834995,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XBB51A789B4.ttf",
+          "sha256": "22a6f17c24a2150e129521b28cc178690cdd762d7375d840302b4bdc1b4e5bbb",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 27.1177247706422,
+          "measuredCapPdfPoints": 36.333333333333336
+        },
+        {
+          "value": "NARROWS",
+          "style": "X433A4505BA",
+          "x": 9.3139343511194,
+          "y": 38.21892768983499,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.22,
+          "file": "SDS-SHS-X433A4505BA.ttf",
+          "sha256": "4e611e1c75b7c6d035f7d97a629977309978f256a9a8c87fa705178322d8f556",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 46.76910091743119,
+          "measuredCapPdfPoints": 36.333333333333336
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 49. Permanent yellow. Series D, 8 in capitals. 4.25 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 4.25,
+      "measuredLayoutShiftIn": -4.60455712,
+      "sha256": "e7a5d46f76345b746720106448cee0dbb35cc66ee0aa4b2522d3893dc6038e86",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "c5942f2e23b4680878875d0c6a55ea98147f36546cbd0700af0a5f5ac5652002",
+      "borderClearanceIn": 1.561
+    },
+    {
+      "code": "W8-3",
+      "title": "Pavement Ends",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 68,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-3-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-3",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          68,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "PAVEMENT",
+          "style": "X03A8CA20F1",
+          "x": 7.748115355627991,
+          "y": 25.606028907376242,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.06975,
+          "file": "SDS-SHS-X03A8CA20F1.ttf",
+          "sha256": "21903e52396e93643c7bf95b95ba0efebce5fac29dcc2f6754a1495f354fdf2b",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 33.5514965034965,
+          "measuredCapPdfPoints": 35.75
+        },
+        {
+          "value": "ENDS",
+          "style": "X933F0268D1",
+          "x": 16.311402068914703,
+          "y": 35.10602890737624,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X933F0268D1.ttf",
+          "sha256": "2fc4d384aaa5f3f21038d60c6e76ef33d18c7d9c1de3935bb1bf3422b1b130d4",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 16.424923076923076,
+          "measuredCapPdfPoints": 35.75
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 68. Permanent yellow. Series C, 6 in capitals. 3.5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 3.5,
+      "measuredLayoutShiftIn": 2.8321653,
+      "sha256": "b1cab8e8ac12339f266683cfa865867cf17411aeed83cf34e6fc79059dbf9a8c",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "ee0846544822c139fcbda72ac7f41e62d9fc558483359d8b666ec7a22817df06",
+      "borderClearanceIn": 1.16
+    },
+    {
+      "code": "W8-3",
+      "title": "Pavement Ends",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 68,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-3-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-3",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          68,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "PAVEMENT",
+          "style": "X7D235F5367",
+          "x": 10.330820474170658,
+          "y": 33.974705209834994,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.093,
+          "file": "SDS-SHS-X7D235F5367.ttf",
+          "sha256": "bd13ab6381d5a932c1515219d5afdb86c2c3fd887f69e0d36a2176e5d3e28610",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 44.73532867132867,
+          "measuredCapPdfPoints": 35.75
+        },
+        {
+          "value": "ENDS",
+          "style": "X3AEDF841FA",
+          "x": 21.748536091886276,
+          "y": 46.974705209834994,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X3AEDF841FA.ttf",
+          "sha256": "51330d61d337990e8038fda33cb14d74ecf65e93022c0bf9a985b68bd5537ca7",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 21.899897435897437,
+          "measuredCapPdfPoints": 35.75
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 68. Permanent yellow. Series C, 8 in capitals. 5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 5,
+      "measuredLayoutShiftIn": 3.7762204,
+      "sha256": "dd2ce49dbe10f9aec5d9e8130657cc9e20f2abee18fc244a3bb88fba72443a90",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "3cd7cc4ecf81a87e2b3031920139c0701378603f42802206a2b6eaca1d51447a",
+      "borderClearanceIn": 1.429
+    },
+    {
+      "code": "W8-4",
+      "title": "Soft Shoulder",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 69,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-4-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-4",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          69,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "SOFT",
+          "style": "X90B3FFEBB9",
+          "x": 16.761545850366897,
+          "y": 19.975543587376244,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.00075,
+          "file": "SDS-SHS-X90B3FFEBB9.ttf",
+          "sha256": "4aeaf7f3284fb1bb8b8001164a7afb7570068178ab3904754777423a826f54ba",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 15.524635514018692,
+          "measuredCapPdfPoints": 35.666666666666664
+        },
+        {
+          "value": "SHOULDER",
+          "style": "XD8DBAA058D",
+          "x": 8.345536504572504,
+          "y": 29.475543587376244,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.00075,
+          "file": "SDS-SHS-XD8DBAA058D.ttf",
+          "sha256": "b2372d98da309762f12252eb11eaca150954c78287267f2d5555743012c700c8",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 32.35665420560748,
+          "measuredCapPdfPoints": 35.666666666666664
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 69. Permanent yellow. Series C, 6 in capitals. 3.5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 3.5,
+      "measuredLayoutShiftIn": -2.7983200200000002,
+      "sha256": "c824a5043a9712cc63e7f51bc795879368d08d5d4fa9246d96e725266be18bd6",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "0c3be380c2ea9d32b9c083b26f2dfe02ee9a3f3b0b211a975df500a860022363",
+      "borderClearanceIn": 1.559
+    },
+    {
+      "code": "W8-4",
+      "title": "Soft Shoulder",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 69,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-4-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-4",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          69,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "SOFT",
+          "style": "X179C44D8E0",
+          "x": 22.3487278004892,
+          "y": 26.467391449834995,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.001,
+          "file": "SDS-SHS-X179C44D8E0.ttf",
+          "sha256": "8d2a0e9a60ea92ed358be262f3c1edd83a254660323a46671627b6bddd2e8ab0",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 20.69951401869159,
+          "measuredCapPdfPoints": 35.666666666666664
+        },
+        {
+          "value": "SHOULDER",
+          "style": "X9F530E7A37",
+          "x": 11.127382006096674,
+          "y": 39.46739144983499,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.001,
+          "file": "SDS-SHS-X9F530E7A37.ttf",
+          "sha256": "dbf123d73af51c6637337baff39e9b75c5b2772e9faa448f8454fd2a30f0452d",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 43.14220560747664,
+          "measuredCapPdfPoints": 35.666666666666664
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 69. Permanent yellow. Series C, 8 in capitals. 5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 5,
+      "measuredLayoutShiftIn": -3.73109336,
+      "sha256": "9ca0bfb55f04279ce663630b5a2e08b6bdb25bfc6c77090de213893434a906de",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "f5dc5c7548fba27e42c957c1503686759d4e887478a608954db6d53661fa7f6c",
+      "borderClearanceIn": 1.961
+    },
+    {
+      "code": "W8-6",
+      "title": "Truck Crossing",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 71,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-6-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-6",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          71,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "TRUCK",
+          "style": "X3C56397BF5",
+          "x": 14.139808507727944,
+          "y": 20.917137207376243,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.00075,
+          "file": "SDS-SHS-X3C56397BF5.ttf",
+          "sha256": "e25fe455aede82ad3a8c0a488b050833f6e2d7b25ae6d54365d9075124421d38",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 20.768110199296597,
+          "measuredCapPdfPoints": 35.54166666666667
+        },
+        {
+          "value": "CROSSING",
+          "style": "XCE2A73399A",
+          "x": 8.54974637408199,
+          "y": 30.417137207376243,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.39375,
+          "file": "SDS-SHS-XCE2A73399A.ttf",
+          "sha256": "f7067f7d0dad651ef428aeeb92638455e847baef66638a88a6a40938b171e25d",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 31.948234466588506,
+          "measuredCapPdfPoints": 35.54166666666667
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 71. Permanent yellow. Series C, 6 in capitals. 3.5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 3.5,
+      "measuredLayoutShiftIn": -1.8567264,
+      "sha256": "74bb17a96c02fa2db810b3880a93dbc7d9c52bd474748d2dbf953c365c91ce10",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "d9eb57aeae51b6b8e0b7bd0aaa8421d326499b41b2ca249bd115be0571dd4697",
+      "borderClearanceIn": 1.58
+    },
+    {
+      "code": "W8-6",
+      "title": "Truck Crossing",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 71,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-6-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-6",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          71,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "TRUCK",
+          "style": "X1962B11FAF",
+          "x": 18.853078010303932,
+          "y": 27.722849609834995,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.001,
+          "file": "SDS-SHS-X1962B11FAF.ttf",
+          "sha256": "2e74ee04c0706518d9fa2e19ff68a6008204a6b1bac3e8aa34697c3f53ff8fa7",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 27.69081359906213,
+          "measuredCapPdfPoints": 35.54166666666667
+        },
+        {
+          "value": "CROSSING",
+          "style": "X8F7A5F87D7",
+          "x": 11.399661832109324,
+          "y": 40.722849609834995,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.525,
+          "file": "SDS-SHS-X8F7A5F87D7.ttf",
+          "sha256": "e4596d0a1a1e994fbabdad7afe7ffb73fe549271dcbaf8e249925590253b2253",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 42.59764595545134,
+          "measuredCapPdfPoints": 35.54166666666667
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 71. Permanent yellow. Series C, 8 in capitals. 5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 5,
+      "measuredLayoutShiftIn": -2.4756352,
+      "sha256": "442bcf0e7685523883e53074557bf1d2bafef72c3f6be7d4da70cff10445966a",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "ce06be9fc965c472c136a7df8301fd7cd41369ae6e72e186cb59c8281f571998",
+      "borderClearanceIn": 1.989
+    },
+    {
+      "code": "W8-7",
+      "title": "Loose Gravel",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 72,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-7-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-7",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          72,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "LOOSE",
+          "style": "X33373A7CAA",
+          "x": 13.29722724373988,
+          "y": 21.168316327376242,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.042,
+          "file": "SDS-SHS-X33373A7CAA.ttf",
+          "sha256": "3541ba04e5caa8f97895a3b85c46c0f069699a8f6e019e96bb037b9dbd5251a6",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 22.453272727272726,
+          "measuredCapPdfPoints": 35.75
+        },
+        {
+          "value": "GRAVEL",
+          "style": "XA9A89DE014",
+          "x": 10.632891579404214,
+          "y": 31.293316327376242,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.00075,
+          "file": "SDS-SHS-XA9A89DE014.ttf",
+          "sha256": "3c183d8d9fc5c9f2c116a1d3e1d62d9d7fbc6ab702dc553748e97511d052f302",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 27.781944055944056,
+          "measuredCapPdfPoints": 35.75
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 72. Permanent yellow. Series D, 6 in capitals. 4.125 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 4.125,
+      "measuredLayoutShiftIn": -1.2930472800000001,
+      "sha256": "c5a4e8f6fda36cbb396288033bebfa0309c4da254500fc8d8de8caa2ff8a10d4",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "7287d9df27c1fbf15b3601de5a0507c7396f510fc7f9e3bbbcbeab196a56bf3b",
+      "borderClearanceIn": 1.891
+    },
+    {
+      "code": "W8-7",
+      "title": "Loose Gravel",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 72,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-7-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-7",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          72,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "LOOSE",
+          "style": "XC8B75AD3B0",
+          "x": 17.729636324986508,
+          "y": 28.224421769834994,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.056,
+          "file": "SDS-SHS-XC8B75AD3B0.ttf",
+          "sha256": "2e8784d62018e545e4e77568b414d9344b68d05448839b9646aaeb30fe7ffd9d",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 29.93769696969697,
+          "measuredCapPdfPoints": 35.75
+        },
+        {
+          "value": "GRAVEL",
+          "style": "XAD55062FB3",
+          "x": 14.177188772538955,
+          "y": 41.724421769835,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.001,
+          "file": "SDS-SHS-XAD55062FB3.ttf",
+          "sha256": "bcbedaf55dbfbee21c71eedefaa783a4edb43dd327c5e080a278f8642dd5de17",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 37.04259207459208,
+          "measuredCapPdfPoints": 35.75
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 72. Permanent yellow. Series D, 8 in capitals. 5.5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 5.5,
+      "measuredLayoutShiftIn": -1.72406304,
+      "sha256": "677e03a42de47e07f17bf8e958a440adb362964053a9790cae2991ff41c49ca9",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "86b29c73f214adf76f473caf33aee24e36f63506f96620e2e19c1047ae6c1b00",
+      "borderClearanceIn": 2.521
+    },
+    {
+      "code": "W8-8",
+      "title": "Rough Road",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 73,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-8-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-8",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          73,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "ROUGH",
+          "style": "XD7DB4EFDB6",
+          "x": 11.76757689408953,
+          "y": 23.170301007376242,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XD7DB4EFDB6.ttf",
+          "sha256": "5e57476dcd5607cc0708ed9a4c9abc04b0e343c0631ab32ce7e7180f9ef8fa1f",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 25.512573426573425,
+          "measuredCapPdfPoints": 35.75
+        },
+        {
+          "value": "ROAD",
+          "style": "X89734196CC",
+          "x": 14.46687759339023,
+          "y": 34.17030100737624,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X89734196CC.ttf",
+          "sha256": "a029d70b31fe6d5fa3c5bed4eb21b7e84832df1e692ebd1756f8faff4fc85e58",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 20.113972027972025,
+          "measuredCapPdfPoints": 35.75
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 73. Permanent yellow. Series D, 6 in capitals. 5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 5,
+      "measuredLayoutShiftIn": 1.1464374,
+      "sha256": "43abda66d88262fa571299bb947a2b4b299db337991f6e215c0ba69ec0818f69",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "cddbac728d82cf35bc47c82f5117eab8f585468bc52139c4ca17a513b6216a8e",
+      "borderClearanceIn": 2.28
+    },
+    {
+      "code": "W8-8",
+      "title": "Rough Road",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 73,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-8-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-8",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          73,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "ROUGH",
+          "style": "X54E2823B9F",
+          "x": 15.690102525452708,
+          "y": 31.22706800983499,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X54E2823B9F.ttf",
+          "sha256": "1bd20fc5674586897d7eb77c7464cda632618e3ef82124be45e39f426786daf1",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 34.01676456876457,
+          "measuredCapPdfPoints": 35.75
+        },
+        {
+          "value": "ROAD",
+          "style": "X0A32592A8B",
+          "x": 19.28917012452031,
+          "y": 45.227068009834994,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X0A32592A8B.ttf",
+          "sha256": "fd787ec86e956257f91ed7992c67ff1409dde6f41879c0e33c493424d47c4733",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 26.81862937062937,
+          "measuredCapPdfPoints": 35.75
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 73. Permanent yellow. Series D, 8 in capitals. 6 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 6,
+      "measuredLayoutShiftIn": 1.5285832,
+      "sha256": "0b375e99ab484188bd2f4fb75c8d2a0a39ba6ee8d5ac5ca3b619bd356838e5f5",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "713c1f2c0c36dcbeb11a22ec6834941fb013c840c9158996806c5aafc4af5863",
+      "borderClearanceIn": 3.276
+    },
+    {
+      "code": "W8-11",
+      "title": "Uneven Lanes",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 76,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-11-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-11",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          76,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "UNEVEN",
+          "style": "X0DA5D647BA",
+          "x": 9.872471998984633,
+          "y": 23.589626227376243,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.3915,
+          "file": "SDS-SHS-X0DA5D647BA.ttf",
+          "sha256": "8637a3b1d8a7d368445de4d8fe30ac76c694d0e81cda7610a6343b79bb6e6a6a",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 29.30278321678322,
+          "measuredCapPdfPoints": 35.75
+        },
+        {
+          "value": "LANES",
+          "style": "XEAD7637D5A",
+          "x": 12.64869577520841,
+          "y": 34.08962622737624,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XEAD7637D5A.ttf",
+          "sha256": "e14167da03983fad8f11195d01d05027177c34dcda096b86aae6e118eb2c168b",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 23.750335664335665,
+          "measuredCapPdfPoints": 35.75
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 76. Permanent yellow. Series D, 6 in capitals. 4.5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 4.5,
+      "measuredLayoutShiftIn": 1.31576262,
+      "sha256": "8bf088f18de6016f346b506881dfa2b9ac43243354ba1b971f4efafcf3626845",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "09af52b4039fefc10184607c56e5263e8d136833a5154472cd0ad0ca7821535a",
+      "borderClearanceIn": 1.237
+    },
+    {
+      "code": "W8-11",
+      "title": "Uneven Lanes",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 76,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-11-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-11",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          76,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "UNEVEN",
+          "style": "XFDD2D06983",
+          "x": 13.163295998646184,
+          "y": 31.452834969834996,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.522,
+          "file": "SDS-SHS-XFDD2D06983.ttf",
+          "sha256": "89c443fedbd3932e33a60e56a902fa2f473b2426b69e17ab236ddf18f820a33d",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 39.07037762237762,
+          "measuredCapPdfPoints": 35.75
+        },
+        {
+          "value": "LANES",
+          "style": "XA9605BEF5D",
+          "x": 16.86492770027788,
+          "y": 45.452834969834996,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XA9605BEF5D.ttf",
+          "sha256": "4b6acba4241076443fd1f7084ae300a7c2bd441f8dae1743f26fc49c4dde5277",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 31.66711421911422,
+          "measuredCapPdfPoints": 35.75
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 76. Permanent yellow. Series D, 8 in capitals. 6 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 6,
+      "measuredLayoutShiftIn": 1.75435016,
+      "sha256": "48c1939c8ac37dea5aaa56e10b7d23d382981b3ddf0318311920b371b42dcb5c",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "ee17e9bb40dd9e339e1ebe93bba02051482ccf30557f600ad0448f6b3b32e301",
+      "borderClearanceIn": 1.649
+    },
+    {
+      "code": "W8-12",
+      "title": "No Center Line",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 77,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-12-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-12",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          77,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "NO",
+          "style": "XB588A83A25",
+          "x": 19.691256130740726,
+          "y": 15.722356327376243,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XB588A83A25.ttf",
+          "sha256": "6d1af2e70886b292027914c15e7b5ae9adfeebbbe7cc92572a2dc7d6074e482e",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 9.665214953271029,
+          "measuredCapPdfPoints": 35.666666666666664
+        },
+        {
+          "value": "CENTER",
+          "style": "X90285E287A",
+          "x": 10.305629962516427,
+          "y": 26.222356327376243,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X90285E287A.ttf",
+          "sha256": "a9afd930bbdc4fa1fdb1c0c14e235cff3f22deaa5900580073e3a5f53d020258",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 28.43646728971963,
+          "measuredCapPdfPoints": 35.666666666666664
+        },
+        {
+          "value": "LINE",
+          "style": "XE1D1E50B3A",
+          "x": 16.38749912139493,
+          "y": 36.72235632737624,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XE1D1E50B3A.ttf",
+          "sha256": "68faf4c4ec1f4bbfa1bcab8a51de49427b52a02e3abd3dd930b1bdb93d578b4d",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 16.272728971962618,
+          "measuredCapPdfPoints": 35.666666666666664
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 77. Permanent yellow. Series D, 6 in capitals. 4.5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 4.5,
+      "measuredLayoutShiftIn": -1.30150728,
+      "sha256": "fa40364828a49bd12494f936a5f79377b301007aaf708a6db6e30b2e0765cc5b",
+      "bytes": 13937,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "5d577fbc1fc139277b068ba46ac23d8d2ed2137da1ca20bb6ccb07c6a56c2fef",
+      "borderClearanceIn": 2.121
+    },
+    {
+      "code": "W8-12",
+      "title": "No Center Line",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 77,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-12-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-12",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          77,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "NO",
+          "style": "X913D1FD24A",
+          "x": 26.255008174320977,
+          "y": 20.963141769834994,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X913D1FD24A.ttf",
+          "sha256": "58f5ac1aee5547dac5e83a93ef4326c7ff174a94f17d5c2661c6237127862a26",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 12.886953271028037,
+          "measuredCapPdfPoints": 35.666666666666664
+        },
+        {
+          "value": "CENTER",
+          "style": "X5AF74BDF42",
+          "x": 13.740839950021908,
+          "y": 34.96314176983499,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X5AF74BDF42.ttf",
+          "sha256": "154e90773508c33a4c05166f0fff913ebe83fb01efe41cf5d940261307b04c2c",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 37.91528971962617,
+          "measuredCapPdfPoints": 35.666666666666664
+        },
+        {
+          "value": "LINE",
+          "style": "X4159E823CC",
+          "x": 21.849998828526584,
+          "y": 48.96314176983499,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X4159E823CC.ttf",
+          "sha256": "a7a9726a94f78db66fb3d791f411bd4909d7d1a1a0b295c60d437c952b3aa0be",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 21.69697196261682,
+          "measuredCapPdfPoints": 35.666666666666664
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 77. Permanent yellow. Series D, 8 in capitals. 6 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 6,
+      "measuredLayoutShiftIn": -1.73534304,
+      "sha256": "7f26444be23fedf18cf1d4b201faac78ed2a4e1afc4736c295f474c566f8296b",
+      "bytes": 13969,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "1440ec62b14af5ec6ae479d48dd200df825abe73bb9e9454e6651c72a214e2b9",
+      "borderClearanceIn": 2.828
+    },
+    {
+      "code": "W8-15",
+      "title": "Grooved Pavement",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 78,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-15-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-15",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          78,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "GROOVED",
+          "style": "XF4470B36E4",
+          "x": 10.211492978005612,
+          "y": 21.72860370737624,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.2235,
+          "file": "SDS-SHS-XF4470B36E4.ttf",
+          "sha256": "b82fe50e0b3d5fb5ffa18ec6f1ac7fc2a08f4b610b5a99d5eb710e4cd8ea7c50",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 28.62474125874126,
+          "measuredCapPdfPoints": 35.75
+        },
+        {
+          "value": "PAVEMENT",
+          "style": "X4FB59AF69B",
+          "x": 8.342520950033585,
+          "y": 31.103603707376244,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.00075,
+          "file": "SDS-SHS-X4FB59AF69B.ttf",
+          "sha256": "a64f879a6ef7db7e69eb1477db65f22e7fd02d609aa87c86c287d1600b32bf22",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 32.362685314685315,
+          "measuredCapPdfPoints": 35.75
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 78. Permanent yellow. Series C, 6 in capitals. 3.375 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 3.375,
+      "measuredLayoutShiftIn": -1.1077599,
+      "sha256": "45e8ab0ca9eca69f8a9d4be33cb713007e6931a64c871863711b47a3ab3c9a4c",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "690a08f9ea0fbbdf3a52142595e8b4411b422f24e95a8e383f3e895b9b52b617",
+      "borderClearanceIn": 0.405
+    },
+    {
+      "code": "W8-15",
+      "title": "Grooved Pavement",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 78,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-15-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-15",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          78,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "GROOVED",
+          "style": "X33551ECE59",
+          "x": 13.615323970674154,
+          "y": 28.971471609834996,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.298,
+          "file": "SDS-SHS-X33551ECE59.ttf",
+          "sha256": "2f547afa53943e052b771136040c0d45aea8edbfc7e8a5666c53ec5c28d6f80b",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 38.16632167832168,
+          "measuredCapPdfPoints": 35.75
+        },
+        {
+          "value": "PAVEMENT",
+          "style": "XBA2210A06D",
+          "x": 11.123361266711452,
+          "y": 41.47147160983499,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.001,
+          "file": "SDS-SHS-XBA2210A06D.ttf",
+          "sha256": "83560e5e440f8955d1ea8aa40d0a068e79b104e82aa57f849607e50c51ea3d26",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 43.150247086247084,
+          "measuredCapPdfPoints": 35.75
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 78. Permanent yellow. Series C, 8 in capitals. 4.5 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 4.5,
+      "measuredLayoutShiftIn": -1.4770132,
+      "sha256": "e7d96fe9595df1cb203e1f77e2189bb011f2ad0f985db8c58ddf63e8bde794cb",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "58288c1006064d027d10fcd00eb919efe5afb519b13654c58dc71cde39317159",
+      "borderClearanceIn": 0.541
+    },
+    {
+      "code": "W8-1501",
+      "title": "Water Over Roadway",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 79,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-1501-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-1501",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          79,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "WATER",
+          "style": "XDCB87448AB",
+          "x": 14.255679961263642,
+          "y": 17.96615380737624,
+          "height": 5.0,
+          "first": 0,
+          "kerningIn": 0.000625,
+          "file": "SDS-SHS-XDCB87448AB.ttf",
+          "sha256": "e501bf36f0d75e504a857e6d005135a302cd361f0dc8f410a53877d872bb59bd",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 20.536367292225204,
+          "measuredCapPdfPoints": 31.083333333333332
+        },
+        {
+          "value": "OVER",
+          "style": "X4D7CC96E59",
+          "x": 16.467476207912433,
+          "y": 24.71615380737624,
+          "height": 5.0,
+          "first": 0,
+          "kerningIn": 0.000625,
+          "file": "SDS-SHS-X4D7CC96E59.ttf",
+          "sha256": "4567d3a923bf0dace762d7d5fabee8c5658e3e7a2c07aa03a77d0e5eacc9dcb7",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 16.112774798927614,
+          "measuredCapPdfPoints": 31.083333333333332
+        },
+        {
+          "value": "ROADWAY",
+          "style": "X2179481B10",
+          "x": 9.58225502828777,
+          "y": 31.46615380737624,
+          "height": 5.0,
+          "first": 0,
+          "kerningIn": 0.106875,
+          "file": "SDS-SHS-X2179481B10.ttf",
+          "sha256": "810351f332b1c1f16573c55ca1f1bb9704b70c7ff906c39a5b3c2fd37887477f",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 29.883217158176944,
+          "measuredCapPdfPoints": 31.083333333333332
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 79. Permanent yellow. Series D, 5 in capitals. 1.75 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 1.75,
+      "measuredLayoutShiftIn": -2.3077098,
+      "sha256": "2da69b2924149b05ff6ee2b76c59419f49014a0c11ed77d54f9f78caf7e5f211",
+      "bytes": 13937,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "11db7a6050ba1ba1ed79ceaa244e5262b34484e388273f20eb282bcbd7a39ecc",
+      "borderClearanceIn": 1.026
+    },
+    {
+      "code": "W8-1501",
+      "title": "Water Over Roadway",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 79,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-1501-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-1501",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          79,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "WATER",
+          "style": "X3925A072F2",
+          "x": 18.323027705277354,
+          "y": 23.717691089834993,
+          "height": 7.0,
+          "first": 0,
+          "kerningIn": 0.000875,
+          "file": "SDS-SHS-X3925A072F2.ttf",
+          "sha256": "fb9538c3ca31eabad0dbbd809fb0c3ff4066736c447dcdceb169b80d7232f707",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 28.750914209115283,
+          "measuredCapPdfPoints": 31.083333333333332
+        },
+        {
+          "value": "OVER",
+          "style": "X79BEC1D5A4",
+          "x": 21.419542450585666,
+          "y": 32.96769108983499,
+          "height": 7.0,
+          "first": 0,
+          "kerningIn": 0.000875,
+          "file": "SDS-SHS-X79BEC1D5A4.ttf",
+          "sha256": "a832761eb6107374bcce0cdbd843a55838f9b84e11bbe02a888b024b9b8fbb3a",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 22.55788471849866,
+          "measuredCapPdfPoints": 31.083333333333332
+        },
+        {
+          "value": "ROADWAY",
+          "style": "XC8D716EE1B",
+          "x": 11.780232799111136,
+          "y": 42.21769108983499,
+          "height": 7.0,
+          "first": 0,
+          "kerningIn": 0.149625,
+          "file": "SDS-SHS-XC8D716EE1B.ttf",
+          "sha256": "3d84ea7ad8bb7f9fa0f0ba602c7ed285f0dc25f3c77a7cf1bae62980dfc0a039",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 41.836504021447716,
+          "measuredCapPdfPoints": 31.083333333333332
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 79. Permanent yellow. Series D, 7 in capitals. 2.25 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 2.25,
+      "measuredLayoutShiftIn": -3.23079372,
+      "sha256": "bba7247a58acbf4b0c01d0d92b6dca84e185bcee2d276257a06611096b230705",
+      "bytes": 13969,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "1958981329ac2b946e67834e9a0abf01b55593c3292351762c162fd3782cd013",
+      "borderClearanceIn": 0.477
+    },
+    {
+      "code": "W8-1601",
+      "title": "Watch For Ice",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 80,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-1601-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-1601",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          80,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "WATCH",
+          "style": "X2282F4F1EA",
+          "x": 11.963299204565939,
+          "y": 20.540661267376244,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X2282F4F1EA.ttf",
+          "sha256": "7c3c0a47c24b4851f10a841b0a54b39b1b300599ba59d3f16d2f859b940395c8",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 25.121128805620607,
+          "measuredCapPdfPoints": 35.583333333333336
+        },
+        {
+          "value": "FOR",
+          "style": "XC4510A1D56",
+          "x": 17.436367120256804,
+          "y": 30.540661267376247,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XC4510A1D56.ttf",
+          "sha256": "819071664dc6a4bb36887196eda3eacd21f2f7978d3b1a766258c3e78c12053c",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 14.174992974238876,
+          "measuredCapPdfPoints": 35.583333333333336
+        },
+        {
+          "value": "ICE",
+          "style": "XA4C8597046",
+          "x": 18.810746511357507,
+          "y": 40.540661267376244,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XA4C8597046.ttf",
+          "sha256": "f43f074982999edaf9c10b14420702e86d99e13c2c5ef8d482cd8b90e042896d",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 11.42623419203747,
+          "measuredCapPdfPoints": 35.583333333333336
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 80. Permanent yellow. Series D, 6 in capitals. 4 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 4,
+      "measuredLayoutShiftIn": 3.01679766,
+      "sha256": "c134592d7c0b8c4235ba26727fd59d86c8aea63d1f9e924e5e5422ec82278525",
+      "bytes": 13937,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "10769b198ebc0b6eb29eab4b3cc0e2fc7bf46f58f71ca68e514b91e194275581",
+      "borderClearanceIn": 0.559
+    },
+    {
+      "code": "W8-1601",
+      "title": "Watch For Ice",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 80,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-1601-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-1601",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          80,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "WATCH",
+          "style": "X0F16225BC4",
+          "x": 15.951065606087923,
+          "y": 27.470881689834993,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X0F16225BC4.ttf",
+          "sha256": "47480d24e4129b5628ed46b5a99f6be0d02e9ed37a1ff678db418357da54fe51",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 33.49483840749414,
+          "measuredCapPdfPoints": 35.583333333333336
+        },
+        {
+          "value": "FOR",
+          "style": "XB554BCD3C4",
+          "x": 23.248489493675745,
+          "y": 40.720881689835,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XB554BCD3C4.ttf",
+          "sha256": "d521229e88bfed9b7bd17f57b3a74e53fe61f29a4a88fbdb5fcc57d90f0b06dc",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 18.8999906323185,
+          "measuredCapPdfPoints": 35.583333333333336
+        },
+        {
+          "value": "ICE",
+          "style": "X8E5CEA0BF8",
+          "x": 25.08099534847668,
+          "y": 53.970881689835,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X8E5CEA0BF8.ttf",
+          "sha256": "f0c7c8bc7a9aeebaff0a4047df44e010ffe8a79af5ce9e486861e2440dbec98b",
+          "rgb": "000000",
+          "series": "D",
+          "sourceWidth": 15.234978922716627,
+          "measuredCapPdfPoints": 35.583333333333336
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 80. Permanent yellow. Series D, 8 in capitals. 5.25 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 5.25,
+      "measuredLayoutShiftIn": 4.02239688,
+      "sha256": "b0762ca68b90ca43180facff8a811f297faac6e176898d67c6e8e07b2f4b023f",
+      "bytes": 13969,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "b426ed3f3635a628ddb2cefb3375ef50f1af5700445f3f0d35eedeef7d330d21",
+      "borderClearanceIn": 0.804
+    },
+    {
+      "code": "W8-2101",
+      "title": "Severe Sidewind Ahead",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 86,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-2101-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-2101",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          86,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "SEVERE",
+          "style": "X288A3CB66C",
+          "x": 14.471202749467396,
+          "y": 19.059751607376242,
+          "height": 5.0,
+          "first": 0,
+          "kerningIn": 0.34875,
+          "file": "SDS-SHS-X288A3CB66C.ttf",
+          "sha256": "ab198bf037686096e141ea6396a7ce8f0ef370878713d1927e78d57cc28edf40",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 20.105321715817695,
+          "measuredCapPdfPoints": 31.083333333333332
+        },
+        {
+          "value": "SIDEWIND",
+          "style": "X225A0191A9",
+          "x": 9.569084787000907,
+          "y": 27.059751607376242,
+          "height": 5.0,
+          "first": 0,
+          "kerningIn": 0.000625,
+          "file": "SDS-SHS-X225A0191A9.ttf",
+          "sha256": "ebb37f75a976e84e1c71cd018bcc2ebe5cdae384c3a37d2948b63e8973b9aa41",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 29.90955764075067,
+          "measuredCapPdfPoints": 31.083333333333332
+        },
+        {
+          "value": "AHEAD",
+          "style": "X83C8722BAC",
+          "x": 15.802328754829325,
+          "y": 35.05975160737624,
+          "height": 5.0,
+          "first": 0,
+          "kerningIn": 0.066875,
+          "file": "SDS-SHS-X83C8722BAC.ttf",
+          "sha256": "80ae8d89dc1baea24f504a3e9875abad5e4ad472973de26906d9b2dd35aa3a4f",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 17.443069705093833,
+          "measuredCapPdfPoints": 31.083333333333332
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 86. Permanent yellow. Series C, 5 in capitals. 3 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 3,
+      "measuredLayoutShiftIn": 0.035888,
+      "sha256": "8c14b9d89977ead2e1b25cfeafa8a11bfd2f73a844bc02164eec58a2e06b0769",
+      "bytes": 13937,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "a33fd0a9c777365d4e2d11b1295f6f9ea1fa6fbae5ce378a6e2538ea0767892b",
+      "borderClearanceIn": 2.13
+    },
+    {
+      "code": "W8-2101",
+      "title": "Severe Sidewind Ahead",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 86,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-2101-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-2101",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          86,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "SEVERE",
+          "style": "X9D62FF6FAA",
+          "x": 18.62475960876261,
+          "y": 25.248728009834995,
+          "height": 7.0,
+          "first": 0,
+          "kerningIn": 0.48825,
+          "file": "SDS-SHS-X9D62FF6FAA.ttf",
+          "sha256": "119300aa7c75ac519fc67ae9d58ba358fdda3b29017dfc37860e4bdbbec044d4",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 28.147450402144774,
+          "measuredCapPdfPoints": 31.083333333333332
+        },
+        {
+          "value": "SIDEWIND",
+          "style": "X042941303B",
+          "x": 11.761794461309524,
+          "y": 36.24872800983499,
+          "height": 7.0,
+          "first": 0,
+          "kerningIn": 0.000875,
+          "file": "SDS-SHS-X042941303B.ttf",
+          "sha256": "b1c7171f270c8ae79a19a879774d75118e949299f8d471ecd68d1e763abc55c4",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 41.87338069705094,
+          "measuredCapPdfPoints": 31.083333333333332
+        },
+        {
+          "value": "AHEAD",
+          "style": "XD5B08DFCC8",
+          "x": 20.488336016269308,
+          "y": 47.24872800983499,
+          "height": 7.0,
+          "first": 0,
+          "kerningIn": 0.093625,
+          "file": "SDS-SHS-XD5B08DFCC8.ttf",
+          "sha256": "63940181e9e3024a34d48db30f19188f7108835541d7bac9ac4a34685aab40b4",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 24.42029758713137,
+          "measuredCapPdfPoints": 31.083333333333332
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 86. Permanent yellow. Series C, 7 in capitals. 4 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 4,
+      "measuredLayoutShiftIn": 0.0502432,
+      "sha256": "551816a7a9fd0203052638d2afcb8528354ecb401bc4d63a2d2dd7f2895fcf00",
+      "bytes": 14002,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 3
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "2bcfa2b88f03648ea1f75297789b7e2f9d734e6bdfc72fe3365fe23ddddcf80c",
+      "borderClearanceIn": 2.024
+    },
+    {
+      "code": "W8-2201",
+      "title": "Pavement Ruts",
+      "size": "36x36",
+      "bounds": [
+        49.047727214752484,
+        49.047727214752484
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 87,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-2201-36x36.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-2201",
+          "36x36",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          87,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "PAVEMENT",
+          "style": "X898A188CA0",
+          "x": 8.34870081667857,
+          "y": 25.920415547376244,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.0135,
+          "file": "SDS-SHS-X898A188CA0.ttf",
+          "sha256": "c2f58877ff1608c4dc4ee2aedce896856ed5f5804e60647028189c4774dca042",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 32.350325581395346,
+          "measuredCapPdfPoints": 35.833333333333336
+        },
+        {
+          "value": "RUTS",
+          "style": "XEC3018722D",
+          "x": 16.731258956213452,
+          "y": 35.920415547376244,
+          "height": 6.0,
+          "first": 0,
+          "kerningIn": 0.00075,
+          "file": "SDS-SHS-XEC3018722D.ttf",
+          "sha256": "54a48f36faae0c9fc6dbc0e1b0622b616102e4aec72c108ba22166d548c5deda",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 15.58520930232558,
+          "measuredCapPdfPoints": 35.833333333333336
+        }
+      ],
+      "radius": 2.25,
+      "inset": 0.625,
+      "border": 0.875,
+      "detail": "WSDOT M 55-05 Series W, page 87. Permanent yellow. Series C, 6 in capitals. 4 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 4,
+      "measuredLayoutShiftIn": 3.39655194,
+      "sha256": "9503a88fa49c14d6705bd415f712a2539e751432d2f8694600f5880f5873ea49",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.52386360737624,
+        -24.52386360737624,
+        24.52386360737624,
+        24.52386360737624
+      ],
+      "face": "777781dcc3711569efacf062b0de87d8ef6edecded51af3866b788bf186ab5ac",
+      "borderClearanceIn": 1.807
+    },
+    {
+      "code": "W8-2201",
+      "title": "Pavement Ruts",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+      "page": 87,
+      "drawingDate": "2025-11",
+      "pdfSha256": "c29e0738e9a95c0104f074237fb4b8b420b9e269a12f56c6c8da0f54b0eca9f9",
+      "file": "WA-W8-2201-48x48.dwg",
+      "bindings": [
+        [
+          "WA",
+          "WSDOT",
+          "W8-2201",
+          "48x48",
+          "https://wsdot.wa.gov/publications/manuals/fulltext/M55-05/SeriesW.pdf",
+          87,
+          "2025-11",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "PAVEMENT",
+          "style": "X08A0461498",
+          "x": 11.131601088904763,
+          "y": 34.227220729835,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.018,
+          "file": "SDS-SHS-X08A0461498.ttf",
+          "sha256": "302ce22a79c4a641bf8e07a4da63a968e00cb8fcf53a9e0378eb83cf231c552a",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 43.13376744186046,
+          "measuredCapPdfPoints": 35.833333333333336
+        },
+        {
+          "value": "RUTS",
+          "style": "X478367E2B7",
+          "x": 22.308345274951275,
+          "y": 48.227220729835,
+          "height": 8.0,
+          "first": 0,
+          "kerningIn": 0.001,
+          "file": "SDS-SHS-X478367E2B7.ttf",
+          "sha256": "89455df8db723a9b1a01b86352473c43bf1e619614ebb5a451ca1a706415aeff",
+          "rgb": "000000",
+          "series": "C",
+          "sourceWidth": 20.780279069767438,
+          "measuredCapPdfPoints": 35.833333333333336
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "detail": "WSDOT M 55-05 Series W, page 87. Permanent yellow. Series C, 8 in capitals. 6 in vertical gap. Check original and current revision. No orange work zone variant implied.",
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 6,
+      "measuredLayoutShiftIn": 4.52873592,
+      "sha256": "da3ac6d89b2629fcee6bf1fb6bf2c781a116c6f8511ba1ee3e1aee69e80e12d4",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "ff8d27aa1e0deb355f09cd3fd950514b6315904096e5be9740370d9b8393e5e0",
+      "borderClearanceIn": 2.174
     }
   ],
   "sheets": [
@@ -41695,123 +44664,294 @@
       "placements": [
         [
           "W1-4L-36x36.dwg",
-          -168.0,
-          168.0
+          -294.0,
+          252.0
         ],
         [
           "W1-4L-48x48.dwg",
-          -84.0,
-          168.0
+          -210.0,
+          252.0
         ],
         [
           "W1-4R-36x36.dwg",
-          0.0,
-          168.0
+          -126.0,
+          252.0
         ],
         [
           "W1-4R-48x48.dwg",
-          84.0,
-          168.0
+          -42.0,
+          252.0
         ],
         [
           "W1-5L-36x36.dwg",
-          168.0,
-          168.0
+          42.0,
+          252.0
         ],
         [
           "W1-5L-48x48.dwg",
-          -168.0,
-          84.0
+          126.0,
+          252.0
         ],
         [
           "W1-5R-36x36.dwg",
-          -84.0,
-          84.0
+          210.0,
+          252.0
         ],
         [
           "W1-5R-48x48.dwg",
-          0.0,
-          84.0
+          294.0,
+          252.0
         ],
         [
           "W2-1-36x36.dwg",
-          84.0,
-          84.0
+          -294.0,
+          168.0
         ],
         [
           "W2-1-48x48.dwg",
-          168.0,
-          84.0
+          -210.0,
+          168.0
         ],
         [
           "W2-2L-36x36.dwg",
-          -168.0,
-          0.0
+          -126.0,
+          168.0
         ],
         [
           "W2-2L-48x48.dwg",
-          -84.0,
-          0.0
+          -42.0,
+          168.0
         ],
         [
           "W2-2R-36x36.dwg",
-          0.0,
-          0.0
+          42.0,
+          168.0
         ],
         [
           "W2-2R-48x48.dwg",
-          84.0,
-          0.0
+          126.0,
+          168.0
         ],
         [
           "W2-3L-36x36.dwg",
-          168.0,
-          0.0
+          210.0,
+          168.0
         ],
         [
           "W2-3L-48x48.dwg",
-          -168.0,
-          -84.0
+          294.0,
+          168.0
         ],
         [
           "W2-3R-36x36.dwg",
-          -84.0,
-          -84.0
+          -294.0,
+          84.0
         ],
         [
           "W2-3R-48x48.dwg",
-          0.0,
-          -84.0
+          -210.0,
+          84.0
         ],
         [
           "W2-4-36x36.dwg",
-          84.0,
-          -84.0
+          -126.0,
+          84.0
         ],
         [
           "W2-4-48x48.dwg",
-          168.0,
-          -84.0
+          -42.0,
+          84.0
         ],
         [
           "WA-W2-601-36x36.dwg",
-          -168.0,
-          -168.0
+          42.0,
+          84.0
         ],
         [
           "WA-W2-601-48x48.dwg",
-          -84.0,
+          126.0,
+          84.0
+        ],
+        [
+          "WA-W3-401-36x36.dwg",
+          210.0,
+          84.0
+        ],
+        [
+          "WA-W3-401-48x48.dwg",
+          294.0,
+          84.0
+        ],
+        [
+          "WA-W3-601-36x36.dwg",
+          -294.0,
+          0.0
+        ],
+        [
+          "WA-W3-601-48x48.dwg",
+          -210.0,
+          0.0
+        ],
+        [
+          "WA-W5-1-36x36.dwg",
+          -126.0,
+          0.0
+        ],
+        [
+          "WA-W5-1-48x48.dwg",
+          -42.0,
+          0.0
+        ],
+        [
+          "WA-W5-2-36x36.dwg",
+          42.0,
+          0.0
+        ],
+        [
+          "WA-W5-2-48x48.dwg",
+          126.0,
+          0.0
+        ],
+        [
+          "WA-W5-4-36x36.dwg",
+          210.0,
+          0.0
+        ],
+        [
+          "WA-W5-4-48x48.dwg",
+          294.0,
+          0.0
+        ],
+        [
+          "WA-W8-11-36x36.dwg",
+          -294.0,
+          -84.0
+        ],
+        [
+          "WA-W8-11-48x48.dwg",
+          -210.0,
+          -84.0
+        ],
+        [
+          "WA-W8-12-36x36.dwg",
+          -126.0,
+          -84.0
+        ],
+        [
+          "WA-W8-12-48x48.dwg",
+          -42.0,
+          -84.0
+        ],
+        [
+          "WA-W8-15-36x36.dwg",
+          42.0,
+          -84.0
+        ],
+        [
+          "WA-W8-15-48x48.dwg",
+          126.0,
+          -84.0
+        ],
+        [
+          "WA-W8-1501-36x36.dwg",
+          210.0,
+          -84.0
+        ],
+        [
+          "WA-W8-1501-48x48.dwg",
+          294.0,
+          -84.0
+        ],
+        [
+          "WA-W8-1601-36x36.dwg",
+          -294.0,
           -168.0
+        ],
+        [
+          "WA-W8-1601-48x48.dwg",
+          -210.0,
+          -168.0
+        ],
+        [
+          "WA-W8-2101-36x36.dwg",
+          -126.0,
+          -168.0
+        ],
+        [
+          "WA-W8-2101-48x48.dwg",
+          -42.0,
+          -168.0
+        ],
+        [
+          "WA-W8-2201-36x36.dwg",
+          42.0,
+          -168.0
+        ],
+        [
+          "WA-W8-2201-48x48.dwg",
+          126.0,
+          -168.0
+        ],
+        [
+          "WA-W8-3-36x36.dwg",
+          210.0,
+          -168.0
+        ],
+        [
+          "WA-W8-3-48x48.dwg",
+          294.0,
+          -168.0
+        ],
+        [
+          "WA-W8-4-36x36.dwg",
+          -294.0,
+          -252.0
+        ],
+        [
+          "WA-W8-4-48x48.dwg",
+          -210.0,
+          -252.0
+        ],
+        [
+          "WA-W8-6-36x36.dwg",
+          -126.0,
+          -252.0
+        ],
+        [
+          "WA-W8-6-48x48.dwg",
+          -42.0,
+          -252.0
+        ],
+        [
+          "WA-W8-7-36x36.dwg",
+          42.0,
+          -252.0
+        ],
+        [
+          "WA-W8-7-48x48.dwg",
+          126.0,
+          -252.0
+        ],
+        [
+          "WA-W8-8-36x36.dwg",
+          210.0,
+          -252.0
+        ],
+        [
+          "WA-W8-8-48x48.dwg",
+          294.0,
+          -252.0
         ]
       ],
       "spaces": 2,
       "entities": {
-        "HATCH": 124,
-        "LWPOLYLINE": 146,
-        "MTEXT": 6
+        "HATCH": 192,
+        "LWPOLYLINE": 248,
+        "MTEXT": 86
       },
-      "bytes": 558106,
-      "sha256": "8c4d50d2587de16fea4f1a387f0ed2a66f8fd2144be00add88b8b835da812df0"
+      "bytes": 827904,
+      "sha256": "f2f6abda67e6af8ae4d75e3992fbbd77c74c2f85b49d36cca6045f87a55db065",
+      "notice": "36-inch W3-401 has a letter touching the border. Confirm the layout with WSDOT before use."
     },
     {
       "file": "FHWA-sheet.dwg",
@@ -50836,8 +53976,8 @@
   ],
   "issuerFonts": {
     "file": "SDS-Issuer-fonts.zip",
-    "sha256": "879bc11b5c8073b0ecd414c6889b55a0d8060c24c44a481d9bf5188e7c222ae1",
-    "bytes": 86789,
+    "sha256": "db0d4f6219c29bccf1201f5371205a4ca5c39d9e05930aee3a03299d6e65e987",
+    "bytes": 179440,
     "scope": "Replace older SDS word subsets. Extract beside the DWGs and install before opening CA, FL, ID, WA and UT drawings. Check native text widths and font selection.",
     "source": "See the drawing and lettering provenance in manifest.json."
   },
@@ -80989,6 +84129,11 @@
       "area": "DC",
       "sha256": "28cad8dbc156dbc98029acdfb5f9d03225dacc9182b8e08bce99ff920953a551",
       "url": "https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/e04aabeb17c91d3c20ff72a662c8f04a038db871/public/downloads/sign-faces/DC-sheet.dwg"
+    },
+    {
+      "area": "WA",
+      "sha256": "8c4d50d2587de16fea4f1a387f0ed2a66f8fd2144be00add88b8b835da812df0",
+      "url": "https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/86dbbf674440b7fa5acc8eba6f66b94a4cf0cfdf/public/downloads/sign-faces/WA-sheet.dwg"
     }
   ],
   "columns": [
