@@ -14,6 +14,9 @@
       if(index.missing.length)throw Error('Could not load '+area+' drawings. Try again.');
       const results=await window.SDSIssuerLookup(area,lines,projectData,true,index.hits);
       const identity=(r,url)=>JSON.stringify([r.agency,r.code,r.category,r.title,r.sheet||"",String(r.page||""),r.edition||"",url]);
+      // The printed issuer page and an explicit panel size must agree.
+      // Never pick an orientation, a nearby size or a federal exception by code alone.
+      const panels=await window.SDSSignSchedule.faces().catch(()=>[]);
       const bySheet=new Map();
       for(const {row} of index.hits){
         const id=identity(row.r,row.r.url);
@@ -41,6 +44,24 @@
         if(!code)return;
         const size=result.sizeReview.match(/^Plan ([\d.]+x[\d.]+) · listed size found/)?.[1];
         if(size&&!choices.sizes.includes(size))return;
+        if(size&&result.matches.length===1&&!match.superseded&&!match.noQuantity){
+          const exact=panels.filter(p=>p.area===area&&p.r.code.toUpperCase()===code.toUpperCase()&&
+            p.r.agency===match.agency&&p.r.sizes[0]===size&&p.source===match.source);
+          if(exact.length===1){
+            const row=exact[0],a=document.createElement('a');
+            a.href='/downloads/sign-faces/'+row.r.fullFace.file;a.download=row.r.fullFace.file;
+            a.textContent=code+' · '+size+' in · DWG';
+            holder.append(a);
+            if(row.r.signFont){
+              const font=document.createElement('a');
+              font.href='/downloads/sign-faces/'+row.r.signFont.file;
+              font.download=row.r.signFont.file;font.textContent='Install sign fonts';
+              holder.append(font);
+            }
+            schedule.controls(holder,row,size,code);
+            return;
+          }
+        }
         schedule.controls(holder,rows[0],size,code);
       }
       return {results,controls,notice:index.notice};
@@ -469,7 +490,7 @@
         const rows=await window.SDSSignSchedule.packageRows(projectData,request);
         const csv=window.SDSSignSchedule.csv(request);
         fresh();
-        worker=new Worker('/js/issuer-package.js?v=86fa8d43cbc2');
+        worker=new Worker('/js/issuer-package.js?v=b465d8cc5737');
         const output=await new Promise((resolve,reject)=>{
           worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data);
           worker.onerror=()=>reject(Error('Could not open the drawing package. Try again.'));
@@ -2431,7 +2452,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=abc147cd3890';
+      script.src='/js/issuer-drawings.js?v=76101906ecb4';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2462,7 +2483,6 @@
       '#detail-search .df-status{font-weight:650;margin:12px 0 4px}#detail-search [hidden]{display:none!important}'+
       '#detail-start{display:grid;grid-template-columns:minmax(0,3fr) minmax(150px,1fr);gap:12px}#detail-start label{min-width:0}'+
       '#detail-start :is(input,select){width:100%;font-size:16px;background:white;color:#163635;height:48px;padding:0 12px;border:1px solid #799f98;border-radius:7px}'+
-      '#project-review>summary{cursor:pointer;color:#07594e;font-size:17px;font-weight:700;padding:16px 0;border-top:1px solid #b9cfc8}'+
       '@media(max-width:650px){#detail-start{grid-template-columns:1fr}#detail-search button{min-height:42px}#detail-search .df-main{font-size:17px}}';
     document.head.append(css);
     const tools=node('div');tools.className='df-tools';
@@ -2524,6 +2544,7 @@
           actions.querySelector('a')?.remove();actions.append(a);
           source.replaceChildren(link('Sheet '+r.page,row.source));
           if(m.cap)source.append(download('STOP font ↓','SDS-SHS-C60-STOP.ttf'));
+          if(m.legends?.length)source.append(download('Sign fonts ↓',r.signFont.file));
           if(r.rotation)source.append(node('small','Rotate 90° on insertion'));
           cart.replaceChildren();
           if(signBrowse&&schedule)schedule.controls(cart,row);
@@ -2569,6 +2590,8 @@
           links.replaceChildren(pack,link('File checks',root+'manifest.json'));
           const sheet=active==='fed'?'FHWA':area;
           if(sheet&&rows.some(r=>r.area===sheet))links.prepend(download(sheet+' sheet ↓',sheet+'-sheet.dwg'));
+          if(rows.some(r=>r.area===sheet&&r.r.fullFace.legends?.length))links.append(download('Sheet fonts ↓','SDS-Issuer-fonts.zip'));
+          if(rows.some(r=>r.area===sheet&&r.r.fullFace.cap))links.append(download('Sheet font ↓','SDS-SHS-C60-STOP.ttf'));
           const scope=active==='fed'?'Federal baseline only. Check jurisdiction exceptions. ':'Selected issuer drawings only. ';
           caption.textContent=(visible.length?scope:'No matching full-size DWG here. Check the issuer results below. ')+
             'Inches · center origin · native plot review pending.'+(visible.some(group=>group[0].r.fullFace.cap)?' Install the supplied font before opening STOP files.':'');
@@ -2994,7 +3017,7 @@
           compare.disabled=false;
         }
       });
-      if(!term)compare.remove();
+      if(!term||(path==='/engineering/'&&!/\b(?:signs?|stop|parking|speed|[a-z]{1,3}\d)/i.test(term)))compare.remove();
       if(term)button(actions,'Clear search',()=>search(''));
       if(area)button(actions,'Search all areas',()=>{state.value='';state.dispatchEvent(new Event('change',{bubbles:true}))});
       status.textContent='Finding details…';
@@ -3035,8 +3058,15 @@
     q.value=params.get('detail')||'';
     const area=params.get('area')||params.get('check')?.slice(0,2);
     if(Object.hasOwn(projectData.names,area))state.value=area;
-    const panel=$('#project-review');
-    panel.open=params.has('check')||params.has('run');
+    // Legacy bookmarks carry only a search area. The finder has no project workflow.
+    if(!$('#project-review')&&!q.value&&params.get('city'))q.value=params.get('city').replaceAll('-',' ');
+    if(!$('#project-review')){
+      const url=new URL(location.href);
+      for(const key of ['check','run','issuer','city','date'])url.searchParams.delete(key);
+      if(state.value)url.searchParams.set('area',state.value);
+      if(q.value)url.searchParams.set('detail',q.value);
+      history.replaceState(history.state,'',url);
+    }
     function remember(){
       const url=new URL(location.href);
       for(const [key,value] of [['detail',q.value.trim()],['area',state.value||(url.searchParams.has('check')?'all':'')]]){
@@ -3242,7 +3272,7 @@
       chooser.innerHTML=alphabetical.map(k=>'<a href="'+html(self(k,i))+'"'+(k===s?' aria-current="true" style="text-decoration:underline;font-weight:800"':'')+'>'+html(names[k])+'</a>').join('');
       jump.innerHTML=s?topics.map((label,j)=>'<a href="'+navLink(routes[j],s,j+1)+'">'+label+'</a>').join('')+'<a href="/search/?area='+s+'">Search '+s+'</a>':'';
       if(signBrowse){
-        jump.innerHTML=s?'<a href="/engineering/?check='+s+'04">Check sign rules</a><a href="/details/?area='+s+'">Find a standard detail</a><a href="/cad/?area='+s+'">CAD catalog</a>':'';
+        jump.innerHTML=s?'<a href="/details/?area='+s+'">Find a standard detail</a><a href="/cad/?area='+s+'">CAD catalog</a>':'';
       }
       const unique=new Map();
       for(const row of selected)for(const r of row.r){const key=row.s+'|'+r[2];if(!unique.has(key))unique.set(key,{s:row.s,r,ids:[]});unique.get(key).ids.push(row.id)}
@@ -3260,7 +3290,7 @@
       const score=x=>words.filter(w=>cleanText(x.r[0]+' '+x.r[1]).includes(w)).length;
       const shown=list.filter(x=>!issuer.value||issuer.value===x.s+' · '+x.r[0]).sort((a,b)=>score(b)-score(a));
       directory.querySelector('summary').textContent='Browse source links ('+shown.length+')'+(issuer.value?' · '+issuer.value:'');
-      docs.innerHTML=shown.map(x=>'<div style="border-top:1px solid #d6e4e0;padding:8px 2px" data-source="'+x.s+'">'+x.s+' · '+drawLink(x.r)+'<div style="font-size:13px">'+x.ids.map(id=>'<a href="/engineering/?check='+id+'">'+topics[+id[3]-1]+'</a>').join(' · ')+'</div></div>').join('');
+      docs.innerHTML=shown.map(x=>'<div style="border-top:1px solid #d6e4e0;padding:8px 2px" data-source="'+x.s+'">'+x.s+' · '+drawLink(x.r)+'<div style="font-size:13px">'+x.ids.map(id=>'<a href="'+navLink(routes[+id[3]-1],x.s,+id[3])+'">'+topics[+id[3]-1]+'</a>').join(' · ')+'</div></div>').join('');
       if(!shown.length)docs.textContent='No indexed links for these filters. Try all locations or a different subject.';
       docs.scrollTop=0;
       if(placeFilter.value||issuer.value||path==='/regions/'||(!signBrowse&&words.length))directory.open=true;
@@ -3288,7 +3318,7 @@
       find('.pj-count').textContent=selected.length?selected.length+' matching subjects · '+new Set(selected.map(x=>x.s)).size+' jurisdictions':'No matching references. Clear a filter or try another sheet number.';
       result.innerHTML=selected.slice(0,limit).map(({s,i,r,note,id})=>{
         const ranked=[...r].sort((a,b)=>words.filter(w=>cleanText(b[1]).includes(w)).length-words.filter(w=>cleanText(a[1]).includes(w)).length);
-        return '<div class="pj-card" data-case="'+id+'"><strong>'+html(names[s])+' · '+html(topics[i-1])+'</strong><p>'+html(note)+'</p><div>'+ranked.slice(0,2).map(drawLink).join('')+'</div>'+(r.length>2?'<details><summary>'+ (r.length-2)+' more sources</summary>'+ranked.slice(2).map(drawLink).join('')+'</details>':'')+'<div class="pj-action"><a href="/engineering/?check='+id+'">'+['Check local rules','Compare editions','Compare drawings','Check a sign','Measure striping','Inspect a file','Check a calculation','Check a stop'][i-1]+'</a><a href="/guides/?area='+s+'&amp;subject=0">All '+s+' subjects</a></div></div>';
+        return '<div class="pj-card" data-case="'+id+'"><strong>'+html(names[s])+' · '+html(topics[i-1])+'</strong><p>'+html(note)+'</p><div>'+ranked.slice(0,2).map(drawLink).join('')+'</div>'+(r.length>2?'<details><summary>'+ (r.length-2)+' more sources</summary>'+ranked.slice(2).map(drawLink).join('')+'</details>':'')+'<div class="pj-action"><a href="'+navLink(routes[i-1],s,i)+'">'+topics[i-1]+'</a><a href="/guides/?area='+s+'&amp;subject=0">All '+s+' subjects</a></div></div>';
       }).join('');
       more.hidden=limit>=selected.length;more.textContent='Show '+Math.min(10,Math.max(0,selected.length-limit))+' more';
     }
@@ -3379,7 +3409,7 @@
         // The Tools menu entry opens the sign designer in place on sign pages.
         document.querySelector('.lib-menu a[href="/signs/?editor=1"]')?.setAttribute('data-sign-editor','');
         if(path==='/signs/')bar.insertAdjacentHTML('beforeend','<a href="/guides/?west=1&amp;place=signs">'+icon('west')+'Agency signs</a>');
-        enhance('/js/sign-editor.css?v=3932427989fb','/js/sign-editor.js?v=35e692535380');
+        enhance('/js/sign-editor.css?v=3932427989fb','/js/sign-editor.js?v=24306c091d5f');
         enhance('/js/sign-variants.css?v=028e814883d6','/js/sign-variants.js?v=16a4703ced6b');
       }
     }

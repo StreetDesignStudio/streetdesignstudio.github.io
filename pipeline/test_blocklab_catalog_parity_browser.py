@@ -409,7 +409,7 @@ def review_public_base(browser):
             assert sorted(map(tuple, rows)) == expected
             print('PUBLIC_REGISTER', width, len(rows), sum(bool(r[3]) for r in rows))
             visit('/engineering/')
-            assert not tab.locator('#project-review').evaluate('e=>e.open')
+            assert not tab.locator('#project-review,#owner,#caseid,#matrix').count()
             for area, term, label in [
                 ('CA','truncated domes','detectable warning'),('WA','Seattle RRFB','525'),
                 ('OR','P548','corner curb ramp'),('CO','Denver','transportation details'),
@@ -1041,7 +1041,29 @@ def engineering_review(browser, base, prefix=''):
     try:
         errors = []
         tab.on('pageerror', lambda error: errors.append(str(error)))
+        # Exercise the actual public entry point before the separate 80-case test harness.
+        tab.goto(base + '/engineering/?check=TX03&city=dallas', wait_until='domcontentloaded')
+        if tab.locator('#access[open]').count():
+            raise PermissionError('Internal library sign-in required')
+        tab.locator('.df-result[data-area="TX"] .df-main').first.wait_for(timeout=45000)
+        assert tab.locator('#detail-area').input_value() == 'TX'
+        assert not tab.locator('#project-review,#owner,#matrix,#caseid,#nav,#date').count()
+        print(prefix+'PUBLIC_FINDER_DALLAS PASS')
+        if prefix:
+            # The public application has no QA dashboard or project form.
+            tab.goto(base + '/engineering/?check=OR03&run=evidence', wait_until='domcontentloaded')
+            assert tab.locator('#detail-area').input_value() == 'OR'
+            assert not tab.locator('#project-review,#owner,#matrix,#caseid,#evidenceRun').count()
+            print(prefix+'RETIRED_LINK_SEARCH PASS')
+            return
+        assert urlsplit(base).hostname in {'localhost', '127.0.0.1', '::1'}
+        # Only the test document is supplied locally. Load the candidate build's
+        # scripts, source registers and drawing files for the full 80-case review.
+        fixture = Path(__file__).resolve().parent/'fixtures/engineering-review.html'
         route = base + '/engineering/?check=OR03&run='
+        for suffix in ('evidence', 'all'):
+            tab.route(route+suffix, lambda request: request.fulfill(path=fixture, content_type='text/html'))
+        print(prefix+'ENGINEERING_TEST_FIXTURE', 'pipeline/fixtures/engineering-review.html')
         tab.goto(route + 'evidence', wait_until='domcontentloaded')
         if tab.locator('#access[open]').count():
             raise PermissionError('Internal library sign-in required')

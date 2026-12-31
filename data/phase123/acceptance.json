@@ -876,20 +876,32 @@
       },
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
-        "individual": 550,
-        "sheets": 4,
+        "individual": 564,
+        "sheets": 9,
         "nativeVerified": false,
-        "scope": "522 federal SHS drawings and 28 Arizona panels. 23 Texas and 12 Washington size bindings use shared geometry. One Arizona horizontal alias uses a 90 degree insertion. Native insertion, save, reopen, plotted overlay and remaining issuer coverage are open.",
+        "scope": "522 federal SHS drawings. 42 individual issuer drawings across AZ, OR, CA, ID, FL and UT. Additional TX and WA bindings and one rotated AZ binding. CO and DC have no specific full-size sheets. Native insertion, save, reopen, plotted overlays, catalog and adoption reconciliation remain open.",
         "readers": [
           "ACadSharp 3.8.67",
           "LibreDWG to DXF with ezdxf"
         ],
         "entities": {
-          "LWPOLYLINE": 10463,
-          "HATCH": 7812,
-          "MTEXT": 12
+          "HATCH": 7958,
+          "LWPOLYLINE": 10683,
+          "MTEXT": 112
         },
         "test": "pipeline/test_sign_face_release.py"
+      },
+      "editorLettering": {
+        "files": "/downloads/sign-fonts/SDS-SHS-fonts.zip",
+        "metrics": "/downloads/sign-fonts/metrics.json",
+        "scope": "29 editor templates and custom panels. 23 templates contain fixed legends. DXF and DWG should use editable MTEXT for each measured run and closed polylines for panels and symbols. No labels drawn for quantities.",
+        "test": [
+          "pipeline/test_sign_fonts.py",
+          "pipeline/test_sign_editor.mjs",
+          "pipeline/test_sign_project.mjs",
+          "pipeline/test_ladot_type_b.mjs"
+        ],
+        "limits": "Install all required fonts. Fixed-word styles are plate-specific subsets. Verify native metrics, kerning and plots before acceptance. Legacy catalog and legend files require separate review."
       }
     },
     "SITE13": {
@@ -944,7 +956,13 @@
     },
     "SITE19": {
       "criterion": "Verify live URLs and file hashes against the release. Recheck home last.",
-      "status": "OPEN"
+      "status": "OPEN",
+      "publicFinder": {
+        "change": "Retire the project checklist and road ownership workflow. Preserve search, scoped details, sources, cart and original CAD access. Run engineering cases from the repository fixture only.",
+        "test": "pipeline/test_library_shell.mjs",
+        "regressionFixture": "pipeline/fixtures/engineering-review.html",
+        "previousPublicEvidence": "28d8e2b, 24/80 met, 56 open, zero investigation errors. This was the last project check page before removal."
+      }
     },
     "CA01": {
       "criterion": "Compare LADOT with BOE and verify boundaries in Irvine, Riverside and San Diego.",
@@ -1062,7 +1080,64 @@
         "priorUpdates": 89,
         "note": "Caltrans index lists 50 revised. The five-page consolidated PDF has 53 revised rows, including repeat revisions. Review each date. Confirm W20-8, R70A/B and the four funding panels in native CAD."
       },
-      "packageReview": "The four funding panel specifications use three printed sizes and unequal scale factors. Keep direct links to the original files and review logos. Do not scale one file to imply all variants."
+      "packageReview": "The four funding panel specifications use three printed sizes and unequal scale factors. Keep direct links to the original files and review logos. Do not scale one file to imply all variants.",
+      "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "nativeVerified": false,
+        "files": [
+          "CA-R26K-12x18.dwg",
+          "CA-R26L-12x18.dwg",
+          "CA-R30C-12x18.dwg",
+          "CA-R30D-18x30.dwg",
+          "CA-R30E-12x18.dwg",
+          "CA-R30F-12x18.dwg"
+        ],
+        "sources": [
+          {
+            "code": "R26K(CA)",
+            "size": "12x18",
+            "date": "2012-01-13",
+            "page": 1,
+            "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r26k-a11y.pdf"
+          },
+          {
+            "code": "R26L(CA)",
+            "size": "12x18",
+            "date": "2012-01-13",
+            "page": 1,
+            "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r26l-a11y.pdf"
+          },
+          {
+            "code": "R30C(CA)",
+            "size": "12x18",
+            "date": "2009-02-17",
+            "page": 1,
+            "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30c-a11y.pdf"
+          },
+          {
+            "code": "R30D(CA)",
+            "size": "18x30",
+            "date": "2009-02-17",
+            "page": 1,
+            "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30d-a11y.pdf"
+          },
+          {
+            "code": "R30E(CA)",
+            "size": "12x18",
+            "date": "2010-01-21",
+            "page": 1,
+            "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/f0019032-r30e-a11y.pdf"
+          },
+          {
+            "code": "R30F(CA)",
+            "size": "12x18",
+            "date": "2010-01-21",
+            "page": 1,
+            "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30f-a11y.pdf"
+          }
+        ],
+        "status": "Partial. Verify adoption, exceptions and supersession independently. Host inspection and remaining drawings open."
+      }
     },
     "CA05": {
       "criterion": "Measure LB street patterns and verify parking-lot exclusion.",
@@ -1604,6 +1679,31 @@
           "2025-12"
         ],
         "detail": "Use printed page numbers and links to the dimensions separately from the figure."
+      },
+      "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "nativeVerified": false,
+        "files": [
+          "OR-OR3-5TD-30x36.dwg",
+          "OR-OR3-5TT-30x36.dwg"
+        ],
+        "sources": [
+          {
+            "code": "OR3-5TD",
+            "size": "30x36",
+            "date": "2018-10",
+            "page": 29,
+            "url": "https://www.oregon.gov/odot/Engineering/Documents_TrafficStandards/Sign-Policy-2026.pdf"
+          },
+          {
+            "code": "OR3-5TT",
+            "size": "30x36",
+            "date": "2018-10",
+            "page": 30,
+            "url": "https://www.oregon.gov/odot/Engineering/Documents_TrafficStandards/Sign-Policy-2026.pdf"
+          }
+        ],
+        "status": "Partial. Verify adoption, exceptions and supersession independently. Host inspection and remaining drawings open."
       }
     },
     "OR05": {
@@ -1724,6 +1824,13 @@
           11
         ],
         "review": "Diagram and dimension lookups only. Keep the two 48 inch columns distinct. Verify the applicable drawing, artwork and font before use."
+      },
+      "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "nativeVerified": false,
+        "files": [],
+        "sources": [],
+        "status": "No new local drawing. Federal artwork cannot fill an unresolved issuer exception."
       }
     },
     "CO05": {
@@ -1907,6 +2014,39 @@
           123
         ],
         "remaining": "Obtain approved street name panel, logo, block number and location-specific arrow before creating artwork."
+      },
+      "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "nativeVerified": false,
+        "files": [
+          "FL-FTP-037-25-36x12.dwg",
+          "FL-FTP-205-25-42x12.dwg",
+          "FL-FTP-204-25-24x12.dwg"
+        ],
+        "sources": [
+          {
+            "code": "FTP-037-25",
+            "size": "36x12",
+            "date": "2026-06-26",
+            "page": 1,
+            "url": "https://www.fdot.gov/docs/default-source/traffic-service/regulatory/florida-law-plaque-(ftp-037-25).zip?sfvrsn=6851f03c_1&Status=Master"
+          },
+          {
+            "code": "FTP-205-25",
+            "size": "42x12",
+            "date": "2026-06-26",
+            "page": 1,
+            "url": "https://www.fdot.gov/docs/default-source/traffic-service/warning/golf-cart-on-sidewalk-plaque-(ftp-102-25).zip?sfvrsn=6f6be739_1&Status=Master"
+          },
+          {
+            "code": "FTP-204-25",
+            "size": "24x12",
+            "date": "2026-06-26",
+            "page": 1,
+            "url": "https://www.fdot.gov/docs/default-source/traffic-service/warning/golf-cart-crossing-plaque-(ftp-204-25).zip?sfvrsn=8d47b876_1&Status=Master"
+          }
+        ],
+        "status": "Partial. Verify adoption, exceptions and supersession independently. Host inspection and remaining drawings open."
       }
     },
     "FL05": {
@@ -2158,6 +2298,23 @@
           },
           "districtApproval": false
         }
+      },
+      "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "nativeVerified": false,
+        "files": [
+          "ID-W16-901P-30x24.dwg"
+        ],
+        "sources": [
+          {
+            "code": "W16-901P",
+            "size": "30x24",
+            "date": "2016-12",
+            "page": 22,
+            "url": "https://apps.itd.idaho.gov/apps/manuals/Sign_Supplement.pdf"
+          }
+        ],
+        "status": "Partial. Verify adoption, exceptions and supersession independently. Host inspection and remaining drawings open."
       }
     },
     "ID05": {
@@ -2580,6 +2737,31 @@
         "test": "pipeline/utah_review.py",
         "method": "Check the outer centered labels below and right of the first large vector outline. Require the code, axis alignment and a width to height ratio within 0.1%. Exclude across-side dimensions.",
         "remaining": "Check ambiguous outlines and application dates. Printed sizes do not establish geometry, licensing, lettering approval or native file acceptance."
+      },
+      "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "nativeVerified": false,
+        "files": [
+          "UT-IS13-1a-48x48.dwg",
+          "UT-IS13-1b-48x30.dwg"
+        ],
+        "sources": [
+          {
+            "code": "IS13-1a",
+            "size": "48x48",
+            "date": "2013-11-19",
+            "page": 278,
+            "url": "https://drive.google.com/file/d/1Ihdf08aQYNCpvmJ05hPJ1Rj-9wo5JHaQ/view?usp=sharing"
+          },
+          {
+            "code": "IS13-1b",
+            "size": "48x30",
+            "date": "2013-11-19",
+            "page": 279,
+            "url": "https://drive.google.com/file/d/1Ihdf08aQYNCpvmJ05hPJ1Rj-9wo5JHaQ/view?usp=sharing"
+          }
+        ],
+        "status": "Partial. Verify adoption, exceptions and supersession independently. Host inspection and remaining drawings open."
       }
     },
     "UT05": {
@@ -2689,6 +2871,13 @@
           "Figure 51 versus contents 52"
         ],
         "remaining": "No modified sign may inherit federal art."
+      },
+      "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "nativeVerified": false,
+        "files": [],
+        "sources": [],
+        "status": "No new local drawing. Federal artwork cannot fill an unresolved issuer exception."
       }
     },
     "DC05": {

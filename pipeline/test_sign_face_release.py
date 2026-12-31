@@ -18,7 +18,12 @@ assert sha256(index.read_bytes()).hexdigest() in Path('public/js/issuer-drawings
 drawings=release['faces']+release['sheets']
 assert len(drawings)==len({r['file'].lower() for r in drawings})
 allowed={'HATCH','LWPOLYLINE','MTEXT'}
-expected={'manifest.json'}
+expected={'manifest.json',release['issuerFonts']['file']}
+bundle=root/release['issuerFonts']['file']
+assert sha256(bundle.read_bytes()).hexdigest()==release['issuerFonts']['sha256']
+with zipfile.ZipFile(bundle) as z:
+    fonts={n:sha256(z.read(n)).hexdigest() for n in z.namelist() if n.endswith('.ttf')}
+assert len(fonts)==50
 identities=set()
 keys=set()
 by_name={r['file']:r for r in release['faces']}
@@ -45,6 +50,11 @@ for row in drawings+[release['font']]:
     assert row['bindings'] and row['pdfSha256']
     if row['code']=='R1-1':
         assert row['entities']['MTEXT']==1 and row['cap']==int(row['size'].split('x')[0])/3
+    elif row.get('legends'):
+        assert not row['cap'] and row['entities']['MTEXT']==len(row['legends'])
+        for run in row['legends']:
+            assert run['file']=='SDS-SHS-'+run['style']+'.ttf' and fonts[run['file']]==run['sha256']
+            assert run['height']>0 and run['value'] and run['series']
     else:
         assert not row['cap'] and 'MTEXT' not in row['entities']
     for area,issuer,code,size,source,page,date,rotation in row['bindings']:

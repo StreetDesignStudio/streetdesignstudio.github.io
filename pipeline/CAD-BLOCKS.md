@@ -575,3 +575,17 @@ blocks, mismatched geometry, missing artwork or an unreachable DWG.
 After publication preparation, run test_sign_collection.py, test_sign_search_browser.py,
 test_sign_cart_editor.py, test_catalog_vector_previews_browser.py and the full
 BlockLab catalog parity check with `--all-geometry`. The search test uses CHROME_BIN.
+
+### Editable legends in the sign editor
+
+Install the TrueType files in `public/downloads/sign-fonts/SDS-SHS-fonts.zip` before opening a new editor drawing. The editor writes one MTEXT per measured lettering run. Fixed plate words also use MTEXT. Closed polylines describe the remaining panel and symbol outlines. Schedule names and quantities belong in the project and CSV. The preview uses the source glyph paths for visual comparison.
+
+Use `python3 pipeline/editor_fonts.py` with fontTools to rebuild the font bundle, metrics and fixed-legend map. Update the script hash in library.js when the map changes. The B, C, D, E, EM and F styles use the standard alphabets. B45 retains LADOT spacing. T and S suffixes select measured tracking and word gaps. X styles reproduce the specified letters of individual plate words. To change those words, choose a complete series verified for that sign. No generic CAD font is an acceptable substitute.
+
+Run `pipeline/test_sign_fonts.py`, `pipeline/test_sign_project.mjs`, `pipeline/test_sign_editor.mjs` and `pipeline/test_ladot_type_b.mjs`. Verify the host resolves each file, preserves cap heights and kerning, and plots against the correct plate before engineering acceptance. These editor tests do not certify the separate legacy catalog.
+
+### Additional issuer sheets
+
+Run `pipeline/sign_issued.py` after the federal and Arizona build. Provide the PDFs for ODOT Sign Policy and Guidelines (or.pdf), ITD Sign Supplement (id.pdf), Utah Standard Highway Signs Supplement (UT.pdf), and Caltrans R26K, R26L, R30C, R30D, R30E and R30F named by printed code. The three Florida packages use the hash-pinned entries 7, 20 and 24 in florida-sign-packages.json as FL-7.zip, FL-20.zip and FL-24.zip. Use the ACadSharp version pinned in sign_faces.py. Review and refresh the geometry hashes and loader pins after regenerating the archive.
+
+Each extra sheet is composed directly in model space. Compare each decoded path and every MTEXT run in drawing order with the proposed geometry. No supplied commercial fonts are copied. The state word subsets carry the specified lettering, spacing adjustments and measured placement. The Utah and Florida drawings use the printed overall widths. Check kerning in the receiving host. The Florida PDF timestamp describes the source, not an effective date. State sheets cover only the files listed in their placement tables.

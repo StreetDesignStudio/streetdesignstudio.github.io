@@ -1,0 +1,794 @@
+{
+  "B": {
+    "file": "SDS-SHS-B.ttf",
+    "series": "B",
+    "track": 1,
+    "space": null,
+    "mode": null,
+    "sha256": "6e208c3f52ec3d4228261ce9086d7c135cf50f062f4e0f20af4355d2eb79795e"
+  },
+  "C": {
+    "file": "SDS-SHS-C.ttf",
+    "series": "C",
+    "track": 1,
+    "space": null,
+    "mode": null,
+    "sha256": "6cdd20b0f10cb06d6d1933cc24013ba3f9cda750f2fc825e42374ba88743cdfc"
+  },
+  "D": {
+    "file": "SDS-SHS-D.ttf",
+    "series": "D",
+    "track": 1,
+    "space": null,
+    "mode": null,
+    "sha256": "d6027453e381a46d2824ce8c45399acf16d65d5ede06755f464b51114ba6dd93"
+  },
+  "E": {
+    "file": "SDS-SHS-E.ttf",
+    "series": "E",
+    "track": 1,
+    "space": null,
+    "mode": null,
+    "sha256": "02f5b5df0bf5be1599dae113f5f288c9c163bdacb60b8126f79d1c3fe72c04c1"
+  },
+  "EM": {
+    "file": "SDS-SHS-EM.ttf",
+    "series": "EM",
+    "track": 1,
+    "space": null,
+    "mode": null,
+    "sha256": "c2d194c28a32713951c48a61b29fd833ec9afd4e9994b15376ff7a8acc7a6c9c"
+  },
+  "F": {
+    "file": "SDS-SHS-F.ttf",
+    "series": "F",
+    "track": 1,
+    "space": null,
+    "mode": null,
+    "sha256": "0128494ef4da125eecfb57ae46bb37f1303352f2ba3db6c95453e6297d31cb41"
+  },
+  "BT9829S379": {
+    "file": "SDS-SHS-BT9829S379.ttf",
+    "series": "B",
+    "track": 0.9829,
+    "space": 379,
+    "mode": null,
+    "sha256": "d2b0fa45b352b378ba1fd98756165bb47e82903b7dc50f17bb9b4c3cffffcc37"
+  },
+  "BT9716S338": {
+    "file": "SDS-SHS-BT9716S338.ttf",
+    "series": "B",
+    "track": 0.9716,
+    "space": 338,
+    "mode": null,
+    "sha256": "3765ec1ea4377a19af94a60595c0bd480930bd164002f2c192d5a062fbca135d"
+  },
+  "BT10376S343": {
+    "file": "SDS-SHS-BT10376S343.ttf",
+    "series": "B",
+    "track": 1.0376,
+    "space": 343,
+    "mode": null,
+    "sha256": "dcfa9bdac20e32fca53e191d036cdac1dcb5c28395365f9b001ba94742bb0ca7"
+  },
+  "BT10260S303": {
+    "file": "SDS-SHS-BT10260S303.ttf",
+    "series": "B",
+    "track": 1.026,
+    "space": 303,
+    "mode": null,
+    "sha256": "2e2ef8752a1db512a310d6a6d277dcd4bd765c8b78b19642ce4e30fb434a8998"
+  },
+  "CT10042": {
+    "file": "SDS-SHS-CT10042.ttf",
+    "series": "C",
+    "track": 1.0042,
+    "space": null,
+    "mode": null,
+    "sha256": "e724981d08e276dcd42bab2f33b0f63e5793c07ac3240bc880e4e0fbae2b2bbb"
+  },
+  "CT10017": {
+    "file": "SDS-SHS-CT10017.ttf",
+    "series": "C",
+    "track": 1.0017,
+    "space": null,
+    "mode": null,
+    "sha256": "17b1679beab3757e342e695c1bcbaa762e3d2b32f9836601d8cb4846c9fcba63"
+  },
+  "EMT9661": {
+    "file": "SDS-SHS-EMT9661.ttf",
+    "series": "EM",
+    "track": 0.9661,
+    "space": null,
+    "mode": null,
+    "sha256": "89cb031e40e44657afe7bed156dece33a9b55d1afad53493605417ec74ab6662"
+  },
+  "DT10116": {
+    "file": "SDS-SHS-DT10116.ttf",
+    "series": "D",
+    "track": 1.0116,
+    "space": null,
+    "mode": null,
+    "sha256": "307fffc1d00500e47238df7e0587634e7af9273b0c5c0f10c85dedb34c436725"
+  },
+  "DT10087": {
+    "file": "SDS-SHS-DT10087.ttf",
+    "series": "D",
+    "track": 1.0087,
+    "space": null,
+    "mode": null,
+    "sha256": "fc21d37ca0ea0a0255b5f88245390d662e26f6a8c3cbbd10223e23451224f923"
+  },
+  "DT10110": {
+    "file": "SDS-SHS-DT10110.ttf",
+    "series": "D",
+    "track": 1.011,
+    "space": null,
+    "mode": null,
+    "sha256": "aa460a4e7382d196254a2f6a259e986317c356678cf202c7a6cd22be490bbe0b"
+  },
+  "DT10133": {
+    "file": "SDS-SHS-DT10133.ttf",
+    "series": "D",
+    "track": 1.0133,
+    "space": null,
+    "mode": null,
+    "sha256": "19d572d713e20c6a64202daaff5c63050c75eaed27c76734b75a25c51c332f04"
+  },
+  "DT10164": {
+    "file": "SDS-SHS-DT10164.ttf",
+    "series": "D",
+    "track": 1.0164,
+    "space": null,
+    "mode": null,
+    "sha256": "7a877f9ab0392067b260cf3ed52fccf0fbba54bb974ffaf2662bd148b2104105"
+  },
+  "DT9527": {
+    "file": "SDS-SHS-DT9527.ttf",
+    "series": "D",
+    "track": 0.9527,
+    "space": null,
+    "mode": null,
+    "sha256": "d4999f02ea974177ca0987ad4d5064d8c82aea0268df3617c5324d2cc0afcb1a"
+  },
+  "DT11339": {
+    "file": "SDS-SHS-DT11339.ttf",
+    "series": "D",
+    "track": 1.1339,
+    "space": null,
+    "mode": null,
+    "sha256": "a42156b76822fb4bf7c2c07969e93a4281d7e13a5d8aa14b3570c71cff8c5f3b"
+  },
+  "DT10432": {
+    "file": "SDS-SHS-DT10432.ttf",
+    "series": "D",
+    "track": 1.0432,
+    "space": null,
+    "mode": null,
+    "sha256": "4eddaaf8b42607b4f544c940dd1a18963a923036cd2b9c0b062f2ba676079df4"
+  },
+  "B45": {
+    "file": "SDS-SHS-B45.ttf",
+    "series": "B",
+    "track": 1,
+    "space": null,
+    "mode": "ladot45",
+    "sha256": "fbe803d7f474c420abbda146e578d7c900e79e69a0938167246407b9cbaf36ab"
+  },
+  "X781377B2AF": {
+    "file": "SDS-SHS-X781377B2AF.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-4a",
+    "letters": "NO",
+    "kerningIn": 0.0,
+    "sha256": "f471545e13afe83287eabd93c1db25fac49a10608e8bfe8586b01dc1f220e6b0"
+  },
+  "X13EFF58A7B": {
+    "file": "SDS-SHS-X13EFF58A7B.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-4a",
+    "letters": "ANY",
+    "kerningIn": 0.0,
+    "sha256": "d1d75dd81195dda693fff457fb5781395a45f840f0ba2abb2ada9a3e10b7f13d"
+  },
+  "XFC02F707F6": {
+    "file": "SDS-SHS-XFC02F707F6.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-4a",
+    "letters": "TIME",
+    "kerningIn": 0.0,
+    "sha256": "a9a1dbdcee2a114d37d48667ec50d0d833f8d7cb3ae79bb612f762747ff7f1c9"
+  },
+  "X9905F67BDD": {
+    "file": "SDS-SHS-X9905F67BDD.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-4a",
+    "letters": "STOPPING",
+    "kerningIn": 0.0015,
+    "sha256": "9eed1a523433f37ebd2625c68ee2632a1ebe1cdcfe3971669c7aaafba8e639a0"
+  },
+  "X5C07F6EB3E": {
+    "file": "SDS-SHS-X5C07F6EB3E.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-1",
+    "letters": "NO",
+    "kerningIn": 0.0,
+    "sha256": "ef7d4701bdeeb13083e7fc6442a7a05a6d52a7ee37bd16cfc894ce2898d6fb48"
+  },
+  "XA44A4C0461": {
+    "file": "SDS-SHS-XA44A4C0461.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-1",
+    "letters": "PARKING",
+    "kerningIn": 0.000375,
+    "sha256": "c2c698b59bdbfaf7d42b57a909a46dd856f1ae910963d6685c5bc18ba017eb77"
+  },
+  "XBDA70F627A": {
+    "file": "SDS-SHS-XBDA70F627A.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-1",
+    "letters": "ANY",
+    "kerningIn": 0.00025,
+    "sha256": "d2c76e697d9c8ac706b09be563563f3c069fdd371ef9285afefdb9d2e3cec6a4"
+  },
+  "X13BC023032": {
+    "file": "SDS-SHS-X13BC023032.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-2",
+    "letters": "P",
+    "kerningIn": 0.0,
+    "sha256": "b99d0e2c82777dfc662c7e719bab5a161f0511049517c948f48a620d74fb69d9"
+  },
+  "XE8D01A2451": {
+    "file": "SDS-SHS-XE8D01A2451.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-4",
+    "letters": "STANDING",
+    "kerningIn": 0.028,
+    "sha256": "5da46ecd4780d7ef99406ceb0205e6b87bc76d4533fa62a43f42b6acc61a5f1e"
+  },
+  "X453CD3A757": {
+    "file": "SDS-SHS-X453CD3A757.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-6",
+    "letters": "LOADING",
+    "kerningIn": 0.00025,
+    "sha256": "60a6a3afae4378f607a32102e659977e8f73409cd0d72440cbdd6c94c13ab7cb"
+  },
+  "XFC2647119E": {
+    "file": "SDS-SHS-XFC2647119E.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-6",
+    "letters": "ZONE",
+    "kerningIn": 0.00025,
+    "sha256": "f6c6c9ea7519c051f849bb0cfd9193c331a90e65b22f529d672816a774d94df7"
+  },
+  "XECAC219540": {
+    "file": "SDS-SHS-XECAC219540.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-3",
+    "letters": "EXCEPT",
+    "kerningIn": 0.0805,
+    "sha256": "68df9a69307c00ad8c3c62dee06196251b8933ca55613440c332265b5351f2a6"
+  },
+  "X0A8AA3346A": {
+    "file": "SDS-SHS-X0A8AA3346A.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-3",
+    "letters": "SUNDAYS",
+    "kerningIn": 0.000125,
+    "sha256": "bca88f3c9d12c637617eb5cd70a62924df999c771b26555bc3cb4133b85afebf"
+  },
+  "XD54BB853A7": {
+    "file": "SDS-SHS-XD54BB853A7.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-3",
+    "letters": "AND",
+    "kerningIn": 0.000125,
+    "sha256": "a80d21511fe37eb0d41a430c5e8c3fe62aa3ee5c83d509864b09743907797f46"
+  },
+  "XEE9B50293F": {
+    "file": "SDS-SHS-XEE9B50293F.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-3",
+    "letters": "HOLIDAYS",
+    "kerningIn": 0.000125,
+    "sha256": "e7bb1c0ac97dc29159c0514f80a60474d22a2cdc27c47986c4a4bd1637553f33"
+  },
+  "XBE824D2DA8": {
+    "file": "SDS-SHS-XBE824D2DA8.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-107",
+    "letters": "PARKING",
+    "kerningIn": 0.00025,
+    "sha256": "2d8b9b11fa6ab4113715b751d160a870a178af7a98044f8efb2f0370b140ce20"
+  },
+  "XF06C44733B": {
+    "file": "SDS-SHS-XF06C44733B.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-107",
+    "letters": "BUS",
+    "kerningIn": 0.000375,
+    "sha256": "158616a0db33d524c18e42765d8447667743c1b528792a1f0ec3d07811414af5"
+  },
+  "X545B5EFCE9": {
+    "file": "SDS-SHS-X545B5EFCE9.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-107",
+    "letters": "STOP",
+    "kerningIn": 0.000375,
+    "sha256": "31523085f7735b59055e717408e16385821685885a08351fc239216fbd6cadad"
+  },
+  "X0C39E956CA": {
+    "file": "SDS-SHS-X0C39E956CA.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-107",
+    "letters": "NO",
+    "kerningIn": 0.0,
+    "sha256": "a3eeec34f715626eef802cc4e8b6b5126232176c069805161d39a73a28568270"
+  },
+  "X883D88E187": {
+    "file": "SDS-SHS-X883D88E187.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-9",
+    "letters": "BIKE",
+    "kerningIn": 0.0,
+    "sha256": "3557d5014d908fb6ddb4be7f2029a8b309f58cf9674459dc7c335743a3d175a6"
+  },
+  "XF968AC5959": {
+    "file": "SDS-SHS-XF968AC5959.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-9",
+    "letters": "LANE",
+    "kerningIn": 0.000375,
+    "sha256": "0e7435d1a92b6d7522585ffdbc39e6c754c8725389b8c216dda61c723f06d870"
+  },
+  "X17F7740E91": {
+    "file": "SDS-SHS-X17F7740E91.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-9",
+    "letters": "PARKING",
+    "kerningIn": 0.00025,
+    "sha256": "13a06b4aef49a4883e905b428a0d546aad3afda5f5da5c47890334f528eaf1cb"
+  },
+  "XFC10B8AFB4": {
+    "file": "SDS-SHS-XFC10B8AFB4.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-9",
+    "letters": "NO",
+    "kerningIn": 0.0,
+    "sha256": "80ad9eb95fea1920b4ce5e381bde83a76b05b236445d525141da35948bc8f07d"
+  },
+  "XE34771F726": {
+    "file": "SDS-SHS-XE34771F726.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-9a",
+    "letters": "P",
+    "kerningIn": 0.0,
+    "sha256": "13e4bb9a72b6bc67520bf0ab85d6a5abb4f2dedd54f4f51dccdba58e66ca62ab"
+  },
+  "X48F59A1B18": {
+    "file": "SDS-SHS-X48F59A1B18.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-9a",
+    "letters": "BIKE",
+    "kerningIn": 0.0,
+    "sha256": "196d7264d3335eecf5a4cdabda23b4a82da2030ad8e4477fe9fddbb3b3908091"
+  },
+  "XC4C9ACE9EC": {
+    "file": "SDS-SHS-XC4C9ACE9EC.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-9a",
+    "letters": "LANE",
+    "kerningIn": 0.000313,
+    "sha256": "11b7d1f753b31f1ff6e8d88142c35913abf688dc1ac1eec07b24c78f679bbaf4"
+  },
+  "X9B083D6807": {
+    "file": "SDS-SHS-X9B083D6807.ttf",
+    "issuer": "FHWA",
+    "plate": "R8-3",
+    "letters": "P",
+    "kerningIn": 0.0,
+    "sha256": "d5f07e5d2885d77e257c0276bb859edd753397012900160a71b7638d46c65fd5"
+  },
+  "XDC53594A2D": {
+    "file": "SDS-SHS-XDC53594A2D.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-201aP",
+    "letters": "TOW-AWAY",
+    "kerningIn": 0.0125,
+    "sha256": "c2c8077cae982645e1474df9bd4fdfae0403190b771567e1d3f49a3ccdf0c462"
+  },
+  "X0D8E267FD7": {
+    "file": "SDS-SHS-X0D8E267FD7.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-201aP",
+    "letters": "ZONE",
+    "kerningIn": 0.0,
+    "sha256": "616fb8befd7362be23d1d3b628032502f73db639ac7ddf85972ac5a86a6fb931"
+  },
+  "X9B26320DA0": {
+    "file": "SDS-SHS-X9B26320DA0.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-202P",
+    "letters": "THIS",
+    "kerningIn": 0.0,
+    "sha256": "3a76bb638905dac0b950a31dfb8929206f1cc8d321cf5512a6f69292c2f6e5d9"
+  },
+  "X789C4673BD": {
+    "file": "SDS-SHS-X789C4673BD.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-202P",
+    "letters": "SIDE",
+    "kerningIn": 0.0,
+    "sha256": "2f8bd12a6f7f6c4ef9b0f55a3a348b73bd68cc45cc0c76c5c77edc6510b8b99f"
+  },
+  "XC598F252AA": {
+    "file": "SDS-SHS-XC598F252AA.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-202P",
+    "letters": "OF",
+    "kerningIn": 0.0,
+    "sha256": "4cf8f7d315a2846493a46baeabb0c095ac558e1ae574260daedfc8177ebf28dd"
+  },
+  "XC47342501C": {
+    "file": "SDS-SHS-XC47342501C.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-202P",
+    "letters": "SIGN",
+    "kerningIn": 0.0,
+    "sha256": "e58d9b3a4d5d4bbe332228fc38bd8a1715b15b4467b0e5413d5a129b7b5af729"
+  },
+  "XB377EC6854": {
+    "file": "SDS-SHS-XB377EC6854.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-108",
+    "letters": "HR",
+    "kerningIn": 0.0,
+    "sha256": "840aeffc7486d847c66ca5c9872715caf6fadd267aa695d478eb95bb76669d07"
+  },
+  "X44E5221C6A": {
+    "file": "SDS-SHS-X44E5221C6A.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-108",
+    "letters": "PARKING",
+    "kerningIn": 0.00025,
+    "sha256": "a6b080a14e9ce639c61bfb77e1d40df5a0c751fa836de8514601fb9cb9fa25bf"
+  },
+  "XDC19C75B39": {
+    "file": "SDS-SHS-XDC19C75B39.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-5",
+    "letters": "PARKING",
+    "kerningIn": 0.00025,
+    "sha256": "86da80f5e0adef535c6d70ae5f30ac067d2a1451a0e818cd215a5e7ce4127438"
+  },
+  "X7703EFF89A": {
+    "file": "SDS-SHS-X7703EFF89A.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-8",
+    "letters": "RESERVED",
+    "kerningIn": 0.140219,
+    "sha256": "096136ffd84427aa91151797b41b6e79d4f38e3e1f3770c511d7f37960823fbd"
+  },
+  "X48341B9E68": {
+    "file": "SDS-SHS-X48341B9E68.ttf",
+    "issuer": "FHWA",
+    "plate": "R7-8",
+    "letters": "PARKING",
+    "kerningIn": 0.000219,
+    "sha256": "b726d50e262a884dd97341d32963a5fb9e2c271bd70a9f3cea0ccbf1fa02309a"
+  },
+  "X13BC15B316": {
+    "file": "SDS-SHS-X13BC15B316.ttf",
+    "issuer": "Caltrans",
+    "plate": "R26K(CA)",
+    "letters": "P",
+    "kerningIn": 0.0,
+    "sha256": "8b6ac1f36b76ac6bc9a9a691a78ca13cb08eca6c719bdc3a123070d2cfe7cc90"
+  },
+  "X877942D710": {
+    "file": "SDS-SHS-X877942D710.ttf",
+    "issuer": "Caltrans",
+    "plate": "R26L(CA)",
+    "letters": "NO",
+    "kerningIn": 0.0,
+    "sha256": "36a831bdbe4acfafebd3058d5d1f9de411526e02550bf2aafdb0ddcfecf0ac5f"
+  },
+  "X5352B53A4A": {
+    "file": "SDS-SHS-X5352B53A4A.ttf",
+    "issuer": "Caltrans",
+    "plate": "R26L(CA)",
+    "letters": "STOPPING",
+    "kerningIn": 0.000312,
+    "sha256": "27a7678126b1e1617dc882c91c03193655e63f5d3387c71227a14fd9e0a4137b"
+  },
+  "X4DAB374B62": {
+    "file": "SDS-SHS-X4DAB374B62.ttf",
+    "issuer": "Caltrans",
+    "plate": "R26L(CA)",
+    "letters": "ANY",
+    "kerningIn": 0.0,
+    "sha256": "a817e1266ad00746418f9660b4c254e91370f94860ea9eb16f01c35d50fdd52c"
+  },
+  "X8F9076E152": {
+    "file": "SDS-SHS-X8F9076E152.ttf",
+    "issuer": "Caltrans",
+    "plate": "R26L(CA)",
+    "letters": "TIME",
+    "kerningIn": 0.0,
+    "sha256": "4d4d41ac6358acca18c659280604caaaf51db9f755edd048d4f9c33cc452bce3"
+  },
+  "X502C50662E": {
+    "file": "SDS-SHS-X502C50662E.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30C(CA)",
+    "letters": "P",
+    "kerningIn": 0.0,
+    "sha256": "11886da98a09ac268b1b097b4fa8925f19761709b45b8e0603909a64c8a8ad22"
+  },
+  "XAD823439BA": {
+    "file": "SDS-SHS-XAD823439BA.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30C(CA)",
+    "letters": "2",
+    "kerningIn": 0.0,
+    "sha256": "9e948f239adac62bea653010c71c689636f3ee9b3ff2d4fa2b72688f207ad514"
+  },
+  "X199290E7AC": {
+    "file": "SDS-SHS-X199290E7AC.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30C(CA)",
+    "letters": "AM",
+    "kerningIn": 0.0,
+    "sha256": "157f7571c91c7a1e14ed7664268dcc1d6fb62a5fbe75cb2989c86e8cc9373b19"
+  },
+  "X7622AA2F5E": {
+    "file": "SDS-SHS-X7622AA2F5E.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30C(CA)",
+    "letters": "TO",
+    "kerningIn": 0.0,
+    "sha256": "c373e7aee0e7f084a33355ef4c57d6667bafa65b322992005876f8455e4e07df"
+  },
+  "X6ADA1115D5": {
+    "file": "SDS-SHS-X6ADA1115D5.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30C(CA)",
+    "letters": "6",
+    "kerningIn": 0.0,
+    "sha256": "bc9a02fa410a026bfd8b8ea7f2e12de51f9d2c2fa3ffca92e121968751f23ce6"
+  },
+  "XF116ABB42C": {
+    "file": "SDS-SHS-XF116ABB42C.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30C(CA)",
+    "letters": "AM",
+    "kerningIn": 0.0,
+    "sha256": "ffa5eda8ed868be3b1a7153f1a76b2bb62e997e94583a5a771ac631d4e3b1e7f"
+  },
+  "X43E49232CE": {
+    "file": "SDS-SHS-X43E49232CE.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30C(CA)",
+    "letters": "EXCEPT",
+    "kerningIn": 0.081969,
+    "sha256": "a56b0a4c4dd1988f84a8eca20110c78d9353e4db911bd074864789046e486a04"
+  },
+  "X583E88CE62": {
+    "file": "SDS-SHS-X583E88CE62.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30C(CA)",
+    "letters": "BY",
+    "kerningIn": 0.0,
+    "sha256": "ad8572e0dd8b1a83a5259a7032fef0942ce992e6ae0b635a8fc3a92b1e86da56"
+  },
+  "X7E68F39A9A": {
+    "file": "SDS-SHS-X7E68F39A9A.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30C(CA)",
+    "letters": "PERMIT",
+    "kerningIn": 0.0,
+    "sha256": "4e6c338741a5fc4b39cd7ea0af9371e8e6326294dc29c354bce26a14eacaf077"
+  },
+  "XC562784135": {
+    "file": "SDS-SHS-XC562784135.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30D(CA)",
+    "letters": "P",
+    "kerningIn": 0.0,
+    "sha256": "59df0681feae35b1cbaf7f8f19a38e236e9da41076bb61968dd2d0fcac653de2"
+  },
+  "X5C1251A88F": {
+    "file": "SDS-SHS-X5C1251A88F.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30D(CA)",
+    "letters": "6",
+    "kerningIn": 0.0,
+    "sha256": "503f6dd32aed898df824c1776c3e5eb5e80a45b30a32ac98cea203b161d5a367"
+  },
+  "XB21B2F9F4D": {
+    "file": "SDS-SHS-XB21B2F9F4D.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30D(CA)",
+    "letters": "2",
+    "kerningIn": 0.0,
+    "sha256": "9fb26c035b8a87103d169f6e5e33f096d99a046e6dc65e2c494c366396a7260d"
+  },
+  "XE1165F8CE3": {
+    "file": "SDS-SHS-XE1165F8CE3.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30D(CA)",
+    "letters": "AM",
+    "kerningIn": 0.0,
+    "sha256": "5a0f4e4dc8173648438e3d7bac42ba160d24968f0e9c9950c44da535266471e0"
+  },
+  "X07EA404DA1": {
+    "file": "SDS-SHS-X07EA404DA1.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30D(CA)",
+    "letters": "TO",
+    "kerningIn": 0.0,
+    "sha256": "8714ef9acb476bea1c67d53db5b153e3642d141512fea4f1f472de8f48f6a9fd"
+  },
+  "X3FE5ADFFC4": {
+    "file": "SDS-SHS-X3FE5ADFFC4.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30D(CA)",
+    "letters": "AM",
+    "kerningIn": 0.0,
+    "sha256": "f27bd031ae464ac040fc418b61895e35f7d4cf65b42c9a1503f1ba50d4f27fb9"
+  },
+  "XC065A4D5CB": {
+    "file": "SDS-SHS-XC065A4D5CB.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30D(CA)",
+    "letters": "EXCEPT",
+    "kerningIn": 0.158392,
+    "sha256": "55332097d04da200362056ab23270b18db37bd6eac89962540c1f79b7b0d35e6"
+  },
+  "X5B8D8DE874": {
+    "file": "SDS-SHS-X5B8D8DE874.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30D(CA)",
+    "letters": "BY",
+    "kerningIn": 0.0,
+    "sha256": "51e2e6df5afee42d1239518486c410dbc4ada67af5548971fa45b236d93930f0"
+  },
+  "X9921EB0A25": {
+    "file": "SDS-SHS-X9921EB0A25.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30D(CA)",
+    "letters": "PERMIT",
+    "kerningIn": 0.000248,
+    "sha256": "344700abb364e6720188388f0836a36db2089ef2a657b9db589906c13a5761f3"
+  },
+  "XEBCFBCAF57": {
+    "file": "SDS-SHS-XEBCFBCAF57.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30D(CA)",
+    "letters": "CITYWIDE",
+    "kerningIn": 0.32926,
+    "sha256": "768fdc4807ca049134d2090b85b5f8e24f41cad8d46c6d0780c2f2baf42381da"
+  },
+  "XFF50C0E0DE": {
+    "file": "SDS-SHS-XFF50C0E0DE.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30E(CA)",
+    "letters": "P",
+    "kerningIn": 0.0,
+    "sha256": "8a0c20754f59cf084db1d8f21413ba898bf96a0064037a45d0f41be728a8000f"
+  },
+  "X78715767ED": {
+    "file": "SDS-SHS-X78715767ED.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "NO",
+    "kerningIn": 0.0,
+    "sha256": "c2880762e7631a9b84e03fcaaa90d02c62fe3560652feb0a96d11f7948e42964"
+  },
+  "X7698F93BB3": {
+    "file": "SDS-SHS-X7698F93BB3.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "STOPPING",
+    "kerningIn": 0.001251,
+    "sha256": "02e32261e3b07543ef9c75f125bdba0ab170e73f273de1915d10f8cef0cdd90c"
+  },
+  "XBB929E7519": {
+    "file": "SDS-SHS-XBB929E7519.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "PM",
+    "kerningIn": 0.0,
+    "sha256": "b25db6ee7f0953796beec014c7b4c81401449d0c5d8d0cbf8c562497c196ac4c"
+  },
+  "X31DD0E797D": {
+    "file": "SDS-SHS-X31DD0E797D.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "2",
+    "kerningIn": 0.0,
+    "sha256": "f55da8d31a889a8b2929c186c7039813d56c8f264795a00c69d7dfea0320b26d"
+  },
+  "X25EA3D91E8": {
+    "file": "SDS-SHS-X25EA3D91E8.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "TO",
+    "kerningIn": 0.0,
+    "sha256": "280d98065487843c7b3b34e6b829980581704b4bf97d9b7cb4e6fd1ffa9a999b"
+  },
+  "X657689C08B": {
+    "file": "SDS-SHS-X657689C08B.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "3",
+    "kerningIn": 0.0,
+    "sha256": "de3bdc3ed1940d96bbe5e3b532fe47c75f9fb0504bcc68b32db04522499c4f5a"
+  },
+  "X4EC2498F11": {
+    "file": "SDS-SHS-X4EC2498F11.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "AM",
+    "kerningIn": 0.0,
+    "sha256": "5007e144bf22844f8788e27d14cd8b8afd31d46fb43ea195457146967f6a0473"
+  },
+  "X0634DF53AC": {
+    "file": "SDS-SHS-X0634DF53AC.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "7",
+    "kerningIn": 0.0,
+    "sha256": "4d9af4d5ada490ba0c535f9be18560862372d387d148c50d42e1b19dd87da3da"
+  },
+  "XC0E116A29B": {
+    "file": "SDS-SHS-XC0E116A29B.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "TO",
+    "kerningIn": 0.0,
+    "sha256": "93c29c3aac183fc17f2ccaa2e881f9c7bc726ff666467224f0688395685c3817"
+  },
+  "X6963365964": {
+    "file": "SDS-SHS-X6963365964.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "8",
+    "kerningIn": 0.0,
+    "sha256": "5ffd8fa5732fee7025690dc8b8882420215e6320a2d561337cd68b1bc310874e"
+  },
+  "X9E8ED6EC26": {
+    "file": "SDS-SHS-X9E8ED6EC26.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "SCHOOL",
+    "kerningIn": 0.001315,
+    "sha256": "a607fc730893a25a727c1551909e847159a9c80bf22b32ef453585320d5224cf"
+  },
+  "X3CA114C1F7": {
+    "file": "SDS-SHS-X3CA114C1F7.ttf",
+    "issuer": "Caltrans",
+    "plate": "R30F(CA)",
+    "letters": "DAYS",
+    "kerningIn": 0.0,
+    "sha256": "df63636807f6a0556fed03d0dab939ce40ee1118bae91a78337a77629f444e45"
+  },
+  "X363897200F": {
+    "file": "SDS-SHS-X363897200F.ttf",
+    "issuer": "FHWA",
+    "plate": "R2-1",
+    "letters": "SPEED",
+    "kerningIn": 0.000625,
+    "sha256": "80f3406a380fb0b319060bb79cb6583fdfc69cf0edcb377273afc7b3299cf30e"
+  },
+  "X7FDCCC2C70": {
+    "file": "SDS-SHS-X7FDCCC2C70.ttf",
+    "issuer": "FHWA",
+    "plate": "R2-1",
+    "letters": "LIMIT",
+    "kerningIn": 0.45125,
+    "sha256": "32497673f418c4fee6e811afae3971ccee54b35a0fd7649c9daf28c19484be3a"
+  }
+}

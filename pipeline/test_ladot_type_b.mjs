@@ -60,14 +60,17 @@ function bounds(items){
 }
 function layers(data){return polylines(data).reduce((a,e)=>(a[e.layer]=(a[e.layer]||0)+1,a),{});}
 function assertCad(data,width,label){
-  const sign=polylines(data).filter(e=>e.layer==='P-SIGN');assert.equal(sign.length,1,label+' outline');
+  const sign=polylines(data).filter(e=>e.layer==='0');assert.equal(sign.length,1,label+' outline');
   assert.deepEqual(bounds(sign),[0,0,width,10]);
   const outline=sign[0],c=width/2,has=(x,y)=>outline.points.some(p=>Math.abs(p[0]-x)<.011&&Math.abs(p[1]-y)<.011);
   for(const p of [[c+12,4],[c+8,2],[c+4,0],[c-4,0],[c-8,2],[c-12,4]])assert(has(...p),label+' point '+p);
   assert.equal((c+4)-(c-4),8,label+' source flat');assert.notEqual((c+6)-(c-6),8,label+' rejects 12-inch flat');
   for(const [x,y] of outline.points)if(x<c-.001)
     assert(outline.points.some(p=>Math.abs(p[0]-(2*c-x))<.011&&Math.abs(p[1]-y)<.011),label+' symmetry '+x+','+y);
-  assert(polylines(data).filter(e=>e.layer==='P-SIGN-TEXT').length>5,label+' outlined text');
+  const values=data.replaceAll('\r','').split('\n').map(t=>t.trim());
+  assert.equal(values.filter(v=>v==='MTEXT').length,2,label+' editable legend count');
+  assert.equal(values.filter(v=>v==='SHS_B45').length,3,label+' style and two runs');
+  assert(values.includes('SDS-SHS-B45.ttf')&&!values.includes('TEXT'));
 }
 function design(street,block,w){
   const outline=pure.ladotTypeBOutline(w*72);
@@ -75,7 +78,7 @@ function design(street,block,w){
   const row=(value,slot,baseline)=>{
     const item=pure.setLegend(slot,value,alphabet),left=w*36-item.width/2,x=left-item.minX;
     return {value,left:left/72,width:item.width/72,height:slot.cap,y:10-baseline/72,
-      contours:[{letters:item.glyphs,k:item.kf/72,x:x/72,y:baseline/72}]};
+      textRuns:[{value,style:'B45',height:slot.cap,x:(x+.55*alphabet.letters[value[0]][1]*item.kf)/72,y:baseline/72}]};
   };
   return {code:'S-438.0-B',w,h:10,radius:0,inset:0,official:true,art:[outline.loop.map(v=>v/72)],
     rows:[row(street,streetSlot,360),row(block.toUpperCase(),blockSlot,648)]};

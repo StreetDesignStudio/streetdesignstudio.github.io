@@ -18,27 +18,16 @@ html{scroll-padding-top:calc(var(--sl-nav-height,68px) + 12px)}
 .grid:has(article[hidden]) #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:6px;max-height:none}
 .grid:has(article[hidden]) #list button{height:auto;margin:0}
 #list button:focus-visible{outline:3px solid #005e55;outline-offset:-3px}
-</style><script src="/js/library.js?v=0b49e4da3994"></script></head>
+</style><script src="/js/library.js?v=059b432c0828"></script></head>
 <body><header class="header" data-section-identity="Agency standards"><a href="/">Street Design Studio</a></header>
-<main><div class="project-links" role="navigation" aria-label="Project shortcuts"><a id="openProject" href="/engineering/">Project workbench</a><a href="/guides/?west=1">West Coast index</a></div>
-<h1>Find a detail or agency</h1><p>Enter a drawing number, topic or city. Choose a location below for project-specific guidance.</p>
-<div class="row"><label style="flex-grow:3">Search details and locations<input type="search" id="q" placeholder="Try Portland curb ramp or P-548"></label><label>State or district<select id="state"><option value="">All jurisdictions</option></select></label></div>
+<main>
+<h1>Find an agency</h1>
+<div class="row"><label style="flex-grow:3">Search details and locations<input type="search" id="q" placeholder="Search by city, agency or drawing"></label><label>State or district<select id="state"><option value="">All jurisdictions</option></select></label></div>
 <div class="grid"><aside><small id="count" role="status">Loading sources…</small><div id="list"></div></aside>
-<article hidden><small id="place"></small><h2 id="task"></h2><p id="note"></p>
-<div class="row"><label>Source agency<select id="agency"></select></label><label>Project date<input id="date" type="date"></label></div>
-<div id="conditions"></div><details><summary>Project and contract override</summary><label>Street or limits<input id="street"></label><div class="row"><label>Confirmed road owner<input id="owner"></label><label>Maintainer<input id="maint"></label><label>Operator<input id="operator"></label></div><label>Contract edition and clause<input id="contract"></label></details>
-<div id="rule" role="status"></div><strong>Agency references</strong><div id="refs"></div>
+<article hidden><small id="place"></small><h2 id="task"></h2>
+<div class="row"><label>Source agency<select id="agency"></select></label></div>
+<strong>Agency references</strong><div id="refs"></div>
 <p id="warning"></p><nav id="tools"></nav>
 <div class="row"><button id="save">Save reference list</button><a id="share">Link to this selection</a></div>
-<footer>Reference only. Search covers selected sources. Verify adoption, amendments and project limits. No local calculation, CAD match, sign fabrication approval or surveyed location is implied. Project notes stay on this device and are excluded from links.</footer></article></div></main>
-<script src="finder.js?v=9eb016c3f63b"></script><script>
-const jump=document.getElementById('openProject');
-jump.addEventListener('click',()=>{
- const share=new URL(document.getElementById('share').href||location.href);
- const p=share.searchParams,button=document.querySelector('#list .active');
- if(!button){jump.href='/engineering/';return;}
- const st=button.firstChild.textContent.split(' · ').pop();
- const scope=new URLSearchParams({check:st+'03',city:p.get('city')||'',issuer:p.get('agency')||'',date:p.get('date')||''});
- jump.href='/engineering/?'+scope;
-});
-</script></body></html>
+</article></div></main>
+<script src="finder.js?v=371a36f59d0d"></script></body></html>
