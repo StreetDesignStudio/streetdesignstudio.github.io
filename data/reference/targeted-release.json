@@ -50,6 +50,10 @@
       "before": null,
       "after": "09823422e5ad5ee13530a7d2e83e206a37aa8d03089b087f7407c63615aa8fd2"
     },
+    "data/phase123/tx-page-observations.json": {
+      "before": null,
+      "after": "ed72248599c74bb21fa112981c8d9f2e06feefb3a0689790f83a38ab8cb952fd"
+    },
     "data/reference/pdf-preview-pages.json": {
       "before": null,
       "after": "640b2f87ce68b7a782e05e4a08f89085f52b4936bae0d8a530439fda2ca27613"
@@ -64,7 +68,7 @@
     },
     "pipeline/pr_checks.py": {
       "before": "d6160e06607e745ab9afc2ee4737e3ebaf8482f9d6788e73cb62cf04da87327d",
-      "after": "7cdc6e49c78a4d0efb7df7003da3da59266234dc866b3c2004d6d30d35421308"
+      "after": "db7055efe6bf9046fc68f7c2cf293ccb7dfa5f24f06af36ed9cebcbefe176baf"
     },
     "pipeline/test_ladot_drawings.py": {
       "before": "34b32127f190796f03bd17d88f2e0092dacd89a5018bfd025857a44b7c0fd5db",
@@ -81,6 +85,14 @@
     "pipeline/test_sheet_viewer.py": {
       "before": "3d8dfc1ef621c7ecf6a52f4492e673fc4d67cae889852ac5602a1f42d6b61750",
       "after": "9ecbf07f367931b451e58518a6248b8c21f8a472e5ca5079619068821cc92cc9"
+    },
+    "pipeline/test_texas_sheet_review.py": {
+      "before": null,
+      "after": "b120946da1f0f715ea91a3fa08cba7ecbe42f1d458409e817fc9ef811e6922ef"
+    },
+    "pipeline/texas_sheet_review.py": {
+      "before": "c00045c7fff6eb71d06594b1f7bf243a82e0da4e3dbc5253924bea5a1028fcff",
+      "after": "6bc6b99e5cf8ce53452d85313410f43358b7adf77efc94ca8e7309fec2b79fe2"
     },
     "public/agency/index.html": {
       "before": "d3a003e47458473c5ebd6733f4621ff1414195be7a39654d6489246863f0bf34",
@@ -143,5 +155,5 @@
       "after": "0b6d521bbab4f29a56e26cbd9b95f16517d0458b33e00c23dea5c08f67b896f8"
     }
   },
-  "checksum": "2c1fe14675720f4550c2c9e406c318b9a56c20848f3e7556231d1c314c6b78d6"
+  "checksum": "a43107b3a6eff9f71cc45e04f3768c9a5c604667cd78f5d60145fa583dd2d516"
 }

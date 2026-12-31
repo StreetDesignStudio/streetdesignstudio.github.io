@@ -29,7 +29,7 @@ SAFEGUARDS = [
     [PY, '-m', 'unittest', *(f'pipeline/test_{name}.py' for name in (
         'targeted_publish', 'pages_snapshot', 'mutcd_arrows', 'illustration_layout', 'lane_placement_qa',
         'search_embeddings', 'tool_palettes', 'block_catalog', 'pr_checks', 'drawing_fingerprints',
-        'state_mutcd', 'state_parity', 'state_pages'))],
+        'state_mutcd', 'state_parity', 'state_pages', 'texas_sheet_review'))],
     [PY, '-m', 'unittest', 'pipeline.test_blocklab_legacy_assets'],
     [PY, 'pipeline/test_cmdecho_hardening.py'],
     [PY, 'pipeline/test_blkmrg_hardening.py'],
