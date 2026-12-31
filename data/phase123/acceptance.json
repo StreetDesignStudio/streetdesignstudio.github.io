@@ -873,6 +873,23 @@
         },
         "palette": "One tool for each distinct original file. Rotation is explicit in the legend. Native tool insertion is pending.",
         "nativeApprovals": 0
+      },
+      "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "individual": 550,
+        "sheets": 4,
+        "nativeVerified": false,
+        "scope": "522 federal SHS drawings and 28 Arizona panels. 23 Texas and 12 Washington size bindings use shared geometry. One Arizona horizontal alias uses a 90 degree insertion. Native insertion, save, reopen, plotted overlay and remaining issuer coverage are open.",
+        "readers": [
+          "ACadSharp 3.8.67",
+          "LibreDWG to DXF with ezdxf"
+        ],
+        "entities": {
+          "LWPOLYLINE": 10463,
+          "HATCH": 7812,
+          "MTEXT": 12
+        },
+        "test": "pipeline/test_sign_face_release.py"
       }
     },
     "SITE13": {
@@ -1244,6 +1261,11 @@
         "measurement": "The two lower profiles on p. 325 have a different corner ratio from the federal drawing. Use the printed dimensions and verify the applicable corner with WSDOT. Do not scale the sketch.",
         "reuse": "Unresolved. Solid red color alone does not prove federal geometry.",
         "test": "pipeline/washington_sign_review.py"
+      },
+      "fullSizeDrawings": {
+        "scope": "WSDOT Series W pages 14–17. Compare 36 and 48 inch layouts, including both hands on pages 15 and 16.",
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "nativeVerified": false
       }
     },
     "WA05": {
@@ -2023,6 +2045,11 @@
           ]
         },
         "review": "Verify direction, radius, layout, conditions of use, edition and actual files."
+      },
+      "fullSizeDrawings": {
+        "scope": "ADOT OM101-1, OM101-2, OM3-a, OM2-2a, OM1-2 and OM4-2. Use 4 inch reflector elements for the two diamond panels. The 3 inch federal drawing is different.",
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "nativeVerified": false
       }
     },
     "AZ05": {
@@ -2252,7 +2279,12 @@
         "alias": false,
         "reason": "Both nominal sizes differ in stripe width. Retain independent hand, centerline and corner profiles."
       },
-      "scheduleReview": "Two horizontal OM2 callouts share the vertical drawing at a 90 degree turn. Keep OM3 stripe widths separate. Unresolved D3-1 blanks and bleed remain open."
+      "scheduleReview": "Two horizontal OM2 callouts share the vertical drawing at a 90 degree turn. Keep OM3 stripe widths separate. Unresolved D3-1 blanks and bleed remain open.",
+      "fullSizeDrawings": {
+        "scope": "SHSD section 1 page 28 and section 2 pages 34, 35 and 37. Omit the 18 inch W2-4 mapping due to a stem dimension discrepancy.",
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "nativeVerified": false
+      }
     },
     "TX05": {
       "criterion": "Check one district pavement pattern and compare issue dates with the city version.",
