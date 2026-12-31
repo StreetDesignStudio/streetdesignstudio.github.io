@@ -190,7 +190,7 @@
     CA:["California MUTCD 2026", "2026-01-18", "Check California sign specifications and amendments. LA28 supplemental provisions effective 2026-07-15 have a separate scope.", "https://dot.ca.gov/programs/safety-programs/camutcd", 6, 292],
     WA:["Washington 11th edition adoption", "2025-10-27", "Apply chapter 468-95 WAC. Compare each WSDOT Series W revision with the January 2026 M 55-05.03 compilation.", "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/manual-uniform-traffic-control-devices-mutcd", 36, 20],
     OR:["11th edition revision 1 plus Oregon supplement", "2026-06-01", "Use the Oregon supplement and the dated state sign policy along with shared tables.", "https://www.oregon.gov/odot/Engineering/Pages/MUTCD.aspx", 2, 225],
-    CO:["11th edition and Colorado supplement, resolution 20251203", "2026-01-18", "CDOT SHS links and 2026 Colorado-only supplemental designs are separate.", "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf", 0, 16],
+    CO:["11th edition and Colorado supplement, resolution 20251203", "2026-01-18", "CDOT SHS links and 2026 Colorado-only supplemental designs are separate.", "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf", 1, 16],
     FL:["Rule 14-15.010, 11th edition 2023", "2025-01-01", "Check the letting date and the separate FY 2026–27 Standard Plans, including 700-102.", "https://fdot.gov/traffic/trafficservices/manual-on-uniform-traffic-control-devices", 3, 295],
     AZ:["Arizona supplement to 11th edition, January 2026", "Confirm exact effective date", "Use the Arizona MOAS drawing and size table for state signs. Check the applicable municipal adoption.", "https://azdot.gov/sites/default/files/2026-02/Arizona-Supplement-MUTCD.pdf", 29, 19],
     ID:["ITD 11th edition adoption compiled July 2025", "Confirm effective and supersession dates", "Use ITD manual and Idaho sign supplement. Do not infer the supplement date from the compilation date.", "https://apps.itd.idaho.gov/Apps/Design/Idaho_MUTCD.pdf", 7, 266],
@@ -232,7 +232,7 @@
       #project-library .area-index small{display:block;color:#3b5854;font:400 13px/1.45 Arial,sans-serif}
       #project-library .area-index .area-title{font-size:18px}
       #project-library .area-index .area-note{color:#783b09}
-      #project-library .area-index a:is(:hover,:focus-visible),.sds-areas a:is(:hover,:focus-visible,[aria-current=true]),#project-library #pj-areas a:is(:hover,:focus-visible,[aria-current=true]){color:white!important;background:#00594d!important;text-decoration:underline;outline:2px solid #00594d;outline-offset:1px}
+      #project-library .publication-hits button:is(:hover,:focus-visible),#project-library .area-index a:is(:hover,:focus-visible),.sds-areas a:is(:hover,:focus-visible,[aria-current=true]),#project-library #pj-areas a:is(:hover,:focus-visible,[aria-current=true]){color:white!important;background:#00594d!important;text-decoration:underline;outline:2px solid #00594d;outline-offset:1px}
       @media(max-width:640px){#project-library .area-index>section{grid-template-columns:minmax(0,1fr);gap:4px}.sds-areas a,#project-library #pj-areas a{min-height:38px;font-size:13px;padding:4px 7px}}
       @media print{.sds-areas,#pj-areas{display:none!important}}`;
     document.head.append(style);
@@ -250,9 +250,109 @@
     const ref=([agency,title,url,warning])=>'<div><a href="'+escape(url)+'">'+escape(agency)+' · '+escape(title)+'</a>'+
       (warning?' <span class="area-note">'+escape(warning)+'</span>':'')+'</div>';
     const files='/downloads/sign-faces/';
-    const notice=a=>a==='WA'?' The 36-inch W3-401 has lettering at the border.':'';
+    const notice=a=>a==='WA'?' The 36-inch W3-401 has lettering at the border.':a==='CO'?' Check W20-50 lettering against the CDOT drawing.':'';
+    const matchesBox=document.createElement('div');
+    matchesBox.className='area-index publication-hits';
+    matchesBox.setAttribute('aria-label','Matching pages in standards and guidance');
+    matchesBox.hidden=true;box.before(matchesBox);
+    let generation=0,request,delay;
+    function searchPages(selected,query){
+      const tick=++generation;
+      clearTimeout(delay);
+      matchesBox.replaceChildren();matchesBox.hidden=true;
+      const keys=query.trim().split(/\s+/).map(tidy).filter(w=>w.length>1);
+      if(!keys.length)return;
+      delay=setTimeout(async()=>{
+        try{
+          request??=fetch('/js/standards-pages.json?v=84f8ac143835').then(r=>{
+            if(!r.ok)throw Error('Page index');
+            return r.json();
+          });
+          const publications=await request;
+          if(tick!==generation)return;
+          const hits=[];
+          for(const doc of publications){
+            const {area,agency,title,index,url}=doc;
+            if(selected&&area!==selected)continue;
+            const context=[agency,areaTitle(area),title].join(' ').split(/\s+/).map(tidy);
+            const get=w=>{
+              if(!Object.hasOwn(index,w))return area==='CO'&&Object.hasOwn(index,w+'co')?index[w+'co']:[];
+              return index[w];
+            };
+            const match=keys.filter(w=>w!==area.toLowerCase()&&(!context.includes(w)||get(w).length)).map(w=>{
+              const other=w.endsWith('s')?w.slice(0,-1):w+'s';
+              return new Set([...get(w),...get(other)]);
+            });
+            // A title or publisher alone is not a page-level match.
+            if(!match.length)continue;
+            match.sort((a,b)=>a.size-b.size);
+            const pages=[...match[0]].filter(n=>match.every(set=>set.has(n))).sort((a,b)=>a-b);
+            if(pages.length&&/^https:\/\//.test(url))hits.push({doc,pages});
+          }
+          if(!hits.length)return;
+          const heading=document.createElement('h2');
+          heading.textContent='Matching pages in standards and guidance';matchesBox.append(heading);
+          hits.sort((a,b)=>areaTitle(a.doc.area).localeCompare(areaTitle(b.doc.area))||a.pages.length-b.pages.length);
+          const groups=new Map();
+          for(const {doc,pages} of hits){
+            const row=document.createElement('section'),label=document.createElement('div'),body=document.createElement('div');
+            row.dataset.pageArea=doc.area;
+            const title=document.createElement('strong'),caption=document.createElement('small');
+            title.textContent=doc.agency;caption.textContent=areaTitle(doc.area);
+            label.append(title,caption);
+            const book=document.createElement('a');book.href=doc.url;book.textContent=doc.title;body.append(book);
+            if(doc.warn){
+              const flag=document.createElement('small');flag.className='area-note';flag.textContent=doc.warn;body.append(flag);
+            }
+            const links=document.createElement('div');links.className='area-links';
+            let pos=0;
+            function next(){
+              for(const n of pages.slice(pos,pos+8)){
+                const page=document.createElement('a');
+                page.href=doc.url+'#page='+n;
+                const scan=doc.ocr?.includes(n);
+                page.textContent='p. '+n+(scan?'*':'');
+                page.setAttribute('aria-label',doc.agency+' · '+doc.title+' · PDF page '+n);
+                links.append(page);pos++;
+              }
+              if(pos===pages.length)more.remove();
+              else more.textContent='More pages ('+(pages.length-pos)+')';
+            }
+            const more=document.createElement('button');more.type='button';
+            more.addEventListener('click',()=>{
+              const first=pos;next();links.children[first]?.focus();
+            });
+            body.append(links,more);next();
+            if(doc.ocr&&pages.some(n=>doc.ocr.includes(n))){
+              const note=document.createElement('small');
+              note.textContent='* Matched on a scanned page. Check the original.';
+              body.append(note);
+            }
+            row.append(label,body);
+            if(!groups.has(doc.area))groups.set(doc.area,[]);
+            groups.get(doc.area).push(row);
+          }
+          for(const [area,rows] of groups){
+            const limit=selected?3:1;
+            matchesBox.append(...rows.slice(0,limit));
+            if(rows.length<=limit)continue;
+            const rest=document.createElement('details'),summary=document.createElement('summary');
+            summary.textContent='More publications in '+areaTitle(area)+' ('+(rows.length-limit)+')';
+            rest.append(summary,...rows.slice(limit));matchesBox.append(rest);
+          }
+          matchesBox.hidden=false;
+        }catch{
+          request=null;
+          if(tick===generation){
+            matchesBox.textContent='Page search unavailable. Use the publication links below.';
+            matchesBox.hidden=false;
+          }
+        }
+      },150);
+    }
     const {records,sources}=projectData;
     return (selected,subject,query)=>{
+      searchPages(selected,query);
       const terms=query.trim().split(/\s+/).map(tidy).filter(Boolean);
       const matches=values=>{const key=tidy(values.join(' '));return terms.every(t=>key.includes(t))};
       const focus=areaPage?0:(+subject||topics[path]);
@@ -272,7 +372,7 @@
         if(!areaPage&&terms.length&&!relevant.length&&!publishers.length)continue;
         const sign='/signs/cad/?area='+a+(query.trim()?'&amp;source='+encodeURIComponent(query.trim()):'');
         const issue='<a href="'+escape(source)+'">'+escape(edition)+'</a> · '+escape(/^\d{4}-/.test(date)?'Effective '+date:date);
-        const availability=(local?local+' issuer drawings':'Shared drawings only')+' · '+shared+' shared SHS drawings';
+        const availability=(local?local+(local===1?' issuer drawing':' issuer drawings'):'Shared drawings only')+' · '+shared+' shared SHS drawings';
         const controls='<div class="area-links"><a href="'+sign+'">Find individual DWGs</a>'+
           '<a download="'+a+'-sheet.dwg" href="'+files+a+'-sheet.dwg">Sheet DWG ↓</a>'+
           '<a href="'+base+'#guidance">Standards</a>'+
@@ -291,7 +391,7 @@
         }
         if(terms.length&&!areaPage&&publishers.length&&!relevant.length)body+=publishers.map(ref).join('');
         entries.push('<section data-jurisdiction="'+a+'"><div><h3><a class="area-title" href="'+base+'">'+name+'</a></h3><small>'+availability+'</small>'+
-          (a==='WA'?'<small class="area-note">'+notice(a)+'</small>':'')+'</div><div>'+controls+body+'</div></section>');
+          (notice(a)?'<small class="area-note">'+notice(a)+'</small>':'')+'</div><div>'+controls+body+'</div></section>');
       }
       box.hidden=!entries.length;
       box.innerHTML=entries.length?'<h2>'+(areaPage?'Sign drawings and guidance':focus===8?'Transit guidance by jurisdiction':focus===1?'Agencies by jurisdiction':focus===6?'Sign sheets by jurisdiction':'Standards by jurisdiction')+'</h2>'+entries.join(''):'';
@@ -2575,7 +2675,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=30af5bba66d1';
+      script.src='/js/issuer-drawings.js?v=9acc1d0e22f6';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2681,6 +2781,10 @@
           }
           if(m.cap)source.append(download('STOP font ↓','SDS-SHS-C60-STOP.ttf'));
           if(m.legends?.length)source.append(download('Sign fonts ↓',r.signFont.file));
+          if((m.cap||m.legends?.length)&&!m.note){
+            const verify=node('small','Install the sign fonts and check plotted letter heights against the issuer layout.');
+            verify.style.flexBasis='100%';source.append(verify);
+          }
           if(r.rotation)source.append(node('small','Rotate 90° on insertion'));
           cart.replaceChildren();
           if(signBrowse&&schedule)schedule.controls(cart,row);
@@ -2735,6 +2839,11 @@
             if(sheet==='WA'){
               links.append(link('22-file sheet','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/86dbbf674440b7fa5acc8eba6f66b94a4cf0cfdf/public/downloads/sign-faces/WA-sheet.dwg'));
               const notice=node('small','WA sheet · Check the 36-inch W3-401 border before use.');
+              notice.style.color='#8a3900';links.append(notice);
+            }
+            if(sheet==='CO'){
+              links.append(link('16-file sheet','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/86dbbf674440b7fa5acc8eba6f66b94a4cf0cfdf/public/downloads/sign-faces/CO-sheet.dwg'));
+              const notice=node('small','CO sheet · Check W20-50 lettering against the CDOT layout before use.');
               notice.style.color='#8a3900';links.append(notice);
             }
             if(sheet!=='FHWA')links.append(link('Previous sheet','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/e04aabeb17c91d3c20ff72a662c8f04a038db871/public/downloads/sign-faces/'+sheet+'-sheet.dwg'));

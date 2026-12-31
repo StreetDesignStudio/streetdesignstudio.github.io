@@ -32,7 +32,7 @@ try{
   await page.route('**/*',route=>{
     if(route.request().url()===dictionary)return ddot(route);
     const url=new URL(route.request().url());
-    if(url.pathname==='/js/sign-faces.json'||url.pathname==='/js/fhwa-sizes.json'||url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/oregon-work-zones.json'||url.pathname==='/js/wsdot-work-zones.json'||url.pathname==='/js/florida-special-signs.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/js/standards-pages.json'||url.pathname==='/js/sign-faces.json'||url.pathname==='/js/fhwa-sizes.json'||url.pathname==='/js/fhwa-letters.json'||url.pathname==='/js/fhwa-sign-releases.json'||url.pathname==='/js/sign-companion-holds.json'||url.pathname==='/js/utah-sign-sheets.json'||url.pathname==='/js/oregon-work-zones.json'||url.pathname==='/js/wsdot-work-zones.json'||url.pathname==='/js/florida-special-signs.json'||url.pathname==='/js/florida-sign-packages.json'||url.pathname==='/js/issuer-sheets.json'||url.pathname==='/js/issuer-drawings.js'||/^\/js\/west-[a-z0-9-]+\.json$/.test(url.pathname))return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
     if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
     if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
@@ -636,6 +636,12 @@ try{
   assert.equal(await rack.locator('.sf-primary').getAttribute('download'),'WA-W3-401-48x48.dwg');
   assert.equal(await rack.locator('a[download="WA-sheet.dwg"]').count(),1);
   assert.equal(await rack.getByText('22-file sheet',{exact:true}).count(),1);
+  await page.goto('https://sds.test/signs/cad/?area=CO&source=W20-50_CO');
+  await rack.locator('article').first().waitFor();
+  assert.match(await rack.locator('article .sf-links').innerText(),/SWEEPING/);
+  assert.equal(await rack.locator('.sf-primary').getAttribute('download'),'CO-W20-50-48x48.dwg');
+  assert.equal(await rack.locator('a[download="CO-sheet.dwg"]').count(),1);
+  assert.equal(await rack.getByText('16-file sheet',{exact:true}).count(),1);
   await page.goto('https://sds.test/signs/cad/?area=DC&source=R1-1');
   await rack.locator('article').first().waitFor();
   assert.match(await rack.innerText(),/DDOT manual/);
@@ -883,6 +889,27 @@ try{
   assert.equal(await page.getByText('Size unverified').count(),0);
   assert.equal(await page.locator('.sds-areas a').count(),10);
   const areas=['AZ','CA','CO','DC','FL','ID','OR','TX','UT','WA'];
+  const manuals=JSON.parse(readFileSync('public/js/standards-pages.json','utf8'));
+  assert.deepEqual([...new Set(manuals.map(x=>x.area))].sort(),areas);
+  assert.equal(new Set(manuals.map(x=>x.sha256)).size,manuals.length);
+  assert(manuals.length>=76);
+  for(const m of manuals){
+    assert(m.agency&&m.title&&/^https:\/\//.test(m.url)&&/^[a-f0-9]{64}$/.test(m.sha256));
+    const found=new Set();
+    for(const [term,pages] of Object.entries(m.index)){
+      assert(/^[a-z0-9]+$/.test(term));
+      for(const [i,n] of pages.entries()){
+        assert(Number.isInteger(n)&&n>0&&n<=m.pages&&(!i||pages[i-1]<n));
+        found.add(n);
+      }
+    }
+    assert.equal(found.size,m.searchable);
+    assert(m.searchable>0);
+    assert((m.ocr||[]).every(n=>found.has(n)));
+  }
+  assert(manuals.some(x=>x.area==='CO'&&x.index.w2050co?.includes(84)));
+  assert(manuals.some(x=>x.area==='TX'&&x.index.r11?.length));
+  assert(manuals.some(x=>x.area==='DC'&&x.index.bicycle?.includes(8)));
   for(const route of ['states','transit','regions','guides','cad','details','topics','markings','search']){
     await page.goto('https://sds.test/'+route+'/');
     assert.deepEqual(await page.locator('.area-index [data-jurisdiction]').evaluateAll(el=>el.map(n=>n.dataset.jurisdiction)),areas,route);
@@ -901,11 +928,18 @@ try{
     assert.equal(await page.locator('#pj-areas a').count(),10);
     assert((await page.locator('#pj-areas a').first().getAttribute('href')).startsWith('/states/arizona/'));
   }
+  await page.fill('#pj-find','lane');
+  const pageHits=page.locator('.publication-hits');
+  await pageHits.locator('section').first().waitFor();
+  assert.deepEqual(await pageHits.locator('section').evaluateAll(rows=>[...new Set(rows.map(r=>r.dataset.pageArea))]),['WA']);
+  assert.match(await pageHits.locator('.area-links a').first().getAttribute('href'),/^https:\/\/.+#page=\d+$/);
+  await page.fill('#pj-find','zzzznohits');
+  assert.equal(await pageHits.locator('section').count(),0);
   await page.fill('#pj-find','W3-401');
   await page.locator('#sign-faces article').first().waitFor();
   assert.equal(await page.locator('#sign-faces .sf-primary').first().getAttribute('download'),'WA-W3-401-36x36.dwg');
   await page.fill('#pj-find','chapter 468-95');
-  assert.match(await page.locator('.area-index').innerText(),/chapter 468-95/);
+  assert.match(await page.locator('.area-index [data-jurisdiction="WA"]').innerText(),/chapter 468-95/);
   await page.locator('#pj-areas a').first().click();
   await page.waitForURL('**/states/arizona/**');
   assert.equal(await page.inputValue('#pj-state'),'AZ');

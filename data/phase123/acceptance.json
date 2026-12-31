@@ -2032,29 +2032,48 @@
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
         "sheet": "CO-sheet.dwg",
-        "sha256": "183cf2d25c55efe8b3c1c0f317c4c5f53dd10318dd6511a552dabf4c324a1bac",
-        "issuerFiles": [],
+        "sha256": "22f22fffc5322d6c2a94832b5d5697ab8bad01f789af3fe339345b26dc77b3df",
+        "issuerFiles": [
+          "CO-W20-50-48x48.dwg"
+        ],
         "sharedSHS": 16,
-        "placements": 16,
-        "sizeRecords": 16,
+        "placements": 17,
+        "sizeRecords": 17,
         "inventoryRows": 93,
-        "sourcePDFsScreened": 3,
-        "sourcePagesScreened": 108,
+        "sourcePDFsScreened": 4,
+        "sourcePagesScreened": 109,
         "rowsWithoutReadablePages": 0,
         "scope": "CDOT SHS links and 2026 Colorado-only supplemental designs are separate.",
         "authority": "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf",
         "edition": "11th edition and Colorado supplement, resolution 20251203",
         "effective": "2026-01-18",
-        "open": "Shared W2 family only. All 88 Colorado supplemental sheets require issuer-specific review, including the image-only diagrams.",
+        "open": "Verify the SWEEPING line before use. ODA printed it about 3.5% smaller than the layout. Install the two supplied Series C word fonts. Reconcile remaining Colorado variants, dates, measured plots, rights and placement.",
         "nativeVerified": false,
         "nativeReopen": {
           "report": "data/phase123/oda-reopen.json",
-          "includingSheet": 17,
+          "includingSheet": 18,
           "graphicsIncludingSheet": {
-            "HATCH": 192,
-            "LWPOLYLINE": 224
+            "HATCH": 196,
+            "LWPOLYLINE": 230,
+            "MTEXT": 4
           },
           "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        },
+        "nativePrintReview": {
+          "CO-W20-50-48x48.dwg": {
+            "original": "45696930475266ee19b6d01e5d73edfa194a1b10542d7ddd593b4cb114a3e17f",
+            "saved": "6f3b23bb03160895c1e66a5e6aac7a14d8dc0e6157cc2bff924c5e8fe6b66f25",
+            "reopened": "d82010c9fd50cbd48e86fcd9f339914843774f8562d2e5566ec8c860b01048f6",
+            "nativeDWFx": "0017107fbcca0ea14cb7ee02dc445080823061d9a2159470d8916ef4611ea469",
+            "nativeApproved": false
+          },
+          "CO-sheet.dwg": {
+            "original": "22f22fffc5322d6c2a94832b5d5697ab8bad01f789af3fe339345b26dc77b3df",
+            "saved": "8f32fdac8e2fb90d81ad18a596f6a608c0fcda71f368901eb930d5f447c98829",
+            "reopened": "a277ae59a018a1b967bb5a2eb3ed47deb5b966d74b778c923da50f4491d78851",
+            "nativeDWFx": "7633b9b7a04bf49d160bbbc6d592ff247e18443fa452c0082cd3da99a4b36060",
+            "nativeApproved": false
+          }
         }
       },
       "reviewAtE04aabe": {
@@ -2083,6 +2102,34 @@
         "sheet": "CO-sheet.dwg",
         "generator": "pipeline/shared_sign_sheets.py",
         "shared": true
+      },
+      "reviewAt9cce4f3": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "CO-sheet.dwg",
+        "sha256": "183cf2d25c55efe8b3c1c0f317c4c5f53dd10318dd6511a552dabf4c324a1bac",
+        "issuerFiles": [],
+        "sharedSHS": 16,
+        "placements": 16,
+        "sizeRecords": 16,
+        "inventoryRows": 93,
+        "sourcePDFsScreened": 3,
+        "sourcePagesScreened": 108,
+        "rowsWithoutReadablePages": 0,
+        "scope": "CDOT SHS links and 2026 Colorado-only supplemental designs are separate.",
+        "authority": "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf",
+        "edition": "11th edition and Colorado supplement, resolution 20251203",
+        "effective": "2026-01-18",
+        "open": "Shared W2 family only. All 88 Colorado supplemental sheets require issuer-specific review, including the image-only diagrams.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 17,
+          "graphicsIncludingSheet": {
+            "HATCH": 192,
+            "LWPOLYLINE": 224
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
       }
     },
     "CO05": {
