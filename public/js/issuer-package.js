@@ -110,15 +110,19 @@ async function build(rows,csv,folder){
   files['schedule.csv']=encode('\ufeff'+csv);
   files['legend.html']=encode(legend(rows));
   const fonts=unique.map(r=>r.sourceFile.font).filter(Boolean);
-  if(fonts.length){
-    const f=fonts[0];
-    if(f.file!=='SDS-SHS-C60-STOP.ttf'||fonts.some(x=>x.sha256!==f.sha256))throw Error('Check sign font.');
+  const install=new Map();
+  for(const f of fonts){
+    if(!['SDS-SHS-C60-STOP.ttf','SDS-Issuer-fonts.zip'].includes(f.file)||
+       install.has(f.file)&&install.get(f.file).sha256!==f.sha256)throw Error('Check sign font.');
+    install.set(f.file,f);
+  }
+  for(const f of install.values()){
     const response=await fetch('/downloads/sign-faces/'+f.file,{redirect:'error',signal:AbortSignal.timeout(30000)});
     const data=new Uint8Array(await response.arrayBuffer());
-    if(!response.ok||data.length!==f.bytes||await hash(data)!==f.sha256)throw Error('Check STOP font download.');
+    if(!response.ok||data.length!==f.bytes||await hash(data)!==f.sha256)throw Error('Check sign font download.');
     files[f.file]=data;
-    files['INSTALL-FONT.txt']=encode(f.scope+'\r\n'+f.source);
   }
+  if(install.size)files['INSTALL-FONT.txt']=encode([...install.values()].map(f=>f.scope+'\r\n'+f.source).join('\r\n\r\n'));
   files['placements.json']=encode(JSON.stringify({units:'inches',origin:[0,0,0],nativeVerified:false,
     uniqueDWGs:unique.length,rows},null,2));
   if(folder){

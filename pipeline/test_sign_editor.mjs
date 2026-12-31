@@ -1,6 +1,6 @@
 // Run from repository root. Optional first argument points to staged editor JS and CSS.
 // Official signs: every default legend reproduces its FHWA 2024 SHS face, edits
-// keep the measured series, height and position, and CAD keeps the SHS outlines.
+// keep the measured series, height and position, and CAD keeps the measured legends editable.
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
@@ -43,6 +43,7 @@ try{
     const path=new URL(route.request().url()).pathname;
     if(path==='/signs/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html class="library"><head><meta charset="utf-8"><link rel="stylesheet" href="/js/library.css"><link rel="stylesheet" href="/js/sign-editor.css"></head><body><dialog id="access">Access required</dialog><a href="/signs/?editor=1" data-sign-editor>Design a sign</a><script>document.querySelector("#access").showModal()</script><script src="/js/sign-editor.js"></script></body></html>'});
     if(path==='/js/sign-alphabets.json'){letterRequests++;return route.fulfill({path:root+'/sign-alphabets.json'});}
+    if(path.startsWith('/downloads/sign-faces/CA-'))return route.fulfill({path:'public'+path});
     if(path==='/js/sign-official.json')return route.fulfill({path:root+'/sign-official.json'});
     if(path.startsWith('/js/sign-editor.'))return route.fulfill({path:root+'/'+path.split('/').at(-1)});
     if(/^\/(cad-codec\/|cad-legend\/|js\/library\.css)/.test(path))return route.fulfill({path:'public'+path});
@@ -59,9 +60,20 @@ try{
   const legends=()=>d.locator('.se-stage svg g[data-slot]').evaluateAll(gs=>gs.map(g=>g.getAttribute('aria-label')));
   const box=id=>d.locator('.se-stage svg g[data-slot="'+id+'"]').evaluate(g=>{const b=g.getBBox(),m=g.getCTM(),s=g.ownerSVGElement.getCTM().inverse().multiply(m);
     const p=[new DOMPoint(b.x,b.y),new DOMPoint(b.x+b.width,b.y+b.height)].map(q=>q.matrixTransform(s));return [p[0].x,p[0].y,p[1].x,p[1].y];});
+  // Count completed browser downloads, including project saves, CSV and
+  // batch exports. Chromium can silently discard bursts from a document.
+  // Pace the test client only. Keep every click, event and byte comparison.
+  let nextDownload=0;
+  const requestDownload=async(tab,button,timeout=15000)=>{
+    const wait=nextDownload-performance.now();
+    if(wait>0)await new Promise(resolve=>setTimeout(resolve,wait));
+    const [file]=await Promise.all([tab.waitForEvent('download',{timeout}),button.click()]);
+    nextDownload=performance.now()+220;
+    return file;
+  };
   const download=async(format,timeout=15000)=>{
     const button=d.locator('[data-export='+format+']');
-    const [file]=await Promise.all([page.waitForEvent('download',{timeout}),button.click()]);
+    const file=await requestDownload(page,button,timeout);
     // The download event can reach Playwright before the editor's finally block
     // clears its busy flag. Do not let a following project save race that state.
     await page.waitForFunction(kind=>!document.querySelector('#se-dialog [data-export="'+kind+'"]').disabled,format,{timeout});
@@ -84,13 +96,34 @@ try{
     for(let i=0;i<lines.length-1;i+=2){if(lines[i]==='0'){flush();entity=[];}entity.push([lines[i],lines[i+1]]);}
     flush();return result;
   };
+  const cadRuns=data=>{
+    const lines=data.replaceAll('\r','').split('\n').map(s=>s.trim()),runs=[];
+    let fields=new Map();
+    const flush=()=>{
+      const type=fields.get('0');
+      if(type==='LWPOLYLINE')assert.equal(fields.get('8'),'0');
+      assert(!['TEXT','ARC','CIRCLE','LINE','SPLINE','ELLIPSE','INSERT','POINT'].includes(type),'unexpected '+type);
+      if(type!=='MTEXT')return;
+      assert.equal(fields.get('8'),'0');
+      assert.equal(fields.get('71'),'7');
+      const style=fields.get('7');
+      assert.match(style,/^SHS_(?:B|C|D|EM?|F|X[0-9A-F]{10})/);
+      assert(data.includes('SDS-SHS-'+style.slice(4)+'.ttf'),style+' font missing');
+      runs.push({value:fields.get('1'),series:style.slice(4),height:+fields.get('40'),x:+fields.get('10'),y:+fields.get('20')});
+    };
+    for(let i=0;i+1<lines.length;i+=2){
+      if(lines[i]==='0'){flush();fields=new Map()}
+      fields.set(lines[i],lines[i+1]);
+    }
+    flush();return runs;
+  };
   const layers=data=>polylines(data).reduce((count,e)=>(count[e.layer]=(count[e.layer]||0)+1,count),{});
   const bounds=items=>{
     const points=items.flatMap(item=>item.points);
     return [Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))];
   };
   const assertD13Cad=(data,width,label)=>{
-    const sign=polylines(data).filter(e=>e.layer==='P-SIGN');
+    const sign=polylines(data).filter(e=>e.layer==='0');
     const boxes=sign.map(e=>bounds([e]));
     const dividers=boxes.filter(b=>Math.abs(b[0]-.25)<.02&&Math.abs(b[2]-(width-.25))<.02&&Math.abs((b[3]-b[1])-1)<.02);
     assert.equal(dividers.length,2,label+' keeps two full-width divider bands');
@@ -102,7 +135,7 @@ try{
     assert(bottom.every((v,i)=>Math.abs(v-[width-20.983,6.25,width-8.983,14.25][i])<.03),label+' shifted fixed right arrow');
   };
   const assertTypeBCad=(data,width,label)=>{
-    const sign=polylines(data).filter(e=>e.layer==='P-SIGN');
+    const sign=polylines(data).filter(e=>e.layer==='0');
     assert.equal(sign.length,1,label+' has one closed blade outline');
     const outline=sign[0],box_=bounds(sign),c=width/2;
     assert(box_.every((v,i)=>Math.abs(v-[0,0,width,10][i])<.01),label+' 0,0 '+width+'x10 bounds '+box_);
@@ -113,7 +146,9 @@ try{
     for(const [x,y] of outline.points){
       if(x<c-.001)assert(outline.points.some(p=>Math.abs(p[0]-(2*c-x))<.011&&Math.abs(p[1]-y)<.011),label+' symmetric point '+x+','+y);
     }
-    assert(polylines(data).filter(e=>e.layer==='P-SIGN-TEXT').length>5,label+' exports outlined Series B legends');
+    const runs=cadRuns(data);
+    assert.equal(runs.length,2,label+' has two editable legends');
+    assert(runs.every(r=>r.series==='B45'&&r.value),label+' uses Series B with measured spacing');
   };
   // Official types first, custom panel last and labeled.
   const options=await field('type').locator('option').evaluateAll(os=>os.map(o=>o.value));
@@ -148,6 +183,18 @@ try{
     assert.equal(await field('source').getAttribute('href'),t.sourceUrl);
     assert.equal(await svg().locator('title').textContent(),code+' · Caltrans sign specification');
     assert.equal(await field('official').locator('input,select').count(),0);
+    const catalogFile='public/downloads/sign-faces/CA-'+code.split('(')[0]+'-'+t.w+'x'+t.h+'.dwg';
+    assert.deepEqual(await download('dwg'),readFileSync(catalogFile),'single catalog DWG must match '+code);
+    const drawing=(await download('dxf')).toString();
+    const runs=cadRuns(drawing);
+    assert(runs.length&&runs.every(r=>r.series.startsWith('X')));
+    if(['R26K(CA)','R30C(CA)','R30D(CA)'].includes(code)){
+      const slash=polylines(drawing).filter(p=>p.points.length===4).find(p=>{
+        const [x0,y0,x1,y1]=bounds([p]);
+        return x1-x0>5&&y1-y0>5&&Math.abs((x1-x0)-(y1-y0))<.1;
+      });
+      assert(slash,code+' missing diagonal');
+    }
   }
   // Parking: time edits keep 2 in Series B and the official face; too long is refused.
   await field('type').selectOption('R7-2');
@@ -280,12 +327,13 @@ try{
   const officialGap=line.layouts.left.start-t1.arrows[0].span[1];
   assert(arrowLeft-textRight>=officialGap-1,'legend keeps the official arrow gap');
   assert.equal(await svg().getAttribute('width'),width+'in');
-  // Exports: SVG, DXF and DWG keep the official outlines and FHWA letter loops.
+  // Exports: SVG, DXF and DWG keep the official outlines and editable FHWA text.
   const svgFile=(await download('svg')).toString();
   assert(svgFile.includes('FHWA 2024 SHS layout')&&svgFile.includes('width="'+width+'in"'));
   const dxf=(await download('dxf')).toString();
   const dxfLayers=layers(dxf);
-  assert(dxfLayers['P-SIGN']>4&&dxfLayers['P-SIGN-TEXT']>=18,JSON.stringify(dxfLayers));
+  assert(dxfLayers['0']>4,JSON.stringify(dxfLayers));
+  assert(cadRuns(dxf).length&&cadRuns(dxf).every(run=>run.value));
   assert(dxf.includes('$INSUNITS\n70\n1\n'));
   const entitySection=dxf.split(/\nENTITIES\n/)[1].split('\nENDSEC')[0];
   const extents=[...entitySection.matchAll(/\n10\n(-?[\d.]+)\n20\n(-?[\d.]+)/g)].map(m=>[+m[1],+m[2]]);
@@ -298,12 +346,19 @@ try{
     return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
   },[...dwg]);
   assert.deepEqual(layers(decoded),dxfLayers);
+  const reopenedRuns=cadRuns(decoded),sourceRuns=cadRuns(dxf);
+  assert.equal(reopenedRuns.length,sourceRuns.length);
+  for(const [i,run] of reopenedRuns.entries()){
+    assert.equal(run.series,sourceRuns[i].series);
+    assert.equal(run.value,sourceRuns[i].value);
+    for(const key of ['x','y','height'])assert(Math.abs(run[key]-sourceRuns[i][key])<1e-9);
+  }
   await field('type').selectOption('D1-1');
   await d.locator('[data-arrow=arrow]').selectOption('right');
   await d.locator('input[data-slot=line1]').fill('Union Station Gateway');
   // Projects: save, reset and reopen restores the official legend and arrow.
   const input=d.locator('input[type=file]');
-  const [saved]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  const saved=await requestDownload(page,field('save'));
   const project=readFileSync(await saved.path());
   assert.equal(JSON.parse(project).panels[0].type,'D1-1');
   await field('reset').click();
@@ -326,16 +381,17 @@ try{
   await field('duplicate').click();
   await field('type').selectOption('R26K(CA)');
   await field('quantity').fill('1');
-  const [csvFile]=await Promise.all([page.waitForEvent('download'),field('csv').click()]);
+  const csvFile=await requestDownload(page,field('csv'));
   const csv=readFileSync(await csvFile.path(),'utf8');
   assert(csv.includes('"\'=Gateway","D1-1 Destination (1 line)","Union Station Gateway"'));
   assert(csv.includes('"FHWA B 2 in"')&&csv.includes('"FHWA 2024 SHS layout"'));
   assert(csv.includes('"R26K(CA) Tow-Away No Parking"')&&csv.includes('"Caltrans face","Caltrans fixed legend"'));
   assert(csv.includes('"Caltrans sign specification, R26K(CA), 2012-01-13","Caltrans sign specification"'));
-  const [set]=await Promise.all([page.waitForEvent('download'),d.locator('[data-set=dxf]').click()]);
+  const set=await requestDownload(page,d.locator('[data-set=dxf]'));
   const setDxf=readFileSync(await set.path()).toString();
-  assert(setDxf.includes('SHS D1-1')&&setDxf.includes('SHS R7-2'));
-  assert(setDxf.includes('CA R26K(CA)'));
+  assert(!/SHS D1-1|SHS R7-2|CA R26K/.test(setDxf));
+  const labels=cadRuns(setDxf).map(run=>run.value);
+  assert(labels.includes('Union Station Gateway')&&labels.filter(t=>t==='P').length===2);
   // A wider, unvisited guide-sign row must be sized from its own lettering.
   const batchSeed=JSON.parse(project);
   batchSeed.panels[0].settings.values.line1='Pulaski';
@@ -350,21 +406,24 @@ try{
   assert.equal(await field('totals').textContent(),'4 signs · 42.75 ft²');
   assert((await field('picker').locator('option').allTextContents()).includes('3. LONG · 2 × 117 × 18 in'));
   const checkMeasuredCsv=async()=>{
-    const [file]=await Promise.all([page.waitForEvent('download'),field('csv').click()]);
+    const file=await requestDownload(page,field('csv'));
     const csv=readFileSync(await file.path(),'utf8');
     assert(csv.includes('"LONG","D1-1 Destination (1 line)","Union Station Gateway",117,18,2,14.625,29.25,'));
     assert(csv.includes('"Project total","","","","",4,"",42.75,'));
   };
   await checkMeasuredCsv();
-  const [batchDxf]=await Promise.all([page.waitForEvent('download'),d.locator('[data-set=dxf]').click()]);
-  assert(readFileSync(await batchDxf.path(),'utf8').includes('3. LONG  QTY 2  117 x 18 IN  SHS D1-1'));
+  const batchDxf=await requestDownload(page,d.locator('[data-set=dxf]'));
+  const batchDrawing=readFileSync(await batchDxf.path(),'utf8');
+  assert(!batchDrawing.includes('QTY'));
+  assert(cadRuns(batchDrawing).some(r=>r.value==='Union Station Gateway'));
+  assert(polylines(batchDrawing).some(e=>Math.abs(bounds([e])[2]-bounds([e])[0]-117)<.01));
   await field('table').fill('VALID\t1\tUnion\nINVALID\t1\tUnion 😇');
   await field('append').click();
   assert.match(await field('feedback').textContent(),/^Row 2: Not on road signs:/);
   assert.equal(await field('picker').locator('option').count(),3,'an invalid later row rejects the whole paste');
   assert.equal(await field('picker').inputValue(),'1');
   assert.deepEqual(await legends(),['Union'],'the selected preview survives failed staging');
-  const [savedBatch]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  const savedBatch=await requestDownload(page,field('save'));
   const stale=JSON.parse(readFileSync(await savedBatch.path(),'utf8'));
   stale.panels[2].settings.width='54';
   await input.setInputFiles({name:'old-schedule.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(stale))});
@@ -387,7 +446,7 @@ try{
   assert.match(custom,/width="24in" height="18in"/);
   const svgBorder=Number(await svg().locator('rect[stroke-width]').getAttribute('stroke-width'));
   assert(Math.abs(svgBorder-.396)<1e-9);
-  const cutAndBorder=data=>polylines(data).filter(entity=>entity.layer==='P-SIGN');
+  const cutAndBorder=data=>polylines(data).filter(entity=>entity.layer==='0');
   const checkBorders=data=>{
     const [edge,border,...other]=cutAndBorder(data);
     assert.equal(other.length,0);
@@ -438,7 +497,7 @@ try{
   const stockSvg=(await download('svg')).toString();
   assert.match(stockSvg,/width="42in" height="10in"/);
   assert.match(stockSvg,/Custom panel · Not an SHS layout/);
-  const [stockSave]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  const stockSave=await requestDownload(page,field('save'));
   const stockProject=readFileSync(await stockSave.path());
   const refSettings=JSON.parse(stockProject).panels[0].settings;
   assert.deepEqual([refSettings.ref,refSettings.width,refSettings.height],['BEAVERTON-2304-42','42','10']);
@@ -540,7 +599,7 @@ try{
   await stockSchedule.dialog.getByText('Several signs',{exact:true}).click();
   for(const [panel,source] of [['SF1','SFMTA SF1'],['BEAVERTON-2304-42','Beaverton 2304 · Jan 2025, page 1']]){
     await stockSchedule.get('panel').selectOption(panel);
-    const [schedule]=await Promise.all([stockSchedule.p.waitForEvent('download'),stockSchedule.get('csv').click()]);
+    const schedule=await requestDownload(stockSchedule.p,stockSchedule.get('csv'));
     const csv=readFileSync(await schedule.path(),'utf8');
     assert(csv.includes(',"'+source+'","Custom panel, not an SHS layout"'));
     assert(!csv.includes('SFMTA BEAVERTON'));
@@ -565,7 +624,7 @@ try{
   assert(await mixedDxf.isDisabled(),'mixed lettering cannot export beyond the usable width');
   await mixedGap.fill('1.125');
   await mixed.dialog.getByText('Layout and lettering',{exact:true}).click();
-  await mixed.get('contours').uncheck();
+  assert.equal(await mixed.get('contours').count(),0);
   const mixedSvg=mixed.dialog.locator('.se-stage svg');
   const measureMixed=()=>mixedSvg.locator('g[data-series]').evaluateAll(groups=>groups.map(group=>{
     const model=group.ownerSVGElement.getCTM().inverse().multiply(group.getCTM());
@@ -587,7 +646,7 @@ try{
   closeTo(ink[0].baseline,ink[1].baseline);
   closeTo(ink[1].left-ink[0].right,1.125);
   const mixedDownload=async(control,timeout=15000)=>{
-    const [file]=await Promise.all([mixed.p.waitForEvent('download',{timeout}),control.click()]);
+    const file=await requestDownload(mixed.p,control,timeout);
     await mixed.p.waitForFunction(()=>!document.querySelector('#se-dialog [data-export="dxf"]').disabled);
     return readFileSync(await file.path());
   };
@@ -599,19 +658,20 @@ try{
     const {decodeDwg}=await import('/cad-codec/codec.js');
     return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
   },[...dwgMixed]);
-  const mixedContours=data=>polylines(data).filter(shape=>shape.layer==='P-SIGN-TEXT');
-  const mixedGeometry=mixedContours(dxfMixed.toString());
-  const mixedDecodedGeometry=mixedContours(decodedMixed);
-  assert.equal(mixedGeometry.length,10,'the mixed line exports outlines in editable-text mode');
-  assert.equal(mixedDecodedGeometry.length,mixedGeometry.length);
-  for(const [i,shape] of mixedGeometry.entries()){
-    const decodedPoints=mixedDecodedGeometry[i].points;
-    assert.equal(decodedPoints.length,shape.points.length);
-    shape.points.forEach(([x,y],j)=>{closeTo(decodedPoints[j][0],x);closeTo(decodedPoints[j][1],y);});
+  const measuredRuns=data=>cadRuns(data).map(r=>{
+    const metrics=alphabet[r.series].letters;
+    const glyphs=[...r.value].map(ch=>metrics[ch]);
+    const left=r.x+glyphs[0][1]*r.height/1000;
+    const right=r.x+(glyphs.slice(0,-1).reduce((width,g)=>width+g[0],0)+glyphs.at(-1)[3])*r.height/1000;
+    return {...r,left,right};
+  });
+  for(const data of [dxfMixed.toString(),decodedMixed]){
+    const runs=measuredRuns(data);
+    assert.deepEqual(runs.map(r=>[r.value,r.series]),[['RAIL','C'],['EXIT','D']]);
+    closeTo(runs[1].left-runs[0].right,1.125);
+    runs.forEach(r=>closeTo(r.height,3.25));
+    closeTo(runs[0].y,runs[1].y);
   }
-  const leftInk=bounds(mixedGeometry.slice(0,6)),rightInk=bounds(mixedGeometry.slice(6));
-  closeTo(rightInk[0]-leftInk[2],1.125);
-  for(const region of [leftInk,rightInk])closeTo(region[3]-region[1],3.25);
   await mixed.dialog.locator('input[type=file]').setInputFiles({name:'mixed-line.json',mimeType:'application/json',buffer:projectMixed});
   await mixed.dialog.getByText('Opened mixed-line.json',{exact:true}).waitFor();
   assert.deepEqual(await mixedDownload(mixedDxf),dxfMixed);
@@ -678,7 +738,7 @@ try{
   await fraction.get('height').fill('8');
   await secondFraction.fill('7/3');
   const downloadFraction=async name=>{
-    const [file]=await Promise.all([fraction.p.waitForEvent('download'),fraction.get(name).click()]);
+    const file=await requestDownload(fraction.p,fraction.get(name));
     await fraction.p.waitForFunction(()=>!document.querySelector('#se-dialog [data-export="dxf"]').disabled);
     return readFileSync(await file.path());
   };
@@ -708,12 +768,11 @@ try{
     return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
   },[...fractionalDWG]);
   for(const drawing of [fractionalDXF.toString(),decodedFraction]){
-    const geometry=mixedContours(drawing);
-    assert.equal(geometry.length,10);
-    const left=bounds(geometry.slice(0,6)),right=bounds(geometry.slice(6));
-    closeTo(left[3]-left[1],8/3);closeTo(right[3]-right[1],7/3);
-    closeTo(right[0]-left[2],2);
-    const panel=bounds(polylines(drawing).filter(shape=>shape.layer==='P-SIGN').slice(0,1));
+    const runs=measuredRuns(drawing);
+    assert.equal(runs.length,2);
+    closeTo(runs[0].height,8/3);closeTo(runs[1].height,7/3);
+    closeTo(runs[1].left-runs[0].right,2);
+    const panel=bounds(polylines(drawing).filter(shape=>shape.layer==='0').slice(0,1));
     assert.deepEqual(panel,[0,0,48,8]);
   }
   const stored=JSON.parse(fractionalProject).panels[0].settings.styles[0];
@@ -724,7 +783,7 @@ try{
   assert.deepEqual(await downloadFraction('export=dxf'),fractionalDXF);
   assert.deepEqual(fraction.pageErrors,[]);
   await fraction.p.close();
-  console.log('PASS fractional caps, exact gap, SVG/DXF/DWG contour measurements, project reopen and overflow guards.');
+  console.log('PASS fractional caps, exact gap, SVG and MTEXT measurements, project reopen and overflow guards.');
   // Keep the intentional invalid-accent state in its own clean editor session.
   const validation=await openEditorPage('S-438.0-B'),vd=validation.dialog,vget=validation.get;
   assert.equal(await vget('source').textContent(),'LADOT MPP 531 PDF · pp. 91–93');

@@ -106,6 +106,8 @@ def browser_members(browser, base, records, originals):
     tab = browser.new_page(accept_downloads=True, viewport={'width': 390, 'height': 844})
     checked = 0
     try:
+        tab.route(base+'/engineering/?check=FL04', lambda request: request.fulfill(
+            path=Path(__file__).resolve().parent/'fixtures/engineering-review.html', content_type='text/html'))
         tab.goto(base+'/engineering/?check=FL04', wait_until='domcontentloaded')
         tab.wait_for_function('!!window.SDSIssuerFiles && !!window.fflate')
         for index, raw in enumerate(originals):

@@ -556,7 +556,7 @@ try{
   assert.equal(await page.inputValue('#pj-find'),'R2-6qP_CO');
   const plaque=page.locator('#detail-search .df-result').first();
   assert.match(await plaque.innerText(),/Hold 24x86/);
-  assert.equal(await plaque.locator('a[href*="colorado-supplement-mutcd_final"]').count(),1);
+  assert.equal(await plaque.locator('a[href*="docid=69075724"]').count(),1);
   assert.equal(await plaque.locator('option[value="24x86"]').count(),0);
   await page.goto('https://sds.test/cad/?area=CA');
   const publicDWG=page.locator('#object-markers');
@@ -622,7 +622,18 @@ try{
     try{await api.packageRows({},entries)}catch{rejected=true}
     return [pack.length,urls.size,pack.find(e=>e.line.code==='OM2-2aH').rotation,rejected];
   });
-  assert.deepEqual(resolved,[3,2,90,true]);
+  assert.deepEqual(resolved,[4,2,90,true]);
+  await page.goto('https://sds.test/signs/cad/?area=DC&source=R1-1');
+  await rack.locator('article').first().waitFor();
+  assert.match(await rack.innerText(),/DDOT manual/);
+  assert.deepEqual(await rack.locator('article select option').allTextContents(),['30 × 30 in','36 × 36 in','48 × 48 in']);
+  assert.equal(await rack.locator('a[download="DC-sheet.dwg"]').count(),1);
+  await page.goto('https://sds.test/signs/cad/?area=CO&source=W2-1');
+  await rack.locator('article').first().waitFor();
+  assert.match(await rack.innerText(),/FHWA via CDOT/);
+  assert.equal(await rack.locator('a[download="CO-sheet.dwg"]').count(),1);
+  await page.goto('https://sds.test/signs/cad/?area=TX&source=R1-1');
+  await rack.locator('article').first().waitFor();
   await page.locator('#pj-state').selectOption('OR');
   await rack.getByText('Federal SHS · 1',{exact:true}).waitFor();
   assert(!(await rack.innerText()).includes('TxDOT'));
@@ -906,13 +917,14 @@ try{
   // Use the same authenticated offline context as the shared library checks.
   const project=await context.newPage(),faults=[];
   project.on('pageerror',e=>faults.push(e.message));
+  let regressionCases=false;
   await project.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!=='https://sds.test')return route.abort();
     const file=['/agency/','/engineering/'].includes(u.pathname)?u.pathname+'index.html':u.pathname;
     if(!/^\/(engineering|agency|vendor|js|cad-codec|cad-legend|brand|blocklab\/fonts)\//.test(file))return route.fulfill({status:404,body:''});
     try{
-      const body=readFileSync('public'+file);
+      const body=readFileSync(regressionCases&&file==='/engineering/index.html'?'pipeline/fixtures/engineering-review.html':'public'+file);
       const contentType=/\.m?js$/.test(file)?'application/javascript':file.endsWith('.woff2')?'font/woff2':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':file.endsWith('.json')?'application/json':'application/octet-stream';
       return route.fulfill({body,contentType});
     }catch{return route.fulfill({status:404,body:''})}
@@ -959,15 +971,22 @@ try{
     await project.goto('https://sds.test/agency/?city=portland&agency=PBOT&date=2026-07-01');
     await project.waitForSelector('#list .active',{timeout:5000});
     await projectHeader('Standards');
-    await project.click('#openProject');
-    await project.waitForSelector('#caseid',{timeout:5000});
-    assert.equal(await project.inputValue('#state'),'OR');
-    assert.equal(await project.inputValue('#issuer'),'PBOT');
-    assert.match(await project.innerText('#caseid'),/OR03/);
-    assert.equal(await project.inputValue('#date'),'2026-07-01');
+    assert.equal(await project.inputValue('#agency'),'PBOT');
+    assert.equal(await project.locator('#openProject,#owner,#contract,#street,#date,#conditions,#rule').count(),0);
+    assert(await project.locator('#refs a').count()>0);
+    await project.goto('https://sds.test/engineering/?check=TX03&city=dallas&issuer=TxDOT&date=2026-10-19');
+    assert.equal(await project.inputValue('#detail-area'),'TX');
+    assert.equal(await project.inputValue('#detail-query'),'dallas');
+    assert(!/[?&](?:check|city|issuer|date)=/.test(project.url()));
+    assert.equal(await project.locator('#project-review,#matrix,#nav,#caseid,#owner,#date,#save,#state,#city,#issuer,#evidence').count(),0);
+    await project.locator('.df-result[data-area=TX] .df-main').first().waitFor();
+    assert.equal(await project.locator('.df-result:not([data-area=TX])').count(),0);
+    await project.reload();
+    assert.equal(await project.inputValue('#detail-area'),'TX');
+    assert.equal(await project.locator('#project-review').count(),0);
     await projectHeader('Tools');
   }
-  console.log('PASS agency and engineering shared header, Tools, Cart and Portland handoff at 390 and 1440 px');
+  console.log('PASS agency and engineering shared header, Tools, Cart, Portland agency sources and Dallas detail search at 390 and 1440 px');
   // Exercise the actual matcher with each label and its compact-key neighbours.
   // Expose private functions in this disposable test page only.
   await project.goto('https://sds.test/engineering/');
@@ -1115,15 +1134,8 @@ try{
   for(const width of [390,1440]){
     await project.setViewportSize({width,height:900});
     await project.goto('https://sds.test/engineering/');
-    assert.equal(await project.locator('#project-review').evaluate(el=>el.open),false);
+    assert.equal(await project.locator('#project-review,#matrix,#evidence').count(),0);
     const input=project.locator('#detail-query'),top=project.locator('.df-main').first();
-    await project.waitForFunction(()=>document.querySelectorAll('#matrix a').length===80);
-    const targets=await project.locator('#matrix a').evaluateAll(links=>links.map(a=>[a.textContent,a.getAttribute('href')]));
-    assert.equal(new Set(targets.map(([id])=>id)).size,80);
-    for(const [id,target] of targets){
-      assert.match(id,/^(CA|WA|OR|CO|FL|AZ|ID|TX|UT|DC)0[1-8]$/);
-      assert.equal(target,'/engineering/?check='+id);
-    }
     await input.fill('wheelchair curb cut');
     const byAgency=project.locator('#detail-search [data-filter=agency]');
     await byAgency.waitFor({state:'visible'});
@@ -1457,12 +1469,22 @@ try{
     await project.reload();
     await project.waitForSelector('.df-result[data-area=WA] .df-main');
     assert.equal(await project.inputValue('#detail-area'),'');
-    await project.waitForSelector('#caseid');
-    assert.equal(await project.inputValue('#state'),'OR');
-    assert.match(await project.innerText('#caseid'),/OR03/);
+    assert.equal(await project.locator('#project-review,#caseid,#state').count(),0);
+    assert.equal(new URL(project.url()).searchParams.has('check'),false);
   }
   console.log('PASS detail finder, issuer links, keyboard, rapid input, area isolation, reset and reload at 390 and 1440 px');
+  // Component and evidence harness lives under pipeline, outside the published site.
+  regressionCases=true;
   await project.goto('https://sds.test/engineering/?check=OR05&run=all');
+  {
+    await project.waitForFunction(()=>document.querySelectorAll('#matrix a').length===80);
+    const targets=await project.locator('#matrix a').evaluateAll(links=>links.map(a=>[a.textContent,a.getAttribute('href')]));
+    assert.equal(new Set(targets.map(([id])=>id)).size,80);
+    for(const [id,target] of targets){
+      assert.match(id,/^(CA|WA|OR|CO|FL|AZ|ID|TX|UT|DC)0[1-8]$/);
+      assert.equal(target,'/engineering/?check='+id);
+    }
+  }
   await project.waitForSelector('#export:visible');
   const batch=await project.locator('#cases summary').allTextContents();
   assert.equal(batch.length,80);

@@ -53,6 +53,8 @@ def read_sheet(browser, base, raw, origin):
     try:
         errors = []
         tab.on('pageerror', lambda error: errors.append(str(error)))
+        tab.route(base+'/engineering/?check=FL04', lambda request: request.fulfill(
+            path=Path(__file__).resolve().parent/'fixtures/engineering-review.html', content_type='text/html'))
         tab.goto(base + '/engineering/?check=FL04', wait_until='domcontentloaded')
         tab.locator('#planFile').set_input_files({'name':'project.pdf','mimeType':'application/pdf','buffer':raw})
         tab.fill('#planPage','9')

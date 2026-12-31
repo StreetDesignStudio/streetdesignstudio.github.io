@@ -11,12 +11,15 @@ try{
   await page.route('**/*',route=>{
     const path=new URL(route.request().url()).pathname;
     if(path==='/signs/')return route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/js/sign-editor.css"><button data-sign-editor>Design</button><script src="/js/sign-editor.js"></script>'});
-    if(/^\/(cad-codec\/|cad-legend\/|js\/sign-alphabets\.json|js\/sign-editor\.)/.test(path))return route.fulfill({path:'public'+path});
+    if(/^\/(cad-codec\/|cad-legend\/|js\/sign-(official|alphabets)\.json|js\/sign-editor\.)/.test(path))return route.fulfill({path:'public'+path});
     return route.abort();
   });
   await page.goto('https://sds.test/signs/?editor=1');
   const d=page.locator('#se-dialog'), field=k=>d.locator('[data-'+k+']');
-  await d.getByText('Panel schedule',{exact:true}).click();
+  await d.waitFor();
+  await field('type').selectOption('Custom (not a standard sign)');
+  await d.locator('svg g[data-series]').first().waitFor();
+  await d.getByText('Several signs',{exact:true}).click();
   await field('batch').click();
   await field('table').fill('P1\t4\tLOADING ONLY\nP2\t0\tANY TIME');
   await field('append').click();
@@ -26,14 +29,14 @@ try{
   await field('append').click();
   assert.equal(await field('picker').locator('option').count(),3);
   assert.equal(await field('picker').inputValue(),'1');
-  assert.match(await field('totals').innerText(),/8 panels/);
+  assert.match(await field('totals').innerText(),/8 signs/);
   async function download(type){
     const [file]=await Promise.all([page.waitForEvent('download'),d.locator('[data-set='+type+']').click()]);
     return readFileSync(await file.path());
   }
   const dxf=(await download('dxf')).toString();
   assert.equal(dxf.split('\nLWPOLYLINE\n').length-1,6);
-  assert(dxf.includes('10\n20\n20\n6\n')&&dxf.includes('10\n0\n20\n36\n'));
+  assert(dxf.includes('10\n44\n20\n6\n')&&dxf.includes('10\n0\n20\n42\n'));
   const dwg=await download('dwg');
   assert.equal(dwg.subarray(0,6).toString(),'AC1015');
   const decoded=await page.evaluate(async bytes=>{
@@ -41,21 +44,21 @@ try{
     return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
   },[...dwg]);
   for(const drawing of [dxf,decoded]){
-    for(const word of ['P1  QTY 4','P2  QTY 3','LOADING ONLY','ANY TIME','NO PARKING','P-SIGN-TITL'])assert(drawing.includes(word),word);
+    for(const word of ['PUBLIC PARKING','OPEN DAILY','LOADING ONLY','ANY TIME','8 AM - 6 PM'])assert(drawing.includes(word),word);
   }
   assert.equal(await field('picker').inputValue(),'1');
   for(const width of [1440,390,320]){
     await page.setViewportSize({width,height:820});
     assert(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   }
-  // Test the actual transformed glyph vertices, including enclosed openings,
-  // against both the original DXF and the DWG decoded by the production codec.
+  // Only the SVG preview may have letter paths. Match its position and series to MTEXT.
   await field('batch').click();
   await d.getByText('Layout and lettering',{exact:true}).click();
   const expected=[];
+  let loopsChecked=0;
   for(const [index,series] of ['B','C','D','E','EM','F'].entries()){
     await field('duplicate').click();
-    await d.locator('textarea').first().fill('O8 A');
+    await d.getByRole('textbox',{name:'Sign text',exact:true}).fill('O8 A');
     await field('font').selectOption(series);
     await d.locator('svg g[data-series="'+series+'"]').waitFor();
     const loops=await d.locator('.se-stage svg').evaluate(svg=>{
@@ -75,53 +78,64 @@ try{
       return result;
     });
     assert.equal(loops.length,7);
-    for(const ring of loops)expected.push(ring.map(([x,y])=>[x+index%3*20,y+6+(1+Math.floor(index/3))*30]));
+    loopsChecked+=loops.length;
+    const [x,y,k]=await d.locator('svg g[data-series="'+series+'"]').evaluate(g=>{
+      const m=g.ownerSVGElement.getCTM().inverse().multiply(g.getCTM());
+      return [m.e,m.f,m.a];
+    });
+    expected.push([series,x+index%3*44,24-y+6+(1+Math.floor(index/3))*36,k*1000]);
   }
-  await field('contours').check();
+  assert.equal(loopsChecked,42);
   const setDxf=(await download('dxf')).toString();
   const setDwg=await download('dwg');
   const setDecoded=await page.evaluate(async bytes=>{
     const {decodeDwg}=await import('/cad-codec/codec.js');
     return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
   },[...setDwg]);
-  function contours(data){
-    const lines=data.replaceAll('\r','').split('\n').map(s=>s.trim());
-    const loops=[];
-    let entity=[];
-    for(let i=0;i<lines.length-1;i+=2){
-      if(lines[i]==='0'){
-        if(entity[0]?.[1]==='LWPOLYLINE'&&entity.some(([k,v])=>k==='8'&&v==='P-SIGN-TEXT')){
-          assert(entity.some(([k,v])=>k==='70'&&+v===1));
-          const x=entity.filter(([k])=>k==='10'),y=entity.filter(([k])=>k==='20');
-          loops.push(x.map(([,a],i)=>[+a,+y[i][1]]));
-        }
-        entity=[];
+  function entities(data){
+    const lines=data.trim().split(/\r?\n/).map(s=>s.trim());
+    const result=[];
+    let current,section=false;
+    for(let i=0;i<lines.length;i+=2){
+      const key=lines[i],value=lines[i+1];
+      if(key==='2'&&value==='ENTITIES'){section=true;continue;}
+      if(!section)continue;
+      if(key==='0'){
+        if(value==='ENDSEC')break;
+        assert(['LWPOLYLINE','MTEXT'].includes(value),value);
+        current={};result.push(current);
       }
-      entity.push([lines[i],lines[i+1]]);
+      current[key]=value;
     }
-    return loops;
+    assert(result.every(e=>e[8]==='0'));
+    return result;
   }
   for(const source of [setDxf,setDecoded]){
-    assert.match(source,/\$INSUNITS\s+70\s+1\s/);
-    assert(source.includes('LOADING ONLY')&&!source.includes('O8 A'));
-    const actual=contours(source);
-    assert.equal(actual.length,expected.length);
-    expected.forEach((ring,i)=>{
-      assert.equal(actual[i].length,ring.length);
-      assert(actual[i].length>=3);
-      actual[i].forEach((p,j)=>assert.notDeepEqual(p,actual[i][(j+1)%ring.length]));
-      ring.forEach(([x,y],j)=>assert(Math.hypot(x-actual[i][j][0],y-actual[i][j][1])<0.0001));
+    const all=entities(source);
+    assert.equal(all.filter(e=>e[0]==='LWPOLYLINE').length,18,'only two panel contours per sign');
+    assert.equal(all.filter(e=>e[0]==='MTEXT').length,11);
+    assert(!/P1  QTY|P2  QTY|ROMANS|P-SIGN-TITL/.test(source));
+    const runs=all.filter(e=>e[1]==='O8 A');
+    assert.equal(runs.length,6);
+    expected.forEach(([series,x,y,cap],i)=>{
+      const run=runs[i];
+      assert.equal(run[7],'SHS_'+series);
+      assert(source.includes('SDS-SHS-'+series+'.ttf'));
+      for(const [key,target] of [[10,x],[20,y],[40,cap]])
+        assert(Math.abs(+run[key]-target)<.001,JSON.stringify([series,key,run[key],target]));
     });
   }
   const [single]=await Promise.all([page.waitForEvent('download'),d.locator('[data-export=dxf]').click()]);
-  assert.equal(contours(readFileSync(await single.path(),'utf8')).length,7);
+  const one=entities(readFileSync(await single.path(),'utf8'));
+  assert.deepEqual(one.map(e=>e[0]),['LWPOLYLINE','LWPOLYLINE','MTEXT']);
+  assert.equal(one[2][1],'O8 A');
   const [saved]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
-  await field('contours').uncheck();
+  await field('font').selectOption('B');
   await d.locator('input[type=file]').setInputFiles({name:'set.json',mimeType:'application/json',buffer:readFileSync(await saved.path())});
   await d.getByText('Opened set.json').waitFor();
-  assert(await field('contours').isChecked());
-  console.log('PASS all six FHWA series, 42 loops with counters, DXF and decoded DWG match SVG vertices within 0.0001 in, mixed lettering, single export and preference restore.');
-
+  assert.equal(await field('font').inputValue(),'F');
+  assert.equal(await field('contours').count(),0);
+  console.log('PASS six FHWA series, 42 loops confined to SVG preview, measured DXF and decoded DWG MTEXT, single export and project restore.');
   assert.deepEqual(errors,[]);
-  console.log('PASS atomic spreadsheet intake, quantity totals, project DXF placement, decoded DWG labels, panel retention, 3 widths.');
+  console.log('PASS atomic spreadsheet intake, quantity totals, project DXF placement, decoded DWG legends, panel retention, 3 widths.');
 }finally{await browser.close();}

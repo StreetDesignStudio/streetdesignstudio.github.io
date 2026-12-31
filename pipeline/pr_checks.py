@@ -39,6 +39,7 @@ SAFEGUARDS = [
     [PY, 'pipeline/test_lisp_library.py'],
     [PY, 'pipeline/dwg_paths.py', 'check'],
     [PY, 'pipeline/test_sign_face_release.py'],
+    [PY, 'pipeline/test_sign_fonts.py'],
 ]
 STATIC = [
     *(['node', '--check', path] for pattern in ('public/js/*.js', 'public/js/atlas/*.js', 'public/js/map/*.js')
@@ -55,7 +56,7 @@ STATIC = [
         'crop_oregon_mutcd_figures', 'test_state_mutcd', 'state_parity'))],
 ]
 # One at a time: these drive Chrome and have page timeouts.
-BROWSER = [['node', f'pipeline/test_{name}.mjs'] for name in ('lisp_kits', 'sign_editor', 'west', 'library_shell', 'state_mutcd_browser')]
+BROWSER = [['node', f'pipeline/test_{name}.mjs'] for name in ('lisp_kits', 'sign_editor', 'sign_project', 'west', 'library_shell', 'state_mutcd_browser')]
 
 
 def run(command):

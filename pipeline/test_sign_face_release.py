@@ -18,7 +18,12 @@ assert sha256(index.read_bytes()).hexdigest() in Path('public/js/issuer-drawings
 drawings=release['faces']+release['sheets']
 assert len(drawings)==len({r['file'].lower() for r in drawings})
 allowed={'HATCH','LWPOLYLINE','MTEXT'}
-expected={'manifest.json'}
+expected={'manifest.json',release['issuerFonts']['file']}
+bundle=root/release['issuerFonts']['file']
+assert sha256(bundle.read_bytes()).hexdigest()==release['issuerFonts']['sha256']
+with zipfile.ZipFile(bundle) as z:
+    fonts={n:sha256(z.read(n)).hexdigest() for n in z.namelist() if n.endswith('.ttf')}
+assert len(fonts)==50
 identities=set()
 keys=set()
 by_name={r['file']:r for r in release['faces']}
@@ -45,6 +50,11 @@ for row in drawings+[release['font']]:
     assert row['bindings'] and row['pdfSha256']
     if row['code']=='R1-1':
         assert row['entities']['MTEXT']==1 and row['cap']==int(row['size'].split('x')[0])/3
+    elif row.get('legends'):
+        assert not row['cap'] and row['entities']['MTEXT']==len(row['legends'])
+        for run in row['legends']:
+            assert run['file']=='SDS-SHS-'+run['style']+'.ttf' and fonts[run['file']]==run['sha256']
+            assert run['height']>0 and run['value'] and run['series']
     else:
         assert not row['cap'] and 'MTEXT' not in row['entities']
     for area,issuer,code,size,source,page,date,rotation in row['bindings']:
@@ -54,6 +64,14 @@ for row in drawings+[release['font']]:
         assert key not in keys,key
         keys.add(key)
         assert rotation in [0,90] and size=='x'.join(row['size'].split('x')[::-1 if rotation else 1])
+# Shared standards have separate rules and no locally invented exceptions.
+assert {b[0] for r in release['faces'] for b in r['bindings']}=={s['area'] for s in release['sheets']}
+for area,codes,sizes in [('DC',['R1-1'],[30,36,48]),('CO',['W2-1','W2-2L','W2-2R'],[24,30,36,48])]:
+    shared={(b[2],b[3]):r for r in release['faces'] for b in r['bindings'] if b[0]==area}
+    assert set(shared)=={(code,f'{size}x{size}') for code in codes for size in sizes}
+    assert all(row['bindings'][0][0]=='FHWA' for row in shared.values())
+    assert release['sharedStandards'][area]['basis'].startswith('https://')
+    assert all(re.fullmatch('[0-9a-f]{64}',x[2])for x in release['sharedStandards'][area]['sources'])
 with zipfile.ZipFile(root/'sign-faces.zip') as archive:
     assert len(expected)==len(archive.namelist()) and expected==set(archive.namelist())
     assert all(archive.read(f)==(root/f).read_bytes() for f in expected)

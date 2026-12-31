@@ -9,7 +9,7 @@
   "review": "ACadSharp write/read and separate LibreDWG decode. Check native insertion, save, reopen, plot and measured overlay before design use. Each master uses direct geometry with placement coordinates in this manifest.",
   "comparison": "SHS at 10 pixels per inch. over64Pct measures pixels differing by more than 64 in any RGB channel. trimDeltaIn compares media box to contour extrema, including page margins. ADOT stripe maskDifferencePct compares the printed pattern with the nominal dimensions. No native plots.",
   "exceptions": "Media margins on S1-1 and W6-5 at 30 in. W24-1L at 36 in and S1-1 centered on artwork. STOP requires supplied font. Verify material colors with the issuer.",
-  "rights": "MUTCD 1D.06 and 17 USC 105 for public federal sign designs. No Interstate, 511, Scenic Byway or agency logos. SDS panels built from numerical ADOT dimensions. No state PDF, sign software or state CAD file included.",
+  "rights": "MUTCD 1D.06 and 17 USC 105 for public federal sign designs. No Interstate, 511, Scenic Byway or agency logos. SDS panels built from numerical ADOT dimensions. No state PDF, sign software or state CAD file included. Issued panels use the listed sign designs and published dimensions. No commercial font program or source sheet included.",
   "font": {
     "file": "SDS-SHS-C60-STOP.ttf",
     "sha256": "76a25c86d600b36a4ac231d51d616b21c287c51766f2be3971635b2db053b555",
@@ -1191,6 +1191,16 @@
           28,
           "2026-09",
           0
+        ],
+        [
+          "DC",
+          "DDOT",
+          "R1-1",
+          "30x30",
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download",
+          619,
+          "2023-12",
+          0
         ]
       ]
     },
@@ -1246,6 +1256,16 @@
           28,
           "2026-09",
           0
+        ],
+        [
+          "DC",
+          "DDOT",
+          "R1-1",
+          "36x36",
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download",
+          619,
+          "2023-12",
+          0
         ]
       ]
     },
@@ -1300,6 +1320,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section1.pdf",
           28,
           "2026-09",
+          0
+        ],
+        [
+          "DC",
+          "DDOT",
+          "R1-1",
+          "48x48",
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download",
+          619,
+          "2023-12",
           0
         ]
       ]
@@ -5425,6 +5455,16 @@
           34,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-1",
+          "24x24",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          14,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -5478,6 +5518,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           34,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-1",
+          "30x30",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          14,
+          "SHS 2004",
           0
         ]
       ]
@@ -5543,6 +5593,16 @@
           34,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-1",
+          "36x36",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          14,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -5606,6 +5666,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           34,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-1",
+          "48x48",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          14,
+          "SHS 2004",
           0
         ]
       ]
@@ -5715,6 +5785,16 @@
           35,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2L",
+          "24x24",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -5768,6 +5848,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           35,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2L",
+          "30x30",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
           0
         ]
       ]
@@ -5833,6 +5923,16 @@
           35,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2L",
+          "36x36",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -5896,6 +5996,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           35,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2L",
+          "48x48",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
           0
         ]
       ]
@@ -6005,6 +6115,16 @@
           35,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2R",
+          "24x24",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -6058,6 +6178,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           35,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2R",
+          "30x30",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
           0
         ]
       ]
@@ -6123,6 +6253,16 @@
           35,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2R",
+          "36x36",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -6186,6 +6326,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           35,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2R",
+          "48x48",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
           0
         ]
       ]
@@ -24729,6 +24879,1334 @@
           90
         ]
       ]
+    },
+    {
+      "code": "OR3-5TD",
+      "title": "Left and right turns · overhead",
+      "size": "30x36",
+      "bounds": [
+        30,
+        36
+      ],
+      "cap": 0,
+      "source": "https://www.oregon.gov/odot/Engineering/Documents_TrafficStandards/Sign-Policy-2026.pdf",
+      "page": 29,
+      "drawingDate": "2018-10",
+      "pdfSha256": "414688b88c7161b66f0a2b9ec865f1721d6061c2b2f629c92219276b929c965b",
+      "file": "OR-OR3-5TD-30x36.dwg",
+      "bindings": [
+        [
+          "OR",
+          "ODOT",
+          "OR3-5TD",
+          "30x36",
+          "https://www.oregon.gov/odot/Engineering/Documents_TrafficStandards/Sign-Policy-2026.pdf",
+          29,
+          "2018-10",
+          0
+        ]
+      ],
+      "legends": [],
+      "detail": "January 2026 Sign Policy and Guidelines, Figure and Table 4. Approved September 1998. White Type IX or XI, black non-reflective legend. Overhead only.",
+      "radius": 2.25,
+      "border": 0.875,
+      "inset": 0.625,
+      "sha256": "4f170f79f61cef3a5a52a92ecd1d81f65e908bd17878ab49b8ef56e154fd391f",
+      "bytes": 33467,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 3,
+        "LWPOLYLINE": 4
+      },
+      "extents": [
+        -15.0,
+        -18.0,
+        15.0,
+        18.0
+      ],
+      "face": "a21e906a0b2cb2b4ba7ac3ffadb6a72337783935d0f5663af2f9c9bdc72cf889"
+    },
+    {
+      "code": "OR3-5TT",
+      "title": "Through, left and right · overhead",
+      "size": "30x36",
+      "bounds": [
+        30,
+        36
+      ],
+      "cap": 0,
+      "source": "https://www.oregon.gov/odot/Engineering/Documents_TrafficStandards/Sign-Policy-2026.pdf",
+      "page": 30,
+      "drawingDate": "2018-10",
+      "pdfSha256": "414688b88c7161b66f0a2b9ec865f1721d6061c2b2f629c92219276b929c965b",
+      "file": "OR-OR3-5TT-30x36.dwg",
+      "bindings": [
+        [
+          "OR",
+          "ODOT",
+          "OR3-5TT",
+          "30x36",
+          "https://www.oregon.gov/odot/Engineering/Documents_TrafficStandards/Sign-Policy-2026.pdf",
+          30,
+          "2018-10",
+          0
+        ]
+      ],
+      "legends": [],
+      "detail": "January 2026 Sign Policy and Guidelines, Figure and Table 5. Approved September 1998. White Type IX or XI, black non-reflective legend. Overhead only.",
+      "radius": 2.25,
+      "border": 0.875,
+      "inset": 0.625,
+      "sha256": "a7c19fd3650d5fcb308c5a386d37eaf4d100d90d278f08f105412dd2a047d6f6",
+      "bytes": 37241,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 3,
+        "LWPOLYLINE": 4
+      },
+      "extents": [
+        -15.0,
+        -18.0,
+        15.0,
+        18.0
+      ],
+      "face": "ed0cad73c604aec2168401d051c870491bf3c109a7db7eec0677b90d8021589a"
+    },
+    {
+      "code": "W16-901P",
+      "title": "Open range plaque",
+      "size": "30x24",
+      "bounds": [
+        30,
+        24
+      ],
+      "cap": 0,
+      "source": "https://apps.itd.idaho.gov/apps/manuals/Sign_Supplement.pdf",
+      "page": 22,
+      "drawingDate": "2016-12",
+      "pdfSha256": "f1e3c42fe68591e89859bf879b873e090ebca13431e9c6764fba9846438ca86c",
+      "file": "ID-W16-901P-30x24.dwg",
+      "bindings": [
+        [
+          "ID",
+          "ITD",
+          "W16-901P",
+          "30x24",
+          "https://apps.itd.idaho.gov/apps/manuals/Sign_Supplement.pdf",
+          22,
+          "2016-12",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "OPEN",
+          "style": "XA9ADCDE25E",
+          "x": 8.025266011019134,
+          "y": 10.5,
+          "height": 5,
+          "first": 0,
+          "kerningIn": 0.000625,
+          "file": "SDS-SHS-XA9ADCDE25E.ttf",
+          "sha256": "629d49a27a61fde53bb0557e31a1bcee41dc6c7cb66fda02ef611fda08ed8f5e",
+          "rgb": "000000",
+          "series": "C"
+        },
+        {
+          "value": "RANGE",
+          "style": "X4702DC8E49",
+          "x": 6.349841224984379,
+          "y": 18.5,
+          "height": 5,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X4702DC8E49.ttf",
+          "sha256": "65a186df73f29a79d3080670ba539af5a04d3a8baf49e4ad5d1a48c8bb252fd5",
+          "rgb": "000000",
+          "series": "C"
+        }
+      ],
+      "radius": 1.875,
+      "border": 0.75,
+      "inset": 0.5,
+      "detail": "ITD Sign Supplement, April 2020. Two 5 inch Series C legends on reflective yellow.",
+      "sha256": "ff6dc6a867ab6de4e41ef7af49d1da9edf6a5cc78c3f93624f7214d601061474",
+      "bytes": 13649,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -15.0,
+        -12.0,
+        15.0,
+        12.0
+      ],
+      "face": "df32cb1f68408dd7855592d111e01385fd01881c6560efeb8b31bfaa417633f5"
+    },
+    {
+      "code": "IS13-1a",
+      "title": "Begin check 500 ft · speedometer check",
+      "size": "48x48",
+      "bounds": [
+        48,
+        48
+      ],
+      "cap": 0,
+      "source": "https://drive.google.com/file/d/1Ihdf08aQYNCpvmJ05hPJ1Rj-9wo5JHaQ/view?usp=sharing",
+      "page": 278,
+      "drawingDate": "2013-11-19",
+      "pdfSha256": "8778415050ae90c6853c252b8a9803d1c4443806a4cdf98f5f5b5d70638e211b",
+      "file": "UT-IS13-1a-48x48.dwg",
+      "bindings": [
+        [
+          "UT",
+          "UDOT",
+          "IS13-1a",
+          "48x48",
+          "https://drive.google.com/file/d/1Ihdf08aQYNCpvmJ05hPJ1Rj-9wo5JHaQ/view?usp=sharing",
+          278,
+          "2013-11-19",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "BEGIN",
+          "style": "X61F9EA16F1",
+          "x": 9.31,
+          "y": 14,
+          "height": 8,
+          "first": 0,
+          "kerningIn": 0.001,
+          "file": "SDS-SHS-X61F9EA16F1.ttf",
+          "sha256": "db16180f80636409b358ae85ee089f402c0fc155b46b296fe5bb1c86e69d7481",
+          "rgb": "ffffff",
+          "series": "D",
+          "sourceWidth": 29.38,
+          "spacingCorrectionIn": -0.01446
+        },
+        {
+          "value": "CHECK",
+          "style": "X489EF884DE",
+          "x": 7.56,
+          "y": 28,
+          "height": 8,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X489EF884DE.ttf",
+          "sha256": "a8766e8db151a416bd1ba8710523d23597c045b72fc6cc838280c94b9d36a9c0",
+          "rgb": "ffffff",
+          "series": "D",
+          "sourceWidth": 32.88,
+          "spacingCorrectionIn": -0.01737
+        },
+        {
+          "value": "500",
+          "style": "X95252E3932",
+          "x": 4.81,
+          "y": 42,
+          "height": 8,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X95252E3932.ttf",
+          "sha256": "c21b5afb28fdec010c9b46f5b3203c5122beb4f48d1b491721949674289aca8e",
+          "rgb": "ffffff",
+          "series": "D",
+          "sourceWidth": 19.63,
+          "spacingCorrectionIn": -0.02251
+        },
+        {
+          "value": "FT",
+          "style": "XD8F2BB264C",
+          "x": 32.44,
+          "y": 42,
+          "height": 8,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XD8F2BB264C.ttf",
+          "sha256": "29034f6ec78fa1e4ff829a7df3e314978ea54cc3f95a190aebed05f4d07552ec",
+          "rgb": "ffffff",
+          "series": "D",
+          "sourceWidth": 10.75,
+          "spacingCorrectionIn": -0.06459
+        }
+      ],
+      "radius": 3,
+      "border": 1,
+      "inset": 0,
+      "detail": "Utah Standard Highway Signs Supplement. Series D at 8 inches. Pair placement measured from the printed layout.",
+      "sha256": "76de3b3bc82f48fdb6a6ffecdb501ac6f5cecf839d6e0528274d871eb69cc5f9",
+      "bytes": 12145,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 4
+      },
+      "extents": [
+        -24.0,
+        -24.0,
+        24.0,
+        24.0
+      ],
+      "face": "f800a4d7322d53b3d66ec4f4d4983a51c7c69ea202cb5a60c14861d718042e51"
+    },
+    {
+      "code": "IS13-1b",
+      "title": "End check · speedometer check",
+      "size": "48x30",
+      "bounds": [
+        48,
+        30
+      ],
+      "cap": 0,
+      "source": "https://drive.google.com/file/d/1Ihdf08aQYNCpvmJ05hPJ1Rj-9wo5JHaQ/view?usp=sharing",
+      "page": 279,
+      "drawingDate": "2013-11-19",
+      "pdfSha256": "8778415050ae90c6853c252b8a9803d1c4443806a4cdf98f5f5b5d70638e211b",
+      "file": "UT-IS13-1b-48x30.dwg",
+      "bindings": [
+        [
+          "UT",
+          "UDOT",
+          "IS13-1b",
+          "48x30",
+          "https://drive.google.com/file/d/1Ihdf08aQYNCpvmJ05hPJ1Rj-9wo5JHaQ/view?usp=sharing",
+          279,
+          "2013-11-19",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "END",
+          "style": "XEF3C35AE5F",
+          "x": 14.5,
+          "y": 12.75,
+          "height": 8,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XEF3C35AE5F.ttf",
+          "sha256": "fd1bbac56d63e7e7563293188bc86ed3115265792aab0f04cb0afc6f8190d3db",
+          "rgb": "ffffff",
+          "series": "D",
+          "sourceWidth": 19,
+          "spacingCorrectionIn": -0.02941
+        },
+        {
+          "value": "CHECK",
+          "style": "X80E6299F63",
+          "x": 7.56,
+          "y": 25.25,
+          "height": 8,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X80E6299F63.ttf",
+          "sha256": "1b78dbbad9776efd7bad9e1da419af333d2760707e2f66ee1fdc3c28ace64628",
+          "rgb": "ffffff",
+          "series": "D",
+          "sourceWidth": 32.88,
+          "spacingCorrectionIn": -0.01737
+        }
+      ],
+      "radius": 3,
+      "border": 1,
+      "inset": 0,
+      "detail": "Utah Standard Highway Signs Supplement. Series D at 8 inches. Pair placement measured from the printed layout.",
+      "sha256": "d7f8226a9c22c369a71bd22fc9df4058dd29170f610eee1934cad23bb00c07b5",
+      "bytes": 12657,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -24.0,
+        -15.0,
+        24.0,
+        15.0
+      ],
+      "face": "f6d1f7d214ad4151a0eed5deb98ab0ef91322016ad34e87fb75de46183b53e8f"
+    },
+    {
+      "code": "R26K(CA)",
+      "title": "Tow-Away No Parking",
+      "size": "12x18",
+      "bounds": [
+        12.0,
+        18.0
+      ],
+      "cap": 0,
+      "source": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r26k-a11y.pdf",
+      "page": 1,
+      "drawingDate": "2012-01-13",
+      "pdfSha256": "bbe05d1891f3cc21b0417148f5895b72a9b434731239aef492ff4dfb7ec48720",
+      "file": "CA-R26K-12x18.dwg",
+      "bindings": [
+        [
+          "CA",
+          "Caltrans",
+          "R26K(CA)",
+          "12x18",
+          "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r26k-a11y.pdf",
+          1,
+          "2012-01-13",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "P",
+          "style": "X13BC15B316",
+          "x": 4.186111111111111,
+          "y": 13.744444444444445,
+          "height": 6.015277777777778,
+          "first": 15,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X13BC15B316.ttf",
+          "sha256": "8b6ac1f36b76ac6bc9a9a691a78ca13cb08eca6c719bdc3a123070d2cfe7cc90",
+          "rgb": "231f20",
+          "series": "Caltrans R26K(CA)"
+        }
+      ],
+      "detail": "Caltrans sign specification, R26K(CA), 2012-01-13. Install the measured Caltrans word subsets before opening.",
+      "sha256": "378c506dbc20ccc40161da9e547183c0a25c73524416edc89da761ebfca089e6",
+      "bytes": 99270,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 20,
+        "LWPOLYLINE": 31,
+        "MTEXT": 1
+      },
+      "extents": [
+        -6.0,
+        -9.0,
+        6.0,
+        9.0
+      ],
+      "face": "bd2915d6c0ff79c743f0f2ab9f3bde97317ded00a86907314af3f80e90489bf1"
+    },
+    {
+      "code": "R26L(CA)",
+      "title": "Tow-Away No Stopping Any Time",
+      "size": "12x18",
+      "bounds": [
+        12.0,
+        18.0
+      ],
+      "cap": 0,
+      "source": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r26l-a11y.pdf",
+      "page": 1,
+      "drawingDate": "2012-01-13",
+      "pdfSha256": "1936ca6abe4c12b385090ae57973c4172bfdd65b633b926d7ea7ea6b803abff4",
+      "file": "CA-R26L-12x18.dwg",
+      "bindings": [
+        [
+          "CA",
+          "Caltrans",
+          "R26L(CA)",
+          "12x18",
+          "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r26l-a11y.pdf",
+          1,
+          "2012-01-13",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "NO",
+          "style": "X877942D710",
+          "x": 1.0402777777777779,
+          "y": 7.456944444444444,
+          "height": 3.422222222222222,
+          "first": 12,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X877942D710.ttf",
+          "sha256": "36a831bdbe4acfafebd3058d5d1f9de411526e02550bf2aafdb0ddcfecf0ac5f",
+          "rgb": "ffffff",
+          "series": "Caltrans R26L(CA)"
+        },
+        {
+          "value": "STOPPING",
+          "style": "X5352B53A4A",
+          "x": 1.2791666666666666,
+          "y": 11.508333333333333,
+          "height": 2.497222222222223,
+          "first": 14,
+          "kerningIn": 0.000312,
+          "file": "SDS-SHS-X5352B53A4A.ttf",
+          "sha256": "27a7678126b1e1617dc882c91c03193655e63f5d3387c71227a14fd9e0a4137b",
+          "rgb": "ed2236",
+          "series": "Caltrans R26L(CA)"
+        },
+        {
+          "value": "ANY",
+          "style": "X4DAB374B62",
+          "x": 1.2597222222222222,
+          "y": 15.231944444444444,
+          "height": 2.497222222222223,
+          "first": 22,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X4DAB374B62.ttf",
+          "sha256": "a817e1266ad00746418f9660b4c254e91370f94860ea9eb16f01c35d50fdd52c",
+          "rgb": "ed2236",
+          "series": "Caltrans R26L(CA)"
+        },
+        {
+          "value": "TIME",
+          "style": "X8F9076E152",
+          "x": 6.419444444444444,
+          "y": 15.231944444444444,
+          "height": 2.497222222222223,
+          "first": 25,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X8F9076E152.ttf",
+          "sha256": "4d4d41ac6358acca18c659280604caaaf51db9f755edd048d4f9c33cc452bce3",
+          "rgb": "ed2236",
+          "series": "Caltrans R26L(CA)"
+        }
+      ],
+      "detail": "Caltrans sign specification, R26L(CA), 2012-01-13. Install the measured Caltrans word subsets before opening.",
+      "sha256": "8cb5f79590b673540b346d24d25bacdde424dcbd2a739911f5f84f11c4f9f4ce",
+      "bytes": 48794,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 13,
+        "LWPOLYLINE": 20,
+        "MTEXT": 4
+      },
+      "extents": [
+        -6.0,
+        -9.0,
+        6.0,
+        9.0
+      ],
+      "face": "fdf538be584cd35b28380a645d86ab2cf7f977e845652eac60e2b27ac6de921c"
+    },
+    {
+      "code": "R30C(CA)",
+      "title": "No Parking 2 AM to 6 AM Except by Permit",
+      "size": "12x18",
+      "bounds": [
+        12.0,
+        18.0
+      ],
+      "cap": 0,
+      "source": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30c-a11y.pdf",
+      "page": 1,
+      "drawingDate": "2009-02-17",
+      "pdfSha256": "5b6313d18963482dea7eeb367dc0c3ed6e7265064053b80239b9c03f5fb4ad0e",
+      "file": "CA-R30C-12x18.dwg",
+      "bindings": [
+        [
+          "CA",
+          "Caltrans",
+          "R30C(CA)",
+          "12x18",
+          "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30c-a11y.pdf",
+          1,
+          "2009-02-17",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "P",
+          "style": "X502C50662E",
+          "x": 4.186111111111111,
+          "y": 8.533333333333333,
+          "height": 6.013888888888889,
+          "first": 3,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X502C50662E.ttf",
+          "sha256": "11886da98a09ac268b1b097b4fa8925f19761709b45b8e0603909a64c8a8ad22",
+          "rgb": "231f20",
+          "series": "Caltrans R30C(CA)"
+        },
+        {
+          "value": "2",
+          "style": "XAD823439BA",
+          "x": 1.2569444444444444,
+          "y": 13.506944444444445,
+          "height": 2.559722222222222,
+          "first": 6,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XAD823439BA.ttf",
+          "sha256": "9e948f239adac62bea653010c71c689636f3ee9b3ff2d4fa2b72688f207ad514",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30C(CA)"
+        },
+        {
+          "value": "AM",
+          "style": "X199290E7AC",
+          "x": 2.8555555555555556,
+          "y": 13.518055555555556,
+          "height": 1.7569444444444444,
+          "first": 7,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X199290E7AC.ttf",
+          "sha256": "157f7571c91c7a1e14ed7664268dcc1d6fb62a5fbe75cb2989c86e8cc9373b19",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30C(CA)"
+        },
+        {
+          "value": "TO",
+          "style": "X7622AA2F5E",
+          "x": 5.652777777777778,
+          "y": 12.526388888888889,
+          "height": 0.7874999999999991,
+          "first": 9,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X7622AA2F5E.ttf",
+          "sha256": "c373e7aee0e7f084a33355ef4c57d6667bafa65b322992005876f8455e4e07df",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30C(CA)"
+        },
+        {
+          "value": "6",
+          "style": "X6ADA1115D5",
+          "x": 6.8805555555555555,
+          "y": 13.556944444444445,
+          "height": 2.573611111111112,
+          "first": 11,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X6ADA1115D5.ttf",
+          "sha256": "bc9a02fa410a026bfd8b8ea7f2e12de51f9d2c2fa3ffca92e121968751f23ce6",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30C(CA)"
+        },
+        {
+          "value": "AM",
+          "style": "XF116ABB42C",
+          "x": 8.386111111111111,
+          "y": 13.518055555555556,
+          "height": 1.7569444444444444,
+          "first": 12,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XF116ABB42C.ttf",
+          "sha256": "ffa5eda8ed868be3b1a7153f1a76b2bb62e997e94583a5a771ac631d4e3b1e7f",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30C(CA)"
+        },
+        {
+          "value": "EXCEPT",
+          "style": "X43E49232CE",
+          "x": 1.2208333333333334,
+          "y": 15.504166666666666,
+          "height": 1.0166666666666673,
+          "first": 14,
+          "kerningIn": 0.081969,
+          "file": "SDS-SHS-X43E49232CE.ttf",
+          "sha256": "a56b0a4c4dd1988f84a8eca20110c78d9353e4db911bd074864789046e486a04",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30C(CA)"
+        },
+        {
+          "value": "BY",
+          "style": "X583E88CE62",
+          "x": 5.359722222222222,
+          "y": 15.504166666666666,
+          "height": 1.0166666666666673,
+          "first": 20,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X583E88CE62.ttf",
+          "sha256": "ad8572e0dd8b1a83a5259a7032fef0942ce992e6ae0b635a8fc3a92b1e86da56",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30C(CA)"
+        },
+        {
+          "value": "PERMIT",
+          "style": "X7E68F39A9A",
+          "x": 7.297222222222222,
+          "y": 15.504166666666666,
+          "height": 1.0166666666666673,
+          "first": 22,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X7E68F39A9A.ttf",
+          "sha256": "4e6c338741a5fc4b39cd7ea0af9371e8e6326294dc29c354bce26a14eacaf077",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30C(CA)"
+        }
+      ],
+      "detail": "Caltrans sign specification, R30C(CA), 2009-02-17. Install the measured Caltrans word subsets before opening.",
+      "sha256": "e7823f7500715b2e2b269d9391c2eaae0d79b7638cd5f88cd38a4ac36b08c642",
+      "bytes": 46744,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 4,
+        "LWPOLYLINE": 6,
+        "MTEXT": 9
+      },
+      "extents": [
+        -6.0,
+        -9.0,
+        6.0,
+        9.0
+      ],
+      "face": "d763b8635da2081aa4f4daaa4d5888931ffd571be74119f81bd69279c7ed9c92"
+    },
+    {
+      "code": "R30D(CA)",
+      "title": "Citywide No Parking 2 AM to 6 AM Except by Permit",
+      "size": "18x30",
+      "bounds": [
+        18.0,
+        30.0
+      ],
+      "cap": 0,
+      "source": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30d-a11y.pdf",
+      "page": 1,
+      "drawingDate": "2009-02-17",
+      "pdfSha256": "08e85d5383dfe02dcafa6a6f5e71859b58be7fc23ed49c80c305192454a5d56f",
+      "file": "CA-R30D-18x30.dwg",
+      "bindings": [
+        [
+          "CA",
+          "Caltrans",
+          "R30D(CA)",
+          "18x30",
+          "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30d-a11y.pdf",
+          1,
+          "2009-02-17",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "P",
+          "style": "XC562784135",
+          "x": 5.933333333333334,
+          "y": 13.76388888888889,
+          "height": 9.990277777777777,
+          "first": 3,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XC562784135.ttf",
+          "sha256": "59df0681feae35b1cbaf7f8f19a38e236e9da41076bb61968dd2d0fcac653de2",
+          "rgb": "231f20",
+          "series": "Caltrans R30D(CA)"
+        },
+        {
+          "value": "6",
+          "style": "X5C1251A88F",
+          "x": 10.209722222222222,
+          "y": 20.822222222222223,
+          "height": 4.083333333333333,
+          "first": 6,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X5C1251A88F.ttf",
+          "sha256": "503f6dd32aed898df824c1776c3e5eb5e80a45b30a32ac98cea203b161d5a367",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30D(CA)"
+        },
+        {
+          "value": "2",
+          "style": "XB21B2F9F4D",
+          "x": 1.5208333333333333,
+          "y": 20.744444444444444,
+          "height": 4.0652777777777755,
+          "first": 7,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XB21B2F9F4D.ttf",
+          "sha256": "9fb26c035b8a87103d169f6e5e33f096d99a046e6dc65e2c494c366396a7260d",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30D(CA)"
+        },
+        {
+          "value": "AM",
+          "style": "XE1165F8CE3",
+          "x": 3.9736111111111114,
+          "y": 20.741666666666667,
+          "height": 2.959722222222224,
+          "first": 8,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XE1165F8CE3.ttf",
+          "sha256": "5a0f4e4dc8173648438e3d7bac42ba160d24968f0e9c9950c44da535266471e0",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30D(CA)"
+        },
+        {
+          "value": "TO",
+          "style": "X07EA404DA1",
+          "x": 8.559722222222222,
+          "y": 19.008333333333333,
+          "height": 1.2041666666666642,
+          "first": 10,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X07EA404DA1.ttf",
+          "sha256": "8714ef9acb476bea1c67d53db5b153e3642d141512fea4f1f472de8f48f6a9fd",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30D(CA)"
+        },
+        {
+          "value": "AM",
+          "style": "X3FE5ADFFC4",
+          "x": 12.43611111111111,
+          "y": 20.741666666666667,
+          "height": 2.959722222222224,
+          "first": 12,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X3FE5ADFFC4.ttf",
+          "sha256": "f27bd031ae464ac040fc418b61895e35f7d4cf65b42c9a1503f1ba50d4f27fb9",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30D(CA)"
+        },
+        {
+          "value": "EXCEPT",
+          "style": "XC065A4D5CB",
+          "x": 1.5208333333333333,
+          "y": 28.275,
+          "height": 1.9861111111111112,
+          "first": 14,
+          "kerningIn": 0.158392,
+          "file": "SDS-SHS-XC065A4D5CB.ttf",
+          "sha256": "55332097d04da200362056ab23270b18db37bd6eac89962540c1f79b7b0d35e6",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30D(CA)"
+        },
+        {
+          "value": "BY",
+          "style": "X5B8D8DE874",
+          "x": 7.945833333333334,
+          "y": 28.275,
+          "height": 1.9861111111111112,
+          "first": 20,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X5B8D8DE874.ttf",
+          "sha256": "51e2e6df5afee42d1239518486c410dbc4ada67af5548971fa45b236d93930f0",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30D(CA)"
+        },
+        {
+          "value": "PERMIT",
+          "style": "X9921EB0A25",
+          "x": 10.970833333333333,
+          "y": 28.275,
+          "height": 1.9861111111111112,
+          "first": 22,
+          "kerningIn": 0.000248,
+          "file": "SDS-SHS-X9921EB0A25.ttf",
+          "sha256": "344700abb364e6720188388f0836a36db2089ef2a657b9db589906c13a5761f3",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30D(CA)"
+        },
+        {
+          "value": "CITYWIDE",
+          "style": "XEBCFBCAF57",
+          "x": 2.148611111111111,
+          "y": 24.99722222222222,
+          "height": 3.0069444444444446,
+          "first": 28,
+          "kerningIn": 0.32926,
+          "file": "SDS-SHS-XEBCFBCAF57.ttf",
+          "sha256": "768fdc4807ca049134d2090b85b5f8e24f41cad8d46c6d0780c2f2baf42381da",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30D(CA)"
+        }
+      ],
+      "detail": "Caltrans sign specification, R30D(CA), 2009-02-17. Install the measured Caltrans word subsets before opening.",
+      "sha256": "d3bf71c0df8c1bc585565110a29f8f759d4ae16297fed9acd7c689cc9db22125",
+      "bytes": 64064,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 4,
+        "LWPOLYLINE": 6,
+        "MTEXT": 10
+      },
+      "extents": [
+        -9.0,
+        -15.0,
+        9.0,
+        15.0
+      ],
+      "face": "bca5b762819836014f7ce5abb729c4e676a84a1cc8228dad7c57a4940bfb1fcd"
+    },
+    {
+      "code": "R30E(CA)",
+      "title": "No Parking with Double Arrow",
+      "size": "12x18",
+      "bounds": [
+        12.0,
+        18.0
+      ],
+      "cap": 0,
+      "source": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/f0019032-r30e-a11y.pdf",
+      "page": 1,
+      "drawingDate": "2010-01-21",
+      "pdfSha256": "3a0895ffa93f2f22ef6576342180ca811aec5e6233f74fa1b1bcf7e1b5a5723c",
+      "file": "CA-R30E-12x18.dwg",
+      "bindings": [
+        [
+          "CA",
+          "Caltrans",
+          "R30E(CA)",
+          "12x18",
+          "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/f0019032-r30e-a11y.pdf",
+          1,
+          "2010-01-21",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "P",
+          "style": "XFF50C0E0DE",
+          "x": 4.186111111111111,
+          "y": 9.783333333333333,
+          "height": 6.013888888888889,
+          "first": 2,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XFF50C0E0DE.ttf",
+          "sha256": "8a0c20754f59cf084db1d8f21413ba898bf96a0064037a45d0f41be728a8000f",
+          "rgb": "231f20",
+          "series": "Caltrans R30E(CA)"
+        }
+      ],
+      "detail": "Caltrans sign specification, R30E(CA), 2010-01-21. Install the measured Caltrans word subsets before opening.",
+      "sha256": "bd871351f898489e6efe80db6fe1b284ce2e4b5f754ddd66c58da42224bc6f05",
+      "bytes": 48729,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 10,
+        "LWPOLYLINE": 15,
+        "MTEXT": 1
+      },
+      "extents": [
+        -6.0,
+        -9.0,
+        6.0,
+        9.0
+      ],
+      "face": "99d9bb048210eb72f675ca1c8e8147b2fa5407cb02387e60cbe5cfb736298cca"
+    },
+    {
+      "code": "R30F(CA)",
+      "title": "No Stopping School Days",
+      "size": "12x18",
+      "bounds": [
+        12.0,
+        18.0
+      ],
+      "cap": 0,
+      "source": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30f-a11y.pdf",
+      "page": 1,
+      "drawingDate": "2010-01-21",
+      "pdfSha256": "ec43d2d7d0b0152433f85ba1892f28aac1b9aba33ee5d3b1db9bc875c007f530",
+      "file": "CA-R30F-12x18.dwg",
+      "bindings": [
+        [
+          "CA",
+          "Caltrans",
+          "R30F(CA)",
+          "12x18",
+          "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30f-a11y.pdf",
+          1,
+          "2010-01-21",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "NO",
+          "style": "X78715767ED",
+          "x": 1.1541666666666666,
+          "y": 4.636111111111111,
+          "height": 3.463888888888889,
+          "first": 4,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X78715767ED.ttf",
+          "sha256": "c2880762e7631a9b84e03fcaaa90d02c62fe3560652feb0a96d11f7948e42964",
+          "rgb": "ffffff",
+          "series": "Caltrans R30F(CA)"
+        },
+        {
+          "value": "STOPPING",
+          "style": "X7698F93BB3",
+          "x": 1.2458333333333333,
+          "y": 9.020833333333334,
+          "height": 2.501388888888889,
+          "first": 6,
+          "kerningIn": 0.001251,
+          "file": "SDS-SHS-X7698F93BB3.ttf",
+          "sha256": "02e32261e3b07543ef9c75f125bdba0ab170e73f273de1915d10f8cef0cdd90c",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30F(CA)"
+        },
+        {
+          "value": "PM",
+          "style": "XBB929E7519",
+          "x": 7.326388888888889,
+          "y": 14.504166666666666,
+          "height": 1.4993055555555546,
+          "first": 14,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XBB929E7519.ttf",
+          "sha256": "b25db6ee7f0953796beec014c7b4c81401449d0c5d8d0cbf8c562497c196ac4c",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30F(CA)"
+        },
+        {
+          "value": "2",
+          "style": "X31DD0E797D",
+          "x": 2.463888888888889,
+          "y": 14.518055555555556,
+          "height": 2.0402777777777774,
+          "first": 16,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X31DD0E797D.ttf",
+          "sha256": "f55da8d31a889a8b2929c186c7039813d56c8f264795a00c69d7dfea0320b26d",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30F(CA)"
+        },
+        {
+          "value": "TO",
+          "style": "X25EA3D91E8",
+          "x": 4.029166666666667,
+          "y": 13.747222222222222,
+          "height": 0.7402777777777771,
+          "first": 17,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X25EA3D91E8.ttf",
+          "sha256": "280d98065487843c7b3b34e6b829980581704b4bf97d9b7cb4e6fd1ffa9a999b",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30F(CA)"
+        },
+        {
+          "value": "3",
+          "style": "X657689C08B",
+          "x": 5.508333333333334,
+          "y": 14.54861111111111,
+          "height": 2.048611111111111,
+          "first": 19,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X657689C08B.ttf",
+          "sha256": "de3bdc3ed1940d96bbe5e3b532fe47c75f9fb0504bcc68b32db04522499c4f5a",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30F(CA)"
+        },
+        {
+          "value": "AM",
+          "style": "X4EC2498F11",
+          "x": 7.205555555555555,
+          "y": 11.759722222222223,
+          "height": 1.5027777777777784,
+          "first": 20,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X4EC2498F11.ttf",
+          "sha256": "5007e144bf22844f8788e27d14cd8b8afd31d46fb43ea195457146967f6a0473",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30F(CA)"
+        },
+        {
+          "value": "7",
+          "style": "X0634DF53AC",
+          "x": 2.4694444444444446,
+          "y": 11.747222222222222,
+          "height": 1.988888888888888,
+          "first": 22,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X0634DF53AC.ttf",
+          "sha256": "4d9af4d5ada490ba0c535f9be18560862372d387d148c50d42e1b19dd87da3da",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30F(CA)"
+        },
+        {
+          "value": "TO",
+          "style": "XC0E116A29B",
+          "x": 4.029166666666667,
+          "y": 11.002777777777778,
+          "height": 0.7402777777777787,
+          "first": 23,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XC0E116A29B.ttf",
+          "sha256": "93c29c3aac183fc17f2ccaa2e881f9c7bc726ff666467224f0688395685c3817",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30F(CA)"
+        },
+        {
+          "value": "8",
+          "style": "X6963365964",
+          "x": 5.511111111111111,
+          "y": 11.786111111111111,
+          "height": 2.0541666666666663,
+          "first": 25,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X6963365964.ttf",
+          "sha256": "5ffd8fa5732fee7025690dc8b8882420215e6320a2d561337cd68b1bc310874e",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30F(CA)"
+        },
+        {
+          "value": "SCHOOL",
+          "style": "X9E8ED6EC26",
+          "x": 1.213888888888889,
+          "y": 16.756944444444443,
+          "height": 1.5027777777777784,
+          "first": 26,
+          "kerningIn": 0.001315,
+          "file": "SDS-SHS-X9E8ED6EC26.ttf",
+          "sha256": "a607fc730893a25a727c1551909e847159a9c80bf22b32ef453585320d5224cf",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30F(CA)"
+        },
+        {
+          "value": "DAYS",
+          "style": "X3CA114C1F7",
+          "x": 7.501388888888889,
+          "y": 16.756944444444443,
+          "height": 1.5027777777777784,
+          "first": 32,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X3CA114C1F7.ttf",
+          "sha256": "df63636807f6a0556fed03d0dab939ce40ee1118bae91a78337a77629f444e45",
+          "rgb": "ef2e31",
+          "series": "Caltrans R30F(CA)"
+        }
+      ],
+      "detail": "Caltrans sign specification, R30F(CA), 2010-01-21. Install the measured Caltrans word subsets before opening.",
+      "sha256": "dab306e2b2ae36a57abdab5a15f3bb5d1a0f7232e47b2cbd20a04771c811d1cf",
+      "bytes": 20816,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 4,
+        "LWPOLYLINE": 6,
+        "MTEXT": 12
+      },
+      "extents": [
+        -6.0,
+        -9.0,
+        6.0,
+        9.0
+      ],
+      "face": "ee0843386524b17b219fac8d03944150ec74322296e3858aa15d59b3f4fd1d73"
+    },
+    {
+      "code": "FTP-037-25",
+      "title": "Florida law",
+      "size": "36x12",
+      "bounds": [
+        36,
+        12
+      ],
+      "cap": 0,
+      "source": "https://www.fdot.gov/docs/default-source/traffic-service/regulatory/florida-law-plaque-(ftp-037-25).zip?sfvrsn=6851f03c_1&Status=Master",
+      "page": 1,
+      "drawingDate": "2026-06-26",
+      "pdfSha256": "a313914ebcfb2066eff1948684ee6dddc7bc37211c407a072a0d9a5f8be3ee96",
+      "file": "FL-FTP-037-25-36x12.dwg",
+      "bindings": [
+        [
+          "FL",
+          "FDOT",
+          "FTP-037-25",
+          "36x12",
+          "https://www.fdot.gov/docs/default-source/traffic-service/regulatory/florida-law-plaque-(ftp-037-25).zip?sfvrsn=6851f03c_1&Status=Master",
+          1,
+          "2026-06-26",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "FLORIDA",
+          "style": "X50E9A0B467",
+          "x": 3.7,
+          "y": 8,
+          "height": 4,
+          "first": 0,
+          "kerningIn": 0.0005,
+          "file": "SDS-SHS-X50E9A0B467.ttf",
+          "sha256": "a78a7ef2d8567cbd10920efd9293e0ade34b497aefb676398011a07623a284bf",
+          "rgb": "000000",
+          "series": "C 2K",
+          "sourceWidth": 17.9,
+          "spacingCorrectionIn": -0.00647
+        },
+        {
+          "value": "LAW",
+          "style": "X35BD91FBFB",
+          "x": 24.2,
+          "y": 8,
+          "height": 4,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X35BD91FBFB.ttf",
+          "sha256": "3f1498c07e5a2107963992817a7983229f53f000b66b969c36791088613ab48c",
+          "rgb": "000000",
+          "series": "C 2K",
+          "sourceWidth": 8.1,
+          "spacingCorrectionIn": -0.00982
+        }
+      ],
+      "archiveSha256": "577fd81dddd755f0edb5c2640cb09cf70907c9c9e5185a0e2d9ea45c82dd0d87",
+      "member": "Florida Law Plaque (30&#x22;x12&#x22;)/Florida Law Plaque - FTP-037-25-pdf.pdf",
+      "radius": 1.5,
+      "border": 0.4,
+      "inset": 0,
+      "detail": "FDOT Highway Sign Library. Series C 2K. PDF modification date only. See the printed code inside the package.",
+      "sha256": "c0777cdf75c53903afb9cde219fd1ab3a4e9757e52351447339caa5ffcf8d83f",
+      "bytes": 12689,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -18.0,
+        -6.0,
+        18.0,
+        6.0
+      ],
+      "face": "fe4f4f22f24db1a873869fe408acd60216bcec9e4120aac94dfcc16bb84210f3"
+    },
+    {
+      "code": "FTP-205-25",
+      "title": "Golf cart on sidewalk plaque",
+      "size": "42x12",
+      "bounds": [
+        42,
+        12
+      ],
+      "cap": 0,
+      "source": "https://www.fdot.gov/docs/default-source/traffic-service/warning/golf-cart-on-sidewalk-plaque-(ftp-102-25).zip?sfvrsn=6f6be739_1&Status=Master",
+      "page": 1,
+      "drawingDate": "2026-06-26",
+      "pdfSha256": "4891b2cf5549486dfa352bda062f9e88b9a26025cfa6bf5197faf552fea0d1a8",
+      "file": "FL-FTP-205-25-42x12.dwg",
+      "bindings": [
+        [
+          "FL",
+          "FDOT",
+          "FTP-205-25",
+          "42x12",
+          "https://www.fdot.gov/docs/default-source/traffic-service/warning/golf-cart-on-sidewalk-plaque-(ftp-102-25).zip?sfvrsn=6f6be739_1&Status=Master",
+          1,
+          "2026-06-26",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "ON",
+          "style": "XBBCE6B64B1",
+          "x": 3.9,
+          "y": 8,
+          "height": 4,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XBBCE6B64B1.ttf",
+          "sha256": "6fbb498df5c882ccd34d84ec76a0fbea27ce35beec2a3bab8c6ea116cb79db4c",
+          "rgb": "000000",
+          "series": "C 2K",
+          "sourceWidth": 6.4,
+          "spacingCorrectionIn": -0.01344
+        },
+        {
+          "value": "SIDEWALK",
+          "style": "X5303DEAA55",
+          "x": 13,
+          "y": 8,
+          "height": 4,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-X5303DEAA55.ttf",
+          "sha256": "d901601dcc9ff090ea02a54ffd0426a07d66deb6d68ab5c8f45608e470c18db5",
+          "rgb": "000000",
+          "series": "C 2K",
+          "sourceWidth": 25.1,
+          "spacingCorrectionIn": 7e-05
+        }
+      ],
+      "archiveSha256": "52822fadc8a6baf83cc36fe08cd02fd4d70ef77d96fe1c4498bfe551a0b29798",
+      "member": "Limited Access (12&#x22;x42&#x22;)/Golf Cart On Sidewalk Plaque - FTP-205-25-pdf.pdf",
+      "radius": 1.5,
+      "border": 0.8,
+      "inset": 0.5,
+      "detail": "FDOT Highway Sign Library. Series C 2K. PDF modification date only. See the printed code inside the package.",
+      "sha256": "b0d6e3905ac68a55b6873510cac5389811c2adeffaf3ae7254122f399bbc5cbc",
+      "bytes": 13873,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -21.0,
+        -6.0,
+        21.0,
+        6.0
+      ],
+      "face": "a162f53b388ff5f1a142fc1c76bd842424a746379dbecd818bbbac580328bdf8"
+    },
+    {
+      "code": "FTP-204-25",
+      "title": "Golf cart crossing plaque",
+      "size": "24x12",
+      "bounds": [
+        24,
+        12
+      ],
+      "cap": 0,
+      "source": "https://www.fdot.gov/docs/default-source/traffic-service/warning/golf-cart-crossing-plaque-(ftp-204-25).zip?sfvrsn=8d47b876_1&Status=Master",
+      "page": 1,
+      "drawingDate": "2026-06-26",
+      "pdfSha256": "b895442938b5f0472f0d1048d369336017e3525cbf6cd240277f1fcb34c82ea4",
+      "file": "FL-FTP-204-25-24x12.dwg",
+      "bindings": [
+        [
+          "FL",
+          "FDOT",
+          "FTP-204-25",
+          "24x12",
+          "https://www.fdot.gov/docs/default-source/traffic-service/warning/golf-cart-crossing-plaque-(ftp-204-25).zip?sfvrsn=8d47b876_1&Status=Master",
+          1,
+          "2026-06-26",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "X-ING",
+          "style": "XAD382F2167",
+          "x": 5.5,
+          "y": 8,
+          "height": 4,
+          "first": 0,
+          "kerningIn": 0.0,
+          "file": "SDS-SHS-XAD382F2167.ttf",
+          "sha256": "418ef3ad2a15fb49e21043090d8d08ec134a694b0b47e7a88fecba1646b85c63",
+          "rgb": "000000",
+          "series": "C 2K",
+          "sourceWidth": 13,
+          "spacingCorrectionIn": -0.0004
+        }
+      ],
+      "archiveSha256": "1b2df7b6281badac5fc6dd06dcfc78adcd251d0e03d65dd554bac80578aafecb",
+      "member": "Limited Access (12&#x22;x24&#x22;)/Golf Cart Crossing Plaque - FTP-204-25-pdf.pdf",
+      "radius": 1.5,
+      "border": 0.8,
+      "inset": 0.5,
+      "detail": "FDOT Highway Sign Library. Series C 2K. PDF modification date only. See the printed code inside the package.",
+      "sha256": "dc90cf0101514a8f217da0d431360f77bd5da2b2f0d12f4bc99d8eb5fc679c10",
+      "bytes": 13809,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 1
+      },
+      "extents": [
+        -12.0,
+        -6.0,
+        12.0,
+        6.0
+      ],
+      "face": "cdc8b4c15b91c6e8d9c625fb3aad0b7455fe529edbe89102b5c22926791b6b0a"
     }
   ],
   "sheets": [
@@ -27710,6 +29188,317 @@
       "bytes": 16698923,
       "sha256": "f4db18f214d656cdbf034184f322a20cf9bd86b1d933054e919d81c3502abc41",
       "spaces": 2
+    },
+    {
+      "area": "CA",
+      "file": "CA-sheet.dwg",
+      "placements": [
+        [
+          "CA-R26K-12x18.dwg",
+          -54.0,
+          27.0
+        ],
+        [
+          "CA-R26L-12x18.dwg",
+          0.0,
+          27.0
+        ],
+        [
+          "CA-R30C-12x18.dwg",
+          54.0,
+          27.0
+        ],
+        [
+          "CA-R30D-18x30.dwg",
+          -54.0,
+          -27.0
+        ],
+        [
+          "CA-R30E-12x18.dwg",
+          0.0,
+          -27.0
+        ],
+        [
+          "CA-R30F-12x18.dwg",
+          54.0,
+          -27.0
+        ]
+      ],
+      "sha256": "5ca5c8f591d7d93126c3071691f022a0903f5b6939421eb13380738c54ef0a80",
+      "bytes": 288290,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 55,
+        "LWPOLYLINE": 84,
+        "MTEXT": 37
+      }
+    },
+    {
+      "area": "FL",
+      "file": "FL-sheet.dwg",
+      "placements": [
+        [
+          "FL-FTP-037-25-36x12.dwg",
+          -27.0,
+          27.0
+        ],
+        [
+          "FL-FTP-205-25-42x12.dwg",
+          27.0,
+          27.0
+        ],
+        [
+          "FL-FTP-204-25-24x12.dwg",
+          -27.0,
+          -27.0
+        ]
+      ],
+      "sha256": "34c44d6744956f545d9e8628aa2b9972561fbcd8311b85196c41f9073cddfecb",
+      "bytes": 31705,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 6,
+        "LWPOLYLINE": 9,
+        "MTEXT": 5
+      }
+    },
+    {
+      "area": "ID",
+      "file": "ID-sheet.dwg",
+      "placements": [
+        [
+          "ID-W16-901P-30x24.dwg",
+          0.0,
+          0.0
+        ]
+      ],
+      "sha256": "898d1afe6e0ab0f76ed4f2100d316f85bb04bcb87679dfc0f6a0b60281d8644c",
+      "bytes": 13649,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      }
+    },
+    {
+      "area": "OR",
+      "file": "OR-sheet.dwg",
+      "placements": [
+        [
+          "OR-OR3-5TD-30x36.dwg",
+          -27.0,
+          0.0
+        ],
+        [
+          "OR-OR3-5TT-30x36.dwg",
+          27.0,
+          0.0
+        ]
+      ],
+      "sha256": "394fd957cac444580a8a2d9eb464bbe666ca2c8d5a22fdc4d9bd9ca7de4d667a",
+      "bytes": 66560,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 6,
+        "LWPOLYLINE": 8
+      }
+    },
+    {
+      "area": "UT",
+      "file": "UT-sheet.dwg",
+      "placements": [
+        [
+          "UT-IS13-1a-48x48.dwg",
+          -27.0,
+          0.0
+        ],
+        [
+          "UT-IS13-1b-48x30.dwg",
+          27.0,
+          0.0
+        ]
+      ],
+      "sha256": "c2108d5fa1d589fda42161e3770556cd45b4070ef70a0b6f0a4c6d49cd454d31",
+      "bytes": 19857,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 4,
+        "LWPOLYLINE": 6,
+        "MTEXT": 6
+      }
+    },
+    {
+      "area": "CO",
+      "file": "CO-sheet.dwg",
+      "placements": [
+        [
+          "W2-1-24x24.dwg",
+          -114.0,
+          76
+        ],
+        [
+          "W2-1-30x30.dwg",
+          -38.0,
+          76
+        ],
+        [
+          "W2-1-36x36.dwg",
+          38.0,
+          76
+        ],
+        [
+          "W2-1-48x48.dwg",
+          114.0,
+          76
+        ],
+        [
+          "W2-2R-24x24.dwg",
+          -114.0,
+          0
+        ],
+        [
+          "W2-2R-30x30.dwg",
+          -38.0,
+          0
+        ],
+        [
+          "W2-2R-36x36.dwg",
+          38.0,
+          0
+        ],
+        [
+          "W2-2R-48x48.dwg",
+          114.0,
+          0
+        ],
+        [
+          "W2-2L-24x24.dwg",
+          -114.0,
+          -76
+        ],
+        [
+          "W2-2L-30x30.dwg",
+          -38.0,
+          -76
+        ],
+        [
+          "W2-2L-36x36.dwg",
+          38.0,
+          -76
+        ],
+        [
+          "W2-2L-48x48.dwg",
+          114.0,
+          -76
+        ]
+      ],
+      "entities": {
+        "HATCH": 72,
+        "LWPOLYLINE": 84
+      },
+      "bytes": 231865,
+      "sha256": "b207172c7d18b0f54300a9d3c97dbfd41a7a48a2bf6a264e1821e13116ff64ab",
+      "spaces": 2
+    },
+    {
+      "area": "DC",
+      "file": "DC-sheet.dwg",
+      "placements": [
+        [
+          "R1-1-30x30.dwg",
+          -60,
+          0
+        ],
+        [
+          "R1-1-36x36.dwg",
+          0,
+          0
+        ],
+        [
+          "R1-1-48x48.dwg",
+          60,
+          0
+        ]
+      ],
+      "entities": {
+        "HATCH": 18,
+        "LWPOLYLINE": 18,
+        "MTEXT": 3
+      },
+      "bytes": 10162,
+      "sha256": "28cad8dbc156dbc98029acdfb5f9d03225dacc9182b8e08bce99ff920953a551",
+      "spaces": 2
     }
-  ]
+  ],
+  "issuerFonts": {
+    "file": "SDS-Issuer-fonts.zip",
+    "sha256": "0d6c408d60cc7a20f921ba898cb9ea01603341d1ea7ff74e3ce0a2b07aa52d3d",
+    "bytes": 51055,
+    "scope": "Unzip and install before opening lettered CA, FL, ID and UT drawings. Fixed-word subsets. Check native kerning.",
+    "source": "See the drawing and lettering provenance in manifest.json."
+  },
+  "sharedStandards": {
+    "DC": {
+      "title": "DDOT manual §44.13 · SHS design",
+      "scope": "30 inch minimum. Expressway and construction signs require at least 36 inches. Use Diamond Grade sheeting. Confirm sign use and placement with DDOT.",
+      "applied": "2023-12-14",
+      "basis": "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download#page=618",
+      "memo": "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316140567/download",
+      "table": "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part2b.pdf#page=4",
+      "sources": [
+        [
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download",
+          "ddot-11.pdf",
+          "37a4095d28d60c98f7fa545105dc6358cd07ebd3ee21a5e51c4faacea2c9c424"
+        ],
+        [
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316140567/download",
+          "ddot-13.pdf",
+          "562e9e269007fee1ada262e7c03201e65218a20a50553d948e8e056d4fb1a154"
+        ],
+        [
+          "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part2b.pdf",
+          "mutcd-b.pdf",
+          "4ab3d01da7927d38322437a67821f333ec8e15f25259726fd9afed6861bfec15"
+        ]
+      ]
+    },
+    "CO": {
+      "title": "CDOT index · shared FHWA drawings",
+      "scope": "Shared SHS warning designs linked by CDOT. Check Colorado exceptions and use limits before installation. No Colorado-only artwork is assigned here.",
+      "applied": "2026-01-18",
+      "basis": "https://www.codot.gov/safety/traffic-safety/design/signing-and-markings",
+      "memo": "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf",
+      "table": "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part2c.pdf#page=4",
+      "supplement": "https://www.codot.gov/safety/traffic-safety/assets/documents/mutcd/colorado-standard-highway-signs",
+      "sources": [
+        [
+          "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf",
+          "cores.pdf",
+          "e2979c4dff128cd9d75ff832eb6bcabf537e86c551d720212b50cdf7ef2eec56"
+        ],
+        [
+          "https://www.codot.gov/safety/traffic-safety/assets/documents/mutcd/colorado-standard-highway-signs",
+          "co.pdf",
+          "7c32cc2d2138391fd91dfae41e3908edffeec895156adfae9bc23b0fc1268ba9"
+        ],
+        [
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          "shs2004w.pdf",
+          "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+        ],
+        [
+          "https://mutcd.fhwa.dot.gov/SHSe/shs_2004_2012_sup.pdf",
+          "shs2012.pdf",
+          "6a1bc63b2df1535c35b110f68546eaab285da5473d5c971c7826424712504550"
+        ],
+        [
+          "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part2c.pdf",
+          "mutcd-c.pdf",
+          "2079c5bff4feda915c0ef54445ad0173e532d1cb1207ef98e8307f5c9f5027de"
+        ]
+      ]
+    }
+  }
 }
