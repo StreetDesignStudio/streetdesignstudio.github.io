@@ -180,24 +180,146 @@
       [['Full-size DWGs','/signs/cad/#sign-faces'],['Legend creator','/signs/?legend=1'],['Design a sign','/signs/?editor=1'],['Agency signs','/guides/?subject=4']]],
     ['CAD blocks','/cad/','Download full-size signs, pavement markings and signal blocks.','blocks',
       [['Sign blocks','/signs/cad/'],['Pavement markings','/markings/cad/'],['Signals and survey','/signals/cad/'],['Agency DWG files','/guides/?subject=6']]]];
-  // Equal entry points for the three states; each lists four of its agencies.
-  const states=[
+  // Use the same jurisdiction, designation and size bindings as the sign catalog.
+  // A shared SHS placement never establishes a local exception.
+  const areaOrder=Object.keys(projectData.names).sort((a,b)=>projectData.names[a].localeCompare(projectData.names[b]));
+  const areaPath=a=>'/states/'+projectData.names[a].toLowerCase().replaceAll(' ','-')+'/';
+  const areaPage=areaOrder.find(a=>path===areaPath(a));
+  const editions={
+    CA:["California MUTCD 2026", "2026-01-18", "Check California sign specifications and amendments. LA28 supplemental provisions effective 2026-07-15 have a separate scope.", "https://dot.ca.gov/programs/safety-programs/camutcd", 6, 292],
+    WA:["Washington 11th edition adoption", "2025-10-27", "Apply chapter 468-95 WAC. Compare each WSDOT Series W revision with the January 2026 M 55-05.03 compilation.", "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/manual-uniform-traffic-control-devices-mutcd", 36, 20],
+    OR:["11th edition revision 1 plus Oregon supplement", "2026-06-01", "Use the Oregon supplement and the dated state sign policy along with shared tables.", "https://www.oregon.gov/odot/Engineering/Pages/MUTCD.aspx", 2, 225],
+    CO:["11th edition and Colorado supplement, resolution 20251203", "2026-01-18", "CDOT SHS links and 2026 Colorado-only supplemental designs are separate.", "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf", 0, 16],
+    FL:["Rule 14-15.010, 11th edition 2023", "2025-01-01", "Check the letting date and the separate FY 2026–27 Standard Plans, including 700-102.", "https://fdot.gov/traffic/trafficservices/manual-on-uniform-traffic-control-devices", 3, 295],
+    AZ:["Arizona supplement to 11th edition, January 2026", "Confirm exact effective date", "Use the Arizona MOAS drawing and size table for state signs. Check the applicable municipal adoption.", "https://azdot.gov/sites/default/files/2026-02/Arizona-Supplement-MUTCD.pdf", 29, 19],
+    ID:["ITD 11th edition adoption compiled July 2025", "Confirm effective and supersession dates", "Use ITD manual and Idaho sign supplement. Do not infer the supplement date from the compilation date.", "https://apps.itd.idaho.gov/Apps/Design/Idaho_MUTCD.pdf", 7, 266],
+    TX:["2025 TMUTCD revision 1", "2026-11-18", "Revision 1 supersedes the January 18, 2026 manual. Check the September 2026 TxDOT sign designs and later revisions.", "https://www.txdot.gov/business/resources/traffic-design-standards/tmutcd.html", 1, 139],
+    UT:["Utah MUTCD (2011) and Utah sign supplement (2013)", "Current applicability and supersession open", "Use the Utah-specific replacement where the state supplement replaces an SHS drawing. Confirm contract edition.", "https://connect.udot.utah.gov/docs/utah-manual-on-uniform-traffic-control-devices/", 2, 16],
+    DC:["DDOT Design and Engineering Manual, December 2023, §44.13", "Confirm current District rule and effective date", "Use conventional sizes for new warnings. DDOT specifies a 36-inch minimum for expressway and construction signs. Check special colors and approvals.", "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download", 0, 130]
+  };
+  const localManual={CA:'/ca-mutcd/',WA:'/wa-mutcd/',OR:'/or-mutcd/'};
+  const areaTitle=a=>projectData.names[a];
+  const guideSubjects=projectData.topics;
+  function areaStrip(){
+    if(path==='/'||$('#pj-areas')||!$('main'))return;
+    const main=$('main .sl-container')||$('main'),nav=document.createElement('nav');
+    nav.setAttribute('aria-label','State and district catalogs');
+    nav.className='sds-areas';
+    for(const a of areaOrder){
+      const link=document.createElement('a');
+      link.href=areaPath(a);link.textContent=areaTitle(a);
+      if(path.startsWith(areaPath(a))||localManual[a]&&path.startsWith(localManual[a]))link.setAttribute('aria-current','true');
+      nav.append(link);
+    }
+    const head=main.querySelector('.section-heading');
+    if(head)head.after(nav);else main.prepend(nav);
+  }
+  function areaStyles(){
+    const style=document.createElement('style');
+    style.textContent=`
+      .sds-areas,#project-library #pj-areas{display:flex;flex-wrap:wrap;gap:5px!important;align-items:center;margin:12px 0 16px;font:600 14px/1.3 Arial,sans-serif}
+      .sds-areas a,#project-library #pj-areas a{display:inline-flex;align-items:center;min-height:36px;padding:5px 10px;border-radius:7px;border:1px solid #a7c4bc;text-decoration:none;box-sizing:border-box;background:#fff;color:#00574b}
+      #project-library .area-index{margin:14px 0;clear:both;letter-spacing:normal}
+      #project-library .area-index>section{padding:13px 0;border-top:1px solid #cdded9;display:grid;grid-template-columns:minmax(155px,1fr) minmax(0,3fr);gap:8px 20px}
+      #project-library .area-index h2,#project-library .area-index h3{color:#103c36;font:700 19px/1.3 Arial,sans-serif;letter-spacing:-.02em;padding:0;border:none}
+      #project-library .area-index p{font-size:15px;margin:3px 0 7px}
+      #project-library .area-index a{display:inline-block;padding:4px 5px;border-radius:5px}
+      #project-library .area-links{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center;font-size:14px}
+      #project-library .area-links a[download]{border:1px solid #78aa9b;padding:5px 10px}
+      #project-library .area-index details{border-top:1px solid #dae6e2;padding:5px 0}
+      #project-library .area-index summary{font-size:16px;line-height:1.45}
+      #project-library .area-index small{display:block;color:#3b5854;font:400 13px/1.45 Arial,sans-serif}
+      #project-library .area-index .area-title{font-size:18px}
+      #project-library .area-index .area-note{color:#783b09}
+      #project-library .area-index a:is(:hover,:focus-visible),.sds-areas a:is(:hover,:focus-visible,[aria-current=true]),#project-library #pj-areas a:is(:hover,:focus-visible,[aria-current=true]){color:white!important;background:#00594d!important;text-decoration:underline;outline:2px solid #00594d;outline-offset:1px}
+      @media(max-width:640px){#project-library .area-index>section{grid-template-columns:minmax(0,1fr);gap:4px}.sds-areas a,#project-library #pj-areas a{min-height:38px;font-size:13px;padding:4px 7px}}
+      @media print{.sds-areas,#pj-areas{display:none!important}}`;
+    document.head.append(style);
+  }
+  // These rows are indexes of locally hosted guidance and individual drawings.
+  // Link each publication to the named issuer, keeping access warnings attached.
+  function areaDirectory(section,escape){
+    const topics={'/states/':2,'/regions/':1,'/guides/':2,'/transit/':8,'/markings/':5,
+      '/details/':3,'/topics/':3,'/cad/':6,'/cad/tool-palettes/':6,'/markings/cad/':5,
+      '/mutcd/':2,'/ca-mutcd/':2,'/wa-mutcd/':2,'/or-mutcd/':2,'/search/':0};
+    if(!areaPage&&!Object.hasOwn(topics,path))return ()=>{};
+    const box=document.createElement('div');
+    box.className='area-index';section.querySelector('#pj-drawings').before(box);
+    const tidy=t=>String(t).normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const ref=([agency,title,url,warning])=>'<div><a href="'+escape(url)+'">'+escape(agency)+' · '+escape(title)+'</a>'+
+      (warning?' <span class="area-note">'+escape(warning)+'</span>':'')+'</div>';
+    const files='/downloads/sign-faces/';
+    const notice=a=>a==='WA'?' The 36-inch W3-401 has lettering at the border.':'';
+    const {records,sources}=projectData;
+    return (selected,subject,query)=>{
+      const terms=query.trim().split(/\s+/).map(tidy).filter(Boolean);
+      const matches=values=>{const key=tidy(values.join(' '));return terms.every(t=>key.includes(t))};
+      const focus=areaPage?0:(+subject||topics[path]);
+      const entries=[];
+      for(const a of areaOrder){
+        if(selected&&a!==selected)continue;
+        const name=areaTitle(a),base=areaPath(a),[edition,date,rule,source,local,shared]=editions[a];
+        const title=[a,name,edition,date,rule],pub=sources[a];
+        const items=guideSubjects.map((label,index)=>{
+          const {note,refs}=records[a+'0'+(index+1)];
+          const links=refs.map(i=>pub[i]);
+          const hit=matches([...title,label,note,...links.flat()]);
+          return {label,index,note,links,hit};
+        });
+        const publishers=pub.filter(row=>matches([...title,...row]));
+        const relevant=items.filter(t=>t.hit&&(!focus||t.index===focus-1));
+        if(!areaPage&&terms.length&&!relevant.length&&!publishers.length)continue;
+        const sign='/signs/cad/?area='+a+(query.trim()?'&amp;source='+encodeURIComponent(query.trim()):'');
+        const issue='<a href="'+escape(source)+'">'+escape(edition)+'</a> · '+escape(/^\d{4}-/.test(date)?'Effective '+date:date);
+        const availability=(local?local+' issuer drawings':'Shared drawings only')+' · '+shared+' shared SHS drawings';
+        const controls='<div class="area-links"><a href="'+sign+'">Find individual DWGs</a>'+
+          '<a download="'+a+'-sheet.dwg" href="'+files+a+'-sheet.dwg">Sheet DWG ↓</a>'+
+          '<a href="'+base+'#guidance">Standards</a>'+
+          (localManual[a]?'<a href="'+localManual[a]+'">Read manual</a>':'')+'</div>';
+        let body='';
+        if(areaPage||!focus||path==='/states/'||focus===2)body+='<p>'+issue+'</p><p>'+escape(rule)+'</p>';
+        if(areaPage){
+          body+='<div class="area-links"><a href="/downloads/sign-fonts/SDS-SHS-fonts.zip">SHS fonts ↓</a><a href="'+files+'SDS-Issuer-fonts.zip">Issuer fonts ↓</a><a href="/cad/tool-palettes/?area='+a+'">Palettes</a></div>';
+          body+='<p id="guidance">Check the contract edition and local exceptions. Verify inserted lettering and plotted dimensions before use.</p>';
+          for(const t of relevant)body+='<details'+(terms.length||+subject===t.index+1?' open':'')+'><summary>'+t.label+'</summary><p>'+escape(t.note)+'</p>'+t.links.map(ref).join('')+'</details>';
+          body+='<details'+(terms.length?' open':'')+'><summary>All publications ('+publishers.length+')</summary>'+publishers.map(ref).join('')+'</details>';
+        }else if(focus===1){
+          body+='<div class="area-links">'+[...new Set(publishers.map(row=>row[0]))].filter(label=>!['Striping','Policy context'].includes(label)).sort().map(label=>'<a href="'+base+'?source='+encodeURIComponent(label)+'">'+escape(label)+'</a>').join('')+'</div>';
+        }else if((focus&&focus!==2)||terms.length){
+          for(const t of relevant)body+='<p>'+escape(t.note)+'</p>'+t.links.map(ref).join('');
+        }
+        if(terms.length&&!areaPage&&publishers.length&&!relevant.length)body+=publishers.map(ref).join('');
+        entries.push('<section data-jurisdiction="'+a+'"><div><h3><a class="area-title" href="'+base+'">'+name+'</a></h3><small>'+availability+'</small>'+
+          (a==='WA'?'<small class="area-note">'+notice(a)+'</small>':'')+'</div><div>'+controls+body+'</div></section>');
+      }
+      box.hidden=!entries.length;
+      box.innerHTML=entries.length?'<h2>'+(areaPage?'Sign drawings and guidance':focus===8?'Transit guidance by jurisdiction':focus===1?'Agencies by jurisdiction':focus===6?'Sign sheets by jurisdiction':'Standards by jurisdiction')+'</h2>'+entries.join(''):'';
+    };
+  }
+  const legacyShortcuts=[
     ['California','/states/california/',[['Caltrans','/states/california/caltrans/'],['LADOT','/regions/ladot/'],['SFMTA','/states/california/sfmta/'],['San Diego','/states/california/city-of-san-diego/']]],
     ['Washington','/states/washington/',[['WSDOT','/states/washington/wsdot/'],['Seattle','/states/washington/city-of-seattle/'],['Bellevue','/states/washington/city-of-bellevue/'],['King County','/states/washington/king-county/']]],
     ['Oregon','/states/oregon/',[['ODOT','/states/oregon/odot/'],['Washington County','/states/oregon/washington-county/'],['Portland','/states/oregon/pbot/'],['Eugene','/states/oregon/city-of-eugene/'],['Bend','/states/oregon/city-of-bend/']]]];
+  const states=areaOrder.map(a=>{
+    const name=areaTitle(a),url=areaPath(a);
+    const links=legacyShortcuts.find(row=>row[0]===name)?.[2]||
+      [...new Set(projectData.sources[a].map(row=>row[0]))].filter(label=>!['Striping','Policy context'].includes(label))
+        .map(label=>[label,url+'?source='+encodeURIComponent(label)]);
+    return [name,url,links];
+  });
   const stateBand=()=>{
     const urls=['/states/','/guides/','/details/','/signs/','/markings/','/cad/','/guides/','/transit/'];
     return '<section class="lib-states" aria-labelledby="lib-states-title"><h2 id="lib-states-title">States and district</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px">'+
     Object.entries(projectData.names).sort((a,b)=>a[1].localeCompare(b[1])).map(([code,name])=>{
-      return '<div class="lib-state" style="min-width:0;width:auto"><a class="lib-state-name" href="/engineering/?area='+code+'">'+icon('agency')+'<strong>'+name+'</strong>'+icon('next')+'</a><nav aria-label="'+name+' subjects">'+projectData.topics.map((label,i)=>'<a href="'+urls[i]+'?area='+code+'&amp;subject='+(i+1)+'">'+(i===0?'Agencies':label)+'</a>').join('')+'</nav></div>';
-    }).join('')+'</div><details style="margin-top:12px"><summary style="cursor:pointer">West Coast agency shortcuts</summary>'+states.map(([name,url,agencies])=>'<p><a href="'+url+'">'+name+'</a> · '+agencies.map(([a,u])=>'<a href="'+u+'">'+a+'</a>').join(' · ')+'</p>').join('')+'</details></section>';
+      return '<div class="lib-state" style="min-width:0;width:auto"><a class="lib-state-name" href="'+areaPath(code)+'?area='+code+'">'+icon('agency')+'<strong>'+name+'</strong>'+icon('next')+'</a><nav aria-label="'+name+' subjects">'+projectData.topics.map((label,i)=>'<a href="'+urls[i]+'?area='+code+'&amp;subject='+(i+1)+'">'+(i===0?'Agencies':label)+'</a>').join('')+'</nav></div>';
+    }).join('')+'</div><details style="margin-top:12px"><summary style="cursor:pointer">Agency shortcuts</summary>'+states.map(([name,url,agencies])=>'<p><a href="'+url+'">'+name+'</a> · '+agencies.map(([a,u])=>'<a href="'+u+'">'+a+'</a>').join(' · ')+'</p>').join('')+'</details></section>';
   };
   const libraryBand=()=>`<div class="lib-main">${libraries.map(([name,url,desc,kind,next])=>
     `<section class="lib-lead"><a class="lib-lead-link" href="${url}">${sample(kind)}<strong>${name} ${icon('next')}</strong><span>${desc}</span></a>`+
     `<nav aria-label="${name} shortcuts">${next.map(([label,u])=>`<a href="${u}">${label}</a>`).join('')}</nav></section>`).join('')}</div>`;
   const toolBand=rows=>`<section class="lib-toolband" id="tools" aria-labelledby="lib-tools-title"><h2 id="lib-tools-title">Tools</h2><div>${
     rows.map(([name,url,note,glyph])=>`<a href="${url}">${icon(glyph)}<span><strong>${name}</strong><small>${note}</small></span></a>`).join('')}</div></section>`;
-  const refs=[['Federal MUTCD','/mutcd/'],['California MUTCD','/ca-mutcd/'],['Caltrans plans','/caltrans/standard-plans-2026/'],['WSDOT plans','/states/washington/wsdot/'],['ODOT plans','/states/oregon/odot/']];
+  const refs=[['Federal MUTCD','/mutcd/'],...areaOrder.map(a=>[areaTitle(a),areaPath(a)+'#guidance'])];
   const shortcutIcons={
     '/signs/?import=1':'import','/blocklab/#catalog':'workspace','/cad/?dynamic=markings':'markings',
     '/markings/cad/?cart=1':'cart','/signs/':'signs','/ca-mutcd/':'manual','/mutcd/':'manual',
@@ -2452,7 +2574,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=fa9b86565073';
+      script.src='/js/issuer-drawings.js?v=9be843d722e0';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2494,7 +2616,7 @@
     box.append(tools,status,actions,baseline,results,more);host.after(box);
     // One query and area selector for issued sheets and full-size files.
     let showFaces=()=>{};
-    if(signBrowse||['/cad/','/search/','/details/','/engineering/'].includes(path)){
+    if(areaPage||signBrowse||['/states/','/guides/','/cad/','/search/','/details/','/engineering/'].includes(path)){
       const rack=node('section');rack.id='sign-faces';rack.setAttribute('aria-label','Full-size sign drawings');
       const header=node('div'),label=node('strong','Full-size sign DWGs'),links=node('div');
       const caption=node('p'),tabs=node('div'),grid=node('div'),next=node('button','More designs');
@@ -2551,6 +2673,11 @@
             if(r.binding.references.length)source.append(link('Standard',r.binding.references[0]));
             const note=node('small',r.binding.scope);note.style.flexBasis='100%';source.append(note);
           }
+          if(m.note){
+            const notice=node('strong',m.note);
+            notice.style.cssText='color:#8a3900;flex-basis:100%';
+            source.prepend(notice);
+          }
           if(m.cap)source.append(download('STOP font ↓','SDS-SHS-C60-STOP.ttf'));
           if(m.legends?.length)source.append(download('Sign fonts ↓',r.signFont.file));
           if(r.rotation)source.append(node('small','Rotate 90° on insertion'));
@@ -2564,7 +2691,7 @@
         size.onchange=select;select();return article;
       }
       showFaces=async(term,area,id)=>{
-        rack.hidden=!(signBrowse||path==='/cad/'||location.hash==='#sign-faces'||/\b(?:signs?|[rdws]\d|om\d|stop|chevron|pedestrian|crossroad)/i.test(term));
+        rack.hidden=!(signBrowse||areaPage&&term||path==='/cad/'||location.hash==='#sign-faces'||/\b(?:signs?|[rdws]\d|om\d|stop|chevron|pedestrian|crossroad)/i.test(term));
         if(rack.hidden)return;
         if(area!==lastArea){
           mode='';lastArea=area;grid.replaceChildren();tabs.replaceChildren();next.hidden=true;
@@ -2578,7 +2705,7 @@
           const groups=new Map();
           // A complete code such as W11-2 must not resolve to W11-20.
           // Match within this area and its shared baseline before choosing a tab.
-          const eligible=rows.filter(row=>!area||row.area===area||row.area==='FHWA');
+          const eligible=rows.filter(row=>!area||row.area===area||!areaPage&&row.area==='FHWA');
           const exact=words.length===1&&eligible.some(row=>norm(row.r.code)===words[0]);
           for(const row of eligible){
             if(exact&&norm(row.r.code)!==words[0])continue;
@@ -2591,7 +2718,8 @@
           const list=[...groups.values()].sort((a,b)=>Number(norm(b[0].r.code)===norm(term))-Number(norm(a[0].r.code)===norm(term))||
             a[0].r.code.localeCompare(b[0].r.code,'en',{numeric:true}));
           const local=list.filter(rows=>rows[0].area!=='FHWA'),fed=list.filter(rows=>rows[0].area==='FHWA');
-          const active=(mode==='fed'&&fed.length||mode==='local'&&local.length)?mode:(local.length?'local':'fed'),visible=active==='local'?local:fed;
+          if(areaPage&&!list.length){rack.hidden=true;return}
+          const active=(mode==='fed'&&fed.length||mode==='local'&&local.length)?mode:(areaPage||local.length?'local':'fed'),visible=active==='local'?local:fed;
           tabs.replaceChildren();grid.replaceChildren();next.hidden=true;
           for(const [value,name,items] of [['local',projectData.names[area]||'Jurisdiction designs',local],['fed','Federal SHS',fed]]){
             if(!items.length&&active!==value)continue;
@@ -2603,6 +2731,11 @@
           const sheet=active==='fed'?'FHWA':area;
           if(sheet&&rows.some(r=>r.area===sheet)){
             links.prepend(download(sheet+' sheet ↓',sheet+'-sheet.dwg'));
+            if(sheet==='WA'){
+              links.append(link('22-file sheet','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/86dbbf674440b7fa5acc8eba6f66b94a4cf0cfdf/public/downloads/sign-faces/WA-sheet.dwg'));
+              const notice=node('small','WA sheet · Check the 36-inch W3-401 border before use.');
+              notice.style.color='#8a3900';links.append(notice);
+            }
             if(sheet!=='FHWA')links.append(link('Previous sheet','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/e04aabeb17c91d3c20ff72a662c8f04a038db871/public/downloads/sign-faces/'+sheet+'-sheet.dwg'));
           }
           if(rows.some(r=>r.area===sheet&&r.r.fullFace.legends?.length))links.append(download('Sheet fonts ↓','SDS-Issuer-fonts.zip'));
@@ -3096,7 +3229,7 @@
   function addProjectLibrary(){
     if(path==='/agency/'||path==='/engineering/')return standaloneDetails();
     const home=path==='/',west=path==='/guides/'&&on('west');
-    const topic=({'/guides/':2,'/states/':2,'/regions/':1,'/details/':3,'/topics/':3,'/markings/':5,'/signs/':4,'/cad/':6,'/transit/':8,'/search/':0,'/markings/cad/':5,'/signs/cad/':4,'/cad/tool-palettes/':4,'/mutcd/':2,'/ca-mutcd/':2,'/wa-mutcd/':2,'/or-mutcd/':2,'/states/california/':2,'/states/washington/':2,'/states/oregon/':2})[path];
+    const topic=areaPage?2:({'/guides/':2,'/states/':2,'/regions/':1,'/details/':3,'/topics/':3,'/markings/':5,'/signs/':4,'/cad/':6,'/transit/':8,'/search/':0,'/markings/cad/':5,'/signs/cad/':4,'/cad/tool-palettes/':4,'/mutcd/':2,'/ca-mutcd/':2,'/wa-mutcd/':2,'/or-mutcd/':2})[path];
     if(home){
       const band=$('#library-home [aria-label="Project tools"]');
       if(band){
@@ -3190,8 +3323,8 @@
     document.head.append(css);
     section.innerHTML='<div class="pj-title">'+(search||wide||path==='/details/'||path==='/topics/'?'Find a detail':(west?'Other jurisdictions':topics[topic-1]+' by jurisdiction'))+'</div><div class="pj-filter"><label>Jurisdiction<select id="pj-state"><option value="">All jurisdictions</option>'+makeOptions(Object.fromEntries(Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1]))))+'</select></label><label>Reference topic<select id="pj-topic"><option value="0">All subjects</option>'+makeOptions(Object.fromEntries(topics.map((x,i)=>[i+1,x])))+'</select></label><label>Drawing, agency or topic<input id="pj-find" type="text" placeholder="Try a curb ramp or P-548"></label></div><div class="pj-count" role="status"></div><div class="pj-results"></div><button type="button" hidden>Show more</button>';
     const find=s=>section.querySelector(s),state=find('#pj-state'),task=find('#pj-topic'),q=find('#pj-find'),result=find('.pj-results'),more=find('button');
-    const local=({'/states/california/':'CA','/states/washington/':'WA','/states/oregon/':'OR','/ca-mutcd/':'CA','/wa-mutcd/':'WA','/or-mutcd/':'OR'})[path];
-    state.value=codes.includes(params.get('area'))?params.get('area'):west&&codes.includes(params.get('state'))?params.get('state'):local||'';
+    const local=areaPage||({'/ca-mutcd/':'CA','/wa-mutcd/':'WA','/or-mutcd/':'OR'})[path];
+    state.value=areaPage||(codes.includes(params.get('area'))?params.get('area'):west&&codes.includes(params.get('state'))?params.get('state'):local||'');
     task.value=String(/^[0-8]$/.test(params.get('subject')||'')?params.get('subject'):west?3:path==='/regions/'?0:topic);
     // /search/ owns "source" for its full-text collection selector.
     const referenceQuery=search?'referenceQuery':'source';
@@ -3278,15 +3411,18 @@
     const request=new URLSearchParams(location.search);
     if(state.value&&request.get('drawingArea')===state.value&&request.has('drawingCode'))drawings.open=true;
     const navLink=(route,s,i)=>route+'?area='+s+'&amp;subject='+i;
-    const self=(s,i)=>{const u=new URL(location.href);if(west&&s&&s!==u.searchParams.get('state')){for(const k of ['agency','state','west','place'])u.searchParams.delete(k)}for(const [k,v] of [['area',s],['subject',i],[referenceQuery,q.value.trim()]]){if(v!==''||k===referenceQuery&&search)u.searchParams.set(k,v);else u.searchParams.delete(k)}if(u.searchParams.get('drawingArea')!==s){u.searchParams.delete('drawingArea');u.searchParams.delete('drawingCode')}
+    const self=(s,i)=>{const u=new URL(location.href);
+      if(areaPage)u.pathname=s?areaPath(s):'/states/';
+      if(west&&s&&s!==u.searchParams.get('state')){for(const k of ['agency','state','west','place'])u.searchParams.delete(k)}for(const [k,v] of [['area',s],['subject',i],[referenceQuery,q.value.trim()]]){if(v!==''||k===referenceQuery&&search)u.searchParams.set(k,v);else u.searchParams.delete(k)}if(u.searchParams.get('drawingArea')!==s){u.searchParams.delete('drawingArea');u.searchParams.delete('drawingCode')}
       u.searchParams.delete('issuerGroup');u.searchParams.delete('sourcePlace');return u.pathname+u.search+u.hash};
     function remember(){const url=new URL(self(state.value,task.value),location.href);if(placeFilter.value)url.searchParams.set('sourcePlace',placeFilter.value);if(issuer.value)url.searchParams.set('issuerGroup',issuer.value);history.replaceState(history.state,'',url)}
     function decorate(selected,words,reset){
       const s=state.value,i=task.value;
-      chooser.style.display=!signBrowse&&words.length?'none':'flex';
-      find('.pj-count').hidden=signBrowse||!!words.length;
-      chooser.innerHTML=alphabetical.map(k=>'<a href="'+html(self(k,i))+'"'+(k===s?' aria-current="true" style="text-decoration:underline;font-weight:800"':'')+'>'+html(names[k])+'</a>').join('');
+      chooser.style.display='flex';
+      find('.pj-count').hidden=!!areaPage||signBrowse||!!words.length;
+      chooser.innerHTML=alphabetical.map(k=>'<a href="'+html(path==='/states/'?areaPath(k):self(k,i))+'"'+(k===s?' aria-current="true" style="text-decoration:underline;font-weight:800"':'')+'>'+html(names[k])+'</a>').join('');
       jump.innerHTML=s?topics.map((label,j)=>'<a href="'+navLink(routes[j],s,j+1)+'">'+label+'</a>').join('')+'<a href="/search/?area='+s+'">Search '+s+'</a>':'';
+      if(areaPage)jump.style.display='none';
       if(signBrowse){
         jump.innerHTML=s?'<a href="/details/?area='+s+'">Find a standard detail</a><a href="/cad/?area='+s+'">CAD catalog</a>':'';
       }
@@ -3311,7 +3447,7 @@
       docs.scrollTop=0;
       if(placeFilter.value||issuer.value||path==='/regions/'||(!signBrowse&&words.length))directory.open=true;
       summary.textContent='Subject notes and tools ('+selected.length+')';
-      if(reset)groups.open=!signBrowse&&!words.length&&(!!s||wide);
+      if(reset)groups.open=!signBrowse&&!areaPage&&!words.length&&(!!s||wide&&!section.querySelector('.area-index'));
       scope.textContent=(s?names[s]+' · ':'')+'Topic, location and source group narrow references only. Check local adoption before use. '+(path==='/signs/'||path==='/cad/tool-palettes/'?'Sign and palette availability depends on the exact code, size and variant. ':'')+(path==='/cad/'||path.includes('/cad/')?'The standalone DWG catalog has separate coverage. A source link does not guarantee a block.':path==='/transit/'?'The original operator guides below cover Southern California.':path==='/markings/'?'The marking catalog below uses Caltrans details.':path==='/details/'||search?'The full-text index below has separate filters.':path==='/regions/'||path==='/states/'?'The indexed collections below cover California, Oregon and Washington.':'');
       if(signBrowse)scope.textContent='Search all ten jurisdictions here. Original CAD downloads include inspection reports. Check local exceptions before using a federal design.';
       for(const anchor of document.querySelectorAll('#library-bar nav a,.lib-find-link')){const u=new URL(anchor.href);if(!['/guides/','/cad/','/signs/','/search/'].includes(u.pathname)||u.origin!==location.origin)continue;if(s)u.searchParams.set('area',s);else u.searchParams.delete('area');anchor.setAttribute('href',u.pathname+u.search+u.hash)}
@@ -3323,6 +3459,15 @@
       const namesHere=offices.filter(o=>o[0]===s).map(o=>o[1]);
       return {id,s,i,r,note,terms:[id,s,names[s],...namesHere,topics[i-1],note,...r.map(x=>x.slice(0,2).join(' '))].map(cleanText)};
     });
+    if(areaPage){
+      find('.pj-title').textContent='Find a drawing or publication';
+      q.placeholder='Sign code, size, drawing number or topic';
+      const actions=document.createElement('div');actions.className='area-links';
+      actions.innerHTML='<a href="/signs/cad/?area='+areaPage+'">Browse sign DWGs</a>'+
+        '<a href="#guidance">Guidance and editions</a><a href="/transit/?area='+areaPage+'">Transit</a>';
+      find('.pj-title').before(actions);
+    }
+    const drawAreas=areaDirectory(section,html);
     let limit;
     function paint(reset=true){
       if(reset)limit=10;
@@ -3330,6 +3475,7 @@
       const selected=all.filter(x=>(!state.value||x.s===state.value)&&(!+task.value||x.i===+task.value)&&words.every(w=>x.terms.some(t=>w.length===2&&codes.includes(w.toUpperCase())?x.s===w.toUpperCase():t.includes(w))));
       selected.sort((a,b)=>names[a.s].localeCompare(names[b.s])||a.i-b.i);
       decorate(selected,words,reset);
+      drawAreas(state.value,task.value,q.value);
       refreshDrawings?.();
       find('.pj-count').textContent=selected.length?selected.length+' matching subjects · '+new Set(selected.map(x=>x.s)).size+' jurisdictions':'No matching references. Clear a filter or try another sheet number.';
       result.innerHTML=selected.slice(0,limit).map(({s,i,r,note,id})=>{
@@ -3341,6 +3487,7 @@
     placeFilter.onchange=()=>{issuer.value='';paint(false);remember()};
     task.onchange=q.oninput=()=>{issuer.value='';paint();remember()};
     state.onchange=()=>{
+      if(areaPage&&state.value!==areaPage){location.assign(self(state.value,task.value));return}
       placeFilter.value='';
       if(west&&params.has('state')&&state.value!==params.get('state')){
         const next=new URL(self(state.value,task.value),location.href);
@@ -3350,12 +3497,13 @@
       task.onchange();
     };issuer.onchange=()=>{paint(false);remember()};more.onclick=()=>{limit+=10;paint(false)};paint();
     const heading=$('main .section-heading'),homePane=$('#library-home');
-    if(west&&homePane){const wrap=document.createElement('details');wrap.style.cssText='clear:both;margin:12px 0';wrap.innerHTML='<summary style="cursor:pointer;font-weight:700;color:#00574a">Compare references across 10 jurisdictions</summary>';wrap.append(section);homePane.insertBefore(wrap,$('#west-sources'))}
+    if(west&&homePane){const wrap=document.createElement('details');wrap.open=true;wrap.style.cssText='clear:both;margin:12px 0';wrap.innerHTML='<summary style="cursor:pointer;font-weight:700;color:#00574a">Compare references across 10 jurisdictions</summary>';wrap.append(section);homePane.insertBefore(wrap,$('#west-sources'))}
     else if(path==='/cad/'&&homePane)homePane.querySelector('form').after(section);
     else if(signBrowse&&$('main .sl-container'))$('main .sl-container').prepend(section);
     else if(heading)heading.after(section);
     else $('main')?.append(section);
-    if(path==='/states/'&&heading){heading.querySelector('h1').textContent='State and district standards';const p=heading.querySelector('p');if(p)p.textContent='Browse issuing agencies and published documents. The full West Coast collections follow below.';document.title='State and district standards | Street Design Studio'}
+    if(areaPage&&location.hash==='#guidance')requestAnimationFrame(()=>$('#guidance')?.scrollIntoView());
+    if(path==='/states/'&&heading){heading.querySelector('h1').textContent='State and district standards';const p=heading.querySelector('p');if(p)p.textContent='Choose a jurisdiction for its standards, agencies and available sign drawings.';document.title='State and district standards | Street Design Studio'}
     if(search){
       const sync=e=>{
         if(!e.target.matches('main input[type=search]')||section.contains(e.target))return;
@@ -3455,5 +3603,18 @@
       }
     }).observe(document.body,{childList:true,subtree:true});
   }
-  document.addEventListener('DOMContentLoaded',()=>{unlock();render();addProjectLibrary()});
+  document.addEventListener('DOMContentLoaded',()=>{
+    unlock();render();addProjectLibrary();areaStyles();areaStrip();
+    if(path==='/states/'){
+      const grid=$('main .state-hub-grid');
+      if(grid?.previousElementSibling?.textContent.includes('West Coast'))grid.previousElementSibling.remove();
+      if($('.area-index'))grid?.remove();
+    }
+    if(path==='/regions/'&&$('.area-index'))$('main .state-directory-overview')?.remove();
+    for(const crumb of document.querySelectorAll('main .state-breadcrumb a[href="/states/"]'))crumb.textContent='States and district';
+    if(path==='/transit/'&&$('main .operator-directory')){
+      const title=document.createElement('h2');title.textContent='Southern California operator guides';
+      $('main .operator-directory').before(title);
+    }
+  });
 })();

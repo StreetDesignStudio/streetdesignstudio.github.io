@@ -1415,6 +1415,77 @@
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
         "sheet": "WA-sheet.dwg",
+        "sha256": "f2f6abda67e6af8ae4d75e3992fbbd77c74c2f85b49d36cca6045f87a55db065",
+        "issuerFiles": [
+          "WA-W2-601-36x36.dwg",
+          "WA-W2-601-48x48.dwg",
+          "WA-W3-401-36x36.dwg",
+          "WA-W3-401-48x48.dwg",
+          "WA-W3-601-36x36.dwg",
+          "WA-W3-601-48x48.dwg",
+          "WA-W5-1-36x36.dwg",
+          "WA-W5-1-48x48.dwg",
+          "WA-W5-2-36x36.dwg",
+          "WA-W5-2-48x48.dwg",
+          "WA-W5-4-36x36.dwg",
+          "WA-W5-4-48x48.dwg",
+          "WA-W8-3-36x36.dwg",
+          "WA-W8-3-48x48.dwg",
+          "WA-W8-4-36x36.dwg",
+          "WA-W8-4-48x48.dwg",
+          "WA-W8-6-36x36.dwg",
+          "WA-W8-6-48x48.dwg",
+          "WA-W8-7-36x36.dwg",
+          "WA-W8-7-48x48.dwg",
+          "WA-W8-8-36x36.dwg",
+          "WA-W8-8-48x48.dwg",
+          "WA-W8-11-36x36.dwg",
+          "WA-W8-11-48x48.dwg",
+          "WA-W8-12-36x36.dwg",
+          "WA-W8-12-48x48.dwg",
+          "WA-W8-15-36x36.dwg",
+          "WA-W8-15-48x48.dwg",
+          "WA-W8-1501-36x36.dwg",
+          "WA-W8-1501-48x48.dwg",
+          "WA-W8-1601-36x36.dwg",
+          "WA-W8-1601-48x48.dwg",
+          "WA-W8-2101-36x36.dwg",
+          "WA-W8-2101-48x48.dwg",
+          "WA-W8-2201-36x36.dwg",
+          "WA-W8-2201-48x48.dwg"
+        ],
+        "sharedSHS": 20,
+        "placements": 56,
+        "sizeRecords": 56,
+        "inventoryRows": 1025,
+        "sourcePDFsScreened": 41,
+        "sourcePagesScreened": 1943,
+        "rowsWithoutReadablePages": 18,
+        "scope": "WSDOT Series W, latest applicable revision and the January 2026 M 55-05.03 compilation require sheet-level reconciliation.",
+        "authority": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/manual-uniform-traffic-control-devices-mutcd",
+        "edition": "Washington 11th edition adoption",
+        "effective": "2025-10-27",
+        "open": "36-inch W3-401 has a letter touching the border. Confirm the layout with WSDOT before use. Verify orange work-zone variants, all remaining M 55-05 sheets, dates and plots.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 57,
+          "graphicsIncludingSheet": {
+            "HATCH": 384,
+            "LWPOLYLINE": 496,
+            "MTEXT": 172
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
+      },
+      "reviewAtE04aabe": {
+        "scope": "WSDOT Series W pages 14–17. Compare 36 and 48 inch layouts, including both hands on pages 15 and 16.",
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "nativeVerified": false
+      },
+      "reviewAt86dbbf6": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "WA-sheet.dwg",
         "sha256": "8c4d50d2587de16fea4f1a387f0ed2a66f8fd2144be00add88b8b835da812df0",
         "issuerFiles": [
           "WA-W2-601-36x36.dwg",
@@ -1443,11 +1514,6 @@
           },
           "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
         }
-      },
-      "reviewAtE04aabe": {
-        "scope": "WSDOT Series W pages 14–17. Compare 36 and 48 inch layouts, including both hands on pages 15 and 16.",
-        "manifest": "public/downloads/sign-faces/manifest.json",
-        "nativeVerified": false
       }
     },
     "WA05": {
