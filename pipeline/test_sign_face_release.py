@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import struct
 import zipfile
 
 root=Path('public/downloads/sign-faces')
@@ -23,7 +24,23 @@ bundle=root/release['issuerFonts']['file']
 assert sha256(bundle.read_bytes()).hexdigest()==release['issuerFonts']['sha256']
 with zipfile.ZipFile(bundle) as z:
     fonts={n:sha256(z.read(n)).hexdigest() for n in z.namelist() if n.endswith('.ttf')}
-assert len(fonts)==50
+    # Some CAD engines use hhea when a fixed run has no A. Preserve the
+    # published cap height even for ON, TURNS, LEFT and other short words.
+    for name in fonts:
+        content=z.read(name)
+        tables={}
+        for i in range(struct.unpack_from('>H',content,4)[0]):
+            tag,_,offset,length=struct.unpack_from('>4sIII',content,12+16*i)
+            tables[tag]=content[offset:offset+length]
+        assert struct.unpack_from('>hh',tables[b'hhea'],4)==(8000,0)
+        assert struct.unpack_from('>h',tables[b'OS/2'],88)[0]==8000
+        assert struct.unpack_from('>H',tables[b'head'],18)[0]==8000
+        y_min=struct.unpack_from('>h',tables[b'head'],38)[0]
+        y_max=struct.unpack_from('>h',tables[b'head'],42)[0]
+        ascent,descent=struct.unpack_from('>HH',tables[b'OS/2'],74)
+        assert ascent>=y_max and descent>=-y_min
+assert len(fonts)==74
+assert set(fonts)=={run['file'] for m in release['faces'] for run in m.get('legends',[])}
 identities=set()
 keys=set()
 by_name={r['file']:r for r in release['faces']}
@@ -67,13 +84,47 @@ for row in drawings+[release['font']]:
 # Shared standards have separate rules and no locally invented exceptions.
 assert {b[0] for r in release['faces'] for b in r['bindings']}=={s['area'] for s in release['sheets']}
 for area,codes,sizes in [('DC',['R1-1'],[30,36,48]),('CO',['W2-1','W2-2L','W2-2R'],[24,30,36,48])]:
-    shared={(b[2],b[3]):r for r in release['faces'] for b in r['bindings'] if b[0]==area}
+    shared={(b[2],b[3]):r for r in release['faces'] for b in r['bindings'] if b[0]==area and '|'.join([area,b[2],b[3]]) not in release['bindingEvidence']}
     assert set(shared)=={(code,f'{size}x{size}') for code in codes for size in sizes}
     assert all(row['bindings'][0][0]=='FHWA' for row in shared.values())
     assert release['sharedStandards'][area]['basis'].startswith('https://')
     assert all(re.fullmatch('[0-9a-f]{64}',x[2])for x in release['sharedStandards'][area]['sources'])
+# A designation on an adoption table cannot silently claim an exception or a different size.
+evidence=release['bindingEvidence']
+assert len(evidence)==1368
+assert set(evidence)=={'|'.join([b[0],b[2],b[3]])for r in release['faces']for b in r['bindings']
+                      if '|'.join([b[0],b[2],b[3]])in evidence}
+for key,proof in evidence.items():
+    area,code,size=key.split('|')
+    original=by_name[proof['file']]
+    assert original['bindings'][0][0]=='FHWA' and original['size']==size and original['code']==code
+    bound,=[b for b in original['bindings'] if b[0]==area]
+    sources=release['sourceIndex']
+    assert bound[4]==sources[proof['book']][0] and bound[5]==proof['page']
+    assert proof['scope'] and all(re.fullmatch('[0-9a-f]{64}',sources[k][1])for k in [proof['book'],*proof['references']])
+    if 'columns' in proof:
+        assert len(proof['cells'])==6 and proof['columns']
+        assert all(proof['cells'][i].rstrip('*')==size for i in proof['columns'])
+        if area=='DC':
+            assert max(proof['columns'])<2 and code not in ('W11-2','S1-1')
+    elif area=='TX':
+        assert proof['paths']>0 and re.fullmatch('[a-f0-9]{64}',proof['match'])
+    elif area=='WA':
+        assert proof['height']>0
+assert len({r['sha256']for r in release['faces'] if r['code']=='W2-4'and r['size']=='18x18'})==3
+assert all(not any(b[0]=='OR' for b in r['bindings'])for r in release['faces'] if r['code']=='R1-1')
 with zipfile.ZipFile(root/'sign-faces.zip') as archive:
     assert len(expected)==len(archive.namelist()) and expected==set(archive.namelist())
     assert all(archive.read(f)==(root/f).read_bytes() for f in expected)
 assert expected|{'sign-faces.zip'}=={p.name for p in root.iterdir()}
 print(len(drawings),'drawings,',len(keys),'issuer and size records. Native proof remains separate.')
+
+# Host results are immutable observations. Never infer insertion/plot approval.
+host=json.loads(Path('data/phase123/oda-reopen.json').read_text())
+assert host['nativeVerified'] is False and host['open']
+assert set(host['files'])=={r['file']for r in drawings}
+for item in drawings:
+    hashes=host['files'][item['file']]
+    assert hashes[0]==item['sha256'] and len(set(hashes[:3]))==3
+    assert all(re.fullmatch('[0-9a-f]{64}',v)for v in hashes[:5])
+    assert hashes[5]>0

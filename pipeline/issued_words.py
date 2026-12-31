@@ -113,7 +113,18 @@ def subset(t,begin,word):
     fb.font['head'].created=fb.font['head'].modified=3850070400
     stream=io.BytesIO()
     fb.save(stream)
-    data=stream.getvalue()
+    # Hosts that cannot measure capital A in a word subset can use the
+    # horizontal line metrics for cap height. Preserve true overshoot limits
+    # for clipping and preserve every outline, advance and kerning pair.
+    fixed=TTFont(io.BytesIO(stream.getvalue()),recalcTimestamp=False)
+    metrics=fixed['OS/2']
+    metrics.sTypoAscender=fixed['hhea'].ascent=CAP
+    metrics.sTypoDescender=fixed['hhea'].descent=0
+    metrics.usWinAscent=max(CAP,fixed['head'].yMax)
+    metrics.usWinDescent=max(0,-fixed['head'].yMin)
+    corrected=io.BytesIO()
+    fixed.save(corrected)
+    data=corrected.getvalue()
     font=TTFont(io.BytesIO(data))
     assert font.getBestCmap()==cmap
     if pairs:

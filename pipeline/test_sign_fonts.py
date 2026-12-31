@@ -55,6 +55,8 @@ with zipfile.ZipFile(folder/'SDS-SHS-fonts.zip') as archive:
         assert {b'cmap', b'hmtx', b'glyf', b'name', b'head', b'OS/2'} <= set(tables)
         assert ('SDS SHS '+style).encode('utf-16be') in tables[b'name']
         assert struct.unpack_from('>H',tables[b'head'],18)[0] == struct.unpack_from('>h',tables[b'OS/2'],88)[0] == 8000
+        if record.get('letters'):
+            assert struct.unpack_from('>hh',tables[b'hhea'],4)==(8000,0)
         if record.get('kerningIn'):
             assert b'kern' in tables
 print('PASS',len(metrics),'sign fonts,',len(words),'fixed-legend templates,',len(faces),'editor plates')

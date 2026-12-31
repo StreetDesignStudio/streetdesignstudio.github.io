@@ -876,22 +876,59 @@
       },
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
-        "individual": 564,
+        "individual": 574,
         "sheets": 11,
         "nativeVerified": false,
-        "scope": "522 federal SHS files. 42 additional drawings across AZ, OR, CA, ID, FL and UT. TX, WA, DC, CO and one rotated AZ binding use shared files. Colorado is limited to linked SHS warnings. No state exception is inferred. Native insert, save, reopen, overlay, catalog and adoption reconciliation remain open.",
+        "scope": "522 FHWA drawings and 52 additional issuer panels. Jurisdiction sheets include shared SHS designs. The register does not certify full state coverage, sign placement or native acceptance.",
         "readers": [
           "ACadSharp 3.8.67",
           "LibreDWG to DXF with ezdxf"
         ],
         "entities": {
-          "HATCH": 8048,
-          "LWPOLYLINE": 10785,
-          "MTEXT": 115
+          "HATCH": 17050,
+          "LWPOLYLINE": 22676,
+          "MTEXT": 172
         },
         "test": "pipeline/test_sign_face_release.py",
-        "bindings": 615,
-        "aliases": 51
+        "bindings": 1993,
+        "aliases": 1419,
+        "placements": {
+          "AZ": 48,
+          "TX": 140,
+          "WA": 22,
+          "FHWA": 522,
+          "CA": 298,
+          "FL": 298,
+          "ID": 273,
+          "OR": 227,
+          "UT": 18,
+          "CO": 16,
+          "DC": 130
+        },
+        "remaining": "Reconcile all issuer exceptions, adoptions, supersessions, size tables and artwork. Native insertion, font resolution, plots and measured overlays remain open.",
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "host": "ODA Drawings Explorer 27.12.0.0",
+          "files": 585,
+          "saved": 585,
+          "reopened": 585,
+          "unchangedOrderedGraphics": 585,
+          "fontFiles": 75,
+          "insertAccepted": 0,
+          "plottedOverlayAccepted": 0,
+          "issues": "Insertion terminated the host on test files. The test printer returned empty PDF pages. Retain all downloads and retry with a working native plot and insertion host.",
+          "fontRecheck": "20 individual drawings and five sheets reopened after correcting fixed-word cap metrics. CAD host selection, plot dimensions and full font review remain open."
+        },
+        "inspection": {
+          "placementsCompared": 1992,
+          "pointsCompared": 5052792,
+          "maxDeltaIn": 1.137e-13,
+          "cartRecords": 1993,
+          "uniquePaletteTools": 574,
+          "unmatchedPackageFiles": 0,
+          "catalogRowsScreened": 5481,
+          "manualReview": "Open. Text-layer indexing and source alignment do not establish completeness."
+        }
       },
       "editorLettering": {
         "files": "/downloads/sign-fonts/SDS-SHS-fonts.zip",
@@ -1084,6 +1121,42 @@
       },
       "packageReview": "The four funding panel specifications use three printed sizes and unequal scale factors. Keep direct links to the original files and review logos. Do not scale one file to imply all variants.",
       "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "CA-sheet.dwg",
+        "sha256": "2ab5a0e319cae15d884c3942b13595adbfa7560a8bf6dffcc32d3a08bdb13aa5",
+        "issuerFiles": [
+          "CA-R26K-12x18.dwg",
+          "CA-R26L-12x18.dwg",
+          "CA-R30C-12x18.dwg",
+          "CA-R30D-18x30.dwg",
+          "CA-R30E-12x18.dwg",
+          "CA-R30F-12x18.dwg"
+        ],
+        "sharedSHS": 292,
+        "placements": 298,
+        "sizeRecords": 298,
+        "inventoryRows": 519,
+        "sourcePDFsScreened": 477,
+        "sourcePagesScreened": 1679,
+        "rowsWithoutReadablePages": 6,
+        "scope": "Check California sign specifications and amendments. LA28 supplemental provisions effective 2026-07-15 have a separate scope.",
+        "authority": "https://dot.ca.gov/programs/safety-programs/camutcd",
+        "edition": "California MUTCD 2026",
+        "effective": "2026-01-18",
+        "open": "Caltrans R26K, R26L, R30C, R30D, R30E and R30F. Other specification codes and size charts remain open.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 299,
+          "graphicsIncludingSheet": {
+            "HATCH": 3928,
+            "LWPOLYLINE": 5194,
+            "MTEXT": 80
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
+      },
+      "reviewAtE04aabe": {
         "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false,
         "files": [
@@ -1340,6 +1413,38 @@
         "test": "pipeline/washington_sign_review.py"
       },
       "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "WA-sheet.dwg",
+        "sha256": "8c4d50d2587de16fea4f1a387f0ed2a66f8fd2144be00add88b8b835da812df0",
+        "issuerFiles": [
+          "WA-W2-601-36x36.dwg",
+          "WA-W2-601-48x48.dwg"
+        ],
+        "sharedSHS": 20,
+        "placements": 22,
+        "sizeRecords": 22,
+        "inventoryRows": 1025,
+        "sourcePDFsScreened": 41,
+        "sourcePagesScreened": 1943,
+        "rowsWithoutReadablePages": 18,
+        "scope": "WSDOT Series W, latest applicable revision and the January 2026 M 55-05.03 compilation require sheet-level reconciliation.",
+        "authority": "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/manual-uniform-traffic-control-devices-mutcd",
+        "edition": "Washington 11th edition adoption",
+        "effective": "2025-10-27",
+        "open": "W2-601 permanent yellow only. Work-zone orange, other W-series and remaining regulatory plates remain open.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 23,
+          "graphicsIncludingSheet": {
+            "HATCH": 248,
+            "LWPOLYLINE": 292,
+            "MTEXT": 12
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
+      },
+      "reviewAtE04aabe": {
         "scope": "WSDOT Series W pages 14–17. Compare 36 and 48 inch layouts, including both hands on pages 15 and 16.",
         "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false
@@ -1684,6 +1789,37 @@
       },
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "OR-sheet.dwg",
+        "sha256": "00a980dd923271c283cb90a642afc1feefd43bdbc2e148223dd2c7458df08cc8",
+        "issuerFiles": [
+          "OR-OR3-5TD-30x36.dwg",
+          "OR-OR3-5TT-30x36.dwg"
+        ],
+        "sharedSHS": 225,
+        "placements": 227,
+        "sizeRecords": 227,
+        "inventoryRows": 276,
+        "sourcePDFsScreened": 7,
+        "sourcePagesScreened": 529,
+        "rowsWithoutReadablePages": 0,
+        "scope": "Use the Oregon supplement and the dated state sign policy along with shared tables.",
+        "authority": "https://www.oregon.gov/odot/Engineering/Pages/MUTCD.aspx",
+        "edition": "11th edition revision 1 plus Oregon supplement",
+        "effective": "2026-06-01",
+        "open": "OR3-5TD and OR3-5TT overhead panels only. Resolve ODOT alternatives and work-zone dates separately.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 228,
+          "graphicsIncludingSheet": {
+            "HATCH": 2996,
+            "LWPOLYLINE": 4066
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
+      },
+      "reviewAtE04aabe": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false,
         "files": [
           "OR-OR3-5TD-30x36.dwg",
@@ -1828,6 +1964,34 @@
         "review": "Diagram and dimension lookups only. Keep the two 48 inch columns distinct. Verify the applicable drawing, artwork and font before use."
       },
       "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "CO-sheet.dwg",
+        "sha256": "183cf2d25c55efe8b3c1c0f317c4c5f53dd10318dd6511a552dabf4c324a1bac",
+        "issuerFiles": [],
+        "sharedSHS": 16,
+        "placements": 16,
+        "sizeRecords": 16,
+        "inventoryRows": 93,
+        "sourcePDFsScreened": 3,
+        "sourcePagesScreened": 108,
+        "rowsWithoutReadablePages": 0,
+        "scope": "CDOT SHS links and 2026 Colorado-only supplemental designs are separate.",
+        "authority": "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf",
+        "edition": "11th edition and Colorado supplement, resolution 20251203",
+        "effective": "2026-01-18",
+        "open": "Shared W2 family only. All 88 Colorado supplemental sheets require issuer-specific review, including the image-only diagrams.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 17,
+          "graphicsIncludingSheet": {
+            "HATCH": 192,
+            "LWPOLYLINE": 224
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
+      },
+      "reviewAtE04aabe": {
         "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false,
         "files": [
@@ -2039,6 +2203,39 @@
       },
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "FL-sheet.dwg",
+        "sha256": "2ffe992905e4a45f7000178c1bc7eff5b13e3e86631eb66afe5e0500d37bfb40",
+        "issuerFiles": [
+          "FL-FTP-037-25-36x12.dwg",
+          "FL-FTP-205-25-42x12.dwg",
+          "FL-FTP-204-25-24x12.dwg"
+        ],
+        "sharedSHS": 295,
+        "placements": 298,
+        "sizeRecords": 298,
+        "inventoryRows": 219,
+        "sourcePDFsScreened": 78,
+        "sourcePagesScreened": 259,
+        "rowsWithoutReadablePages": 163,
+        "scope": "Confirm edition at letting. FY 2026–27 700-102 is a separate source. Retrieved file ended inside a graphics stream.",
+        "authority": "https://fdot.gov/traffic/trafficservices/manual-on-uniform-traffic-control-devices",
+        "edition": "Rule 14-15.010, 11th edition 2023",
+        "effective": "2025-01-01",
+        "open": "FTP-037-25, FTP-204-25 and FTP-205-25 are distinct SDS panels. Reconcile the remaining FDOT packages and all 163 table rows from a complete FY 2026–27 copy.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 299,
+          "graphicsIncludingSheet": {
+            "HATCH": 3860,
+            "LWPOLYLINE": 5110,
+            "MTEXT": 16
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
+      },
+      "reviewAtE04aabe": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false,
         "files": [
           "FL-FTP-037-25-36x12.dwg",
@@ -2209,6 +2406,64 @@
         "review": "Verify direction, radius, layout, conditions of use, edition and actual files."
       },
       "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "AZ-sheet.dwg",
+        "sha256": "8c93289c5d8972564f0098fe9d60e12aa3fda61356a57891ef53afe3e248c183",
+        "issuerFiles": [
+          "AZ-OM101-1L-13.5x27.5.dwg",
+          "AZ-OM101-1R-13.5x27.5.dwg",
+          "AZ-OM101-1L-16x16.dwg",
+          "AZ-OM101-1R-16x16.dwg",
+          "AZ-OM101-1L-17.5x17.5.dwg",
+          "AZ-OM101-1R-17.5x17.5.dwg",
+          "AZ-OM101-1L-12x18.dwg",
+          "AZ-OM101-1R-12x18.dwg",
+          "AZ-OM101-1L-5.5x20.dwg",
+          "AZ-OM101-1R-5.5x20.dwg",
+          "AZ-OM101-2L-48x24.dwg",
+          "AZ-OM101-2C-48x24.dwg",
+          "AZ-OM101-2R-48x24.dwg",
+          "AZ-OM101-2L-36x24.dwg",
+          "AZ-OM101-2C-36x24.dwg",
+          "AZ-OM101-2R-36x24.dwg",
+          "AZ-OM101-2L-10x24.dwg",
+          "AZ-OM101-2C-10x24.dwg",
+          "AZ-OM101-2R-10x24.dwg",
+          "AZ-OM101-2L-20.5x20.25.dwg",
+          "AZ-OM101-2C-20.5x20.25.dwg",
+          "AZ-OM101-2R-20.5x20.25.dwg",
+          "AZ-OM3-aL-24x96.dwg",
+          "AZ-OM3-aC-24x96.dwg",
+          "AZ-OM3-aR-24x96.dwg",
+          "AZ-OM1-2-18x18.dwg",
+          "AZ-OM4-2-18x18.dwg",
+          "AZ-OM2-2aV-6x24.dwg",
+          "AZ-W2-4-18x18.dwg"
+        ],
+        "sharedSHS": 19,
+        "placements": 48,
+        "sizeRecords": 49,
+        "inventoryRows": 1088,
+        "sourcePDFsScreened": 1079,
+        "sourcePagesScreened": 2946,
+        "rowsWithoutReadablePages": 0,
+        "scope": "MOAS designs and published size tables govern. No publication date inferred from file timestamps.",
+        "authority": "https://azdot.gov/sites/default/files/2026-02/Arizona-Supplement-MUTCD.pdf",
+        "edition": "Arizona supplement to 11th edition, January 2026",
+        "effective": "Confirm exact effective date",
+        "open": "Includes ADOT markers and the 18-inch W2-4. The special 42-inch STOP plate specifies a different word width. Do not scale the standard panel.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 49,
+          "graphicsIncludingSheet": {
+            "HATCH": 590,
+            "LWPOLYLINE": 630
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
+      },
+      "reviewAtE04aabe": {
         "scope": "ADOT OM101-1, OM101-2, OM3-a, OM2-2a, OM1-2 and OM4-2. Use 4 inch reflector elements for the two diamond panels. The 3 inch federal drawing is different.",
         "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false
@@ -2322,6 +2577,43 @@
         }
       },
       "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "ID-sheet.dwg",
+        "sha256": "4167632a58dde0ebaa59f6a44aab6c2f1c1927b1d332297b20e8f5c136963c44",
+        "issuerFiles": [
+          "ID-W16-901P-30x24.dwg",
+          "ID-W8-701-30x30.dwg",
+          "ID-W8-701-36x36.dwg",
+          "ID-W8-701-48x48.dwg",
+          "ID-W8-702-30x30.dwg",
+          "ID-W8-702-36x36.dwg",
+          "ID-W8-702-48x48.dwg"
+        ],
+        "sharedSHS": 266,
+        "placements": 273,
+        "sizeRecords": 273,
+        "inventoryRows": 48,
+        "sourcePDFsScreened": 2,
+        "sourcePagesScreened": 1213,
+        "rowsWithoutReadablePages": 0,
+        "scope": "Use ITD manual and Idaho sign supplement. Do not infer the supplement date from the compilation date.",
+        "authority": "https://apps.itd.idaho.gov/Apps/Design/Idaho_MUTCD.pdf",
+        "edition": "ITD 11th edition adoption compiled July 2025",
+        "effective": "Confirm effective and supersession dates",
+        "open": "W16-901P and W8-701/702 in their published sizes. Remaining local exceptions and physical legends need review.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 274,
+          "graphicsIncludingSheet": {
+            "HATCH": 3616,
+            "LWPOLYLINE": 4660,
+            "MTEXT": 46
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
+      },
+      "reviewAtE04aabe": {
         "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false,
         "files": [
@@ -2460,6 +2752,37 @@
       },
       "scheduleReview": "Two horizontal OM2 callouts share the vertical drawing at a 90 degree turn. Keep OM3 stripe widths separate. Unresolved D3-1 blanks and bleed remain open.",
       "fullSizeDrawings": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "TX-sheet.dwg",
+        "sha256": "c0522497a282e15aba58f1d4c98bbd6e40da52811c495712fa516508cb11762d",
+        "issuerFiles": [
+          "TX-W2-4-18x18.dwg"
+        ],
+        "sharedSHS": 139,
+        "placements": 140,
+        "sizeRecords": 140,
+        "inventoryRows": 1642,
+        "sourcePDFsScreened": 12,
+        "sourcePagesScreened": 2677,
+        "rowsWithoutReadablePages": 0,
+        "scope": "Replaced January 18, 2026 base issue. Reconcile September 2026 TxDOT SHSD and subsequent changes.",
+        "authority": "https://www.txdot.gov/business/resources/traffic-design-standards/tmutcd.html",
+        "edition": "2025 TMUTCD revision 1",
+        "effective": "2026-11-18",
+        "open": "Includes a unique 18-inch T symbol and measured equivalents. Word legends and all remaining section variants require separate verification.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 141,
+          "graphicsIncludingSheet": {
+            "HATCH": 1720,
+            "LWPOLYLINE": 2300,
+            "MTEXT": 8
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
+      },
+      "reviewAtE04aabe": {
         "scope": "SHSD section 1 page 28 and section 2 pages 34, 35 and 37. Omit the 18 inch W2-4 mapping due to a stem dimension discrepancy.",
         "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false
@@ -2762,6 +3085,38 @@
       },
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "UT-sheet.dwg",
+        "sha256": "1180ace917e36ddf0c9cf59ebdfa3914d1ea94fbef29392e94eadec5040b7adc",
+        "issuerFiles": [
+          "UT-IS13-1a-48x48.dwg",
+          "UT-IS13-1b-48x30.dwg"
+        ],
+        "sharedSHS": 16,
+        "placements": 18,
+        "sizeRecords": 18,
+        "inventoryRows": 555,
+        "sourcePDFsScreened": 2,
+        "sourcePagesScreened": 1573,
+        "rowsWithoutReadablePages": 0,
+        "scope": "Use the Utah-specific replacement where the state supplement replaces an SHS drawing. Confirm contract edition.",
+        "authority": "https://connect.udot.utah.gov/docs/utah-manual-on-uniform-traffic-control-devices/",
+        "edition": "UDOT manual linked December 2011, state sign supplement updated November 19, 2013",
+        "effective": "Current applicability and supersession open",
+        "open": "IS13-1a/b and selected shared W2 panels only. State-specific assemblies remain open.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 19,
+          "graphicsIncludingSheet": {
+            "HATCH": 200,
+            "LWPOLYLINE": 236,
+            "MTEXT": 12
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
+      },
+      "reviewAtE04aabe": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false,
         "files": [
           "UT-IS13-1a-48x48.dwg",
@@ -2896,6 +3251,39 @@
       },
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
+        "sheet": "DC-sheet.dwg",
+        "sha256": "d46f76704d511934d3a86b547feba80af01f45306038709c6a3cc3a37b6e76ef",
+        "issuerFiles": [],
+        "sharedSHS": 130,
+        "placements": 130,
+        "sizeRecords": 130,
+        "inventoryRows": 16,
+        "sourcePDFsScreened": 2,
+        "sourcePagesScreened": 778,
+        "rowsWithoutReadablePages": 0,
+        "scope": "Conventional sizes only for new warnings. Expressway and construction minimum 36 inches. DDOT special colors and approvals govern.",
+        "authority": "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download",
+        "edition": "DDOT Design and Engineering Manual, December 2023, §44.13",
+        "effective": "Confirm current District rule and effective date",
+        "open": "Shared designs only. The DDOT Bicycle Facility Design Guide plates at pages 63–66 and District modifications require separate production.",
+        "nativeVerified": false,
+        "nativeReopen": {
+          "report": "data/phase123/oda-reopen.json",
+          "includingSheet": 131,
+          "graphicsIncludingSheet": {
+            "HATCH": 1712,
+            "LWPOLYLINE": 2268,
+            "MTEXT": 6
+          },
+          "approval": "Open. Confirm use rights, insertions, fonts and plotted dimensions for each file."
+        }
+      },
+      "busSigns": {
+        "section": "DDOT Design and Engineering Manual §44.13.4, printed page 44-9. WMATA installs the Metrobus stop sign after the 50 ft taper. DDOT posts parking and standing restrictions at both ends. No flag artwork assigned.",
+        "source": "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download#page=619"
+      },
+      "reviewAtE04aabe": {
+        "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false,
         "files": [
           "R1-1-30x30.dwg",
@@ -2911,10 +3299,6 @@
         "sheet": "DC-sheet.dwg",
         "generator": "pipeline/shared_sign_sheets.py",
         "shared": true
-      },
-      "busSigns": {
-        "section": "DDOT Design and Engineering Manual §44.13.4, printed page 44-9. WMATA installs the Metrobus stop sign after the 50 ft taper. DDOT posts parking and standing restrictions at both ends. No flag artwork assigned.",
-        "source": "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download#page=619"
       }
     },
     "DC05": {

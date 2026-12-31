@@ -2452,7 +2452,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=7f7f723c4615';
+      script.src='/js/issuer-drawings.js?v=fa9b86565073';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2547,6 +2547,10 @@
             source.append(link(r.standard.title,r.standard.basis),link('Size table',r.standard.table));
             const note=node('small',r.standard.scope);note.style.flexBasis='100%';source.append(note);
           }
+          if(r.binding){
+            if(r.binding.references.length)source.append(link('Standard',r.binding.references[0]));
+            const note=node('small',r.binding.scope);note.style.flexBasis='100%';source.append(note);
+          }
           if(m.cap)source.append(download('STOP font ↓','SDS-SHS-C60-STOP.ttf'));
           if(m.legends?.length)source.append(download('Sign fonts ↓',r.signFont.file));
           if(r.rotation)source.append(node('small','Rotate 90° on insertion'));
@@ -2572,8 +2576,12 @@
           if(id!==epoch)return;
           const words=term.toLowerCase().split(/\s+/).map(norm).filter(x=>x&&!['dwg','sign','signs','cad'].includes(x));
           const groups=new Map();
-          for(const row of rows){
-            if(area&&row.area!==area&&row.area!=='FHWA')continue;
+          // A complete code such as W11-2 must not resolve to W11-20.
+          // Match within this area and its shared baseline before choosing a tab.
+          const eligible=rows.filter(row=>!area||row.area===area||row.area==='FHWA');
+          const exact=words.length===1&&eligible.some(row=>norm(row.r.code)===words[0]);
+          for(const row of eligible){
+            if(exact&&norm(row.r.code)!==words[0])continue;
             const r=row.r,key=row.area+' '+r.code+' '+r.title;
             const hay=norm(key+' '+r.agency+' '+r.sizes[0]+' '+(projectData.names[row.area]||'federal'));
             if(!words.every(w=>hay.includes(w)))continue;
@@ -2593,10 +2601,14 @@
           }
           links.replaceChildren(pack,link('File checks',root+'manifest.json'));
           const sheet=active==='fed'?'FHWA':area;
-          if(sheet&&rows.some(r=>r.area===sheet))links.prepend(download(sheet+' sheet ↓',sheet+'-sheet.dwg'));
+          if(sheet&&rows.some(r=>r.area===sheet)){
+            links.prepend(download(sheet+' sheet ↓',sheet+'-sheet.dwg'));
+            if(sheet!=='FHWA')links.append(link('Previous sheet','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/e04aabeb17c91d3c20ff72a662c8f04a038db871/public/downloads/sign-faces/'+sheet+'-sheet.dwg'));
+          }
           if(rows.some(r=>r.area===sheet&&r.r.fullFace.legends?.length))links.append(download('Sheet fonts ↓','SDS-Issuer-fonts.zip'));
           if(rows.some(r=>r.area===sheet&&r.r.fullFace.cap))links.append(download('Sheet font ↓','SDS-SHS-C60-STOP.ttf'));
-          const scope=active==='fed'?'Federal baseline only. Check jurisdiction exceptions. ':(area==='CO'||area==='DC'?'Shared SHS drawings. ':'Selected issuer drawings only. ');
+          const scope=active==='fed'?'Federal baseline only. Check jurisdiction exceptions. ':
+            (area==='CO'||area==='DC'?'Shared SHS drawings. ':'Issuer drawings and shared standards. ');
           caption.textContent=(visible.length?scope:'No matching full-size DWG here. Check the issuer results below. ')+
             'Inches · center origin · native plot review pending.'+(visible.some(group=>group[0].r.fullFace.cap)?' Install the supplied font before opening STOP files.':'');
           let i=0;
