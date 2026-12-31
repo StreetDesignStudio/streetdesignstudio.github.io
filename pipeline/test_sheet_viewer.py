@@ -132,13 +132,13 @@ with TemporaryDirectory() as temp:
         assert browser.execute_script('return window.sheetDownloads')==[]
         # Retry opens a preview. Only the next explicit download may save a file.
         sheet_pdf.click()
+        wait.until(lambda d:sheet_pdf.text=='PDF ready')
         wait.until(lambda d:d.find_elements(By.CSS_SELECTOR,'dialog[data-sds-reader] canvas'))
         assert browser.execute_script('return window.sheetDownloads')==[]
         browser.execute_script("document.querySelector('dialog[data-sds-reader] .pv-save').click()")
         downloads=wait.until(lambda d:d.execute_script('return window.sheetDownloads'))
         browser.find_element(By.CSS_SELECTOR,'dialog[data-sds-reader] button[autofocus]').click()
         assert len(downloads)==1 and downloads[0].endswith('_MPP_531_S_481_0_SHEET_1.pdf'),downloads
-        wait.until(lambda d:sheet_pdf.text=='PDF ready')
         assert menu.get_dom_attribute('open') is not None
         assert 'Sheet PDF: PDF ready' in browser.execute_script(
             "return [...document.querySelectorAll('[role=status]')].map(e=>e.textContent).join(' ')")

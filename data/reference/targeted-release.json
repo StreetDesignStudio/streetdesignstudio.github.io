@@ -52,7 +52,7 @@
     },
     "data/reference/pdf-preview-pages.json": {
       "before": null,
-      "after": "902f23965a49381f86f3f2945fc94277ed219f05131ed2bb91175d382ec8b28b"
+      "after": "640b2f87ce68b7a782e05e4a08f89085f52b4936bae0d8a530439fda2ca27613"
     },
     "data/reference/targeted-release.json": {
       "before": "50102e9d35701f614acc8e72f23129f0b081848b56476ebf880841c53cb7ccac",
@@ -66,6 +66,10 @@
       "before": "d6160e06607e745ab9afc2ee4737e3ebaf8482f9d6788e73cb62cf04da87327d",
       "after": "7cdc6e49c78a4d0efb7df7003da3da59266234dc866b3c2004d6d30d35421308"
     },
+    "pipeline/test_ladot_drawings.py": {
+      "before": "34b32127f190796f03bd17d88f2e0092dacd89a5018bfd025857a44b7c0fd5db",
+      "after": "7fe66c9e26e4ed1af7983a4499c8ad72feece5d61b839d8eb8e86479c329a960"
+    },
     "pipeline/test_library_shell.mjs": {
       "before": "2337a55b50402d680ee84838c7b1d09b75b04300b818c47ec792deb550f64399",
       "after": "3a523ceb63c80bef4a317af7ae315fb28afba428e8052d84823f02cd11fdcf2f"
@@ -76,7 +80,7 @@
     },
     "pipeline/test_sheet_viewer.py": {
       "before": "3d8dfc1ef621c7ecf6a52f4492e673fc4d67cae889852ac5602a1f42d6b61750",
-      "after": "da91b2f53cfcd87cb5f90676a824c2563a7d44adf17cd7cacec082601887b5e9"
+      "after": "9ecbf07f367931b451e58518a6248b8c21f8a472e5ca5079619068821cc92cc9"
     },
     "public/agency/index.html": {
       "before": "d3a003e47458473c5ebd6733f4621ff1414195be7a39654d6489246863f0bf34",
@@ -108,36 +112,36 @@
     },
     "public/js/reference-tools.js": {
       "before": "baf3205c1bb0cba5220f698d930aa0d8f07ebcb15a9ac789c747d819d2636893",
-      "after": "dd2025f0c67799250168cffe3242e2806bd7160cbe1aaf931b01de5f88726515"
+      "after": "dc12ddca349ee63252edbf176d9e6237d106da746378aabeea1f16b102a0510f"
     },
     "public/states/arizona/index.html": {
       "before": "9f72dad65e05638a80e86a8472d0e78a34cf706222878095bfb6ef9358389f15",
-      "after": "fdc203973f96145830ae0f7a484dc1bdb3c35d298f3b044aade79258b7102dd6"
+      "after": "d09783d8d3b93497b114c895ff137673d3dfb370945d3dddb3b8cdffd5ca87c0"
     },
     "public/states/colorado/index.html": {
       "before": "2d4eae8607d3c5e5709cc88f387f02c26cfe3c4f151adb70f64cfd156a6c2701",
-      "after": "60863a7d2b7b8f82837e55b2db4cefe7f8da191e1bb488a7b36fdd294cc08df5"
+      "after": "ec2bd73dd46dbb48463c2a6635e9fef84aef2eb140704a0e3251dd7cbec33b83"
     },
     "public/states/district-of-columbia/index.html": {
       "before": "ebceefcfb58072cf2a5b39780489295bd187df1512a393d1f621e22a3bde5aa9",
-      "after": "34629771a31ce0ce6558bd494d60bb1c94e01f1538a1d05aec87d3503ab945c3"
+      "after": "8e0038a85a4c3b8e1dcac08600323bf50eb6b7a6feb718b6d083b0c559405b91"
     },
     "public/states/florida/index.html": {
       "before": "b06b632fb80bbf21135cf3142446e53fa16a91be63fd7e3b9363a5d63062203e",
-      "after": "59c59afa5cf168ad69cc4f7d2f05e46fb78417a96759aa883ce24293ab280b6a"
+      "after": "183380a660b78e08e7cdb5c77fa72c87fb2a6a09430c76fa4342393ff275a114"
     },
     "public/states/idaho/index.html": {
       "before": "51080b22750f1d6c91087fc8ebc49fa12e321df673cc3cc7ab5cc386f107b619",
-      "after": "7886ed3b4a077b88addbf304096bb711da839a4867174fe86a998d315671dac5"
+      "after": "60f5a2be4fa7b4303fd29cd3bf3aa4c81cf8cd6a7196e3ef050e6654bf8a0b6c"
     },
     "public/states/texas/index.html": {
       "before": "fd459c2773d21464035eb9c83578e0a039d577be3c49a0c9e6376b78f6aa9294",
-      "after": "6243f30a10cf42ac3c59431a811ec9d95682c2a2837efa3ba0d682b72b8e5b4e"
+      "after": "846a2a096f6d05c11ac4f07f085bb310d738d121b4bc1bc61193c32d6451d7aa"
     },
     "public/states/utah/index.html": {
       "before": "405694ada2798b4b62c845951ecab6fa06e7bb3dc665e4da9a65c32f8f1ac812",
-      "after": "fd1293648151cbe6719e293c42abf2f57bdd62616a226f98639fc760b675aa22"
+      "after": "0b6d521bbab4f29a56e26cbd9b95f16517d0458b33e00c23dea5c08f67b896f8"
     }
   },
-  "checksum": "0cd1096c72ae8f0d6e1d38e43500d5ff89f2701703c08269efa3d9682c2dff72"
+  "checksum": "2c1fe14675720f4550c2c9e406c318b9a56c20848f3e7556231d1c314c6b78d6"
 }

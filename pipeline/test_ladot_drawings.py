@@ -102,7 +102,12 @@ with TemporaryDirectory() as temp:
                 assert selected.find_element(By.CSS_SELECTOR,'.sheet-source-actions a').get_attribute('href').endswith('#page='+str(page))
                 if width==1440 and key=='mpp-521':
                     def verify_download(button,expected):
-                        driver.execute_script("const m=arguments[0].closest('details.action-menu');if(m)m.open=true;arguments[0].scrollIntoView({block:'center',behavior:'instant'})",button);button.click()  # one deliberate action must yield the native PDF
+                        driver.execute_script("const m=arguments[0].closest('details.action-menu');if(m)m.open=true;arguments[0].scrollIntoView({block:'center',behavior:'instant'})",button);button.click()
+                        viewer=wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'dialog[data-sds-reader][open]'))
+                        canvas=wait.until(lambda _:viewer.find_element(By.TAG_NAME,'canvas'))
+                        assert canvas.get_attribute('aria-label')==f'Page 1 of {len(expected)}'
+                        assert not list(download.glob('*.pdf')), 'Preview must not trigger a download'
+                        viewer.find_element(By.CSS_SELECTOR,'a.pv-save').click()
                         dest=wait.until(lambda _:next(iter(download.glob('*.pdf')),False),message='Expected PDF download. '+button.get_attribute('textContent'))
                         with pymupdf.open(dest) as pdf,pymupdf.open(dist/'ladot-publications/mpp-521.pdf') as native:
                             assert len(pdf)==len(expected)
@@ -112,6 +117,8 @@ with TemporaryDirectory() as temp:
                                 render=dict(matrix=pymupdf.Matrix(.7,.7),alpha=False)
                                 assert pdf[j].get_pixmap(**render).digest==native[p-1].get_pixmap(**render).digest
                         dest.unlink()
+                        viewer.find_element(By.CSS_SELECTOR,'button[autofocus]').click()
+                        wait.until(lambda d:not d.find_elements(By.CSS_SELECTOR,'dialog[data-sds-reader]'))
                     verify_download(selected.find_element(By.XPATH,'.//button[text()="Sheet PDF"]'),[33])
                     verify_download(driver.find_element(By.XPATH,'//button[text()="Drawing set PDF"]'),list(range(29,35)))
             driver.get(base+'ladot/mpp-521/#table-1')

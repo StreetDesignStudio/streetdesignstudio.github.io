@@ -499,7 +499,10 @@
     }
     for(const empty of article.querySelectorAll('details.action-menu:not(:has(.reference-actions > *))'))empty.remove();
   }
-  document.addEventListener('click',e=>{for(const m of document.querySelectorAll('details.action-menu[open]'))if(!m.contains(e.target))m.open=false;});
+  document.addEventListener('click',e=>{
+    if(e.target.closest('[data-sds-reader]'))return;
+    for(const m of document.querySelectorAll('details.action-menu[open]'))if(!m.contains(e.target))m.open=false;
+  });
   menus();
   if(location.hash.startsWith('#ref-figure-'))document.getElementById(location.hash.slice(1))?.scrollIntoView();
   if(book && !publication && new URL(location.href).searchParams.get('read')==='1')continuous().then(()=>{article.prepend(top);menus();});
