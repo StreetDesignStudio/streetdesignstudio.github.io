@@ -877,19 +877,21 @@
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
         "individual": 564,
-        "sheets": 9,
+        "sheets": 11,
         "nativeVerified": false,
-        "scope": "522 federal SHS drawings. 42 individual issuer drawings across AZ, OR, CA, ID, FL and UT. Additional TX and WA bindings and one rotated AZ binding. CO and DC have no specific full-size sheets. Native insertion, save, reopen, plotted overlays, catalog and adoption reconciliation remain open.",
+        "scope": "522 federal SHS files. 42 additional drawings across AZ, OR, CA, ID, FL and UT. TX, WA, DC, CO and one rotated AZ binding use shared files. Colorado is limited to linked SHS warnings. No state exception is inferred. Native insert, save, reopen, overlay, catalog and adoption reconciliation remain open.",
         "readers": [
           "ACadSharp 3.8.67",
           "LibreDWG to DXF with ezdxf"
         ],
         "entities": {
-          "HATCH": 7958,
-          "LWPOLYLINE": 10683,
-          "MTEXT": 112
+          "HATCH": 8048,
+          "LWPOLYLINE": 10785,
+          "MTEXT": 115
         },
-        "test": "pipeline/test_sign_face_release.py"
+        "test": "pipeline/test_sign_face_release.py",
+        "bindings": 615,
+        "aliases": 51
       },
       "editorLettering": {
         "files": "/downloads/sign-fonts/SDS-SHS-fonts.zip",
@@ -1800,7 +1802,7 @@
         "remaining": "Resolve 24x86 on R2-6qP_CO, missing sizes, supplement, S drawings and Denver examples.",
         "plaque": {
           "code": "R2-6qP_CO",
-          "source": "https://codot.gov/safety/traffic-safety/assets/documents/mutcd/colorado-supplement-mutcd_final-12302025.pdf",
+          "source": "https://oitco.hylandcloud.com/CDOTRMPop/docpop/docpop.aspx?clienttype=html&docid=69075724",
           "section": "2B.25",
           "table": "2B-1",
           "inches": {
@@ -1828,9 +1830,29 @@
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false,
-        "files": [],
-        "sources": [],
-        "status": "No new local drawing. Federal artwork cannot fill an unresolved issuer exception."
+        "files": [
+          "W2-1-24x24.dwg",
+          "W2-1-30x30.dwg",
+          "W2-1-36x36.dwg",
+          "W2-1-48x48.dwg",
+          "W2-2L-24x24.dwg",
+          "W2-2L-30x30.dwg",
+          "W2-2L-36x36.dwg",
+          "W2-2L-48x48.dwg",
+          "W2-2R-24x24.dwg",
+          "W2-2R-30x30.dwg",
+          "W2-2R-36x36.dwg",
+          "W2-2R-48x48.dwg"
+        ],
+        "sources": [
+          "https://www.codot.gov/safety/traffic-safety/design/signing-and-markings",
+          "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part2c.pdf#page=4",
+          "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf"
+        ],
+        "status": "Shared SHS warning designs linked by CDOT. Check Colorado exceptions and use limits before installation. No Colorado-only artwork is assigned here.",
+        "sheet": "CO-sheet.dwg",
+        "generator": "pipeline/shared_sign_sheets.py",
+        "shared": true
       }
     },
     "CO05": {
@@ -2875,9 +2897,24 @@
       "fullSizeDrawings": {
         "manifest": "public/downloads/sign-faces/manifest.json",
         "nativeVerified": false,
-        "files": [],
-        "sources": [],
-        "status": "No new local drawing. Federal artwork cannot fill an unresolved issuer exception."
+        "files": [
+          "R1-1-30x30.dwg",
+          "R1-1-36x36.dwg",
+          "R1-1-48x48.dwg"
+        ],
+        "sources": [
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download#page=618",
+          "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part2b.pdf#page=4",
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316140567/download"
+        ],
+        "status": "30 inch minimum. Expressway and construction signs require at least 36 inches. Use Diamond Grade sheeting. Confirm sign use and placement with DDOT.",
+        "sheet": "DC-sheet.dwg",
+        "generator": "pipeline/shared_sign_sheets.py",
+        "shared": true
+      },
+      "busSigns": {
+        "section": "DDOT Design and Engineering Manual §44.13.4, printed page 44-9. WMATA installs the Metrobus stop sign after the 50 ft taper. DDOT posts parking and standing restrictions at both ends. No flag artwork assigned.",
+        "source": "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download#page=619"
       }
     },
     "DC05": {

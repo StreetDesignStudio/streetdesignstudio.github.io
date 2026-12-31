@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "28d8e2bc07ccb26a4feac295b857667f1f4201b4",
-  "purpose": "Remove the public project and ownership workflows. Publish 14 additional state panels and 5 sheets, editor MTEXT and measured sign fonts.",
+  "purpose": "Remove the public project and ownership workflows. Publish 14 additional state panels and 7 sheets, editor MTEXT and measured sign fonts.",
   "operations": [
     {
       "type": "copy_public",
@@ -17,6 +17,8 @@
         "public/downloads/sign-faces/manifest.json",
         "public/downloads/sign-faces/sign-faces.zip",
         "public/downloads/sign-faces/SDS-Issuer-fonts.zip",
+        "public/downloads/sign-faces/DC-sheet.dwg",
+        "public/downloads/sign-faces/CO-sheet.dwg",
         "public/downloads/sign-faces/OR-OR3-5TD-30x36.dwg",
         "public/downloads/sign-faces/OR-OR3-5TT-30x36.dwg",
         "public/downloads/sign-faces/ID-W16-901P-30x24.dwg",
@@ -49,11 +51,11 @@
     },
     "public/js/library.js": {
       "before": "7dcf632db58ae9ecb5f2c2f69538183d7a49a29b2799df166b379a38645e7fac",
-      "after": "059b432c082832a5b1a7f57713b2cce79992318c7ddeff70cb7765557f493769"
+      "after": "bd88a1f4a3ac3475719a79ffa4cc77bb834a9bd0a038dffaf9845e6e1f0222f9"
     },
     "public/js/issuer-drawings.js": {
       "before": "abc147cd389079eb2a2204220588b68d87d0533e009426278f5f050dfff81b32",
-      "after": "76101906ecb458370c04cc0896c8cdc05ef7f3f8645e36caf66d44acb7bc1803"
+      "after": "7f7f723c46158110af922d7697a6eae32471c629de8b57b6add8f1ec6cc9070e"
     },
     "public/js/issuer-package.js": {
       "before": "86fa8d43cbc227fe1249ab3e340945a13c33afd885680c205baf60ee91464d6f",
@@ -61,7 +63,7 @@
     },
     "public/js/sign-faces.json": {
       "before": "3217bd0d59a48096125b32655702209ea4d57576869351af17d7254c253c0248",
-      "after": "22dd7dcfc585d04a79158692ee5a1479c99adb41f61e1f3dc5527959903ffd1f"
+      "after": "0cfa756ffe7c0f15bba1b43d8cfd4ee008d60ef570e47a074ec12b85f60318b8"
     },
     "public/downloads/sign-fonts/SDS-SHS-fonts.zip": {
       "before": null,
@@ -73,15 +75,23 @@
     },
     "public/downloads/sign-faces/manifest.json": {
       "before": "6a1054cbce6fb2eacdb71068357b655b425a54b4b42df4dacbddf3c6b1577b1c",
-      "after": "a5627727d2d41608f7455622fe353b3ae8c055bec1992e33a8d432ec2aba912c"
+      "after": "abd94bd8da911cd844e3fed7b96a5002e5a6724a8debfc30d329cd571bb74875"
     },
     "public/downloads/sign-faces/sign-faces.zip": {
       "before": "3605764fabf73d368fbe7e459f9e4a311f606c5cc7aae9c8999b6a59dbd2316f",
-      "after": "344f66b0c6cc1949ba0cd76b00547aef470efe7d1eab346bda0dee8ad4419e34"
+      "after": "187efc3e27f60517d93165aeeebc6113eb9ee15941df3437518d3e8ac3d3426f"
     },
     "public/downloads/sign-faces/SDS-Issuer-fonts.zip": {
       "before": null,
       "after": "0d6c408d60cc7a20f921ba898cb9ea01603341d1ea7ff74e3ce0a2b07aa52d3d"
+    },
+    "public/downloads/sign-faces/DC-sheet.dwg": {
+      "before": null,
+      "after": "28cad8dbc156dbc98029acdfb5f9d03225dacc9182b8e08bce99ff920953a551"
+    },
+    "public/downloads/sign-faces/CO-sheet.dwg": {
+      "before": null,
+      "after": "b207172c7d18b0f54300a9d3c97dbfd41a7a48a2bf6a264e1821e13116ff64ab"
     },
     "public/downloads/sign-faces/OR-OR3-5TD-30x36.dwg": {
       "before": null,
@@ -165,11 +175,11 @@
     },
     "public/agency/index.html": {
       "before": "6502914efb545bace7470b5403a9c9863c35c913cc1297f7d987281373925206",
-      "after": "69815f500679e54a30e0aecaabd0407cbd6bdb99d96e715b00cbe79af42f9518"
+      "after": "123179f9c8b3054523ce661e727e45c1a40a0d07f53c59cfb5bcb0647789ff0b"
     },
     "public/engineering/index.html": {
       "before": "7d240b2437477716fac1d9438288eab928d9912a6c7d664b22a3d4efc7710ce8",
-      "after": "f984759c41f5f17ef2e80d5c423b00178e9aa062afb66431c5f866a9cfe8bab6"
+      "after": "432caa0c98b77def248d7ac229d0021fc9439a7b49a780df5e929860b43f702e"
     },
     "data/reference/targeted-release.json": {
       "before": "685789a2a032e6852edc9e17a3a62d24e6f1f3f973cb569104f2c2c38f8d2b00",
@@ -177,7 +187,7 @@
     },
     "data/phase123/acceptance.json": {
       "before": "4b9892f6fa5ae0eae933a9ac99a7b72f8c2702ee6556c72b27172803b30103c3",
-      "after": "72b6dab262a57ec0dfe8271b3928ea911be9becd3d7b98b828ed851db0ddfc40"
+      "after": "9648a634c9628467b8871ea4093ad9d854cbb322d99a9ff08b2e1c918f0ec3fb"
     },
     "pipeline/test_ladot_type_b.mjs": {
       "before": "25bfbb0cde45d005444c9c7075e544fd6c8fc39d8357958850c5be4519c8c3f2",
@@ -185,7 +195,7 @@
     },
     "pipeline/test_sign_editor.mjs": {
       "before": "b8b41161366924d1e6d7c51f7f76e67ba69a3efe8545bc30086d4ba6f9e8f72a",
-      "after": "cd8bee41e8b09c9c108af0c6a162d849bc5c32f3d933dfa22a7ae5f366035917"
+      "after": "09ce10e0a1edcb4b8a3d46773aaa7e212be41d759253e139d3e188b04333c14b"
     },
     "pipeline/editor_fonts.py": {
       "before": null,
@@ -197,7 +207,7 @@
     },
     "pipeline/CAD-BLOCKS.md": {
       "before": "f4ef64fcf1df8a6a0c90e5035921e7d4b680cf4dac11ba0e6341573d6ce6fe10",
-      "after": "affeceee9532309577273994637d2d27480f2ce26d9cf56182b7e6cb1dd3fc41"
+      "after": "8a59c70ccb3434d711875154163214150fc8dccf3acc02cdb0771a8eca491f28"
     },
     "pipeline/pr_checks.py": {
       "before": "dae913d407bb708458717fcace43a4d68ee7d1f099aa7f1fcf32ce9b5ba04134",
@@ -213,23 +223,27 @@
     },
     "pipeline/test_library_shell.mjs": {
       "before": "9cef0b8388b459b34aca8e7fcb1b41b0d78e131e3472de93649245b987b7c841",
-      "after": "ba0375956c3304a448db7a19e54cedb772c98f8bbc2599763515edb9a57e346c"
+      "after": "bc49c5303e6c3291305052235fb73b8bd9df28fca427da4a0a9c8bd53f742058"
     },
     "pipeline/test_blocklab_catalog_parity_browser.py": {
       "before": "1286ecece3c2d09a09196115759679d855f7f9a7578536d79dd8a180c40c833a",
-      "after": "7aa3e4fe5cc978039229e5fe60155cd1e7e6c1776db571aa14eb1850305c04a2"
+      "after": "283b5bd46da546c3f1224b5f80898f6eaf9b24c81a34be525b5e0acb5415f694"
     },
     "pipeline/test_sign_face_release.py": {
       "before": "d2a7eae523b4da3adbfec2d404595d96cc364e67874dc6a0e321df0aa6a3c543",
-      "after": "834ad82baad43ddc8de34e58fd48fcfedc8555f8f2c0e45bed170016c8b6f2d5"
+      "after": "54181e2a230323fab86e2987b4a38a4664f9944764b3e65aa6264f96df43788d"
     },
     "pipeline/fixtures/engineering-review.html": {
       "before": null,
-      "after": "ffda8dc9098e74184e943388dfbb46cbd9df79683b8a14e13e45ac90f49a7586"
+      "after": "d1a5b96cc5cd0c3c1c5bac98e278b5612e2451f67f205a8a9e8c018b5605d96d"
     },
     "pipeline/sign_issued.py": {
       "before": null,
       "after": "004bf658ea17253fe224b749ac6d259034c2c4532b82ca9bc58b8f09a58e2315"
+    },
+    "pipeline/shared_sign_sheets.py": {
+      "before": null,
+      "after": "439131668212df63d6e8b99dd455dfcd2b33d3c8310f9cede06de9e2437509c5"
     },
     "pipeline/el_prado_review.py": {
       "before": "e806597362b1adb4994529b8df25c4057a8e08a12554cbdcd33dca0697249014",
@@ -240,5 +254,5 @@
       "after": "201a432c75864fe9922a7eb128ae4341deaa674c6bd83634f23eab0658701397"
     }
   },
-  "checksum": "eea7c811c2de79e89a132e44cf7ab2180ca40cb81a19b347cb974cca7cdf22a0"
+  "checksum": "0043e902ebcd68c19b1961e18488c9c6ddbe4cf570faed3e357ccd07152b0003"
 }

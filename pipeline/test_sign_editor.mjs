@@ -60,7 +60,15 @@ try{
   const legends=()=>d.locator('.se-stage svg g[data-slot]').evaluateAll(gs=>gs.map(g=>g.getAttribute('aria-label')));
   const box=id=>d.locator('.se-stage svg g[data-slot="'+id+'"]').evaluate(g=>{const b=g.getBBox(),m=g.getCTM(),s=g.ownerSVGElement.getCTM().inverse().multiply(m);
     const p=[new DOMPoint(b.x,b.y),new DOMPoint(b.x+b.width,b.y+b.height)].map(q=>q.matrixTransform(s));return [p[0].x,p[0].y,p[1].x,p[1].y];});
+  // Chromium can discard the eleventh rapid download from one document
+  // even when the response succeeded. Keep every export and byte comparison.
+  const downloadTimes=[];
   const download=async(format,timeout=15000)=>{
+    if(downloadTimes.length>=8){
+      const remaining=1100-(Date.now()-downloadTimes.shift());
+      if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));
+    }
+    downloadTimes.push(Date.now());
     const button=d.locator('[data-export='+format+']');
     const [file]=await Promise.all([page.waitForEvent('download',{timeout}),button.click()]);
     // The download event can reach Playwright before the editor's finally block

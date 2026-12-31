@@ -1061,8 +1061,14 @@ def engineering_review(browser, base, prefix=''):
         # scripts, source registers and drawing files for the full 80-case review.
         fixture = Path(__file__).resolve().parent/'fixtures/engineering-review.html'
         route = base + '/engineering/?check=OR03&run='
+        # The CO07 and TX07 calculation reset tests navigate child frames.
+        # Route only the test forms, after testing both retired public links.
+        def review_document(request):
+            request.fulfill(path=fixture, content_type='text/html')
         for suffix in ('evidence', 'all'):
-            tab.route(route+suffix, lambda request: request.fulfill(path=fixture, content_type='text/html'))
+            tab.route(route+suffix, review_document)
+        for case in ('TX07', 'CO07'):
+            tab.route(base + '/engineering/?check=' + case + '&city=**', review_document)
         print(prefix+'ENGINEERING_TEST_FIXTURE', 'pipeline/fixtures/engineering-review.html')
         tab.goto(route + 'evidence', wait_until='domcontentloaded')
         if tab.locator('#access[open]').count():

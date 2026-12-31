@@ -1191,6 +1191,16 @@
           28,
           "2026-09",
           0
+        ],
+        [
+          "DC",
+          "DDOT",
+          "R1-1",
+          "30x30",
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download",
+          619,
+          "2023-12",
+          0
         ]
       ]
     },
@@ -1246,6 +1256,16 @@
           28,
           "2026-09",
           0
+        ],
+        [
+          "DC",
+          "DDOT",
+          "R1-1",
+          "36x36",
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download",
+          619,
+          "2023-12",
+          0
         ]
       ]
     },
@@ -1300,6 +1320,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section1.pdf",
           28,
           "2026-09",
+          0
+        ],
+        [
+          "DC",
+          "DDOT",
+          "R1-1",
+          "48x48",
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download",
+          619,
+          "2023-12",
           0
         ]
       ]
@@ -5425,6 +5455,16 @@
           34,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-1",
+          "24x24",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          14,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -5478,6 +5518,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           34,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-1",
+          "30x30",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          14,
+          "SHS 2004",
           0
         ]
       ]
@@ -5543,6 +5593,16 @@
           34,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-1",
+          "36x36",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          14,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -5606,6 +5666,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           34,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-1",
+          "48x48",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          14,
+          "SHS 2004",
           0
         ]
       ]
@@ -5715,6 +5785,16 @@
           35,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2L",
+          "24x24",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -5768,6 +5848,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           35,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2L",
+          "30x30",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
           0
         ]
       ]
@@ -5833,6 +5923,16 @@
           35,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2L",
+          "36x36",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -5896,6 +5996,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           35,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2L",
+          "48x48",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
           0
         ]
       ]
@@ -6005,6 +6115,16 @@
           35,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2R",
+          "24x24",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -6058,6 +6178,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           35,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2R",
+          "30x30",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
           0
         ]
       ]
@@ -6123,6 +6253,16 @@
           35,
           "2026-09",
           0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2R",
+          "36x36",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
+          0
         ]
       ]
     },
@@ -6186,6 +6326,16 @@
           "https://www.txdot.gov/content/dam/docs/division/trf/shsd/section2.pdf",
           35,
           "2026-09",
+          0
+        ],
+        [
+          "CO",
+          "FHWA via CDOT",
+          "W2-2R",
+          "48x48",
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          15,
+          "SHS 2004",
           0
         ]
       ]
@@ -29177,6 +29327,108 @@
         "LWPOLYLINE": 6,
         "MTEXT": 6
       }
+    },
+    {
+      "area": "CO",
+      "file": "CO-sheet.dwg",
+      "placements": [
+        [
+          "W2-1-24x24.dwg",
+          -114.0,
+          76
+        ],
+        [
+          "W2-1-30x30.dwg",
+          -38.0,
+          76
+        ],
+        [
+          "W2-1-36x36.dwg",
+          38.0,
+          76
+        ],
+        [
+          "W2-1-48x48.dwg",
+          114.0,
+          76
+        ],
+        [
+          "W2-2R-24x24.dwg",
+          -114.0,
+          0
+        ],
+        [
+          "W2-2R-30x30.dwg",
+          -38.0,
+          0
+        ],
+        [
+          "W2-2R-36x36.dwg",
+          38.0,
+          0
+        ],
+        [
+          "W2-2R-48x48.dwg",
+          114.0,
+          0
+        ],
+        [
+          "W2-2L-24x24.dwg",
+          -114.0,
+          -76
+        ],
+        [
+          "W2-2L-30x30.dwg",
+          -38.0,
+          -76
+        ],
+        [
+          "W2-2L-36x36.dwg",
+          38.0,
+          -76
+        ],
+        [
+          "W2-2L-48x48.dwg",
+          114.0,
+          -76
+        ]
+      ],
+      "entities": {
+        "HATCH": 72,
+        "LWPOLYLINE": 84
+      },
+      "bytes": 231865,
+      "sha256": "b207172c7d18b0f54300a9d3c97dbfd41a7a48a2bf6a264e1821e13116ff64ab",
+      "spaces": 2
+    },
+    {
+      "area": "DC",
+      "file": "DC-sheet.dwg",
+      "placements": [
+        [
+          "R1-1-30x30.dwg",
+          -60,
+          0
+        ],
+        [
+          "R1-1-36x36.dwg",
+          0,
+          0
+        ],
+        [
+          "R1-1-48x48.dwg",
+          60,
+          0
+        ]
+      ],
+      "entities": {
+        "HATCH": 18,
+        "LWPOLYLINE": 18,
+        "MTEXT": 3
+      },
+      "bytes": 10162,
+      "sha256": "28cad8dbc156dbc98029acdfb5f9d03225dacc9182b8e08bce99ff920953a551",
+      "spaces": 2
     }
   ],
   "issuerFonts": {
@@ -29185,5 +29437,68 @@
     "bytes": 51055,
     "scope": "Unzip and install before opening lettered CA, FL, ID and UT drawings. Fixed-word subsets. Check native kerning.",
     "source": "See the drawing and lettering provenance in manifest.json."
+  },
+  "sharedStandards": {
+    "DC": {
+      "title": "DDOT manual §44.13 · SHS design",
+      "scope": "30 inch minimum. Expressway and construction signs require at least 36 inches. Use Diamond Grade sheeting. Confirm sign use and placement with DDOT.",
+      "applied": "2023-12-14",
+      "basis": "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download#page=618",
+      "memo": "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316140567/download",
+      "table": "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part2b.pdf#page=4",
+      "sources": [
+        [
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316501005/download",
+          "ddot-11.pdf",
+          "37a4095d28d60c98f7fa545105dc6358cd07ebd3ee21a5e51c4faacea2c9c424"
+        ],
+        [
+          "https://ddotwiki.atlassian.net/wiki/rest/api/content/2069271070/child/attachment/att2316140567/download",
+          "ddot-13.pdf",
+          "562e9e269007fee1ada262e7c03201e65218a20a50553d948e8e056d4fb1a154"
+        ],
+        [
+          "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part2b.pdf",
+          "mutcd-b.pdf",
+          "4ab3d01da7927d38322437a67821f333ec8e15f25259726fd9afed6861bfec15"
+        ]
+      ]
+    },
+    "CO": {
+      "title": "CDOT index · shared FHWA drawings",
+      "scope": "Shared SHS warning designs linked by CDOT. Check Colorado exceptions and use limits before installation. No Colorado-only artwork is assigned here.",
+      "applied": "2026-01-18",
+      "basis": "https://www.codot.gov/safety/traffic-safety/design/signing-and-markings",
+      "memo": "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf",
+      "table": "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part2c.pdf#page=4",
+      "supplement": "https://www.codot.gov/safety/traffic-safety/assets/documents/mutcd/colorado-standard-highway-signs",
+      "sources": [
+        [
+          "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2025-supporting-documents/12_december_2025/december-2025-approved-resolutions/tc_res_20251203_mutcd-and-colorado-state-supplement-11th-edition-dec-2025.pdf",
+          "cores.pdf",
+          "e2979c4dff128cd9d75ff832eb6bcabf537e86c551d720212b50cdf7ef2eec56"
+        ],
+        [
+          "https://www.codot.gov/safety/traffic-safety/assets/documents/mutcd/colorado-standard-highway-signs",
+          "co.pdf",
+          "7c32cc2d2138391fd91dfae41e3908edffeec895156adfae9bc23b0fc1268ba9"
+        ],
+        [
+          "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf",
+          "shs2004w.pdf",
+          "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+        ],
+        [
+          "https://mutcd.fhwa.dot.gov/SHSe/shs_2004_2012_sup.pdf",
+          "shs2012.pdf",
+          "6a1bc63b2df1535c35b110f68546eaab285da5473d5c971c7826424712504550"
+        ],
+        [
+          "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part2c.pdf",
+          "mutcd-c.pdf",
+          "2079c5bff4feda915c0ef54445ad0173e532d1cb1207ef98e8307f5c9f5027de"
+        ]
+      ]
+    }
   }
 }

@@ -2452,7 +2452,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=76101906ecb4';
+      script.src='/js/issuer-drawings.js?v=7f7f723c4615';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2542,7 +2542,11 @@
           a.setAttribute('aria-label','Download '+r.code+' '+r.sizes[0]+' DWG');
           if(!size.parentNode)actions.append(size);
           actions.querySelector('a')?.remove();actions.append(a);
-          source.replaceChildren(link('Sheet '+r.page,row.source));
+          source.replaceChildren(link(r.standard?'Source p. '+r.page:'Sheet '+r.page,row.source));
+          if(r.standard){
+            source.append(link(r.standard.title,r.standard.basis),link('Size table',r.standard.table));
+            const note=node('small',r.standard.scope);note.style.flexBasis='100%';source.append(note);
+          }
           if(m.cap)source.append(download('STOP font ↓','SDS-SHS-C60-STOP.ttf'));
           if(m.legends?.length)source.append(download('Sign fonts ↓',r.signFont.file));
           if(r.rotation)source.append(node('small','Rotate 90° on insertion'));
@@ -2592,7 +2596,7 @@
           if(sheet&&rows.some(r=>r.area===sheet))links.prepend(download(sheet+' sheet ↓',sheet+'-sheet.dwg'));
           if(rows.some(r=>r.area===sheet&&r.r.fullFace.legends?.length))links.append(download('Sheet fonts ↓','SDS-Issuer-fonts.zip'));
           if(rows.some(r=>r.area===sheet&&r.r.fullFace.cap))links.append(download('Sheet font ↓','SDS-SHS-C60-STOP.ttf'));
-          const scope=active==='fed'?'Federal baseline only. Check jurisdiction exceptions. ':'Selected issuer drawings only. ';
+          const scope=active==='fed'?'Federal baseline only. Check jurisdiction exceptions. ':(area==='CO'||area==='DC'?'Shared SHS drawings. ':'Selected issuer drawings only. ');
           caption.textContent=(visible.length?scope:'No matching full-size DWG here. Check the issuer results below. ')+
             'Inches · center origin · native plot review pending.'+(visible.some(group=>group[0].r.fullFace.cap)?' Install the supplied font before opening STOP files.':'');
           let i=0;

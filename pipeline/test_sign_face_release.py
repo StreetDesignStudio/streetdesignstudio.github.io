@@ -64,6 +64,14 @@ for row in drawings+[release['font']]:
         assert key not in keys,key
         keys.add(key)
         assert rotation in [0,90] and size=='x'.join(row['size'].split('x')[::-1 if rotation else 1])
+# Shared standards have separate rules and no locally invented exceptions.
+assert {b[0] for r in release['faces'] for b in r['bindings']}=={s['area'] for s in release['sheets']}
+for area,codes,sizes in [('DC',['R1-1'],[30,36,48]),('CO',['W2-1','W2-2L','W2-2R'],[24,30,36,48])]:
+    shared={(b[2],b[3]):r for r in release['faces'] for b in r['bindings'] if b[0]==area}
+    assert set(shared)=={(code,f'{size}x{size}') for code in codes for size in sizes}
+    assert all(row['bindings'][0][0]=='FHWA' for row in shared.values())
+    assert release['sharedStandards'][area]['basis'].startswith('https://')
+    assert all(re.fullmatch('[0-9a-f]{64}',x[2])for x in release['sharedStandards'][area]['sources'])
 with zipfile.ZipFile(root/'sign-faces.zip') as archive:
     assert len(expected)==len(archive.namelist()) and expected==set(archive.namelist())
     assert all(archive.read(f)==(root/f).read_bytes() for f in expected)

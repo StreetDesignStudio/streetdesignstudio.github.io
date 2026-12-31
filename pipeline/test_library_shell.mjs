@@ -556,7 +556,7 @@ try{
   assert.equal(await page.inputValue('#pj-find'),'R2-6qP_CO');
   const plaque=page.locator('#detail-search .df-result').first();
   assert.match(await plaque.innerText(),/Hold 24x86/);
-  assert.equal(await plaque.locator('a[href*="colorado-supplement-mutcd_final"]').count(),1);
+  assert.equal(await plaque.locator('a[href*="docid=69075724"]').count(),1);
   assert.equal(await plaque.locator('option[value="24x86"]').count(),0);
   await page.goto('https://sds.test/cad/?area=CA');
   const publicDWG=page.locator('#object-markers');
@@ -622,7 +622,18 @@ try{
     try{await api.packageRows({},entries)}catch{rejected=true}
     return [pack.length,urls.size,pack.find(e=>e.line.code==='OM2-2aH').rotation,rejected];
   });
-  assert.deepEqual(resolved,[3,2,90,true]);
+  assert.deepEqual(resolved,[4,2,90,true]);
+  await page.goto('https://sds.test/signs/cad/?area=DC&source=R1-1');
+  await rack.locator('article').first().waitFor();
+  assert.match(await rack.innerText(),/DDOT manual/);
+  assert.deepEqual(await rack.locator('article select option').allTextContents(),['30 × 30 in','36 × 36 in','48 × 48 in']);
+  assert.equal(await rack.locator('a[download="DC-sheet.dwg"]').count(),1);
+  await page.goto('https://sds.test/signs/cad/?area=CO&source=W2-1');
+  await rack.locator('article').first().waitFor();
+  assert.match(await rack.innerText(),/FHWA via CDOT/);
+  assert.equal(await rack.locator('a[download="CO-sheet.dwg"]').count(),1);
+  await page.goto('https://sds.test/signs/cad/?area=TX&source=R1-1');
+  await rack.locator('article').first().waitFor();
   await page.locator('#pj-state').selectOption('OR');
   await rack.getByText('Federal SHS · 1',{exact:true}).waitFor();
   assert(!(await rack.innerText()).includes('TxDOT'));
