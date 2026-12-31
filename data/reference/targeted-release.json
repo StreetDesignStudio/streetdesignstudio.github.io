@@ -43,7 +43,7 @@
   "changes": {
     "data/phase123/acceptance.json": {
       "before": "9648a634c9628467b8871ea4093ad9d854cbb322d99a9ff08b2e1c918f0ec3fb",
-      "after": "cc6c5700b5dfc4fcd07fd8132ee7abc32ce3f61fa007c6c3c736efdfb11daa51"
+      "after": "91f0ebd092ffc0e4b621fbb7cc88f332e355512dca18e1be215f9383bd17f35a"
     },
     "data/phase123/oda-reopen.json": {
       "before": null,
@@ -71,7 +71,7 @@
     },
     "pipeline/test_library_shell.mjs": {
       "before": "bc49c5303e6c3291305052235fb73b8bd9df28fca427da4a0a9c8bd53f742058",
-      "after": "5f2108016748357281e15a26e8ff5db1b5a0f58cd51e1da0c3a7a83b78d28184"
+      "after": "43f52a536f7cae41231e2239973564bb8ad33820f89f4ade2a656e7966ff7db4"
     },
     "pipeline/test_sign_face_release.py": {
       "before": "54181e2a230323fab86e2987b4a38a4664f9944764b3e65aa6264f96df43788d",
@@ -83,7 +83,7 @@
     },
     "public/agency/index.html": {
       "before": "123179f9c8b3054523ce661e727e45c1a40a0d07f53c59cfb5bcb0647789ff0b",
-      "after": "e1c6216fced1e6ac04adf0dd4bc851cc3f09e04316ebe70967b0df7cc54d5ef2"
+      "after": "9ca7495e79b528fe4fae9a92dd7574056cdda7a354dbbc1f1ddbfc00de65d71c"
     },
     "public/downloads/sign-faces/AZ-W2-4-18x18.dwg": {
       "before": null,
@@ -187,7 +187,7 @@
     },
     "public/engineering/index.html": {
       "before": "432caa0c98b77def248d7ac229d0021fc9439a7b49a780df5e929860b43f702e",
-      "after": "5c55b3b86f5e43fcc5509e11d88352b6db3a7e2d73e27d58562378387835c2fe"
+      "after": "b67ac9f636fb544e5910352c0095e2bcdc2f586c9d1b6abca2889636b683a218"
     },
     "public/js/issuer-drawings.js": {
       "before": "7f7f723c46158110af922d7697a6eae32471c629de8b57b6add8f1ec6cc9070e",
@@ -195,12 +195,12 @@
     },
     "public/js/library.js": {
       "before": "bd88a1f4a3ac3475719a79ffa4cc77bb834a9bd0a038dffaf9845e6e1f0222f9",
-      "after": "1a6d42f4d4ed9b5fa236f6fe2cd3865954533022b0c395ec0a34ac2cfaa8970d"
+      "after": "84783e3483c6cae3a7f6aa147311e0e3b1b29d5a863bd9d064b1e9f11b32a5d2"
     },
     "public/js/sign-faces.json": {
       "before": "0cfa756ffe7c0f15bba1b43d8cfd4ee008d60ef570e47a074ec12b85f60318b8",
       "after": "21a59560ce1085d988d1c8f7e60c7e951360599ed79a6a3486b932d888174adb"
     }
   },
-  "checksum": "d38d91419dd60a7923247b9cf112c47d74aff1867a844a1f0cf2ee2f969223dd"
+  "checksum": "5e983a25cdf0b033a5ceb1257705b4a4c006d31dd2c03715772686e74a6dccd7"
 }

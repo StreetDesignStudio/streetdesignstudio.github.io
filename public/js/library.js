@@ -2576,8 +2576,12 @@
           if(id!==epoch)return;
           const words=term.toLowerCase().split(/\s+/).map(norm).filter(x=>x&&!['dwg','sign','signs','cad'].includes(x));
           const groups=new Map();
-          for(const row of rows){
-            if(area&&row.area!==area&&row.area!=='FHWA')continue;
+          // A complete code such as W11-2 must not resolve to W11-20.
+          // Match within this area and its shared baseline before choosing a tab.
+          const eligible=rows.filter(row=>!area||row.area===area||row.area==='FHWA');
+          const exact=words.length===1&&eligible.some(row=>norm(row.r.code)===words[0]);
+          for(const row of eligible){
+            if(exact&&norm(row.r.code)!==words[0])continue;
             const r=row.r,key=row.area+' '+r.code+' '+r.title;
             const hay=norm(key+' '+r.agency+' '+r.sizes[0]+' '+(projectData.names[row.area]||'federal'));
             if(!words.every(w=>hay.includes(w)))continue;

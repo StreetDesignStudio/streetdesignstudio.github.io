@@ -632,6 +632,18 @@ try{
   await rack.locator('article').first().waitFor();
   assert.match(await rack.innerText(),/FHWA via CDOT/);
   assert.equal(await rack.locator('a[download="CO-sheet.dwg"]').count(),1);
+  await page.goto('https://sds.test/signs/cad/?area=DC&source=W11-2');
+  await rack.locator('article').first().waitFor();
+  assert.match(await rack.innerText(),/Federal baseline only/);
+  assert.equal(await rack.locator('article').count(),1);
+  assert.match(await rack.locator('.sf-name').innerText(),/^W11-2 · FHWA/);
+  for(const area of ['AZ','TX']){
+    await page.goto('https://sds.test/signs/cad/?area='+area+'&source=W2-4');
+    await rack.locator('article').first().waitFor();
+    assert.equal(await rack.locator('a[download="'+area+'-W2-4-18x18.dwg"]').count(),1);
+    assert.equal(await rack.locator('a[download="W2-4-18x18.dwg"]').count(),0);
+    assert.equal(await rack.locator('a[download="W2-4-24x24.dwg"]').count(),1);
+  }
   await page.goto('https://sds.test/signs/cad/?area=TX&source=R1-1');
   await rack.locator('article').first().waitFor();
   await page.locator('#pj-state').selectOption('OR');
