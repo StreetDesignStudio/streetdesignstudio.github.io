@@ -289,7 +289,9 @@ with TemporaryDirectory() as temp:
         wait.until(lambda d:'/search/' not in d.current_url)
         browser.back()
         wait.until(lambda d:len(d.find_elements(By.CSS_SELECTOR,'#standards-results li a'))>18)
-        assert browser.find_elements(By.CSS_SELECTOR,'#standards-results li a')[18].get_attribute('href')==target
+        # The asynchronous result list can replace the node between lookup and
+        # attribute access. Keep checking the exact same result and URL on return.
+        steady.until(lambda d:(lambda a:a and a.get_attribute('href')==target)(nineteenth(d)))
         browser.get(base+'details/?agency=LADOT')
         assert wait.until(lambda d:Select(d.find_element(By.ID,'dx-sg')).first_selected_option.text=='LADOT')
         # one landing per agency: the folder address opens the agency profile

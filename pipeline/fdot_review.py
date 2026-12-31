@@ -153,8 +153,23 @@ def browser_members(browser, base, records, originals):
             with zipfile.ZipFile(io.BytesIO(source)) as archive:
                 for ext in ('PDF','DXF','DGN','SGN'):
                     path = [p for p in record[4]['members'] if p.lower().endswith('.'+ext.lower())][1]
+                    action = picker.locator('[data-file-type="'+ext+'"]').nth(1)
+                    if ext == 'PDF':
+                        unexpected = []
+                        def capture(saved):
+                            unexpected.append(saved)
+                        tab.on('download', capture)
+                        action.click()
+                        preview = tab.locator('dialog[data-sds-reader]')
+                        preview.locator('canvas').wait_for()
+                        assert not unexpected, 'The first click must only preview the PDF'
+                        tab.remove_listener('download', capture)
+                        action = preview.locator('a.pv-save')
                     with tab.expect_download() as download:
-                        picker.locator('[data-file-type="'+ext+'"]').nth(1).click()
+                        action.click()
+                    if ext == 'PDF':
+                        preview.get_by_role('button', name='Close', exact=True).click()
+                        preview.wait_for(state='detached')
                     file = download.value
                     assert file.suggested_filename == path.split('/')[-1]
                     assert file.path().read_bytes() == archive.read(path)
