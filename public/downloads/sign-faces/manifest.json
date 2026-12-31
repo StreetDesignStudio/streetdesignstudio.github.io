@@ -1837,7 +1837,8 @@
           "2026-09",
           0
         ]
-      ]
+      ],
+      "note": "Check the STOP lettering against the FHWA plate before use. The ODA plot differs in width and height. Install the supplied STOP font."
     },
     {
       "code": "R1-1",
@@ -1932,7 +1933,8 @@
           "2025-01-01",
           0
         ]
-      ]
+      ],
+      "note": "Check the STOP lettering against the FHWA plate before use. The ODA plot differs in width and height. Install the supplied STOP font."
     },
     {
       "code": "R1-1",
@@ -2027,7 +2029,8 @@
           "2025-01-01",
           0
         ]
-      ]
+      ],
+      "note": "Check the STOP lettering against the FHWA plate before use. The ODA plot differs in width and height. Install the supplied STOP font."
     },
     {
       "code": "R1-1",
@@ -2122,7 +2125,8 @@
           "2025-01-01",
           0
         ]
-      ]
+      ],
+      "note": "Check the STOP lettering against the FHWA plate before use. The ODA plot differs in width and height. Install the supplied STOP font."
     },
     {
       "code": "R3-1",
@@ -43688,6 +43692,147 @@
       ],
       "face": "ff8d27aa1e0deb355f09cd3fd950514b6315904096e5be9740370d9b8393e5e0",
       "borderClearanceIn": 2.174
+    },
+    {
+      "code": "W20-50_CO",
+      "title": "Sweeping Operation",
+      "size": "48x48",
+      "bounds": [
+        65.39696961966999,
+        65.39696961966999
+      ],
+      "cap": 0,
+      "source": "https://www.codot.gov/safety/traffic-safety/assets/traffic-signs/construction/w20-50/pdf",
+      "page": 1,
+      "drawingDate": "2026-01-18",
+      "pdfSha256": "b2be0b736a21a4fb17e877ce9561d84f422986c2a3786ac944e2dadc1fd253f0",
+      "file": "CO-W20-50-48x48.dwg",
+      "bindings": [
+        [
+          "CO",
+          "CDOT",
+          "W20-50_CO",
+          "48x48",
+          "https://www.codot.gov/safety/traffic-safety/assets/traffic-signs/construction/w20-50/pdf",
+          1,
+          "2026-01-18",
+          0
+        ]
+      ],
+      "legends": [
+        {
+          "value": "SWEEPING",
+          "style": "X50EFBEE2DC",
+          "x": 13.96899504619566,
+          "y": 29.948484809834994,
+          "height": 7.0,
+          "first": 0,
+          "kerningIn": 0.098,
+          "file": "SDS-SHS-X50EFBEE2DC.ttf",
+          "sha256": "8071485e51250582f49cd9711a24e88526cc3d11f519c8c74291bb1ac6368543",
+          "rgb": "000000",
+          "series": "C",
+          "sourceLefts": [
+            13.96899504619566,
+            18.564686490513406,
+            24.822651048754246,
+            29.6139099475542,
+            34.307374601843726,
+            39.68531249238069,
+            42.22759825098189,
+            47.50775358286323
+          ],
+          "printedLefts": [
+            14,
+            18.5,
+            24.8,
+            29.6,
+            34.3,
+            39.7,
+            42.2,
+            47.5
+          ]
+        },
+        {
+          "value": "OPERATION",
+          "style": "XA5EFE9B72E",
+          "x": 12.425052898015055,
+          "y": 42.448484809834994,
+          "height": 7.0,
+          "first": 0,
+          "kerningIn": 0.000875,
+          "file": "SDS-SHS-XA5EFE9B72E.ttf",
+          "sha256": "a2724fb3f6e968b30196d8daf5b8caa146dbac1b8ec400e6c4e9e8710f95540a",
+          "rgb": "000000",
+          "series": "C",
+          "sourceLefts": [
+            12.425052898015055,
+            17.802990788552016,
+            22.985368236119655,
+            27.58105033175356,
+            32.07896155458665,
+            36.96799600052934,
+            41.46590956053338,
+            43.71486634053541,
+            49.09280423107237
+          ],
+          "printedLefts": [
+            12.4,
+            17.8,
+            23,
+            27.6,
+            32.1,
+            37,
+            41.4,
+            43.7,
+            49.1
+          ]
+        }
+      ],
+      "radius": 3,
+      "inset": 0.75,
+      "border": 1.25,
+      "alphabet": "https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf",
+      "lineGapIn": 5.5,
+      "detail": "CDOT 2026 Colorado Standard Highway Supplemental Signs p. 84. Black on fluorescent orange. Seven-inch Series C 2000, 90 percent OPERATION spacing. Verify field color. SignCAD link title reads W20-20 but its internal ID and dimensioned layout both read 48W20-50_CO.",
+      "sgn": "https://www.codot.gov/safety/traffic-safety/assets/traffic-signs/construction/w20-50/sgn",
+      "sgnSha256": "f1aaa51fc5ccff280b5fa8bffd38ddcb10088b089ed8ef5937b6e6439f95bf04",
+      "book": "https://www.codot.gov/safety/traffic-safety/assets/documents/mutcd/colorado-standard-highway-signs#page=84",
+      "bookSha256": "7c32cc2d2138391fd91dfae41e3908edffeec895156adfae9bc23b0fc1268ba9",
+      "measuredBorders": [
+        [
+          0.7535974045824109,
+          1.2498582633611033
+        ],
+        [
+          0.7535892244840482,
+          1.2498582633611033
+        ],
+        [
+          0.753591561655009,
+          1.249857094775623
+        ],
+        [
+          0.7352085434632742,
+          1.2498582633611033
+        ]
+      ],
+      "sha256": "45696930475266ee19b6d01e5d73edfa194a1b10542d7ddd593b4cb114a3e17f",
+      "bytes": 13905,
+      "spaces": 2,
+      "entities": {
+        "HATCH": 2,
+        "LWPOLYLINE": 3,
+        "MTEXT": 2
+      },
+      "extents": [
+        -32.69848480983499,
+        -32.69848480983499,
+        32.69848480983499,
+        32.69848480983499
+      ],
+      "face": "c9d3770c92832b856abeeec4de26bdb396de89a675e3de19e3f509886f083fd7",
+      "note": "Verify the SWEEPING line before use. ODA printed it about 3.5% smaller than the layout. Install the two supplied Series C word fonts."
     }
   ],
   "sheets": [
@@ -53222,92 +53367,99 @@
       "placements": [
         [
           "W2-1-24x24.dwg",
-          -126.0,
+          -168.0,
           126.0
         ],
         [
           "W2-1-30x30.dwg",
-          -42.0,
+          -84.0,
           126.0
         ],
         [
           "W2-1-36x36.dwg",
-          42.0,
+          0.0,
           126.0
         ],
         [
           "W2-1-48x48.dwg",
-          126.0,
+          84.0,
           126.0
         ],
         [
           "W2-2L-24x24.dwg",
-          -126.0,
-          42.0
+          168.0,
+          126.0
         ],
         [
           "W2-2L-30x30.dwg",
-          -42.0,
+          -168.0,
           42.0
         ],
         [
           "W2-2L-36x36.dwg",
-          42.0,
+          -84.0,
           42.0
         ],
         [
           "W2-2L-48x48.dwg",
-          126.0,
+          0.0,
           42.0
         ],
         [
           "W2-2R-24x24.dwg",
-          -126.0,
-          -42.0
+          84.0,
+          42.0
         ],
         [
           "W2-2R-30x30.dwg",
-          -42.0,
-          -42.0
+          168.0,
+          42.0
         ],
         [
           "W2-2R-36x36.dwg",
-          42.0,
+          -168.0,
           -42.0
         ],
         [
           "W2-2R-48x48.dwg",
-          126.0,
+          -84.0,
           -42.0
         ],
         [
           "W2-4-24x24.dwg",
-          -126.0,
-          -126.0
+          0.0,
+          -42.0
         ],
         [
           "W2-4-30x30.dwg",
-          -42.0,
-          -126.0
+          84.0,
+          -42.0
         ],
         [
           "W2-4-36x36.dwg",
-          42.0,
-          -126.0
+          168.0,
+          -42.0
         ],
         [
           "W2-4-48x48.dwg",
-          126.0,
+          -168.0,
+          -126.0
+        ],
+        [
+          "CO-W20-50-48x48.dwg",
+          -84.0,
           -126.0
         ]
       ],
       "spaces": 2,
       "entities": {
-        "HATCH": 96,
-        "LWPOLYLINE": 112
+        "HATCH": 98,
+        "LWPOLYLINE": 115,
+        "MTEXT": 2
       },
-      "bytes": 301950,
-      "sha256": "183cf2d25c55efe8b3c1c0f317c4c5f53dd10318dd6511a552dabf4c324a1bac"
+      "bytes": 316205,
+      "sha256": "22f22fffc5322d6c2a94832b5d5697ab8bad01f789af3fe339345b26dc77b3df",
+      "notice": "Verify the SWEEPING line before use. ODA printed it about 3.5% smaller than the layout. Install the two supplied Series C word fonts."
     },
     {
       "file": "DC-sheet.dwg",
@@ -53976,9 +54128,9 @@
   ],
   "issuerFonts": {
     "file": "SDS-Issuer-fonts.zip",
-    "sha256": "db0d4f6219c29bccf1201f5371205a4ca5c39d9e05930aee3a03299d6e65e987",
-    "bytes": 179440,
-    "scope": "Replace older SDS word subsets. Extract beside the DWGs and install before opening CA, FL, ID, WA and UT drawings. Check native text widths and font selection.",
+    "sha256": "65731f62b55a1d237676a5f21a4dd1337aafe9aac37b4d9b5e38212c36d02ae9",
+    "bytes": 182141,
+    "scope": "Install the listed SHS word fonts before opening lettered drawings. Check native text width and spacing against the cited plate.",
     "source": "See the drawing and lettering provenance in manifest.json."
   },
   "sharedStandards": {
@@ -84134,6 +84286,11 @@
       "area": "WA",
       "sha256": "8c4d50d2587de16fea4f1a387f0ed2a66f8fd2144be00add88b8b835da812df0",
       "url": "https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/86dbbf674440b7fa5acc8eba6f66b94a4cf0cfdf/public/downloads/sign-faces/WA-sheet.dwg"
+    },
+    {
+      "area": "CO",
+      "sha256": "183cf2d25c55efe8b3c1c0f317c4c5f53dd10318dd6511a552dabf4c324a1bac",
+      "url": "https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/86dbbf674440b7fa5acc8eba6f66b94a4cf0cfdf/public/downloads/sign-faces/CO-sheet.dwg"
     }
   ],
   "columns": [
