@@ -376,6 +376,7 @@
         const controls='<div class="area-links"><a href="'+sign+'">Find individual DWGs</a>'+
           '<a download="'+a+'-sheet.dwg" href="'+files+a+'-sheet.dwg">Sheet DWG ↓</a>'+
           '<a href="'+base+'#guidance">Standards</a>'+
+          '<a href="/downloads/sign-index/'+a+'.zip">Index ZIP ↓</a>'+
           (localManual[a]?'<a href="'+localManual[a]+'">Read manual</a>':'')+'</div>';
         let body='';
         if(areaPage||!focus||path==='/states/'||focus===2)body+='<p>'+issue+'</p><p>'+escape(rule)+'</p>';
@@ -2675,7 +2676,7 @@
     if(window.SDSFindDetails)return Promise.resolve();
     if(!detailScript)detailScript=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/js/issuer-drawings.js?v=9acc1d0e22f6';
+      script.src='/js/issuer-drawings.js?v=9bc9d5779dc0';
       const fail=()=>{script.remove();detailScript=null;reject(Error('Could not load drawing index'))};
       script.onerror=fail;script.onload=()=>window.SDSFindDetails?resolve():fail();
       document.head.append(script);
@@ -2774,8 +2775,9 @@
             if(r.binding.references.length)source.append(link('Standard',r.binding.references[0]));
             const note=node('small',r.binding.scope);note.style.flexBasis='100%';source.append(note);
           }
-          if(m.note){
-            const notice=node('strong',m.note);
+          if(m.book)source.append(link('Issuer book',m.book));
+          if(m.note||r.nativeNotice){
+            const notice=node('strong',[m.note,r.nativeNotice].filter(Boolean).join(' '));
             notice.style.cssText='color:#8a3900;flex-basis:100%';
             source.prepend(notice);
           }
@@ -2836,6 +2838,7 @@
           const sheet=active==='fed'?'FHWA':area;
           if(sheet&&rows.some(r=>r.area===sheet)){
             links.prepend(download(sheet+' sheet ↓',sheet+'-sheet.dwg'));
+            links.append(link('Index ZIP ↓','/downloads/sign-index/'+sheet+'.zip'));
             if(sheet==='WA'){
               links.append(link('22-file sheet','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/86dbbf674440b7fa5acc8eba6f66b94a4cf0cfdf/public/downloads/sign-faces/WA-sheet.dwg'));
               const notice=node('small','WA sheet · Check the 36-inch W3-401 border before use.');
@@ -2851,7 +2854,7 @@
           if(rows.some(r=>r.area===sheet&&r.r.fullFace.legends?.length))links.append(download('Sheet fonts ↓','SDS-Issuer-fonts.zip'));
           if(rows.some(r=>r.area===sheet&&r.r.fullFace.cap))links.append(download('Sheet font ↓','SDS-SHS-C60-STOP.ttf'));
           const scope=active==='fed'?'Federal baseline only. Check jurisdiction exceptions. ':
-            (area==='CO'||area==='DC'?'Shared SHS drawings. ':'Issuer drawings and shared standards. ');
+            (area==='DC'?'Shared SHS drawings. ':'Issuer drawings and shared standards. ');
           caption.textContent=(visible.length?scope:'No matching full-size DWG here. Check the issuer results below. ')+
             'Inches · center origin · native plot review pending.'+(visible.some(group=>group[0].r.fullFace.cap)?' Install the supplied font before opening STOP files.':'');
           let i=0;

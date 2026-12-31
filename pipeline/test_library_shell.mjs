@@ -640,6 +640,19 @@ try{
   await rack.locator('article').first().waitFor();
   assert.match(await rack.locator('article .sf-links').innerText(),/SWEEPING/);
   assert.equal(await rack.locator('.sf-primary').getAttribute('download'),'CO-W20-50-48x48.dwg');
+  assert.doesNotMatch(await rack.locator('article .sf-links').innerText(),/No Colorado-only|Shared SHS warning designs/);
+  assert.match(await rack.locator('article .sf-links').innerText(),/Check plotted letter height/);
+  assert.equal(await rack.locator('a[href="/downloads/sign-index/CO.zip"]').count(),1);
+  const coRows=await page.evaluate(async()=>(await window.SDSSignSchedule.faces())
+    .filter(r=>r.area==='CO').map(x=>[x.r.code,Boolean(x.r.standard),Boolean(x.r.binding),x.r.detail]));
+  assert.equal(coRows.length,17);
+  for(const [code,shared,explicitTable,detail] of coRows){
+    // W2-4 has its own table evidence. Keep that more precise reference.
+    assert.equal(explicitTable,code==='W2-4');
+    assert.equal(shared,code!=='W20-50_CO'&&code!=='W2-4');
+    assert.equal(shared||explicitTable,code!=='W20-50_CO');
+    if(!shared)assert.doesNotMatch(detail,/Shared SHS warning designs|No Colorado-only/);
+  }
   assert.equal(await rack.locator('a[download="CO-sheet.dwg"]').count(),1);
   assert.equal(await rack.getByText('16-file sheet',{exact:true}).count(),1);
   await page.goto('https://sds.test/signs/cad/?area=DC&source=R1-1');

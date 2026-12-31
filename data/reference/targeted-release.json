@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "ad4d992599db289966c47ff20c091ebd101a6bc1",
-  "purpose": "Publish the Colorado W20-50_CO panel, its two editable SHS word fonts and 17-placement geometry sheet. Retain prior sheets. Report ODA text discrepancies and provide local page search for all ten jurisdictions.",
+  "purpose": "Publish the Colorado W20-50_CO panel, its two editable SHS word fonts and 17-placement geometry sheet. Retain prior sheets. Report ODA text discrepancies and provide local page search and ten downloadable jurisdiction indexes with per-file checks.",
   "operations": [
     {
       "type": "copy_public",
@@ -13,6 +13,17 @@
         "public/downloads/sign-faces/SDS-Issuer-fonts.zip",
         "public/downloads/sign-faces/manifest.json",
         "public/downloads/sign-faces/sign-faces.zip",
+        "public/downloads/sign-index/AZ.zip",
+        "public/downloads/sign-index/CA.zip",
+        "public/downloads/sign-index/CO.zip",
+        "public/downloads/sign-index/DC.zip",
+        "public/downloads/sign-index/FHWA.zip",
+        "public/downloads/sign-index/FL.zip",
+        "public/downloads/sign-index/ID.zip",
+        "public/downloads/sign-index/OR.zip",
+        "public/downloads/sign-index/TX.zip",
+        "public/downloads/sign-index/UT.zip",
+        "public/downloads/sign-index/WA.zip",
         "public/engineering/index.html",
         "public/js/issuer-drawings.js",
         "public/js/library.js",
@@ -51,15 +62,15 @@
     },
     "pipeline/test_library_shell.mjs": {
       "before": "7508273dba704e1c32874464dfe0e7269562295756057596e1f8e34a1c585620",
-      "after": "9ff52492d5bbdc75d89123d289659e5b94c6f6f0fa5e44391f97b7e7a56f58ec"
+      "after": "99c996655ef5463c62b9aef0cb912240c6c367395e33ceb4a8582cb00a8637ca"
     },
     "pipeline/test_sign_face_release.py": {
       "before": "29a053fc23b36a62066b76b67f6c98db09738ee130a86891a6e167b904e97e82",
-      "after": "937f857c4267dbbc374dcfad6dbc782c2c1908e4700ee0f0e2be5656ac5b5390"
+      "after": "30bab1ebd01cb2d4b5e641788f14804fe8d3528726ffab0367aaf9d10fc19377"
     },
     "public/agency/index.html": {
       "before": "237643dcb1cc1bd7305ad86ca99eb715448b6a1df823a1a9c5af7594ac179a61",
-      "after": "39d0243857e38e4f1f1075842ec35912b08b0f7d387904e5537300e063de9e24"
+      "after": "edb32308d512b62f425c933c21bae861976b76be4cba50342ddebc1d2d8d847d"
     },
     "public/downloads/sign-faces/CO-W20-50-48x48.dwg": {
       "before": null,
@@ -81,17 +92,61 @@
       "before": "43ee40b2fa9c750ef98e4d6ecd6ba50028c78a5c5271b43968cc14113b22bfb1",
       "after": "206bdce5360b76bb9fd252d2598fa1879c6202e49dea5f923bc6afdfef308732"
     },
+    "public/downloads/sign-index/AZ.zip": {
+      "before": null,
+      "after": "5f1b33b53a239a2c9e8f8fc78dd3e0d53799a4b7031f6ee7baa2c9fd81a2e24c"
+    },
+    "public/downloads/sign-index/CA.zip": {
+      "before": null,
+      "after": "5498f1b4a146f87cb0e6943007f3b947a22ebee06d0c31395977605d06b3b5ac"
+    },
+    "public/downloads/sign-index/CO.zip": {
+      "before": null,
+      "after": "5fb25aa6ec1b9c92ccc39138bae971149d787d0655b2e0381a32fb5c85f16538"
+    },
+    "public/downloads/sign-index/DC.zip": {
+      "before": null,
+      "after": "4b3f16a65f148536060aff84e51148c95f604690e25237731b72edff157e370d"
+    },
+    "public/downloads/sign-index/FHWA.zip": {
+      "before": null,
+      "after": "0a5aeadf13c1df1eb612fe1875e5279ef78016c10ec2634897ee2920aa9155f6"
+    },
+    "public/downloads/sign-index/FL.zip": {
+      "before": null,
+      "after": "df645709d3e4de0504cc2c8cf25cb54b9f28d717f48071b09c3808fc9ccca440"
+    },
+    "public/downloads/sign-index/ID.zip": {
+      "before": null,
+      "after": "ade828a2894d988ddd116c403b75700942ff7624af2a32b4a4aeeb86f46e78ba"
+    },
+    "public/downloads/sign-index/OR.zip": {
+      "before": null,
+      "after": "79944b90d0bec9c9439d741df9f33e4f26891d9108a0b1ae4563d0522728ff90"
+    },
+    "public/downloads/sign-index/TX.zip": {
+      "before": null,
+      "after": "b9e9d625367c3eea14e401596201a95ba8f6298069c157795b194bc6aeb19464"
+    },
+    "public/downloads/sign-index/UT.zip": {
+      "before": null,
+      "after": "d6e638a24f0eab8f1ef6595a862dc6603a70b0c6f9100a1d795647f633c80738"
+    },
+    "public/downloads/sign-index/WA.zip": {
+      "before": null,
+      "after": "b22f71eaf7f6f1be7947220aaff735c087d8181b4ef7ae73572c0bbe5aa68ed8"
+    },
     "public/engineering/index.html": {
       "before": "e0741a75abce1552a3899f857a14aa3a684f594b5b56f5ce6881cb8d7c9ca551",
-      "after": "88ebdfcc03210c37f2afc19dfa70b9054a00959ea940137fffc9f7c91e2314d7"
+      "after": "72ec19805a14408d2594f0ffaeb6d700a53b1d97b7e4ca274631b1a56347f37e"
     },
     "public/js/issuer-drawings.js": {
       "before": "30af5bba66d11ea4122193422fd872972de5a96787821838e1697eb45d8d42d5",
-      "after": "9acc1d0e22f60cce2ae965a99648be67908d0ca529500942a22fc7817e7b6e7c"
+      "after": "9bc9d5779dc0b7558b0d926c4038af592f7439ab769d38b05e630069f484805c"
     },
     "public/js/library.js": {
       "before": "1667e86f5dacad109686442046a066011b03c1beffb7b5b9ffc84805e0cf33ad",
-      "after": "724fa6086941503f8422bc6faa7fed2993c1933d3b6bf7edbef70c4528c2b1cd"
+      "after": "51b2eb33bf8955eff24212e1afcf203256ca25ac05bfbbe58fbe49f525aedf03"
     },
     "public/js/sign-faces.json": {
       "before": "df3fcfe0552b845c1e1d94c827916b9f90facfd691e0716e19edb1e5ad7b2a42",
@@ -103,32 +158,32 @@
     },
     "public/states/arizona/index.html": {
       "before": "75065e409244f42646c8fe961a438af6597d8e3468cd0f45bcbbe019814ad046",
-      "after": "b35e8be5f45cd3b58764bfe78890971dc80881b6f3e3122e291e1367802594b2"
+      "after": "d23119f811456824936fddc91f278c830a720e072fd6071d2c0b7e58bcd2435b"
     },
     "public/states/colorado/index.html": {
       "before": "6b466eb6ffb58b292385153de4ccd80bc049c8537c0c5a31a14a85cba4b1f8de",
-      "after": "af8644e59a82e3bea00914bdc9d402cc1c330e0c25375518667eca11cc1e1d63"
+      "after": "5d1c0c1c7b26dab0ec95991b428a85ccc15a7645079d62d1f8c76a523df05b92"
     },
     "public/states/district-of-columbia/index.html": {
       "before": "d3ddd118515810889adda67b35be95f43ec4a86b70a1af79522145573bebc2ab",
-      "after": "80770293498985359810b486d6bd9edf832343354a88570c6b022b046db442c5"
+      "after": "0f01f91114a9133fc60250aae202bc8a0403611cd13aa731d8b04262b8f2592c"
     },
     "public/states/florida/index.html": {
       "before": "e2d9df772a507457d63e7b598b3225951c8f35ac8549d270374618c9e2d5162f",
-      "after": "f6b9687976cf7a5bd0f90b332f77909c3689c3bf1e1111967581b382b4e6532d"
+      "after": "ede04aa19844dd4bf2c14486ea95589627d21a3f8bd77bd5fb59b08c30d79226"
     },
     "public/states/idaho/index.html": {
       "before": "c5216759f967477364e22225c22ce527b0224d99282f759ce6e957980b25b619",
-      "after": "71d0cbb9999391aeb01fd0e0b54edb4b59b2b83e0c07fdbf60499fa97ee558b7"
+      "after": "fcd3cae48f9323b32d299004771cc9ed5d8e5b32e90f3f05af6dd9dd6b84d428"
     },
     "public/states/texas/index.html": {
       "before": "2c4e6a73d84ac7b4a58fb76a7c200ae1656afbe8d88040005256a44e9c95320e",
-      "after": "7c2f980dc521f3a0df8714fad3421985807a4f69653c7d578f764710a34d12da"
+      "after": "197f941d1ff7807033582d32c48ed28a88f65a301349f67828afce690c56599c"
     },
     "public/states/utah/index.html": {
       "before": "e4430f41025a31fd6545942f887a1e85d3cb8180f20c61d8fbde85786389a870",
-      "after": "6c4f0d00114800eed390556fceef7298be20dba2fcd9efbbfbab741b4e069567"
+      "after": "8e1d3697f2e6e0070c0e357621a68cf1a7c1bf47c5d5fce11b743f52c32e35cb"
     }
   },
-  "checksum": "c133213adbffad9ffb303ca3aa3d68310e79e7d09f1aac6b320c5a131ad2ee1b"
+  "checksum": "60a0c6f84939b11b7e105dc8e9aa93f7861a042b8735c92d11ed15051b289ed8"
 }
