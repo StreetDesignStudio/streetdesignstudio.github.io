@@ -1,25 +1,83 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "5ea88896435b2fe53171d7e98e83f8f46694a18a",
-  "purpose": "Update the optional ODA font supplement with measured native plot comparisons. Preserve original font downloads and every DWG.",
+  "baseline_commit": "69faf70b4f95597e2c8d81ba0b0a1db7be2089bf",
+  "purpose": "Add a separate QCAD Linux font profile and native height measurements to the existing sign kit links. Preserve standard and ODA resources and DWGs.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/downloads/sign-fonts/SDS-ODA-fonts.zip"
+        "public/downloads/sign-fonts/SDS-QCAD-fonts.zip",
+        "public/js/library.js",
+        "public/agency/index.html",
+        "public/engineering/index.html",
+        "public/states/arizona/index.html",
+        "public/states/colorado/index.html",
+        "public/states/district-of-columbia/index.html",
+        "public/states/florida/index.html",
+        "public/states/idaho/index.html",
+        "public/states/texas/index.html",
+        "public/states/utah/index.html"
       ]
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/qcad-font-pages.json"
     }
   ],
   "changes": {
-    "public/downloads/sign-fonts/SDS-ODA-fonts.zip": {
-      "before": "82cd0bcce204ef15852884bb01d8de3d642270f1e0dbb658dfe32c0ce4caf8ff",
-      "after": "ee4ed66945f7e39572d0ebb752b1b36348a69159987330c205e6547f5072efaa"
+    "public/downloads/sign-fonts/SDS-QCAD-fonts.zip": {
+      "before": null,
+      "after": "3b081684dd20d93d382cad90c7f7f1b58d12fee7a98fd2f81d74666f92a73c70"
+    },
+    "public/js/library.js": {
+      "before": "b7b1d31dc9bc5acaed1b51e088571ad08219fc836552d6a4aa9cae55d933d191",
+      "after": "ddb011b7d10d9cb5016388565473403511e8bca2642fdfe891565ded58351bb3"
+    },
+    "public/agency/index.html": {
+      "before": "5302e92b79261dd42ea3dab730a696349e6c3ff0a0dad34e650b3aed1c77164b",
+      "after": "4aa2fb9fcce5dce3528942ecc2a3a1b62b97082dbce3b86cd53d55d56969da35"
+    },
+    "public/engineering/index.html": {
+      "before": "aa1d02c587b22eb7a0460ddcb61b4909dac343590054614d6d52563de7052e32",
+      "after": "130a51f8c160ce8591aeb1851ec6d559257b348f3810fc84dae783916891acf9"
+    },
+    "public/states/arizona/index.html": {
+      "before": "d09783d8d3b93497b114c895ff137673d3dfb370945d3dddb3b8cdffd5ca87c0",
+      "after": "2ffff2d2be1a279b5b7c56bcec5521d5dda3402c514bd2bcfb5e23c98468ba59"
+    },
+    "public/states/colorado/index.html": {
+      "before": "ec2bd73dd46dbb48463c2a6635e9fef84aef2eb140704a0e3251dd7cbec33b83",
+      "after": "885e86a34b961067180c2f3133d55e6621b9363a1fedde0a57e912e4b856826f"
+    },
+    "public/states/district-of-columbia/index.html": {
+      "before": "8e0038a85a4c3b8e1dcac08600323bf50eb6b7a6feb718b6d083b0c559405b91",
+      "after": "4ea1f7641d22b5050bcf03f1f114aac1202676826f26a775e32c49a6ae1e36d8"
+    },
+    "public/states/florida/index.html": {
+      "before": "183380a660b78e08e7cdb5c77fa72c87fb2a6a09430c76fa4342393ff275a114",
+      "after": "5c6e51b8b30e92d5e4022795cec61d45a86ada368ee89ca3c662aae5cfeecd7a"
+    },
+    "public/states/idaho/index.html": {
+      "before": "60f5a2be4fa7b4303fd29cd3bf3aa4c81cf8cd6a7196e3ef050e6654bf8a0b6c",
+      "after": "fa9af5d515eca7fee8cc546aa0b918550579de29223a084c0c7685ab43d7390d"
+    },
+    "public/states/texas/index.html": {
+      "before": "846a2a096f6d05c11ac4f07f085bb310d738d121b4bc1bc61193c32d6451d7aa",
+      "after": "33c743f44efc91b1f46410318020e51df682248e5782c9322ee62ec75d0c688b"
+    },
+    "public/states/utah/index.html": {
+      "before": "0b6d521bbab4f29a56e26cbd9b95f16517d0458b33e00c23dea5c08f67b896f8",
+      "after": "fb4e81dbe2c7d1322e0309363f81acc7cca19d01ecee2831feb141a821fd67d4"
+    },
+    "data/reference/qcad-font-pages.json": {
+      "before": null,
+      "after": "cfb1108750530d4ee99f2ba0c31e87a5d28850e40512bf195473dee4c905ba97"
     },
     "data/reference/targeted-release.json": {
-      "before": "6eafd648a433e1c48885920992750891804d64c644cc4caf55744716d6662e37",
+      "before": "55252eca69eff23566a4b020597d3ba793373bbdff4fb3ed37d0458451f7de6d",
       "after": "$manifest"
     }
   },
-  "checksum": "9cc3dbeb6e38cf79a9e89f6b9686d43cdfec57320835fe7c1fd3af98e7e2ba4a"
+  "checksum": "85cb465beba74082bf68aede9dedd4ea273be5779eaed68720c2b8463efbaf3e"
 }

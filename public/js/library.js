@@ -2790,6 +2790,7 @@
         link('Jurisdiction report · PDF','/downloads/sign-kit/SDS-jurisdiction-review-620.pdf'),
         link('Coverage tables · 6 MB','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-coverage-audit-620--sha256-dcc9a9d4a77928caa7f357fb6bd647a83b5ec93f55f4bee75e087760957bbe50.zip'),
         link('Native plots · 29 MB','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-sign-plots-620--sha256-f916b406eb71203c41901d003e6860f1e7788eed058b4cb58082d4a181c6951b.zip'),
+        link('QCAD fonts for Linux','/downloads/sign-fonts/SDS-QCAD-fonts.zip'),
         link('Font comparisons · 20 MB','https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/main/data/phase123/downloads/SDS-ODA-plots--sha256-07e9b1f0305dd6ff83a662a462ae3ddcbfdb75e6b6e6567d84b963fb249d5ac5.zip'),
         link('SHA-256 checks','/downloads/sign-kit/manifest.json'));
       kit.append(node('p','The offline kit includes 609 individual DWGs, 11 partial sheets, palettes and a searchable legend. Check issuer exceptions and plotted lettering before use.'));
