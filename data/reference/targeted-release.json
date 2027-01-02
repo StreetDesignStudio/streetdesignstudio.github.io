@@ -1,175 +1,25 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "199402008c120797fa86ea1557223bbd1dc048ed",
-  "purpose": "Preview PDFs before download across the site. Publish the existing sign kit, palette, jurisdiction review, coverage audit, plots and lettering comparison. Preserve existing files.",
+  "baseline_commit": "5ea88896435b2fe53171d7e98e83f8f46694a18a",
+  "purpose": "Update the optional ODA font supplement with measured native plot comparisons. Preserve original font downloads and every DWG.",
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/agency/index.html",
-        "public/downloads/sign-kit/SDS-jurisdiction-review-620.pdf",
-        "public/downloads/sign-kit/manifest.json",
-        "public/engineering/index.html",
-        "public/js/document-preview.mjs",
-        "public/js/issuer-drawings.js",
-        "public/js/library.js",
-        "public/js/reference-tools.js",
-        "public/states/arizona/index.html",
-        "public/states/colorado/index.html",
-        "public/states/district-of-columbia/index.html",
-        "public/states/florida/index.html",
-        "public/states/idaho/index.html",
-        "public/states/texas/index.html",
-        "public/states/utah/index.html"
+        "public/downloads/sign-fonts/SDS-ODA-fonts.zip"
       ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/pdf-preview-pages.json"
     }
   ],
   "changes": {
-    "data/phase123/downloads/SDS-ODA-plots--sha256-07e9b1f0305dd6ff83a662a462ae3ddcbfdb75e6b6e6567d84b963fb249d5ac5.zip": {
-      "before": null,
-      "after": "07e9b1f0305dd6ff83a662a462ae3ddcbfdb75e6b6e6567d84b963fb249d5ac5"
-    },
-    "data/phase123/downloads/SDS-SIGNS-609--sha256-5d1655a3d4b63c1108ad407b5cf357e96f4f799a08e963318d847db24f3ac509.zip": {
-      "before": null,
-      "after": "5d1655a3d4b63c1108ad407b5cf357e96f4f799a08e963318d847db24f3ac509"
-    },
-    "data/phase123/downloads/SDS-coverage-audit-620--sha256-dcc9a9d4a77928caa7f357fb6bd647a83b5ec93f55f4bee75e087760957bbe50.zip": {
-      "before": null,
-      "after": "dcc9a9d4a77928caa7f357fb6bd647a83b5ec93f55f4bee75e087760957bbe50"
-    },
-    "data/phase123/downloads/SDS-sign-plots-620--sha256-f916b406eb71203c41901d003e6860f1e7788eed058b4cb58082d4a181c6951b.zip": {
-      "before": null,
-      "after": "f916b406eb71203c41901d003e6860f1e7788eed058b4cb58082d4a181c6951b"
-    },
-    "data/phase123/downloads/SDS-signs-palette-609--sha256-09823422e5ad5ee13530a7d2e83e206a37aa8d03089b087f7407c63615aa8fd2.zip": {
-      "before": null,
-      "after": "09823422e5ad5ee13530a7d2e83e206a37aa8d03089b087f7407c63615aa8fd2"
-    },
-    "data/phase123/tx-marker-measurements.json": {
-      "before": null,
-      "after": "00b1a4564ee5fe8de47faca8e7bbad764b021ef468e36bb67dc22d59b9f1a4f9"
-    },
-    "data/phase123/tx-page-observations.json": {
-      "before": null,
-      "after": "ed72248599c74bb21fa112981c8d9f2e06feefb3a0689790f83a38ab8cb952fd"
-    },
-    "data/reference/pdf-preview-pages.json": {
-      "before": null,
-      "after": "640b2f87ce68b7a782e05e4a08f89085f52b4936bae0d8a530439fda2ca27613"
+    "public/downloads/sign-fonts/SDS-ODA-fonts.zip": {
+      "before": "82cd0bcce204ef15852884bb01d8de3d642270f1e0dbb658dfe32c0ce4caf8ff",
+      "after": "ee4ed66945f7e39572d0ebb752b1b36348a69159987330c205e6547f5072efaa"
     },
     "data/reference/targeted-release.json": {
-      "before": "50102e9d35701f614acc8e72f23129f0b081848b56476ebf880841c53cb7ccac",
+      "before": "6eafd648a433e1c48885920992750891804d64c644cc4caf55744716d6662e37",
       "after": "$manifest"
-    },
-    "pipeline/fdot_review.py": {
-      "before": "201a432c75864fe9922a7eb128ae4341deaa674c6bd83634f23eab0658701397",
-      "after": "862780b19ed279baf0cbae4a61df2b690ee3f83e9ad4bcde700655e2c345f726"
-    },
-    "pipeline/ladot_drawings.py": {
-      "before": "6f3eb1d2558f1e6d60722a548ad98ec47e2ef0ae6490998806f8397cb6463baa",
-      "after": "1c7e26dc7686b0c4d316f31788c4c20258cd27f32fe89f6e21cfc134bc6f4b43"
-    },
-    "pipeline/marker_crosswalk.py": {
-      "before": "581572a991c3da75bc987acc1b16b9b5ed99b434c3a870262cfb2327dfb5aa2c",
-      "after": "f7459ab42fe8213b3807eddc78f651772f5344866ed41e3790c0ca0194dfafbd"
-    },
-    "pipeline/marker_review.py": {
-      "before": "90f8338b0a32d98baf9b53b232f8567e7fbfe749b6716e2fc4a86c45ff20a8a2",
-      "after": "9444dd303414cd0fcb6f1bc6a8d3e69719f3109215a0f1cf1bf0df2570272f86"
-    },
-    "pipeline/pr_checks.py": {
-      "before": "d6160e06607e745ab9afc2ee4737e3ebaf8482f9d6788e73cb62cf04da87327d",
-      "after": "db7055efe6bf9046fc68f7c2cf293ccb7dfa5f24f06af36ed9cebcbefe176baf"
-    },
-    "pipeline/test_ladot_drawings.py": {
-      "before": "34b32127f190796f03bd17d88f2e0092dacd89a5018bfd025857a44b7c0fd5db",
-      "after": "7fe66c9e26e4ed1af7983a4499c8ad72feece5d61b839d8eb8e86479c329a960"
-    },
-    "pipeline/test_library_shell.mjs": {
-      "before": "2337a55b50402d680ee84838c7b1d09b75b04300b818c47ec792deb550f64399",
-      "after": "3a523ceb63c80bef4a317af7ae315fb28afba428e8052d84823f02cd11fdcf2f"
-    },
-    "pipeline/test_pdf_preview.mjs": {
-      "before": null,
-      "after": "df38e4c08f9c1cebcd947b3faada1d10ee5c4a5bd17950bb5b6f651bc3a7c9e1"
-    },
-    "pipeline/test_sheet_viewer.py": {
-      "before": "3d8dfc1ef621c7ecf6a52f4492e673fc4d67cae889852ac5602a1f42d6b61750",
-      "after": "d8d3e28a14a58056e485fe8a56bc1e85ed2044cc4dc3f259abe28e64e103a487"
-    },
-    "pipeline/test_texas_sheet_review.py": {
-      "before": null,
-      "after": "b607d2f274963f8c1c94bffd51724ed9267099ad64aeb33d7a7234e12ba264ba"
-    },
-    "pipeline/texas_sheet_review.py": {
-      "before": "c00045c7fff6eb71d06594b1f7bf243a82e0da4e3dbc5253924bea5a1028fcff",
-      "after": "a6d12e11c952fa77b2f364d22b5dda810685a90fe55ef8c30e3fdf42561208f3"
-    },
-    "public/agency/index.html": {
-      "before": "d3a003e47458473c5ebd6733f4621ff1414195be7a39654d6489246863f0bf34",
-      "after": "5302e92b79261dd42ea3dab730a696349e6c3ff0a0dad34e650b3aed1c77164b"
-    },
-    "public/downloads/sign-kit/SDS-jurisdiction-review-620.pdf": {
-      "before": null,
-      "after": "fc7295198542e915e444094cac0cd9baf44d782659166964be98bff91058e76b"
-    },
-    "public/downloads/sign-kit/manifest.json": {
-      "before": null,
-      "after": "79d3534e2121309d0c695832dc56ff4f10ceb9facc74e8e45d199f838fcc2c91"
-    },
-    "public/engineering/index.html": {
-      "before": "28295d8a57b2191e01afadc8ce8098711fefc8cef39f66044b58093898d0bfff",
-      "after": "aa1d02c587b22eb7a0460ddcb61b4909dac343590054614d6d52563de7052e32"
-    },
-    "public/js/document-preview.mjs": {
-      "before": null,
-      "after": "a595e98e52320ff2630660647ea043c1f27f47b01e00ecd43d450fd8a63e4d0e"
-    },
-    "public/js/issuer-drawings.js": {
-      "before": "9bc9d5779dc0b7558b0d926c4038af592f7439ab769d38b05e630069f484805c",
-      "after": "66055ad11e4bd51154ac3bb4bdca9151c55aad9044cde3e291aa5d70f293747d"
-    },
-    "public/js/library.js": {
-      "before": "d641187856df56ab8a64008432ebf2ff9b7bd47dccf5705b009633424d21a305",
-      "after": "b7b1d31dc9bc5acaed1b51e088571ad08219fc836552d6a4aa9cae55d933d191"
-    },
-    "public/js/reference-tools.js": {
-      "before": "baf3205c1bb0cba5220f698d930aa0d8f07ebcb15a9ac789c747d819d2636893",
-      "after": "dc12ddca349ee63252edbf176d9e6237d106da746378aabeea1f16b102a0510f"
-    },
-    "public/states/arizona/index.html": {
-      "before": "9f72dad65e05638a80e86a8472d0e78a34cf706222878095bfb6ef9358389f15",
-      "after": "d09783d8d3b93497b114c895ff137673d3dfb370945d3dddb3b8cdffd5ca87c0"
-    },
-    "public/states/colorado/index.html": {
-      "before": "2d4eae8607d3c5e5709cc88f387f02c26cfe3c4f151adb70f64cfd156a6c2701",
-      "after": "ec2bd73dd46dbb48463c2a6635e9fef84aef2eb140704a0e3251dd7cbec33b83"
-    },
-    "public/states/district-of-columbia/index.html": {
-      "before": "ebceefcfb58072cf2a5b39780489295bd187df1512a393d1f621e22a3bde5aa9",
-      "after": "8e0038a85a4c3b8e1dcac08600323bf50eb6b7a6feb718b6d083b0c559405b91"
-    },
-    "public/states/florida/index.html": {
-      "before": "b06b632fb80bbf21135cf3142446e53fa16a91be63fd7e3b9363a5d63062203e",
-      "after": "183380a660b78e08e7cdb5c77fa72c87fb2a6a09430c76fa4342393ff275a114"
-    },
-    "public/states/idaho/index.html": {
-      "before": "51080b22750f1d6c91087fc8ebc49fa12e321df673cc3cc7ab5cc386f107b619",
-      "after": "60f5a2be4fa7b4303fd29cd3bf3aa4c81cf8cd6a7196e3ef050e6654bf8a0b6c"
-    },
-    "public/states/texas/index.html": {
-      "before": "fd459c2773d21464035eb9c83578e0a039d577be3c49a0c9e6376b78f6aa9294",
-      "after": "846a2a096f6d05c11ac4f07f085bb310d738d121b4bc1bc61193c32d6451d7aa"
-    },
-    "public/states/utah/index.html": {
-      "before": "405694ada2798b4b62c845951ecab6fa06e7bb3dc665e4da9a65c32f8f1ac812",
-      "after": "0b6d521bbab4f29a56e26cbd9b95f16517d0458b33e00c23dea5c08f67b896f8"
     }
   },
-  "checksum": "45539da4ec1f39312aa2b25b9e43634aed7e7188570435cb47ab9791c832b20b"
+  "checksum": "9cc3dbeb6e38cf79a9e89f6b9686d43cdfec57320835fe7c1fd3af98e7e2ba4a"
 }
